@@ -1,9 +1,11 @@
 PORTNAME=	shotcut
-DISTVERSION=	22.06.23
-PORTREVISION=	4
+DISTVERSION=	24.11.17
 CATEGORIES=	multimedia
 MASTER_SITES=	https://github.com/${GH_ACCOUNT}/${PORTNAME}/releases/download/v${DISTVERSION}/
 DISTNAME=	${PORTNAME}-src-${DISTVERSION:C/\.//g}
+
+PATCH_SITES=	https://github.com/${GH_ACCOUNT}/${PORTNAME}/commit/
+PATCHFILES=	d5427f1abe1c66b38c68f1f824b812394ebc5de7.patch:-p1
 
 MAINTAINER=	vishwin@FreeBSD.org
 COMMENT=	Free, open source, cross-platform video editor
@@ -18,21 +20,18 @@ LIB_DEPENDS=	libfftw3.so:math/fftw3
 RUN_DEPENDS=	ffmpeg:multimedia/ffmpeg \
 		${LOCALBASE}/lib/libjack.so:audio/jack
 
-USES=		cmake compiler:c++11-lang cpe desktop-file-utils gl mlt:7 pkgconfig \
-		qmake:no_env qt:5 sdl shared-mime-info tar:txz xorg
+USES=		cmake compiler:c++17-lang cpe desktop-file-utils gl mlt:7 pkgconfig \
+		qt:6 sdl shared-mime-info tar:txz xorg
 CPE_VENDOR=	meltytech
 
 GH_ACCOUNT=	mltframework
 
 USE_GL=	gl
-USE_QT=		core declarative gui multimedia network opengl quickcontrols2 sql \
-		websockets widgets xml buildtools:build concurrent:build linguisttools:build
+USE_QT=		base charts declarative multimedia tools:build
 USE_SDL=	sdl2
 USE_XORG=	x11
 # Needed to be able to correctly check for updates in-app.
 CMAKE_ARGS=	-D${PORTNAME:tu}_VERSION="${DISTVERSION}"
-
-CONFLICTS=	shotcut-qt6
 
 WRKSRC=	${WRKDIR}/src
 WRKSRC_SUBDIR=	${PORTNAME}
