@@ -714,7 +714,7 @@ sopel:*:757:757::0:0:Sopel IRC Bot:/var/db/sopel:/usr/sbin/nologin
 # free: 764
 # free: 765
 # free: 766
-# free: 767
+kanidmd_tool:*:767:767::0:0:Kanidmd server tools:/nonexistent:/usr/sbin/nologin
 # free: 768
 # free: 769
 postgres:*:770:770::0:0:PostgreSQL Daemon:/var/db/postgres:/bin/sh

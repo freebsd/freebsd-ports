@@ -1,7 +1,7 @@
 PORTNAME=	kanidm
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.11.0
-PORTREVISION=	2
+DISTVERSION=	1.12.0
+PORTREVISION=	0
 CATEGORIES=	security net
 
 # implicit-approval+: dtxdf
@@ -10,19 +10,26 @@ COMMENT=	Simple and secure identity management platform ${${FLAVOR}_COMMENT}
 WWW=		https://kanidm.com \
 		https://github.com/kanidm/kanidm/
 
-LICENSE=	MPL20
-LICENSE_FILE=	${WRKSRC}/LICENSE.md
+LICENSE=	LGPL-3.0-only MPL-2.0
+LICENSE_COMB=	multi
+LICENSE_FILE_MPL-2.0=	${WRKSRC}/LICENSE.md
 
 ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64 powerpc64le
 
-FLAVORS=	client server
+FLAVORS=	client server servertools
 FLAVOR?=	${FLAVORS:[1]}
+
 client_PKGNAMESUFFIX=	-client
 client_COMMENT=		(client only)
 client_PLIST=	${.CURDIR}/pkg-plist.client
+
 server_PKGNAMESUFFIX=	-server
 server_COMMENT=		(server only)
 server_PLIST=	${.CURDIR}/pkg-plist.server
+
+servertools_PKGNAMESUFFIX=	-servertools
+servertools_COMMENT=		(server tools only)
+servertools_PLIST=	${.CURDIR}/pkg-plist.servertools
 
 .if ${FLAVOR} == client
 RUN_DEPENDS+=tpm2-tss>0:security/tpm2-tss
@@ -36,6 +43,11 @@ MAKE_ENV=    LIBCLANG_PATH=${LLVM_PREFIX}/lib
 .if ${FLAVOR} == server
 CARGO_BUILD_ARGS=	-p daemon
 USE_RC_SUBR=	kanidmd
+.endif
+
+.if ${FLAVOR} == servertools
+CARGO_BUILD_ARGS=	-p kanidm-ipa-sync -p kanidm-ldap-sync -p kanidm-mail-sender
+USE_RC_SUBR=	kanidm_ipa_sync kanidm_ldap_sync kanidm_mail_sender
 .endif
 
 .if ${FLAVOR} == client
@@ -66,6 +78,16 @@ SUB_LIST=	USER=${USERS} \
 		SHAREDIR=${PREFIX}/share/kanidm
 .endif
 
+.if ${FLAVOR} == servertools
+USERS=		kanidmd_tool
+GROUPS=		kanidmd_tool
+
+SUB_FILES=	kanidm-servertools-newsyslog
+SUB_LIST=	USER=${USERS} \
+		GROUP=${GROUPS} \
+		ETCDIR=${PREFIX}/etc/kanidm
+.endif
+
 .if ${FLAVOR} == client
 USERS=		kanidm
 GROUPS=		kanidm
@@ -89,6 +111,15 @@ do-install:
 	${MKDIR} ${STAGEDIR}${DATADIR}/ui/hpkg
 	${INSTALL_DATA} ${FILESDIR}/kanidm-server-newsyslog.in ${STAGEDIR}${PREFIX}/etc/newsyslog.conf.d/kanidmd.conf.sample
 	(cd ${WRKSRC}/server/core/static/ && ${COPYTREE_SHARE} . ${STAGEDIR}${DATADIR}/ui/hpkg/)
+.endif
+
+.if ${FLAVOR} == servertools
+	${INSTALL_PROGRAM} ${WRKDIR}/target/release/kanidm-ipa-sync ${STAGEDIR}${PREFIX}/libexec
+	${INSTALL_PROGRAM} ${WRKDIR}/target/release/kanidm-ldap-sync ${STAGEDIR}${PREFIX}/libexec
+	${INSTALL_PROGRAM} ${WRKDIR}/target/release/kanidm-mail-sender ${STAGEDIR}${PREFIX}/libexec
+
+	${INSTALL_DATA} ${FILESDIR}/kanidm-servertools-newsyslog.in ${STAGEDIR}${PREFIX}/etc/newsyslog.conf.d/kanidm-servertools.conf.sample
+	${MKDIR} ${STAGEDIR}${ETCDIR}
 .endif
 
 .if ${FLAVOR} == client

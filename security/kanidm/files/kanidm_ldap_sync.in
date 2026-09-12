@@ -1,0 +1,29 @@
+#!/bin/sh
+
+# PROVIDE: kanidm-ldap-sync
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+#
+# Add these lines to /etc/rc.conf.local or /etc/rc.conf
+# to enable this service:
+#
+# kanidm_ldap_sync_enable (bool):        Enable kanidm_ldap_sync. (default=NO)
+# kanidm_ldap_sync_config (str):         Configuration file.
+#                               (default=%%ETCDIR%%/config.toml)
+
+. /etc/rc.subr
+
+name=kanidm_ldap_sync
+rcvar=kanidm_ldap_sync_enable
+
+load_rc_config $name
+
+: ${kanidm_ldap_sync_enable:="NO"}
+: ${kanidm_ldap_sync_config:="%%ETCDIR%%/ldap-sync.toml"}
+
+pidfile="/var/run/kanidm-ldap-sync.pid"
+command=/usr/sbin/daemon
+command_args="-u %%USER%% -P /var/run/kanidm-ldap-sync.supervisor.pid -p /var/run/kanidm-ldap-sync.pid -T kanidm-ldap-sync -H -o /var/log/kanidm-ldap-sync %%PREFIX%%/libexec/kanidm-ldap-sync --ldap-sync-config ${kanidm_ldap_sync_config}"
+procname=%%PREFIX%%/libexec/${name}
+
+run_rc_command "$1"

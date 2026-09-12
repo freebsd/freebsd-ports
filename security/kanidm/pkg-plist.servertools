@@ -1,0 +1,5 @@
+libexec/kanidm-ipa-sync
+libexec/kanidm-ldap-sync
+libexec/kanidm-mail-sender
+@sample etc/newsyslog.conf.d/kanidm-servertools.conf.sample
+@dir %%ETCDIR%%

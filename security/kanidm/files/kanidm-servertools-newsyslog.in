@@ -1,0 +1,9 @@
+# kanidm-server configuration file for newsyslog.conf
+# commented out by default
+#
+# see newsyslog.conf(5) for details
+#
+# logfilename                  [owner:group]       mode count size  when  flags [/pid_file] [sig_num]
+#/var/log/kanidm-ipa-sync      %%USER%%:%%GROUP%%  640  7     1000  @T00  JC    /var/run/kanidm-ipa-sync.supervisor.pid
+#/var/log/kanidm-ldap-sync     %%USER%%:%%GROUP%%  640  7     1000  @T00  JC    /var/run/kanidm-ldap-sync.supervisor.pid
+#/var/log/kanidm-mail-sender   %%USER%%:%%GROUP%%  640  7     1000  @T00  JC    /var/run/kanidm-mail-sender.supervisor.pid
