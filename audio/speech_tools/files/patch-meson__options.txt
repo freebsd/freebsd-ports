@@ -1,0 +1,11 @@
+--- meson_options.txt	2022-04-06 12:33:45 UTC
++++ meson_options.txt
+@@ -9,6 +9,8 @@ option('audio_alsa', type: 'feature', value: 'auto')
+ option('audio_pulseaudio', type: 'feature', value: 'disabled')
+ option('audio_alsa', type: 'feature', value: 'auto')
+ 
++option('docs', type: 'feature', value: 'auto')
++
+ option('editline', type: 'feature', value: 'auto')
+ option('siod_python', type: 'feature', value: 'auto')
+ 

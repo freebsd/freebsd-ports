@@ -772,6 +772,7 @@
     SUBDIR += spectmorph
     SUBDIR += spectrogram
     SUBDIR += speech-denoiser-lv2
+    SUBDIR += speech_tools
     SUBDIR += speex
     SUBDIR += speexdsp
     SUBDIR += spek

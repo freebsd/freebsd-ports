@@ -1,0 +1,12 @@
+--- config/config.in	2022-04-06 12:33:45 UTC
++++ config/config.in
+@@ -149,6 +149,9 @@ INCLUDE_MODULES += RXP
+ 
+ ## Richard Tobin's RXP XML parser.
+ INCLUDE_MODULES += RXP
++# RXP is not bundled into libestbase, but comes from the system's librxp,
++# which programs using the RXP-API directly (like festival) must link with.
++CONFIG_LIBS += -lrxp
+ 
+ ## Debugging, You should probably only do one or the other of these.
+ 

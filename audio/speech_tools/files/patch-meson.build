@@ -1,0 +1,31 @@
+--- meson.build	2022-04-06 12:33:45 UTC
++++ meson.build
+@@ -60,7 +60,9 @@ subdir('ling_class')
+ subdir('include')
+ subdir('intonation')
+ subdir('ling_class')
++rxp_dep = []
+ if get_option('rxp')
++  rxp_dep = cc.find_library('rxp')
+   subdir('rxp')
+ endif
+ subdir('sigpr')
+@@ -81,6 +83,7 @@ estbase = library('estbase',
+   soversion : v_major + '.' +  v_minor,
+   link_whole : libestbase_conv_libs,
+   link_with: eststring,
++  dependencies: rxp_dep,
+   install: true
+ )
+ 
+@@ -96,7 +99,9 @@ subdir('lib')
+ subdir('testsuite')
+ subdir('lib')
+ 
+-subdir('doc')
++if not get_option('docs').disabled()
++  subdir('doc')
++endif
+ 
+ pkg = import('pkgconfig')
+ pkg.generate(
