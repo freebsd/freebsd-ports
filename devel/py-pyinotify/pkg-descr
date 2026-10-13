@@ -1,1 +1,7 @@
-Python library for (lib)inotify
+Python library for (lib)inotify.
+
+Pyinotify monitors filesystem events: it watches files and directories
+and reports events such as creation, deletion, modification, moves and
+attribute changes to Python callbacks.  Notifiers are provided for simple
+blocking loops, threads and integration with other event loops.  On
+FreeBSD it uses the inotify emulation provided by libinotify.
