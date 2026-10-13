@@ -1,0 +1,77 @@
+;;; %%PREFIX%%/etc/festival.scm -- system-wide settings for festival
+;;;
+;;; At startup festival reads these files, in this order -- later ones
+;;; override what earlier ones set:
+;;;
+;;;   1. %%PREFIX%%/etc/festivalvars.scm
+;;;        System-wide paths: voice and lexicon directories, external
+;;;        programs.  Loaded before festival's own definitions.
+;;;   2. ~/.siodvarsrc, ~/.festivalvarsrc
+;;;        The same, for one user.
+;;;   3. %%DATADIR%%/lib/init.scm (and the files it loads)
+;;;        Festival's own definitions and defaults, including the
+;;;        audio output method.  Do not edit these, they are replaced
+;;;        on every upgrade.
+;;;   4. %%PREFIX%%/etc/festival.scm (this file)
+;;;        System-wide settings: audio output, default voice, server
+;;;        access, etc.
+;;;   5. ~/.siodrc, ~/.festivalrc
+;;;        The same, for one user.  These override everything above.
+;;;
+;;; Then the default voice (voice_default) is selected.
+;;;
+;;; Lines starting with ";" are comments.  Uncomment and edit the
+;;; examples to use them.
+
+;;; ---------------------------------------------------------------------
+;;; Audio output
+;;;
+;;; By default festival uses the first available of: NAS, PulseAudio,
+;;; OSS -- NAS and PulseAudio only, if speech_tools was built with
+;;; them.  Run
+;;;	festival -b '(print *modules*)' '(print (Parameter.get (quote Audio_Method)))'
+;;; to see, which are available and which one is chosen.
+;;;
+;;; Use OSS (/dev/dsp) -- for example, when NAS is compiled in, but no
+;;; NAS-server is running:
+;; (Parameter.set 'Audio_Method 'freebsd16audio)
+;;
+;;; ... a different OSS device:
+;; (Parameter.set 'Audio_Device "/dev/dsp1")
+;;
+;;; Use the built-in PulseAudio or NAS support:
+;; (Parameter.set 'Audio_Method 'pulseaudio)
+;; (Parameter.set 'Audio_Method 'netaudio)
+;;
+;;; Or hand the waveform to any external player, without built-in
+;;; support for the sound system.  $FILE is the waveform's (temporary)
+;;; file, $SR its sample rate.  Pick one of the Audio_Command lines:
+;; (Parameter.set 'Audio_Method 'Audio_Command)
+;; (Parameter.set 'Audio_Required_Format 'riff)
+;; (Parameter.set 'Audio_Command "paplay $FILE")	; PulseAudio
+;; (Parameter.set 'Audio_Command "pw-play $FILE")	; PipeWire
+;; (Parameter.set 'Audio_Command "aucat -i $FILE")	; sndio
+;; (Parameter.set 'Audio_Command "auplay $FILE")	; NAS
+
+;;; ---------------------------------------------------------------------
+;;; The default voice
+;;;
+;;; Otherwise the first installed voice from default-voice-priority-list
+;;; is used.  (voice.list) shows the installed ones.
+;; (set! voice_default 'voice_rab_diphone)
+
+;;; ---------------------------------------------------------------------
+;;; Server (festival --server, festival_server)
+;;;
+;;; Hosts allowed to connect -- a list of regular expressions.  The
+;;; default allows only the local machine.
+;; (set! server_access_list '("127\\.0\\.0\\.1" "localhost" "[a-z]*\\.example\\.org"))
+;;
+;;; Hosts always refused, checked before server_access_list:
+;; (set! server_deny_list '("guest\\.example\\.org"))
+;;
+;;; Require clients to send this password first:
+;; (set! server_passwd "secret")
+;;
+;;; The port to listen on (1314 by default):
+;; (set! server_port 1314)

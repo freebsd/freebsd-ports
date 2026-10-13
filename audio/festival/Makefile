@@ -1,113 +1,126 @@
 PORTNAME=	festival
-PORTVERSION=	2.4
-PORTREVISION=	4
+PORTVERSION=	2.5.1
 CATEGORIES=	audio accessibility
-MASTER_SITES=	FESTIVAL
-DISTFILES=	${DISTNAME}-release.tar.gz	\
-		speech_tools-${PORTVERSION}-release.tar.gz
-DIST_SUBDIR=	festival
 
-PATCHFILES=	src_modules_diphone_diphone.h.diff?id=b58a836:debian	\
-		src_modules_diphone_di_io.cc.diff?id=b58a836:debian	\
-		src_modules_diphone_diphone.cc.diff?id=b58a836:debian	\
-		src_modules_donovan_t2s.h.diff?id=b58a836:debian	\
-		src_modules_UniSyn_diphone_UniSyn_diphone.cc.diff?id=b58a836:debian	\
-		festival_el_utf8.diff?id=b58a836:debian	\
-		lintianspellpatch.diff?id=b58a836:debian	\
-		hts21compat.diff?id=b58a836:debian	\
-		languagespatch.diff?id=b58a836:debian	\
-		${SPT_PATCHES:C/.*/patch-speech__tools_\0:netbsd/}
-PATCH_SITES=	ftp://ftp.netbsd.org/pub/pkgsrc/current/pkgsrc/audio/festival/patches/:netbsd	\
-		https://salsa.debian.org/tts-team/festival/-/raw/b58a836b84ff9a9afa82eb0283bac19bf9c22e71/debian/patches/:debian
+PATCH_SITES=	https://salsa.debian.org/tts-team/festival/-/raw/1c640c62a62f47176b540484454dcc763b12957f/debian/patches/
+PATCHFILES=	15-hts21compat.diff:-p1
 
 MAINTAINER=	ports@virtual-estates.net
 COMMENT=	Multi-lingual speech synthesis system
 WWW=		https://www.cstr.ed.ac.uk/projects/festival/
 
-USES=		gmake
-USE_CXXSTD=	gnu++11
+LICENSE=	BSD4CLAUSE
+LICENSE_FILE=	${WRKSRC}/COPYING
 
-OPTIONS_DEFINE=	NAS
-OPTIONS_DEFAULT=NAS
+BUILD_DEPENDS=	${NONEXISTENT}:audio/hts_engine-API:patch
+LIB_DEPENDS=	libHTSEngine.so:audio/hts_engine-API \
+		libestools.so:audio/speech_tools \
+		librxp.so:textproc/rxp
 
-CXXFLAGS+=	-DFTLIBDIR=${LOCALBASE}/share/festival/lib -fno-delete-null-pointer-checks
-CONFIGURE_WRKSRC=${WRKDIR}/festival
-SPEECHTOOLS=	${WRKSRC}/speech_tools
-FESTIVAL=	${WRKSRC}/festival
-MAKE_ARGS+=	CC="${CCACHE_BIN} ${CC}" GCC="${CCACHE_BIN} ${CC}" \
-		CXX="${CCACHE_BIN} ${CXX}" GXX="${CCACHE_BIN} ${CXX}" \
-		EST_HOME=${SPEECHTOOLS}
-WRKSRC=		${WRKDIR}
+USES=		gmake localbase:ldflags
+USE_CXXSTD=	gnu++14
+USE_GITHUB=	yes
+GH_ACCOUNT=	festvox
+GH_TAGNAME=	affb4cc
+# hts_engine comes from audio/hts_engine-API -- do not even extract the
+# bundled copy.  Only Festival's glue (and Makefile) in that directory stay.
+# Also not extracted: the Java interface (not built) and the 1999 Perl module
+# in examples/, whose archive is damaged.
+EXTRACT_AFTER_ARGS=	--no-same-owner --no-same-permissions \
+		--exclude '*/src/modules/hts_engine/HTS_*' \
+		--exclude '*/src/modules/hts_engine/[ACIR]*' \
+		--exclude '*/src/modules/java' \
+		--exclude '*/examples/speech_pm_1.0.tar'
 
-SPT_PATCHES=	include_ling__class_EST__FeatureFunctionPackage.h	\
-		include_unix_EST__socket__unix.h
+GNU_CONFIGURE=	yes
+CONFIGURE_ARGS=	--without-systemd
+MAKE_JOBS_UNSAFE=	yes	# Recursive make-framework of speech_tools
 
-do-build:
-.for d in speech_tools festival
-	${MAKE_CMD} -C ${WRKDIR}/$d ${MAKE_FLAGS} Makefile ${MAKE_ARGS}
-.endfor
+# speech_tools installs its make-framework (and links to the libraries,
+# headers, etc.) in ESTDIR.  Festival's own compiler-flags come from
+# speech_tools' configuration -- override them with ours.
+ESTDIR=		${LOCALBASE}/lib/speech_tools
+MAKE_ARGS=	EST=${ESTDIR} REQUIRED_LIBDEPS= \
+		FTLIBDIR=${DATADIR}/lib \
+		CC="${CC}" CXX="${CXX}" \
+		OPTIMISE_CCFLAGS= OPTIMISE_CXXFLAGS= OPTIMISE_LINKFLAGS= \
+		USER_CPPFLAGS="${CPPFLAGS}" USER_CFLAGS="${CFLAGS}" \
+		USER_CXXFLAGS="${CXXFLAGS}" USER_LINKFLAGS="${LDFLAGS}"
+CXXFLAGS+=	-DFTETCDIRC=${PREFIX}/libexec/${PORTNAME} \
+		-DFTSYSCONFDIRC=${PREFIX}/etc \
+		-fno-delete-null-pointer-checks	# See BUG 269583
+ALL_TARGET=	# empty
 
-# Can not make test in `festival', because the voices may not be installed
-# XXX: this should fail, if the verdict is not "CORRECT"...
-post-build test:
-	${MAKE_CMD} -C ${WRKDIR}/speech_tools test
+SCRIPTS=	festival_server festival_server_control text2wave
+# Executables among the (otherwise data) files installed by COPYTREE_SHARE
+EXECUTABLES=	lib/etc/email_filter examples/benchmark \
+		${EXAMPLE_SCRIPTS:S,^,examples/,}
+EXAMPLE_SCRIPTS=dumpfeats durmeanstd latest make_utts powmeanstd \
+		run-festival-script saytime scfg_parse_text text2pos \
+		text2utt text2wave
+# System-wide configuration, as in Debian -- loaded from ${PREFIX}/etc instead
+# of upstream's lib/sitevars.scm and lib/siteinit.scm
+SUB_FILES=	festival.scm.sample festivalvars.scm.sample
 
-# The below is needed, because Debian's patches expect a different
-# directory-name
-pre-patch:
-	${LN} -s festival ${WRKSRC}/festival-2.1~release
-	${LN} -s festival ${WRKSRC}/b
+post-extract:
+	${CP} ${FILESDIR}/unknown_FreeBSD.mak ${WRKSRC}/config/systems/
 
-post-patch::
-	${REINPLACE_CMD} -e 's,/usr/X11R6,${LOCALBASE},g'	\
-		${WRKSRC}/*/config/systems/default.mak
+# Festival's glue and clustergen use the engine's internals, which are not
+# installed -- take them from the source of the library being linked in
+pre-configure:
+	cd `${MAKE} -C ${PORTSDIR}/audio/hts_engine-API -V WRKSRC` && \
+	    ${CP} lib/HTS_hidden.h lib/HTS_vocoder.c \
+	    ${WRKSRC}/src/modules/hts_engine/
 
-.for m in nas
-${m:tu}_LIB_DEPENDS=	lib${m:nas=audio}.so:audio/${m}
-post-patch-${m:tu}-on:
-	${REINPLACE_CMD} -e 's,# INCLUDE_MODULES += ${m:tu}_AUDIO,INCLUDE_MODULES += ${m:tu}_AUDIO,' \
-		${WRKDIR}/*/config/config.in
-${m:tu}_CONFIGURE_ENABLE=${m}
-.endfor
-
-do-configure:
-.for d in speech_tools festival
-	@cd ${WRKDIR}/$d && \
-		if ! ${SETENV} CC="${CC}" CPP="${CPP}" CXX="${CXX}" \
-		CFLAGS="${CFLAGS}" CPPFLAGS="${CPPFLAGS}" CXXFLAGS="${CXXFLAGS}" \
-		${CONFIGURE_ENV} ./configure ${CONFIGURE_ARGS}; then \
-		${ECHO_CMD} "===>  configuration script for $d failed."; \
+# The voices are not included with festival itself, but provided by
+# separate ports, which depend on festival...  The tests need the kal
+# and rab diphone voices and the lexicons to be installed.  The "voice"
+# and "modes" tests also use the cmu_us_{awb,rms,slt}_cg voices, which
+# are not ported yet, and the newer (2008) CMU lexicon.
+do-test:
+.for d in voices dicts
+	@if [ ! -d ${DATADIR}/lib/$d ]; then \
+		${ECHO_MSG} "Festival's tests need ${DATADIR}/lib/$d -- install audio/festvox-kal16, audio/festvox-rab16, audio/festlex-cmu, audio/festlex-poslex"; \
 		${FALSE}; \
 	fi
-	# This step helps non-i386 systems and is harmless on i386
-	-${LN} -s ix86_FreeBSD.mak ${WRKDIR}/$d/config/systems/${MACHINE}_unknown.mak
+	${LN} -sfh ${DATADIR}/lib/$d ${WRKSRC}/lib/
 .endfor
-	@${REINPLACE_CMD} \
-	    -e '/^CFLAGS *=/s|$$| ${CFLAGS}|' \
-	    -e '/^CXXFLAGS *=/s|$$| ${CXXFLAGS}|' \
-	    -e 's,^OPTIMI,#OPTIMI,' \
-	    ${WRKSRC}/speech_tools/config/compilers/gcc*.mak
+	# Staging (COPYTREE_SHARE hard-links, then chmods) may have reset these
+	cd ${WRKSRC} && ${CHMOD} 755 ${EXECUTABLES}
+	${RM} ${WRKSRC}/bin/festival	# A symlink to src/main/festival
+	${PRINTF} '#!/bin/sh\nFESTLIBDIR=%s exec %s "$$@"\n' \
+	    ${WRKSRC}/lib ${WRKSRC}/src/main/festival > ${WRKSRC}/bin/festival
+	${CHMOD} +x ${WRKSRC}/bin/festival
+	${DO_MAKE_BUILD} -C ${WRKSRC}/testsuite test
+	${RM} ${WRKSRC}/bin/festival ${WRKSRC}/lib/voices ${WRKSRC}/lib/dicts
+	${LN} -s ${WRKSRC}/src/main/festival ${WRKSRC}/bin/
 
 do-install:
-	@${MKDIR} ${STAGEDIR}${DATADIR}
-	${CHMOD} -R u+w,a+r,og-w ${FESTIVAL}/lib
-	${FIND} ${FESTIVAL}/lib -type d -print0 | ${XARGS} -0 ${CHMOD} 755
-	${FIND} ${FESTIVAL} -type f -name *.orig -delete
-	${CP} -pPR ${FESTIVAL}/lib ${FESTIVAL}/examples ${STAGEDIR}${DATADIR}
-	${RM} -r ${STAGEDIR}${DATADIR}/lib/etc/Makefile ${STAGEDIR}${DATADIR}/lib/etc/*FreeBSD* \
-	    ${STAGEDIR}${DATADIR}/lib/etc/*unknown
-	${INSTALL_PROGRAM} ${FESTIVAL}/lib/etc/*/audsp ${STAGEDIR}${PREFIX}/libexec
-	${INSTALL_PROGRAM} ${FESTIVAL}/src/main/festival ${STAGEDIR}${PREFIX}/libexec/festival.naked
-	${INSTALL_PROGRAM} ${FESTIVAL}/src/main/festival_client ${STAGEDIR}${PREFIX}/libexec/festival_client.naked
-	for n in festival.sh festival_client.sh sitevars.scm; \
-	do {\
-	  ${SED} "s%@PKG_FESTIVAL_LOCATION@%${DATADIR}%; \
-	       s%@PKG_PREFIX@%${PREFIX}%" <${FILESDIR}/$$n > ${WRKDIR}/$$n ;} \
-	done
-	${INSTALL_SCRIPT} ${WRKDIR}/festival.sh ${STAGEDIR}${PREFIX}/bin/festival
-	${INSTALL_SCRIPT} ${WRKDIR}/festival_client.sh ${STAGEDIR}${PREFIX}/bin/festival_client
-	${INSTALL_DATA} ${WRKDIR}/sitevars.scm ${STAGEDIR}${DATADIR}/lib/sitevars.scm
-	${INSTALL_MAN} ${FESTIVAL}/doc/festival.1 ${STAGEDIR}${PREFIX}/share/man/man1/festival.1
-	${INSTALL_MAN} ${FESTIVAL}/doc/festival_client.1 ${STAGEDIR}${PREFIX}/share/man/man1/festival_client.1
+	${INSTALL_PROGRAM} ${WRKSRC}/src/main/festival \
+	    ${WRKSRC}/src/main/festival_client ${STAGEDIR}${PREFIX}/bin/
+.for s in ${SCRIPTS}
+	${SED} -e 's,${WRKSRC}/bin/,${PREFIX}/bin/,g' \
+	    -e 's,^TOP=${WRKSRC}$$,TOP=${DATADIR},' ${WRKSRC}/bin/$s > \
+	    ${STAGEDIR}${PREFIX}/bin/$s
+	${CHMOD} 755 ${STAGEDIR}${PREFIX}/bin/$s
+.endfor
+	${MKDIR} ${STAGEDIR}${PREFIX}/libexec/${PORTNAME}
+	${INSTALL_PROGRAM} ${WRKSRC}/lib/etc/unknown_FreeBSD/audsp \
+	    ${STAGEDIR}${PREFIX}/libexec/${PORTNAME}/
+	${MKDIR} ${STAGEDIR}${DATADIR}
+	cd ${WRKSRC} && ${COPYTREE_SHARE} lib ${STAGEDIR}${DATADIR}
+	${FIND} ${STAGEDIR}${DATADIR}/lib \( -name Makefile -o -name '*.orig' \
+	    -o -name VCLocalRules -o -name 'unknown_*' -o -name siteinit.scm \) \
+	    -prune -exec ${RM} -r {} +
+	${INSTALL_DATA} ${SUB_FILES:S,^,${WRKDIR}/,} ${STAGEDIR}${PREFIX}/etc/
+	cd ${WRKSRC} && ${COPYTREE_SHARE} examples ${STAGEDIR}${DATADIR}
+	${GREP} -lr ${WRKSRC} ${STAGEDIR}${DATADIR}/examples | \
+	    ${XARGS} ${REINPLACE_CMD} -e 's,${WRKSRC}/bin/,${PREFIX}/bin/,g'
+	${FIND} ${STAGEDIR}${DATADIR}/examples \( -name Makefile \
+	    -o -name '*.orig' -o -name '*.bak' \) -delete
+	cd ${STAGEDIR}${DATADIR} && ${CHMOD} 755 ${EXECUTABLES}
+.for m in festival festival_client text2wave
+	${INSTALL_MAN} ${WRKSRC}/doc/$m.1 ${STAGEDIR}${PREFIX}/share/man/man1/
+.endfor
 
 .include <bsd.port.mk>

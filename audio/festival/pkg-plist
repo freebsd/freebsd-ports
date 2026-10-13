@@ -1,11 +1,11 @@
+@sample etc/festival.scm.sample
+@sample etc/festivalvars.scm.sample
 bin/festival
 bin/festival_client
-libexec/audsp
-libexec/festival.naked
-libexec/festival_client.naked
-share/man/man1/festival.1.gz
-share/man/man1/festival_client.1.gz
-%%DATADIR%%/examples/Makefile
+bin/festival_server
+bin/festival_server_control
+bin/text2wave
+libexec/festival/audsp
 %%DATADIR%%/examples/addr-mode.scm
 %%DATADIR%%/examples/apml.dtd
 %%DATADIR%%/examples/benchmark
@@ -36,11 +36,11 @@ share/man/man1/festival_client.1.gz
 %%DATADIR%%/examples/saytime.sh
 %%DATADIR%%/examples/scfg_parse_text
 %%DATADIR%%/examples/scfg_parse_text.sh
-%%DATADIR%%/examples/songs/Makefile
 %%DATADIR%%/examples/songs/america1.xml
 %%DATADIR%%/examples/songs/america2.xml
 %%DATADIR%%/examples/songs/america3.xml
 %%DATADIR%%/examples/songs/america4.xml
+%%DATADIR%%/examples/songs/baabaablacksheep.xml
 %%DATADIR%%/examples/songs/daisy.xml
 %%DATADIR%%/examples/songs/doremi.xml
 %%DATADIR%%/examples/songs/lochlomond.xml
@@ -48,7 +48,6 @@ share/man/man1/festival_client.1.gz
 %%DATADIR%%/examples/songs/spice2.xml
 %%DATADIR%%/examples/songs/spice3.xml
 %%DATADIR%%/examples/songs/spice4.xml
-%%DATADIR%%/examples/speech_pm_1.0.tar
 %%DATADIR%%/examples/spintro.text
 %%DATADIR%%/examples/text2pos
 %%DATADIR%%/examples/text2pos.sh
@@ -60,10 +59,8 @@ share/man/man1/festival_client.1.gz
 %%DATADIR%%/examples/tobi.stml
 %%DATADIR%%/examples/toksearch.scm
 %%DATADIR%%/examples/webdemo.scm
-%%DATADIR%%/lib/Makefile
 %%DATADIR%%/lib/Sable.v0_2.dtd
 %%DATADIR%%/lib/Singing.v0_1.dtd
-%%DATADIR%%/lib/VCLocalRules
 %%DATADIR%%/lib/apml.scm
 %%DATADIR%%/lib/apml_f2bf0lr.scm
 %%DATADIR%%/lib/apml_kaldurtreeZ.scm
@@ -99,10 +96,7 @@ share/man/man1/festival_client.1.gz
 %%DATADIR%%/lib/languages/language_american_english.scm
 %%DATADIR%%/lib/languages/language_british_english.scm
 %%DATADIR%%/lib/languages/language_castillian_spanish.scm
-%%DATADIR%%/lib/languages/language_czech.scm
-%%DATADIR%%/lib/languages/language_finnish.scm
-%%DATADIR%%/lib/languages/language_italian.scm
-%%DATADIR%%/lib/languages/language_russian.scm
+%%DATADIR%%/lib/languages/language_english.scm
 %%DATADIR%%/lib/languages/language_scots_gaelic.scm
 %%DATADIR%%/lib/languages/language_welsh.scm
 %%DATADIR%%/lib/lexicons.scm
@@ -114,7 +108,6 @@ share/man/man1/festival_client.1.gz
 %%DATADIR%%/lib/mrpa_allophones.scm
 %%DATADIR%%/lib/mrpa_durs.scm
 %%DATADIR%%/lib/mrpa_phones.scm
-%%DATADIR%%/lib/multisyn/Makefile
 %%DATADIR%%/lib/multisyn/multisyn.scm
 %%DATADIR%%/lib/multisyn/multisyn_pauses.scm
 %%DATADIR%%/lib/multisyn/radio_phones_multisyn.scm
@@ -135,8 +128,6 @@ share/man/man1/festival_client.1.gz
 %%DATADIR%%/lib/sec.ts20.quad.ngrambin
 %%DATADIR%%/lib/singing-mode.scm
 %%DATADIR%%/lib/siod.scm
-%%DATADIR%%/lib/siteinit.scm
-%%DATADIR%%/lib/sitevars.scm
 %%DATADIR%%/lib/soleml-mode.scm
 %%DATADIR%%/lib/speech.properties
 %%DATADIR%%/lib/synthesis.scm
@@ -149,3 +140,6 @@ share/man/man1/festival_client.1.gz
 %%DATADIR%%/lib/unilex_phones.scm
 %%DATADIR%%/lib/voices.scm
 %%DATADIR%%/lib/web.scm
+share/man/man1/festival.1.gz
+share/man/man1/festival_client.1.gz
+share/man/man1/text2wave.1.gz
