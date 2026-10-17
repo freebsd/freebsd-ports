@@ -1,3 +1,5 @@
-A python library to parse Debian deb822-style control and copyright files and
-all related Debian, Ubuntu and Debian-derivative manifest and metadata files,
-an alternative approach to python-debian.
+ExtractCode is a mostly universal archive extractor library and command
+line tool from the ScanCode toolkit. It extracts a large number of archive
+and compressed file formats, using libarchive and 7-Zip for most of them,
+and copes with many damaged or unusual archives that other extractors fail
+on. It can extract archives nested in archives recursively.
