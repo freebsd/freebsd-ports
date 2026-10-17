@@ -487,6 +487,7 @@
     SUBDIR += py-trainstation
     SUBDIR += py-trx-python
     SUBDIR += py-tweedledum
+    SUBDIR += py-typedunits
     SUBDIR += py-vedo
     SUBDIR += py-veusz
     SUBDIR += py-xbout
