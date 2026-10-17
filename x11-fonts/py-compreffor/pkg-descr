@@ -1,1 +1,7 @@
 compreffor is a CFF table subroutinizer for FontTools.
+
+It reduces the size of the CFF table in OpenType fonts by finding
+repeated sequences in glyph charstrings and moving them into local and
+global subroutines.  Both a fast C++ implementation and a pure Python
+implementation are included, usable from the command line or as a
+library.
