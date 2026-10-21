@@ -8,7 +8,6 @@ DISTVERSION_llvm19=	19.1.2
 DISTVERSION_llvm18=	18.1.3
 DISTVERSION_llvm17=	17.0.3
 DISTVERSION_llvm16=	16.0.8
-DISTVERSION_llvm15=	15.0.6
 CATEGORIES=	devel
 PKGNAMESUFFIX=	-${FLAVOR}
 
@@ -26,7 +25,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 LIB_DEPENDS=	libLLVM-${LLVM_MJR}.so:devel/${FLAVOR} \
 		libLLVMSPIRVLib.so.${SOVERSION}:devel/spirv-llvm-translator@${FLAVOR}
 
-FLAVORS=	${22 21 20 19 18 17 16 15:L:S/^/llvm/}
+FLAVORS=	${22 21 20 19 18 17 16:L:S/^/llvm/}
 FLAVOR?=	llvm${LLVM_DEFAULT}
 
 LLVM_MJR=	${FLAVOR:S/llvm//}
@@ -41,7 +40,7 @@ USE_LDCONFIG=	${PREFIX}/${FLAVOR}/lib
 GH_TAGNAME=	aaa3866
 .endif
 
-.if ${LLVM_MJR} >= 15 && ${LLVM_MJR} <= 16
+.if ${LLVM_MJR} == 16
 EXTRA_PATCHES+=	${PATCHDIR}/extra-15+16-patch-options.h
 .elif ${LLVM_MJR} >= 17 && ${LLVM_MJR} <= 21
 EXTRA_PATCHES+=	${PATCHDIR}/extra-17to21-patch-options.h
@@ -60,19 +59,12 @@ CMAKE_ARGS=	-DCMAKE_PREFIX_PATH:PATH="${LOCALBASE}/${FLAVOR}" \
 		-DPREFERRED_LLVM_VERSION:STRING="${PREFERRED_LLVM}"
 CMAKE_INSTALL_PREFIX=		${PREFIX}/${FLAVOR}
 
-_COMMONCLANG=		include/cclang/common_clang.h
 _MODMODMP=		include/cclang/module.modulemap \
 			include/cclang/opencl-c-base.h \
 			include/cclang/opencl-c.h
-.if ${LLVM_MJR} < 16
-_PLIST_FILES+=	${_COMMONCLANG}
-.else
 _PLIST_FILES+=	include/cclang/opencl_clang.h
-.endif
 
-.if ${LLVM_MJR} != 13
 _PLIST_FILES+=  ${_MODMODMP}
-.endif
 
 _PLIST_FILES+=	lib/libopencl-clang.so \
 		lib/libopencl-clang.so.${PREFERRED_LLVM}
