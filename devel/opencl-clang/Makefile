@@ -7,7 +7,6 @@ DISTVERSION_llvm20=	20.1.2
 DISTVERSION_llvm19=	19.1.2
 DISTVERSION_llvm18=	18.1.3
 DISTVERSION_llvm17=	17.0.3
-DISTVERSION_llvm16=	16.0.8
 CATEGORIES=	devel
 PKGNAMESUFFIX=	-${FLAVOR}
 
@@ -25,7 +24,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 LIB_DEPENDS=	libLLVM-${LLVM_MJR}.so:devel/${FLAVOR} \
 		libLLVMSPIRVLib.so.${SOVERSION}:devel/spirv-llvm-translator@${FLAVOR}
 
-FLAVORS=	${22 21 20 19 18 17 16:L:S/^/llvm/}
+FLAVORS=	${22 21 20 19 18 17:L:S/^/llvm/}
 FLAVOR?=	llvm${LLVM_DEFAULT}
 
 LLVM_MJR=	${FLAVOR:S/llvm//}
@@ -40,16 +39,14 @@ USE_LDCONFIG=	${PREFIX}/${FLAVOR}/lib
 GH_TAGNAME=	aaa3866
 .endif
 
-.if ${LLVM_MJR} == 16
-EXTRA_PATCHES+=	${PATCHDIR}/extra-15+16-patch-options.h
-.elif ${LLVM_MJR} >= 17 && ${LLVM_MJR} <= 21
+.if ${LLVM_MJR} >= 17 && ${LLVM_MJR} <= 21
 EXTRA_PATCHES+=	${PATCHDIR}/extra-17to21-patch-options.h
 .endif
 
 .if ${LLVM_MJR} <= 21
 EXTRA_PATCHES+=	${PATCHDIR}/extra-15to21-patch-options__compile.cpp
 .endif
-.if ${LLVM_MJR} >= 16
+.if ${LLVM_MJR} >= 17
 EXTRA_PATCHES+=	${PATCHDIR}/extra-ge16-patch-common__clang.map
 .endif
 
