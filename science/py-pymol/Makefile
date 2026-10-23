@@ -1,6 +1,7 @@
 PORTNAME=	pymol
 DISTVERSIONPREFIX=	v
 DISTVERSION=	3.1.0
+PORTREVISION=	1
 CATEGORIES=	science biology python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -49,6 +50,13 @@ OPTIONS_DEFAULT=	QT
 QT_USES=		pyqt:6
 QT_USE=			PYQT=pyqt6:run
 
+.include <bsd.port.pre.mk>
+
+# pymolhttpd imports cgi, removed in Python 3.13
+.if ${PYTHON_REL} >= 31300
+RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}legacy-cgi>=0:www/py-legacy-cgi@${PY_FLAVOR}
+.endif
+
 post-patch-TK-on:
 	@${REINPLACE_CMD} -e "s|os.environ.get('QT_API', '')|os.environ.get('QT_API', 'none')|" \
 		${WRKSRC}/modules/${PORTNAME}/Qt/__init__.py
@@ -57,4 +65,4 @@ post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/${PORTNAME}/_cmd*.so
 	@${STRIP_CMD} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/chempy/champ/_champ*.so
 
-.include <bsd.port.mk>
+.include <bsd.port.post.mk>
