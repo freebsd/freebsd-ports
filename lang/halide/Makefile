@@ -8,6 +8,9 @@ MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Language for fast and portable data-parallel computation
 WWW=		https://halide-lang.org/
 
+DEPRECATED=	Depends on deprecated devel/llvm17
+EXPIRATION_DATE=	2026-12-25
+
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
