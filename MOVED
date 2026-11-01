@@ -5943,3 +5943,8 @@ x11/xautomation|x11/xdotool|2026-12-17|Has expired: xte cannot move the pointer 
 www/py-pyweblib||2026-12-17|Has expired: Python 2 only (implicit relative imports); fails to import on Python 3
 devel/py-cmdtest||2026-12-18|Dead upstream
 devel/py-clipapp||2026-12-18|Dead upstream, incompatibble with python >= 3.12
+www/moinmoin||2026-12-19|Uses expired lang/python27
+devel/py-setuptools44||2026-12-19|Uses expired lang/python27
+lang/python27||2026-12-19|EOLed upstream
+lang/python2||2026-12-19|EOLed upstream
+www/mod_wsgi4||2026-12-19|Uses expired lang/python27
