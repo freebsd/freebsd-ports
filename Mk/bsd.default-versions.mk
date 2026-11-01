@@ -164,8 +164,6 @@ PYCRYPTOGRAPHY_DEFAULT?=	legacy
 .  endif
 # Possible values: 3.11, 3.12, 3.13, 3.13t, 3.14, 3.14t, 3.15
 PYTHON_DEFAULT?=	3.12
-# Possible values: 2.7
-PYTHON2_DEFAULT?=	2.7
 # Possible values: 3.3, 3.4, 4.0
 RUBY_DEFAULT?=		3.4
 # Possible values: rust, rust-nightly

@@ -431,7 +431,6 @@ PTH_DESC?=		Threading/multiprocessing via GNU Pth
 PULSEAUDIO_DESC?=	PulseAudio sound server support
 PYMALLOC_DESC?=		Use Python's internal malloc()
 PYTHON_DESC?=		Python bindings or support
-PYTHON2_DESC?=		Python 2.x bindings or support
 PYTHON3_DESC?=		Python 3.x bindings or support
 QT_DESC?=		Qt toolkit support
 QT5_DESC?=		Qt 5 toolkit support
