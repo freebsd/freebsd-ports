@@ -1,0 +1,6 @@
+cosmic-panel is a dock and panel applet for the COSMIC desktop
+environment. The panel displays other applets which in turn are
+small programs written with the libcosmic toolkit.
+
+Applets are diverse, such as a time widget or an applet to display
+battery percentage or switch between workspaces.

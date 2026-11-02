@@ -79,6 +79,7 @@
     SUBDIR += coreterminal
     SUBDIR += cosmic-app-library
     SUBDIR += cosmic-bg
+    SUBDIR += cosmic-panel
     SUBDIR += damask
     SUBDIR += darktile
     SUBDIR += deforaos-integration
