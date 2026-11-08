@@ -1,5 +1,5 @@
-TIMESTAMP = 1646946635
-SHA256 (go/textproc_kepubify/kepubify-v4.0.4/v4.0.4.mod) = 8ea456008b26121f061dff4fcdbfc9a752e427431f89dfdcbcf4bb1645acb385
-SIZE (go/textproc_kepubify/kepubify-v4.0.4/v4.0.4.mod) = 657
-SHA256 (go/textproc_kepubify/kepubify-v4.0.4/v4.0.4.zip) = e03af155ca048d06ef7daeefaee440079b01792bbbb5c2913d99044b7b4e2c85
-SIZE (go/textproc_kepubify/kepubify-v4.0.4/v4.0.4.zip) = 59809
+TIMESTAMP = 1794175740
+SHA256 (go/textproc_kepubify/kepubify-v5.0.0/v5.0.0.mod) = 98b923ba00921bd3d01637817af58728fde990d77f35eac36fc65d1d9e8fd856
+SIZE (go/textproc_kepubify/kepubify-v5.0.0/v5.0.0.mod) = 159
+SHA256 (go/textproc_kepubify/kepubify-v5.0.0/v5.0.0.zip) = 26c3661436ee76de6f1f718a75f44e63d7bd13d74691fac95138214d816cef9b
+SIZE (go/textproc_kepubify/kepubify-v5.0.0/v5.0.0.zip) = 93394
