@@ -1,7 +1,6 @@
 PORTNAME=	writefreely
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.17.2
-PORTREVISION=	6
+DISTVERSION=	0.17.3
 CATEGORIES=	www textproc
 
 MAINTAINER=	fuz@FreeBSD.org
@@ -10,7 +9,7 @@ WWW=		https://writefreely.org
 
 LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
-LICENSE_DISTFILES_CC-BY-NC-SA-4.0=	writefreely-documentation-v0.13.1_GH0.tar.gz
+LICENSE_DISTFILES_CC-BY-NC-SA-4.0=	writefreely-documentation-v0.13.2_GH0.tar.gz
 
 USES=		go:modules
 USE_GITHUB=	nodefault
@@ -36,7 +35,7 @@ CSS_DIST_DISTFILES=		writefreely-css-${DISTVERSION}.tar.gz:css
 CSS_LESSC_USES=			npm:npm,build
 CSS_LESSC_VARS=			LEGAL_PACKAGE=yes \
 				NO_PACKAGE="uses www/npm to fetch files at build time (option CSS_LESSC)"
-DOCS_GH_TUPLE=			writefreely:documentation:v${DISTVERSION}:docs
+DOCS_GH_TUPLE=			writefreely:documentation:v0.13.2:docs
 DOCS_VARS=			LICENSE+=CC-BY-NC-SA-4.0 \
 				LICENSE_COMB=multi
 SQLITE3_VARS=			GO_BUILDFLAGS+=-tags=sqlite
