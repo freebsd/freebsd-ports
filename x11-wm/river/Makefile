@@ -1,8 +1,7 @@
 PORTNAME=	river
-DISTVERSION=	0.4.8
+DISTVERSIONPREFIX=	v
+DISTVERSION=	0.5.2
 CATEGORIES=	x11-wm wayland
-MASTER_SITES=	https://codeberg.org/river/river/releases/download/v${DISTVERSION}/
-DISTFILES=	river-${DISTVERSIONFULL}${EXTRACT_SUFX}
 
 MAINTAINER=	siva@FreeBSD.org
 COMMENT=	Non-monolithic Wayland compositor
@@ -19,7 +18,9 @@ LIB_DEPENDS=	libevdev.so:devel/libevdev \
 		libinput.so:x11/libinput \
 		libxkbcommon.so:x11/libxkbcommon
 
-USES=		pkgconfig xorg zig:016
+USE_FORGEJO=	yes
+
+USES=		pkgconfig xorg zig
 USE_XORG=	pixman
 
 OPTIONS_DEFINE=	MANPAGES X11
@@ -33,13 +34,7 @@ MANPAGES_CONFIGURE_OFF=	-Dman-pages=false
 X11_CONFIGURE_ON=	-Dxwayland=true
 X11_CONFIGURE_OFF=	-Dxwayland=false
 
-.include <bsd.port.options.mk>
-
-.if ${ARCH} != amd64
-ZIG_ARGS+=	-Dllvm=true
-.endif
-
 do-test:
-	@(cd ${WRKSRC} && ${TEST_ENV} zig build test ${CONFIGURE_ARGS})
+	@(cd ${BUILD_WRKSRC} && ${SETENVI} ${WRK_ENV} ${ZIG_ENV} ${ZIG_CMD} build test ${ZIG_ARGS})
 
 .include <bsd.port.mk>
