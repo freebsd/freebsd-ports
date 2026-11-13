@@ -20,4 +20,6 @@ SRIOV_DESC=	Enable SR-IOV support (experimental)
 SRIOV_MAKE_ENV=	SRIOV_ENABLE=1
 SRIOV_MAKE_ENV_OFF=	SRIOV_ENABLE=0
 
+STDARG_FILES=	ice_osdep.c
+
 .include "${MASTERDIR}/Makefile"

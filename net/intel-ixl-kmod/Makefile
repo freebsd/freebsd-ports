@@ -40,12 +40,21 @@ MAKE_ENV+=	WERROR=""
 PLIST_FILES+=	share/man/man4/${link}.4.gz
 .endfor
 
+.if ${PORTNAME} == ixl
+STDARG_FILES=	ixl.h
+.endif
+
 .include <bsd.port.pre.mk>
 
 # Fixup for slave ports that use this as a master port. sbruno
 .if ${PORTNAME} == ixl
 ONLY_FOR_ARCHS=		aarch64 amd64 powerpc64 powerpc64le riscv64
-ONLY_FOR_ARCHS_REASON=	only supported on 32-bit architectures
+ONLY_FOR_ARCHS_REASON=	not supported on 32-bit architectures
+.endif
+
+post-extract:
+.if defined(STDARG_FILES)
+	${REINPLACE_CMD} -e 's|machine/stdarg.h|sys/stdarg.h|' ${STDARG_FILES:S|^|${WRKSRC}/|}
 .endif
 
 do-install:

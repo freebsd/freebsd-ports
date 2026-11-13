@@ -16,4 +16,6 @@ WRKSRC_SUBDIR=
 MANPAGENAME=	iavf
 MANPAGELINKS=	if_iavf
 
+STDARG_FILES=	iavf_lib.h iavf_iflib.h iavf_osdep.c iavf_legacy.h
+
 .include "${MASTERDIR}/Makefile"
