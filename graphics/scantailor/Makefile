@@ -1,7 +1,6 @@
 PORTNAME=	scantailor
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.19
-PORTREVISION=	1
+DISTVERSION=	1.2.1
 CATEGORIES=	graphics
 
 MAINTAINER=	m.ne@gmx.net
@@ -16,12 +15,10 @@ LIB_DEPENDS=	libjbig.so:graphics/jbigkit \
 		libpng.so:graphics/png \
 		libtiff.so:graphics/tiff
 
-USES=		cmake compiler:c++11-lang desktop-file-utils jpeg qt:5 \
+USES=		cmake compiler:c++17-lang desktop-file-utils jpeg qt:6 \
 		shared-mime-info xorg
-USE_CXXSTD=	gnu++98
 USE_GITHUB=	yes
-USE_QT=		core gui network opengl svg widgets xml buildtools:build \
-		linguisttools:build qmake:build
+USE_QT=		base svg tools:build
 USE_XORG+=	xrender
 
 GH_ACCOUNT=	ScanTailor-Advanced
@@ -29,8 +26,6 @@ GH_PROJECT=	scantailor-advanced
 OPTIONS_GROUP=	DOXYGEN
 
 OPTIONS_GROUP_DOXYGEN=	HTML LATEX
-
-OPTIONS_DEFAULT=
 
 HTML_DESC=	Install HTML Doxygen files
 LATEX_DESC=	Install LaTeX Doxygen files
@@ -54,8 +49,8 @@ post-patch-NLS-off:
 	@${REINPLACE_CMD} -e '/\/translations/s/install/# install/' ${WRKSRC}/CMakeLists.txt
 
 post-install:
-	${INSTALL_DATA} ${WRKSRC}/src/resources/ScanTailor.png \
-		${STAGEDIR}${PREFIX}/share/pixmaps/${PORTNAME}.png
+	${INSTALL_DATA} ${WRKSRC}/src/resources/scantailor-advanced.png \
+		${STAGEDIR}${PREFIX}/share/pixmaps/
 
 .if ${PORT_OPTIONS:MHTML} || ${PORT_OPTIONS:MLATEX}
 	@cd ${WRKSRC} && doxygen .
