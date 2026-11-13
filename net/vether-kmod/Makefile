@@ -7,6 +7,9 @@ MAINTAINER=	henning.matyschok@outlook.com
 COMMENT=	Virtual Ethernet Interface
 WWW=		https://github.com/hmatyschok/if_vether
 
+DEPRECATED=	Doesn't build on 15+, upstream has vanished
+EXPIRATION_DATE=	2025-12-25
+
 LICENSE=	BSD2CLAUSE ISCL
 LICENSE_COMB=	multi
 
