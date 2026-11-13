@@ -1,23 +1,25 @@
 PORTNAME=	luckybackup
-PORTVERSION=	0.5.0
-PORTREVISION=	3
+DISTVERSION=	0.6.0
 CATEGORIES=	sysutils
-MASTER_SITES=	SF/${PORTNAME}/${PORTVERSION}/source
 
-MAINTAINER=	jhale@FreeBSD.org
+MAINTAINER=	kenrap@FreeBSD.org
 COMMENT=	Qt frontend to the backup utility rsync
 WWW=		https://luckybackup.sourceforge.net/
 
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/license/gpl.txt
 
-RUN_DEPENDS=	rsync:net/rsync \
-		pkexec:sysutils/polkit
+RUN_DEPENDS=	pkexec:sysutils/polkit \
+		rsync:net/rsync
 
-USES=		compiler:c++11-lang gl qmake qt:5
+USES=		compiler:c++17-lang gl qmake qt:6
 
-USE_GL=		gl
-USE_QT=		core gui network widgets buildtools:build
+USE_GITHUB=	yes
+GH_ACCOUNT=	kenrap
+GH_TAGNAME=	${PORTNAME}-${DISTVERSION}
+
+USE_GL=		gl opengl
+USE_QT=		base
 
 post-patch:
 	${REINPLACE_CMD} -e 's|/usr|$$$${PREFIX}|g' -e '/INSTALLS/s|debianmenu ||' \
