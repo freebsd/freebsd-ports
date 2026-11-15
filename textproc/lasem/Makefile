@@ -1,28 +1,30 @@
 PORTNAME=	lasem
-PORTVERSION=	0.5.1
-PORTREVISION=	4
+DISTVERSION=	0.6.0
 CATEGORIES=	textproc gnome
-MASTER_SITES=	GNOME
+MASTER_SITES=	https://github.com/LasemProject/lasem/releases/download/${DISTVERSION}/
 DIST_SUBDIR=	gnome
 
-MAINTAINER=	gnome@FreeBSD.org
+MAINTAINER=	eduardo@FreeBSD.org
 COMMENT=	SVG/Mathml renderer and editor
 WWW=		https://wiki.gnome.org/Projects/Lasem
-
-OPTIONS_DEFINE=	DOCS
 
 LICENSE=	GPLv2
 
 RUN_DEPENDS=	stixfonts>0:x11-fonts/stix-fonts
+TEST_DEPENDS=	librsvg2-rust>0:graphics/librsvg2-rust
 
-GNU_CONFIGURE=	yes
-GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
-USES=		gettext gmake gnome libtool localbase pathfix pkgconfig tar:xz
-USE_GNOME=	glib20 pango intltool gdkpixbuf libxml2 introspection:build
+USES=		bison gettext gnome localbase meson pkgconfig tar:xz
+USE_GNOME=	cairo gdkpixbuf glib20 libxml2 pango introspection:build
 
-CONFIGURE_ARGS=	--disable-gtk-doc-html \
-	--without-html-dir
-INSTALL_TARGET=	install-strip
-MAKE_ARGS=	lasemdocdir=${DOCSDIR}
+MESON_ARGS=	-Ddocumentation=disabled \
+		-Dintrospection=enabled \
+		-Dviewer=disabled
+
+PORTDOCS=	COPYING NEWS.md README.md
+OPTIONS_DEFINE=	DOCS
+
+post-install-DOCS-on:
+	@${MKDIR} ${STAGEDIR}${DOCSDIR}
+	${INSTALL_DATA} ${PORTDOCS:S|^|${WRKSRC}/|} ${STAGEDIR}${DOCSDIR}
 
 .include <bsd.port.mk>
