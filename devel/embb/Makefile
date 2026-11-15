@@ -11,6 +11,7 @@ WWW=		https://github.com/siemens/embb
 LICENSE=	BSD2CLAUSE BSD3CLAUSE
 LICENSE_COMB=	multi
 
+BROKEN=		Fails to build with CMake 4
 DEPRECATED=	No active upstream development
 EXPIRATION_DATE=	2026-12-31
 
