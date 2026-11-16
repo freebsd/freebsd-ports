@@ -35,6 +35,7 @@
     SUBDIR += clutter-gst3
     SUBDIR += cmrt
     SUBDIR += cmrtlib
+    SUBDIR += cosmic-player
     SUBDIR += cx88
     SUBDIR += dav1d
     SUBDIR += deforaos-camera

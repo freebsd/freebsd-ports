@@ -1,0 +1,4 @@
+COSMIC Player a media player based on the libcosmic app toolkit and GStreamer
+media framework. It supports video and audio as well as MPRIS for media
+controls. The player supports installed GStreamer plugins, and can
+prompt to install missing plugins via the COSMIC Store.
