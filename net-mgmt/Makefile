@@ -357,6 +357,7 @@
     SUBDIR += py-pyzabbix
     SUBDIR += py-snmp_passpersist
     SUBDIR += py-snmpclitools
+    SUBDIR += py-zabbix-utils
     SUBDIR += rackmonkey
     SUBDIR += rancid3
     SUBDIR += rate
