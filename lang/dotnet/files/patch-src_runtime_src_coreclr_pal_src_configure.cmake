@@ -2,6 +2,9 @@ This patch is a no-op with sole purpose of verifying that the configure script
 have chosen a correct libunwind version. There is a danger that the script
 might pick libunwind from base (headers or library).
 
+The BSD_REGS_STYLE hunk for powerpc64 is from
+https://github.com/dotnet/runtime/pull/129968
+
 --- src/runtime/src/coreclr/pal/src/configure.cmake.orig	2026-10-29 14:29:54 UTC
 +++ src/runtime/src/coreclr/pal/src/configure.cmake
 @@ -635,6 +635,12 @@ check_symbol_exists(unw_get_proc_info_in_range libunwi
@@ -17,3 +20,12 @@ might pick libunwind from base (headers or library).
  check_cxx_source_compiles("
  #include <libunwind.h>
  
+@@ -908,6 +914,8 @@ elseif(CLR_CMAKE_TARGET_FREEBSD)
+     set(BSD_REGS_STYLE "((reg).r_##rr)")
+   elseif(CLR_CMAKE_HOST_ARCH_ARM64)
+     set(BSD_REGS_STYLE "((reg).rr)")
++  elseif(CLR_CMAKE_HOST_ARCH_POWERPC64)
++    set(BSD_REGS_STYLE "((reg).fixreg[rr])")
+   else()
+     message(FATAL_ERROR "Unknown FreeBSD architecture")
+   endif()

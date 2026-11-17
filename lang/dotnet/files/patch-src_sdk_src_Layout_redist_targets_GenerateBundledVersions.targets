@@ -1,0 +1,14 @@
+https://github.com/dotnet/sdk/pull/57381 adds it to the .NET 11 list.
+10.0 still builds some of its own tools for net8.0, so it needs to be in
+the 8.0 list here.
+
+--- src/sdk/src/Layout/redist/targets/GenerateBundledVersions.targets.orig	2026-10-22 19:21:32 UTC
++++ src/sdk/src/Layout/redist/targets/GenerateBundledVersions.targets
+@@ -212,6 +212,7 @@
+         @(Net70AppHostRids);
+         freebsd-x64;
+         freebsd-arm64;
++        freebsd-ppc64le;
+         " />
+ 
+       <Net80AppHostRids Remove="win-arm" />

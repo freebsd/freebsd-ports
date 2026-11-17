@@ -1,6 +1,8 @@
 DISTVERSION=	${DOTNETVERSION}.34
 PKGNAMESUFFIX=	8
 
+ONLY_FOR_ARCHS=	aarch64 amd64
+
 LIB_DEPENDS=	libbrotlienc.so:archivers/brotli \
 		libicuuc.so:devel/icu \
 		libinotify.so:devel/libinotify \

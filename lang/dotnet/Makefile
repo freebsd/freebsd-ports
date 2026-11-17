@@ -4,6 +4,7 @@ PORTREVISION?=	0
 CATEGORIES=	lang devel
 MASTER_SITES=	${NO_RELEASE_JSON:Uhttps\://github.com/dotnet/dotnet/releases/download/${GH_TAGNAME}/release.json?dummy=/\:dotnetmanifest} \
 		LOCAL/arrowd/dotnet/:bootstrap \
+		LOCAL/pkubaj/dotnet/:bootstrap \
 		https://github.com/sec/dotnet-core-freebsd-source-build/releases/download/${BOOTSTRAP_SDKVERSION}-vmr/:bootstrap
 DISTFILES=	${NO_RELEASE_JSON:Urelease.json-${PORTVERSION}\:dotnetmanifest} \
 		${BOOTSTRAP_SOURCEBUILT_ARTIFACTS_DISTNAME}${EXTRACT_SUFX}:bootstrap \
@@ -17,7 +18,7 @@ WWW=		https://dot.net
 
 LICENSE=	MIT
 
-ONLY_FOR_ARCHS=	aarch64 amd64
+ONLY_FOR_ARCHS?=	aarch64 amd64 powerpc64le
 
 BUILD_DEPENDS=	bash:shells/bash \
 		cmake:devel/cmake-core \
@@ -61,7 +62,7 @@ SDKVERSION?=		${DOTNETVERSION}.115
 SDKVERSIONSUFFIX?=	-servicing.26529.108
 SDKSERVICESUFFIX?=	-servicing.26529.108
 MANIFESTSUFFIX=		${DOTNETVERSION}.100
-DOTNET_ARCH=		${ARCH:S|amd64|x64|:C|aarch64|arm64|}
+DOTNET_ARCH=		${ARCH:S|amd64|x64|:C|aarch64|arm64|:S|powerpc64le|ppc64le|}
 SDK_DISTNAME?=		dotnet-sdk-${SDKVERSION}-${SDK_RID}
 SDK_RID?=		freebsd.${_OSVERSION_MAJOR}-${DOTNET_ARCH}
 DOTNET_BUILD_SH_EXTRA_FLAGS?=	--source-build
@@ -104,6 +105,13 @@ PLIST_SUB+=	VXSORT=
 PLIST_SUB+=	VXSORT="@comment "
 .endif
 
+.if ${ARCH} == powerpc64le
+DOTNET_BUILD_SH_EXTRA_FLAGS+=	--use-mono-runtime /p:SkipDetectBinaries=true
+PLIST_SUB+=	CORECLR="@comment " MONO=
+.else
+PLIST_SUB+=	CORECLR= MONO="@comment "
+.endif
+
 post-extract:
 .ifndef NO_RELEASE_JSON
 	${CP} ${DISTDIR}/${DIST_SUBDIR}/release.json-${PORTVERSION} ${WRKSRC}/release.json
@@ -123,6 +131,11 @@ post-extract:
 
 	${ELFCTL} -e +noaslr ${WRKDIR}/bootstrap_sdk/dotnet
 
+pre-configure:
+	${FIND} ${WRKSRC} -path '*/eng/common/native/init-os-and-arch.sh' -exec \
+		${REINPLACE_CMD} -e 's,CPUName=$$(uname -m),CPUName=$$(uname -p),' \
+		-e 's,^    ppc64le),    ppc64le|powerpc64le),' {} +
+
 do-build:
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${DOTNET_ENV} ./build.sh \
 		${DOTNET_BUILD_SH_SOURCELINK_FLAG} \
@@ -141,14 +154,17 @@ do-install:
 .if ${DOTNETVERSION:R} == 8
 	${RM} -r ${STAGEDIR}${DATADIR}/packs/NETStandard.Library.Ref
 .else
+	@${MKDIR} ${STAGEDIR}${DATADIR}/library-packs
 	${FIND} ${WRKSRC}/artifacts/packages/Release -name "*freebsd*.nupkg" -exec \
 		${INSTALL_DATA} {} ${STAGEDIR}${DATADIR}/library-packs/ \;
 .endif
 
 	${STRIP_CMD} ${STAGEDIR}${DATADIR}/sdk/${SDKVERSION}/AppHostTemplate/apphost
 	${STRIP_CMD} ${STAGEDIR}${DATADIR}/packs/Microsoft.NETCore.App.Host.${SDK_RID}/${DISTVERSION}/runtimes/${SDK_RID}/native/apphost
+.if ${ARCH} != powerpc64le
 	${STRIP_CMD} ${STAGEDIR}${DATADIR}/packs/Microsoft.NETCore.App.Host.${SDK_RID}/${DISTVERSION}/runtimes/${SDK_RID}/native/singlefilehost
-.if ${DOTNETVERSION:R} > 8
+.endif
+.if ${DOTNETVERSION:R} > 8 && ${ARCH} != powerpc64le
 	${STRIP_CMD} ${STAGEDIR}${DATADIR}/packs/runtime.${SDK_RID}.Microsoft.DotNet.ILCompiler/${DISTVERSION}/tools/ilc
 .endif
 	${FIND} ${STAGEDIR}${DATADIR} -name "*.so" -exec ${STRIP_CMD} -s "{}" ";"
