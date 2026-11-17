@@ -1,4 +1,4 @@
---- etc/librarypath.xml.orig	2026-05-19 09:32:07 UTC
+--- etc/librarypath.xml.orig	2026-10-15 12:10:57 UTC
 +++ etc/librarypath.xml
 @@ -32,19 +32,8 @@ -->
      <path value="$SCILAB/../../lib/thirdparty/jcef/"/>
@@ -22,7 +22,7 @@
  
      <!-- SCILAB LIBRARIES -->
      <!-- Developpement environment -->
-@@ -68,7 +57,7 @@ -->
+@@ -69,7 +58,7 @@ -->
      <path value="$SCILAB/../../lib/scilab/"/>
  
      <!-- Standard path -->

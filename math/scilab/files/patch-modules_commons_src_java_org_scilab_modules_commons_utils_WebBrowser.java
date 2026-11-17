@@ -1,5 +1,5 @@
---- modules/gui/src/java/org/scilab/modules/gui/utils/WebBrowser.java.orig	2026-05-19 09:32:07 UTC
-+++ modules/gui/src/java/org/scilab/modules/gui/utils/WebBrowser.java
+--- modules/commons/src/java/org/scilab/modules/commons/utils/WebBrowser.java.orig	2026-10-15 12:10:57 UTC
++++ modules/commons/src/java/org/scilab/modules/commons/utils/WebBrowser.java
 @@ -101,14 +101,14 @@ public final class WebBrowser implements XConfiguratio
                      // We have <pierre.marechal@scilab.org>
                      String mail = "mailto:" + url.substring(1, url.length() - 1);
@@ -7,7 +7,7 @@
 -                        Desktop.getDesktop().mail(new URI(mail));
 +                        Runtime.getRuntime().exec("xdg-email " + new URI(mail).toString());
                      } else {
-                         Runtime.getRuntime().exec(webprefs.cmdMailer + " " + new URI(mail).toString());
+                         new ProcessBuilder((webprefs.cmdMailer + " " + new URI(mail).toString()).trim().split("\\s+")).start();
                      }
                  }
              } else if (protocol.equals("mailto")) {
@@ -15,7 +15,7 @@
 -                    Desktop.getDesktop().mail(new URI(url));
 +                    Runtime.getRuntime().exec("xdg-open " + new URI(url).toString());
                  } else {
-                     Runtime.getRuntime().exec(webprefs.cmdMailer + " " + new URI(url).toString());
+                     new ProcessBuilder((webprefs.cmdMailer + " " + new URI(url).toString()).trim().split("\\s+")).start();
                  }
 @@ -116,7 +116,7 @@ public final class WebBrowser implements XConfiguratio
                  if (webprefs.defaultBrowser) {
@@ -24,5 +24,5 @@
 -                    Desktop.getDesktop().browse(new URI(url));
 +                    Runtime.getRuntime().exec("xdg-open " + new URI(url).toString());
                  } else {
-                     Runtime.getRuntime().exec(webprefs.cmdBrowser + " " + new URI(url).toString());
+                     new ProcessBuilder((webprefs.cmdBrowser + " " + new URI(url).toString()).trim().split("\\s+")).start();
                  }

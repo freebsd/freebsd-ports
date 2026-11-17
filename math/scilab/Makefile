@@ -1,6 +1,5 @@
 PORTNAME=	scilab
-DISTVERSION=	2026.1.0
-PORTREVISION=	4
+DISTVERSION=	2027.0.0
 CATEGORIES=	math cad java
 
 MAINTAINER=	thierry@FreeBSD.org
@@ -12,27 +11,34 @@ LICENSE_COMB=	dual
 LICENSE_FILE_GPLv2=	${WRKSRC}/COPYING
 LICENSE_FILE_BSD3CLAUSE=	${WRKSRC}/COPYING-BSD
 
-BUILD_DEPENDS=	bash:shells/bash \
-		splint:devel/splint \
+BUILD_DEPENDS=	CppServer>0:net/cppserver \
+		asio>0:net/asio \
+		bash:shells/bash \
+		fast_float>0:math/fast_float \
 		rapidjson>0:devel/rapidjson \
-		fast_float>0:math/fast_float
-LIB_DEPENDS=	libpcre2-32.so:devel/pcre2 \
+		splint:devel/splint
+LIB_DEPENDS=	libamd.so:math/suitesparse-amd \
+		libarpack.so:math/arpack-ng \
+		libarrow.so:databases/arrow \
+		libpcre2-32.so:devel/pcre2 \
+		libcppcommon.so:devel/cppcommon \
+		libcppserver.so:net/cppserver \
 		libcurl.so:ftp/curl \
-		libhdf5.so:science/hdf5 \
-		libarpack.so:math/arpack-ng@mpich \
+		libeigen_blas.so:math/eigen5 \
 		libfftw3.so:math/fftw3 \
+		libfmt.so:devel/libfmt \
+		libhdf5.so:science/hdf5 \
+		libklu.so:math/suitesparse-klu \
 		libmatio.so:math/matio \
 		libxlnt.so:textproc/xlnt \
-		libarrow.so:databases/arrow \
-		libamd.so:math/suitesparse-amd \
-		libklu.so:math/suitesparse-klu \
 		libumfpack.so:math/suitesparse-umfpack
 RUN_DEPENDS=	xdg-open:devel/xdg-utils
 
-USES=		compiler:c++20-lang cpe desktop-file-utils eigen:3,build \
+USES=		compiler:c++20-lang cpe desktop-file-utils \
 		fortran gettext gmake gnome iconv:wchar_t libarchive libtool \
-		localbase ncurses pathfix pkgconfig shared-mime-info shebangfix
-USE_GNOME=	libxml2
+		localbase ncurses pathfix pkgconfig shared-mime-info \
+		shebangfix ssl
+USE_GNOME=	libxslt libxml2
 SHEBANG_FILES=	modules/differential_equations/src/scripts/getSundials.sh \
 		tools/localization/updateLocalizationModule.sh
 
@@ -47,11 +53,13 @@ WRKSRC_SUBDIR=	${PORTNAME}
 GNU_CONFIGURE=	yes
 
 USE_CXXSTD=	c++20	# Required for arrow
+CPPFLAGS+=	`pkg-config --cflags cppcommon` `pkg-config --cflags cppserver`
 CXXFLAGS+=	-D_LIBCPP_ENABLE_CXX20_REMOVED_BINDER_TYPEDEFS
 LDFLAGS+=	${ICONV_LIB}
 CONFIGURE_ARGS=	--with-gfortran \
-		--without-emf \
+		--with-emf \
 		--with-eigen-include=${LOCALBASE}/include/eigen3 \
+		--with-cppserver=${LOCALBASE}/include \
 		${ICONV_CONFIGURE_ARG}
 CONFIGURE_ENV=	BLAS_LIBS="${BLASLIB}" LAPACK_LIBS="${LAPACKLIB}"
 
@@ -77,8 +85,7 @@ _JAVADIR=	${LOCALBASE}/share/java
 # Java dependencies:
 _GUI_DEPENDS+=	${JAVALIBDIR}/flexdock.jar:devel/flexdock \
 		${JAVALIBDIR}/jogl2.jar:graphics/jogamp-jogl \
-		foprep:math/jeuclid \
-		${JAVALIBDIR}/jhall.jar:java/javahelp \
+		${JAVALIBDIR}/jeuclid-core.jar:math/jeuclid \
 		${JAVALIBDIR}/jrosetta-api.jar:java/jrosetta \
 		${JAVALIBDIR}/commons-logging.jar:java/apache-commons-logging \
 		${JAVALIBDIR}/jgraphx.jar:java/jgraphx \
@@ -104,19 +111,25 @@ _GUI_DEPENDS+=	${LOCALBASE}/share/xsl/docbook/javahelp/javahelp.xsl:textproc/doc
 		${_JAVADIR}/xml-commons/xml-apis-ext.jar:textproc/xml-commons \
 		xsltproc:textproc/libxslt
 # Other gui deps:
-_GUI_DEPENDS+=	${JAVALIBDIR}/looks.jar:devel/jgoodies-looks \
-		${JAVALIBDIR}/skinlf.jar:x11-toolkits/skinlf \
+_GUI_DEPENDS+=	${JAVALIBDIR}/activation.jar:devel/javax-activation \
+		${JAVALIBDIR}/freehep-graphics2d.jar:graphics/freehep-graphics2d \
+		${JAVALIBDIR}/freehep-graphicsbase.jar:graphics/freehep-graphicsbase \
+		${JAVALIBDIR}/freehep-graphicsio.jar:graphics/freehep-graphicsio \
+		${JAVALIBDIR}/freehep-graphicsio-emf.jar:graphics/freehep-graphicsio-emf \
+		${JAVALIBDIR}/freehep-io.jar:science/freehep-io \
 		${JAVALIBDIR}/gson.jar:devel/gson \
-		${JAVALIBDIR}/jcef.jar:www/jcef \
-		${JAVALIBDIR}/httpcore5.jar:www/httpcore5 \
 		${JAVALIBDIR}/httpclient5.jar:www/httpclient5 \
-		${JAVALIBDIR}/activation.jar:devel/javax-activation \
+		${JAVALIBDIR}/httpcore5.jar:www/httpcore5 \
+		${JAVALIBDIR}/istack-commons-runtime.jar:devel/istack-commons-runtime \
+		${JAVALIBDIR}/jcef.jar:www/jcef \
 		${JAVALIBDIR}/jakarta.activation-2.0.1.jar:devel/jakarta-activation \
 		${JAVALIBDIR}/jakarta.activation-api.jar:devel/jakarta-activation-api \
 		${JAVALIBDIR}/jaxb-api.jar:devel/jaxb-api \
 		${JAVALIBDIR}/jaxb-impl.jar:devel/jaxb-impl \
 		${JAVALIBDIR}/javax.annotation-api.jar:devel/javax.annotation-api \
-		${JAVALIBDIR}/javafx.base.jar:devel/javafx-jars
+		${JAVALIBDIR}/javafx.base.jar:devel/javafx-jars \
+		${JAVALIBDIR}/looks.jar:devel/jgoodies-looks \
+		${JAVALIBDIR}/skinlf.jar:x11-toolkits/skinlf
 
 # Can't use USE_ANT because it overrides do-build target
 GUI_BUILD_DEPENDS=	${_GUI_DEPENDS} \
@@ -125,9 +138,7 @@ GUI_RUN_DEPENDS=	${_GUI_DEPENDS}
 
 GUI_ALL_TARGET=	all doc
 GUI_USES=	gl java
-# Failures with recent JDK: it uses LibraryPath.addPath to dynamically modify java.library.path
-GUI_VARS=	JAVA_VERSION=21	\
-		LDFLAGS+="-Wl,-rpath=${JAVA_HOME}/lib -Wl,-rpath=${JAVA_HOME}/lib/server"
+GUI_VARS=	LDFLAGS+="-Wl,-rpath=${JAVA_HOME}/lib -Wl,-rpath=${JAVA_HOME}/lib/server"
 GUI_USE=	GL=gl
 GUI_CONFIGURE_ON=	--with-jdk=${JAVA_HOME} \
 			--enable-build-help
@@ -178,8 +189,6 @@ FFLAGS+=	-fallow-argument-mismatch
 pre-patch:
 	${CP} ${WRKSRC}/modules/atoms/tests/unit_tests/repositories.orig	\
 		${WRKSRC}/modules/atoms/tests/unit_tests/repositories
-	${MV} ${WRKSRC}/modules/cacsd/tests/unit_tests/dscr.tst.orig	\
-		${WRKSRC}/modules/cacsd/tests/unit_tests/dscr.tst.orig_
 
 pre-configure:
 .for cf in librarypath.xml jvm_options.xml jvm_options.xml.inst
@@ -203,8 +212,6 @@ pre-configure:
 		${WRKSRC}/modules/string/tests/unit_tests/strsplit.tst
 
 pre-configure-GUI-on:
-# scilab segfaults on FreeBSD with C locale
-	${REINPLACE_CMD} 's,LC_ALL=C,,' ${WRKSRC}/Makefile.in
 	${REINPLACE_CMD} '/ac_java_jvm_jni_lib_flags/s,\(ljvm\),\1 -pthread,' ${WRKSRC}/configure
 	${REINPLACE_CMD} -e 's|/usr/lib/java|${JAVALIBDIR}|g' ${WRKSRC}/configure
 	${REINPLACE_CMD} -e 's|/usr/lib64/jni|${LOCALBASE}/lib/|g' ${WRKSRC}/configure

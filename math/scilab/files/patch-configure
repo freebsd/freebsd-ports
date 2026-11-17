@@ -1,6 +1,6 @@
---- configure.orig	2026-05-19 09:32:07 UTC
+--- configure.orig	2026-10-15 12:10:57 UTC
 +++ configure
-@@ -10903,7 +10903,7 @@ g++-* | g++ | ccache*g++ | ccache*g++-* )
+@@ -10918,7 +10918,7 @@ g++-* | g++ | ccache*g++ | ccache*g++-* )
      fi
      ;;
  
@@ -9,7 +9,7 @@
      # enable the code coverage
      if test "$enable_code_coverage" = yes; then
          CODECOVERAGE_CXXFLAGS="-fprofile-arcs -ftest-coverage"
-@@ -10968,7 +10968,7 @@ case "$host" in
+@@ -10983,7 +10983,7 @@ case "$host" in
  #### 64 bits detection
  IS_64_BITS_CPU=false
  case "$host" in
@@ -18,7 +18,7 @@
                  IS_64_BITS_CPU=true
      ;;
  esac
-@@ -10978,7 +10978,7 @@ case "$CC" in
+@@ -10993,7 +10993,7 @@ case "$CC" in
  ############
  
  case "$CC" in
@@ -27,7 +27,7 @@
      ## With GNU Compiler
  
      # enable the code coverage
-@@ -11292,11 +11292,11 @@ fi
+@@ -11307,11 +11307,11 @@ fi
  fi
  
  
@@ -41,7 +41,7 @@
    ac_ext=cpp
  ac_cpp='$CXXCPP $CPPFLAGS'
  ac_compile='$CXX -c $CXXFLAGS $CPPFLAGS conftest.$ac_ext >&5'
-@@ -12152,7 +12152,7 @@ ac_compiler_gnu=$ac_cv_c_compiler_gnu
+@@ -12167,7 +12167,7 @@ ac_compiler_gnu=$ac_cv_c_compiler_gnu
  
    if test x$ax_cxx_compile_cxx17_required = xtrue; then
      if test x$ac_success = xno; then
@@ -50,7 +50,7 @@
      fi
    fi
    if test x$ac_success = xno; then
-@@ -15104,7 +15104,7 @@ printf "%s\n" "$ac_cv_java_jvm_jni_working" >&6; }
+@@ -16452,7 +16452,7 @@ printf "%s\n" "$ac_cv_java_jvm_jni_working" >&6; }
          JAVA_JNI_INCLUDE=$ac_java_jvm_jni_include_flags
  
  
@@ -59,7 +59,7 @@
      case "$machine" in
          i?86)
            machine=i386
-@@ -15120,10 +15120,10 @@ printf "%s\n" "$ac_cv_java_jvm_jni_working" >&6; }
+@@ -16468,10 +16468,10 @@ printf "%s\n" "$ac_cv_java_jvm_jni_working" >&6; }
          powerpc)
            machine=ppc
            ;;
@@ -72,7 +72,150 @@
            machine=ppc64
            ;;
          armv*)
-@@ -36925,7 +36925,7 @@ if test "$with_openmp" != no; then
+@@ -24303,13 +24303,13 @@ printf "%s\n" "$as_me: WARNING: Could not find or use 
+ 
+ 
+ 
+-    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking javafx-base" >&5
+-printf %s "checking javafx-base... " >&6; }
++    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking javafx.base" >&5
++printf %s "checking javafx.base... " >&6; }
+     PACKAGE_JAR_FILE=
+ 
+     DEFAULT_JAR_DIR="$(pwd)/thirdparty/ $(pwd)/thirdparty/jcef $(pwd)/jar/ /usr/local/java/ /usr/local/java/jar /usr/local/share/java/ /usr/local/share/java/jar/ /usr/local/lib/java/ $(find /usr/share/java/ -maxdepth 1 -type d 2>/dev/null | sort) $(find /usr/lib64/ -maxdepth 1 -type d 2>/dev/null) $(find  /usr/lib/ -maxdepth 1 -type d 2>/dev/null) $(find /usr/share/*/lib -maxdepth 1 -type d 2>/dev/null) /opt/java/lib/"
+ 
+-    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'javafx-base.jar' -or -name 'libjavafx-base.jar' -or -name 'libjavafx-base-java.jar' -or -name 'javafx-base*.jar' \) 2>/dev/null |tr '\n' ':')."
++    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'javafx.base.jar' -or -name 'libjavafx.base.jar' -or -name 'libjavafx.base-java.jar' -or -name 'javafx.base*.jar' \) 2>/dev/null |tr '\n' ':')."
+ 
+ 
+         if test ! -f conftestSharedChecker.class ; then
+@@ -24517,7 +24517,7 @@ EOF
+         CLASSPATH=$ac_java_classpath
+         export CLASSPATH
+         echo "CLASSPATH="$CLASSPATH >&5
+-        cmd="$JAVA conftestSharedChecker \"javafx-base\" \"javafx.collections.ObservableList\" \"$jar_resolved\" \"\" \"\" \"\""
++        cmd="$JAVA conftestSharedChecker \"javafx.base\" \"javafx.collections.ObservableList\" \"$jar_resolved\" \"\" \"\" \"\""
+         if (echo $cmd >&5 ; eval $cmd >conftestSharedChecker.java.output 2>&5); then
+             read PACKAGE_JAR_FILE PACKAGE_JAR_VERSION << EOF
+ $(tail -n 1 conftestSharedChecker.java.output)
+@@ -24531,10 +24531,10 @@ printf "%s\n" "no" >&6; }
+             { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
+ printf "%s\n" "no" >&6; }
+             if test "" = "yes"; then
+-                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: Could not find or use the Java package/jar javafx-base used by JavaFX base (looking for package javafx.collections.ObservableList)" >&5
+-printf "%s\n" "$as_me: WARNING: Could not find or use the Java package/jar javafx-base used by JavaFX base (looking for package javafx.collections.ObservableList)" >&2;}
++                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: Could not find or use the Java package/jar javafx.base used by JavaFX base (looking for package javafx.collections.ObservableList)" >&5
++printf "%s\n" "$as_me: WARNING: Could not find or use the Java package/jar javafx.base used by JavaFX base (looking for package javafx.collections.ObservableList)" >&2;}
+             else
+-                as_fn_error $? "Could not find or use the Java package/jar javafx-base used by JavaFX base (looking for package javafx.collections.ObservableList)" "$LINENO" 5
++                as_fn_error $? "Could not find or use the Java package/jar javafx.base used by JavaFX base (looking for package javafx.collections.ObservableList)" "$LINENO" 5
+             fi
+         fi
+         if test -f conftestSharedChecker.java.output; then
+@@ -24550,13 +24550,13 @@ printf "%s\n" "$as_me: WARNING: Could not find or use 
+ 
+ 
+ 
+-    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking javafx-swing" >&5
+-printf %s "checking javafx-swing... " >&6; }
++    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking javafx.swing" >&5
++printf %s "checking javafx.swing... " >&6; }
+     PACKAGE_JAR_FILE=
+ 
+     DEFAULT_JAR_DIR="$(pwd)/thirdparty/ $(pwd)/thirdparty/jcef $(pwd)/jar/ /usr/local/java/ /usr/local/java/jar /usr/local/share/java/ /usr/local/share/java/jar/ /usr/local/lib/java/ $(find /usr/share/java/ -maxdepth 1 -type d 2>/dev/null | sort) $(find /usr/lib64/ -maxdepth 1 -type d 2>/dev/null) $(find  /usr/lib/ -maxdepth 1 -type d 2>/dev/null) $(find /usr/share/*/lib -maxdepth 1 -type d 2>/dev/null) /opt/java/lib/"
+ 
+-    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'javafx-swing.jar' -or -name 'libjavafx-swing.jar' -or -name 'libjavafx-swing-java.jar' -or -name 'javafx-swing*.jar' \) 2>/dev/null |tr '\n' ':')."
++    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'javafx.swing.jar' -or -name 'libjavafx.swing.jar' -or -name 'libjavafx.swing-java.jar' -or -name 'javafx.swing*.jar' \) 2>/dev/null |tr '\n' ':')."
+ 
+ 
+         if test ! -f conftestSharedChecker.class ; then
+@@ -24764,7 +24764,7 @@ EOF
+         CLASSPATH=$ac_java_classpath
+         export CLASSPATH
+         echo "CLASSPATH="$CLASSPATH >&5
+-        cmd="$JAVA conftestSharedChecker \"javafx-swing\" \"javafx.embed.swing.JFXPanel\" \"$jar_resolved\" \"\" \"\" \"\""
++        cmd="$JAVA conftestSharedChecker \"javafx.swing\" \"javafx.embed.swing.JFXPanel\" \"$jar_resolved\" \"\" \"\" \"\""
+         if (echo $cmd >&5 ; eval $cmd >conftestSharedChecker.java.output 2>&5); then
+             read PACKAGE_JAR_FILE PACKAGE_JAR_VERSION << EOF
+ $(tail -n 1 conftestSharedChecker.java.output)
+@@ -24778,10 +24778,10 @@ printf "%s\n" "no" >&6; }
+             { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
+ printf "%s\n" "no" >&6; }
+             if test "" = "yes"; then
+-                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: Could not find or use the Java package/jar javafx-swing used by JavaFX Swing (looking for package javafx.embed.swing.JFXPanel)" >&5
+-printf "%s\n" "$as_me: WARNING: Could not find or use the Java package/jar javafx-swing used by JavaFX Swing (looking for package javafx.embed.swing.JFXPanel)" >&2;}
++                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: Could not find or use the Java package/jar javafx.swing used by JavaFX Swing (looking for package javafx.embed.swing.JFXPanel)" >&5
++printf "%s\n" "$as_me: WARNING: Could not find or use the Java package/jar javafx.swing used by JavaFX Swing (looking for package javafx.embed.swing.JFXPanel)" >&2;}
+             else
+-                as_fn_error $? "Could not find or use the Java package/jar javafx-swing used by JavaFX Swing (looking for package javafx.embed.swing.JFXPanel)" "$LINENO" 5
++                as_fn_error $? "Could not find or use the Java package/jar javafx.swing used by JavaFX Swing (looking for package javafx.embed.swing.JFXPanel)" "$LINENO" 5
+             fi
+         fi
+         if test -f conftestSharedChecker.java.output; then
+@@ -24797,13 +24797,13 @@ printf "%s\n" "$as_me: WARNING: Could not find or use 
+ 
+ 
+ 
+-    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking javafx-graphics" >&5
+-printf %s "checking javafx-graphics... " >&6; }
++    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking javafx.graphics" >&5
++printf %s "checking javafx.graphics... " >&6; }
+     PACKAGE_JAR_FILE=
+ 
+     DEFAULT_JAR_DIR="$(pwd)/thirdparty/ $(pwd)/thirdparty/jcef $(pwd)/jar/ /usr/local/java/ /usr/local/java/jar /usr/local/share/java/ /usr/local/share/java/jar/ /usr/local/lib/java/ $(find /usr/share/java/ -maxdepth 1 -type d 2>/dev/null | sort) $(find /usr/lib64/ -maxdepth 1 -type d 2>/dev/null) $(find  /usr/lib/ -maxdepth 1 -type d 2>/dev/null) $(find /usr/share/*/lib -maxdepth 1 -type d 2>/dev/null) /opt/java/lib/"
+ 
+-    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'javafx-graphics.jar' -or -name 'libjavafx-graphics.jar' -or -name 'libjavafx-graphics-java.jar' -or -name 'javafx-graphics*.jar' \) 2>/dev/null |tr '\n' ':')."
++    jar_resolved="$(find $DEFAULT_JAR_DIR -maxdepth 1 \( -name 'javafx.graphics.jar' -or -name 'libjavafx.graphics.jar' -or -name 'libjavafx.graphics-java.jar' -or -name 'javafx.graphics*.jar' \) 2>/dev/null |tr '\n' ':')."
+ 
+ 
+         if test ! -f conftestSharedChecker.class ; then
+@@ -25011,7 +25011,7 @@ EOF
+         CLASSPATH=$ac_java_classpath
+         export CLASSPATH
+         echo "CLASSPATH="$CLASSPATH >&5
+-        cmd="$JAVA conftestSharedChecker \"javafx-graphics\" \"javafx.stage.Stage\" \"$jar_resolved\" \"\" \"\" \"\""
++        cmd="$JAVA conftestSharedChecker \"javafx.graphics\" \"javafx.stage.Stage\" \"$jar_resolved\" \"\" \"\" \"\""
+         if (echo $cmd >&5 ; eval $cmd >conftestSharedChecker.java.output 2>&5); then
+             read PACKAGE_JAR_FILE PACKAGE_JAR_VERSION << EOF
+ $(tail -n 1 conftestSharedChecker.java.output)
+@@ -25025,10 +25025,10 @@ printf "%s\n" "no" >&6; }
+             { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
+ printf "%s\n" "no" >&6; }
+             if test "" = "yes"; then
+-                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: Could not find or use the Java package/jar javafx-graphics used by JavaFX graphics (looking for package javafx.stage.Stage)" >&5
+-printf "%s\n" "$as_me: WARNING: Could not find or use the Java package/jar javafx-graphics used by JavaFX graphics (looking for package javafx.stage.Stage)" >&2;}
++                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: Could not find or use the Java package/jar javafx.graphics used by JavaFX graphics (looking for package javafx.stage.Stage)" >&5
++printf "%s\n" "$as_me: WARNING: Could not find or use the Java package/jar javafx.graphics used by JavaFX graphics (looking for package javafx.stage.Stage)" >&2;}
+             else
+-                as_fn_error $? "Could not find or use the Java package/jar javafx-graphics used by JavaFX graphics (looking for package javafx.stage.Stage)" "$LINENO" 5
++                as_fn_error $? "Could not find or use the Java package/jar javafx.graphics used by JavaFX graphics (looking for package javafx.stage.Stage)" "$LINENO" 5
+             fi
+         fi
+         if test -f conftestSharedChecker.java.output; then
+@@ -25746,7 +25746,7 @@ EOF
+         CLASSPATH=$ac_java_classpath
+         export CLASSPATH
+         echo "CLASSPATH="$CLASSPATH >&5
+-        cmd="$JAVA conftestSharedChecker \"fop-util\" \"org.apache.fop.util.DefaultErrorListener\" \"$jar_resolved\" \"\" \"\" \"\""
++        cmd="$JAVA conftestSharedChecker \"fop-util\" \"org.apache.fop.utils.DefaultErrorListener\" \"$jar_resolved\" \"\" \"\" \"\""
+         if (echo $cmd >&5 ; eval $cmd >conftestSharedChecker.java.output 2>&5); then
+             read PACKAGE_JAR_FILE PACKAGE_JAR_VERSION << EOF
+ $(tail -n 1 conftestSharedChecker.java.output)
+@@ -25760,10 +25760,10 @@ printf "%s\n" "no" >&6; }
+             { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
+ printf "%s\n" "no" >&6; }
+             if test "" = "yes"; then
+-                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: Could not find or use the Java package/jar fop-util used by XML to PDF Translator (fop) (looking for package org.apache.fop.util.DefaultErrorListener)" >&5
+-printf "%s\n" "$as_me: WARNING: Could not find or use the Java package/jar fop-util used by XML to PDF Translator (fop) (looking for package org.apache.fop.util.DefaultErrorListener)" >&2;}
++                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: Could not find or use the Java package/jar fop-util used by XML to PDF Translator (fop) (looking for package org.apache.fop.utils.DefaultErrorListener)" >&5
++printf "%s\n" "$as_me: WARNING: Could not find or use the Java package/jar fop-util used by XML to PDF Translator (fop) (looking for package org.apache.fop.utils.DefaultErrorListener)" >&2;}
+             else
+-                as_fn_error $? "Could not find or use the Java package/jar fop-util used by XML to PDF Translator (fop) (looking for package org.apache.fop.util.DefaultErrorListener)" "$LINENO" 5
++                as_fn_error $? "Could not find or use the Java package/jar fop-util used by XML to PDF Translator (fop) (looking for package org.apache.fop.utils.DefaultErrorListener)" "$LINENO" 5
+             fi
+         fi
+         if test -f conftestSharedChecker.java.output; then
+@@ -39412,7 +39412,7 @@ if test "$with_openmp" != no; then
  #   AC_OPENMP
      OPENMP_CFLAGS="-fopenmp"
      OPENMP_CXXFLAGS="-fopenmp"
@@ -81,3 +224,21 @@
  
             for ac_header in omp.h
  do :
+@@ -42986,7 +42986,7 @@ if $WITH_DEVTOOLS; then
+ 
+ if $WITH_DEVTOOLS; then
+     CPPSERVER_CFLAGS="-I$DEVTOOLS_INCDIR/cppserver -I$DEVTOOLS_INCDIR/cppcommon -I$DEVTOOLS_INCDIR/asio -I$DEVTOOLS_INCDIR/fmt"
+-    CPPSERVER_LIBS="-L$DEVTOOLS_LIBDIR -lasio -lfmt -lcppcommon -lcppserver"
++    CPPSERVER_LIBS="`pkg-config --libs cppserver`"
+ else
+ 
+ 
+@@ -43030,7 +43030,7 @@ printf "%s\n" "Found CPPServer at $CPPSERVER_INCDIR" >
+         if test -z "${CPPSERVER_LIBDIR}"; then
+             CPPSERVER_LIBDIR="${CPPSERVER_INCDIR}/../lib"
+         fi
+-        CPPSERVER_LIBS="-L${CPPSERVER_LIBDIR} -lasio -lfmt -lcppcommon -lcppserver"
++        CPPSERVER_LIBS="`pkg-config --libs cppserver`"
+ 
+         # Check for cppserver library
+         save_CPPFLAGS="$CPPFLAGS"
