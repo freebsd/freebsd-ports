@@ -4,25 +4,39 @@ CARGO_CRATES=	aho-corasick-1.1.3 \
 		async-trait-0.1.92 \
 		atomic-waker-1.1.2 \
 		base64-0.22.1 \
+		base64-0.23.1 \
 		bitflags-2.9.1 \
-		blake2-0.10.6 \
+		blake2-0.11.0 \
 		block-buffer-0.10.4 \
+		block-buffer-0.12.1 \
 		bumpalo-3.19.0 \
+		byteorder-1.5.0 \
 		bytes-1.12.1 \
 		cc-1.2.30 \
 		cfg-if-1.0.1 \
 		cfg_aliases-0.2.1 \
 		chacha20-0.10.1 \
+		cmov-0.5.4 \
+		const-oid-0.10.2 \
 		core-foundation-0.10.1 \
 		core-foundation-sys-0.8.7 \
 		core_maths-0.1.1 \
 		cpufeatures-0.2.17 \
 		cpufeatures-0.3.0 \
 		crypto-common-0.1.6 \
+		crypto-common-0.2.2 \
+		ctutils-0.4.2 \
+		curve25519-dalek-5.0.0 \
+		curve25519-dalek-derive-0.1.1 \
 		digest-0.10.7 \
+		digest-0.11.3 \
 		displaydoc-0.2.5 \
+		ed25519-3.0.0 \
+		ed25519-dalek-3.0.0 \
 		either-1.15.0 \
 		equivalent-1.0.2 \
+		fallible-iterator-0.2.0 \
+		fiat-crypto-0.3.0 \
 		fnv-1.0.7 \
 		form_urlencoded-1.2.1 \
 		futures-0.3.34 \
@@ -33,10 +47,10 @@ CARGO_CRATES=	aho-corasick-1.1.3 \
 		futures-macro-0.3.34 \
 		futures-sink-0.3.34 \
 		futures-task-0.3.34 \
+		futures-test-0.3.34 \
 		futures-util-0.3.34 \
 		generic-array-0.14.7 \
 		getrandom-0.2.16 \
-		getrandom-0.3.3 \
 		getrandom-0.4.3 \
 		h2-0.4.11 \
 		hashbrown-0.15.4 \
@@ -44,11 +58,13 @@ CARGO_CRATES=	aho-corasick-1.1.3 \
 		headers-core-0.3.0 \
 		heck-0.5.0 \
 		hex-0.4.3 \
+		hmac-0.13.0 \
 		http-1.5.0 \
 		http-body-1.0.1 \
 		http-body-util-0.1.5 \
 		httparse-1.10.1 \
 		httpdate-1.0.3 \
+		hybrid-array-0.4.10 \
 		hyper-1.6.0 \
 		hyper-rustls-0.27.7 \
 		hyper-util-0.1.16 \
@@ -68,25 +84,37 @@ CARGO_CRATES=	aho-corasick-1.1.3 \
 		indexmap-2.10.0 \
 		ipnet-2.11.0 \
 		iri-string-0.7.8 \
-		itertools-0.14.0 \
+		itertools-0.15.0 \
 		itoa-1.0.15 \
-		js-sys-0.3.77 \
+		js-sys-0.3.105 \
 		lazy_static-1.5.0 \
-		libc-0.2.186 \
+		libc-0.2.189 \
 		libm-0.2.15 \
+		libredox-0.1.25 \
 		litemap-0.8.0 \
-		log-0.4.33 \
+		lock_api-0.4.14 \
+		log-0.4.34 \
 		lru-slab-0.1.2 \
+		md-5-0.11.0 \
 		memchr-2.7.5 \
 		mime-0.3.17 \
-		mio-1.0.4 \
+		mio-1.2.3 \
+		objc2-core-foundation-0.3.2 \
+		objc2-system-configuration-0.3.2 \
 		once_cell-1.21.4 \
 		openssl-probe-0.1.6 \
+		parking_lot-0.12.5 \
+		parking_lot_core-0.9.12 \
 		percent-encoding-2.3.1 \
+		phf-0.13.1 \
+		phf_shared-0.13.1 \
+		pin-project-1.1.13 \
+		pin-project-internal-1.1.13 \
 		pin-project-lite-0.2.16 \
 		portable-atomic-1.11.1 \
+		postgres-protocol-0.6.12 \
+		postgres-types-0.2.14 \
 		potential_utf-0.1.2 \
-		ppv-lite86-0.2.21 \
 		proc-macro2-1.0.95 \
 		pyo3-0.29.2 \
 		pyo3-build-config-0.29.2 \
@@ -99,14 +127,11 @@ CARGO_CRATES=	aho-corasick-1.1.3 \
 		quinn-proto-0.11.16 \
 		quinn-udp-0.5.13 \
 		quote-1.0.40 \
-		r-efi-5.3.0 \
 		r-efi-6.0.0 \
-		rand-0.9.4 \
 		rand-0.10.2 \
-		rand_chacha-0.9.0 \
-		rand_core-0.9.3 \
 		rand_core-0.10.1 \
 		rand_pcg-0.10.2 \
+		redox_syscall-0.5.18 \
 		regex-1.13.1 \
 		regex-automata-0.4.16 \
 		regex-syntax-0.8.11 \
@@ -114,13 +139,14 @@ CARGO_CRATES=	aho-corasick-1.1.3 \
 		ring-0.17.14 \
 		rustc-hash-2.1.1 \
 		rustc_version-0.4.1 \
-		rustls-0.23.31 \
+		rustls-0.23.46 \
 		rustls-native-certs-0.8.1 \
 		rustls-pki-types-1.12.0 \
-		rustls-webpki-0.103.14 \
+		rustls-webpki-0.103.16 \
 		rustversion-1.0.21 \
 		ryu-1.0.20 \
 		schannel-0.1.27 \
+		scopeguard-1.2.0 \
 		security-framework-3.2.0 \
 		security-framework-sys-2.14.0 \
 		semver-1.0.27 \
@@ -130,13 +156,16 @@ CARGO_CRATES=	aho-corasick-1.1.3 \
 		serde_json-1.0.151 \
 		serde_urlencoded-0.7.1 \
 		sha1-0.10.6 \
-		sha2-0.10.9 \
+		sha2-0.11.0 \
 		shlex-1.3.0 \
+		signature-3.0.0 \
+		siphasher-1.0.3 \
 		slab-0.4.11 \
 		smallvec-1.15.1 \
 		socket2-0.5.10 \
-		socket2-0.6.0 \
+		socket2-0.6.5 \
 		stable_deref_trait-1.2.0 \
+		stringprep-0.1.5 \
 		subtle-2.6.1 \
 		syn-2.0.104 \
 		syn-3.0.3 \
@@ -148,7 +177,8 @@ CARGO_CRATES=	aho-corasick-1.1.3 \
 		tinystr-0.8.1 \
 		tinyvec-1.9.0 \
 		tinyvec_macros-0.1.1 \
-		tokio-1.50.0 \
+		tokio-1.53.1 \
+		tokio-postgres-0.7.18 \
 		tokio-rustls-0.26.2 \
 		tokio-util-0.7.15 \
 		tower-0.5.2 \
@@ -159,24 +189,29 @@ CARGO_CRATES=	aho-corasick-1.1.3 \
 		tracing-core-0.1.34 \
 		try-lock-0.2.5 \
 		typenum-1.18.0 \
-		ulid-1.2.1 \
+		ulid-3.0.0 \
+		unicode-bidi-0.3.18 \
 		unicode-ident-1.0.18 \
+		unicode-normalization-0.1.25 \
+		unicode-properties-0.1.4 \
 		untrusted-0.9.0 \
 		url-2.5.4 \
 		utf8_iter-1.0.4 \
 		version_check-0.9.5 \
 		want-0.3.1 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
-		wasi-0.14.2+wasi-0.2.4 \
-		wasm-bindgen-0.2.100 \
-		wasm-bindgen-backend-0.2.100 \
-		wasm-bindgen-futures-0.4.50 \
-		wasm-bindgen-macro-0.2.100 \
-		wasm-bindgen-macro-support-0.2.100 \
-		wasm-bindgen-shared-0.2.100 \
+		wasi-0.14.7+wasi-0.2.4 \
+		wasip2-1.0.4+wasi-0.2.12 \
+		wasite-1.0.2 \
+		wasm-bindgen-0.2.128 \
+		wasm-bindgen-futures-0.4.78 \
+		wasm-bindgen-macro-0.2.128 \
+		wasm-bindgen-macro-support-0.2.128 \
+		wasm-bindgen-shared-0.2.128 \
 		wasm-streams-0.4.2 \
-		web-sys-0.3.77 \
+		web-sys-0.3.105 \
 		web-time-1.1.0 \
+		whoami-2.1.3 \
 		windows-link-0.2.1 \
 		windows-sys-0.52.0 \
 		windows-sys-0.59.0 \
@@ -190,12 +225,10 @@ CARGO_CRATES=	aho-corasick-1.1.3 \
 		windows_x86_64_gnu-0.52.6 \
 		windows_x86_64_gnullvm-0.52.6 \
 		windows_x86_64_msvc-0.52.6 \
-		wit-bindgen-rt-0.39.0 \
+		wit-bindgen-0.57.1 \
 		writeable-0.6.1 \
 		yoke-0.8.0 \
 		yoke-derive-0.8.0 \
-		zerocopy-0.8.26 \
-		zerocopy-derive-0.8.26 \
 		zerofrom-0.1.6 \
 		zerofrom-derive-0.1.6 \
 		zeroize-1.8.1 \
