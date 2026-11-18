@@ -154,6 +154,7 @@
     SUBDIR += tme
     SUBDIR += tnylpo
     SUBDIR += tpm-emulator
+    SUBDIR += tsugaru
     SUBDIR += uae
     SUBDIR += ucon64
     SUBDIR += uconvert

@@ -1,0 +1,34 @@
+[
+{ type: install
+  message: <<EOM
+Tsugaru needs FM Towns ROM images (FMT_SYS.ROM, FMT_DOS.ROM,
+FMT_FNT.ROM, FMT_F20.ROM and FMT_DIC.ROM) in one directory.
+The author provides a free compatible set, FreeTOWNS, at
+http://www.ysflight.com. ROMs dumped from real hardware are
+more compatible.
+
+Tsugaru_GUI (GUI option, on by default) asks for the ROM directory
+and media in its start-up dialog. It can take 20 to 30 seconds to
+open. Its settings are saved under ~/Documents/Tsugaru_TOWNS/.
+
+Command-line usage:
+  Tsugaru_CUI <rom-dir> -CD game.cue
+  Tsugaru_CUI <rom-dir> -FD0 disk1.hdm -FD1 disk2.hdm
+
+In Tsugaru_CUI, the terminal is a command console: FD0LOAD/FD1LOAD
+swap floppy images, CDLOAD swaps CD images, Q quits.
+Tsugaru_CUI -HELP lists all options.
+
+Useful options:
+  -CMOS file        keep BIOS settings between runs
+  -GAMEPORT0 KEY    use the arrow keys and Z, X, A, S as a gamepad
+  -YESWAIT -FREQ n  slow down games that run too fast
+
+The faint horizontal line on screen is a deliberate imitation of a
+Trinitron monitor's damper wire. Turn it off with -NODAMPERWIRELINE,
+or with the "Render Damper-Wire Line" box in the GUI.
+
+Sound goes through alsa-lib to OSS.
+EOM
+}
+]
