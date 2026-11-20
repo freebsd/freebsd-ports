@@ -11,6 +11,7 @@ WWW=		https://github.com/REGoth-project/REGoth
 LICENSE=	GPLv3
 
 BROKEN_riscv64=			fails to build: mmintrin.h:33:5: error: use of undeclared identifier '__builtin_ia32_emms'; did you mean '__builtin_isless'?
+BROKEN=				Fails to build with CMake 4
 DEPRECATED=			Last release 8 years ago, does not build with CMake 4
 EXPIRATION_DATE=		2026-12-31
 
