@@ -1,6 +1,6 @@
-# Backport of LLVM commit 6c0c62f51e3c ([LV] Have ExtractValue match the shape of the operand,
-# https://github.com/llvm/llvm-project/pull/229927) to the bundled LLVM 23.1:
-# the loop vectorizer narrowed an extractvalue of a widened struct-returning
+# LLVM release/23.x commit 5b10d2d74929 ([LV] Have ExtractValue match the shape of the operand,
+# https://github.com/llvm/llvm-project/pull/229927), part of LLVM 23.1.6; Rust 1.100.0 bundles 23.1.5.
+# The loop vectorizer narrowed an extractvalue of a widened struct-returning
 # intrinsic (e.g. llvm.sadd.with.overflow) to a single scalar, producing invalid IR
 # ("Cannot select: i64 = sign_extend v4i32" in ISel). Hit on powerpc64le by every
 # consumer of the libbz2-rs-sys crate (devel/py-maturin, security/proton-pass-cli).
@@ -16,7 +16,7 @@
 +  if (VPI->getOpcode() == Instruction::ExtractValue &&
 +      !vputils::isSingleScalar(VPI->getOperand(0)))
 +    if (VPRecipeBase *OpR = VPI->getOperand(0)->getDefiningRecipe())
-+      if (!vputils::doesGeneratePerAllLanes(OpR))
++      if (!isa<VPReplicateRecipe>(OpR))
 +        return tryToWiden(VPI);
 +  if (VPI->getOpcode() == Instruction::ExtractValue)
 +    return new VPReplicateRecipe(Instr, VPI->operandsWithoutMask(),

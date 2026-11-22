@@ -1,3 +1,3 @@
-TIMESTAMP = 1792150405
-SHA256 (rust/rustc-1.99.1-src.tar.xz) = 6451598a99e77f07571960f6b21d577399d3a30f33e80cbd2e3a4aae6535d265
-SIZE (rust/rustc-1.99.1-src.tar.xz) = 265270392
+TIMESTAMP = 1796928633
+SHA256 (rust/rustc-1.100.1-src.tar.xz) = 0478d9d8c0e462dfc51bc277c77dab80de8f93d83a39ad8f258bf92e6678a5ad
+SIZE (rust/rustc-1.100.1-src.tar.xz) = 263344852

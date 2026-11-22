@@ -1,6 +1,6 @@
-# Backport of LLVM commit 6c0c62f51e3c ([LV] Have ExtractValue match the shape of the operand,
-# https://github.com/llvm/llvm-project/pull/229927) to the bundled LLVM 23.1:
-# the loop vectorizer narrowed an extractvalue of a widened struct-returning
+# LLVM release/23.x commit 5b10d2d74929 ([LV] Have ExtractValue match the shape of the operand,
+# https://github.com/llvm/llvm-project/pull/229927), part of LLVM 23.1.6; Rust 1.100.0 bundles 23.1.5.
+# The loop vectorizer narrowed an extractvalue of a widened struct-returning
 # intrinsic (e.g. llvm.sadd.with.overflow) to a single scalar, producing invalid IR
 # ("Cannot select: i64 = sign_extend v4i32" in ISel). Hit on powerpc64le by every
 # consumer of the libbz2-rs-sys crate (devel/py-maturin, security/proton-pass-cli).
@@ -36,7 +36,39 @@
    }
    PredRecipe->eraseFromParent();
    return Region;
-@@ -7513,6 +7526,11 @@
+@@ -906,8 +919,7 @@
+         continue;
+ 
+       // TODO: Support scalarizing ExtractValue.
+-      if (match(Def,
+-                m_Binary<Instruction::ExtractValue>(m_VPValue(), m_VPValue())))
++      if (isa<ExtractValueInst>(Def->getUnderlyingInstr()))
+         continue;
+ 
+       auto *Clone = VPBuilder::createSingleScalarOp(
+@@ -5501,7 +5513,7 @@
+       vp_depth_first_shallow(Plan.getEntry()));
+   auto VPBBsInsideLoopRegion = VPBlockUtils::blocksOnly<VPBasicBlock>(
+       vp_depth_first_shallow(LoopRegion->getEntry()));
+-  // Materialize Build(Struct)Vector for all replicating VPReplicateRecipes,
++  // Materialize BuildVector for all replicating VPReplicateRecipes,
+   // VPScalarIVStepsRecipe and VPInstructions, excluding ones in replicate
+   // regions. Those are not materialized explicitly yet.
+   // TODO: materialize build vectors for replicating recipes in replicating
+@@ -5524,11 +5536,7 @@
+           none_of(DefR->users(), UsesVectorOrInsideReplicateRegion))
+         continue;
+ 
+-      Type *ScalarTy = DefR->getScalarType();
+-      unsigned Opcode = ScalarTy->isStructTy()
+-                            ? VPInstruction::BuildStructVector
+-                            : VPInstruction::BuildVector;
+-      auto *BuildVector = new VPInstruction(Opcode, {DefR});
++      auto *BuildVector = new VPInstruction(VPInstruction::BuildVector, {DefR});
+       BuildVector->insertAfter(DefR);
+ 
+       DefR->replaceUsesWithIf(
+@@ -7518,6 +7526,11 @@
        if (VPI->mayHaveSideEffects())
          continue;
  
