@@ -1,0 +1,8 @@
+Mutsu is an emulator of the Fujitsu FM-7 series of Japanese home
+computers, focused on the FM77AV. It aims to reproduce the hardware
+closely enough to run original disks, including copy-protected ones,
+as they are. It is written by Soji Yamakawa (CaptainYS), the author
+of the Tsugaru FM Towns emulator, and shares code with it.
+
+It needs ROM images dumped from real hardware, in the file names used
+by the XM7 emulator.
