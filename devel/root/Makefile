@@ -1,6 +1,5 @@
 PORTNAME=	root
-DISTVERSION=	6.38.00
-PORTREVISION=	4
+DISTVERSION=	6.40.04
 CATEGORIES=	devel science math parallel python
 MASTER_SITES=	https://root.cern/download/
 DISTFILES=	${PORTNAME}_v${DISTVERSION}.source${EXTRACT_SUFX}
@@ -17,7 +16,8 @@ BROKEN_i386=	std::uint64_t to std::size_t narrowing conversion issue introduced 
 BUILD_AND_RUN_DEPENDS=	bash:shells/bash \
 		nlohmann-json>=3:devel/nlohmann-json
 BUILD_DEPENDS=	${BUILD_AND_RUN_DEPENDS}
-LIB_DEPENDS=	libfreetype.so:print/freetype2 \
+LIB_DEPENDS=	libcurl.so:ftp/curl \
+		libfreetype.so:print/freetype2 \
 		liblz4.so:archivers/liblz4 \
 		libpcre2-8.so:devel/pcre2 \
 		libxxhash.so:devel/xxhash \
@@ -28,14 +28,7 @@ USES=		cmake cpe desktop-file-utils iconv shebangfix
 
 CPE_VENDOR=	cern
 
-SHEBANG_FILES=	main/python/rootcp.py \
-		main/python/rootdrawtree.py \
-		main/python/rooteventselector.py \
-		main/python/rootmkdir.py \
-		main/python/rootmv.py \
-		main/python/rootprint.py \
-		main/python/rootrm.py \
-		main/python/rootslimtree.py \
+SHEBANG_FILES=	main/python/*.py \
 		config/rootssh \
 		etc/dictpch/makepch.py \
 		etc/pdg_table_update.py \
@@ -106,8 +99,7 @@ FFTW3_LIB_DEPENDS=	libfftw3.so:math/fftw3
 
 FITSIO_CMAKE_BOOL=	fitsio
 FITSIO_DESC=		Enable support for reading FITS images
-FITSIO_LIB_DEPENDS=	libcfitsio.so:astro/cfitsio \
-		libcurl.so:ftp/curl
+FITSIO_LIB_DEPENDS=	libcfitsio.so:astro/cfitsio
 
 FORTRAN_CMAKE_BOOL=	fortran
 FORTRAN_DESC=		Build Fortran components of ROOT
@@ -220,8 +212,8 @@ X11_CMAKE_BOOL=	x11
 X11_DESC=		Enable support for X11/Xft
 X11_USES=		xorg
 X11_USE=		xorg=ice,sm,x11,xau,xaw,xcb,xcomposite,xcursor,xdamage,xdmcp,xext \
-		xorg=xfixes,xfont,xfont2,xft,xi,xinerama,xkbfile,xmu,xpm,xrandr,xrender \
-		xorg=xres,xscrnsaver,xt,xv,xxf86vm
+		xorg=xfixes,xfont,xfont2,xft,xi,xinerama,xkbfile,xmu,xorgproto \
+		xorg=xpm,xrandr,xrender,xres,xscrnsaver,xt,xv,xxf86vm
 
 XML_CMAKE_BOOL=		xml
 XML_DESC=		Enable support for XML
@@ -254,7 +246,7 @@ post-install:
 	${RM} -r ${STAGEDIR}${PREFIX}/lib/root/__pycache__
 	${RM} -r ${STAGEDIR}/wrkdirs
 .if ${PORT_OPTIONS:MPYROOT}
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/root/cppyy/libcppyy.so.${DISTVERSION}
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/root/cppyy/libcppyy.so
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/root/ROOT/libROOTPythonizations.so
 .endif
 

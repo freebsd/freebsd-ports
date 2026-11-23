@@ -1,0 +1,10 @@
+--- graf3d/glad/CMakeLists.txt.orig	2026-08-27 08:02:21 UTC
++++ graf3d/glad/CMakeLists.txt
+@@ -26,6 +26,7 @@ ROOT_LINKER_LIBRARY(ROOTGlad ${rglad_srcs} LIBRARIES $
+ endif()
+ 
+ ROOT_LINKER_LIBRARY(ROOTGlad ${rglad_srcs} LIBRARIES ${rglad_libs})
++target_include_directories(ROOTGlad PRIVATE ${X11_X11_INCLUDE_PATH})
+ target_compile_definitions(ROOTGlad
+   PRIVATE
+     GLAD_API_CALL_EXPORT_BUILD
