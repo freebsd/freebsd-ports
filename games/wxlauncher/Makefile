@@ -11,6 +11,7 @@ WWW=		https://github.com/scp-fs2open/wxLauncher
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/GPLv2.txt
 
+BROKEN=		Fails to build with CMake 4
 DEPRECATED=	No releases in 10 years, does not build with CMake 4
 EXPIRATION_DATE=2026-12-31
 
