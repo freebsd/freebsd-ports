@@ -1,5 +1,5 @@
 PORTNAME=	gson
-DISTVERSION=	2.14.0	# Check the compatibility with math/scilab
+DISTVERSION=	2.15.0	# Check the compatibility with math/scilab
 CATEGORIES=	devel java
 MASTER_SITES=	https://repo1.maven.org/maven2/com/google/code/gson/gson/${PORTVERSION}/
 EXTRACT_SUFX=	.jar
