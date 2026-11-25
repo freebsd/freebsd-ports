@@ -2,3 +2,9 @@ JEuclid is a complete MathML rendering solution, consisting of: a MathViewer
 application, command line converters from MathML to other formats, an ant
 task for autmated conversion, display components for AWT and Swing and a
 component for Apache Cocoon.
+
+Remark: the original JEuclid on SourceForge seems abandonned. This is a fork of
+http://jeuclid.sourceforge.net/ to get it working on JDK 11 and with Batik 1.13.
+Only the core and the FOP plugin are supported.
+
+See https://github.com/rototor/jeuclid .

@@ -1,33 +1,42 @@
 PORTNAME=	jeuclid
-PORTVERSION=	3.1.9
-PORTREVISION=	2
+PORTVERSION=	3.1.14
 CATEGORIES=	math java
-MASTER_SITES=	SF/${PORTNAME}/3.1.x/${PORTVERSION}/
-EXTRACT_SUFX=	-distribution.zip
+MASTER_SITES=	https://repo1.maven.org/maven2/de/rototor/jeuclid/jeuclid-core/${PORTVERSION}/:core \
+		https://repo1.maven.org/maven2/de/rototor/jeuclid/jeuclid-fop/${PORTVERSION}/:fop
+DISTFILES=	jeuclid-core-${PORTVERSION}.jar:core	\
+		jeuclid-fop-${PORTVERSION}.jar:fop
+EXTRACT_ONLY=	#
 
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Java based MathML rendering solution
 WWW=		https://jeuclid.sourceforge.net/
 
-USES=		java zip
+LICENSE=	APACHE20
+
+RUN_DEPENDS=	apache-commons-logging>0:java/apache-commons-logging	\
+		batik>0:graphics/batik	\
+		fop>0:textproc/fop
+
+USES=		java:run
+
+#USE_GITHUB=	yes
+#GH_ACCOUNT=	rototor
 
 NO_ARCH=	yes
 NO_BUILD=	yes
 
-DATADIR=	${JAVASHAREDIR}/${PORTNAME}
-
-post-patch:
-	${REINPLACE_CMD} -e 's|BASEDIR=`dirname $$0`/..|BASEDIR=${DATADIR}|g' ${WRKSRC}/bin/foprep
-	${REINPLACE_CMD} -e 's|BASEDIR=`dirname $$0`/..|BASEDIR=${DATADIR}|g' ${WRKSRC}/bin/listfonts
-	${REINPLACE_CMD} -e 's|BASEDIR=`dirname $$0`/..|BASEDIR=${DATADIR}|g' ${WRKSRC}/bin/mathviewer
-	${REINPLACE_CMD} -e 's|BASEDIR=`dirname $$0`/..|BASEDIR=${DATADIR}|g' ${WRKSRC}/bin/mml2xxx
+PLIST_FILES=	%%JAVAJARDIR%%/jeuclid-core-${PORTVERSION}.jar	\
+		%%JAVAJARDIR%%/jeuclid-fop-${PORTVERSION}.jar	\
+		%%JAVAJARDIR%%/jeuclid-core.jar	\
+		%%JAVAJARDIR%%/jeuclid-fop.jar
 
 do-install:
-	${MKDIR} ${STAGEDIR}${DATADIR}/repo
-	(cd ${WRKSRC}/repo/ && ${COPYTREE_SHARE} \* ${STAGEDIR}${DATADIR}/repo/)
-	${INSTALL_SCRIPT} ${WRKSRC}/bin/foprep ${STAGEDIR}${PREFIX}/bin
-	${INSTALL_SCRIPT} ${WRKSRC}/bin/listfonts ${STAGEDIR}${PREFIX}/bin
-	${INSTALL_SCRIPT} ${WRKSRC}/bin/mathviewer ${STAGEDIR}${PREFIX}/bin
-	${INSTALL_SCRIPT} ${WRKSRC}/bin/mml2xxx ${STAGEDIR}${PREFIX}/bin
+	${MKDIR} ${STAGEDIR}${JAVAJARDIR}
+.for j in jeuclid-core jeuclid-fop
+	${INSTALL_DATA} ${DISTDIR}/${j}-${PORTVERSION}.jar	\
+		${STAGEDIR}${JAVAJARDIR}
+	${RLN} ${STAGEDIR}${JAVAJARDIR}/${j}-${PORTVERSION}.jar	\
+		${STAGEDIR}${JAVAJARDIR}/${j}.jar
+.endfor
 
 .include <bsd.port.mk>
