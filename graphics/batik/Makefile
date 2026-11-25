@@ -1,6 +1,5 @@
 PORTNAME=	batik
-PORTVERSION=	1.19
-PORTREVISION=	1
+PORTVERSION=	1.20
 CATEGORIES=	graphics java
 MASTER_SITES=	APACHE/xmlgraphics/${PORTNAME}/binaries
 DISTNAME=	${PORTNAME}-bin-${PORTVERSION}
@@ -14,7 +13,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 CPE_VENDOR=	apache
 
-USES=		cpe java
+USES=		cpe java:run
 
 NO_ARCH=	yes
 NO_BUILD=	yes
