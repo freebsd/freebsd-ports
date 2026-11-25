@@ -94,6 +94,7 @@
     SUBDIR += fastjet
     SUBDIR += feff10
     SUBDIR += fleur
+    SUBDIR += freehep-io
     SUBDIR += frontistr
     SUBDIR += fsom
     SUBDIR += fvcom
