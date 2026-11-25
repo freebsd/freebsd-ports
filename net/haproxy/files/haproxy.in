@@ -79,13 +79,11 @@ if [ -n "$2" ]; then
     eval haproxy_config="\${haproxy_${profile}_config:-%%PREFIX%%/etc/haproxy-${profile}.conf}"
     eval pidfile="\${haproxy_${profile}_pidfile:-/var/run/haproxy-${profile}.pid}"
 else
-    if [ "x${haproxy_profiles}" != "x" -a "x$1" != "x" ]; then
+    if [ -n "${haproxy_profiles}" ] && [ -n "$1" ]; then
         for profile in ${haproxy_profiles}; do
             echo "===> ${name} profile: ${profile}"
-            %%PREFIX%%/etc/rc.d/haproxy $1 ${profile}
-            retcode="$?"
-            if [ ${retcode} -ne 0 ]; then
-                failed="${profile} (${retcode}) ${failed:-}"
+            if ! %%PREFIX%%/etc/rc.d/haproxy $1 ${profile}; then
+                failed="${profile} ($?) ${failed:-}"
             else
                 success="${profile} ${success:-}"
             fi
@@ -103,12 +101,10 @@ reload_opt="-sf"
 
 haproxy_reload()
 {
-	${command} -q -c -f ${haproxy_config}
-	if [ $? -ne 0 ]; then
+	if ! ${command} -q -c -f ${haproxy_config}; then
 	    err 1 "Error found in ${haproxy_config} - not reloading current process!"
 	fi
-	rc_pid=$(check_pidfile ${pidfile} ${command})
-	if [ $rc_pid ]; then
+	if check_pidfile ${pidfile} ${command}; then
 		${command} ${haproxy_flags} $reload_opt $(cat ${pidfile})
 	else
 		_run_rc_notrunning
@@ -118,8 +114,7 @@ haproxy_reload()
 
 haproxy_stop()
 {
-	rc_pid=$(check_pidfile ${pidfile} ${command})
-	if [ $rc_pid ]; then
+	if rc_pid=$(check_pidfile ${pidfile} ${command}); then
 		rc_pid=$(cat ${pidfile})
 		kill -$sig_stop $rc_pid
 		wait_for_pids $rc_pid
