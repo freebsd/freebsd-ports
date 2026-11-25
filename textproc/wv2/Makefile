@@ -11,6 +11,7 @@ WWW=		https://wvware.sourceforge.net/
 LICENSE=	LGPL20
 LICENSE_FILE=	${WRKSRC}/COPYING.LIB
 
+BROKEN=		Fails to build with CMake 4
 DEPRECATED=	No consumers in Ports, does not build with CMake 4
 EXPIRATION_DATE=2026-12-31
 
