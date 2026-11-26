@@ -1,7 +1,7 @@
 PORTNAME=	icingadb
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.6.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	net-mgmt
 
 MAINTAINER=	dvl@FreeBSD.org
@@ -37,6 +37,11 @@ GO_TARGET=	./cmd/icingadb
 
 SUB_LIST+=	ICINGA2USER=${ICINGA2USER} \
 		PREFIX=${PREFIX}
+
+OPTIONS_DEFINE= MIGRATE
+MIGRATE_DESC= 	"Build the icingadb-migrate utility"
+MIGRATE_VARS= 	GO_TARGET+=./cmd/icingadb-migrate
+OPTIONS_SUB=	yes
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|%%PREFIX%%|${PREFIX}|g' ${WRKSRC}/internal/config/config.go
