@@ -229,6 +229,7 @@
     SUBDIR += fractgen
     SUBDIR += fraqtive
     SUBDIR += freeglut
+    SUBDIR += freehep-graphicsbase
     SUBDIR += freeimage
     SUBDIR += freetype-gl
     SUBDIR += freeze

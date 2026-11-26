@@ -1,0 +1,7 @@
+The goal of the FreeHEP library is to encourage the sharing and reuse of Java
+code in High Energy Physics. Although some of the code is fairly specific to
+HEP, other code is more generic and could be used by anyone.
+
+This port installs the FreeHEP Graphics Base Library.
+
+See also https://github.com/freehep/freehep-vectorgraphics .
