@@ -1,0 +1,4 @@
+This port installs common runtime utilities used by various JAXB and JAX-WS
+implementations.
+
+See also https://github.com/eclipse-ee4j/jaxb-istack-commons .

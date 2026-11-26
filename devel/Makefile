@@ -1111,6 +1111,7 @@
     SUBDIR += isfreedesktop
     SUBDIR += isl
     SUBDIR += ispc
+    SUBDIR += istack-commons-runtime
     SUBDIR += ittapi
     SUBDIR += ivykis
     SUBDIR += jackson-annotations
