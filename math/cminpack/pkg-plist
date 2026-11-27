@@ -72,6 +72,7 @@ libdata/pkgconfig/cminpacks.pc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tissue89.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tissue95.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tissue96.c
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/tissue198.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tlmder1_.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tlmder1c.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tlmder_.c
