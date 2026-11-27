@@ -1,8 +1,13 @@
 PORTNAME=	dps8m
-DISTVERSIONPREFIX=	R
-DISTVERSION=	3.1.0
-PORTREVISION=	1
+DISTVERSIONPREFIX=	r
+DISTVERSION=	3.2.0
 CATEGORIES=	emulators
+MASTER_SITES=	https://${PORTNAME}.gitlab.io/${PORTNAME}-${DISTVERSIONFULL}-archive/${DISTVERSIONFULL:tu}/ \
+		https://${PORTNAME}.gitlab.io/${PORTNAME}-${DISTVERSIONFULL}-archive/${DISTVERSIONFULL:tu}/omnibus/:docs
+DISTFILES=	${PORTNAME}-${DISTVERSIONFULL}-src${EXTRACT_SUFX} \
+		${_DOC_FILES:S/$/:docs/}
+DIST_SUBDIR=	${PORTNAME}-${DISTVERSIONFULL}
+EXTRACT_ONLY=	${PORTNAME}-${DISTVERSIONFULL}-src${EXTRACT_SUFX}
 
 MAINTAINER=	alven@FreeBSD.org
 COMMENT=	Simulator of the 36-bit GE/Honeywell/Bull 600/6000-series mainframes
@@ -19,8 +24,7 @@ ONLY_FOR_ARCHS_REASON=	__uint128_t is only implemented on 64-bit platforms
 
 LIB_DEPENDS=	libuv.so:devel/libuv
 
-USES=		gmake
-USE_GITLAB=	yes
+USES=		gmake tar:lz
 
 MAKEFILE=	GNUmakefile
 MAKE_ARGS=	NO_LTO=1 V=1
@@ -29,13 +33,19 @@ CFLAGS_powerpc64=	-Datomic_testandset_64=atomic_testandset_long
 CFLAGS_powerpc64le=	-Datomic_testandset_64=atomic_testandset_long
 CFLAGS_riscv64=		-Datomic_testandset_64=atomic_testandset_long
 
-PLIST_FILES=	bin/dps8 \
-		bin/prt2pdf \
-		bin/punutil
+WRKSRC=		${WRKDIR}/dps8
+
+OPTIONS_DEFINE=	DOCS
+
+_DOC_FILES=	dps8m-omnibus.pdf
 
 do-install:
-.for f in dps8/dps8 prt2pdf/prt2pdf punutil/punutil
-	${INSTALL_PROGRAM} ${WRKSRC}/src/${f} ${STAGEDIR}${PREFIX}/bin
+.for f in dps8 prt2pdf punutil
+	${INSTALL_PROGRAM} ${WRKSRC}/src/${f}/${f} ${STAGEDIR}${PREFIX}/bin
 .endfor
+
+post-install-DOCS-on:
+	${MKDIR} ${STAGEDIR}${DOCSDIR}
+	cd ${DISTDIR}/${DIST_SUBDIR} && ${INSTALL_DATA} ${_DOC_FILES} ${STAGEDIR}${DOCSDIR}
 
 .include <bsd.port.mk>
