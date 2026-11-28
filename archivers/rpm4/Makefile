@@ -9,7 +9,7 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	Red Hat Package Manager
 WWW=		https://rpm.org/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	${LOCALBASE}/lib/libelf.so:devel/elfutils \
@@ -27,31 +27,30 @@ FLAVORS=		default noopenmp
 FLAVOR?=		${FLAVORS:[1]}
 noopenmp_PKGNAMESUFFIX=	4-noopenmp
 
-USES=		cpe gmake iconv libarchive libtool lua pkgconfig \
-		readline shebangfix sqlite tar:bzip2
+USES=		cpe gmake iconv libarchive libtool lua pkgconfig readline \
+		shebangfix sqlite tar:bzip2
 USE_LDCONFIG=	yes
 
-SHEBANG_FILES=			scripts/brp-compress scripts/check-prereqs \
-				scripts/check-rpaths-worker \
-				scripts/find-lang.sh scripts/fontconfig.prov \
-				scripts/ocamldeps.sh scripts/perl.prov \
-				scripts/perl.req scripts/pkgconfigdeps.sh \
-				scripts/rpm_macros_provides.sh
-GNU_CONFIGURE=			yes
+SHEBANG_FILES=		scripts/brp-compress scripts/check-prereqs \
+			scripts/check-rpaths-worker scripts/find-lang.sh \
+			scripts/fontconfig.prov scripts/ocamldeps.sh \
+			scripts/perl.prov scripts/perl.req \
+			scripts/pkgconfigdeps.sh scripts/rpm_macros_provides.sh
+GNU_CONFIGURE=		yes
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
-CONFIGURE_ARGS=			--enable-bdb-ro \
-				--enable-sqlite=yes \
-				--localstatedir=/var \
-				--sysconfdir=${PREFIX}/etc \
-				--with-popt-prefix="${LOCALBASE}" \
-				--without-javaglue \
-				am_cv_python_version=${PYTHON_VER}${PYTHON_ABIVER}
+CONFIGURE_ARGS=		--enable-bdb-ro \
+			--enable-sqlite=yes \
+			--localstatedir=/var \
+			--sysconfdir=${PREFIX}/etc \
+			--with-popt-prefix="${LOCALBASE}" \
+			--without-javaglue \
+			am_cv_python_version=${PYTHON_VER}${PYTHON_ABIVER}
 .if ${FLAVOR} == noopenmp
-CONFIGURE_ARGS+=		--disable-openmp
+CONFIGURE_ARGS+=	--disable-openmp
 .endif
-CONFIGURE_ENV=			LUA_CFLAGS=-I${LUA_INCDIR} \
-				LUA_LIBS="-L${LUA_LIBDIR} -llua-${LUA_VER} -lm"
-INSTALL_TARGET=			install-strip
+CONFIGURE_ENV=		LUA_CFLAGS=-I${LUA_INCDIR} \
+			LUA_LIBS="-L${LUA_LIBDIR} -llua-${LUA_VER} -lm"
+INSTALL_TARGET=		install-strip
 
 CPPFLAGS+=	-I${LOCALBASE}/include -I${LOCALBASE}/include/nspr \
 		-I${LOCALBASE}/include/nss/nss -I${LUA_INCDIR}
