@@ -7,7 +7,7 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	Consistent quality and adapter trimming for next-generation sequencing data
 WWW=		https://github.com/FelixKrueger/TrimGalore
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		cargo
