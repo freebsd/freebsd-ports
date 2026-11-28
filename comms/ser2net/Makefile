@@ -7,7 +7,7 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	Allows to access serial ports over IP
 WWW=		https://www.sourceforge.net/projects/ser2net/
 
-LICENSE=	GPL-2.0-only
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libgensio.so:comms/gensio \
