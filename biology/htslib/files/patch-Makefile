@@ -1,6 +1,28 @@
---- Makefile.orig	2023-02-24 13:35:28 UTC
+--- Makefile.orig	2026-10-27 07:56:41 UTC
 +++ Makefile
-@@ -60,9 +60,9 @@ INSTALL = install -p
+@@ -22,9 +22,9 @@
+ # FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+ # DEALINGS IN THE SOFTWARE.
+ 
+-CC     = gcc
+-AR     = ar
+-RANLIB = ranlib
++CC     ?= gcc
++AR     ?= ar
++RANLIB ?= ranlib
+ 
+ # Default libraries to link if configure is not used
+ htslib_default_libs = -lz -lm -lbz2 -llzma -lcurl
+@@ -35,7 +35,7 @@ CPPFLAGS =
+ # TODO: probably update cram code to make it compile cleanly with -Wc++-compat
+ # For testing strict C99 support add -std=c99 -D_XOPEN_SOURCE=600
+ #CFLAGS   = -g -Wall -O2 -pedantic -std=c99 -D_XOPEN_SOURCE=600
+-CFLAGS   = -g -Wall -O2 -fvisibility=hidden
++CFLAGS   += -Wall -fvisibility=hidden
+ EXTRA_CFLAGS_PIC = -fpic
+ TARGET_CFLAGS =
+ LDFLAGS  = -fvisibility=hidden
+@@ -60,9 +60,9 @@ LIB_PERM        = 644
  INSTALL_DATA    = $(INSTALL) -m 644
  INSTALL_DIR     = $(MKDIR_P) -m 755
  LIB_PERM        = 644
