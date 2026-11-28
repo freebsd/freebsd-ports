@@ -1,0 +1,22 @@
+--- makefiles/Makefile.freebsd.orig	2025-03-21 09:58:43 UTC
++++ makefiles/Makefile.freebsd
+@@ -1,6 +1,6 @@
+ # $Id: Makefile.freebsd,v 1.6 2003/11/22 13:03:39 edg Exp $
+-CC=cc
+-AR=ar
++CC?=cc
++AR?=ar
+ 
+ # For editres, add -DEDITRES to CFLAGS and -lXmu to LIBS
+ #
+@@ -13,8 +13,8 @@ C_OPT_FLAGS?=-O
+ 
+ C_OPT_FLAGS?=-O
+ 
+-CFLAGS=$(C_OPT_FLAGS) -I/usr/local/include -I/usr/local/include/X11 -DUSE_LPR_PRINT_CMD -DUSE_XMIM `pkg-config --cflags xft fontconfig`
+-LIBS= $(LD_OPT_FLAGS) -liconv -lm -lXm -lXt -lSM -lICE -lX11 -lXrender -lXext -lpthread `pkg-config --libs xft fontconfig`
++CFLAGS+=-DUSE_LPR_PRINT_CMD -DUSE_XMIM `pkg-config --cflags xft fontconfig`
++LIBS+= $(LD_OPT_FLAGS) -liconv -lm -lXm -lXt -lSM -lICE -lX11 -lXrender -lXext -lpthread `pkg-config --libs xft fontconfig`
+ 
+ include Makefile.common
+ 

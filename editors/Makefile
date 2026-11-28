@@ -312,6 +312,7 @@
     SUBDIR += xcoral
     SUBDIR += xed
     SUBDIR += xmlcopyeditor
+    SUBDIR += xnedit
     SUBDIR += xvile
     SUBDIR += yudit
     SUBDIR += zed
