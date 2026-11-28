@@ -7,7 +7,7 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	ALSA compatibility utilities
 WWW=		https://www.alsa-project.org/
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 
 LIB_DEPENDS=	libasound.so:audio/alsa-lib \
 		libepoll-shim.so:devel/libepoll-shim \
