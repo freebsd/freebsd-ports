@@ -8,7 +8,7 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	ALSA compatibility library
 WWW=		https://www.alsa-project.org/
 
-LICENSE=	LGPL21+
+LICENSE=	LGPL-2.1-or-later
 
 USES=		cpe gmake libtool:keepla tar:bzip2
 CPE_VENDOR=	alsa-project
