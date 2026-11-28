@@ -1,6 +1,5 @@
 PORTNAME=	webmin
-PORTVERSION=	2.670
-PORTREVISION=	1
+PORTVERSION=	2.680
 CATEGORIES=	sysutils
 MASTER_SITES=	http://download.webmin.com/updates/:up \
 		SF/webadmin/${PORTNAME}/${PORTVERSION}:sf
