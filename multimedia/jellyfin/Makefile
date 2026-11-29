@@ -22,7 +22,7 @@ RUN_DEPENDS=	ca_root_nss>0:security/ca_root_nss \
 		icu>0:devel/icu \
 		krb5>0:security/krb5 \
 		libinotify>0:devel/libinotify \
-		libunwind-devel>0:devel/libunwind-devel \
+		${LOCALBASE}/lib/libunwind.so.11:devel/libunwind-devel \
 		mediainfo>0:multimedia/mediainfo
 TEST_DEPENDS=	npm:www/npm${NODEJS_SUFFIX} \
 		dotnet:lang/dotnet
