@@ -1,4 +1,4 @@
---- easy_profiler_core/current_thread.h.orig	2021-06-09 13:16:22 UTC
+--- easy_profiler_core/current_thread.h.orig	2026-08-05 16:15:18 UTC
 +++ easy_profiler_core/current_thread.h
 @@ -60,6 +60,10 @@ The Apache License, Version 2.0 (the "License");
  # include <sys/syscall.h>
@@ -19,5 +19,5 @@
 +#elif defined(__DragonFly__) || defined(__FreeBSD__)
 +    EASY_THREAD_LOCAL static const profiler::thread_id_t _id = (profiler::thread_id_t)pthread_getthreadid_np();
      return _id;
- #else
-     EASY_THREAD_LOCAL static const profiler::thread_id_t _id = (profiler::thread_id_t)syscall(__NR_gettid);
+ #elif defined(__EMSCRIPTEN__)
+     EASY_THREAD_LOCAL static const profiler::thread_id_t _id = static_cast<profiler::thread_id_t>(pthread_self());
