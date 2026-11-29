@@ -1,5 +1,5 @@
 PORTNAME=	lutok
-DISTVERSION=	0.6.3
+DISTVERSION=	0.7.0
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/freebsd/${PORTNAME}/releases/download/${DISTNAME}/
 
@@ -7,7 +7,7 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Lightweight C++ API for Lua
 WWW=		https://github.com/freebsd/lutok/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 USES=		autoreconf compiler:c++20-lang libtool lua pathfix pkgconfig
 USE_LDCONFIG=	yes

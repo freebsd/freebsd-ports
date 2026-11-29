@@ -8,8 +8,8 @@ include/lutok/state.ipp
 include/lutok/test_utils.hpp
 lib/liblutok.a
 lib/liblutok.so
-lib/liblutok.so.3
-lib/liblutok.so.3.0.0
+lib/liblutok.so.4
+lib/liblutok.so.4.0.0
 libdata/pkgconfig/lutok.pc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/Makefile
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bindings.cpp
