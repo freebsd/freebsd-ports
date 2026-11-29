@@ -7,6 +7,8 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Parsing Expressions for Ruby
 WWW=		https://mjackson.github.io/citrus
 
+LICENSE=	MIT
+
 BUILD_DEPENDS=	rubygem-rake>=0:devel/rubygem-rake
 
 NO_ARCH=	yes
