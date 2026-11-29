@@ -10,7 +10,7 @@ WWW=		https://github.com/ruby/net-protocol
 
 LICENSE=	BSD-2-Clause Ruby
 LICENSE_COMB=	dual
-LICENSE_FILE_BSD2CLAUSE=${WRKSRC}/LICENSE.txt
+LICENSE_FILE_BSD-2-Clause=${WRKSRC}/LICENSE.txt
 
 RUN_DEPENDS=	rubygem-timeout>=0:devel/rubygem-timeout
 
