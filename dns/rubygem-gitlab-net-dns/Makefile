@@ -7,7 +7,7 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Pure Ruby DNS library
 WWW=		https://gitlab.com/gitlab-org/gitlab-net-dns
 
-LICENSE=	BSD2CLAUSE RUBY
+LICENSE=	BSD-2-Clause Ruby
 LICENSE_COMB=	dual
 
 RUN_DEPENDS=	rubygem-logger-gitlab>=0:devel/rubygem-logger-gitlab
