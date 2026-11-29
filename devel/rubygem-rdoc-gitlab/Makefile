@@ -12,7 +12,7 @@ WWW=		https://ruby.github.io/rdoc/ \
 
 LICENSE=	GPL-2.0-only Ruby
 LICENSE_COMB=	dual
-LICENSE_FILE_RUBY=	${WRKSRC}/LICENSE.rdoc
+LICENSE_FILE_Ruby=	${WRKSRC}/LICENSE.rdoc
 
 RUN_DEPENDS=	rubygem-erb-gitlab>=0:devel/rubygem-erb-gitlab \
 		rubygem-prism>=1.6.0:textproc/rubygem-prism \
