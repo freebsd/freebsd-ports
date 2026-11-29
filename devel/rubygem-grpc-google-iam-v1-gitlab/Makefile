@@ -10,7 +10,7 @@ COMMENT=	Common protos and gRPC services for Google IAM
 WWW=		https://github.com/googleapis/common-protos-ruby/tree/main/grpc-google-iam-v1 \
 		https://github.com/googleapis/common-protos-ruby
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 RUN_DEPENDS=	rubygem-google-protobuf-gitlab>=3.18<5.0:devel/rubygem-google-protobuf-gitlab \
 		rubygem-googleapis-common-protos-gitlab>=1.7.0<2:devel/rubygem-googleapis-common-protos-gitlab \
