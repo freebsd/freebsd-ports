@@ -25,6 +25,23 @@ dotNET does not work well inside jails that are missing either a) VNET or
 b) ip6=inherit. The service file will try workaround any user misconfiguration 
 but is not perfect.
 
+Hardware transcoding (VA-API):
+  If you plan to enable hardware transcoding in Jellyfin, install the Mesa
+  VA-API driver for your GPU:
+
+    pkg install mesa-dri
+
+  Then set the required environment variables in /etc/rc.conf so the Jellyfin
+  service can locate the driver at startup.  Example for an AMD GPU:
+
+    jellyfin_env="LIBVA_DRIVERS_PATH=/usr/local/lib/dri LIBVA_DRIVER_NAME=radeonsi"
+
+  For Intel GPUs install libva-intel-media-driver and use
+  LIBVA_DRIVER_NAME=iHD (libva-intel-driver and i965 for pre-Broadwell).
+  Verify the setup with vainfo (pkg install libva-utils):
+
+    vainfo --display drm --device /dev/dri/renderD128
+
 EOM
 }
 { type: upgrade
