@@ -1,7 +1,6 @@
 PORTNAME=	hyprtoolkit
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.6.0
-PORTREVISION=	4
+DISTVERSION=	0.7.0
 CATEGORIES=	x11-toolkits
 
 MAINTAINER=	tagattie@FreeBSD.org
@@ -36,9 +35,9 @@ USE_XORG=	pixman
 LDFLAGS+=	-pthread
 
 PLIST_SUB=	SOVERSION_FULL=${DISTVERSION} \
-		SOVERSION_MAJOR=6
+		SOVERSION_MAJOR=7
 
-# XXX Drop after FreeBSD 14.* EOL around 2028-11-30
+# XXX Drop after FreeBSD 14.4 EOL around 2026-12-31
 # https://cgit.freebsd.org/src/commit/?id=3965de642c29
 .if !exists(/usr/include/sys/inotify.h)
 LIB_DEPENDS+=	libinotify.so:devel/libinotify
