@@ -1,7 +1,7 @@
 PORTNAME=	yubioath-desktop
 DISTVERSIONPREFIX=	yubioath-desktop-
 DISTVERSION=	5.0.4
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	security
 
 MAINTAINER=	daniel@shafer.cc
@@ -12,7 +12,7 @@ LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}yubikey-manager>=0.7.0:security/py-yubikey-manager@${PY_FLAVOR} \
-		pyotherside-qt5>0:devel/pyotherside-qt5 \
+		pyotherside-qt5>0:devel/pyotherside@qt5 \
 		RSA_SecurID_getpasswd:devel/libccid \
 		libffi>0:devel/libffi \
 		pcscd:devel/pcsc-lite \
