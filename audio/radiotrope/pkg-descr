@@ -3,13 +3,17 @@ player built with Rust, Slint, and MCP.
 
 Features
 
-  - MCP server - AI agents (Claude, etc.) can play stations, control volume,
-    and query status through natural language
-  - 10-band equalizer - 14 presets, per-band gain control, preamp
-  - Desktop GUI - built with Slint, dark/light themes, user-selectable accent
-    color, real-time spectrum visualization, stream statistics
-  - Terminal player - lightweight TUI with ratatui for headless/SSH use
-  - Resilient streaming - automatic reconnection with exponential backoff,
-    stall detection, health monitoring
-  - Wide format support - MP3, AAC, HE-AAC, Vorbis, Opus, FLAC over ICY, HLS,
-    and HTTP
+  - Find stations: typo-tolerant search by name, country, genre and language in
+    the Radiotrope station directory, or play any stream address
+  - Plays almost anything: MP3, AAC, HE-AAC, Vorbis, Opus and FLAC over
+    Icecast/SHOUTcast, HLS and plain HTTP, with song titles from ICY and ID3
+  - Sounds right: 10-band equalizer with 14 presets, volume leveler, hiss, hum
+    and rumble filters
+  - Records: MP3, Opus or WAV, by hand or on a schedule
+  - Wakes you, sends you to sleep: Scheduler for plays, recordings and stops,
+    plus a sleep timer
+  - AI agents: 19 MCP tools, shared by every agent on your computer or your
+    network
+  - Phone remote: pair the Radiotrope Remote app with a QR code
+  - Also: a terminal player, a station checker for monitoring, and an
+    experimental Raspberry Pi kiosk image

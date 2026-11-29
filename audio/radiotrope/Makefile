@@ -1,37 +1,30 @@
 PORTNAME=	radiotrope
-DISTVERSION=	g20260316
-PORTREVISION=	5
+DISTVERSION=	g20261122
+PORTREVISION=	0
 CATEGORIES=	audio
 
 MAINTAINER=	nivit@FreeBSD.org
 COMMENT=	AI agent-enabled internet radio player
 WWW=		https://github.com/goten002/radiotrope
 
-LICENSE=	APACHE20 BSD0CLAUSE BSD2CLAUSE BSD3CLAUSE BSL FDK-AAC GPLv3 \
-		ISCL MIT MPL20 UNICODE UNLICENSE WTFPL ZLIB
+LICENSE=	0BSD Apache-2.0 BSD-2-Clause BSD-3-Clause BSL-1.0 FDK-AAC \
+		GPL-3.0-only ISCL LGPL-2.1-or-later LGPL-3.0-only MIT \
+		Unicode-3.0 Unlicense WTFPL Zlib
 LICENSE_COMB=	multi
 LICENSE_NAME_FDK-AAC=	Fraunhofer FDK AAC Codec Library
-LICENSE_NAME_UNICODE=	UNICODE, INC. LICENSE AGREEMENT - DATA FILES AND SOFTWARE
 LICENSE_TEXT_FDK-AAC=	See https://spdx.org/licenses/FDK-AAC.html
-LICENSE_TEXT_UNICODE=	See https://www.unicode.org/copyright.html
 LICENSE_PERMS_FDK-AAC=	dist-mirror pkg-mirror auto-accept
-LICENSE_PERMS_UNICODE=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
-LIB_DEPENDS=	libasound.so:audio/alsa-lib
+LIB_DEPENDS=	libasound.so:audio/alsa-lib \
+		libfontconfig.so:x11-fonts/fontconfig
 
 USES=		cargo ssl
 USE_GITHUB=	yes
 GH_ACCOUNT=	goten002
-GH_TAGNAME=	aab2334
+GH_TAGNAME=	f1a1806
 
-CARGO_INSTALL_PATH=	crates/radiotrope-app crates/radiotrope-cli
-
-DESKTOP_ENTRIES=	"${PORTNAME}" \
-			"${COMMENT}" \
-			"${PORTNAME}" \
-			"${PORTNAME}" \
-			"Audio;AudioVideo;" \
-			false
+CARGO_INSTALL_PATH=	crates/radiotrope-app crates/radiotrope-cli \
+			crates/radiotrope-probe
 
 post-install:
 .for size in 16 32 48 64 128 256
@@ -40,5 +33,8 @@ post-install:
 	${INSTALL_DATA} icon-${size}.png \
 	${STAGEDIR}${PREFIX}/share/icons/hicolor/${size}x${size}/apps/${PORTNAME}.png
 .endfor
+	${MKDIR} ${STAGEDIR}${PREFIX}/share/applications
+	${INSTALL_DATA} ${WRKSRC}/packaging/linux/radiotrope.desktop \
+		${STAGEDIR}${PREFIX}/share/applications/
 
 .include <bsd.port.mk>

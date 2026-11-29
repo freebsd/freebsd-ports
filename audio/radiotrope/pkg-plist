@@ -1,5 +1,7 @@
 bin/radiotrope
+bin/radiotrope-probe
 bin/radiotrope-cli
+share/applications/radiotrope.desktop
 share/icons/hicolor/128x128/apps/radiotrope.png
 share/icons/hicolor/16x16/apps/radiotrope.png
 share/icons/hicolor/256x256/apps/radiotrope.png
