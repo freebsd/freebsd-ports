@@ -1,13 +1,13 @@
 PORTNAME=	stress-ng
 DISTVERSIONPREFIX=	V
-DISTVERSION=	0.20.00
+DISTVERSION=	0.20.01
 CATEGORIES=	benchmarks
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Stress test benchmarks
 WWW=		https://github.com/ColinIanKing/stress-ng
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS+=libmpfr.so:math/mpfr
@@ -16,7 +16,10 @@ USES=		compiler:c11 gmake jpeg localbase:ldflags
 USE_GITHUB=	yes
 GH_ACCOUNT=	ColinIanKing
 
+MAKE_ARGS=	VERBOSE=1
 ALL_TARGET=	# empty
+
+CFLAGS_powerpc=	-O0
 
 PLIST_FILES=	bin/stress-ng share/man/man1/stress-ng.1.gz
 
@@ -31,26 +34,16 @@ JUDY_DESC=		Enable support for (lib)Judy
 LIBINOTIFY_DESC=	Enable support for libinotify
 XXHASH_DESC=	Enable support for libxxhash
 
+GPU_USES=	gl
+GPU_USE=	GL="egl glesv2 gbm"
 INTELIPSEC_LIB_DEPENDS=		libIPSec_MB.so:security/intel-ipsec-mb
-
 JUDY_LIB_DEPENDS=		libJudy.so:devel/judy
-
 LIBINOTIFY_LIB_DEPENDS=		libinotify.so:devel/libinotify
 LIBINOTIFY_LDFLAGS=		-linotify
-
 XXHASH_LIB_DEPENDS=	libxxhash.so:devel/xxhash
 XXHASH_LDFLAGS=	-lxxhash
 
-GPU_USES=	gl
-
-CFLAGS_powerpc=	-O0
-MAKE_ARGS=	VERBOSE=1
-
 .include <bsd.port.options.mk>
-
-.if ${PORT_OPTIONS:MGPU}
-USE_GL=	egl glesv2 gbm
-.endif
 
 pre-patch:
 	${MKDIR} ${WRKSRC}/configs
