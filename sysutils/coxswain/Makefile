@@ -1,6 +1,6 @@
 PORTNAME=	coxswain
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.37.0
+DISTVERSION=	2.38.0
 CATEGORIES=	sysutils
 
 MAINTAINER=	michael.w.olesen@gmail.com
@@ -19,7 +19,7 @@ USE_RC_SUBR=	coxswain_index
 
 CARGO_BUILD_ARGS=	--package coxswain
 CARGO_INSTALL_PATH=	crates/coxswain
-CARGO_TEST_ARGS=	--package coxswain --package coxswain-core
+CARGO_TEST_ARGS=	--package coxswain-core --package coxswain
 
 PLIST_FILES=	bin/cox \
 		bin/coxswain \
