@@ -33,6 +33,7 @@ GSSAPI_MIT_DESC=	Use MIT implementation of GSS API
 
 GSSAPI_BASE_USES=	gssapi
 GSSAPI_HEIMDAL_USES=	gssapi:heimdal
+GSSAPI_HEIMDAL_EXTRA_PATCHES=	${PATCHDIR}/extra-patch-src__mod_auth_kerb.c
 GSSAPI_MIT_USES=	gssapi:mit
 
 .include <bsd.port.mk>
