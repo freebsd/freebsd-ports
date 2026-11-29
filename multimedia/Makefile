@@ -305,6 +305,7 @@
     SUBDIR += pwcbsd
     SUBDIR += pwcview
     SUBDIR += py-av
+    SUBDIR += py-av18
     SUBDIR += py-cec
     SUBDIR += py-enzyme
     SUBDIR += py-gstreamer1
