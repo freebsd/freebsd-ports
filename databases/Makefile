@@ -965,6 +965,7 @@
     SUBDIR += redis72
     SUBDIR += redis74
     SUBDIR += redis80
+    SUBDIR += redis810
     SUBDIR += redis82
     SUBDIR += redis84
     SUBDIR += redis86
