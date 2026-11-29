@@ -9,7 +9,7 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Library for working with iCalendar files
 WWW=		https://github.com/icalendar/icalendar
 
-LICENSE=	BSD2CLAUSE GPLv3
+LICENSE=	BSD-2-Clause GPL-3.0-only
 LICENSE_COMB=	dual
 
 RUN_DEPENDS=	rubygem-base64>=0:converters/rubygem-base64 \
