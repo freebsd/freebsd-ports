@@ -1,6 +1,6 @@
 PORTNAME=	owntone
-DISTVERSION=	29.3
-PORTREVISION=	1
+DISTVERSION=	29.4
+PORTREVISION=	0
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/owntone/owntone-server/releases/download/${DISTVERSION}/
 
@@ -13,6 +13,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libavahi-client.so:net/avahi-app \
 		libavcodec.so:multimedia/ffmpeg \
+		libpipewire-0.3.so:multimedia/pipewire \
 		libconfuse.so:devel/libconfuse \
 		libcurl.so:ftp/curl \
 		libevent_pthreads.so:devel/libevent \
