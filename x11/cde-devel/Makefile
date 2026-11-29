@@ -1,7 +1,7 @@
 PORTNAME=	cde
 PORTVERSION=	${COMMIT_DATE}
 CATEGORIES=	x11
-PORTREVISION=	1
+PORTREVISION=	2
 CPPFLAGS+=	-I${LOCALBASE}/lmdb0/include
 LDFLAGS+=	-L${LOCALBASE}/lmdb0/lib
 CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
@@ -140,7 +140,11 @@ post-install:
 	@${ECHO_CMD} MANPATH /usr/local/dt/share/man >  ${STAGEDIR}/${PREFIX}/etc/man.d/cde.conf
 	@${FIND} ${STAGEDIR}/${DT_PREFIX} -type f -exec ${SH} -c '${STRIP_CMD} {} > /dev/null 2>&1' \;
 	@${FIND} ${STAGEDIR}/${DT_PREFIX} -type f -name '*.bak' -delete
-	@cd ${WRKSRC}/examples && @${FIND} . | ${CPIO} -pd ${STAGEDIR}/${DT_PREFIX}/share
+	@${FIND} ${WRKSRC}/examples -type f -name '*.bak' -delete
+	cd ${WRKSRC} && ${COPYTREE_SHARE} examples ${STAGEDIR}${DT_PREFIX}/share
+	@${CHMOD} ${BINMODE} ${STAGEDIR}${DT_PREFIX}/share/examples/template/TemplateNew \
+		${STAGEDIR}${DT_PREFIX}/share/examples/template/TemplateOpen \
+		${STAGEDIR}${DT_PREFIX}/share/examples/template/TemplatePrint
 	@cd ${STAGEDIR}/${DT_PREFIX}; ${LN} -sf share/examples
 	# Only a problem on armv7 so far
 	${FIND} ${STAGEDIR}/${DT_PREFIX} -type f -name 'ecp.*' -delete
