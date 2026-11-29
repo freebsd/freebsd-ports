@@ -8,7 +8,7 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Ruby client api for Internet Message Access Protocol
 WWW=		https://github.com/ruby/net-imap
 
-LICENSE=	BSD2CLAUSE RUBY
+LICENSE=	BSD-2-Clause Ruby
 LICENSE_COMB=	dual
 LICENSE_FILE_BSD2CLAUSE=${WRKSRC}/LICENSE.txt
 
