@@ -1,14 +1,17 @@
 PORTNAME=	bat
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.26.1
-PORTREVISION=	7
+DISTVERSION=	0.27.0
 CATEGORIES=	textproc
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Clone of cat with syntax highlighting
 WWW=		https://github.com/sharkdp/bat
 
-LICENSE=	APACHE20
+LICENSE=       Apache-2.0 LGPL-3.0-or-later MIT
+LICENSE_COMB=  multi
+LICENSE_FILE_Apache-2.0=       ${WRKSRC}/LICENSE-APACHE
+LICENSE_FILE_MIT=      ${WRKSRC}/LICENSE-MIT
+LICENSE_FILE_LGPL-3.0-or-later=        ${CARGO_VENDOR_DIR}/ansi_colours-1.2.3/LICENSE
 
 LIB_DEPENDS=	libgit2.so:devel/libgit2 \
 		libonig.so:devel/oniguruma
