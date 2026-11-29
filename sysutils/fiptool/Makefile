@@ -1,6 +1,7 @@
 PORTNAME=	fiptool
 DISTVERSIONPREFIX=	lts-v
 DISTVERSION=	2.14.11
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	hayzam@alchemilla.io
