@@ -642,6 +642,8 @@ include/wine/windows/dxgiformat.h
 include/wine/windows/dxgiformat.idl
 include/wine/windows/dxgitype.h
 include/wine/windows/dxgitype.idl
+include/wine/windows/dxprogrammablecapture.h
+include/wine/windows/dxprogrammablecapture.idl
 include/wine/windows/dxva.h
 include/wine/windows/dxva2api.h
 include/wine/windows/dxva2api.idl
