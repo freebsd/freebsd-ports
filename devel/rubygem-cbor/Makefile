@@ -7,7 +7,7 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Library for CBOR binary object representation
 WWW=		https://cbor.io/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 USES=		gem
 
