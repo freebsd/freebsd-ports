@@ -8,20 +8,21 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	Public ELF file access library similar to libelf(3) in Solaris
 WWW=		https://web.archive.org/web/20181111033959/www.mr511.de/software/english.html
 
-LICENSE=	LGPL20
+LICENSE=	LGPL-2.0-only
 
 USES=		desthack pathfix
 USE_LDCONFIG=	yes
 GNU_CONFIGURE=	yes
-CONFIGURE_ARGS=		--enable-shared --disable-compat
+CONFIGURE_ARGS=	--disable-compat \
+		--enable-shared
 
 CONFLICTS_INSTALL=	elfutils
 
 OPTIONS_DEFINE=		EXTENDED NLS SANITY
 OPTIONS_DEFAULT=	EXTENDED SANITY
 
-EXTENDED_DESC=		ELF format extensions
-SANITY_DESC=		Avoid loading invalid ELF files
+EXTENDED_DESC=	ELF format extensions
+SANITY_DESC=	Avoid loading invalid ELF files
 
 EXTENDED_CONFIGURE_ENABLE=	extended-format
 NLS_USES=			gettext localbase:ldflags
