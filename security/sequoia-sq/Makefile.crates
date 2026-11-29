@@ -14,6 +14,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		anstyle-wincon-3.0.11 \
 		anyhow-1.0.104 \
 		argon2-0.5.3 \
+		array-const-fn-init-0.1.1 \
 		arraydeque-0.5.1 \
 		as-slice-0.2.1 \
 		ascii-canvas-4.0.0 \
@@ -22,6 +23,8 @@ CARGO_CRATES=	adler2-2.0.1 \
 		async-trait-0.1.92 \
 		atomic-waker-1.1.2 \
 		autocfg-1.5.1 \
+		aws-lc-rs-1.19.0 \
+		aws-lc-sys-0.47.0 \
 		base16ct-0.2.0 \
 		base64-0.22.1 \
 		base64-0.23.1 \
@@ -57,6 +60,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		cfb-mode-0.8.2 \
 		cfg-if-1.0.5 \
 		cfg_aliases-0.2.2 \
+		chacha20-0.10.2 \
 		chrono-0.4.45 \
 		cipher-0.4.4 \
 		clang-sys-1.9.1 \
@@ -64,13 +68,15 @@ CARGO_CRATES=	adler2-2.0.1 \
 		clap_builder-4.6.7 \
 		clap_complete-4.6.11 \
 		clap_derive-4.6.7 \
-		clap_lex-0.7.7 \
 		clap_lex-1.1.1 \
 		cmac-0.7.2 \
+		cmake-0.1.58 \
 		cmov-0.5.4 \
 		colorchoice-1.0.5 \
+		combine-4.6.9 \
 		console-0.16.6 \
 		const-oid-0.9.6 \
+		const-oid-0.10.3 \
 		core-foundation-0.9.4 \
 		core-foundation-0.10.1 \
 		core-foundation-sys-0.8.7 \
@@ -104,6 +110,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		defmt-macros-1.1.1 \
 		defmt-parser-1.0.0 \
 		der-0.7.10 \
+		der-0.8.3 \
 		deranged-0.5.8 \
 		des-0.8.1 \
 		descape-2.0.3 \
@@ -121,6 +128,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		dsa-0.6.3 \
 		dtor-0.1.1 \
 		dtor-proc-macro-0.0.6 \
+		dunce-1.0.5 \
 		dyn-clone-1.0.20 \
 		eax-0.5.0 \
 		ecb-0.1.2 \
@@ -133,8 +141,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		ena-0.14.4 \
 		encode_unicode-1.0.0 \
 		encoding_rs-0.8.35 \
-		endian-type-0.1.2 \
-		enum-as-inner-0.6.1 \
 		env_filter-2.0.0 \
 		env_logger-0.11.11 \
 		equivalent-1.0.2 \
@@ -152,9 +158,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		float-cmp-0.10.0 \
 		fnv-1.0.7 \
 		foldhash-0.2.0 \
-		foreign-types-0.3.2 \
-		foreign-types-shared-0.1.1 \
-		form_urlencoded-1.2.2 \
+		form_urlencoded-1.2.3 \
 		fs2-0.4.3 \
 		fs_at-0.2.1 \
 		fs_extra-1.3.0 \
@@ -175,7 +179,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		gethostname-1.1.0 \
 		getopts-0.2.24 \
 		getrandom-0.2.17 \
-		getrandom-0.3.4 \
 		getrandom-0.4.3 \
 		ghash-0.5.1 \
 		glob-0.3.4 \
@@ -190,11 +193,9 @@ CARGO_CRATES=	adler2-2.0.1 \
 		hashlink-0.12.2 \
 		heck-0.5.0 \
 		hermit-abi-0.5.3 \
-		hickory-client-0.24.4 \
-		hickory-proto-0.24.4 \
-		hickory-proto-0.25.2 \
-		hickory-resolver-0.24.4 \
-		hickory-resolver-0.25.2 \
+		hickory-net-0.26.4 \
+		hickory-proto-0.26.4 \
+		hickory-resolver-0.26.4 \
 		hkdf-0.12.4 \
 		hmac-0.12.1 \
 		html-escape-0.2.15 \
@@ -208,7 +209,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		hybrid-array-0.4.15 \
 		hyper-1.11.1 \
 		hyper-rustls-0.27.10 \
-		hyper-tls-0.6.0 \
 		hyper-util-0.1.21 \
 		iana-time-zone-0.1.65 \
 		iana-time-zone-haiku-0.1.2 \
@@ -233,8 +233,16 @@ CARGO_CRATES=	adler2-2.0.1 \
 		itertools-0.14.0 \
 		itoa-1.0.18 \
 		jiff-0.2.37 \
+		jiff-1.0.3 \
 		jiff-core-0.1.1 \
+		jiff-core-1.0.2 \
 		jiff-static-0.2.37 \
+		jiff-static-1.0.3 \
+		jni-0.22.4 \
+		jni-macros-0.22.4 \
+		jni-sys-0.4.1 \
+		jni-sys-macros-0.4.1 \
+		jobserver-0.1.35 \
 		js-sys-0.3.106 \
 		keccak-0.1.6 \
 		keccak-0.2.2 \
@@ -259,6 +267,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		log-0.4.34 \
 		loom-0.5.6 \
 		lru-cache-0.1.2 \
+		lru-slab-0.1.3 \
 		marked-yaml-0.7.2 \
 		matchers-0.2.0 \
 		md-5-0.10.6 \
@@ -272,11 +281,10 @@ CARGO_CRATES=	adler2-2.0.1 \
 		ml-kem-0.3.2 \
 		module-lattice-0.2.3 \
 		moka-0.12.16 \
-		native-tls-0.2.18 \
+		ndk-context-0.1.1 \
 		nettle-7.5.0 \
 		nettle-sys-2.3.2 \
 		new_debug_unreachable-1.0.6 \
-		nibble_vec-0.1.0 \
 		nix-0.29.0 \
 		nom-7.1.3 \
 		normalize-line-endings-0.3.0 \
@@ -292,9 +300,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		once_cell-1.21.4 \
 		once_cell_polyfill-1.70.2 \
 		opaque-debug-0.3.1 \
-		openpgp-cert-d-0.3.4 \
-		openssl-0.10.82 \
-		openssl-macros-0.1.1 \
+		openpgp-cert-d-0.3.5 \
 		openssl-probe-0.2.1 \
 		openssl-sys-0.9.118 \
 		option-ext-0.2.0 \
@@ -318,6 +324,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		pin-project-lite-0.2.17 \
 		pkcs1-0.7.5 \
 		pkcs8-0.10.2 \
+		pkcs8-0.11.0 \
 		pkg-config-0.3.34 \
 		polyval-0.6.2 \
 		portable-atomic-1.15.0 \
@@ -329,23 +336,24 @@ CARGO_CRATES=	adler2-2.0.1 \
 		predicates-3.1.4 \
 		predicates-core-1.0.10 \
 		predicates-tree-1.0.13 \
+		prefix-trie-0.10.2 \
 		prettyplease-0.2.37 \
 		primeorder-0.13.6 \
 		proc-macro2-1.0.107 \
 		pulldown-cmark-0.12.2 \
 		pulldown-cmark-escape-0.11.0 \
+		quinn-0.11.12 \
+		quinn-proto-0.11.19 \
+		quinn-udp-0.5.16 \
 		quote-1.0.47 \
-		r-efi-5.3.0 \
 		r-efi-6.0.0 \
 		radium-0.7.0 \
-		radix_trie-0.2.1 \
 		rand-0.8.8 \
-		rand-0.9.5 \
+		rand-0.10.4 \
 		rand_chacha-0.3.1 \
-		rand_chacha-0.9.0 \
 		rand_core-0.6.4 \
-		rand_core-0.9.5 \
 		rand_core-0.10.1 \
+		rand_pcg-0.10.3 \
 		rayon-1.12.0 \
 		rayon-core-1.13.0 \
 		redox_syscall-0.5.18 \
@@ -355,7 +363,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		regex-automata-0.4.18 \
 		regex-syntax-0.8.11 \
 		remove_dir_all-1.0.0 \
-		reqwest-0.12.28 \
+		reqwest-0.13.5 \
 		resolv-conf-0.7.6 \
 		rfc6979-0.4.0 \
 		ring-0.17.14 \
@@ -371,11 +379,13 @@ CARGO_CRATES=	adler2-2.0.1 \
 		rustc_version-0.4.1 \
 		rustix-0.38.44 \
 		rustix-1.1.5 \
-		rustls-0.23.45 \
+		rustls-0.23.46 \
+		rustls-native-certs-0.8.5 \
 		rustls-pki-types-1.15.1 \
-		rustls-webpki-0.103.15 \
+		rustls-platform-verifier-0.7.1 \
+		rustls-platform-verifier-android-0.2.0 \
+		rustls-webpki-0.103.17 \
 		rustversion-1.0.23 \
-		ryu-1.0.23 \
 		same-file-1.0.6 \
 		schannel-0.1.29 \
 		scoped-tls-1.0.1 \
@@ -394,8 +404,8 @@ CARGO_CRATES=	adler2-2.0.1 \
 		sequoia-keystore-gpg-agent-0.5.0 \
 		sequoia-keystore-softkeys-0.7.3 \
 		sequoia-man-0.3.2 \
-		sequoia-net-0.30.1 \
-		sequoia-openpgp-2.4.1 \
+		sequoia-net-0.32.0 \
+		sequoia-openpgp-2.5.0 \
 		sequoia-policy-config-0.8.2 \
 		sequoia-wot-0.15.3 \
 		serde-1.0.229 \
@@ -404,7 +414,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		serde_json-1.0.151 \
 		serde_path_to_error-0.1.20 \
 		serde_spanned-1.1.1 \
-		serde_urlencoded-0.7.1 \
 		serdect-0.2.0 \
 		sha1collisiondetection-0.3.4 \
 		sha2-0.10.9 \
@@ -418,6 +427,8 @@ CARGO_CRATES=	adler2-2.0.1 \
 		signature-2.2.0 \
 		signature-3.0.0 \
 		simd-adler32-0.3.10 \
+		simd_cesu8-1.2.0 \
+		simdutf8-0.1.5 \
 		siphasher-1.0.4 \
 		slab-0.4.12 \
 		slh-dsa-0.0.3 \
@@ -427,9 +438,10 @@ CARGO_CRATES=	adler2-2.0.1 \
 		socket2-0.6.5 \
 		spin-0.9.9 \
 		spki-0.7.3 \
+		spki-0.8.1 \
 		sponge-cursor-0.1.0 \
 		sqlite-wasm-rs-0.5.5 \
-		sqz-0.1.0 \
+		sqz-0.2.0 \
 		stable_deref_trait-1.2.1 \
 		state-0.6.0 \
 		stfu8-0.2.7 \
@@ -445,6 +457,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		sync_wrapper-1.0.2 \
 		synstructure-0.14.0 \
 		system-configuration-0.7.0 \
+		system-configuration-0.8.0 \
 		system-configuration-sys-0.6.0 \
 		tagptr-0.2.0 \
 		tap-1.0.1 \
@@ -465,9 +478,8 @@ CARGO_CRATES=	adler2-2.0.1 \
 		time-macros-0.2.25 \
 		tinystr-0.8.4 \
 		tinyvec-1.13.3 \
-		tokio-1.53.2 \
+		tokio-1.54.1 \
 		tokio-macros-2.7.2 \
-		tokio-native-tls-0.3.1 \
 		tokio-rustls-0.26.6 \
 		tokio-util-0.7.19 \
 		toml-1.1.6+spec-1.1.0 \
@@ -498,8 +510,9 @@ CARGO_CRATES=	adler2-2.0.1 \
 		unicode-xid-0.2.6 \
 		unit-prefix-0.5.2 \
 		universal-hash-0.5.1 \
+		untrusted-0.7.1 \
 		untrusted-0.9.0 \
-		url-2.5.8 \
+		url-2.5.9 \
 		utf8_iter-1.0.4 \
 		utf8parse-0.2.2 \
 		uuid-1.26.1 \
@@ -510,15 +523,15 @@ CARGO_CRATES=	adler2-2.0.1 \
 		walkdir-2.5.0 \
 		want-0.3.2 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
-		wasip2-1.0.1+wasi-0.2.4 \
 		wasm-bindgen-0.2.129 \
 		wasm-bindgen-futures-0.4.79 \
 		wasm-bindgen-macro-0.2.129 \
 		wasm-bindgen-macro-support-0.2.129 \
 		wasm-bindgen-shared-0.2.129 \
-		wasm-streams-0.4.2 \
+		wasm-streams-0.5.0 \
 		web-sys-0.3.106 \
 		web-time-1.1.0 \
+		webpki-root-certs-1.0.12 \
 		widestring-1.2.1 \
 		win-crypto-ng-0.5.1 \
 		winapi-0.3.9 \
@@ -556,7 +569,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		windows_x86_64_msvc-0.52.6 \
 		winnow-0.7.15 \
 		winnow-1.0.4 \
-		wit-bindgen-0.46.0 \
 		writeable-0.6.4 \
 		wyz-0.5.1 \
 		x25519-dalek-2.0.1 \
