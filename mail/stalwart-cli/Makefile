@@ -1,11 +1,11 @@
 PORTNAME=	stalwart-cli
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.0.0
+DISTVERSION=	2.0.1
 CATEGORIES=	mail
 
 MAINTAINER=	jsi@jules.de
-COMMENT=	Stalwart Mail Server CLI
-WWW=		https://stalw.art/
+COMMENT=	Command line and TUI administration tool for Stalwart
+WWW=		https://stalw.art/docs/management/cli/
 
 LICENSE=		AGPLv3 SELv2
 LICENSE_COMB=		multi
