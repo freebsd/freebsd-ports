@@ -11,7 +11,7 @@ COMMENT=	Python bindings for libgit2
 WWW=		https://www.pygit2.org \
 		https://github.com/libgit2/pygit2
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS} \
