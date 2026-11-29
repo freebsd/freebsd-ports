@@ -201,6 +201,7 @@ share/wasi-sysroot/include/%%TRIPLE%%/wasi/version.h
 share/wasi-sysroot/include/%%TRIPLE%%/wasi/wasip1.h
 share/wasi-sysroot/include/%%TRIPLE%%/wasi/wasip2.h
 share/wasi-sysroot/include/%%TRIPLE%%/wasi/wasip3.h
+share/wasi-sysroot/include/%%TRIPLE%%/wasi/webp2.h
 share/wasi-sysroot/include/%%TRIPLE%%/wchar.h
 share/wasi-sysroot/include/%%TRIPLE%%/wctype.h
 share/wasi-sysroot/lib/%%TRIPLE%%/crt1-command.o
