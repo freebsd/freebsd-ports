@@ -10,7 +10,7 @@ COMMENT=	Common protocol buffer types used by Google APIs
 WWW=		https://github.com/googleapis/common-protos-ruby/tree/main/googleapis-common-protos-types \
 		https://github.com/googleapis/common-protos-ruby
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 RUN_DEPENDS=	rubygem-google-protobuf-gitlab>=3.18<5.0:devel/rubygem-google-protobuf-gitlab
 
