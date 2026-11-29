@@ -11,7 +11,7 @@ WWW=		https://github.com/ruby/erb
 LICENSE=	BSD-2-Clause Ruby
 LICENSE_COMB=	dual
 #LICENSE_FILE_BSD2CLAUSE=${WRKSRC}/BSDL
-LICENSE_FILE_RUBY=	${WRKSRC}/LICENSE.txt
+LICENSE_FILE_Ruby=	${WRKSRC}/LICENSE.txt
 
 RUN_DEPENDS=	rubygem-cgi>=0.3.3:www/rubygem-cgi
 
