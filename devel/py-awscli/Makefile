@@ -1,5 +1,6 @@
 PORTNAME=	awscli
 PORTVERSION=	1.42.44
+PORTREVISION=	1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -24,7 +25,8 @@ USE_PYTHON=	autoplist concurrent distutils
 CPE_VENDOR=	amazon
 CPE_PRODUCT=	aws_command_line_interface
 
-NO_ARCH=	yes
-SUB_FILES=	pkg-message
+CONFLICTS_INSTALL=	py*-awscli2*
+NO_ARCH=		yes
+SUB_FILES=		pkg-message
 
 .include <bsd.port.mk>
