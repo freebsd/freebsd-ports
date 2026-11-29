@@ -1,6 +1,7 @@
 PORTNAME=	comfyui
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.45.4
+PORTREVISION=	1
 CATEGORIES=	misc python # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -14,7 +15,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 # comfy-angle is not available: it ships only prebuilt wheels for Linux/macOS/Windows
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}aiohttp>=3.11.8:www/py-aiohttp@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}alembic>0:databases/py-alembic@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}av>=17.0.0:multimedia/py-av@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}av18>=17.0.0:multimedia/py-av18@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}blake3>0:security/py-blake3@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}comfy-aimdo>=0.6.0:misc/py-comfy-aimdo@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}comfy-kitchen>=0.2.41:misc/py-comfy-kitchen@${PY_FLAVOR} \
