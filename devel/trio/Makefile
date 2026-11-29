@@ -8,7 +8,7 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	Fully matured and stable set of printf and string functions
 WWW=		https://daniel.haxx.se/projects/trio/
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 
 USES=		uidfix
 
