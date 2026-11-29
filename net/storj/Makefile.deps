@@ -1,176 +1,192 @@
 # Generated with `make gomod-vendor'
 GH_TUPLE=	\
-		GoogleCloudPlatform:grpc-gcp-go:grpcgcp/v1.5.0:googlecloudplatform_grpc_gcp_go_grpcgcp/vendor/github.com/GoogleCloudPlatform/grpc-gcp-go \
-		GoogleCloudPlatform:opentelemetry-operations-go:30a01eeaee1c:googlecloudplatform_opentelemetry_operations_go_gcp/vendor/github.com/GoogleCloudPlatform/opentelemetry-operations-go \
+		FiloSottile:edwards25519:v1.2.0:filosottile_edwards25519/vendor/filippo.io/edwards25519 \
+		GoogleCloudPlatform:opentelemetry-operations-go:059f72324436:googlecloudplatform_opentelemetry_operations_go/vendor/github.com/GoogleCloudPlatform/opentelemetry-operations-go \
 		StackExchange:wmi:cbe66965904d:stackexchange_wmi/vendor/github.com/StackExchange/wmi \
 		VividCortex:ewma:v1.2.0:vividcortex_ewma/vendor/github.com/VividCortex/ewma \
 		acarl005:stripansi:5a71ef0e047d:acarl005_stripansi/vendor/github.com/acarl005/stripansi \
 		alessio:shellescape:v1.2.2:alessio_shellescape/vendor/github.com/alessio/shellescape \
-		alicebob:gopher-json:a9ecdc9d1d3a:alicebob_gopher_json/vendor/github.com/alicebob/gopher-json \
-		alicebob:miniredis:v2.13.3:alicebob_miniredis/vendor/github.com/alicebob/miniredis/v2 \
 		andybalholm:brotli:v1.0.6:andybalholm_brotli/vendor/github.com/andybalholm/brotli \
 		apache:arrow:e03105efc38e:apache_arrow/vendor/github.com/apache/arrow/go/v15 \
-		apache:thrift:v0.17.0:apache_thrift/vendor/github.com/apache/thrift \
-		blang:semver:v3.5.1:blang_semver/vendor/github.com/blang/semver \
-		blang:semver:v4.0.0:blang_semver_v4/vendor/github.com/blang/semver/v4 \
+		apache:thrift:v0.25.0:apache_thrift/vendor/github.com/apache/thrift \
+		beorn7:perks:v1.0.1:beorn7_perks/vendor/github.com/beorn7/perks \
 		bmizerany:assert:b7ed37b82869:bmizerany_assert/vendor/github.com/bmizerany/assert \
 		bmkessler:fastdiv:41d5178f2044:bmkessler_fastdiv/vendor/github.com/bmkessler/fastdiv \
 		boombuler:barcode:v1.0.1:boombuler_barcode/vendor/github.com/boombuler/barcode \
 		calebcase:tmpfile:v1.0.3:calebcase_tmpfile/vendor/github.com/calebcase/tmpfile \
 		census-instrumentation:opencensus-go:v0.24.0:census_instrumentation_opencensus_go/vendor/go.opencensus.io \
-		census-instrumentation:opencensus-proto:v0.4.1:census_instrumentation_opencensus_proto/vendor/github.com/census-instrumentation/opencensus-proto \
 		cespare:xxhash:v2.3.0:cespare_xxhash/vendor/github.com/cespare/xxhash/v2 \
-		cloudfoundry:gosigar:v1.1.0:cloudfoundry_gosigar/vendor/github.com/cloudfoundry/gosigar \
-		cncf:xds:6449f94b4d59:cncf_xds_go/vendor/github.com/cncf/xds \
+		cncf:xds:dba9d589def2:cncf_xds_go/vendor/github.com/cncf/xds \
 		coreos:go-oidc:v3.11.0:coreos_go_oidc/vendor/github.com/coreos/go-oidc/v3 \
 		davecgh:go-spew:d8f796af33cc:davecgh_go_spew/vendor/github.com/davecgh/go-spew \
-		dgraph-io:badger:v4.2.0:dgraph_io_badger/vendor/github.com/dgraph-io/badger/v4 \
-		dgraph-io:ristretto:v0.1.1:dgraph_io_ristretto/vendor/github.com/dgraph-io/ristretto \
+		dgraph-io:badger:v4.5.0:dgraph_io_badger/vendor/github.com/dgraph-io/badger/v4 \
+		dgraph-io:ristretto:v2.0.0:dgraph_io_ristretto/vendor/github.com/dgraph-io/ristretto/v2 \
 		dgryski:go-rendezvous:9f7001d12a5f:dgryski_go_rendezvous/vendor/github.com/dgryski/go-rendezvous \
 		dsnet:try:v0.0.3:dsnet_try/vendor/github.com/dsnet/try \
 		dustin:go-humanize:v1.0.1:dustin_go_humanize/vendor/github.com/dustin/go-humanize \
-		envoyproxy:go-control-plane:v0.13.0:envoyproxy_go_control_plane/vendor/github.com/envoyproxy/go-control-plane \
-		envoyproxy:protoc-gen-validate:v1.1.0:envoyproxy_protoc_gen_validate/vendor/github.com/envoyproxy/protoc-gen-validate \
+		elastic:gosigar:v0.14.3:elastic_gosigar/vendor/github.com/elastic/gosigar \
+		envoyproxy:go-control-plane:envoy/v1.37.0:envoyproxy_go_control_plane/vendor/github.com/envoyproxy/go-control-plane \
+		envoyproxy:protoc-gen-validate:v1.3.3:envoyproxy_protoc_gen_validate/vendor/github.com/envoyproxy/protoc-gen-validate \
 		etcd-io:bbolt:v1.3.5:etcd_io_bbolt/vendor/go.etcd.io/bbolt \
+		evanphx:json-patch:v4.12.0:evanphx_json_patch/vendor/gopkg.in/evanphx/json-patch.v4 \
 		fatih:color:v1.15.0:fatih_color/vendor/github.com/fatih/color \
-		felixge:httpsnoop:v1.0.4:felixge_httpsnoop/vendor/github.com/felixge/httpsnoop \
-		flynn:noise:v1.0.0:flynn_noise/vendor/github.com/flynn/noise \
-		fsnotify:fsnotify:v1.7.0:fsnotify_fsnotify/vendor/github.com/fsnotify/fsnotify \
-		go-ini:ini:v1.67.0:go_ini_ini/vendor/gopkg.in/ini.v1 \
-		go-jose:go-jose:v4.0.2:go_jose_go_jose/vendor/github.com/go-jose/go-jose/v4 \
-		go-logr:logr:v1.4.2:go_logr_logr/vendor/github.com/go-logr/logr \
+		felixge:httpsnoop:v1.1.0:felixge_httpsnoop/vendor/github.com/felixge/httpsnoop \
+		flynn:noise:v1.1.0:flynn_noise/vendor/github.com/flynn/noise \
+		fsnotify:fsnotify:v1.9.0:fsnotify_fsnotify/vendor/github.com/fsnotify/fsnotify \
+		go-inf:inf:v0.9.1:go_inf_inf/vendor/gopkg.in/inf.v0 \
+		go-jose:go-jose:v4.1.6:go_jose_go_jose/vendor/github.com/go-jose/go-jose/v4 \
+		go-logr:logr:v1.4.4:go_logr_logr/vendor/github.com/go-logr/logr \
 		go-logr:stdr:v1.2.2:go_logr_stdr/vendor/github.com/go-logr/stdr \
-		go-oauth2:oauth2:v4.4.2:go_oauth2_oauth2/vendor/github.com/go-oauth2/oauth2/v4 \
+		go-oauth2:oauth2:v4.5.4:go_oauth2_oauth2/vendor/github.com/go-oauth2/oauth2/v4 \
 		go-ole:go-ole:v1.2.6:go_ole_go_ole/vendor/github.com/go-ole/go-ole \
-		go-task:slim-sprig:52ccab3ef572:go_task_slim_sprig/vendor/github.com/go-task/slim-sprig \
+		go-openapi:jsonpointer:v1.0.0:go_openapi_jsonpointer/vendor/github.com/go-openapi/jsonpointer \
+		go-openapi:jsonreference:v1.0.0:go_openapi_jsonreference/vendor/github.com/go-openapi/jsonreference \
+		go-openapi:swag:v0.28.0:go_openapi_swag/vendor/github.com/go-openapi/swag \
+		go-sql-driver:mysql:v1.10.0:go_sql_driver_mysql/vendor/github.com/go-sql-driver/mysql \
+		go-viper:mapstructure:v2.5.0:go_viper_mapstructure/vendor/github.com/go-viper/mapstructure/v2 \
 		go-yaml:yaml:v2.4.0:go_yaml_yaml/vendor/gopkg.in/yaml.v2 \
 		go-yaml:yaml:v3.0.1:go_yaml_yaml_1/vendor/gopkg.in/yaml.v3 \
 		goccy:go-json:v0.10.2:goccy_go_json/vendor/github.com/goccy/go-json \
 		gogo:protobuf:v1.3.2:gogo_protobuf/vendor/github.com/gogo/protobuf \
-		golang-jwt:jwt:v3.2.1:golang_jwt_jwt/vendor/github.com/golang-jwt/jwt \
-		golang:crypto:v0.28.0:golang_crypto/vendor/golang.org/x/crypto \
-		golang:exp:7918f672742d:golang_exp/vendor/golang.org/x/exp \
-		golang:glog:v1.2.2:golang_glog/vendor/github.com/golang/glog \
-		golang:groupcache:41bb18bfe9da:golang_groupcache/vendor/github.com/golang/groupcache \
-		golang:mock:v1.6.0:golang_mock/vendor/github.com/golang/mock \
-		golang:mod:v0.20.0:golang_mod/vendor/golang.org/x/mod \
-		golang:net:v0.30.0:golang_net/vendor/golang.org/x/net \
-		golang:oauth2:v0.23.0:golang_oauth2/vendor/golang.org/x/oauth2 \
+		golang-jwt:jwt:v5.3.0:golang_jwt_jwt/vendor/github.com/golang-jwt/jwt/v5 \
+		golang:crypto:v0.58.0:golang_crypto/vendor/golang.org/x/crypto \
+		golang:exp:8a7402abbf56:golang_exp/vendor/golang.org/x/exp \
+		golang:groupcache:2c02b8208cf8:golang_groupcache/vendor/github.com/golang/groupcache \
+		golang:mod:v0.41.0:golang_mod/vendor/golang.org/x/mod \
+		golang:net:v0.62.0:golang_net/vendor/golang.org/x/net \
+		golang:oauth2:v0.36.0:golang_oauth2/vendor/golang.org/x/oauth2 \
 		golang:protobuf:v1.5.4:golang_protobuf/vendor/github.com/golang/protobuf \
 		golang:snappy:v0.0.4:golang_snappy/vendor/github.com/golang/snappy \
-		golang:sync:v0.8.0:golang_sync/vendor/golang.org/x/sync \
-		golang:sys:v0.26.0:golang_sys/vendor/golang.org/x/sys \
-		golang:term:v0.25.0:golang_term/vendor/golang.org/x/term \
-		golang:text:v0.19.0:golang_text/vendor/golang.org/x/text \
-		golang:time:v0.7.0:golang_time/vendor/golang.org/x/time \
-		golang:tools:v0.24.0:golang_tools/vendor/golang.org/x/tools \
+		golang:sync:v0.24.0:golang_sync/vendor/golang.org/x/sync \
+		golang:sys:v0.49.0:golang_sys/vendor/golang.org/x/sys \
+		golang:telemetry:ed294f943157:golang_telemetry/vendor/golang.org/x/telemetry \
+		golang:term:v0.47.0:golang_term/vendor/golang.org/x/term \
+		golang:text:v0.43.0:golang_text/vendor/golang.org/x/text \
+		golang:time:v0.15.0:golang_time/vendor/golang.org/x/time \
+		golang:tools:v0.51.0:golang_tools/vendor/golang.org/x/tools \
 		golang:xerrors:7835f813f4da:golang_xerrors/vendor/golang.org/x/xerrors \
-		google:cel-spec:v0.16.0:google_cel_spec/vendor/cel.dev/expr \
-		google:flatbuffers:v23.5.26:google_flatbuffers/vendor/github.com/google/flatbuffers \
-		google:go-cmp:v0.6.0:google_go_cmp/vendor/github.com/google/go-cmp \
-		google:go-genproto:5fefd90f89a9:google_go_genproto_1/vendor/google.golang.org/genproto/googleapis/api \
-		google:go-genproto:796eee8c2d53:google_go_genproto/vendor/google.golang.org/genproto \
+		google:cel-spec:v0.25.2:google_cel_spec/vendor/cel.dev/expr \
+		google:flatbuffers:v24.3.25:google_flatbuffers/vendor/github.com/google/flatbuffers \
+		google:gnostic-models:v0.6.9:google_gnostic_models/vendor/github.com/google/gnostic-models \
+		google:go-cmp:v0.7.0:google_go_cmp/vendor/github.com/google/go-cmp \
+		google:go-genproto:8a89bd6388cc:google_go_genproto_1/vendor/google.golang.org/genproto/googleapis \
+		google:go-genproto:d00831a3d3e7:google_go_genproto/vendor/google.golang.org/genproto \
 		google:gopacket:v1.1.19:google_gopacket/vendor/github.com/google/gopacket \
-		google:pprof:91b7bce49751:google_pprof/vendor/github.com/google/pprof \
-		google:s2a-go:v0.1.8:google_s2a_go/vendor/github.com/google/s2a-go \
+		google:pprof:7023385849c0:google_pprof/vendor/github.com/google/pprof \
+		google:s2a-go:v0.1.9:google_s2a_go/vendor/github.com/google/s2a-go \
 		google:uuid:v1.6.0:google_uuid/vendor/github.com/google/uuid \
-		googleapis:enterprise-certificate-proxy:v0.3.4:googleapis_enterprise_certificate_proxy/vendor/github.com/googleapis/enterprise-certificate-proxy \
-		googleapis:gax-go:v2.13.0:googleapis_gax_go/vendor/github.com/googleapis/gax-go \
-		googleapis:go-sql-spanner:v1.7.4:googleapis_go_sql_spanner/vendor/github.com/googleapis/go-sql-spanner \
-		googleapis:google-api-go-client:v0.201.0:googleapis_google_api_go_client/vendor/google.golang.org/api \
-		googleapis:google-cloud-go:auth/v0.9.8:googleapis_google_cloud_go_auth \
-		googleapis:google-cloud-go:bigquery/v1.63.1:googleapis_google_cloud_go_bigquery \
-		googleapis:google-cloud-go:iam/v1.2.1:googleapis_google_cloud_go_iam \
-		googleapis:google-cloud-go:longrunning/v0.6.1:googleapis_google_cloud_go_longrunning \
-		googleapis:google-cloud-go:monitoring/v1.21.1:googleapis_google_cloud_go_monitoring \
-		googleapis:google-cloud-go:secretmanager/v1.14.1:googleapis_google_cloud_go_secretmanager \
-		googleapis:google-cloud-go:spanner/v1.70.0:googleapis_google_cloud_go_spanner \
-		googleapis:google-cloud-go:v0.116.0:googleapis_google_cloud_go/vendor/cloud.google.com/go \
-		googleapis:google-cloud-go:v0.4.0:googleapis_google_cloud_go_profiler/vendor/cloud.google.com/go/profiler \
+		googleapis:enterprise-certificate-proxy:v0.3.14:googleapis_enterprise_certificate_proxy/vendor/github.com/googleapis/enterprise-certificate-proxy \
+		googleapis:gax-go:v2.21.0:googleapis_gax_go/vendor/github.com/googleapis/gax-go \
+		googleapis:google-api-go-client:v0.274.0:googleapis_google_api_go_client/vendor/google.golang.org/api \
+		googleapis:google-cloud-go:auth/v0.19.0:googleapis_google_cloud_go_auth \
+		googleapis:google-cloud-go:v0.123.0:googleapis_google_cloud_go/vendor/cloud.google.com/go \
 		gorilla:mux:v1.8.0:gorilla_mux/vendor/github.com/gorilla/mux \
-		gorilla:schema:v1.2.0:gorilla_schema/vendor/github.com/gorilla/schema \
-		grpc:grpc-go:v1.67.1:grpc_grpc_go/vendor/google.golang.org/grpc \
-		hashicorp:hcl:v1.0.0:hashicorp_hcl/vendor/github.com/hashicorp/hcl \
+		gorilla:schema:v1.4.1:gorilla_schema/vendor/github.com/gorilla/schema \
+		grpc:grpc-go:v1.83.2:grpc_grpc_go/vendor/google.golang.org/grpc \
 		inconshreveable:mousetrap:v1.1.0:inconshreveable_mousetrap/vendor/github.com/inconshreveable/mousetrap \
 		jackc:pgerrcode:a0d42d470451:jackc_pgerrcode/vendor/github.com/jackc/pgerrcode \
-		jackc:pgio:v1.0.0:jackc_pgio/vendor/github.com/jackc/pgio \
 		jackc:pgpassfile:v1.0.0:jackc_pgpassfile/vendor/github.com/jackc/pgpassfile \
-		jackc:pgproto3:v2.3.2:jackc_pgproto3/vendor/github.com/jackc/pgproto3/v2 \
-		jackc:pgservicefile:091c0ba34f0a:jackc_pgservicefile/vendor/github.com/jackc/pgservicefile \
-		jackc:pgtype:v1.14.1:jackc_pgtype/vendor/github.com/jackc/pgtype \
-		jackc:pgx:v4.15.0:jackc_pgx/vendor/github.com/jackc/pgx/v4 \
-		jackc:pgx:v5.6.0:jackc_pgx/vendor/github.com/jackc/pgx/v5 \
-		jackc:puddle:v2.2.1:jackc_puddle/vendor/github.com/jackc/puddle/v2 \
+		jackc:pgservicefile:5a60cdf6a761:jackc_pgservicefile/vendor/github.com/jackc/pgservicefile \
+		jackc:pgx:v5.11.0:jackc_pgx/vendor/github.com/jackc/pgx/v5 \
+		jackc:puddle:v2.2.2:jackc_puddle/vendor/github.com/jackc/puddle/v2 \
+		json-iterator:go:v1.1.12:json_iterator_go/vendor/github.com/json-iterator/go \
 		jtolds:monkit-hw:141a0da276b3:jtolds_monkit_hw/vendor/github.com/jtolds/monkit-hw/v2 \
 		jtolds:tracetagger:v2.0.0-rc5:jtolds_tracetagger/vendor/github.com/jtolds/tracetagger/v2 \
-		jtolio:crawlspace:3ec5cc6b36c5:jtolio_crawlspace/vendor/github.com/jtolio/crawlspace \
+		jtolio:crawlspace:69abbbe5a93f:jtolio_crawlspace/vendor/github.com/jtolio/crawlspace \
 		jtolio:mito:d78ef06bb77b:jtolio_mito/vendor/github.com/jtolio/mito \
-		jtolio:noiseconn:88105e6c8ac6:jtolio_noiseconn/vendor/github.com/jtolio/noiseconn \
-		klauspost:compress:v1.17.7:klauspost_compress/vendor/github.com/klauspost/compress \
+		jtolio:noiseconn:f6d9ecbf1de7:jtolio_noiseconn/vendor/github.com/jtolio/noiseconn \
+		klauspost:compress:v1.18.7:klauspost_compress/vendor/github.com/klauspost/compress \
 		klauspost:cpuid:v2.2.5:klauspost_cpuid/vendor/github.com/klauspost/cpuid/v2 \
 		kr:pretty:v0.3.1:kr_pretty/vendor/github.com/kr/pretty \
 		kr:text:v0.2.0:kr_text/vendor/github.com/kr/text \
+		kubernetes-sigs:json:9aa6b5e7a4b3:kubernetes_sigs_json/vendor/sigs.k8s.io/json \
+		kubernetes-sigs:randfill:v1.0.0:kubernetes_sigs_randfill/vendor/sigs.k8s.io/randfill \
+		kubernetes-sigs:structured-merge-diff:v4.6.0:kubernetes_sigs_structured_merge_diff/vendor/sigs.k8s.io/structured-merge-diff/v4 \
+		kubernetes-sigs:yaml:v1.4.0:kubernetes_sigs_yaml/vendor/sigs.k8s.io/yaml \
+		kubernetes:api:v0.33.3:kubernetes_api/vendor/k8s.io/api \
+		kubernetes:apimachinery:v0.33.3:kubernetes_apimachinery/vendor/k8s.io/apimachinery \
+		kubernetes:client-go:v0.33.3:kubernetes_client_go/vendor/k8s.io/client-go \
+		kubernetes:klog:v2.130.1:kubernetes_klog/vendor/k8s.io/klog/v2 \
+		kubernetes:kube-openapi:c8a335a9a2ff:kubernetes_kube_openapi/vendor/k8s.io/kube-openapi \
+		kubernetes:utils:3ea5e8cea738:kubernetes_utils/vendor/k8s.io/utils \
+		linkedin:goavro:v2.13.1:linkedin_goavro/vendor/github.com/linkedin/goavro/v2 \
 		loov:hrtime:v1.0.3:loov_hrtime/vendor/github.com/loov/hrtime \
-		magiconair:properties:v1.8.7:magiconair_properties/vendor/github.com/magiconair/properties \
 		mattn:go-colorable:v0.1.13:mattn_go_colorable/vendor/github.com/mattn/go-colorable \
 		mattn:go-isatty:v0.0.19:mattn_go_isatty/vendor/github.com/mattn/go-isatty \
 		mattn:go-runewidth:v0.0.15:mattn_go_runewidth/vendor/github.com/mattn/go-runewidth \
-		mattn:go-sqlite3:v1.14.19:mattn_go_sqlite3/vendor/github.com/mattn/go-sqlite3 \
-		mitchellh:mapstructure:v1.5.0:mitchellh_mapstructure/vendor/github.com/mitchellh/mapstructure \
+		mattn:go-sqlite3:v1.14.28:mattn_go_sqlite3/vendor/github.com/mattn/go-sqlite3 \
+		modern-go:concurrent:bacd9c7ef1dd:modern_go_concurrent/vendor/github.com/modern-go/concurrent \
+		modern-go:reflect2:v1.0.2:modern_go_reflect2/vendor/github.com/modern-go/reflect2 \
+		munnerz:goautoneg:a7dc8b61c822:munnerz_goautoneg/vendor/github.com/munnerz/goautoneg \
+		natefinch:lumberjack:v2.2.1:natefinch_lumberjack/vendor/gopkg.in/natefinch/lumberjack.v2 \
 		nsf:jsondiff:f29ed568f4ce:nsf_jsondiff/vendor/github.com/nsf/jsondiff \
 		nsf:termbox-go:38ba6e5628f1:nsf_termbox_go/vendor/github.com/nsf/termbox-go \
-		onsi:ginkgo:v2.9.5:onsi_ginkgo/vendor/github.com/onsi/ginkgo/v2 \
-		open-telemetry:opentelemetry-go-contrib:fc25f67729cd:open_telemetry_opentelemetry_go_contrib/vendor/go.opentelemetry.io/contrib \
-		open-telemetry:opentelemetry-go:v1.29.0:open_telemetry_opentelemetry_go/vendor/go.opentelemetry.io/otel \
+		open-telemetry:opentelemetry-go-contrib:c8a87a60ba1b:open_telemetry_opentelemetry_go_contrib_2/vendor/go.opentelemetry.io/contrib \
+		open-telemetry:opentelemetry-go-instrumentation:sdk/v1.2.1:open_telemetry_opentelemetry_go_instrumentation/vendor/go.opentelemetry.io/auto \
+		open-telemetry:opentelemetry-go:v1.47.0:open_telemetry_opentelemetry_go/vendor/go.opentelemetry.io/otel \
+		open-telemetry:opentelemetry-proto-go:v1.11.0:open_telemetry_opentelemetry_proto_go/vendor/go.opentelemetry.io/proto/otlp \
+		opentracing:opentracing-go:v1.2.0:opentracing_opentracing_go/vendor/github.com/opentracing/opentracing-go \
 		oschwald:maxminddb-golang:v1.12.0:oschwald_maxminddb_golang/vendor/github.com/oschwald/maxminddb-golang \
-		pelletier:go-toml:v2.1.0:pelletier_go_toml/vendor/github.com/pelletier/go-toml/v2 \
+		pelletier:go-toml:v2.2.4:pelletier_go_toml/vendor/github.com/pelletier/go-toml/v2 \
 		pierrec:lz4:v4.1.18:pierrec_lz4/vendor/github.com/pierrec/lz4/v4 \
+		pingcap:errors:9687c2b0f87c:pingcap_errors/vendor/github.com/pingcap/errors \
+		pingcap:failpoint:b51a646c7c86:pingcap_failpoint/vendor/github.com/pingcap/failpoint \
+		pingcap:kvproto:b41e86365ce0:pingcap_kvproto/vendor/github.com/pingcap/kvproto \
+		pingcap:log:ca232912c9f3:pingcap_log/vendor/github.com/pingcap/log \
 		pkg:errors:v0.9.1:pkg_errors/vendor/github.com/pkg/errors \
 		planetscale:vtprotobuf:0393e58bdf10:planetscale_vtprotobuf/vendor/github.com/planetscale/vtprotobuf \
-		pmezard:go-difflib:5d4384ee4fb2:pmezard_go_difflib/vendor/github.com/pmezard/go-difflib \
 		pquerna:otp:v1.3.0:pquerna_otp/vendor/github.com/pquerna/otp \
-		protocolbuffers:protobuf-go:v1.35.1:protocolbuffers_protobuf_go/vendor/google.golang.org/protobuf \
-		quic-go:qtls-go1-20:v0.4.1:quic_go_qtls_go1_20/vendor/github.com/quic-go/qtls-go1-20 \
-		quic-go:quic-go:v0.40.1:quic_go_quic_go/vendor/github.com/quic-go/quic-go \
-		redis:go-redis:v9.5.1:redis_go_redis/vendor/github.com/redis/go-redis/v9 \
+		prometheus:client_golang:v1.23.2:prometheus_client_golang/vendor/github.com/prometheus/client_golang \
+		prometheus:client_model:v0.6.2:prometheus_client_model/vendor/github.com/prometheus/client_model \
+		prometheus:common:v0.66.1:prometheus_common/vendor/github.com/prometheus/common \
+		prometheus:procfs:v0.16.1:prometheus_procfs/vendor/github.com/prometheus/procfs \
+		protocolbuffers:protobuf-go:v1.36.12:protocolbuffers_protobuf_go/vendor/google.golang.org/protobuf \
+		quic-go:quic-go:v0.60.0:quic_go_quic_go/vendor/github.com/quic-go/quic-go \
+		redis:go-redis:v9.18.0:redis_go_redis/vendor/github.com/redis/go-redis/v9 \
 		rivo:uniseg:v0.4.7:rivo_uniseg/vendor/github.com/rivo/uniseg \
-		rogpeppe:go-internal:v1.12.0:rogpeppe_go_internal/vendor/github.com/rogpeppe/go-internal \
-		sagikazarmark:locafero:v0.4.0:sagikazarmark_locafero/vendor/github.com/sagikazarmark/locafero \
-		sagikazarmark:slog-shim:v0.1.0:sagikazarmark_slog_shim/vendor/github.com/sagikazarmark/slog-shim \
+		rogpeppe:go-internal:v1.14.1:rogpeppe_go_internal/vendor/github.com/rogpeppe/go-internal \
+		sagikazarmark:locafero:v0.11.0:sagikazarmark_locafero/vendor/github.com/sagikazarmark/locafero \
 		segmentio:analytics-go:v3.1.0:segmentio_analytics_go/vendor/gopkg.in/segmentio/analytics-go.v3 \
 		segmentio:backo-go:23eae7c10bd3:segmentio_backo_go/vendor/github.com/segmentio/backo-go \
 		shirou:gopsutil:v3.21.3:shirou_gopsutil/vendor/github.com/shirou/gopsutil \
-		shopspring:decimal:v1.2.0:shopspring_decimal/vendor/github.com/shopspring/decimal \
-		sourcegraph:conc:v0.3.0:sourcegraph_conc/vendor/github.com/sourcegraph/conc \
-		spacemonkeygo:monkit:v3.0.23:spacemonkeygo_monkit/vendor/github.com/spacemonkeygo/monkit/v3 \
+		shopspring:decimal:v1.4.0:shopspring_decimal/vendor/github.com/shopspring/decimal \
+		sourcegraph:conc:5f936abd7ae8:sourcegraph_conc/vendor/github.com/sourcegraph/conc \
+		spacemonkeygo:monkit:706ad4b46206:spacemonkeygo_monkit/vendor/github.com/spacemonkeygo/monkit/v3 \
 		spacemonkeygo:spacelog:2296661a0572:spacemonkeygo_spacelog/vendor/github.com/spacemonkeygo/spacelog \
 		spacemonkeygo:tlshowdy:8fa2cec1d7cd:spacemonkeygo_tlshowdy/vendor/github.com/spacemonkeygo/tlshowdy \
-		spf13:afero:v1.11.0:spf13_afero/vendor/github.com/spf13/afero \
-		spf13:cast:v1.6.0:spf13_cast/vendor/github.com/spf13/cast \
-		spf13:cobra:v1.8.0:spf13_cobra/vendor/github.com/spf13/cobra \
-		spf13:pflag:v1.0.5:spf13_pflag/vendor/github.com/spf13/pflag \
-		spf13:viper:v1.18.2:spf13_viper/vendor/github.com/spf13/viper \
-		storj:common:6b3c20bcf19b:storj_common/vendor/storj.io/common \
-		storj:drpc:0075ac871661:storj_drpc/vendor/storj.io/drpc \
-		storj:eventkit:1d9596fee086:storj_eventkit/vendor/storj.io/eventkit \
-		storj:infectious:v0.0.2:storj_infectious/vendor/storj.io/infectious \
-		storj:monkit-jaeger:52b0792fa6cd:storj_monkit_jaeger/vendor/storj.io/monkit-jaeger \
-		storj:picobuf:v0.0.3:storj_picobuf/vendor/storj.io/picobuf \
-		storj:uplink:61d511a04894:storj_uplink/vendor/storj.io/uplink \
-		stretchr:testify:v1.9.0:stretchr_testify/vendor/github.com/stretchr/testify \
-		stripe:stripe-go:v75.8.0:stripe_stripe_go/vendor/github.com/stripe/stripe-go/v75 \
+		spf13:afero:v1.15.0:spf13_afero/vendor/github.com/spf13/afero \
+		spf13:cast:v1.10.0:spf13_cast/vendor/github.com/spf13/cast \
+		spf13:cobra:v1.10.2:spf13_cobra/vendor/github.com/spf13/cobra \
+		spf13:pflag:v1.0.10:spf13_pflag/vendor/github.com/spf13/pflag \
+		spf13:viper:v1.21.0:spf13_viper/vendor/github.com/spf13/viper \
+		spiffe:go-spiffe:v2.7.0:spiffe_go_spiffe/vendor/github.com/spiffe/go-spiffe/v2 \
+		storj:common:599033c90265:storj_common/vendor/storj.io/common \
+		storj:drpc:v1.1.0:storj_drpc/vendor/storj.io/drpc \
+		storj:eventkit:170ec15e6f3f:storj_eventkit/vendor/storj.io/eventkit \
+		storj:infectious:v1.0.1:storj_infectious/vendor/storj.io/infectious \
+		storj:minmaxheap:1e24a6fe9c16:storj_minmaxheap/vendor/storj.io/minmaxheap \
+		storj:monkit-jaeger:1200d4f8f72d:storj_monkit_jaeger/vendor/storj.io/monkit-jaeger \
+		storj:picobuf:v0.0.4:storj_picobuf/vendor/storj.io/picobuf \
+		storj:uplink:764fb8b1e07d:storj_uplink/vendor/storj.io/uplink \
+		stretchr:testify:v1.12.1:stretchr_testify/vendor/github.com/stretchr/testify \
+		stripe:stripe-go:v81.3.1:stripe_stripe_go/vendor/github.com/stripe/stripe-go/v81 \
 		subosito:gotenv:v1.6.0:subosito_gotenv/vendor/github.com/subosito/gotenv \
+		tikv:pd:d71c0396ac26:tikv_pd/vendor/github.com/tikv/pd \
 		tklauser:go-sysconf:v0.3.4:tklauser_go_sysconf/vendor/github.com/tklauser/go-sysconf \
 		tklauser:numcpus:v0.2.1:tklauser_numcpus/vendor/github.com/tklauser/numcpus \
-		uber-go:mock:v0.3.0:uber_go_mock/vendor/go.uber.org/mock \
-		uber-go:multierr:v1.10.0:uber_go_multierr/vendor/go.uber.org/multierr \
-		uber-go:zap:v1.27.0:uber_go_zap/vendor/go.uber.org/zap \
+		uber-go:atomic:v1.11.0:uber_go_atomic/vendor/go.uber.org/atomic \
+		uber-go:mock:v0.5.2:uber_go_mock/vendor/go.uber.org/mock \
+		uber-go:multierr:v1.11.0:uber_go_multierr/vendor/go.uber.org/multierr \
+		uber-go:zap:v1.28.0:uber_go_zap/vendor/go.uber.org/zap \
 		vbauerster:mpb:v8.4.0:vbauerster_mpb/vendor/github.com/vbauerster/mpb/v8 \
+		x448:float16:v0.8.4:x448_float16/vendor/github.com/x448/float16 \
 		xtgo:uuid:a0b114877d4c:xtgo_uuid/vendor/github.com/xtgo/uuid \
-		yuin:gopher-lua:ab39c6098bdb:yuin_gopher_lua/vendor/github.com/yuin/gopher-lua \
+		yaml:go-yaml:v2.4.2:yaml_go_yaml/vendor/go.yaml.in/yaml/v2 \
+		yaml:go-yaml:v3.0.5:yaml_go_yaml_1/vendor/go.yaml.in/yaml/v3 \
+		yuin:gopher-lua:v1.1.1:yuin_gopher_lua/vendor/github.com/yuin/gopher-lua \
 		zeebo:admission:v3.0.3:zeebo_admission/vendor/github.com/zeebo/admission/v3 \
 		zeebo:assert:v1.3.1:zeebo_assert/vendor/github.com/zeebo/assert \
-		zeebo:blake3:v0.2.3:zeebo_blake3/vendor/github.com/zeebo/blake3 \
+		zeebo:blake3:v0.2.4:zeebo_blake3/vendor/github.com/zeebo/blake3 \
 		zeebo:clingy:906be850f10d:zeebo_clingy/vendor/github.com/zeebo/clingy \
 		zeebo:errs:v1.4.0:zeebo_errs/vendor/github.com/zeebo/errs \
 		zeebo:errs:v2.0.5:zeebo_errs_v2/vendor/github.com/zeebo/errs/v2 \
@@ -178,7 +194,7 @@ GH_TUPLE=	\
 		zeebo:goof:e9457bc94477:zeebo_goof/vendor/github.com/zeebo/goof \
 		zeebo:incenc:0d92902eec54:zeebo_incenc/vendor/github.com/zeebo/incenc \
 		zeebo:ini:cc8fbd8d9599:zeebo_ini/vendor/github.com/zeebo/ini \
-		zeebo:mwc:v0.0.4:zeebo_mwc/vendor/github.com/zeebo/mwc \
+		zeebo:mwc:v0.0.7:zeebo_mwc/vendor/github.com/zeebo/mwc \
 		zeebo:structs:f2db46069602:zeebo_structs/vendor/github.com/zeebo/structs \
 		zeebo:sudo:v1.0.2:zeebo_sudo/vendor/github.com/zeebo/sudo \
 		zeebo:xxh3:v1.0.2:zeebo_xxh3/vendor/github.com/zeebo/xxh3 \
@@ -188,3 +204,6 @@ post-extract:
 .for d in arrow internal
 	@${LN} -s go/${d} ${WRKSRC_apache_arrow}
 .endfor
+	@${RM} -r ${WRKSRC}/vendor/cloud.google.com/go/auth
+	@${RLN} ${WRKSRC_googleapis_google_cloud_go_auth}/auth ${WRKSRC}/vendor/cloud.google.com/go
+	@${LN} -sf ${FILESDIR}/modules.txt ${WRKSRC}/vendor
