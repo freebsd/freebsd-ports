@@ -1,5 +1,5 @@
 PORTNAME=	freebsd-man
-PORTVERSION=	20261008
+PORTVERSION=	20261121
 CATEGORIES=	russian docs
 
 MAINTAINER=	vladlen@FreeBSD.org
@@ -8,7 +8,7 @@ WWW=		https://github.com/freebsd-doc-ru/freebsd-man-ru
 
 LICENSE=	BSD2CLAUSE
 
-FLAVORS=	current 15_0 15_1 15_2 stable15
+FLAVORS=	current 14_4 14_5 14_6 15_0 15_1 15_2 stable14 stable15
 FLAVOR?=	${FLAVORS:[1]}
 
 .for f in ${FLAVORS}
@@ -27,13 +27,17 @@ SUB_LIST=	MANPREFIX=${MANPREFIX}
 
 MANPREFIX=	${PREFIX}/share/man/${MANLANG}
 MANLANG=	ru.UTF-8
-MANCATS=	man1 man8
+MANCATS=	man1 man2 man5 man7 man8
 
-current_GH_TAGNAME=	ru_main-3
-15_0_GH_TAGNAME=	ru_releng/15.0-3
-15_1_GH_TAGNAME=	ru_releng/15.1-3
-15_2_GH_TAGNAME=	ru_releng/15.2-3
-stable15_GH_TAGNAME=	ru_stable/15-3
+current_GH_TAGNAME=	ru_main-4
+14_4_GH_TAGNAME=	ru_releng/14.4-4
+14_5_GH_TAGNAME=	ru_releng/14.5-4
+14_6_GH_TAGNAME=	ru_releng/14.6-4
+15_0_GH_TAGNAME=	ru_releng/15.0-4
+15_1_GH_TAGNAME=	ru_releng/15.1-4
+15_2_GH_TAGNAME=	ru_releng/15.2-4
+stable14_GH_TAGNAME=	ru_stable/14-4
+stable15_GH_TAGNAME=	ru_stable/15-4
 
 .ifmake makesum
 .for f in ${FLAVORS}
