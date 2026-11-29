@@ -8,7 +8,7 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	Paranoid DNS resolver
 WWW=		https://metacpan.org/release/Net-DNS-Paranoid
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-only
 LICENSE_COMB=	dual
 LICENSE_FILE_ART10=	${WRKSRC}/LICENSE
 LICENSE_FILE_GPLv1+ =	${WRKSRC}/LICENSE
