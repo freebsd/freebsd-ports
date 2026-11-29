@@ -1,6 +1,6 @@
---- CMakeLists.txt	2026-09-26
-+++ CMakeLists.txt	2026-09-26 15:06:30 -0400
-@@ -34,7 +34,4 @@
+--- CMakeLists.txt	2026-11-28
++++ CMakeLists.txt	2026-11-28 18:31:29 -0500
+@@ -35,7 +35,4 @@
  endif()
  
 -set(Purple_DIR "scripts/purple-cmake" CACHE PATH "Where to find purple-config.cmake")
@@ -8,16 +8,16 @@
 -
  message(STATUS "PURPLE_INCLUDE_DIRS: ${PURPLE_INCLUDE_DIRS}")
  message(STATUS "PURPLE_LIBRARY_DIRS: ${PURPLE_LIBRARY_DIRS}")
-@@ -53,4 +50,2 @@
+@@ -54,4 +51,2 @@
  
  install(DIRECTORY "assets/pixmaps" DESTINATION "${PURPLE_DATA_DIR}" FILES_MATCHING PATTERN "*.png")
 -
 -include(scripts/cpack.cmake)
---- go.mod.in	2026-09-26
-+++ go.mod.in	2026-09-26 15:06:30 -0400
+--- go.mod.in	2026-11-28
++++ go.mod.in	2026-11-28 18:31:29 -0500
 @@ -2,11 +2,2 @@
  
- go 1.27.0
+ go 1.27.2
 -
 -require (
 -	github.com/alfg/mp4 v0.0.0-20210728035756-55ea58c08aeb
@@ -27,8 +27,8 @@
 -	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
 -	go.mau.fi/whatsmeow latest
 -)
---- scripts/go.cmake	2026-09-26
-+++ scripts/go.cmake	2026-09-26 15:06:30 -0400
+--- scripts/go.cmake	2026-11-28
++++ scripts/go.cmake	2026-11-28 18:31:29 -0500
 @@ -17,5 +17,4 @@
    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
    COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_SOURCE_DIR}/go.mod.in" "${CMAKE_SOURCE_DIR}/go.mod"
