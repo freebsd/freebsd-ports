@@ -1,0 +1,22 @@
+--- pyproject.toml.orig	2026-11-29 06:27:35 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=77.0.0"]
++requires = ["setuptools>=63.0.0"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -7,11 +7,7 @@ readme = "README.md"
+ version = "0.22.1"
+ description = "Python client for the Prometheus monitoring system."
+ readme = "README.md"
+-license = "Apache-2.0 AND BSD-2-Clause"
+-license-files = [
+-	"LICENSE",
+-	"NOTICE",
+-]
++license = { text = "Apache-2.0 AND BSD-2-Clause" }
+ requires-python = ">=3.9"
+ authors = [
+     { name = "The Prometheus Authors", email = "prometheus-developers@googlegroups.com" },
