@@ -1,6 +1,6 @@
 PORTNAME=	amazon-ssm-plugin
 DISTVERSION=	1.2.896.0
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	nork@FreeBSD.org
@@ -10,7 +10,13 @@ WWW=		https://github.com/aws/session-manager-plugin/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-RUN_DEPENDS=	aws:devel/py-awscli@${PY_FLAVOR}
+FLAVORS=	awscli2 awscli1
+FLAVOR?=	${FLAVORS:[1]}
+
+awscli1_PKGNAMESUFFIX=	-awscli1
+
+awscli1_RUN_DEPENDS=	aws:devel/py-awscli@${PY_FLAVOR}
+awscli2_RUN_DEPENDS=	aws:devel/py-awscli2@${PY_FLAVOR}
 
 USES=		go python:env
 USE_GITHUB=	yes
