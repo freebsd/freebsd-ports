@@ -1,6 +1,8 @@
 PORTNAME=	ipcalc
 DISTVERSION=	1.2.0
+PORTREVISION=	1
 CATEGORIES=	net-mgmt
+MASTER_SITES=	https://gitlab.com/${PORTNAME}/${PORTNAME}/-/releases/${DISTVERSION}/downloads/
 PKGNAMEPREFIX=	gnu-
 
 MAINTAINER=	ehaupt@FreeBSD.org
@@ -10,8 +12,7 @@ WWW=		https://gitlab.com/ipcalc/ipcalc/
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		localbase meson pkgconfig
-USE_GITLAB=	yes
+USES=		localbase meson pkgconfig tar:xz
 MESON_ARGS=	-Duse_geoip=disabled
 
 CONFLICTS_INSTALL=	ipcalc
