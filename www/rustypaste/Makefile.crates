@@ -1,44 +1,40 @@
 CARGO_CRATES=	actix-codec-0.5.2 \
-		actix-files-0.7.0 \
-		actix-http-3.13.3 \
+		actix-files-0.7.4 \
+		actix-http-3.20.3 \
 		actix-macros-0.2.4 \
-		actix-multipart-0.8.1 \
-		actix-multipart-derive-0.8.0 \
+		actix-multipart-0.8.6 \
+		actix-multipart-derive-0.8.1 \
 		actix-router-0.5.4 \
-		actix-rt-2.13.0 \
-		actix-server-2.7.0 \
+		actix-rt-2.15.0 \
+		actix-server-2.9.5 \
 		actix-service-2.0.3 \
-		actix-tls-3.5.0 \
+		actix-tls-3.6.0 \
 		actix-utils-3.0.1 \
-		actix-web-4.15.0 \
-		actix-web-codegen-4.3.0 \
+		actix-web-4.18.2 \
+		actix-web-codegen-4.5.0 \
 		actix-web-grants-4.1.2 \
 		adler2-2.0.1 \
-		ahash-0.7.8 \
 		aho-corasick-1.1.4 \
-		alloc-no-stdlib-2.0.4 \
-		alloc-stdlib-0.2.4 \
+		alloc-no-stdlib-3.0.0 \
+		alloc-stdlib-0.3.0 \
 		argon2-0.6.0 \
 		arraydeque-0.5.1 \
 		arrayvec-0.7.8 \
 		autocfg-1.5.1 \
-		awc-3.8.2 \
+		awc-3.11.0 \
 		base64-0.22.1 \
 		base64-0.23.1 \
 		base64ct-1.8.3 \
 		bitflags-1.3.2 \
 		bitflags-2.13.1 \
-		bitvec-1.1.1 \
 		blake2-0.11.0 \
 		block-buffer-0.12.1 \
 		borsh-1.8.0 \
 		borsh-derive-1.8.0 \
-		brotli-8.0.4 \
-		brotli-decompressor-5.0.3 \
+		brotli-9.1.1 \
+		brotli-decompressor-6.3.0 \
 		bumpalo-3.20.3 \
-		byte-unit-5.2.5 \
-		bytecheck-0.6.12 \
-		bytecheck_derive-0.6.12 \
+		byte-unit-5.2.6 \
 		bytes-1.12.1 \
 		bytesize-2.4.2 \
 		bytestring-1.5.1 \
@@ -47,7 +43,7 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		cfg_aliases-0.2.2 \
 		chacha20-0.10.1 \
 		cmov-0.5.4 \
-		config-0.15.25 \
+		config-0.15.27 \
 		const-oid-0.10.2 \
 		convert_case-0.10.0 \
 		cookie-0.16.2 \
@@ -56,13 +52,13 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		crossbeam-channel-0.5.16 \
 		crossbeam-utils-0.8.22 \
 		crypto-common-0.2.2 \
-		ctutils-0.4.2 \
+		ctutils-0.4.5 \
 		darling-0.20.11 \
-		darling-0.23.0 \
+		darling-0.24.1 \
 		darling_core-0.20.11 \
-		darling_core-0.23.0 \
+		darling_core-0.24.1 \
 		darling_macro-0.20.11 \
-		darling_macro-0.23.0 \
+		darling_macro-0.24.1 \
 		deranged-0.5.8 \
 		derive_more-2.1.1 \
 		derive_more-impl-2.1.1 \
@@ -84,7 +80,6 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		foreign-types-shared-0.1.1 \
 		form_urlencoded-1.2.2 \
 		fsevent-sys-4.1.0 \
-		funty-2.0.0 \
 		futures-core-0.3.34 \
 		futures-macro-0.3.34 \
 		futures-sink-0.3.34 \
@@ -95,14 +90,13 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		getrandom-0.4.3 \
 		glob-0.3.4 \
 		h2-0.3.27 \
-		hashbrown-0.12.3 \
 		hashbrown-0.16.1 \
 		hashbrown-0.17.1 \
 		hashlink-0.11.1 \
 		hotwatch-0.5.0 \
 		http-0.2.12 \
 		http-1.4.2 \
-		http-range-0.1.5 \
+		http-range-0.1.6 \
 		httparse-1.10.1 \
 		httpdate-1.0.3 \
 		humantime-2.4.0 \
@@ -118,7 +112,6 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		ident_case-1.0.1 \
 		idna-1.1.0 \
 		idna_adapter-1.2.2 \
-		impl-more-0.1.9 \
 		impl-more-0.3.5 \
 		indexmap-2.14.0 \
 		infer-0.22.0 \
@@ -126,12 +119,11 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		inotify-sys-0.1.8 \
 		itoa-1.0.18 \
 		jobserver-0.1.35 \
-		js-sys-0.3.103 \
 		kqueue-1.2.0 \
 		kqueue-sys-1.1.2 \
 		language-tags-0.3.2 \
-		lazy-regex-3.6.1 \
-		lazy-regex-proc_macros-3.6.1 \
+		lazy-regex-3.6.2 \
+		lazy-regex-proc_macros-3.6.2 \
 		lazy_static-1.5.0 \
 		libc-0.2.189 \
 		linux-raw-sys-0.12.1 \
@@ -142,7 +134,7 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		log-0.4.33 \
 		matchers-0.2.0 \
 		memchr-2.8.3 \
-		mime-0.3.17 \
+		mime-0.3.18 \
 		mime_guess-2.0.5 \
 		miniz_oxide-0.8.9 \
 		mio-0.8.11 \
@@ -173,15 +165,12 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		proc-macro-crate-3.5.0 \
 		proc-macro2-1.0.107 \
 		protect-endpoints-proc-macro-0.4.0 \
-		ptr_meta-0.1.4 \
-		ptr_meta_derive-0.1.4 \
 		quote-1.0.47 \
 		r-efi-5.3.0 \
 		r-efi-6.0.0 \
-		radium-0.7.0 \
 		rand-0.8.7 \
 		rand-0.9.5 \
-		rand-0.10.2 \
+		rand-0.10.3 \
 		rand_chacha-0.3.1 \
 		rand_chacha-0.9.0 \
 		rand_core-0.6.4 \
@@ -194,22 +183,18 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		regex-automata-0.4.16 \
 		regex-lite-0.1.9 \
 		regex-syntax-0.8.11 \
-		rend-0.4.2 \
 		ring-0.17.14 \
-		rkyv-0.7.46 \
-		rkyv_derive-0.7.46 \
-		rust_decimal-1.42.1 \
+		rust_decimal-1.43.0 \
 		rustc_version-0.4.1 \
 		rustix-1.1.4 \
-		rustls-0.23.43 \
+		rustls-0.23.46 \
 		rustls-pki-types-1.15.1 \
-		rustls-webpki-0.103.13 \
+		rustls-webpki-0.103.16 \
 		rustversion-1.0.23 \
 		ryu-1.0.23 \
 		same-file-1.0.6 \
 		schemars-1.2.1 \
 		scopeguard-1.2.0 \
-		seahash-4.1.0 \
 		semver-1.0.28 \
 		serde-1.0.229 \
 		serde_core-1.0.229 \
@@ -224,27 +209,22 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		shlex-2.0.1 \
 		signal-hook-registry-1.4.8 \
 		simd-adler32-0.3.10 \
-		simdutf8-0.1.5 \
 		slab-0.4.12 \
 		smallvec-1.15.2 \
 		socket2-0.6.5 \
 		stable_deref_trait-1.2.1 \
 		strsim-0.11.1 \
 		subtle-2.6.1 \
-		syn-1.0.109 \
 		syn-2.0.119 \
 		syn-3.0.3 \
 		synstructure-0.13.2 \
-		tap-1.0.1 \
 		tempfile-3.27.0 \
 		thread_local-1.1.10 \
 		time-0.3.54 \
 		time-core-0.1.9 \
 		time-macros-0.2.32 \
 		tinystr-0.8.3 \
-		tinyvec-1.12.0 \
-		tinyvec_macros-0.1.1 \
-		tokio-1.53.1 \
+		tokio-1.54.1 \
 		tokio-openssl-0.6.5 \
 		tokio-rustls-0.26.4 \
 		tokio-util-0.7.19 \
@@ -252,6 +232,7 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		toml_datetime-1.1.1+spec-1.1.0 \
 		toml_edit-0.25.13+spec-1.1.0 \
 		toml_parser-1.1.2+spec-1.1.0 \
+		toml_writer-1.1.2+spec-1.1.0 \
 		tracing-0.1.44 \
 		tracing-attributes-0.1.31 \
 		tracing-core-0.1.36 \
@@ -264,10 +245,10 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		unicode-xid-0.2.6 \
 		untrusted-0.9.0 \
 		url-2.5.8 \
+		urlencoding-2.1.3 \
 		utf8-width-0.1.9 \
 		utf8_iter-1.0.4 \
 		uts2ts-1.0.0 \
-		uuid-1.24.0 \
 		v_escape-base-0.1.0 \
 		v_htmlescape-0.17.0 \
 		valuable-0.1.1 \
@@ -281,7 +262,7 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		wasm-bindgen-macro-support-0.2.126 \
 		wasm-bindgen-shared-0.2.126 \
 		webpki-roots-0.26.11 \
-		webpki-roots-1.0.9 \
+		webpki-roots-1.0.11 \
 		winapi-util-0.1.11 \
 		windows-link-0.2.1 \
 		windows-sys-0.48.0 \
@@ -307,7 +288,6 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		winnow-1.0.4 \
 		wit-bindgen-0.57.1 \
 		writeable-0.6.3 \
-		wyz-0.5.1 \
 		yaml-rust2-0.11.0 \
 		yoke-0.8.3 \
 		yoke-derive-0.8.2 \
@@ -320,6 +300,6 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		zerovec-0.11.6 \
 		zerovec-derive-0.11.3 \
 		zmij-1.0.23 \
-		zstd-0.13.3 \
-		zstd-safe-7.2.4 \
-		zstd-sys-2.0.16+zstd.1.5.7
+		zstd-0.14.3 \
+		zstd-safe-8.2.0 \
+		zstd-sys-2.1.2+zstd.1.5.7
