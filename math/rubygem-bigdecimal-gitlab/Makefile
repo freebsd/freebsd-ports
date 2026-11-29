@@ -10,7 +10,7 @@ WWW=		https://github.com/ruby/bigdecimal
 
 LICENSE=	BSD-2-Clause Ruby
 LICENSE_COMB=	dual
-LICENSE_FILE_RUBY=	${WRKSRC}/LICENSE
+LICENSE_FILE_Ruby=	${WRKSRC}/LICENSE
 
 USES=		gem
 
