@@ -1,6 +1,5 @@
 PORTNAME=	lxml
-DISTVERSION=	6.1.3
-PORTREVISION=	1
+DISTVERSION=	6.2.1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -17,7 +16,7 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>0:devel/py-setuptools@${PY_FLAV
 		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cssselect>0:www/py-cssselect@${PY_FLAVOR}
 
-USES=		compiler cpe gnome python
+USES=		compiler cpe gnome pkgconfig python
 USE_GNOME=	libxml2 libxslt
 USE_PYTHON=	autoplist concurrent cython pep517
 
@@ -31,6 +30,11 @@ OPTIONS_DEFINE=	DOCS
 # force regeneration of cython files
 post-extract:
 	@${FIND} ${WRKSRC} -name "*.c" -delete
+
+# remove after lang/cython updated to 3.3
+post-patch:
+	@${REINPLACE_CMD} -e 's|Cython>=3.3.2|Cython>=3.2.9|g' \
+		${WRKSRC}/pyproject.toml ${WRKSRC}/requirements.txt
 
 post-install:
 	@${FIND} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR} -name '*.so' -exec ${STRIP_CMD} {} +
