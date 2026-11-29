@@ -10,7 +10,7 @@ COMMENT=	RDoc produces HTML and command-line documentation for Ruby projects
 WWW=		https://ruby.github.io/rdoc/ \
 		https://github.com/ruby/rdoc
 
-LICENSE=	GPLv2 RUBY
+LICENSE=	GPL-2.0-only Ruby
 LICENSE_COMB=	dual
 LICENSE_FILE_RUBY=	${WRKSRC}/LICENSE.rdoc
 
