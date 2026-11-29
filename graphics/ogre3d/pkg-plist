@@ -628,6 +628,7 @@ lib/libOgreVolume.so.%%LIBVERSION%%
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/Ogre/_RTShader.so
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/Ogre/_Terrain.so
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/Ogre/__init__.py
+%%PYTHON%%%%PYTHON_SITELIBDIR%%/Ogre/py.typed
 libdata/pkgconfig/OGRE-Bites.pc
 libdata/pkgconfig/OGRE-MeshLodGenerator.pc
 libdata/pkgconfig/OGRE-Overlay.pc
@@ -1039,6 +1040,7 @@ share/OGRE-%%LIBVERSION%%/Media/materials/scripts/SSAO/VolumetricFP.glsl
 share/OGRE-%%LIBVERSION%%/Media/materials/scripts/ShaderInstancing.material
 share/OGRE-%%LIBVERSION%%/Media/materials/scripts/SharpenEdges.material
 share/OGRE-%%LIBVERSION%%/Media/materials/scripts/ShowVertexAttributes.material
+share/OGRE-%%LIBVERSION%%/Media/materials/scripts/SinbadPBR.material
 share/OGRE-%%LIBVERSION%%/Media/materials/scripts/StdQuad_vp.program
 share/OGRE-%%LIBVERSION%%/Media/materials/scripts/TerrainTessellation.material
 share/OGRE-%%LIBVERSION%%/Media/materials/scripts/Tessellation.material

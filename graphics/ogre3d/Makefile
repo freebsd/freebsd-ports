@@ -1,6 +1,6 @@
 PORTNAME=	ogre3d
 DISTVERSIONPREFIX=	v
-DISTVERSION=	14.6.0
+DISTVERSION=	14.6.4
 CATEGORIES=	graphics devel
 
 MAINTAINER=	fluffy@FreeBSD.org
@@ -15,7 +15,7 @@ LIB_DEPENDS=	libzzip.so:devel/zziplib \
 		libpugixml.so:textproc/pugixml
 #		libimgui.so:x11-toolkits/imgui
 
-USES=		cmake compiler:c++14-lang cpe pkgconfig sdl xorg
+USES=		cmake compiler:c++14-lang cpe localbase pkgconfig sdl xorg
 USE_LDCONFIG=	yes
 USE_SDL=	sdl2
 USE_XORG=	x11 xaw xext xrandr xt
@@ -31,9 +31,10 @@ CONFLICTS=	ogre3d19
 
 PORTDOCS=	*
 
-CMAKE_ARGS+=	OGRE_MEDIA_PATH="share/OGRE/Media"
+CMAKE_ARGS+=	OGRE_MEDIA_PATH:STRING="share/OGRE/Media"
 CMAKE_ON=	OGRE_CONFIG_ENABLE_ZIP
 CMAKE_OFF=	OGRE_INSTALL_SAMPLES_SOURCE \
+		OGRE_BUILD_DEPENDENCIES \
 		OGRE_BUILD_COMPONENT_OVERLAY_IMGUI
 
 OPTIONS_DEFINE=		BULLET CSHARP DOCS FREEIMAGE JAVA OPENEXR OPENGL PROFILE \
@@ -55,6 +56,10 @@ FREEIMAGE_LIB_DEPENDS=	libfreeimage.so:graphics/freeimage
 
 OPENEXR_USE=		XORG=ice
 OPENEXR_CMAKE_BOOL=	OGRE_BUILD_PLUGIN_EXRCODEC
+OPENEXR_BUILD_DEPENDS=	glslangValidator:graphics/glslang \
+			glslc:graphics/shaderc \
+			vulkan-headers>0:graphics/vulkan-headers \
+			${LOCALBASE}/lib/libvulkan.so:graphics/vulkan-loader
 OPENEXR_LIB_DEPENDS=	libOpenEXR.so:graphics/openexr \
 			libImath.so:math/Imath
 
@@ -81,7 +86,7 @@ PYTHON_CMAKE_BOOL=	OGRE_BUILD_COMPONENT_PYTHON
 PYTHON_BUILD_DEPENDS=	swig:devel/swig
 PYTHON_USES=		python
 
-CXXFLAGS+=		-DNDEBUG -I${LOCALBASE}/include -I${LOCALBASE}/include/Imath
+CXXFLAGS+=		-I${LOCALBASE}/include/Imath
 PLIST_SUB+=		LIBVERSION=${PORTVERSION:R} PORTVERSION=${PORTVERSION}
 
 .include <bsd.port.options.mk>
@@ -97,9 +102,10 @@ post-patch:
 .endif
 
 post-patch-PYTHON-on:
-	@${REINPLACE_CMD} -e 's/\(Python_ADDITIONAL_VERSIONS\) [0-9\.]*/\$1 ${PYTHON_VER}/' \
+	@${REINPLACE_CMD} -e '/Python_ADDITIONAL_VERSIONS/s/3.4/${PYTHON_VER}/g' \
+			  -e '/PUGIXML_VERSION/s/1.15/1.16/g' \
 		${WRKSRC}/CMake/Dependencies.cmake
-	@${REINPLACE_CMD} -e "s/dist-packages/site-packages/" \
+	@${REINPLACE_CMD} -e "s/dist-packages/site-packages/g" \
 		${WRKSRC}/Components/Python/CMakeLists.txt
 
 post-build-DOCS-on:
