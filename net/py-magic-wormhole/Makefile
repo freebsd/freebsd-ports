@@ -1,6 +1,5 @@
 PORTNAME=	magic-wormhole
-DISTVERSION=	0.24.0
-PORTREVISION=	1
+DISTVERSION=	0.25.0
 CATEGORIES=	net
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -13,6 +12,9 @@ WWW=		https://github.com/warner/magic-wormhole
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+BUILD_DEPENDS=	${PY_SETUPTOOLS} \
+		${PYTHON_PKGNAMEPREFIX}versioneer>=0.28:devel/py-versioneer@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}attrs>=19.2.0:devel/py-attrs@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}autobahn25>=0.14.1:www/py-autobahn25@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}Automat>0:devel/py-Automat@${PY_FLAVOR} \
@@ -29,7 +31,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}attrs>=19.2.0:devel/py-attrs@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}zipstream-ng>=1.7.1:archivers/py-zipstream-ng@${PY_FLAVOR}
 
 USES=		python
-USE_PYTHON=	autoplist cryptography distutils
+USE_PYTHON=	autoplist cryptography pep517
 
 NO_ARCH=	yes
 
@@ -39,6 +41,9 @@ OPTIONS_DEFAULT=	BASH FISH ZSH
 BASH_PLIST_FILES=	share/bash-completion/completions/wormhole
 FISH_PLIST_FILES=	share/fish/completions/wormhole.fish
 ZSH_PLIST_FILES=        share/zsh/site-functions/_wormhole
+
+post-patch:
+	@${REINPLACE_CMD} 's|64|63|g' ${WRKSRC}/pyproject.toml
 
 post-install-BASH-on:
 	@${MKDIR} ${STAGEDIR}${PREFIX}/share/bash-completion/completions/
