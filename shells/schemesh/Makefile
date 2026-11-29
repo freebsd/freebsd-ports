@@ -1,6 +1,6 @@
 PORTNAME=	schemesh
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.9.3
+DISTVERSION=	1.0.3
 CATEGORIES=	shells
 
 MAINTAINER=	ashish@FreeBSD.org
@@ -13,9 +13,10 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 BUILD_DEPENDS=	chez-scheme:lang/chez-scheme
 RUN_DEPENDS=	chez-scheme:lang/chez-scheme
 LIB_DEPENDS=	liblz4.so:archivers/liblz4 \
-		libuuid.so:misc/libuuid
+		libuuid.so:misc/libuuid \
+		libcurl.so:ftp/curl
 
-USES=		gmake ncurses
+USES=		gmake ncurses sqlite
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	cosmos72
@@ -24,6 +25,7 @@ LDFLAGS+=	-L${LOCALBASE}/lib
 USE_LDCONFIG=	yes
 
 PLIST_FILES=	bin/schemesh \
+		bin/schemesh-script \
 		bin/countdown \
 		lib/schemesh/libschemesh_${DISTVERSION}.so
 
@@ -43,5 +45,9 @@ post-patch:
 		-e '/^LDFLAGS/s|$$| ${LDFLAGS}|' \
 		-e '/^CFLAGS/s|$$| ${CFLAGS}|' \
 		${WRKSRC}/Makefile
+	# Patch for unit test due to patch above
+	@${REINPLACE_CMD} -E -e \
+		's,"Makefile" ("default.nix" "reflect"),"Makefile" "Makefile.bak" \1,' \
+		${WRKSRC}/test/data3.ss
 
 .include <bsd.port.mk>
