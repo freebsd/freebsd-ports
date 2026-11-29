@@ -8,10 +8,10 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Language for type signatures for Ruby and standard library definitions
 WWW=		https://github.com/ruby/rbs
 
-LICENSE=	BSD-2-Clause RUBY
+LICENSE=	BSD-2-Clause Ruby
 LICENSE_COMB=	dual
-LICENSE_FILE_BSD2CLAUSE=${WRKSRC}/BSDL
-LICENSE_FILE_RUBY=	${WRKSRC}/COPYING
+LICENSE_FILE_BSD-2-Clause=${WRKSRC}/BSDL
+LICENSE_FILE_Ruby=	${WRKSRC}/COPYING
 
 RUN_DEPENDS=	rubygem-logger-gitlab>=0:devel/rubygem-logger-gitlab \
 		rubygem-prism>=1.6.0:textproc/rubygem-prism \
