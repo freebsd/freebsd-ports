@@ -8,7 +8,7 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	Atomic operations access library
 WWW=		https://github.com/bdwgc/libatomic_ops
 
-LICENSE=	BSD2CLAUSE GPLv2
+LICENSE=	GPL-2.0-only MIT
 LICENSE_COMB=	multi
 LICENSE_FILE_GPLv2=	${WRKSRC}/COPYING
 
