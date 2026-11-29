@@ -1,0 +1,256 @@
+diff --git Emulator.cpp Emulator.cpp
+index e79e6b5..eaae0a6 100644
+--- Emulator.cpp
++++ Emulator.cpp
+@@ -6,7 +6,7 @@
+ #include "Emulator.h"
+ #include "emubase/Emubase.h"
+ #include "qsoundout.h"
+-#include <QTime>
++#include <QElapsedTimer>
+ #include <QFile>
+ 
+ 
+@@ -30,7 +30,7 @@ bool m_okEmulatorSound = false;
+ bool m_okEmulatorSoundAY = false;
+ 
+ long m_nFrameCount = 0;
+-QTime m_emulatorTime;
++QElapsedTimer m_emulatorTime;
+ int m_nTickCount = 0;
+ quint32 m_dwEmulatorUptime = 0;  // UKNC uptime, seconds, from turn on or reset, increments every 25 frames
+ long m_nUptimeFrameCount = 0;
+diff --git QtUkncBtl.pro QtUkncBtl.pro
+index 233fcf0..246eb96 100644
+--- QtUkncBtl.pro
++++ QtUkncBtl.pro
+@@ -24,7 +24,6 @@ SOURCES += main.cpp \
+     qconsoleview.cpp \
+     qmemoryview.cpp \
+     qsoundout.cpp \
+-    qscripting.cpp \
+     UnitTests.cpp \
+     qdialogs.cpp
+ HEADERS += mainwindow.h \
+@@ -46,19 +45,15 @@ HEADERS += mainwindow.h \
+     qconsoleview.h \
+     qmemoryview.h \
+     qsoundout.h \
+-    qscripting.h \
+     UnitTests.h \
+     qdialogs.h
+ FORMS += mainwindow.ui
+ RESOURCES += QtUkncBtl.qrc
+ RC_ICONS = images/ukncbtl.ico
+ QT += widgets
+-QT += script
+ QT += testlib 
+ QT += multimedia
+ DEFINES -= UNICODE _UNICODE
+-CONFIG += c++11
+-QMAKE_CXXFLAGS += -std=c++11
+ ICON = images/ukncbtl.icns
+ 
+ TS_FILES = $$files(lang/*.ts, false)
+diff --git mainwindow.cpp mainwindow.cpp
+index 7985564..8be1be8 100644
+--- mainwindow.cpp
++++ mainwindow.cpp
+@@ -2,7 +2,6 @@
+ #include <QAction>
+ #include <QClipboard>
+ #include <QDateTime>
+-#include <QDesktopWidget>
+ #include <QDockWidget>
+ #include <QFileDialog>
+ #include <QLabel>
+@@ -22,7 +21,6 @@
+ #include "qdisasmview.h"
+ #include "qinstrhistoryview.h"
+ #include "qmemoryview.h"
+-#include "qscripting.h"
+ #include "Emulator.h"
+ 
+ MainWindow::MainWindow(QWidget *parent) :
+@@ -47,7 +45,6 @@ MainWindow::MainWindow(QWidget *parent) :
+     QObject::connect(ui->actionFileScreenshotAs, SIGNAL(triggered()), this, SLOT(saveScreenshotAs()));
+     QObject::connect(ui->actionFileScreenshotToClipboard, SIGNAL(triggered()), this, SLOT(screenshotToClipboard()));
+     QObject::connect(ui->actionFileScreenToClipboard, SIGNAL(triggered()), this, SLOT(screenTextToClipboard()));
+-    QObject::connect(ui->actionScriptRun, SIGNAL(triggered()), this, SLOT(scriptRun()));
+     QObject::connect(ui->actionFileExit, SIGNAL(triggered()), this, SLOT(close()));
+     QObject::connect(ui->actionEmulatorRun, SIGNAL(triggered()), this, SLOT(emulatorRun()));
+     QObject::connect(ui->actionEmulatorReset, SIGNAL(triggered()), this, SLOT(emulatorReset()));
+@@ -96,7 +93,6 @@ MainWindow::MainWindow(QWidget *parent) :
+     m_memory = new QMemoryView();
+ 
+     QVBoxLayout *vboxlayout = new QVBoxLayout;
+-    vboxlayout->setMargin(4);
+     vboxlayout->setSpacing(4);
+     vboxlayout->addWidget(m_screen);
+     vboxlayout->addWidget(m_keyboard);
+@@ -228,8 +224,6 @@ void MainWindow::restoreSettings()
+     QByteArray geometry = Global_getSettings()->value("MainWindow/Geometry").toByteArray();
+     if (!geometry.isEmpty())
+         restoreGeometry(geometry);
+-    if (isMaximized())  //HACK for restoring maximized window, see https://bugreports.qt.io/browse/QTBUG-46620
+-        setGeometry(QApplication::desktop()->availableGeometry(this));
+     restoreState(Global_getSettings()->value("MainWindow/WindowState").toByteArray());
+ 
+     m_keyboard->setVisible(Global_getSettings()->value("MainWindow/OnscreenKeyboard", false).toBool());
+@@ -857,26 +851,6 @@ void MainWindow::debugRemoveAllBreakpoints()
+     m_console->execConsoleCommand("bc");
+ }
+ 
+-void MainWindow::scriptRun()
+-{
+-    if (g_okEmulatorRunning)
+-        emulatorRun();  // Stop the emulator
+-
+-    QFileDialog dlg;
+-    dlg.setAcceptMode(QFileDialog::AcceptOpen);
+-    dlg.setNameFilter(tr("Script files (*.js)"));
+-    if (dlg.exec() == QDialog::Rejected)
+-        return;
+-
+-    QString strFileName = dlg.selectedFiles().at(0);
+-    QFile file(strFileName);
+-    file.open(QIODevice::ReadOnly);
+-    QString strScript = file.readAll();
+-
+-    QScriptWindow window(this);
+-    window.runScript(strScript);
+-}
+-
+ void MainWindow::consolePrint(const QString &message)
+ {
+     m_console->printLine(message);
+diff --git mainwindow.h mainwindow.h
+index 41d2008..484b5f4 100644
+--- mainwindow.h
++++ mainwindow.h
+@@ -94,7 +94,6 @@ public slots:
+     void viewSizeUpscaled6();
+     void soundEnabled();
+     void emulatorSoundAY();
+-    void scriptRun();
+     void consolePrint(const QString&);
+ 
+ protected:
+diff --git mainwindow.ui mainwindow.ui
+index fe92427..f727b69 100644
+--- mainwindow.ui
++++ mainwindow.ui
+@@ -461,11 +461,6 @@
+     <string>Sound</string>
+    </property>
+   </action>
+-  <action name="actionScriptRun">
+-   <property name="text">
+-    <string>Run Script...</string>
+-   </property>
+-  </action>
+   <action name="actionViewSizeUpscaled3">
+    <property name="checkable">
+     <bool>true</bool>
+diff --git qconsoleview.cpp qconsoleview.cpp
+index 1f7feee..d71e19e 100644
+--- qconsoleview.cpp
++++ qconsoleview.cpp
+@@ -31,7 +31,6 @@ QConsoleView::QConsoleView()
+     m_edit = new QLineEdit();
+ 
+     QVBoxLayout *vboxlayout = new QVBoxLayout;
+-    vboxlayout->setMargin(0);
+     vboxlayout->setSpacing(4);
+     vboxlayout->addWidget(m_log);
+     QHBoxLayout *hboxlayout = new QHBoxLayout;
+@@ -486,7 +485,7 @@ void QConsoleView::cmdPrintAllBreakpoints(const ConsoleCommandParams &)
+ 
+     while (*pbps != 0177777)
+     {
+-        QString line;  line.sprintf("  %06ho\r\n", *pbps);
++        QString line;  line.asprintf("  %06ho\r\n", *pbps);
+         this->print(line);
+         pbps++;
+     }
+diff --git qdialogs.cpp qdialogs.cpp
+index b072641..4ec7616 100644
+--- qdialogs.cpp
++++ qdialogs.cpp
+@@ -7,7 +7,7 @@
+ 
+ 
+ QInputOctalDialog::QInputOctalDialog(QWidget *parent, const QString & title, quint16 * value)
+-    : QDialog(parent, nullptr)
++    : QDialog(parent, Qt::WindowTitleHint | Qt::WindowSystemMenuHint)
+ {
+     m_result = value;
+ 
+diff --git qmemoryview.cpp qmemoryview.cpp
+index 5def157..3769702 100644
+--- qmemoryview.cpp
++++ qmemoryview.cpp
+@@ -474,11 +474,10 @@ void QMemoryView::keyPressEvent(QKeyEvent *event)
+ 
+ void QMemoryView::wheelEvent(QWheelEvent * event)
+ {
+-    if (event->orientation() == Qt::Horizontal)
++    int steps = -event->angleDelta().y() / 60;
++    if (steps == 0)
+         return;
+     event->accept();
+-
+-    int steps = -event->delta() / 60;
+     scrollBy(steps * 16);
+ }
+ 
+diff --git qsoundout.cpp qsoundout.cpp
+index 5aa40e3..3d84ac4 100644
+--- qsoundout.cpp
++++ qsoundout.cpp
+@@ -14,21 +14,14 @@ QSoundOut::QSoundOut(QObject *parent) :
+     QAudioFormat fmt;
+     fmt.setSampleRate(SAMPLERATE);
+     fmt.setChannelCount(CHANNELS);
+-    fmt.setSampleSize(SAMPLESIZE);
+-    fmt.setByteOrder(QAudioFormat::LittleEndian);
+-    fmt.setCodec("audio/pcm");
+-    fmt.setSampleType(QAudioFormat::SignedInt);
++    fmt.setSampleFormat(QAudioFormat::Int16);
+ 
+-    m_audio = new QAudioOutput(fmt, this);
++    m_audio = new QAudioSink(fmt, this);
+     if (m_audio == nullptr)
+         return;
+-    connect(m_audio, SIGNAL(notify()), this, SLOT(OnNotify()));
+-    m_audio->setBufferSize(FRAMEBYTES * 2);
+-    m_audio->setNotifyInterval(40); //1/25 sec = 40mS
+     m_dev = m_audio->start();
+     if (m_dev == nullptr)
+     {
+-        disconnect(this, SLOT(OnNotify()));
+         delete(m_audio);
+         m_audio = nullptr;
+         return;
+diff --git qsoundout.h qsoundout.h
+index 55eb5a2..c6afa06 100644
+--- qsoundout.h
++++ qsoundout.h
+@@ -2,7 +2,7 @@
+ #define QSOUNDOUT_H
+ 
+ #include <QObject>
+-#include <QAudioOutput>
++#include <QAudioSink>
+ #include <QIODevice>
+ #include <QMutex>
+ #include <QTimer>
+@@ -30,7 +30,7 @@ private slots:
+     void OnNotify();
+ 
+ private:
+-    QAudioOutput * m_audio;
++    QAudioSink * m_audio;
+     QIODevice * m_dev;
+     QMutex  m_lock;
+     QTimer m_kick;
