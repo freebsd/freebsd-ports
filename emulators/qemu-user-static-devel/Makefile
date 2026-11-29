@@ -1,9 +1,12 @@
 PORTNAME=	qemu
 PORTVERSION=	6.2.50
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	emulators
 PKGNAMESUFFIX=	-user-static-devel
 DIST_SUBDIR=	qemu/${PORTVERSION}
+
+PATCH_SITES=	https://github.com/qemu/qemu/commit/
+PATCHFILES=	ced5cfffeea22ef9003c95a83ce7c31e428702fb.patch?full_index=1:-p1
 
 MAINTAINER=	emulation@FreeBSD.org
 COMMENT=	QEMU CPU Emulator (github bsd-user branch)
@@ -12,7 +15,7 @@ WWW=		https://www.qemu.org/
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-ONLY_FOR_ARCHS=		amd64 powerpc powerpc64
+ONLY_FOR_ARCHS=		amd64 powerpc powerpc64 powerpc64le
 CONFLICTS_INSTALL=	qemu-user-static
 
 # When static linking we have a build dependency on libglib-2.0.a, otherwise
@@ -58,7 +61,7 @@ TEST_TARGET=	check
 .include <bsd.port.pre.mk>
 
 QEMU_TARGETS=		i386-bsd-user arm-bsd-user ppc-bsd-user
-.if ${ARCH} == "amd64" || ${ARCH} == "powerpc64" || ${ARCH} == "aarch64"
+.if ${ARCH} == "amd64" || ${ARCH:Mpowerpc64*} || ${ARCH} == "aarch64"
 QEMU_TARGETS+=		x86_64-bsd-user riscv64-bsd-user ppc64-bsd-user aarch64-bsd-user
 PLIST_SUB+=	64BIT=""
 .else
@@ -71,7 +74,7 @@ CFLAGS:=	${CFLAGS:C/-fno-tree-vrp//}
 CFLAGS+=	-Wno-address-of-packed-member
 CFLAGS+=	-D_WANT_SEMUN
 
-QEMU_ARCH=	${ARCH:C/amd64/x86_64/:C/powerpc/ppc/}
+QEMU_ARCH=	${ARCH:C/amd64/x86_64/:C/powerpc64.*/ppc64/:C/powerpc/ppc/}
 MAKE_ARGS=	ARCH=${QEMU_ARCH}
 
 post-install:
