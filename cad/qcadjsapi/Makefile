@@ -1,7 +1,7 @@
 PORTNAME=	qcadjsapi
 DISTVERSIONPREFIX=	v
 DISTVERSION=	27.0.6.0
-#PORTREVISION=	1
+PORTREVISION=	1
 CATEGORIES=	cad
 
 MAINTAINER=	mr@FreeBSD.org
@@ -20,8 +20,8 @@ LIB_DEPENDS=	libOpenNURBS.so:graphics/opennurbs	\
 USES=		compiler:c++17-lang cmake gl localbase:ldflags qt:6
 
 USE_GITHUB=	yes
-GH_ACCOUNT=	qcad
-GH_PROJECT=	qcadjsapi:qcadjsapi qcad:qcad qtjsapi:qtjsapi
+GH_ACCOUNT=	qcad qcad:qcad qcad:qtjsapi
+GH_PROJECT=	qcad:qcad qtjsapi:qtjsapi
 GH_SUBDIR=	qcad:qcad qtjsapi:qtjsapi
 
 CFLAGS+=	-DON_SIZEOF_WCHAR_T=4 -fPIC
