@@ -9,7 +9,7 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Ruby implementation of gRPC
 WWW=		https://github.com/grpc/grpc/tree/master/src/ruby
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	Apache-2.0
 
 LIB_DEPENDS=	libgrpc.so:devel/grpc
 RUN_DEPENDS=	ca_root_nss>=0:security/ca_root_nss \
