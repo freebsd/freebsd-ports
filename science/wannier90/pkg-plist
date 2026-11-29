@@ -1,4 +1,6 @@
 bin/postw90.x
+bin/w90chk2chk.x
+bin/w90spn2spn.x
 bin/wannier90.x
 %%WITH_C%%include/wannier90.h
 lib/GNU-14.2.0/modules/Wannier90/w90_comms.mod

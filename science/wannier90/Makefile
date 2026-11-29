@@ -1,6 +1,6 @@
 PORTNAME=	wannier90
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.0.3
+DISTVERSION=	4.0.4
 CATEGORIES=	science
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -51,6 +51,6 @@ OPENMPI_BUILD_DEPENDS=	openmpi>0:net/openmpi
 OPENMPI_RUN_DEPENDS=	openmpi>0:net/openmpi
 OPENMPI_BROKEN=		https://github.com/wannier-developers/wannier90/issues/662
 
-# tests as of 4.0.3: 100% tests passed out of 102
+# tests as of 4.0.4: 100% tests passed, 0 tests failed out of 102
 
 .include <bsd.port.mk>
