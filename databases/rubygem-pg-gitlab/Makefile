@@ -8,10 +8,10 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Ruby interface to PostgreSQL library
 WWW=		https://github.com/ged/ruby-pg
 
-LICENSE=	BSD-2-Clause RUBY
+LICENSE=	BSD-2-Clause Ruby
 LICENSE_COMB=	dual
-LICENSE_FILE_BSD2CLAUSE=${WRKSRC}/BSDL
-LICENSE_FILE_RUBY=	${WRKSRC}/LICENSE
+LICENSE_FILE_BSD-2-Clause=${WRKSRC}/BSDL
+LICENSE_FILE_Ruby=	${WRKSRC}/LICENSE
 
 USES=		gem pgsql
 
