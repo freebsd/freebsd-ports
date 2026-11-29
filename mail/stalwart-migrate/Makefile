@@ -1,11 +1,12 @@
 PORTNAME=	stalwart-migrate
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.8
+DISTVERSION=	1.0.9
 CATEGORIES=	mail
 
 MAINTAINER=	jsi@jules.de
 COMMENT=	Migrate Stalwart Mail Server data stores from v0.16 to v1
-WWW=		https://github.com/stalwartlabs/stalwart-migrate
+WWW=		https://github.com/stalwartlabs/stalwart-migrate \
+		https://stalw.art/docs/install/upgrade/from-0-16/
 
 LICENSE=		AGPLv3 SELv2
 LICENSE_COMB=		dual

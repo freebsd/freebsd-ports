@@ -1,4 +1,4 @@
-TIMESTAMP = 1794421450
+TIMESTAMP = 1795984435
 SHA256 (rust/crates/RustyXML-0.3.0.crate) = 8b5ace29ee3216de37c0546865ad08edef58b0f9e76838ed8959a84a990e58c5
 SIZE (rust/crates/RustyXML-0.3.0.crate) = 17517
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
@@ -1655,5 +1655,5 @@ SHA256 (stalwartlabs-rust-rocksdb-f6169ca36d74c15637f8c6396c34e82aa73d0d47_GH0.t
 SIZE (stalwartlabs-rust-rocksdb-f6169ca36d74c15637f8c6396c34e82aa73d0d47_GH0.tar.gz) = 198030
 SHA256 (stalwartlabs-hickory-dns-f8b92b17fa6c7d09a6959672592106ca1410937b_GH0.tar.gz) = 8547de14919de6ef6c8221f19affc6f216fa1a80ad1bcf2144830a3acbd9df96
 SIZE (stalwartlabs-hickory-dns-f8b92b17fa6c7d09a6959672592106ca1410937b_GH0.tar.gz) = 1684811
-SHA256 (stalwartlabs-stalwart-migrate-v1.0.8_GH0.tar.gz) = 180bda0f2f2b5215970321b3cf09fdcdbf9234a601435752970b140c4a2f080e
-SIZE (stalwartlabs-stalwart-migrate-v1.0.8_GH0.tar.gz) = 7808199
+SHA256 (stalwartlabs-stalwart-migrate-v1.0.9_GH0.tar.gz) = ab01b55666f27ea91ec8f85f71a72e1647dabfd1fa53964120c852ed9be0b81b
+SIZE (stalwartlabs-stalwart-migrate-v1.0.9_GH0.tar.gz) = 7808292
