@@ -10,7 +10,7 @@ COMMENT=	Common code for GAPIC-generated API clients
 WWW=		https://github.com/googleapis/gapic-generator-ruby/tree/master/gapic-common \
 		https://github.com/googleapis/gapic-generator-ruby
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 RUN_DEPENDS=	rubygem-faraday-gitlab>=1.9<3:www/rubygem-faraday-gitlab \
 		rubygem-faraday-retry-gitlab>=1.0<3:www/rubygem-faraday-retry-gitlab \
