@@ -156,7 +156,8 @@ FreeCAD/Mod/Assembly/InitGui.py
 FreeCAD/Mod/Assembly/JointObject.py
 FreeCAD/Mod/Assembly/Preferences.py
 FreeCAD/Mod/Assembly/SoSwitchMarker.py
-FreeCAD/Mod/Assembly/TestAssemblyWorkbench.py
+FreeCAD/Mod/Assembly/TestAssemblyApp.py
+FreeCAD/Mod/Assembly/TestAssemblyGui.py
 FreeCAD/Mod/Assembly/UtilsAssembly.py
 FreeCAD/Mod/BIM/Arch.py
 FreeCAD/Mod/BIM/ArchAxis.py
@@ -457,6 +458,7 @@ FreeCAD/Mod/CAM/CAMTests/TestPathHelix.py
 FreeCAD/Mod/CAM/CAMTests/TestPathHelixGenerator.py
 FreeCAD/Mod/CAM/CAMTests/TestPathHelpers.py
 FreeCAD/Mod/CAM/CAMTests/TestPathJobModelLinks.py
+FreeCAD/Mod/CAM/CAMTests/TestPathJobRemove.py
 FreeCAD/Mod/CAM/CAMTests/TestPathLanguage.py
 FreeCAD/Mod/CAM/CAMTests/TestPathLeadInOutGenerator.py
 FreeCAD/Mod/CAM/CAMTests/TestPathLog.py
@@ -643,7 +645,6 @@ FreeCAD/Mod/CAM/Path/Dressup/__init__.py
 FreeCAD/Mod/CAM/Path/Geom.py
 FreeCAD/Mod/CAM/Path/GuiInit.py
 FreeCAD/Mod/CAM/Path/Log.py
-FreeCAD/Mod/CAM/Path/Main/Gui/Camotics.py
 FreeCAD/Mod/CAM/Path/Main/Gui/Editor.py
 FreeCAD/Mod/CAM/Path/Main/Gui/Fixture.py
 FreeCAD/Mod/CAM/Path/Main/Gui/Inspect.py
@@ -829,7 +830,6 @@ FreeCAD/Mod/CAM/Path/Tool/library/__init__.py
 FreeCAD/Mod/CAM/Path/Tool/library/models/__init__.py
 FreeCAD/Mod/CAM/Path/Tool/library/models/library.py
 FreeCAD/Mod/CAM/Path/Tool/library/serializers/__init__.py
-FreeCAD/Mod/CAM/Path/Tool/library/serializers/camotics.py
 FreeCAD/Mod/CAM/Path/Tool/library/serializers/fctl.py
 FreeCAD/Mod/CAM/Path/Tool/library/serializers/linuxcnc.py
 FreeCAD/Mod/CAM/Path/Tool/library/ui/__init__.py
@@ -894,7 +894,6 @@ FreeCAD/Mod/CAM/Path/Tool/toolbit/models/taperedballnose.py
 FreeCAD/Mod/CAM/Path/Tool/toolbit/models/threadmill.py
 FreeCAD/Mod/CAM/Path/Tool/toolbit/models/vbit.py
 FreeCAD/Mod/CAM/Path/Tool/toolbit/serializers/__init__.py
-FreeCAD/Mod/CAM/Path/Tool/toolbit/serializers/camotics.py
 FreeCAD/Mod/CAM/Path/Tool/toolbit/serializers/fctb.py
 FreeCAD/Mod/CAM/Path/Tool/toolbit/serializers/yaml.py
 FreeCAD/Mod/CAM/Path/Tool/toolbit/ui/__init__.py
@@ -1177,6 +1176,7 @@ FreeCAD/Mod/Draft/drafttests/test_draftgeomutils.py
 FreeCAD/Mod/Draft/drafttests/test_dwg.py
 FreeCAD/Mod/Draft/drafttests/test_dxf.py
 FreeCAD/Mod/Draft/drafttests/test_grid_settings.py
+FreeCAD/Mod/Draft/drafttests/test_hyperlink_gui.py
 FreeCAD/Mod/Draft/drafttests/test_import.py
 FreeCAD/Mod/Draft/drafttests/test_import_gui.py
 FreeCAD/Mod/Draft/drafttests/test_import_tools.py
@@ -1873,6 +1873,7 @@ FreeCAD/Mod/Help/dlgPreferencesHelp.ui
 FreeCAD/Mod/Import/Init.py
 FreeCAD/Mod/Import/InitGui.py
 FreeCAD/Mod/Import/TestImport.py
+FreeCAD/Mod/Import/TestImportApp.py
 FreeCAD/Mod/Import/TestImportGui.py
 FreeCAD/Mod/Import/importtests/TestImportBase.py
 FreeCAD/Mod/Import/importtests/TestImportBaseGui.py
@@ -2004,7 +2005,11 @@ FreeCAD/Mod/Part/parttests/TestLinkArrayLinear.py
 FreeCAD/Mod/Part/parttests/TestLinkArrayPath.py
 FreeCAD/Mod/Part/parttests/TestLinkArrayPoint.py
 FreeCAD/Mod/Part/parttests/TestPartMirror.py
+FreeCAD/Mod/Part/parttests/TestPartMirrorGui.py
+FreeCAD/Mod/Part/parttests/TestProjectionOnSurfaceGui.py
+FreeCAD/Mod/Part/parttests/TestSectionCutGui.py
 FreeCAD/Mod/Part/parttests/TestTangentMode3-0.21.FCStd
+FreeCAD/Mod/Part/parttests/TestViewProviderGui.py
 FreeCAD/Mod/Part/parttests/TopoShapeListTest.py
 FreeCAD/Mod/Part/parttests/TopoShapeTest.py
 FreeCAD/Mod/Part/parttests/__init__.py
@@ -2136,9 +2141,13 @@ FreeCAD/Mod/Sketcher/TestSketcherApp.py
 FreeCAD/Mod/Sketcher/TestSketcherGui.py
 FreeCAD/Mod/Spreadsheet/Init.py
 FreeCAD/Mod/Spreadsheet/InitGui.py
-FreeCAD/Mod/Spreadsheet/TestSpreadsheet.py
+FreeCAD/Mod/Spreadsheet/SpreadsheetTests/TestImportXLSX.py
+FreeCAD/Mod/Spreadsheet/SpreadsheetTests/TestSpreadsheet.py
+FreeCAD/Mod/Spreadsheet/SpreadsheetTests/TestSpreadsheetGui.py
+FreeCAD/Mod/Spreadsheet/SpreadsheetTests/__init__.py
+FreeCAD/Mod/Spreadsheet/TestSpreadsheetApp.py
+FreeCAD/Mod/Spreadsheet/TestSpreadsheetGui.py
 FreeCAD/Mod/Spreadsheet/importXLSX.py
-FreeCAD/Mod/Spreadsheet/test_importXLSX.py
 FreeCAD/Mod/Start/Init.py
 FreeCAD/Mod/Start/InitGui.py
 FreeCAD/Mod/Start/StartMigrator.py
