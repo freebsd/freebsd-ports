@@ -71,7 +71,6 @@
     SUBDIR += gen6dns
     SUBDIR += getdns
     SUBDIR += godns
-    SUBDIR += hesiod
     SUBDIR += hetzner_ddns
     SUBDIR += hostdb
     SUBDIR += https_dns_proxy
