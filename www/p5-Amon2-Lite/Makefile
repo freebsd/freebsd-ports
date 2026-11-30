@@ -1,5 +1,6 @@
 PORTNAME=	Amon2-Lite
 PORTVERSION=	0.13
+PORTREVISION=	1
 CATEGORIES=	www perl5
 MASTER_SITES=	CPAN
 PKGNAMEPREFIX=	p5-
@@ -11,6 +12,9 @@ WWW=		https://metacpan.org/release/Amon2-Lite
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+DEPRECATED=	Depends on expiring www/p5-Amon2
+EXPIRATION_DATE=2026-12-31
 
 BUILD_DEPENDS=	${RUN_DEPENDS}
 RUN_DEPENDS=	p5-Amon2-Plugin-Web-CSRFDefender>=0:www/p5-Amon2-Plugin-Web-CSRFDefender \

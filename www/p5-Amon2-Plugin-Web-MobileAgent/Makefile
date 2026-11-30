@@ -1,6 +1,6 @@
 PORTNAME=	Amon2-Plugin-Web-MobileAgent
 PORTVERSION=	0.09
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	www perl5
 MASTER_SITES=	CPAN
 PKGNAMEPREFIX=	p5-
@@ -8,6 +8,9 @@ PKGNAMEPREFIX=	p5-
 MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension of HTTP::MobileAgent plugin for Amon2
 WWW=		https://metacpan.org/release/TOKUHIROM/Amon2-Plugin-Web-MobileAgent-0.09
+
+DEPRECATED=	Depends on expiring www/p5-Amon2
+EXPIRATION_DATE=2026-12-31
 
 RUN_DEPENDS=	\
 	p5-Amon2>=3.66:www/p5-Amon2 \
