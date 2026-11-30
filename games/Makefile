@@ -1015,7 +1015,6 @@
     SUBDIR += urbanterror-data
     SUBDIR += vamos
     SUBDIR += vanilla-conquer
-    SUBDIR += vavoom
     SUBDIR += vcmi
     SUBDIR += vectoroids
     SUBDIR += veloren-weekly
