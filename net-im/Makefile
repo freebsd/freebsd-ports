@@ -61,6 +61,7 @@
     SUBDIR += matterbridge
     SUBDIR += matterhorn
     SUBDIR += matterircd
+    SUBDIR += mautrix-signal
     SUBDIR += mautrix-whatsapp
     SUBDIR += mbpurple
     SUBDIR += mcabber

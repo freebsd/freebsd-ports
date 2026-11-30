@@ -1,0 +1,3 @@
+bin/mautrix-signal
+@dir(mautrix-signal,mautrix-signal) %%ETCDIR%%
+@dir(mautrix-signal,mautrix-signal) /var/log/mautrix-signal

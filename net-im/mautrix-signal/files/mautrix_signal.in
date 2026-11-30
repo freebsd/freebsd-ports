@@ -1,0 +1,54 @@
+#!/bin/sh
+
+# PROVIDE: mautrix_signal
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+#
+# Add these lines to /etc/rc.conf.local or /etc/rc.conf
+# to enable this service:
+#
+# mautrix_signal_enable (bool):		Set to NO by default.
+#					Set it to YES to enable mautrix_signal.
+# mautrix_signal_config (path):		Set to %%ETCDIR%%/config.yaml
+#					by default.
+# mautrix_signal_logfile (path):	Set to /var/log/mautrix-signal/mautrix-signal.log
+#					by default.
+# mautrix_signal_user (user):		Set user to run mautrix-signal.
+#					Default is "mautrix-signal".
+# mautrix_signal_group (group):		Set group to run mautrix-signal.
+#					Default is "mautrix-signal".
+
+. /etc/rc.subr
+
+desc="Matrix-Signal puppeting bridge"
+name=mautrix_signal
+rcvar=mautrix_signal_enable
+
+load_rc_config $name
+
+: ${mautrix_signal_enable:=NO}
+: ${mautrix_signal_config=%%ETCDIR%%/config.yaml}
+: ${mautrix_signal_logfile=/var/log/mautrix-signal/mautrix-signal.log}
+: ${mautrix_signal_user=mautrix-signal}
+: ${mautrix_signal_group=mautrix-signal}
+
+command=/usr/sbin/daemon
+procname=/usr/local/bin/mautrix-signal
+pidfile=/var/run/${name}.pid
+
+command_args="-cf -p ${pidfile} -o ${mautrix_signal_logfile} -H ${procname} -c ${mautrix_signal_config}"
+
+start_precmd=mautrix_signal_startprecmd
+
+mautrix_signal_startprecmd()
+{
+	if [ ! -e ${pidfile} ]; then
+		install -o ${mautrix_signal_user} -g ${mautrix_signal_group} /dev/null ${pidfile}
+	fi
+
+	if [ ! -e ${mautrix_signal_logfile} ]; then
+		install -o ${mautrix_signal_user} -g ${mautrix_signal_group} /dev/null ${mautrix_signal_logfile}
+	fi
+}
+
+run_rc_command "$1"
