@@ -1,5 +1,5 @@
 PORTNAME=	watchdog
-DISTVERSION=	7.1.0
+DISTVERSION=	7.1.1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -37,7 +37,8 @@ PYTEST_BROKEN_TESTS=	test_observers_polling test_inotify_watch_group.py \
 # site-packages/trio/_core/_run.py:2843: NotImplementedError
 PYTEST_IGNORED_TESTS=	test_eventlet_monkey_patching
 # tests: 147 passed, 13 skipped, 2 deselected
-TEST_ENV=	PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
+TEST_ENV=	${MAKE_ENV} \
+		PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
 		PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 
 DOCSDIR=	${PREFIX}/share/doc/${PKGNAMEPREFIX}${PORTNAME}
