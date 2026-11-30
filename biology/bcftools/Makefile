@@ -1,49 +1,46 @@
 PORTNAME=	bcftools
-PORTVERSION=	1.24
+DISTVERSION=	1.25
 CATEGORIES=	biology
+MASTER_SITES=	https://github.com/samtools/${PORTNAME}/releases/download/${DISTVERSION}/
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	freebsd@alteholz.de
 COMMENT=	Tools for manipulating next-generation sequencing data
-WWW=		https://www.htslib.org/
+WWW=		https://www.htslib.org/ \
+		https://github.com/samtools/bcftools/
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	htslib>=1.24:biology/htslib
+BUILD_DEPENDS=	htslib>=1.25:biology/htslib
 LIB_DEPENDS=	libhts.so:biology/htslib
-TEST_DEPENDS=	bash:shells/bash
 RUN_DEPENDS=	bash:shells/bash
+TEST_DEPENDS=	bash:shells/bash
 
-USES=		autoreconf gmake localbase perl5 python:env shebangfix
+USES=		autoreconf gmake localbase python:env shebangfix tar:bz2
 
-USE_GITHUB=	yes
+SHEBANG_FILES=	misc/*
+SHEBANG_GLOB=	*.pl *.py *.sh
 
-GH_ACCOUNT=	samtools
 GNU_CONFIGURE=	yes
-GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
-SHEBANG_FILES=	misc/* test/test.pl
-
-OPTIONS_DEFINE=		GPL PERL
-GPL_DESC=		Enable modules that rely on GPL code
-PERL_DESC=		Enable external PERL scripts for advanced filtering
-OPTIONS_DEFAULT=	GPL PERL
-
-GPL_LIB_DEPENDS=	libgsl.so:math/gsl
-GPL_CONFIGURE_ENABLE=	libgsl
-PERL_USES=		perl5
-PERL_CONFIGURE_ENABLE=	perl-filters
-
-.include <bsd.port.options.mk>
-
-.if ${PORT_OPTIONS:MGPL}
-MAKE_ENV+=	USE_GPL=1
-LICENSE+=	GPLv3
-LICENSE_COMB=	multi
-.endif
+CONFIGURE_ARGS=	--with-htslib=system
 
 TEST_TARGET=	test
 
-pre-configure:
+OPTIONS_DEFINE=		GPL PERL
+OPTIONS_DEFAULT=	GPL PERL
+
+GPL_DESC=		Enable modules that rely on GPL code
+PERL_DESC=		Enable external PERL scripts for advanced filtering
+
+GPL_LIB_DEPENDS=	libgsl.so:math/gsl
+GPL_CONFIGURE_ENABLE=	libgsl
+GPL_MAKE_ENV=		USE_GPL=1
+GPL_VARS=		LICENSE+=GPLv3+ \
+			LICENSE_COMB=multi
+PERL_USES=		perl5
+PERL_CONFIGURE_ENABLE=	perl-filters
+
+post-patch:
 	@${REINPLACE_CMD} -e 's|@PORTVERSION@|${PORTVERSION}|g' \
 		${WRKSRC}/configure.ac
 
