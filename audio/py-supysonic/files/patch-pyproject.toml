@@ -1,0 +1,21 @@
+--- pyproject.toml.orig	2026-11-30 19:24:52 UTC
++++ pyproject.toml
+@@ -5,8 +5,7 @@ readme = "README.md"
+ requires-python = ">=3.10"
+ keywords = ["subsonic", "music", "server"]
+ readme = "README.md"
+-license = "AGPL-3.0-only"
+-license-files = ["LICENSE"]
++license = {file = "LICENSE"}
+ classifiers = [
+     "Development Status :: 4 - Beta",
+     "Environment :: Console",
+@@ -59,7 +58,7 @@ supysonic-server = "supysonic.server:main"
+ supysonic-server = "supysonic.server:main"
+ 
+ [build-system]
+-requires = ["setuptools>=77.0.3"]
++requires = ["setuptools"]
+ build-backend = "setuptools.build_meta"
+ 
+ [tool.setuptools.dynamic]

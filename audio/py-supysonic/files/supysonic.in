@@ -24,8 +24,20 @@ load_rc_config $name
 : ${supysonic_log:=/dev/null}
 
 pidfile=/var/run/supysonic/server.pid
-procname="%%PYTHON_CMD%%"
-command="/usr/sbin/daemon"
-command_args="-c -p ${pidfile} -o ${supysonic_log} ${procname} %%PREFIX%%/bin/supysonic-server ${supysonic_flags}"
+procname="%%PREFIX%%/bin/supysonic-server"
+command_interpreter="%%PYTHON_CMD%%"
+start_cmd="supysonic_start"
+
+supysonic_start()
+{
+	echo "Starting supysonic."
+	/usr/sbin/daemon -c \
+		-p "${pidfile}" \
+		-o "${supysonic_log}" \
+		-u "${supysonic_user}" \
+		"${command_interpreter}" \
+		"${procname}" \
+		${supysonic_flags}
+}
 
 run_rc_command "$1"
