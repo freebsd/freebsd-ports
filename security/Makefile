@@ -234,7 +234,6 @@
     SUBDIR += honeytrap
     SUBDIR += honggfuzz
     SUBDIR += horcrux
-    SUBDIR += howdy
     SUBDIR += hs-cryptol
     SUBDIR += hydra
     SUBDIR += hyperhotp
