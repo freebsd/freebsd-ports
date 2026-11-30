@@ -1,12 +1,15 @@
 PORTNAME=	qwtplot3d
 PORTVERSION=	0.3.0.g20210210
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	math
 PKGNAMESUFFIX=	-qt5
 
 MAINTAINER=	makc@FreeBSD.org
 COMMENT=	3D plotting widgets for Qt
 WWW=		https://github.com/SciDAVis/qwtplot3d
+
+DEPRECATED=	Depends on unsupported Qt5
+EXPIRATION_DATE=	2027-04-01
 
 LIB_DEPENDS=	libgl2ps.so:print/gl2ps
 
