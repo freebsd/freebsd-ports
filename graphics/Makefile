@@ -289,7 +289,6 @@
     SUBDIR += glfw
     SUBDIR += glfw2
     SUBDIR += gliv
-    SUBDIR += glosm
     SUBDIR += glpng
     SUBDIR += glslang
     SUBDIR += glvis
