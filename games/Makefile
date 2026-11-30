@@ -97,7 +97,6 @@
     SUBDIR += blackjackclient
     SUBDIR += blackshadeselite
     SUBDIR += blinken
-    SUBDIR += blinkensisters
     SUBDIR += blobby
     SUBDIR += blobwars
     SUBDIR += block
