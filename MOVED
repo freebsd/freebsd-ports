@@ -5895,3 +5895,4 @@ science/aircraft-datcom||2026-11-30|Has expired: Ancient software, does not buil
 mail/rspamd-devel||2026-11-30|Has expired: Behind the main port, does not build with CMake 4
 devel/luabind||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
 devel/libdbusmenu-qt||2026-11-30|Has expired: Not needed for Qt6 apps, does not build with CMake 4
+devel/libevdevplus||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
