@@ -1647,6 +1647,7 @@
     SUBDIR += lldb-mi
     SUBDIR += llnextgen
     SUBDIR += llvm
+    SUBDIR += llvm-apple
     SUBDIR += llvm-cheri
     SUBDIR += llvm-cheriot
     SUBDIR += llvm-devel
