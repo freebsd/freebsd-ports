@@ -5898,3 +5898,4 @@ devel/libdbusmenu-qt||2026-11-30|Has expired: Not needed for Qt6 apps, does not 
 devel/libevdevplus||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
 dns/hesiod||2026-11-30|Has expired: This version has multiple vulnerabilities
 games/traingame||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+graphics/vapoursynth-waifu2x-ncnn-vulkan||2026-11-30|Has expired: Archived upstream, does not build with CMake 4
