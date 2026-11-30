@@ -1557,7 +1557,6 @@
     SUBDIR += php86-tidy
     SUBDIR += phpbb3
     SUBDIR += phpfpmtop
-    SUBDIR += phpgroupware
     SUBDIR += phpmyfaq
     SUBDIR += phprecipebook
     SUBDIR += phpsysinfo
