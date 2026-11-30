@@ -1,7 +1,6 @@
 PORTNAME=	wazuh
-DISTVERSION=	4.14.10
+DISTVERSION=	4.14.11
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
 CATEGORIES=	security
 MASTER_SITES=	https://packages.wazuh.com/deps/55/libraries/sources/:wazuh_sources
 PKGNAMESUFFIX=	-agent
@@ -24,7 +23,7 @@ USES=		cmake:indirect cpe gmake perl5 readline shebangfix sqlite:3 uidfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	alonsobsd
 GH_PROJECT=	wazuh-freebsd
-GH_TAGNAME=	181f5396a2709d0dd91d7cda6c145d161533bd5e
+GH_TAGNAME=	13dbbe54543603676ec12c780e010b6d6d873c94
 
 USE_RC_SUBR=	${PORTNAME}${PKGNAMESUFFIX}
 

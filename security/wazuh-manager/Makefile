@@ -1,7 +1,6 @@
 PORTNAME=	wazuh
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.14.10
-PORTREVISION=	1
+DISTVERSION=	4.14.11
 CATEGORIES=	security
 MASTER_SITES=	https://packages.wazuh.com/deps/55/libraries/sources/:wazuh_sources \
 		LOCAL/acm/${PORTNAME}/:wazuh_cache
@@ -38,7 +37,7 @@ USES=		cpe dos2unix gmake perl5 python:3.11 readline shebangfix uidfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	alonsobsd
 GH_PROJECT=	wazuh-freebsd
-GH_TAGNAME=	181f5396a2709d0dd91d7cda6c145d161533bd5e
+GH_TAGNAME=	13dbbe54543603676ec12c780e010b6d6d873c94
 
 USE_RC_SUBR=	${PORTNAME}${PKGNAMESUFFIX}
 

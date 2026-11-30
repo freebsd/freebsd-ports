@@ -8,6 +8,7 @@ www/opensearch-dashboards/plugins/wazuh/common/compliance-requirements/pci-requi
 www/opensearch-dashboards/plugins/wazuh/common/compliance-requirements/tsc-requirements.js
 www/opensearch-dashboards/plugins/wazuh/common/constants.js
 www/opensearch-dashboards/plugins/wazuh/common/csv-key-equivalence.js
+www/opensearch-dashboards/plugins/wazuh/common/services/cron-interval.js
 www/opensearch-dashboards/plugins/wazuh/common/services/file-extension.js
 www/opensearch-dashboards/plugins/wazuh/common/services/file-size.js
 www/opensearch-dashboards/plugins/wazuh/common/services/web_documentation.js
@@ -21,6 +22,7 @@ www/opensearch-dashboards/plugins/wazuh/node_modules/.bin/esgenerate
 www/opensearch-dashboards/plugins/wazuh/node_modules/.bin/esparse
 www/opensearch-dashboards/plugins/wazuh/node_modules/.bin/esvalidate
 www/opensearch-dashboards/plugins/wazuh/node_modules/.bin/needle
+www/opensearch-dashboards/plugins/wazuh/node_modules/.bin/opencollective-postinstall
 www/opensearch-dashboards/plugins/wazuh/node_modules/.bin/quote-stream
 www/opensearch-dashboards/plugins/wazuh/node_modules/.bin/resolve
 www/opensearch-dashboards/plugins/wazuh/node_modules/.yarn-integrity
@@ -4211,13 +4213,14 @@ www/opensearch-dashboards/plugins/wazuh/node_modules/next-tick/index.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/next-tick/package.json
 www/opensearch-dashboards/plugins/wazuh/node_modules/next-tick/test/index.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/.covignore
+www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/.github/stale.yml
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/.hound.yml
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/.jshintignore
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/.jshintrc
-www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/.npmignore
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/.travis.yml
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/LICENSE.md
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/README.md
+www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/node_modules/.bin/opencollective-postinstall
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/package.json
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/src/convert-expression/asterisk-to-range-conversion.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/src/convert-expression/index.js
@@ -4248,6 +4251,7 @@ www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/test/pattern-vali
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/test/pattern-validation/validate-week-day-test.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/test/range-values-test.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/test/restart-task-test.js
+www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/test/scheduled-taks-test.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/test/scheduling-test.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/test/step-value-test.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/test/stop-task-test.js
@@ -4259,6 +4263,7 @@ www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/test/task/task-mo
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/test/task/task-second-test.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/test/task/task-week-day-day-of-month-test.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/test/task/task-week-day-test.js
+www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/test/timezone-test.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/node-cron/test/validate-taks-schaduling-test.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/nwsapi/LICENSE
 www/opensearch-dashboards/plugins/wazuh/node_modules/nwsapi/README.md
@@ -4298,6 +4303,10 @@ www/opensearch-dashboards/plugins/wazuh/node_modules/object-keys/index.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/object-keys/isArguments.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/object-keys/package.json
 www/opensearch-dashboards/plugins/wazuh/node_modules/object-keys/test/index.js
+www/opensearch-dashboards/plugins/wazuh/node_modules/opencollective-postinstall/LICENSE
+www/opensearch-dashboards/plugins/wazuh/node_modules/opencollective-postinstall/README.md
+www/opensearch-dashboards/plugins/wazuh/node_modules/opencollective-postinstall/index.js
+www/opensearch-dashboards/plugins/wazuh/node_modules/opencollective-postinstall/package.json
 www/opensearch-dashboards/plugins/wazuh/node_modules/optionator/CHANGELOG.md
 www/opensearch-dashboards/plugins/wazuh/node_modules/optionator/LICENSE
 www/opensearch-dashboards/plugins/wazuh/node_modules/optionator/README.md
@@ -5087,6 +5096,13 @@ www/opensearch-dashboards/plugins/wazuh/node_modules/typedarray/package.json
 www/opensearch-dashboards/plugins/wazuh/node_modules/typedarray/readme.markdown
 www/opensearch-dashboards/plugins/wazuh/node_modules/typedarray/test/server/undef_globals.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/typedarray/test/tarray.js
+www/opensearch-dashboards/plugins/wazuh/node_modules/tz-offset/Gemfile
+www/opensearch-dashboards/plugins/wazuh/node_modules/tz-offset/Gemfile.lock
+www/opensearch-dashboards/plugins/wazuh/node_modules/tz-offset/generate.rb
+www/opensearch-dashboards/plugins/wazuh/node_modules/tz-offset/generated/offsets.json
+www/opensearch-dashboards/plugins/wazuh/node_modules/tz-offset/package.json
+www/opensearch-dashboards/plugins/wazuh/node_modules/tz-offset/src/tz-offset.js
+www/opensearch-dashboards/plugins/wazuh/node_modules/tz-offset/test/tz-offset-test.js
 www/opensearch-dashboards/plugins/wazuh/node_modules/unicode-properties/LICENSE
 www/opensearch-dashboards/plugins/wazuh/node_modules/unicode-properties/dist/main.cjs
 www/opensearch-dashboards/plugins/wazuh/node_modules/unicode-properties/dist/main.cjs.map
@@ -5440,7 +5456,9 @@ www/opensearch-dashboards/plugins/wazuh/server/lib/reporting/summary-tables-defi
 www/opensearch-dashboards/plugins/wazuh/server/lib/reporting/summary-tables-definitions/overview/index.js
 www/opensearch-dashboards/plugins/wazuh/server/lib/reporting/syscheck-request.js
 www/opensearch-dashboards/plugins/wazuh/server/lib/reporting/tsc-request.js
+www/opensearch-dashboards/plugins/wazuh/server/lib/reporting/visualization-image.js
 www/opensearch-dashboards/plugins/wazuh/server/lib/reporting/vulnerability-request.js
+www/opensearch-dashboards/plugins/wazuh/server/lib/revoke-api-token-on-logout.js
 www/opensearch-dashboards/plugins/wazuh/server/lib/sample-data/dataset/shared-utils.js
 www/opensearch-dashboards/plugins/wazuh/server/lib/sample-data/dataset/states-fim-files/main.js
 www/opensearch-dashboards/plugins/wazuh/server/lib/sample-data/dataset/states-fim-files/template.json

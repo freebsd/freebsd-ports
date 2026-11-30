@@ -1,5 +1,5 @@
-TIMESTAMP = 1794366269
-SHA256 (wazuh-4.14.10/wazuh-dashboard-plugins-4.14.10-2.19.6.tar.gz) = e3c40163a4d40a6adad2c53ef5dcceb20807f7726c2874832b046f117d8f6218
-SIZE (wazuh-4.14.10/wazuh-dashboard-plugins-4.14.10-2.19.6.tar.gz) = 23409711
-SHA256 (wazuh-4.14.10/opensearch_dashboards.yml) = c29f59611b1d8928f6ef6d312d1a3fe9c473a8d32b3e3512d20cfe7d22c9f5b6
-SIZE (wazuh-4.14.10/opensearch_dashboards.yml) = 1166
+TIMESTAMP = 1796077788
+SHA256 (wazuh-4.14.11/wazuh-dashboard-plugins-4.14.11-2.19.7.tar.gz) = 7912445434d9e081bf4c43dfd71135e07d67faafd3f3d1c8fb9eb8a824e2a7d6
+SIZE (wazuh-4.14.11/wazuh-dashboard-plugins-4.14.11-2.19.7.tar.gz) = 23455658
+SHA256 (wazuh-4.14.11/opensearch_dashboards.yml) = c29f59611b1d8928f6ef6d312d1a3fe9c473a8d32b3e3512d20cfe7d22c9f5b6
+SIZE (wazuh-4.14.11/opensearch_dashboards.yml) = 1166
