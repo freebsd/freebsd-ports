@@ -1,5 +1,5 @@
-TIMESTAMP = 1794300000
-SHA256 (freerdp-3.33.1.tar.gz) = 4431bbf04d370545cfe2924b9d9f116b95c90c64ff156b2550bbaf82d34e7124
-SIZE (freerdp-3.33.1.tar.gz) = 11667264
+TIMESTAMP = 1796042210
+SHA256 (freerdp-3.34.0.tar.gz) = f76bf5dd164b8ed12b6be1763aec5355614d6424aeeefc26812b869c5734b080
+SIZE (freerdp-3.34.0.tar.gz) = 12060482
 SHA256 (akallabeth-webview-2a0a130_GH0.tar.gz) = 22448da4658b73cc20e6944d9a351ab6c40d1a50026997f8278f63713f5f7c07
 SIZE (akallabeth-webview-2a0a130_GH0.tar.gz) = 185888
