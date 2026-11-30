@@ -268,7 +268,6 @@
     SUBDIR += obs-text-pthread
     SUBDIR += obs-waveform
     SUBDIR += obuparse
-    SUBDIR += oggvideotools
     SUBDIR += ogmtools
     SUBDIR += olive
     SUBDIR += omacut
