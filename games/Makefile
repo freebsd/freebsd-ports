@@ -1016,7 +1016,6 @@
     SUBDIR += vamos
     SUBDIR += vanilla-conquer
     SUBDIR += vavoom
-    SUBDIR += vavoom-extras
     SUBDIR += vcmi
     SUBDIR += vectoroids
     SUBDIR += veloren-weekly
