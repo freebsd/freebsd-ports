@@ -194,7 +194,6 @@
     SUBDIR += libva-utils
     SUBDIR += libva-vdpau-driver
     SUBDIR += libvdpau
-    SUBDIR += libvdpau-va-gl
     SUBDIR += libvlcpp
     SUBDIR += libvpl
     SUBDIR += libvpl-tools
