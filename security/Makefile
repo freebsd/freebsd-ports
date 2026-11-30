@@ -273,7 +273,6 @@
     SUBDIR += kf5-kdesu
     SUBDIR += kf6-kdesu
     SUBDIR += kgpg
-    SUBDIR += kickpass
     SUBDIR += klee
     SUBDIR += kleopatra
     SUBDIR += knock
