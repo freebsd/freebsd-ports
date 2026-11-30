@@ -1,5 +1,5 @@
 PORTNAME=	librewolf
-DISTVERSION=	160.0.1
+DISTVERSION=	161.0
 LWPATCH=	-1
 DISTVERSIONSUFFIX=	${LWPATCH}.source
 CATEGORIES=	www wayland
@@ -10,11 +10,14 @@ MAINTAINER=	freebsd@sysctl.cz
 COMMENT=	Custom version of Firefox, focused on privacy, security and freedom
 WWW=		https://librewolf.net/
 
+NOT_FOR_ARCHS=          i386
+NOT_FOR_ARCHS_REASON=   fails to build: rust needs more address space than platform can provide
+
 LICENSE=	MPL20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	nspr>=4.32:devel/nspr \
-		nss>=3.132:security/nss \
+		nss>=3.133:security/nss \
 		libevent>=2.1.8:devel/libevent \
 		harfbuzz>=10.1.0:print/harfbuzz \
 		graphite2>=1.3.14:graphics/graphite2 \
