@@ -1,6 +1,6 @@
 PORTNAME=	smokeping
 PORTVERSION=	2.9.0
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	net-mgmt www
 MASTER_SITES=	https://oss.oetiker.ch/smokeping/pub/
 
@@ -35,14 +35,14 @@ RUN_DEPENDS:=	${BUILD_DEPENDS}
 USES=		autoreconf cpe gmake perl5
 USE_RC_SUBR=	smokeping
 
-GNU_CONFIGURE=			yes
+GNU_CONFIGURE=		yes
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
-CONFIGURE_ARGS+=		--libdir=${PREFIX}/smokeping/lib \
-				--localstatedir="${PREFIX}/var" \
-				--sysconfdir=${ETCDIR} \
-				--with-htdocs-dir=${PREFIX}/smokeping/htdocs
-CONFIGURE_ENV+=			PERL5LIB=${PREFIX}/smokeping/lib \
-				PERL=${PERL}
+CONFIGURE_ARGS+=	--libdir=${PREFIX}/smokeping/lib \
+			--localstatedir="${PREFIX}/var" \
+			--sysconfdir=${ETCDIR} \
+			--with-htdocs-dir=${PREFIX}/smokeping/htdocs
+CONFIGURE_ENV+=		PERL5LIB=${PREFIX}/smokeping/lib \
+			PERL=${PERL}
 
 CONFLICTS_INSTALL=	nfsping
 
