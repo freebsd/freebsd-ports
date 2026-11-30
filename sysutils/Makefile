@@ -1754,7 +1754,6 @@
     SUBDIR += yazi
     SUBDIR += ytop
     SUBDIR += z
-    SUBDIR += zbackup
     SUBDIR += zeitgeist
     SUBDIR += zellij
     SUBDIR += zelta
