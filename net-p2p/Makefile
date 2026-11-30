@@ -29,11 +29,6 @@
     SUBDIR += deluge-cli
     SUBDIR += ed2k
     SUBDIR += ed2k-hash
-    SUBDIR += eiskaltdcpp-cli
-    SUBDIR += eiskaltdcpp-daemon
-    SUBDIR += eiskaltdcpp-data
-    SUBDIR += eiskaltdcpp-gtk
-    SUBDIR += eiskaltdcpp-lib
     SUBDIR += ethash
     SUBDIR += go-ethereum
     SUBDIR += gtk-gnutella
