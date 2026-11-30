@@ -498,6 +498,7 @@
     SUBDIR += mathml-xsd
     SUBDIR += md2roff
     SUBDIR += md4c
+    SUBDIR += md4qt
     SUBDIR += mdbook
     SUBDIR += mdbook-linkcheck
     SUBDIR += mdbook-mermaid
