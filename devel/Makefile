@@ -1712,7 +1712,6 @@
     SUBDIR += lua-stdlib-debug
     SUBDIR += lua-stdlib-normalize
     SUBDIR += lua-sysctl
-    SUBDIR += luabind
     SUBDIR += luafilesystem
     SUBDIR += lutok
     SUBDIR += luv
