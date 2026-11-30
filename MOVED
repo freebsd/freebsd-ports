@@ -5901,3 +5901,4 @@ games/traingame||2026-11-30|Has expired: Abandoned upstream, does not build with
 graphics/vapoursynth-waifu2x-ncnn-vulkan||2026-11-30|Has expired: Archived upstream, does not build with CMake 4
 multimedia/libvdpau-va-gl||2026-11-30|Has expired: Fails to build with newer cmake, superceded by VAAPI
 devel/libuinputplus||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+sysutils/lxqt-qtplugin||2026-11-30|Has expired: Depends on deprecated libdbusmenu-qt

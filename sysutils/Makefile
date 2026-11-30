@@ -733,7 +733,6 @@
     SUBDIR += lxqt-policykit
     SUBDIR += lxqt-powermanagement
     SUBDIR += lxqt-qt6plugin
-    SUBDIR += lxqt-qtplugin
     SUBDIR += lxsplit
     SUBDIR += lxtask
     SUBDIR += lxterminal
