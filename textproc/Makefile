@@ -556,7 +556,6 @@
     SUBDIR += opensearch-dashboards219
     SUBDIR += opensearch13
     SUBDIR += opensearch210
-    SUBDIR += opensearch213
     SUBDIR += opensearch216
     SUBDIR += opensearch219
     SUBDIR += opensp
