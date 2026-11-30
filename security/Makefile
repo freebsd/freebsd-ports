@@ -235,7 +235,6 @@
     SUBDIR += honggfuzz
     SUBDIR += horcrux
     SUBDIR += howdy
-    SUBDIR += hpenc
     SUBDIR += hs-cryptol
     SUBDIR += hydra
     SUBDIR += hyperhotp

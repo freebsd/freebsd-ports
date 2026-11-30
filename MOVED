@@ -5868,3 +5868,4 @@ net-p2p/eiskaltdcpp-gtk||2026-11-30|Has expired: Last release 5 years ago, uses 
 net-p2p/eiskaltdcpp-lib||2026-11-30|Has expired: Last release 5 years ago, uses Qt 5, does not build with CMake 4
 security/pam_howdy||2026-11-30|Has expired: Upstream is comatose, no consumers in Ports
 textproc/opensearch210||2026-11-30|Has expired: Not consumers exists for this port. Wazuh uses textproc/opensearch219
+security/hpenc||2026-11-30|Has expired: Ancient software, does not build with CMake 4
