@@ -1,5 +1,5 @@
 PORTNAME=	harfbuzz
-DISTVERSION=	15.0.0
+DISTVERSION=	15.2.0
 PORTREVISION?=	1
 CATEGORIES=	print
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}/releases/download/${DISTVERSION}/
