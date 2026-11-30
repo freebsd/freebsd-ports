@@ -680,7 +680,6 @@
     SUBDIR += libmbus
     SUBDIR += libptytty
     SUBDIR += libsunacl
-    SUBDIR += libsysstat
     SUBDIR += libsysstat-qt6
     SUBDIR += libtpms
     SUBDIR += libtree
