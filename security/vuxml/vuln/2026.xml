@@ -1,3 +1,46 @@
+  <vuln vid="04f3741d-ecbf-11f1-9824-6cc21735f730">
+    <topic>Shibboleth Service Provider -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>shibboleth-sp</name>
+	<range><lt>3.6.1</lt></range>
+      </package>
+      <package>
+	<name>opensaml</name>
+	<range><lt>3.3.2</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Shibboleth project reports:</p>
+	<blockquote cite="https://shibboleth.net/community/advisories/secadv_20261130a.txt">
+	  <p>SQL injection vulnerability in Service Provider ODBC plugin:
+	  additional SQL injection vulnerabilities due to non-portable
+	  string escaping were identified in the ODBC StorageService
+	  extension, and this could be creatively exploited through
+	  specially crafted inputs to exfiltrate information stored in
+	  the database used by the SP.</p>
+	</blockquote>
+	<blockquote cite="https://shibboleth.net/community/advisories/secadv_20261130.txt">
+	  <p>ECP and SOAP message processing vulnerable to request
+	  forgery: a critical message processing vulnerability in the
+	  OpenSAML C++ library allows an unauthenticated attacker to
+	  forge sessions containing any information desired, defeating
+	  any access control measures in place. The attack vector is
+	  the SAML 2 ECP endpoint, which is enabled by default.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://shibboleth.net/community/advisories/secadv_20261130a.txt</url>
+      <url>https://shibboleth.net/community/advisories/secadv_20261130.txt</url>
+    </references>
+    <dates>
+      <discovery>2026-11-30</discovery>
+      <entry>2026-11-30</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="638c03f4-eb52-11f1-aff8-901b0edee044">
     <topic>py-svglib -- Multiple security issues</topic>
     <affects>
