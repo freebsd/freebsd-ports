@@ -218,7 +218,6 @@
     SUBDIR += gnome-music
     SUBDIR += gnome-podcasts
     SUBDIR += gnupod
-    SUBDIR += gnuspeechsa
     SUBDIR += gnustep-cdplayer
     SUBDIR += go-librespot
     SUBDIR += goattracker
