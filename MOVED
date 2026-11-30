@@ -5870,3 +5870,4 @@ security/pam_howdy||2026-11-30|Has expired: Upstream is comatose, no consumers i
 textproc/opensearch210||2026-11-30|Has expired: Not consumers exists for this port. Wazuh uses textproc/opensearch219
 security/hpenc||2026-11-30|Has expired: Ancient software, does not build with CMake 4
 multimedia/oggvideotools||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+lang/io-devel||2026-11-30|Has expired: Umaintained downstream, does not build with CMake 4

@@ -154,7 +154,6 @@
     SUBDIR += idris2
     SUBDIR += inko
     SUBDIR += intercal
-    SUBDIR += io-devel
     SUBDIR += itcl
     SUBDIR += itcl4
     SUBDIR += janet
