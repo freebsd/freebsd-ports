@@ -5858,3 +5858,4 @@ math/clfft||2026-11-30|Has expired: Abandoned upstream, does not build with CMak
 games/openclaw||2026-11-30|Has expired: Last release 9 years ago, does not build with CMake 4
 sysutils/frand||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
 lang/zig014||2026-11-30|Has expired: Old pinned release. Use lang/zig if possible for new Zig ports
+math/clblas||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
