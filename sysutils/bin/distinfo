@@ -1,5 +1,5 @@
-TIMESTAMP = 1791068103
-SHA256 (go/sysutils_bin/marcosnils-bin-v0.29.4_GH0/go.mod) = 9aaf82012a68c6bc8fbcbdb221994f66106f330646d3ec1e4a26155dcf963288
-SIZE (go/sysutils_bin/marcosnils-bin-v0.29.4_GH0/go.mod) = 3797
-SHA256 (go/sysutils_bin/marcosnils-bin-v0.29.4_GH0/marcosnils-bin-v0.29.4_GH0.tar.gz) = 702e8de808bbbe9779a435dd1321b7c45f3da013c6e5db3b1a88b24f455c8ddc
-SIZE (go/sysutils_bin/marcosnils-bin-v0.29.4_GH0/marcosnils-bin-v0.29.4_GH0.tar.gz) = 60739
+TIMESTAMP = 1796003307
+SHA256 (go/sysutils_bin/marcosnils-bin-v0.30.0_GH0/go.mod) = 9aaf82012a68c6bc8fbcbdb221994f66106f330646d3ec1e4a26155dcf963288
+SIZE (go/sysutils_bin/marcosnils-bin-v0.30.0_GH0/go.mod) = 3797
+SHA256 (go/sysutils_bin/marcosnils-bin-v0.30.0_GH0/marcosnils-bin-v0.30.0_GH0.tar.gz) = d6edbef2cc512b62c7a9b9e47beea26afb4b541a378db329e4d3d4aa876eb1e6
+SIZE (go/sysutils_bin/marcosnils-bin-v0.30.0_GH0/marcosnils-bin-v0.30.0_GH0.tar.gz) = 62618
