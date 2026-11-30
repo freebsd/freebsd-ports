@@ -407,7 +407,6 @@
     SUBDIR += ypsilon
     SUBDIR += zephir
     SUBDIR += zig
-    SUBDIR += zig014
     SUBDIR += zig015
     SUBDIR += zig016
 
