@@ -585,7 +585,6 @@
     SUBDIR += rblcheck
     SUBDIR += renattach
     SUBDIR += ripmime
-    SUBDIR += rmilter
     SUBDIR += roundcube
     SUBDIR += roundcube-automatic_addressbook
     SUBDIR += roundcube-calendar-kolab
