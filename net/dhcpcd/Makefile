@@ -1,6 +1,5 @@
 PORTNAME=	dhcpcd
-DISTVERSION=	10.5.2
-PORTREVISION=	1
+DISTVERSION=	10.5.3
 CATEGORIES=	net
 MASTER_SITES=	https://github.com/NetworkConfiguration/${PORTNAME}/releases/download/v${DISTVERSION}/
 
