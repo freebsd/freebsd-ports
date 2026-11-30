@@ -31,7 +31,6 @@
     SUBDIR += aqualung
     SUBDIR += ardour
     SUBDIR += ario
-    SUBDIR += arss
     SUBDIR += artyfx-lv2
     SUBDIR += asmix
     SUBDIR += asmixer

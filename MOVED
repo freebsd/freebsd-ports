@@ -5845,3 +5845,4 @@ security/spass||2026-11-30|Has expired: Abandoned upstream, does not build with 
 www/phpgroupware||2026-11-30|Has expired: Abandoned upstream, decommissioned by the GNU Project, last release in 2010
 mail/rmilter||2026-11-30|Has expired: Deprecated upstream, does not build with CMake 4
 japanese/Wnn6-lib||2026-11-30|Has expired: Abandoned, MASTER_SITES is not available
+audio/arss||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
