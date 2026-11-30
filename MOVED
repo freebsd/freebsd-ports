@@ -5905,3 +5905,4 @@ sysutils/lxqt-qtplugin||2026-11-30|Has expired: Depends on deprecated libdbusmen
 devel/libqtxdg|devel/libqt6xdg|2026-11-30|Has expired: Uses qt5 switch to qt6 variant devel/libqt6xdg
 x11/libfm-qt|x11/libfm-qt6|2026-11-30|Has expired: Uses qt5 switch to qt6 variant x11/libfm-qt6
 devel/lxqt-build-tools|devel/lxqt2-build-tools|2026-11-30|Has expired: Uses qt5 switch to qt6 variant devel/lxqt2-build-tools
+audio/oaml||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
