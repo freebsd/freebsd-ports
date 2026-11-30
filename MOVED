@@ -5866,3 +5866,4 @@ net-p2p/eiskaltdcpp-daemon||2026-11-30|Has expired: Last release 5 years ago, us
 net-p2p/eiskaltdcpp-data||2026-11-30|Has expired: Last release 5 years ago, uses Qt 5, does not build with CMake 4
 net-p2p/eiskaltdcpp-gtk||2026-11-30|Has expired: Last release 5 years ago, uses Qt 5, does not build with CMake 4
 net-p2p/eiskaltdcpp-lib||2026-11-30|Has expired: Last release 5 years ago, uses Qt 5, does not build with CMake 4
+security/pam_howdy||2026-11-30|Has expired: Upstream is comatose, no consumers in Ports
