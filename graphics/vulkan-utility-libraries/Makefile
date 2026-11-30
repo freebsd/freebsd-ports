@@ -1,6 +1,6 @@
 PORTNAME=	vulkan-utility-libraries
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.4.368
+DISTVERSION=	1.4.369
 CATEGORIES=	graphics
 
 MAINTAINER=	olivier@FreeBSD.org

@@ -15,3 +15,5 @@ lib/cmake/VulkanUtilityLibraries/VulkanUtilityLibrariesConfig.cmake
 lib/cmake/VulkanUtilityLibraries/VulkanUtilityLibrariesConfigVersion.cmake
 lib/libVulkanLayerSettings.a
 lib/libVulkanSafeStruct.a
+share/vulkan/layers_settings_schema.json
+share/vulkan/validate_json_schema.py
