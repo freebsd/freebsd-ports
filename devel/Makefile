@@ -1476,7 +1476,6 @@
     SUBDIR += libqcow
     SUBDIR += libqsbr
     SUBDIR += libqt6xdg
-    SUBDIR += libqtxdg
     SUBDIR += libr3
     SUBDIR += librashader
     SUBDIR += librcc
