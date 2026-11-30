@@ -5875,3 +5875,4 @@ math/clrng||2026-11-30|Has expired: Abandoned upstream, does not build with CMak
 x11-wm/theseus-ship||2026-11-30|Has expired: Depends on broken x11-toolkits/como
 x11-toolkits/como||2026-11-30|Has expired: Does not support KDE Plasma 6.8
 textproc/py-mkdocs-simple-hooks||2026-11-30|Has expired: Deprecated upstream, mkdocs 1.4+ has hooks built in
+www/py-flask-oauthlib|security/py-authlib|2026-11-30|Has expired: Incompatible with current oauthlib and Werkzeug; upstream recommends security/py-authlib
