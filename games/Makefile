@@ -977,7 +977,6 @@
     SUBDIR += toycars
     SUBDIR += trackballs
     SUBDIR += tractorgen
-    SUBDIR += traingame
     SUBDIR += tremulous
     SUBDIR += trenchbroom
     SUBDIR += trigger-rally
