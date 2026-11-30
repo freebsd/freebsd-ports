@@ -98,7 +98,6 @@
     SUBDIR += siege
     SUBDIR += sipp
     SUBDIR += slowloris
-    SUBDIR += smhasher
     SUBDIR += spp
     SUBDIR += stream
     SUBDIR += stress-ng

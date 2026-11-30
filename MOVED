@@ -5826,3 +5826,4 @@ devel/pyotherside-qt5|devel/pyotherside@qt5|2026-11-28|Flavorized to add Qt6 sup
 security/py-python-openid|security/py-python3-openid|2026-11-29|Has expired: Python 2 code; use security/py-python3-openid
 sysutils/zbackup||2026-11-30|Has expired: Last release 11 years ago, does not build with CMake 4
 print/simple-fb2-reader||2026-11-30|Has expired: Last release 7 years ago, does not build with CMake 4
+benchmarks/smhasher||2026-11-30|Has expired: Upstream is gone, does not build with CMake 4
