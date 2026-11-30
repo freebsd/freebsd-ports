@@ -10,7 +10,6 @@
     SUBDIR += artemis
     SUBDIR += atac-seq
     SUBDIR += augustus
-    SUBDIR += avida
     SUBDIR += babel
     SUBDIR += bamtools
     SUBDIR += bamutil
