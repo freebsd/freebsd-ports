@@ -1238,7 +1238,6 @@
     SUBDIR += rathole
     SUBDIR += rayfish
     SUBDIR += rclone
-    SUBDIR += rclone-browser
     SUBDIR += rdapper
     SUBDIR += rdesktop
     SUBDIR += rdist6
