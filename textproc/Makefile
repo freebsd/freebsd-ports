@@ -414,7 +414,6 @@
     SUBDIR += libixion
     SUBDIR += libjcat
     SUBDIR += libkmfl
-    SUBDIR += libkolabxml
     SUBDIR += libkomparediff2
     SUBDIR += liblrdf
     SUBDIR += libmrss
