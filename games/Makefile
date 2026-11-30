@@ -298,7 +298,6 @@
     SUBDIR += fretsonfire
     SUBDIR += fretsonfire-data
     SUBDIR += frikqcc
-    SUBDIR += frobtads
     SUBDIR += frotz
     SUBDIR += frozen-bubble
     SUBDIR += fs2open

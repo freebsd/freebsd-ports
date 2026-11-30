@@ -5833,3 +5833,4 @@ textproc/libkolabxml||2026-11-30|Has expired: Has no consumers in Ports, does no
 games/OpenTomb||2026-11-30|Has expired: Archived upstream, does not build with CMake 4
 games/blinkensisters||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
 games/bomns||2026-11-30|Has expired: Ancient software, unmaintained upstream, does not build with CMake 4
+games/frobtads||2026-11-30|Has expired: No release in years, does not build with CMake 4
