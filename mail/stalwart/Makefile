@@ -1,11 +1,10 @@
 PORTNAME=	stalwart
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.2.1
-PORTREVISION=	1
+DISTVERSION=	1.2.2
 CATEGORIES=	mail
 
 MAINTAINER=	jsi@jules.de
-COMMENT=	Stalwart Mail Server
+COMMENT=	Stalwart Mail and Collaboration Server
 WWW=		https://stalw.art/
 
 # The source distfile always contains code under the Stalwart Enterprise

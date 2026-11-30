@@ -56,7 +56,7 @@ To migrate a Stalwart 0.16 installation (mail/stalwart016), use
 EOM
 }
 { type: upgrade
-  maximum_version: "1.2.1"
+  maximum_version: "1.2.1_1"
   message: <<EOM
 Stalwart 1.2.0 added new permissions that default roles created by an
 earlier version do not include (mail rules, junk e-mail lists,
@@ -68,6 +68,14 @@ calendar settings and Exchange). If you upgraded from a version before
   sysrc stalwart_env-=STALWART_UPDATE_ROLE_PERMISSIONS=true
 
 Also update the WebUI to version 2.1.1 or later.
+
+Stalwart 1.2.2 changes the spam filter rules and the authentication
+of SMTP relay routes:
+
+- Update the spam filter rules to version 3.0.5 or later by running a
+  SpamFilterMaintenance task with maintenanceType set to updateRules.
+- Re-enter the credentials of SMTP relay routes that use authUsername
+  and authSecret in the new auth setting.
 
 See https://stalw.art/docs/auth/authorization/permissions#default-roles-on-upgraded-servers
 EOM
