@@ -385,7 +385,6 @@
     SUBDIR += evhz
     SUBDIR += evisum
     SUBDIR += evtviewer
-    SUBDIR += exa
     SUBDIR += extipl
     SUBDIR += extrace-freebsd
     SUBDIR += eza
