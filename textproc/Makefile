@@ -371,7 +371,6 @@
     SUBDIR += kibana93
     SUBDIR += kibana94
     SUBDIR += kibana95
-    SUBDIR += kiss-templates
     SUBDIR += kmfl-european-latin
     SUBDIR += kmfl-khmer
     SUBDIR += kmfl-sil-ezra
