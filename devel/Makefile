@@ -8859,7 +8859,6 @@
     SUBDIR += stringencoders
     SUBDIR += stringzilla
     SUBDIR += stuffbin
-    SUBDIR += stxxl
     SUBDIR += stylua
     SUBDIR += styx
     SUBDIR += subprocess
