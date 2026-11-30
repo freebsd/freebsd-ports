@@ -685,7 +685,6 @@
     SUBDIR += nwndata
     SUBDIR += nxengine
     SUBDIR += oblige
-    SUBDIR += odamex
     SUBDIR += oldrunner
     SUBDIR += omega
     SUBDIR += oneko-sakura

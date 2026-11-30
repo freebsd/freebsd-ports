@@ -5835,3 +5835,4 @@ games/blinkensisters||2026-11-30|Has expired: Abandoned upstream, does not build
 games/bomns||2026-11-30|Has expired: Ancient software, unmaintained upstream, does not build with CMake 4
 games/frobtads||2026-11-30|Has expired: No release in years, does not build with CMake 4
 multimedia/kmplayer||2026-11-30|Has expired: Abandoned, not ported to Qt6
+games/odamex||2026-11-30|Has expired: Unmaintained, does not build with CMake 4
