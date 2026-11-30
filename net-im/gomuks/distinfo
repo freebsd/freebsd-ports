@@ -1,7 +1,7 @@
-TIMESTAMP = 1795462607
+TIMESTAMP = 1795926674
 SHA256 (go/net-im_gomuks/gomuks-26.11.1/v0.2611.1.mod) = e05294c85be0cd2b4b4d67ba1f3b07939988afce97febbd25fc4bd1a26de92a3
 SIZE (go/net-im_gomuks/gomuks-26.11.1/v0.2611.1.mod) = 2241
 SHA256 (go/net-im_gomuks/gomuks-26.11.1/v0.2611.1.zip) = e981f159dcb9e84af22bde9c9532d6bc0c43845c2e24f5d404646a64760dbb4c
 SIZE (go/net-im_gomuks/gomuks-26.11.1/v0.2611.1.zip) = 3033617
-SHA256 (go/net-im_gomuks/gomuks-26.11.1/gomuks-26.11.1-node-modules-x64.tar.gz) = 53f0bc88adbdbcd714e6cc058cb455d3bc7b46351b44a28eebea71362e8687b7
-SIZE (go/net-im_gomuks/gomuks-26.11.1/gomuks-26.11.1-node-modules-x64.tar.gz) = 69211213
+SHA256 (go/net-im_gomuks/gomuks-26.11.1/gomuks-26.11.1-node-modules-x64.tar.gz) = b52c96c859de889d92f3f9e1b3a8cc67b3845fa24fa64d3733082999ed9dde2e
+SIZE (go/net-im_gomuks/gomuks-26.11.1/gomuks-26.11.1-node-modules-x64.tar.gz) = 73666498
