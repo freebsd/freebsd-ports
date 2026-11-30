@@ -3,7 +3,7 @@
 # pinned to exact versions of everything used to build them.
 
 PORTNAME=	sbcl
-DISTVERSION=	2.6.10
+DISTVERSION=	2.6.11
 DISTVERSIONSUFFIX=	-source
 PORTEPOCH=	1
 CATEGORIES=	lang lisp
@@ -36,7 +36,7 @@ PORTDOCS=	*
 
 # All options explained into file: ${WRKSRC}/base-target-features.lisp-expr
 OPTIONS_DEFINE=		COMPRESSION DOCS GARBAGE_COLLECTOR LINKABLE_RUNTIME \
-			QSHOW SAFEPOINT SIMD THREADS UNICODE XREF
+			SAFEPOINT SIMD THREADS UNICODE XREF
 OPTIONS_DEFAULT=	COMPRESSION SBCL THREADS UNICODE
 
 OPTIONS_SINGLE=			BOOTSTRAP
@@ -50,7 +50,6 @@ CMUCL_DESC=		Carnegie Mellon University Common Lisp
 COMPRESSION_DESC=	Enable core compression
 GARBAGE_COLLECTOR_DESC=	Enable mark-region parallel garbage collector
 LINKABLE_RUNTIME_DESC=	Enable SB-LINKABLE-RUNTIME feature (experimental)
-QSHOW_DESC=		C runtime with low-level debugging output
 SAFEPOINT_DESC=		Using safepoints instead of signals
 SBCL_DESC=		Steel Bank Common Lisp
 SIMD_DESC=		Enable SB-SIMD (requires CPUs supporting AVX2)
@@ -75,21 +74,19 @@ DOCS_VARS=	INFO="asdf sbcl"
 GARBAGE_COLLECTOR_VARS=		MAKE_SH_ARGS+="--without-gencgc --with-mark-region-gc"
 GARBAGE_COLLECTOR_VARS_OFF=	MAKE_SH_ARGS+="--with-gencgc --without-mark-region-gc"
 
-LINKABLE_RUNTIME_VARS=		MAKE_SH_ARGS+="--with-sb-linkable-runtime"
-LINKABLE_RUNTIME_VARS_OFF=	MAKE_SH_ARGS+="--without-sb-linkable-runtime"
-
-QSHOW_VARS=	MAKE_SH_ARGS+="--with-sb-qshow"
-QSHOW_VARS_OFF=	MAKE_SH_ARGS+="--without-sb-qshow"
+# Not listed in base-target-features.lisp-expr, use the unchecked variant
+LINKABLE_RUNTIME_VARS=	MAKE_SH_ARGS+="--with%-sb-linkable-runtime"
 
 SAFEPOINT_IMPLIES=	THREADS
-SAFEPOINT_VARS=		MAKE_SH_ARGS+="--with-sb-safepoint --with-sb-thruption --with-sb-wtimer"
-SAFEPOINT_VARS_OFF=	MAKE_SH_ARGS+="--without-sb-safepoint --without-sb-thruption --without-sb-wtimer"
+SAFEPOINT_VARS=		MAKE_SH_ARGS+="--with-sb-safepoint"
+SAFEPOINT_VARS_OFF=	MAKE_SH_ARGS+="--without-sb-safepoint"
 
 SBCL_DISTFILES=	${PORTNAME}-${SBCL_BOOT_LIST:M${ARCHOS_PATTERN}}-binary${EXTRACT_SUFX}:binaries
 SBCL_VARS=	XC_HOST="${BOOT_WRKSRC}/src/runtime/sbcl --core ${BOOT_WRKSRC}/output/sbcl.core --noinform --disable-debugger --no-sysinit --no-userinit"
 
-SIMD_VARS=	MAKE_SH_ARGS+="--with-sb-simd"
-SIMD_VARS_OFF=	MAKE_SH_ARGS+="--without-sb-simd"
+# sb-simd is a contrib, not a feature: --without%- only adds it to the
+# contrib blocklist. It is built when the build host supports AVX2.
+SIMD_VARS_OFF=	MAKE_SH_ARGS+="--without%-sb-simd"
 
 THREADS_VARS=		MAKE_SH_ARGS+="--with-sb-thread"
 THREADS_VARS_OFF=	MAKE_SH_ARGS+="--without-sb-thread"
