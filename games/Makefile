@@ -707,7 +707,6 @@
     SUBDIR += openbubbles
     SUBDIR += openbve
     SUBDIR += opencity
-    SUBDIR += openclaw
     SUBDIR += openclonk
     SUBDIR += openenroth
     SUBDIR += openfodder

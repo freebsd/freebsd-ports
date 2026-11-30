@@ -5855,3 +5855,4 @@ x11-toolkits/qtermwidget-qt5|x11-toolkits/qtermwidget|2026-11-30|Has expired: Us
 textproc/kiss-templates||2026-11-30|Has expired: Abandoned upstream, has no uses in tree, does not build with CMake 4
 biology/avida||2026-11-30|Has expired: Does not build with CMake 4
 math/clfft||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+games/openclaw||2026-11-30|Has expired: Last release 9 years ago, does not build with CMake 4
