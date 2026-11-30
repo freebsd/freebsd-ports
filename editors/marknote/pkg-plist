@@ -1,5 +1,6 @@
 bin/marknote
 share/applications/org.kde.marknote.desktop
+share/config.kcfg/marknotesettings.kcfg
 share/icons/hicolor/scalable/apps/org.kde.marknote.svg
 share/knotifications6/marknote.notifyrc
 share/krunner/dbusplugins/plasma-runner-marknote.desktop
@@ -39,8 +40,8 @@ share/locale/sk/LC_MESSAGES/marknote.mo
 share/locale/sl/LC_MESSAGES/marknote.mo
 share/locale/sv/LC_MESSAGES/marknote.mo
 share/locale/tr/LC_MESSAGES/marknote.mo
+share/locale/ug/LC_MESSAGES/marknote.mo
 share/locale/uk/LC_MESSAGES/marknote.mo
 share/locale/zh_CN/LC_MESSAGES/marknote.mo
 share/locale/zh_TW/LC_MESSAGES/marknote.mo
 share/metainfo/org.kde.marknote.metainfo.xml
-share/qlogging-categories6/marknote.categories

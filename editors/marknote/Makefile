@@ -1,6 +1,5 @@
 PORTNAME=	marknote
-PORTVERSION=	1.6.0
-PORTREVISION=	1
+PORTVERSION=	1.7.0
 CATEGORIES=	editors kde
 MASTER_SITES=	KDE/stable/marknote/
 
@@ -8,6 +7,7 @@ MAINTAINER=	kde@FreeBSD.org
 COMMENT=	Simple markdown note management app
 WWW=		https://apps.kde.org/marknote/
 
+BUILD_DEPENDS=	${LOCALBASE}/lib/libmd4qt.a:textproc/md4qt
 LIB_DEPENDS=	libmd4c.so:textproc/md4c
 
 USES=		cmake gettext-tools kde:6 pkgconfig qt:6 tar:xz
