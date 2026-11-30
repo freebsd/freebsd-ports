@@ -55,6 +55,7 @@ include/freerdp%%MAJORVERSION%%/freerdp/client/encomsp.h
 include/freerdp%%MAJORVERSION%%/freerdp/client/file.h
 include/freerdp%%MAJORVERSION%%/freerdp/client/geometry.h
 include/freerdp%%MAJORVERSION%%/freerdp/client/location.h
+include/freerdp%%MAJORVERSION%%/freerdp/client/monitor.h
 include/freerdp%%MAJORVERSION%%/freerdp/client/printer.h
 include/freerdp%%MAJORVERSION%%/freerdp/client/rail.h
 include/freerdp%%MAJORVERSION%%/freerdp/client/rdpei.h
@@ -66,8 +67,10 @@ include/freerdp%%MAJORVERSION%%/freerdp/client/sshagent.h
 include/freerdp%%MAJORVERSION%%/freerdp/client/tsmf.h
 include/freerdp%%MAJORVERSION%%/freerdp/client/utils/smartcard_cli.h
 include/freerdp%%MAJORVERSION%%/freerdp/client/video.h
+include/freerdp%%MAJORVERSION%%/freerdp/client/window_info_service.h
 include/freerdp%%MAJORVERSION%%/freerdp/codec/audio.h
 include/freerdp%%MAJORVERSION%%/freerdp/codec/av1.h
+@comment include/freerdp%%MAJORVERSION%%/freerdp/codec/av2.h
 include/freerdp%%MAJORVERSION%%/freerdp/codec/bitmap.h
 include/freerdp%%MAJORVERSION%%/freerdp/codec/bulk.h
 include/freerdp%%MAJORVERSION%%/freerdp/codec/clear.h
@@ -196,6 +199,7 @@ include/freerdp%%MAJORVERSION%%/freerdp/utils/string.h
 include/freerdp%%MAJORVERSION%%/freerdp/utils/warnings.h
 include/freerdp%%MAJORVERSION%%/freerdp/version.h
 include/freerdp%%MAJORVERSION%%/freerdp/window.h
+include/freerdp%%MAJORVERSION%%/freerdp/wts_services.h
 include/winpr%%MAJORVERSION%%/winpr/Pathcch.h
 include/winpr%%MAJORVERSION%%/winpr/asn1.h
 include/winpr%%MAJORVERSION%%/winpr/assert-api.h
@@ -209,10 +213,12 @@ include/winpr%%MAJORVERSION%%/winpr/cast.h
 include/winpr%%MAJORVERSION%%/winpr/clipboard.h
 include/winpr%%MAJORVERSION%%/winpr/cmdline.h
 include/winpr%%MAJORVERSION%%/winpr/collections.h
+include/winpr%%MAJORVERSION%%/winpr/com.h
 include/winpr%%MAJORVERSION%%/winpr/comm.h
 include/winpr%%MAJORVERSION%%/winpr/config-readers.h
 include/winpr%%MAJORVERSION%%/winpr/config.h
 include/winpr%%MAJORVERSION%%/winpr/cred.h
+include/winpr%%MAJORVERSION%%/winpr/credssp.h
 include/winpr%%MAJORVERSION%%/winpr/crt.h
 include/winpr%%MAJORVERSION%%/winpr/crypto.h
 include/winpr%%MAJORVERSION%%/winpr/custom-crypto.h
