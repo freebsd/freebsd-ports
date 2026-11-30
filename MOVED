@@ -5849,3 +5849,4 @@ audio/arss||2026-11-30|Has expired: Abandoned upstream, does not build with CMak
 audio/gnuspeechsa||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
 audio/harp||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
 lang/io||2026-11-30|Has expired: Umaintained downstream, does not build with CMake 4
+net/libmaia||2026-11-30|Has expired: Depends on unsupported Qt 5, no consumers left

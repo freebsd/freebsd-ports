@@ -400,7 +400,6 @@
     SUBDIR += libkgapi
     SUBDIR += libksieve
     SUBDIR += liblinphone
-    SUBDIR += libmaia
     SUBDIR += libmateweather
     SUBDIR += libmaxminddb
     SUBDIR += libmdf
