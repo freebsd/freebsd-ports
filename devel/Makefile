@@ -527,7 +527,6 @@
     SUBDIR += cppi
     SUBDIR += cppinsights
     SUBDIR += cpplint
-    SUBDIR += cpprestsdk
     SUBDIR += cpptest
     SUBDIR += cppunit
     SUBDIR += cpputest
