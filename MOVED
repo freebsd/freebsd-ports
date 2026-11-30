@@ -5886,3 +5886,4 @@ security/howdy||2026-11-30|Has expired: Upstream is comatose, no consumers in Po
 devel/cltune||2026-11-30|Has expired: Last release 9 years ago, does not build with CMake 4
 devel/cpprestsdk||2026-11-30|Has expired: Deprecated upstream, does not build with CMake 4
 misc/libsweep-lidar||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+security/spass-qt5||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
