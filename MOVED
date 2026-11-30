@@ -5874,3 +5874,4 @@ lang/io-devel||2026-11-30|Has expired: Umaintained downstream, does not build wi
 math/clrng||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
 x11-wm/theseus-ship||2026-11-30|Has expired: Depends on broken x11-toolkits/como
 x11-toolkits/como||2026-11-30|Has expired: Does not support KDE Plasma 6.8
+textproc/py-mkdocs-simple-hooks||2026-11-30|Has expired: Deprecated upstream, mkdocs 1.4+ has hooks built in
