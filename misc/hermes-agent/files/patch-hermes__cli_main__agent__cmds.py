@@ -1,6 +1,6 @@
---- hermes_cli/main_agent_cmds.py.orig	2026-11-06 16:56:46 UTC
+--- hermes_cli/main_agent_cmds.py.orig	2026-11-28 01:48:48 UTC
 +++ hermes_cli/main_agent_cmds.py
-@@ -186,6 +186,15 @@ def cmd_skills(args):
+@@ -179,6 +179,15 @@ def cmd_skills(args):
  
  
  def cmd_skills(args):
