@@ -328,7 +328,6 @@
     SUBDIR += py-adal
     SUBDIR += py-aggregate6
     SUBDIR += py-arouteserver
-    SUBDIR += py-ciscoconfparse
     SUBDIR += py-ciscoconfparse2
     SUBDIR += py-dnsdiag
     SUBDIR += py-gstat_exporter
