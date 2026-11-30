@@ -1,6 +1,7 @@
 PORTNAME=	ctl
 DISTVERSIONPREFIX=	ctl-
 DISTVERSION=	1.5.5
+PORTREVISION=	1
 CATEGORIES=	graphics lang
 PKGNAMESUFFIX=	-language
 
@@ -12,6 +13,9 @@ LICENSE=	AMPAS
 LICENSE_NAME=	Academy of Motion Picture Arts and Sciences (A.M.P.A.S.) license
 LICENSE_FILE=	${WRKSRC}/LICENSE
 LICENSE_PERMS=	auto-accept dist-mirror dist-sell pkg-mirror pkg-sell
+
+DEPRECATED=	Depends on expired graphics/ampasACES-container
+EXPIRATION_DATE=2026-12-31
 
 LIB_DEPENDS=	libAcesContainer.so:graphics/ampasACES-container \
 		libImath.so:math/Imath \
