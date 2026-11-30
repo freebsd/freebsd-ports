@@ -5881,3 +5881,4 @@ x11-themes/adwaita-qt5||2026-11-30|Has expired: Abandoned, upstream repo was arc
 x11-themes/adwaita-qt6||2026-11-30|Has expired: Abandoned, upstream repo was archived
 net/libcapn||2026-11-30|Has expired: Archived upstream, does not build with CMake 4
 net/rubygem-t|net/x-cli|2026-11-30|Has expired: Upstream moved to rust implementation. Use net/x-cli instead
+textproc/opensearch216|textproc/opensearch219|2026-11-30|Has expired: Not consumers exists for this port. Wazuh uses textproc/opensearch219
