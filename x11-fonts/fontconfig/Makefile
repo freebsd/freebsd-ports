@@ -1,6 +1,5 @@
 PORTNAME=	fontconfig
-DISTVERSION=	2.18.3
-PORTREVISION=	1
+DISTVERSION=	2.18.4
 PORTEPOCH=	1
 CATEGORIES=	x11-fonts
 MASTER_SITES=	https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/${PORTNAME}/${DISTVERSION}/
@@ -15,7 +14,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 LIB_DEPENDS=	libfreetype.so:print/freetype2 \
 		libexpat.so:textproc/expat2
 
-USES=		cpe gperf meson pkgconfig python:build shebangfix tar:xz \
+USES=		cpe gperf meson pkgconfig python:build,test shebangfix tar:xz \
 		trigger
 CPE_VENDOR=	fontconfig_project
 USE_LDCONFIG=	yes
