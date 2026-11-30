@@ -1,6 +1,6 @@
 PORTNAME=	pinot
 PORTVERSION=	1.24
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	deskutils
 
 MAINTAINER=	thierry@FreeBSD.org
@@ -8,6 +8,9 @@ COMMENT=	Personal search and metasearch for the Free Desktop
 WWW=		https://github.com/FabriceColin/pinot/
 
 LICENSE=	GPLv2
+
+DEPRECATED=	Depends on expired and vulnerable textproc/antiword
+EXPIRATION_DATE=2026-12-31
 
 BUILD_DEPENDS=	desktop-file-install:devel/desktop-file-utils	\
 		update-mime-database:misc/shared-mime-info
