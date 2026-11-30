@@ -77,7 +77,6 @@
     SUBDIR += libbgcode
     SUBDIR += libfive
     SUBDIR += libgdsii
-    SUBDIR += libopencad
     SUBDIR += librecad
     SUBDIR += libredwg
     SUBDIR += librepcb
