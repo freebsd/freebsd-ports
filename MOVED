@@ -5912,3 +5912,4 @@ math/ogdf||2026-11-30|Has expired: Unmaintained, does not build with CMake 4
 devel/qt-maybe||2026-11-30|Has expired: Depends on unsupported Qt 5, no consumers left
 games/vavoom-extras||2026-11-30|Removed, part of expired games/vavoom
 games/vavoom||2026-11-30|Has expired: Last release 15 years ago, does not build with CMake 4
+science/minc-tools||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
