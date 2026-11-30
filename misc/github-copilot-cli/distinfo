@@ -1,5 +1,5 @@
-TIMESTAMP = 1795039083
-SHA256 (github-copilot-cli-1.0.114/copilot-linux-x64.tar.gz) = b91a96f2257297cfb67ed6784a2a658609a6b8c2ee2ded18af9c9abe8cc790ae
-SIZE (github-copilot-cli-1.0.114/copilot-linux-x64.tar.gz) = 149066839
-SHA256 (github-copilot-cli-1.0.114/copilot-linux-arm64.tar.gz) = a204154d4522a7c3aa73a65ba598e432f6aafe37d5fa31cf853163a27d98018e
-SIZE (github-copilot-cli-1.0.114/copilot-linux-arm64.tar.gz) = 152471079
+TIMESTAMP = 1795962515
+SHA256 (github-copilot-cli-1.0.117/copilot-linux-x64.tar.gz) = d12052d8cb42c0ee4345fb625d3d65dfc6e19f65277e2a4827ee10723adce8aa
+SIZE (github-copilot-cli-1.0.117/copilot-linux-x64.tar.gz) = 165249950
+SHA256 (github-copilot-cli-1.0.117/copilot-linux-arm64.tar.gz) = 24591c89a6a155f26e97bd081ea20f55c12e8a423eaad01386e7c49a80990846
+SIZE (github-copilot-cli-1.0.117/copilot-linux-arm64.tar.gz) = 159513434
