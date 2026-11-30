@@ -1,6 +1,6 @@
 PORTNAME=	vulkan-validation-layers
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.4.368
+DISTVERSION=	1.4.369
 CATEGORIES=	graphics
 
 MAINTAINER=	olivier@FreeBSD.org
@@ -19,7 +19,7 @@ USES=		cmake compiler:c++11-lib localbase pkgconfig python:build
 USE_GITHUB=	yes
 GH_ACCOUNT=	KhronosGroup
 GH_PROJECT=	Vulkan-ValidationLayers
-GH_TUPLE=	KhronosGroup:SPIRV-Headers:fef168c54ed2e37c314eb251806aaf9877f38465:headers/SPIRV-Headers
+GH_TUPLE=	KhronosGroup:SPIRV-Headers:6efe5ae6b7c6ad29da3f2cc3f164b9c3d72b78b1:headers/SPIRV-Headers
 CMAKE_OFF=	BUILD_TESTS UPDATE_DEPS
 
 PLIST_FILES=	lib/libVkLayer_khronos_validation.so \
