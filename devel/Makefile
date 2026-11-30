@@ -1538,7 +1538,6 @@
     SUBDIR += libublio
     SUBDIR += libubox
     SUBDIR += libudev-devd
-    SUBDIR += libuinputplus
     SUBDIR += libuiohook
     SUBDIR += libukcprog
     SUBDIR += libunicode
