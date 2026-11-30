@@ -58,7 +58,6 @@
     SUBDIR += netio
     SUBDIR += netperf
     SUBDIR += netperfmeter
-    SUBDIR += nosqlbench
     SUBDIR += nqueens
     SUBDIR += nttcp
     SUBDIR += nuttcp
