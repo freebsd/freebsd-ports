@@ -476,7 +476,6 @@
     SUBDIR += clixon
     SUBDIR += clojure-cider
     SUBDIR += clthreads
-    SUBDIR += cltune
     SUBDIR += clxclient
     SUBDIR += cmake
     SUBDIR += cmake-core
