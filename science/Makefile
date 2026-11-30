@@ -23,7 +23,6 @@
     SUBDIR += acados
     SUBDIR += afni
     SUBDIR += agrum
-    SUBDIR += aircraft-datcom
     SUBDIR += amrex
     SUBDIR += anari
     SUBDIR += antioch
