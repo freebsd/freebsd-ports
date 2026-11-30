@@ -257,7 +257,6 @@
     SUBDIR += cln
     SUBDIR += cloog
     SUBDIR += clp
-    SUBDIR += clrng
     SUBDIR += cm
     SUBDIR += cmh
     SUBDIR += cminpack
