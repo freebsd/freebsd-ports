@@ -1,5 +1,5 @@
 PORTNAME=	xfe
-DISTVERSION=	2.1.13
+DISTVERSION=	2.2.0
 CATEGORIES=	x11-fm
 MASTER_SITES=	SF
 
@@ -18,7 +18,7 @@ LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \
 
 USES=		cpe desktop-file-utils gmake gnome localbase pathfix pkgconfig \
 		tar:xz xorg
-USE_GNOME=	intltool
+USE_GNOME=	glib20 intltool
 USE_XORG=	x11 xcb xft xrandr xrender
 
 CPE_VENDOR=	x_file_explorer_project
