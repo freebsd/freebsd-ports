@@ -1,4 +1,6 @@
 bin/emfor
 bin/emfor-check
+%%DATADIR%%/THIRD-PARTY
 @sample etc/emfor/emfor.toml.sample
+@dir(root,wheel,0755) etc/emfor/conf.d
 @dir(emfor,emfor,0755) /var/db/emfor
