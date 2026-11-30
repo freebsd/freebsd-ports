@@ -712,7 +712,6 @@
     SUBDIR += octave-forge-zenity
     SUBDIR += octave-forge-zeromq
     SUBDIR += octomap
-    SUBDIR += ogdf
     SUBDIR += oink
     SUBDIR += oleo
     SUBDIR += omacalc
