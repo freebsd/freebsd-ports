@@ -5888,3 +5888,4 @@ devel/cpprestsdk||2026-11-30|Has expired: Deprecated upstream, does not build wi
 misc/libsweep-lidar||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
 security/spass-qt5||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
 net-mgmt/py-ciscoconfparse|net-mgmt/py-ciscoconfparse2|2026-11-30|Has expired: Upstream repo archived on 5th March 2025. Please use net-mgmt/py-ciscoconfparse2 instead
+devel/libarea||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4

@@ -1281,7 +1281,6 @@
     SUBDIR += libantlr4
     SUBDIR += libappindicator
     SUBDIR += libaravis
-    SUBDIR += libarea
     SUBDIR += libarena
     SUBDIR += libassa
     SUBDIR += libassetml
