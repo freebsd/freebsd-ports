@@ -277,7 +277,6 @@
     SUBDIR += libsolv
     SUBDIR += libspnav
     SUBDIR += libsupertone
-    SUBDIR += libsweep-lidar
     SUBDIR += libutf
     SUBDIR += libuuid
     SUBDIR += libxdf
