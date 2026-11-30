@@ -5903,3 +5903,4 @@ multimedia/libvdpau-va-gl||2026-11-30|Has expired: Fails to build with newer cma
 devel/libuinputplus||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
 sysutils/lxqt-qtplugin||2026-11-30|Has expired: Depends on deprecated libdbusmenu-qt
 devel/libqtxdg|devel/libqt6xdg|2026-11-30|Has expired: Uses qt5 switch to qt6 variant devel/libqt6xdg
+x11/libfm-qt|x11/libfm-qt6|2026-11-30|Has expired: Uses qt5 switch to qt6 variant x11/libfm-qt6
