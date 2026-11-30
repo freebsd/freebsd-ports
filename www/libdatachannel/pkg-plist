@@ -1,3 +1,4 @@
+include/rtc/av1rtpdepacketizer.hpp
 include/rtc/av1rtppacketizer.hpp
 include/rtc/candidate.hpp
 include/rtc/channel.hpp
@@ -24,6 +25,7 @@ include/rtc/reliability.hpp
 include/rtc/rembhandler.hpp
 include/rtc/rtc.h
 include/rtc/rtc.hpp
+include/rtc/rtcpapphandler.hpp
 include/rtc/rtcpnackresponder.hpp
 include/rtc/rtcpreceivingsession.hpp
 include/rtc/rtcpsrreporter.hpp
@@ -34,6 +36,11 @@ include/rtc/rtppacketizer.hpp
 include/rtc/track.hpp
 include/rtc/utils.hpp
 include/rtc/version.h
+include/rtc/video_layers_allocation.hpp
+include/rtc/vp8rtpdepacketizer.hpp
+include/rtc/vp8rtppacketizer.hpp
+include/rtc/vp9rtpdepacketizer.hpp
+include/rtc/vp9rtppacketizer.hpp
 include/rtc/websocket.hpp
 include/rtc/websocketserver.hpp
 lib/cmake/LibDataChannel/LibDataChannelConfig.cmake
@@ -41,5 +48,5 @@ lib/cmake/LibDataChannel/LibDataChannelConfigVersion.cmake
 lib/cmake/LibDataChannel/LibDataChannelTargets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/LibDataChannel/LibDataChannelTargets.cmake
 lib/libdatachannel.so
-lib/libdatachannel.so.0.24
-lib/libdatachannel.so.0.24.6
+lib/libdatachannel.so.0.25
+lib/libdatachannel.so.0.25.0

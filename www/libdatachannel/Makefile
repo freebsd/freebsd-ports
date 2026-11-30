@@ -1,6 +1,6 @@
 PORTNAME=	libdatachannel
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.24.6
+DISTVERSION=	0.25.0
 CATEGORIES=	www
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -39,6 +39,6 @@ do-test: # tests require dual stack to be enabled with 'sysctl net.inet6.ip6.v6o
 
 # installs lib/libjuice.a and lib/libusrsctp.a that would conflict with separately installed packages juice and usrsctp, see https://github.com/paullouisageneau/libdatachannel/issues/1277
 
-# tests as of 0.24.6: Finished 13 tests in 44s (44628 ms). Succeeded: 13. Failed: 0.
+# tests as of 0.25.0: Finished 31 tests in 63s (63835 ms). Succeeded: 31. Failed: 0.
 
 .include <bsd.port.post.mk>
