@@ -1,13 +1,12 @@
 PORTNAME=	cairo
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.21.0
+DISTVERSION=	2.22.0
 CATEGORIES=	lang
 PKGNAMESUFFIX=	-language
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Turing-complete language for creating provable programs
 WWW=		https://www.cairo-lang.org/ \
-		https://cairo-by-example.com/ \
 		https://github.com/starkware-libs/cairo
 
 LICENSE=	APACHE20
@@ -214,10 +213,11 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		lambdaworks-crypto-0.13.0 \
 		lambdaworks-math-0.13.0 \
 		lazy_static-1.5.0 \
-		libc-0.2.189 \
+		libc-0.2.191 \
 		libmimalloc-sys-0.1.49 \
 		litemap-0.8.3 \
 		lock_api-0.4.14 \
+		lock_api-0.5.0 \
 		log-0.4.33 \
 		lru-0.12.5 \
 		lru-slab-0.1.2 \
@@ -256,7 +256,9 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		parity-scale-codec-derive-3.7.5 \
 		parking-2.2.1 \
 		parking_lot-0.12.5 \
+		parking_lot-0.13.0 \
 		parking_lot_core-0.9.12 \
+		parking_lot_core-0.10.0 \
 		path-clean-1.0.1 \
 		percent-encoding-2.3.2 \
 		petgraph-0.8.3 \
@@ -299,6 +301,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		rayon-1.12.0 \
 		rayon-core-1.13.0 \
 		redox_syscall-0.5.18 \
+		redox_syscall-0.9.5 \
 		ref-cast-1.0.27 \
 		ref-cast-impl-1.0.27 \
 		regex-1.13.1 \
@@ -322,9 +325,9 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		rustls-platform-verifier-android-0.1.1 \
 		rustls-webpki-0.103.14 \
 		rustversion-1.0.23 \
-		salsa-0.28.2 \
-		salsa-macro-rules-0.28.2 \
-		salsa-macros-0.28.2 \
+		salsa-0.28.6 \
+		salsa-macro-rules-0.28.6 \
+		salsa-macros-0.28.6 \
 		same-file-1.0.6 \
 		schannel-0.1.29 \
 		schemars-1.2.2 \
