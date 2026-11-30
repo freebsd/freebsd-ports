@@ -5840,3 +5840,4 @@ net/rclone-browser||2026-11-30|Has expired: Upstream is gone, does not build wit
 graphics/glosm||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
 security/kickpass||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
 sysutils/exa|sysutils/eza|2026-11-30|Has expired: Abandoned upstream, use sysutils/eza instead
+audio/clunk||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
