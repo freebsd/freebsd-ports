@@ -110,7 +110,6 @@
     SUBDIR += bomber
     SUBDIR += bomberclone
     SUBDIR += bombherman
-    SUBDIR += bomns
     SUBDIR += bovo
     SUBDIR += braincurses
     SUBDIR += brainparty
