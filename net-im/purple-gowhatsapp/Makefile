@@ -1,7 +1,11 @@
 PORTNAME=	purple-gowhatsapp
 DISTVERSIONPREFIX=v
 DISTVERSION=	1.28.0
+PORTREVISION=	1
 CATEGORIES=	net-im
+
+PATCH_SITES=	https://github.com/${GH_ACCOUNT}/${GH_PROJECT}/commit/5426ec2e1ade7cc8ff535a6f0bb95f9dbe3d0c08.diff?/:dirmode
+PATCHFILES=	gowhatsapp-directory-mode-fix.diff:-p1:dirmode
 
 MAINTAINER=	ports@virtual-estates.net
 COMMENT=	WhatsApp plugin for libpurple
@@ -52,13 +56,13 @@ GH_TUPLE=	\
 		FiloSottile:edwards25519:v1.2.0:FiloSottile_edwards25519/vendor/filippo.io/edwards25519 \
 		alfg:mp4:55ea58c08aeb:alfg_mp4/vendor/github.com/alfg/mp4 \
 		mdp:qrterminal:v4.0.0:mdp_qrterminal/vendor/github.com/mdp/qrterminal/v4 \
-		petermattis:goid:578663ba5663:petermattis_goid/vendor/github.com/petermattis/goid \
+		petermattis:goid:ea4830277a12:petermattis_goid/vendor/github.com/petermattis/goid \
 		skip2:go-qrcode:da1b6568686e:skip2_go_qrcode/vendor/github.com/skip2/go-qrcode \
 		tulir:libsignal-protocol-go:v0.2.3:tulir_libsignal_protocol_go/vendor/go.mau.fi/libsignal \
 		mattn:go-colorable:v0.1.16:mattn_go_colorable/vendor/github.com/mattn/go-colorable \
 		mattn:go-isatty:v0.0.24:mattn_go_isatty/vendor/github.com/mattn/go-isatty \
 		mautrix:go-util:v0.11.1:mautrix_go_util/vendor/go.mau.fi/util \
-		tulir:whatsmeow:3fe87b230cba:tulir_whatsmeow/vendor/go.mau.fi/whatsmeow \
+		tulir:whatsmeow:189ca997a8a8:tulir_whatsmeow/vendor/go.mau.fi/whatsmeow \
 		golang:crypto:v0.59.0:golang_crypto/vendor/golang.org/x/crypto \
 		golang:exp:f63ec7c7eed0:golang_exp/vendor/golang.org/x/exp \
 		golang:net:v0.63.0:golang_net/vendor/golang.org/x/net \
@@ -78,7 +82,7 @@ GH_TUPLE=	\
 SQLITE3_GH_TUPLE=\
 		remyoudompheng:bigfft:24d4a6f8daec:remyoudompheng_bigfft/vendor/github.com/remyoudompheng/bigfft \
 		dustin:go-humanize:v1.1.0:dustin_go_humanize/vendor/github.com/dustin/go-humanize \
-		ncruces:go-strftime:v1.1.0:ncruces_go_strftime/vendor/github.com/ncruces/go-strftime
+		ncruces:go-strftime:v1.2.0:ncruces_go_strftime/vendor/github.com/ncruces/go-strftime
 SQLITE3_GL_TUPLE=\
 		cznic:sqlite:v1.63.0:cznic_sqlite/vendor/modernc.org/sqlite \
 		cznic:mathutil:v1.7.1:cznic_mathutil/vendor/modernc.org/mathutil \
