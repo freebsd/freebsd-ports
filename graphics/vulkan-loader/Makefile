@@ -1,6 +1,6 @@
 PORTNAME=	vulkan-loader
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.4.368
+DISTVERSION=	1.4.369
 CATEGORIES=	graphics devel
 
 MAINTAINER=	olivier@FreeBSD.org
