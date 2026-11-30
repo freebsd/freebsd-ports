@@ -208,7 +208,6 @@
     SUBDIR += doom-wolfendoom
     SUBDIR += doomlegacy
     SUBDIR += doomsday
-    SUBDIR += dreamchess
     SUBDIR += duel
     SUBDIR += dunelegacy
     SUBDIR += dungeon
