@@ -1,4 +1,12 @@
 bin/speedcrunch
-share/appdata/speedcrunch.appdata.xml
-share/applications/speedcrunch.desktop
-share/pixmaps/speedcrunch.png
+share/applications/org.speedcrunch.SpeedCrunch.desktop
+share/icons/hicolor/16x16/apps/org.speedcrunch.SpeedCrunch.png
+share/icons/hicolor/22x22/apps/org.speedcrunch.SpeedCrunch.png
+share/icons/hicolor/24x24/apps/org.speedcrunch.SpeedCrunch.png
+share/icons/hicolor/32x32/apps/org.speedcrunch.SpeedCrunch.png
+share/icons/hicolor/48x48/apps/org.speedcrunch.SpeedCrunch.png
+share/icons/hicolor/64x64/apps/org.speedcrunch.SpeedCrunch.png
+share/icons/hicolor/128x128/apps/org.speedcrunch.SpeedCrunch.png
+share/icons/hicolor/256x256/apps/org.speedcrunch.SpeedCrunch.png
+share/icons/hicolor/scalable/apps/org.speedcrunch.SpeedCrunch.svg
+share/metainfo/org.speedcrunch.SpeedCrunch.metainfo.xml
