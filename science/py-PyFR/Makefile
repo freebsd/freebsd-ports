@@ -1,6 +1,6 @@
 PORTNAME=	PyFR
 DISTVERSION=	3.1
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	science python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -32,13 +32,12 @@ NO_ARCH=	yes
 
 TEST_WRKSRC=	${WRKSRC}/pyfr/tests
 
-OPTIONS_MULTI=		PARALLEL
-OPTIONS_MULTI_PARALLEL=	OPENCL OPENMP # CUDA isn't supported on FreeBSD
+#OPTIONS_MULTI=		PARALLEL
+OPTIONS_MULTI_PARALLEL=	OPENMP # CUDA isn't supported on FreeBSD
+OPTIONS_DEFINE=		${OPTIONS_MULTI_PARALLEL}
 OPTIONS_DEFAULT=	${OPTIONS_MULTI_PARALLEL}
 PARALLEL_DESC=		Parallelization backends to install
 
-OPENCL_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyopencl>0:devel/py-pyopencl@${PY_FLAVOR} \
-			clblas>0:math/clblas
 OPENMP_RUN_DEPENDS=	libxsmm>0:math/libxsmm
 
 pre-build: # patch in pre-build to make the patch less error-prone (it has %%LOCALBASE%%)
