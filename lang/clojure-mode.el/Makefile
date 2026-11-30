@@ -1,11 +1,10 @@
 PORTNAME=	clojure-mode.el
-PORTVERSION=	5.21.0
-PORTREVISION=	1
-PORTEPOCH=	1
+PORTVERSION=	5.24.0
 DISTVERSIONPREFIX=	v
+PORTEPOCH=	1
 CATEGORIES=	lang elisp
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	yudikur245@gmail.com
 COMMENT=	Emacs lisp module for the Clojure language
 WWW=		https://github.com/clojure-emacs/clojure-mode
 
