@@ -1,9 +1,9 @@
 PORTNAME=	dht
 DISTVERSIONPREFIX=	${PORTNAME}-
-DISTVERSION=	0.27
+DISTVERSION=	0.28
 CATEGORIES=	devel
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	yudikur245@gmail.com
 COMMENT=	Mainline variant of Kademlia Distributed Hash Table (DHT)
 WWW=		http://www.pps.univ-paris-diderot.fr/~jch/software/bittorrent/
 
