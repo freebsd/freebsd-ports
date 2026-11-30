@@ -1,6 +1,6 @@
 PORTNAME=	libsignal
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.102.3
+DISTVERSION=	0.106.1
 PORTREVISION=	1
 CATEGORIES=	net-im java
 
@@ -33,7 +33,7 @@ USE_LDCONFIG=	yes
 # git submodule update --init --recursive
 # the hash for boringssl and fips should be printed on screen
 # or browse https://github.com/signalapp/boring/tree/signal-v4.15.0/boring-sys/deps (with the correct tag)
-GH_TUPLE=	google:boringssl:e2a57cfb4d915b4ba820585aef9fdee7bca13fe5:boringssl
+GH_TUPLE=	google:boringssl:427ec40cc8edc545253289232e885708c409e5ea:boringssl
 
 CARGO_BUILD_ARGS=	--package libsignal-jni --package libsignal-ffi
 MAKE_ENV=		CARGO_PROFILE_RELEASE_LTO=thin \
@@ -44,7 +44,7 @@ MAKE_ENV=		CARGO_PROFILE_RELEASE_LTO=thin \
 .include <bsd.port.options.mk>
 
 post-extract:
-	${MV} ${WRKDIR}/boringssl-e2a57cfb4d915b4ba820585aef9fdee7bca13fe5/* ${WRKDIR}/boring-signal-v5.2.0/boring-sys/deps/boringssl
+	${MV} ${WRKDIR}/boringssl-427ec40cc8edc545253289232e885708c409e5ea/* ${WRKDIR}/boring-signal-v5.3.0/boring-sys/deps/boringssl
 
 do-install:
 	${INSTALL_DATA} ${CARGO_TARGET_DIR}/*/libsignal_ffi.a \
