@@ -277,7 +277,6 @@
     SUBDIR += guspat
     SUBDIR += gvolwheel
     SUBDIR += gxplugins-lv2
-    SUBDIR += harp
     SUBDIR += headsetcontrol
     SUBDIR += hexter
     SUBDIR += hpsjam
