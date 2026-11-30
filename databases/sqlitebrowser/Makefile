@@ -1,6 +1,7 @@
 PORTNAME=	sqlitebrowser
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.13.99
+DISTVERSION=	3.14.0
+DISTVERSIONSUFFIX=	-rc1
 CATEGORIES=	databases
 
 MAINTAINER=	mce@FreeBSD.org
@@ -19,7 +20,6 @@ LIB_DEPENDS=	libQCustomPlotQt6.so:graphics/qcustomplot@qt6 \
 USES=		cmake:testing compiler:c++17-lang desktop-file-utils gl gnome \
 		qt:6
 USE_GITHUB=	yes
-GH_TAGNAME=	9ccf5501ad00bbdb1b592894936cbc7ca76229f5
 USE_GL=		opengl
 USE_QT=		5compat base tools:build
 
