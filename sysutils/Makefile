@@ -107,7 +107,6 @@
     SUBDIR += bareos24-client
     SUBDIR += bareos24-server
     SUBDIR += bareos24-traymonitor
-    SUBDIR += barrier
     SUBDIR += bashtop
     SUBDIR += bastille
     SUBDIR += batmon
