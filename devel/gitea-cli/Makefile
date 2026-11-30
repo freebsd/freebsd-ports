@@ -1,7 +1,9 @@
 PORTNAME=	gitea-cli
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.1.0
+DISTVERSION=	2.1.0
 CATEGORIES=	devel
+MASTER_SITES=	https://gitea.com/gitea/cli/archive/:src
+DISTFILES=	${DISTVERSIONFULL}.tar.gz:src
 
 MAINTAINER=	douglas@douglasthrift.net
 COMMENT=	Gitea's official command line tool
@@ -14,9 +16,12 @@ RUN_DEPENDS=	git:devel/git
 
 USES=		go:1.27+,modules
 
+GO_MOD_DIST=	https://gitea.com/gitea/cli/raw/tag/${DISTVERSIONFULL}/
 GO_MODULE=	gitea.dev/cli
 GO_TARGET=	./cmd/gt
 GO_LDFLAGS=	-X ${GO_MODULE}/internal/version.Version=${DISTVERSION}
+
+WRKSRC=		${WRKDIR}/cli
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|%%PREFIX%%|${PREFIX}|' \
