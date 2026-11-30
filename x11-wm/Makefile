@@ -115,7 +115,6 @@
     SUBDIR += subtle
     SUBDIR += sway
     SUBDIR += swayfx
-    SUBDIR += theseus-ship
     SUBDIR += tinywm
     SUBDIR += transset
     SUBDIR += twm

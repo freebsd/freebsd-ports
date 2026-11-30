@@ -5872,3 +5872,4 @@ security/hpenc||2026-11-30|Has expired: Ancient software, does not build with CM
 multimedia/oggvideotools||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
 lang/io-devel||2026-11-30|Has expired: Umaintained downstream, does not build with CMake 4
 math/clrng||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+x11-wm/theseus-ship||2026-11-30|Has expired: Depends on broken x11-toolkits/como
