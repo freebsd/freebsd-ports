@@ -5856,3 +5856,4 @@ textproc/kiss-templates||2026-11-30|Has expired: Abandoned upstream, has no uses
 biology/avida||2026-11-30|Has expired: Does not build with CMake 4
 math/clfft||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
 games/openclaw||2026-11-30|Has expired: Last release 9 years ago, does not build with CMake 4
+sysutils/frand||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
