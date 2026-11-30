@@ -378,7 +378,6 @@
     SUBDIR += libarcus
     SUBDIR += libarms
     SUBDIR += libbgpdump
-    SUBDIR += libcapn
     SUBDIR += libcharon
     SUBDIR += libcloudproviders
     SUBDIR += libcmis
