@@ -1,6 +1,6 @@
-TIMESTAMP = 1791436818
-SHA256 (fcitx5-chinese-addons/fcitx5-chinese-addons-5.1.15.tar.zst) = bff37fc6324062279b3938132c85b336bbe22b1e35065a8a0dcf13991b23b1de
-SIZE (fcitx5-chinese-addons/fcitx5-chinese-addons-5.1.15.tar.zst) = 401940
+TIMESTAMP = 1796097359
+SHA256 (fcitx5-chinese-addons/fcitx5-chinese-addons-5.1.16.tar.zst) = 348569662db6f694b05f5fc5522d686b305213f155f31876a1440436e03aec73
+SIZE (fcitx5-chinese-addons/fcitx5-chinese-addons-5.1.16.tar.zst) = 402003
 SHA256 (fcitx5-chinese-addons/py_stroke-20250329.tar.gz) = c1a7ca7225d3614ab83353fc827503006a980447762018f53760425d7b5303a6
 SIZE (fcitx5-chinese-addons/py_stroke-20250329.tar.gz) = 445984
 SHA256 (fcitx5-chinese-addons/py_table-20121124.tar.gz) = 42146ac97de6c13d55f9e99ed873915f4c66739e9c11532a34556badf9792c04
