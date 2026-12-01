@@ -1,5 +1,5 @@
 PORTNAME=	prawn-svg
-PORTVERSION=	0.40.4
+PORTVERSION=	1.0.0
 CATEGORIES=	print rubygems
 MASTER_SITES=	RG
 
@@ -10,10 +10,12 @@ WWW=		https://github.com/mogest/prawn-svg
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-RUN_DEPENDS=	rubygem-css_parser>=1.17.1<4:textproc/rubygem-css_parser \
+RUN_DEPENDS=	rubygem-addressable>=2.9.1<3:www/rubygem-addressable \
+		rubygem-css_parser>=1.17.1<4:textproc/rubygem-css_parser \
 		rubygem-matrix>=0.4.2<0.5:math/rubygem-matrix \
-		rubygem-prawn>=0.11.1<3:print/rubygem-prawn \
-		rubygem-rexml>=3.4.2<4:textproc/rubygem-rexml
+		rubygem-prawn>=2.3.0<3:print/rubygem-prawn \
+		rubygem-rexml>=3.4.2<4:textproc/rubygem-rexml \
+		rubygem-ssrf_filter>=1.2<2:security/rubygem-ssrf_filter
 
 USES=		gem
 
