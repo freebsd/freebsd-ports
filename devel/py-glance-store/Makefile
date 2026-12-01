@@ -1,5 +1,5 @@
 PORTNAME=	glance-store
-PORTVERSION=	5.7.0
+PORTVERSION=	5.8.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -13,9 +13,7 @@ WWW=		https://docs.openstack.org/glance_store/latest/ \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pbr>=6.1.1:devel/py-pbr@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pbr>=6.1.1:devel/py-pbr@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}futurist>=1.2.0:devel/py-futurist@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}jsonschema>=3.2.0:devel/py-jsonschema@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}keystoneauth1>=3.4.0:devel/py-keystoneauth1@${PY_FLAVOR} \
@@ -32,10 +30,10 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}futurist>=1.2.0:devel/py-futurist@${PY_FLAVO
 USES=		cpe python shebangfix
 USE_PYTHON=	autoplist concurrent pep517
 
-CPE_VENDOR=	openstack
-CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
-
 NO_ARCH=	yes
+
+CPE_VENDOR=	openstack
+CPE_PRODUCT=	glance_store
 
 SHEBANG_GLOB=	*.sh
 
