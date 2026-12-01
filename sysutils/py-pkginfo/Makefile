@@ -1,5 +1,5 @@
 PORTNAME=	pkginfo
-PORTVERSION=	1.13.3
+PORTVERSION=	2.0
 CATEGORIES=	sysutils python
 MASTER_SITES=	PYPI \
 		https://github.com/tseaver/pkginfo/releases/download/v${PORTVERSION}/
@@ -13,7 +13,7 @@ WWW=		https://tseaver.github.io/pkginfo/ \
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=40.8.0:devel/py-setuptools@${PY_FLAVOR} \
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
 
 USES=		python
