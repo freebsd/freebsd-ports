@@ -5917,3 +5917,4 @@ sysutils/barrier||2026-11-30|Has expired: Deprecated upstream, does not build wi
 math/qhull7|math/qhull|2026-12-01|Has expired: Conflicts with qhull, and will not with cmake version 4
 www/py-recaptcha||2026-12-01|Has expired: Python 2 code for the reCAPTCHA v1 API, which was shut down
 java/openjdk26||2026-12-01|Has expired: No longer maintained by upstream, use latest or LTS versions instead
+databases/redis80|databases/redis82|2026-12-01|Has expired: Upstream reaches EOL use databases/redis82
