@@ -1,3 +1,39 @@
+  <vuln vid="f43d540c-ed55-11f1-adf3-3e8a5be4839f">
+    <topic>uptime-kuma -- remote code execution via JSON query expressions</topic>
+    <affects>
+      <package>
+	<name>uptime-kuma</name>
+	<range><lt>2.5.11</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Uptime Kuma reports:</p>
+	<blockquote cite="https://github.com/louislam/uptime-kuma/releases/tag/2.5.11">
+	  <p>GHSA-437w-j82f-9vjh fix: [Admin Only] RCE via an upstream
+	    package's regression</p>
+	</blockquote>
+	<p>The affected package is jsonata, which Uptime Kuma uses to
+	  evaluate the JSON query expressions of monitors, for example of
+	  the HTTP JSON query, MQTT and MongoDB monitors. jsonata 2.2.1 and 2.2.2
+	  allow an expression to reach the host Function constructor and
+	  execute arbitrary code. An authenticated administrator can thus
+	  run code as the user running Uptime Kuma. Uptime Kuma 2.5.11 pins
+	  jsonata to 2.2.0, and 2.5.12 additionally evaluates expressions in
+	  a separate vm context.</p>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/louislam/uptime-kuma/releases/tag/2.5.11</url>
+      <url>https://github.com/louislam/uptime-kuma/security/advisories/GHSA-437w-j82f-9vjh</url>
+      <url>https://github.com/jsonata-js/jsonata/issues/859</url>
+    </references>
+    <dates>
+      <discovery>2026-11-12</discovery>
+      <entry>2026-12-01</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="685211ce-ed43-11f1-ae54-72f6ab28b1e4">
     <topic>openbao -- multiple vulnerabilities</topic>
     <affects>
