@@ -1,11 +1,11 @@
 #----------------------------------------------------------------
-# Generated CMake target import file for configuration "%%BUILD_TYPE_MIXED%%".
+# Generated CMake target import file for configuration "%%BUILD_TYPE%%".
 #----------------------------------------------------------------
 
 # Commands may need to know the format version.
 set(CMAKE_IMPORT_FILE_VERSION 1)
 
-# Import target "zstd::libzstd_shared" for configuration "%%BUILD_TYPE_MIXED%%"
+# Import target "zstd::libzstd_shared" for configuration "%%BUILD_TYPE%%"
 set_property(TARGET zstd::libzstd_shared APPEND PROPERTY IMPORTED_CONFIGURATIONS %%BUILD_TYPE_CAPS%%)
 set_target_properties(zstd::libzstd_shared PROPERTIES
   IMPORTED_LOCATION_%%BUILD_TYPE_CAPS%% "${_IMPORT_PREFIX}/lib/libzstd.so.%%PORTVERSION%%"
@@ -15,7 +15,7 @@ set_target_properties(zstd::libzstd_shared PROPERTIES
 list(APPEND _cmake_import_check_targets zstd::libzstd_shared )
 list(APPEND _cmake_import_check_files_for_zstd::libzstd_shared "${_IMPORT_PREFIX}/lib/libzstd.so.%%PORTVERSION%%" )
 
-# Import target "zstd::libzstd_static" for configuration "%%BUILD_TYPE_MIXED%%"
+# Import target "zstd::libzstd_static" for configuration "%%BUILD_TYPE%%"
 set_property(TARGET zstd::libzstd_static APPEND PROPERTY IMPORTED_CONFIGURATIONS %%BUILD_TYPE_CAPS%%)
 set_target_properties(zstd::libzstd_static PROPERTIES
   IMPORTED_LINK_INTERFACE_LANGUAGES_%%BUILD_TYPE_CAPS%% "ASM;C"

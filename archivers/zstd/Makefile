@@ -2,7 +2,7 @@ PORTNAME=	zstd
 PORTVERSION=	1.5.7
 PORTREVISION=	3
 CATEGORIES=	archivers
-MASTER_SITES=	https://github.com/facebook/zstd/releases/download/v${PORTVERSION}/
+MASTER_SITES=	https://github.com/meta/zstd/releases/download/v${PORTVERSION}/
 
 # update manpages to v1.5.7, were missed in the release,
 # see https://github.com/facebook/zstd/releases/tag/v1.5.7
@@ -11,8 +11,8 @@ PATCHFILES=	6af3842118ea5325480b403213b2a9fbed3d3d74.diff:-p1 # v1.5.7 manpages
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Fast real-time compression algorithm
-WWW=		https://facebook.github.io/zstd/ \
-		https://github.com/facebook/zstd
+WWW=		https://meta.github.io/zstd/ \
+		https://github.com/meta/zstd
 
 LICENSE=	BSD3CLAUSE GPLv2
 LICENSE_COMB=	dual
@@ -32,9 +32,13 @@ MAKE_ENV=	INSTALL_DATA="${INSTALL_DATA}" \
 TEST_TARGET=	check
 USE_LDCONFIG=	yes
 
-PLIST_SUB=	BUILD_TYPE=${BUILD_TYPE:tl} PORTVERSION=${PORTVERSION}
-SUB_FILES=	zstdConfigVersion.cmake zstdTargets-BUILD_TYPE.cmake
-SUB_LIST=	BUILD_TYPE_CAPS=${BUILD_TYPE:tu} BUILD_TYPE_MIXED=${BUILD_TYPE} PORTVERSION=${PORTVERSION}
+PLIST_SUB=	BUILD_TYPE=${BUILD_TYPE:tl} \
+		PORTVERSION=${PORTVERSION}
+SUB_FILES=	zstdConfigVersion.cmake \
+		zstdTargets-BUILD_TYPE.cmake
+SUB_LIST=	BUILD_TYPE=${BUILD_TYPE} \
+		BUILD_TYPE_CAPS=${BUILD_TYPE:tu} \
+		PORTVERSION=${PORTVERSION}
 
 CPE_VENDOR=	facebook
 CPE_PRODUCT=	zstandard
