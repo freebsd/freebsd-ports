@@ -1,5 +1,6 @@
 PORTNAME=	plasma-integration
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11 kde kde-plasma6lts
 PKGNAMESUFFIX=	-${FLAVOR}
 
@@ -8,6 +9,11 @@ MAINTAINER=	kde@FreeBSD.org
 
 FLAVORS=	qt6 qt5
 FLAVOR?=	qt6
+
+.if ${FLAVOR:Mqt5}
+DEPRECATED=		Depends on unsupported Qt 5 and KF5
+EXPIRATION_DATE=	2026-12-31
+.endif
 
 LIB_DEPENDS=	libwayland-client.so:graphics/wayland \
 		libxkbcommon.so:x11/libxkbcommon
