@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2025-06-11 13:41:39 UTC
+--- pyproject.toml.orig	2026-11-19 11:50:12 UTC
 +++ pyproject.toml
 @@ -1,6 +1,6 @@ requires = [
  [build-system]
@@ -8,3 +8,12 @@
     "setuptools_scm[toml]>=8.1.0"
  ]
  build-backend = "setuptools.build_meta"
+@@ -18,7 +18,7 @@ dependencies = [
+ readme = "README.md"
+ 
+ dependencies = [
+-    "orjson >=3.13.0",
++    "orjson >=3.11.0",
+     "fonttools >=4.68.0",
+     "ufoLib2 >=0.16.0",
+     "openstep-plist >=0.5.2",
