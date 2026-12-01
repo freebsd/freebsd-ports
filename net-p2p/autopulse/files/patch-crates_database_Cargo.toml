@@ -1,5 +1,5 @@
---- crates/database/Cargo.toml.orig	2026-06-05 15:03:35 UTC
-+++ crates/database/Cargo.toml	2026-06-05 15:03:35 UTC
+--- crates/database/Cargo.toml.orig	2026-12-01 12:00:00 UTC
++++ crates/database/Cargo.toml	2026-12-01 12:00:00 UTC
 @@ -13,7 +13,7 @@
      "diesel_migrations/sqlite",
      "dep:libsqlite3-sys",

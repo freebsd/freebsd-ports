@@ -1,7 +1,7 @@
---- Cargo.toml.orig	2026-06-05 15:03:35 UTC
-+++ Cargo.toml	2026-06-05 15:03:35 UTC
+--- Cargo.toml.orig	2026-12-01 12:00:00 UTC
++++ Cargo.toml	2026-12-01 12:00:00 UTC
 @@ -8,15 +8,12 @@
- version = "2.0.0"
+ version = "2.1.0"
  
  [features]
 -vendored = ["autopulse-service/vendored", "postgres-vendored", "sqlite-vendored"]

@@ -61,10 +61,12 @@ opts:
   # Days after which not_found events are pruned from the database.
   cleanup_days: 10
 
-  # Leave log_file unset. The rc script runs autopulse under daemon(8) with
-  # -o /var/log/autopulse.log and newsyslog rotates that file.
+  # Do not set/use log_file, log_file_rollover, or log_file_max_files.
+  # The app runs unprivileged and cannot write /var/log; the rc script uses
+  # daemon(8) to write /var/log/autopulse.log and newsyslog rotates it.
   # log_file: /var/log/autopulse.log
   # log_file_rollover: daily    # never (default), minutely, hourly, daily
+  # log_file_max_files: 30      # default; not used with the port log setup
 
   # Webhook delivery tuning.
   webhook_retries: 3
@@ -122,6 +124,14 @@ triggers:
   # readarr:
   #   type: readarr
 
+  # sportarr:
+  #   type: sportarr
+
+  # tdarr:
+  #   type: tdarr
+  #   # Accepts JSON body with path, original_path, and/or dir. Also accepts
+  #   # ?path= (optional hash) or ?dir= query parameters.
+
   # Bazarr calls the manual endpoint; declare it to apply its own rewrite.
   # bazarr:
   #   type: bazarr
@@ -156,6 +166,7 @@ triggers:
 #     token: your-plex-token
 #     refresh: true
 #     analyze: false
+#     empty_trash: false
 
 #   jellyfin:
 #     type: jellyfin
@@ -169,6 +180,8 @@ triggers:
 #     refresh_metadata: true
 #     metadata_refresh_mode: full_refresh   # none, validation_only, default, full_refresh
 #     path_match: case_sensitive            # case_sensitive or case_insensitive
+#     replace_all_metadata: true
+#     replace_all_images: false
 
 #   sonarr:
 #     type: sonarr
