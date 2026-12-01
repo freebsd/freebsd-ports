@@ -1,6 +1,5 @@
 PORTNAME=	hardlink
-PORTVERSION=	0.3.0
-PORTREVISION=	2
+PORTVERSION=	0.3.2
 CATEGORIES=	sysutils
 MASTER_SITES=	http://jak-linux.org/projects/hardlink/ \
 		DEBIAN
@@ -24,7 +23,7 @@ PORTSCOUT=	limit:(?<!~rc[0-9])$$
 OPTIONS_DEFINE=	PCRE
 OPTIONS_DEFAULT=PCRE
 
-PCRE_LIB_DEPENDS=	libpcreposix.so:devel/pcre
+PCRE_LIB_DEPENDS=	libpcre2-posix.so:devel/pcre2
 PCRE_MAKE_ENV_OFF=	ENABLE=
 
 do-install:
