@@ -14,10 +14,10 @@ LICENSE_FILE=	${WRKSRC}/MIT-LICENSE
 
 USES=		cpe gem magick
 
-CPE_VENDOR=	minimagick_project
-CPE_PRODUCT=	${PORTNAME:tl:S/_//g}
-
 NO_ARCH=	yes
+
+CPE_VENDOR=	minimagick_project
+CPE_PRODUCT=	minimagick
 
 PORTSCOUT=	limit:^4\.
 
