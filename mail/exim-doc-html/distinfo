@@ -1,7 +1,7 @@
-TIMESTAMP = 1795884768
-SHA256 (exim/exim-html-4.100.2.tar.bz2) = 90a44bd4ba4328b56a56661269773cf59cfc290c5ada6b76686010717d8a019d
-SIZE (exim/exim-html-4.100.2.tar.bz2) = 653151
-SHA256 (exim/exim-pdf-4.100.2.tar.bz2) = df82acf5b69cec3a9a30aa5e1b05ddb179797dc7879363606a1a7983e3942325
-SIZE (exim/exim-pdf-4.100.2.tar.bz2) = 2219535
-SHA256 (exim/exim-postscript-4.100.2.tar.bz2) = 09ccd3e1a320d1e378eb7f4bd6d4b5168b86254577659efb7280175de16f1ae6
-SIZE (exim/exim-postscript-4.100.2.tar.bz2) = 1172353
+TIMESTAMP = 1796153695
+SHA256 (exim/exim-html-4.100.3.tar.bz2) = 2bc12c805be71b239f1e5a667a0ad1e3d4947f141d0a68bab72e844c13dcc873
+SIZE (exim/exim-html-4.100.3.tar.bz2) = 651297
+SHA256 (exim/exim-pdf-4.100.3.tar.bz2) = 6924d6d4f9629abf1b06b7f101b729fffd47b4ee4806672fc384628040e0582d
+SIZE (exim/exim-pdf-4.100.3.tar.bz2) = 2219485
+SHA256 (exim/exim-postscript-4.100.3.tar.bz2) = e488ddc74cb436fa7c45d6d370956a2e4543431ce1b9ddedb3b527a771799e06
+SIZE (exim/exim-postscript-4.100.3.tar.bz2) = 1172433
