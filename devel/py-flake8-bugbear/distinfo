@@ -1,3 +1,3 @@
-TIMESTAMP = 1794888890
-SHA256 (flake8_bugbear-26.11.16.tar.gz) = a9c141dfad5f1b97e41d2d76360ebfc41072f1c7005e97db53ed700e0c292f82
-SIZE (flake8_bugbear-26.11.16.tar.gz) = 140088
+TIMESTAMP = 1795453704
+SHA256 (flake8_bugbear-26.11.22.tar.gz) = df1a764570a3047deb99c6c1309679277815ef48d7c9dada7e04973e2b327a10
+SIZE (flake8_bugbear-26.11.22.tar.gz) = 148709
