@@ -1,5 +1,5 @@
 PORTNAME=	mod_setenvifplus
-PORTVERSION=	0.40
+PORTVERSION=	0.41
 CATEGORIES=	www
 MASTER_SITES=	SF/modsetenvifplus
 EXTRACT_SUFX=	-src.tar.gz
