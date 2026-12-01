@@ -1,3 +1,73 @@
+  <vuln vid="685211ce-ed43-11f1-ae54-72f6ab28b1e4">
+    <topic>openbao -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>openbao</name>
+	<range><lt>2.6.6</lt></range>
+	<range><ge>2.7.0</ge><lt>2.7.3</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>OpenBao reports:</p>
+	<blockquote cite="https://github.com/openbao/openbao/security/advisories">
+	  <ul>
+	    <li>Remote Code Execution via sys/storage/raft/snapshot-force Plugin Catalog Replacement in OpenBao (critical, GHSA-j6wc-jpvg-xfxq, CVE-2026-104090)</li>
+	    <li>OpenBao's Transit allows import of key material at arbitrary paths (high, GHSA-5pmx-2p74-x478)</li>
+	    <li>ACL Bypass via Non-Canonical URL Access in OpenBao's AppRole, Cert Auth, LDAP, and RADIUS plugins (high, GHSA-736f-82w7-hj22)</li>
+	    <li>ACL Bypass via Non-Canonical URL Access in OpenBao (high, GHSA-fg5x-7whg-6c28, CVE-2026-104093)</li>
+	    <li>Privilege Escalation via Case Sensitve Authentication Methods (high, GHSA-fgmw-h9wp-wc7g)</li>
+	    <li>OpenBao's HA Request Forwarding Does Not Enforce Listener Configuration (high, GHSA-h8fh-pmch-cjww)</li>
+	    <li>OpenBao's Policy Cache Allows Incorrect Authorization via Namespace Traversal (high, GHSA-mjch-vcw3-hhmf)</li>
+	    <li>OpenBao's OIDC provider issues client credentials access tokens to unauthenticated callers for public clients (high, GHSA-q824-44ff-f5j5)</li>
+	    <li>OpenBao's PKI ACME Issues Certificate With Unvalidated SANs (high, GHSA-x8fg-h69x-p28f, CVE-2026-104092)</li>
+	    <li>Open Redirect in OpenBao's OIDC UI (medium, GHSA-2cjw-94fw-wqjx)</li>
+	    <li>OpenBao's Request Parsing Allow Bypassing Role-Based Rate Limit Quotas (medium, GHSA-5v22-543h-wg96)</li>
+	    <li>OpenBao's Kubernetes Auth Method Allows Renewal on Revoked Tokens (medium, GHSA-gf3j-hm38-jhh5, CVE-2026-115356)</li>
+	    <li>OpenBao SSH secrets engine allows wildcard '*' in host cert principals via identity templates (medium, GHSA-h76r-48x5-36hg)</li>
+	    <li>OpenBao's Sanitized Configuration Discloses ACME EAB MAC Key (low, GHSA-3237-j65r-m5rp)</li>
+	    <li>OpenBao's AppRole SecretID is Usable Past Expiration (low, GHSA-7m59-mp95-w6ph)</li>
+	    <li>OpenBao's Agent/Proxy Allows Exiting Without Required Header (low, GHSA-8gmq-wv9h-fcwp)</li>
+	    <li>OpenBao Plugins May Leak Malformed TypeKVPair and TypeHeader Parameters in Audit Log (low, GHSA-8xxq-mq9m-xmhw)</li>
+	    <li>OpenBao's Plugin Registration APIs Are Not Limited to the Root Namespace (low, GHSA-cg72-x35g-xfp8)</li>
+	    <li>Denied Wildcard Allows Limited ACL Bypass in OpenBao (low, GHSA-hr5j-3j78-4vh2)</li>
+	    <li>Improper Audit Logging of OpenBao's Root Token Generation and Unauthenticated Rekey Operations (low, GHSA-q74w-hv5x-6hxf)</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-104090</cvename>
+      <cvename>CVE-2026-104093</cvename>
+      <cvename>CVE-2026-104092</cvename>
+      <cvename>CVE-2026-115356</cvename>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-j6wc-jpvg-xfxq</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-5pmx-2p74-x478</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-736f-82w7-hj22</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-fg5x-7whg-6c28</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-fgmw-h9wp-wc7g</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-h8fh-pmch-cjww</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-mjch-vcw3-hhmf</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-q824-44ff-f5j5</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-x8fg-h69x-p28f</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-2cjw-94fw-wqjx</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-5v22-543h-wg96</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-gf3j-hm38-jhh5</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-h76r-48x5-36hg</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-3237-j65r-m5rp</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-7m59-mp95-w6ph</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-8gmq-wv9h-fcwp</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-8xxq-mq9m-xmhw</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-cg72-x35g-xfp8</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-hr5j-3j78-4vh2</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-q74w-hv5x-6hxf</url>
+    </references>
+    <dates>
+      <discovery>2026-09-23</discovery>
+      <entry>2026-12-01</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="620ee617-eda3-11f1-9b74-3497f65b111b">
     <topic>angie -- excessive CPU usage with ssl_early_data</topic>
     <affects>
