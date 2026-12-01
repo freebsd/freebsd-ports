@@ -96,7 +96,7 @@
     </affects>
     <description>
 	<body xmlns="http://www.w3.org/1999/xhtml">
-	<p>SO-AND-SO reports:</p>
+	<p>Ken Celenza reports:</p>
 	<blockquote cite="https://github.com/networktocode/netutils/security/advisories/GHSA-pmc7-66pj-9r9q">
 	<p>The "ipaddress_address", "ipaddress_interface" and
 	"ipaddress_network" Jinja2 filters resolve a template-supplied attribute path
@@ -112,6 +112,7 @@
     <dates>
       <discovery>2026-11-30</discovery>
       <entry>2026-12-01</entry>
+      <modified>2026-12-01</modified>
     </dates>
   </vuln>
 
