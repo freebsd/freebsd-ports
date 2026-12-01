@@ -2,7 +2,7 @@ PORTNAME=	nvidia-drm-latest-kmod
 PORTREVISION=	0
 CATEGORIES=	graphics
 
-RUN_DEPENDS+=	${KMODDIR}/drm.ko:graphics/drm-latest-kmod
+RUN_DEPENDS+=	drm-latest-kmod>=0:graphics/drm-latest-kmod
 CONFLICTS_INSTALL=	nvidia-drm-515-kmod* nvidia-drm-61-kmod* nvidia-drm-66-kmod* nvidia-drm-612-kmod*
 
 .include "${.CURDIR}/../drm-latest-kmod/Makefile.version"
