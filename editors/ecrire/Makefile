@@ -1,29 +1,17 @@
 PORTNAME=	ecrire
-DISTVERSIONPREFIX=	v
-DISTVERSION=	0.3.4
-PORTREVISION=	1
+DISTVERSION=	0.2.0
+PORTEPOCH=	1
 CATEGORIES=	editors enlightenment
+MASTER_SITES=   http://download.enlightenment.org/rel/apps/${PORTNAME}/
 DIST_SUBDIR=	enlightenment
 
-MAINTAINER=	yuri@FreeBSD.org
+MAINTAINER=	enlightenment@FreeBSD.org
 COMMENT=	EFL (Enlightenment) graphical text editor
-WWW=		https://github.com/Obsidian-StudiosInc/ecrire
-
-LICENSE=	GPLv3
-LICENSE_FILE=	${WRKSRC}/COPYING
+WWW=		https://www.enlightenment.org/
 
 LIB_DEPENDS=	libefl.so:devel/efl
 
-USES=		cmake desktop-file-utils pkgconfig
-USE_GITHUB=	yes
-GH_ACCOUNT=	Obsidian-StudiosInc
-
-CMAKE_ARGS=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5 # CMake 4.5 compatibility
-
-OPTIONS_DEFINE=	NLS
-OPTIONS_SUB=	yes
-
-NLS_USES=	gettext
-NLS_CMAKE_BOOL=	ENABLE_NLS
+USES=		compiler:c11 desktop-file-utils gettext-runtime meson \
+		localbase:ldflags pkgconfig tar:xz
 
 .include <bsd.port.mk>
