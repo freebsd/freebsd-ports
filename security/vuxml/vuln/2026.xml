@@ -1,3 +1,57 @@
+  <vuln vid="f7fd710e-ed73-11f1-9b74-3497f65b111b">
+    <topic>nginx-module-vod -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+       <name>nginx-module-vod</name>
+       <range><lt>1.11.3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+       <p>The nginx-vod-module developers report:</p>
+       <blockquote cite="https://github.com/dio-az/nginx-vod-module/releases/tag/v1.11.3">
+       <p>
+       For multi-URI requests the path parts are merged without checking
+       the result for dot segments.  In "local" mode an unauthenticated
+       request can read any file the worker process can reach, up to two
+       directories above the "alias" directory (GHSA-cqq6-p87v-vcg6).
+       </p>
+       <p>
+       The size calculation of the HLS master playlist leaves out the URI
+       path of the I-frame variants.  With the default settings of
+       "vod_hls_absolute_master_urls" and
+       "vod_hls_output_iframes_playlist", a single request with a long URI
+       overflows the playlist buffer, crashing the worker process or
+       corrupting its heap (GHSA-f854-m8mm-vf74).
+       </p>
+       <p>
+       The thumbnail dimensions "w" and "h" are taken from the request
+       without an upper bound.  One request can make a worker process
+       allocate about 1.5 GB and block its event loop while encoding the
+       image (GHSA-97hp-m5w6-hvj5).
+       </p>
+       <p>
+       The track index of the "/tracks/" URI parameter is not checked
+       against the size of the track bitmask.  A request to any "vod"
+       location writes a bit at an offset of the attacker's choosing
+       behind the array, crashing the worker process or corrupting its
+       heap (GHSA-rrrv-xfph-3rmr).
+       </p>
+      </blockquote>
+     </body>
+    </description>
+    <references>
+      <url>https://github.com/dio-az/nginx-vod-module/security/advisories/GHSA-cqq6-p87v-vcg6</url>
+      <url>https://github.com/dio-az/nginx-vod-module/security/advisories/GHSA-f854-m8mm-vf74</url>
+      <url>https://github.com/dio-az/nginx-vod-module/security/advisories/GHSA-97hp-m5w6-hvj5</url>
+      <url>https://github.com/dio-az/nginx-vod-module/security/advisories/GHSA-rrrv-xfph-3rmr</url>
+    </references>
+    <dates>
+      <discovery>2026-11-30</discovery>
+      <entry>2026-12-01</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="0505c0f2-ed6d-11f1-aff8-901b0edee044">
     <topic>py-netutils -- Sandbox escape leads to remote code execution</topic>
     <affects>
