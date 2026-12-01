@@ -1,8 +1,8 @@
 Use the Linux window chrome on FreeBSD.
 
---- packages/desktop/src/preload.ts.orig	2026-11-05 23:40:38 UTC
+--- packages/desktop/src/preload.ts.orig	2026-11-30 11:45:35 UTC
 +++ packages/desktop/src/preload.ts
-@@ -24,7 +24,9 @@ function readWindowChromeMode(): DesktopWindowChromeMo
+@@ -28,7 +28,9 @@ function readWindowChromeMode(): DesktopWindowChromeMo
    }
    // COMPAT(windowChromeMode): added in v0.5.3; remove after 2026-11-25.
    if (process.platform === "darwin") return "native-mac";

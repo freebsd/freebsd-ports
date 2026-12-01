@@ -5,9 +5,9 @@ match the installed .desktop file.  Find the renderer and icon in
 %%DATADIR%%.  On a second launch, drop the app directory, which the system
 Electron passes on its command line, instead of opening it as a project.
 
---- packages/desktop/src/main.ts.orig	2026-11-05 23:40:38 UTC
+--- packages/desktop/src/main.ts.orig	2026-11-30 11:45:35 UTC
 +++ packages/desktop/src/main.ts
-@@ -349,9 +349,9 @@ if (electronFlags) {
+@@ -348,9 +348,9 @@ if (electronFlags) {
    log.info("[electron-flags]", electronFlags);
  }
  
@@ -19,7 +19,7 @@ Electron passes on its command line, instead of opening it as a project.
    if (!app.commandLine.hasSwitch("class")) app.commandLine.appendSwitch("class", "Paseo");
    log.info("[linux-sandbox]", {
      enabled: !app.commandLine.hasSwitch("no-sandbox"),
-@@ -581,7 +581,7 @@ function getAppDistDir(): string {
+@@ -589,7 +589,7 @@ function getAppDistDir(): string {
  
  function getAppDistDir(): string {
    if (app.isPackaged) {
@@ -28,7 +28,7 @@ Electron passes on its command line, instead of opening it as a project.
    }
  
    return path.resolve(__dirname, "../../app/dist");
-@@ -595,7 +595,7 @@ function getWindowIconCandidates(): string[] {
+@@ -603,7 +603,7 @@ function getWindowIconCandidates(): string[] {
          path.join(process.resourcesPath, "icon.png"),
        ];
      }
@@ -37,7 +37,7 @@ Electron passes on its command line, instead of opening it as a project.
    }
    if (process.platform === "win32") {
      return [
-@@ -795,7 +795,7 @@ async function createWindow(
+@@ -811,7 +811,7 @@ async function createWindow(
    });
  
    showWindowWhenReady(mainWindow, {
@@ -46,7 +46,7 @@ Electron passes on its command line, instead of opening it as a project.
    });
  
    if (!app.isPackaged) {
-@@ -904,7 +904,10 @@ function setupSingleInstanceLock(): boolean {
+@@ -920,7 +920,10 @@ function setupSingleInstanceLock(): boolean {
  
      log.info("[open-project] second-instance commandLine:", commandLine);
      const openProjectPath = parseOpenProjectPathFromArgv({

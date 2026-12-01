@@ -1,8 +1,8 @@
 Leave updates to pkg(8): electron-updater has no FreeBSD target.
 
---- packages/desktop/src/features/auto-updater.ts.orig	2026-11-26 15:38:03 UTC
+--- packages/desktop/src/features/auto-updater.ts.orig	2026-11-30 11:45:35 UTC
 +++ packages/desktop/src/features/auto-updater.ts
-@@ -374,7 +374,8 @@
+@@ -392,7 +392,8 @@ const appUpdateService = createAppUpdateService({
  
  const appUpdateService = createAppUpdateService({
    runtime: new ElectronAppUpdateRuntime(),

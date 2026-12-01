@@ -1,8 +1,8 @@
 Find the editor icons in %%DATADIR%%.
 
---- packages/desktop/src/features/editor-targets/runtime.ts.orig	2026-11-05 23:40:38 UTC
+--- packages/desktop/src/features/editor-targets/runtime.ts.orig	2026-11-30 11:45:35 UTC
 +++ packages/desktop/src/features/editor-targets/runtime.ts
-@@ -134,7 +134,7 @@
+@@ -139,7 +139,7 @@ function iconPath(fileName: string): string {
  
  function iconPath(fileName: string): string {
    if (app.isPackaged) {
