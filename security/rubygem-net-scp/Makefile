@@ -1,5 +1,5 @@
 PORTNAME=	net-scp
-PORTVERSION=	4.2.1
+PORTVERSION=	4.2.2
 CATEGORIES=	security rubygems
 MASTER_SITES=	RG
 
