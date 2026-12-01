@@ -15,9 +15,9 @@ RUN_DEPENDS=	rubygem-logger>=0:devel/rubygem-logger
 
 USES=		cpe gem magick
 
-CPE_VENDOR=	minimagick_project
-CPE_PRODUCT=	${PORTNAME:tl:S/_//g}
-
 NO_ARCH=	yes
+
+CPE_VENDOR=	minimagick_project
+CPE_PRODUCT=	minimagick
 
 .include <bsd.port.mk>
