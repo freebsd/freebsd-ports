@@ -1,5 +1,5 @@
 PORTNAME=	repl_type_completor
-PORTVERSION=	0.1.17
+PORTVERSION=	0.1.18
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
