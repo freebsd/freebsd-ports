@@ -1,5 +1,5 @@
 PORTNAME=	gdown
-PORTVERSION=	6.5.1
+PORTVERSION=	6.5.2
 CATEGORIES=	net python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -23,9 +23,9 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}beautifulsoup4>=0:www/py-beautifulsoup4@${PY
 USES=		cpe python
 USE_PYTHON=	autoplist concurrent pep517
 
-CPE_VENDOR=	wkentaro
-
 NO_ARCH=	yes
+
+CPE_VENDOR=	wkentaro
 
 .include <bsd.port.pre.mk>
 
