@@ -1,5 +1,5 @@
-TIMESTAMP = 1777730571
-SHA256 (go/textproc_gojq/gojq-v0.12.19/v0.12.19.mod) = 6194832bbe8898a24ff616b6943a87f7ce73caa7be27619b04547821ffd6bd57
-SIZE (go/textproc_gojq/gojq-v0.12.19/v0.12.19.mod) = 422
-SHA256 (go/textproc_gojq/gojq-v0.12.19/v0.12.19.zip) = e60af51ce35c663f9fdc78a2e1139c4897602f63c1deb28fca11ae2ad70e1cf9
-SIZE (go/textproc_gojq/gojq-v0.12.19/v0.12.19.zip) = 163065
+TIMESTAMP = 1796084636
+SHA256 (go/textproc_gojq/gojq-v0.12.20/v0.12.20.mod) = faf173abf8c2ca0481fe7ffbe38927fefcdd428b3f5b676b838d2b7d37b0d0b9
+SIZE (go/textproc_gojq/gojq-v0.12.20/v0.12.20.mod) = 368
+SHA256 (go/textproc_gojq/gojq-v0.12.20/v0.12.20.zip) = 17848fe14e7f76305472fb1a3c51f0c06786ee8e540b8315c93e5f19d2d9ad22
+SIZE (go/textproc_gojq/gojq-v0.12.20/v0.12.20.zip) = 175521
