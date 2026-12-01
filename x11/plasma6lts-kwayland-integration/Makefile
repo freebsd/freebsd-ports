@@ -1,10 +1,14 @@
 PORTNAME=	kwayland-integration
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11 kde kde-plasma6lts
 PKGNAMESUFFIX=	-qt5
 
 MAINTAINER=	kde@FreeBSD.org
 COMMENT=	KDE Wayland integration plugins for Qt 5 applications
+
+DEPRECATED=		Depends on unsupported Qt 5 and KF5
+EXPIRATION_DATE=	2026-12-31
 
 BUILD_DEPENDS=	wayland-protocols>=1.21:graphics/wayland-protocols
 LIB_DEPENDS=	libwayland-cursor.so:graphics/wayland \
