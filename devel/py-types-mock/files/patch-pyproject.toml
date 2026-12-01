@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2026-05-18 06:02:39 UTC
+--- pyproject.toml.orig	2026-11-22 09:00:12 UTC
 +++ pyproject.toml
 @@ -1,12 +1,11 @@ build-backend = "setuptools.build_meta"
  [build-system]
@@ -8,14 +8,14 @@
  
  [project]
  name = "types-mock"
- version = "5.2.0.20260518"
+ version = "5.2.0.20261122"
 -license = "Apache-2.0"
 -license-files = ["LICENSE"]
 +license = { text = "Apache-2.0" }
  description = "Typing stubs for mock"
  readme = { text = """\
  ## Typing stubs for mock
-@@ -46,8 +45,4 @@ dependencies = []
+@@ -50,8 +49,4 @@ dependencies = []
  "Chat" = "https://gitter.im/python/typing"
  
  [tool.setuptools]
