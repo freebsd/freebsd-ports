@@ -13,6 +13,7 @@ bin/astyle
 %%PORTDOCS%%%%DOCSDIR%%/scripts.html
 %%PORTDOCS%%%%DOCSDIR%%/styles.css
 %%PORTDOCS%%%%DOCSDIR%%/subversion.html
+%%PORTDOCS%%%%DOCSDIR%%/theme.js
 %%PORTDOCS%%%%DOCSDIR%%/vsinstall.html
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/README.md
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/allman.ini
