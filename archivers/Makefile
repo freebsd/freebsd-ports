@@ -93,6 +93,7 @@
     SUBDIR += makeself
     SUBDIR += mar
     SUBDIR += maxcso
+    SUBDIR += miniz
     SUBDIR += minizip
     SUBDIR += minizip-ng
     SUBDIR += mscompress
