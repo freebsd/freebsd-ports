@@ -1,6 +1,6 @@
 PORTNAME=	powershell
 DISTVERSIONPREFIX=v
-DISTVERSION=	7.6.9
+DISTVERSION=	7.6.10
 CATEGORIES=	shells
 
 MAINTAINER=	arrowd@FreeBSD.org
@@ -27,7 +27,7 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	PowerShell
 GH_PROJECT=	PowerShell
 
-DOTNET_VER=	10.0.14
+DOTNET_VER=	10.0.15
 DOTNET_ARCH=	${ARCH:S/amd64/x64/:S/aarch64/arm64/}
 
 NUGET_GROUPS=	NUGET PWSH
@@ -160,7 +160,7 @@ post-patch:
 		${WRKSRC}/nuget.config
 	${REINPLACE_CMD} -e 's|%%PORTVERSION%%|${PORTVERSION}|' \
 		${WRKSRC}/PowerShell.Common.props
-	${REINPLACE_CMD} -e 's|10.0.403|10.0.114|' ${WRKSRC}/global.json
+	${REINPLACE_CMD} -e 's|10.0.404|10.0.115|' ${WRKSRC}/global.json
 
 do-build:
 	cd ${WRKSRC}/src/ResGen && \
