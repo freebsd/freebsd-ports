@@ -1,5 +1,5 @@
 PORTNAME=	angie-module-headers-more
-MODULE_VERSION=	0.41
+MODULE_VERSION=	0.42
 MODULE_PORTREVISION=	0
 GH_TUPLE=	openresty:headers-more-nginx-module:v${MODULE_VERSION}:module
 
