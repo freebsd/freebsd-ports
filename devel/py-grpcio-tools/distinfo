@@ -1,3 +1,3 @@
-TIMESTAMP = 1793671586
-SHA256 (grpcio_tools-1.85.1.tar.gz) = d6f1ee213a07de9462c90ee5debe4a78dff20306a0fb394a65d48b2f94fe31a1
-SIZE (grpcio_tools-1.85.1.tar.gz) = 6578578
+TIMESTAMP = 1796166239
+SHA256 (grpcio_tools-1.86.0.tar.gz) = 2f02a2256a659558f76dd04217a810669683d1565f4704d2694599a3a6a23464
+SIZE (grpcio_tools-1.86.0.tar.gz) = 6582957
