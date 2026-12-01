@@ -1,6 +1,6 @@
 PORTNAME=	qsudo
 DISTVERSION=	201711240000
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	sysutils security
 
 MAINTAINER=	jt@obs-sec.com
@@ -9,6 +9,9 @@ WWW=		https://github.com/trueos/qsudo
 
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/../LICENSE
+
+DEPRECATED=	Depends on unsupported Qt5
+EXPIRATION_DATE=	2027-01-01
 
 USES=		compiler:c++11-lang qmake qt:5 sudo
 USE_GITHUB=	yes
