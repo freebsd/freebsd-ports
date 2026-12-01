@@ -429,6 +429,9 @@ share/locale/zh_TW/LC_MESSAGES/org.kde.plasma.themeexplorer.mo
 share/locale/zh_TW/LC_MESSAGES/plasma_shell_org.kde.plasmoidviewershell.mo
 share/locale/zh_TW/LC_MESSAGES/plasmaengineexplorer.mo
 share/locale/zh_TW/LC_MESSAGES/plasmoidviewer.mo
+share/man/ar/man1/kqml.1.gz
+share/man/ar/man1/plasmaengineexplorer.1.gz
+share/man/ar/man1/plasmoidviewer.1.gz
 share/man/ca/man1/kqml.1.gz
 share/man/ca/man1/plasmaengineexplorer.1.gz
 share/man/ca/man1/plasmoidviewer.1.gz

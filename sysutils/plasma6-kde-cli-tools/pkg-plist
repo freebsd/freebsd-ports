@@ -24,6 +24,10 @@ lib/libexec/kf6/kdesu
 share/applications/kcm_filetypes.desktop
 share/applications/org.kde.keditfiletype.desktop
 share/applications/org.kde.plasma.settings.open.desktop
+share/doc/HTML/ar/kcontrol6/filetypes/index.cache.bz2
+share/doc/HTML/ar/kcontrol6/filetypes/index.docbook
+share/doc/HTML/ar/kdesu/index.cache.bz2
+share/doc/HTML/ar/kdesu/index.docbook
 share/doc/HTML/ca/kcontrol6/filetypes/index.cache.bz2
 share/doc/HTML/ca/kcontrol6/filetypes/index.docbook
 share/doc/HTML/ca/kdesu/index.cache.bz2
@@ -689,6 +693,7 @@ share/locale/zh_TW/LC_MESSAGES/kioclient.mo
 share/locale/zh_TW/LC_MESSAGES/kmimetypefinder.mo
 share/locale/zh_TW/LC_MESSAGES/kstart.mo
 share/locale/zh_TW/LC_MESSAGES/plasma-open-settings.mo
+share/man/ar/man1/kdesu.1.gz
 share/man/ca/man1/kdesu.1.gz
 share/man/de/man1/kdesu.1.gz
 share/man/es/man1/kdesu.1.gz

@@ -1,10 +1,6 @@
 PORTNAME=	kwin
 DISTVERSION=	${KDE_PLASMA_VERSION}
-PORTREVISION=	1
 CATEGORIES=	x11-wm kde kde-plasma
-PATCH_SITES=	https://invent.kde.org/plasma/kwin/-/commit/
-PATCHFILES=	19404161bc367b87b794361915b85a14c034ec63.patch:-p1 \
-		47f038220448a57e3b071b9d1d70c835e7387128.patch:-p1
 
 COMMENT=	Easy to use, but flexible, Wayland Compositor
 MAINTAINER=	kde@FreeBSD.org
@@ -12,7 +8,8 @@ MAINTAINER=	kde@FreeBSD.org
 BUILD_DEPENDS=	${LOCALBASE}/include/linux/input.h:devel/evdev-proto \
 		hwdata>0:misc/hwdata \
 		vulkan-headers>=0:graphics/vulkan-headers \
-		wayland-protocols>0:graphics/wayland-protocols
+		wayland-protocols>0:graphics/wayland-protocols \
+		Xwayland:x11-servers/xwayland
 LIB_DEPENDS=	libdisplay-info.so:sysutils/libdisplay-info \
 		libdrm.so:graphics/libdrm \
 		libepoxy.so:graphics/libepoxy \

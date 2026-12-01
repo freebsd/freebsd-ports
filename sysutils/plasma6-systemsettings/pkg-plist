@@ -3,6 +3,8 @@ bin/systemsettings
 share/applications/kdesystemsettings.desktop
 share/applications/systemsettings.desktop
 share/config.kcfg/systemsettings-config.kcfg
+share/doc/HTML/ar/systemsettings/index.cache.bz2
+share/doc/HTML/ar/systemsettings/index.docbook
 share/doc/HTML/ca/systemsettings/index.cache.bz2
 share/doc/HTML/ca/systemsettings/index.docbook
 share/doc/HTML/de/systemsettings/index.cache.bz2

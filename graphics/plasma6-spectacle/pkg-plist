@@ -10,6 +10,8 @@ share/config.kcfg/spectacle.kcfg
 share/dbus-1/interfaces/org.kde.Spectacle.xml
 share/dbus-1/services/org.kde.Spectacle.service
 share/dbus-1/services/org.kde.spectacle.service
+share/doc/HTML/ar/spectacle/index.cache.bz2
+share/doc/HTML/ar/spectacle/index.docbook
 share/doc/HTML/ca/spectacle/Annotate.png
 share/doc/HTML/ca/spectacle/ApplicationPreferences.png
 share/doc/HTML/ca/spectacle/MainWindow.png
@@ -112,6 +114,7 @@ share/locale/ug/LC_MESSAGES/spectacle.mo
 share/locale/uk/LC_MESSAGES/spectacle.mo
 share/locale/zh_CN/LC_MESSAGES/spectacle.mo
 share/locale/zh_TW/LC_MESSAGES/spectacle.mo
+share/man/ar/man1/spectacle.1.gz
 share/man/ca/man1/spectacle.1.gz
 share/man/de/man1/spectacle.1.gz
 share/man/es/man1/spectacle.1.gz
