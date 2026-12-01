@@ -1,3 +1,38 @@
+  <vuln vid="0505c0f2-ed6d-11f1-aff8-901b0edee044">
+    <topic>py-netutils -- Sandbox escape leads to remote code execution</topic>
+    <affects>
+    <package>
+      <name>py311-netutils</name>
+      <name>py312-netutils</name>
+      <name>py313-netutils</name>
+      <name>py313t-netutils</name>
+      <name>py314-netutils</name>
+      <name>py314t-netutils</name>
+      <name>py315-netutils</name>
+      <range><lt>1.19.3</lt></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>SO-AND-SO reports:</p>
+	<blockquote cite="https://github.com/networktocode/netutils/security/advisories/GHSA-pmc7-66pj-9r9q">
+	<p>The "ipaddress_address", "ipaddress_interface" and
+	"ipaddress_network" Jinja2 filters resolve a template-supplied attribute path
+	(including dunder names) in plain Python, outside the "SandboxedEnvironment"
+	checks. A template author can use this to reach classes such as
+	"subprocess.Popen" and execute arbitrary code.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/networktocode/netutils/security/advisories/GHSA-pmc7-66pj-9r9q</url>
+    </references>
+    <dates>
+      <discovery>2026-11-30</discovery>
+      <entry>2026-12-01</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="f63621e2-ed68-11f1-acbb-901b0e9408dc">
     <topic>conduit -- authorization vulnerability</topic>
     <affects>
