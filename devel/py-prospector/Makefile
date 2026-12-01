@@ -1,5 +1,5 @@
 PORTNAME=	prospector
-PORTVERSION=	1.20.0
+PORTVERSION=	1.20.1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -24,7 +24,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}dodgy>=0.2.1<0.3:devel/py-dodgy@${PY_FLAVOR}
 		${PYTHON_PKGNAMEPREFIX}requirements-detector>=1.5.0:devel/py-requirements-detector@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}setoptconf>=0.3.0<0.4:devel/py-setoptconf@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}toml>=0.10.2<0.11:textproc/py-toml@${PY_FLAVOR} \
-		pylint${PYTHON_PKGNAMESUFFIX}>=4.0:devel/pylint
+		pylint${PYTHON_PKGNAMESUFFIX}>=4.0.9:devel/pylint
 
 USES=		python
 USE_PYTHON=	autoplist concurrent pep517
