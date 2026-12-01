@@ -24,7 +24,7 @@ venvdir="${workingdir}/venv"
 
 command="/usr/sbin/daemon"
 command_args="-H -o ${logfile} -t ${name} -P ${pidfile} \
-	bash -c 'cd $workingdir && source venv/bin/activate && source /usr/local/etc/grist.conf && sandbox/run.sh'"
+	bash -c 'cd $workingdir && source venv/bin/activate && source /usr/local/etc/grist.conf && exec sandbox/run.sh'"
 
 start_precmd="${name}_precmd"
 start_cmd="${name}_start"
