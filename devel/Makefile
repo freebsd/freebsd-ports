@@ -7840,6 +7840,7 @@
     SUBDIR += rubygem-hana
     SUBDIR += rubygem-hansi
     SUBDIR += rubygem-hashdiff
+    SUBDIR += rubygem-hashdiff-gitlab
     SUBDIR += rubygem-hashery
     SUBDIR += rubygem-hashie
     SUBDIR += rubygem-hashie-forbidden_attributes
