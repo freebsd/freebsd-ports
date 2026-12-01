@@ -159,6 +159,7 @@ include/faust/dsp/fixed-point.h
 include/faust/dsp/interpreter-dsp-c.h
 include/faust/dsp/interpreter-dsp.h
 include/faust/dsp/interpreter-machine-dsp.h
+include/faust/dsp/juce-dsp-adapter.h
 include/faust/dsp/libfaust-box-c.h
 include/faust/dsp/libfaust-box.h
 include/faust/dsp/libfaust-c.h
@@ -213,6 +214,7 @@ include/faust/gui/JuceParameterUI.h
 include/faust/gui/JuceReader.h
 include/faust/gui/JuceStateUI.h
 include/faust/gui/LayoutUI.h
+include/faust/gui/LatencyMeta.h
 include/faust/gui/LibsndfileReader.h
 include/faust/gui/MapUI.h
 include/faust/gui/McpUI.h
@@ -229,6 +231,9 @@ include/faust/gui/PresetUI.h
 include/faust/gui/PrintCUI.h
 include/faust/gui/PrintUI.h
 include/faust/gui/QTUI.h
+include/faust/gui/RemoteHost.h
+include/faust/gui/RemoteSocket.h
+include/faust/gui/RemoteUI.h
 include/faust/gui/RosCI.h
 include/faust/gui/RosUI.h
 include/faust/gui/SVGExport.h
@@ -291,7 +296,7 @@ lib/libHTTPDFaust.so.0.7.1
 lib/libOSCFaust.a
 lib/libfaust.so
 lib/libfaust.so.2
-lib/libfaust.so.2.88.0
+lib/libfaust.so.2.95.5
 %%HIGHLIGHT%%share/apps/katepart/syntax/faust.xml
 %%DATADIR%%/AU/AUPublic/AUBase/AUBase.cpp
 %%DATADIR%%/AU/AUPublic/AUBase/AUBase.h
@@ -515,6 +520,7 @@ lib/libfaust.so.2.88.0
 %%DATADIR%%/esp32/gramophone-multi.cpp
 %%DATADIR%%/esp32/gramophone.cpp
 %%DATADIR%%/esp32/volume.dsp
+%%DATADIR%%/fastmath.lib
 %%DATADIR%%/faust-llvm.cpp
 %%DATADIR%%/faust-netjack-gtk.cpp
 %%DATADIR%%/faustvst.cpp
@@ -704,6 +710,8 @@ lib/libfaust.so.2.88.0
 %%DATADIR%%/juce/README.md
 %%DATADIR%%/juce/juce-plugin.cpp
 %%DATADIR%%/juce/juce-standalone.cpp
+%%DATADIR%%/juce/plugin/CMakeLists.txt
+%%DATADIR%%/juce/plugin/JuceLibraryCode/JuceHeader.h
 %%DATADIR%%/juce/plugin/plugin-llvm.jucer
 %%DATADIR%%/juce/plugin/plugin.jucer
 %%DATADIR%%/juce/standalone/standalone-llvm.jucer
@@ -715,6 +723,7 @@ lib/libfaust.so.2.88.0
 %%DATADIR%%/julia/gui/GTKUI.jl
 %%DATADIR%%/julia/gui/MapUI.jl
 %%DATADIR%%/julia/gui/OSCUI.jl
+%%DATADIR%%/julia/gui/SoundUI.jl
 %%DATADIR%%/julia/gui/UI.jl
 %%DATADIR%%/julia/gui/meta.jl
 %%DATADIR%%/julia/minimal-control.jl
@@ -740,7 +749,9 @@ lib/libfaust.so.2.88.0
 %%DATADIR%%/max-msp/README.md
 %%DATADIR%%/max-msp/faustgen-wrapper-poly.maxpat
 %%DATADIR%%/max-msp/faustgen-wrapper.maxpat
+%%DATADIR%%/max-msp/faustgen2max.py
 %%DATADIR%%/max-msp/max-msp64.cpp
+%%DATADIR%%/max-msp/max2faustgen.py
 %%DATADIR%%/max-msp/mc-faustgen-wrapper-poly.maxpat
 %%DATADIR%%/max-msp/mc-faustgen-wrapper.maxpat
 %%DATADIR%%/max-msp/mc-wrapper-poly.maxpat
@@ -749,6 +760,16 @@ lib/libfaust.so.2.88.0
 %%DATADIR%%/max-msp/sndfile/arm/libsndfile.a
 %%DATADIR%%/max-msp/sndfile/intel/libsndfile.a
 %%DATADIR%%/max-msp/sndfile/sndfile.h
+%%DATADIR%%/max-msp/tests/Makefile
+%%DATADIR%%/max-msp/tests/max_bargraph_runtime.js
+%%DATADIR%%/max-msp/tests/max_polyphony_runtime.js
+%%DATADIR%%/max-msp/tests/test_faust2gen.py
+%%DATADIR%%/max-msp/tests/test_faust2max6.py
+%%DATADIR%%/max-msp/tests/test_faust2rnbo.py
+%%DATADIR%%/max-msp/tests/test_faustgen2max.py
+%%DATADIR%%/max-msp/tests/test_max2faustgen.py
+%%DATADIR%%/max-msp/tests/test_max_runtime.py
+%%DATADIR%%/max-msp/tests/test_saveui.py
 %%DATADIR%%/max-msp/ui.js
 %%DATADIR%%/max-msp/wrapper-poly.maxpat
 %%DATADIR%%/max-msp/wrapper.maxpat
@@ -863,6 +884,7 @@ lib/libfaust.so.2.88.0
 %%DATADIR%%/path-printer.cpp
 %%DATADIR%%/phaflangers.lib
 %%DATADIR%%/physmodels.lib
+%%DATADIR%%/pinktrombone.lib
 %%DATADIR%%/pipewire-console.cpp
 %%DATADIR%%/pipewire-gtk.cpp
 %%DATADIR%%/pipewire-qt.cpp
