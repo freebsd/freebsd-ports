@@ -21,7 +21,7 @@ GH_PROJECT=	QSchematic
 CMAKE_ARGS=	-DQSCHEMATIC_DEPENDENCY_GPDS_TARGET:STRING="gpds::gpds-shared"
 CMAKE_OFF=	QSCHEMATIC_BUILD_DEMO QSCHEMATIC_DEPENDENCY_GPDS_DOWNLOAD
 
-# Since the update from USES qt:5 to qt:6 there appears to be some overlinking
+# Since the update to Qt 6 there appears to be some overlinking
 # resulting in pulling in OpenGL which is not needed by upstream.
 # Put a "workaround" in place until we get to investigate this.
 LDFLAGS+=	-Wl,--as-needed
