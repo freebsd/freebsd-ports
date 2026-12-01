@@ -1,6 +1,6 @@
 PORTNAME?=	nginx
 PORTVERSION=	${NGINX_VERSION}
-PORTREVISION=	4
+PORTREVISION=	5
 .include "version.mk"
 CATEGORIES=	www
 MASTER_SITES=	https://nginx.org/download/
