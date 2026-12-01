@@ -1,5 +1,6 @@
 PORTNAME=	breeze
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11-themes kde kde-plasma6lts
 PKGNAMESUFFIX=	-${FLAVOR}
 
@@ -40,6 +41,9 @@ qt5_CMAKE_ON=	BUILD_QT5
 qt5_CMAKE_OFF=	BUILD_QT6
 
 .if ${FLAVOR:Mqt5}
+DEPRECATED=		Depends on unsupported Qt 5 and KF5
+EXPIRATION_DATE=	2026-12-31
+
 COMMENT=	Plasma Breeze visual style for Qt5
 PLIST=		# none
 PLIST_FILES=	${QT_PLUGINDIR}/styles/breeze5.so
