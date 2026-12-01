@@ -1,5 +1,14 @@
 --- pyproject.toml.orig	1970-01-01 00:00:00 UTC
 +++ pyproject.toml
+@@ -6,7 +6,7 @@ dependencies = [
+ dependencies = [
+     "poetry-core (==2.5.0)",
+     "build (>=1.2.1,<2.0.0)",
+-    "cachecontrol[filecache] (>=0.14.0,<0.15.0)",
++    "cachecontrol[filecache] (>=0.14.0)",
+     "cleo (>=2.1.0,<3.0.0)",
+     "dulwich (>=0.25.0,<2)",
+     "fastjsonschema (>=2.18.0,<3.0.0)",
 @@ -26,7 +26,7 @@ dependencies = [
      "trove-classifiers (>=2022.5.19)",
      "virtualenv (>=20.26.6)",
