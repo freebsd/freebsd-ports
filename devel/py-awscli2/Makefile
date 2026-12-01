@@ -1,5 +1,5 @@
 PORTNAME=	awscli
-DISTVERSION=	2.42.5
+DISTVERSION=	2.42.7
 CATEGORIES=	devel python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 PKGNAMESUFFIX=	2
@@ -43,6 +43,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}awscrt>=0.36.4:devel/py-awscrt@${PY_FLAVOR} 
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}attrs>=23.2.0:devel/py-attrs@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}coverage>=7.0.1:devel/py-coverage@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}jsonschema>=4.7.2:devel/py-jsonschema@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}localstub>=0.1.1:devel/py-localstub@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}packaging>=26.3:devel/py-packaging@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pip-tools>=7.6.1:devel/py-pip-tools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pytest-cov>=4.1.0:devel/py-pytest-cov@${PY_FLAVOR} \
@@ -54,7 +55,6 @@ GH_ACCOUNT=	aws
 GH_PROJECT=	aws-cli
 USE_PYTHON=	autoplist pep517 pytest
 TEST_ARGS=	-x -v -n auto --tb=long -W ignore::DeprecationWarning \
-		--ignore=tests/unit/customizations/wizard/test_app.py \
 		--ignore=tests/unit/customizations/configure/test_sso.py \
 		tests/unit
 TEST_ENV=	${MAKE_ENV:NXDG_*}
