@@ -1,5 +1,5 @@
 PORTNAME=	opentelemetry-instrumentation-all
-PORTVERSION=	0.101.0
+PORTVERSION=	0.102.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -15,7 +15,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 RUN_DEPENDS=	rubygem-opentelemetry-instrumentation-active_model_serializers>=0.25.0<0.26:devel/rubygem-opentelemetry-instrumentation-active_model_serializers \
 		rubygem-opentelemetry-instrumentation-anthropic>=0.6.0<0.7:devel/rubygem-opentelemetry-instrumentation-anthropic \
 		rubygem-opentelemetry-instrumentation-aws_lambda>=0.7.0<0.8:devel/rubygem-opentelemetry-instrumentation-aws_lambda \
-		rubygem-opentelemetry-instrumentation-aws_sdk>=0.13.0<0.14:devel/rubygem-opentelemetry-instrumentation-aws_sdk \
+		rubygem-opentelemetry-instrumentation-aws_sdk>=0.14.0<0.15:devel/rubygem-opentelemetry-instrumentation-aws_sdk \
 		rubygem-opentelemetry-instrumentation-bunny>=0.25.0<0.26:devel/rubygem-opentelemetry-instrumentation-bunny \
 		rubygem-opentelemetry-instrumentation-concurrent_ruby>=0.25.0<0.26:devel/rubygem-opentelemetry-instrumentation-concurrent_ruby \
 		rubygem-opentelemetry-instrumentation-dalli>=0.30.0<0.31:devel/rubygem-opentelemetry-instrumentation-dalli \
@@ -39,7 +39,7 @@ RUN_DEPENDS=	rubygem-opentelemetry-instrumentation-active_model_serializers>=0.2
 		rubygem-opentelemetry-instrumentation-pg>=0.37.0<0.38:devel/rubygem-opentelemetry-instrumentation-pg \
 		rubygem-opentelemetry-instrumentation-que>=0.13.0<0.14:devel/rubygem-opentelemetry-instrumentation-que \
 		rubygem-opentelemetry-instrumentation-racecar>=0.7.0<0.8:devel/rubygem-opentelemetry-instrumentation-racecar \
-		rubygem-opentelemetry-instrumentation-rack>=0.31.0<0.32:devel/rubygem-opentelemetry-instrumentation-rack \
+		rubygem-opentelemetry-instrumentation-rack>=0.32.0<0.33:devel/rubygem-opentelemetry-instrumentation-rack \
 		rubygem-opentelemetry-instrumentation-rails>=0.42.0<0.43:devel/rubygem-opentelemetry-instrumentation-rails \
 		rubygem-opentelemetry-instrumentation-rake>=0.6.0<0.7:devel/rubygem-opentelemetry-instrumentation-rake \
 		rubygem-opentelemetry-instrumentation-rdkafka>=0.10.0<0.11:devel/rubygem-opentelemetry-instrumentation-rdkafka \
@@ -48,7 +48,7 @@ RUN_DEPENDS=	rubygem-opentelemetry-instrumentation-active_model_serializers>=0.2
 		rubygem-opentelemetry-instrumentation-restclient>=0.28.0<0.29:devel/rubygem-opentelemetry-instrumentation-restclient \
 		rubygem-opentelemetry-instrumentation-ruby_kafka>=0.25.0<0.26:devel/rubygem-opentelemetry-instrumentation-ruby_kafka \
 		rubygem-opentelemetry-instrumentation-sidekiq>=0.29.0<0.30:devel/rubygem-opentelemetry-instrumentation-sidekiq \
-		rubygem-opentelemetry-instrumentation-sinatra>=0.30.0<0.31:devel/rubygem-opentelemetry-instrumentation-sinatra \
+		rubygem-opentelemetry-instrumentation-sinatra>=0.31.0<0.32:devel/rubygem-opentelemetry-instrumentation-sinatra \
 		rubygem-opentelemetry-instrumentation-trilogy>=0.69.0<0.70:devel/rubygem-opentelemetry-instrumentation-trilogy
 
 USES=		gem
