@@ -1,5 +1,5 @@
-TIMESTAMP = 1793547486
-SHA256 (go/net_dataplaneapi/haproxytech-dataplaneapi-v3.4.6_GH0/go.mod) = 7a98dcba3e304e2f1d49fba4f0a749d26d6fe6d939b1ab6b7e62a1c722cd2f5c
-SIZE (go/net_dataplaneapi/haproxytech-dataplaneapi-v3.4.6_GH0/go.mod) = 8349
-SHA256 (go/net_dataplaneapi/haproxytech-dataplaneapi-v3.4.6_GH0/haproxytech-dataplaneapi-v3.4.6_GH0.tar.gz) = 437018c3ac30cb922d481bf727565540e42648771b3b8e4e68faaa9c0cd0b1bf
-SIZE (go/net_dataplaneapi/haproxytech-dataplaneapi-v3.4.6_GH0/haproxytech-dataplaneapi-v3.4.6_GH0.tar.gz) = 1029922
+TIMESTAMP = 1796086354
+SHA256 (go/net_dataplaneapi/haproxytech-dataplaneapi-v3.4.8_GH0/go.mod) = ffddbc6b68352d0dc57ce44b7472ea53aaaeca05ecf02927842def5676ba52b7
+SIZE (go/net_dataplaneapi/haproxytech-dataplaneapi-v3.4.8_GH0/go.mod) = 8308
+SHA256 (go/net_dataplaneapi/haproxytech-dataplaneapi-v3.4.8_GH0/haproxytech-dataplaneapi-v3.4.8_GH0.tar.gz) = d4c8444b5a3e8bd215e5d5e86e07f10a1c8c52065246921223935fbdf3aced08
+SIZE (go/net_dataplaneapi/haproxytech-dataplaneapi-v3.4.8_GH0/haproxytech-dataplaneapi-v3.4.8_GH0.tar.gz) = 1032749
