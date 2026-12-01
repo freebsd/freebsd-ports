@@ -1,3 +1,3 @@
-TIMESTAMP = 1793587540
-SHA256 (oslo_messaging-18.3.1.tar.gz) = 28831b36096d74da5cd1370ef25b4719aaca627d94785a67a9838a480ce7ee3a
-SIZE (oslo_messaging-18.3.1.tar.gz) = 238044
+TIMESTAMP = 1795453734
+SHA256 (oslo_messaging-18.4.0.tar.gz) = a3a6edb3aea9048d92153c56701997f0c05b1055d9068da84230d78ad58336ad
+SIZE (oslo_messaging-18.4.0.tar.gz) = 245364
