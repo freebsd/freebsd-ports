@@ -1,3 +1,3 @@
-TIMESTAMP = 1783784422
-SHA256 (oslo_middleware-8.2.0.tar.gz) = dc53a609c59bb3d92f7364d9b6db8f704e672f5b7ea904c5824ccc1dc189b92b
-SIZE (oslo_middleware-8.2.0.tar.gz) = 75602
+TIMESTAMP = 1795453736
+SHA256 (oslo_middleware-8.3.0.tar.gz) = 22cd39e9a0837896418c36866fd881444e0c653a5116a57bac8106782546117d
+SIZE (oslo_middleware-8.3.0.tar.gz) = 78446
