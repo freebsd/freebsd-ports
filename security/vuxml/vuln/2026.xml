@@ -1,3 +1,31 @@
+  <vuln vid="620ee617-eda3-11f1-9b74-3497f65b111b">
+    <topic>angie -- excessive CPU usage with ssl_early_data</topic>
+    <affects>
+      <package>
+	<name>angie</name>
+	<range><lt>1.12.6</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Angie Software Team reports:</p>
+	<blockquote cite="https://en.angie.software/angie/docs/oss_changes/#angie-1-12-6">
+	  <p>When the ssl_early_data directive was used in the HTTP module,
+	    a client might cause excessive CPU usage (CVE-2026-132779); the
+	    fix was ported from nginx 1.31.10.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-132779</cvename>
+      <url>https://en.angie.software/angie/docs/oss_changes/#angie-1-12-6</url>
+    </references>
+    <dates>
+      <discovery>2026-11-23</discovery>
+      <entry>2026-12-01</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="f7fd710e-ed73-11f1-9b74-3497f65b111b">
     <topic>nginx-module-vod -- multiple vulnerabilities</topic>
     <affects>
