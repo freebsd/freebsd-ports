@@ -1,9 +1,9 @@
---- pyproject.toml.orig	2026-08-20 11:02:02 UTC
+--- pyproject.toml.orig	2026-11-21 08:04:17 UTC
 +++ pyproject.toml
-@@ -14,7 +14,7 @@ requires-python = ">=3.10"
+@@ -14,7 +14,7 @@ requires-python = ">=3.11"
  keywords = ["zodb", "pickle"]
  dynamic = ["readme"]
- requires-python = ">=3.10"
+ requires-python = ">=3.11"
 -license = "ZPL-2.1"
 +license = { text = "ZPL-2.1" }
  authors = [
