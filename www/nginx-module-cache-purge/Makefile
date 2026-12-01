@@ -1,5 +1,5 @@
 PORTNAME=	nginx-module-cache-purge
-DISTVERSION=	3.0.4
+DISTVERSION=	4.0.2
 CATEGORIES=	www
 
 MAINTAINER=	joneum@FreeBSD.org
@@ -22,12 +22,22 @@ _MODDIR=	share/nginx/modules/${PORTNAME}
 MODULESDIR=	${PREFIX}/${_MODDIR}
 
 PLIST_FILES=	${_MODDIR}/config \
-		${_MODDIR}/ngx_cache_purge_module.c
+		${_MODDIR}/ngx_cache_purge.h \
+		${_MODDIR}/ngx_cache_purge_handler.c \
+		${_MODDIR}/ngx_cache_purge_invalidation.c \
+		${_MODDIR}/ngx_cache_purge_invalidation.h \
+		${_MODDIR}/ngx_cache_purge_module.c \
+		${_MODDIR}/ngx_cache_purge_posix.h \
+		${_MODDIR}/ngx_cache_purge_queue.c \
+		${_MODDIR}/ngx_cache_purge_refresh.c \
+		${_MODDIR}/ngx_cache_purge_response.c \
+		${_MODDIR}/ngx_cache_purge_upstream.h \
+		${_MODDIR}/ngx_cache_purge_walk.c \
+		${_MODDIR}/ngx_cache_purge_win32.h
 
 do-install:
 	@${MKDIR} ${STAGEDIR}${MODULESDIR}
-	${INSTALL_DATA} ${WRKSRC}/config \
-		${WRKSRC}/ngx_cache_purge_module.c \
+	${INSTALL_DATA} ${WRKSRC}/config ${WRKSRC}/*.c ${WRKSRC}/*.h \
 		${STAGEDIR}${MODULESDIR}
 
 .include <bsd.port.mk>
