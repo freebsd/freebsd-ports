@@ -1212,7 +1212,6 @@
     SUBDIR += qalculate-qt
     SUBDIR += qd
     SUBDIR += qhull
-    SUBDIR += qhull7
     SUBDIR += qposases
     SUBDIR += qrupdate
     SUBDIR += qtiplot-doc
