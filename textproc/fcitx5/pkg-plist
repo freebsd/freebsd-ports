@@ -91,6 +91,7 @@ include/Fcitx5/Utils/fcitx-utils/keysymgen.h
 include/Fcitx5/Utils/fcitx-utils/library.h
 include/Fcitx5/Utils/fcitx-utils/log.h
 include/Fcitx5/Utils/fcitx-utils/macros.h
+include/Fcitx5/Utils/fcitx-utils/mappedbuffer.h
 include/Fcitx5/Utils/fcitx-utils/metastring.h
 include/Fcitx5/Utils/fcitx-utils/misc.h
 include/Fcitx5/Utils/fcitx-utils/rect.h
