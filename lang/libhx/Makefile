@@ -1,6 +1,5 @@
 PORTNAME=	libHX
-PORTVERSION=	5.3
-PORTREVISION=	1
+PORTVERSION=	5.6
 CATEGORIES=	lang
 MASTER_SITES=	https://inai.de/files/libhx/ \
 		https://codeberg.org/jengelh/libhx/releases/download/v${PORTVERSION}/
