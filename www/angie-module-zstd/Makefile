@@ -1,6 +1,6 @@
 PORTNAME=	angie-module-zstd
 MODULE_VERSION=	0.90.9
-MODULE_PORTREVISION=	0
+MODULE_PORTREVISION=	1
 GH_TUPLE=	myguard-labs:nginx-zstd-module:${MODULE_VERSION}:module
 
 COMMENT=	Angie zstd dynamic module
