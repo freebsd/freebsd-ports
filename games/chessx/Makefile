@@ -1,19 +1,19 @@
 PORTNAME=	chessx
 DISTVERSION=	1.6.10
+PORTREVISION=	1
 CATEGORIES=	games
 MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}/${DISTVERSION}
 
 MAINTAINER=	alexey@pentode.fi
-COMMENT=	Qt 5 chess database application
+COMMENT=	Qt chess database application
 WWW=		https://chessx.sourceforge.io/
 
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/COPYING.md
 
-USES=		compiler:c++11-lang desktop-file-utils gl gmake qmake qt:5 tar:tgz
-USE_GL=		gl
-USE_QT=		concurrent:build core gui multimedia network printsupport svg \
-		widgets xml buildtools:build linguisttools:build
+USES=		compiler:c++17-lang desktop-file-utils gl gmake qmake qt:6 tar:tgz
+USE_GL=		opengl
+USE_QT=		5compat base multimedia svg tools:build
 
 PLIST_FILES=	bin/chessx \
 		share/applications/chessx.desktop \
