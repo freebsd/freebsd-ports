@@ -1,5 +1,5 @@
 PORTNAME=	libime
-DISTVERSION=	1.1.17
+DISTVERSION=	1.1.18
 CATEGORIES=	chinese textproc
 MASTER_SITES=	https://download.fcitx-im.org/fcitx5/${PORTNAME}/ \
 		https://download.fcitx-im.org/data/:opengram_lm,opengram_dict,table_dict
