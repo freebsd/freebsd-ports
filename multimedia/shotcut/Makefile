@@ -1,6 +1,6 @@
 PORTNAME=	shotcut
 DISTVERSION=	22.06.23
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	multimedia
 MASTER_SITES=	https://github.com/${GH_ACCOUNT}/${PORTNAME}/releases/download/v${DISTVERSION}/
 DISTNAME=	${PORTNAME}-src-${DISTVERSION:C/\.//g}
@@ -10,6 +10,9 @@ COMMENT=	Free, open source, cross-platform video editor
 WWW=		https://shotcut.org/
 
 LICENSE=	GPLv3
+
+DEPRECATED=	Depends on unsupported Qt5, use multimedia/shotcut-qt6 instead
+EXPIRATION_DATE=	2026-12-31
 
 LIB_DEPENDS=	libfftw3.so:math/fftw3
 RUN_DEPENDS=	ffmpeg:multimedia/ffmpeg \
