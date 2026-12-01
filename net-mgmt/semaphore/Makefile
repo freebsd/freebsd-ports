@@ -1,7 +1,7 @@
 PORTNAME=	semaphore
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2.20.23
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	net-mgmt
 MASTER_SITES+=	https://github.com/joneum/FreeBSD-Semaphore/releases/download/${PORTNAME}-${DISTVERSION}/:webui
 DISTFILES+=	${PORTNAME}-webui-${DISTVERSION}${EXTRACT_SUFX}:webui \
@@ -114,6 +114,7 @@ GO_BUILDFLAGS=	-trimpath \
 SUB_FILES=	pkg-message
 
 post-extract:
+	@${RM} -r ${WRKSRC}/api/public
 	@${MV} ${WRKDIR}/public ${WRKSRC}/api/public
 	@${MKDIR} ${WRKSRC}/vendor/github.com/semaphoreui/semaphore
 	@${CP} -R ${WRKDIR}/vendor/github.com/semaphoreui/semaphore/pro \
