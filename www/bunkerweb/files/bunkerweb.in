@@ -21,7 +21,6 @@ pidfile="/var/run/bunkerweb/nginx.pid"
 command_args="-e ${bunkerweb_logdir}/error.log -p ${bunkerweb_prefix} -c ${bunkerweb_conf}"
 
 start_precmd="${name}_prestart"
-stop_cmd="${name}_stop"
 reload_cmd="${name}_reload"
 extra_commands="reload"
 
@@ -49,14 +48,6 @@ bunkerweb_prestart()
 		warn "${bunkerweb_conf} does not exist yet. Start bunkerweb_scheduler and wait for it to generate the configuration."
 		return 1
 	fi
-}
-
-bunkerweb_stop()
-{
-	${command} -e "${bunkerweb_logdir}/error.log" \
-		-p "${bunkerweb_prefix}" \
-		-c "${bunkerweb_conf}" \
-		-s stop
 }
 
 bunkerweb_reload()
