@@ -1,11 +1,37 @@
 // Print a zsh completion function for the paseo CLI, generated from its
 // commander definition.  Usage: node gen-zsh-completion.mjs <cli dist dir>
+import { EventEmitter } from "node:events";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const dist = path.resolve(process.argv[2]);
-const { createCli } = await import(pathToFileURL(path.join(dist, "cli.js")).href);
-const program = createCli();
+const { runCli } = await import(pathToFileURL(path.join(dist, "run.js")).href);
+
+// The CLI loads only the command it runs: ask for each top-level command's
+// help and take the command from commander's "beforeAllHelp" event.
+let found;
+const realEmit = EventEmitter.prototype.emit;
+EventEmitter.prototype.emit = function (event, context) {
+  if (event !== "beforeAllHelp") return realEmit.apply(this, arguments);
+  found = context.command;
+  throw new Error("stop before the help is printed");
+};
+process.exit = (code) => { throw new Error(`unexpected exit ${code}`); };
+async function load(...names) {
+  const { write } = process.stderr;
+  process.stderr.write = () => true; // hide runCli()'s report of the abort
+  found = undefined;
+  try {
+    await runCli([...names, "--help"]);
+  } finally {
+    process.stderr.write = write;
+  }
+  if (found?.name() !== (names[0] ?? "paseo")) throw new Error(`cannot load paseo ${names.join(" ")}`);
+  return found;
+}
+const program = await load();
+for (const [i, c] of program.commands.entries())
+  if (!c._hidden) program.commands[i] = await load(c.name());
 
 const oneLine = (s) => (s || "").replace(/\s+/g, " ").trim();
 const q = (s) => oneLine(s).replace(/\\/g, "\\\\").replace(/'/g, "'\\''").replace(/:/g, "\\:")
@@ -51,6 +77,7 @@ function optionSpecs(cmd) {
 
 const out = ["#compdef paseo", "", "# Generated from the paseo CLI's commander definition.", ""];
 const seen = new Map();
+const stubs = [];
 function emit(cmd, names) {
   const where = ["paseo", ...names].join(" ");
   const name = fn(names);
@@ -75,6 +102,7 @@ function emit(cmd, names) {
     }
     lines.push("      esac", "      ;;", "  esac", "  return ret", "}", "");
   } else {
+    if (!cmd._actionHandler) stubs.push(where);
     lines.push("  _arguments \\");
     for (const s of optionSpecs(cmd)) lines.push(`    ${s} \\`);
     for (const [i, a] of cmd.registeredArguments.entries()) {
@@ -89,9 +117,9 @@ function emit(cmd, names) {
   for (const c of subs) emit(c, [...names, c.name()]);
 }
 emit(program, []);
-// Fail the build rather than ship a near-empty completion if the CLI ever
-// registers its commands lazily.
-if (!program.commands.some((c) => c.name() === "daemon") || seen.size < 20)
-  throw new Error(`only ${seen.size} commands found; has createCli() changed?`);
+// Fail the build rather than ship a near-empty completion; a command that
+// was not loaded has no action.
+if (!program.commands.some((c) => c.name() === "daemon") || seen.size < 20 || stubs.length > 3)
+  throw new Error(`${seen.size} commands found, not loaded: ${stubs.join(", ")}; has the CLI changed?`);
 out.push('_paseo "$@"', "");
 process.stdout.write(out.join("\n"));
