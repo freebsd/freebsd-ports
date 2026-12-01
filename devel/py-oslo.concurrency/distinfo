@@ -1,3 +1,3 @@
-TIMESTAMP = 1787268148
-SHA256 (oslo_concurrency-7.6.1.tar.gz) = 8dcd3a6e931fc24d53832e887a124e3872e44e1af015cab47783bc67ad5b85e7
-SIZE (oslo_concurrency-7.6.1.tar.gz) = 64052
+TIMESTAMP = 1795453726
+SHA256 (oslo_concurrency-7.7.0.tar.gz) = f41e1028c6f1c8996800ab3a3f0117d21db9ae6b3d32bcd1c2e4de0583f88808
+SIZE (oslo_concurrency-7.7.0.tar.gz) = 64346
