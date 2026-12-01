@@ -2042,7 +2042,6 @@
     SUBDIR += py-quilt3
     SUBDIR += py-random-user-agent
     SUBDIR += py-readability-lxml
-    SUBDIR += py-recaptcha
     SUBDIR += py-requests
     SUBDIR += py-requests-aws4auth
     SUBDIR += py-requests-cache
