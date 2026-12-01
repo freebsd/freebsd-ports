@@ -1,5 +1,5 @@
 PORTNAME=	dash
-PORTVERSION=	4.5.0
+PORTVERSION=	4.5.1
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -31,8 +31,8 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}comm>=0:devel/py-comm@${PY_FLAVOR} \
 USES=		cpe python
 USE_PYTHON=	autoplist concurrent pep517
 
-CPE_VENDOR=	plotly
-
 NO_ARCH=	yes
+
+CPE_VENDOR=	plotly
 
 .include <bsd.port.mk>
