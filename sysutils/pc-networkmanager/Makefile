@@ -1,6 +1,6 @@
 PORTNAME=	pc-networkmanager
 PORTVERSION=	201710031301
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	sysutils
 
 MAINTAINER=	jt@obs-sec.com
@@ -8,6 +8,9 @@ COMMENT=	TrueOS Qt based network manager
 WWW=		https://github.com/trueos/pc-networkmanager
 
 LICENSE=	BSD2CLAUSE
+
+DEPRECATED=	Depends on unsupported Qt5
+EXPIRATION_DATE=	2027-01-01
 
 ONLY_FOR_ARCHS=	amd64
 
