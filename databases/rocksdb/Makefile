@@ -1,13 +1,12 @@
 PORTNAME=	rocksdb
-PORTVERSION=	11.1.2
+PORTVERSION=	11.13.2
 DISTVERSIONPREFIX=	v
-PORTREVISION=	2
 CATEGORIES=	databases
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Persistent key-value store for fast storage environments
 WWW=		https://rocksdb.org/ \
-		https://github.com/facebook/rocksdb
+		https://github.com/meta/rocksdb
 
 LICENSE=	APACHE20 GPLv2
 LICENSE_COMB=	dual
@@ -30,25 +29,26 @@ CFLAGS+=	-DOS_FREEBSD
 CONFIGURE_ARGS=	make_config.mk
 CONFIGURE_ENV=	PORTABLE=0 \
 		ROCKSDB_DISABLE_PG=1 \
-		ROCKSDB_DISABLE_TBB=1 \
 		ROCKSDB_ROOT=${WRKSRC}
 CONFIGURE_SCRIPT=	build_tools/build_detect_platform
 HAS_CONFIGURE=	yes
-MAKE_ENV=	CXX=${CXX} \
+MAKE_ENV=	ALLOW_BUILD_PARAMETER_CHANGE=1 \
+		CXX=${CXX} \
 		DISABLE_WARNING_AS_ERROR=yes \
-		INSTALL_PATH=${STAGEDIR}${PREFIX} \
 		USE_RTTI=1 \
 		V=1
 USE_CXXSTD=	c++20
 USE_LDCONFIG=	yes
 TEST_TARGET=	check
 
-PLIST_SUB=	PORTVERSION=${PORTVERSION} SHLIB_VER=${PORTVERSION:R}
+PLIST_SUB=	PORTVERSION=${PORTVERSION} \
+		SHLIB_VER=${PORTVERSION:R}
 PORTDATA=	make_config.mk
 SUB_FILES=	RocksDBTargets-release.cmake
-SUB_LIST=	PORTVERSION=${PORTVERSION} MAJOR_VER=${PORTVERSION:R:R}
+SUB_LIST=	MAJOR_VER=${PORTVERSION:R:R} \
+		PORTVERSION=${PORTVERSION}
 
-GH_ACCOUNT=	facebook
+GH_ACCOUNT=	meta
 USE_GITHUB=	yes
 
 BENCHMARKS=	cache_bench db_bench memtablerep_bench persistent_cache_bench range_del_aggregator_bench table_reader_bench

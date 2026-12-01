@@ -19,6 +19,7 @@ include/rocksdb/advanced_compression.h
 include/rocksdb/advanced_iterator.h
 include/rocksdb/advanced_options.h
 include/rocksdb/attribute_groups.h
+include/rocksdb/blob_file_partition_strategy.h
 include/rocksdb/block_cache_trace_writer.h
 include/rocksdb/c.h
 include/rocksdb/cache.h
@@ -31,6 +32,8 @@ include/rocksdb/compression_type.h
 include/rocksdb/concurrent_task_limiter.h
 include/rocksdb/configurable.h
 include/rocksdb/convenience.h
+include/rocksdb/coro_db.h
+include/rocksdb/coro_external_table.h
 include/rocksdb/customizable.h
 include/rocksdb/data_structure.h
 include/rocksdb/db.h
@@ -46,11 +49,13 @@ include/rocksdb/file_system.h
 include/rocksdb/filter_policy.h
 include/rocksdb/flush_block_policy.h
 include/rocksdb/functor_wrapper.h
+include/rocksdb/index_factory.h
 include/rocksdb/io_dispatcher.h
 include/rocksdb/io_status.h
 include/rocksdb/iostats_context.h
 include/rocksdb/iterator.h
 include/rocksdb/iterator_base.h
+include/rocksdb/lazy_wide_columns.h
 include/rocksdb/ldb_tool.h
 include/rocksdb/listener.h
 include/rocksdb/memory_allocator.h
@@ -99,6 +104,7 @@ include/rocksdb/utilities/backup_engine.h
 include/rocksdb/utilities/cache_dump_load.h
 include/rocksdb/utilities/checkpoint.h
 include/rocksdb/utilities/convenience.h
+include/rocksdb/utilities/coro_stackable_db.h
 include/rocksdb/utilities/customizable_util.h
 include/rocksdb/utilities/db_ttl.h
 include/rocksdb/utilities/debug.h
@@ -118,6 +124,7 @@ include/rocksdb/utilities/secondary_index.h
 include/rocksdb/utilities/secondary_index_faiss.h
 include/rocksdb/utilities/secondary_index_simple.h
 include/rocksdb/utilities/sim_cache.h
+include/rocksdb/utilities/sorted_run_builder.h
 include/rocksdb/utilities/stackable_db.h
 include/rocksdb/utilities/table_properties_collectors.h
 include/rocksdb/utilities/transaction.h
@@ -127,6 +134,7 @@ include/rocksdb/utilities/types_util.h
 include/rocksdb/utilities/write_batch_with_index.h
 include/rocksdb/version.h
 include/rocksdb/wal_filter.h
+include/rocksdb/wal_iterator.h
 include/rocksdb/wide_columns.h
 include/rocksdb/write_batch.h
 include/rocksdb/write_batch_base.h
@@ -138,7 +146,6 @@ lib/cmake/rocksdb/modules/CxxFlags.cmake
 lib/cmake/rocksdb/modules/FindJeMalloc.cmake
 lib/cmake/rocksdb/modules/FindNUMA.cmake
 lib/cmake/rocksdb/modules/FindSnappy.cmake
-lib/cmake/rocksdb/modules/FindTBB.cmake
 lib/cmake/rocksdb/modules/Findgflags.cmake
 lib/cmake/rocksdb/modules/Findlz4.cmake
 lib/cmake/rocksdb/modules/Finduring.cmake
