@@ -26,6 +26,7 @@ include/dpp/discordevents.h
 include/dpp/discordvoiceclient.h
 include/dpp/dispatcher.h
 include/dpp/dns.h
+include/dpp/dpp.cppm
 include/dpp/dpp.h
 include/dpp/dtemplate.h
 include/dpp/emoji.h
@@ -76,6 +77,7 @@ include/dpp/stringops.h
 include/dpp/sysdep.h
 include/dpp/thread.h
 include/dpp/thread_pool.h
+include/dpp/thread_safe_unordered_map.h
 include/dpp/timed_listener.h
 include/dpp/timer.h
 include/dpp/unicode_emoji.h
@@ -90,10 +92,11 @@ include/dpp/win32_safe_warnings.h
 include/dpp/wrapped_ssl_ctx.h
 include/dpp/wsclient.h
 include/dpp/zlibcontext.h
+lib/cmake/dpp/FindFilesystem.cmake
 lib/cmake/dpp/dpp-config-version.cmake
 lib/cmake/dpp/dpp-config.cmake
 lib/cmake/dpp/dpp-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/dpp/dpp.cmake
 lib/libdpp.so
-lib/libdpp.so.10.1.6
+lib/libdpp.so.10.1.7
 libdata/pkgconfig/dpp.pc
