@@ -35,6 +35,7 @@ GNU_CONFIGURE=		yes
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
 # tests cause PAM errors
 CONFIGURE_ARGS=		--disable-libaudit \
+			--disable-liblightdm-qt5 \
 			--disable-tests
 INSTALL_TARGET=		install-strip
 LIBS=			-lutil
@@ -43,10 +44,8 @@ SUB_FILES=		Xsession
 USERS=			lightdm
 GROUPS=			lightdm video
 
-OPTIONS_DEFINE=		DOCS NLS VAPI
+OPTIONS_DEFINE=		DOCS NLS QT6 VAPI
 OPTIONS_DEFAULT=	VAPI
-OPTIONS_RADIO=		QT
-OPTIONS_RADIO_QT=	QT5 QT6
 OPTIONS_SUB=		yes
 
 DOCS_BUILD_DEPENDS=	${LOCALBASE}/share/aclocal/yelp.m4:textproc/yelp-tools \
@@ -55,10 +54,6 @@ DOCS_CONFIGURE_ON=	--enable-gtk-doc
 
 NLS_USES=		gettext-runtime
 NLS_CONFIGURE_ENABLE=	nls
-
-QT5_USES=		qt:5
-QT5_USE=		QT=buildtools,core,dbus,gui
-QT5_CONFIGURE_ENABLE=	liblightdm-qt5
 
 QT6_USES=		qt:6
 QT6_USE=		QT=base
