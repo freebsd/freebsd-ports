@@ -1,3 +1,3 @@
-TIMESTAMP = 1793587922
-SHA256 (google_cloud_logging-3.17.0.tar.gz) = d7343f2b82b4f9e9244bfc8aba7ad034c415f9bbb405ed28d1125aa37d270b72
-SIZE (google_cloud_logging-3.17.0.tar.gz) = 292071
+TIMESTAMP = 1795453870
+SHA256 (google_cloud_logging-3.17.1.tar.gz) = 24af44573642b4c3f0154d34511ddac89589824ee802ee743464022845322327
+SIZE (google_cloud_logging-3.17.1.tar.gz) = 293812
