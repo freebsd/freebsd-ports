@@ -1,14 +1,14 @@
 PORTNAME=	owncloud
-PORTVERSION=	10.16.3
-PORTREVISION=	1
+PORTVERSION=	10.16.8
 CATEGORIES=	www
-MASTER_SITES=	https://download.owncloud.com/server/stable/ \
-		LOCAL/sunpoet
+MASTER_SITES=	https://github.com/owncloud/core/releases/download/v${PORTVERSION}/ \
+		https://download.owncloud.com/server/stable/
 PKGNAMESUFFIX=	${PHP_PKGNAMESUFFIX}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Personal cloud which runs on your own server
-WWW=		https://owncloud.com/
+WWW=		https://owncloud.com/ \
+		https://github.com/owncloud/core
 
 LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/COPYING
