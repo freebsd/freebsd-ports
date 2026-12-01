@@ -1,5 +1,5 @@
 PORTNAME=	mongo
-PORTVERSION=	2.26.1
+PORTVERSION=	2.26.2
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -15,11 +15,11 @@ RUN_DEPENDS=	rubygem-base64>=0:converters/rubygem-base64 \
 
 USES=		cpe gem
 
-CPE_VENDOR=	mongodb
-CPE_PRODUCT=	ruby_driver
-
 NO_ARCH=	yes
 
 PLIST_FILES=	bin/mongo_console
+
+CPE_VENDOR=	mongodb
+CPE_PRODUCT=	ruby_driver
 
 .include <bsd.port.mk>
