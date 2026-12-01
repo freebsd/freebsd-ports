@@ -1,5 +1,5 @@
 PORTNAME=	brakeman
-PORTVERSION=	8.1.0
+PORTVERSION=	8.1.1
 CATEGORIES=	security rubygems
 MASTER_SITES=	RG
 
