@@ -1,6 +1,6 @@
-TIMESTAMP = 1789852223
-SHA256 (libime-jyutping-1.0.18.tar.zst) = f80c49a67786df8aa8bd37c0d875a71c18e0993d16d0fcdf0773a900fdaf85d0
-SIZE (libime-jyutping-1.0.18.tar.zst) = 53977
+TIMESTAMP = 1796097351
+SHA256 (libime-jyutping-1.0.19.tar.zst) = 6f1989fda4b098d2d7216a7594a3a80f30f4bf0d2b3be454b5d93673a484d50a
+SIZE (libime-jyutping-1.0.19.tar.zst) = 53716
 SHA256 (jyutping-dict-20180104.tar.xz) = e3a5b13edb8efa2f764245a3232f99ba7e7670e22b8cbe666a4fffa84b35f35b
 SIZE (jyutping-dict-20180104.tar.xz) = 1987632
 SHA256 (jyutping-model-20180103.tar.xz) = 4f07229e2080f0ee30ce51b016409f260af82a58dd406a01ea5981b59ca87071
