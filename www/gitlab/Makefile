@@ -115,7 +115,7 @@ MY_DEPENDS=	gitaly>=${GITLAB_VERSION}:devel/gitaly \
 	rubygem-mini_magick4>=4.12<5:graphics/rubygem-mini_magick4 \
 	rubygem-marcel-gitlab>=1.0.4<1.1:devel/rubygem-marcel-gitlab \
 	rubygem-prawn>=0:print/rubygem-prawn \
-	rubygem-prawn-svg>=0:print/rubygem-prawn-svg \
+	rubygem-prawn-svg-gitlab>=0:print/rubygem-prawn-svg-gitlab \
 	rubygem-fog-aws-gitlab>=3.33.3<4:net/rubygem-fog-aws-gitlab \
 	rubygem-fog-core-gitlab>=2.5<3:devel/rubygem-fog-core-gitlab \
 	rubygem-fog-google-gitlab>=1.29.4<2:net/rubygem-fog-google-gitlab \
@@ -318,7 +318,7 @@ MY_DEPENDS=	gitaly>=${GITLAB_VERSION}:devel/gitaly \
 	rubygem-zstd-ruby-gitlab>=2.0.8<3:devel/rubygem-zstd-ruby-gitlab \
 	rubygem-arr-pm>=0.0.12<0.1:devel/rubygem-arr-pm \
 	rubygem-devfile>=0.5.5<0.6:net/rubygem-devfile \
-	rubygem-hashdiff>=1.2.1<1.3:devel/rubygem-hashdiff \
+	rubygem-hashdiff-gitlab>=1.2.1<1.3:devel/rubygem-hashdiff-gitlab \
 	rubygem-CFPropertyList-gitlab>=3.0.7<3.1:devel/rubygem-CFPropertyList-gitlab \
 	rubygem-app_store_connect>=0:net/rubygem-app_store_connect \
 	rubygem-telesignenterprise>=2.6<3:devel/rubygem-telesignenterprise \
