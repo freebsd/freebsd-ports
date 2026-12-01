@@ -1,13 +1,13 @@
 PORTNAME=	pyyaml
-DISTVERSION=	6.0.3
-PORTREVISION=	2
+PORTVERSION=	6.0.4
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	python@FreeBSD.org
-COMMENT=	Python YAML parser
-WWW=		https://pyyaml.org/
+COMMENT=	YAML parser and emitter for Python
+WWW=		https://pyyaml.org/ \
+		https://github.com/yaml/pyyaml
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
