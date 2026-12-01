@@ -1,0 +1,19 @@
+--- pyproject.toml.orig	2026-11-19 22:52:32 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=77", "wheel", "setuptools_scm[toml]>=3.4.3"]
++requires = ["setuptools>=61", "wheel", "setuptools_scm[toml]>=3.4.3"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -8,8 +8,7 @@ readme = "README.rst"
+ maintainers = [{name = "Brendan McCollam", email = "rstr@mccoll.am"}]
+ description = "Generate random strings in Python"
+ readme = "README.rst"
+-license = "BSD-3-Clause"
+-license-files = ["LICENSE.txt"]
++license = {text = "BSD-3-Clause"}
+ classifiers = [
+     "Development Status :: 5 - Production/Stable",
+     "Intended Audience :: Developers",
