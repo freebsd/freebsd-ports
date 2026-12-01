@@ -34,16 +34,10 @@ USE_PYTHON=	autoplist concurrent cython pep517 pytest
 
 NO_ARCH=	yes
 
-.include <bsd.port.pre.mk>
-
-.if ${PYTHON_REL} < 31100
-RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}typing-extensions>=4.0:devel/py-typing-extensions@${PY_FLAVOR}
-.endif
-
 post-patch:
 	@${RM} ${WRKSRC}/CMakeLists.txt
 	@${RM} -r ${WRKSRC}/c/ ${WRKSRC}/cmake/ ${WRKSRC}/cython/
 # Clean up bundled libraries
 	@${RM} -r ${WRKSRC}/third_party/
 
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>
