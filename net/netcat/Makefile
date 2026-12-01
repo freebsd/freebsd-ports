@@ -1,22 +1,18 @@
 PORTNAME=	netcat
 PORTVERSION=	1.10
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	net
-MASTER_SITES=	LOCAL/cy \
-		https://cschubert.com/distfiles/
 		
-DISTNAME=	nc${PORTVERSION:S/.//}
-
-PATCH_SITES=	${MASTER_SITES}
-PATCHFILES=	nc-v6-20000918.patch.gz
-PATCH_DIST_STRIP=	-p1
+USE_GITHUB=	yes
+GH_ACCOUNT=	cschuber
+GH_PROJECT=	netcat
+GH_TAGNAME=	6074016
 
 MAINTAINER=	cy@FreeBSD.org
 COMMENT=	Simple utility which reads and writes data across network connections
 WWW=		http://nc110.sourceforge.net/
 
 USES=		tar:tgz
-NO_WRKSUBDIR=	yes
 
 CFLAGS+=	-D${OPSYS:tu} -Wno-int-conversion
 LDFLAGS+=	-static
