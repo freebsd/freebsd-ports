@@ -1,5 +1,5 @@
 PORTNAME=	icecream
-DISTVERSION=	2.2.0
+DISTVERSION=	2.3.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -17,11 +17,11 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}asttokens>=2.0.1:devel/py-asttokens@${PY_FLA
 		${PYTHON_PKGNAMEPREFIX}colorama>=0.3.9:devel/py-colorama@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}executing>=2.2.0:devel/py-executing@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pygments>=0:textproc/py-pygments@${PY_FLAVOR}
+TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}sympy>0:math/py-sympy@${PY_FLAVOR}
 
 USES=		python
-USE_PYTHON=	autoplist concurrent pep517
+USE_PYTHON=	autoplist concurrent pep517 unittest
 
 NO_ARCH=	yes
-NO_TEST=	yes
 
 .include <bsd.port.mk>
