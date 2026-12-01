@@ -1,9 +1,9 @@
---- pyproject.toml.orig	2026-08-15 06:34:17 UTC
+--- pyproject.toml.orig	2026-11-23 01:03:40 UTC
 +++ pyproject.toml
 @@ -1,5 +1,5 @@
  [build-system]
--requires = ["setuptools>=68,<84.1"]
-+requires = ["setuptools>=61,<84.1"]
+-requires = ["setuptools>=68,<84.3"]
++requires = ["setuptools>=61,<84.3"]
  build-backend = "backend"
  backend-path = ["_build_hook"]
  
