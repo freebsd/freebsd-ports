@@ -61,6 +61,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		errno-0.3.14 \
 		error-code-3.4.0 \
 		fastrand-2.4.1 \
+		filetime-0.2.30 \
 		find-msvc-tools-0.1.9 \
 		fixedbitset-0.5.7 \
 		flate2-1.1.9 \
@@ -253,6 +254,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		syn-3.0.9 \
 		sync_wrapper-1.0.2 \
 		synstructure-0.13.2 \
+		tar-0.4.46 \
 		tempfile-3.27.0 \
 		terminal_size-0.4.4 \
 		thiserror-1.0.69 \
