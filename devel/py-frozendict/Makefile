@@ -18,16 +18,7 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLA
 USES=		python
 USE_PYTHON=	autoplist concurrent pep517
 
-.include <bsd.port.pre.mk>
-
 # Check src/frozendict/c_src/
-.if ${PYTHON_REL} >= 31100
 NO_ARCH=	yes
-.else
-MAKE_ARGS=	custom_arg=c
 
-post-install:
-	${FIND} ${STAGEDIR}${PYTHON_SITELIBDIR} -name '*.so' -exec ${STRIP_CMD} {} +
-.endif
-
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>
