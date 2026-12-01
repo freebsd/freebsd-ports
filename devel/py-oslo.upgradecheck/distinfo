@@ -1,3 +1,3 @@
-TIMESTAMP = 1783784436
-SHA256 (oslo_upgradecheck-2.8.0.tar.gz) = 7656ecc54a08191f86d9a21eb9bdf43fb7dc305b9cef4c9aa577a027f2ee3740
-SIZE (oslo_upgradecheck-2.8.0.tar.gz) = 21144
+TIMESTAMP = 1795453742
+SHA256 (oslo_upgradecheck-2.9.0.tar.gz) = ad873f62aa5735e196ae857be5bc7cf5844f1ef29b2e3bcac928b2dad5f22964
+SIZE (oslo_upgradecheck-2.9.0.tar.gz) = 21384
