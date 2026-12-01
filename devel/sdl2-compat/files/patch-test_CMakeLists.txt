@@ -1,0 +1,11 @@
+--- test/CMakeLists.txt.orig	2026-09-02 16:25:35 UTC
++++ test/CMakeLists.txt
+@@ -123,7 +123,7 @@ if(UNIX AND NOT ANDROID AND NOT APPLE)
+ test_program(testnative SRC "testnative.c" "testutils.c" "${TESTNATIVE_EXTRA}")
+ if(UNIX AND NOT ANDROID AND NOT APPLE)
+   if(SDL2COMPAT_X11)
+-    target_link_libraries(testnative PRIVATE X11)
++    target_link_libraries(testnative PRIVATE X11::X11)
+   endif()
+ endif()
+ test_program(testoverlay2 SRC "testoverlay2.c" "testutils.c" "testyuv_cvt.c")

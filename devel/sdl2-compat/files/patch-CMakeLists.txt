@@ -1,0 +1,242 @@
+--- CMakeLists.txt.orig	2026-10-02 22:48:04 UTC
++++ CMakeLists.txt
+@@ -81,6 +81,7 @@ option(SDL2COMPAT_INSTALL "Enable installing SDL2-comp
+ 
+ option(SDL2COMPAT_TESTS "Enable to build SDL2 test programs" ${SDL2COMPAT_MAINPROJECT})
+ option(SDL2COMPAT_INSTALL "Enable installing SDL2-compat" ${SDL2COMPAT_MAINPROJECT})
++cmake_dependent_option(SDL2COMPAT_DEVEL "Install SDL2 development files (headers, CMake and pkg-config files, sdl2-config, static libraries)" ON "SDL2COMPAT_INSTALL" OFF)
+ cmake_dependent_option(SDL2COMPAT_INSTALL_CPACK "Create binary SDL2_compat archive using CPack" ${SDL2COMPAT_MAINPROJECT} "SDL2COMPAT_INSTALL" OFF)
+ cmake_dependent_option(SDL2COMPAT_INSTALL_TESTS "Install test-cases" OFF "SDL2COMPAT_INSTALL;SDL2COMPAT_TESTS" OFF)
+ cmake_dependent_option(SDL2COMPAT_INSTALL_SDL3 "Install SDL3 next to SDL2" OFF "WIN32;SDL2COMPAT_INSTALL" OFF)
+@@ -362,7 +363,7 @@ elseif(UNIX AND NOT ANDROID)
+ elseif(UNIX AND NOT ANDROID)
+   # !!! FIXME: check OUTPUT_NAME value
+   set_target_properties(SDL2 PROPERTIES
+-    OUTPUT_NAME "SDL2-2.0"
++    OUTPUT_NAME "SDL2-2.0-compat"
+     VERSION "${SDL_SO_VERSION}"
+     SOVERSION "${SDL_SO_VERSION_MAJOR}"
+   )
+@@ -515,18 +516,22 @@ if(SDL2COMPAT_INSTALL)
+   endif()
+   set(SDL2COMPAT_INSTALL_CMAKEDIR "${SDL2COMPAT_INSTALL_CMAKEDIR_DEFAULT}" CACHE STRING "Location where to install SDL2Config.cmake")
+ 
+-  list(APPEND installed_targets SDL2main SDL2_test)
++  if(SDL2COMPAT_DEVEL)
++    list(APPEND installed_targets SDL2main SDL2_test)
++  endif()
+   foreach(target ${installed_targets})
+     install(TARGETS ${target} EXPORT ${target}Targets
+       ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+       LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+       RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
+     )
+-    install(EXPORT ${target}Targets
+-      FILE ${target}Targets.cmake
+-      NAMESPACE SDL2::
+-      DESTINATION "${SDL2COMPAT_INSTALL_CMAKEDIR}"
+-    )
++    if(SDL2COMPAT_DEVEL)
++      install(EXPORT ${target}Targets
++        FILE ${target}Targets.cmake
++        NAMESPACE SDL2::
++        DESTINATION "${SDL2COMPAT_INSTALL_CMAKEDIR}"
++      )
++    endif()
+   endforeach()
+   install(FILES "${PROJECT_SOURCE_DIR}/LICENSE.txt"
+     DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/licenses/sdl2-compat"
+@@ -545,87 +550,89 @@ if(SDL2COMPAT_INSTALL)
+     SDL_install_pdb(SDL2main "${CMAKE_INSTALL_LIBDIR}")
+     SDL_install_pdb(SDL2_test "${CMAKE_INSTALL_LIBDIR}")
+   endif()
+-  configure_package_config_file(SDL2Config.cmake.in "${CMAKE_CURRENT_BINARY_DIR}/SDL2Config.cmake"
+-    PATH_VARS CMAKE_INSTALL_PREFIX CMAKE_INSTALL_FULL_BINDIR CMAKE_INSTALL_FULL_INCLUDEDIR CMAKE_INSTALL_FULL_LIBDIR
+-    INSTALL_DESTINATION "${SDL2COMPAT_INSTALL_CMAKEDIR}"
+-  )
+-  write_basic_package_version_file("${CMAKE_CURRENT_BINARY_DIR}/SDL2ConfigVersion.cmake"
+-    VERSION ${SDL_VERSION}
+-    COMPATIBILITY AnyNewerVersion
+-  )
+-  install(
+-    FILES
+-      cmake/sdl2-config.cmake
+-      cmake/sdl2-config-version.cmake
+-      ${CMAKE_CURRENT_BINARY_DIR}/SDL2Config.cmake
+-      ${CMAKE_CURRENT_BINARY_DIR}/SDL2ConfigVersion.cmake
+-    DESTINATION "${SDL2COMPAT_INSTALL_CMAKEDIR}"
+-  )
++  if(SDL2COMPAT_DEVEL)
++    configure_package_config_file(SDL2Config.cmake.in "${CMAKE_CURRENT_BINARY_DIR}/SDL2Config.cmake"
++      PATH_VARS CMAKE_INSTALL_PREFIX CMAKE_INSTALL_FULL_BINDIR CMAKE_INSTALL_FULL_INCLUDEDIR CMAKE_INSTALL_FULL_LIBDIR
++      INSTALL_DESTINATION "${SDL2COMPAT_INSTALL_CMAKEDIR}"
++    )
++    write_basic_package_version_file("${CMAKE_CURRENT_BINARY_DIR}/SDL2ConfigVersion.cmake"
++      VERSION ${SDL_VERSION}
++      COMPATIBILITY AnyNewerVersion
++    )
++    install(
++      FILES
++        cmake/sdl2-config.cmake
++        cmake/sdl2-config-version.cmake
++        ${CMAKE_CURRENT_BINARY_DIR}/SDL2Config.cmake
++        ${CMAKE_CURRENT_BINARY_DIR}/SDL2ConfigVersion.cmake
++      DESTINATION "${SDL2COMPAT_INSTALL_CMAKEDIR}"
++    )
+ 
+-  file(GLOB SDL2_INCLUDE_FILES ${PROJECT_SOURCE_DIR}/include/SDL2/*.h "${PROJECT_BINARY_DIR}/include/SDL2/SDL_config_unix.h")
+-  set(SDL2_COPIED_INCLUDE_FILES)
+-  foreach(_hdr IN LISTS SDL2_INCLUDE_FILES)
+-    if(_hdr MATCHES ".*(SDL_config).*")
+-      # FIXME: how to handle SDL_config.h? Generate a new one from SDL_config.h.cmake? Copy SDL_config.h + SDL_config_xxxxx.h?
+-      install(FILES "${_hdr}" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/SDL2")
+-    elseif(_hdr MATCHES ".*(SDL_revision).*")
+-      list(REMOVE_ITEM SDL2_INCLUDE_FILES "${_hdr}")
+-    else()
+-      install(FILES "${_hdr}" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/SDL2")
+-    endif()
+-  endforeach()
+-  install(FILES "${PROJECT_BINARY_DIR}/include/SDL2/SDL_revision.h" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/SDL2")
+-
+-  get_property(sdl2_public_macros TARGET SDL2 PROPERTY INTERFACE_COMPILE_DEFINITIONS)
+-  if(sdl2_public_macros)
+-    string(REPLACE ";" " -D" sdl2_public_macros ";${sdl2_public_macros}")
+-  endif()
+-  if(MSVC)
+-    set(SDL_CFLAGS "${sdl2_public_macros}")
+-    set(SDL_RLD_FLAGS "")
+-    set(SDL_LIBS "-lSDL2main -lSDL2")
+-    set(SDL_STATIC_LIBS "-lshell32")
+-  elseif(MINGW)
+-    set(SDL_CFLAGS "${sdl2_public_macros}")
+-    set(SDL_RLD_FLAGS "")
+-    set(SDL_LIBS "-lmingw32 -lSDL2main -lSDL2 -mwindows")
+-    set(SDL_STATIC_LIBS "-lshell32")
+-  elseif(APPLE)
+-    set(SDL_CFLAGS "-D_THREAD_SAFE${sdl2_public_macros}")
+-    set(SDL_RLD_FLAGS "")  # !!! FIXME: this forces rpath, which we might want?
+-    set(SDL_LIBS "-lSDL2main -lSDL2 -Wl,-framework,Cocoa")
+-    set(SDL_STATIC_LIBS "")
+-  else() # unix
+-    set(SDL_CFLAGS "-D_GNU_SOURCE=1 -D_REENTRANT${sdl2_public_macros}")
+-    set(SDL_RLD_FLAGS "")  # !!! FIXME: this forces rpath, which we might want?
+-    set(SDL_LIBS "-lSDL2")
+-    set(SDL_STATIC_LIBS "")
+-    foreach(lib ${CMAKE_DL_LIBS})
+-      set(SDL_STATIC_LIBS "-l${lib}")
++    file(GLOB SDL2_INCLUDE_FILES ${PROJECT_SOURCE_DIR}/include/SDL2/*.h "${PROJECT_BINARY_DIR}/include/SDL2/SDL_config_unix.h")
++    set(SDL2_COPIED_INCLUDE_FILES)
++    foreach(_hdr IN LISTS SDL2_INCLUDE_FILES)
++      if(_hdr MATCHES ".*(SDL_config).*")
++        # FIXME: how to handle SDL_config.h? Generate a new one from SDL_config.h.cmake? Copy SDL_config.h + SDL_config_xxxxx.h?
++        install(FILES "${_hdr}" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/SDL2")
++      elseif(_hdr MATCHES ".*(SDL_revision).*")
++        list(REMOVE_ITEM SDL2_INCLUDE_FILES "${_hdr}")
++      else()
++        install(FILES "${_hdr}" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/SDL2")
++      endif()
+     endforeach()
+-    if(NOT SDL2COMPAT_STATIC)
++    install(FILES "${PROJECT_BINARY_DIR}/include/SDL2/SDL_revision.h" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/SDL2")
++
++    get_property(sdl2_public_macros TARGET SDL2 PROPERTY INTERFACE_COMPILE_DEFINITIONS)
++    if(sdl2_public_macros)
++      string(REPLACE ";" " -D" sdl2_public_macros ";${sdl2_public_macros}")
++    endif()
++    if(MSVC)
++      set(SDL_CFLAGS "${sdl2_public_macros}")
++      set(SDL_RLD_FLAGS "")
++      set(SDL_LIBS "-lSDL2main -lSDL2")
++      set(SDL_STATIC_LIBS "-lshell32")
++    elseif(MINGW)
++      set(SDL_CFLAGS "${sdl2_public_macros}")
++      set(SDL_RLD_FLAGS "")
++      set(SDL_LIBS "-lmingw32 -lSDL2main -lSDL2 -mwindows")
++      set(SDL_STATIC_LIBS "-lshell32")
++    elseif(APPLE)
++      set(SDL_CFLAGS "-D_THREAD_SAFE${sdl2_public_macros}")
++      set(SDL_RLD_FLAGS "")  # !!! FIXME: this forces rpath, which we might want?
++      set(SDL_LIBS "-lSDL2main -lSDL2 -Wl,-framework,Cocoa")
+       set(SDL_STATIC_LIBS "")
++    else() # unix
++      set(SDL_CFLAGS "-D_GNU_SOURCE=1 -D_REENTRANT${sdl2_public_macros}")
++      set(SDL_RLD_FLAGS "")  # !!! FIXME: this forces rpath, which we might want?
++      set(SDL_LIBS "-lSDL2")
++      set(SDL_STATIC_LIBS "")
++      foreach(lib ${CMAKE_DL_LIBS})
++        set(SDL_STATIC_LIBS "-l${lib}")
++      endforeach()
++      if(NOT SDL2COMPAT_STATIC)
++        set(SDL_STATIC_LIBS "")
++      endif()
+     endif()
+-  endif()
+ 
+-  # !!! FIXME: do we _want_ static builds?
+-  if(SDL2COMPAT_STATIC)
+-    set(ENABLE_STATIC_TRUE "")
+-    set(ENABLE_STATIC_FALSE "#")
+-  else()
+-    set(ENABLE_STATIC_TRUE "#")
+-    set(ENABLE_STATIC_FALSE "")
+-  endif()
+-  set(ENABLE_SHARED_TRUE "")
+-  set(ENABLE_SHARED_FALSE "#")
++    # !!! FIXME: do we _want_ static builds?
++    if(SDL2COMPAT_STATIC)
++      set(ENABLE_STATIC_TRUE "")
++      set(ENABLE_STATIC_FALSE "#")
++    else()
++      set(ENABLE_STATIC_TRUE "#")
++      set(ENABLE_STATIC_FALSE "")
++    endif()
++    set(ENABLE_SHARED_TRUE "")
++    set(ENABLE_SHARED_FALSE "#")
+ 
+-  configure_file(sdl2-compat.pc.in sdl2-compat.pc @ONLY)
+-  install(FILES "${CMAKE_CURRENT_BINARY_DIR}/sdl2-compat.pc"
+-    DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig
+-  )
++    configure_file(sdl2-compat.pc.in sdl2-compat.pc @ONLY)
++    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/sdl2-compat.pc"
++      DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig
++    )
+ 
+-  configure_file(sdl2-config.in "${CMAKE_CURRENT_BINARY_DIR}/sdl2-config" @ONLY)
+-  install(PROGRAMS "${CMAKE_CURRENT_BINARY_DIR}/sdl2-config" DESTINATION "${CMAKE_INSTALL_BINDIR}")
++    configure_file(sdl2-config.in "${CMAKE_CURRENT_BINARY_DIR}/sdl2-config" @ONLY)
++    install(PROGRAMS "${CMAKE_CURRENT_BINARY_DIR}/sdl2-config" DESTINATION "${CMAKE_INSTALL_BINDIR}")
++  endif()
+ 
+   # uninstall
+   if(NOT TARGET uninstall)
+@@ -634,17 +641,19 @@ if(SDL2COMPAT_INSTALL)
+       COMMAND ${CMAKE_COMMAND} -P "${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake")
+   endif()
+ 
+-  set(SOEXT ${CMAKE_SHARED_LIBRARY_SUFFIX})
+-  get_target_property(SONAME SDL2 OUTPUT_NAME)
+-  if(UNIX AND NOT ANDROID)
+-    install(CODE "
+-      execute_process(COMMAND \"${CMAKE_COMMAND}\" -E create_symlink
+-        \"lib${SONAME}${SOPOSTFIX}${SOEXT}\" \"libSDL2${SOPOSTFIX}${SOEXT}\"
+-        WORKING_DIRECTORY \"${CMAKE_CURRENT_BINARY_DIR}\")")
+-    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/libSDL2${SOPOSTFIX}${SOEXT} DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+-  endif()
++  if(SDL2COMPAT_DEVEL)
++    set(SOEXT ${CMAKE_SHARED_LIBRARY_SUFFIX})
++    get_target_property(SONAME SDL2 OUTPUT_NAME)
++    if(UNIX AND NOT ANDROID)
++      install(CODE "
++        execute_process(COMMAND \"${CMAKE_COMMAND}\" -E create_symlink
++          \"lib${SONAME}${SOPOSTFIX}${SOEXT}\" \"libSDL2${SOPOSTFIX}${SOEXT}\"
++          WORKING_DIRECTORY \"${CMAKE_CURRENT_BINARY_DIR}\")")
++      install(FILES ${CMAKE_CURRENT_BINARY_DIR}/libSDL2${SOPOSTFIX}${SOEXT} DESTINATION "${CMAKE_INSTALL_LIBDIR}")
++    endif()
+ 
+-  install(FILES "${PROJECT_SOURCE_DIR}/sdl2.m4" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/aclocal")
++    install(FILES "${PROJECT_SOURCE_DIR}/sdl2.m4" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/aclocal")
++  endif()
+ 
+   if(SDL2COMPAT_INSTALL_CPACK)
+     if(SDL2COMPAT_FRAMEWORK)

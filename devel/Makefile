@@ -8745,6 +8745,7 @@
     SUBDIR += sdbus-cpp
     SUBDIR += sdl12
     SUBDIR += sdl12-compat
+    SUBDIR += sdl2-compat
     SUBDIR += sdl20
     SUBDIR += sdl2pp
     SUBDIR += sdl3
