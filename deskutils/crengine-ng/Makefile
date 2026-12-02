@@ -1,5 +1,5 @@
 PORTNAME=	crengine-ng
-DISTVERSION=	0.9.13
+DISTVERSION=	0.9.15
 CATEGORIES=	deskutils
 
 MAINTAINER=	kenrap@FreeBSD.org
@@ -24,7 +24,8 @@ USES=		cmake desktop-file-utils gettext-runtime jpeg pkgconfig
 USE_GITLAB=	yes
 GL_ACCOUNT=	coolreader-ng
 
-CMAKE_ARGS=	-DCRE_BUILD_STATIC=OFF \
+CMAKE_ARGS=	-DBUILD_SHARED_LIBS=ON \
+		-DCRE_BUILD_STATIC=OFF \
 		-DDOC_DATA_COMPRESSION_LEVEL=3
 
 .if defined(WITH_LTO)
