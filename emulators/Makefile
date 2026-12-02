@@ -137,6 +137,7 @@
     SUBDIR += rvvm
     SUBDIR += rvvm-devel
     SUBDIR += sameboy
+    SUBDIR += shadps4
     SUBDIR += simh
     SUBDIR += simh-hp2100
     SUBDIR += simh-hp3000

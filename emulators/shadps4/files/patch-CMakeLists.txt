@@ -1,0 +1,13 @@
+--- CMakeLists.txt.orig	2026-10-30 13:33:25 UTC
++++ CMakeLists.txt
+@@ -269,6 +269,10 @@ endif()
+     list(POP_BACK CMAKE_MODULE_PATH)
+ endif()
+ 
++if (NOT TARGET absl::strings)
++    include_directories(externals/abseil-cpp)
++endif()
++
+ add_subdirectory(externals)
+ include_directories(src)
+ 
