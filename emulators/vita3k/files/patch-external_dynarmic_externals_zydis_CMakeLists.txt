@@ -1,0 +1,18 @@
+--- external/dynarmic/externals/zydis/CMakeLists.txt.orig	2025-10-22 10:58:09 UTC
++++ external/dynarmic/externals/zydis/CMakeLists.txt
+@@ -239,6 +239,7 @@ zyan_set_source_group("Zydis")
+ 
+ zyan_set_source_group("Zydis")
+ 
++if(${CMAKE_PROJECT_NAME} STREQUAL ${PROJECT_NAME})
+ configure_package_config_file(cmake/zydis-config.cmake.in
+     "${CMAKE_CURRENT_BINARY_DIR}/zydis-config.cmake"
+     INSTALL_DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/zydis"
+@@ -262,6 +263,7 @@ install(DIRECTORY "include/" DESTINATION ${CMAKE_INSTA
+     NAMESPACE "Zydis::"
+     DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/zydis")
+ install(DIRECTORY "include/" DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
++endif()
+ 
+ function (_maybe_set_emscripten_cfg target)
+     if (EMSCRIPTEN)

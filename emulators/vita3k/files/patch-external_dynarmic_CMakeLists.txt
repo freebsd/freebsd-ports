@@ -1,0 +1,15 @@
+--- external/dynarmic/CMakeLists.txt.orig	2026-11-26 12:00:00 UTC
++++ external/dynarmic/CMakeLists.txt
+@@ -185,6 +185,7 @@ endif()
+ include(GNUInstallDirs)
+ include(CMakePackageConfigHelpers)
+ 
++if (MASTER_PROJECT)
+ install(TARGETS dynarmic EXPORT dynarmicTargets)
+ install(EXPORT dynarmicTargets
+     NAMESPACE dynarmic::
+@@ -205,3 +206,4 @@ install(FILES
+ )
+ 
+ install(DIRECTORY src/dynarmic TYPE INCLUDE FILES_MATCHING PATTERN "*.h")
++endif()

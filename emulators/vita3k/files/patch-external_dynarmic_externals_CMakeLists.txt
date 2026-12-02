@@ -1,0 +1,11 @@
+--- external/dynarmic/externals/CMakeLists.txt.orig	2026-11-26 12:00:00 UTC
++++ external/dynarmic/externals/CMakeLists.txt
+@@ -42,7 +42,7 @@ endif()
+ # mcl
+ 
+ if (NOT TARGET merry::mcl)
+-    set(MCL_INSTALL ON)
++    set(MCL_INSTALL OFF)
+     add_subdirectory(mcl)
+ endif()
+ 

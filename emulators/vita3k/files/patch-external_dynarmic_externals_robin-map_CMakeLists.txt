@@ -1,0 +1,11 @@
+--- external/dynarmic/externals/robin-map/CMakeLists.txt.orig	2026-11-26 12:00:00 UTC
++++ external/dynarmic/externals/robin-map/CMakeLists.txt
+@@ -28,7 +28,7 @@ endif()
+ 
+ 
+ # Installation (only compatible with CMake version >= 3.3)
+-if(${CMAKE_VERSION} VERSION_GREATER "3.2")
++if(${CMAKE_PROJECT_NAME} STREQUAL ${PROJECT_NAME} AND ${CMAKE_VERSION} VERSION_GREATER "3.2")
+     include(CMakePackageConfigHelpers)
+ 
+     ## Install include directory and potential natvis file

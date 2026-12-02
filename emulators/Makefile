@@ -180,6 +180,7 @@
     SUBDIR += virtualbox-ose-kmod-legacy
     SUBDIR += virtualbox-ose-legacy
     SUBDIR += visualboyadvance-m
+    SUBDIR += vita3k
     SUBDIR += vmips
     SUBDIR += vmsbackup
     SUBDIR += vmw
