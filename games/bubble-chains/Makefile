@@ -1,7 +1,7 @@
 PORTNAME=	bubble-chains
 PORTVERSION=	0.2.0
 DISTVERSIONPREFIX=	V
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	games
 
 MAINTAINER=	amdmi3@FreeBSD.org
@@ -10,6 +10,9 @@ WWW=		https://github.com/ArsMasiuk/bubble-chains
 
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+DEPRECATED=	Depends on unsupported Qt5, not ported to Qt6
+EXPIRATION_DATE=	2027-04-01
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	ArsMasiuk
