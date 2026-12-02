@@ -1,6 +1,6 @@
 PORTNAME=	playmidi
 PORTVERSION=	2.5
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	audio
 MASTER_SITES=	SF
 
@@ -9,6 +9,10 @@ COMMENT=	MIDI player
 WWW=		https://sourceforge.net/projects/playmidi/
 
 LICENSE=	GPLv2
+
+DEPRECATED=	Requires /dev/sequencer, retired from the base system in 2025
+EXPIRATION_DATE=	2027-02-28
+BROKEN_FreeBSD_16=	fails to build: uses the /dev/sequencer API removed from sys/soundcard.h
 
 USES=		cpe ncurses
 WRKSRC=		${WRKDIR}/${PORTNAME}-2.4
