@@ -1,0 +1,90 @@
+--- src/ccgame.cpp.orig	2023-11-18 10:06:22 UTC
++++ src/ccgame.cpp
+@@ -16,6 +16,7 @@
+  * along with ColorCode. If not, see <http://www.gnu.org/licenses/>.
+ */
+ 
++#include <QRegularExpression>
+ #include "ccgame.h"
+ #include "settings.h"
+ 
+@@ -123,7 +124,7 @@ void CCGame::SetUserName(QString unm)
+ 
+ void CCGame::SetUserName(QString unm)
+ {
+-    QRegExp rx("[^\\S ]+");
++    QRegularExpression rx("[^\\S ]+");
+     unm.replace(rx, "");
+     unm = unm.trimmed();
+     unm.truncate(Settings::MAX_LENGTH_USERNAME);
+@@ -143,17 +144,17 @@ QString CCGame::GetDatePartStr() const
+ 
+ QString CCGame::GetDatePartStr() const
+ {
+-    return QDateTime::fromTime_t(mTime).date().toString(Qt::ISODate);
++    return QDateTime::fromSecsSinceEpoch(mTime).date().toString(Qt::ISODate);
+ }
+ 
+ QString CCGame::GetTimePartStr() const
+ {
+-    return QDateTime::fromTime_t(mTime).time().toString(Qt::ISODate);
++    return QDateTime::fromSecsSinceEpoch(mTime).time().toString(Qt::ISODate);
+ }
+ 
+ QString CCGame::GetDateTimeStr() const
+ {
+-    return QDateTime::fromTime_t(mTime).toString(Qt::TextDate);
++    return QDateTime::fromSecsSinceEpoch(mTime).toString(Qt::TextDate);
+ }
+ 
+ QString CCGame::GetCmbStr() const
+--- src/colorcode.cpp.orig	2023-11-18 10:14:04 UTC
++++ src/colorcode.cpp
+@@ -2041,7 +2041,7 @@ void ColorCode::NewGame()
+         }
+ 
+         mGameInput->mDuration = 0;
+-        mGameInput->mTime = QDateTime::currentDateTime().toTime_t();
++        mGameInput->mTime = QDateTime::currentDateTime().toSecsSinceEpoch();
+ 
+         if (mGameInput->mGameNo == 0)
+         {
+--- src/gametablesdialog.cpp.orig	2023-11-18 10:06:22 UTC
++++ src/gametablesdialog.cpp
+@@ -351,7 +351,7 @@ void GameTablesDialog::InsertSavedGameSlot(CCGame* g)
+ {
+     CCGame game = *g;
+     game.Anonymize();
+-    game.mTime = QDateTime::currentDateTime().toTime_t();
++    game.mTime = QDateTime::currentDateTime().toSecsSinceEpoch();
+     GetSavedGamesModel()->InsertRow(game);
+ }
+ 
+--- src/prefdialog.cpp.orig	2015-10-18 15:40:12 UTC
++++ src/prefdialog.cpp
+@@ -281,10 +281,10 @@ QColor PrefDialog::Desaturate(QColor c)
+ 
+ QColor PrefDialog::Desaturate(QColor c)
+ {
+-    qreal h;
+-    qreal s;
+-    qreal v;
+-    qreal a;
++    float h;
++    float s;
++    float v;
++    float a;
+     c.getHsvF(&h, &s, &v, &a);
+ 
+     v = qMin((0.8 + v * 0.2), 1.0);
+--- src/settings.cpp.orig	2015-10-18 15:40:12 UTC
++++ src/settings.cpp
+@@ -301,7 +301,7 @@ CCGame* Settings::GetCurSettingsGame() const
+     g->mPegCnt = mPegCnt;
+     g->mDoubles = int(mDoubles);
+     g->mGameMode = mGameMode;
+-    g->mTime = QDateTime::currentDateTime().toTime_t();
++    g->mTime = QDateTime::currentDateTime().toSecsSinceEpoch();
+ 
+     return g;
+ }
