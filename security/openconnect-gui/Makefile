@@ -1,7 +1,7 @@
 PORTNAME=	openconnect-gui
 PORTVERSION=	1.5.3
 DISTVERSIONPREFIX=v
-PORTREVISION=	9
+PORTREVISION=	10
 MASTER_SITES=	https://gitlab.com/openconnect/openconnect-gui/-/archive/v${PORTVERSION}/
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
 CATEGORIES=	security net-vpn
@@ -12,6 +12,9 @@ WWW=		https://github.com/openconnect/openconnect-gui
 
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
+
+DEPRECATED=	Depends on unsupported Qt5, upstream repo is archived
+EXPIRATION_DATE=	2027-01-01
 
 BUILD_DEPENDS=	openconnect:security/openconnect
 LIB_DEPENDS=	libgnutls.so:security/gnutls \
