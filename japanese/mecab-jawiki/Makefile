@@ -1,5 +1,5 @@
 PORTNAME=	mecab-jawiki
-DISTVERSION=	2026.11.21.202125
+DISTVERSION=	2026.12.02.120711
 CATEGORIES=	japanese
 MASTER_SITES=	https://github.com/tokuhirom/jawiki-kana-kanji-dict/releases/download/v${DISTVERSION}/
 DISTFILES=	mecab-userdic.csv
