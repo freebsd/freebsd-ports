@@ -1,6 +1,6 @@
 PORTNAME=	fcitx5-keykey
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.5.1
+DISTVERSION=	1.5.3
 CATEGORIES=	chinese textproc
 
 MAINTAINER=	vanilla@FreeBSD.org
