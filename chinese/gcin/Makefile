@@ -1,6 +1,6 @@
 PORTNAME=	gcin
 PORTVERSION=	2.9.4
-PORTREVISION=	1
+PORTREVISION?=	1
 CATEGORIES=	chinese textproc gnome
 MASTER_SITES=	http://hyperrate.com/gcin-source/:main
 DISTFILES=	gcin-${PORTVERSION}${EXTRACT_SUFX}
