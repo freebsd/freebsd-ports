@@ -1,12 +1,13 @@
 PORTNAME=	qbittorrent
-DISTVERSION=	5.3.0
+DISTVERSION=	5.3.1
 PORTREVISION=	1
 CATEGORIES=	net-p2p
 MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}/${PORTNAME}-${PORTVERSION}
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Bittorrent client using Qt6 and libtorrent-rasterbar
-WWW=		https://www.qbittorrent.org/
+WWW=		https://www.qbittorrent.org/ \
+		https://github.com/qbittorrent/qbittorrent
 
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/COPYING
