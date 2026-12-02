@@ -1,5 +1,6 @@
 PORTNAME=	lxqt-clip
 PORTVERSION=	2.5.0
+PORTREVISION=	1
 CATEGORIES=	deskutils
 DIST_SUBDIR=	lxqt
 
