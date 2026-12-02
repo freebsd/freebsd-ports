@@ -1,6 +1,6 @@
 PORTNAME=	vpaint
 PORTVERSION=	1.7
-PORTREVISION=	3
+PORTREVISION=	4
 DISTVERSIONPREFIX=	v
 CATEGORIES=	graphics
 
@@ -10,6 +10,9 @@ WWW=		https://www.vpaint.org/
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+DEPRECATED=	Depends on unsupported Qt5, not ported to Qt6
+EXPIRATION_DATE=	2027-04-01
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	dalboris
