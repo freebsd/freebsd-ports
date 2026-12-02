@@ -1,21 +1,21 @@
---- Cargo.toml.orig	2026-11-16 10:30:46 UTC
+--- Cargo.toml.orig	2026-11-30 20:02:47 UTC
 +++ Cargo.toml
-@@ -387,8 +387,7 @@ features = [
+@@ -402,8 +402,7 @@ features = [
  ]
  
  [workspace.dependencies.rust-rocksdb]
 -git = "https://forgejo.ellis.link/continuwuation/rust-rocksdb-zaidoon1"
--rev = "0a25ff92f7c09b55eec496b9c192c7d5136ab2b8"
+-rev = "85ded20348e3dab902c239967075795e9c6d101b"
 +path = "../rust-rocksdb-zaidoon1"
  default-features = false
  features = [
      "multi-threaded-cf",
-@@ -452,24 +451,21 @@ version = "0.48.0"
+@@ -486,24 +485,21 @@ version = "0.49.5"
  
  # jemalloc usage
  [workspace.dependencies.tikv-jemalloc-sys]
 -git = "https://forgejo.ellis.link/continuwuation/jemallocator"
--rev = "df86ff89d4b1e223b9f7d2dd2fbb7f202da7f554"
+-rev = "46e7821917b06636cdb5b203d312799970eaea92"
 +path = "../jemallocator/jemalloc-sys"
  default-features = false
  features = [
@@ -24,7 +24,7 @@
  ]
  [workspace.dependencies.tikv-jemallocator]
 -git = "https://forgejo.ellis.link/continuwuation/jemallocator"
--rev = "df86ff89d4b1e223b9f7d2dd2fbb7f202da7f554"
+-rev = "46e7821917b06636cdb5b203d312799970eaea92"
 +path = "../jemallocator/jemallocator"
  default-features = false
  features = [
@@ -33,12 +33,12 @@
  ]
  [workspace.dependencies.tikv-jemalloc-ctl]
 -git = "https://forgejo.ellis.link/continuwuation/jemallocator"
--rev = "df86ff89d4b1e223b9f7d2dd2fbb7f202da7f554"
+-rev = "46e7821917b06636cdb5b203d312799970eaea92"
 +path = "../jemallocator/jemalloc-ctl"
  default-features = false
  features = ["use_std"]
  
-@@ -583,26 +579,21 @@ version = "0.7.1"
+@@ -620,26 +616,21 @@ features = ["extended"]
  # adds a tab completion callback: https://forgejo.ellis.link/continuwuation/rustyline-async/src/branch/main/.patchy/0002-add-tab-completion-callback.patch
  # adds event for CTRL+\: https://forgejo.ellis.link/continuwuation/rustyline-async/src/branch/main/.patchy/0001-add-event-for-ctrl.patch
  [patch.crates-io.rustyline-async]
@@ -70,10 +70,10 @@
  
  #
  # Our crates
-@@ -988,3 +979,27 @@ ignored = ["const-str", "ctor", "dtor"]
- 
- [workspace.metadata.cargo-shear]
- ignored = ["const-str", "ctor", "dtor"]
+@@ -977,3 +968,27 @@ ignored = ["const-str", "ctor", "dtor", "tracing"]
+ # and that every crate depends on. cargo-shear can't tell this because
+ # it doesn't expand macros.
+ ignored = ["const-str", "ctor", "dtor", "tracing"]
 +
 +[patch."https://forgejo.ellis.link/continuwuation/rust-rocksdb-zaidoon1"]
 +rust-rocksdb = { path = "../rust-rocksdb-zaidoon1" }
