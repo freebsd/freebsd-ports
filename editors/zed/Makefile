@@ -13,7 +13,7 @@ LICENSE_COMB=	multi
 LICENSE_FILE_APACHE20=	${WRKSRC}/LICENSE-APACHE
 LICENSE_FILE_GPLv3+ =	${WRKSRC}/LICENSE-GPL
 
-ONLY_FOR_ARCHS=	aarch64 amd64
+ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64le
 ONLY_FOR_ARCHS_REASON=	some of dependency crates only support these architectures
 
 BUILD_DEPENDS=	protoc:devel/protobuf
