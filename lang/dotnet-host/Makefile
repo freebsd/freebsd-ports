@@ -1,5 +1,5 @@
 PORTNAME=	dotnet-host
-DISTVERSION=	10.0.14
+DISTVERSION=	10.0.15
 CATEGORIES=	lang devel
 DIST_SUBDIR=	dotnet
 
@@ -19,7 +19,7 @@ USES=		cmake:indirect llvm:noexport
 USE_GITHUB=	yes
 GH_ACCOUNT=	dotnet
 GH_PROJECT=	dotnet
-GH_TAGNAME=	v10.0.114
+GH_TAGNAME=	v10.0.115
 
 DATADIR=	${PREFIX}/share/dotnet
 
