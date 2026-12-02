@@ -34,6 +34,7 @@ share/man/man5/aerc-config.5.gz
 share/man/man5/aerc-imap.5.gz
 share/man/man5/aerc-jmap.5.gz
 share/man/man5/aerc-maildir.5.gz
+share/man/man5/aerc-mbox.5.gz
 share/man/man5/aerc-notmuch.5.gz
 share/man/man5/aerc-sendmail.5.gz
 share/man/man5/aerc-smtp.5.gz
