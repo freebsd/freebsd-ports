@@ -261,6 +261,7 @@ share/dbus-1/services/org.fcitx.Fcitx5.service
 %%DATADIR%%/default/ta_IN
 %%DATADIR%%/default/te_IN
 %%DATADIR%%/default/ur_IN
+%%DATADIR%%/default/vi_VN
 %%DATADIR%%/default/zh_CN
 %%DATADIR%%/default/zh_HK
 %%DATADIR%%/default/zh_TW

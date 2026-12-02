@@ -1,5 +1,5 @@
-TIMESTAMP = 1796097206
-SHA256 (fcitx5/fcitx5-5.1.24.tar.zst) = cad0c97c3ec262ec29826766e9165edf51597eee3d9a7246d94ba5e4ce72a599
-SIZE (fcitx5/fcitx5-5.1.24.tar.zst) = 9948221
+TIMESTAMP = 1796174992
+SHA256 (fcitx5/fcitx5-5.1.25.tar.zst) = 4437c094a193130532771065af86045bd32264070c267f1d62db450a41dbc72f
+SIZE (fcitx5/fcitx5-5.1.25.tar.zst) = 9948969
 SHA256 (fcitx5/en_dict-20121020.tar.gz) = c44a5d7847925eea9e4d2d04748d442cd28dd9299a0b572ef7d91eac4f5a6ceb
 SIZE (fcitx5/en_dict-20121020.tar.gz) = 630491
