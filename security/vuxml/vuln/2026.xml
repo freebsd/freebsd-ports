@@ -1,3 +1,30 @@
+  <vuln vid="8d3ccabf-5b87-4672-921e-567152186708">
+    <topic>freeswitch -- API command execution through SIP MESSAGE</topic>
+    <affects>
+      <package>
+	<name>freeswitch</name>
+	<range><lt>1.11.1_5</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The FreeSWITCH project reports:</p>
+	<blockquote cite="https://github.com/signalwire/freeswitch/security/advisories/GHSA-mg63-h38w-8p9p">
+	  <p>Inbound SIP MESSAGE can select the api chat proto and run
+	    FreeSWITCH API commands.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-116779</cvename>
+      <url>https://github.com/signalwire/freeswitch/security/advisories/GHSA-mg63-h38w-8p9p</url>
+    </references>
+    <dates>
+      <discovery>2026-10-28</discovery>
+      <entry>2026-11-26</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="f9001c71-ee2a-11f1-b58b-8447094a420f">
     <topic>OpenSSL -- AES-SIV vulnerability</topic>
     <affects>
