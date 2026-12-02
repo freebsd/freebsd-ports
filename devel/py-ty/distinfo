@@ -1,6 +1,6 @@
-TIMESTAMP = 1796091477
-SHA256 (ty-0.0.115.tar.gz) = e05913fd5c226c127f624821f66ca594a2cde0ad5c559d680496e4a6db1bb564
-SIZE (ty-0.0.115.tar.gz) = 8482944
+TIMESTAMP = 1796170379
+SHA256 (ty-1.0.0.tar.gz) = f44c2c8febc10a3ef0a6afddf694ded0d7a6ce07f5a8f586ba6989cfba9cfc40
+SIZE (ty-1.0.0.tar.gz) = 8486013
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
 SIZE (rust/crates/adler2-2.0.1.crate) = 13366
 SHA256 (rust/crates/aho-corasick-1.1.5.crate) = c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba
