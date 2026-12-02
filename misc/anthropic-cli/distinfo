@@ -1,5 +1,5 @@
-TIMESTAMP = 1795660042
-SHA256 (go/misc_anthropic-cli/anthropic-cli-v2.14.0/v2.14.0.mod) = 4bf51f83f8ebe17dfdde546f94eac4aae010a86c8e406b89c2bfc7fc5fd929c0
-SIZE (go/misc_anthropic-cli/anthropic-cli-v2.14.0/v2.14.0.mod) = 4353
-SHA256 (go/misc_anthropic-cli/anthropic-cli-v2.14.0/v2.14.0.zip) = ff5e4ef0e0ed88b1e98bda6678512e1e25574ad537b0a8c0ab6866071babbbf0
-SIZE (go/misc_anthropic-cli/anthropic-cli-v2.14.0/v2.14.0.zip) = 3034050
+TIMESTAMP = 1796201690
+SHA256 (go/misc_anthropic-cli/anthropic-cli-v2.15.0/v2.15.0.mod) = 8207de3cbe0d77d53b7f7793c20285afe19a3a82a478d3a5d5776ceaa258c633
+SIZE (go/misc_anthropic-cli/anthropic-cli-v2.15.0/v2.15.0.mod) = 4372
+SHA256 (go/misc_anthropic-cli/anthropic-cli-v2.15.0/v2.15.0.zip) = 721a2704a5d4e55bacf830700754cf7858e01913ef1c85157e640444b84cbce4
+SIZE (go/misc_anthropic-cli/anthropic-cli-v2.15.0/v2.15.0.zip) = 3127325
