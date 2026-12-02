@@ -1,3 +1,71 @@
+  <vuln vid="f9001c71-ee2a-11f1-b58b-8447094a420f">
+    <topic>OpenSSL -- AES-SIV vulnerability</topic>
+    <affects>
+      <package>
+	<name>openssl</name>
+	<range><lt>3.5.10,1</lt></range>
+      </package>
+      <package>
+	<name>openss40</name>
+	<range><lt>4.0.4</lt></range>
+      </package>
+      <package>
+	<name>openss41</name>
+	<range><lt>4.1.1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenSSL project reports:</p>
+	<blockquote cite="https://openssl-library.org/news/secadv/20261201.txt">
+	  <p>AES-SIV Silently Ignores Additional Authenticated Data Supplied After Plaintext</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-120666</cvename>
+      <url>https://openssl-library.org/news/secadv/20261201.txt</url>
+    </references>
+    <dates>
+      <discovery>2026-12-01</discovery>
+      <entry>2026-12-02</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="7792f523-ee2a-11f1-b58b-8447094a420f">
+    <topic>OpenSSL 4.x -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>openss40</name>
+	<range><lt>4.0.4</lt></range>
+      </package>
+      <package>
+	<name>openss41</name>
+	<range><lt>4.1.1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenSSL project reports:</p>
+	<blockquote cite="https://openssl-library.org/news/secadv/20261201.txt">
+	  <p>ECH Server Name Verification Bypass after HelloRetryRequest (Moderate)</p>
+	  <p>Heap Buffer Overflow When Re-Encoding Cached ASN.1 Items Above INT_MAX (Moderate)</p>
+	  <p>Unbounded Memory Growth in ECH Transcript Buffer From Repeated ClientHellos</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-120665</cvename>
+      <cvename>CVE-2026-120667</cvename>
+      <cvename>CVE-2026-123780</cvename>
+      <url>https://openssl-library.org/news/secadv/20261201.txt</url>
+    </references>
+    <dates>
+      <discovery>2026-12-01</discovery>
+      <entry>2026-12-02</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="f43d540c-ed55-11f1-adf3-3e8a5be4839f">
     <topic>uptime-kuma -- remote code execution via JSON query expressions</topic>
     <affects>
