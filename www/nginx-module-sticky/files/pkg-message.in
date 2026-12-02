@@ -1,0 +1,19 @@
+[
+{ type: install
+  message: <<EOM
+This package contains the sources of the sticky module only.  It does not
+install a loadable module.
+
+The module itself is built by the nginx ports.  To use sticky, build
+www/freenginx with the HTTP_UPSTREAM_STICKY option enabled.  That port
+picks the sources up from
+%%PREFIX%%/share/nginx/modules/nginx-module-sticky and produces
+ngx_http_sticky_module.so.
+
+www/nginx and www/nginx-devel carry a sticky directive of their own since
+nginx 1.29.6, which takes precedence over this module's.  Use that one
+there: sticky cookie <name> [expires=] [domain=] [path=] [httponly]
+[secure] [samesite=].
+EOM
+}
+]

@@ -594,6 +594,7 @@
     SUBDIR += nginx-module-shibboleth
     SUBDIR += nginx-module-slowfs-cache
     SUBDIR += nginx-module-srcache
+    SUBDIR += nginx-module-sticky
     SUBDIR += nginx-module-stream-limit-req
     SUBDIR += nginx-module-sts
     SUBDIR += nginx-module-subs-filter
