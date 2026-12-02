@@ -1192,6 +1192,7 @@
 %%WWWDIR%%/vendor/ramsey/uuid/src/Generator/TimeGeneratorFactory.php
 %%WWWDIR%%/vendor/ramsey/uuid/src/Generator/TimeGeneratorInterface.php
 %%WWWDIR%%/vendor/ramsey/uuid/src/Generator/UnixTimeGenerator.php
+%%WWWDIR%%/vendor/ramsey/uuid/src/Generator/UnixTimeSequence.php
 %%WWWDIR%%/vendor/ramsey/uuid/src/Guid/Fields.php
 %%WWWDIR%%/vendor/ramsey/uuid/src/Guid/Guid.php
 %%WWWDIR%%/vendor/ramsey/uuid/src/Guid/GuidBuilder.php
@@ -1383,7 +1384,6 @@
 %%WWWDIR%%/vendor/wikimedia/less.php/lib/Less/SourceMap/Base64VLQ.php
 %%WWWDIR%%/vendor/wikimedia/less.php/lib/Less/SourceMap/Generator.php
 %%WWWDIR%%/vendor/wikimedia/less.php/lib/Less/Tree.php
-%%WWWDIR%%/vendor/wikimedia/less.php/lib/Less/Tree/Alpha.php
 %%WWWDIR%%/vendor/wikimedia/less.php/lib/Less/Tree/Anonymous.php
 %%WWWDIR%%/vendor/wikimedia/less.php/lib/Less/Tree/Assignment.php
 %%WWWDIR%%/vendor/wikimedia/less.php/lib/Less/Tree/AtRule.php
