@@ -15,9 +15,10 @@ RUN_DEPENDS=	lxqt-session>=${PORTVERSION}:x11-wm/lxqt-session \
 		bash:shells/bash
 
 USES=		cmake compiler:c++20-lang gl localbase:ldflags perl5 pkgconfig \
-		lxqt:2 shebangfix tar:xz xorg
+		qt:6 lxqt:2 shebangfix tar:xz xorg
 USE_GL=		gl
 USE_PERL5=	build
+USE_QT=		tools:build
 USE_XORG=	ice sm xcb xext
 USE_LXQT=	buildtools2 lxqt
 
