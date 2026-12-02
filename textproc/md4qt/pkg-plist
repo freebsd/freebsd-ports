@@ -24,6 +24,7 @@ include/md4qt/inline_math_parser.h
 include/md4qt/inline_parser.h
 include/md4qt/link_image_parser.h
 include/md4qt/list_parser.h
+include/md4qt/md4qt_export.h
 include/md4qt/paragraph_parser.h
 include/md4qt/parser.h
 include/md4qt/poscache.h
@@ -41,4 +42,6 @@ lib/cmake/md4qt/md4qt-config-version.cmake
 lib/cmake/md4qt/md4qt-config.cmake
 lib/cmake/md4qt/md4qt-targets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/md4qt/md4qt-targets.cmake
-lib/libmd4qt.a
+lib/libmd4qt.so
+lib/libmd4qt.so.%%SHLIB_VER%%
+lib/libmd4qt.so.%%SHLIB_VERSION%%
