@@ -1,6 +1,6 @@
---- software/tulip/CMakeLists.txt.orig	2025-03-31 21:30:22 UTC
+--- software/tulip/CMakeLists.txt.orig	2026-11-27 08:41:03 UTC
 +++ software/tulip/CMakeLists.txt
-@@ -96,13 +96,6 @@ IF(LINUX)
+@@ -99,13 +99,6 @@ IF(LINUX)
      CONFIGURE_FILE(${CMAKE_CURRENT_SOURCE_DIR}/linux_desktop/Tulip.desktop.in
                     ${CMAKE_CURRENT_BINARY_DIR}/Tulip-${Tulip_VERSION}.desktop)
  
