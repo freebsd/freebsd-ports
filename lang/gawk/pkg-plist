@@ -23,6 +23,7 @@ share/awk/bits2str.awk
 share/awk/cliff_rand.awk
 share/awk/ctime.awk
 share/awk/ftrans.awk
+share/awk/gensub2.awk
 share/awk/getopt.awk
 share/awk/gettime.awk
 share/awk/group.awk
@@ -64,6 +65,7 @@ share/info/gawk_statist.jpg
 %%NLS%%share/locale/it/LC_MESSAGES/gawk.mo
 %%NLS%%share/locale/ka/LC_MESSAGES/gawk.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/gawk.mo
+%%NLS%%share/locale/lv/LC_MESSAGES/gawk.mo
 %%NLS%%share/locale/nl/LC_MESSAGES/gawk.mo
 %%NLS%%share/locale/pl/LC_MESSAGES/gawk.mo
 %%NLS%%share/locale/pt/LC_MESSAGES/gawk.mo
@@ -74,6 +76,7 @@ share/info/gawk_statist.jpg
 %%NLS%%share/locale/tr/LC_MESSAGES/gawk.mo
 %%NLS%%share/locale/uk/LC_MESSAGES/gawk.mo
 %%NLS%%share/locale/zh_CN/LC_MESSAGES/gawk.mo
+%%NLS%%share/locale/zh_TW/LC_MESSAGES/gawk.mo
 share/man/man1/gawk.1.gz
 share/man/man1/gawkbug.1.gz
 share/man/man1/pm-gawk.1.gz
