@@ -1,7 +1,7 @@
 PORTNAME=	freenginx
 PORTVERSION=	${NGINX_VERSION}
 .include "version.mk"
-PORTREVISION?=	4
+PORTREVISION?=	5
 CATEGORIES=	www
 MASTER_SITES=	https://freenginx.org/download/ \
 		LOCAL/joneum
@@ -419,6 +419,11 @@ pre-configure-HTTP_UPSTREAM_CHECK-on:
 	@${RM} -rf ${WRKSRC_upstreamcheck}
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-upstream-check ${WRKSRC_upstreamcheck}
 	@${CHMOD} -R u+w ${WRKSRC_upstreamcheck}
+
+pre-configure-HTTP_UPSTREAM_STICKY-on:
+	@${RM} -rf ${WRKSRC_upstreamsticky}
+	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-sticky ${WRKSRC_upstreamsticky}
+	@${CHMOD} -R u+w ${WRKSRC_upstreamsticky}
 
 pre-configure-LINK-on:
 	@${RM} -rf ${WRKSRC_link}
