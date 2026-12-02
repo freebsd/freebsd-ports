@@ -1,6 +1,5 @@
 PORTNAME=		openvpn
-DISTVERSION=		2.7.9
-PORTREVISION=		1
+DISTVERSION=		2.7.10
 CATEGORIES=		security net net-vpn
 MASTER_SITES=		https://swupdate.openvpn.org/community/releases/ \
 			https://build.openvpn.net/downloads/releases/
