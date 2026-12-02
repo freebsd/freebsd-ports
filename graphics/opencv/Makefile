@@ -2,8 +2,8 @@ PORTNAME=	opencv
 DISTVERSION=	4.14.0
 CATEGORIES=	graphics
 
-PATCH_SITES=   https://github.com/opencv/opencv/commit/
-PATCHFILES=    f347805418235374f54064f36fc8c248bd599e86.patch:-p1
+PATCH_SITES=	https://github.com/opencv/opencv/commit/
+PATCHFILES=	f347805418235374f54064f36fc8c248bd599e86.patch:-p1
 
 MAINTAINER=	desktop@FreeBSD.org
 COMMENT=	Open Source Computer Vision library
@@ -37,7 +37,7 @@ OPTIONS_DEFAULT=	DC1394 EIGEN GDAL GDCM GPHOTO2 GSTREAMER JPEG OPENBLAS \
 			VULKAN WEBP
 
 OPTIONS_GROUP=		GUI IMAGE VIDEO
-OPTIONS_GROUP_GUI=	GTK3 VTK
+OPTIONS_GROUP_GUI=	GTK3 QT6 VTK
 OPTIONS_GROUP_IMAGE=	AVIF GPHOTO2 JPEG OGRE3D OPENEXR PNG TIFF
 OPTIONS_GROUP_VIDEO=	DC1394 FFMPEG GSTREAMER OBSENSOR V4L VULKAN WEBP XINE
 
@@ -110,15 +110,24 @@ TESSERACT_LIB_DEPENDS=	libtesseract.so:graphics/tesseract
 TESSERACT_CMAKE_BOOL=	WITH_TESSERACT
 ###
 
-# GUI group options (GTK3 VTK)
+# GUI group options (GTK3 QT6 VTK)
 GTK3_USE=		GNOME=cairo,gdkpixbuf,gtk30
 GTK3_CMAKE_BOOL=	WITH_GTK
+
+QT6_DESC=		Qt support (build opencv_cvv module)
+QT6_CMAKE_BOOL=		WITH_QT
+QT6_USES=		qt:6
+QT6_USE=		QT=5compat,base
 
 VTK_DESC=		Include VTK library support (build opencv_viz module)
 VTK_CMAKE_BOOL=		WITH_VTK
 VTK_LIB_DEPENDS=	libvtkCommonCore-${VTK_VER}.so:math/vtk${VTK_VER:R}
-VTK_USES=		qt:5
-VTK_USE=		QT=buildtools:build,qmake:build
+# Should use the same Qt version as math/vtk.
+# VTK_USES=		qt:6
+# VTK_USE=		QT=base:build
+# USES=qt:5 collides with USES=qt:6 from QT6 option
+VTK_BUILD_DEPENDS=	qt5-qmake>=0:devel/qt5-qmake \
+			qt5-buildtools>=0:devel/qt5-buildtools
 ###
 
 # IMAGE group options (AVIF GPHOTO2 JPEG OPENEXR PNG TIFF)
@@ -215,6 +224,10 @@ _IPPICV_amd64=	ippicv/ippicv_2021.12.0_lnx_intel64_20240425_general.tgz
 _IPPICV_i386=	ippicv/ippicv_2021.12.0_lnx_ia32_20240425_general.tgz
 
 .include <bsd.port.options.mk>
+
+.if ${PORT_OPTIONS:MQT6} && ${PORT_OPTIONS:MVTK}
+IGNORE=		cannot be build with both QT6 and VTK options. math/vtk9 should be upgraded to Qt6
+.endif
 
 .if ${ARCH} == powerpc64le && defined(MACHINE_CPU) && ${MACHINE_CPU:Mvsx3}
 CMAKE_ARGS+=	-DCPU_BASELINE:STRING="VSX;VSX3;"
