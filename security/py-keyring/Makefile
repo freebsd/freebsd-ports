@@ -1,6 +1,5 @@
 PORTNAME=	keyring
-PORTVERSION=	25.6.0
-PORTREVISION=	2
+PORTVERSION=	25.7.0
 PORTEPOCH=	1
 CATEGORIES=	security python
 MASTER_SITES=	PYPI
@@ -10,7 +9,8 @@ MAINTAINER=	douglas@douglasthrift.net
 COMMENT=	Store and access your passwords safely
 WWW=		https://github.com/jaraco/keyring
 
-LICENSE=	PSFL
+LICENSE=	MIT
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools-scm>=3.4.1:devel/py-setuptools-scm@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}setuptools>=61.2:devel/py-setuptools@${PY_FLAVOR} \
