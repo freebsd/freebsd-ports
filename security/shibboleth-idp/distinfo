@@ -1,7 +1,7 @@
-TIMESTAMP = 1782143981
-SHA256 (shibboleth-identity-provider-5.2.3.tar.gz) = 8d7a43e8e2698cf06dbefec20d98bba4eb15d27b4dd1af4e63f367e8597311ff
-SIZE (shibboleth-identity-provider-5.2.3.tar.gz) = 45699368
-SHA256 (logback-classic-1.5.34.jar) = b65e05076a5c1aadb659b4fe4bc5fee31cb26cd70390292eb03e4a7a24cff10f
-SIZE (logback-classic-1.5.34.jar) = 286757
-SHA256 (logback-core-1.5.34.jar) = 42eda264c0c650c2bec59e66151a88b708a8663dc1b49d788202d53e78b8caae
-SIZE (logback-core-1.5.34.jar) = 645490
+TIMESTAMP = 1796236412
+SHA256 (shibboleth-identity-provider-5.3.0.tar.gz) = ab24334cddbd155f72af1ec8d5285f9cdcf092da4228c46504a585759dea1468
+SIZE (shibboleth-identity-provider-5.3.0.tar.gz) = 45063440
+SHA256 (logback-classic-1.6.5.jar) = 2e8c73aadad525e854af1ac95793af3dc75ecedd53c010ea2389de44c08e729b
+SIZE (logback-classic-1.6.5.jar) = 291838
+SHA256 (logback-core-1.6.5.jar) = 03dcbf053b40166849b8eb0a30cbde40c04a448820e9a7589c4b0a2ec3a9db63
+SIZE (logback-core-1.6.5.jar) = 651803

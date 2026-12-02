@@ -1,5 +1,5 @@
 PORTNAME=	shibboleth
-PORTVERSION=	5.2.3
+PORTVERSION=	5.3.0
 CATEGORIES=	security www
 MASTER_SITES=	http://shibboleth.net/downloads/identity-provider/${PORTVERSION}/ \
 		http://shibboleth.net/downloads/identity-provider/latest5/${PORTVERSION}/ \
@@ -29,15 +29,15 @@ WRKSRC=		${WRKDIR}/shibboleth-identity-provider-${PORTVERSION}
 NO_ARCH=	yes
 NO_BUILD=	yes
 
-LOGBACKVER=	1.5.34
+LOGBACKVER=	1.6.5
 SHIBVER=	9.${PORTVERSION:R:E}.${PORTVERSION:E}
 BCVER=		1.84
 JCKSVER=	2.21.4
 JCKSMAJVER=	${JCKSVER:R}
-SPRINGVER1=	7.0.8
+SPRINGVER1=	7.1.0
 SPRINGVER2=	4.0.0
-MMVER=		1.16.6
-METRICSVER=	4.2.39
+MMVER=		1.18.0
+METRICSVER=	4.2.40
 NETTYVER=	4.1.135
 SHIBUSER=	shibd
 SHIBGROUP=	shibd
