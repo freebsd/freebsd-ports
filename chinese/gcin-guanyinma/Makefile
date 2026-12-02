@@ -1,5 +1,6 @@
 PKGNAMESUFFIX=	-guanyinma
 
+PORTREVISION=	2
 MASTERDIR=	${.CURDIR}/../../chinese/gcin
 FILESDIR=	${.CURDIR}/files
 PLIST=		${.CURDIR}/pkg-plist
@@ -11,7 +12,7 @@ LIB_DEPENDS+=	libgcin-im-client.so:chinese/gcin \
 ALL_TARGET=	guanyinma-module
 BUILD_GCIN_LIST=guanyinma
 USE_GITHUB=	nodefault
-GH_TUPLE=	polobread:KeyKey:v1.5.0:keykey/keykey
+GH_TUPLE=	polobread:KeyKey:v1.5.3:keykey/keykey
 GYM_SRC=	${WRKSRC}/keykey
 GYM_DATA=	${STAGEDIR}${PREFIX}/share/gcin/guanyinma/data
 CARGO_CARGOLOCK=	${WRKSRC}/keykey/Source/Guanyinma/Cargo.lock
