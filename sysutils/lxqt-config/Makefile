@@ -1,5 +1,5 @@
 PORTNAME=	lxqt-config
-PORTVERSION=	2.5.0
+PORTVERSION=	2.5.1
 CATEGORIES=	sysutils
 DIST_SUBDIR=	lxqt
 
