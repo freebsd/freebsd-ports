@@ -1,3 +1,42 @@
+  <vuln vid="d4abad13-eea0-11f1-a4f7-3c7c3fba4204">
+    <topic>libmikmod -- Fix out-of-bounds reads in MTM and IMF loaders</topic>
+    <affects>
+	<package>
+	  <name>libmikmod</name>
+	  <range><lt>3.3.16</lt></range>
+	</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>MikMod reports:</p>
+	<blockquote cite="https://mikmod.sourceforge.net/#news">
+	  <p>CVE-2026-111165: libmikmod through 3.3.15 contains a global out-of-bounds
+	     read vulnerability in the MultiTracker loader MTM_Load() because the module
+	     channel count is never clamped. Attackers can supply a crafted .mtm file with
+	     a channel count above 32 to read past the static pat array, corrupting track
+	     indices and crashing the loading application.</p>
+	  <p>CVE-2026-111166: libmikmod through 3.3.15 contains a heap out-of-bounds read
+	     vulnerability in the IMF_Load() loader that allows attackers to read beyond
+	     allocated memory by supplying a crafted IMF module. Attackers can enable the
+	     linear-period header flag and map notes to out-of-range samples, causing
+	     noteindex indexing far past the heap allocation and crashing applications
+	     that load the file.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-111165</cvename>
+      <cvename>CVE-2026-111166</cvename>
+      <url>https://mikmod.sourceforge.net/#news</url>
+      <url>https://nvd.nist.gov/vuln/detail/cve-2026-111165</url>
+      <url>https://nvd.nist.gov/vuln/detail/cve-2026-111166</url>
+    </references>
+    <dates>
+      <discovery>2026-10-28</discovery>
+      <entry>2026-12-02</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="8d3ccabf-5b87-4672-921e-567152186708">
     <topic>freeswitch -- API command execution through SIP MESSAGE</topic>
     <affects>
