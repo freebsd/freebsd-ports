@@ -3,6 +3,15 @@ include/parthenon/amr_criteria/refinement_package.hpp
 include/parthenon/application_input.hpp
 include/parthenon/argument_parser.hpp
 include/parthenon/basic_types.hpp
+include/parthenon/batched_linear_algebra/execution_utils.hpp
+include/parthenon/batched_linear_algebra/givens.hpp
+include/parthenon/batched_linear_algebra/householder.hpp
+include/parthenon/batched_linear_algebra/implicit_qr.hpp
+include/parthenon/batched_linear_algebra/matmul.hpp
+include/parthenon/batched_linear_algebra/matrix_utils.hpp
+include/parthenon/batched_linear_algebra/qr_decomposition.hpp
+include/parthenon/batched_linear_algebra/square_svd.hpp
+include/parthenon/batched_linear_algebra/symmetric_evd.hpp
 include/parthenon/bvals/boundary_conditions.hpp
 include/parthenon/bvals/boundary_conditions_generic.hpp
 include/parthenon/bvals/bvals.hpp
@@ -10,6 +19,7 @@ include/parthenon/bvals/comms/bnd_id.hpp
 include/parthenon/bvals/comms/bnd_info.hpp
 include/parthenon/bvals/comms/bvals_in_one.hpp
 include/parthenon/bvals/comms/bvals_utils.hpp
+include/parthenon/bvals/comms/calc_indices.hpp
 include/parthenon/bvals/comms/coalesced_buffers.hpp
 include/parthenon/bvals/comms/tag_map.hpp
 include/parthenon/bvals/neighbor_block.hpp
