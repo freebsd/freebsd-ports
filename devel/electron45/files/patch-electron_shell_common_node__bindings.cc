@@ -1,4 +1,4 @@
---- electron/shell/common/node_bindings.cc.orig	2026-10-26 21:12:45 UTC
+--- electron/shell/common/node_bindings.cc.orig	2026-12-02 00:27:25 UTC
 +++ electron/shell/common/node_bindings.cc
 @@ -60,7 +60,7 @@
  #include "third_party/electron_node/src/node_snapshot_builder.h"
@@ -27,7 +27,7 @@
    // TryGetCurrent() instead of GetCurrent() to avoid FATAL if no isolate.
    v8::Isolate* isolate = v8::Isolate::TryGetCurrent();
    electron::v8_oom::RecordErrorDetails(isolate, location, details);
-@@ -693,7 +693,7 @@ void NodeBindings::Initialize(v8::Isolate* const isola
+@@ -694,7 +694,7 @@ void NodeBindings::Initialize(v8::Isolate* const isola
    TRACE_EVENT0("electron", "NodeBindings::Initialize");
    // Open node's error reporting system for browser process.
  

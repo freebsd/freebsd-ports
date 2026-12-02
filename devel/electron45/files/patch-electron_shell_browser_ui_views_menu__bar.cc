@@ -1,4 +1,4 @@
---- electron/shell/browser/ui/views/menu_bar.cc.orig	2026-10-26 21:12:45 UTC
+--- electron/shell/browser/ui/views/menu_bar.cc.orig	2026-12-02 00:27:25 UTC
 +++ electron/shell/browser/ui/views/menu_bar.cc
 @@ -19,7 +19,7 @@
  #include "ui/views/background.h"
@@ -9,7 +9,7 @@
  #include "shell/browser/ui/gtk_util.h"
  #include "ui/gtk/gtk_util.h"  // nogncheck
  #endif
-@@ -221,7 +221,7 @@ void MenuBar::RefreshColorCache(const ui::NativeTheme*
+@@ -217,7 +217,7 @@ void MenuBar::RefreshColorCache(const ui::NativeTheme*
  
  void MenuBar::RefreshColorCache(const ui::NativeTheme* theme) {
    if (theme) {
@@ -18,7 +18,7 @@
      if (gtk_util::IsGtkAvailable()) {
        background_color_ = gtk::GetBgColor("GtkMenuBar#menubar");
        enabled_color_ =
-@@ -257,7 +257,7 @@ void MenuBar::UpdateViewColors() {
+@@ -253,7 +253,7 @@ void MenuBar::UpdateViewColors() {
  }
  
  void MenuBar::UpdateViewColors() {
@@ -27,7 +27,7 @@
    // set menubar background color
    SetBackground(views::CreateSolidBackground(background_color_));
  #endif
-@@ -265,7 +265,7 @@ void MenuBar::UpdateViewColors() {
+@@ -261,7 +261,7 @@ void MenuBar::UpdateViewColors() {
    // set child colors
    if (menu_model_ == nullptr)
      return;

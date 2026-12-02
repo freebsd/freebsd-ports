@@ -1,6 +1,6 @@
---- electron/spec/api-browser-window.spec.ts.orig	2026-10-30 20:58:17 UTC
+--- electron/spec/api-browser-window.spec.ts.orig	2026-12-02 00:27:25 UTC
 +++ electron/spec/api-browser-window.spec.ts
-@@ -119,7 +119,7 @@ describe('BrowserWindow module', () => {
+@@ -119,7 +119,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
        }).not.toThrow();
      });
  
@@ -9,7 +9,7 @@
        const appPath = path.join(fixtures, 'apps', 'xwindow-icon');
        const appProcess = childProcess.spawn(process.execPath, [appPath]);
        await once(appProcess, 'exit');
-@@ -446,7 +446,7 @@ describe('BrowserWindow module', () => {
+@@ -446,7 +446,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
      });
    });
  
@@ -18,7 +18,7 @@
      afterEach(closeAllWindows);
      it('can set content protection', async () => {
        const w = new BrowserWindow({ show: false });
-@@ -1455,7 +1455,7 @@ describe('BrowserWindow module', () => {
+@@ -1455,7 +1455,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
  
      describe('BrowserWindow.minimize()', () => {
        // TODO(codebytere): Enable for Linux once maximize/minimize events work in CI.
@@ -27,7 +27,7 @@
          const minimize = once(w, 'minimize');
          w.minimize();
          await minimize;
-@@ -1472,7 +1472,7 @@ describe('BrowserWindow module', () => {
+@@ -1472,7 +1472,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
        });
  
        // TODO(dsanders11): Enable for Linux once CI plays nice with these kinds of tests
@@ -36,7 +36,7 @@
          const maximize = once(w, 'maximize');
          const shown = once(w, 'show');
          w.maximize();
-@@ -1569,7 +1569,7 @@ describe('BrowserWindow module', () => {
+@@ -1578,7 +1578,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
          }
        );
  
@@ -45,7 +45,7 @@
          const w1 = new BrowserWindow({ show: false });
          const w2 = new BrowserWindow({ show: false });
          const w3 = new BrowserWindow({ show: false });
-@@ -1674,7 +1674,7 @@ describe('BrowserWindow module', () => {
+@@ -1683,7 +1683,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
          expect(w.isFocused()).toBe(false);
        });
  
@@ -54,7 +54,7 @@
          const w1 = new BrowserWindow({ show: false });
          const w2 = new BrowserWindow({ show: false });
          const w3 = new BrowserWindow({ show: false });
-@@ -2248,7 +2248,7 @@ describe('BrowserWindow module', () => {
+@@ -2257,7 +2257,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
          });
        });
  
@@ -63,7 +63,7 @@
          it('checks normal bounds when maximized', async () => {
            const bounds = w.getBounds();
            const maximize = once(w, 'maximize');
-@@ -2467,7 +2467,7 @@ describe('BrowserWindow module', () => {
+@@ -2476,7 +2476,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
          });
        });
  
@@ -72,7 +72,7 @@
          it('checks normal bounds when minimized', async () => {
            const bounds = w.getBounds();
            const minimize = once(w, 'minimize');
-@@ -3829,7 +3829,7 @@ describe('BrowserWindow module', () => {
+@@ -3838,7 +3838,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
        expect(overlayRectPreMax.height).toBe(size);
  
        // 'maximize' event is not emitted on Linux in CI.
@@ -81,7 +81,7 @@
          const maximize = once(w, 'maximize');
          w.show();
          w.maximize();
-@@ -4004,7 +4004,7 @@ describe('BrowserWindow module', () => {
+@@ -4013,7 +4013,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
          expect(preMaxHeight).toBe(size);
  
          // 'maximize' event is not emitted on Linux in CI.
@@ -90,7 +90,7 @@
            const maximize = once(w, 'maximize');
            w.show();
            w.maximize();
-@@ -5454,7 +5454,7 @@ describe('BrowserWindow module', () => {
+@@ -5469,7 +5469,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
          expect(test.typeofClearImmediate).toBe('undefined');
          expect(test.typeofGlobal).toBe('object');
  
@@ -99,7 +99,7 @@
            expect(test.creationTime, 'creation time').toBeNull();
            expect(test.systemMemoryInfo, 'system memory info').toBeNull();
          } else {
-@@ -5978,7 +5978,7 @@ describe('BrowserWindow module', () => {
+@@ -5993,7 +5993,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
      });
    });
  
@@ -108,7 +108,7 @@
      afterEach(closeAllWindows);
      it('emits an event when window is maximized', async () => {
        const w = new BrowserWindow({ show: false });
-@@ -6254,7 +6254,7 @@ describe('BrowserWindow module', () => {
+@@ -6269,7 +6269,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
      // TODO(zcbenz):
      // This test does not run on Linux CI. See:
      // https://github.com/electron/electron/issues/28699
@@ -117,7 +117,7 @@
        'should bring a minimized maximized window back to maximized state',
        async () => {
          const w = new BrowserWindow({});
-@@ -6272,7 +6272,7 @@ describe('BrowserWindow module', () => {
+@@ -6287,7 +6287,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
        }
      );
  
@@ -126,7 +126,7 @@
        const w = new BrowserWindow({ show: false });
        w.show();
  
-@@ -6295,7 +6295,7 @@ describe('BrowserWindow module', () => {
+@@ -6310,7 +6310,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
    });
  
    // TODO(dsanders11): Enable once maximize event works on Linux again on CI
@@ -135,7 +135,7 @@
      afterEach(closeAllWindows);
      it('should show the window if it is not currently shown', async () => {
        const w = new BrowserWindow({ show: false });
-@@ -6332,7 +6332,7 @@ describe('BrowserWindow module', () => {
+@@ -6347,7 +6347,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
  
      // TODO(dsanders11): Enable once minimize event works on Linux again.
      //                   See https://github.com/electron/electron/issues/28699
@@ -144,7 +144,7 @@
        const w = new BrowserWindow();
        const minimize = once(w, 'minimize');
        w.minimize();
-@@ -6852,7 +6852,7 @@ describe('BrowserWindow module', () => {
+@@ -6867,7 +6867,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
        });
  
        // On Linux there is no "resizable" property of a window.
@@ -153,7 +153,7 @@
          const w = new BrowserWindow({ show: false });
          expect(w.resizable, 'resizable').toBe(true);
  
-@@ -7093,7 +7093,7 @@ describe('BrowserWindow module', () => {
+@@ -7108,7 +7108,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
      });
    });
  
@@ -162,7 +162,7 @@
      // Not implemented on Linux.
      afterEach(closeAllWindows);
  
-@@ -8494,7 +8494,7 @@ describe('BrowserWindow module', () => {
+@@ -8545,7 +8545,7 @@ describe('BrowserWindow module', { retry: 0 }, () => {
    describe('"transparent" option', { tags: ['serial'] }, () => {
      afterEach(closeAllWindows);
  
