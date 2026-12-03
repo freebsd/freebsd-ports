@@ -1,0 +1,3 @@
+C++ Common Library contains reusable components and patterns for error and
+exceptions handling, filesystem manipulations, math, string format and encoding,
+shared memory, threading, time management and others.
