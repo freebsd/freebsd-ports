@@ -1,3 +1,33 @@
+  <vuln vid="2ef2b7c4-eee4-11f1-aff8-901b0edee044">
+    <topic>anki -- Improper output encoding in JavaScript alert/confirm dialogs leads to arbitrary code execution</topic>
+    <affects>
+    <package>
+      <name>anki</name>
+      <range><lt>26.09.5</lt></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Anki developers reports:</p>
+	<blockquote cite="https://github.com/ankitects/anki/security/advisories/GHSA-3rcg-pf7w-gcx9">
+	<p>An improper output encoding vulnerability allows an attacker to
+	execute arbitrary code on a victim's system when they interact with a malicious
+	flashcard deck. This vulnerability is triggered when a user clicks a link in a
+	JavaScript "alert" or "confirm" dialog displayed by a card; if the link's
+	"href" attribute contains a dangerous path, the operating system may execute
+	the file.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/ankitects/anki/security/advisories/GHSA-3rcg-pf7w-gcx9</url>
+    </references>
+    <dates>
+      <discovery>2026-12-02</discovery>
+      <entry>2026-12-03</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="e11e436c-9a8d-491f-ae2a-3893ad415a4e">
     <topic>chromium -- security fixes</topic>
     <affects>
