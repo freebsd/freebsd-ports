@@ -1,3 +1,221 @@
+  <vuln vid="426eeccc-ed3f-11f1-8ead-93299b7f89e8">
+    <topic>qt6-webengine -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>qt6-pdf</name>
+	<name>qt6-webengine</name>
+	<range><lt>6.140.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Qt qtwebengine-chromium repo reports:</p>
+	<blockquote cite="https://code.qt.io/cgit/qt/qtwebengine-chromium.git/log/?h=140-based">
+	  <p>Backports for 95 security bugs in Chromium:</p>
+	  <ul>
+	    <li>CVE-2025-54874: OOB heap memory write in OpenJPEG</li>
+	    <li>CVE-2026-79230: Improper input validation in ANGLE</li>
+	    <li>CVE-2026-113117: Out of bounds read in ANGLE</li>
+	    <li>CVE-2026-126842: Use after free in ANGLE</li>
+	    <li>CVE-2026-126844: Uninitialized resource in Skia</li>
+	    <li>CVE-2026-126845: Uninitialized resource in GPU</li>
+	    <li>CVE-2026-126846: Use after free in Skia</li>
+	    <li>CVE-2026-126848: Uninitialized resource in Skia</li>
+	    <li>CVE-2026-126849: Type confusion in V8</li>
+	    <li>CVE-2026-126850: Incorrect authorization in SiteIsolation</li>
+	    <li>CVE-2026-126852: Use after free in MediaStream</li>
+	    <li>CVE-2026-126854: Incorrect authorization in Layout</li>
+	    <li>CVE-2026-126856: Incomplete cleanup in Cache</li>
+	    <li>CVE-2026-126857: Out of bounds read in Skia</li>
+	    <li>CVE-2026-126858: Uninitialized resource in ANGLE</li>
+	    <li>CVE-2026-126859: Link following in FileSystem</li>
+	    <li>CVE-2026-126861: Use after free in Media</li>
+	    <li>CVE-2026-126862: Improper input validation in Core</li>
+	    <li>CVE-2026-126863: Use after free in HTML</li>
+	    <li>CVE-2026-126864: Use after free in V8</li>
+	    <li>CVE-2026-126865: Use after free in DOM</li>
+	    <li>CVE-2026-126870: Uninitialized resource in ANGLE</li>
+	    <li>CVE-2026-126874: Type confusion in V8</li>
+	    <li>CVE-2026-126875: Missing authorization in V8</li>
+	    <li>CVE-2026-126876: Integer overflow in Skia</li>
+	    <li>CVE-2026-126877: Use after free in Dawn</li>
+	    <li>CVE-2026-126879: Use after free in Layout</li>
+	    <li>CVE-2026-126880: Type confusion in V8</li>
+	    <li>CVE-2026-126881: Improper initialization in Media</li>
+	    <li>CVE-2026-126882: Information leak in Skia</li>
+	    <li>CVE-2026-126884: Out of bounds read in Skia</li>
+	    <li>CVE-2026-126885: Use after free in ServiceWorker</li>
+	    <li>CVE-2026-126887: Use after free in Animation</li>
+	    <li>CVE-2026-126889: Off-by-one error in V8</li>
+	    <li>CVE-2026-126890: Out of bounds read in Media</li>
+	    <li>CVE-2026-126891: Use after free in V8</li>
+	    <li>CVE-2026-126894: Out of bounds read in Skia</li>
+	    <li>CVE-2026-126895: Use after free in CSS</li>
+	    <li>CVE-2026-126896: Missing authorization in V8</li>
+	    <li>CVE-2026-126898: Uninitialized resource in Skia</li>
+	    <li>CVE-2026-126899: Use after free in Elements</li>
+	    <li>CVE-2026-126901: Use after free in PDF</li>
+	    <li>CVE-2026-126902: Incorrect reference resolution in Browser</li>
+	    <li>CVE-2026-126903: Improper state validation in ANGLE</li>
+	    <li>CVE-2026-126904: Use after free in Compositing</li>
+	    <li>CVE-2026-126906: Race condition in Extensions</li>
+	    <li>CVE-2026-126907: Uninitialized resource in Media</li>
+	    <li>CVE-2026-126908: Type confusion in V8</li>
+	    <li>CVE-2026-126910: Type confusion in V8</li>
+	    <li>CVE-2026-126911: Use after free in Accessibility</li>
+	    <li>CVE-2026-126912: Buffer overflow in Skia</li>
+	    <li>CVE-2026-126913: Out of bounds read in Compositing</li>
+	    <li>CVE-2026-126914: Uninitialized resource in Skia</li>
+	    <li>CVE-2026-126915: Use of uninitialized variable in Skia</li>
+	    <li>CVE-2026-126916: Integer overflow in V8</li>
+	    <li>CVE-2026-126918: Use after free in Layout</li>
+	    <li>CVE-2026-126919: Use after free in BrowserTag</li>
+	    <li>CVE-2026-126920: Information leak in Skia</li>
+	    <li>CVE-2026-126921: Use after free in Accessibility</li>
+	    <li>CVE-2026-130909: Use after free in Extensions</li>
+	    <li>CVE-2026-130910: Protection mechanism failure in ANGLE</li>
+	    <li>CVE-2026-130914: Uninitialized resource in ANGLE</li>
+	    <li>CVE-2026-130940: Improper state validation in GPU</li>
+	    <li>CVE-2026-130951: Use after free in Plugins</li>
+	    <li>CVE-2026-130952: Uninitialized resource in Network</li>
+	    <li>CVE-2026-130954: Out of bounds write / Incorrect reference resolution in ANGLE</li>
+	    <li>CVE-2026-130957: Improper state validation in Performance</li>
+	    <li>CVE-2026-130961: Incorrect authorization in Media</li>
+	    <li>CVE-2026-130970: Uninitialized resource in GPU</li>
+	    <li>CVE-2026-130979: Use after free in Forms</li>
+	    <li>CVE-2026-130980: Use after free in Layout</li>
+	    <li>CVE-2026-130984: Incorrect authorization in Canvas</li>
+	    <li>CVE-2026-130994: Use after free in WebGL</li>
+	    <li>CVE-2026-130996: Out of bounds write / Incorrect reference resolution in ANGLE</li>
+	    <li>CVE-2026-131002: Uninitialized resource in GPU</li>
+	    <li>CVE-2026-131007: Uninitialized resource in GPU</li>
+	    <li>CVE-2026-131008: Use after free in GarbageCollection</li>
+	    <li>CVE-2026-131013: Buffer overflow in Skia</li>
+	    <li>CVE-2026-131023: Race condition in Core</li>
+	    <li>CVE-2026-131025: Out of bounds read in ANGLE</li>
+	    <li>CVE-2026-131031: Out of bounds write in GPU</li>
+	    <li>CVE-2026-131039: Use after free in Mojo</li>
+	    <li>CVE-2026-131050: Use after free in Mojo</li>
+	    <li>CVE-2026-131057: Out of bounds read in ANGLE</li>
+	    <li>CVE-2026-131060: Buffer overflow in Media</li>
+	    <li>CVE-2026-131063: Use after free in CameraCapture</li>
+	    <li>CVE-2026-131068: Use after free in DOM</li>
+	    <li>CVE-2026-131076: Uninitialized resource in GPU</li>
+	    <li>CVE-2026-131079: Use after free in Bindings</li>
+	    <li>CVE-2026-131090: Use after free in Geometry</li>
+	    <li>CVE-2026-131092: Use after free in Mojo</li>
+	    <li>CVE-2026-131100: Use after free in Loader</li>
+	    <li>CVE-2026-131101: Out of bounds read in Editing</li>
+	    <li>CVE-2026-131103: Uninitialized resource in GPU</li>
+	    <li>CVE-2026-134401: Improper input validation in Variations</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2025-54874</cvename>
+      <cvename>CVE-2026-79230</cvename>
+      <cvename>CVE-2026-113117</cvename>
+      <cvename>CVE-2026-126842</cvename>
+      <cvename>CVE-2026-126844</cvename>
+      <cvename>CVE-2026-126845</cvename>
+      <cvename>CVE-2026-126846</cvename>
+      <cvename>CVE-2026-126848</cvename>
+      <cvename>CVE-2026-126849</cvename>
+      <cvename>CVE-2026-126850</cvename>
+      <cvename>CVE-2026-126852</cvename>
+      <cvename>CVE-2026-126854</cvename>
+      <cvename>CVE-2026-126856</cvename>
+      <cvename>CVE-2026-126857</cvename>
+      <cvename>CVE-2026-126858</cvename>
+      <cvename>CVE-2026-126859</cvename>
+      <cvename>CVE-2026-126861</cvename>
+      <cvename>CVE-2026-126862</cvename>
+      <cvename>CVE-2026-126863</cvename>
+      <cvename>CVE-2026-126864</cvename>
+      <cvename>CVE-2026-126865</cvename>
+      <cvename>CVE-2026-126870</cvename>
+      <cvename>CVE-2026-126874</cvename>
+      <cvename>CVE-2026-126875</cvename>
+      <cvename>CVE-2026-126876</cvename>
+      <cvename>CVE-2026-126877</cvename>
+      <cvename>CVE-2026-126879</cvename>
+      <cvename>CVE-2026-126880</cvename>
+      <cvename>CVE-2026-126881</cvename>
+      <cvename>CVE-2026-126882</cvename>
+      <cvename>CVE-2026-126884</cvename>
+      <cvename>CVE-2026-126885</cvename>
+      <cvename>CVE-2026-126887</cvename>
+      <cvename>CVE-2026-126889</cvename>
+      <cvename>CVE-2026-126890</cvename>
+      <cvename>CVE-2026-126891</cvename>
+      <cvename>CVE-2026-126894</cvename>
+      <cvename>CVE-2026-126895</cvename>
+      <cvename>CVE-2026-126896</cvename>
+      <cvename>CVE-2026-126898</cvename>
+      <cvename>CVE-2026-126899</cvename>
+      <cvename>CVE-2026-126901</cvename>
+      <cvename>CVE-2026-126902</cvename>
+      <cvename>CVE-2026-126903</cvename>
+      <cvename>CVE-2026-126904</cvename>
+      <cvename>CVE-2026-126906</cvename>
+      <cvename>CVE-2026-126907</cvename>
+      <cvename>CVE-2026-126908</cvename>
+      <cvename>CVE-2026-126910</cvename>
+      <cvename>CVE-2026-126911</cvename>
+      <cvename>CVE-2026-126912</cvename>
+      <cvename>CVE-2026-126913</cvename>
+      <cvename>CVE-2026-126914</cvename>
+      <cvename>CVE-2026-126915</cvename>
+      <cvename>CVE-2026-126916</cvename>
+      <cvename>CVE-2026-126918</cvename>
+      <cvename>CVE-2026-126919</cvename>
+      <cvename>CVE-2026-126920</cvename>
+      <cvename>CVE-2026-126921</cvename>
+      <cvename>CVE-2026-130909</cvename>
+      <cvename>CVE-2026-130910</cvename>
+      <cvename>CVE-2026-130914</cvename>
+      <cvename>CVE-2026-130940</cvename>
+      <cvename>CVE-2026-130951</cvename>
+      <cvename>CVE-2026-130952</cvename>
+      <cvename>CVE-2026-130954</cvename>
+      <cvename>CVE-2026-130957</cvename>
+      <cvename>CVE-2026-130961</cvename>
+      <cvename>CVE-2026-130970</cvename>
+      <cvename>CVE-2026-130979</cvename>
+      <cvename>CVE-2026-130980</cvename>
+      <cvename>CVE-2026-130984</cvename>
+      <cvename>CVE-2026-130994</cvename>
+      <cvename>CVE-2026-130996</cvename>
+      <cvename>CVE-2026-131002</cvename>
+      <cvename>CVE-2026-131007</cvename>
+      <cvename>CVE-2026-131008</cvename>
+      <cvename>CVE-2026-131013</cvename>
+      <cvename>CVE-2026-131023</cvename>
+      <cvename>CVE-2026-131025</cvename>
+      <cvename>CVE-2026-131031</cvename>
+      <cvename>CVE-2026-131039</cvename>
+      <cvename>CVE-2026-131050</cvename>
+      <cvename>CVE-2026-131057</cvename>
+      <cvename>CVE-2026-131060</cvename>
+      <cvename>CVE-2026-131063</cvename>
+      <cvename>CVE-2026-131068</cvename>
+      <cvename>CVE-2026-131076</cvename>
+      <cvename>CVE-2026-131079</cvename>
+      <cvename>CVE-2026-131090</cvename>
+      <cvename>CVE-2026-131092</cvename>
+      <cvename>CVE-2026-131100</cvename>
+      <cvename>CVE-2026-131101</cvename>
+      <cvename>CVE-2026-131103</cvename>
+      <cvename>CVE-2026-134401</cvename>
+      <url>https://code.qt.io/cgit/qt/qtwebengine-chromium.git/log/?h=140-based</url>
+    </references>
+    <dates>
+      <discovery>2026-11-12</discovery>
+      <entry>2026-12-03</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="2ef2b7c4-eee4-11f1-aff8-901b0edee044">
     <topic>anki -- Improper output encoding in JavaScript alert/confirm dialogs leads to arbitrary code execution</topic>
     <affects>
