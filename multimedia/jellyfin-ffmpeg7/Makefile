@@ -1,6 +1,6 @@
 PORTNAME=	jellyfin-ffmpeg7
 PORTVERSION=	7.1.4.3
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	multimedia
 
 MAINTAINER=	ahze@FreeBSD.org

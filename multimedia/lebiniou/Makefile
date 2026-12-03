@@ -1,7 +1,7 @@
 PORTNAME=	lebiniou
 DISTVERSIONPREFIX=	version-
 DISTVERSION=	3.67.0
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	multimedia graphics
 
 MAINTAINER=	thierry@FreeBSD.org
