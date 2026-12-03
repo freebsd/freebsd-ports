@@ -1,4 +1,4 @@
---- src/3rdParty/salomesmesh/inc/SMESH_TryCatch.hxx.orig	2026-04-14 22:09:59 UTC
+--- src/3rdParty/salomesmesh/inc/SMESH_TryCatch.hxx.orig	2026-09-28 13:46:34 UTC
 +++ src/3rdParty/salomesmesh/inc/SMESH_TryCatch.hxx
 @@ -65,11 +65,45 @@
  // Two onExceptionFun() are defined here: SMESH::throwSalomeEx() and SMESH::doNothing().
@@ -46,7 +46,7 @@
      text << ": " << ex.DynamicType()->Name();                           \
      if ( ex.GetMessageString() && strlen( ex.GetMessageString() ))      \
        text << ": " << ex.GetMessageString();                            \
-@@ -96,6 +131,7 @@
+@@ -96,6 +130,7 @@
    {                                                                     \
      SMESH_CAUGHT onExceptionFun("Unknown Exception caught");            \
    }

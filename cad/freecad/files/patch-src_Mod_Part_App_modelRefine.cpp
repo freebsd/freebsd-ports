@@ -1,6 +1,6 @@
---- src/Mod/Part/App/modelRefine.cpp.orig	2026-07-01 20:30:18 UTC
+--- src/Mod/Part/App/modelRefine.cpp.orig	2026-11-26 04:23:12 UTC
 +++ src/Mod/Part/App/modelRefine.cpp
-@@ -62,10 +62,11 @@
+@@ -63,10 +63,11 @@
  #include <TopoDS_Shape.hxx>
  #include <TopExp.hxx>
  #include <TopExp_Explorer.hxx>
@@ -15,7 +15,7 @@
  
  #include <Base/Console.h>
  
-@@ -1316,7 +1317,7 @@ void Part::BRepBuilderAPI_RefineModel::Build()
+@@ -1325,7 +1326,7 @@ void Part::BRepBuilderAPI_RefineModel::Build()
  #endif
  {
      if (myShape.IsNull()) {
@@ -24,7 +24,7 @@
      }
  
      if (myShape.ShapeType() == TopAbs_SOLID) {
-@@ -1337,7 +1338,7 @@ void Part::BRepBuilderAPI_RefineModel::Build()
+@@ -1346,7 +1347,7 @@ void Part::BRepBuilderAPI_RefineModel::Build()
                  }
              }
              else {
@@ -33,7 +33,7 @@
              }
          }
          myShape = mkSolid.Solid();
-@@ -1351,7 +1352,7 @@ void Part::BRepBuilderAPI_RefineModel::Build()
+@@ -1360,7 +1361,7 @@ void Part::BRepBuilderAPI_RefineModel::Build()
              LogModifications(uniter);
          }
          else {

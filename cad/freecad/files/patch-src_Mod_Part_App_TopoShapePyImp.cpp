@@ -1,4 +1,4 @@
---- src/Mod/Part/App/TopoShapePyImp.cpp.orig	2026-07-01 20:30:18 UTC
+--- src/Mod/Part/App/TopoShapePyImp.cpp.orig	2026-11-26 04:23:12 UTC
 +++ src/Mod/Part/App/TopoShapePyImp.cpp
 @@ -63,8 +63,10 @@
  #include <TopoDS.hxx>
@@ -12,7 +12,7 @@
  
  #include <App/PropertyStandard.h>
  #include <App/StringHasherPy.h>
-@@ -1539,7 +1541,7 @@ PyObject* TopoShapePy::isClosed(PyObject* args) const
+@@ -1541,7 +1543,7 @@ PyObject* TopoShapePy::isClosed(PyObject* args) const
  
      try {
          if (getTopoShapePtr()->getShape().IsNull()) {

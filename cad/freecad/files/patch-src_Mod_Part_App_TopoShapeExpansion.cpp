@@ -1,6 +1,6 @@
---- src/Mod/Part/App/TopoShapeExpansion.cpp.orig	2026-07-01 20:30:18 UTC
+--- src/Mod/Part/App/TopoShapeExpansion.cpp.orig	2026-11-26 04:23:12 UTC
 +++ src/Mod/Part/App/TopoShapeExpansion.cpp
-@@ -4982,9 +4982,17 @@ TopoShape& TopoShape::makeElementBSplineFace(
+@@ -4986,9 +4986,17 @@ TopoShape& TopoShape::makeElementBSplineFace(
          auto e4 = mk4.Edge();
  
          ShapeMapper mapper;
@@ -21,7 +21,7 @@
  
          BRep_Builder builder;
          TopoDS_Compound comp;
-@@ -5089,7 +5097,7 @@ TopoShape& TopoShape::makeElementBSplineFace(
+@@ -5093,7 +5101,7 @@ TopoShape& TopoShape::makeElementBSplineFace(
                      Handle(Geom_BSplineCurve) spline
                          = scc.ConvertToBSpline(c_geom, u1, u2, Precision::Confusion());
                      if (spline.IsNull()) {
