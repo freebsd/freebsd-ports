@@ -1,5 +1,5 @@
 PORTNAME=	clang-uml
-DISTVERSION=	0.6.3
+DISTVERSION=	0.7.0
 CATEGORIES=	graphics lang textproc
 
 MAINTAINER=	arrowd@FreeBSD.org
