@@ -8916,6 +8916,7 @@
     SUBDIR += tevent016
     SUBDIR += tevent017
     SUBDIR += tevent0172
+    SUBDIR += tevent0174
     SUBDIR += tex-kpathsea
     SUBDIR += tex-libtexlua
     SUBDIR += tex-libtexluajit
