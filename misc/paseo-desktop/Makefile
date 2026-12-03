@@ -1,6 +1,5 @@
 PORTNAME=	paseo
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
 .include "${.CURDIR}/../paseo/Makefile.common"
 CATEGORIES=	misc
 PKGNAMESUFFIX=	-desktop
@@ -16,7 +15,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 ONLY_FOR_ARCHS=	amd64
 ONLY_FOR_ARCHS_REASON=	lightningcss, used by the Expo web export, has a FreeBSD binary only for amd64
 
-RUN_DEPENDS=	paseo>=${DISTVERSION}<${DISTVERSION}_99:misc/paseo
+RUN_DEPENDS=	paseo>=${PORTVERSION}<${PORTVERSION}_99:misc/paseo
 
 USES=		desktop-file-utils electron:44,run nodejs:build,run npm:npm
 
@@ -102,14 +101,16 @@ do-install:
 		${MV} ${STAGEDIR}${DATADIR}/editor-targets \
 			${STAGEDIR}${DATADIR}/editor-target-icons
 	${INSTALL_DATA} ${WRKSRC}/packages/desktop/assets/icon.png ${STAGEDIR}${DATADIR}
+	# Not piped into the loop below, which would hide a failure.
 	cd ${WRKSRC} && ${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${LOCALBASE}/bin/node \
 		${FILESDIR}/runtime-modules.mjs packages/desktop ${DESKTOP_MODULES} \
-		--exclude @getpaseo/cli @getpaseo/server ${SHARED_MODULES:N@getpaseo} | \
-		while read dir; do \
-			${MKDIR} ${STAGEDIR}${DATADIR}/$${dir} && \
-			${TAR} -cf - -C ${WRKSRC}/$${dir} --exclude ./node_modules . | \
-				${TAR} -xf - -C ${STAGEDIR}${DATADIR}/$${dir}; \
-		done
+		--exclude @getpaseo/cli @getpaseo/client @getpaseo/server \
+		${SHARED_MODULES:N@getpaseo} > ${WRKDIR}/runtime-modules
+	while read dir; do \
+		${MKDIR} ${STAGEDIR}${DATADIR}/$${dir} && \
+		${TAR} -cf - -C ${WRKSRC}/$${dir} --exclude ./node_modules . | \
+			${TAR} -xf - -C ${STAGEDIR}${DATADIR}/$${dir}; \
+	done < ${WRKDIR}/runtime-modules
 	${FIND} ${STAGEDIR}${DATADIR}/dist ${STAGEDIR}${DATADIR}/node_modules \
 		-type f \( -name '*.d.ts' -o -name '*.d.mts' -o -name '*.map' \) \
 		-delete
