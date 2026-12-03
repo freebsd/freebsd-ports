@@ -11,7 +11,7 @@ reporting the subscription ready so config reloads cannot miss the first write.
 +++ packages/core/src/filesystem/watcher.ts
 @@ -8,7 +8,8 @@
  import { isRecord } from "@opencode/util/record"
- import { Cause, Context, Effect, Layer, PubSub, RcMap, Stream } from "effect"
+ import { Cause, Context, Effect, FiberSet, Layer, PubSub, RcMap, Stream } from "effect"
  import { lazy } from "../util/lazy.js"
 -import { watch } from "node:fs"
 +import { readdirSync, rmSync, statSync, watch } from "node:fs"
@@ -19,11 +19,10 @@ reporting the subscription ready so config reloads cannot miss the first write.
  import path from "path"
  import loadBinding from "./watcher-binding.js"
  
-@@ -198,14 +199,126 @@
-     return Context.empty().pipe(Context.add(Service, test), Context.add(Test, test))
+@@ -199,6 +200,100 @@
    }),
  )
-+
+ 
 +function poll(directory: string, names: ReadonlySet<string>, publish: (update: Update) => void): Subscription {
 +  const scan = () => {
 +    const next = new Map<string, string>()
@@ -117,32 +116,35 @@ reporting the subscription ready so config reloads cannot miss the first write.
 +    }
 +  })
 +}
- 
- export const nativeLayer = Layer.succeed(
++
+ export const nativeLayer = Layer.effect(
    Native,
-   Native.of({
-     subscribe: (input) => {
-+      // Bun's parcel subscription path crashes on FreeBSD (N-API thread-safe
-+      // functions). Use the native snapshot API instead, which does not spawn
-+      // a callback thread, and poll the immediate entries from JS.
-+      if (process.platform === "freebsd" && input.type === "directory") {
-+        const native = watcher()
-+        if (!native) {
-+          return Effect.logError("watcher backend not supported", {
-+            directory: input.target,
-+            platform: process.platform,
-+          }).pipe(Effect.as(undefined))
+   Effect.gen(function* () {
+@@ -206,9 +301,27 @@
+     const runFork = yield* FiberSet.makeRuntime()
+     return Native.of({
+       subscribe: (input) => {
++        // Bun's parcel subscription path crashes on FreeBSD (N-API thread-safe
++        // functions). Use the native snapshot API instead, which does not spawn
++        // a callback thread, and poll the immediate entries from JS.
++        if (process.platform === "freebsd" && input.type === "directory") {
++          const native = watcher()
++          if (!native) {
++            return Effect.logError("watcher backend not supported", {
++              directory: input.target,
++              platform: process.platform,
++            }).pipe(Effect.as(undefined))
++          }
++          return snapshotPoller(native, input.target, input.ignore, input.publish)
 +        }
-+        return snapshotPoller(native, input.target, input.ignore, input.publish)
-+      }
-       if (input.type === "file" || input.type === "entries") {
-         const directory = input.type === "file" ? path.dirname(input.target) : input.target
-         const names = new Set(input.type === "file" ? [path.basename(input.target)] : input.names)
-+        // Bun's fs.watch does not deliver events for missing entries on FreeBSD.
-+        // Poll the containing directory instead of using a native addon.
-+        if (process.platform === "freebsd") {
-+          return Effect.sync(() => poll(directory, names, input.publish))
-+        }
-         return Effect.try({
-           try: () =>
-             watch(directory, { recursive: false }, (_event, file) => {
+         if (input.type === "file" || input.type === "entries") {
+           const directory = input.type === "file" ? path.dirname(input.target) : input.target
+           const names = new Set(input.type === "file" ? [path.basename(input.target)] : input.names)
++          // Bun's fs.watch does not deliver events for missing entries on FreeBSD.
++          // Poll the containing directory instead of using a native addon.
++          if (process.platform === "freebsd") {
++            return Effect.sync(() => poll(directory, names, input.publish))
++          }
+           return Effect.try({
+             try: () =>
+               watch(directory, { recursive: false }, (_event, file) => {
