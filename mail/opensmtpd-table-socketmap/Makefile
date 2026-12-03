@@ -6,7 +6,7 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	Socketmap table for OpenSMTPD
 WWW=		https://github.com/opensmtpd/table-socketmap
 
-LICENSE=	ISCL
+LICENSE=	ISC
 
 USES=		autoreconf localbase
 GNU_CONFIGURE=	yes

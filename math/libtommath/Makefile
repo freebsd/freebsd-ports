@@ -9,7 +9,7 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	Comprehensive, modular, and portable mathematical routines
 WWW=		https://libtom.net/
 
-LICENSE=	UNLICENSE
+LICENSE=	Unlicense
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		cmake:testing cpe tar:xz

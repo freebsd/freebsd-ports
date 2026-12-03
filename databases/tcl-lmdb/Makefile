@@ -10,7 +10,7 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	Tcl interface to the Lightning Memory-Mapped Database
 WWW=		https://github.com/ray2501/tcl-lmdb
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 
 LIB_DEPENDS=	liblmdb0.so:databases/lmdb0
 

@@ -9,7 +9,7 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	Scheme-to-C compiler
 WWW=		https://www.call-cc.org/
 
-LICENSE=	BSD3CLAUSE PD
+LICENSE=	BSD-3-Clause PD
 LICENSE_COMB=	multi
 LICENSE_FILE=	${WRKSRC}/LICENSE
 

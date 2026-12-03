@@ -10,7 +10,7 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	DSCM with built-in wiki, http interface and server, tickets database
 WWW=		https://fossil-scm.org/
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause-Views
 LICENSE_FILE=	${WRKSRC}/COPYRIGHT-BSD2.txt
 
 USES=		cpe ssl

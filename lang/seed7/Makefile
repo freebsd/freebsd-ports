@@ -10,7 +10,7 @@ WWW=		https://seed7.sourceforge.net/
 
 # The interpreter and the example programs use the GPL license, while the
 # runtime library uses the LGPL license.
-LICENSE=	GPLv2 LGPL21
+LICENSE=	GPL-2.0-only LGPL-2.1-only
 LICENSE_COMB=	multi
 
 ONLY_FOR_ARCHS=	amd64 armv7 i386 powerpc powerpc64 powerpc64le

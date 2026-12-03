@@ -9,6 +9,7 @@ COMMENT=	Minimal Lisp interpreter with a focus on simplicity
 WWW=		https://picolisp.com
 
 LICENSE=	MIT
+LICENSE_FILE=	${WRKSRC}/COPYING
 
 ONLY_FOR_ARCHS=	amd64
 

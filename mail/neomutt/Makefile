@@ -7,7 +7,7 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	Bringing together all the Mutt Code
 WWW=		https://neomutt.org
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
 RUN_DEPENDS=	${LOCALBASE}/etc/mime.types:misc/mime-support \

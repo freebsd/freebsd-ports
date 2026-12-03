@@ -10,7 +10,7 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	Roundcube CardDAV plugin
 WWW=		https://github.com/mstilkerich/rcmcarddav
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 BUILD_DEPENDS=	roundcube${PHP_PKGNAMESUFFIX}>=1.5:mail/roundcube@${PHP_FLAVOR}
 RUN_DEPENDS=	roundcube${PHP_PKGNAMESUFFIX}>=1.5:mail/roundcube@${PHP_FLAVOR}
