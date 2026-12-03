@@ -1,6 +1,5 @@
 PORTNAME=	boringssl
-DISTVERSION=	0.20261020.0
-PORTREVISION=	2
+DISTVERSION=	0.20261105.0
 CATEGORIES=	security
 EXTRACT_ONLY=	${GH_ACCOUNT}-${PORTNAME}-${DISTVERSION}_GH0.tar.gz
 
@@ -30,6 +29,12 @@ MAKE_ENV+=	GOFLAGS=-mod=readonly \
 		GOPROXY=file://${DISTDIR}
 TEST_ENV+=	GOFLAGS=-mod=readonly \
 		GOPROXY=file://${DISTDIR}
+
+OPTIONS_DEFINE=	DISABLE_DEATHTESTS
+OPTIONS_DEFAULT=
+DISABLE_DEATHTESTS_DESC=	Disable death tests run (core dumped)
+DISABLE_DEATHTESTS_EXTRA_PATCHES=	${PATCHDIR}/extra-patch-crypto_bytestring_bytestring__test.cc \
+				${PATCHDIR}/extra-patch-ssl_span__test.cc
 
 .include <bsd.port.pre.mk>
 
