@@ -12,7 +12,7 @@ WWW=		https://www.opencsg.org/
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/copying.txt
 
-USES=		cmake compiler:c++11-lang gl qt:5
+USES=		cmake compiler:c++11-lang gl
 USE_GL=		gl glu glut
 USE_LDCONFIG=	yes
 USE_QT=		opengl
