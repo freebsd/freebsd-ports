@@ -1,7 +1,6 @@
 PORTNAME=	consul
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.1.0
-PORTREVISION=	2
+DISTVERSION=	2.1.1
 CATEGORIES=	sysutils
 MASTER_SITES=	https://raw.githubusercontent.com/hashicorp/consul/${DISTVERSIONFULL}/
 DISTFILES=	go.mod \
@@ -15,8 +14,10 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Service discovery and configuration made easy
 WWW=		https://www.consul.io/
 
-LICENSE=	MPL20
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE=	BUSL-1.1 MPL-2.0
+LICENSE_COMB=	multi
+LICENSE_FILE_BUSL-1.1=	${WRKSRC}/LICENSE
+LICENSE_FILE_MPL-2.0=	${WRKSRC}/api/LICENSE
 
 USES=		cpe go:modules
 CPE_VENDOR=	hashicorp
@@ -44,7 +45,7 @@ CONSUL_USER?=	consul
 CONSUL_GROUP?=	consul
 CONSUL_DBDIR?=	/var/db/${PORTNAME}
 
-GITID=		881572b
+GITID=		294ca16
 
 # Bring DISTINFO_FILE into scope so we can get the timestamp.
 .include <bsd.port.pre.mk>
