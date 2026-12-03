@@ -1,0 +1,10 @@
+--- src/Agent.Service/Windows/AgentService.csproj.orig	2026-11-30 16:21:49 UTC
++++ src/Agent.Service/Windows/AgentService.csproj
+@@ -12,7 +12,6 @@
+     <SignAssembly>true</SignAssembly>
+     <AssemblyOriginatorKeyFile>..\..\FinalPublicKey.snk</AssemblyOriginatorKeyFile>
+     <DelaySign>true</DelaySign>
+-    <TargetFrameworkVersion>v4.7.1</TargetFrameworkVersion>
+     <FileAlignment>512</FileAlignment>
+     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+     <ApplicationIcon>..\..\Misc\layoutbin\azure-pipelines-agent.ico</ApplicationIcon>

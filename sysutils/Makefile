@@ -78,6 +78,7 @@
     SUBDIR += autorestic
     SUBDIR += awslim
     SUBDIR += azure-agent
+    SUBDIR += azure-pipelines-agent
     SUBDIR += b2sum
     SUBDIR += b3sum
     SUBDIR += b43-fwcutter
