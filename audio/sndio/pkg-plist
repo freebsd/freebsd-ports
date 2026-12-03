@@ -25,6 +25,7 @@ share/man/man3/sio_initpar.3.gz
 share/man/man3/sio_nfds.3.gz
 share/man/man3/sio_onmove.3.gz
 share/man/man3/sio_onvol.3.gz
+share/man/man3/sio_onxrun.3.gz
 share/man/man3/sio_open.3.gz
 share/man/man3/sio_pollfd.3.gz
 share/man/man3/sio_read.3.gz
