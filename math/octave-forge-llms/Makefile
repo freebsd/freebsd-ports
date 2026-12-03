@@ -1,6 +1,6 @@
 PORTNAME=	octave-forge-llms
 DISTVERSIONPREFIX=	release-
-DISTVERSION=	0.2.1
+DISTVERSION=	0.3.0
 CATEGORIES=	math
 
 MAINTAINER=	stephen@FreeBSD.org
