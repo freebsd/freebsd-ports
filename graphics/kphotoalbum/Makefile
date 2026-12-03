@@ -1,6 +1,5 @@
 PORTNAME=	kphotoalbum
-DISTVERSION=	6.1.0
-PORTREVISION=	1
+DISTVERSION=	6.2.0
 CATEGORIES=	graphics kde
 MASTER_SITES=	KDE/stable/${PORTNAME}/${PORTVERSION}/
 DIST_SUBDIR=	KDE
@@ -18,7 +17,7 @@ USES=		cmake compiler:c++17-lang desktop-file-utils gettext-tools \
 		gl jpeg kde:6 pkgconfig qt:6 shebangfix tar:xz xorg
 USE_GL=		opengl
 USE_KDE=	archive colorscheme completion config configwidgets coreaddons \
-		guiaddons i18n iconthemes jobwidgets kio libkdcraw phonon \
+		guiaddons i18n iconthemes jobwidgets kio libkdcraw \
 		purpose service sonnet textwidgets widgetsaddons xmlgui \
 		ecm:build
 USE_QT=		5compat base
@@ -26,6 +25,8 @@ USE_XORG=	x11
 
 SHEBANG_FILES=	scripts/kpa-backup.sh \
 		scripts/open-raw.pl
+
+CMAKE_ON=	CMAKE_DISABLE_FIND_PACKAGE_Phonon4Qt6
 
 OPTIONS_DEFINE=		MARBLE
 OPTIONS_DEFAULT=	MARBLE
