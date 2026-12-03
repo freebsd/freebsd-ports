@@ -1,27 +1,29 @@
---- internal/staticsources/handler.go.orig	2025-08-16 07:32:58 UTC
+--- internal/staticsources/handler.go.orig	2026-12-02 17:12:35 UTC
 +++ internal/staticsources/handler.go
-@@ -13,7 +13,7 @@ import (
- 	"github.com/bluenviron/mediamtx/internal/logger"
+@@ -16,7 +16,7 @@ import (
  	sshls "github.com/bluenviron/mediamtx/internal/staticsources/hls"
+ 	ssmoq "github.com/bluenviron/mediamtx/internal/staticsources/moq"
  	ssmpegts "github.com/bluenviron/mediamtx/internal/staticsources/mpegts"
 -	ssrpicamera "github.com/bluenviron/mediamtx/internal/staticsources/rpicamera"
 +//	ssrpicamera "github.com/bluenviron/mediamtx/internal/staticsources/rpicamera"
  	ssrtmp "github.com/bluenviron/mediamtx/internal/staticsources/rtmp"
  	ssrtp "github.com/bluenviron/mediamtx/internal/staticsources/rtp"
  	ssrtsp "github.com/bluenviron/mediamtx/internal/staticsources/rtsp"
-@@ -146,12 +146,12 @@ func (s *Handler) Initialize() {
- 			Parent:      s,
+@@ -189,13 +189,13 @@ func (s *Handler) Initialize() {
+ 			Parent:            s,
  		}
  
 -	case s.Conf.Source == "rpiCamera":
 -		s.instance = &ssrpicamera.Source{
--			RTPMaxPayloadSize: s.RTPMaxPayloadSize,
+-			UDPMaxPayloadSize: s.UDPMaxPayloadSize,
+-			RTSPEncryption:    s.RTSPEncryption,
 -			LogLevel:          s.LogLevel,
 -			Parent:            s,
 -		}
 +//	case s.Conf.Source == "rpiCamera":
 +//		s.instance = &ssrpicamera.Source{
-+//			RTPMaxPayloadSize: s.RTPMaxPayloadSize,
++//			UDPMaxPayloadSize: s.UDPMaxPayloadSize,
++//			RTSPEncryption:    s.RTSPEncryption,
 +//			LogLevel:          s.LogLevel,
 +//			Parent:            s,
 +//		}

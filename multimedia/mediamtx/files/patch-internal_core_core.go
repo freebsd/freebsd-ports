@@ -1,6 +1,6 @@
---- internal/core/core.go.orig	2026-09-06 07:05:41 UTC
+--- internal/core/core.go.orig	1979-11-29 23:00:00 UTC
 +++ internal/core/core.go
-@@ -38,7 +38,7 @@ import (
+@@ -39,7 +39,7 @@ import (
  	"github.com/bluenviron/mediamtx/internal/servers/rtsp"
  	"github.com/bluenviron/mediamtx/internal/servers/srt"
  	"github.com/bluenviron/mediamtx/internal/servers/webrtc"
@@ -9,7 +9,7 @@
  )
  
  //go:generate go run ./versiongetter
-@@ -162,8 +162,8 @@ var cli struct {
+@@ -197,8 +197,8 @@ var cli struct {
  var cli struct {
  	Confpath     string `arg:"" default:""`
  	Version      bool   `help:"print version"`
@@ -20,7 +20,7 @@
  	ValidateConf string `help:"check whether a configuration file is valid" placeholder:"path"`
  }
  
-@@ -263,17 +263,17 @@ func New(args []string) (*Core, bool) {
+@@ -273,17 +273,17 @@ func New(args []string) (*Core, bool) {
  	if cli.Version {
  		oneShotCount++
  	}
@@ -45,7 +45,7 @@
  		return nil, false
  	}
  
-@@ -282,27 +282,27 @@ func New(args []string) (*Core, bool) {
+@@ -292,27 +292,27 @@ func New(args []string) (*Core, bool) {
  		os.Exit(0)
  	}
  
