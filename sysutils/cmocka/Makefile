@@ -1,7 +1,7 @@
 PORTNAME=	cmocka
-DISTVERSION=	2.0.2
+DISTVERSION=	2.0.4
 CATEGORIES=	sysutils
-MASTER_SITES=	https://cmocka.org/files/${PORTVERSION:R}/
+MASTER_SITES=	https://cmocka.org/files/${DISTVERSION:R}/
 
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Unit testing framework for C with support for mock objects
