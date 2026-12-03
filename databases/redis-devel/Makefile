@@ -1,25 +1,22 @@
 PORTNAME=	redis
-DISTVERSION=	8.10.3.20261031
-PORTREVISION=	1
+DISTVERSION=	8.12.0.20261130
 CATEGORIES=	databases
 PKGNAMESUFFIX=	-devel
 
-MAINTAINER=	bofh@freebsd.org
+MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Persistent key-value database with built-in net interface
 WWW=		https://redis.io/
 
-LICENSE=	AGPLv3 RSALv2 SSPLv1
+LICENSE=	AGPL-3.0-only LicenseRef-RSALv2-Redis SSPL-1.0
 LICENSE_COMB=	dual
-LICENSE_NAME_RSALv2=	Redis Source Available License v2
-LICENSE_NAME_SSPLv1=	Server Side Public License v1
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
-LICENSE_PERMS_RSALv2=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
-LICENSE_PERMS_SSPLv1=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
+LICENSE_NAME_LicenseRef-RSALv2-Redis=	Redis Source Available License v2
+LICENSE_PERMS_LicenseRef-RSALv2-Redis= dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 USES=		compiler:c11 cpe gmake tcl:test pkgconfig
 CPE_VENDOR=	redislabs
 USE_GITHUB=	yes
-GH_TAGNAME=	6a5fee675
+GH_TAGNAME=	7b4fa0517
 USE_RC_SUBR=	redis sentinel
 
 MAKE_ENV=	OPTIMIZATION= \
