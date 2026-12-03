@@ -11,6 +11,10 @@ WWW=		https://mevislab.github.io/pythonqt/ \
 LICENSE=	LGPL21
 LICENSE_FILE=	${WRKSRC}/COPYING
 
+https://github.com/MeVisLab/pythonqt/issues/370
+https://github.com/MeVisLab/pythonqt/pull/376 may be a fix, but I could not verify at time of testing and will follow up
+BROKEN=		Does not build with Qt 6.12
+
 USES=		gettext-runtime gl python qmake qt:6
 USE_QT=		base declarative multimedia positioning svg webchannel webengine tools:build
 USE_GL=		gl
