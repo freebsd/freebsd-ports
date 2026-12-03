@@ -1,5 +1,6 @@
 PORTNAME=	Encode-Punycode
-PORTVERSION=	1.002
+DISTVERSION=	1.002
+PORTREVISION=	1
 CATEGORIES=	converters perl5
 MASTER_SITES=	CPAN
 PKGNAMEPREFIX=	p5-
@@ -9,6 +10,9 @@ COMMENT=	Encode plugin for Punycode
 WWW=		https://metacpan.org/release/Encode-Punycode
 
 LICENSE=	GPLv1
+
+DEPRECATED=	Thin wrapper around Net::IDN::Punycode, use textproc/p5-Net-IDN-Encode instead
+EXPIRATION_DATE=	2027-01-02
 
 BUILD_DEPENDS=	${RUN_DEPENDS} \
 		p5-Test-NoWarnings>=0:devel/p5-Test-NoWarnings
