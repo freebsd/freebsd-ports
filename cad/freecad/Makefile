@@ -1,6 +1,5 @@
 PORTNAME=	FreeCAD
-DISTVERSION=	1.1.4
-PORTREVISION=	4
+DISTVERSION=	26.3
 CATEGORIES=	cad
 
 MAINTAINER=	cmt@FreeBSD.org
@@ -13,12 +12,13 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 CONFLICTS_INSTALL=	freecad-devel # bin/FreeCAD
 
 BUILD_DEPENDS=	doxygen:devel/doxygen \
-		pybind11-config:devel/py-pybind11@${PY_FLAVOR} \
+		pybind11>0:devel/pybind11 \
 		${PYTHON_PKGNAMEPREFIX}pyside6-tools>0:devel/pyside6-tools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pivy>0:graphics/py-pivy@${PY_FLAVOR} \
 		${PYTHON_SITELIBDIR}/matplotlib/__init__.py:math/py-matplotlib@${PY_FLAVOR} \
 		microsoft-gsl>0:devel/microsoft-gsl \
 		googletest>0:devel/googletest \
+		${PYTHON_PKGNAMEPREFIX}lark>0:devel/py-lark@${PY_FLAVOR} \
 		swig:devel/swig
 LIB_DEPENDS=	libexpat.so:textproc/expat2 \
 		libyaml-cpp.so:devel/yaml-cpp \
@@ -43,7 +43,9 @@ LIB_DEPENDS=	libexpat.so:textproc/expat2 \
 		libspnav.so:misc/libspnav
 
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pivy>0:graphics/py-pivy@${PY_FLAVOR} \
-		${PYTHON_SITELIBDIR}/matplotlib/__init__.py:math/py-matplotlib@${PY_FLAVOR}
+		${PYTHON_SITELIBDIR}/matplotlib/__init__.py:math/py-matplotlib@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}defusedxml>0:devel/py-defusedxml@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}lark>0:devel/py-lark@${PY_FLAVOR}
 
 PORTSCOUT=	limit:^[0-9\.]*$$
 
@@ -55,8 +57,8 @@ GH_ACCOUNT=	FreeCAD:ondselsolver \
 		FreeCAD:addonmgr
 GH_PROJECT=	OndselSolver:ondselsolver \
 		AddonManager:addonmgr
-GH_TAGNAME=	30e9b64e8bf881d438d4b88834f9ba3674865418:ondselsolver \
-		937b6877239dc78ef59eeefe8099e5f14243eda1:addonmgr
+GH_TAGNAME=	4be80eef02a3486cda0d78f3ccbb308d207a9639:ondselsolver \
+		745c1b1ebc8bc684439210c5fa237d2c6287153b:addonmgr
 GH_SUBDIR=	src/3rdParty/OndselSolver:ondselsolver \
 		src/Mod/AddonManager:addonmgr
 USE_XORG=	ice sm x11 xext xt
@@ -87,13 +89,13 @@ CMAKE_ARGS+=	-DOCC_INCLUDE_DIR="${LOCALBASE}/include/OpenCASCADE" \
 		-DFREECAD_USE_EXTERNAL_FMT="ON" \
 		-DFREECAD_CREATE_MAC_APP="OFF" \
 		-DFREECAD_FREECAD_LIBPACK_USE="OFF" \
+		-DFREECAD_USE_EXTERNAL_COIN_PIVY="ON" \
 		-DFREECAD_USE_EXTERNAL_KDL="OFF" \
 		-DFREECAD_USE_EXTERNAL_SMESH="OFF" \
 		-DFREECAD_USE_FREETYPE="ON" \
 		-DFREECAD_USE_PYBIND11="ON" \
 		-DUSE_CUDA="OFF" \
 		-DUSE_OPENCV="OFF" \
-		-Dpybind11_DIR="${PYTHON_SITELIBDIR}/pybind11/share/cmake/pybind11" \
 		-DHDF5_CFLAGS="-I${LOCALBASE}/include" \
 		-DHDF5_FOUND=TRUE \
 		-DHDF5_VERSION="1.12.2" \
