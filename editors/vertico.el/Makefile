@@ -1,6 +1,5 @@
 PORTNAME=	vertico.el
-DISTVERSION=	2.10
-PORTREVISION=	1
+DISTVERSION=	2.15
 CATEGORIES=	editors elisp
 
 MAINTAINER=	patmaddox@FreeBSD.org
