@@ -1,3 +1,37 @@
+  <vuln vid="e4b216ea-ecf4-11f1-9f1e-00a0980083d7">
+    <topic>Zstandard -- Sensitive Information in Resource Not Removed Before Reuse (CWE-226)</topic>
+    <affects>
+    <package>
+	<name>zstd</name>
+	<range><ge>1.5.1</ge><lt>1.6.0</lt></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>https://www.facebook.com/security/advisories/cve-2026-124851 reports:</p>
+	<blockquote cite="https://www.facebook.com/security/advisories/cve-2026-124851">
+	  <p>An information disclosure vulnerability in Zstandard versions 1.5.1
+	  through 1.5.7 allows specially crafted compressed data to expose the
+	  contents of an internal buffer through decompressed output. The
+	  buffer is 64 KiB in the default configuration and may contain
+	  uninitialized memory or literals from earlier decompressions
+	  performed using the same decompression context. An attacker who can
+	  submit compressed data and observe the resulting output can recover
+	  the buffer's contents.
+	  </p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-124851</cvename>
+      <url>https://cveawg.mitre.org/api/cve/CVE-2026-124851</url>
+    </references>
+    <dates>
+      <discovery>2026-11-23</discovery>
+      <entry>2026-11-30</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="426eeccc-ed3f-11f1-8ead-93299b7f89e8">
     <topic>qt6-webengine -- multiple vulnerabilities</topic>
     <affects>
