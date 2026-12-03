@@ -1,6 +1,5 @@
 PORTNAME=	orderless.el
-DISTVERSION=	1.7
-PORTREVISION=	1
+DISTVERSION=	1.8
 CATEGORIES=	editors elisp
 
 MAINTAINER=	patmaddox@FreeBSD.org
