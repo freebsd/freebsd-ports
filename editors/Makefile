@@ -43,6 +43,7 @@
     SUBDIR += elementary-code
     SUBDIR += emacs
     SUBDIR += emacs-devel
+    SUBDIR += embark
     SUBDIR += encryptpad
     SUBDIR += enter-tex
     SUBDIR += featherpad
