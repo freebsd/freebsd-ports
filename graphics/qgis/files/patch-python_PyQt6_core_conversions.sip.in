@@ -1,0 +1,22 @@
+Fix build with PyQt >= 6.12.0
+
+Ref: https://github.com/qgis/QGIS/pull/68119/
+
+--- python/PyQt6/core/conversions.sip.in.orig	2026-11-20 12:26:43 UTC
++++ python/PyQt6/core/conversions.sip.in
+@@ -2227,6 +2227,7 @@ template<TYPE>
+ %End
+ };
+ 
++%If (SIP_NEEDS_CONVERSION_QMAP_INT_INT)
+ %MappedType QMap<int, int>
+ {
+   %TypeHeaderCode
+@@ -2304,6 +2305,7 @@ template<TYPE>
+   return sipGetState(sipTransferObj);
+   %End
+ };
++%End
+ 
+ template<TYPE1, TYPE2>
+ %MappedType QMap<TYPE1, TYPE2*>
