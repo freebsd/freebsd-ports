@@ -92,7 +92,7 @@ _QT6_MASTER_SITES+=		LOCAL/kde/KDE/Qt/${_QT_VERSION}:maven
 # www/qt6-webengine (and print/qt6-pdf) may ship a mid-cycle Chromium
 # security rollup tarball hosted locally.
 .  if ${_QT_DIST} == webengine && defined(SECURITY_ROLLUP_REV)
-_QT6_MASTER_SITES+=		LOCAL/kde/KDE/Qt/${QT6_WEBENGINE_VERSION}:rollup
+_QT6_MASTER_SITES+=		LOCAL/kde/KDE/Qt/qtwebengine/${QT6_WEBENGINE_VERSION}:rollup
 .  endif
 # As of Qt 6.12.0, QtWebEngine is a separate project
 .  if ${_QT_DIST} == webengine
