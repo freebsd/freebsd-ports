@@ -1,6 +1,5 @@
 PORTNAME=	consult.el
-DISTVERSION=	3.6
-PORTREVISION=	1
+DISTVERSION=	3.10
 CATEGORIES=	editors elisp
 
 MAINTAINER=	patmaddox@FreeBSD.org
