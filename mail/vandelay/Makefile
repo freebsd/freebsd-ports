@@ -7,12 +7,12 @@ MAINTAINER=	jsi@jules.de
 COMMENT=	JMAP account migration and backup utility
 WWW=		https://github.com/stalwartlabs/vandelay
 
-LICENSE=		AGPLv3 SELv2
-LICENSE_COMB=		dual
-LICENSE_NAME_SELv2=	Stalwart Enterprise License 2.0
-LICENSE_FILE_AGPLv3=	${WRKSRC}/LICENSES/AGPL-3.0-only.txt
-LICENSE_FILE_SELv2=	${WRKSRC}/LICENSES/LicenseRef-SEL.txt
-LICENSE_PERMS_SELv2=	none
+LICENSE=			AGPL-3.0-only LicenseRef-SEL
+LICENSE_COMB=			dual
+LICENSE_NAME_LicenseRef-SEL=	Stalwart Enterprise License 2.0
+LICENSE_FILE_AGPL-3.0-only=	${WRKSRC}/LICENSES/AGPL-3.0-only.txt
+LICENSE_FILE_LicenseRef-SEL=	${WRKSRC}/LICENSES/LicenseRef-SEL.txt
+LICENSE_PERMS_LicenseRef-SEL=	none
 
 USES=		cargo pkgconfig sqlite
 USE_GITHUB=	yes
