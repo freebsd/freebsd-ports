@@ -6,8 +6,10 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	System dedicated to the visualization of huge graphs
 WWW=		https://tulip.labri.fr/
 
-LICENSE=	LGPL3
-LICENSE_FILE=	${WRKSRC}/COPYING.LESSER
+LICENSE=	LGPL-3.0-only GPL-3.0-only
+LICENSE_COMB=	multi
+LICENSE_FILE_LGPL-3.0-only=	${WRKSRC}/COPYING.LESSER
+LICENSE_FILE_GPL-3.0-only=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}sip>=0:devel/py-sip@${PY_FLAVOR}
 LIB_DEPENDS=	libfreetype.so:print/freetype2 \

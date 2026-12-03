@@ -7,7 +7,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Query port information with every combination of OPTIONS
 WWW=		https://foss.heptapod.net/bsdutils/panopticum
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 USES=		cabal
 

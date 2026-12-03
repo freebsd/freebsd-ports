@@ -8,7 +8,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Fast AppStream metadata generator
 WWW=		https://github.com/ximion/appstream-generator
 
-LICENSE=	LGPL3
+LICENSE=	LGPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	nlohmann-json>=3:devel/nlohmann-json \

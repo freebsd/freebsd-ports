@@ -7,7 +7,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Poll/select dumper for FreeBSD
 WWW=		https://github.com/kostikbel/pollinfo
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 
 USES=		cargo
 

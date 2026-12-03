@@ -5,7 +5,7 @@ CATEGORIES=	devel
 MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Linux userspace headers compatibility shim
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 LICENSE_FILE=	${WRKSRC}/COPYRIGHT
 
 TEST_DEPENDS=	cmake:devel/cmake-core

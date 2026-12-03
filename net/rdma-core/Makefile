@@ -7,10 +7,10 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Remote Direct Memory Access core userspace libraries and daemons
 WWW=		https://github.com/linux-rdma/rdma-core
 
-LICENSE=	BSD2CLAUSE GPLv2
+LICENSE=	BSD-2-Clause GPL-2.0-only
 LICENSE_COMB=	dual
-LICENSE_FILE_BSD2CLAUSE=	${WRKSRC}/COPYING.BSD_MIT
-LICENSE_FILE_GPLv2=		${WRKSRC}/COPYING.GPL2
+LICENSE_FILE_BSD-2-Clause=	${WRKSRC}/COPYING.BSD_MIT
+LICENSE_FILE_GPL-2.0-only=	${WRKSRC}/COPYING.GPL2
 
 BUILD_DEPENDS=	linuxapi>=g:devel/linuxapi
 LIB_DEPENDS=	libepoll-shim.so:devel/libepoll-shim \

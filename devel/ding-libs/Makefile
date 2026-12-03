@@ -7,10 +7,10 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Collection of useful libraries for developers
 WWW=		https://github.com/SSSD/ding-libs/
 
-LICENSE=	GPLv3+ LGPL3+
+LICENSE=	GPL-3.0-or-later LGPL-3.0-or-later
 LICENSE_COMB=	multi
-LICENSE_FILE_GPLv3+ =	${WRKSRC}/COPYING
-LICENSE_FILE_LGPL3+ =	${WRKSRC}/COPYING.LESSER
+LICENSE_FILE_GPL-3.0-or-later=	${WRKSRC}/COPYING
+LICENSE_FILE_LGPL-3.0-or-later=	${WRKSRC}/COPYING.LESSER
 
 USES=		iconv gettext-runtime libtool localbase pkgconfig
 USE_LDCONFIG=	yes

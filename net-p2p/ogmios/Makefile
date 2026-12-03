@@ -10,7 +10,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	WebSockets API to Cardano Ouroboros' mini-protocols
 WWW=		https://ogmios.dev/
 
-LICENSE=	MPL20
+LICENSE=	MPL-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libsecp256k1.so:math/secp256k1 \

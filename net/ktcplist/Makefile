@@ -7,7 +7,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	List tcp connections with KTLS offload
 WWW=		https://github.com/kostikbel/ktcplist
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 
 USES=		cargo
 

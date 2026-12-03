@@ -10,7 +10,7 @@ PATCH_SITES=	https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/
 PATCHFILES=	db8bb8d489c55f9e8993c1c77c11e11268ef55dc.patch:-p1
 
 LICENSE=	MIT
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	v4l_compat>0:multimedia/v4l_compat \
 		${LOCALBASE}/include/fftw3.f:math/fftw3

@@ -9,7 +9,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Changeset Evolution with Mercurial
 WWW=		https://wiki.mercurial-scm.org/EvolveExtension
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \

@@ -8,7 +8,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Whole Program LLVM: wllvm ported to Go
 WWW=		https://github.com/SRI-CSL/gllvm
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		go

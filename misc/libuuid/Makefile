@@ -7,7 +7,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Library to generate or parse 128-bit Universally Unique IDs (UUIDs)
 WWW=		https://github.com/util-linux/util-linux
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause-Tso
 LICENSE_FILE=	${WRKSRC}/Documentation/licenses/COPYING.BSD-3-Clause
 
 USES=		bison meson pkgconfig tar:xz

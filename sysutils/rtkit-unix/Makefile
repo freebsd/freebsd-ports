@@ -6,7 +6,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	C++/Qt implementation of the org.freedesktop.RealtimeKit1 D-Bus interface
 WWW=		https://github.com/arrowd/rtkit-unix/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libpolkit-qt6-core-1.so:sysutils/polkit-qt-1@qt6

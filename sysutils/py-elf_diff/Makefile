@@ -9,7 +9,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Tool to Compare Elf Binaries
 WWW=		https://github.com/noseglasses/elf_diff
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools-git>0:devel/py-setuptools-git@${PY_FLAVOR} \

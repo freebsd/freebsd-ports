@@ -8,7 +8,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Free and Open Source Reverse Engineering Platform
 WWW=		https://cutter.re/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyaml>=23.5.9:textproc/py-pyaml@${PY_FLAVOR}

@@ -8,7 +8,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Haskell code font with monospaced ligatures
 WWW=		https://github.com/i-tu/Hasklig
 
-LICENSE=	OFL11
+LICENSE=	OFL-1.1
 
 USES=		fonts zip
 NO_BUILD=	yes

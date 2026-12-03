@@ -9,7 +9,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	PostgreSQL-driven Cardano blockchain data tool
 WWW=		https://cardano.org/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 BUILD_DEPENDS=	ghc-9.8.4:lang/ghc98 \
 		protoc:devel/protobuf

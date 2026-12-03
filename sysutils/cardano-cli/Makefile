@@ -10,7 +10,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Command line management tool for Cardano node
 WWW=		https://cardano.org/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 NOT_FOR_ARCHS=	i386

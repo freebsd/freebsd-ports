@@ -8,7 +8,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Neighbor discovery library
 WWW=		https://github.com/jpirko/libndp
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		autoreconf cpe libtool

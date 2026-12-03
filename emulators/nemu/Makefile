@@ -7,7 +7,8 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Ncurses UI for QEMU
 WWW=		https://github.com/nemuTUI/nemu
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libudev.so:devel/libudev-devd \
 		libjson-c.so:devel/json-c

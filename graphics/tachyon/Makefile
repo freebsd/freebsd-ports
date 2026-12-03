@@ -8,7 +8,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Multiproccess ray tracing system
 WWW=		http://jedi.ks.uiuc.edu/~johns/raytracer/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/Copyright
 
 ALL_TARGET=	bsd

@@ -6,7 +6,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Platform independent Qt API for storing passwords
 WWW=		https://github.com/frankosterfeld/qtkeychain
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		cmake compiler:c++11-lang localbase:ldflags pkgconfig qt:6

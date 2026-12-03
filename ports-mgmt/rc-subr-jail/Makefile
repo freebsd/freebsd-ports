@@ -9,7 +9,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Shell library to help writing RC scripts with jail support
 WWW=		https://cgit.freebsd.org/ports/tree/ports-mgmt/rc-subr-jail
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 NO_ARCH=	yes
 NO_BUILD=	yes

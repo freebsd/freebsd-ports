@@ -13,7 +13,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Graphical tool for developing on containers and Kubernetes
 WWW=		https://podman-desktop.io/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 ONLY_FOR_ARCHS=	amd64
 

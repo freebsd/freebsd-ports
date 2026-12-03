@@ -8,8 +8,10 @@ MAINTAINER=		arrowd@FreeBSD.org
 COMMENT=		Interactive C++ Interpreter Based on LLVM and Clang Libs
 WWW=			https://root.cern/cling/
 
-LICENSE=		NCSA
-LICENSE_FILE=		${WRKSRC}/LICENSE.TXT
+LICENSE=		NCSA LGPL-2.1-only
+LICENSE_COMB=		dual
+LICENSE_FILE_NCSA=	${WRKSRC}/LICENSE.TXT
+LICENSE_FILE_LGPL-2.1-only=${WRKSRC}/LICENSE.TXT
 
 USES=		cmake gnome
 USE_GNOME=	libxml2

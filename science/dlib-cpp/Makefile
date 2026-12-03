@@ -8,7 +8,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Machine learning framework written in C++
 WWW=		http://dlib.net
 
-LICENSE=	BSL
+LICENSE=	BSL-1.0
 LICENSE_FILE=	${WRKSRC}/dlib/LICENSE.txt
 
 LIB_DEPENDS=	libpng.so:graphics/png \

@@ -13,7 +13,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Application to design electric diagrams
 WWW=		https://qelectrotech.org/
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	vulkan-headers>0:graphics/vulkan-headers

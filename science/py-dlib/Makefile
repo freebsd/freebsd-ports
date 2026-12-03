@@ -8,7 +8,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Machine learning framework written in C++ (python bindings)
 WWW=		http://dlib.net
 
-LICENSE=	BSL
+LICENSE=	BSL-1.0
 LICENSE_FILE=	${WRKSRC}/dlib/LICENSE.txt
 
 BUILD_DEPENDS=		${PYTHON_PKGNAMEPREFIX}packaging>0:devel/py-packaging@${PY_FLAVOR}

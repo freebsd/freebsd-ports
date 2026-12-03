@@ -8,10 +8,10 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Middleware library to access a smart card using SCard API (PC/SC)
 WWW=		https://pcsclite.apdu.fr/
 
-LICENSE=	BSD3CLAUSE GPLv3+
+LICENSE=	BSD-3-Clause GPL-3.0-or-later
 LICENSE_COMB=	multi
-LICENSE_FILE_BSD3CLAUSE=	${WRKSRC}/COPYING
-LICENSE_FILE_GPLv3+ =		${WRKSRC}/GPL-3.0.txt
+LICENSE_FILE_BSD-3-Clause=	${WRKSRC}/COPYING
+LICENSE_FILE_GPL-3.0-or-later=	${WRKSRC}/GPL-3.0.txt
 
 USES=		meson perl5 pkgconfig python:env shebangfix tar:xz
 USE_LDCONFIG=	yes
