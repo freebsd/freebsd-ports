@@ -101,6 +101,7 @@
     SUBDIR += corosync3
     SUBDIR += courier-authlib-ldap
     SUBDIR += courier-sox
+    SUBDIR += cppserver
     SUBDIR += cppzmq
     SUBDIR += croc
     SUBDIR += cryptcat
