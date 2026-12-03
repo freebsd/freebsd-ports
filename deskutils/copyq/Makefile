@@ -1,5 +1,6 @@
 PORTNAME=	copyq
 DISTVERSION=	17.0.0
+PORTREVISION=	1
 CATEGORIES=	deskutils
 MASTER_SITES=	https://github.com/hluk/CopyQ/releases/download/v${DISTVERSION}/
 DISTNAME=	CopyQ-${DISTVERSION}
