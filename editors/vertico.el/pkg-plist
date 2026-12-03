@@ -1,3 +1,4 @@
+%%EMACS_SITE_LISPDIR%%/vertico/vertico-autoloads.el
 %%EMACS_SITE_LISPDIR%%/vertico/vertico-buffer.el
 %%EMACS_SITE_LISPDIR%%/vertico/vertico-directory.el
 %%EMACS_SITE_LISPDIR%%/vertico/vertico-flat.el
