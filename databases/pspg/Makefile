@@ -1,12 +1,12 @@
 PORTNAME=	pspg
-DISTVERSION=	5.9.1
+DISTVERSION=	5.9.2
 CATEGORIES=	databases
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Tabular data pager designed to be used with psql
 WWW=		https://github.com/okbob/pspg
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		autoreconf compiler:c11 gmake localbase ncurses:port pkgconfig \
