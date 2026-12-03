@@ -12,6 +12,9 @@ WWW=		https://www.modwsgi.org/
 
 LICENSE=	APACHE20
 
+DEPRECATED=	Uses expired lang/python27
+EXPIRATION_DATE=	2026-11-01
+
 USES=		apache autoreconf cpe python:2.7
 USE_PYTHON=	flavors
 
