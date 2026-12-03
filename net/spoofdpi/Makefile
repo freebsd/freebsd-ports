@@ -1,6 +1,6 @@
 PORTNAME=	spoofdpi
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.6.0
+DISTVERSION=	1.6.1
 CATEGORIES=	net
 
 MAINTAINER=	nxjoseph@FreeBSD.org
@@ -30,19 +30,19 @@ GH_TUPLE=	BurntSushi:toml:v1.5.0:burntsushi_toml/vendor/github.com/BurntSushi/to
 		erikgeiser:coninput:1c3628e74d0f:erikgeiser_coninput/vendor/github.com/erikgeiser/coninput \
 		go-check:check:41f04d3bba15:go_check_check/vendor/gopkg.in/check.v1 \
 		go-yaml:yaml:v3.0.1:go_yaml_yaml/vendor/gopkg.in/yaml.v3 \
-		golang:crypto:v0.48.0:golang_crypto/vendor/golang.org/x/crypto \
+		golang:crypto:v0.57.0:golang_crypto/vendor/golang.org/x/crypto \
 		golang:exp:9a3e6036ecaa:golang_exp/vendor/golang.org/x/exp \
-		golang:mod:v0.32.0:golang_mod/vendor/golang.org/x/mod \
-		golang:net:v0.50.0:golang_net/vendor/golang.org/x/net \
-		golang:sync:v0.19.0:golang_sync/vendor/golang.org/x/sync \
-		golang:sys:v0.42.0:golang_sys/vendor/golang.org/x/sys \
-		golang:term:v0.40.0:golang_term/vendor/golang.org/x/term \
-		golang:text:v0.34.0:golang_text/vendor/golang.org/x/text \
+		golang:mod:v0.41.0:golang_mod/vendor/golang.org/x/mod \
+		golang:net:v0.60.0:golang_net/vendor/golang.org/x/net \
+		golang:sync:v0.23.0:golang_sync/vendor/golang.org/x/sync \
+		golang:sys:v0.48.0:golang_sys/vendor/golang.org/x/sys \
+		golang:term:v0.46.0:golang_term/vendor/golang.org/x/term \
+		golang:text:v0.42.0:golang_text/vendor/golang.org/x/text \
 		golang:time:v0.12.0:golang_time/vendor/golang.org/x/time \
-		golang:tools:v0.41.0:golang_tools/vendor/golang.org/x/tools \
+		golang:tools:v0.49.0:golang_tools/vendor/golang.org/x/tools \
 		google:btree:v1.1.2:google_btree/vendor/github.com/google/btree \
 		google:gopacket:v1.1.19:google_gopacket/vendor/github.com/google/gopacket \
-		google:gvisor:479e1cc2c3d9:google_gvisor/vendor/gvisor.dev/gvisor \
+		gvisor:gvisor:479e1cc2c3d9:gvisor_gvisor/vendor/gvisor.dev/gvisor \
 		jackpal:gateway:v1.2.0:jackpal_gateway/vendor/github.com/jackpal/gateway \
 		kentik:patricia:v1.2.2:kentik_patricia/vendor/github.com/kentik/patricia \
 		kr:pretty:v0.3.1:kr_pretty/vendor/github.com/kr/pretty \
@@ -77,6 +77,12 @@ USERS=		${PORTNAME}
 GROUPS=		${PORTNAME}
 
 PLIST_FILES=	bin/${PORTNAME}
+
+post-extract:
+	@${RM} -r ${WRKSRC}/vendor/github.com/charmbracelet/x/ansi
+	@${RLN} ${WRKSRC_charmbracelet_x_ansi}/ansi ${WRKSRC}/vendor/github.com/charmbracelet/x/ansi
+	@${RM} -r ${WRKSRC}/vendor/github.com/charmbracelet/x/cellbuf
+	@${RLN} ${WRKSRC_charmbracelet_x_cellbuf}/cellbuf ${WRKSRC}/vendor/github.com/charmbracelet/x/cellbuf
 
 post-patch:
 	${CP} ${FILESDIR}/modules.txt ${WRKSRC}/vendor
