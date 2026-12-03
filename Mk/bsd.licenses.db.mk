@@ -156,7 +156,7 @@ _LICENSE_SPDX_LIST+= \
 
 # Open-source / academic license family
 _LICENSE_SPDX_LIST+= \
-				AFL-2.1 BSL-1.0 CDDL-1.0 CDDL-1.1 CECILL-1.1 CECILL-2.0 \
+				AFL-2.1 BSL-1.0 BUSL-1.1 CDDL-1.0 CDDL-1.1 CECILL-1.1 CECILL-2.0 \
 				CECILL-2.1 CECILL-B CECILL-C CPL-1.0 \
 				CUA-OPL-1.0 ECL-2.0 Elastic-2.0 EPL-1.0 \
 				EPL-2.0 EUPL-1.1 EUPL-1.2 ISC LPL-1.02 ODbL-1.0 \
@@ -521,6 +521,10 @@ _LICENSE_GROUPS_TPL-1.0= # empty
 
 _LICENSE_NAME_BSL-1.0=	Boost Software License 1.0
 _LICENSE_GROUPS_BSL-1.0= FSF OSI
+
+_LICENSE_NAME_BUSL-1.1=	Business Source License 1.1
+_LICENSE_GROUPS_BUSL-1.1=	# empty
+_LICENSE_PERMS_BUSL-1.1=	dist-mirror pkg-mirror pkg-sell auto-accept
 
 _LICENSE_NAME_CDDL-1.0=	Common Development and Distribution License 1.0
 _LICENSE_GROUPS_CDDL-1.0= FSF OSI
