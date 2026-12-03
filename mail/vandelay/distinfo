@@ -1,4 +1,4 @@
-TIMESTAMP = 1795862568
+TIMESTAMP = 1796301424
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
 SIZE (rust/crates/adler2-2.0.1.crate) = 13366
 SHA256 (rust/crates/aead-0.5.2.crate) = d122413f284cf2d62fb1b7db97e02edb8cda96d769b16e443a4f6195e35662b0
@@ -1113,5 +1113,5 @@ SHA256 (rust/crates/zlib-rs-0.6.9.crate) = aa76918995d776d9dd34d371030be228d0211
 SIZE (rust/crates/zlib-rs-0.6.9.crate) = 218476
 SHA256 (rust/crates/zmij-1.0.23.crate) = 29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b
 SIZE (rust/crates/zmij-1.0.23.crate) = 28612
-SHA256 (stalwartlabs-vandelay-v2.0.0_GH0.tar.gz) = 4c23594ce7a1bf5cd8d45277f9810af336e2db0769ae2f6379604425266b49d6
-SIZE (stalwartlabs-vandelay-v2.0.0_GH0.tar.gz) = 1668062
+SHA256 (stalwartlabs-vandelay-v2.0.1_GH0.tar.gz) = 608309a5e0ae1fab7eb2e4b9fe9328825aaabb649784e06f381e3f5b6227f2be
+SIZE (stalwartlabs-vandelay-v2.0.1_GH0.tar.gz) = 1668842
