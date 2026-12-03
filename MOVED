@@ -5918,3 +5918,4 @@ math/qhull7|math/qhull|2026-12-01|Has expired: Conflicts with qhull, and will no
 www/py-recaptcha||2026-12-01|Has expired: Python 2 code for the reCAPTCHA v1 API, which was shut down
 java/openjdk26||2026-12-01|Has expired: No longer maintained by upstream, use latest or LTS versions instead
 databases/redis80|databases/redis82|2026-12-01|Has expired: Upstream reaches EOL use databases/redis82
+graphics/glslang@shared|graphics/glslang|2026-12-03|Unflavorize, the port now installs both static and shared libraries
