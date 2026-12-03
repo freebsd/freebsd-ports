@@ -1,3 +1,5 @@
-TIMESTAMP = 1794242412
+TIMESTAMP = 1795672955
 SHA256 (KDE/plasma/6.6.7/plasma-workspace-6.6.7.tar.xz) = f1883cc9d7884ea35d765fcfbaee407c45d149609b330144fa9ddfe101e1b4ab
 SIZE (KDE/plasma/6.6.7/plasma-workspace-6.6.7.tar.xz) = 19353412
+SHA256 (KDE/plasma/6.6.7/08383f4b1df0451480ec68ccf78713bc56507ad4.patch) = bd291faead2382679faef91a29c024120b43d7ca7a23dd88c32acbe9c18e0c46
+SIZE (KDE/plasma/6.6.7/08383f4b1df0451480ec68ccf78713bc56507ad4.patch) = 644

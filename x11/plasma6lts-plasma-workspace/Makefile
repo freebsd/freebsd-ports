@@ -2,8 +2,11 @@ PORTNAME=	plasma-workspace
 DISTVERSION=	${KDE_PLASMA_VERSION}
 CATEGORIES=	x11 kde kde-plasma6lts
 
-COMMENT=	Various components for Plasma-based environment
+PATCH_SITES=	https://invent.kde.org/plasma/plasma-workspace/-/commit/
+PATCHFILES+=	08383f4b1df0451480ec68ccf78713bc56507ad4.patch:-p1 # Fix build with Qt 6.12.x
+
 MAINTAINER=	kde@FreeBSD.org
+COMMENT=	Various components for Plasma-based environment
 
 BUILD_DEPENDS=	wayland-protocols>=0:graphics/wayland-protocols
 LIB_DEPENDS=	libcanberra.so:audio/libcanberra \
