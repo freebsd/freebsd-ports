@@ -170,7 +170,7 @@ PYTHON2_DEFAULT?=	2.7
 RUBY_DEFAULT?=		3.4
 # Possible values: rust, rust-nightly
 RUST_DEFAULT?=		rust
-# Possible values: 4.16, 4.19, 4.20, 4.22, 4.23
+# Possible values: 4.16, 4.19, 4.20, 4.22, 4.23, 4.24, 4.25
 SAMBA_DEFAULT?=		4.16
 # When updating this, please also update the same list in ssl.mk and the checks
 # for USES=ssl in qa.sh!
