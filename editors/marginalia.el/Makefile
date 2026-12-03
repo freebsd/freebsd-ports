@@ -1,6 +1,5 @@
 PORTNAME=	marginalia.el
-DISTVERSION=	2.11
-PORTREVISION=	1
+DISTVERSION=	2.13
 CATEGORIES=	editors elisp
 
 MAINTAINER=	patmaddox@FreeBSD.org
