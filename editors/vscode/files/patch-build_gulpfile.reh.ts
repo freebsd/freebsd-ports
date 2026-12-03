@@ -1,6 +1,6 @@
---- build/gulpfile.reh.ts.orig	2026-11-24 10:26:34 UTC
+--- build/gulpfile.reh.ts.orig	2026-12-01 22:46:00 UTC
 +++ build/gulpfile.reh.ts
-@@ -336,6 +336,7 @@ function packageTask(type: string, platform: string, a
+@@ -338,6 +338,7 @@ function packageTask(type: string, platform: string, a
  						json.agentSdks = agentSdks;
  					}
  				}
