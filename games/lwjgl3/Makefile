@@ -1,6 +1,6 @@
 PORTNAME=	lwjgl
 DISTVERSION=	3.4.3
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	games java
 MASTER_SITES=	https://repo1.maven.org/:source1
 PKGNAMESUFFIX=	3
@@ -42,8 +42,8 @@ LIB_DEPENDS=		libdraco.so:archivers/draco \
 			libOpenCL.so:devel/ocl-icd \
 			libbgfx.so:graphics/bgfx \
 			libglfw.so:graphics/glfw \
-			libglslang.so:graphics/glslang@shared \
-			libglslang-default-resource-limits.so:graphics/glslang@shared \
+			libglslang.so:graphics/glslang \
+			libglslang-default-resource-limits.so:graphics/glslang \
 			libktx.so:graphics/khronos-texture \
 			libopenxr_loader.so:graphics/openxr \
 			libshaderc_shared.so:graphics/shaderc \
