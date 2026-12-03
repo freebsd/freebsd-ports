@@ -1,5 +1,5 @@
-TIMESTAMP = 1793155236
-SHA256 (KDE/Qt/6.11.3/qtopenapi-everywhere-src-6.11.3.tar.xz) = c3fc6f649e75cf7133bf3fa382b254aa1b10f89dec59fc5e4f258525ee6aa041
-SIZE (KDE/Qt/6.11.3/qtopenapi-everywhere-src-6.11.3.tar.xz) = 489840
-SHA256 (KDE/Qt/6.11.3/qtopenapi-maven-deps-6.11.3.tar.xz) = 7ab6aacdf33387458163129bad7a37e6ef6b7916f87c699605ec8630c1d24a85
-SIZE (KDE/Qt/6.11.3/qtopenapi-maven-deps-6.11.3.tar.xz) = 35913456
+TIMESTAMP = 1795534985
+SHA256 (KDE/Qt/6.12.1/qtopenapi-everywhere-src-6.12.1.tar.xz) = cc7e97fc874e9a9fc7715cd549d084f7523b4b467eb40fcb784594d4a4d83125
+SIZE (KDE/Qt/6.12.1/qtopenapi-everywhere-src-6.12.1.tar.xz) = 693300
+SHA256 (KDE/Qt/6.12.1/qtopenapi-maven-deps-6.12.1.tar.xz) = a1d39fa93a2b8e19c18f2599990c9e29f2e09ac19b1dc973a8f4dc61e2a5dff8
+SIZE (KDE/Qt/6.12.1/qtopenapi-maven-deps-6.12.1.tar.xz) = 36362888

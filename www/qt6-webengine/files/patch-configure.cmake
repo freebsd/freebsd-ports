@@ -1,5 +1,14 @@
---- configure.cmake.orig	2026-08-11 12:42:19 UTC
+--- configure.cmake.orig	2026-11-10 16:05:30 UTC
 +++ configure.cmake
+@@ -24,7 +24,7 @@ qt_webengine_set_version(re2 11.0.0)
+ qt_webengine_set_version(libpng 1.6.0)
+ qt_webengine_set_version(libtiff 4.5.0)
+ qt_webengine_set_version(re2 11.0.0)
+-qt_webengine_set_version(icu 70)
++qt_webengine_set_version(icu 78)
+ qt_webengine_set_version(opus 1.3.1)
+ qt_webengine_set_version(vpx 1.10.0)
+ qt_webengine_set_version(libavutil 58.29.100)
 @@ -310,12 +310,12 @@ qt_webengine_configure_check("supported-platform"
  
  qt_webengine_configure_check("supported-platform"
@@ -10,9 +19,9 @@
  )
  qt_webengine_configure_check("supported-platform"
      MODULES QtPdf
--    CONDITION LINUX OR WIN32 OR MACOS OR IOS OR ANDROID
-+    CONDITION LINUX OR WIN32 OR MACOS OR IOS OR ANDROID OR FREEBSD
-     MESSAGE "Build can be done only on Linux, Windows, macO, iOS and Android."
+-    CONDITION LINUX OR WIN32 OR MACOS OR IOS OR ANDROID OR OHOS
++    CONDITION LINUX OR WIN32 OR MACOS OR IOS OR ANDROID OR OHOS OR FREEBSD
+     MESSAGE "Build can be done only on Linux, Windows, macO, iOS, Android and OHOS."
  )
  
 @@ -335,15 +335,6 @@ qt_webengine_configure_check("static-build"

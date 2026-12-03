@@ -1,3 +1,5 @@
-TIMESTAMP = 1793155340
-SHA256 (KDE/Qt/6.11.3/qtwebengine-everywhere-src-6.11.3.tar.xz) = 4f4701b4976d90571e67557f2c12cbfee8c64ecc8295430236921cae2f9f43ca
-SIZE (KDE/Qt/6.11.3/qtwebengine-everywhere-src-6.11.3.tar.xz) = 580447120
+TIMESTAMP = 1796112658
+SHA256 (KDE/Qt/qtwebengine/qtwebengine-everywhere-src-6.140.0.tar.xz) = 82352854a1d01dfe6abeefaf023554e4722c1d7df48ba3ce0078f6c0a9c7e1a3
+SIZE (KDE/Qt/qtwebengine/qtwebengine-everywhere-src-6.140.0.tar.xz) = 582133608
+SHA256 (KDE/Qt/qtwebengine/qtwebengine-security-rollup-6.140.0-1.tar.xz) = ebbc7916462688efecb2abf8d06d88e9413df00103f4fb29d85d8b034ef20811
+SIZE (KDE/Qt/qtwebengine/qtwebengine-security-rollup-6.140.0-1.tar.xz) = 22960528

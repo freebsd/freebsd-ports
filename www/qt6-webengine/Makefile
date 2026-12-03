@@ -11,7 +11,10 @@
 #
 
 PORTNAME?=	webengine
-DISTVERSION=	${QT6_VERSION}
+DISTVERSION=	${QT6_WEBENGINE_VERSION}
+# Uncomment and bump when shipping a mid-cycle Chromium security rollup tarball.
+# Comment out when bumping QT6_WEBENGINE_VERSION in Mk/Uses/qt.mk.
+SECURITY_ROLLUP_REV=	1
 # This is the parent port of print/qt6-pdf. Please always keep 'PORTREVISION?='
 # and reset the value to '0' only after increasing QT6_VERSION in Mk/Uses/qt.mk.
 PORTREVISION?=	0
@@ -158,6 +161,16 @@ SNDIO_CMAKE_OFF=	-DQT_FEATURE_webengine_system_sndio:BOOL=OFF
 .include <bsd.port.options.mk>
 
 post-extract:
+.if defined(SECURITY_ROLLUP_REV)
+	@${TAR} -xUf ${DISTDIR}/${DIST_SUBDIR}/${SECURITY_ROLLUP_DISTFILE} \
+		-C ${WRKSRC}/src/3rdparty
+	@if [ -f ${WRKSRC}/src/3rdparty/.security-rollup-deleted ]; then \
+		while IFS= read -r f; do \
+			${RM} -f "${WRKSRC}/src/3rdparty/$${f}"; \
+		done < ${WRKSRC}/src/3rdparty/.security-rollup-deleted; \
+		${RM} -f ${WRKSRC}/src/3rdparty/.security-rollup-deleted; \
+	fi
+.endif
 	@${MKDIR} ${WRKSRC}/src/3rdparty/chromium/media/audio/sndio \
 		${WRKSRC}/src/3rdparty/chromium/sandbox/policy/freebsd \
 		${WRKSRC}/src/3rdparty/chromium/sandbox/policy/openbsd
@@ -204,12 +217,19 @@ post-install-DRIVER-on:
 
 .endif
 
-# Update/create a mid-cycle security patch for the chromium sources and generate VuXML.
+# Create a mid-cycle security rollup for the Chromium sources and generate a VuXML entry.
 # To run faster, apply for an NVD API key: https://nvd.nist.gov/developers/request-an-api-key
 # and call target with NVD_API_KEY=<your_api_key> or set NVD_API_KEY=<your_api_key> in
 # /etc/make.conf or set it in your environment.
-qtwebengine-create-security-patch:
-	@${ECHO_CMD} "===> Updating/creating mid-cycle security patch..."
+FREEFALL_HOST?=		freefall.freebsd.org
+FREEFALL_DISTDIR=	/home/kde/public_distfiles/KDE/Qt/qtwebengine/${QT6_WEBENGINE_VERSION}
+
+qtwebengine-create-security-rollup:
+	@if [ -z "${SECURITY_ROLLUP_REV}" ]; then \
+	    ${ECHO_CMD} "ERROR: Set SECURITY_ROLLUP_REV in Makefile or on the command line (e.g. SECURITY_ROLLUP_REV=1)."; \
+	    exit 1; \
+	fi
+	@${ECHO_CMD} "===> Creating mid-cycle security rollup tarball..."
 	@if ! command -v git >/dev/null 2>&1; then \
 	    ${ECHO_CMD} "ERROR: 'git' is not installed or not in PATH. Please install devel/git."; \
 	    exit 1; \
@@ -228,48 +248,56 @@ qtwebengine-create-security-patch:
 	cd - >/dev/null; \
 	${RM} -rf "$${tmp_repo}"; \
 	if [ -z "$${base_hash}" ]; then \
-	    ${ECHO_CMD} "ERROR: Could not determine base qtwebegine-chromium submodule hash from qtwebengine tag v${DISTVERSION}."; \
+	    ${ECHO_CMD} "ERROR: Could not determine base qtwebengine-chromium submodule hash from qtwebengine tag v${DISTVERSION}."; \
 	    exit 1; \
 	fi; \
 	${ECHO_CMD} "====> Using qtwebengine-chromium base hash: $${base_hash}"; \
-	${ECHO_CMD} "====> Determining qtwebengine-chromium branch..."; \
-	chromium_major=$$(${FETCH_CMD} -q -o - "https://code.qt.io/cgit/qt/qtwebengine-chromium.git/plain/chromium/chrome/VERSION?id=$${base_hash}" 2>/dev/null | ${AWK} -F= '/^MAJOR/ {print $$2}' | ${TR} -d '\r'); \
-	if [ -z "$${chromium_major}" ]; then \
-	    ${ECHO_CMD} "====> code.qt.io failed. Falling back to GitHub for VERSION fetch..."; \
-	    chromium_major=$$(${FETCH_CMD} -q -o - "https://raw.githubusercontent.com/qt/qtwebengine-chromium/$${base_hash}/chromium/chrome/VERSION" 2>/dev/null | ${AWK} -F= '/^MAJOR/ {print $$2}' | ${TR} -d '\r'); \
-	    if [ -z "$${chromium_major}" ]; then \
-	        ${ECHO_CMD} "ERROR: Could not determine Chromium major version from code.qt.io or GitHub."; \
-	        exit 1; \
-	    fi; \
-	fi; \
-	chromium_branch="$${chromium_major}-based"; \
+	chromium_branch="${DISTVERSION:R:E}-based"; \
 	${ECHO_CMD} "====> Using qtwebengine-chromium branch: $${chromium_branch}"; \
-	${ECHO_CMD} "====> Fetching security rollup patch from $${base_hash} to $${chromium_branch}..."; \
-	tmp_patch=$$(${MKTEMP} -t qt_sec_patch); \
-	if ! ${FETCH_CMD} -o "$${tmp_patch}" "https://code.qt.io/cgit/qt/qtwebengine-chromium.git/rawdiff/?id=$${chromium_branch}&id2=$${base_hash}" >/dev/null 2>&1 || [ ! -s "$${tmp_patch}" ]; then \
-	    ${ECHO_CMD} "====> code.qt.io failed or returned empty. Falling back to GitHub for diff fetch..."; \
-	    if ! ${FETCH_CMD} -o "$${tmp_patch}" "https://github.com/qt/qtwebengine-chromium/compare/$${base_hash}...$${chromium_branch}.diff" >/dev/null 2>&1 || [ ! -s "$${tmp_patch}" ]; then \
-	        ${ECHO_CMD} "ERROR: Could not fetch diff from code.qt.io or GitHub."; \
-	        ${RM} -f "$${tmp_patch}"; \
-	        exit 1; \
+	${ECHO_CMD} "====> Fetching $${base_hash} and $${chromium_branch} from qtwebengine-chromium..."; \
+	tmp_chromium=$$(${MKTEMP} -d -t qtwebengine_chromium); \
+	stage_dir=$$(${MKTEMP} -d -t qtwebengine_rollup_stage); \
+	changed_list=$$(${MKTEMP} -t qt_sec_changed); \
+	deleted_list=$$(${MKTEMP} -t qt_sec_deleted); \
+	cleanup() { ${RM} -rf "$${tmp_chromium}" "$${stage_dir}" "$${changed_list}" "$${deleted_list}"; }; \
+	cd "$${tmp_chromium}" && git init --quiet && \
+	fetch_ok=0; \
+	for repo_url in https://code.qt.io/qt/qtwebengine-chromium.git https://github.com/qt/qtwebengine-chromium.git; do \
+	    if git fetch --depth 1 --quiet "$${repo_url}" "$${base_hash}" 2>/dev/null && \
+	       git fetch --depth 1 --quiet "$${repo_url}" "refs/heads/$${chromium_branch}" 2>/dev/null; then \
+	        fetch_ok=1; \
+	        break; \
 	    fi; \
+	    ${ECHO_CMD} "====> Fetch from $${repo_url} failed, trying fallback..."; \
+	done; \
+	if [ "$${fetch_ok}" -ne 1 ]; then \
+	    ${ECHO_CMD} "ERROR: Could not fetch $${base_hash} and $${chromium_branch} from code.qt.io or GitHub."; \
+	    cd - >/dev/null; cleanup; exit 1; \
 	fi; \
-	${ECHO_CMD} "====> Formatting patch..."; \
-	( \
-	    ${PRINTF} "Base-Commit: $${base_hash}\nBranch: $${chromium_branch}\n\n"; \
-	    ${AWK} ' \
-	        /^diff --git a\// { skip = ($$0 ~ /\.(bat|cmd|gitignore|ps1|vcxproj|sln|sln\.tmpl)\r?$$/) ? 1 : 0 } \
-	        { if (!skip) { sub(/\r$$/, ""); print } } \
-	    ' "$${tmp_patch}" | \
-	    ${SED} -E \
-	      -e 's|^(--- )a/|\1src/3rdparty/|' \
-	      -e 's|^(\+\+\+ )b/|\1src/3rdparty/|' \
-	      -e '/^index [0-9a-f]+\.\.[0-9a-f]+/d' \
-	      -e '/^diff --git /d' \
-	      -e '/^(old|new|deleted file|new file) mode [0-7]+/d' \
-	) > ${.CURDIR}/files/patch-security-rollup; \
-	${RM} -f "$${tmp_patch}"; \
-	${ECHO_CMD} "===> Updated ${FILESDIR}/patch-security-rollup"; \
+	${ECHO_CMD} "====> Collecting changed, added, and deleted files..."; \
+	git -c core.quotePath=false diff --name-status --no-renames "$${base_hash}" FETCH_HEAD | \
+	${AWK} -F '\t' -v chg="$${changed_list}" -v del="$${deleted_list}" ' \
+	    $$2 ~ /\.(bat|cmd|gitignore|ps1|vcxproj|sln|sln\.tmpl)$$/ { next } \
+	    $$1 == "D" { print $$2 > del; next } \
+	    { print $$2 > chg } \
+	'; \
+	if [ ! -s "$${changed_list}" ] && [ ! -s "$${deleted_list}" ]; then \
+	    ${ECHO_CMD} "===> No changes found between $${base_hash} and $${chromium_branch}."; \
+	    cd - >/dev/null; cleanup; exit 0; \
+	fi; \
+	git read-tree FETCH_HEAD && \
+	if [ -s "$${changed_list}" ]; then \
+	    git checkout-index --prefix="$${stage_dir}/" --stdin < "$${changed_list}"; \
+	fi && \
+	if [ -s "$${deleted_list}" ]; then \
+	    ${CP} "$${deleted_list}" "$${stage_dir}/.security-rollup-deleted"; \
+	fi; \
+	cd - >/dev/null; \
+	${MKDIR} "${DISTDIR}/${DIST_SUBDIR}" && \
+	${TAR} -cJf "${DISTDIR}/${DIST_SUBDIR}/${SECURITY_ROLLUP_DISTFILE}" \
+	    --uid 0 --gid 0 -C "$${stage_dir}" .; \
+	cleanup; \
+	${ECHO_CMD} "===> Created ${DISTDIR}/${DIST_SUBDIR}/${SECURITY_ROLLUP_DISTFILE}"; \
 	if [ -f "${FILESDIR}/generate-vuxml-entry.py" ]; then \
 	    current_year=$$(date +%Y); \
 	    vuxml_file="${.CURDIR:H:H}/security/vuxml/vuln/$${current_year}.xml"; \
@@ -291,5 +319,24 @@ qtwebengine-create-security-patch:
 	else \
 	    ${ECHO_CMD} "====> Warning: ${FILESDIR}/generate-vuxml-entry.py not found. Skipping VuXML generation."; \
 	fi
+
+# Upload the generated security rollup tarball to freefall.
+# Usage: make qtwebengine-upload-security-rollup [FREEFALL_USER=yourlogin]
+qtwebengine-upload-security-rollup:
+	@if [ -z "${SECURITY_ROLLUP_REV}" ]; then \
+	    ${ECHO_CMD} "ERROR: Set SECURITY_ROLLUP_REV in Makefile or on the command line (e.g. SECURITY_ROLLUP_REV=1)."; \
+	    exit 1; \
+	fi
+	@if [ ! -f "${DISTDIR}/${DIST_SUBDIR}/${SECURITY_ROLLUP_DISTFILE}" ]; then \
+	    ${ECHO_CMD} "ERROR: ${DISTDIR}/${DIST_SUBDIR}/${SECURITY_ROLLUP_DISTFILE} not found. Run 'make qtwebengine-create-security-rollup' first."; \
+	    exit 1; \
+	fi
+	@${ECHO_CMD} "===> Uploading ${SECURITY_ROLLUP_DISTFILE} to ${FREEFALL_HOST}:${FREEFALL_DISTDIR}/..."
+	@remote="${FREEFALL_HOST}"; \
+	ssh "$${remote}" "mkdir -p '${FREEFALL_DISTDIR}'" && \
+	scp "${DISTDIR}/${DIST_SUBDIR}/${SECURITY_ROLLUP_DISTFILE}" \
+	    "$${remote}:${FREEFALL_DISTDIR}/${SECURITY_ROLLUP_DISTFILE}" && \
+	ssh "$${remote}" "chmod 664 '${FREEFALL_DISTDIR}/${SECURITY_ROLLUP_DISTFILE}'" && \
+	${ECHO_CMD} "===> Upload complete. Run 'make makesum' to update distinfo."
 
 .include <bsd.port.mk>
