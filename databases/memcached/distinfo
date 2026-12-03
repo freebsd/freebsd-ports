@@ -1,3 +1,3 @@
-TIMESTAMP = 1783811582
-SHA256 (memcached-1.6.45.tar.gz) = d362c64e6d8d5287153501eabf7c85b4a761432fbf53f5d7b085d0bb1653c1dd
-SIZE (memcached-1.6.45.tar.gz) = 1272659
+TIMESTAMP = 1796298026
+SHA256 (memcached-1.6.46.tar.gz) = a2a91689bfef6b773d7c7d4ddeaf9ceaf6b765e496fe62126db04c5251d0c33e
+SIZE (memcached-1.6.46.tar.gz) = 1279442

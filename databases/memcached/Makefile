@@ -1,6 +1,5 @@
 PORTNAME=	memcached
-DISTVERSION=	1.6.45
-PORTREVISION=	1
+DISTVERSION=	1.6.46
 CATEGORIES=	databases
 MASTER_SITES=	http://www.memcached.org/files/
 
@@ -8,7 +7,7 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	High-performance distributed memory object cache system
 WWW=		https://memcached.org/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libevent.so:devel/libevent
