@@ -1,6 +1,6 @@
 PORTNAME=	lychee
 DISTVERSIONPREFIX=	lychee-v
-DISTVERSION=	0.19.1
+DISTVERSION=	0.20.0
 CATEGORIES=	www net
 
 MAINTAINER=	bofh@FreeBSD.org
@@ -19,9 +19,6 @@ LICENSE_FILE_BSD-2-Clause=	${WRKSRC}/cargo-crates/ip_network-0.4.1/LICENSE
 LICENSE_FILE_Zlib=	${WRKSRC}/cargo-crates/const_format-0.2.34/LICENSE-ZLIB.md
 LICENSE_FILE_MPL-2.0=	${WRKSRC}/cargo-crates/ascii_utils-0.9.3/LICENSE_MPL-2.0.txt
 LICENSE_FILE_AGPL-3.0-or-later=	${FILESDIR}/LICENSE.AGPL-3.0-or-later
-
-LICENSE=	APACHE20 MIT
-LICENSE_COMB=	dual
 
 USES=		cargo ssl
 USE_GITHUB=	yes
