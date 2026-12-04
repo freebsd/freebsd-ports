@@ -1,6 +1,5 @@
 PORTNAME=	bson
-PORTVERSION=	5.2.0
-PORTREVISION=	1
+PORTVERSION=	5.2.1
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -10,6 +9,10 @@ WWW=		https://github.com/mongodb/bson-ruby
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+RUN_DEPENDS=	rubygem-base64>=0:converters/rubygem-base64 \
+		rubygem-bigdecimal>=0:math/rubygem-bigdecimal \
+		rubygem-ostruct>=0:devel/rubygem-ostruct
 
 USES=		cpe gem
 
