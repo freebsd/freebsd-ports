@@ -11,3 +11,4 @@ lib/cmake/date/dateTargets.cmake
 lib/libdate-tz.so
 lib/libdate-tz.so.3
 lib/libdate-tz.so.%%PORTVERSION%%
+libdata/pkgconfig/date.pc
