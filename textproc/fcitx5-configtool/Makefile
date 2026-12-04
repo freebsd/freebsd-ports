@@ -23,9 +23,9 @@ USE_GL=		opengl
 
 PLIST_SUB=	VER=${PORTVERSION}
 
-USE_KDE=	config coreaddons ecm i18n iconthemes itemviews kcmutils \
-		kdeclarative kirigami2 libplasma package service svg \
-		widgetsaddons
+USE_KDE=	config coreaddons dbusaddons ecm i18n iconthemes itemviews \
+		kcmutils kdeclarative kirigami2 libplasma package service svg \
+		widgetsaddons windowsystem
 USE_QT=		base declarative
 CMAKE_OFF=	ENABLE_TEST
 
