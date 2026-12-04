@@ -1,6 +1,5 @@
 PORTNAME=	httrack
-PORTVERSION=	3.51.0
-PORTREVISION=	1
+PORTVERSION=	3.52.0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/xroche/httrack/releases/download/${PORTVERSION}/
 

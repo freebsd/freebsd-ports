@@ -59,7 +59,7 @@ lib/httrack/libsimple.so.1.0.0
 lib/libhttrack.a
 lib/libhttrack.so
 lib/libhttrack.so.3
-lib/libhttrack.so.3.0.28
+lib/libhttrack.so.3.0.29
 libdata/pkgconfig/libhttrack.pc
 share/applications/WebHTTrack-Websites.desktop
 share/applications/WebHTTrack.desktop
@@ -96,6 +96,7 @@ share/applications/WebHTTrack.desktop
 %%PORTDOCS%%%%DOCSDIR%%/html/img/fade.gif
 %%PORTDOCS%%%%DOCSDIR%%/html/img/guide-droid-finished.png
 %%PORTDOCS%%%%DOCSDIR%%/html/img/guide-droid-legacy-import.png
+%%PORTDOCS%%%%DOCSDIR%%/html/img/guide-droid-opt-accept-headers.png
 %%PORTDOCS%%%%DOCSDIR%%/html/img/guide-droid-opt-browser-id.png
 %%PORTDOCS%%%%DOCSDIR%%/html/img/guide-droid-opt-build.png
 %%PORTDOCS%%%%DOCSDIR%%/html/img/guide-droid-opt-experts-only.png
@@ -131,6 +132,7 @@ share/applications/WebHTTrack.desktop
 %%PORTDOCS%%%%DOCSDIR%%/html/img/guide-web-project-setup.png
 %%PORTDOCS%%%%DOCSDIR%%/html/img/guide-web-ready.png
 %%PORTDOCS%%%%DOCSDIR%%/html/img/guide-web-start.png
+%%PORTDOCS%%%%DOCSDIR%%/html/img/guide-win-add-url.png
 %%PORTDOCS%%%%DOCSDIR%%/html/img/guide-win-finished.png
 %%PORTDOCS%%%%DOCSDIR%%/html/img/guide-win-language.png
 %%PORTDOCS%%%%DOCSDIR%%/html/img/guide-win-opt-accept-headers.png
