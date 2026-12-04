@@ -1,3 +1,48 @@
+  <vuln vid="d27e63a2-eef8-11f1-bda8-6ab7a97fec4b">
+    <topic>opkssh -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>opkssh</name>
+	<range><lt>0.20.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>opkssh reports:</p>
+	<blockquote cite="https://github.com/openpubkey/opkssh/releases/tag/v0.20.0">
+	  <p>This fixes two security issues</p>
+	  <p>OpenPubkey not checking Refreshed ID Token signatures when the
+	    OIDC_REFRESHED policy is set</p>
+	  <p>Policy enforcement not parsing group claims correctly in an
+	    edge case where there are too many colons in the policy.</p>
+	</blockquote>
+	<p>With the OIDC_REFRESHED expiration policy, which is not the
+	  default, the signature of a refreshed ID Token was not verified.
+	  An attacker who holds a valid PK Token and the user's signing key
+	  could thus extend the PK Token's expiry indefinitely.</p>
+	<p>The policy loader removed the quotes around a group value that
+	  contains a colon, so a rule for oidc:groups:"org:admins" matched
+	  the last segment only, and a member of a group named "admins" was
+	  granted access to the account.</p>
+	<p>opkssh 0.20.0 also denies ID Tokens without an email claim if an
+	  email denylist is configured. Before, an ID Token for a denied
+	  address could bypass the denylist by omitting the email
+	  claim.</p>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/openpubkey/opkssh/releases/tag/v0.20.0</url>
+      <url>https://github.com/openpubkey/opkssh/pull/696</url>
+      <url>https://github.com/openpubkey/opkssh/pull/697</url>
+      <url>https://github.com/openpubkey/opkssh/pull/684</url>
+      <url>https://github.com/openpubkey/openpubkey/pull/407</url>
+    </references>
+    <dates>
+      <discovery>2026-10-30</discovery>
+      <entry>2026-12-03</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="e4b216ea-ecf4-11f1-9f1e-00a0980083d7">
     <topic>Zstandard -- Sensitive Information in Resource Not Removed Before Reuse (CWE-226)</topic>
     <affects>
