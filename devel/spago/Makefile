@@ -1,5 +1,5 @@
 PORTNAME=	spago
-DISTVERSION=	1.0.5
+DISTVERSION=	1.0.6
 CATEGORIES=	devel
 MASTER_SITES=	https://registry.npmjs.org/spago/-/
 
