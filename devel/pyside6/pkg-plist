@@ -1,3 +1,7 @@
+PySide6/libpyside6.abi%%PYTHON_MAJOR_VER%%.so
+PySide6/libpyside6.abi%%PYTHON_MAJOR_VER%%.so.%%SHLIB_VER%%
+PySide6/libpyside6qml.abi%%PYTHON_MAJOR_VER%%.so
+PySide6/libpyside6qml.abi%%PYTHON_MAJOR_VER%%.so.%%SHLIB_VER%%
 include/PySide6/Qt3DAnimation/pyside6_qt3danimation_python.h
 include/PySide6/Qt3DCore/pyside6_qt3dcore_python.h
 include/PySide6/Qt3DExtras/pyside6_qt3dextras_python.h
@@ -130,10 +134,6 @@ include/PySide6/pysideweakref.h
 include/PySide6/qobjectconnect.h
 include/PySide6/signalmanager.h
 include/PySide6/signalmanager_p.h
-PySide6/libpyside6.abi%%PYTHON_MAJOR_VER%%.so
-PySide6/libpyside6.abi%%PYTHON_MAJOR_VER%%.so.%%SHLIB_VER%%
-PySide6/libpyside6qml.abi%%PYTHON_MAJOR_VER%%.so
-PySide6/libpyside6qml.abi%%PYTHON_MAJOR_VER%%.so.%%SHLIB_VER%%
 lib/cmake/PySide6/PySide6Config.abi%%PYTHON_MAJOR_VER%%.cmake
 lib/cmake/PySide6/PySide6Config.cmake
 lib/cmake/PySide6/PySide6ConfigVersion.cmake
@@ -276,6 +276,7 @@ lib/libpyside6remoteobjects.a
 %%PYTHON_SITELIBDIR%%/PySide6/QtWidgets.pyi
 %%PYTHON_SITELIBDIR%%/PySide6/QtXml.abi%%PYTHON_MAJOR_VER%%.so
 %%PYTHON_SITELIBDIR%%/PySide6/QtXml.pyi
+%%PYTHON_SITELIBDIR%%/PySide6/__feature__.pyi
 %%PYTHON_SITELIBDIR%%/PySide6/__init__.py
 %%PYTHON_SITELIBDIR%%/PySide6/__pycache__/__init__%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_SITELIBDIR%%/PySide6/__pycache__/__init__%%PYTHON_TAG%%.pyc
@@ -285,6 +286,7 @@ lib/libpyside6remoteobjects.a
 %%PYTHON_SITELIBDIR%%/PySide6/__pycache__/_git_pyside_version%%PYTHON_TAG%%.pyc
 %%PYTHON_SITELIBDIR%%/PySide6/_config.py
 %%PYTHON_SITELIBDIR%%/PySide6/_git_pyside_version.py
+%%PYTHON_SITELIBDIR%%/PySide6/py.typed
 %%PYTHON_SITELIBDIR%%/PySide6/support/__init__.py
 %%PYTHON_SITELIBDIR%%/PySide6/support/__pycache__/__init__%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_SITELIBDIR%%/PySide6/support/__pycache__/__init__%%PYTHON_TAG%%.pyc

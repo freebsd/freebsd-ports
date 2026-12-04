@@ -25,7 +25,7 @@ _QT_SUPPORTED?=		5 6
 QT5_VERSION?=		5.15.19
 QT6_VERSION?=		6.12.1
 QT6_WEBENGINE_VERSION?=	6.140.0
-PYSIDE6_VERSION?=	6.12.0
+PYSIDE6_VERSION?=	6.12.1
 
 # Support for intermediate Qt6 releases. This partially defines
 # _QT6_MASTER_SITE_SUBDIR and would probably be better in qt-dist.mk,
