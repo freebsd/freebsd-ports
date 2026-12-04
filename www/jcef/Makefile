@@ -9,6 +9,9 @@ WWW=		https://github.com/chromiumembedded/java-cef
 
 LICENSE=	APACHE20
 
+ONLY_FOR_ARCHS=	amd64
+ONLY_FOR_ARCHS_REASON=	libvk_swiftshader.so is only available for amd64
+
 BUILD_DEPENDS=	bash:shells/bash	\
 		rsync:net/rsync
 LIB_DEPENDS+=	libcef.so:www/cef	\
