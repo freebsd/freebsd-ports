@@ -240,6 +240,7 @@ NPM_REBUILD_CMD?=	${NPM_CMDNAME} rebuild
 # Use utility targets?
 NPM_PREFETCH?=		${_NPM_EXISTS_PKGFILE}
 NPM_PREFETCH_ARCHS?=
+NPM_PREFETCH_REVISION?=
 NPM_EXTRACT?=		${NPM_PREFETCH}
 
 # Bootstrap node package manager for yarn >2 or pnpm
@@ -292,16 +293,17 @@ IGNORE=	does not store ${NPM_PKGFILE} in ${PKGJSONSDIR} for prefetching node mod
 _USES_fetch+=	491:npm-fetch-node-modules \
 		492:npm-archive-node-modules
 
+_NPM_PREFETCH_REVISION= ${"${NPM_PREFETCH_REVISION:U:N0}" != "":?_${NPM_PREFETCH_REVISION}:}
 .    if empty(NPM_PREFETCH_ARCHS)
-_DISTFILE_prefetch=	${PKGNAMEPREFIX}${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSION}-node-modules${EXTRACT_SUFX}
+_DISTFILE_prefetch=	${PKGNAMEPREFIX}${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSION}${_NPM_PREFETCH_REVISION}-node-modules${EXTRACT_SUFX}
 DISTFILES+=		${_DISTFILE_prefetch}:prefetch
 .    else
-_DISTFILE_prefetch=	${PKGNAMEPREFIX}${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSION}-node-modules-${NPM_NODEJS_ARCH}${EXTRACT_SUFX}
+_DISTFILE_prefetch=	${PKGNAMEPREFIX}${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSION}${_NPM_PREFETCH_REVISION}-node-modules-${NPM_NODEJS_ARCH}${EXTRACT_SUFX}
 .      if !make(makesum)
 DISTFILES+=		${_DISTFILE_prefetch}:prefetch
 .      else
 .        for arch in ${NPM_PREFETCH_ARCHS}
-DISTFILES+=		${PKGNAMEPREFIX}${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSION}-node-modules-${arch:${_NPM_NODEJS_ARCH_CONV_STR}}${EXTRACT_SUFX}:prefetch
+DISTFILES+=		${PKGNAMEPREFIX}${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSION}${_NPM_PREFETCH_REVISION}-node-modules-${arch:${_NPM_NODEJS_ARCH_CONV_STR}}${EXTRACT_SUFX}:prefetch
 .        endfor
 .      endif
 .    endif
