@@ -1,4 +1,4 @@
-TIMESTAMP = 1794998795
+TIMESTAMP = 1796260478
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
 SIZE (rust/crates/adler2-2.0.1.crate) = 13366
 SHA256 (rust/crates/aho-corasick-1.1.5.crate) = c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba
@@ -921,5 +921,5 @@ SHA256 (rust/crates/zstd-safe-7.4.1.crate) = 498d94ad68720c89b4fbe41b9090850651e
 SIZE (rust/crates/zstd-safe-7.4.1.crate) = 48522
 SHA256 (rust/crates/zstd-sys-2.1.3+zstd.1.5.7.crate) = f729a06d0257428fd9d997ac8db7e1407bd0262ab016b085b36bc52957c0052d
 SIZE (rust/crates/zstd-sys-2.1.3+zstd.1.5.7.crate) = 786297
-SHA256 (grepjava-legion-v0.2.0_GH0.tar.gz) = aca7e4d3dbcedccf1cb95e1d3981a7e27ac6cefc9cf4524db9b0500ddcfd7d32
-SIZE (grepjava-legion-v0.2.0_GH0.tar.gz) = 4160838
+SHA256 (grepjava-legion-v0.3.0_GH0.tar.gz) = 0d7323d8f3b2905ce23dd6123b030094b5646aae5a2cd8ec8cba1c23b59218b1
+SIZE (grepjava-legion-v0.3.0_GH0.tar.gz) = 5280587
