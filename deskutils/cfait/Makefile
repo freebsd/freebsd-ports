@@ -1,9 +1,8 @@
 PORTNAME=	cfait
-DISTVERSION=	1.0.9
-PORTREVISION=	3
+DISTVERSION=	1.2.1
 CATEGORIES=	deskutils
-MASTER_SITES=	https://codeberg.org/trougnouf/${PORTNAME}/releases/download/v${DISTVERSION}/
-DISTNAME=	${PORTNAME}-source-v${DISTVERSION}
+MASTER_SITES=	https://codeberg.org/trougnouf/${PORTNAME}/archive/
+DISTNAME=	v${DISTVERSION}
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
 
 MAINTAINER=	stephan@lichtenauer.co.za
@@ -13,11 +12,12 @@ WWW=		https://codeberg.org/trougnouf/cfait
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-LIB_DEPENDS=	libonig.so:devel/oniguruma
+LIB_DEPENDS=	libonig.so:devel/oniguruma \
+		libzstd.so:archivers/zstd
 
 USES=		cargo
 CARGO_INSTALL_ARGS=	--bin cfait
-WRKSRC=		${WRKDIR}/${PORTNAME}-${DISTVERSION}
+WRKSRC=		${WRKDIR}/${PORTNAME}
 
 OPTIONS_DEFINE=	DOCS GUI
 OPTIONS_DEFAULT=	GUI
