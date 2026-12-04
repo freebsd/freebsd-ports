@@ -1,6 +1,6 @@
 PORTNAME=	pgdog
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.1.62
+DISTVERSION=	0.1.67
 CATEGORIES=	databases
 
 MAINTAINER=	mahlon@martini.nu
@@ -11,7 +11,9 @@ WWW=		https://pgdog.dev/ \
 LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		cargo gmake llvm:build ssl
+BUILD_DEPENDS=	icu>0:devel/icu
+
+USES=		bison cargo gmake llvm:build pgsql ssl
 USE_GITHUB=	yes
 GH_ACCOUNT=	pgdogdev
 GH_TUPLE=	pganalyze:libpg_query:aa71ad962b654c1d608c687232c047e48dba6452:libpg_query
