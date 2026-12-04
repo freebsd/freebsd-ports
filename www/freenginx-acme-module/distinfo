@@ -1,8 +1,8 @@
-TIMESTAMP = 1794747125
+TIMESTAMP = 1796379626
 SHA256 (nginx-acme-0.4.2.tar.gz) = 60973cf002764fa0c01730068a8d14c2d469781a60902d8e74a8fb59593ffb35
 SIZE (nginx-acme-0.4.2.tar.gz) = 108196
-SHA256 (freenginx-1.30.2.tar.gz) = 3166632fe3c74892e3fb216ed36d36e1bcaafa46a54d28c00d575998bc7ea927
-SIZE (freenginx-1.30.2.tar.gz) = 1253050
+SHA256 (freenginx-1.30.3.tar.gz) = 8fa1008c132b6669f3609465afdcd37bc6eda39228d9f0965784770f230d3a6a
+SIZE (freenginx-1.30.3.tar.gz) = 1253828
 SHA256 (rust/crates/aho-corasick-1.1.5.crate) = c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba
 SIZE (rust/crates/aho-corasick-1.1.5.crate) = 184315
 SHA256 (rust/crates/allocator-api2-0.3.1.crate) = c583acf993cf4245c4acb0a2cc2ab1f9cc097de73411bb6d3647ff6af2b1013d
