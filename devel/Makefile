@@ -5109,6 +5109,7 @@
     SUBDIR += py-fire
     SUBDIR += py-fireREST
     SUBDIR += py-first
+    SUBDIR += py-fissix
     SUBDIR += py-fixtures
     SUBDIR += py-flake8
     SUBDIR += py-flake8-black
