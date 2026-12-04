@@ -1,5 +1,5 @@
 DISTVERSION=	1.8.8
-PORTREVISION=	0
+PORTREVISION=	1
 PKGNAMESUFFIX=	-plugin
 
 COMMENT=	Screen locker for Wayland with background plugin support
