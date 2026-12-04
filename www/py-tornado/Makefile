@@ -1,9 +1,12 @@
 PORTNAME=	tornado
 PORTVERSION=	6.6.1
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
+
+PATCH_SITES=	https://github.com/tornadoweb/tornado/commit/
+PATCHFILES=	f0c030b5f1de4d327aebe59fde6af8dd0cba0e48.patch:-p1
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Python Web Server from FriendFeed
