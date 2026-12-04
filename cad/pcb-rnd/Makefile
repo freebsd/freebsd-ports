@@ -1,5 +1,5 @@
 PORTNAME=	pcb-rnd
-DISTVERSION=	3.1.9
+DISTVERSION=	3.1.10
 CATEGORIES=	cad
 MASTER_SITES=	http://www.repo.hu/projects/${PORTNAME}/releases/
 
