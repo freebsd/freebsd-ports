@@ -1,22 +1,60 @@
 [
 { type: install
   message: <<EOM
-Configure your sshd_config(5) with the following to use opkssh for authorization:
+Configure your sshd_config(5) with the following to use opkssh for
+authorization, then reload sshd:
 
   AuthorizedKeysCommand %%PREFIX%%/bin/opkssh verify %u %k %t
   AuthorizedKeysCommandUser %%USER%%
 
-opkssh uses the '%%PREFIX%%/etc/opk' directory, where providers and identities are stored.
-Neither the directory nor the files are created automatically, so you must create them
-yourself. After creating the 'auth_id' and 'providers' files, they must have the
-following permissions:
+opkssh reads its server configuration from %%PREFIX%%/etc/opk. Neither
+the directory nor its files are created automatically. Create them with
+the ownership and permissions that opkssh requires:
 
-  chown root:%%GROUP%% %%PREFIX%%/etc/opk/auth_id
-  chmod 640 %%PREFIX%%/etc/opk/auth_id
-  chown root:%%GROUP%% %%PREFIX%%/etc/opk/providers
-  chmod 640 %%PREFIX%%/etc/opk/providers
+  install -d -o root -g %%GROUP%% -m 750 %%PREFIX%%/etc/opk \
+      %%PREFIX%%/etc/opk/policy.d
+  install -o root -g %%GROUP%% -m 640 /dev/null %%PREFIX%%/etc/opk/providers
+  install -o root -g %%GROUP%% -m 640 /dev/null %%PREFIX%%/etc/opk/auth_id
 
-Users attempting to use opkssh from jails, please add "allow.mlock" or it will not run.
+Add the OpenID Providers you trust to 'providers' (one per line:
+issuer, client ID, expiration policy) and the allowed identities to
+'auth_id', e.g. with "opkssh add <principal> <identity> <issuer>".
+The optional 'config.yml' needs the same ownership and mode 640.
+
+"opkssh verify" logs to /var/log/opkssh.log, which must be writable
+by %%USER%%:
+
+  install -o root -g %%GROUP%% -m 660 /dev/null /var/log/opkssh.log
+
+To let users authorize identities in ~/.opk/auth_id, install
+security/sudo and allow %%USER%% to read these files:
+
+  echo '%%USER%% ALL=(ALL) NOPASSWD: %%PREFIX%%/bin/opkssh readhome *' \
+      > %%LOCALBASE%%/etc/sudoers.d/opkssh
+  chmod 440 %%LOCALBASE%%/etc/sudoers.d/opkssh
+  visudo -c
+
+Users attempting to use opkssh from jails, please add "allow.mlock"
+or it will not run.
+EOM
+}
+{ type: upgrade
+  maximum_version: "0.20.0"
+  message: <<EOM
+opkssh 0.20.0 is a security release and changes how policies are
+matched:
+
+- An oidc: identity attribute must have exactly three colon-separated
+  sections: oidc:<claim>:<value>. A claim name or value containing a
+  colon must be enclosed in double quotes, e.g. oidc:groups:"org:admins".
+  Any other row is logged as malformed and never matches. Previously,
+  an unquoted value like oidc:groups:org:admins could match the wrong
+  group (a member of "admins" matched a policy meant for "org:admins").
+- If an email denylist (deny_emails) is set in config.yml, ID Tokens
+  without an email claim are now denied.
+
+Check %%PREFIX%%/etc/opk/auth_id and the users' ~/.opk/auth_id files,
+and re-quote any group value that contains a colon.
 EOM
 }
 ]

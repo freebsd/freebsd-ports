@@ -1,5 +1,5 @@
-TIMESTAMP = 1791501951
-SHA256 (opkssh-v0.17.0.vendor.tar.gz) = b6eabecd9b05ba6a7f9e112520af01a6787112e5d66839e6ab413ed4659f6234
-SIZE (opkssh-v0.17.0.vendor.tar.gz) = 5598463
-SHA256 (openpubkey-opkssh-v0.17.0_GH0.tar.gz) = b38b6ca60cb97fe9064dfc6aa6fe1969e76d54e0d996114824b5633d6285ee18
-SIZE (openpubkey-opkssh-v0.17.0_GH0.tar.gz) = 3161396
+TIMESTAMP = 1796359309
+SHA256 (opkssh-v0.20.0.vendor.tar.gz) = 3e2cac19e0dcf063ca175972a71eebff9358f7240ef10d1ce577809beda92941
+SIZE (opkssh-v0.20.0.vendor.tar.gz) = 5926405
+SHA256 (openpubkey-opkssh-v0.20.0_GH0.tar.gz) = 3cd05f22e2ed2293b28c3223d1482502ce14b9e5e12ef5d54b68855566cfb33e
+SIZE (openpubkey-opkssh-v0.20.0_GH0.tar.gz) = 3227626
