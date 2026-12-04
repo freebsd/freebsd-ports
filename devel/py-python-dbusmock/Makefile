@@ -1,5 +1,5 @@
 PORTNAME=	python-dbusmock
-DISTVERSION=	0.38.1
+DISTVERSION=	0.38.2
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -7,7 +7,8 @@ DISTNAME=	${PORTNAME:S/-/_/}-${DISTVERSION}
 
 MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Mock D-Bus objects for tests
-WWW=		https://pypi.org/project/python-dbusmock
+WWW=		https://pypi.org/project/python-dbusmock \
+		https://github.com/martinpitt/python-dbusmock
 
 LICENSE=	LGPL3+
 LICENSE_FILE=	${WRKSRC}/COPYING
