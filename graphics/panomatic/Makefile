@@ -1,9 +1,12 @@
 PORTNAME=	panomatic
 PORTVERSION=	0.9.4
-PORTREVISION=	13
+PORTREVISION=	14
 CATEGORIES=	graphics
 MASTER_SITES=	SF
 DISTNAME=	${PORTNAME}-${PORTVERSION}-src
+
+LICENSE=	GPLv2
+LICENSE_FILE=	${WRKSRC}/COPYING
 
 MAINTAINER=	ii@any.com.ru
 COMMENT=	Tool that automates the creation of control points
