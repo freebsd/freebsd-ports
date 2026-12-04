@@ -247,6 +247,9 @@ include/fxt/comb/fact2num.h
 include/fxt/comb/fact2num2perm.h
 include/fxt/comb/fact2perm.h
 include/fxt/comb/fractional-base-number.h
+include/fxt/comb/gray-2close-rank.h
+include/fxt/comb/gray-2close-rec-opt.h
+include/fxt/comb/gray-2close-rec.h
 include/fxt/comb/gray-compare.h
 include/fxt/comb/gray-cycle-leaders.h
 include/fxt/comb/hilbert-ndim-rec.h
@@ -390,6 +393,9 @@ include/fxt/comb/partition.h
 include/fxt/comb/peano-ndim.h
 include/fxt/comb/perm-colex.h
 include/fxt/comb/perm-derange.h
+include/fxt/comb/perm-genus0-array.h
+include/fxt/comb/perm-genus0-both.h
+include/fxt/comb/perm-genus0-cycles.h
 include/fxt/comb/perm-gray-ffact.h
 include/fxt/comb/perm-gray-lipski.h
 include/fxt/comb/perm-gray-rfact.h
@@ -1089,6 +1095,12 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/fractional-base-number-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gexz-gray-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gexz-gray-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-rec-delta-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-rec-delta-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-rec-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-rec-opt-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-rec-opt-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-rec-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/hadamard-srs-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/hadamard-srs-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/hanoi-rec-demo.cc
@@ -1345,6 +1357,12 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-dist1-gray-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-genus-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-genus-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-genus0-array-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-genus0-array-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-genus0-both-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-genus0-both-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-genus0-cycles-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-genus0-cycles-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-gray-ffact-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-gray-ffact-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-gray-lipski-demo.cc
