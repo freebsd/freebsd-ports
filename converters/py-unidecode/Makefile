@@ -1,8 +1,9 @@
-PORTNAME=	Unidecode
+PORTNAME=	unidecode
 DISTVERSION=	1.4.0
 CATEGORIES=	converters python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
+DISTNAME=	Unidecode-${PORTVERSION}
 
 MAINTAINER=	douglas@douglasthrift.net
 COMMENT=	ASCII transliterations of Unicode text
