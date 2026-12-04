@@ -1,5 +1,5 @@
 PORTNAME=	aws-sdk-efs
-PORTVERSION=	1.127.0
+PORTVERSION=	1.128.0
 CATEGORIES=	devel filesystems rubygems
 MASTER_SITES=	RG
 
