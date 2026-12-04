@@ -1,0 +1,13 @@
+Obtained from:	https://github.com/fog/fog-aliyun/commit/15884d2f4f25a454726ff1a37400005c43dd85b3
+
+--- fog-aliyun.gemspec.orig	2026-12-04 01:33:39 UTC
++++ fog-aliyun.gemspec
+@@ -29,7 +29,7 @@ Gem::Specification.new do |s|
+   s.add_development_dependency(%q<simplecov>.freeze, [">= 0".freeze])
+   s.add_development_dependency(%q<memory_profiler>.freeze, [">= 0".freeze])
+   s.add_development_dependency(%q<aliyun-sdk>.freeze, ["~> 0.8.0".freeze])
+-  s.add_runtime_dependency(%q<addressable>.freeze, [">= 2.8".freeze, "< 2.10".freeze])
++  s.add_runtime_dependency(%q<addressable>.freeze, [">= 2.8".freeze, "< 2.11".freeze])
+   s.add_runtime_dependency(%q<aliyun-sdk>.freeze, ["~> 0.8.0".freeze])
+   s.add_runtime_dependency(%q<fog-core>.freeze, [">= 0".freeze])
+   s.add_runtime_dependency(%q<fog-json>.freeze, [">= 0".freeze])
