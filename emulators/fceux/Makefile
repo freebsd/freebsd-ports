@@ -1,17 +1,19 @@
 PORTNAME=	fceux
-DISTVERSIONPREFIX=	fceux-
-DISTVERSION=	2.7.0
-PORTREVISION=	1
+DISTVERSIONPREFIX=	v
+DISTVERSION=	2.8.0
 CATEGORIES=	emulators games
 
 MAINTAINER=	fuz@FreeBSD.org
 COMMENT=	NES emulator
 WWW=		https://fceux.com
 
-LICENSE=	GPLv2
-LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE=	GPLv2 MIT
+LICENSE_COMB=	multi
+LICENSE_FILE_GPLv2=	${WRKSRC}/COPYING
+LICENSE_FILE_MIT=	${WRKSRC}/src/rcheevos/LICENSE
 
-LIB_DEPENDS=	libminizip.so:archivers/minizip
+LIB_DEPENDS=	libminizip.so:archivers/minizip \
+		libvulkan.so:graphics/vulkan-loader
 
 USES=		cmake desktop-file-utils gl libarchive lua:51 pkgconfig qt:6 sdl
 USE_GITHUB=	yes
@@ -44,5 +46,8 @@ post-install:
 	${RM} ${STAGEDIR}${DATADIR}/*.chm
 	# currently broken and not shipped
 	${RM} ${STAGEDIR}${PREFIX}/share/man/man6/fceux-net-server.6
+	# packaged through the license framework
+	${RM} ${STAGEDIR}${DOCSDIR}/rcheevos-LICENSE
+	${RMDIR} ${STAGEDIR}${DOCSDIR}
 
 .include <bsd.port.mk>
