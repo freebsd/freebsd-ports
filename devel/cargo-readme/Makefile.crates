@@ -5,21 +5,21 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		anstyle-query-1.1.5 \
 		anstyle-wincon-3.0.11 \
 		assert_cmd-2.2.2 \
-		bstr-1.13.1 \
+		bstr-1.14.0 \
 		cargo_toml-1.0.1 \
-		clap-4.6.7 \
-		clap_builder-4.6.7 \
-		clap_derive-4.6.7 \
-		clap_lex-1.1.1 \
+		clap-4.6.10 \
+		clap_builder-4.6.10 \
+		clap_derive-4.6.9 \
+		clap_lex-1.1.2 \
 		colorchoice-1.0.5 \
 		difflib-0.4.0 \
-		equivalent-1.0.2 \
+		equivalent-1.0.3 \
 		glob-0.3.4 \
-		hashbrown-0.17.1 \
+		hashbrown-0.17.2 \
 		heck-0.5.0 \
 		indexmap-2.14.2 \
 		is_terminal_polyfill-1.70.2 \
-		libc-0.2.190 \
+		libc-0.2.191 \
 		memchr-2.8.3 \
 		once_cell_polyfill-1.70.2 \
 		percent-encoding-2.3.2 \
@@ -28,24 +28,24 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		predicates-tree-1.0.13 \
 		proc-macro2-1.0.107 \
 		quote-1.0.47 \
-		regex-1.13.1 \
-		regex-automata-0.4.18 \
-		regex-syntax-0.8.11 \
+		regex-1.13.2 \
+		regex-automata-0.4.19 \
+		regex-syntax-0.8.12 \
 		semver-1.0.28 \
 		serde-1.0.229 \
 		serde_core-1.0.229 \
 		serde_derive-1.0.229 \
-		serde_spanned-1.1.2 \
+		serde_spanned-1.1.3 \
 		strsim-0.11.1 \
-		syn-3.0.6 \
+		syn-3.0.10 \
 		termtree-0.5.1 \
-		toml-1.1.7+spec-1.1.0 \
-		toml_datetime-1.1.2+spec-1.1.0 \
-		toml_parser-1.1.4+spec-1.1.0 \
-		toml_writer-1.1.3+spec-1.1.0 \
-		unicode-ident-1.0.26 \
+		toml-1.2.3+spec-1.1.0 \
+		toml_datetime-1.1.3+spec-1.1.0 \
+		toml_parser-1.1.7+spec-1.1.0 \
+		toml_writer-1.2.0+spec-1.1.0 \
+		unicode-ident-1.0.27 \
 		utf8parse-0.2.2 \
 		wait-timeout-0.2.1 \
 		windows-link-0.2.1 \
 		windows-sys-0.61.2 \
-		winnow-1.0.4
+		winnow-1.0.5
