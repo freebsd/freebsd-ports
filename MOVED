@@ -5919,3 +5919,4 @@ www/py-recaptcha||2026-12-01|Has expired: Python 2 code for the reCAPTCHA v1 API
 java/openjdk26||2026-12-01|Has expired: No longer maintained by upstream, use latest or LTS versions instead
 databases/redis80|databases/redis82|2026-12-01|Has expired: Upstream reaches EOL use databases/redis82
 graphics/glslang@shared|graphics/glslang|2026-12-03|Unflavorize, the port now installs both static and shared libraries
+misc/opencyc||2026-12-04|Has expired: Upstream abandoned in 2017

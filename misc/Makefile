@@ -337,7 +337,6 @@
     SUBDIR += ooo
     SUBDIR += openclaw
     SUBDIR += opencode
-    SUBDIR += opencyc
     SUBDIR += openhab
     SUBDIR += openhab-addons
     SUBDIR += openhantek
