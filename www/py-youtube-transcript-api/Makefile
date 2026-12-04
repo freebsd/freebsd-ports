@@ -1,5 +1,5 @@
 PORTNAME=	youtube-transcript-api
-DISTVERSION=	1.2.5
+DISTVERSION=	1.2.6
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -21,7 +21,7 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}coverage>=7.16.0:devel/py-coverage@${PY_FLA
 USES=		python
 USE_PYTHON=	autoplist pep517 pytest
 
-# tests: 78 passed, 5 skipped
+# tests: 80 passed, 5 skipped
 TEST_ENV=	PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
 		PYTHONPATH="${STAGEDIR}${PYTHON_SITELIBDIR}"
 
