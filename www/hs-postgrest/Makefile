@@ -1,6 +1,7 @@
 PORTNAME=	postgrest
 DISTVERSIONPREFIX=	v
 DISTVERSION=	16.6
+PORTREVISION=	1
 CATEGORIES=	www databases haskell
 
 MAINTAINER=	haskell@FreeBSD.org
@@ -13,8 +14,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 ONLY_FOR_ARCHS=	amd64 i386 powerpc64 powerpc64le
 
-BUILD_DEPENDS=	ghc-9.6.7:lang/ghc96 \
-		pg_config:databases/postgresql${PGSQL_DEFAULT}-client
+BUILD_DEPENDS=	pg_config:databases/postgresql${PGSQL_DEFAULT}-client
 
 USES=		cabal pgsql
 USE_GITHUB=	yes
@@ -40,6 +40,7 @@ PLIST_SUB=	ETCDIR=${ETCDIR} \
 		POSTGREST_GROUP=${POSTGREST_GROUP} \
 		POSTGREST_USER=${POSTGREST_USER}
 
+BUILD_ARGS=		--allow-newer=fuzzyset:text # workaround
 POSTGREST_GROUP?=	postgrest
 POSTGREST_USER?=	postgrest
 
