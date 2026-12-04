@@ -1,3 +1,3 @@
-TIMESTAMP = 1783564034
-SHA256 (azure_mgmt_cosmosdb-10.0.0.tar.gz) = f9f5e9cbc984ad3cf3f9bdfb853ec3e868b0e89e9c2597de4d429fa6602ca8d9
-SIZE (azure_mgmt_cosmosdb-10.0.0.tar.gz) = 375076
+TIMESTAMP = 1796152514
+SHA256 (azure_mgmt_cosmosdb-10.1.0.tar.gz) = c781d42a655e60717a134ac14f2bc24af6f00cd86207d3fe93deeefb24ca40a9
+SIZE (azure_mgmt_cosmosdb-10.1.0.tar.gz) = 332001
