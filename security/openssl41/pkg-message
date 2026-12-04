@@ -1,5 +1,17 @@
 [
 { type: upgrade
+  maximum_version: "4.1.1"
+  message: <<EOM
+The FIPS option is now off by default, because the FIPS provider
+built by this port is not FIPS 140-3 validated.
+
+If you load lib/ossl-modules/fips.so, either install
+security/openssl-fips for the validated OpenSSL 3.5.9 FIPS provider
+(CMVP certificate #5586) and update your openssl.cnf as its
+pkg-message describes, or rebuild this port with FIPS enabled.
+EOM
+},
+{ type: upgrade
   message: <<EOM
 This OpenSSL version is a non-LTS release.
 EOM
