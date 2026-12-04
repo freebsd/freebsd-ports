@@ -160,11 +160,13 @@ PLIST_SUB+=	HERMES_LIBDIR=${HERMES_LIBDIR:S,^${PREFIX}/,,}
 # diff the top-level dirs holding __init__.py against this list (0.22.5
 # added pm, upstream's uv-backed dependency manager; 0.23.2 added
 # hermes_agent, the module-move compat shims, and turned utils.py into
-# utils/; 0.23.5 added persistence and session_rules).  evals/ and tests/
+# utils/; 0.23.5 added persistence and session_rules; 0.23.6 added
+# approval, bots, browser, speech and terminal_backends).  evals/ and tests/
 # are dev-only, deliberately excluded.
-HERMES_PKGS=	acp_adapter agent cron gateway hermes_agent hermes_cli \
-		hermes_platform persistence plugins pm providers \
-		session_rules tools tui_gateway utils
+HERMES_PKGS=	acp_adapter agent approval bots browser cron gateway \
+		hermes_agent hermes_cli hermes_platform persistence plugins \
+		pm providers session_rules speech terminal_backends tools \
+		tui_gateway utils
 
 SHEBANG_FILES=	*.py
 

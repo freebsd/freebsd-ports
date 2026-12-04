@@ -1,6 +1,6 @@
---- hermes_cli/setup_platforms.py.orig	2026-11-06 16:56:46 UTC
+--- hermes_cli/setup_platforms.py.orig	2026-12-02 04:20:31 UTC
 +++ hermes_cli/setup_platforms.py
-@@ -258,6 +258,7 @@ def _restart_running_gateway(any_messaging: bool, supp
+@@ -257,6 +257,7 @@ def _restart_running_gateway(any_messaging: bool, supp
      from hermes_cli.gateway import (
          systemd_restart, launchd_restart, UserSystemdUnavailableError, SystemScopeRequiresRootError,
          _system_scope_wizard_would_need_root, _print_system_scope_remediation,
@@ -8,7 +8,7 @@
      )
      import platform as _platform
      if supports_systemd and _system_scope_wizard_would_need_root():
-@@ -268,6 +269,8 @@ def _restart_running_gateway(any_messaging: bool, supp
+@@ -267,6 +268,8 @@ def _restart_running_gateway(any_messaging: bool, supp
      try:
          if supports_systemd:
              systemd_restart()

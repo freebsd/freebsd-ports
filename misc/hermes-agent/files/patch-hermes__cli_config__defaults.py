@@ -1,4 +1,4 @@
---- hermes_cli/config_defaults.py.orig	2026-11-28 01:48:48 UTC
+--- hermes_cli/config_defaults.py.orig	2026-12-02 04:20:31 UTC
 +++ hermes_cli/config_defaults.py
 @@ -4,6 +4,8 @@ docs of config.yaml.
  docs of config.yaml.
@@ -9,7 +9,7 @@
  from hermes_cli.config_defaults_auxiliary import _aux
  from hermes_cli.config_defaults_voice import VOICE_DEFAULTS
  
-@@ -1737,8 +1739,10 @@ DEFAULT_CONFIG = {
+@@ -1735,8 +1737,10 @@ DEFAULT_CONFIG = {
          "acked_advisories": [],
          # Lazy-install opt-in backend packages from PyPI when a backend that needs them is first
          # enabled (e.g. `elevenlabs`). False = require explicit pip install for everything beyond

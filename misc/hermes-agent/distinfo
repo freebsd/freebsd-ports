@@ -1,5 +1,5 @@
-TIMESTAMP = 1796048967
-SHA256 (hermes-agent-web-dist-0.23.5.tar.gz) = d940f8d573577fe26599eb8e5f779fce5a831a26ac1746531e53dd5d5f8bd1a1
-SIZE (hermes-agent-web-dist-0.23.5.tar.gz) = 1014801
-SHA256 (NousResearch-hermes-agent-0.23.5-v0.23.5_GH0.tar.gz) = 4475ee948e831245b11a339fa08811ab471bd487ee503c7b31bc3200493820b8
-SIZE (NousResearch-hermes-agent-0.23.5-v0.23.5_GH0.tar.gz) = 98003287
+TIMESTAMP = 1796403088
+SHA256 (hermes-agent-web-dist-0.23.6.tar.gz) = b5e8d33100a9cb0a4db486f60629885c67b1713db8211652cfc1365cf33ad9c0
+SIZE (hermes-agent-web-dist-0.23.6.tar.gz) = 991390
+SHA256 (NousResearch-hermes-agent-0.23.6-v0.23.6_GH0.tar.gz) = bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c
+SIZE (NousResearch-hermes-agent-0.23.6-v0.23.6_GH0.tar.gz) = 98832047
