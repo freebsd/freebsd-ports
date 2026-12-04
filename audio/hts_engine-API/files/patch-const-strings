@@ -1,0 +1,136 @@
+Declare the strings the API only reads const: the labels passed to
+HTS_Engine_synthesize_from_strings() and
+HTS_Engine_generate_state_sequence_from_strings(), and the voice file names
+passed to HTS_Engine_load(), as "const char *const *" -- down to the
+internal functions they are handed to.
+
+C cannot convert "char **" to that implicitly (GCC 14 refuses), so C callers
+need "const char **" arrays: hts_engine's own is changed here.
+
+--- include/HTS_engine.h
++++ include/HTS_engine.h
+@@ -307,7 +307,7 @@
+ void HTS_Engine_initialize(HTS_Engine * engine);
+ 
+ /* HTS_Engine_load: load HTS voices */
+-HTS_Boolean HTS_Engine_load(HTS_Engine * engine, char **voices, size_t num_voices);
++HTS_Boolean HTS_Engine_load(HTS_Engine * engine, const char *const *voices, size_t num_voices);
+ 
+ /* HTS_Engine_set_sampling_frequency: set sampling fraquency */
+ void HTS_Engine_set_sampling_frequency(HTS_Engine * engine, size_t i);
+@@ -433,13 +433,13 @@
+ HTS_Boolean HTS_Engine_synthesize_from_fn(HTS_Engine * engine, const char *fn);
+ 
+ /* HTS_Engine_synthesize_from_strings: synthesize speech from string list */
+-HTS_Boolean HTS_Engine_synthesize_from_strings(HTS_Engine * engine, char **lines, size_t num_lines);
++HTS_Boolean HTS_Engine_synthesize_from_strings(HTS_Engine * engine, const char *const *lines, size_t num_lines);
+ 
+ /* HTS_Engine_generate_state_sequence_from_fn: generate state sequence from file name (1st synthesis step) */
+ HTS_Boolean HTS_Engine_generate_state_sequence_from_fn(HTS_Engine * engine, const char *fn);
+ 
+ /* HTS_Engine_generate_state_sequence_from_strings: generate state sequence from string list (1st synthesis step) */
+-HTS_Boolean HTS_Engine_generate_state_sequence_from_strings(HTS_Engine * engine, char **lines, size_t num_lines);
++HTS_Boolean HTS_Engine_generate_state_sequence_from_strings(HTS_Engine * engine, const char *const *lines, size_t num_lines);
+ 
+ /* HTS_Engine_generate_parameter_sequence: generate parameter sequence (2nd synthesis step) */
+ HTS_Boolean HTS_Engine_generate_parameter_sequence(HTS_Engine * engine);
+--- lib/HTS_engine.c
++++ lib/HTS_engine.c
+@@ -107,7 +107,7 @@
+ }
+ 
+ /* HTS_Engine_load: load HTS voices */
+-HTS_Boolean HTS_Engine_load(HTS_Engine * engine, char **voices, size_t num_voices)
++HTS_Boolean HTS_Engine_load(HTS_Engine * engine, const char *const *voices, size_t num_voices)
+ {
+    size_t i, j;
+    size_t nstream;
+@@ -469,7 +469,7 @@
+ }
+ 
+ /* HTS_Engine_generate_state_sequence_from_strings: generate state sequence from strings (1st synthesis step) */
+-HTS_Boolean HTS_Engine_generate_state_sequence_from_strings(HTS_Engine * engine, char **lines, size_t num_lines)
++HTS_Boolean HTS_Engine_generate_state_sequence_from_strings(HTS_Engine * engine, const char *const *lines, size_t num_lines)
+ {
+    HTS_Engine_refresh(engine);
+    HTS_Label_load_from_strings(&engine->label, engine->condition.sampling_frequency, engine->condition.fperiod, lines, num_lines);
+@@ -515,7 +515,7 @@
+ }
+ 
+ /* HTS_Engine_synthesize_from_strings: synthesize speech from strings */
+-HTS_Boolean HTS_Engine_synthesize_from_strings(HTS_Engine * engine, char **lines, size_t num_lines)
++HTS_Boolean HTS_Engine_synthesize_from_strings(HTS_Engine * engine, const char *const *lines, size_t num_lines)
+ {
+    HTS_Engine_refresh(engine);
+    HTS_Label_load_from_strings(&engine->label, engine->condition.sampling_frequency, engine->condition.fperiod, lines, num_lines);
+--- lib/HTS_hidden.h
++++ lib/HTS_hidden.h
+@@ -172,7 +172,7 @@
+ void HTS_ModelSet_initialize(HTS_ModelSet * ms);
+ 
+ /* HTS_ModelSet_load: load HTS voices */
+-HTS_Boolean HTS_ModelSet_load(HTS_ModelSet * ms, char **voices, size_t num_voices);
++HTS_Boolean HTS_ModelSet_load(HTS_ModelSet * ms, const char *const *voices, size_t num_voices);
+ 
+ /* HTS_ModelSet_get_sampling_frequency: get sampling frequency of HTS voices */
+ size_t HTS_ModelSet_get_sampling_frequency(HTS_ModelSet * ms);
+@@ -254,7 +254,7 @@
+ void HTS_Label_load_from_fn(HTS_Label * label, size_t sampling_rate, size_t fperiod, const char *fn);
+ 
+ /* HTS_Label_load_from_strings: load label list from string list */
+-void HTS_Label_load_from_strings(HTS_Label * label, size_t sampling_rate, size_t fperiod, char **lines, size_t num_lines);
++void HTS_Label_load_from_strings(HTS_Label * label, size_t sampling_rate, size_t fperiod, const char *const *lines, size_t num_lines);
+ 
+ /* HTS_Label_get_size: get number of label string */
+ size_t HTS_Label_get_size(HTS_Label * label);
+--- lib/HTS_label.c
++++ lib/HTS_label.c
+@@ -61,7 +61,7 @@
+ /* hts_engine libraries */
+ #include "HTS_hidden.h"
+ 
+-static HTS_Boolean isdigit_string(char *str)
++static HTS_Boolean isdigit_string(const char *str)
+ {
+    int i;
+ 
+@@ -154,7 +154,7 @@
+ }
+ 
+ /* HTS_Label_load_from_strings: load label from strings */
+-void HTS_Label_load_from_strings(HTS_Label * label, size_t sampling_rate, size_t fperiod, char **lines, size_t num_lines)
++void HTS_Label_load_from_strings(HTS_Label * label, size_t sampling_rate, size_t fperiod, const char *const *lines, size_t num_lines)
+ {
+    char buff[HTS_MAXBUFLEN];
+    HTS_LabelString *lstring = NULL;
+--- lib/HTS_model.c
++++ lib/HTS_model.c
+@@ -890,7 +890,7 @@
+ }
+ 
+ /* HTS_ModelSet_load: load model set */
+-HTS_Boolean HTS_ModelSet_load(HTS_ModelSet * ms, char **voices, size_t num_voices)
++HTS_Boolean HTS_ModelSet_load(HTS_ModelSet * ms, const char *const *voices, size_t num_voices)
+ {
+    size_t i, j, k, s, e;
+    HTS_Boolean error = FALSE;
+--- bin/hts_engine.c
++++ bin/hts_engine.c
+@@ -109,7 +109,7 @@
+ 
+    /* HTS voices */
+    size_t num_voices;
+-   char **fn_voices;
++   const char **fn_voices;
+ 
+    /* input label file name */
+    char *labfn = NULL;
+@@ -129,7 +129,7 @@
+ 
+    /* get HTS voice file names */
+    num_voices = 0;
+-   fn_voices = (char **) malloc(argc * sizeof(char *));
++   fn_voices = (const char **) malloc(argc * sizeof(char *));
+    for (i = 0; i < argc; i++) {
+       if (argv[i][0] == '-' && argv[i][1] == 'm')
+          fn_voices[num_voices++] = argv[++i];
