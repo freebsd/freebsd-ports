@@ -1,5 +1,5 @@
 PORTNAME=	astyle
-PORTVERSION=	3.6.27
+PORTVERSION=	3.6.29
 CATEGORIES=	devel textproc
 MASTER_SITES=	SF/astyle/astyle/astyle%20${PORTVERSION:R}
 
