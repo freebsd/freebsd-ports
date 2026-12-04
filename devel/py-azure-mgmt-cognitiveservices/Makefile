@@ -1,9 +1,9 @@
 PORTNAME=	azure-mgmt-cognitiveservices
-PORTVERSION=	15.0.0b6
+DISTVERSION=	15.1.0b1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	azure_mgmt_cognitiveservices-${PORTVERSION}
+DISTNAME=	azure_mgmt_cognitiveservices-${DISTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Microsoft Azure Cognitiveservices Management Client Library for Python
