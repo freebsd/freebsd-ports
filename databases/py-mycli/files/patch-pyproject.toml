@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2026-11-05 10:33:50 UTC
+--- pyproject.toml.orig	2026-11-21 14:17:06 UTC
 +++ pyproject.toml
 @@ -4,7 +4,7 @@ requires-python = ">=3.11"
  description = "Rich MySQL terminal client with autocompletion, syntax highlighting, and dataframes"
@@ -9,7 +9,7 @@
  authors = [{ name = "Mycli Core Team" }]
  classifiers = [
      'Environment :: Console',
-@@ -30,17 +30,17 @@ dependencies = [
+@@ -30,10 +30,10 @@ dependencies = [
      "cryptography ~= 50.0.2",
      "Pygments ~= 2.21.0",
      "prompt_toolkit ~= 3.0.53",
@@ -23,14 +23,6 @@
      "configobj ~= 5.0.9",
      "cli_helpers[styles] ~= 2.15.3",
      "wcwidth ~= 0.9.4",
-     "pyperclip ~= 1.11.0",
-     "pycryptodomex ~= 3.24.1",
-     "rapidfuzz ~= 3.14.6",
--    "keyring ~= 25.7.0",
-+    "keyring >= 25.6.0",
-     "jinja2 ~= 3.1.6",
-     "markupsafe ~= 3.0.4",                  # removeme: transitive dependency forced for binary 3.15 wheel
-     "yaspin ~= 3.5.1",
 @@ -54,7 +54,7 @@ Changelog = 'https://github.com/dbcli/mycli/blob/main/
  Changelog = 'https://github.com/dbcli/mycli/blob/main/changelog.md'
  
