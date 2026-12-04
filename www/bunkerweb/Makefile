@@ -1,6 +1,5 @@
 PORTNAME=	bunkerweb
-DISTVERSION=	1.6.18
-PORTREVISION=	1
+DISTVERSION=	1.6.19
 CATEGORIES=	www security
 
 MAINTAINER=	joneum@FreeBSD.org
@@ -10,7 +9,7 @@ WWW=		https://github.com/bunkerity/bunkerweb
 LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
-USES=		lua:51 python:3.11+,run shebangfix
+USES=		lua:51,run python:3.11+,run shebangfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	bunkerity
 GH_PROJECT=	bunkerweb
@@ -28,6 +27,7 @@ RUN_DEPENDS=	openresty:www/openresty \
 		${PYTHON_PKGNAMEPREFIX}sqlite3>0:databases/py-sqlite3@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pymysql>0:databases/py-pymysql@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}maxminddb>0:net/py-maxminddb@${PY_FLAVOR} \
+		${LOCALBASE}/lib/libmaxminddb.so:net/libmaxminddb \
 		${LUA_MODLIBDIR}/cjson.so:devel/lua-cjson@${LUA_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}bcrypt>0:security/py-bcrypt@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}certbot>0:security/py-certbot@${PY_FLAVOR} \
@@ -52,8 +52,6 @@ RUN_DEPENDS=	openresty:www/openresty \
 		${PYTHON_PKGNAMEPREFIX}requests>0:www/py-requests@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}slowapi>0:www/py-slowapi@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}uvicorn>0:www/py-uvicorn@${PY_FLAVOR}
-
-LIB_DEPENDS=	libmaxminddb.so:net/libmaxminddb
 
 USE_RC_SUBR=	bunkerweb \
 		bunkerweb_api \
