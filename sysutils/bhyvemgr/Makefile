@@ -1,6 +1,6 @@
 PORTNAME=	bhyvemgr
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.1.0
+DISTVERSION=	2.2.0
 CATEGORIES=	sysutils
 PKGNAMESUFFIX=	${LAZARUS_PKGNAMESUFFIX}
 
@@ -8,11 +8,11 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	bhyve manager GUI written in Lazarus/Freepascal
 WWW=		https://github.com/alonsobsd/bhyvemgr
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 RUN_DEPENDS=	tigervnc-viewer>0:net/tigervnc-viewer \
 		swtpm>0:sysutils/swtpm \
-		bhyvemgrd>=1.2.0:sysutils/bhyvemgrd
+		bhyvemgrd>=1.3.0:sysutils/bhyvemgrd
 
 ONLY_FOR_ARCHS?=amd64
 
