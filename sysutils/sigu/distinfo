@@ -1,5 +1,5 @@
-TIMESTAMP = 1795801432
-SHA256 (samuelvenable-sigu-v1.0.0.3_GH0.tar.gz) = dc13ccb34edf8e10c4af3e443c5aab4f6edb63f08bd8bd28c5b25fd02311e1bc
-SIZE (samuelvenable-sigu-v1.0.0.3_GH0.tar.gz) = 1430503
-SHA256 (samuelvenable-SDL3-ImGui-FileDialogs-eac5d80_GH0.tar.gz) = 71551fc8ca8c8157ed3501fd52b6b5244e10b60238bfebd6d46c34abc39f5b2c
-SIZE (samuelvenable-SDL3-ImGui-FileDialogs-eac5d80_GH0.tar.gz) = 33734775
+TIMESTAMP = 1796364104
+SHA256 (samuelvenable-sigu-v1.0.0.5_GH0.tar.gz) = 7a5997f9338c9569486f4075c48928b8837f6f3038c3c37e06f7ebf326f3c7e5
+SIZE (samuelvenable-sigu-v1.0.0.5_GH0.tar.gz) = 1429935
+SHA256 (samuelvenable-SDL3-ImGui-FileDialogs-66dadc4_GH0.tar.gz) = bd23dab5916be9d6e96b4f9787ee0754abdeddaf303960e6fba5edf5b50f99ce
+SIZE (samuelvenable-SDL3-ImGui-FileDialogs-66dadc4_GH0.tar.gz) = 33893727
