@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2026-04-29 17:17:46 UTC
+--- pyproject.toml.orig	2026-11-19 22:47:44 UTC
 +++ pyproject.toml
 @@ -1,6 +1,6 @@ requires = [
  [build-system]
@@ -8,12 +8,12 @@
  ]
  build-backend = "setuptools.build_meta"
  
-@@ -20,7 +20,7 @@ requires-python = ">=3.10,<3.15"
+@@ -20,7 +20,7 @@ requires-python = ">=3.11,<3.16"
  name = "cfn-lint"
  description = "Checks CloudFormation templates for practices and behaviour that could potentially be improved"
- requires-python = ">=3.10,<3.15"
+ requires-python = ">=3.11,<3.16"
 -license = "MIT-0"
-+license = {text = "MIT-0"}
++license = { text = "MIT-0" }
  keywords = ["aws", "cloudformation", "lint"]
  authors = [
    {email = "kddejong@amazon.com"},

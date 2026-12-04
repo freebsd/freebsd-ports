@@ -1,5 +1,5 @@
 PORTNAME=	cfn-lint
-DISTVERSION=	1.56.0
+DISTVERSION=	1.61.0
 CATEGORIES=	devel python textproc
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -30,6 +30,7 @@ USES=		pytest python
 USE_PYTHON=	autoplist concurrent pep517 unittest
 PYTEST_ARGS=	-x -v --showlocals --tb=long \
 		--ignore=test/integration/test_schema_files.py \
+		--ignore=test/unit/module/maintenance/test_update_schemas_from_aws_api.py \
 		--ignore=test/unit/module/maintenance/test_update_specs_from_pricing.py
 
 TEST_ENV=	${MAKE_ENV} \
