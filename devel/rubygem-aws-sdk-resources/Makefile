@@ -1,5 +1,5 @@
 PORTNAME=	aws-sdk-resources
-PORTVERSION=	3.283.0
+PORTVERSION=	3.287.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -23,12 +23,14 @@ RUN_DEPENDS=	rubygem-aws-sdk-abusesignal>=1<2:devel/rubygem-aws-sdk-abusesignal 
 		rubygem-aws-sdk-aiops>=1<2:devel/rubygem-aws-sdk-aiops \
 		rubygem-aws-sdk-amplify>=1<2:devel/rubygem-aws-sdk-amplify \
 		rubygem-aws-sdk-amplifybackend>=1<2:devel/rubygem-aws-sdk-amplifybackend \
+		rubygem-aws-sdk-amplifygen3>=1<2:devel/rubygem-aws-sdk-amplifygen3 \
 		rubygem-aws-sdk-amplifyuibuilder>=1<2:devel/rubygem-aws-sdk-amplifyuibuilder \
 		rubygem-aws-sdk-apigateway>=1<2:devel/rubygem-aws-sdk-apigateway \
 		rubygem-aws-sdk-apigatewaymanagementapi>=1<2:devel/rubygem-aws-sdk-apigatewaymanagementapi \
 		rubygem-aws-sdk-apigatewayv2>=1<2:devel/rubygem-aws-sdk-apigatewayv2 \
 		rubygem-aws-sdk-apiportal>=1<2:devel/rubygem-aws-sdk-apiportal \
 		rubygem-aws-sdk-appconfig>=1<2:devel/rubygem-aws-sdk-appconfig \
+		rubygem-aws-sdk-appconfigcloudextension>=1<2:devel/rubygem-aws-sdk-appconfigcloudextension \
 		rubygem-aws-sdk-appconfigdata>=1<2:devel/rubygem-aws-sdk-appconfigdata \
 		rubygem-aws-sdk-appfabric>=1<2:devel/rubygem-aws-sdk-appfabric \
 		rubygem-aws-sdk-appflow>=1<2:devel/rubygem-aws-sdk-appflow \
@@ -39,6 +41,7 @@ RUN_DEPENDS=	rubygem-aws-sdk-abusesignal>=1<2:devel/rubygem-aws-sdk-abusesignal 
 		rubygem-aws-sdk-applicationinsights>=1<2:devel/rubygem-aws-sdk-applicationinsights \
 		rubygem-aws-sdk-applicationsignals>=1<2:devel/rubygem-aws-sdk-applicationsignals \
 		rubygem-aws-sdk-appmesh>=1<2:devel/rubygem-aws-sdk-appmesh \
+		rubygem-aws-sdk-appmonetization>=1<2:devel/rubygem-aws-sdk-appmonetization \
 		rubygem-aws-sdk-appregistry>=1<2:devel/rubygem-aws-sdk-appregistry \
 		rubygem-aws-sdk-apprunner>=1<2:devel/rubygem-aws-sdk-apprunner \
 		rubygem-aws-sdk-appstream>=1<2:devel/rubygem-aws-sdk-appstream \
@@ -46,6 +49,7 @@ RUN_DEPENDS=	rubygem-aws-sdk-abusesignal>=1<2:devel/rubygem-aws-sdk-abusesignal 
 		rubygem-aws-sdk-arcregionswitch>=1<2:devel/rubygem-aws-sdk-arcregionswitch \
 		rubygem-aws-sdk-arczonalshift>=1<2:devel/rubygem-aws-sdk-arczonalshift \
 		rubygem-aws-sdk-artifact>=1<2:devel/rubygem-aws-sdk-artifact \
+		rubygem-aws-sdk-assurance>=1<2:devel/rubygem-aws-sdk-assurance \
 		rubygem-aws-sdk-athena>=1<2:devel/rubygem-aws-sdk-athena \
 		rubygem-aws-sdk-auditmanager>=1<2:devel/rubygem-aws-sdk-auditmanager \
 		rubygem-aws-sdk-augmentedairuntime>=1<2:devel/rubygem-aws-sdk-augmentedairuntime \
@@ -53,6 +57,7 @@ RUN_DEPENDS=	rubygem-aws-sdk-abusesignal>=1<2:devel/rubygem-aws-sdk-abusesignal 
 		rubygem-aws-sdk-autoscalingplans>=1<2:devel/rubygem-aws-sdk-autoscalingplans \
 		rubygem-aws-sdk-b2bi>=1<2:devel/rubygem-aws-sdk-b2bi \
 		rubygem-aws-sdk-backup>=1<2:devel/rubygem-aws-sdk-backup \
+		rubygem-aws-sdk-backupexternal>=1<2:devel/rubygem-aws-sdk-backupexternal \
 		rubygem-aws-sdk-backupgateway>=1<2:devel/rubygem-aws-sdk-backupgateway \
 		rubygem-aws-sdk-backupsearch>=1<2:devel/rubygem-aws-sdk-backupsearch \
 		rubygem-aws-sdk-batch>=1<2:devel/rubygem-aws-sdk-batch \
@@ -84,6 +89,7 @@ RUN_DEPENDS=	rubygem-aws-sdk-abusesignal>=1<2:devel/rubygem-aws-sdk-abusesignal 
 		rubygem-aws-sdk-cloud9>=1<2:devel/rubygem-aws-sdk-cloud9 \
 		rubygem-aws-sdk-cloudcontrolapi>=1<2:devel/rubygem-aws-sdk-cloudcontrolapi \
 		rubygem-aws-sdk-clouddirectory>=1<2:devel/rubygem-aws-sdk-clouddirectory \
+		rubygem-aws-sdk-cloudextensions>=1<2:devel/rubygem-aws-sdk-cloudextensions \
 		rubygem-aws-sdk-cloudformation>=1<2:devel/rubygem-aws-sdk-cloudformation \
 		rubygem-aws-sdk-cloudfront>=1<2:devel/rubygem-aws-sdk-cloudfront \
 		rubygem-aws-sdk-cloudfrontkeyvaluestore>=1<2:devel/rubygem-aws-sdk-cloudfrontkeyvaluestore \
@@ -96,8 +102,8 @@ RUN_DEPENDS=	rubygem-aws-sdk-abusesignal>=1<2:devel/rubygem-aws-sdk-abusesignal 
 		rubygem-aws-sdk-cloudwatch>=1<2:devel/rubygem-aws-sdk-cloudwatch \
 		rubygem-aws-sdk-cloudwatchevents>=1<2:devel/rubygem-aws-sdk-cloudwatchevents \
 		rubygem-aws-sdk-cloudwatchlogs>=1<2:devel/rubygem-aws-sdk-cloudwatchlogs \
-		rubygem-aws-sdk-cloudwatchrum>=1<2:devel/rubygem-aws-sdk-cloudwatchrum \
 		rubygem-aws-sdk-cloudwatchomni>=1<2:devel/rubygem-aws-sdk-cloudwatchomni \
+		rubygem-aws-sdk-cloudwatchrum>=1<2:devel/rubygem-aws-sdk-cloudwatchrum \
 		rubygem-aws-sdk-codeartifact>=1<2:devel/rubygem-aws-sdk-codeartifact \
 		rubygem-aws-sdk-codebuild>=1<2:devel/rubygem-aws-sdk-codebuild \
 		rubygem-aws-sdk-codecatalyst>=1<2:devel/rubygem-aws-sdk-codecatalyst \
@@ -127,12 +133,15 @@ RUN_DEPENDS=	rubygem-aws-sdk-abusesignal>=1<2:devel/rubygem-aws-sdk-abusesignal 
 		rubygem-aws-sdk-connectparticipant>=1<2:devel/rubygem-aws-sdk-connectparticipant \
 		rubygem-aws-sdk-connectscheduling>=1<2:devel/rubygem-aws-sdk-connectscheduling \
 		rubygem-aws-sdk-connectwisdomservice>=1<2:devel/rubygem-aws-sdk-connectwisdomservice \
+		rubygem-aws-sdk-context>=1<2:devel/rubygem-aws-sdk-context \
 		rubygem-aws-sdk-continuum>=1<2:devel/rubygem-aws-sdk-continuum \
 		rubygem-aws-sdk-controlcatalog>=1<2:devel/rubygem-aws-sdk-controlcatalog \
 		rubygem-aws-sdk-controltower>=1<2:devel/rubygem-aws-sdk-controltower \
 		rubygem-aws-sdk-costandusagereportservice>=1<2:devel/rubygem-aws-sdk-costandusagereportservice \
 		rubygem-aws-sdk-costexplorer>=1<2:devel/rubygem-aws-sdk-costexplorer \
 		rubygem-aws-sdk-costoptimizationhub>=1<2:devel/rubygem-aws-sdk-costoptimizationhub \
+		rubygem-aws-sdk-credentialbroker>=1<2:devel/rubygem-aws-sdk-credentialbroker \
+		rubygem-aws-sdk-credentialbrokercontrol>=1<2:devel/rubygem-aws-sdk-credentialbrokercontrol \
 		rubygem-aws-sdk-customerprofiles>=1<2:devel/rubygem-aws-sdk-customerprofiles \
 		rubygem-aws-sdk-databasemigrationservice>=1<2:devel/rubygem-aws-sdk-databasemigrationservice \
 		rubygem-aws-sdk-dataexchange>=1<2:devel/rubygem-aws-sdk-dataexchange \
@@ -169,6 +178,7 @@ RUN_DEPENDS=	rubygem-aws-sdk-abusesignal>=1<2:devel/rubygem-aws-sdk-abusesignal 
 		rubygem-aws-sdk-elasticloadbalancing>=1<2:devel/rubygem-aws-sdk-elasticloadbalancing \
 		rubygem-aws-sdk-elasticloadbalancingv2>=1<2:devel/rubygem-aws-sdk-elasticloadbalancingv2 \
 		rubygem-aws-sdk-elasticsearchservice>=1<2:devel/rubygem-aws-sdk-elasticsearchservice \
+		rubygem-aws-sdk-elbproxy>=1<2:devel/rubygem-aws-sdk-elbproxy \
 		rubygem-aws-sdk-elementalinference>=1<2:devel/rubygem-aws-sdk-elementalinference \
 		rubygem-aws-sdk-emr>=1<2:devel/rubygem-aws-sdk-emr \
 		rubygem-aws-sdk-emrcontainers>=1<2:devel/rubygem-aws-sdk-emrcontainers \
