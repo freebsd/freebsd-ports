@@ -1,5 +1,5 @@
 PORTNAME=	shellwords
-PORTVERSION=	0.2.2
+PORTVERSION=	0.3.0
 CATEGORIES=	shells rubygems
 MASTER_SITES=	RG
 
