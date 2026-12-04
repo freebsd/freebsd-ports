@@ -1,0 +1,5 @@
+TIMESTAMP = 1796335363
+SHA256 (go/sysutils_amazon-cloudwatch-agent/amazon-cloudwatch-agent-v1.300074.1/v1.300074.1.mod) = 6f638db40ed840ec41ed4b0a2f1304a092527d69dd37e501a51a7286fe479e45
+SIZE (go/sysutils_amazon-cloudwatch-agent/amazon-cloudwatch-agent-v1.300074.1/v1.300074.1.mod) = 49140
+SHA256 (go/sysutils_amazon-cloudwatch-agent/amazon-cloudwatch-agent-v1.300074.1/v1.300074.1.zip) = ed03952eaa3556a21b23a8e8567d01b1e97d3be68cdb4f0ccca9a00ebd65ac4b
+SIZE (go/sysutils_amazon-cloudwatch-agent/amazon-cloudwatch-agent-v1.300074.1/v1.300074.1.zip) = 17325845

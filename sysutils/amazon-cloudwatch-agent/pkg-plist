@@ -1,0 +1,12 @@
+bin/amazon-cloudwatch-agent-config-wizard
+@sample %%ETCDIR%%/common-config.toml.sample
+@dir %%ETCDIR%%/amazon-cloudwatch-agent.d
+libexec/amazon-cloudwatch-agent/CWAGENT_VERSION
+libexec/amazon-cloudwatch-agent/amazon-cloudwatch-agent
+libexec/amazon-cloudwatch-agent/amazon-cloudwatch-agent-config-wizard
+libexec/amazon-cloudwatch-agent/config-downloader
+libexec/amazon-cloudwatch-agent/config-translator
+libexec/amazon-cloudwatch-agent/opentelemetry-jmx-metrics.jar
+libexec/amazon-cloudwatch-agent/start-amazon-cloudwatch-agent
+@dir %%CWA_LOGDIR%%
+@dir %%CWA_RUNDIR%%
