@@ -13,6 +13,8 @@ GH_ACCOUNT=	mstoeckl
 GH_PROJECT=	${PORTNAME}${PKGNAMESUFFIX}
 MESON_DISABLED=	logind
 
+OPTIONS_EXCLUDE=PIXBUF
+
 pre-patch:
 # Compat to apply patch-pam_swaylock "as is"
 	${MV} ${WRKSRC}/pam/${PKGBASE} ${WRKSRC}/pam/${PORTNAME}
