@@ -49,29 +49,6 @@ LIBCLANG_RT_LIBS_aarch64= \
 	xray.a
 RT_LIBS_aarch64= liborc_rt.a
 
-RT_ARCHES+=i386
-LIBCLANG_RT_LIBS_i386= \
-	asan.a \
-	asan.so \
-	asan-preinit.a \
-	asan_static.a \
-	asan_cxx.a \
-	builtins.a \
-	cfi.a \
-	cfi_diag.a \
-	fuzzer.a \
-	fuzzer_interceptors.a \
-	fuzzer_no_main.a \
-	profile.a \
-	safestack.a \
-	stats.a \
-	stats_client.a \
-	ubsan_minimal.a \
-	ubsan_minimal.so \
-	ubsan_standalone.a \
-	ubsan_standalone.so \
-	ubsan_standalone_cxx.a
-
 RT_ARCHES+=powerpc
 LIBCLANG_RT_LIBS_powerpc= \
 	builtins.a \
