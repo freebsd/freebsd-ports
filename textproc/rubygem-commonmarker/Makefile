@@ -1,5 +1,5 @@
 PORTNAME=	commonmarker
-PORTVERSION=	2.10.1
+PORTVERSION=	3.0.0
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 DISTFILES=	${DISTNAME}.gem
@@ -16,13 +16,13 @@ RUN_DEPENDS=	rubygem-rb_sys>=0.9<1:lang/rubygem-rb_sys
 
 USES=		cargo cpe gem gmake llvm
 
-CPE_VENDOR=	gjtorikian
-
 CARGO_BUILD=	no
 CARGO_INSTALL=	no
 CARGO_TEST=	no
 GEM_ENV=	MAKE=gmake
 GEMFILES=	${DISTNAME}.gem
 GEMS_SKIP_SUBDIR=	yes
+
+CPE_VENDOR=	gjtorikian
 
 .include <bsd.port.mk>
