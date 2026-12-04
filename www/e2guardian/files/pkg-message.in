@@ -30,8 +30,6 @@
          net.inet.tcp.delayed_ack=1
          net.inet.tcp.nolocaltimewait=1
          kern.ipc.soacceptqueue=8192
-         net.local.stream.recvspace=65535
-         net.local.stream.sendspace=65535
          net.inet.ip.portrange.randomized=0
          #Skip feeding /dev/random from network.
          kern.random.harvest.mask=399
