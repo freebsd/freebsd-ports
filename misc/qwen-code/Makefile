@@ -1,5 +1,5 @@
 PORTNAME=	qwen-code
-DISTVERSION=	0.29.1
+DISTVERSION=	0.29.4
 CATEGORIES=	misc
 DISTFILES=	${PORTNAME}-${DISTVERSION}${EXTRACT_SUFX}
 
@@ -43,6 +43,9 @@ do-install:
 	@${RM} ${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/sandbox-macos-*.sb
 	# Linux-only Landlock sandbox runner; landlockRunnerPath() throws off linux
 	@${RM} -r ${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/vendor/landlock-run
+	# Rust session scanner ships linux/darwin/win32 only; sessionScannerPath()
+	# returns undefined on freebsd and the JS scanner is used
+	@${RM} -r ${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/vendor/session-scan
 	# OpenTUI native libs exist for linux/darwin only; freebsd falls back to Ink
 	@${RM} -r ${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/opentui-assets/@opentui/core-darwin-* \
 		${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/opentui-assets/@opentui/core-linux-*
