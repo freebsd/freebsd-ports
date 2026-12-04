@@ -1,5 +1,5 @@
 PORTNAME=	selenium-webdriver
-PORTVERSION=	4.53.0
+PORTVERSION=	4.54.0
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 
