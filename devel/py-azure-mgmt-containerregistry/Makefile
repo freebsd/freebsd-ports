@@ -1,9 +1,9 @@
 PORTNAME=	azure-mgmt-containerregistry
-PORTVERSION=	15.1.0b4
+PORTVERSION=	16.0.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	azure_mgmt_containerregistry-${DISTVERSION}
+DISTNAME=	azure_mgmt_containerregistry-${PORTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Microsoft Azure Containerregistry Management Client Library for Python
