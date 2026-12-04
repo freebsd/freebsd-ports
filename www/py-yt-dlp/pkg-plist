@@ -602,7 +602,6 @@ bin/yt-dlp-devel
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/peertv.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/peloton.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/performgroup.py
-%%PYTHON_SITELIBDIR%%/yt_dlp/extractor/periscope.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/pgatour.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/philharmoniedeparis.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/phoenix.py
