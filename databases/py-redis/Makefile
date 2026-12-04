@@ -19,13 +19,13 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}mock>=0:devel/py-mock@${PY_FLAVOR} \
 USES=		cpe python
 USE_PYTHON=	autoplist concurrent pep517 pytest
 
-CPE_VENDOR=	${PORTNAME:tl}
-CPE_PRODUCT=	redis-py
-
 NO_ARCH=	yes
 
 CONFLICTS_INSTALL=	${PYTHON_PKGNAMEPREFIX}redis \
 			${PYTHON_PKGNAMEPREFIX}redis[0-9]
+
+CPE_VENDOR=	redis
+CPE_PRODUCT=	redis-py
 
 OPTIONS_DEFINE=	HIREDIS JWT OCSP OTEL XXHASH
 HIREDIS_DESC=	High performance response parser
@@ -44,10 +44,4 @@ OTEL_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}opentelemetry-api>=1.39.1:devel/py-open
 			${PYTHON_PKGNAMEPREFIX}opentelemetry-sdk>=1.39.1:devel/py-opentelemetry-sdk@${PY_FLAVOR}
 XXHASH_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}xxhash>=3.6.0:devel/py-xxhash@${PY_FLAVOR}
 
-.include <bsd.port.pre.mk>
-
-.if ${PYTHON_REL} < 31103
-RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}async_timeout>=4.0.3:devel/py-async_timeout@${PY_FLAVOR}
-.endif
-
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>
