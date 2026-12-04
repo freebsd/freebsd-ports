@@ -1,7 +1,6 @@
 PORTNAME=	opkssh
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.17.0
-PORTREVISION=	2
+DISTVERSION=	0.20.0
 CATEGORIES=	security
 MASTER_SITES=	LOCAL/dtxdf/${PORTNAME}/:assets
 # For instructions on how to create assets:
@@ -49,7 +48,8 @@ post-extract:
 #     but I'll remove them anyway to avoid unnecessary patches, so check each
 #     file in FILESDIR.
 post-patch:
-	@${GREP} -Flr %%PREFIX%% ${WRKSRC} | ${XARGS} ${REINPLACE_CMD} \
-		's,%%PREFIX%%,${PREFIX},g'
+	@${GREP} -Flr -e %%PREFIX%% -e %%LOCALBASE%% ${WRKSRC} | \
+	    ${XARGS} ${REINPLACE_CMD} -e 's,%%PREFIX%%,${PREFIX},g' \
+	    -e 's,%%LOCALBASE%%,${LOCALBASE},g'
 
 .include <bsd.port.mk>
