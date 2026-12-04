@@ -22,13 +22,13 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}mock>=0:devel/py-mock@${PY_FLAVOR} \
 USES=		cpe python
 USE_PYTHON=	autoplist concurrent pep517 pytest
 
-CPE_VENDOR=	${PORTNAME:tl}
-CPE_PRODUCT=	redis-py
-
 NO_ARCH=	yes
 
 CONFLICTS_INSTALL=	${PYTHON_PKGNAMEPREFIX}redis \
 			${PYTHON_PKGNAMEPREFIX}redis[0-9]
+
+CPE_VENDOR=	redis
+CPE_PRODUCT=	redis-py
 
 PORTSCOUT=	limit:^5\.
 
@@ -37,10 +37,4 @@ HIREDIS_DESC=	High performance response parser
 
 HIREDIS_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hiredis>=3.0.0:databases/py-hiredis@${PY_FLAVOR}
 
-.include <bsd.port.pre.mk>
-
-.if ${PYTHON_REL} < 31103
-RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}async_timeout>=4.0.3:devel/py-async_timeout@${PY_FLAVOR}
-.endif
-
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>
