@@ -10,6 +10,9 @@ MAINTAINER=	osa@FreeBSD.org
 COMMENT=	DjVu to PDF converter
 WWW=		https://github.com/sergev/dejapdf
 
+NOT_FOR_ARCHS=	i386
+NOT_FOR_ARCHS_REASON=	i386 is not supported
+
 USES=		go:no_targets
 
 USE_GITHUB=	yes
