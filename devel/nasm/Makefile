@@ -1,11 +1,12 @@
 PORTNAME=	nasm
 PORTVERSION=	3.02
+PORTREVISION=	1
 PORTEPOCH=	2
 CATEGORIES=	devel lang
 MASTER_SITES=	https://www.nasm.us/pub/nasm/releasebuilds/${PORTVERSION}/ \
 		https://mirror.sobukus.de/files/src/nasm/
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	fuz@FreeBSD.org
 COMMENT=	General-purpose multi-platform x86 and amd64 assembler
 WWW=		https://www.nasm.us/
 
