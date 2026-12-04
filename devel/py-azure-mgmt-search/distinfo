@@ -1,3 +1,3 @@
-TIMESTAMP = 1765293830
-SHA256 (azure_mgmt_search-9.2.0.tar.gz) = a0da0ec332d1f43d0f6acb63b8cfd80085b075e91afcf812f8c769ad9fdcad84
-SIZE (azure_mgmt_search-9.2.0.tar.gz) = 85694
+TIMESTAMP = 1796152518
+SHA256 (azure_mgmt_search-10.0.0.tar.gz) = 7f58c267b22069d3a384073a83aed135e1a3e3f65ef37f245fabecddf567dcab
+SIZE (azure_mgmt_search-10.0.0.tar.gz) = 112744
