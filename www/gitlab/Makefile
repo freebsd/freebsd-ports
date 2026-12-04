@@ -335,7 +335,7 @@ MY_DEPENDS=	gitaly>=${GITLAB_VERSION}:devel/gitaly \
 	rubygem-gitlab-cloud-connector>=1.54<2:security/rubygem-gitlab-cloud-connector \
 	rubygem-gvltools>=0.5.0<0.6:devel/rubygem-gvltools \
 	rubygem-gitlab_query_language>=0.42.0<0.43:devel/rubygem-gitlab_query_language \
-	rubygem-zlib>=3.2.3<3.3:devel/rubygem-zlib \
+	rubygem-zlib>=3.2.3<4:devel/rubygem-zlib \
 	rubygem-license_finder-gitlab>=7.2.1<8:devel/rubygem-license_finder-gitlab \
 	rubygem-google-cloud-profiler-v2>=0.3<1:textproc/rubygem-google-cloud-profiler-v2 \
 	rubygem-parallel-gitlab>=1.28.0<2:sysutils/rubygem-parallel-gitlab \
