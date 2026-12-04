@@ -1,5 +1,5 @@
 PORTNAME=	opentelemetry-exporter-otlp-logs
-PORTVERSION=	0.7.0
+PORTVERSION=	0.7.1
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -16,9 +16,9 @@ RUN_DEPENDS=	rubygem-google-protobuf>=3.18:devel/rubygem-google-protobuf \
 		rubygem-googleapis-common-protos-types>=1.3<2:devel/rubygem-googleapis-common-protos-types \
 		rubygem-opentelemetry-api>=1.1<2:devel/rubygem-opentelemetry-api \
 		rubygem-opentelemetry-common>=0.20<1:devel/rubygem-opentelemetry-common \
-		rubygem-opentelemetry-exporter-otlp-common>=0.2<1:devel/rubygem-opentelemetry-exporter-otlp-common \
+		rubygem-opentelemetry-exporter-otlp-common>=0.4<1:devel/rubygem-opentelemetry-exporter-otlp-common \
 		rubygem-opentelemetry-logs-api>=0.1<1:devel/rubygem-opentelemetry-logs-api \
-		rubygem-opentelemetry-logs-sdk>=0.1<1:devel/rubygem-opentelemetry-logs-sdk \
+		rubygem-opentelemetry-logs-sdk>=0.7<1:devel/rubygem-opentelemetry-logs-sdk \
 		rubygem-opentelemetry-sdk>=0:devel/rubygem-opentelemetry-sdk \
 		rubygem-opentelemetry-semantic_conventions>=0:devel/rubygem-opentelemetry-semantic_conventions
 
