@@ -1,11 +1,12 @@
 PORTNAME=	crush
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.104.0
+DISTVERSION=	0.105.0
 CATEGORIES=	misc devel
 
 MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Glamourous AI coding agent for your favourite terminal
-WWW=		https://github.com/charmbracelet/crush
+WWW=		https://crush.charm.land/ \
+		https://github.com/charmbracelet/crush
 
 LICENSE=	FSL-1.1-MIT
 LICENSE_NAME=	Functional Source License, Version 1.1, MIT Future License
