@@ -1,0 +1,12 @@
+Herb is a modern templating language for the HTML+ERB you already have.
+
+Your .html.erb files are already HTML+ERB. Herb reads the HTML and the Ruby in
+them as one document, so it can tell you about an unclosed tag, a mismatched
+element or a missing %> with the file, the line and what to change, before the
+page renders. The same understanding drives a linter, a formatter, a language
+server for your editor and Herb::Engine, which renders your templates the way
+Erubi does and escapes each value for where it sits.
+
+With the Rails 8.2 framework defaults, Rails renders HTML templates with
+Herb::Engine. ReActionView makes those templates reactive, and brings the error
+overlays, the dev tools and per-tag instrumentation to the page.

@@ -7937,6 +7937,7 @@
     SUBDIR += rubygem-health_check-rails-gitlab
     SUBDIR += rubygem-health_check-rails70
     SUBDIR += rubygem-heapy
+    SUBDIR += rubygem-herb
     SUBDIR += rubygem-highline
     SUBDIR += rubygem-highline1
     SUBDIR += rubygem-highline2
