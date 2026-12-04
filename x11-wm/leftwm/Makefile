@@ -1,6 +1,6 @@
 PORTNAME=	leftwm
 DISTVERSION=	0.5.5
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	x11-wm
 
 MAINTAINER=	ports@FreeBSD.org
@@ -14,6 +14,7 @@ USES=		cargo desktop-file-utils xorg
 USE_GITHUB=	yes
 USE_XORG=	xinerama xrandr
 
+CARGO_FEATURES=		--no-default-features xlib x11rb lefthk sys-log leftwm-watchdog
 CARGO_INSTALL_PATH=	./leftwm
 
 OPTIONS_DEFINE=	DOCS THEMES
