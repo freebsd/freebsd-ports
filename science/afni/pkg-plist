@@ -914,6 +914,7 @@ lib/afni/plug_zeropad.so
 %%PYTHON_SITELIBDIR%%/afnipy/lib_physio_filt.py
 %%PYTHON_SITELIBDIR%%/afnipy/lib_physio_funcs.py
 %%PYTHON_SITELIBDIR%%/afnipy/lib_physio_interact.py
+%%PYTHON_SITELIBDIR%%/afnipy/lib_physio_interp.py
 %%PYTHON_SITELIBDIR%%/afnipy/lib_physio_logs.py
 %%PYTHON_SITELIBDIR%%/afnipy/lib_physio_opts.py
 %%PYTHON_SITELIBDIR%%/afnipy/lib_physio_outliers.py
