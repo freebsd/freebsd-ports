@@ -914,6 +914,7 @@
     SUBDIR += py-sqlalchemy-utils
     SUBDIR += py-sqlalchemy14
     SUBDIR += py-sqlalchemy20
+    SUBDIR += py-sqlalchemy21
     SUBDIR += py-sqlcipher3
     SUBDIR += py-sqlframe
     SUBDIR += py-sqlglot

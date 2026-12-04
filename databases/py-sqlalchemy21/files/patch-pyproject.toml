@@ -1,0 +1,25 @@
+--- pyproject.toml.orig	2026-11-16 20:44:37 UTC
++++ pyproject.toml
+@@ -1,18 +1,17 @@ requires = [
+ [build-system]
+ build-backend = "setuptools.build_meta"
+ requires = [
+-    "setuptools>=77.0.3",
+-    "cython>=3.3; platform_python_implementation == 'CPython'", # Skip cython when using pypy
++    "setuptools>=61",
++    "cython>=3.2; platform_python_implementation == 'CPython'", # Skip cython when using pypy
+ ]
+ 
+ 
+ [project]
+-name = "SQLAlchemy"
++name = "sqlalchemy"
+ description = "Database Abstraction Library"
+ readme = "README.rst"
+ authors = [{name = "Mike Bayer", email = "mike_mp@zzzcomputing.com"}]
+-license = "MIT"
+-license-files = ["LICENSE", "AUTHORS"]
++license = {text = "MIT"}
+ classifiers = [
+     "Development Status :: 5 - Production/Stable",
+     "Intended Audience :: Developers",
