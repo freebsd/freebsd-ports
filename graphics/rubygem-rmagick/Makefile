@@ -1,5 +1,5 @@
 PORTNAME=	rmagick
-PORTVERSION=	7.2.0
+PORTVERSION=	7.3.1
 CATEGORIES=	graphics rubygems
 MASTER_SITES=	RG
 
