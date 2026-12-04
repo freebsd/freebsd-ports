@@ -1,5 +1,5 @@
 PORTNAME=	geos
-PORTVERSION=	3.15.0
+PORTVERSION=	3.15.1
 CATEGORIES=	graphics geography
 MASTER_SITES=	https://github.com/libgeos/geos/releases/download/${PORTVERSION}/ \
 		https://download.osgeo.org/geos/
