@@ -1,5 +1,5 @@
-TIMESTAMP = 1713605511
-SHA256 (nasm-2.16.03.tar.xz) = 1412a1c760bbd05db026b6c0d1657affd6631cd0a63cddb6f73cc6d4aa616148
-SIZE (nasm-2.16.03.tar.xz) = 1032388
-SHA256 (nasm-2.16.03-xdoc.tar.xz) = 8a0f379e2729cdcf6541f7b7735fce662062eebd49f5b5be3f68b8c3f7e868df
-SIZE (nasm-2.16.03-xdoc.tar.xz) = 873780
+TIMESTAMP = 1796393130
+SHA256 (nasm-3.02.tar.xz) = 87336eba53b4acfe917424ab5d500d2b0054d9f5148d35c2273ccf2cfb712f0d
+SIZE (nasm-3.02.tar.xz) = 1531636
+SHA256 (nasm-3.02-xdoc.tar.xz) = 7632368f9eea30bfd438f970e3a534796aecc3783b7b9c9b7a705b93dab0714f
+SIZE (nasm-3.02-xdoc.tar.xz) = 980024
