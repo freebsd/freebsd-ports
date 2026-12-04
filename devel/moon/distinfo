@@ -1,4 +1,4 @@
-TIMESTAMP = 1796026307
+TIMESTAMP = 1796402661
 SHA256 (rust/crates/addr2line-0.25.1.crate) = 1b5d307320b3181d6d7954e663bd7c774a838b8220fe0593c86d9fb09f498b4b
 SIZE (rust/crates/addr2line-0.25.1.crate) = 43134
 SHA256 (rust/crates/addr2line-0.26.1.crate) = 59317f77929f0e679d39364702289274de2f0f0b22cbf50b2b8cff2169a0b27a
@@ -2019,5 +2019,5 @@ SHA256 (rust/crates/zvariant_derive-5.15.1.crate) = ef2672456ba1cb54b5eaec136e63
 SIZE (rust/crates/zvariant_derive-5.15.1.crate) = 11028
 SHA256 (rust/crates/zvariant_utils-4.2.0.crate) = bad0294361a320b694a328460dc73add56c306150f5cb6bfafc44446120008a3
 SIZE (rust/crates/zvariant_utils-4.2.0.crate) = 25869
-SHA256 (moonrepo-moon-v2.6.7_GH0.tar.gz) = 9feff287ab1e8f39962b7c14d653ce2cb958a4d6f112d8e17f319eaa361003a2
-SIZE (moonrepo-moon-v2.6.7_GH0.tar.gz) = 107644423
+SHA256 (moonrepo-moon-v2.6.8_GH0.tar.gz) = ca8d1d03c3b607f7ae29bfb71253874b0911230586f0b017819f2f61d2d911ed
+SIZE (moonrepo-moon-v2.6.8_GH0.tar.gz) = 107644311
