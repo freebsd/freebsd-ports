@@ -1,6 +1,5 @@
 PORTNAME=	hivex
-PORTVERSION=	1.3.25
-PORTREVISION=	1
+PORTVERSION=	1.3.26
 CATEGORIES=	devel
 MASTER_SITES=	https://download.libguestfs.org/hivex/
 
