@@ -1,5 +1,5 @@
-TIMESTAMP = 1789759198
-SHA256 (OpenLoco-OpenLoco-v26.09_GH0.tar.gz) = b60cc6712440496cb7aca270503af28ca83bc71805889d516de7d91aa7d73910
-SIZE (OpenLoco-OpenLoco-v26.09_GH0.tar.gz) = 4965262
-SHA256 (OpenLoco-OpenGraphics-v0.1.12_GH0.tar.gz) = 4dd7800ca0e51a72e0411474643e6f7030aff9874c732300fc7a9648927ca597
-SIZE (OpenLoco-OpenGraphics-v0.1.12_GH0.tar.gz) = 209124300
+TIMESTAMP = 1796400259
+SHA256 (OpenLoco-OpenLoco-v26.11_GH0.tar.gz) = 45247456ffe8240f853c991b9e4a9c0aaa484b3020c9c28d56469aef5e3a74b7
+SIZE (OpenLoco-OpenLoco-v26.11_GH0.tar.gz) = 5023526
+SHA256 (OpenLoco-OpenGraphics-v0.1.13_GH0.tar.gz) = d5f4ad7d9d3c6ac89e6531232228a6b56f94a33d1e56d79b2a5fa2c2c99e950a
+SIZE (OpenLoco-OpenGraphics-v0.1.13_GH0.tar.gz) = 274307744

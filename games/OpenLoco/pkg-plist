@@ -11,6 +11,7 @@ share/icons/hicolor/32x32/apps/openloco.png
 share/icons/hicolor/512x512/apps/openloco.png
 share/icons/hicolor/64x64/apps/openloco.png
 share/icons/hicolor/scalable/apps/openloco.svg
+%%DATADIR%%/language/az-AZ.yml
 %%DATADIR%%/language/ca-ES.yml
 %%DATADIR%%/language/cs-CZ.yml
 %%DATADIR%%/language/de-DE.yml
@@ -24,6 +25,7 @@ share/icons/hicolor/scalable/apps/openloco.svg
 %%DATADIR%%/language/nl-NL.yml
 %%DATADIR%%/language/pl-PL.yml
 %%DATADIR%%/language/pt-BR.yml
+%%DATADIR%%/language/pt-PT.yml
 %%DATADIR%%/language/ru-RU.yml
 %%DATADIR%%/language/sk-SK.yml
 %%DATADIR%%/language/sv-SE.yml
@@ -117,6 +119,34 @@ share/icons/hicolor/scalable/apps/openloco.svg
 %%DATADIR%%/objects/openloco_objects-src/objects/Common/Land/OG_VOID/9.png
 %%DATADIR%%/objects/openloco_objects-src/objects/Common/Land/OG_VOID/OG_VOID.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/Common/Land/OG_VOID/sprites.json
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_9F/OG_9F.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_9F/OG_9F.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL390D/OG_CL390D.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL390D/OG_CL390D.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL390P/OG_CL390P.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL390P/OG_CL390P.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL390W/OG_CL390W.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL390W/OG_CL390W.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL66/OG_CL66.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL66/OG_CL66.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL70/OG_CL70.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL70/OG_CL70.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL76/OG_CL76.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL76/OG_CL76.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL91/OG_CL91.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL91/OG_CL91.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL92/OG_CL92.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_CL92/OG_CL92.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_MK4/OG_MK4.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_MK4/OG_MK4.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_MK4DC/OG_MK4DC.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_MK4DC/OG_MK4DC.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_PVAN3/OG_PVAN3.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_PVAN3/OG_PVAN3.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_PVAN4/OG_PVAN4.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_PVAN4/OG_PVAN4.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_PVAN5/OG_PVAN5.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/GreatBritainExpansion/Vehicle/Train/OG_PVAN5/OG_PVAN5.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Bus/OGE_INVERO/OGE_INVERO.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Bus/OGE_INVERO/OGE_INVERO.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Bus/OGE_MODELTTBUS/OGE_MODELTT.blend
@@ -184,6 +214,16 @@ share/icons/hicolor/scalable/apps/openloco.svg
 %%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Train/OGE_TURBO1/OGE_TURBO1.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Train/OGE_TURBO2/OGE_TURBO2.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Train/OGE_TURBO2/OGE_TURBO2.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Tram/OG_TRAMU1/OG_TRAMU1.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Tram/OG_TRAMU1/OG_TRAMU1.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Tram/OG_TRAMU2/OG_TRAMU2.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Tram/OG_TRAMU2/OG_TRAMU2.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Tram/OG_TRAMU3/OG_TRAMU3.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Tram/OG_TRAMU3/OG_TRAMU3.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Tram/OG_TRAMU4/OG_TRAMU4.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Tram/OG_TRAMU4/OG_TRAMU4.png
+%%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Tram/OG_TRAMU5/OG_TRAMU5.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/NorthAmericanExpansion/Vehicle/Tram/OG_TRAMU5/OG_TRAMU5.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Bridge/BRDGBRCK/0.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Bridge/BRDGBRCK/1.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Bridge/BRDGBRCK/10.png
@@ -810,6 +850,10 @@ share/icons/hicolor/scalable/apps/openloco.svg
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Bridge/BRDGWOOD/98.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Bridge/BRDGWOOD/99.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Bridge/BRDGWOOD/OG_BRDGWOOD.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDFOUNT/Fountain.wl
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDFOUNT/OG_BLDFOUNT.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDPARK1/OG_BLDPARK1.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDPYLON/OG_BLDPYLON.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Cargo/CHEMICAL/0.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Cargo/CHEMICAL/1.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Cargo/CHEMICAL/OG_CHEMICAL.dat
@@ -2465,6 +2509,7 @@ share/icons/hicolor/scalable/apps/openloco.svg
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Land/SAND1/93.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Land/SAND1/94.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Land/SAND1/OG_SAND1.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Region/REGUK/OG_REGUK.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Region/REGUS/OG_REGUS.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Road/ROADONE/0.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Road/ROADONE/1.png
@@ -3202,8 +3247,10 @@ share/icons/hicolor/scalable/apps/openloco.svg
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Sound/OSE_SNDH8/OSE_SNDH8.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Sound/OSE_SNDH8/WABCO_E2.ogg
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Sound/OSE_SNDH9/OSE_SNDH9.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Sound/SNDH1/OG_SNDH1.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Sound/SNDH2/OG_SNDH2 Source - Bigred2 - @transcanadalimited.8427.wav
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Sound/SNDH2/OG_SNDH2.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Sound/SNDH3/OG_SNDH3.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/StreetLight/SLIGHT1/0.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/StreetLight/SLIGHT1/1.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/StreetLight/SLIGHT1/10.png
@@ -3284,16 +3331,30 @@ share/icons/hicolor/scalable/apps/openloco.svg
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Bus/VULCAN/OG_VULCAN.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Bus/WMCBUS/OG_WMCBUS.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Bus/WMCBUS/OG_WMCBUS.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/114/OG_114.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/114/OG_114.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/142/OG_142.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/142/OG_142.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/158/OG_158.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/158/OG_158.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/2EPB/OG_2EPB.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/2EPB/OG_2EPB.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/460/C1Noisemap.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/460/OG_460.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/460/OG_460.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/4F/OG_4F.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/4F/OG_4F.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/4MT/OG_4MT.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/4MT/OG_4MT.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/508/OG_508.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/508/OG_508.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/656/C1Noisemap.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/656/OG_656.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/656/OG_656.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/A3/OG_A3.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/A3/OG_A3.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/A4/OG_A4.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/A4/OG_A4.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/AE47/OG_AE47.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/AE47/OG_AE47.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/ALCOCENT/OG_ALCOCENT.blend
@@ -3308,6 +3369,8 @@ share/icons/hicolor/scalable/apps/openloco.svg
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/BALDWIN1/C1Noisemap.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/BALDWIN1/OG_BALDWIN1.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/BALDWIN1/OG_BALDWIN1.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/BLACK5/OG_BLACK5.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/BLACK5/OG_BLACK5.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/C33/C1Noisemap.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/C33/OG_C33.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/C33/OG_C33.dat
@@ -3318,17 +3381,36 @@ share/icons/hicolor/scalable/apps/openloco.svg
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CATTLE1/OG_CATTLE1-roof.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CATTLE1/OG_CATTLE1.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CATTLE1/OG_CATTLE1.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CATTLE2/OG_CATTLE2.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CATTLE2/OG_CATTLE2.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CATTLE3/OG_CATTLE3.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CATTLE3/OG_CATTLE3.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CATTLEN1/OG_CATTLEN1.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CATTLEN1/OG_CATTLEN1.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CATTLEN1/OG_CATTLEN1.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CE68/OG_CE68.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CE68/OG_CE68.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL20/OG_CL20.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL20/OG_CL20.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL37/OG_CL37.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL37/OG_CL37.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL47/OG_CL47.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL47/OG_CL47.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL55/OG_CL55.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL55/OG_CL55.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL58/OG_CL58.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL58/OG_CL58.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL67/C1Noisemap.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL67/OG_CL67.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL67/OG_CL67.dat
-%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL71/C1Noisemap.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL71/OG_CL71.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL71/OG_CL71.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL85/OG_CL85.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL85/OG_CL85.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL86/OG_CL86.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL86/OG_CL86.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL90/OG_CL90.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL90/OG_CL90.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/COAL1/OG_COAL1.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/COAL1/OG_COAL1.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/DASH7/OG_DASH7.blend
@@ -3341,6 +3423,8 @@ share/icons/hicolor/scalable/apps/openloco.svg
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/EB35/C1Noisemap.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/EB35/OG_EB35.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/EB35/OG_EB35.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/EMU1/OG_EMU1.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/EMU1/OG_EMU1.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/ESTAR1/OG_ESTAR.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/ESTAR1/OG_ESTAR1.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/ESTAR2/OG_ESTAR2.dat
@@ -3465,6 +3549,8 @@ share/icons/hicolor/scalable/apps/openloco.svg
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/PVAN1/OG_PVAN1.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/PVAN1/OG_PVAN1.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/PVAN1/OG_PVAN1.png
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/PVAN2/OG_PVAN2.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/PVAN2/OG_PVAN2.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/RBE24/OG_RBE24.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/RBE24/OG_RBE24.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/RE441/C1Noisemap.png
@@ -3499,6 +3585,8 @@ share/icons/hicolor/scalable/apps/openloco.svg
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/USPACIF/C1Noisemap.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/USPACIF/OG_USPACIF.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/USPACIF/OG_USPACIF.dat
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/V2/OG_V2.blend
+%%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/V2/OG_V2.dat
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Tram/TRAM1/C1Noisemap.png
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Tram/TRAM1/OG_TRAM1.blend
 %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Tram/TRAM1/OG_TRAM1.dat
@@ -3702,7 +3790,6 @@ share/icons/hicolor/scalable/apps/openloco.svg
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDCTY7
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDCTY8
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDCTY9
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDFOUNT
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDHALL1
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDHOU10
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDHOU11
@@ -3729,8 +3816,6 @@ share/icons/hicolor/scalable/apps/openloco.svg
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDHOUS9
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDLIGHT
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDOFF1
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDPARK1
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDPYLON
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDSHOP1
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/BLDTRANS
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Building/HQ1
@@ -3819,7 +3904,6 @@ share/icons/hicolor/scalable/apps/openloco.svg
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/LevelCrossing/LCROSS3
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/LevelCrossing/LCROSS4
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Region/REGALP
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Region/REGUK
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Road/ROADTRAM
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/ScenarioText/STEX000
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/ScenarioText/STEX001
@@ -3890,8 +3974,6 @@ share/icons/hicolor/scalable/apps/openloco.svg
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Sound/SNDD8
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Sound/SNDD9
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Sound/SNDE1
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Sound/SNDH1
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Sound/SNDH3
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Sound/SNDH4
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Sound/SNDH5
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Sound/SNDH6
@@ -3999,30 +4081,9 @@ share/icons/hicolor/scalable/apps/openloco.svg
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Ship/HFOIL1
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Ship/JFOIL1
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Ship/OILSH
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/114
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/142
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/158
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/2EPB
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/4MT
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/508
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/A4
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/BLACK5
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CATTLE2
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CATTLE3
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL20
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL37
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL47
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL55
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL58
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL85
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL86
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/CL90
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/EMU1
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/GOODS2
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/JUBILEE
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/PVAN2
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/STANCORR
-@dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Train/V2
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Truck/CTRUCK1
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Truck/CTRUCK2
 @dir %%DATADIR%%/objects/openloco_objects-src/objects/VanillaReplacements/Vehicle/Truck/CTRUCK3

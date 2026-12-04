@@ -1,6 +1,6 @@
 PORTNAME=	OpenLoco
 DISTVERSIONPREFIX=	v
-DISTVERSION=	26.09
+DISTVERSION=	26.11
 CATEGORIES=	games
 
 MAINTAINER=	fuz@FreeBSD.org
@@ -20,7 +20,7 @@ LIB_DEPENDS=	libfmt.so:devel/libfmt \
 
 USES=		cmake localbase:ldflags openal pkgconfig
 USE_GITHUB=	yes
-GH_TUPLE=	OpenLoco:OpenGraphics:v0.1.12:graphics
+GH_TUPLE=	OpenLoco:OpenGraphics:v0.1.13:graphics
 
 CMAKE_ARGS+=	-DPROJECT_VERSION=${DISTVERSIONFULL}
 
