@@ -1,5 +1,5 @@
-TIMESTAMP = 1792779973
-SHA256 (go/net-p2p_go-ethereum/go-ethereum-v1.17.10/v1.17.10.mod) = df92841ea528f644350b890d9d67fd78e1f68ff2424e90f3e495cfcf8e30f21d
-SIZE (go/net-p2p_go-ethereum/go-ethereum-v1.17.10/v1.17.10.mod) = 8684
-SHA256 (go/net-p2p_go-ethereum/go-ethereum-v1.17.10/v1.17.10.zip) = 6e7ac323d347128611e31a06041036b3e291628046317f6cdfc62cf1605ae34c
-SIZE (go/net-p2p_go-ethereum/go-ethereum-v1.17.10/v1.17.10.zip) = 24356549
+TIMESTAMP = 1796367256
+SHA256 (go/net-p2p_go-ethereum/go-ethereum-v1.17.11/v1.17.11.mod) = 2479ff9b1cc1934dcbaa68784d80f31d8828f768aef6c63494fb2e6aa77af189
+SIZE (go/net-p2p_go-ethereum/go-ethereum-v1.17.11/v1.17.11.mod) = 8643
+SHA256 (go/net-p2p_go-ethereum/go-ethereum-v1.17.11/v1.17.11.zip) = cc95cc7dcae8e72cd8644ac2acceb0273dc76c1acaf6d7cd89142ff2705b9b16
+SIZE (go/net-p2p_go-ethereum/go-ethereum-v1.17.11/v1.17.11.zip) = 24448307
