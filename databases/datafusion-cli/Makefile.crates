@@ -1,8 +1,8 @@
 CARGO_CRATES=	adler2-2.0.1 \
 		ahash-0.8.12 \
 		aho-corasick-1.1.4 \
-		alloc-no-stdlib-2.0.4 \
-		alloc-stdlib-0.2.2 \
+		alloc-no-stdlib-3.0.0 \
+		alloc-stdlib-0.3.0 \
 		alloca-0.4.0 \
 		allocator-api2-0.2.21 \
 		android_system_properties-0.1.5 \
@@ -15,73 +15,73 @@ CARGO_CRATES=	adler2-2.0.1 \
 		anyhow-1.0.103 \
 		ar_archive_writer-0.5.1 \
 		arc-swap-1.9.1 \
-		arrayref-0.3.9 \
 		arrayvec-0.7.6 \
-		arrow-59.2.0 \
-		arrow-arith-59.2.0 \
-		arrow-array-59.2.0 \
-		arrow-avro-59.2.0 \
-		arrow-buffer-59.2.0 \
-		arrow-cast-59.2.0 \
-		arrow-csv-59.2.0 \
-		arrow-data-59.2.0 \
-		arrow-flight-59.2.0 \
-		arrow-ipc-59.2.0 \
-		arrow-json-59.2.0 \
-		arrow-ord-59.2.0 \
-		arrow-row-59.2.0 \
-		arrow-schema-59.2.0 \
-		arrow-select-59.2.0 \
-		arrow-string-59.2.0 \
+		arrow-60.1.0 \
+		arrow-arith-60.1.0 \
+		arrow-array-60.1.0 \
+		arrow-avro-60.1.0 \
+		arrow-buffer-60.1.0 \
+		arrow-cast-60.1.0 \
+		arrow-cmp-60.1.0 \
+		arrow-csv-60.1.0 \
+		arrow-data-60.1.0 \
+		arrow-flight-60.1.0 \
+		arrow-ipc-60.1.0 \
+		arrow-json-60.1.0 \
+		arrow-ord-60.1.0 \
+		arrow-row-60.1.0 \
+		arrow-schema-60.1.0 \
+		arrow-select-60.1.0 \
+		arrow-string-60.1.0 \
 		astral-tokio-tar-0.6.2 \
-		async-compression-0.4.43 \
+		async-compression-0.4.51 \
 		async-ffi-0.5.1 \
-		async-recursion-1.1.1 \
+		async-recursion-1.2.0 \
 		async-stream-0.3.6 \
 		async-stream-impl-0.3.6 \
 		async-trait-0.1.92 \
-		atoi-2.0.0 \
+		atoi-3.1.1 \
 		atomic-waker-1.1.2 \
 		autocfg-1.5.0 \
-		aws-config-1.10.1 \
-		aws-credential-types-1.3.0 \
+		aws-config-1.13.0 \
+		aws-credential-types-1.3.1 \
 		aws-lc-rs-1.18.1 \
 		aws-lc-sys-0.45.0 \
-		aws-runtime-1.9.1 \
-		aws-sdk-sso-1.105.0 \
-		aws-sdk-ssooidc-1.107.0 \
-		aws-sdk-sts-1.110.0 \
-		aws-sigv4-1.5.1 \
-		aws-smithy-async-1.3.0 \
-		aws-smithy-http-0.64.0 \
-		aws-smithy-http-client-1.2.0 \
-		aws-smithy-json-0.63.0 \
+		aws-runtime-1.10.2 \
+		aws-sdk-sso-1.117.0 \
+		aws-sdk-ssooidc-1.119.0 \
+		aws-sdk-sts-1.122.0 \
+		aws-sigv4-1.6.3 \
+		aws-smithy-async-1.3.1 \
+		aws-smithy-http-0.64.2 \
+		aws-smithy-http-client-1.5.1 \
+		aws-smithy-json-0.65.0 \
 		aws-smithy-observability-0.3.0 \
-		aws-smithy-query-0.62.0 \
-		aws-smithy-runtime-1.12.1 \
-		aws-smithy-runtime-api-1.14.0 \
+		aws-smithy-query-0.64.0 \
+		aws-smithy-runtime-1.16.1 \
+		aws-smithy-runtime-api-1.19.1 \
 		aws-smithy-runtime-api-macros-1.1.0 \
-		aws-smithy-schema-0.2.0 \
-		aws-smithy-types-1.6.1 \
-		aws-smithy-xml-0.62.0 \
-		aws-types-1.5.0 \
+		aws-smithy-schema-1.1.0 \
+		aws-smithy-types-1.9.0 \
+		aws-smithy-xml-0.64.0 \
+		aws-types-1.7.0 \
 		axum-0.8.9 \
 		axum-core-0.5.6 \
 		base64-0.21.7 \
 		base64-0.22.1 \
 		base64-0.23.1 \
 		base64-simd-0.8.0 \
-		bigdecimal-0.4.10 \
+		bigdecimal-0.4.11 \
 		bitflags-2.11.1 \
-		blake2-0.10.6 \
-		blake3-1.8.6 \
+		blake2-0.11.0 \
+		blake3-1.8.7 \
 		block-buffer-0.10.4 \
 		block-buffer-0.12.0 \
 		bollard-0.20.2 \
 		bollard-buildkit-proto-0.7.0 \
 		bollard-stubs-1.52.1-rc.29.1.3 \
-		brotli-8.0.2 \
-		brotli-decompressor-5.0.0 \
+		brotli-9.0.0 \
+		brotli-decompressor-6.0.0 \
 		bs58-0.5.1 \
 		bstr-1.12.1 \
 		bumpalo-3.20.2 \
@@ -99,17 +99,18 @@ CARGO_CRATES=	adler2-2.0.1 \
 		ciborium-0.2.2 \
 		ciborium-io-0.2.2 \
 		ciborium-ll-0.2.2 \
-		clap-4.6.6 \
-		clap_builder-4.6.6 \
-		clap_derive-4.6.4 \
+		clap-4.6.7 \
+		clap_builder-4.6.7 \
+		clap_derive-4.6.7 \
 		clap_lex-1.1.0 \
 		clipboard-win-5.4.1 \
 		cmake-0.1.58 \
 		cmov-0.5.4 \
 		colorchoice-1.0.5 \
-		comfy-table-7.2.2 \
-		compression-codecs-0.4.38 \
-		compression-core-0.4.32 \
+		combine-4.6.7 \
+		comfy-table-8.0.0 \
+		compression-codecs-0.4.46 \
+		compression-core-0.4.34 \
 		console-0.16.4 \
 		console_error_panic_hook-0.1.7 \
 		const-oid-0.10.2 \
@@ -122,7 +123,8 @@ CARGO_CRATES=	adler2-2.0.1 \
 		cpufeatures-0.3.0 \
 		crc-3.4.0 \
 		crc-catalog-2.5.0 \
-		crc32fast-1.5.0 \
+		crc-fast-1.10.0 \
+		crc32fast-1.5.3 \
 		criterion-0.8.2 \
 		criterion-plot-0.8.2 \
 		crossbeam-deque-0.8.6 \
@@ -133,8 +135,8 @@ CARGO_CRATES=	adler2-2.0.1 \
 		crypto-common-0.2.1 \
 		csv-1.4.0 \
 		csv-core-0.1.13 \
-		ctor-1.0.12 \
-		ctutils-0.4.8 \
+		ctor-1.0.13 \
+		ctutils-0.4.5 \
 		cty-0.2.2 \
 		darling-0.23.0 \
 		darling_core-0.23.0 \
@@ -144,7 +146,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		diff-0.1.13 \
 		digest-0.10.7 \
 		digest-0.11.2 \
-		dirs-6.0.0 \
+		dirs-7.0.0 \
 		dirs-sys-0.5.0 \
 		dispatch2-0.3.1 \
 		displaydoc-0.2.5 \
@@ -172,30 +174,31 @@ CARGO_CRATES=	adler2-2.0.1 \
 		find-msvc-tools-0.1.9 \
 		fixedbitset-0.5.7 \
 		flatbuffers-25.12.19 \
-		flate2-1.1.9 \
+		flate2-1.1.10 \
 		fnv-1.0.7 \
 		foldhash-0.1.5 \
 		foldhash-0.2.0 \
 		form_urlencoded-1.2.2 \
 		fs-err-3.3.0 \
 		fs_extra-1.3.0 \
-		futures-0.3.32 \
-		futures-channel-0.3.32 \
-		futures-core-0.3.32 \
-		futures-executor-0.3.32 \
-		futures-io-0.3.32 \
-		futures-macro-0.3.32 \
-		futures-sink-0.3.32 \
-		futures-task-0.3.32 \
+		futures-0.3.34 \
+		futures-channel-0.3.34 \
+		futures-core-0.3.34 \
+		futures-executor-0.3.34 \
+		futures-io-0.3.34 \
+		futures-macro-0.3.34 \
+		futures-sink-0.3.34 \
+		futures-task-0.3.34 \
 		futures-timer-3.0.3 \
-		futures-util-0.3.32 \
+		futures-util-0.3.34 \
+		generator-0.8.9 \
 		generic-array-0.14.7 \
 		getrandom-0.2.17 \
 		getrandom-0.3.4 \
 		getrandom-0.4.2 \
 		glob-0.3.4 \
 		globset-0.4.18 \
-		h2-0.4.19 \
+		h2-0.4.16 \
 		half-2.7.1 \
 		hashbrown-0.12.3 \
 		hashbrown-0.14.5 \
@@ -206,9 +209,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		hex-0.4.3 \
 		hmac-0.13.0 \
 		home-0.5.12 \
-		http-0.2.12 \
 		http-1.4.0 \
-		http-body-0.4.6 \
 		http-body-1.0.1 \
 		http-body-util-0.1.3 \
 		httparse-1.10.1 \
@@ -235,9 +236,9 @@ CARGO_CRATES=	adler2-2.0.1 \
 		idna-1.1.0 \
 		idna_adapter-1.2.1 \
 		indexmap-1.9.3 \
-		indexmap-2.14.0 \
+		indexmap-2.14.2 \
 		indicatif-0.18.6 \
-		insta-1.48.0 \
+		insta-1.49.0 \
 		insta-cmd-0.7.0 \
 		ipnet-2.12.0 \
 		iri-string-0.7.12 \
@@ -248,6 +249,10 @@ CARGO_CRATES=	adler2-2.0.1 \
 		itoa-1.0.18 \
 		jiff-0.2.24 \
 		jiff-static-0.2.24 \
+		jni-0.22.4 \
+		jni-macros-0.22.4 \
+		jni-sys-0.4.1 \
+		jni-sys-macros-0.4.1 \
 		jobserver-0.1.34 \
 		js-sys-0.3.95 \
 		lazy_static-1.5.0 \
@@ -259,22 +264,25 @@ CARGO_CRATES=	adler2-2.0.1 \
 		lexical-write-float-1.0.6 \
 		lexical-write-integer-1.0.6 \
 		libbz2-rs-sys-0.2.3 \
-		libc-0.2.189 \
+		libc-0.2.191 \
 		libloading-0.9.0 \
-		liblzma-0.4.7 \
-		liblzma-sys-0.4.6 \
+		liblzma-0.4.9 \
+		liblzma-sys-0.4.8 \
 		libm-0.2.16 \
 		libmimalloc-sys-0.1.49 \
 		libredox-0.1.16 \
 		libtest-mimic-0.8.2 \
-		link-section-0.19.2 \
-		linktime-proc-macro-0.2.2 \
+		link-section-0.19.3 \
+		linktime-proc-macro-0.2.3 \
 		linux-raw-sys-0.12.1 \
 		litemap-0.8.2 \
 		lock_api-0.4.14 \
-		log-0.4.33 \
+		lock_api-0.5.0 \
+		log-0.4.34 \
+		loom-0.7.2 \
 		lru-slab-0.1.2 \
 		lz4_flex-0.14.0 \
+		matchers-0.2.0 \
 		matchit-0.8.4 \
 		md-5-0.10.6 \
 		md-5-0.11.0 \
@@ -282,7 +290,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		mimalloc-0.1.52 \
 		mime-0.3.17 \
 		minicov-0.3.8 \
-		miniz_oxide-0.8.9 \
+		miniz_oxide-0.9.1 \
 		mio-1.2.0 \
 		multimap-0.10.1 \
 		nibble_vec-0.1.0 \
@@ -307,7 +315,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		objc2-open-directory-0.3.2 \
 		objc2-system-configuration-0.3.2 \
 		object-0.37.3 \
-		object_store-0.13.2 \
+		object_store-0.14.2 \
 		once_cell-1.21.4 \
 		once_cell_polyfill-1.70.2 \
 		oorandom-11.1.5 \
@@ -317,8 +325,10 @@ CARGO_CRATES=	adler2-2.0.1 \
 		owo-colors-4.3.0 \
 		page_size-0.6.0 \
 		parking_lot-0.12.5 \
+		parking_lot-0.13.0 \
 		parking_lot_core-0.9.12 \
-		parquet-59.2.0 \
+		parking_lot_core-0.10.0 \
+		parquet-60.1.0 \
 		parse-display-0.9.1 \
 		parse-display-derive-0.9.1 \
 		pbjson-0.8.0 \
@@ -335,7 +345,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		pin-project-1.1.13 \
 		pin-project-internal-1.1.13 \
 		pin-project-lite-0.2.17 \
-		pin-utils-0.1.0 \
 		pkg-config-0.3.33 \
 		plain-0.2.3 \
 		plotters-0.3.7 \
@@ -359,10 +368,10 @@ CARGO_CRATES=	adler2-2.0.1 \
 		prost-types-0.14.4 \
 		protobuf-src-2.1.1+27.1 \
 		psm-0.1.31 \
-		quick-xml-0.39.2 \
+		quick-xml-0.41.0 \
 		quinn-0.11.11 \
 		quinn-proto-0.11.19 \
-		quinn-udp-0.5.14 \
+		quinn-udp-0.5.16 \
 		quote-1.0.47 \
 		r-efi-5.3.0 \
 		r-efi-6.0.0 \
@@ -383,6 +392,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		recursive-proc-macro-impl-0.1.1 \
 		redox_syscall-0.5.18 \
 		redox_syscall-0.7.4 \
+		redox_syscall-0.9.5 \
 		redox_users-0.5.2 \
 		ref-cast-1.0.25 \
 		ref-cast-impl-1.0.25 \
@@ -392,20 +402,22 @@ CARGO_CRATES=	adler2-2.0.1 \
 		regex-syntax-0.8.11 \
 		regress-0.10.5 \
 		relative-path-1.9.3 \
-		reqwest-0.12.28 \
+		reqwest-0.13.5 \
 		ring-0.17.14 \
-		rstest-0.26.1 \
-		rstest_macros-0.26.1 \
-		rstest_reuse-0.7.0 \
+		rstest-0.28.0 \
+		rstest_macros-0.28.0 \
+		rstest_reuse-0.7.1 \
 		rustc-hash-2.1.2 \
 		rustc_version-0.4.1 \
 		rustix-1.1.4 \
 		rustls-0.23.46 \
 		rustls-native-certs-0.8.3 \
 		rustls-pki-types-1.14.1 \
-		rustls-webpki-0.103.17 \
+		rustls-platform-verifier-0.7.0 \
+		rustls-platform-verifier-android-0.1.1 \
+		rustls-webpki-0.103.16 \
 		rustversion-1.0.22 \
-		rustyline-18.0.1 \
+		rustyline-19.0.0 \
 		ryu-1.0.23 \
 		same-file-1.0.6 \
 		schannel-0.1.29 \
@@ -413,6 +425,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		schemars-0.9.0 \
 		schemars-1.2.1 \
 		schemars_derive-0.8.22 \
+		scoped-tls-1.0.1 \
 		scopeguard-1.2.0 \
 		security-framework-3.7.0 \
 		security-framework-sys-2.17.0 \
@@ -422,7 +435,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		serde_core-1.0.229 \
 		serde_derive-1.0.229 \
 		serde_derive_internals-0.29.1 \
-		serde_json-1.0.151 \
+		serde_json-1.0.154 \
 		serde_repr-0.1.20 \
 		serde_spanned-1.1.1 \
 		serde_tokenstream-0.2.3 \
@@ -432,24 +445,26 @@ CARGO_CRATES=	adler2-2.0.1 \
 		serde_yaml-0.9.34+deprecated \
 		sha1-0.10.6 \
 		sha1-0.11.0 \
-		sha2-0.11.0 \
+		sha2-0.11.1 \
 		sha2-const-stable-0.1.0 \
 		sharded-slab-0.1.7 \
 		shlex-1.3.0 \
 		signal-hook-registry-1.4.8 \
 		simd-adler32-0.3.9 \
+		simd_cesu8-1.2.0 \
 		simdutf8-0.1.5 \
 		similar-2.7.0 \
 		siphasher-1.0.2 \
 		slab-0.4.12 \
-		smallvec-1.15.1 \
+		smallvec-1.16.4 \
 		snap-1.1.1 \
-		snmalloc-rs-0.7.4 \
-		snmalloc-sys-0.7.4 \
+		snmalloc-rs-0.7.6 \
+		snmalloc-sys-0.7.6 \
 		socket2-0.6.3 \
+		spin-0.10.1 \
 		sqllogictest-0.29.1 \
-		sqlparser-0.62.0 \
-		sqlparser_derive-0.5.0 \
+		sqlparser-0.63.0 \
+		sqlparser_derive-0.6.0 \
 		stabby-72.1.16 \
 		stabby-abi-72.1.16 \
 		stabby-macros-72.1.16 \
@@ -466,15 +481,15 @@ CARGO_CRATES=	adler2-2.0.1 \
 		substrait-0.63.0 \
 		subtle-2.6.1 \
 		syn-2.0.119 \
-		syn-3.0.3 \
+		syn-3.0.9 \
 		sync_wrapper-1.0.2 \
 		synstructure-0.13.2 \
 		sysinfo-0.39.6 \
 		tempfile-3.27.0 \
 		testcontainers-0.27.3 \
 		testcontainers-modules-0.15.0 \
-		thiserror-2.0.20 \
-		thiserror-impl-2.0.20 \
+		thiserror-2.0.21 \
+		thiserror-impl-2.0.21 \
 		thread_local-1.1.9 \
 		time-0.3.47 \
 		time-core-0.1.8 \
@@ -484,16 +499,16 @@ CARGO_CRATES=	adler2-2.0.1 \
 		tinytemplate-1.2.1 \
 		tinyvec-1.11.0 \
 		tinyvec_macros-0.1.1 \
-		tokio-1.53.1 \
+		tokio-1.54.1 \
 		tokio-macros-2.7.0 \
 		tokio-postgres-0.7.18 \
 		tokio-rustls-0.26.4 \
 		tokio-stream-0.1.19 \
-		tokio-util-0.7.19 \
-		toml-1.1.3+spec-1.1.0 \
+		tokio-util-0.7.20 \
+		toml-1.1.6+spec-1.1.0 \
 		toml_datetime-1.1.1+spec-1.1.0 \
 		toml_edit-0.25.11+spec-1.1.0 \
-		toml_parser-1.1.2+spec-1.1.0 \
+		toml_parser-1.1.3+spec-1.1.0 \
 		toml_writer-1.1.2+spec-1.1.0 \
 		tonic-0.14.6 \
 		tonic-prost-0.14.5 \
@@ -507,7 +522,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		tracing-log-0.2.0 \
 		tracing-subscriber-0.3.23 \
 		try-lock-0.2.5 \
-		twox-hash-2.1.3 \
+		twox-hash-2.1.5 \
 		typenum-1.20.0 \
 		typify-0.5.0 \
 		typify-impl-0.5.0 \
@@ -530,7 +545,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		utf8-zero-0.8.1 \
 		utf8_iter-1.0.4 \
 		utf8parse-0.2.2 \
-		uuid-1.24.0 \
+		uuid-1.29.0 \
 		valuable-0.1.1 \
 		version_check-0.9.5 \
 		vsimd-0.8.0 \
@@ -552,10 +567,11 @@ CARGO_CRATES=	adler2-2.0.1 \
 		wasm-bindgen-test-shared-0.2.118 \
 		wasm-encoder-0.244.0 \
 		wasm-metadata-0.244.0 \
-		wasm-streams-0.4.2 \
+		wasm-streams-0.5.0 \
 		wasmparser-0.244.0 \
 		web-sys-0.3.95 \
 		web-time-1.1.0 \
+		webpki-root-certs-1.0.10 \
 		whoami-2.1.1 \
 		winapi-0.3.9 \
 		winapi-i686-pc-windows-gnu-0.4.0 \
@@ -572,27 +588,17 @@ CARGO_CRATES=	adler2-2.0.1 \
 		windows-result-0.4.1 \
 		windows-strings-0.5.1 \
 		windows-sys-0.52.0 \
-		windows-sys-0.60.2 \
 		windows-sys-0.61.2 \
 		windows-targets-0.52.6 \
-		windows-targets-0.53.5 \
 		windows-threading-0.2.1 \
 		windows_aarch64_gnullvm-0.52.6 \
-		windows_aarch64_gnullvm-0.53.1 \
 		windows_aarch64_msvc-0.52.6 \
-		windows_aarch64_msvc-0.53.1 \
 		windows_i686_gnu-0.52.6 \
-		windows_i686_gnu-0.53.1 \
 		windows_i686_gnullvm-0.52.6 \
-		windows_i686_gnullvm-0.53.1 \
 		windows_i686_msvc-0.52.6 \
-		windows_i686_msvc-0.53.1 \
 		windows_x86_64_gnu-0.52.6 \
-		windows_x86_64_gnu-0.53.1 \
 		windows_x86_64_gnullvm-0.52.6 \
-		windows_x86_64_gnullvm-0.53.1 \
 		windows_x86_64_msvc-0.52.6 \
-		windows_x86_64_msvc-0.53.1 \
 		winnow-1.0.2 \
 		wit-bindgen-0.51.0 \
 		wit-bindgen-0.57.1 \
@@ -617,6 +623,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		zerovec-derive-0.11.3 \
 		zlib-rs-0.6.3 \
 		zmij-1.0.21 \
-		zstd-0.13.5 \
-		zstd-safe-7.4.1 \
-		zstd-sys-2.1.3+zstd.1.5.7
+		zstd-0.14.3 \
+		zstd-safe-8.2.0 \
+		zstd-sys-2.1.2+zstd.1.5.7
