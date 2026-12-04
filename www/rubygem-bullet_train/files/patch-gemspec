@@ -1,0 +1,11 @@
+--- bullet_train.gemspec.orig	2026-12-04 01:21:13 UTC
++++ bullet_train.gemspec
+@@ -43,7 +43,7 @@ Gem::Specification.new do |s|
+   s.add_runtime_dependency(%q<showcase-rails>.freeze, [">= 0".freeze])
+   s.add_runtime_dependency(%q<figaro>.freeze, [">= 0".freeze])
+   s.add_runtime_dependency(%q<commonmarker>.freeze, [">= 2.7.0".freeze])
+-  s.add_runtime_dependency(%q<pagy>.freeze, ["~> 9".freeze])
++  s.add_runtime_dependency(%q<pagy>.freeze, [">= 9".freeze])
+   s.add_development_dependency(%q<pry>.freeze, [">= 0".freeze])
+   s.add_development_dependency(%q<pry-stack_explorer>.freeze, [">= 0".freeze])
+   s.add_development_dependency(%q<pg>.freeze, ["~> 1.3".freeze])
