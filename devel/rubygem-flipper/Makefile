@@ -1,5 +1,5 @@
 PORTNAME=	flipper
-PORTVERSION=	1.4.2
+PORTVERSION=	1.5.1
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -10,6 +10,9 @@ WWW=		https://www.flippercloud.io/ \
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+RUN_DEPENDS=	rubygem-logger>=0<2:devel/rubygem-logger \
+		rubygem-pstore>=0<1:devel/rubygem-pstore
 
 USES=		gem
 
