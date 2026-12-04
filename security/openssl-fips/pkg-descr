@@ -1,0 +1,8 @@
+The OpenSSL FIPS provider from OpenSSL 3.5.9, the version validated
+under FIPS 140-3 (CMVP certificate #5586).
+
+This port builds OpenSSL 3.5.9 as described in Section 11 of the
+module's Security Policy and installs only the FIPS provider module
+(fips.so) and its configuration file (fipsmodule.cnf).  OpenSSL 3.0 or
+later, from the base system or ports, can then load the validated module
+in place of its own FIPS provider.

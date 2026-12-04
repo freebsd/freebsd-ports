@@ -1,0 +1,2 @@
+%%FIPS_CONFDIR%%/fipsmodule.cnf
+%%FIPS_MODULESDIR%%/fips.so
