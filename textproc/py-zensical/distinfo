@@ -1,6 +1,6 @@
-TIMESTAMP = 1795856334
-SHA256 (zensical-0.1.4.tar.gz) = 30e89b0f006af47e9780baa4b83f732cd2b11199dde8d1ec107345f1ecb808d5
-SIZE (zensical-0.1.4.tar.gz) = 549014
+TIMESTAMP = 1796323144
+SHA256 (zensical-0.1.5.tar.gz) = 0b4e8a95f07e97bc15a8a869027f0fb493f7f8cb4f40737bd619ffe30f0226c2
+SIZE (zensical-0.1.5.tar.gz) = 557370
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
 SIZE (rust/crates/adler2-2.0.1.crate) = 13366
 SHA256 (rust/crates/ahash-0.8.14.crate) = 54dae3d1d7b8956f3506c4e999a74e77f932a59153ccf38ab8cf96db74bb9dc0
