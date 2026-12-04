@@ -1,5 +1,5 @@
 PORTNAME=	zstd
-PORTVERSION=	0.18.0
+PORTVERSION=	0.19.1
 CATEGORIES=	archivers
 
 MAINTAINER=	sunpoet@FreeBSD.org
