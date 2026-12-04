@@ -1,6 +1,5 @@
 PORTNAME=	tinymce
-PORTVERSION=	8.10.2
-PORTREVISION=	1
+PORTVERSION=	8.11.0
 CATEGORIES=	www
 MASTER_SITES=	https://download.tiny.cloud/tinymce/community/
 DISTNAME=	tinymce_${PORTVERSION}
