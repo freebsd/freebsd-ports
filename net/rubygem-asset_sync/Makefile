@@ -1,5 +1,5 @@
 PORTNAME=	asset_sync
-PORTVERSION=	2.19.4
+PORTVERSION=	2.20.0
 CATEGORIES=	net rubygems
 MASTER_SITES=	RG
 
@@ -11,7 +11,7 @@ LICENSE=	MIT
 
 RUN_DEPENDS=	rubygem-activemodel4>=4.1.0:databases/rubygem-activemodel4 \
 		rubygem-cgi>=0:www/rubygem-cgi \
-		rubygem-fog-core>=0:devel/rubygem-fog-core \
+		rubygem-fog-core>=2.7.0:devel/rubygem-fog-core \
 		rubygem-mime-types>=2.99:misc/rubygem-mime-types \
 		rubygem-unf>=0:textproc/rubygem-unf
 
