@@ -1,6 +1,5 @@
 PORTNAME=	django
-PORTVERSION=	6.0.10
-PORTREVISION=	1
+PORTVERSION=	6.0.11
 CATEGORIES=	www python
 MASTER_SITES=	PYPI \
 		https://media.djangoproject.com/releases/${PORTVERSION:R}/
