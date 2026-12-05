@@ -1,6 +1,6 @@
 PORTNAME=	stalwart-migrate
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.9
+DISTVERSION=	1.1.0
 CATEGORIES=	mail
 
 MAINTAINER=	jsi@jules.de
@@ -8,15 +8,15 @@ COMMENT=	Migrate Stalwart Mail Server data stores from v0.16 to v1
 WWW=		https://github.com/stalwartlabs/stalwart-migrate \
 		https://stalw.art/docs/install/upgrade/from-0-16/
 
-LICENSE=		AGPLv3 SELv2
-LICENSE_COMB=		dual
-LICENSE_NAME_SELv2=	Stalwart Enterprise License 2.0
-LICENSE_FILE_AGPLv3=	${WRKSRC}/LICENSES/AGPL-3.0-only.txt
-LICENSE_FILE_SELv2=	${WRKSRC}/LICENSES/LicenseRef-SEL.txt
+LICENSE=			AGPL-3.0-only LicenseRef-SEL
+LICENSE_COMB=			dual
+LICENSE_NAME_LicenseRef-SEL=	Stalwart Enterprise License 2.0
+LICENSE_FILE_AGPL-3.0-only=	${WRKSRC}/LICENSES/AGPL-3.0-only.txt
+LICENSE_FILE_LicenseRef-SEL=	${WRKSRC}/LICENSES/LicenseRef-SEL.txt
 # Stalwart Labs permits the FreeBSD Project, its mirrors and users to
 # distribute stalwart-migrate free of charge, including builds with the
 # enterprise feature (e-mail to the maintainer, November 2026).
-LICENSE_PERMS_SELv2=	dist-mirror pkg-mirror auto-accept
+LICENSE_PERMS_LicenseRef-SEL=	dist-mirror pkg-mirror auto-accept
 
 DEPRECATED=	Stalwart 0.16 is end-of-life; only needed while migrating to Stalwart 1.x
 EXPIRATION_DATE=	2027-11-02
@@ -93,7 +93,7 @@ SQLITE_VARS=		CARGO_FEATURES+=sqlite
 # The enterprise feature compiles code that is only available under the
 # SELv2, so both licenses apply to the enterprise flavor.
 .if ${FLAVOR:U} == enterprise
-LICENSE_COMB=		multi
+LICENSE_COMB=			multi
 CARGO_FEATURES+=	enterprise
 .endif
 

@@ -11,11 +11,11 @@ migrated store:
   license, and Stalwart servers built with the enterprise feature
   need the stalwart-migrate-enterprise package (enterprise flavor).
   It contains code licensed under the Stalwart Enterprise License
-  (SELv2), installed in %%PREFIX%%/share/licenses/; use of the
+  (LicenseRef-SEL), installed in %%PREFIX%%/share/licenses/; use of the
   enterprise features is subject to its terms.
 
 The source must run Stalwart v0.16.27; upgrade earlier 0.16 releases
-first. The target must run Stalwart v1.0.3 or later. The tool only
+first. The target must run Stalwart v1.2.3 or later. The tool only
 supports the backends selected when it was built. FoundationDB is not
 supported by this port.
 
