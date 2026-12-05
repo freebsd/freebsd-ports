@@ -1,6 +1,6 @@
 PORTNAME=	resource
-PORTVERSION=	0.2.1
-PORTREVISION=	2
+DISTVERSION=	0.2.1
+PORTREVISION=	3
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -11,6 +11,9 @@ COMMENT=	Library concentrated on the Resource layer of RESTful APIs
 WWW=		https://github.com/RussellLuo/resource
 
 LICENSE=	MIT
+
+DEPRECATED=	Cannot be imported due to circular import in its jsonform dependency
+EXPIRATION_DATE=	2027-01-05
 
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}jsonform>=0.0.2:devel/py-jsonform@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}jsonsir>=0.0.2:devel/py-jsonsir@${PY_FLAVOR} \
