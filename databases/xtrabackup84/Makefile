@@ -1,6 +1,5 @@
 PORTNAME=	xtrabackup84
-DISTVERSION=	8.4.0-7
-PORTREVISION=	1
+DISTVERSION=	8.4.0-8
 CATEGORIES=	databases
 MASTER_SITES=	https://downloads.percona.com/downloads/Percona-XtraBackup-8.4/Percona-XtraBackup-${DISTVERSION}/source/tarball/:percona
 DISTFILES=	${PPORTNAME}-${DISTVERSION}${EXTRACT_SUFX}:percona

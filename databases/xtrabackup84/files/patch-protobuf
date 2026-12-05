@@ -1,10 +1,10 @@
---- sql/protobuf/CMakeLists.txt.orig	2023-11-24 17:33:10.000000000 +0700
-+++ sql/protobuf/CMakeLists.txt	2024-02-17 02:13:42.264307000 +0700
-@@ -21,6 +21,7 @@
+--- sql/protobuf/CMakeLists.txt.orig	2026-11-11 13:54:01 UTC
++++ sql/protobuf/CMakeLists.txt
+@@ -22,6 +22,7 @@
  # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301  USA
  
  INCLUDE(${CMAKE_SOURCE_DIR}/cmake/protobuf.cmake)
 +INCLUDE_DIRECTORIES(%%PREFIX%%/include)
  
- SET(PROTOBUF_LITE_LIB_NAME rpl_protobuf_lite)
- 
+ SET(PROTOBUF_LITE_GENERATE_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated/protobuf_lite")
+ FILE(MAKE_DIRECTORY ${PROTOBUF_LITE_GENERATE_DIR})
