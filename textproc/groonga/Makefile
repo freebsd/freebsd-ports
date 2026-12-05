@@ -1,5 +1,5 @@
 PORTNAME=	groonga
-DISTVERSION=	16.1.5
+DISTVERSION=	16.1.8
 CATEGORIES=	textproc
 MASTER_SITES=	https://packages.groonga.org/source/groonga/
 
@@ -7,7 +7,7 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Open-source fulltext search engine and column store
 WWW=		https://groonga.org/
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	${LOCALBASE}/include/rapidjson/document.h:devel/rapidjson
