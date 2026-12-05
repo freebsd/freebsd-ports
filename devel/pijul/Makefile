@@ -1,6 +1,5 @@
 PORTNAME=	pijul
-PORTVERSION=	1.0.0.b24
-PORTREVISION=	1
+PORTVERSION=	1.0.0.b26
 CATEGORIES=	devel
 
 MAINTAINER=	cs@FreeBSD.org
@@ -15,7 +14,7 @@ LIB_DEPENDS=	libzstd.so:archivers/zstd \
 
 USES=		cargo ssl
 CARGO_INSTALL=	no
-CARGO_CRATES=	${PORTNAME}-1.0.0-beta.24 \
+CARGO_CRATES=	${PORTNAME}-1.0.0-beta.26 \
 		addr2line-0.25.1 \
 		adler2-2.0.1 \
 		adler32-1.2.0 \
@@ -254,13 +253,13 @@ CARGO_CRATES=	${PORTNAME}-1.0.0-beta.24 \
 		pbkdf2-0.8.0 \
 		pbkdf2-0.12.2 \
 		percent-encoding-2.3.2 \
-		pijul-config-1.0.0-beta.24 \
-		pijul-core-1.0.0-beta.24 \
-		pijul-identity-1.0.0-beta.23 \
-		pijul-interaction-1.0.0-beta.24 \
+		pijul-config-1.0.0-beta.26 \
+		pijul-core-1.0.0-beta.26 \
+		pijul-identity-1.0.0-beta.26 \
+		pijul-interaction-1.0.0-beta.26 \
 		pijul-macros-1.0.0-beta.13 \
-		pijul-remote-1.0.0-beta.24 \
-		pijul-repository-1.0.0-beta.23 \
+		pijul-remote-1.0.0-beta.26 \
+		pijul-repository-1.0.0-beta.26 \
 		pin-project-lite-0.2.17 \
 		pkcs8-0.11.0 \
 		pkg-config-0.3.34 \
@@ -488,7 +487,7 @@ LTO_UNSAFE=	yes
 .endif
 
 post-patch:
-	${MV} ${WRKSRC}/cargo-crates/pijul-1.0.0-beta.24/* ${WRKSRC}/
+	${MV} ${WRKSRC}/cargo-crates/pijul-1.0.0-beta.26/* ${WRKSRC}/
 
 do-install:
 	${INSTALL_SCRIPT} ${CARGO_TARGET_DIR}/*/pijul ${STAGEDIR}${PREFIX}/bin/pijul
