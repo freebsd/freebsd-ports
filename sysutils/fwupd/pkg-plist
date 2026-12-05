@@ -60,9 +60,9 @@ include/fwupd-3/libfwupd/fwupd-security-attr-struct.h
 include/fwupd-3/libfwupd/fwupd-security-attr.h
 include/fwupd-3/libfwupd/fwupd-variant.h
 include/fwupd-3/libfwupd/fwupd-version.h
-lib/fwupd-2.1.9/libfwupdengine.so
-lib/fwupd-2.1.9/libfwupdplugin.so
-lib/fwupd-2.1.9/libfwupdutil.so
+lib/fwupd-2.1.10/libfwupdengine.so
+lib/fwupd-2.1.10/libfwupdplugin.so
+lib/fwupd-2.1.10/libfwupdutil.so
 lib/girepository-1.0/Fwupd-2.0.typelib
 lib/libfwupd.so
 lib/libfwupd.so.3
@@ -114,6 +114,7 @@ libexec/fwupd/fwupd
 %%TEST%%libexec/installed-tests/fwupd/fwupdplugin-protobuf-test
 %%TEST%%libexec/installed-tests/fwupd/fwupdplugin-ptr-array-test
 %%TEST%%libexec/installed-tests/fwupd/fwupdplugin-quirks-test
+%%TEST%%libexec/installed-tests/fwupd/fwupdplugin-secure-bytes-test
 %%TEST%%libexec/installed-tests/fwupd/fwupdplugin-security-attrs-test
 %%TEST%%libexec/installed-tests/fwupd/fwupdplugin-smbios-test
 %%TEST%%libexec/installed-tests/fwupd/fwupdplugin-srec-firmware-test
@@ -1478,6 +1479,7 @@ share/dbus-1/system.d/org.freedesktop.fwupd.conf
 %%PORTDOCS%%share/doc/libfwupdplugin/const.DEVICE_ICON_NETWORK_WIRED.html
 %%PORTDOCS%%share/doc/libfwupdplugin/const.DEVICE_ICON_NETWORK_WIRELESS.html
 %%PORTDOCS%%share/doc/libfwupdplugin/const.DEVICE_ICON_PDA.html
+%%PORTDOCS%%share/doc/libfwupdplugin/const.DEVICE_ICON_PROCESSOR.html
 %%PORTDOCS%%share/doc/libfwupdplugin/const.DEVICE_ICON_THUNDERBOLT.html
 %%PORTDOCS%%share/doc/libfwupdplugin/const.DEVICE_ICON_USB_HUB.html
 %%PORTDOCS%%share/doc/libfwupdplugin/const.DEVICE_ICON_USB_RECEIVER.html
@@ -3273,6 +3275,10 @@ share/dbus-1/system.d/org.freedesktop.fwupd.conf
 %%PORTDOCS%%share/doc/libfwupdplugin/method.Quirks.load.html
 %%PORTDOCS%%share/doc/libfwupdplugin/method.Quirks.lookup_by_id.html
 %%PORTDOCS%%share/doc/libfwupdplugin/method.Quirks.lookup_by_id_iter.html
+%%PORTDOCS%%share/doc/libfwupdplugin/method.SecureBytes.free.html
+%%PORTDOCS%%share/doc/libfwupdplugin/method.SecureBytes.get_data.html
+%%PORTDOCS%%share/doc/libfwupdplugin/method.SecureBytes.get_size.html
+%%PORTDOCS%%share/doc/libfwupdplugin/method.SecureBytes.set_contents.html
 %%PORTDOCS%%share/doc/libfwupdplugin/method.SecurityAttrs.append.html
 %%PORTDOCS%%share/doc/libfwupdplugin/method.SecurityAttrs.append_internal.html
 %%PORTDOCS%%share/doc/libfwupdplugin/method.SecurityAttrs.calculate_hsi.html
@@ -4632,6 +4638,7 @@ share/dbus-1/system.d/org.freedesktop.fwupd.conf
 %%PORTDOCS%%share/doc/libfwupdplugin/struct.MkhiReadFileResponse.html
 %%PORTDOCS%%share/doc/libfwupdplugin/struct.PluginData.html
 %%PORTDOCS%%share/doc/libfwupdplugin/struct.PluginVfuncs.html
+%%PORTDOCS%%share/doc/libfwupdplugin/struct.SecureBytes.html
 %%PORTDOCS%%share/doc/libfwupdplugin/struct.StructAcpiTable.html
 %%PORTDOCS%%share/doc/libfwupdplugin/struct.StructCabData.html
 %%PORTDOCS%%share/doc/libfwupdplugin/struct.StructCabFile.html
@@ -4811,6 +4818,9 @@ share/dbus-1/system.d/org.freedesktop.fwupd.conf
 %%PORTDOCS%%share/doc/libfwupdplugin/type_func.MsgpackItem.kind_to_string.html
 %%PORTDOCS%%share/doc/libfwupdplugin/type_func.Plugin.guess_name_from_fn.html
 %%PORTDOCS%%share/doc/libfwupdplugin/type_func.Plugin.register_private_flag.html
+%%PORTDOCS%%share/doc/libfwupdplugin/type_func.SecureBytes.get_contents.html
+%%PORTDOCS%%share/doc/libfwupdplugin/type_func.SecureBytes.new.html
+%%PORTDOCS%%share/doc/libfwupdplugin/type_func.SecureBytes.new_from_bytes.html
 %%PORTDOCS%%share/doc/libfwupdplugin/type_func.SecurityAttr.add_bios_target_value.html
 %%PORTDOCS%%share/doc/libfwupdplugin/type_func.SecurityAttr.check_fwupd_version.html
 %%PORTDOCS%%share/doc/libfwupdplugin/type_func.Smbios.chassis_kind_to_string.html
