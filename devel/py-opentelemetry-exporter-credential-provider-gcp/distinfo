@@ -1,3 +1,3 @@
-TIMESTAMP = 1793587472
-SHA256 (opentelemetry_exporter_credential_provider_gcp-0.66b2.tar.gz) = a3c885176b57f44fb639488ad68f4bc520dc69982473090ed01c7c9139359001
-SIZE (opentelemetry_exporter_credential_provider_gcp-0.66b2.tar.gz) = 7122
+TIMESTAMP = 1796404617
+SHA256 (opentelemetry_exporter_credential_provider_gcp-0.66b3.tar.gz) = 455f1b2e9aa357d396fa620b276b20d54703cc910b57cbeaef12a2afb4d00c2c
+SIZE (opentelemetry_exporter_credential_provider_gcp-0.66b3.tar.gz) = 7121
