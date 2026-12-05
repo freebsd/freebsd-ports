@@ -1,5 +1,5 @@
 PORTNAME=	mbuffer
-DISTVERSION=	20261015
+DISTVERSION=	20261024
 CATEGORIES=	misc
 MASTER_SITES=	https://www.maier-komor.de/software/mbuffer/
 
