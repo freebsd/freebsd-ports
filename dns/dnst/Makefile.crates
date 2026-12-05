@@ -1,27 +1,26 @@
 CARGO_CRATES=	aho-corasick-1.1.5 \
-		android_system_properties-0.1.6 \
-		anstream-1.0.0 \
-		anstyle-1.0.14 \
-		anstyle-parse-1.0.0 \
-		anstyle-query-1.1.5 \
-		anstyle-wincon-3.0.11 \
-		arc-swap-1.9.3 \
-		async-lock-3.4.2 \
+		android_system_properties-0.1.7 \
+		anstream-1.0.1 \
+		anstyle-1.0.15 \
+		anstyle-parse-1.0.1 \
+		anstyle-query-1.1.6 \
+		anstyle-wincon-3.0.12 \
+		arc-swap-1.9.5 \
+		async-lock-3.5.0 \
 		autocfg-1.5.1 \
 		bcder-0.7.7 \
-		bitflags-1.3.2 \
 		bitflags-2.13.2 \
-		bumpalo-3.20.3 \
-		bytes-1.12.1 \
-		cc-1.11.0 \
+		bumpalo-3.20.4 \
+		bytes-1.12.2 \
+		cc-1.12.0 \
 		cfg-if-1.0.5 \
 		chacha20-0.10.2 \
 		chrono-0.4.45 \
-		clap-4.6.7 \
-		clap_builder-4.6.7 \
-		clap_derive-4.6.7 \
-		clap_lex-1.1.1 \
-		colorchoice-1.0.5 \
+		clap-4.6.10 \
+		clap_builder-4.6.10 \
+		clap_derive-4.6.9 \
+		clap_lex-1.1.2 \
+		colorchoice-1.0.6 \
 		const_format-0.2.37 \
 		const_format_proc_macros-0.2.37 \
 		constant_time_eq-0.4.2 \
@@ -31,24 +30,26 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		crossbeam-deque-0.8.8 \
 		crossbeam-epoch-0.9.21 \
 		crossbeam-utils-0.8.23 \
-		defmt-1.2.0 \
-		defmt-macros-1.2.0 \
-		defmt-parser-1.1.0 \
 		diff-0.1.13 \
 		displaydoc-0.2.7 \
+		domain-0.13.1 \
+		domain-base-0.13.0 \
+		domain-kmip-0.0.2 \
+		domain-macros-0.13.0 \
+		domain-new-0.13.1 \
 		either-1.19.0 \
 		enum-ordinalize-4.4.2 \
 		enum-ordinalize-derive-4.4.2 \
 		equivalent-1.0.3 \
-		errno-0.3.14 \
+		errno-0.3.15 \
 		event-listener-5.4.2 \
 		event-listener-strategy-0.5.4 \
 		fastrand-2.5.0 \
-		find-msvc-tools-0.1.15 \
+		find-msvc-tools-0.1.16 \
 		foldhash-0.2.0 \
 		foreign-types-0.3.2 \
 		foreign-types-shared-0.1.1 \
-		form_urlencoded-1.2.2 \
+		form_urlencoded-1.2.3 \
 		fs2-0.4.3 \
 		futures-0.3.34 \
 		futures-channel-0.3.34 \
@@ -62,7 +63,7 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		getrandom-0.2.17 \
 		getrandom-0.3.4 \
 		getrandom-0.4.3 \
-		hashbrown-0.17.1 \
+		hashbrown-0.17.2 \
 		heck-0.5.0 \
 		hex-0.4.3 \
 		iana-time-zone-0.1.65 \
@@ -79,11 +80,15 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		indenter-0.3.4 \
 		is_ci-1.2.0 \
 		is_terminal_polyfill-1.70.2 \
-		itoa-1.0.18 \
-		jiff-0.2.38 \
-		jiff-core-0.1.1 \
-		jiff-static-0.2.38 \
+		itoa-1.0.19 \
+		jiff-0.2.46 \
+		jiff-1.1.0 \
+		jiff-core-0.1.8 \
+		jiff-core-1.1.0 \
+		jiff-static-0.2.46 \
+		jiff-static-1.1.0 \
 		js-sys-0.3.107 \
+		kmip-protocol-0.5.2 \
 		konst-0.2.20 \
 		konst_macro_rules-0.2.19 \
 		lazy_static-1.5.1 \
@@ -96,7 +101,7 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		matchers-0.2.0 \
 		maybe-async-0.2.11 \
 		memchr-2.8.3 \
-		mio-1.2.4 \
+		mio-1.2.5 \
 		moka-0.12.16 \
 		nu-ansi-term-0.50.3 \
 		num-traits-0.2.19 \
@@ -111,7 +116,7 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		parking_lot-0.12.5 \
 		parking_lot_core-0.9.12 \
 		percent-encoding-2.3.2 \
-		pin-project-lite-0.2.17 \
+		pin-project-lite-0.2.19 \
 		pkg-config-0.3.34 \
 		portable-atomic-1.15.0 \
 		portable-atomic-util-0.2.8 \
@@ -124,22 +129,22 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		r-efi-6.0.0 \
 		r2d2-0.8.10 \
 		rand-0.9.5 \
-		rand-0.10.3 \
+		rand-0.10.4 \
 		rand_chacha-0.9.0 \
 		rand_core-0.9.5 \
 		rand_core-0.10.1 \
 		rayon-1.12.0 \
 		rayon-core-1.13.0 \
 		redox_syscall-0.5.18 \
-		regex-1.13.1 \
-		regex-automata-0.4.18 \
-		regex-syntax-0.8.11 \
+		regex-1.13.2 \
+		regex-automata-0.4.19 \
+		regex-syntax-0.8.12 \
 		ring-0.17.14 \
 		rustix-1.1.6 \
-		rustls-0.23.46 \
+		rustls-0.23.48 \
 		rustls-pemfile-2.2.0 \
-		rustls-pki-types-1.15.1 \
-		rustls-webpki-0.103.16 \
+		rustls-pki-types-1.16.0 \
+		rustls-webpki-0.103.17 \
 		rustversion-1.0.23 \
 		same-file-1.0.6 \
 		scheduled-thread-pool-0.2.7 \
@@ -153,21 +158,19 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		shlex-2.0.1 \
 		siphasher-1.0.4 \
 		slab-0.4.12 \
-		smallvec-1.16.4 \
+		smallvec-1.16.6 \
 		socket2-0.6.5 \
 		stable_deref_trait-1.2.1 \
 		strsim-0.11.1 \
 		subtle-2.6.1 \
 		supports-color-3.0.2 \
 		syn-2.0.119 \
-		syn-3.0.9 \
+		syn-3.0.10 \
 		synstructure-0.14.0 \
 		tagptr-0.2.0 \
 		tempfile-3.27.0 \
 		terminal_size-0.4.4 \
-		test_bin-0.4.0 \
-		thiserror-2.0.21 \
-		thiserror-impl-2.0.21 \
+		test_bin-0.6.1 \
 		thread_local-1.1.10 \
 		tinystr-0.8.5 \
 		tokio-1.54.1 \
@@ -182,11 +185,11 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		unicode-ident-1.0.27 \
 		unicode-xid-0.2.6 \
 		untrusted-0.9.0 \
-		url-2.5.8 \
+		url-2.5.9 \
 		utf8_iter-1.1.0 \
 		utf8parse-0.2.2 \
 		utf_types-1.0.0 \
-		uuid-1.29.0 \
+		uuid-1.29.3 \
 		valuable-0.1.1 \
 		vcpkg-0.2.15 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
@@ -196,7 +199,7 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		wasm-bindgen-macro-support-0.2.130 \
 		wasm-bindgen-shared-0.2.130 \
 		webpki-0.22.4 \
-		webpki-roots-1.0.11 \
+		webpki-roots-1.0.12 \
 		winapi-0.3.9 \
 		winapi-i686-pc-windows-gnu-0.4.0 \
 		winapi-util-0.1.11 \
@@ -205,10 +208,12 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		windows-implement-0.60.2 \
 		windows-interface-0.59.3 \
 		windows-link-0.2.1 \
+		windows-link-0.101.0 \
 		windows-result-0.4.1 \
 		windows-strings-0.5.1 \
 		windows-sys-0.52.0 \
 		windows-sys-0.61.2 \
+		windows-sys-0.101.0 \
 		windows-targets-0.52.6 \
 		windows_aarch64_gnullvm-0.52.6 \
 		windows_aarch64_msvc-0.52.6 \
@@ -223,15 +228,12 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		yansi-1.0.1 \
 		yoke-0.8.4 \
 		yoke-derive-0.8.4 \
-		zerocopy-0.8.63 \
-		zerocopy-derive-0.8.63 \
+		zerocopy-0.8.66 \
+		zerocopy-derive-0.8.66 \
 		zerofrom-0.1.8 \
 		zerofrom-derive-0.1.8 \
-		zeroize-1.9.1 \
+		zeroize-1.9.2 \
 		zerotrie-0.2.5 \
 		zerovec-0.11.9 \
 		zerovec-derive-0.11.7 \
-		zmij-1.0.23 \
-		kmip-protocol@git+https://github.com/NLnetLabs/kmip-protocol.git?tag=v0.5.1\#a5154c42f60c2646a3e332ce084d299581d67871 \
-		domain-kmip@git+https://github.com/NLnetLabs/domain-kmip.git?tag=v0.0.1\#b5b66b112b17d5598de4b1e98f1d1f1f7dbc7751 \
-		domain,domain-macros@git+https://github.com/NLnetLabs/domain?rev=f4ca391\#f4ca391238d5d80eeaafc140f38ecdf4488903e5
+		zmij-1.0.23
