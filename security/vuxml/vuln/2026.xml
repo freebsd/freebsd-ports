@@ -1,3 +1,56 @@
+  <vuln vid="cfb1f804-efad-11f1-9715-3e8a5be4839f">
+    <topic>stalwart -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>stalwart</name>
+	<range><lt>1.2.3</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Stalwart Labs reports:</p>
+	<blockquote cite="https://github.com/stalwartlabs/stalwart/security/advisories">
+	  <ul>
+	    <li>Unauthenticated memory exhaustion through inbound DMARC
+	      and TLS report analysis (GHSA-7hw7-gq2q-796x): the report
+	      parsers placed no limit on the number of entries, so a
+	      small compressed report sent to a report address could
+	      expand to hundreds of megabytes of memory.</li>
+	    <li>Unauthenticated memory exhaustion through PDF attachment
+	      text extraction (GHSA-3v65-6jq9-v3hw): a small crafted PDF
+	      attachment made search indexing allocate gigabytes of
+	      memory, and the message stayed in the index queue, so the
+	      server was killed again after every restart.</li>
+	    <li>SMTP command injection through CR/LF in a Sieve redirect
+	      address (GHSA-ggp6-9qpj-58hf): a user allowed to upload
+	      Sieve scripts could add SMTP commands to an outbound
+	      delivery.</li>
+	    <li>Authenticated memory exhaustion through repeated hrefs in
+	      CalDAV/CardDAV multiget reports (GHSA-hf56-fq2g-v9r2): one
+	      small request could make the server build a response of
+	      hundreds of megabytes.</li>
+	  </ul>
+	</blockquote>
+	<p>Stalwart 1.2.3 also enforces the permissions of app
+	  passwords, API keys and roles over EWS, ActiveSync and MAPI,
+	  the hideAttendees setting over CalDAV, EWS and MAPI, and ends
+	  open sessions when their OAuth grant is revoked or their app
+	  password or API key expires.</p>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-7hw7-gq2q-796x</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-3v65-6jq9-v3hw</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-ggp6-9qpj-58hf</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-hf56-fq2g-v9r2</url>
+      <url>https://github.com/stalwartlabs/stalwart/blob/v1.2.3/CHANGELOG.md</url>
+    </references>
+    <dates>
+      <discovery>2026-12-03</discovery>
+      <entry>2026-12-04</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="d27e63a2-eef8-11f1-bda8-6ab7a97fec4b">
     <topic>opkssh -- multiple vulnerabilities</topic>
     <affects>
