@@ -8,10 +8,8 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	QEMU CPU Emulator - development version
 WWW=		https://www.qemu.org/
 
-LICENSE=	GPL-2.0-only LGPL-3.0-only
-LICENSE_COMB=	multi
-LICENSE_FILE_GPL-2.0-only=	${WRKSRC}/COPYING
-LICENSE_FILE_LGPL-3.0-only=	${WRKSRC}/roms/seabios/COPYING.LESSER
+LICENSE=	GPL-2.0-only
+LICENSE_FILE=	${WRKSRC}/COPYING
 
 ONLY_FOR_ARCHS=	amd64 powerpc powerpc64 powerpc64 powerpc64le
 
