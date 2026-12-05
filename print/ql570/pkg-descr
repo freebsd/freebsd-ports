@@ -1,0 +1,3 @@
+This program prints monochrome PNG files
+on the Brother QL-570 and QL-700 thermal sticker printer
+by writing to the USB device file (e.g. /dev/ulpt0).

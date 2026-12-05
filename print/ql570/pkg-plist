@@ -1,0 +1,5 @@
+bin/ql570
+%%DATADIR%%/README.md
+%%DATADIR%%/examples/example.png
+%%DATADIR%%/examples/example_wide.png
+%%DATADIR%%/examples/example_wide_and_short.png
