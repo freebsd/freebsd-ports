@@ -1,4 +1,4 @@
---- rmail/rmail.c.orig	2026-03-09 16:19:10 UTC
+--- rmail/rmail.c.orig	2026-04-20 17:18:50 UTC
 +++ rmail/rmail.c
 @@ -273,7 +273,11 @@ main(int argc, char *argv[])
  	args[i++] = _PATH_SENDMAIL;	/* Build sendmail's argument list. */

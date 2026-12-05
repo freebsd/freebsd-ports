@@ -1,4 +1,4 @@
---- sendmail/sendmail.h.orig	2026-06-19 08:47:02 UTC
+--- sendmail/sendmail.h.orig	2026-12-02 13:25:02 UTC
 +++ sendmail/sendmail.h
 @@ -79,6 +79,10 @@ SM_UNUSED(static char SmailId[]) = "@(#)$Id: sendmail.
  #endif
@@ -11,7 +11,7 @@
  #include "timers.h"
  #include <sm/exc.h>
  #include <sm/gen.h>
-@@ -2815,6 +2819,10 @@ EXTERN int ConnectionRateWindowSize;
+@@ -2817,6 +2821,10 @@ EXTERN int ConnectionRateWindowSize;
  #endif
  
  EXTERN int ConnectionRateWindowSize;
@@ -20,5 +20,5 @@
 +EXTERN bool	UseBlocklist;
 +#endif
  
- /*
- **  Declarations of useful functions
+ #if _FFR_DONT_REQUIRE_ASCII 
+ # define REQUIRE_ASCII false

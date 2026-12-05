@@ -1,4 +1,4 @@
---- sendmail/readcf.c.orig	2026-06-19 08:47:02 UTC
+--- sendmail/readcf.c.orig	2026-11-04 10:50:39 UTC
 +++ sendmail/readcf.c
 @@ -3177,6 +3177,11 @@ static struct optioninfo
  	{ "TLSEC",			O_TLS_EC,	OI_NONE	},

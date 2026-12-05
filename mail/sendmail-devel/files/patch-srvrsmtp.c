@@ -1,6 +1,6 @@
---- sendmail/srvrsmtp.c.orig	2026-06-19 08:47:02 UTC
+--- sendmail/srvrsmtp.c.orig	2026-12-02 13:25:02 UTC
 +++ sendmail/srvrsmtp.c
-@@ -930,6 +930,9 @@ do								\
+@@ -937,6 +937,9 @@ do								\
  # define SHOWCMDINREPLY(inp) inp
  # define SHOWSHRTCMDINREPLY(inp) shortenstring(inp, MAXSHORTSTR)
  #endif
@@ -10,7 +10,7 @@
  
  void
  smtp(char *volatile nullserver, BITMAP256 d_flags,
-@@ -1521,6 +1524,8 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
+@@ -1529,6 +1532,8 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
  			/* check if data is on the socket during the pause */
  			if ((tp = channel_readable(InChannel, msecs)) != NULL)
  			{
@@ -19,7 +19,7 @@
  				greetcode = "554";
  				nullserver = "Command rejected";
  				sm_syslog(LOG_INFO, e->e_id,
-@@ -1530,6 +1535,8 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
+@@ -1538,6 +1543,8 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
  					  (int) tp->tv_sec +
  						(tp->tv_usec >= 500000 ? 1 : 0)
  					 );
@@ -28,9 +28,9 @@
  			}
  		}
  	}
-@@ -1649,6 +1656,10 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
- 		SmtpPhase = "server cmd read";
- 		sm_setproctitle(true, e, "server %s cmd read", CurSmtpClient);
+@@ -1660,6 +1667,10 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
+ 		if (REQUIRE_ASCII)
+ 			HasEightBits = false;
  
 +#ifdef USE_BLOCKLIST
 +		saved_bl_fd = dup(sm_io_getinfo(InChannel, SM_IO_WHAT_FD, NULL));
@@ -39,7 +39,7 @@
  		/* handle errors */
  		if (sm_io_error(OutChannel) ||
  		    (p = sfgets(inp, sizeof(inp), InChannel,
-@@ -1964,8 +1975,11 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
+@@ -2002,8 +2013,11 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
  #define LOGAUTHFAIL	\
  	do	\
  	{	\
@@ -51,7 +51,7 @@
  		if (LogLevel >= 9)	\
  			sm_syslog(LOG_WARNING, e->e_id,	\
  				  "AUTH failure (%s): %s (%d) %s%s%.*s, relay=%.100s",	\
-@@ -2064,6 +2078,13 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
+@@ -2102,6 +2116,13 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
  			  case CMDEHLO:
  			  case CMDNOOP:
  			  case CMDRSET:
@@ -65,7 +65,7 @@
  			  case CMDERROR:
  				/* process normally */
  				break;
-@@ -2091,6 +2112,11 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
+@@ -2129,6 +2150,11 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
  #endif /* MAXBADCOMMANDS > 0 */
  				if (nullserver != NULL)
  				{
@@ -76,8 +76,8 @@
 +					}
  					if (ISSMTPREPLY(nullserver))
  					{
- 						/* Can't use ("%s", ...) due to usrerr() requirements */
-@@ -2115,6 +2141,9 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
+ 						usrerr_v(nullserver);
+@@ -2152,6 +2178,9 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
  			DELAY_CONN("AUTH");
  			if (!sasl_ok || n_mechs <= 0)
  			{
@@ -87,7 +87,7 @@
  				message("503 5.3.3 AUTH not available");
  				break;
  			}
-@@ -3905,10 +3934,17 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
+@@ -4003,10 +4032,17 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
  				**  timeouts for the same connection.
  				*/
  
@@ -105,7 +105,7 @@
  			if (tTd(93, 100))
  			{
  				/* return to handle next connection */
-@@ -3990,7 +4026,10 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
+@@ -4088,7 +4124,10 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
  #if MAXBADCOMMANDS > 0
  			if (++n_badcmds > MAXBADCOMMANDS)
  			{
@@ -116,7 +116,7 @@
  				message("421 4.7.0 %s Too many bad commands; closing connection",
  					MyHostName);
  
-@@ -4044,6 +4083,9 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
+@@ -4142,6 +4181,9 @@ smtp(char *volatile nullserver, BITMAP256 d_flags,
  		}
  #if SASL
  		}
