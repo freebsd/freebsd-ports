@@ -1,15 +1,15 @@
---- Makefile.in.orig	2026-03-16 23:17:05 UTC
+--- Makefile.in.orig	2026-12-01 23:12:39 UTC
 +++ Makefile.in
-@@ -1118,7 +1118,7 @@ AM_CPPFLAGS = \
+@@ -1143,7 +1143,7 @@ AM_CPPFLAGS = -I$(top_srcdir)/common \
+ AM_CPPFLAGS = -I$(top_srcdir)/common \
  	-DCONFIGFILE_SYSTEM=\"$(sysconfdir)/omega.conf\" \
- 	-DPKGLIBBINDIR=\"$(pkglibbindir)\"
- 
+ 	-DPKGLIBBINDIR=\"$(pkglibbindir)\" $(ZLIB_CPPFLAGS)
 -pkglibbindir = $(pkglibdir)/bin
 +pkglibbindir = $(prefix)/www/xapian-omega/cgi-bin
  dist_pkglibbin_SCRIPTS = mhtml2html outlookmsg2html rfc822tohtml vcard2text
  dist_bin_SCRIPTS = dbi2omega mbox2omega $(am__append_2)
  dist_check_SCRIPTS = omegatest.pl sourcetest omindextest
-@@ -1139,7 +1139,6 @@ dist_omegadata_DATA = mbox2omega.script
+@@ -1173,7 +1173,6 @@ dist_omegadata_DATA = mbox2omega.script
  PL_LOG_COMPILER = $(PERL)
  omegadatadir = $(datadir)/omega
  dist_omegadata_DATA = mbox2omega.script
