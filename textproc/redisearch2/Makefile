@@ -1,6 +1,6 @@
 PORTNAME=	redisearch
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.10.26
+DISTVERSION=	2.10.27
 CATEGORIES=	textproc
 PKGNAMESUFFIX=	${DISTVERSION:R:R}
 
@@ -19,8 +19,8 @@ LICENSE_PERMS_LicenseRef-RSALv2-Redis= dist-mirror dist-sell pkg-mirror pkg-sell
 NOT_FOR_ARCHS=	i386
 NOT_FOR_ARCHS_REASON=	requires 64-bit architecture
 
-LIB_DEPENDS=	libcpu_features.so:devel/cpu_features
 BUILD_DEPENDS=	${LOCALBASE}/include/boost/optional.hpp:devel/boost-libs
+LIB_DEPENDS=	libcpu_features.so:devel/cpu_features
 
 USES=		cmake compiler localbase:ldflags
 USE_GITHUB=	yes
@@ -34,11 +34,11 @@ CMAKE_ARGS=	-DBOOST_DIR=${LOCALBASE} \
 		-DGIT_DESCRIBE_VERSION:STRING=${PKGVERSION} \
 		-DOS=freebsd -Wno-dev
 
-PLIST_FILES=	lib/${PORTNAME}${PKGNAMESUFFIX}.so
-
 CFLAGS+=	-DCLOCK_MONOTONIC_RAW=CLOCK_MONOTONIC -fPIC
 CXXFLAGS+=	-Wno-vla-cxx-extension -fPIC -I${LOCALBASE}/include/cpu_features
 LDFLAGS+=      -lcpu_features
+
+PLIST_FILES=	lib/${PORTNAME}${PKGNAMESUFFIX}.so
 
 post-patch:
 	${ECHO_CMD} "find_package(CpuFeatures REQUIRED)" > ${WRKSRC}/deps/VectorSimilarity/cmake/cpu_features.cmake
