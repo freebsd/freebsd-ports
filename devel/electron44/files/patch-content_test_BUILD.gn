@@ -1,6 +1,6 @@
---- content/test/BUILD.gn.orig	2026-11-14 03:16:00 UTC
+--- content/test/BUILD.gn.orig	2026-12-05 04:53:59 UTC
 +++ content/test/BUILD.gn
-@@ -2202,7 +2202,7 @@ test("content_browsertests") {
+@@ -2204,7 +2204,7 @@ test("content_browsertests") {
      ]
    }
  
