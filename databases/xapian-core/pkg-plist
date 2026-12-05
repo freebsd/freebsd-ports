@@ -57,7 +57,7 @@ lib/cmake/xapian/xapian-config-version.cmake
 lib/cmake/xapian/xapian-config.cmake
 lib/libxapian.so
 lib/libxapian.so.45
-lib/libxapian.so.45.1.0
+lib/libxapian.so.45.2.0
 libdata/pkgconfig/xapian-core.pc
 share/aclocal/xapian.m4
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/annotated.html
@@ -368,6 +368,7 @@ share/aclocal/xapian.m4
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/classes.html
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/clipboard.js
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/cluster_8h.html
+%%PORTDOCS%%%%DOCSDIR%%/apidoc/html/codefolding.js
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/compactor_8h.html
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/constants_8h.html
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/constinfo_8h.html
@@ -474,7 +475,6 @@ share/aclocal/xapian.m4
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/inherit_graph_8.png
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/inherit_graph_9.png
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/inherits.html
-%%PORTDOCS%%%%DOCSDIR%%/apidoc/html/jquery.js
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/keymaker_8h.html
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/matchdecider_8h.html
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/matchspy_8h.html
@@ -482,6 +482,7 @@ share/aclocal/xapian.m4
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/menudata.js
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/mset_8h.html
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/namespaceXapian.html
+%%PORTDOCS%%%%DOCSDIR%%/apidoc/html/namespaceXapian_1_1C.html
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/namespaceXapian_1_1Remote.html
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/namespaceXapian_1_1Unicode.html
 %%PORTDOCS%%%%DOCSDIR%%/apidoc/html/namespacemembers.html
