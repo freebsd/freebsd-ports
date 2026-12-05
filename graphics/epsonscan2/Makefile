@@ -1,30 +1,30 @@
 PORTNAME=	epsonscan2
-DISTVERSION=	6.7.70.0
-PORTREVISION=	4
+DISTVERSION=	6.7.94.0
 CATEGORIES=	graphics
-MASTER_SITES=	https://download3.ebz.epson.net/dsc/f/03/00/16/14/37/7577ee65efdad48ee2d2f38d9eda75418e490552/
+MASTER_SITES=	# manual download required
 DISTNAME=	${PORTNAME}-${DISTVERSION}-1.src
 
-MAINTAINER=	fbsd@opal.com
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Epson Scan 2 scanner driver
 WWW=		https://download.ebz.epson.net/man/linux/epsonscan2_e.html
 
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-BUILD_DEPENDS=	sane-config:graphics/sane-backends \
-		boost-libs>=1.36.0:devel/boost-libs
+BUILD_DEPENDS=	boost-libs>=1.36.0:devel/boost-libs \
+		sane-config:graphics/sane-backends
 LIB_DEPENDS=	libpng.so:graphics/png \
 		libtiff.so:graphics/tiff
 
-USES=		cmake jpeg localbase qt:5 xorg
+USES=		cmake compiler:c++17-lang dos2unix jpeg localbase qt:6 xorg
+DOS2UNIX_REGEX=	.*\.(c|cpp|h|hpp|json|txt)$$
 USE_LDCONFIG=	${PREFIX}/lib/epsonscan2
-USE_QT=		buildtools:build core gui qmake:build widgets
+USE_QT=		base
 USE_XORG=	x11 xau xcb xdmcp
 
 EPSON_VERSION=	1.0.0.0
 
-CMAKE_ARGS=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+CMAKE_ARGS=	-DCMAKE_POLICY_VERSION_MINIMUM=3.16
 
 CONFIGURE_ENV+=	STAGEDIR=${STAGEDIR}
 
@@ -37,6 +37,10 @@ OPTIONS_DEFINE=		AVAHI
 OPTIONS_DEFAULT=	AVAHI
 AVAHI_DESC=		Use avahi to find scanners
 AVAHI_RUN_DEPENDS=	avahi-browse:net/avahi-app
+
+.if !exists(${DISTDIR}/${DISTFILES})
+IGNORE=	may not be automatically fetched due to licensing restrictions. Please visit https://download-center.epson.com to accept the EULA, download ${DISTFILES}, and place it in ${DISTDIR}
+.endif
 
 pre-configure:
 		${RM} ${WRKSRC}/CMakeCache.txt

@@ -1,16 +1,16 @@
---- src/Controller/Src/Filter/DTR.cpp.orig	2024-09-12 07:10:36 UTC
+--- src/Controller/Src/Filter/DTR.cpp.orig	2026-11-13 08:55:16 UTC
 +++ src/Controller/Src/Filter/DTR.cpp
-@@ -23,6 +23,9 @@
- #include <utils/ESFile.h>
- #include <ES2Command/ES2CommandAPI.h>
- #include <math.h>
+@@ -23,6 +23,9 @@ enum ReturnCode : int
+     kResultIsBlackWhite = 21,
+     kResultIsGray = 22
+ };
 +#if __FreeBSD__
 +#include <sys/wait.h>
 +#endif
- namespace epsonscan
+ 
+ enum OpeType : int 
  {
- static const int kMaxBuf = 256;
-@@ -584,7 +587,7 @@ ESNumber CustomSkipLevelAsPercent(ESNumber inLevel)
+@@ -655,7 +658,7 @@ ESNumber CustomSkipLevelAsPercent(ESNumber inLevel)
          dtrExecCommand << " ";
          dtrExecCommand << "0";
          dtrExecCommand << " ";
@@ -18,4 +18,4 @@
 +        dtrExecCommand << ((keyMgr->GetValueInt(kSDIAutoColorPixelTypeKey) == kSDIAutoColorPixelTypeAuto) ? 1 : 0);
          dtrExecCommand << " ";
          dtrExecCommand << keyMgr->GetValueInt(kSDIAutoColorPixelLevelKey);
-         SDI_TRACE_LOG("dtrExecCommand = %s", dtrExecCommand.str().c_str());
+ 

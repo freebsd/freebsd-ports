@@ -1,7 +1,7 @@
---- src/Standalone/mainwindow.ui.orig	2024-09-12 07:10:30 UTC
+--- src/Standalone/mainwindow.ui.orig	2026-11-13 08:55:16 UTC
 +++ src/Standalone/mainwindow.ui
 @@ -1701,7 +1701,7 @@
-        <number>0</number>
+        <number>1</number>
        </property>
        <widget class="QWidget" name="page">
 -       <widget class="QWidget" name="layoutWidget">

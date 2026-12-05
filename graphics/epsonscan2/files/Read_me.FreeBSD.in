@@ -268,7 +268,7 @@ Read the sections above for fuller details on each of these.
 	a.  You have the non-free-plugin port installed and the kernel
 	    Linux emulator enabled.
 	b.  You added the network scanner's IPv4 address to the file:
-		~/.epsonscan2/Networks/epsonscan2.conf
+		~/.epsonscan2/Network/epsonscan2.conf
 
 7. scanimage scans but the image is in reverse video.
 	Specifiy the scan mode using any of:

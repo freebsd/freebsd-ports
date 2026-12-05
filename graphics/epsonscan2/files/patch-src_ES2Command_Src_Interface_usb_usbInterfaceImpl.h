@@ -1,9 +1,8 @@
---- src/ES2Command/Src/Interface/usb/usbInterfaceImpl.h.orig	2024-09-12 07:10:32 UTC
+--- src/ES2Command/Src/Interface/usb/usbInterfaceImpl.h.orig	2026-11-13 08:55:15 UTC
 +++ src/ES2Command/Src/Interface/usb/usbInterfaceImpl.h
-@@ -18,7 +18,11 @@
+@@ -1,6 +1,10 @@
  #pragma once
  
-        
 +#if __FreeBSD__
 +#include <libusb.h>
 +#else

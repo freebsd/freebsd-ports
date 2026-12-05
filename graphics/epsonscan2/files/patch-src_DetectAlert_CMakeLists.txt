@@ -1,0 +1,34 @@
+--- src/DetectAlert/CMakeLists.txt.orig	2026-11-13 08:55:15 UTC
++++ src/DetectAlert/CMakeLists.txt
+@@ -24,9 +24,7 @@ set(CMAKE_AUTORCC ON)
+ set(CMAKE_AUTOUIC ON)
+ set(CMAKE_AUTORCC ON)
+ 
+-find_package(Qt5Core REQUIRED)
+-find_package(Qt5Gui REQUIRED)
+-find_package(Qt5Widgets REQUIRED)
++find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
+ 
+ INCLUDE_DIRECTORIES(
+ ../
+@@ -48,19 +46,14 @@ add_executable(detectalert
+    	${QRC_FILES}
+ )
+ 
+-if (${CMAKE_VERSION} LESS 3.0)
+-    qt5_wrap_ui(FORMS ${UI_FILES})
+-endif()
+-
+ set_target_properties(detectalert PROPERTIES OUTPUT_NAME "detectalert")
+ 
+-target_link_libraries(detectalert ${QT_LIBRARIES}
++target_link_libraries(detectalert Qt6::Core Qt6::Gui Qt6::Widgets
+ 	pthread
+ 	dl
+ 	${Boost_LIBRARIES}	
+ 	commonutility
+ )
+ 
+-QT5_USE_MODULES(detectalert Widgets)
+ install(TARGETS detectalert DESTINATION "${EPSON_INSTALL_ROOT}${EPSON_INSTALL_PATH}")
+ 

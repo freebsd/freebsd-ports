@@ -1,4 +1,4 @@
---- src/CommonUtility/Linux/CMakeLists.txt.orig	2024-09-12 07:10:30 UTC
+--- src/CommonUtility/Linux/CMakeLists.txt.orig	2026-11-13 08:55:15 UTC
 +++ src/CommonUtility/Linux/CMakeLists.txt
 @@ -19,8 +19,6 @@ PROJECT(commonutility)
  # プロジェクト名
