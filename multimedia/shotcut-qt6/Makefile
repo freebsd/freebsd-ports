@@ -1,20 +1,20 @@
 PORTNAME=	shotcut
-DISTVERSION=	25.08.16
-PORTREVISION=	2
+DISTVERSION=	26.11.15
 CATEGORIES=	multimedia
 MASTER_SITES=	https://github.com/mltframework/${PORTNAME}/releases/download/v${DISTVERSION}/
 PKGNAMESUFFIX=	-qt6
-DISTNAME=	${PORTNAME}-src-${DISTVERSION:C/\.//g}
+DISTNAME=	${PORTNAME}-src-${DISTVERSION}
 
 MAINTAINER=	jhale@FreeBSD.org
 COMMENT=	Free, open source, cross-platform video editor
 WWW=		https://shotcut.org/
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	${LOCALBASE}/include/vulkan/vulkan.h:graphics/vulkan-headers
-LIB_DEPENDS=	libfftw3.so:math/fftw3
+LIB_DEPENDS=	libfftw3.so:math/fftw3 \
+		libxkbcommon.so:x11/libxkbcommon
 RUN_DEPENDS=	ffmpeg:multimedia/ffmpeg \
 		${LOCALBASE}/lib/libjack.so:audio/jack
 
@@ -22,7 +22,8 @@ USES=		cmake compiler:c++17-lang cpe desktop-file-utils gl mlt:7 \
 		pkgconfig qt:6 sdl shared-mime-info tar:txz xorg
 CPE_VENDOR=	meltytech
 USE_GL=		opengl
-USE_QT=		base charts declarative multimedia tools:build
+USE_QT=		base charts declarative multimedia websockets \
+		tools:build
 USE_SDL=	sdl2
 USE_XORG=	x11
 
