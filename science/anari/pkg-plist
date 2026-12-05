@@ -50,6 +50,7 @@ lib/cmake/anari-%%VER%%/anari_Exports.cmake
 lib/cmake/anari-%%VER%%/cmake/anari_embree.cmake
 lib/cmake/anari-%%VER%%/cmake/anari_embree/CMakeLists.txt
 lib/cmake/anari-%%VER%%/cmake/anari_embree/include/anari_embree/parallel_for.h
+lib/cmake/anari-%%VER%%/cmake/anari_embree/include/anari_embree/tasking.h
 lib/cmake/anari-%%VER%%/cmake/anari_embree/installed/CMakeLists.txt
 lib/cmake/anari-%%VER%%/cmake/anari_generate_codegen.cmake
 lib/cmake/anari-%%VER%%/cmake/anari_generate_frontend.cmake
