@@ -10,6 +10,9 @@ WWW=		https://vita3k.org/
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/COPYING.txt
 
+ONLY_FOR_ARCHS=	aarch64 amd64
+ONLY_FOR_ARCHS_REASON=	requires int128
+
 BUILD_DEPENDS=	${LOCALBASE}/include/boost/version.hpp:devel/boost-libs
 
 LIB_DEPENDS=	libavformat.so:multimedia/ffmpeg \
