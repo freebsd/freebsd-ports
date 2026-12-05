@@ -1,5 +1,5 @@
 PORTNAME=	google-cloud-spanner
-PORTVERSION=	2.37.1
+PORTVERSION=	2.37.2
 CATEGORIES=	net rubygems
 MASTER_SITES=	RG
 
