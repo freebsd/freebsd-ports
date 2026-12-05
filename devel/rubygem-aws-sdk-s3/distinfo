@@ -1,3 +1,3 @@
-TIMESTAMP = 1796152634
-SHA256 (rubygem/aws-sdk-s3-1.246.0.gem) = 60c6675237578ce31a2570103e3281c5a431d0b6f4c82a54a0ac9d09b16d28a2
-SIZE (rubygem/aws-sdk-s3-1.246.0.gem) = 620544
+TIMESTAMP = 1796404691
+SHA256 (rubygem/aws-sdk-s3-1.246.1.gem) = 8e9ee1e6c8bce1c5e740705162a4f68c0ff8dc91156f74a231754ac62475d038
+SIZE (rubygem/aws-sdk-s3-1.246.1.gem) = 621056
