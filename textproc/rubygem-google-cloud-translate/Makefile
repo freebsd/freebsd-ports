@@ -1,5 +1,5 @@
 PORTNAME=	google-cloud-translate
-PORTVERSION=	3.10.0
+PORTVERSION=	3.10.1
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 
