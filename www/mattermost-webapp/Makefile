@@ -1,5 +1,5 @@
 PORTNAME=	mattermost
-DISTVERSION=	11.7.15
+DISTVERSION=	11.7.16
 CATEGORIES=	www
 MASTER_SITES=	https://releases.mattermost.com/${DISTVERSION}/
 PKGNAMESUFFIX=	-webapp
