@@ -1,6 +1,6 @@
 PORTNAME=	stalwart
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.2.2
+DISTVERSION=	1.2.3
 CATEGORIES=	mail
 
 MAINTAINER=	jsi@jules.de
@@ -11,13 +11,13 @@ WWW=		https://stalw.art/
 # License, which does not permit redistribution, so it must not be mirrored.
 # Without ENTERPRISE that code is stripped before the build (see
 # post-patch-ENTERPRISE-off), so the package may be.
-LICENSE=		AGPLv3 SELv2
-LICENSE_COMB=		multi
-LICENSE_NAME_SELv2=	Stalwart Enterprise License 2.0
-LICENSE_FILE_AGPLv3=	${WRKSRC}/LICENSES/AGPL-3.0-only.txt
-LICENSE_FILE_SELv2=	${WRKSRC}/LICENSES/LicenseRef-SEL.txt
-LICENSE_DISTFILES_SELv2=	${DISTNAME}${EXTRACT_SUFX}
-LICENSE_PERMS_SELv2=	pkg-mirror auto-accept
+LICENSE=				AGPL-3.0-only LicenseRef-SEL
+LICENSE_COMB=				multi
+LICENSE_NAME_LicenseRef-SEL=		Stalwart Enterprise License 2.0
+LICENSE_FILE_AGPL-3.0-only=		${WRKSRC}/LICENSES/AGPL-3.0-only.txt
+LICENSE_FILE_LicenseRef-SEL=		${WRKSRC}/LICENSES/LicenseRef-SEL.txt
+LICENSE_DISTFILES_LicenseRef-SEL=	${DISTNAME}${EXTRACT_SUFX}
+LICENSE_PERMS_LicenseRef-SEL=		pkg-mirror auto-accept
 
 BROKEN_i386=	rustc-LLVM ERROR: out of memory
 
@@ -43,7 +43,8 @@ CARGO_INSTALL_PATH=	crates/main
 OPTIONS_DEFINE=		ENTERPRISE EXCHANGE
 OPTIONS_DEFAULT=	EXCHANGE KEEP SQLITE POSTGRES MYSQL ROCKSDB S3 REDIS
 OPTIONS_MULTI=		BACKENDS
-OPTIONS_MULTI_BACKENDS=	SQLITE POSTGRES MYSQL ROCKSDB S3 REDIS AZURE KEEP
+OPTIONS_MULTI_BACKENDS=	SQLITE POSTGRES MYSQL ROCKSDB S3 REDIS AZURE \
+			FOUNDATIONDB KEEP
 OPTIONS_EXCLUDE_powerpc=	ROCKSDB
 OPTIONS_EXCLUDE_armv6=	ROCKSDB
 OPTIONS_EXCLUDE_armv7=	ROCKSDB
@@ -54,6 +55,7 @@ BACKENDS_DESC=		Database and storage backends
 AZURE_DESC=		Enable Azure storage backend
 ENTERPRISE_DESC=	Enable Enterprise features (require license)
 EXCHANGE_DESC=		Enable Microsoft Exchange protocols (EWS, MAPI, ActiveSync)
+FOUNDATIONDB_DESC=	Enable FoundationDB backend (native client, 7.1 to 8.0)
 KEEP_DESC=		Enable Stalwart Keep backend
 MYSQL_DESC=		Enable MySQL backend
 POSTGRES_DESC=		Enable PostgreSQL backend
@@ -65,8 +67,12 @@ SQLITE_DESC=		Enable SQLite backend
 AZURE_VARS=		CARGO_FEATURES+=azure
 ENTERPRISE_USES_OFF=	python:patch,env
 ENTERPRISE_VARS=	CARGO_FEATURES+=enterprise \
-			LICENSE_PERMS_SELv2=none
+			LICENSE_PERMS_LicenseRef-SEL=none
 EXCHANGE_VARS=		CARGO_FEATURES+=exchange
+# Stalwart's own FoundationDB client; it does not use libfdb_c.  The port
+# builds the whole workspace, so the feature has to be qualified with the
+# package name (see upstream's compile documentation).
+FOUNDATIONDB_VARS=	CARGO_FEATURES+=stalwart/foundationdb
 KEEP_VARS=		CARGO_FEATURES+=keep
 MYSQL_VARS=		CARGO_FEATURES+=mysql
 POSTGRES_VARS=		CARGO_FEATURES+=postgres
