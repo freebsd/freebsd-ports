@@ -1,5 +1,5 @@
 PORTNAME=	classifier
-PORTVERSION=	2.7.0
+PORTVERSION=	2.7.2
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
