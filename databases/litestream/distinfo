@@ -1,5 +1,5 @@
-TIMESTAMP = 1794364206
-SHA256 (go/databases_litestream/litestream-v0.5.18/v0.5.18.mod) = 1ae94803c9675a48b74a4a34a938b2885f3f9b7831b7e9e16cbb57fd716b8f95
-SIZE (go/databases_litestream/litestream-v0.5.18/v0.5.18.mod) = 7302
-SHA256 (go/databases_litestream/litestream-v0.5.18/v0.5.18.zip) = ed367a449a92677e3958cc1fa01687f0576ff4eb07dc772278e04d60affd4130
-SIZE (go/databases_litestream/litestream-v0.5.18/v0.5.18.zip) = 1110465
+TIMESTAMP = 1796404569
+SHA256 (go/databases_litestream/litestream-v0.5.19/v0.5.19.mod) = 1720c6aa69922e82b95f008c9dfda84c54132d9517d120cdbcaee09f83a269b0
+SIZE (go/databases_litestream/litestream-v0.5.19/v0.5.19.mod) = 7274
+SHA256 (go/databases_litestream/litestream-v0.5.19/v0.5.19.zip) = 017a5e0eabe4edbc1e15acfb76c6130f5e28339cdd3d4b5e0a90c93a4b659f85
+SIZE (go/databases_litestream/litestream-v0.5.19/v0.5.19.zip) = 1139405
