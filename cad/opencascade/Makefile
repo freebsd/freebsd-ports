@@ -1,6 +1,7 @@
 PORTNAME=	opencascade
 DISTVERSIONPREFIX=	V
 DISTVERSION=	8_0_2
+PORTREVISION=	1
 CATEGORIES=	cad science
 DIST_SUBDIR=	${PORTNAME}-${DISTVERSION}
 
@@ -13,8 +14,7 @@ LICENSE_NAME=	LGPL21 with exception
 LICENSE_FILE=	${WRKSRC}/OCCT_LGPL_EXCEPTION.txt
 LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
-BUILD_DEPENDS=	rapidjson>0:devel/rapidjson			\
-		${LOCALBASE}/lib/qt5/bin/moc:devel/qt5-buildtools
+BUILD_DEPENDS=	rapidjson>0:devel/rapidjson
 LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig	\
 		libfreetype.so:print/freetype2		\
 		libtbbmalloc.so:devel/onetbb		\
@@ -26,13 +26,10 @@ RUN_DEPENDS=	bash:shells/bash
 
 # Check ${WRKSRC}/dox/build/build_occt/building_occt.md
 USES=		cmake compiler:c++17-lang cpe eigen:3 gettext-runtime \
-		gl gnome localbase python qmake:no_configure,no_env qt:5\
-		shebangfix tk xorg
+		gl gnome localbase python shebangfix tk xorg
 USE_XORG=	ice sm x11 xau xcb xdmcp xext xft xi xmu xrender xscrnsaver xt
 USE_GL=		egl gl glesv2 glu
 USE_GNOME=	libxml2
-USE_QT=		buildtools:build core declarative gui network quick3d	\
-		linguisttools widgets xml
 
 CPE_VENDOR=	${PORTNAME:tl}
 CPE_PRODUCT=	open_cascade_technology
@@ -56,12 +53,11 @@ REINPLACE_ARGS=	-i ""
 LDFLAGS+=	-Wl,--allow-shlib-undefined -lexecinfo
 CMAKE_ARGS=	-DINSTALL_DIR:PATH=${OCCROOT}				\
 		-DINSTALL_DIR_INCLUDE:PATH=${PREFIX}/include/OpenCASCADE	\
-		-DINSTALL_DIR_LIB:PATH=${PREFIX}/lib				\
-		-DINSTALL_DIR_CMAKE:PATH=${PREFIX}/lib/cmake			\
+		-DINSTALL_DIR_LIB:PATH=${PREFIX}/lib			\
+		-DINSTALL_DIR_CMAKE:PATH=${PREFIX}/lib/cmake		\
 		-DINSTALL_DIR_DATA:PATH=${OCCROOT}/data			\
-		-DINSTALL_DIR_RESOURCE:PATH=${OCCROOT}/resources		\
-		-DINSTALL_DIR_TESTS:PATH=${OCCROOT}/tests			\
-		-D3RDPARTY_QT_DIR:PATH=${LOCALBASE}/lib/cmake/Qt5	\
+		-DINSTALL_DIR_RESOURCE:PATH=${OCCROOT}/resources	\
+		-DINSTALL_DIR_TESTS:PATH=${OCCROOT}/tests		\
 		-D3RDPARTY_DRACO_DIR:PATH=${LOCALBASE}			\
 		-D3RDPARTY_DRACO_LIBRARY=libdraco.so			\
 		-D3RDPARTY_DRACO_LIBRARY_DIR:PATH=${LOCALBASE}/lib	\
