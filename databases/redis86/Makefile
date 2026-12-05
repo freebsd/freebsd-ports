@@ -1,6 +1,5 @@
 PORTNAME=	redis
-DISTVERSION=	8.6.8
-PORTREVISION=	2
+DISTVERSION=	8.6.9
 CATEGORIES=	databases
 MASTER_SITES=	https://download.redis.io/releases/
 PKGNAMESUFFIX=	86
@@ -9,13 +8,11 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Persistent key-value database with built-in net interface(8.6.X)
 WWW=		https://redis.io/
 
-LICENSE=	AGPLv3 RSALv2 SSPLv1
+LICENSE=	AGPL-3.0-only LicenseRef-RSALv2-Redis SSPL-1.0
 LICENSE_COMB=	dual
-LICENSE_NAME_RSALv2=	Redis Source Available License v2
-LICENSE_NAME_SSPLv1=	Server Side Public License v1
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
-LICENSE_PERMS_RSALv2=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
-LICENSE_PERMS_SSPLv1=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
+LICENSE_NAME_LicenseRef-RSALv2-Redis=	Redis Source Available License v2
+LICENSE_PERMS_LicenseRef-RSALv2-Redis= dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 DEPRECATED=	Upstream END of life reached on 2026-11-25
 EXPIRATION_DATE=	2026-12-29
