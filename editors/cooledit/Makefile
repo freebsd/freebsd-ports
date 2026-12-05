@@ -1,5 +1,6 @@
 PORTNAME=	cooledit
 DISTVERSION=	5.0.7
+PORTREVISION=	1
 CATEGORIES=	editors
 MASTER_SITES=	SUNSITE/apps/editors/X/cooledit
 
