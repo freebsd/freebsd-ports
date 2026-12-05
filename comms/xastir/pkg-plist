@@ -5,7 +5,6 @@ bin/xastir_udp_client
 %%PORTDOCS%%%%DOCSDIR%%/AUTHORS
 %%PORTDOCS%%%%DOCSDIR%%/CONTRIBUTING.md
 %%PORTDOCS%%%%DOCSDIR%%/COPYING
-%%PORTDOCS%%%%DOCSDIR%%/COPYING.LIB.LESSTIF
 %%PORTDOCS%%%%DOCSDIR%%/ChangeLog
 %%PORTDOCS%%%%DOCSDIR%%/FAQ
 %%PORTDOCS%%%%DOCSDIR%%/INSTALL.md
@@ -180,7 +179,6 @@ share/man/man1/xastir_udp_client.1.gz
 %%DATADIR%%/maps/Online/geogratis.gc.ca/Sub_regional.geo
 %%DATADIR%%/maps/Online/nationalmap.gov/WMS_USGS_Hydrography.geo
 %%DATADIR%%/maps/Online/nationalmap.gov/WMS_USGS_ImageryOnly.geo
-%%DATADIR%%/maps/Online/nationalmap.gov/WMS_USGS_ImageryTopo.geo
 %%DATADIR%%/maps/Online/nationalmap.gov/WMS_USGS_ShadedReliefOnly.geo
 %%DATADIR%%/maps/Online/nationalmap.gov/WMS_USGS_Topo.geo
 %%DATADIR%%/maps/worldhi.map
@@ -202,18 +200,14 @@ share/man/man1/xastir_udp_client.1.gz
 %%DATADIR%%/scripts/langOldeEnglish.pl
 %%DATADIR%%/scripts/langPigLatin.pl
 %%DATADIR%%/scripts/langPirateEnglish.pl
-%%DATADIR%%/scripts/mapblast2geo.pl
 %%DATADIR%%/scripts/mapfgd.pl
 %%DATADIR%%/scripts/object2shp.pl
 %%DATADIR%%/scripts/overlay.pl
 %%DATADIR%%/scripts/ozi2geo.pl
 %%DATADIR%%/scripts/permutations.pl
 %%DATADIR%%/scripts/pos2shp.pl
-%%DATADIR%%/scripts/ridge_radar.pl
 %%DATADIR%%/scripts/slideshow.pl
 %%DATADIR%%/scripts/test_coord.pl
-%%DATADIR%%/scripts/toporama250k.pl
-%%DATADIR%%/scripts/toporama50k.pl
 %%DATADIR%%/scripts/track-get.pl
 %%DATADIR%%/scripts/update_langfile.pl
 %%DATADIR%%/scripts/waypoint-get.pl
