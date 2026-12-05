@@ -1,3 +1,3 @@
-TIMESTAMP = 1794364348
-SHA256 (grpcio_status-1.85.1.tar.gz) = 3f6ba6090d794b7148b23f03355addd56bee2b78174a12784c4d9b4e28c8928e
-SIZE (grpcio_status-1.85.1.tar.gz) = 13982
+TIMESTAMP = 1796404609
+SHA256 (grpcio_status-1.86.0.tar.gz) = a7d261bb492c9a27ba6b9e2eacaade019e7420b16c4bf8bf26ad1235e786bc60
+SIZE (grpcio_status-1.86.0.tar.gz) = 14501
