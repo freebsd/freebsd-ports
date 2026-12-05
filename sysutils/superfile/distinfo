@@ -1,5 +1,5 @@
-TIMESTAMP = 1781795936
-SHA256 (go/sysutils_superfile/superfile-v1.6.1-0.20260618150422-5845124b77cd/v1.6.1-0.20260618150422-5845124b77cd.mod) = cf498e14fd89aaecff9aa9543e9c085a01c1175638e701db454c69cac405692b
-SIZE (go/sysutils_superfile/superfile-v1.6.1-0.20260618150422-5845124b77cd/v1.6.1-0.20260618150422-5845124b77cd.mod) = 4007
-SHA256 (go/sysutils_superfile/superfile-v1.6.1-0.20260618150422-5845124b77cd/v1.6.1-0.20260618150422-5845124b77cd.zip) = 901fbf81fdcfecbad5bc3c0ae8a12879c1e0d45459f9760113aa1e14a7b0b421
-SIZE (go/sysutils_superfile/superfile-v1.6.1-0.20260618150422-5845124b77cd/v1.6.1-0.20260618150422-5845124b77cd.zip) = 21030429
+TIMESTAMP = 1796470904
+SHA256 (go/sysutils_superfile/superfile-v1.6.1/v1.6.1.mod) = 540677277a9e13308c34c150627ac5e5a1ec137928d3e335a0a7caca71edf073
+SIZE (go/sysutils_superfile/superfile-v1.6.1/v1.6.1.mod) = 3840
+SHA256 (go/sysutils_superfile/superfile-v1.6.1/v1.6.1.zip) = 8e4d7fda4575fc866eef2dd6a73995734e549d315594d0dd7b35404e8c3217e1
+SIZE (go/sysutils_superfile/superfile-v1.6.1/v1.6.1.zip) = 20083084
