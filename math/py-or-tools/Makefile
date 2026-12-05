@@ -1,6 +1,7 @@
 PORTNAME=	or-tools
 DISTVERSIONPREFIX=	v
 DISTVERSION=	9.14
+PORTREVISION=	1
 CATEGORIES=	math
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -58,8 +59,14 @@ CMAKE_ARGS=	-DSWIG_EXECUTABLE=${LOCALBASE}/bin/swig -DFREEBSD_PYTHON_VER=${PYTHO
 		-DFETCHCONTENT_SOURCE_DIR_PYBIND11=${WRKSRC_pybind11} \
 		-DFETCHCONTENT_SOURCE_DIR_PYBIND11_ABSEIL=${WRKSRC_pybind11_abseil} \
 		-DFETCHCONTENT_SOURCE_DIR_PYBIND11_PROTOBUF=${WRKSRC_pybind11_protobuf}
-CONFIGURE_ENV=	UNIX_CBC_DIR=${LOCALBASE} UNIX_CLP_DIR=${LOCALBASE}
+CONFIGURE_ENV=	OR_TOOLS_PATCH=${ORTOOLS_PATCHLEVEL} UNIX_CBC_DIR=${LOCALBASE} UNIX_CLP_DIR=${LOCALBASE}
 BUILD_ENV=	UNIX_CBC_DIR=${LOCALBASE} UNIX_CLP_DIR=${LOCALBASE}
+
+# The patch level of the release (9.14.6206 on PyPI); without .git the
+# build would use 9999 in the Python package version
+ORTOOLS_PATCHLEVEL=	6206
+PLIST_SUB+=	ORTOOLS_PATCHLEVEL=${ORTOOLS_PATCHLEVEL} \
+		PORTVERSION=${PORTVERSION}
 
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 
@@ -72,12 +79,21 @@ SCIP_LIB_DEPENDS=	libscip.so:math/SCIP
 post-patch: # the patch is normally applied by FetchContent
 	@cd ${WRKSRC_pybind11} && ${PATCH} -s -p1 < ${WRKSRC}/patches/pybind11-v2.13.6.patch
 	@cd ${WRKSRC_pybind11_abseil} && ${PATCH} -s -p1 < ${WRKSRC}/patches/pybind11_abseil.patch
+# upstream pins the protobuf its own wheels are generated with; the _pb2
+# modules here come from the tree's protoc and work with py-protobuf
+	@${REINPLACE_CMD} -e "s|'protobuf >= 6.31.1,<6.32'|'protobuf'|" \
+		${WRKSRC}/ortools/python/setup.py.in
 
 do-install: # by default cmake installs the whole or-tools project without the python part, so extract the wheel and install python files manually here
 	${MKDIR} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 	cd ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR} && \
-		unzip ${BUILD_WRKSRC}/python/dist/ortools-${DISTVERSION}*.whl && \
-		${RM} -rf ortools-*.dist-info
+		unzip ${BUILD_WRKSRC}/python/dist/ortools-${DISTVERSION}*.whl
+# keep the metadata so that importlib.metadata and pip see ortools; RECORD
+# no longer matches after stripping
+	${FIND} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/ortools-${DISTVERSION}.${ORTOOLS_PATCHLEVEL}.dist-info \
+		-type f ! -name METADATA ! -name WHEEL ! -name top_level.txt -delete
+	${FIND} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/ortools-${DISTVERSION}.${ORTOOLS_PATCHLEVEL}.dist-info \
+		-mindepth 1 -type d -empty -delete
 	${FIND} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR} -name "*.so" -o -name "*.so.*" | ${XARGS} ${STRIP_CMD}
 
 run-examples: # one of the examples fail: https://github.com/google/or-tools/issues/3463

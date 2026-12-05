@@ -1,3 +1,6 @@
+%%PYTHON_SITELIBDIR%%/ortools-%%PORTVERSION%%.%%ORTOOLS_PATCHLEVEL%%.dist-info/METADATA
+%%PYTHON_SITELIBDIR%%/ortools-%%PORTVERSION%%.%%ORTOOLS_PATCHLEVEL%%.dist-info/WHEEL
+%%PYTHON_SITELIBDIR%%/ortools-%%PORTVERSION%%.%%ORTOOLS_PATCHLEVEL%%.dist-info/top_level.txt
 %%PYTHON_SITELIBDIR%%/ortools/.libs/libortools.so.9
 %%PYTHON_SITELIBDIR%%/ortools/__init__.py
 %%PYTHON_SITELIBDIR%%/ortools/algorithms/__init__.py
