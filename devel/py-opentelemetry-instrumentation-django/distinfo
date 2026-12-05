@@ -1,3 +1,3 @@
-TIMESTAMP = 1793587498
-SHA256 (opentelemetry_instrumentation_django-0.66b2.tar.gz) = af0cdcf33716184a02a44a8315d3bf74a860892710bee22e294f8298c316b17c
-SIZE (opentelemetry_instrumentation_django-0.66b2.tar.gz) = 25233
+TIMESTAMP = 1796404643
+SHA256 (opentelemetry_instrumentation_django-0.66b3.tar.gz) = dcddbc7c0a0d94195b6f06c2f40015629ea838fc1560700d2e180392aae63d49
+SIZE (opentelemetry_instrumentation_django-0.66b3.tar.gz) = 25234
