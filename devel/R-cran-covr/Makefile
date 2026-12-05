@@ -1,5 +1,5 @@
 PORTNAME=	covr
-DISTVERSION=	4.0.0
+DISTVERSION=	4.1.0
 CATEGORIES=	devel
 DISTNAME=	${PORTNAME}_${DISTVERSION}
 
@@ -9,7 +9,7 @@ COMMENT=	Test Coverage for Packages
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-RUN_DEPENDS=	R-cran-cli>0:devel/R-cran-cli \
+RUN_DEPENDS=	R-cran-cli>=2.5.0:devel/R-cran-cli \
 		R-cran-curl>0:ftp/R-cran-curl \
 		R-cran-digest>0:security/R-cran-digest \
 		R-cran-httr2>=1.0.4:www/R-cran-httr2 \
