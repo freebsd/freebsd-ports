@@ -1,5 +1,5 @@
 PORTNAME=	google-cloud-translate-v2
-PORTVERSION=	1.2.1
+PORTVERSION=	1.2.2
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 
@@ -17,7 +17,7 @@ RUN_DEPENDS=	rubygem-faraday>=1.0<3.0:www/rubygem-faraday \
 		rubygem-google-cloud-core>=1.6<2:net/rubygem-google-cloud-core \
 		rubygem-googleapis-common-protos>=1.3.10<2.0:devel/rubygem-googleapis-common-protos \
 		rubygem-googleapis-common-protos-types>=1.0.5<2.0:devel/rubygem-googleapis-common-protos-types \
-		rubygem-googleauth>=0.16.2<2.0:security/rubygem-googleauth
+		rubygem-googleauth>=1.12<2:security/rubygem-googleauth
 
 USES=		gem
 
