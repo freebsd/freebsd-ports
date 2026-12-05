@@ -1,5 +1,6 @@
 PORTNAME=	paseo
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 .include "${.CURDIR}/../paseo/Makefile.common"
 CATEGORIES=	misc
 PKGNAMESUFFIX=	-desktop
