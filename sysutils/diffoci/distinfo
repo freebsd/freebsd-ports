@@ -1,5 +1,5 @@
-TIMESTAMP = 1771421478
-SHA256 (go/sysutils_diffoci/diffoci-v0.1.8/v0.1.8.mod) = e64d0045c6a9f083f3e4f62d4b2adf2a470ec22bbef164a5ca9a8744a064e5c7
-SIZE (go/sysutils_diffoci/diffoci-v0.1.8/v0.1.8.mod) = 3252
-SHA256 (go/sysutils_diffoci/diffoci-v0.1.8/v0.1.8.zip) = a624d08f28b86b1aeb34b4633c1af801698722eddecb800655ffd6d08acc9254
-SIZE (go/sysutils_diffoci/diffoci-v0.1.8/v0.1.8.zip) = 57207
+TIMESTAMP = 1796404583
+SHA256 (go/sysutils_diffoci/diffoci-v0.2.0/v0.2.0.mod) = e16dc5051bba2bc338c3b1c13283c7f54d4f6ab1453395fb3992b66d594d4c15
+SIZE (go/sysutils_diffoci/diffoci-v0.2.0/v0.2.0.mod) = 2859
+SHA256 (go/sysutils_diffoci/diffoci-v0.2.0/v0.2.0.zip) = ab9b546dc9aad771c688559b1b14b30ba2a505287c8c0ccc416c61db55f8994e
+SIZE (go/sysutils_diffoci/diffoci-v0.2.0/v0.2.0.zip) = 108000
