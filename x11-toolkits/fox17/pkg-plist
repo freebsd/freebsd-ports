@@ -181,6 +181,8 @@ include/fox-%%MAJORVER%%/FXJPGImage.h
 include/fox-%%MAJORVER%%/FXJSON.h
 include/fox-%%MAJORVER%%/FXJSONFile.h
 include/fox-%%MAJORVER%%/FXJSONString.h
+include/fox-%%MAJORVER%%/FXJXLIcon.h
+include/fox-%%MAJORVER%%/FXJXLImage.h
 include/fox-%%MAJORVER%%/FXKOI8RCodec.h
 include/fox-%%MAJORVER%%/FXKnob.h
 include/fox-%%MAJORVER%%/FXLFQueue.h
