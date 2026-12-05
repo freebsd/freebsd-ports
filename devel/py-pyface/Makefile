@@ -1,5 +1,6 @@
 PORTNAME=	pyface
 DISTVERSION=	8.0.0
+PORTREVISION=	1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -20,19 +21,25 @@ BUILD_DEPENDS=	${PY_SETUPTOOLS} \
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}importlib-metadata>=3.6.0:devel/py-importlib-metadata@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}importlib-resources>=1.1.0:devel/py-importlib-resources@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}traits>=6.2:devel/py-traits@${PY_FLAVOR}
+TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}packaging>0:devel/py-packaging@${PY_FLAVOR}
 
-USES=		python
-USE_PYTHON=	autoplist pep517
+USES=		display:test python
+USE_PYTHON=	autoplist pep517 pytest
+
+# These hang: GUIApplication._exit() calls self.gui.stop_event_loop()
+# unconditionally, but the gui trait can still be Undefined
+PYTEST_BROKEN_TESTS=	TestGUIApplication test_tasks_application
+
+TEST_ARGS=	pyface --ignore=pyface/ui/wx
 
 NO_ARCH=	yes
 
 # Note: The port also supports the wxPython toolkit, but this still has to be
 # tested.
-OPTIONS_DEFINE=		QT5
-OPTIONS_DEFAULT=	QT5
+OPTIONS_DEFINE=		QT6
+OPTIONS_DEFAULT=	QT6
 
-QT5_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pygments>0:textproc/py-pygments@${PY_FLAVOR}
-QT5_USES=		pyqt:5
-QT5_USE=		PYQT=pyqt5:run
+QT6_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pygments>0:textproc/py-pygments@${PY_FLAVOR} \
+			${PYTHON_PKGNAMEPREFIX}pyside6>0:devel/pyside6@${PY_FLAVOR}
 
 .include <bsd.port.mk>
