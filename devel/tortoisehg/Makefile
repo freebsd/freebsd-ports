@@ -1,5 +1,5 @@
 PORTNAME=	tortoisehg
-DISTVERSION=	7.2.2
+DISTVERSION=	7.2.6
 CATEGORIES=	devel
 MASTER_SITES=	https://www.mercurial-scm.org/release/tortoisehg/targz/
 
