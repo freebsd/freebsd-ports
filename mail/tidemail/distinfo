@@ -1,5 +1,5 @@
-TIMESTAMP = 1796059188
-SHA256 (go/mail_tidemail/tidemail-v1.10.3/v1.10.3.mod) = dd9ceefdd479dd50dd629f9f0f1e9d14897447a751cc1b3699d9a216cb156b99
-SIZE (go/mail_tidemail/tidemail-v1.10.3/v1.10.3.mod) = 2987
-SHA256 (go/mail_tidemail/tidemail-v1.10.3/v1.10.3.zip) = 955dc1cb46f237d46b5247088938fc37e47ad2af97974f6d7ec6fa5860744e39
-SIZE (go/mail_tidemail/tidemail-v1.10.3/v1.10.3.zip) = 13007162
+TIMESTAMP = 1796483085
+SHA256 (go/mail_tidemail/tidemail-v1.11.0/v1.11.0.mod) = dd9ceefdd479dd50dd629f9f0f1e9d14897447a751cc1b3699d9a216cb156b99
+SIZE (go/mail_tidemail/tidemail-v1.11.0/v1.11.0.mod) = 2987
+SHA256 (go/mail_tidemail/tidemail-v1.11.0/v1.11.0.zip) = 8842a7735b4c7fe325d6fe9b8c6c37aa49c52e876ba62be4aa53c0b3a04302ae
+SIZE (go/mail_tidemail/tidemail-v1.11.0/v1.11.0.zip) = 15254022
