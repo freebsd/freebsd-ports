@@ -1,6 +1,5 @@
 PORTNAME=	elinks
-DISTVERSION=	0.20.0
-PORTREVISION=	1
+DISTVERSION=	0.20.1
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/rkd77/${PORTNAME}/releases/download/v${DISTVERSION}/
 
@@ -45,7 +44,7 @@ LDFLAGS+=	-lexecinfo -lintl
 
 OPTIONS_DEFINE=		BROTLI CSS CURL EXMODE GUILE HIGHLIGHT LIBEVENT \
 			LOCAL_CGI LIBRSVG2 LUA MUJS NLS NOROOT PERL PYTHON \
-			QUICKJSNG SIXEL SMB SPIDERMONKEY TRE XBELMARKS ZSTD
+			QUICKJSNG SMB SPIDERMONKEY TRE XBELMARKS ZSTD
 OPTIONS_DEFAULT=	BROTLI EXMODE HIGHLIGHT PERL
 OPTIONS_SUB=		yes
 
@@ -57,7 +56,6 @@ LOCAL_CGI_DESC=		Local CGI support
 MUJS_DESC=		ECMAscript support (via MuJS)
 NOROOT_DESC=		Prevention of usage by root
 QUICKJSNG_DESC=		ECMAScript support (via QuickJS-NG)
-SIXEL_DESC=		Show images on sixel compatible terminals
 SPIDERMONKEY_DESC=	ECMAScript support (via SpiderMonkey)
 TRE_DESC=		TRE regex search support
 XBELMARKS_DESC=		XBEL bookmarks (via expat)
@@ -85,7 +83,6 @@ HIGHLIGHT_MESON_TRUE=	html-highlight
 LIBEVENT_LIB_DEPENDS=	libevent.so:devel/libevent
 LIBEVENT_MESON_TRUE=	libevent
 
-LIBRSVG2_IMPLIES=	SIXEL
 LIBRSVG2_USES=		gnome
 LIBRSVG2_USE=		gnome=cairo,gdkpixbuf,librsvg2
 LIBRSVG2_MESON_TRUE=	librsvg
@@ -111,11 +108,9 @@ PYTHON_USES=		python:run
 PYTHON_MESON_TRUE=	python
 PYTHON_BINARY_ALIAS=	python=${PYTHON_CMD} python3=${PYTHON_CMD}
 
+QUICKJSNG_BROKEN=	requires newer version of lang/quickjs-ng
 QUICKJSNG_LIB_DEPENDS=	libqjs.so:lang/quickjs-ng
 QUICKJSNG_MESON_TRUE=	quickjs
-
-SIXEL_LIB_DEPENDS=	libsixel.so:graphics/libsixel
-SIXEL_MESON_TRUE=	libsixel
 
 SMB_USES=	samba # smbclient
 SMB_MESON_TRUE=	smb
