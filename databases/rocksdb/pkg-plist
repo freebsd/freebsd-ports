@@ -58,6 +58,7 @@ include/rocksdb/iterator_base.h
 include/rocksdb/lazy_wide_columns.h
 include/rocksdb/ldb_tool.h
 include/rocksdb/listener.h
+include/rocksdb/live_tune.h
 include/rocksdb/memory_allocator.h
 include/rocksdb/memtablerep.h
 include/rocksdb/merge_operator.h
@@ -106,6 +107,7 @@ include/rocksdb/utilities/checkpoint.h
 include/rocksdb/utilities/convenience.h
 include/rocksdb/utilities/coro_stackable_db.h
 include/rocksdb/utilities/customizable_util.h
+include/rocksdb/utilities/db_split_merge.h
 include/rocksdb/utilities/db_ttl.h
 include/rocksdb/utilities/debug.h
 include/rocksdb/utilities/env_mirror.h

@@ -2,9 +2,9 @@ Remove -fno-builtin-memcmp and -ltcmalloc
 
 % sed -i .orig 's| -fno-builtin-memcmp||; s| -ltcmalloc||' build_tools/build_detect_platform
 
---- build_tools/build_detect_platform.orig	2026-06-24 23:52:00 UTC
+--- build_tools/build_detect_platform.orig	2026-11-05 19:37:29 UTC
 +++ build_tools/build_detect_platform
-@@ -151,7 +151,7 @@ GENERIC_PORT_FILES=`cd "$ROCKSDB_ROOT"; find port -nam
+@@ -202,7 +202,7 @@ GENERIC_PORT_FILES=`cd "$ROCKSDB_ROOT"; find port -nam
  # generic port files (working on all platform by #ifdef) go directly in /port
  GENERIC_PORT_FILES=`cd "$ROCKSDB_ROOT"; find port -name '*.cc' | tr "\n" " "`
  
@@ -13,7 +13,7 @@ Remove -fno-builtin-memcmp and -ltcmalloc
  case "$TARGET_OS" in
      Darwin)
          PLATFORM=OS_MACOSX
-@@ -172,7 +172,7 @@ case "$TARGET_OS" in
+@@ -223,7 +223,7 @@ case "$TARGET_OS" in
          PLATFORM=OS_LINUX
          COMMON_FLAGS="$COMMON_FLAGS -DOS_LINUX"
          if [ -z "$USE_CLANG" ]; then
@@ -22,15 +22,7 @@ Remove -fno-builtin-memcmp and -ltcmalloc
          else
              PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -latomic"
          fi
-@@ -181,29 +181,29 @@ case "$TARGET_OS" in
-         ;;
-     SunOS)
-         PLATFORM=OS_SOLARIS
--        COMMON_FLAGS="$COMMON_FLAGS -fno-builtin-memcmp -D_REENTRANT -DOS_SOLARIS -m64"
-+        COMMON_FLAGS="$COMMON_FLAGS -D_REENTRANT -DOS_SOLARIS -m64"
-         PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -lpthread -lrt -static-libstdc++ -static-libgcc -m64"
-         # PORT_FILES=port/sunos/sunos_specific.cc
-         ;;
+@@ -233,14 +233,14 @@ case "$TARGET_OS" in
      AIX)
          PLATFORM=OS_AIX
          CC=gcc
@@ -43,12 +35,11 @@ Remove -fno-builtin-memcmp and -ltcmalloc
          PLATFORM=OS_FREEBSD
          CXX=clang++
 -        COMMON_FLAGS="$COMMON_FLAGS -fno-builtin-memcmp -D_REENTRANT -DOS_FREEBSD"
--        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -lpthread"
 +        COMMON_FLAGS="$COMMON_FLAGS -D_REENTRANT -DOS_FREEBSD"
-+        PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -lpthread"
+         PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -lpthread"
          # PORT_FILES=port/freebsd/freebsd_specific.cc
          ;;
-     GNU/kFreeBSD)
+@@ -248,7 +248,7 @@ case "$TARGET_OS" in
          PLATFORM=OS_GNU_KFREEBSD
          COMMON_FLAGS="$COMMON_FLAGS -DOS_GNU_KFREEBSD"
          if [ -z "$USE_CLANG" ]; then
@@ -57,7 +48,7 @@ Remove -fno-builtin-memcmp and -ltcmalloc
          else
              PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -latomic"
          fi
-@@ -212,14 +212,14 @@ case "$TARGET_OS" in
+@@ -257,14 +257,14 @@ case "$TARGET_OS" in
          ;;
      NetBSD)
          PLATFORM=OS_NETBSD
@@ -74,7 +65,7 @@ Remove -fno-builtin-memcmp and -ltcmalloc
          PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -pthread"
          # PORT_FILES=port/openbsd/openbsd_specific.cc
  	FIND=gfind
-@@ -227,7 +227,7 @@ case "$TARGET_OS" in
+@@ -272,7 +272,7 @@ case "$TARGET_OS" in
          ;;
      DragonFly)
          PLATFORM=OS_DRAGONFLYBSD
@@ -83,7 +74,7 @@ Remove -fno-builtin-memcmp and -ltcmalloc
          PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -lpthread"
          # PORT_FILES=port/dragonfly/dragonfly_specific.cc
          ;;
-@@ -237,7 +237,7 @@ case "$TARGET_OS" in
+@@ -282,7 +282,7 @@ case "$TARGET_OS" in
          PLATFORM_CXXFLAGS="-std=gnu++11"
          COMMON_FLAGS="$COMMON_FLAGS -DCYGWIN"
          if [ -z "$USE_CLANG" ]; then
@@ -92,7 +83,7 @@ Remove -fno-builtin-memcmp and -ltcmalloc
          else
              PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS -latomic"
          fi
-@@ -246,7 +246,7 @@ case "$TARGET_OS" in
+@@ -291,7 +291,7 @@ case "$TARGET_OS" in
          ;;
      OS_ANDROID_CROSSCOMPILE)
          PLATFORM=OS_ANDROID
@@ -101,7 +92,7 @@ Remove -fno-builtin-memcmp and -ltcmalloc
  	PLATFORM_LDFLAGS="$PLATFORM_LDFLAGS "  # All pthread features are in the Android C library
          # PORT_FILES=port/android/android.cc
          CROSS_COMPILE=true
-@@ -450,9 +450,9 @@ EOF
+@@ -482,9 +482,9 @@ EOF
      if ! test $JEMALLOC && ! test $ROCKSDB_DISABLE_TCMALLOC; then
          # jemalloc is not available. Let's try tcmalloc
          if echo 'int main() {}' | $CXX $PLATFORM_CXXFLAGS -x c++ - -o test.o \
