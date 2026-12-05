@@ -1,5 +1,5 @@
-TIMESTAMP = 1795441424
-SHA256 (go/net_nats-nkeys/nkeys-v0.4.17/v0.4.17.mod) = c5b9a84b813a2659a6898bdd8c7e6c1b603e8076ee6e4aff64175b3a57c19acc
-SIZE (go/net_nats-nkeys/nkeys-v0.4.17/v0.4.17.mod) = 126
-SHA256 (go/net_nats-nkeys/nkeys-v0.4.17/v0.4.17.zip) = ce1e359845bc074d7485b18217c52c9c57c33eae6ed8057570fbec0a2bf51f66
-SIZE (go/net_nats-nkeys/nkeys-v0.4.17/v0.4.17.zip) = 41423
+TIMESTAMP = 1796483410
+SHA256 (go/net_nats-nkeys/nkeys-v0.4.18/v0.4.18.mod) = c5b9a84b813a2659a6898bdd8c7e6c1b603e8076ee6e4aff64175b3a57c19acc
+SIZE (go/net_nats-nkeys/nkeys-v0.4.18/v0.4.18.mod) = 126
+SHA256 (go/net_nats-nkeys/nkeys-v0.4.18/v0.4.18.zip) = 04b4d8a56c710a2be797279cdadc65eec062d83d722342073b982a6bced64b6a
+SIZE (go/net_nats-nkeys/nkeys-v0.4.18/v0.4.18.zip) = 46212
