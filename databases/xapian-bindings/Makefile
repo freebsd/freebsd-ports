@@ -1,5 +1,5 @@
 PORTNAME=	xapian-bindings
-PORTVERSION=	2.1.0
+PORTVERSION=	2.2.0
 CATEGORIES=	databases
 
 MAINTAINER=	sunpoet@FreeBSD.org
