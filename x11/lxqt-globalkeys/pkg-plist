@@ -13,10 +13,10 @@ etc/xdg/autostart/lxqt-globalkeyshortcuts.desktop
 %%LXQT_INCLUDEDIR%%-globalkeys/lxqtglobalkeys.h
 lib/liblxqt-globalkeys-ui.so
 lib/liblxqt-globalkeys-ui.so.2
-lib/liblxqt-globalkeys-ui.so.%%VERSION%%
+lib/liblxqt-globalkeys-ui.so.2.5.1
 lib/liblxqt-globalkeys.so
 lib/liblxqt-globalkeys.so.2
-lib/liblxqt-globalkeys.so.%%VERSION%%
+lib/liblxqt-globalkeys.so.2.5.1
 libdata/pkgconfig/lxqt-globalkeys-ui.pc
 libdata/pkgconfig/lxqt-globalkeys.pc
 share/applications/lxqt-config-globalkeyshortcuts.desktop
