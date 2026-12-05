@@ -1,6 +1,5 @@
 PORTNAME=	mediawiki
-PORTVERSION=	1.43.12		# LTS
-PORTREVISION=	1
+PORTVERSION=	1.43.13		# LTS
 CATEGORIES=	www
 MASTER_SITES=	https://releases.wikimedia.org/mediawiki/${PORTVERSION:R}/ \
 		LOCAL/wen
@@ -12,7 +11,7 @@ WWW=		https://www.mediawiki.org/
 
 LICENSE=	GPLv2
 
-CONFLICTS=	mediawiki14[4-6]
+CONFLICTS=	mediawiki14[5-7]
 
 USES=		cpe php:flavors shebangfix
 SHEBANG_FILES=	maintenance/storage/make-blobs
