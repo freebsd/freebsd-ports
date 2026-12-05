@@ -1,5 +1,5 @@
-TIMESTAMP = 1795903406
-SHA256 (go/net_redpanda-connect/connect-v4.120.0/v4.120.0.mod) = cacbc0d09127d9350cd12a34f810a457e644ecd66b88bedbcf8cc0cf676f6dd0
-SIZE (go/net_redpanda-connect/connect-v4.120.0/v4.120.0.mod) = 29129
-SHA256 (go/net_redpanda-connect/connect-v4.120.0/v4.120.0.zip) = bee014cc8aca9b730f261173a9c3b84567f3648034cfbb3736a1cae9ef7c3ac7
-SIZE (go/net_redpanda-connect/connect-v4.120.0/v4.120.0.zip) = 5647401
+TIMESTAMP = 1796483418
+SHA256 (go/net_redpanda-connect/connect-v4.121.0/v4.121.0.mod) = eb11b47c28e0d194792ddf9f18ece533d036aa7f84904334f1c8937057458cf7
+SIZE (go/net_redpanda-connect/connect-v4.121.0/v4.121.0.mod) = 29147
+SHA256 (go/net_redpanda-connect/connect-v4.121.0/v4.121.0.zip) = 2bc05832089a0b4fcca82580c50f02cc08c0b2948a418ccd2445353bc7a23d1b
+SIZE (go/net_redpanda-connect/connect-v4.121.0/v4.121.0.zip) = 5865166
