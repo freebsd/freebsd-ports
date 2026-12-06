@@ -1,5 +1,5 @@
 PORTNAME=	lutok
-DISTVERSION=	0.7.0
+DISTVERSION=	0.7.1
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/freebsd/${PORTNAME}/releases/download/${DISTNAME}/
 
@@ -9,15 +9,16 @@ WWW=		https://github.com/freebsd/lutok/
 
 LICENSE=	BSD-3-Clause
 
-USES=		autoreconf compiler:c++20-lang libtool lua pathfix pkgconfig
+USES=		compiler:c++20-lang libtool lua pathfix pkgconfig
 USE_LDCONFIG=	yes
 
 GNU_CONFIGURE=	yes
-CONFIGURE_ARGS+=	LUA_CFLAGS="-I${LUA_INCDIR}"
-CONFIGURE_ARGS+=	LUA_LIBS="-L${LUA_LIBDIR} -llua-${LUA_VER} -lm"
 
 MAKE_FLAGS+=	examplesdir=${EXAMPLESDIR}
 INSTALL_TARGET=	install-strip
+
+CPPFLAGS+=	-I${LUA_INCDIR}
+LIBS+=	-L${LUA_LIBDIR} -llua-${LUA_VER} -lm
 
 PORTDOCS=	AUTHORS COPYING NEWS README.md html/*
 

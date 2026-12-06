@@ -24,3 +24,4 @@ libdata/pkgconfig/lutok.pc
 %%TEST%%tests/lutok/operations_test
 %%TEST%%tests/lutok/stack_cleaner_test
 %%TEST%%tests/lutok/state_test
+%%TEST%%tests/lutok/state_unwinding_test
