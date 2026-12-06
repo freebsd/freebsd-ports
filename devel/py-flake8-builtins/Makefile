@@ -1,5 +1,5 @@
 PORTNAME=	flake8-builtins
-PORTVERSION=	2.5.0
+PORTVERSION=	3.2.0
 CATEGORIES=	devel
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -22,6 +22,6 @@ USE_PYTHON=	autoplist pep517
 NO_ARCH=	yes
 
 do-test:
-	@cd ${WRKSRC} && ${SETENV} ${TEST_ENV} ${LOCALBASE}/bin/py.test-${PYTHON_VER} run_tests.py
+	@cd ${WRKSRC} && ${SETENV} ${TEST_ENV} ${LOCALBASE}/bin/py.test-${PYTHON_VER} run_tests.py -v
 
 .include <bsd.port.mk>
