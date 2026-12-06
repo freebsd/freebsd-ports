@@ -1,6 +1,5 @@
 PORTNAME=	slurm
-DISTVERSION=	26.05.4
-PORTREVISION=	2
+DISTVERSION=	26.11.0
 CATEGORIES=	sysutils
 MASTER_SITES=	https://download.schedmd.com/slurm/
 PKGNAMESUFFIX=	-wlm
@@ -12,7 +11,7 @@ WWW=		https://slurm.schedmd.com/
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-NOT_FOR_ARCHS=		armv6 armv7 i386 powerpc powerpcspe
+NOT_FOR_ARCHS=	armv6 armv7 i386 powerpc powerpcspe
 NOT_FOR_ARCHS_REASON=	32-bit support is deprecated
 
 LIB_DEPENDS=	libhttp_parser.so:www/http-parser \
@@ -25,6 +24,7 @@ LIB_DEPENDS=	libhttp_parser.so:www/http-parser \
 		libsysinfo.so:devel/libsysinfo \
 		libunwind.so:devel/libunwind \
 		libyaml.so:textproc/libyaml
+TEST_DEPENDS=	check>0:devel/check
 
 USES=		compiler:c11 cpe gmake libtool localbase lua mysql:client perl5 \
 		pkgconfig python:build readline shebangfix ssl tar:bz2
@@ -98,7 +98,7 @@ IPMI_CONFIGURE_WITH=	freeipmi
 S2N_LIB_DEPENDS=	libs2n.so:security/s2n-tls
 S2N_CONFIGURE_WITH=	s2n=${LOCALBASE}
 
-_ARCH=	${ARCH:S|aarch64|aarch64elf|:S|amd64|elf_amd64|:S|powerpc64le|elf64lppc|:S|powerpc64|elf64ppc|:S|riscv64|elf64lriscv|}
+_ARCH=		${ARCH:S|aarch64|aarch64elf|:S|amd64|elf_amd64|:S|powerpc64le|elf64lppc|:S|powerpc64|elf64ppc|:S|riscv64|elf64lriscv|}
 
 # SLURM's configure enables interactive jobs if pty.h exists.  Replacing
 # #include <pty.h> with appropriate headers will therefore not work, so instead
