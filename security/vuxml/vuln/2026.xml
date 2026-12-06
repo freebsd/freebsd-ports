@@ -1,3 +1,33 @@
+  <vuln vid="84c51edb-f167-11f1-82d5-13fed3253b1c">
+    <topic>lua-resty-session -- SQL injection in the mysql and postgres storages</topic>
+    <affects>
+      <package>
+	<name>lua-resty-session</name>
+	<range><ge>4.0.0</ge><lt>4.4.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The lua-resty-session changelog for 4.4.0 reports:</p>
+	<blockquote cite="https://github.com/bungle/lua-resty-session/blob/v4.4.0/Changes.md">
+	  <p>with several audiences, session metadata stored the subjects
+	    as they are, without encoding or hashing them, which allowed
+	    SQL injection with the mysql and postgres storages (and broke
+	    saves with subjects that have quotes) when store_metadata was
+	    enabled</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/bungle/lua-resty-session/blob/v4.4.0/Changes.md</url>
+      <url>https://github.com/bungle/lua-resty-session/releases/tag/v4.4.0</url>
+    </references>
+    <dates>
+      <discovery>2026-12-02</discovery>
+      <entry>2026-12-06</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="cfb1f804-efad-11f1-9715-3e8a5be4839f">
     <topic>stalwart -- multiple vulnerabilities</topic>
     <affects>
