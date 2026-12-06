@@ -1,6 +1,6 @@
 PORTNAME=	atuin
 DISTVERSIONPREFIX=	v
-DISTVERSION=	18.25.1
+DISTVERSION=	18.26.0
 CATEGORIES=	shells
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -36,7 +36,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		anstyle-wincon-3.0.11 \
 		anyhow-1.0.104 \
 		approx-0.5.1 \
-		arboard-3.6.1 \
+		arboard-3.7.0 \
 		arc-swap-1.9.2 \
 		argon2-0.5.3 \
 		arraydeque-0.5.1 \
@@ -141,10 +141,13 @@ CARGO_CRATES=	adler2-2.0.1 \
 		curve25519-dalek-4.1.3 \
 		curve25519-dalek-derive-0.1.1 \
 		daemonix-0.1.0 \
+		darling-0.21.3 \
 		darling-0.23.0 \
 		darling-0.24.1 \
+		darling_core-0.21.3 \
 		darling_core-0.23.0 \
 		darling_core-0.24.1 \
+		darling_macro-0.21.3 \
 		darling_macro-0.23.0 \
 		darling_macro-0.24.1 \
 		dashmap-6.2.1 \
@@ -178,6 +181,8 @@ CARGO_CRATES=	adler2-2.0.1 \
 		encode_unicode-1.0.0 \
 		encoding_rs-0.8.35 \
 		enum_dispatch-0.3.13 \
+		enumset-1.1.15 \
+		enumset_derive-0.15.1 \
 		equivalent-1.0.2 \
 		erased-serde-0.4.11 \
 		errno-0.3.14 \
@@ -211,7 +216,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		foldhash-0.2.0 \
 		foreign-types-0.3.2 \
 		foreign-types-shared-0.1.1 \
-		form_urlencoded-1.2.2 \
+		form_urlencoded-1.2.3 \
 		frizbee-0.13.0 \
 		fs-err-3.3.1 \
 		fsevent-sys-4.1.0 \
@@ -240,7 +245,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		hashbrown-0.15.5 \
 		hashbrown-0.16.1 \
 		hashbrown-0.17.1 \
-		hashlink-0.9.1 \
 		hashlink-0.11.0 \
 		heck-0.5.0 \
 		hermit-abi-0.5.2 \
@@ -318,10 +322,10 @@ CARGO_CRATES=	adler2-2.0.1 \
 		lab-0.11.0 \
 		lasso-0.7.3 \
 		lazy_static-1.5.0 \
-		libc-0.2.190 \
+		libc-0.2.191 \
 		libm-0.2.16 \
 		libredox-0.1.16 \
-		libsqlite3-sys-0.30.1 \
+		libsqlite3-sys-0.37.0 \
 		line-clipping-0.3.5 \
 		linux-raw-sys-0.12.1 \
 		listenfd-1.0.2 \
@@ -343,7 +347,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		md-5-0.11.0 \
 		memchr-2.8.3 \
 		memmem-0.1.1 \
-		memo-map-0.3.3 \
 		memoffset-0.9.1 \
 		metrics-0.24.3 \
 		metrics-exporter-prometheus-0.18.1 \
@@ -352,7 +355,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		miette-derive-7.6.0 \
 		mime-0.3.17 \
 		mime_guess-2.0.5 \
-		minijinja-2.18.0 \
+		minijinja-3.1.0 \
 		minimal-lexical-0.2.1 \
 		miniz_oxide-0.8.9 \
 		minspan-0.1.5 \
@@ -447,9 +450,9 @@ CARGO_CRATES=	adler2-2.0.1 \
 		proc-macro-error3-3.1.1 \
 		proc-macro2-1.0.107 \
 		proptest-1.12.0 \
-		prost-0.14.3 \
+		prost-0.14.6 \
 		prost-build-0.14.3 \
-		prost-derive-0.14.3 \
+		prost-derive-0.14.6 \
 		prost-reflect-0.16.3 \
 		prost-types-0.14.3 \
 		protox-0.9.1 \
@@ -487,8 +490,8 @@ CARGO_CRATES=	adler2-2.0.1 \
 		redox_syscall-0.5.18 \
 		redox_users-0.4.6 \
 		redox_users-0.5.2 \
-		ref-cast-1.0.25 \
-		ref-cast-impl-1.0.25 \
+		ref-cast-1.0.27 \
+		ref-cast-impl-1.0.27 \
 		regex-1.12.4 \
 		regex-automata-0.4.14 \
 		regex-syntax-0.8.11 \
@@ -500,11 +503,12 @@ CARGO_CRATES=	adler2-2.0.1 \
 		rmp-0.8.15 \
 		rmp-serde-1.3.1 \
 		rpassword-7.5.4 \
+		rsqlite-vfs-0.1.1 \
 		rstest-0.27.0 \
 		rstest_macros-0.27.0 \
 		rtoolbox-0.0.3 \
 		runtime-format-0.1.3 \
-		rusqlite-0.32.1 \
+		rusqlite-0.39.0 \
 		rust-embed-8.12.0 \
 		rust-embed-impl-8.12.0 \
 		rust-embed-utils-8.12.0 \
@@ -568,6 +572,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		spin-0.9.9 \
 		spki-0.7.3 \
 		sql-builder-3.1.1 \
+		sqlite-wasm-rs-0.5.5 \
 		sqlx-0.9.0 \
 		sqlx-core-0.9.0 \
 		sqlx-macros-0.9.0 \
@@ -673,7 +678,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		unit-prefix-0.5.2 \
 		universal-hash-0.5.1 \
 		untrusted-0.9.0 \
-		url-2.5.8 \
+		url-2.5.9 \
 		utf8_iter-1.0.4 \
 		utf8parse-0.2.2 \
 		uuid-1.26.1 \
