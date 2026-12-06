@@ -1,6 +1,6 @@
 PORTNAME=	openmpi
 DISTVERSION=	4.1.8
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	net parallel
 MASTER_SITES=	https://download.open-mpi.org/release/open-mpi/v${DISTVERSION:R}/
 PKGNAMESUFFIX=	4
