@@ -1,6 +1,6 @@
---- src/media/video/renderable_mappable_shared_image_video_frame_pool.cc.orig	2026-10-18 18:43:23 UTC
-+++ src/media/video/renderable_mappable_shared_image_video_frame_pool.cc
-@@ -199,7 +199,7 @@ bool FrameResources::Initialize(VideoPix
+--- src/media/gfx/renderable_mappable_shared_image_video_frame_pool.cc.orig	2026-11-02 23:22:33 UTC
++++ src/media/gfx/renderable_mappable_shared_image_video_frame_pool.cc
+@@ -210,7 +210,7 @@ bool FrameResources::Initialize(VideoPix
  
  #if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_CHROMEOS)
    buffer_usage = gfx::BufferUsage::SCANOUT_VEA_CPU_READ;
