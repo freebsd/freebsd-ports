@@ -1,7 +1,7 @@
 PORTNAME=	lazpaint
 PORTVERSION=	7.3
 DISTVERSIONPREFIX=	v
-PORTREVISION=	11
+PORTREVISION=	12
 CATEGORIES=	graphics
 PKGNAMESUFFIX=	${LAZARUS_PKGNAMESUFFIX}
 
@@ -23,8 +23,8 @@ DOS2UNIX_REGEX=	.*\.([txt]|pas|lpi|txt|inc)
 USE_GITHUB=	yes
 GH_TAGNAME=	a11930b
 GH_ACCOUNT=	bgrabitmap
-GH_TUPLE=	bgrabitmap:bgracontrols:20dbed8:bgracontrols/bgracontrols \
-		bgrabitmap:bgrabitmap:6ada359:bgrabitmap/bgrabitmapnew
+GH_TUPLE=	bgrabitmap:bgracontrols:91dc24d:bgracontrols/bgracontrols \
+		bgrabitmap:bgrabitmap:96bbb01:bgrabitmap/bgrabitmapnew
 
 USE_GNOME_gtk2=	cairo
 USE_GNOME+=	${USE_GNOME_${FLAVOR}}
