@@ -25,6 +25,7 @@ include/alps/alea/computed.hpp
 include/alps/alea/convert.hpp
 include/alps/alea/core.hpp
 include/alps/alea/covariance.hpp
+include/alps/alea/fisher_f.hpp
 include/alps/alea/hdf5.hpp
 include/alps/alea/internal/format.hpp
 include/alps/alea/internal/galois.hpp

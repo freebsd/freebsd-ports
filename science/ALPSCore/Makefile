@@ -1,6 +1,6 @@
 PORTNAME=	ALPSCore
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.3.3
+DISTVERSION=	2.3.4
 CATEGORIES=	science
 
 MAINTAINER=	alven@FreeBSD.org
@@ -11,7 +11,7 @@ WWW=		https://alpscore.org/ \
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.TXT
 
-BUILD_DEPENDS=	boost-libs>=0:devel/boost-libs
+BUILD_DEPENDS=	boost-libs>0:devel/boost-libs
 LIB_DEPENDS=	libhdf5.so:science/hdf5
 
 USES=		cmake compiler:c++14-lang eigen:3
