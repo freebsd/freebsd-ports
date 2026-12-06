@@ -11,6 +11,7 @@ user                            = mysql
 port                            = 3306
 socket                          = /tmp/mysql.sock
 bind-address                    = 127.0.0.1
+mysqlx_bind_address             = 127.0.0.1
 basedir                         = %%PREFIX%%
 datadir                         = %%MY_DBDIR%%
 tmpdir                          = %%MY_TMPDIR%%
