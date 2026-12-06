@@ -1,6 +1,6 @@
 PORTNAME=	cargo-llvm-cov
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.9.2
+DISTVERSION=	0.9.3
 PORTREVISION=	0
 CATEGORIES=	devel
 
@@ -22,15 +22,15 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		anyhow-1.0.104 \
 		autocfg-1.5.1 \
 		bitflags-2.13.2 \
-		bstr-1.14.0 \
-		build-context-0.1.4 \
+		bstr-1.13.1 \
+		build-context-0.1.5 \
 		camino-1.2.6 \
 		cargo-config2-0.1.45 \
 		cfg-if-1.0.5 \
 		duct-1.1.2 \
 		errno-0.3.15 \
 		fastrand-2.5.0 \
-		filetime-0.2.30 \
+		filetime-0.2.29 \
 		fs-err-3.3.2 \
 		glob-0.3.4 \
 		itoa-1.0.19 \
@@ -46,12 +46,11 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		proc-macro2-1.0.107 \
 		quick-xml-0.42.0 \
 		quote-1.0.47 \
-		regex-1.13.2 \
-		regex-automata-0.4.19 \
-		regex-syntax-0.8.12 \
+		regex-1.13.1 \
+		regex-automata-0.4.18 \
+		regex-syntax-0.8.11 \
 		rustc-demangle-0.1.28 \
 		rustix-1.1.6 \
-		rustversion-1.0.23 \
 		ruzstd-0.9.1 \
 		same-file-1.0.6 \
 		serde-1.0.229 \
@@ -63,6 +62,7 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		shared_thread-0.2.1 \
 		shell-escape-0.1.5 \
 		syn-3.0.10 \
+		taiki-e-test-helper-0.2.0 \
 		tar-0.4.46 \
 		tempfile-3.27.0 \
 		termcolor-1.4.1 \
@@ -76,8 +76,7 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		windows-sys-0.61.2 \
 		winnow-1.0.5 \
 		xattr-1.7.0 \
-		zmij-1.0.23 \
-		test-helper@git+https://github.com/taiki-e/test-helper.git?rev=b931ac1a34794aede5b019c613e50157a35a7ec4\#b931ac1a34794aede5b019c613e50157a35a7ec4
+		zmij-1.0.23
 
 PLIST_FILES=	bin/${PORTNAME}
 
