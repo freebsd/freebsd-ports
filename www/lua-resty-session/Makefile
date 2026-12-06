@@ -16,11 +16,12 @@ RUN_DEPENDS=	lua-resty-lrucache>=0.09:www/lua-resty-lrucache \
 # XXX: deps for filesystem, postgres, redis backends and for
 # compression (lua-ffi-zlib) missing
 
-CONFLICTS_INSTALL=	lua-resty-session-3*
-
 USE_GITHUB=	yes
 GH_ACCOUNT=	bungle
 
+CONFLICTS_INSTALL=	lua-resty-session-3*
+
+DOCSDIR=	${PREFIX}/share/doc/lua${LUA_VER_STR}/${PORTNAME}
 NO_ARCH=	yes
 NO_BUILD=	yes
 
@@ -64,17 +65,15 @@ PORTDOCS=	classes/resty.session.html \
 		modules/resty.session.utils.html \
 		README.md
 
-DOCSDIR=	${PREFIX}/share/doc/lua${LUA_VER_STR}/${PORTNAME}
-
 OPTIONS_DEFINE=	DOCS
 
 do-install:
-	@${MKDIR} ${STAGEDIR}${LUA_MODSHAREDIR}
-	@(cd ${WRKSRC}/lib && ${COPYTREE_SHARE} . ${STAGEDIR}${LUA_MODSHAREDIR} "-name *\.lua")
+	${MKDIR} ${STAGEDIR}${LUA_MODSHAREDIR}
+	(cd ${WRKSRC}/lib && ${COPYTREE_SHARE} . ${STAGEDIR}${LUA_MODSHAREDIR} "-name *\.lua")
 
 do-install-DOCS-on:
-	@${MKDIR} ${STAGEDIR}${DOCSDIR}
-	@${INSTALL_DATA} ${WRKSRC}/README.md ${STAGEDIR}${DOCSDIR}
-	@(cd ${WRKSRC}/docs && ${COPYTREE_SHARE} . ${STAGEDIR}${DOCSDIR} "-type f")
+	${MKDIR} ${STAGEDIR}${DOCSDIR}
+	${INSTALL_DATA} ${WRKSRC}/README.md ${STAGEDIR}${DOCSDIR}
+	(cd ${WRKSRC}/docs && ${COPYTREE_SHARE} . ${STAGEDIR}${DOCSDIR} "-type f")
 
 .include <bsd.port.mk>
