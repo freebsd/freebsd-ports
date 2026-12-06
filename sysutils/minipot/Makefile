@@ -1,11 +1,12 @@
 PORTNAME=	minipot
-PORTVERSION=	0.2.5
+DISTVERSION=	0.2.5
+PORTREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	https://github.com/bsdpot/minipot/releases/download/${DISTVERSION}/
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Mono-server installation of pot, nomad and consul
-WWW=		https://github.com/bsdpot/minipot
+WWW=		https://codeberg.org/bsdpot/minipot
 
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
@@ -15,6 +16,9 @@ RUN_DEPENDS=	pot:sysutils/pot \
 		${LOCALBASE}/libexec/nomad/plugins/nomad-pot-driver:sysutils/nomad-pot-driver \
 		consul:sysutils/consul \
 		traefik:net/traefik
+
+USE_FORGEJO=	yes
+FJ_ACCOUNT=	bsdpot
 
 NO_ARCH=	yes
 NO_BUILD=	yes
