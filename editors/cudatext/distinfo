@@ -1,8 +1,8 @@
-TIMESTAMP = 1796237767
+TIMESTAMP = 1796516734
 SHA256 (Alexey-T-CudaText-1.241.1.0_GH0.tar.gz) = 525bd086d8c6ed1f723a4cb0e351e5caca4c824aac8bd4ec2366b4a4cdfa3525
 SIZE (Alexey-T-CudaText-1.241.1.0_GH0.tar.gz) = 7289798
-SHA256 (bgrabitmap-bgrabitmap-6ada359_GH0.tar.gz) = 510a7a3d4a722a9e5f5300db18bf67ea4cc73a610386d6f38d6e7b369c35d9b0
-SIZE (bgrabitmap-bgrabitmap-6ada359_GH0.tar.gz) = 7774046
+SHA256 (bgrabitmap-bgrabitmap-96bbb01_GH0.tar.gz) = b808b6080ebde6a0f128b3171bcbea4165abcdfc85d343bdcb6d0d1f8dc9ed8a
+SIZE (bgrabitmap-bgrabitmap-96bbb01_GH0.tar.gz) = 7915350
 SHA256 (Alexey-T-EncConv-8caaa6b_GH0.tar.gz) = b93609799757eb507954d8d7273681d999a19fe195818e0ea0bc936d676d6227
 SIZE (Alexey-T-EncConv-8caaa6b_GH0.tar.gz) = 648320
 SHA256 (Alexey-T-ATBinHex-Lazarus-ac03d54_GH0.tar.gz) = 4f916d35e20513bb62d85320395ab2e4a79263c78be02ba7866d0f19f6816ef4
