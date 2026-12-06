@@ -252,6 +252,7 @@
     SUBDIR += poedit
     SUBDIR += poke
     SUBDIR += pragtical
+    SUBDIR += prescient.el
     SUBDIR += psgml
     SUBDIR += puff
     SUBDIR += py-babi
