@@ -1,7 +1,3 @@
-TIMESTAMP = 1742876552
-SHA256 (apache-tvm-v0.19.0_GH0.tar.gz) = f70211dd99339123bddd55e9aadd95cecd0c80ecd113655d5d934a0ee431775e
-SIZE (apache-tvm-v0.19.0_GH0.tar.gz) = 9946236
-SHA256 (dmlc-dlpack-e2bdd3b_GH0.tar.gz) = e88e702277cf4cfa4814afdbb27b07b75041d80b3df60da387cdd7e0ebeb6817
-SIZE (dmlc-dlpack-e2bdd3b_GH0.tar.gz) = 76235
-SHA256 (dmlc-dmlc-core-09511cf_GH0.tar.gz) = 8b7ba0e19a9f2c5d65d49758ab14631e99c4f501b689842fa6535fc44a05c46f
-SIZE (dmlc-dmlc-core-09511cf_GH0.tar.gz) = 260299
+TIMESTAMP = 1796584617
+SHA256 (apache-tvm-v0.27.0_GH0.tar.gz) = d614efa2821dcc09e6da754efbf4e71aebba1988796d46321e8ad8c9b8ea9947
+SIZE (apache-tvm-v0.27.0_GH0.tar.gz) = 7018047
