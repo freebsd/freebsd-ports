@@ -570,13 +570,8 @@ PYTHON_CMD?=		${_PYTHON_BASECMD}${_PYTHON_VERSION}
 PYTHON_ABIVER!=		${PYTHON_CMD}-config --abiflags
 .  endif
 
-.  if ${PYTHON_REL} >= 30807
 PYTHON_TAG=	.cpython-${PYTHON_BASESUFFIX}
 PYTHON_SOABI=	.cpython-${PYTHON_SUFFIX}
-.  else
-PYTHON_TAG=	# empty
-PYTHON_SOABI=	# empty
-.  endif
 
 .  if !defined(PYTHONBASE)
 PYTHONBASE!=	(${PYTHON_CMD} -c 'import sys; print(sys.prefix)' \
@@ -840,15 +835,7 @@ PY_SETUPTOOLS=	${PYTHON_PKGNAMEPREFIX}setuptools>0:devel/py-setuptools@${PY_FLAV
 PY_BACKPORTS.ZSTD=	${PYTHON_PKGNAMEPREFIX}backports.zstd>=1.0.0:devel/py-backports.zstd@${PY_FLAVOR}
 .  endif
 
-.  if ${PYTHON_REL} < 31100
-PY_EXCEPTIONGROUP=	${PYTHON_PKGNAMEPREFIX}exceptiongroup>=1.1.1:devel/py-exceptiongroup@${PY_FLAVOR}
-PY_TOMLI=		${PYTHON_PKGNAMEPREFIX}tomli>=2.4.1<3:textproc/py-tomli@${PY_FLAVOR}
-PY_TYPING_EXTENSIONS=	${PYTHON_PKGNAMEPREFIX}typing-extensions>0:devel/py-typing-extensions@${PY_FLAVOR}
-.  endif
-
-.  if ${PYTHON_REL} >= 30000
 PY_PILLOW=	${PYTHON_PKGNAMEPREFIX}pillow>=7.0.0:graphics/py-pillow@${PY_FLAVOR}
-.  endif
 
 .  if ${PYTHON_VER} != ${PYTHON_DEFAULT}
 PY_MERCURIAL=	${PYTHON_PKGNAMEPREFIX}mercurial>=5.9:devel/mercurial@${PY_FLAVOR}

@@ -45,10 +45,6 @@ VERILATOR_RUN_DEPENDS=	verilator:cad/verilator
 
 .include <bsd.port.pre.mk>
 
-.if ${PYTHON_REL} < 31100
-RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}exceptiongroup>0:devel/py-exceptiongroup@${PY_FLAVOR}
-.endif
-
 .if ${OSVERSION} < 1500000
 BROKEN_i386=	error: "don't know how to determine endian-ness on this machine!"
 .endif

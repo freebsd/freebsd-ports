@@ -29,10 +29,4 @@ USES=		cpe python
 CPE_VENDOR=	${PORTNAME}project
 USE_PYTHON=	autoplist pep517
 
-.include <bsd.port.pre.mk>
-
-.if ${PYTHON_REL} < 31100
-RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}exceptiongroup>=1.3.0:devel/py-exceptiongroup@${PY_FLAVOR}
-.endif
-
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>

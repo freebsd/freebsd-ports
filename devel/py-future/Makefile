@@ -19,17 +19,10 @@ CPE_PRODUCT=	python-future
 
 NO_ARCH=	yes
 
-.include <bsd.port.pre.mk>
-
-.if ${PYTHON_REL} < 30000
-DEPRECATED=		No longer needed post Python 2 EOL
-EXPIRATION_DATE=	2026-09-30
-.else
 DEPRECATED=	Outlived it's purpose
 EXPIRATION_DATE=	2026-12-31
-.endif
 
 do-test:
 	@cd ${WRKSRC} && ${PYTHON_CMD} -m pytest tests
 
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>
