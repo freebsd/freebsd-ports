@@ -1,5 +1,5 @@
-TIMESTAMP = 1796402267
-SHA256 (simdjson-simdjson-v5.4.0_GH0.tar.gz) = 718fafd0e1f32e8be1a613b587924f6f2f1dfba172df55b0a2b2373b65817223
-SIZE (simdjson-simdjson-v5.4.0_GH0.tar.gz) = 9469296
+TIMESTAMP = 1796562081
+SHA256 (simdjson-simdjson-v5.4.1_GH0.tar.gz) = 69441a278d01f834d3af21b6298ed7943afebfd04053b3830d584b2c4149f646
+SIZE (simdjson-simdjson-v5.4.1_GH0.tar.gz) = 9467865
 SHA256 (simdjson-simdjson-data-351949906abde446f0314bf79606fb5d884f5be7_GH0.tar.gz) = 257371accdfca69814ec88841031bd8183409abf5048fff797df516092b6ded9
 SIZE (simdjson-simdjson-data-351949906abde446f0314bf79606fb5d884f5be7_GH0.tar.gz) = 6635608
