@@ -1,4 +1,4 @@
-TIMESTAMP = 1795414600
+TIMESTAMP = 1796539892
 SHA256 (rust/crates/addr2line-0.25.1.crate) = 1b5d307320b3181d6d7954e663bd7c774a838b8220fe0593c86d9fb09f498b4b
 SIZE (rust/crates/addr2line-0.25.1.crate) = 43134
 SHA256 (rust/crates/addr2line-0.26.0.crate) = 9698bf0769c641b18618039fe2ebd41eb3541f98433000f64e663fab7cea2c87
@@ -967,5 +967,5 @@ SHA256 (rust/crates/zstd-safe-8.2.0.crate) = ded520f16b29e1a9b771c722221b2b0a039
 SIZE (rust/crates/zstd-safe-8.2.0.crate) = 46799
 SHA256 (rust/crates/zstd-sys-2.1.2+zstd.1.5.7.crate) = 481ada9c543b2323cbb7bbdbb5249177fbf0188ed959ed2c15e4b22421c84ed3
 SIZE (rust/crates/zstd-sys-2.1.2+zstd.1.5.7.crate) = 785774
-SHA256 (bytecodealliance-wasmtime-v51.0.0_GH0.tar.gz) = 3d07410e2a27e5e2344e45c8dd2fc8b35a64307646e9b8d0ecea89decb44886c
-SIZE (bytecodealliance-wasmtime-v51.0.0_GH0.tar.gz) = 28030645
+SHA256 (bytecodealliance-wasmtime-v51.0.1_GH0.tar.gz) = f4b2bf6dfe407400c82a5016ff7e2d0044578d8e1a295dfb7a59e6c50cf1d6e8
+SIZE (bytecodealliance-wasmtime-v51.0.1_GH0.tar.gz) = 28056858
