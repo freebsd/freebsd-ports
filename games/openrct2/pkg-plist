@@ -4,6 +4,7 @@ lib/libopenrct2.so
 share/applications/io.openrct2.openrct2.desktop
 share/applications/io.openrct2.savegame.desktop
 share/applications/io.openrct2.scenario.desktop
+share/applications/io.openrct2.trackdesign.desktop
 share/applications/io.openrct2.uri.desktop
 %%PORTDOCS%%%%DOCSDIR%%/PRIVACY.md
 %%PORTDOCS%%%%DOCSDIR%%/changelog.txt
@@ -42,6 +43,7 @@ share/mime/packages/openrct2.xml
 %%DATADIR%%/language/fi-FI.txt
 %%DATADIR%%/language/fr-CA.txt
 %%DATADIR%%/language/fr-FR.txt
+%%DATADIR%%/language/ga-IE.txt
 %%DATADIR%%/language/gl-ES.txt
 %%DATADIR%%/language/hu-HU.txt
 %%DATADIR%%/language/it-IT.txt
