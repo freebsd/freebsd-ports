@@ -1,5 +1,5 @@
 PORTNAME=	octave-forge-signal
-DISTVERSION=	1.4.8
+DISTVERSION=	1.4.9
 CATEGORIES=	math
 
 MAINTAINER=	stephen@FreeBSD.org
