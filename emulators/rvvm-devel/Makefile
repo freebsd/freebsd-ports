@@ -1,5 +1,5 @@
 PORTNAME=	RVVM
-PORTVERSION=	0.7.g20260826
+PORTVERSION=	0.7.g20261031
 CATEGORIES=	emulators
 MASTER_SITES=	https://github.com/LekKit/patches-misc/releases/download/rvvm-uboot-2024.7/:fw \
 		https://github.com/LekKit/riscv-tests/releases/download/rvvm-tests/:tests
@@ -26,7 +26,7 @@ nox11_PKGNAMESUFFIX=	-devel-nox11
 USES=		gmake pkgconfig
 USE_GITHUB=	yes
 GH_ACCOUNT=	LekKit
-GH_TAGNAME=	a662c0edd507b4e04f20d44490c514b683007ae7
+GH_TAGNAME=	abb3ace2cd5a8ed7be00394212551abd630745e1
 USE_LDCONFIG=	yes
 
 BUILDDIR=	${WRKDIR}/.build
