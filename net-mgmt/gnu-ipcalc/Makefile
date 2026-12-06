@@ -1,6 +1,5 @@
 PORTNAME=	ipcalc
-DISTVERSION=	1.2.0
-PORTREVISION=	1
+DISTVERSION=	1.2.1
 CATEGORIES=	net-mgmt
 MASTER_SITES=	https://gitlab.com/${PORTNAME}/${PORTNAME}/-/releases/${DISTVERSION}/downloads/
 PKGNAMEPREFIX=	gnu-
