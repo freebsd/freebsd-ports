@@ -1,5 +1,6 @@
 PORTNAME=	mpich
 DISTVERSION=	5.0.1
+PORTREVISION=	1
 CATEGORIES=	net parallel
 MASTER_SITES=	https://github.com/pmodels/mpich/releases/download/v${DISTVERSION}/
 
