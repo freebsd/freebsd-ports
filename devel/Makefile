@@ -1727,6 +1727,7 @@
     SUBDIR += makedepend
     SUBDIR += maki
     SUBDIR += malloy
+    SUBDIR += mandoc-lint-regression
     SUBDIR += manuals
     SUBDIR += marisa-trie
     SUBDIR += marl

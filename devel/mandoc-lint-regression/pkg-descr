@@ -1,0 +1,9 @@
+mandoc-lint-regression checks the manual pages changed by a Git commit
+for new warnings from mandoc -T lint. For every manual page touched by
+a commit, it compares the lint output of the new version against the
+output of the parent version and reports only the warnings that the
+commit introduced.
+
+It is intended for FreeBSD developers who want to make sure that a
+commit to the source tree does not add new mandoc(1) warnings to the
+manual pages.
