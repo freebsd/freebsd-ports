@@ -1,5 +1,6 @@
 PORTNAME=	docformatter
 PORTVERSION=	1.7.8
+PORTREVISION=	1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -22,11 +23,5 @@ USE_PYTHON=	autoplist concurrent pep517
 NO_ARCH=	yes
 
 SHEBANG_FILES=	src/docformatter/__main__.py
-
-OPTIONS_DEFINE=	TOMLI
-OPTIONS_DEFAULT=TOMLI
-TOMLI_DESC=	TOML (Tom's Obvious Minimal Language) support
-
-TOMLI_RUN_DEPENDS=	${PY_TOMLI}
 
 .include <bsd.port.mk>

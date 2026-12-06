@@ -14,7 +14,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}scikit-build-core>=0.11:devel/py-scikit-build-core@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}rapidfuzz>=3.9.0:devel/py-rapidfuzz@${PY_FLAVOR}
 
-USES=		cmake:indirect python:3.11+
+USES=		cmake:indirect python
 USE_PYTHON=	autoplist cython pep517 pytest
 
 post-install:

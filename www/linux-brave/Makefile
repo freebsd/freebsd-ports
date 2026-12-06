@@ -43,7 +43,7 @@ OPTIONS_DEFAULT=	WIDEVINE
 OPTIONS_SUB=		yes
 
 WIDEVINE_DESC=	DRM playback via www/linux-widevine-cdm (Netflix etc.)
-WIDEVINE_USES=	python:3.11+,run
+WIDEVINE_USES=	python:run
 
 .include <bsd.port.options.mk>
 

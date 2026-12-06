@@ -15,7 +15,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}aiohttp>=3.8.4:www/py-aiohttp@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}regex>=2026.9.29:textproc/py-regex@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}tenacity>=9.2<10:devel/py-tenacity@${PY_FLAVOR}
 
-USES=		python:3.11+,run
+USES=		python:run
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	Salvoxia

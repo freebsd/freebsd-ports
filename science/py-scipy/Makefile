@@ -38,7 +38,7 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pytest-cov>0:devel/py-pytest-cov@${PY_FLAVO
 		${PYTHON_PKGNAMEPREFIX}hypothesis>=6.30:devel/py-hypothesis@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}array-api-strict>=2.3.1:devel/py-array-api-strict@${PY_FLAVOR}
 
-USES=		compiler:c++17-lang cpe fortran pkgconfig python:3.11+ shebangfix
+USES=		compiler:c++17-lang cpe fortran pkgconfig python shebangfix
 USE_PYTHON=	autoplist concurrent cython pep517 pytest
 
 PEP517_BUILD_CONFIG_SETTING=	-Csetup-args=-Duse-system-libraries=all

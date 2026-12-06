@@ -73,7 +73,7 @@ S3_DESC=		S3 storage backend
 SQLITE_DESC=		SQLite backend
 
 AZURE_VARS=		CARGO_FEATURES+=azure
-CLI_PLAN_USES=		python:3.11+,run shebangfix
+CLI_PLAN_USES=		python:run shebangfix
 CLI_PLAN_VARS=		SHEBANG_FILES=cli-plan/convert_plan.py
 CLI_PLAN_PLIST_FILES=	bin/stalwart-migrate-convert-plan \
 			${DATADIR_REL}/cli-plan/convert_plan.py \
