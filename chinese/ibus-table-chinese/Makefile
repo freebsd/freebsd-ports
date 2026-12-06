@@ -1,5 +1,5 @@
 PORTNAME=	ibus-table-chinese
-PORTVERSION=	1.8.14
+PORTVERSION=	1.8.15
 CATEGORIES=	chinese
 
 MAINTAINER=	ports@FreeBSD.org
@@ -22,14 +22,9 @@ GH_ACCOUNT=	mike-fabian
 
 INSTALL_TARGET=	install
 DATADIR=	${PREFIX}/share/ibus-table
-CMAKE_ARGS+=	-DDATA_DIR:PATH="${PREFIX}/share" \
-		-DPRJ_DOC_DIR:PATH="${DOCSDIR}" \
-		-DCMAKE_FEDORA_TMP_DIR:PATH="${WRKSRC}"
+CMAKE_ARGS+=	-DCMAKE_FEDORA_TMP_DIR:PATH="${WRKSRC}"
 MAKE_ENV+=	PYTHONDONTWRITEBYTECODE=1
 
-post-patch:
-	${REINPLACE_CMD} -e 's,%%PREFIX%%,${PREFIX},' \
-		-e 's,%%DOCSDIR%%,${DOCSDIR},' \
-		${WRKSRC}/CMakeLists.txt
+NO_ARCH=	yes
 
 .include <bsd.port.mk>
