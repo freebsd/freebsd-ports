@@ -1,6 +1,5 @@
 PORTNAME=	openmpi
 DISTVERSION=	5.0.11
-PORTREVISION=	1
 CATEGORIES=	net parallel
 MASTER_SITES=	https://download.open-mpi.org/release/open-mpi/v${DISTVERSION:R}/
 
