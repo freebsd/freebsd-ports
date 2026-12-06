@@ -1,3 +1,78 @@
+  <vuln vid="3c67bffa-eff5-11f1-a5c0-98b78501ef2a">
+    <topic>xrdp -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>xrdp</name>
+	<range><lt>0.10.7,1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>xrdp project reports:</p>
+	<blockquote cite="https://github.com/neutrinolabs/xrdp/releases/tag/v0.10.7">
+	<p>xrdp 0.10.7 fixes 47 vulnerabilities, including pre-authentication
+	  heap buffer overflows, out-of-bounds reads and NULL pointer
+	  dereferences in the xrdp process, memory safety issues in
+	  xrdp-chansrv, and acceptance of empty passwords by xrdp-sesman.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-54667</cvename>
+      <cvename>CVE-2026-54669</cvename>
+      <cvename>CVE-2026-69161</cvename>
+      <cvename>CVE-2026-69162</cvename>
+      <cvename>CVE-2026-69163</cvename>
+      <cvename>CVE-2026-69164</cvename>
+      <cvename>CVE-2026-69165</cvename>
+      <cvename>CVE-2026-69166</cvename>
+      <cvename>CVE-2026-69167</cvename>
+      <cvename>CVE-2026-69168</cvename>
+      <cvename>CVE-2026-69169</cvename>
+      <cvename>CVE-2026-69170</cvename>
+      <cvename>CVE-2026-69171</cvename>
+      <cvename>CVE-2026-69172</cvename>
+      <cvename>CVE-2026-69173</cvename>
+      <cvename>CVE-2026-69174</cvename>
+      <cvename>CVE-2026-69175</cvename>
+      <cvename>CVE-2026-69176</cvename>
+      <cvename>CVE-2026-76814</cvename>
+      <cvename>CVE-2026-77589</cvename>
+      <cvename>CVE-2026-77590</cvename>
+      <cvename>CVE-2026-77591</cvename>
+      <cvename>CVE-2026-77592</cvename>
+      <cvename>CVE-2026-77593</cvename>
+      <cvename>CVE-2026-77598</cvename>
+      <cvename>CVE-2026-79922</cvename>
+      <cvename>CVE-2026-79923</cvename>
+      <cvename>CVE-2026-79924</cvename>
+      <cvename>CVE-2026-79925</cvename>
+      <cvename>CVE-2026-79926</cvename>
+      <cvename>CVE-2026-79927</cvename>
+      <cvename>CVE-2026-79928</cvename>
+      <cvename>CVE-2026-79929</cvename>
+      <cvename>CVE-2026-79931</cvename>
+      <cvename>CVE-2026-79932</cvename>
+      <cvename>CVE-2026-79933</cvename>
+      <cvename>CVE-2026-79934</cvename>
+      <cvename>CVE-2026-79935</cvename>
+      <cvename>CVE-2026-79936</cvename>
+      <cvename>CVE-2026-79937</cvename>
+      <cvename>CVE-2026-81169</cvename>
+      <cvename>CVE-2026-81170</cvename>
+      <cvename>CVE-2026-81171</cvename>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-3rww-h298-82rx</url>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-4f65-7399-xj6j</url>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-6w94-9fjm-2x39</url>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-8cr2-vv4g-h23f</url>
+      <url>https://github.com/neutrinolabs/xrdp/releases/tag/v0.10.7</url>
+    </references>
+    <dates>
+      <discovery>2026-12-04</discovery>
+      <entry>2026-12-05</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="84c51edb-f167-11f1-82d5-13fed3253b1c">
     <topic>lua-resty-session -- SQL injection in the mysql and postgres storages</topic>
     <affects>
