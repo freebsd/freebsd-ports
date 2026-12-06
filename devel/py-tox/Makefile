@@ -1,5 +1,5 @@
 PORTNAME=	tox
-DISTVERSION=	4.47.3
+DISTVERSION=	4.48.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -21,6 +21,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cachetools>=7.0.1:devel/py-cachetools@${PY_F
 		${PYTHON_PKGNAMEPREFIX}pluggy>=1.6:devel/py-pluggy@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pyproject-api>=1.10:devel/py-pyproject-api@${PY_FLAVOR} \
 		${PY_TOMLI} \
+		${PYTHON_PKGNAMEPREFIX}tomli-w>=1.1:textproc/py-tomli-w@${PY_FLAVOR} \
 		${PY_TYPING_EXTENSIONS} \
 		${PYTHON_PKGNAMEPREFIX}virtualenv>=20.39:devel/py-virtualenv@${PY_FLAVOR}
 
