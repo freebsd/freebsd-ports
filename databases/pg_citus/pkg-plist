@@ -176,9 +176,12 @@ share/postgresql/extension/citus--13.1-1--13.2-1.sql
 share/postgresql/extension/citus--13.2-1--13.3-1.sql
 share/postgresql/extension/citus--13.2-1--14.0-1.sql
 share/postgresql/extension/citus--13.3-1--13.4-1.sql
+share/postgresql/extension/citus--13.4-1--13.5-1.sql
+share/postgresql/extension/citus--13.5-1--13.6-1.sql
 share/postgresql/extension/citus--14.0-1--14.1-1.sql
 share/postgresql/extension/citus--14.1-1--14.2-1.sql
 share/postgresql/extension/citus--14.2-1--14.3-1.sql
+share/postgresql/extension/citus--14.3-1--14.4-1.sql
 share/postgresql/extension/citus--8.0-1--8.0-2.sql
 share/postgresql/extension/citus--8.0-1.sql
 share/postgresql/extension/citus--8.0-10--8.0-11.sql
@@ -227,9 +230,12 @@ share/postgresql/extension/citus_columnar--11.3-1--12.2-1.sql
 share/postgresql/extension/citus_columnar--12.2-1--13.2-1.sql
 share/postgresql/extension/citus_columnar--13.2-1--13.3-1.sql
 share/postgresql/extension/citus_columnar--13.2-1--14.0-1.sql
+share/postgresql/extension/citus_columnar--13.3-1--13.4-1.sql
+share/postgresql/extension/citus_columnar--13.4-1--13.5-1.sql
 share/postgresql/extension/citus_columnar--14.0-1--14.1-1.sql
 share/postgresql/extension/citus_columnar--14.1-1--14.2-1.sql
 share/postgresql/extension/citus_columnar--14.2-1--14.3-1.sql
+share/postgresql/extension/citus_columnar--14.3-1--14.4-1.sql
 share/postgresql/extension/citus_columnar.control
 share/postgresql/extension/columnar--10.0-1--10.0-2.sql
 share/postgresql/extension/columnar--10.0-3--10.1-1.sql
