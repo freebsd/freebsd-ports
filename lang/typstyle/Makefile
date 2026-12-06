@@ -1,7 +1,6 @@
 PORTNAME=	typstyle
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.15.3
-PORTREVISION=	0
+DISTVERSION=	0.15.4
 CATEGORIES=	lang
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -157,6 +156,15 @@ CARGO_CRATES=	adler2-2.0.1 \
 		getrandom-0.2.17 \
 		getrandom-0.4.3 \
 		gif-0.14.2 \
+		gix-error-0.5.2 \
+		gix-fs-0.24.1 \
+		gix-glob-0.29.1 \
+		gix-ignore-0.24.1 \
+		gix-parallel-0.50.1 \
+		gix-path-0.14.1 \
+		gix-trace-0.3.1 \
+		gix-utils-0.5.2 \
+		gix-validate-0.13.1 \
 		glidesort-0.1.2 \
 		glifo-0.1.1 \
 		guillotiere-0.7.0 \
@@ -297,7 +305,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		potential_utf-0.1.6 \
 		powerfmt-0.2.1 \
 		ppv-lite86-0.2.21 \
-		prettyless-0.4.0 \
+		prettyless-0.4.1 \
 		proc-macro-hack-0.5.20+deprecated \
 		proc-macro2-1.0.107 \
 		psm-0.1.32 \
@@ -451,6 +459,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		unicase-2.10.0 \
 		unicode-bidi-0.3.18 \
 		unicode-bidi-mirroring-0.4.0 \
+		unicode-bom-2.0.3 \
 		unicode-ccc-0.4.0 \
 		unicode-ident-1.0.26 \
 		unicode-math-class-0.1.0 \
