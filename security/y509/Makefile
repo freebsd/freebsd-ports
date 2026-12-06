@@ -1,18 +1,18 @@
 PORTNAME=	y509
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.17.0
+DISTVERSION=	1.19.0
 CATEGORIES=	security
 
 MAINTAINER=	olgeni@FreeBSD.org
 COMMENT=	TUI tool for viewing and analyzing X.509 certificate chains
-WWW=		https://github.com/kanywst/y509
+WWW=		https://github.com/dyokto/y509
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		go:modules
 
-GO_MODULE=	github.com/kanywst/y509
+GO_MODULE=	github.com/dyokto/y509
 GO_TARGET=	./cmd/${PORTNAME}
 GO_LDFLAGS=	-X ${GO_MODULE}/internal/version.Version=${DISTVERSION}
 
