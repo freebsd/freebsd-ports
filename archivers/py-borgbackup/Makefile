@@ -1,13 +1,12 @@
 PORTNAME=	borgbackup
-DISTVERSION=	1.4.4
-PORTREVISION=	5
+DISTVERSION=	1.4.5
 CATEGORIES=	archivers python
 MASTER_SITES=	https://github.com/borgbackup/borg/releases/download/${DISTVERSION}/ \
 		PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-PATCH_SITES=	https://github.com/borgbackup/borg/commit/
-PATCHFILES=	7fd6df2514c084fdf28dea557e49018610ffb10a.patch:-p1
+#PATCH_SITES=	https://github.com/borgbackup/borg/commit/
+#PATCHFILES=	7fd6df2514c084fdf28dea557e49018610ffb10a.patch:-p1
 
 MAINTAINER=	mandree@FreeBSD.org
 COMMENT=	Deduplicating backup program
