@@ -511,6 +511,7 @@ libdata/pkgconfig/aravis-0.8.pc
 %%DOCS%%%%PORTDOCS%%%%DOCSDIR%%/func.update_device_list.html
 %%DOCS%%%%PORTDOCS%%%%DOCSDIR%%/fzy.js
 %%DOCS%%%%PORTDOCS%%%%DOCSDIR%%/go-up-symbolic.png
+%%DOCS%%%%PORTDOCS%%%%DOCSDIR%%/gst.html
 %%DOCS%%%%PORTDOCS%%%%DOCSDIR%%/iface.GcFloat.html
 %%DOCS%%%%PORTDOCS%%%%DOCSDIR%%/iface.GcInteger.html
 %%DOCS%%%%PORTDOCS%%%%DOCSDIR%%/iface.GcRegister.html
