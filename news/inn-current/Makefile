@@ -1,11 +1,11 @@
 PORTNAME=	inn-current
 PORTVERSION=	${SNAPSHOT}
 PORTREVISION=	0
-MASTER_SITE_SUBDIR=	inn/snapshots
-DISTNAME=	inn-${BRANCH}-${SNAPSHOT}
+MASTER_SITES=	https://github.com/InterNetNews/inn/releases/download/nightly/
+DISTNAME=	inn-CURRENT-${SNAPSHOT}
 
 BRANCH=		2.8
-SNAPSHOT=	20261203
+SNAPSHOT=	20261206
 
 CONFLICTS=	inn-2.[0-9]*
 
