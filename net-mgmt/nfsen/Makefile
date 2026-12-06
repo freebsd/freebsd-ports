@@ -1,7 +1,6 @@
 PORTNAME=	nfsen
-PORTVERSION=	1.3.11
-PORTREVISION=	1
-DISTVERSIONPREFIX=v.
+PORTVERSION=	1.3.12
+DISTVERSIONPREFIX=v
 CATEGORIES=	net-mgmt
 
 MAINTAINER=	ports@FreeBSD.org
@@ -13,6 +12,7 @@ LICENSE_FILE=	${WRKSRC}/BSD-license.txt
 
 RUN_DEPENDS=	rrdtool>=0:databases/rrdtool \
 		p5-Mail-Tools>=0:mail/p5-Mail-Tools \
+		p5-TimeDate>=0:devel/p5-TimeDate \
 		p5-Socket6>=0:net/p5-Socket6 \
 		nfdump>=1.7:net-mgmt/nfdump
 
