@@ -5920,3 +5920,4 @@ java/openjdk26||2026-12-01|Has expired: No longer maintained by upstream, use la
 databases/redis80|databases/redis82|2026-12-01|Has expired: Upstream reaches EOL use databases/redis82
 graphics/glslang@shared|graphics/glslang|2026-12-03|Unflavorize, the port now installs both static and shared libraries
 misc/opencyc||2026-12-04|Has expired: Upstream abandoned in 2017
+x11-toolkits/p5-Gtk2-Ex-Utils||2026-12-06|Has expired: Unmaintained upstream
