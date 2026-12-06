@@ -1,5 +1,5 @@
 PORTNAME=	hunspell
-PORTVERSION=	1.5.0
+PORTVERSION=	1.7.0
 CATEGORIES=	textproc
 MASTER_SITES=	SOURCEFORGE/openoffice-lv/openoffice-lv/${DISTNAME}/ \
 		https://dict.dv.lv/download/
