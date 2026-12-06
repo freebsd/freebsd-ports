@@ -1,5 +1,5 @@
 PORTNAME=	libva-intel-driver
-DISTVERSION=	2.4.5
+DISTVERSION=	2.4.6
 CATEGORIES=	multimedia
 
 MAINTAINER=	jbeich@FreeBSD.org
