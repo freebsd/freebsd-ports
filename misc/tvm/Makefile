@@ -20,7 +20,7 @@ BUILD_DEPENDS=	dlpack>0:misc/dlpack \
 RUN_DEPENDS=	dlpack>0:misc/dlpack
 TEST_DEPENDS=	googletest>0:devel/googletest
 
-USES=		cmake:testing compiler:c++11-lang localbase
+USES=		cmake:testing compiler:c++11-lang localbase python:test # python:test is only for test-quick
 USE_GITHUB=	yes
 USE_LDCONFIG=	yes
 
@@ -57,6 +57,18 @@ post-install: # the bundled tvm-ffi skips its install rules when built as a subp
 	${INSTALL_LIB} ${BUILD_WRKSRC}/lib/libtvm_ffi.so ${STAGEDIR}${PREFIX}/lib
 	cd ${WRKSRC}/3rdparty/tvm-ffi/include && ${COPYTREE_SHARE} tvm/ffi ${STAGEDIR}${PREFIX}/include
 
+test-quick: install # quick test also assumes that misc/py-tvm is installed, but it isn't a dependency of this port
+	@cd ${TEST_WRKSRC} && \
+		${CXX} -std=c++17 -O2 ${FILESDIR}/example-inference.cpp -o example-inference \
+			-I${PREFIX}/include \
+			-L${PREFIX}/lib \
+			-ltvm_runtime \
+			-ltvm_ffi \
+			-pthread \
+			-ldl && \
+		${PYTHON_CMD} ${FILESDIR}/example-inference-helper.py && \
+		./example-inference
+
 post-test: # 1 test fails, see https://github.com/apache/tvm/issues/13131
 	@cd ${TEST_WRKSRC} && ./cpptest
 
@@ -64,5 +76,7 @@ post-test: # 1 test fails, see https://github.com/apache/tvm/issues/13131
 # [----------] Global test environment tear-down
 # [==========] 137 tests from 29 test suites ran. (127 ms total)
 # [  PASSED  ] 137 tests.
+
+# misc/tvm-ffi can also be created like some other distros do, but its usefulness isn't obvious
 
 .include <bsd.port.mk>
