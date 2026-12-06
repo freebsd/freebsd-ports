@@ -1,6 +1,6 @@
 This file shall be removed once we install a new enough setuptools as our default version.
 
---- pyproject.toml.orig	2025-10-31 18:16:12 UTC
+--- pyproject.toml.orig	2026-07-18 15:39:20 UTC
 +++ pyproject.toml
 @@ -12,6 +12,7 @@ classifiers = [
      "Development Status :: 4 - Beta",
@@ -10,7 +10,7 @@ This file shall be removed once we install a new enough setuptools as our defaul
      "Operating System :: POSIX :: BSD :: FreeBSD",
      "Operating System :: POSIX :: BSD :: OpenBSD",
      "Operating System :: POSIX :: BSD :: NetBSD",
-@@ -28,8 +29,7 @@ classifiers = [
+@@ -27,8 +28,7 @@ classifiers = [
      "Topic :: Security :: Cryptography",
      "Topic :: System :: Archiving :: Backup",
  ]
@@ -20,7 +20,7 @@ This file shall be removed once we install a new enough setuptools as our defaul
  dependencies = [
      # We are rather picky about msgpack versions, because a good working msgpack is
      # very important for Borg, see: https://github.com/borgbackup/borg/issues/3753
-@@ -73,7 +73,7 @@ where = ["src"]
+@@ -72,7 +72,7 @@ where = ["src"]
  "*" = ["*.c", "*.h", "*.pyx"]
  
  [build-system]

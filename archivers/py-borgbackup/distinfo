@@ -1,5 +1,5 @@
-TIMESTAMP = 1789199240
-SHA256 (borgbackup-1.4.4.tar.gz) = 2716bc124a24908efcac9436df31b716d1f0bbd828ad39b18f73bfdd772a651a
-SIZE (borgbackup-1.4.4.tar.gz) = 3995698
+TIMESTAMP = 1796520377
+SHA256 (borgbackup-1.4.5.tar.gz) = 4f9a5fe584c504b15485841236750dea16aa7cd2ddbc4a594e9d2ce5c49c4508
+SIZE (borgbackup-1.4.5.tar.gz) = 4034652
 SHA256 (7fd6df2514c084fdf28dea557e49018610ffb10a.patch) = f57f5a9b5f33a6d9a38d965ecffbc5512780de932635053a6ac89a38ee1d1f4b
 SIZE (7fd6df2514c084fdf28dea557e49018610ffb10a.patch) = 2782
