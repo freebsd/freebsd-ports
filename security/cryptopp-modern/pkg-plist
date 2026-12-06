@@ -315,6 +315,7 @@ libdata/pkgconfig/libcryptopp.pc
 %%TOOLS%%share/cryptopp/TestVectors/kalyna.txt
 %%TOOLS%%share/cryptopp/TestVectors/keccak.txt
 %%TOOLS%%share/cryptopp/TestVectors/lea.txt
+%%TOOLS%%share/cryptopp/TestVectors/lms_sigver.txt
 %%TOOLS%%share/cryptopp/TestVectors/lsh.txt
 %%TOOLS%%share/cryptopp/TestVectors/lsh256.txt
 %%TOOLS%%share/cryptopp/TestVectors/lsh512.txt
