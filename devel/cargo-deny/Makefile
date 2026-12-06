@@ -1,5 +1,5 @@
 PORTNAME=	cargo-deny
-DISTVERSION=	0.22.2
+DISTVERSION=	0.22.3
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -144,7 +144,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		serde_core-1.0.229 \
 		serde_derive-1.0.229 \
 		serde_json-1.0.154 \
-		sha2-0.11.2 \
+		sha2-0.11.3 \
 		shlex-2.0.1 \
 		simd-adler32-0.3.10 \
 		similar-2.7.0 \
@@ -156,7 +156,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		subtle-2.6.1 \
 		syn-3.0.10 \
 		synstructure-0.14.0 \
-		tame-index-0.28.0 \
+		tame-index-0.28.1 \
 		tap-1.0.1 \
 		target-lexicon-0.13.5 \
 		tempfile-3.27.0 \
