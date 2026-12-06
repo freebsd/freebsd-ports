@@ -1,5 +1,5 @@
 PORTNAME=	aioftp
-PORTVERSION=	0.27.2
+PORTVERSION=	0.28.3
 CATEGORIES=	ftp python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -25,6 +25,9 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pytest-asyncio>=0:devel/py-pytest-asyncio@$
 
 USES=		python
 USE_PYTHON=	autoplist pep517 pytest
+
+TEST_ENV+=	PYTHONPATH=${WRKSRC}/src
+
 NO_ARCH=	yes
 
 .include <bsd.port.mk>
