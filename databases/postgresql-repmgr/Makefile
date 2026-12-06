@@ -1,11 +1,8 @@
 PORTNAME=	repmgr
 DISTVERSIONPREFIX=	v
-DISTVERSION=	5.5.0
-PORTREVISION=	1
+DISTVERSION=	5.5.1
 CATEGORIES=	databases
-MASTER_SITES=	https://github.com/EnterpriseDB/repmgr/releases/download/${DISTVERSIONFULL}/
 PKGNAMEPREFIX=	postgresql${PGSQL_VER:S/.//}-
-DISTNAME=	${PORTNAME}-${DISTVERSION}
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	PostgreSQL replication manager
@@ -19,6 +16,8 @@ RUN_DEPENDS=	rsync:net/rsync
 
 USES=		gettext gmake pgsql
 WANT_PGSQL=	server
+USE_GITHUB=	yes
+GH_ACCOUNT=	EnterpriseDB
 USE_RC_SUBR=	repmgrd
 
 GNU_CONFIGURE=	yes
