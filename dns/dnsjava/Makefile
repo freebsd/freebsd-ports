@@ -1,8 +1,7 @@
 PORTNAME=	dnsjava
-DISTVERSION=	2.1.9
-PORTREVISION=	3
+DISTVERSION=	3.7.1
 CATEGORIES=	dns java
-MASTER_SITES=	https://github.com/dnsjava/${PORTNAME}/releases/download/v${DISTVERSION}/
+MASTER_SITES=	https://repo1.maven.org/maven2/${PORTNAME}/${PORTNAME}/${DISTVERSION}/
 EXTRACT_SUFX=	.jar
 EXTRACT_ONLY=
 
@@ -10,7 +9,9 @@ MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Implementation of DNS in Java
 WWW=		https://github.com/dnsjava/dnsjava/
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD3CLAUSE
+
+RUN_DEPENDS=	${JAVALIBDIR}/slf4j-api.jar:devel/slf4j
 
 USES=		java:build
 
