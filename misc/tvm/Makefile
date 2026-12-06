@@ -1,6 +1,7 @@
 PORTNAME=	tvm
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.27.0
+PORTREVISION=	1
 CATEGORIES=	misc # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -16,6 +17,7 @@ BROKEN_armv7=	comilation fails: error: expected identifier before '__is_converti
 BUILD_DEPENDS=	dlpack>0:misc/dlpack \
 		dmlc-core>0:devel/dmlc-core \
 		rang>0:devel/rang
+RUN_DEPENDS=	dlpack>0:misc/dlpack
 TEST_DEPENDS=	googletest>0:devel/googletest
 
 USES=		cmake:testing compiler:c++11-lang localbase
@@ -50,6 +52,10 @@ LLVM_RUN_DEPENDS=	llvm-config${LLVM_VERSION}:devel/llvm${LLVM_VERSION}
 .if ${ARCH} == powerpc || ${ARCH} == powerpc64
 CMAKE_ARGS+=	-DUSE_RPC:BOOL=OFF
 .endif
+
+post-install: # the bundled tvm-ffi skips its install rules when built as a subproject (workaround for https://github.com/apache/tvm/issues/21148)
+	${INSTALL_LIB} ${BUILD_WRKSRC}/lib/libtvm_ffi.so ${STAGEDIR}${PREFIX}/lib
+	cd ${WRKSRC}/3rdparty/tvm-ffi/include && ${COPYTREE_SHARE} tvm/ffi ${STAGEDIR}${PREFIX}/include
 
 post-test: # 1 test fails, see https://github.com/apache/tvm/issues/13131
 	@cd ${TEST_WRKSRC} && ./cpptest
