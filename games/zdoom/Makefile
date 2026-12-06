@@ -12,6 +12,7 @@ LICENSE_NAME=	Limited Use Software License Agreement
 LICENSE_FILE=	${WRKSRC}/docs/doomlic.txt
 LICENSE_PERMS=	dist-mirror pkg-mirror auto-accept
 
+BROKEN=		Fails to build with CMake 4
 DEPRECATED=	Last release years ago, does not build with CMake 4
 EXPIRATION_DATE=2026-12-31
 
