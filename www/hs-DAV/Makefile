@@ -7,7 +7,7 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Command line client for RFC 4918 WebDAV protocol
 WWW=		http://floss.scru.org/hDAV
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 USES=		cabal
 

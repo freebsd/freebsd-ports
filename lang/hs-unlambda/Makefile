@@ -7,7 +7,7 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Unlambda interpreter
 WWW=		https://hackage.haskell.org/package/unlambda
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 USES=		cabal
 

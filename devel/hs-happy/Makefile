@@ -6,7 +6,7 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Parser generator for Haskell
 WWW=		https://www.haskell.org/happy/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 USES=		cabal
 

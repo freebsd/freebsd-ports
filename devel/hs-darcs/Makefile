@@ -7,7 +7,7 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Distributed, interactive, smart revision control system
 WWW=		https://darcs.net/
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	ghc-9.8.4:lang/ghc98

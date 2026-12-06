@@ -7,7 +7,7 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	PureScript package manager and build tool
 WWW=		https://github.com/spacchetti/spago/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	git:devel/git \

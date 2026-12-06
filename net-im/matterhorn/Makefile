@@ -7,7 +7,7 @@ COMMENT=	Feature-rich Unix terminal client for the Mattermost chat system
 WWW=		https://hackage.haskell.org/package/matterhorn \
 		https://github.com/matterhorn-chat/matterhorn/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS= ghc-9.6.7:lang/ghc96

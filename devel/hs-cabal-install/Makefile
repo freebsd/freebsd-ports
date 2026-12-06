@@ -8,7 +8,7 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Command-line interface for Cabal and Hackage
 WWW=		https://www.haskell.org/cabal/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 TEST_DEPENDS=	git:devel/git
 

@@ -6,7 +6,7 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Graphical tool for profiling parallel Haskell programs
 WWW=		https://www.haskell.org/haskellwiki/ThreadScope
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \
 		libfreetype.so:print/freetype2

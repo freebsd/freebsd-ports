@@ -6,7 +6,7 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Brainfuck interpreter
 WWW=		https://hackage.haskell.org/package/brainfuck
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 USES=		cabal
 

@@ -6,7 +6,7 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Minimalistic text-based status bar
 WWW=		https://codeberg.org/xmobar/xmobar
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 LIB_DEPENDS=	libharfbuzz.so:print/harfbuzz \
 		libpng16.so:graphics/png

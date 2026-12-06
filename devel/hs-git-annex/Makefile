@@ -7,7 +7,12 @@ COMMENT=	Manage files with git, without checking their contents into git
 WWW=		https://git-annex.branchable.com/ \
 		https://hackage.haskell.org/package/git-annex
 
-LICENSE=	AGPLv3+
+LICENSE=	AGPL-3.0-or-later GPL-3.0-or-later BSD-2-Clause BSD-3-Clause
+LICENSE_COMB=	multi
+LICENSE_FILE_AGPL-3.0-or-later=	${WRKSRC}/COPYRIGHT
+LICENSE_FILE_GPL-3.0-or-later=	${WRKSRC}/COPYRIGHT
+LICENSE_FILE_BSD-2-Clause=	${WRKSRC}/COPYRIGHT
+LICENSE_FILE_BSD-3-Clause=	${WRKSRC}/COPYRIGHT
 
 MY_DEPENDS=	git:devel/git \
 		rsync:net/rsync

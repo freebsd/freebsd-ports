@@ -8,7 +8,7 @@ COMMENT=	Conversion between markup formats
 WWW=		https://pandoc.org/ \
 		https://hackage.haskell.org/package/pandoc
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING.md
 
 USES=		cabal cpe

@@ -7,7 +7,7 @@ COMMENT=	Modern format for Haskell packages
 WWW=		https://hackage.haskell.org/package/hpack/ \
 		https://github.com/sol/hpack/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		cabal

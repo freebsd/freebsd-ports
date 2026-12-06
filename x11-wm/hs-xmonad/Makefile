@@ -7,7 +7,7 @@ COMMENT=	Tiling window manager
 WWW=		https://xmonad.org/ \
 		https://github.com/xmonad/xmonad/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	ghc:lang/ghc

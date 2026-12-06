@@ -7,7 +7,7 @@ COMMENT=	LSP provider implementation for Haskell language
 WWW=		https://hackage.haskell.org/package/haskell-language-server/ \
 		https://haskell-language-server.readthedocs.io/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 FLAVORS=	default ghc910 ghc98

@@ -7,7 +7,7 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Graphical viewer for GHC profile files
 WWW=		https://github.com/portnov/ghcprofview-hs
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 BUILD_DEPENDS=	ghc-9.8.4:lang/ghc98
 LIB_DEPENDS=	libfreetype.so:print/freetype2 \
