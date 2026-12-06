@@ -5,6 +5,28 @@ they are unavoidable.
 You should get into the habit of checking this file for changes each time
 you update your ports collection, before attempting any port upgrades.
 
+20261206:
+  AFFECTS: users of net/xrdp
+  AUTHOR: meta@FreeBSD.org
+
+  xrdp no longer supports running xrdp daemon process with root privileges
+  as of 0.10.7 to enhance security.
+
+  When upgrading from xrdp prior to 0.10.7, please review the following
+  settings (uncomment if they are commented out) to ensure xrdp runs with
+  non-root privileges (the _xrdp user and group are created by this package).
+
+  In xrdp.ini (see also xrdp.ini.sample):
+    runtime_user=_xrdp
+    runtime_group=_xrdp
+
+  In sesman.ini (see also sesman.ini.sample):
+    SessionSockdirGroup=_xrdp
+
+  If you use your own key and certificate, make them readable by runtime_group
+  as well. There is a also script, %%PREFIX%%/share/xrdp/xrdp-chkpriv, that
+  shows you what needs to be changed.
+
 20261127:
   AFFECTS: users of mail/mutt
   AUTHOR: dereks@lifeofadishwasher.com
