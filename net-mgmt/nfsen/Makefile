@@ -1,6 +1,6 @@
 PORTNAME=	nfsen
 PORTVERSION=	1.3.12
-DISTVERSIONPREFIX=v
+DISTVERSIONPREFIX=	v
 CATEGORIES=	net-mgmt
 
 MAINTAINER=	ports@FreeBSD.org
@@ -10,41 +10,43 @@ WWW=		https://github.com/phaag/nfsen
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/BSD-license.txt
 
-RUN_DEPENDS=	rrdtool>=0:databases/rrdtool \
+RUN_DEPENDS=	nfdump>=1.7:net-mgmt/nfdump \
 		p5-Mail-Tools>=0:mail/p5-Mail-Tools \
-		p5-TimeDate>=0:devel/p5-TimeDate \
 		p5-Socket6>=0:net/p5-Socket6 \
-		nfdump>=1.7:net-mgmt/nfdump
+		p5-TimeDate>=0:devel/p5-TimeDate \
+		rrdtool>=0:databases/rrdtool
 
-USES=		cpe iconv shebangfix perl5 php
-
-USE_GITHUB=	yes
-GH_ACCOUNT=	phaag
-
+USES=		cpe iconv perl5 php shebangfix
 CPE_VENDOR=	nfsen
 CPE_PRODUCT=	nfsen
+USE_GITHUB=	yes
+GH_ACCOUNT=	phaag
 USE_PHP=	session sockets
-NO_BUILD=	yes
-NO_ARCH=	yes
-NFSENOWN?=	www
-PLIST_SUB+=	PORTNAME=${PORTNAME}
-PLIST_SUB+=	NFSENOWN=${NFSENOWN}
 USE_RC_SUBR=	nfsen
-perl_OLD_CMD=	%%PERL%%
-SHEBANG_FILES=	bin/testPlugin bin/RebuildHierarchy.pl bin/nfsen bin/nfsend
-REINPLACE_ARGS=	-i ''
-REINPLACE_LIST=	bin/testPlugin bin/RebuildHierarchy.pl bin/nfsen bin/nfsend etc/nfsen-dist.conf libexec/NfConf.pm
-SUB_LIST+=	"CONFDIR=${PREFIX}/etc"
-SUB_LIST+=	"LIBEXECDIR=${PREFIX}/libexec/${PORTNAME}"
-SUB_LIST+=	"PORTVERSION=${PORTVERSION}"
-SUB_LIST+=	"PREFIX=${PREFIX}"
-SUB_LIST+=	"WWWDIR=${WWWDIR}"
-SUB_LIST+=	"PORTNAME=${PORTNAME}"
-SUB_LIST+=	"NFSENOWN=${NFSENOWN}"
 
+SHEBANG_FILES=	bin/nfsen bin/nfsend bin/RebuildHierarchy.pl bin/testPlugin
+perl_OLD_CMD=	%%PERL%%
+
+REINPLACE_ARGS=	-i ''
+NO_ARCH=	yes
+NO_BUILD=	yes
 SUB_FILES=	pkg-message
+SUB_LIST+=	"CONFDIR=${PREFIX}/etc" \
+		"LIBEXECDIR=${PREFIX}/libexec/${PORTNAME}" \
+		"NFSENOWN=${NFSENOWN}" \
+		"PORTNAME=${PORTNAME}" \
+		"PORTVERSION=${PORTVERSION}" \
+		"PREFIX=${PREFIX}" \
+		"WWWDIR=${WWWDIR}"
 
 PKGMESSAGE=	${WRKDIR}/pkg-message
+PLIST_SUB+=	PORTNAME=${PORTNAME}
+PLIST_SUB+=	NFSENOWN=${NFSENOWN}
+
+NFSENOWN?=	www
+REINPLACE_LIST=	bin/testPlugin bin/RebuildHierarchy.pl bin/nfsen bin/nfsend \
+		etc/nfsen-dist.conf libexec/NfConf.pm
+FIND_EXPR=	! -name \._* -prune
 
 post-patch:
 .for nfsenfile in ${REINPLACE_LIST}
@@ -56,8 +58,6 @@ post-patch:
 	${CP} ${FILESDIR}/conf.php ${WRKSRC}
 	@${REINPLACE_CMD} -i '' ${_SUB_LIST_TEMP} ${WRKSRC}/conf.php
 	@${REINPLACE_CMD} -i '' "s|/usr/bin/perl|${perl_CMD}|" ${WRKSRC}/libexec/Nfcomm.pm
-
-FIND_EXPR=	! -name \._* -prune
 
 do-install:
 	${INSTALL} -d ${STAGEDIR}/${PREFIX}/var/${PORTNAME}/profiles-data/live
