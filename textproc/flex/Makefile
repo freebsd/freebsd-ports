@@ -1,6 +1,5 @@
 PORTNAME=	flex
-PORTVERSION=	2.6.4
-PORTREVISION=	4
+PORTVERSION=	2.7.16
 CATEGORIES=	textproc devel
 MASTER_SITES=	https://github.com/westes/flex/releases/download/v${PORTVERSION}/
 
