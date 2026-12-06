@@ -132,3 +132,6 @@ BATCH=yes make clean
 
 # update distinfo with the real crate list
 BATCH=yes make makesum
+
+# clean
+BATCH=yes make clean
