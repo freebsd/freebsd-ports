@@ -1,6 +1,6 @@
 PORTNAME=	OpenLoco
 DISTVERSIONPREFIX=	v
-DISTVERSION=	26.11
+DISTVERSION=	26.12
 CATEGORIES=	games
 
 MAINTAINER=	fuz@FreeBSD.org
@@ -15,7 +15,6 @@ BUILD_DEPENDS=	${LOCALBASE}/include/sfl:devel/sfl-library \
 LIB_DEPENDS=	libfmt.so:devel/libfmt \
 		libpng16.so:graphics/png \
 		libSDL3.so:devel/sdl3 \
-		libtbb.so:devel/onetbb \
 		libyaml-cpp.so:devel/yaml-cpp
 
 USES=		cmake localbase:ldflags openal pkgconfig
