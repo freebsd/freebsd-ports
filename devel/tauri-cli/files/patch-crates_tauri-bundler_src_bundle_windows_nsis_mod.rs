@@ -1,13 +1,14 @@
--- Use the local NSIS toolset path instead of the system-wide one when copying
--- plugins, avoiding permission errors on systems with a shared NSIS install.
---- crates/tauri-bundler/src/bundle/windows/nsis/mod.rs.orig	2026-10-09 01:47:29 UTC
+-- the %%PREFIX%%/share/nsis directory is only used when cross-compiling Windows executable
+-- it is left missing on FreeBSD, but we still create a resource_path value to make it compile
+
+--- crates/tauri-bundler/src/bundle/windows/nsis/mod.rs.orig	2026-12-06 20:39:03 UTC
 +++ crates/tauri-bundler/src/bundle/windows/nsis/mod.rs
-@@ -243,7 +243,7 @@ fn build_nsis_app_installer(
-     let plugins_path = output_path.join("Plugins");
-     // copy system plugins (we don't want to modify system installed DLLs, and on some systems there will even be permission errors if we try)
-     crate::utils::fs_utils::copy_dir(
--      &system_nsis_toolset_path.join("Plugins").join("x86-unicode"),
-+      &nsis_toolset_path.join("Plugins").join("x86-unicode"),
-       &plugins_path.join("x86-unicode"),
-     )
-     .context("failed to copy system NSIS Plugins folder to local copy")?;
+@@ -80,6 +80,8 @@ impl NsisToolchain {
+       .to_path_buf();
+     #[cfg(target_os = "linux")]
+     let resource_path = PathBuf::from("/usr/share/nsis");
++    #[cfg(target_os = "freebsd")]
++    let resource_path = PathBuf::from("%%PREFIX%%/share/nsis");
+     #[cfg(target_os = "macos")]
+     let resource_path = {
+       // Homebrew installs bin/makensis and share/nsis under the same prefix.

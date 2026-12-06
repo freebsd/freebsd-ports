@@ -1,11 +1,11 @@
 -- Enable the freedesktop_entry_parser dependency on FreeBSD. cargo-mobile2
 -- reuses the Linux OS module on FreeBSD, which requires this crate.
 
--- All mobile2 patches upstyreamed: https://github.com/tauri-apps/cargo-mobile2/pull/530
+-- All mobile2 patches upstreamed: https://github.com/tauri-apps/cargo-mobile2/pull/530
 
---- cargo-crates/cargo-mobile2-0.22.5/Cargo.toml.orig	2006-07-24 01:21:28 UTC
-+++ cargo-crates/cargo-mobile2-0.22.5/Cargo.toml
-@@ -199,7 +199,7 @@ default-features = false
+--- cargo-crates/cargo-mobile2-0.23.0/Cargo.toml.orig	2006-07-24 01:21:28 UTC
++++ cargo-crates/cargo-mobile2-0.23.0/Cargo.toml
+@@ -197,7 +197,7 @@ default-features = false
  features = ["gzip"]
  default-features = false
  
