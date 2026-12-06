@@ -1,6 +1,6 @@
 PORTNAME=	photocraft
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.24.0
+DISTVERSION=	0.24.1
 CATEGORIES=	graphics
 
 MAINTAINER=	pkubaj@FreeBSD.org
@@ -923,12 +923,12 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		zvariant_derive-5.15.1 \
 		zvariant_utils-4.2.0 \
 		craft-winprint-gdi@git+https://github.com/storytold/winprint.rs?rev=64e7afd4d1483512385012c340ecaaaf0f3beb7f\#64e7afd4d1483512385012c340ecaaaf0f3beb7f \
+		craft,craft-affinity,craft-appkit,craft-atomic,craft-automation,craft-behavior,craft-browse,craft-cloud-ui,craft-cms,craft-codepage,craft-color,craft-color-transform,craft-color-ui,craft-control,craft-control-protocol,craft-crs,craft-crw,craft-dds,craft-develop,craft-develop-model,craft-dialogs,craft-docpath,craft-draw,craft-drawingml,craft-eps,craft-file-formats,craft-flags,craft-font-catalog,craft-font-manager,craft-font-os-windows,craft-font-store,craft-fonts-build,craft-geom,craft-heif,craft-host,craft-i18n,craft-idml,craft-image-codecs,craft-imaging,craft-ipp,craft-jpeg,craft-keymap,craft-kra,craft-layers,craft-menu,craft-metadata,craft-nightly,craft-ora,craft-pages,craft-palette,craft-pcraft-bundle,craft-pcraft-format,craft-pdf,craft-pdn,craft-platform,craft-plist,craft-print,craft-psd,craft-quit,craft-raw,craft-review,craft-settings,craft-svg,craft-table,craft-testkit,craft-text,craft-theme,craft-theme-editor,craft-theme-store,craft-tiff,craft-time,craft-timeline,craft-tracked,craft-ui,craft-ui-canvas,craft-ui-contract,craft-ui-macros,craft-ui-panels,craft-ui-patterns,craft-ui-shell,craft-ui-widgets,craft-update,craft-webp,craft-win32,craft-window,craft-xcf,craft-xml,craft-zip,hayro,hayro-interpret,hayro-jbig2,hayro-syntax,linesweeper,vello_common,vello_cpu@git+https://github.com/storytold/craft-libs?rev=09ffa2ad15ab6394e64644570ecacb2a4cf360ec\#09ffa2ad15ab6394e64644570ecacb2a4cf360ec \
 		vectorcraft-geom,vectorcraft-pathops@git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e\#6b3a6b8788ebcb420d69449199cbdf323888d27e \
 		winit@git+https://github.com/storytold/winit.git?rev=3fd7ae64762f82a73b78bd24f453f82c4291067d\#3fd7ae64762f82a73b78bd24f453f82c4291067d \
 		craft-ai-agents@git+https://github.com/storytold/craft-ai-integrations?rev=d94a3593adcff504eaaad9e5aee4c84fd2f07a72\#d94a3593adcff504eaaad9e5aee4c84fd2f07a72 \
 		ecolor,eframe,egui,egui-wgpu,egui-winit,egui_extras,egui_glow,egui_kittest,emath,epaint,epaint_default_fonts@git+https://github.com/storytold/egui.git?rev=399fc6e0ea65059e37de680f11ebbd177bf7d4ff\#399fc6e0ea65059e37de680f11ebbd177bf7d4ff \
-		winprint@git+https://github.com/storytold/winprint.rs?rev=8ae097ef941b432b0e7671b1ec3a506800e65e57\#8ae097ef941b432b0e7671b1ec3a506800e65e57 \
-		craft,craft-affinity,craft-appkit,craft-atomic,craft-automation,craft-behavior,craft-browse,craft-cloud-ui,craft-cms,craft-codepage,craft-color,craft-color-transform,craft-color-ui,craft-control,craft-control-protocol,craft-crs,craft-crw,craft-dds,craft-develop,craft-develop-model,craft-dialogs,craft-docpath,craft-draw,craft-drawingml,craft-eps,craft-file-formats,craft-flags,craft-font-catalog,craft-font-manager,craft-font-os-windows,craft-font-store,craft-fonts-build,craft-geom,craft-heif,craft-host,craft-i18n,craft-idml,craft-image-codecs,craft-imaging,craft-ipp,craft-jpeg,craft-keymap,craft-kra,craft-layers,craft-menu,craft-metadata,craft-nightly,craft-ora,craft-pages,craft-palette,craft-pcraft-bundle,craft-pcraft-format,craft-pdf,craft-pdn,craft-platform,craft-plist,craft-print,craft-psd,craft-quit,craft-raw,craft-review,craft-settings,craft-svg,craft-table,craft-testkit,craft-text,craft-theme,craft-theme-editor,craft-theme-store,craft-tiff,craft-time,craft-timeline,craft-tracked,craft-ui,craft-ui-canvas,craft-ui-contract,craft-ui-macros,craft-ui-panels,craft-ui-patterns,craft-ui-shell,craft-ui-widgets,craft-update,craft-webp,craft-win32,craft-window,craft-xcf,craft-xml,craft-zip,hayro,hayro-interpret,hayro-jbig2,hayro-syntax,linesweeper,vello_common,vello_cpu@git+https://github.com/storytold/craft-libs?rev=c42183229348285eb1e4e735e84fd5315fc3708e\#c42183229348285eb1e4e735e84fd5315fc3708e
+		winprint@git+https://github.com/storytold/winprint.rs?rev=8ae097ef941b432b0e7671b1ec3a506800e65e57\#8ae097ef941b432b0e7671b1ec3a506800e65e57
 
 CARGO_BUILD_ARGS=	-p ${PORTNAME} -p ${PORTNAME}-cli
 # Embed the craft-fonts set like upstream's release builds do
