@@ -1,11 +1,10 @@
 PORTNAME=	objgraph
-PORTVERSION=	3.6.2
-PORTREVISION=	1
+PORTVERSION=	3.7.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	yudikur245@gmail.com
 COMMENT=	Draws Python object reference graphs with graphviz
 WWW=		https://mg.pov.lt/objgraph/ \
 		https://pypi.org/project/objgraph/ \
