@@ -105,7 +105,7 @@ do-install:
 	${CHMOD} 755 ${STAGEDIR}${PREFIX}/bin/$s
 .endfor
 	${MKDIR} ${STAGEDIR}${PREFIX}/libexec/${PORTNAME}
-	${INSTALL_PROGRAM} ${WRKSRC}/lib/etc/unknown_FreeBSD/audsp \
+	${INSTALL_PROGRAM} ${WRKSRC}/lib/etc/*_FreeBSD/audsp \
 	    ${STAGEDIR}${PREFIX}/libexec/${PORTNAME}/
 	${MKDIR} ${STAGEDIR}${DATADIR}
 	cd ${WRKSRC} && ${COPYTREE_SHARE} lib ${STAGEDIR}${DATADIR}
