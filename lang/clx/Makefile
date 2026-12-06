@@ -1,6 +1,6 @@
 PORTNAME=	clx
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.5.0
+DISTVERSION=	0.6.0
 CATEGORIES=	lang
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -22,6 +22,7 @@ CMAKE_ARGS=	-DCMAKE_INSTALL_INCLUDEDIR=include/clx
 
 PLIST_FILES=	bin/clx \
 		include/clx/clx.h \
+		include/clx/clx.hpp \
 		include/clx/clx_runtime.h \
 		include/clx/clx_simd.h \
 		include/clx/lauxlib.h \
@@ -31,6 +32,8 @@ PLIST_FILES=	bin/clx \
 		lib/clx/libclx_base_size.a \
 		lib/clx/libclx_coroutine.a \
 		lib/clx/libclx_coroutine_size.a \
+		lib/clx/libclx_debug.a \
+		lib/clx/libclx_debug_size.a \
 		lib/clx/libclx_io.a \
 		lib/clx/libclx_io_size.a \
 		lib/clx/libclx_math.a \
