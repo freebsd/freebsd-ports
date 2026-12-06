@@ -1,7 +1,6 @@
 PORTNAME=	diesel
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.4.0
-PORTREVISION=	1
+DISTVERSION=	2.4.1
 CATEGORIES=	databases
 PKGNAMESUFFIX=	-cli
 
@@ -24,17 +23,17 @@ CARGO_BUILD_ARGS=	--package=diesel_cli
 CARGO_INSTALL_PATH=	diesel_cli
 CARGO_CRATES=	adler2-2.0.1 \
 		aho-corasick-1.1.5 \
-		allocator-api2-0.2.21 \
-		android_system_properties-0.1.6 \
-		anstream-1.0.0 \
-		anstyle-1.0.14 \
-		anstyle-parse-1.0.0 \
-		anstyle-query-1.1.5 \
-		anstyle-wincon-3.0.11 \
+		allocator-api2-0.2.22 \
+		android_system_properties-0.1.7 \
+		anstream-1.0.1 \
+		anstyle-1.0.15 \
+		anstyle-parse-1.0.1 \
+		anstyle-query-1.1.6 \
+		anstyle-wincon-3.0.12 \
 		ar_archive_writer-0.5.5 \
 		arc-swap-1.9.5 \
 		argon2-0.6.0 \
-		arrayvec-0.7.8 \
+		arrayvec-0.7.9 \
 		assert_cmd-2.2.2 \
 		assert_matches-1.5.0 \
 		async-trait-0.1.92 \
@@ -42,45 +41,46 @@ CARGO_CRATES=	adler2-2.0.1 \
 		aws-lc-rs-1.19.0 \
 		aws-lc-sys-0.47.0 \
 		base64-0.22.1 \
+		base64-0.23.1 \
 		base64ct-1.8.3 \
 		bb8-0.9.1 \
 		bigdecimal-0.4.11 \
 		bitflags-2.13.2 \
 		blake2-0.11.0 \
-		blake3-1.8.7 \
+		blake3-1.8.9 \
 		block-buffer-0.10.4 \
 		block-buffer-0.12.1 \
-		bstr-1.13.1 \
+		bstr-1.14.0 \
 		btoi-0.5.0 \
-		bumpalo-3.20.3 \
-		byteorder-1.5.0 \
-		bytes-1.12.1 \
+		bumpalo-3.20.4 \
+		byteorder-1.5.1 \
+		bytes-1.12.2 \
 		camino-1.2.6 \
 		cargo-platform-0.3.3 \
 		cargo_metadata-0.23.1 \
 		cast-0.3.0 \
-		cc-1.11.2 \
+		cc-1.13.0 \
 		cfg-if-1.0.5 \
 		chacha20-0.10.2 \
 		chrono-0.4.45 \
-		clap-4.6.7 \
-		clap_builder-4.6.7 \
-		clap_complete-4.6.11 \
-		clap_derive-4.6.7 \
-		clap_lex-1.1.1 \
+		clap-4.6.10 \
+		clap_builder-4.6.10 \
+		clap_complete-4.6.12 \
+		clap_derive-4.6.9 \
+		clap_lex-1.1.2 \
 		cmake-0.1.58 \
 		cmov-0.5.4 \
-		colorchoice-1.0.5 \
+		colorchoice-1.0.6 \
 		combine-4.6.9 \
-		console-0.16.6 \
+		console-0.16.7 \
 		const-oid-0.9.6 \
 		const-oid-0.10.3 \
-		constant_time_eq-0.4.2 \
+		constant_time_eq-0.6.2 \
 		core-foundation-0.10.1 \
 		core-foundation-sys-0.8.7 \
 		cpufeatures-0.2.17 \
 		cpufeatures-0.3.1 \
-		crc32fast-1.5.5 \
+		crc32fast-1.5.6 \
 		crossbeam-queue-0.3.14 \
 		crossbeam-utils-0.8.23 \
 		crypto-common-0.1.7 \
@@ -105,18 +105,18 @@ CARGO_CRATES=	adler2-2.0.1 \
 		dunce-1.0.5 \
 		either-1.19.0 \
 		encode_unicode-1.0.0 \
-		env_filter-2.0.0 \
-		env_logger-0.11.11 \
+		env_filter-2.1.0 \
+		env_logger-0.11.12 \
 		equivalent-1.0.3 \
 		errno-0.3.15 \
 		fallible-iterator-0.2.0 \
 		fastrand-2.5.0 \
 		fd-lock-4.0.4 \
-		find-msvc-tools-0.1.15 \
+		find-msvc-tools-0.1.17 \
 		flagset-0.4.7 \
 		flate2-1.1.11 \
 		foldhash-0.2.0 \
-		form_urlencoded-1.2.2 \
+		form_urlencoded-1.2.3 \
 		fs_extra-1.3.0 \
 		futures-channel-0.3.34 \
 		futures-core-0.3.34 \
@@ -129,7 +129,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		getrandom-0.2.17 \
 		getrandom-0.3.4 \
 		getrandom-0.4.3 \
-		hashbrown-0.17.1 \
+		hashbrown-0.17.2 \
 		heck-0.5.0 \
 		hmac-0.13.0 \
 		hybrid-array-0.4.15 \
@@ -147,10 +147,13 @@ CARGO_CRATES=	adler2-2.0.1 \
 		idna_adapter-1.2.2 \
 		indexmap-2.14.2 \
 		insta-1.49.0 \
-		ipnet-2.12.2 \
+		ipnet-2.12.3 \
 		ipnetwork-0.21.1 \
 		is_terminal_polyfill-1.70.2 \
 		itoa-1.0.19 \
+		jiff-1.1.0 \
+		jiff-core-1.1.0 \
+		jiff-static-1.1.0 \
 		jni-0.22.4 \
 		jni-macros-0.22.4 \
 		jni-sys-0.4.1 \
@@ -172,7 +175,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		lru-0.18.5 \
 		matchers-0.2.0 \
 		md-5-0.11.0 \
-		memchr-2.8.3 \
+		memchr-2.8.4 \
 		metrics-0.24.6 \
 		minicov-0.3.8 \
 		miniz_oxide-0.9.1 \
@@ -180,8 +183,8 @@ CARGO_CRATES=	adler2-2.0.1 \
 		mobc-0.9.0 \
 		mysql_async-0.37.1 \
 		mysql_common-0.37.3 \
-		mysqlclient-src-0.2.3+9.5.0 \
-		mysqlclient-sys-0.5.3 \
+		mysqlclient-src-0.2.4+26.10.0 \
+		mysqlclient-sys-0.5.5 \
 		nu-ansi-term-0.50.3 \
 		num-bigint-0.4.8 \
 		num-conv-0.2.2 \
@@ -205,15 +208,16 @@ CARGO_CRATES=	adler2-2.0.1 \
 		phc-0.6.1 \
 		phf-0.13.1 \
 		phf_shared-0.13.1 \
-		pin-project-lite-0.2.17 \
+		pin-project-lite-0.2.19 \
 		pkg-config-0.3.34 \
 		portable-atomic-1.15.0 \
-		postgres-protocol-0.6.12 \
-		postgres-types-0.2.14 \
+		portable-atomic-util-0.2.8 \
+		postgres-protocol-0.6.13 \
+		postgres-types-0.2.15 \
 		potential_utf-0.1.6 \
 		powerfmt-0.2.1 \
-		pq-src-0.3.14+libpq-18.6 \
-		pq-sys-0.7.8 \
+		pq-src-0.3.15+libpq-19.0 \
+		pq-sys-0.7.10 \
 		predicates-3.1.4 \
 		predicates-core-1.0.10 \
 		predicates-tree-1.0.13 \
@@ -226,21 +230,21 @@ CARGO_CRATES=	adler2-2.0.1 \
 		r-efi-5.3.0 \
 		r-efi-6.0.0 \
 		r2d2-0.8.10 \
-		rand-0.10.3 \
+		rand-0.10.4 \
 		rand_core-0.10.1 \
 		rapidhash-4.5.1 \
 		recursive-0.1.1 \
 		recursive-proc-macro-impl-0.1.1 \
 		redox_syscall-0.5.18 \
 		redox_syscall-0.9.5 \
-		regex-1.13.1 \
-		regex-automata-0.4.18 \
-		regex-syntax-0.8.11 \
+		regex-1.13.2 \
+		regex-automata-0.4.19 \
+		regex-syntax-0.8.12 \
 		ring-0.17.14 \
 		rsqlite-vfs-0.2.0 \
 		rustc_version-0.4.1 \
 		rustix-1.1.6 \
-		rustls-0.23.46 \
+		rustls-0.23.48 \
 		rustls-native-certs-0.8.5 \
 		rustls-pki-types-1.16.0 \
 		rustls-platform-verifier-0.7.1 \
@@ -264,7 +268,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		serde_spanned-1.1.3 \
 		sha1-0.10.7 \
 		sha2-0.10.9 \
-		sha2-0.11.1 \
+		sha2-0.11.3 \
 		sharded-slab-0.1.7 \
 		shlex-2.0.1 \
 		simd-adler32-0.3.10 \
@@ -275,7 +279,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		similar-asserts-2.0.0 \
 		siphasher-1.0.4 \
 		slab-0.4.12 \
-		smallvec-1.16.5 \
+		smallvec-1.16.6 \
 		socket2-0.6.5 \
 		spki-0.7.3 \
 		sqlite-wasm-rs-0.6.3 \
@@ -307,13 +311,13 @@ CARGO_CRATES=	adler2-2.0.1 \
 		tls_codec_derive-0.4.2 \
 		tokio-1.54.1 \
 		tokio-macros-2.7.2 \
-		tokio-postgres-0.7.18 \
+		tokio-postgres-0.7.19 \
 		tokio-postgres-rustls-0.14.0 \
 		tokio-rustls-0.26.6 \
 		tokio-util-0.7.20 \
-		toml-1.2.1+spec-1.1.0 \
+		toml-1.2.3+spec-1.1.0 \
 		toml_datetime-1.1.3+spec-1.1.0 \
-		toml_parser-1.1.5+spec-1.1.0 \
+		toml_parser-1.1.7+spec-1.1.0 \
 		toml_writer-1.2.0+spec-1.1.0 \
 		tracing-0.1.44 \
 		tracing-attributes-0.1.31 \
@@ -329,16 +333,16 @@ CARGO_CRATES=	adler2-2.0.1 \
 		unicode-properties-0.1.5 \
 		unicode-segmentation-1.13.3 \
 		untrusted-0.9.0 \
-		url-2.5.8 \
+		url-2.5.9 \
 		utf8_iter-1.1.0 \
 		utf8parse-0.2.2 \
 		utf_types-1.0.0 \
-		uuid-1.29.2 \
+		uuid-1.29.3 \
 		valuable-0.1.1 \
 		vcpkg-0.2.15 \
 		version_check-0.9.5 \
 		wait-timeout-0.2.1 \
-		walkdir-2.5.0 \
+		walkdir-2.5.1 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
 		wasi-0.14.7+wasi-0.2.4 \
 		wasip2-1.0.4+wasi-0.2.12 \
@@ -359,11 +363,13 @@ CARGO_CRATES=	adler2-2.0.1 \
 		windows-implement-0.60.2 \
 		windows-interface-0.59.3 \
 		windows-link-0.2.1 \
+		windows-link-0.101.0 \
 		windows-result-0.4.1 \
 		windows-strings-0.5.1 \
 		windows-sys-0.52.0 \
 		windows-sys-0.59.0 \
 		windows-sys-0.61.2 \
+		windows-sys-0.101.0 \
 		windows-targets-0.52.6 \
 		windows_aarch64_gnullvm-0.52.6 \
 		windows_aarch64_msvc-0.52.6 \
@@ -381,7 +387,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		yoke-derive-0.8.4 \
 		zerofrom-0.1.8 \
 		zerofrom-derive-0.1.8 \
-		zeroize-1.9.1 \
+		zeroize-1.9.2 \
 		zeroize_derive-1.5.0 \
 		zerotrie-0.2.5 \
 		zerovec-0.11.9 \
@@ -392,6 +398,6 @@ PLIST_FILES=	bin/${PORTNAME}
 
 post-patch:
 	${CP} ${FILESDIR}/bindings_8_0_35_powerpc64_freebsd.rs \
-		${WRKSRC}/cargo-crates/mysqlclient-sys-0.5.3/bindings/
+		${WRKSRC}/cargo-crates/mysqlclient-sys-0.5.5/bindings/
 
 .include <bsd.port.mk>
