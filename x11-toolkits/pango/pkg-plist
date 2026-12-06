@@ -169,6 +169,7 @@ libdata/pkgconfig/pangoot.pc
 %%DOCS%%share/doc/Pango/enum.Overline.html
 %%DOCS%%share/doc/Pango/enum.RenderPart.html
 %%DOCS%%share/doc/Pango/enum.Script.html
+%%DOCS%%share/doc/Pango/enum.SkipInk.html
 %%DOCS%%share/doc/Pango/enum.Stretch.html
 %%DOCS%%share/doc/Pango/enum.Style.html
 %%DOCS%%share/doc/Pango/enum.TabAlign.html
@@ -222,6 +223,7 @@ libdata/pkgconfig/pangoot.pc
 %%DOCS%%share/doc/Pango/func.attr_scale_new.html
 %%DOCS%%share/doc/Pango/func.attr_sentence_new.html
 %%DOCS%%share/doc/Pango/func.attr_show_new.html
+%%DOCS%%share/doc/Pango/func.attr_skip_ink_new.html
 %%DOCS%%share/doc/Pango/func.attr_stretch_new.html
 %%DOCS%%share/doc/Pango/func.attr_strikethrough_color_new.html
 %%DOCS%%share/doc/Pango/func.attr_strikethrough_new.html
@@ -243,6 +245,7 @@ libdata/pkgconfig/pangoot.pc
 %%DOCS%%share/doc/Pango/func.is_zero_width.html
 %%DOCS%%share/doc/Pango/func.itemize.html
 %%DOCS%%share/doc/Pango/func.itemize_with_base_dir.html
+%%DOCS%%share/doc/Pango/func.itemize_with_base_dir_and_embedding_levels.html
 %%DOCS%%share/doc/Pango/func.log2vis_get_embedding_levels.html
 %%DOCS%%share/doc/Pango/func.markup_parser_finish.html
 %%DOCS%%share/doc/Pango/func.markup_parser_new.html
@@ -619,8 +622,8 @@ libdata/pkgconfig/pangoot.pc
 %%DOCS%%share/doc/Pango/method.TabArray.sort.html
 %%DOCS%%share/doc/Pango/method.TabArray.to_string.html
 %%DOCS%%share/doc/Pango/opensearch.xml
-%%DOCS%%share/doc/Pango/pango-name.png
 %%DOCS%%share/doc/Pango/pango-list.html
+%%DOCS%%share/doc/Pango/pango-name.png
 %%DOCS%%share/doc/Pango/pango-segmentation.html
 %%DOCS%%share/doc/Pango/pango-view.html
 %%DOCS%%share/doc/Pango/pango_bidi.html

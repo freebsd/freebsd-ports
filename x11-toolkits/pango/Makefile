@@ -1,6 +1,5 @@
 PORTNAME=	pango
-DISTVERSION=	1.58.2
-PORTREVISION=	1
+DISTVERSION=	1.59.0
 CATEGORIES=	x11-toolkits
 MASTER_SITES=	GNOME
 DIST_SUBDIR=	gnome
@@ -16,7 +15,8 @@ LIB_DEPENDS=	libfreetype.so:print/freetype2 \
 		libharfbuzz.so:print/harfbuzz \
 		libfontconfig.so:x11-fonts/fontconfig \
 		libfribidi.so:converters/fribidi
-TEST_DEPENDS=	cantarell-fonts>=0:x11-fonts/cantarell-fonts
+TEST_DEPENDS=	cantarell-fonts>=0:x11-fonts/cantarell-fonts \
+		droid-fonts-ttf>=0:x11-fonts/droid-fonts-ttf
 
 USES=		compiler:c11 cpe gnome meson pkgconfig tar:xz
 CPE_VENDOR=	gnome
@@ -25,7 +25,7 @@ USE_LDCONFIG=	yes
 
 PORTSCOUT=	limit:^1\.[^9]
 
-PLIST_SUB=	LIBVERSION=0.5800.2
+PLIST_SUB=	LIBVERSION=0.5900.0
 
 MESON_ARGS=	-Dbuild-testsuite=false \
 		-Dbuild-examples=false
