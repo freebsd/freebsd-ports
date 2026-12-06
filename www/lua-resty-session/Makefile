@@ -1,7 +1,6 @@
 PORTNAME=	lua-resty-session
-PORTREVISION=	1
 DISTVERSIONPREFIX=v
-DISTVERSION=	4.0.5
+DISTVERSION=	4.4.0
 CATEGORIES=	www
 
 MAINTAINER=	ports@FreeBSD.org
@@ -11,8 +10,11 @@ WWW=		https://github.com/bungle/lua-resty-session
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-RUN_DEPENDS=	luajit-openresty>=2.1:lang/luajit-openresty
-# XXX: deps for filesystem, postgres, redis backends missing
+RUN_DEPENDS=	lua-resty-lrucache>=0.09:www/lua-resty-lrucache \
+		lua-resty-openssl>=1.5.0:security/lua-resty-openssl \
+		luajit-openresty>=2.1:lang/luajit-openresty
+# XXX: deps for filesystem, postgres, redis backends and for
+# compression (lua-ffi-zlib) missing
 
 CONFLICTS_INSTALL=	lua-resty-session-3*
 
