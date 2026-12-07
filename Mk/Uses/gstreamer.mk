@@ -69,7 +69,7 @@ _GST1_PLUGINS_sysutils=	cdio
 _GST1_PLUGINS_textproc=	zxing
 _GST1_PLUGINS_www=	neon srt
 _GST1_PLUGINS_x11=	x ximagesrc
-_GST1_PLUGINS_x11-toolkits=	gtk pango qt5 qt6
+_GST1_PLUGINS_x11-toolkits=	gtk pango qt6
 
 #== Unversioned information
 
@@ -427,9 +427,6 @@ gst-gtk_IMPL=		bad
 
 gst-pango_PORT=		x11-toolkits/gstreamer${_GST_VER}-plugins-pango
 gst-pango_IMPL=		#
-
-gst-qt5_PORT=		x11-toolkits/gstreamer${_GST_VER}-plugins-qt5
-gst-qt5_IMPL=		good
 
 gst-qt6_PORT=		x11-toolkits/gstreamer${_GST_VER}-plugins-qt6
 gst-qt6_IMPL=		good

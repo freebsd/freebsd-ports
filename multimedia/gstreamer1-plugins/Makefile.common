@@ -325,7 +325,6 @@ GOOD_GST_ALL_PLUGINS+= \
 		osxvideo \
 		png \
 		pulse \
-		qt5 \
 		qt6 \
 		replaygain \
 		rtp \
