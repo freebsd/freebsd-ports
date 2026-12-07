@@ -1,6 +1,6 @@
 PORTNAME=	photocraft
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.24.1
+DISTVERSION=	0.24.2
 CATEGORIES=	graphics
 
 MAINTAINER=	pkubaj@FreeBSD.org
@@ -341,6 +341,8 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		imagesize-0.13.0 \
 		imagesize-0.15.0 \
 		indexmap-2.14.2 \
+		inotify-0.11.5 \
+		inotify-sys-0.1.8 \
 		inout-0.1.4 \
 		inventory-0.3.25 \
 		io-extras-0.19.0 \
@@ -379,6 +381,8 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		khronos-egl-6.0.0 \
 		khronos_api-3.1.0 \
 		kittest-0.5.0 \
+		kqueue-1.2.1 \
+		kqueue-sys-1.1.2 \
 		kurbo-0.11.3 \
 		kurbo-0.13.1 \
 		lazy_static-1.5.1 \
@@ -427,10 +431,13 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		ndk-context-0.1.1 \
 		ndk-sys-0.6.0+11769913 \
 		nix-0.31.3 \
+		nix-0.32.0 \
 		nohash-hasher-0.2.0 \
 		nom-7.1.3 \
 		nom-8.0.0 \
 		nom_locate-5.0.0 \
+		notify-9.0.0 \
+		notify-types-2.3.1 \
 		ntapi-0.4.3 \
 		num-complex-0.4.6 \
 		num-conv-0.2.2 \
@@ -458,6 +465,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		objc2-core-image-0.3.2 \
 		objc2-core-location-0.2.2 \
 		objc2-core-media-0.3.2 \
+		objc2-core-services-0.3.2 \
 		objc2-core-text-0.3.2 \
 		objc2-core-video-0.3.2 \
 		objc2-encode-4.1.0 \
@@ -538,6 +546,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		proc-macro-error-1.0.4 \
 		proc-macro-error-attr-1.0.4 \
 		proc-macro2-1.0.107 \
+		process-wrap-11.0.0 \
 		profiling-1.0.18 \
 		proptest-1.12.0 \
 		pxfm-0.1.30 \
@@ -893,6 +902,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		xml-1.4.0 \
 		xml-rs-0.8.29 \
 		xmlwriter-0.1.0 \
+		xxhash-rust-0.8.21 \
 		yeslogic-fontconfig-sys-6.0.1 \
 		yoke-0.8.4 \
 		yoke-derive-0.8.4 \
@@ -923,11 +933,10 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		zvariant_derive-5.15.1 \
 		zvariant_utils-4.2.0 \
 		craft-winprint-gdi@git+https://github.com/storytold/winprint.rs?rev=64e7afd4d1483512385012c340ecaaaf0f3beb7f\#64e7afd4d1483512385012c340ecaaaf0f3beb7f \
-		craft,craft-affinity,craft-appkit,craft-atomic,craft-automation,craft-behavior,craft-browse,craft-cloud-ui,craft-cms,craft-codepage,craft-color,craft-color-transform,craft-color-ui,craft-control,craft-control-protocol,craft-crs,craft-crw,craft-dds,craft-develop,craft-develop-model,craft-dialogs,craft-docpath,craft-draw,craft-drawingml,craft-eps,craft-file-formats,craft-flags,craft-font-catalog,craft-font-manager,craft-font-os-windows,craft-font-store,craft-fonts-build,craft-geom,craft-heif,craft-host,craft-i18n,craft-idml,craft-image-codecs,craft-imaging,craft-ipp,craft-jpeg,craft-keymap,craft-kra,craft-layers,craft-menu,craft-metadata,craft-nightly,craft-ora,craft-pages,craft-palette,craft-pcraft-bundle,craft-pcraft-format,craft-pdf,craft-pdn,craft-platform,craft-plist,craft-print,craft-psd,craft-quit,craft-raw,craft-review,craft-settings,craft-svg,craft-table,craft-testkit,craft-text,craft-theme,craft-theme-editor,craft-theme-store,craft-tiff,craft-time,craft-timeline,craft-tracked,craft-ui,craft-ui-canvas,craft-ui-contract,craft-ui-macros,craft-ui-panels,craft-ui-patterns,craft-ui-shell,craft-ui-widgets,craft-update,craft-webp,craft-win32,craft-window,craft-xcf,craft-xml,craft-zip,hayro,hayro-interpret,hayro-jbig2,hayro-syntax,linesweeper,vello_common,vello_cpu@git+https://github.com/storytold/craft-libs?rev=09ffa2ad15ab6394e64644570ecacb2a4cf360ec\#09ffa2ad15ab6394e64644570ecacb2a4cf360ec \
-		vectorcraft-geom,vectorcraft-pathops@git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e\#6b3a6b8788ebcb420d69449199cbdf323888d27e \
+		craft,craft-affinity,craft-appkit,craft-atomic,craft-automation,craft-behavior,craft-browse,craft-cloud-ui,craft-cms,craft-codepage,craft-color,craft-color-transform,craft-color-ui,craft-control,craft-control-protocol,craft-crop-geom,craft-crs,craft-crw,craft-dds,craft-develop,craft-develop-model,craft-dialogs,craft-docpath,craft-draw,craft-drawingml,craft-eps,craft-file-formats,craft-flags,craft-font-catalog,craft-font-manager,craft-font-os-windows,craft-font-store,craft-fonts-build,craft-geom,craft-heif,craft-host,craft-i18n,craft-idml,craft-image-codecs,craft-imaging,craft-ipp,craft-jpeg,craft-keymap,craft-kra,craft-layers,craft-menu,craft-metadata,craft-nightly,craft-ora,craft-pages,craft-palette,craft-pathops,craft-pcraft-bundle,craft-pcraft-format,craft-pdf,craft-pdn,craft-platform,craft-plist,craft-print,craft-psd,craft-quit,craft-raw,craft-review,craft-settings,craft-svg,craft-table,craft-testkit,craft-text,craft-theme,craft-theme-editor,craft-theme-store,craft-tiff,craft-time,craft-timeline,craft-tracked,craft-ui,craft-ui-canvas,craft-ui-contract,craft-ui-macros,craft-ui-panels,craft-ui-patterns,craft-ui-shell,craft-ui-widgets,craft-update,craft-webp,craft-win32,craft-window,craft-xcf,craft-xml,craft-zip,hayro,hayro-interpret,hayro-jbig2,hayro-syntax,linesweeper,vello_common,vello_cpu@git+https://github.com/storytold/craft-libs?rev=fa00c191092c35b8ce355801a48cdc611d02e817\#fa00c191092c35b8ce355801a48cdc611d02e817 \
 		winit@git+https://github.com/storytold/winit.git?rev=3fd7ae64762f82a73b78bd24f453f82c4291067d\#3fd7ae64762f82a73b78bd24f453f82c4291067d \
+		ecolor,eframe,egui,egui-wgpu,egui-winit,egui_extras,egui_glow,egui_kittest,emath,epaint,epaint_default_fonts@git+https://github.com/storytold/egui.git?rev=079906a4e03f06680c1e971808416a25827c6685\#079906a4e03f06680c1e971808416a25827c6685 \
 		craft-ai-agents@git+https://github.com/storytold/craft-ai-integrations?rev=d94a3593adcff504eaaad9e5aee4c84fd2f07a72\#d94a3593adcff504eaaad9e5aee4c84fd2f07a72 \
-		ecolor,eframe,egui,egui-wgpu,egui-winit,egui_extras,egui_glow,egui_kittest,emath,epaint,epaint_default_fonts@git+https://github.com/storytold/egui.git?rev=399fc6e0ea65059e37de680f11ebbd177bf7d4ff\#399fc6e0ea65059e37de680f11ebbd177bf7d4ff \
 		winprint@git+https://github.com/storytold/winprint.rs?rev=8ae097ef941b432b0e7671b1ec3a506800e65e57\#8ae097ef941b432b0e7671b1ec3a506800e65e57
 
 CARGO_BUILD_ARGS=	-p ${PORTNAME} -p ${PORTNAME}-cli
@@ -946,7 +955,7 @@ HEIF_DESC=	Open HEIC/HEIF photos (pure Rust decoder)
 HEIF_VARS=	CARGO_FEATURES+=heif
 
 APP_ID=		ai.storyteller.photocraft
-RELEASE_DATE=	2026-12-05
+RELEASE_DATE=	2026-12-06
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|@VERSION@|${DISTVERSION}|; s|@DATE@|${RELEASE_DATE}|' \
