@@ -1,5 +1,5 @@
---- _cabal_deps/text-2.1.4/simdutf/simdutf.h.orig	2001-09-09 01:46:40 UTC
-+++ _cabal_deps/text-2.1.4/simdutf/simdutf.h
+--- _cabal_deps/text-2.1.5/simdutf/simdutf.h.orig	2001-09-09 01:46:40 UTC
++++ _cabal_deps/text-2.1.5/simdutf/simdutf.h
 @@ -171,7 +171,7 @@
  #elif defined(__aarch64__) || defined(_M_ARM64) || defined(_M_ARM64EC)
    #define SIMDUTF_IS_ARM64 1
