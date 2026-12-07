@@ -3,7 +3,7 @@ manage their nicks and channels in a secure and efficient way, and
 administrators to manage their network with powerful tools.
 
 Anope currently works with:
-  - InspIRCd 3 or later
+  - InspIRCd 4 or later
   - UnrealIRCd 6 or later
   - ircd-hybrid 8.2.34 or later
   - ircd-ratbox 3 or later
