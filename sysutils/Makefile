@@ -431,6 +431,7 @@
     SUBDIR += flog
     SUBDIR += flowgger
     SUBDIR += fluent-bit
+    SUBDIR += flyctl
     SUBDIR += fonteditfs
     SUBDIR += foremost
     SUBDIR += fortunelock

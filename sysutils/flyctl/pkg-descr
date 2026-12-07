@@ -1,0 +1,5 @@
+flyctl is the Fly.io CLI. Use the fly command to create and deploy apps, manage
+Machines and volumes, configure networking, and more
+
+Sign up or log in, then run fly launch in your project's directory. It detects
+your framework, writes a fly.toml, and deploys.
