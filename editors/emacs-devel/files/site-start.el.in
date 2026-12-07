@@ -30,4 +30,28 @@ to select compiled files over .el source files.")
   (setq find-function-C-source-directory
         "%%DATADIR%%/%%EMACS_VER%%/src"))
 
+(defun freebsd--load-autoloads ()
+  "Load all autoloads files installed by FreeBSD elisp ports.
+This mirrors what package.el does for ELPA packages, ensuring that
+autoloaded functions are available without requiring users to explicitly
+load each package.  An error in one file is reported and does not
+prevent the others from loading."
+  (when (file-directory-p freebsd-site-lisp-dir)
+    (dolist (autoloads (directory-files-recursively
+                        freebsd-site-lisp-dir "-autoloads\\.el\\'"))
+      (condition-case-unless-debug err
+          (load autoloads t t)
+        (error
+         (display-warning
+          'freebsd-ports
+          (format "Error loading %s: %s"
+                  autoloads (error-message-string err))))))))
+
+;; Load ports' autoloads before the user's init file, as package.el
+;; does for ELPA packages, so init code can use autoloaded commands.
+;; Skip them under -q and in batch runs (e.g. port builds), like
+;; package activation.
+(when (and init-file-user (not noninteractive))
+  (freebsd--load-autoloads))
+
 ;;; site-start.el ends here

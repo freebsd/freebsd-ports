@@ -113,17 +113,6 @@ by ELPA."
                       #'freebsd--elc-cache-dest))
                  (byte-compile-file el))))))))))
 
-(defun freebsd--load-autoloads ()
-  "Load all autoloads files installed by FreeBSD elisp ports.
-This mirrors what package.el does for ELPA packages, ensuring
-that autoloaded functions are available without requiring users
-to explicitly load each package."
-  (when (file-directory-p freebsd-site-lisp-dir)
-    (dolist (autoloads (directory-files-recursively
-                        freebsd-site-lisp-dir
-                        ".*-autoloads\\.el\\'"))
-      (load autoloads t t))))
-
 (defun freebsd--clean-stale-eln-dirs ()
   "Remove eln-cache subdirectories from previous Emacs builds.
 Emacs native compilation writes .eln files into a hash-named subdirectory
@@ -143,7 +132,6 @@ all subdirectories that do not match `comp-native-version-dir'."
 ;; When running in batch mode (e.g. during port builds), skip all
 ;; compilation machinery to avoid interference with the build environment.
 (unless noninteractive
-  (freebsd--load-autoloads)
   (if (native-comp-available-p)
       (when native-comp-jit-compilation
         (freebsd--clean-stale-eln-dirs)
