@@ -1,6 +1,6 @@
 PORTNAME=	cargo-llvm-cov
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.9.3
+DISTVERSION=	0.9.4
 PORTREVISION=	0
 CATEGORIES=	devel
 
@@ -46,9 +46,9 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		proc-macro2-1.0.107 \
 		quick-xml-0.42.0 \
 		quote-1.0.47 \
-		regex-1.13.1 \
-		regex-automata-0.4.18 \
-		regex-syntax-0.8.11 \
+		regex-1.13.2 \
+		regex-automata-0.4.19 \
+		regex-syntax-0.8.12 \
 		rustc-demangle-0.1.28 \
 		rustix-1.1.6 \
 		ruzstd-0.9.1 \
@@ -70,7 +70,7 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		toml_datetime-1.1.3+spec-1.1.0 \
 		toml_parser-1.1.5+spec-1.1.0 \
 		unicode-ident-1.0.27 \
-		walkdir-2.5.0 \
+		walkdir-2.5.1 \
 		winapi-util-0.1.11 \
 		windows-link-0.2.1 \
 		windows-sys-0.61.2 \
