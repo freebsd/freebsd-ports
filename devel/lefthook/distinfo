@@ -1,5 +1,5 @@
-TIMESTAMP = 1795755983
-SHA256 (go/devel_lefthook/lefthook-v2.2.4/v2.2.4.mod) = 03497ba54f12316537dea4f2622a97db1bec4003bb22d30144adc6531dabd512
-SIZE (go/devel_lefthook/lefthook-v2.2.4/v2.2.4.mod) = 2733
-SHA256 (go/devel_lefthook/lefthook-v2.2.4/v2.2.4.zip) = 6617a10fa8f577a8d5ea4c40634fb0fcd9438c1948842a5c65df93b3573cfa62
-SIZE (go/devel_lefthook/lefthook-v2.2.4/v2.2.4.zip) = 431721
+TIMESTAMP = 1796603933
+SHA256 (go/devel_lefthook/lefthook-v2.3.1/v2.3.1.mod) = 03497ba54f12316537dea4f2622a97db1bec4003bb22d30144adc6531dabd512
+SIZE (go/devel_lefthook/lefthook-v2.3.1/v2.3.1.mod) = 2733
+SHA256 (go/devel_lefthook/lefthook-v2.3.1/v2.3.1.zip) = fce56b396cbdd81654ce2a3135d2198f44da500b960dbfdce438a5da71c42f77
+SIZE (go/devel_lefthook/lefthook-v2.3.1/v2.3.1.zip) = 435469
