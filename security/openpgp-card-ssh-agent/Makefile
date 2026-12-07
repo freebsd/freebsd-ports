@@ -1,6 +1,6 @@
 PORTNAME=	openpgp-card-ssh-agent
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.3.8
+DISTVERSION=	0.3.9
 CATEGORIES=	security
 
 MAINTAINER=	christian@hofstede.de
@@ -20,7 +20,6 @@ USES=		cargo pkgconfig
 USE_FORGEJO=	yes
 FJ_ACCOUNT=	openpgp-card
 FJ_PROJECT=	ssh-agent
-FJ_TAGNAME=	e92466566a407fc4f21ee9754d55cc72ac92434b
 
 PLIST_FILES=	bin/openpgp-card-ssh-agent
 
