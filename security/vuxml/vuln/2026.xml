@@ -5646,6 +5646,10 @@
 	<name>krb5-devel</name>
 	<range><lt>2026-11-05</lt></range>
       </package>
+      <package>
+	<name>FreeBSD</name>
+	<range><ge>15.1</ge><lt>15.1_8</lt></range>
+      </package>
     </affects>
     <description>
 	<body xmlns="http://www.w3.org/1999/xhtml">
@@ -5692,10 +5696,12 @@
       <cvename>CVE-2026-112323</cvename>
       <cvename>CVE-2026-119079</cvename>
       <url>https://web.mit.edu/kerberos/advisories/MITKRB5-SA-2026-001.txt</url>
+      <freebsdsa>SA-26:96.krb5</freebsdsa>
     </references>
     <dates>
       <discovery>2026-11-09</discovery>
       <entry>2026-11-10</entry>
+      <modified>2026-12-07</modified>
     </dates>
   </vuln>
 
