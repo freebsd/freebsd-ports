@@ -1,6 +1,5 @@
 PORTNAME=	screen
-DISTVERSION=	5.0.2
-PORTREVISION=	2
+DISTVERSION=	5.0.3
 CATEGORIES=	sysutils
 MASTER_SITES=	GNU \
 	        ftp://ftp.gnu.org/gnu/screen/ \
