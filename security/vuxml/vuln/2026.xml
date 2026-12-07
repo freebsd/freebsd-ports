@@ -1,3 +1,43 @@
+  <vuln vid="fe37172b-f255-11f1-b8c9-bd9a12a77f0f">
+    <topic>Stalwart -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>stalwart</name>
+	<range><lt>1.2.4</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Stalwart 1.2.4 changelog reports:</p>
+	<blockquote cite="https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.4">
+	  <ul>
+	    <li>The live delivery test no longer connects to loopback
+	      addresses, and both it and the queue also refuse IPv4-mapped
+	      loopback and unspecified addresses (Reported by Vinay
+	      Sharma).</li>
+	    <li>Inbound DMARC, TLS and ARF report analysis bounds report
+	      parts, index words, ARF entries, zip directories and logged
+	      values, and runs off the async runtime, so crafted reports
+	      can no longer exhaust memory or stall SMTP sessions
+	      (Reported by helixnebulatech).</li>
+	    <li>Invitation, RSVP and alarm emails describe only the first
+	      recurrence rule and list each valid recurrence time, day,
+	      month and position once, so rules with many repeated or
+	      out-of-range values can no longer exhaust memory or flood
+	      the queue.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.4</url>
+    </references>
+    <dates>
+      <discovery>2026-12-07</discovery>
+      <entry>2026-12-07</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="847a475d-f266-11f1-92ea-3c7c3fba4204">
     <topic>py-pyppmd -- multiple vulnerabilities</topic>
     <affects>
