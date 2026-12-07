@@ -1,3 +1,39 @@
+  <vuln vid="c0134083-f264-11f1-ba45-2d9967e03312">
+    <topic>freeDiameter -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>freediameter</name>
+	<range><lt>2.0.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The freeDiameter 2.0.0 release notes report:</p>
+	<blockquote cite="https://github.com/freeDiameter/freeDiameter/releases/tag/2.0.0">
+	  <ul>
+	    <li>Grouped AVP parsing now limits nesting depth to prevent
+	      stack exhaustion.</li>
+	    <li>Fix SQL injection and a heap overflow in DiamEAP user
+	      lookup, and a SIP-AOR authorization bypass in app_sip.</li>
+	    <li>Fix buffer overflows and malformed input handling in the
+	      RADIUS gateway, app_sip, and DiamEAP, including EAP-TLS and
+	      EAP-MD5 responses.</li>
+	    <li>Fix use-after-free bugs, memory leaks, TLS shutdown races,
+	      peer event queue teardown, and transient server accept error
+	      handling.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/freeDiameter/freeDiameter/releases/tag/2.0.0</url>
+    </references>
+    <dates>
+      <discovery>2026-12-01</discovery>
+      <entry>2026-12-07</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="f2c34260-f240-11f1-b0ff-74563cf85f9d">
     <topic>libwasmtime -- Multiple vulnerabilities</topic>
     <affects>
