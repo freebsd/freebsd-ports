@@ -1,5 +1,5 @@
 PORTNAME=	sentry-cli
-DISTVERSION=	3.8.2
+DISTVERSION=	3.8.3
 CATEGORIES=	devel
 
 MAINTAINER=	tagattie@FreeBSD.org
