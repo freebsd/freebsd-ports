@@ -1,5 +1,5 @@
-# charm.land/bubbles/v2 v2.1.1
-## explicit; go 1.25.0
+# charm.land/bubbles/v2 v2.2.2
+## explicit; go 1.26.0
 charm.land/bubbles/v2/cursor
 charm.land/bubbles/v2/internal/memoization
 charm.land/bubbles/v2/internal/runeutil
@@ -7,11 +7,11 @@ charm.land/bubbles/v2/key
 charm.land/bubbles/v2/textarea
 charm.land/bubbles/v2/textinput
 charm.land/bubbles/v2/viewport
-# charm.land/bubbletea/v2 v2.0.8
-## explicit; go 1.25.0
+# charm.land/bubbletea/v2 v2.2.0
+## explicit; go 1.26.0
 charm.land/bubbletea/v2
-# charm.land/lipgloss/v2 v2.0.5
-## explicit; go 1.25.0
+# charm.land/lipgloss/v2 v2.1.1
+## explicit; go 1.26.0
 charm.land/lipgloss/v2
 # github.com/JohannesKaufmann/dom v0.3.1
 ## explicit; go 1.25.0
@@ -26,22 +26,23 @@ github.com/JohannesKaufmann/html-to-markdown/v2/internal/textutils
 github.com/JohannesKaufmann/html-to-markdown/v2/marker
 github.com/JohannesKaufmann/html-to-markdown/v2/plugin/base
 github.com/JohannesKaufmann/html-to-markdown/v2/plugin/commonmark
-# github.com/andybalholm/brotli v1.2.2
+# github.com/andybalholm/brotli v1.3.0
 ## explicit; go 1.22
 github.com/andybalholm/brotli
-github.com/andybalholm/brotli/flate
 github.com/andybalholm/brotli/matchfinder
 # github.com/atotto/clipboard v0.1.4
 ## explicit
 github.com/atotto/clipboard
+# github.com/aymanbagabas/go-udiff v0.4.2
+## explicit; go 1.24
 # github.com/bdandy/go-errors v1.2.2
 ## explicit; go 1.13
 github.com/bdandy/go-errors
 # github.com/bdandy/go-socks4 v1.2.3
 ## explicit; go 1.13
 github.com/bdandy/go-socks4
-# github.com/bogdanfinn/fhttp v0.6.8
-## explicit; go 1.24.1
+# github.com/bogdanfinn/fhttp v0.7.3
+## explicit; go 1.27
 github.com/bogdanfinn/fhttp
 github.com/bogdanfinn/fhttp/cookiejar
 github.com/bogdanfinn/fhttp/http2
@@ -50,8 +51,8 @@ github.com/bogdanfinn/fhttp/httptrace
 github.com/bogdanfinn/fhttp/httputil
 github.com/bogdanfinn/fhttp/internal
 github.com/bogdanfinn/fhttp/internal/nettrace
-# github.com/bogdanfinn/quic-go-utls v1.0.9-utls
-## explicit; go 1.24.1
+# github.com/bogdanfinn/quic-go-utls v1.0.13-utls
+## explicit; go 1.27
 github.com/bogdanfinn/quic-go-utls
 github.com/bogdanfinn/quic-go-utls/http3
 github.com/bogdanfinn/quic-go-utls/http3/qlog
@@ -70,35 +71,34 @@ github.com/bogdanfinn/quic-go-utls/qlog
 github.com/bogdanfinn/quic-go-utls/qlogwriter
 github.com/bogdanfinn/quic-go-utls/qlogwriter/jsontext
 github.com/bogdanfinn/quic-go-utls/quicvarint
-# github.com/bogdanfinn/tls-client v1.15.1
-## explicit; go 1.24.1
+# github.com/bogdanfinn/tls-client v1.18.1
+## explicit; go 1.27
 github.com/bogdanfinn/tls-client
 github.com/bogdanfinn/tls-client/bandwidth
 github.com/bogdanfinn/tls-client/profiles
-# github.com/bogdanfinn/utls v1.7.7-barnius
-## explicit; go 1.24
+github.com/bogdanfinn/tls-client/trust_anchors
+# github.com/bogdanfinn/utls v1.8.2-barnius
+## explicit; go 1.27
 github.com/bogdanfinn/utls
 github.com/bogdanfinn/utls/dicttls
 github.com/bogdanfinn/utls/internal/boring
 github.com/bogdanfinn/utls/internal/byteorder
 github.com/bogdanfinn/utls/internal/fips140tls
 github.com/bogdanfinn/utls/internal/helper
-github.com/bogdanfinn/utls/internal/hkdf
-github.com/bogdanfinn/utls/internal/hpke
 github.com/bogdanfinn/utls/internal/quicvarint
 github.com/bogdanfinn/utls/internal/quicvarint/protocol
 github.com/bogdanfinn/utls/internal/tls12
 github.com/bogdanfinn/utls/internal/tls13
-# github.com/bogdanfinn/websocket v1.5.5-barnius
-## explicit; go 1.24.1
+# github.com/bogdanfinn/websocket v1.5.9-barnius
+## explicit; go 1.27
 github.com/bogdanfinn/websocket
 # github.com/charmbracelet/colorprofile v0.4.3
 ## explicit; go 1.25.0
 github.com/charmbracelet/colorprofile
-# github.com/charmbracelet/ultraviolet v0.0.0-20260703014108-f5a850f9c2b7
-## explicit; go 1.25.0
+# github.com/charmbracelet/ultraviolet v0.0.0-20261204153200-39a299002c94
+## explicit; go 1.26.0
 github.com/charmbracelet/ultraviolet
-# github.com/charmbracelet/x/ansi v0.11.7
+# github.com/charmbracelet/x/ansi v0.12.0
 ## explicit; go 1.24.2
 github.com/charmbracelet/x/ansi
 github.com/charmbracelet/x/ansi/kitty
@@ -118,99 +118,118 @@ github.com/clipperhouse/displaywidth
 # github.com/clipperhouse/uax29/v2 v2.7.0
 ## explicit; go 1.18
 github.com/clipperhouse/uax29/v2/graphemes
-# github.com/davecgh/go-spew v1.1.1
-## explicit
-github.com/davecgh/go-spew/spew
-# github.com/ebitengine/purego v0.10.1
-## explicit; go 1.18
+# github.com/dlclark/regexp2 v1.12.0
+## explicit; go 1.13
+# github.com/ebitengine/purego v0.11.3
+## explicit; go 1.25.0
 github.com/ebitengine/purego
 github.com/ebitengine/purego/internal/cgo
 github.com/ebitengine/purego/internal/fakecgo
 github.com/ebitengine/purego/internal/strings
-github.com/ebitengine/purego/internal/xreflect
 github.com/ebitengine/purego/objc
 # github.com/fatih/color v1.19.0
 ## explicit; go 1.25.0
 github.com/fatih/color
-# github.com/google/jsonschema-go v0.4.2
+# github.com/google/jsonschema-go v0.4.3
 ## explicit; go 1.23.0
 github.com/google/jsonschema-go/jsonschema
 # github.com/google/uuid v1.6.0
 ## explicit
 github.com/google/uuid
-# github.com/klauspost/compress v1.19.0
-## explicit; go 1.24
+# github.com/klauspost/compress v1.20.5
+## explicit; go 1.25
 github.com/klauspost/compress
+github.com/klauspost/compress/flate
 github.com/klauspost/compress/fse
+github.com/klauspost/compress/gzip
 github.com/klauspost/compress/huff0
 github.com/klauspost/compress/internal/cpuinfo
 github.com/klauspost/compress/internal/le
+github.com/klauspost/compress/internal/regmask
 github.com/klauspost/compress/internal/snapref
 github.com/klauspost/compress/zstd
 github.com/klauspost/compress/zstd/internal/xxhash
-# github.com/lucasb-eyer/go-colorful v1.4.0
+# github.com/lucasb-eyer/go-colorful v1.4.1
 ## explicit; go 1.12
 github.com/lucasb-eyer/go-colorful
-# github.com/mark3labs/mcp-go v0.57.0
+# github.com/mark3labs/mcp-go v1.7.0
 ## explicit; go 1.25.5
 github.com/mark3labs/mcp-go/client
 github.com/mark3labs/mcp-go/client/transport
 github.com/mark3labs/mcp-go/mcp
 github.com/mark3labs/mcp-go/server
 github.com/mark3labs/mcp-go/tracing
-# github.com/mattn/go-colorable v0.1.15
+# github.com/mattn/go-colorable v0.1.16
 ## explicit; go 1.18
 github.com/mattn/go-colorable
-# github.com/mattn/go-isatty v0.0.22
-## explicit; go 1.21
-github.com/mattn/go-isatty
-# github.com/mattn/go-runewidth v0.0.24
+# github.com/mattn/go-isatty v0.0.24
 ## explicit; go 1.20
+github.com/mattn/go-isatty
+# github.com/mattn/go-runewidth v0.0.31
+## explicit; go 1.23
 github.com/mattn/go-runewidth
+# github.com/molecule-man/go-brrr v1.3.1
+## explicit; go 1.22.0
+github.com/molecule-man/go-brrr
+github.com/molecule-man/go-brrr/internal/core
+github.com/molecule-man/go-brrr/internal/encoder
 # github.com/muesli/cancelreader v0.2.2
 ## explicit; go 1.17
 github.com/muesli/cancelreader
 # github.com/olekukonko/ts v0.0.0-20171002115256-78ecb04241c0
 ## explicit
 github.com/olekukonko/ts
-# github.com/pmezard/go-difflib v1.0.0
-## explicit
-github.com/pmezard/go-difflib/difflib
 # github.com/quic-go/qpack v0.6.0
 ## explicit; go 1.24
 github.com/quic-go/qpack
-# github.com/rivo/uniseg v0.4.7
-## explicit; go 1.18
+# github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06
+## explicit; go 1.23
 github.com/rivo/uniseg
-# github.com/santhosh-tekuri/jsonschema/v6 v6.0.2
+# github.com/rogpeppe/go-internal v1.16.0
+## explicit; go 1.25
+# github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
 ## explicit; go 1.21
 github.com/santhosh-tekuri/jsonschema/v6
 github.com/santhosh-tekuri/jsonschema/v6/kind
-# github.com/spf13/cast v1.7.1
-## explicit; go 1.19
+# github.com/sergi/go-diff v1.4.5
+## explicit; go 1.13
+# github.com/spf13/cast v1.10.0
+## explicit; go 1.21.0
 github.com/spf13/cast
-# github.com/stretchr/testify v1.11.1
+github.com/spf13/cast/internal
+# github.com/stretchr/testify v1.12.1
 ## explicit; go 1.17
 github.com/stretchr/testify/assert
 github.com/stretchr/testify/assert/yaml
+github.com/stretchr/testify/internal/difflib
+github.com/stretchr/testify/internal/spew
 github.com/stretchr/testify/require
 # github.com/tam7t/hpkp v0.0.0-20160821193359-2b70b4024ed5
 ## explicit
 github.com/tam7t/hpkp
-# github.com/xo/terminfo v0.0.0-20220910002029-abceb7e1c41e
-## explicit; go 1.19
+# github.com/xo/terminfo v1.3.1
+## explicit; go 1.25
 github.com/xo/terminfo
+# github.com/xyproto/randomstring v1.2.0
+## explicit; go 1.17
 # github.com/yosida95/uritemplate/v3 v3.0.2
 ## explicit; go 1.14
 github.com/yosida95/uritemplate/v3
-# golang.design/x/clipboard v0.8.0
+# github.com/yuin/goldmark v1.8.7
+## explicit; go 1.22
+# go.uber.org/mock v0.6.0
+## explicit; go 1.23.0
+# go.yaml.in/yaml/v3 v3.0.6
+## explicit; go 1.16
+go.yaml.in/yaml/v3
+# golang.design/x/clipboard v0.11.0
 ## explicit; go 1.24
 golang.design/x/clipboard
 # golang.design/x/x11 v0.2.0
 ## explicit; go 1.23
 golang.design/x/x11
-# golang.org/x/crypto v0.54.0
-## explicit; go 1.25.0
+# golang.org/x/crypto v0.60.0
+## explicit; go 1.26.0
 golang.org/x/crypto/chacha20
 golang.org/x/crypto/chacha20poly1305
 golang.org/x/crypto/cryptobyte
@@ -219,8 +238,8 @@ golang.org/x/crypto/hkdf
 golang.org/x/crypto/internal/alias
 golang.org/x/crypto/internal/poly1305
 golang.org/x/crypto/sha3
-# golang.org/x/exp/shiny v0.0.0-20260709172345-9ea1abe57597
-## explicit; go 1.25.0
+# golang.org/x/exp/shiny v0.0.0-20261204235906-32bfc6760be1
+## explicit; go 1.26.0
 golang.org/x/exp/shiny/driver/gldriver
 golang.org/x/exp/shiny/driver/internal/drawer
 golang.org/x/exp/shiny/driver/internal/errscreen
@@ -229,16 +248,16 @@ golang.org/x/exp/shiny/driver/internal/lifecycler
 golang.org/x/exp/shiny/driver/internal/win32
 golang.org/x/exp/shiny/driver/internal/x11key
 golang.org/x/exp/shiny/screen
-# golang.org/x/image v0.44.0
-## explicit; go 1.25.0
+# golang.org/x/image v0.48.0
+## explicit; go 1.26.0
 golang.org/x/image/bmp
 golang.org/x/image/ccitt
 golang.org/x/image/internal/safemath
 golang.org/x/image/math/f64
 golang.org/x/image/tiff
 golang.org/x/image/tiff/lzw
-# golang.org/x/mobile v0.0.0-20260709172247-6129f5bee9d5
-## explicit; go 1.25.0
+# golang.org/x/mobile v0.0.0-20261202152028-1141fba19917
+## explicit; go 1.26.0
 golang.org/x/mobile/app
 golang.org/x/mobile/app/internal/callfn
 golang.org/x/mobile/event/key
@@ -250,11 +269,11 @@ golang.org/x/mobile/event/touch
 golang.org/x/mobile/geom
 golang.org/x/mobile/gl
 golang.org/x/mobile/internal/mobileinit
-# golang.org/x/mod v0.38.0
-## explicit; go 1.25.0
+# golang.org/x/mod v0.43.0
+## explicit; go 1.26.0
 golang.org/x/mod/semver
-# golang.org/x/net v0.57.0
-## explicit; go 1.25.0
+# golang.org/x/net v0.63.0
+## explicit; go 1.26.0
 golang.org/x/net/bpf
 golang.org/x/net/html
 golang.org/x/net/html/atom
@@ -269,16 +288,16 @@ golang.org/x/net/internal/socks
 golang.org/x/net/ipv4
 golang.org/x/net/ipv6
 golang.org/x/net/proxy
-# golang.org/x/sync v0.22.0
-## explicit; go 1.25.0
+# golang.org/x/sync v0.25.0
+## explicit; go 1.26.0
 golang.org/x/sync/errgroup
-# golang.org/x/sys v0.47.0
-## explicit; go 1.25.0
+# golang.org/x/sys v0.50.0
+## explicit; go 1.26.0
 golang.org/x/sys/cpu
 golang.org/x/sys/unix
 golang.org/x/sys/windows
-# golang.org/x/text v0.40.0
-## explicit; go 1.25.0
+# golang.org/x/text v0.44.0
+## explicit; go 1.26.0
 golang.org/x/text/encoding
 golang.org/x/text/encoding/charmap
 golang.org/x/text/encoding/htmlindex
@@ -307,6 +326,5 @@ golang.org/x/text/secure/bidirule
 golang.org/x/text/transform
 golang.org/x/text/unicode/bidi
 golang.org/x/text/unicode/norm
-# gopkg.in/yaml.v3 v3.0.1
-## explicit
-gopkg.in/yaml.v3
+# golang.org/x/tools v0.53.1-0.20261126161324-9b1bd87ef490
+## explicit; go 1.26.0
