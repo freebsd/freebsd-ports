@@ -429,6 +429,40 @@
     </dates>
   </vuln>
 
+  <vuln vid="1982aaa7-f194-11f1-a5ce-433449e1c958">
+    <topic>hitch -- DoS with client certificates forwarded over the PROXY protocol</topic>
+    <affects>
+      <package>
+	<name>hitch</name>
+	<range><ge>1.7.0</ge><lt>1.8.1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Varnish Software reports:</p>
+	<blockquote cite="https://docs.varnish-software.com/security/VV00003/">
+	  <p>The PROXY header is built in a fixed-size buffer. A client
+	    certificate whose PEM encoding did not fit in the remaining
+	    space of the buffer caused OpenSSL to free memory it did not
+	    own, and the worker process crashed.</p>
+	  <p>An attacker needs a client certificate signed by a CA that
+	    Hitch is configured to trust with client-verify-ca, and the
+	    certificate must be larger than about 32 KiB when PEM
+	    encoded. The attack vector only exists if proxy-client-cert
+	    is enabled. It is disabled by default.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://docs.varnish-software.com/security/VV00003/</url>
+      <url>https://github.com/varnish/hitch/blob/1.8.1/CHANGES.rst</url>
+    </references>
+    <dates>
+      <discovery>2026-12-01</discovery>
+      <entry>2026-12-06</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="3c67bffa-eff5-11f1-a5c0-98b78501ef2a">
     <topic>xrdp -- multiple vulnerabilities</topic>
     <affects>
