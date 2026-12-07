@@ -1,6 +1,6 @@
 PORTNAME=	cfengine-masterfiles
 DISTVERSION=	3.28.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	sysutils
 MASTER_SITES=	https://cfengine-package-repos.s3.amazonaws.com/tarballs/
 

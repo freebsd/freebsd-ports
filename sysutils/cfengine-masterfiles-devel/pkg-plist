@@ -68,6 +68,7 @@
 %%EXAMPLESDIR%%/masterfiles/lib/processes.cf
 %%EXAMPLESDIR%%/masterfiles/lib/reports.cf
 %%EXAMPLESDIR%%/masterfiles/lib/services.cf
+%%EXAMPLESDIR%%/masterfiles/lib/service_config.cf
 %%EXAMPLESDIR%%/masterfiles/lib/stdlib.cf
 %%EXAMPLESDIR%%/masterfiles/lib/storage.cf
 %%EXAMPLESDIR%%/masterfiles/lib/testing.cf
