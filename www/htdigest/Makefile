@@ -6,7 +6,7 @@ MASTER_SITES=	https://archive.apache.org/dist/httpd/
 DISTNAME=	httpd-${PORTVERSION}
 DIST_SUBDIR=	apache24
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Utility from the Apache distribution for creating htdigest files
 WWW=		https://httpd.apache.org/
 

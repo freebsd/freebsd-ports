@@ -6,7 +6,7 @@ CATEGORIES=	x11-toolkits java
 MASTER_SITES=	https://skinlf.dev.java.net/files/documents/66/37801/ \
 		http://www.bayofrum.net/dist/skinlf/
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Allows Java developers to write skinnable applications in Swing
 WWW=		http://www.l2fprod.com/skinlf/index.html
 

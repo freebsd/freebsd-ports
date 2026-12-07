@@ -5,7 +5,7 @@ CATEGORIES=	sysutils
 MASTER_SITES=	LOCAL/crees/reed			\
 		https://www.bayofrum.net/dist/reed/
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Text pager with autoscrolling and more
 
 LICENSE=	GPLv2

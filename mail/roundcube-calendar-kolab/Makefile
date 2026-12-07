@@ -6,7 +6,7 @@ PKGNAMEPREFIX=	roundcube-
 PKGNAMESUFFIX=	-kolab${PHP_PKGNAMESUFFIX}
 DISTNAME=	roundcubemail-plugins-kolab-${DISTVERSION}
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Roundcube Calendar plugin from Kolab
 WWW=		https://docs.kolab.org/webmail-user-guide/roundcubemail/_plugins/calendar/index.html
 

@@ -8,7 +8,7 @@ DISTNAME=	${PORTNAME}
 EXTRACT_SUFX=
 EXTRACT_ONLY=
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Perl script to turn ``cvs log'' output into HTML
 WWW=		http://cvs.sslug.dk/cvs2html/
 

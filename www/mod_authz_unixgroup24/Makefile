@@ -6,7 +6,7 @@ CATEGORIES=	www
 PKGNAMESUFFIX=	24
 DIST_SUBDIR=	apache24
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Allows users authentication based on UNIX group on apache 2.4
 WWW=		https://github.com/phokz/mod-auth-external/wiki/ModAuthzUnixGroup
 

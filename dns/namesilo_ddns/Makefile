@@ -3,7 +3,7 @@ PORTVERSION=	2.3.1
 DISTVERSIONPREFIX=v
 CATEGORIES=	dns net
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Updates DNS records with Namesilo for dynamic IP addresses
 WWW=		https://github.com/crees/namesilo_ddns
 

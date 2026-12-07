@@ -4,7 +4,7 @@ CATEGORIES=	ports-mgmt
 MASTER_SITES=	# empty
 DISTFILES=	# none
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Sets a port back to a previous version
 
 LICENSE=	PD

@@ -34,7 +34,7 @@
 # Chris Rees <crees@FreeBSD.org>
 # René Ladan <rene@FreeBSD.org>
 #
-# MAINTAINER=	crees@FreeBSD.org
+# MAINTAINER=	rene@FreeBSD.org
 #
 
 EDITOR=${EDITOR:-/usr/bin/vi}

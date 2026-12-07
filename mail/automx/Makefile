@@ -4,7 +4,7 @@ DISTVERSIONPREFIX=	v
 PORTREVISION=	7
 CATEGORIES=	mail
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Handles mail account profile requests from mail clients
 WWW=		http://www.automx.org/en/
 

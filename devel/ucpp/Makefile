@@ -4,7 +4,7 @@ PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	devel
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	C preprocessor and lexer
 WWW=		https://code.google.com/archive/p/ucpp/
 

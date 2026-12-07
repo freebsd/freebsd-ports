@@ -6,7 +6,7 @@ MASTER_SITES=	LOCAL/crees/gorilla/				\
 		http://www.bayofrum.net/dist/${PORTNAME}/
 DISTFILES=	zdia-${PORTNAME}-v${DISTVERSION}-0-g${DISTVERSIONSUFFIX}${EXTRACT_SUFX}
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Password Gorilla is a cross-platform Password Manager
 WWW=		https://github.com/zdia/gorilla
 

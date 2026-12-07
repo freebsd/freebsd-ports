@@ -4,7 +4,7 @@ PORTREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	https://www.surina.net/${PORTNAME}/
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Open-source audio processing library
 WWW=		https://www.surina.net/soundtouch/
 
