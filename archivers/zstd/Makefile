@@ -1,5 +1,6 @@
 PORTNAME=	zstd
 PORTVERSION=	1.6.0
+PORTREVISION=	1
 CATEGORIES=	archivers
 MASTER_SITES=	https://github.com/meta/zstd/releases/download/v${PORTVERSION}/
 
