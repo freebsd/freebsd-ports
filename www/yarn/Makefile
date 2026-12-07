@@ -1,9 +1,9 @@
 PORTNAME=	yarn
 PORTVERSION=	1.22.18
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	www
 
-MAINTAINER=	bofh@FreeBSD.org
+MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Package manager for node, alternative to npm (meta port)
 WWW=		https://classic.yarnpkg.com/
 
