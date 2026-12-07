@@ -1,6 +1,5 @@
 PORTNAME=	zbar
-DISTVERSION=	0.23.90
-PORTREVISION=	8
+DISTVERSION=	0.23.95
 CATEGORIES=	graphics
 MASTER_SITES=	https://linuxtv.org/downloads/zbar/
 
@@ -10,80 +9,87 @@ WWW=		https://github.com/mchehab/zbar/
 
 LICENSE=	LGPL21
 
-USES=		autoreconf cpe gettext-tools gmake iconv libtool localbase:ldflags pathfix pkgconfig
+USES=		cpe iconv localbase:ldflags meson pkgconfig
+CPE_VENDOR=	zbar_project
 USE_LDCONFIG=	yes
 
-CPE_VENDOR=	zbar_project
+MESON_ARGS=	-Dbuild_tests=false \
+		-Dcodes=ean,databar,code128,code93,code39,codabar,i25,qrcode,sqcode,pdf417 \
+		-Ddbusconfdir=${PREFIX}/etc \
+		-Ddefault_library=shared \
+		-Ddirectshow=false \
+		-Ddocdir=${DOCSDIR} \
+		-Dgtk=no \
+		-Djava=disabled \
+		-Dlibrary_type=shared \
+		-Dnpapi=disabled \
+		-Dpthread=true \
+		-Dpython=no \
+		-Dstatic_executables=false \
+		-Dstatic_qt=false
 
-GNU_CONFIGURE=	yes
-GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
-CONFIGURE_ARGS=	--without-java --without-npapi --without-python \
-		--enable-codes=ean,databar,code128,code93,code39,codabar,i25,qrcode,sqcode,pdf417
+OPTIONS_DEFINE=		DBUS DOCS GIR JPEG NLS QT6 V4L X11
+OPTIONS_DEFAULT=	IMAGEMAGICK JPEG NLS X11
+OPTIONS_RADIO=		GTK MAGICK
+OPTIONS_RADIO_MAGICK=	GRAPHICSMAGICK IMAGEMAGICK
+OPTIONS_RADIO_GTK=	GTK2 GTK3
+OPTIONS_SUB=		yes
 
-INSTALL_TARGET=	install-strip
+DBUS_DESC=		D-Bus device/event notification support
+GIR_DESC=		GObject Introspection (requires GTK2 or GTK3)
+GRAPHICSMAGICK_DESC=	GraphicsMagick image processing support
+GTK_DESC=		GTK support
+GTK_NONE_DESC=		Build without GTK support
+IMAGEMAGICK_DESC=	ImageMagick image processing support
+MAGICK_DESC=		*Magick image processing support
+QT6_DESC=		Qt6 widget support (experimental upstream)
+V4L_DESC=		Build zbarcam video scanner (V4L2)
 
-OPTIONS_DEFINE=			DBUS DOCS GIR JPEG NLS QT5 V4L X11
-OPTIONS_DEFAULT=		GTK_NONE IMAGEMAGICK JPEG NLS X11
-OPTIONS_RADIO=			MAGICK
-OPTIONS_RADIO_MAGICK=		GRAPHICSMAGICK IMAGEMAGICK
-OPTIONS_SINGLE=			GTK
-OPTIONS_SINGLE_GTK=		GTK2 GTK3 GTK_NONE
-OPTIONS_SUB=			yes
+DBUS_LIB_DEPENDS=	libdbus-1.so:devel/dbus
+DBUS_MESON_ENABLED=	dbus
 
-GIR_DESC=			Build Gobject Introspection
-GTK_DESC=			GTK support
-GTK_NONE_DESC=			Build without GTK support
-GRAPHICSMAGICK_DESC=		GraphicsMagick image processing support
-MAGICK_DESC=			*Magick image processing support
-V4L_DESC=			Build zbarcam video scanner
+DOCS_BUILD_DEPENDS=	xmlto:textproc/xmlto
+DOCS_MESON_TRUE=	doc
 
-DBUS_LIB_DEPENDS=		libdbus-1.so:devel/dbus
-DBUS_CONFIGURE_WITH=		dbus
+GIR_USES=	gnome
+GIR_USE=	GNOME=introspection:build
+GIR_MESON_TRUE=	gir
 
-DOCS_BUILD_DEPENDS=		xmlto:textproc/xmlto
-DOCS_CONFIGURE_ENABLE=		doc
+GTK2_LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \
+			libfreetype.so:print/freetype2
+GTK2_USES=		gettext-runtime gnome
+GTK2_USE=		GNOME=atk,cairo,gdkpixbuf,glib20,gtk20,pango
+GTK2_MESON_ON=		-Dgtk=gtk2
 
-GIR_USES=			gnome
-GIR_USE=			GNOME=introspection:build
-GIR_CONFIGURE_WITH=		gir
-
-GTK2_USES=			gnome gettext-runtime
-GTK2_USE=			GNOME=atk,cairo,gdkpixbuf,glib20,gtk20,pango
-GTK2_LIB_DEPENDS=		libfreetype.so:print/freetype2 \
-				libfontconfig.so:x11-fonts/fontconfig
-GTK2_CONFIGURE_ON=		--with-gtk=gtk2
-
-GTK3_USES=			gnome gettext-runtime
-GTK3_USE=			GNOME=atk,cairo,gdkpixbuf,glib20,gtk30,pango
-GTK3_CONFIGURE_ON=		--with-gtk=gtk3
-
-GTK_NONE_CONFIGURE_ON=		--with-gtk=no
+GTK3_USES=	gettext-runtime gnome
+GTK3_USE=	GNOME=atk,cairo,gdkpixbuf,glib20,gtk30,pango
+GTK3_MESON_ON=	-Dgtk=gtk3
 
 GRAPHICSMAGICK_LIB_DEPENDS=	libGraphicsMagickWand.so:graphics/GraphicsMagick
-GRAPHICSMAGICK_CONFIGURE_WITH=	graphicsmagick
+# Upstream always ties image scanning to the ImageMagick feature, even for GraphicsMagick.
+GRAPHICSMAGICK_MESON_ON=	-Dgraphicsmagick=enabled -Dimagemagick=enabled
 
-IMAGEMAGICK_USES=		magick
-IMAGEMAGICK_CONFIGURE_WITH=	imagemagick
+IMAGEMAGICK_USES=	magick
+IMAGEMAGICK_MESON_ON=	-Dgraphicsmagick=disabled -Dimagemagick=enabled
 
-JPEG_USES=			jpeg
-JPEG_CONFIGURE_WITH=		jpeg
+JPEG_USES=		jpeg
+JPEG_MESON_ENABLED=	jpeg
 
-NLS_USES=			gettext-runtime
-NLS_LDFLAGS=			-lintl
-NLS_CONFIGURE_ENABLE=		nls
+NLS_USES=		gettext-runtime gettext-tools
+NLS_MESON_ENABLED=	nls
 
-QT5_USES=			qt:5
-QT5_USE=			QT=core,gui,widgets,x11extras,buildtools:build
-QT5_CONFIGURE_WITH=		qt qt5
-QT5_IMPLIES=			X11
+QT6_IMPLIES=		X11
+QT6_USES=		cmake:indirect qt:6
+QT6_USE=		QT=base
+QT6_CONFIGURE_ENV=	CMAKE_PREFIX_PATH=${LOCALBASE}
+QT6_MESON_TRUE=		qt qt6
 
-V4L_BUILD_DEPENDS=		v4l_compat>=1.0.20101027:multimedia/v4l_compat
-V4L_LIB_DEPENDS=		libv4l2.so:multimedia/libv4l
-V4L_CONFIGURE_ENABLE=		video
+V4L_BUILD_DEPENDS=	v4l_compat>0:multimedia/v4l_compat
+V4L_LIB_DEPENDS=	libv4l2.so:multimedia/libv4l
+V4L_MESON_TRUE=		video
 
-X11_USES=			xorg
-X11_USE=			XORG=ice,sm,x11,xau,xcb,xdmcp,xext,xv
-X11_CONFIGURE_ON=		--with-x --with-xv --with-xshm
-X11_CONFIGURE_OFF=		--without-x --without-xshm --without-xv
+X11_USES=		xorg
+X11_USE=		XORG=ice,sm,x11,xau,xcb,xdmcp,xext,xv
+X11_MESON_ENABLED=	x11 xshm xv
 
 .include <bsd.port.mk>

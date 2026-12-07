@@ -1,0 +1,11 @@
+--- zbar/meson.build.orig	2026-10-11 09:22:25 UTC
++++ zbar/meson.build
+@@ -141,7 +141,7 @@ if is_windows and get_option('video')
+     src += files('video/vfw.c')
+     deps += cc.find_library('vfw32')
+   endif
+-elif get_option('video') and host_machine.system() == 'linux'
++elif get_option('video') and ['linux', 'freebsd'].contains(host_machine.system())
+   video_headers = ['linux/videodev.h', 'linux/videodev2.h']
+   foreach header : video_headers
+     conf.set('HAVE_' + header.to_upper().underscorify(),
