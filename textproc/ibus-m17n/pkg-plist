@@ -35,6 +35,7 @@ share/icons/hicolor/64x64/apps/ibus-m17n.png
 %%NLS%%share/locale/lo/LC_MESSAGES/ibus-m17n.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/ibus-m17n.mo
 %%NLS%%share/locale/ml/LC_MESSAGES/ibus-m17n.mo
+%%NLS%%share/locale/pa/LC_MESSAGES/ibus-m17n.mo
 %%NLS%%share/locale/pt_BR/LC_MESSAGES/ibus-m17n.mo
 %%NLS%%share/locale/ro/LC_MESSAGES/ibus-m17n.mo
 %%NLS%%share/locale/ru/LC_MESSAGES/ibus-m17n.mo
