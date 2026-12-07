@@ -302,6 +302,7 @@
     SUBDIR += undo-tree
     SUBDIR += uzap
     SUBDIR += ved
+    SUBDIR += vertico-prescient.el
     SUBDIR += vertico.el
     SUBDIR += vigor
     SUBDIR += vile
