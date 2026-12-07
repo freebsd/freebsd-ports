@@ -55,9 +55,10 @@ PLIST_SUB+=	TCL_VER=${TCL_VER}
 
 MAN_SUFFIX=	${PORTNAME}
 
-TCLMAN_INSTALL_TARGET=	install-doc
+TCLMAN_MAKE_ARGS_OFF=	INSTALL_DOC_TARGETS=""
 TZDATA_INSTALL_TARGET=	install-tzdata
-DTRACE_CONFIGURE_ENABLE=	dtrace
+TZDATA_CONFIGURE_WITH=	tzdata
+DTRACE_CONFIGURE_ENABLE=dtrace
 
 .include <bsd.port.options.mk>
 
@@ -88,6 +89,8 @@ post-patch:
 		-e 's|$$(LIB_INSTALL_DIR)/pkgconfig|${STAGEDIR}${PREFIX}/libdata/pkgconfig|g' \
 		-e 's|strip -x|strip --strip-unneeded|' \
 		${WRKSRC}/Makefile.in
+
+post-patch-TCLMAN-on:
 	${REINPLACE_CMD} \
 		-e '/Target=/s|.$$Section$$Suffix|$$Suffix.$$Section|' \
 		${WRKSRC}/installManPage
