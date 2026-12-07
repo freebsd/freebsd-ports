@@ -1,5 +1,5 @@
 PORTNAME=	cargo-tarpaulin
-DISTVERSION=	0.38.0
+DISTVERSION=	0.38.1
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
