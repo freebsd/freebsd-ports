@@ -1,6 +1,5 @@
 PORTNAME=	muse-sequencer
-DISTVERSION=	4.2.1
-PORTREVISION=	3
+DISTVERSION=	5.0.0
 CATEGORIES=	audio
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -29,11 +28,11 @@ LIB_DEPENDS=	libfftw3.so:math/fftw3 \
 		libsndfile.so:audio/libsndfile \
 		libsord-0.so:devel/sord
 
-USES=		cmake compiler:c++11-lib desktop-file-utils gl gnome kde localbase:ldflags qt:5 pkgconfig python shared-mime-info shebangfix
+USES=		cmake compiler:c++11-lib desktop-file-utils gl gnome kde localbase:ldflags qt:6 pkgconfig python shared-mime-info shebangfix
 USE_GL=		gl
-USE_QT=		core gui svg xml widgets buildtools:build linguisttools:build qmake:build uitools:build
+USE_QT=		base svg tools
 USE_KDE=	ecm:build
-USE_GNOME=	atk atkmm cairo cairomm gdkpixbuf glib20 glibmm gtk20 gtkmm24 libsigc++20 pango pangomm
+USE_GNOME=	atk atkmm cairo cairomm11 gdkpixbuf glib20 glibmm gtk20 gtkmm24 libsigc++20 pango pangomm
 USE_LDCONFIG=	yes
 
 USE_GITHUB=	yes
