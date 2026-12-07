@@ -60,6 +60,7 @@ share/metainfo/im.srain.Srain.metainfo.xml
 %%PORTDOCS%%%%DOCSDIR%%/html/_static/documentation_options.js
 %%PORTDOCS%%%%DOCSDIR%%/html/_static/english-stemmer.js
 %%PORTDOCS%%%%DOCSDIR%%/html/_static/file.png
+%%PORTDOCS%%%%DOCSDIR%%/html/_static/github-banner.svg
 %%PORTDOCS%%%%DOCSDIR%%/html/_static/im.srain.Srain.png
 %%PORTDOCS%%%%DOCSDIR%%/html/_static/language_data.js
 %%PORTDOCS%%%%DOCSDIR%%/html/_static/minus.png
