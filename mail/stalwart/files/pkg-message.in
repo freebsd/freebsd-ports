@@ -97,4 +97,34 @@ retention settings. Stored settings are kept, but update scripts or
 JSON that set the old name.
 EOM
 }
+{ type: upgrade
+  maximum_version: "1.2.4"
+  message: <<EOM
+Stalwart 1.2.4 adds permissions for branding and messaging gateways
+(sysBrandingGet, sysBrandingUpdate and sysMessagingGateway*), which
+the Administrator role created by an earlier version does not include.
+Restart Stalwart once with:
+
+  sysrc stalwart_env+=STALWART_UPDATE_ROLE_PERMISSIONS=true
+  service stalwart restart
+  sysrc stalwart_env-=STALWART_UPDATE_ROLE_PERMISSIONS=true
+
+Also update the WebUI to version 2.2.0, which the branding settings
+require.
+
+Further changes that may need attention:
+
+- Metric alerts: the emailAlert property is renamed channel. Existing
+  email alerts keep working, but update scripts or JSON that set the
+  old name.
+- The logo settings of tenants, domains and the Enterprise settings
+  move to the new branding settings; existing logos are migrated on
+  the first start.
+- The calendar overrides emailTemplate, alarm template and
+  httpRsvpTemplate are removed; emails and the RSVP page use the
+  built-in templates with the configured branding.
+
+See https://stalw.art/docs/auth/authorization/permissions#default-roles-on-upgraded-servers
+EOM
+}
 ]
