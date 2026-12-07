@@ -4,7 +4,7 @@ DISTVERSION=	6.0.1000
 PORTREVISION=	30
 CATEGORIES=	shells
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Shell designed for greater commandline productivity and safer shell scripts
 WWW=		https://murex.rocks
 

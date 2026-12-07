@@ -4,7 +4,7 @@ DISTVERSION=	4.6.1
 PORTREVISION=	4
 CATEGORIES=	x11
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	X11 menu utility
 WWW=		https://github.com/phillbush/xmenu
 

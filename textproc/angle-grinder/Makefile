@@ -4,7 +4,7 @@ DISTVERSION=	0.19.6
 PORTREVISION=	10
 CATEGORIES=	textproc
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Slice and dice logs on the command line
 WWW=		https://github.com/rcoh/angle-grinder
 

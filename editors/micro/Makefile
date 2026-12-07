@@ -4,7 +4,7 @@ DISTVERSION=	2.0.15
 PORTREVISION=	13
 CATEGORIES=	editors
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Modern and intuitive terminal-based text editor
 WWW=		https://micro-editor.github.io/
 

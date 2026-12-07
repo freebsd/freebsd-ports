@@ -4,7 +4,7 @@ DISTVERSION=	2.3.1
 PORTREVISION=	10
 CATEGORIES=	devel
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Opinionated Lua code formatter
 WWW=		https://github.com/JohnnyMorganz/StyLua
 

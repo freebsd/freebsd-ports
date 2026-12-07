@@ -3,7 +3,7 @@ DISTVERSION=	0.1.12
 PORTREVISION=	1
 CATEGORIES=	x11-wm
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Byte-sized, Xlib-based window manager
 WWW=		https://berrywm.org/
 

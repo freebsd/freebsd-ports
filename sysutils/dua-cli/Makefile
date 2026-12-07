@@ -4,7 +4,7 @@ DISTVERSION=	2.34.0
 PORTREVISION=	4
 CATEGORIES=	sysutils
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Conveniently learn about the disk usage of directories
 WWW=		https://github.com/Byron/dua-cli
 

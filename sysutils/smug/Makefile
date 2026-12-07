@@ -4,7 +4,7 @@ DISTVERSION=	0.3.11
 PORTREVISION=	16
 CATEGORIES=	sysutils
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Session manager and task runner for tmux
 WWW=		https://github.com/ivaaaan/smug
 

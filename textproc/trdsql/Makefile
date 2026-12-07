@@ -4,7 +4,7 @@ DISTVERSION=	0.20.0
 PORTREVISION=	28
 CATEGORIES=	textproc
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Execute SQL queries on CSV, LTSV, JSON and TBLN
 WWW=		https://github.com/noborus/trdsql
 

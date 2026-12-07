@@ -4,7 +4,7 @@ DISTVERSION=	1.2.3
 PORTREVISION=	25
 CATEGORIES=	textproc
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Print lines matching a pattern in repositories using GitHub API
 WWW=		https://github.com/k1LoW/gh-grep
 

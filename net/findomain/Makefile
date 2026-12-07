@@ -3,7 +3,7 @@ DISTVERSION=	9.0.4
 PORTREVISION=	24
 CATEGORIES=	net security
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Cross-platform subdomain enumerator
 WWW=		https://github.com/Findomain/findomain
 

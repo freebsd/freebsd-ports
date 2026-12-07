@@ -4,7 +4,7 @@ DISTVERSION=	0.15.0
 PORTREVISION=	8
 CATEGORIES=	finance
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Realtime ticker data in your terminal
 WWW=		https://github.com/tarkah/tickrs
 

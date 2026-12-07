@@ -3,7 +3,7 @@ DISTVERSIONPREFIX=	v
 DISTVERSION=	1.6.1
 CATEGORIES=	graphics
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Simple terminal image viewer written in Rust
 WWW=		https://github.com/atanunq/viu
 

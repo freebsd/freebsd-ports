@@ -4,7 +4,7 @@ PORTEPOCH=	1
 CATEGORIES=	sysutils
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Ansible module for iocage
 WWW=		https://github.com/fractalcells/ansible-iocage
 

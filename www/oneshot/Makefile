@@ -4,7 +4,7 @@ DISTVERSION=	1.5.1
 PORTREVISION=	49
 CATEGORIES=	www
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	First-come-first-serve single-fire HTTP server
 WWW=		https://github.com/raphaelreyna/oneshot
 

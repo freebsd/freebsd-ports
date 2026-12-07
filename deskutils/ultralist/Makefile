@@ -3,7 +3,7 @@ DISTVERSION=	1.7.0
 PORTREVISION=	48
 CATEGORIES=	deskutils
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Simple, powerful, task management system for the command line
 WWW=		https://ultralist.io
 

@@ -4,7 +4,7 @@ DISTVERSION=	0.4.0
 PORTREVISION=	49
 CATEGORIES=	www
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Flexible event/agent & automation system with lots of bees
 WWW=		https://github.com/muesli/beehive
 

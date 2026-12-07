@@ -3,7 +3,7 @@ DISTVERSION=	3.3.11-1
 PORTREVISION=	1
 CATEGORIES=	sysutils
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Full featured CLI system information tool
 WWW=		https://github.com/smxi/inxi
 

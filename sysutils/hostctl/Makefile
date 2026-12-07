@@ -4,7 +4,7 @@ DISTVERSION=	1.1.4
 PORTREVISION=	35
 CATEGORIES=	sysutils
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Command-line tool to manage your hosts file
 WWW=		https://guumaster.github.io/hostctl/
 

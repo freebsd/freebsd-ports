@@ -4,7 +4,7 @@ DISTVERSION=	0.11.0
 PORTREVISION=	10
 CATEGORIES=	graphics
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Command-line tool to generate, analyze, convert and manipulate colors
 WWW=		https://github.com/sharkdp/pastel/
 

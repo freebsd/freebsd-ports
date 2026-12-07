@@ -4,7 +4,7 @@ DISTVERSION=	1.56.2
 PORTREVISION=	5
 CATEGORIES=	misc
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Quick and easy new way to see and navigate directory trees
 WWW=		https://dystroy.org/broot/
 

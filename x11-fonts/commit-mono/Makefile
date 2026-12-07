@@ -4,7 +4,7 @@ CATEGORIES=	x11-fonts
 MASTER_SITES=	https://github.com/eigilnikolajsen/commit-mono/releases/download/v${DISTVERSION}/
 DISTNAME=	CommitMono-${DISTVERSION}
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Neutral programming typeface
 WWW=		https://commitmono.com
 

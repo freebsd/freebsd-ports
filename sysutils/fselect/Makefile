@@ -3,7 +3,7 @@ DISTVERSION=	0.8.6
 PORTREVISION=	22
 CATEGORIES=	sysutils
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Find files with SQL-like queries
 WWW=		https://github.com/jhspetersson/fselect
 

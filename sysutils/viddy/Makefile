@@ -5,7 +5,7 @@ PORTREVISION=	47
 CATEGORIES=	sysutils
 MASTER_SITES=
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Modern watch command
 WWW=		https://github.com/sachaos/viddy
 

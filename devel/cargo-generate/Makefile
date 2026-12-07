@@ -4,7 +4,7 @@ DISTVERSION=	0.23.4
 PORTREVISION=	12
 CATEGORIES=	devel
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Quickly generate Rust project templates from existing git repositories
 WWW=		https://github.com/ashleygwilliams/cargo-generate
 

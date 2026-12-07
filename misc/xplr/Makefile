@@ -4,7 +4,7 @@ DISTVERSION=	1.0.0
 PORTREVISION=	9
 CATEGORIES=	misc
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Hackable, minimal, fast TUI file explorer
 WWW=		https://xplr.dev
 

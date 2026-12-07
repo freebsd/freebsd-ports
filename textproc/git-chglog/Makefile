@@ -4,7 +4,7 @@ DISTVERSION=	0.15.4
 PORTREVISION=	36
 CATEGORIES=	textproc
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	CHANGELOG generator implemented in Go
 WWW=		https://github.com/git-chglog/git-chglog
 

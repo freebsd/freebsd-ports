@@ -4,7 +4,7 @@ DISTVERSION=	3.11.2
 PORTREVISION=	2
 CATEGORIES=	textproc
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Query and update data structures from the command line
 WWW=		https://github.com/TomWright/dasel
 

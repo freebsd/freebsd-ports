@@ -3,7 +3,7 @@ DISTVERSION=	1.0.1
 PORTREVISION=	41
 CATEGORIES=	games
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Your filesystem as a dungeon
 WWW=		https://github.com/facundoolano/rpg-cli
 

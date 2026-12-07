@@ -4,7 +4,7 @@ DISTVERSION=	0.9.1
 PORTREVISION=	16
 CATEGORIES=	sysutils
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Disk Usage/Free Utility
 WWW=		https://github.com/muesli/duf
 

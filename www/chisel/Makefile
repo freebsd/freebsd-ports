@@ -4,7 +4,7 @@ DISTVERSION=	1.11.3
 PORTREVISION=	16
 CATEGORIES=	www
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Fast TCP tunnel over HTTP
 WWW=		https://github.com/jpillora/chisel
 

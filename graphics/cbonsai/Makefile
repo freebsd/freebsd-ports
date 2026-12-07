@@ -3,7 +3,7 @@ DISTVERSIONPREFIX=	v
 DISTVERSION=	1.3.1
 CATEGORIES=	graphics
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Bonsai tree generator, written in C using ncurses
 WWW=		https://gitlab.com/jallbrit/cbonsai
 

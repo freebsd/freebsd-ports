@@ -4,7 +4,7 @@ DISTVERSION=	1.12.0
 PORTREVISION=	14
 CATEGORIES=	devel
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Extensible static code analysis framework for Go
 WWW=		https://revive.run
 
