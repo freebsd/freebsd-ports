@@ -19,6 +19,7 @@
     SUBDIR += bvi
     SUBDIR += calligra
     SUBDIR += calligraplan
+    SUBDIR += cape
     SUBDIR += chexedit
     SUBDIR += consult.el
     SUBDIR += cooledit
