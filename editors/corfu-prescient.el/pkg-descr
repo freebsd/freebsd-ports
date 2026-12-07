@@ -1,0 +1,5 @@
+prescient.el is an Emacs Lisp library which sorts and filters lists of
+candidates.  Corfu is a minimalistic in-buffer completion pop-up for Emacs.
+corfu-prescient.el is an extension which uses prescient.el to sort and filter
+Corfu's candidates.  To enable it, turn on corfu-prescient-mode in your init
+file or interactively.

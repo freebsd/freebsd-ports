@@ -24,6 +24,7 @@
     SUBDIR += consult.el
     SUBDIR += cooledit
     SUBDIR += corfu
+    SUBDIR += corfu-prescient.el
     SUBDIR += cpeditor
     SUBDIR += cream
     SUBDIR += croft
