@@ -8298,6 +8298,8 @@
 %%WWWDIR%%/core/modules/image/tests/modules/image_field_property_constraint_validation/src/Plugin/Validation/Constraint/AltTextContainsLlamasConstraintValidator.php
 %%WWWDIR%%/core/modules/image/tests/modules/image_module_test/config/schema/image_module_test.schema.yml
 %%WWWDIR%%/core/modules/image/tests/modules/image_module_test/image_module_test.info.yml
+%%WWWDIR%%/core/modules/image/tests/modules/image_module_test/image_module_test.routing.yml
+%%WWWDIR%%/core/modules/image/tests/modules/image_module_test/image_module_test.services.yml
 %%WWWDIR%%/core/modules/image/tests/modules/image_module_test/src/Hook/ImageModuleTestHooks.php
 %%WWWDIR%%/core/modules/image/tests/modules/image_module_test/src/Plugin/Field/FieldFormatter/DummyAjaxFormatter.php
 %%WWWDIR%%/core/modules/image/tests/modules/image_module_test/src/Plugin/Field/FieldFormatter/DummyImageFormatter.php
@@ -8306,6 +8308,7 @@
 %%WWWDIR%%/core/modules/image/tests/modules/image_module_test/src/Plugin/ImageEffect/AjaxTestImageEffect.php
 %%WWWDIR%%/core/modules/image/tests/modules/image_module_test/src/Plugin/ImageEffect/NullTestImageEffect.php
 %%WWWDIR%%/core/modules/image/tests/modules/image_module_test/src/Plugin/ImageEffect/UriDependentTestImageEffect.php
+%%WWWDIR%%/core/modules/image/tests/modules/image_module_test/src/StreamWrapper/ImageTestDummyStreamWrapper.php
 %%WWWDIR%%/core/modules/image/tests/modules/image_test_views/image_test_views.info.yml
 %%WWWDIR%%/core/modules/image/tests/modules/image_test_views/test_views/views.view.test_image_user_image_data.yml
 %%WWWDIR%%/core/modules/image/tests/src/Functional/GenericTest.php
@@ -8499,6 +8502,8 @@
 %%WWWDIR%%/core/modules/jsonapi/tests/modules/jsonapi_test_field_type/jsonapi_test_field_type.services.yml
 %%WWWDIR%%/core/modules/jsonapi/tests/modules/jsonapi_test_field_type/src/Normalizer/StringNormalizer.php
 %%WWWDIR%%/core/modules/jsonapi/tests/modules/jsonapi_test_field_type/src/Plugin/Field/FieldType/EntityReferenceUuidItem.php
+%%WWWDIR%%/core/modules/jsonapi/tests/modules/jsonapi_test_field_type/src/Plugin/Field/FieldType/EntityReferenceWithMetaItem.php
+%%WWWDIR%%/core/modules/jsonapi/tests/modules/jsonapi_test_field_type/src/TestGadget.php
 %%WWWDIR%%/core/modules/jsonapi/tests/modules/jsonapi_test_meta_events/jsonapi_test_meta_events.info.yml
 %%WWWDIR%%/core/modules/jsonapi/tests/modules/jsonapi_test_meta_events/jsonapi_test_meta_events.services.yml
 %%WWWDIR%%/core/modules/jsonapi/tests/modules/jsonapi_test_meta_events/src/EventSubscriber/MetaEventSubscriber.php
@@ -14534,9 +14539,6 @@
 %%WWWDIR%%/core/modules/update/templates/update-report.html.twig
 %%WWWDIR%%/core/modules/update/templates/update-version.html.twig
 %%WWWDIR%%/core/modules/update/tests/aaa_update_test.tar.gz
-%%WWWDIR%%/core/tests/fixtures/recipes/recipe_is_applying_test/config/recipe_is_applying_test.settings.yml
-%%WWWDIR%%/core/tests/fixtures/recipes/recipe_is_applying_test/content/entity_test/290a8baa-837f-4a81-8a37-1c54ae407080.yml
-%%WWWDIR%%/core/tests/fixtures/recipes/recipe_is_applying_test/recipe.yml
 %%WWWDIR%%/core/modules/update/tests/fixtures/release-history/aaa_update_test.1_0-supported.xml
 %%WWWDIR%%/core/modules/update/tests/fixtures/release-history/aaa_update_test.1_0-unsupported.xml
 %%WWWDIR%%/core/modules/update/tests/fixtures/release-history/aaa_update_test.1_0.xml
@@ -17286,6 +17288,7 @@
 %%WWWDIR%%/core/scripts/run-tests.sh
 %%WWWDIR%%/core/scripts/test-site.php
 %%WWWDIR%%/core/scripts/update-countries.sh
+%%WWWDIR%%/core/tests/Drupal/BuildTests/Command/DrScriptTest.php
 %%WWWDIR%%/core/tests/Drupal/BuildTests/Command/GenerateThemeTest.php
 %%WWWDIR%%/core/tests/Drupal/BuildTests/Composer/Component/ComponentsIsolatedBuildTest.php
 %%WWWDIR%%/core/tests/Drupal/BuildTests/Composer/Component/ComponentsTaggedReleaseTest.php
@@ -19351,6 +19354,9 @@
 %%WWWDIR%%/core/tests/fixtures/recipes/recipe_depend_on_invalid_config_and_valid_modules/recipe.yml
 %%WWWDIR%%/core/tests/fixtures/recipes/recipe_include/config/node.type.another_test.yml
 %%WWWDIR%%/core/tests/fixtures/recipes/recipe_include/recipe.yml
+%%WWWDIR%%/core/tests/fixtures/recipes/recipe_is_applying_test/config/recipe_is_applying_test.settings.yml
+%%WWWDIR%%/core/tests/fixtures/recipes/recipe_is_applying_test/content/entity_test/290a8baa-837f-4a81-8a37-1c54ae407080.yml
+%%WWWDIR%%/core/tests/fixtures/recipes/recipe_is_applying_test/recipe.yml
 %%WWWDIR%%/core/tests/fixtures/recipes/theme_with_module_dependencies/recipe.yml
 %%WWWDIR%%/core/tests/fixtures/recipes/unmet_config_dependencies/config/node.type.test.yml
 %%WWWDIR%%/core/tests/fixtures/recipes/unmet_config_dependencies/recipe.yml
@@ -21577,6 +21583,7 @@
 %%WWWDIR%%/vendor/guzzlehttp/promises/src/PromisorInterface.php
 %%WWWDIR%%/vendor/guzzlehttp/promises/src/RejectedPromise.php
 %%WWWDIR%%/vendor/guzzlehttp/promises/src/RejectionException.php
+%%WWWDIR%%/vendor/guzzlehttp/promises/src/State.php
 %%WWWDIR%%/vendor/guzzlehttp/promises/src/TaskQueue.php
 %%WWWDIR%%/vendor/guzzlehttp/promises/src/TaskQueueInterface.php
 %%WWWDIR%%/vendor/guzzlehttp/promises/src/Utils.php
@@ -21765,6 +21772,7 @@
 %%WWWDIR%%/vendor/masterminds/html5/LICENSE.txt
 %%WWWDIR%%/vendor/masterminds/html5/README.md
 %%WWWDIR%%/vendor/masterminds/html5/RELEASE.md
+%%WWWDIR%%/vendor/masterminds/html5/SECURITY.md
 %%WWWDIR%%/vendor/masterminds/html5/UPGRADING.md
 %%WWWDIR%%/vendor/masterminds/html5/composer.json
 %%WWWDIR%%/vendor/masterminds/html5/src/HTML5.php
@@ -21784,7 +21792,6 @@
 %%WWWDIR%%/vendor/masterminds/html5/src/HTML5/Parser/Tokenizer.php
 %%WWWDIR%%/vendor/masterminds/html5/src/HTML5/Parser/TreeBuildingRules.php
 %%WWWDIR%%/vendor/masterminds/html5/src/HTML5/Parser/UTF8Utils.php
-%%WWWDIR%%/vendor/masterminds/html5/src/HTML5/Serializer/HTML5Entities.php
 %%WWWDIR%%/vendor/masterminds/html5/src/HTML5/Serializer/OutputRules.php
 %%WWWDIR%%/vendor/masterminds/html5/src/HTML5/Serializer/README.md
 %%WWWDIR%%/vendor/masterminds/html5/src/HTML5/Serializer/RulesInterface.php
@@ -23215,7 +23222,9 @@
 %%WWWDIR%%/vendor/symfony/polyfill-mbstring/Mbstring.php
 %%WWWDIR%%/vendor/symfony/polyfill-mbstring/README.md
 %%WWWDIR%%/vendor/symfony/polyfill-mbstring/Resources/unidata/caseFolding.php
+%%WWWDIR%%/vendor/symfony/polyfill-mbstring/Resources/unidata/eastAsianWidthRegexp.php
 %%WWWDIR%%/vendor/symfony/polyfill-mbstring/Resources/unidata/lowerCase.php
+%%WWWDIR%%/vendor/symfony/polyfill-mbstring/Resources/unidata/titleCase.php
 %%WWWDIR%%/vendor/symfony/polyfill-mbstring/Resources/unidata/titleCaseRegexp.php
 %%WWWDIR%%/vendor/symfony/polyfill-mbstring/Resources/unidata/upperCase.php
 %%WWWDIR%%/vendor/symfony/polyfill-mbstring/bootstrap.php
@@ -23364,6 +23373,7 @@
 %%WWWDIR%%/vendor/symfony/routing/Loader/Configurator/RoutesReference.php
 %%WWWDIR%%/vendor/symfony/routing/Loader/Configurator/RoutingConfigurator.php
 %%WWWDIR%%/vendor/symfony/routing/Loader/Configurator/Traits/AddTrait.php
+%%WWWDIR%%/vendor/symfony/routing/Loader/Configurator/Traits/GlobResourceTrait.php
 %%WWWDIR%%/vendor/symfony/routing/Loader/Configurator/Traits/HostTrait.php
 %%WWWDIR%%/vendor/symfony/routing/Loader/Configurator/Traits/LocalizedRouteTrait.php
 %%WWWDIR%%/vendor/symfony/routing/Loader/Configurator/Traits/PrefixTrait.php
@@ -23475,6 +23485,7 @@
 %%WWWDIR%%/vendor/symfony/serializer/Debug/TraceableNormalizer.php
 %%WWWDIR%%/vendor/symfony/serializer/Debug/TraceableSerializer.php
 %%WWWDIR%%/vendor/symfony/serializer/DependencyInjection/AttributeMetadataPass.php
+%%WWWDIR%%/vendor/symfony/serializer/DependencyInjection/NamedSerializerNestedNormalizersPass.php
 %%WWWDIR%%/vendor/symfony/serializer/DependencyInjection/SerializerPass.php
 %%WWWDIR%%/vendor/symfony/serializer/Encoder/ChainDecoder.php
 %%WWWDIR%%/vendor/symfony/serializer/Encoder/ChainEncoder.php
@@ -24040,6 +24051,7 @@
 %%WWWDIR%%/vendor/twig/twig/src/ExpressionParser/PrecedenceChange.php
 %%WWWDIR%%/vendor/twig/twig/src/ExpressionParser/Prefix/GroupingExpressionParser.php
 %%WWWDIR%%/vendor/twig/twig/src/ExpressionParser/Prefix/LiteralExpressionParser.php
+%%WWWDIR%%/vendor/twig/twig/src/ExpressionParser/Prefix/SpreadExpressionParser.php
 %%WWWDIR%%/vendor/twig/twig/src/ExpressionParser/Prefix/UnaryOperatorExpressionParser.php
 %%WWWDIR%%/vendor/twig/twig/src/ExpressionParser/PrefixExpressionParserInterface.php
 %%WWWDIR%%/vendor/twig/twig/src/Extension/AbstractExtension.php
@@ -24159,6 +24171,7 @@
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Test/DefinedTest.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Test/DivisiblebyTest.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Test/EvenTest.php
+%%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Test/NonStringCoercingInputTest.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Test/NullTest.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Test/OddTest.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Test/SameasTest.php
