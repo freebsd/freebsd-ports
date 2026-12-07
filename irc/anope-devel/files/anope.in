@@ -3,11 +3,11 @@
 # PROVIDE: anope
 # REQUIRE: LOGIN
 # KEYWORD: shutdown
-
 #
-# Add the following line to /etc/rc.conf to enable anope:
+# Add the following lines to /etc/rc.conf to enable anope:
 # anope_enable=YES
-#
+# anope_user (login):   Set to ircservices by default.
+# anope_group (group):  Set to ircservices by default.
 
 . /etc/rc.subr
 
@@ -17,11 +17,19 @@ rcvar=anope_enable
 load_rc_config $name
 
 : ${anope_enable:=NO}
-: ${anope_user:=nobody}
+: ${anope_user:=ircservices}
+: ${anope_group:=ircservices}
 
 command=%%PREFIX%%/anope/bin/anope
 pidfile=%%PREFIX%%/anope/data/anope.pid
 extra_commands=reload
+start_precmd=anope_precmd
+
+anope_precmd()
+{
+	install -d -o ${anope_user} -g ${anope_group} -m 750 \
+	%%PREFIX%%/anope/data %%PREFIX%%/anope/data/backups \
+	%%PREFIX%%/anope/logs
+}
 
 run_rc_command "$1"
-

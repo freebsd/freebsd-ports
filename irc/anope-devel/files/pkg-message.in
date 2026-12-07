@@ -1,7 +1,17 @@
 [
 { type: install
   message: <<EOM
-Anope now installs to %%PREFIX%%/anope
+Anope now installs to %%PREFIX%%/anope and the rc script runs it
+as the ircservices user (see anope_user in %%PREFIX%%/etc/rc.d/anope).
+EOM
+}
+{ type: upgrade
+  maximum_version: 2.1.28
+  message: <<EOM
+Anope now runs as the ircservices user instead of nobody. Before
+starting it, change the ownership of the existing data and logs:
+
+  # chown -R ircservices:ircservices %%PREFIX%%/anope/data %%PREFIX%%/anope/logs
 EOM
 }
 { type: upgrade
@@ -16,4 +26,3 @@ https://www.anope.org/upgrading.html
 EOM
 }
 ]
-
