@@ -1,6 +1,6 @@
 PORTNAME=	star-history
-DISTVERSION=	1.0.34
-PORTREVISION=	1
+DISTVERSION=	1.0.35
+PORTREVISION=	0
 CATEGORIES=	misc
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -19,23 +19,23 @@ GH_ACCOUNT=	dtolnay
 
 MAKE_ENV+=	AWS_LC_SYS_NO_JITTER_ENTROPY=1
 
-CARGO_CRATES=	android_system_properties-0.1.6 \
-		anyhow-1.0.104 \
+CARGO_CRATES=	android_system_properties-0.1.7 \
+		anyhow-1.0.105 \
 		atomic-waker-1.1.2 \
 		autocfg-1.5.1 \
-		aws-lc-rs-1.18.1 \
-		aws-lc-sys-0.45.0 \
+		aws-lc-rs-1.19.0 \
+		aws-lc-sys-0.47.0 \
 		base64-0.23.1 \
 		bitflags-2.13.2 \
-		bumpalo-3.20.3 \
-		bytes-1.12.1 \
-		cc-1.6.0 \
+		bumpalo-3.20.4 \
+		bytes-1.12.2 \
+		cc-1.13.0 \
 		cfg-if-1.0.5 \
 		cfg_aliases-0.2.2 \
 		chacha20-0.10.2 \
 		chrono-0.4.45 \
 		cmake-0.1.58 \
-		combine-4.6.8 \
+		combine-4.6.9 \
 		core-foundation-0.9.4 \
 		core-foundation-0.10.1 \
 		core-foundation-sys-0.8.7 \
@@ -43,11 +43,11 @@ CARGO_CRATES=	android_system_properties-0.1.6 \
 		cpufeatures-0.3.1 \
 		displaydoc-0.2.7 \
 		dunce-1.0.5 \
-		encoding_rs-0.8.42 \
-		equivalent-1.0.2 \
-		find-msvc-tools-0.1.14 \
+		encoding_rs-0.8.44 \
+		equivalent-1.0.3 \
+		find-msvc-tools-0.1.17 \
 		fnv-1.0.7 \
-		form_urlencoded-1.2.2 \
+		form_urlencoded-1.2.3 \
 		fs_extra-1.3.0 \
 		futures-channel-0.3.34 \
 		futures-core-0.3.34 \
@@ -56,52 +56,52 @@ CARGO_CRATES=	android_system_properties-0.1.6 \
 		futures-task-0.3.34 \
 		futures-util-0.3.34 \
 		getrandom-0.2.17 \
-		getrandom-0.4.3 \
-		h2-0.4.20 \
-		hashbrown-0.17.1 \
+		getrandom-0.4.4 \
+		h2-0.4.21 \
+		hashbrown-0.17.2 \
 		home-0.5.12 \
-		http-1.5.0 \
+		http-1.6.0 \
 		http-body-1.1.0 \
 		http-body-util-0.1.5 \
 		httparse-1.10.1 \
-		hyper-1.12.0 \
+		hyper-1.13.1 \
 		hyper-rustls-0.27.10 \
 		hyper-util-0.1.21 \
 		iana-time-zone-0.1.65 \
 		iana-time-zone-haiku-0.1.2 \
-		icu_collections-2.3.0 \
-		icu_locale_core-2.3.0 \
-		icu_normalizer-2.3.0 \
-		icu_normalizer_data-2.3.0 \
-		icu_properties-2.3.0 \
-		icu_properties_data-2.3.0 \
-		icu_provider-2.3.1 \
+		icu_collections-2.4.0 \
+		icu_locale_core-2.4.0 \
+		icu_normalizer-2.4.0 \
+		icu_normalizer_data-2.4.0 \
+		icu_properties-2.4.0 \
+		icu_properties_data-2.4.0 \
+		icu_provider-2.4.0 \
 		idna-1.1.0 \
 		idna_adapter-1.2.2 \
 		indexmap-2.14.2 \
-		ipnet-2.12.2 \
-		itoa-1.0.18 \
+		ipnet-2.12.3 \
+		itoa-1.0.19 \
 		jni-0.22.4 \
 		jni-macros-0.22.4 \
 		jni-sys-0.4.1 \
 		jni-sys-macros-0.4.1 \
 		jobserver-0.1.35 \
-		js-sys-0.3.106 \
-		libc-0.2.190 \
+		js-sys-0.3.107 \
+		libc-0.2.191 \
 		litemap-0.8.3 \
-		log-0.4.34 \
+		log-0.4.35 \
 		lru-slab-0.1.3 \
-		memchr-2.8.3 \
-		mime-0.3.17 \
-		mio-1.2.4 \
+		memchr-2.8.4 \
+		mime-0.3.18 \
+		mio-1.2.5 \
 		multiversion_no_op-1.0.0 \
 		normpath-1.5.2 \
 		num-traits-0.2.19 \
 		once_cell-1.21.4 \
 		opener-0.9.0 \
-		openssl-probe-0.2.1 \
+		openssl-probe-0.2.2 \
 		percent-encoding-2.3.2 \
-		pin-project-lite-0.2.17 \
+		pin-project-lite-0.2.19 \
 		pkg-config-0.3.34 \
 		potential_utf-0.1.6 \
 		proc-macro2-1.0.107 \
@@ -109,24 +109,24 @@ CARGO_CRATES=	android_system_properties-0.1.6 \
 		quinn-proto-0.11.19 \
 		quinn-udp-0.5.16 \
 		quote-1.0.47 \
-		r-efi-6.0.0 \
-		rand-0.10.3 \
+		r-efi-7.2.0 \
+		rand-0.10.4 \
 		rand_core-0.10.1 \
-		rand_pcg-0.10.2 \
+		rand_pcg-0.10.3 \
 		reqwest-0.13.5 \
 		ring-0.17.14 \
-		rustc-hash-2.1.3 \
+		rustc-hash-2.1.4 \
 		rustc_version-0.4.1 \
-		rustls-0.23.45 \
-		rustls-native-certs-0.8.4 \
-		rustls-pki-types-1.15.1 \
+		rustls-0.23.48 \
+		rustls-native-certs-0.8.5 \
+		rustls-pki-types-1.16.0 \
 		rustls-platform-verifier-0.7.1 \
 		rustls-platform-verifier-android-0.2.0 \
-		rustls-webpki-0.103.15 \
+		rustls-webpki-0.103.17 \
 		rustversion-1.0.23 \
 		ryu-1.0.23 \
 		same-file-1.0.6 \
-		schannel-0.1.29 \
+		schannel-0.1.30 \
 		scopeguard-1.2.0 \
 		security-framework-3.7.0 \
 		security-framework-sys-2.17.0 \
@@ -134,27 +134,27 @@ CARGO_CRATES=	android_system_properties-0.1.6 \
 		serde-1.0.229 \
 		serde_core-1.0.229 \
 		serde_derive-1.0.229 \
-		serde_json-1.0.151 \
+		serde_json-1.0.157 \
 		serde_yaml-0.9.34+deprecated \
 		shlex-2.0.1 \
 		simd_cesu8-1.2.0 \
 		simdutf8-0.1.5 \
 		slab-0.4.12 \
-		smallvec-1.16.2 \
+		smallvec-1.16.6 \
 		socket2-0.6.5 \
 		stable_deref_trait-1.2.1 \
 		subtle-2.6.1 \
 		syn-2.0.119 \
-		syn-3.0.6 \
-		sync_wrapper-1.0.2 \
+		syn-3.0.10 \
+		sync_wrapper-1.0.3 \
 		synstructure-0.14.0 \
 		system-configuration-0.7.0 \
 		system-configuration-sys-0.6.0 \
 		thiserror-2.0.21 \
 		thiserror-impl-2.0.21 \
-		tinystr-0.8.4 \
+		tinystr-0.8.5 \
 		tinyvec-1.13.3 \
-		tokio-1.53.2 \
+		tokio-1.54.1 \
 		tokio-rustls-0.26.6 \
 		tokio-util-0.7.20 \
 		tower-0.5.3 \
@@ -164,22 +164,23 @@ CARGO_CRATES=	android_system_properties-0.1.6 \
 		tracing-0.1.44 \
 		tracing-core-0.1.36 \
 		try-lock-0.2.5 \
-		unicode-ident-1.0.26 \
+		unicode-ident-1.0.27 \
 		unsafe-libyaml-0.2.11 \
 		untrusted-0.9.0 \
-		url-2.5.8 \
-		utf8_iter-1.0.4 \
-		walkdir-2.5.0 \
+		url-2.5.9 \
+		utf8_iter-1.1.0 \
+		utf_types-1.0.0 \
+		walkdir-2.5.1 \
 		want-0.3.2 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
-		wasm-bindgen-0.2.129 \
-		wasm-bindgen-futures-0.4.79 \
-		wasm-bindgen-macro-0.2.129 \
-		wasm-bindgen-macro-support-0.2.129 \
-		wasm-bindgen-shared-0.2.129 \
-		web-sys-0.3.106 \
+		wasm-bindgen-0.2.130 \
+		wasm-bindgen-futures-0.4.80 \
+		wasm-bindgen-macro-0.2.130 \
+		wasm-bindgen-macro-support-0.2.130 \
+		wasm-bindgen-shared-0.2.130 \
+		web-sys-0.3.107 \
 		web-time-1.1.0 \
-		webpki-root-certs-1.0.9 \
+		webpki-root-certs-1.0.12 \
 		winapi-util-0.1.11 \
 		windows-core-0.62.2 \
 		windows-implement-0.60.2 \
@@ -200,14 +201,14 @@ CARGO_CRATES=	android_system_properties-0.1.6 \
 		windows_x86_64_gnullvm-0.52.6 \
 		windows_x86_64_msvc-0.52.6 \
 		writeable-0.6.4 \
-		yoke-0.8.3 \
+		yoke-0.8.4 \
 		yoke-derive-0.8.4 \
 		zerofrom-0.1.8 \
 		zerofrom-derive-0.1.8 \
-		zeroize-1.9.1 \
+		zeroize-1.9.2 \
 		zerotrie-0.2.5 \
-		zerovec-0.11.8 \
-		zerovec-derive-0.11.6 \
+		zerovec-0.11.9 \
+		zerovec-derive-0.11.7 \
 		zmij-1.0.23
 
 OPENSSLINC=	/usr/include
