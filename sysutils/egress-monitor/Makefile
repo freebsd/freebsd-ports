@@ -1,5 +1,5 @@
 PORTNAME=	egress-monitor
-DISTVERSION=	0.0.6
+DISTVERSION=	0.0.7
 CATEGORIES=	sysutils
 
 MAINTAINER=	meka@sys.it.com
