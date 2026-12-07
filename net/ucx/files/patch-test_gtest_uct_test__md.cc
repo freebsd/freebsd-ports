@@ -1,6 +1,6 @@
---- test/gtest/uct/test_md.cc.orig	2026-09-09 16:06:37 UTC
+--- test/gtest/uct/test_md.cc.orig	2026-12-07 03:08:55 UTC
 +++ test/gtest/uct/test_md.cc
-@@ -25,6 +25,7 @@ extern "C" {
+@@ -26,6 +26,7 @@ extern "C" {
  #include <uct/ib/base/ib_md.h>
  #endif
  }

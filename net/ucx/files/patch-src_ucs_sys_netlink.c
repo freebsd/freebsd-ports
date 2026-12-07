@@ -1,4 +1,4 @@
---- src/ucs/sys/netlink.c.orig	2026-09-09 14:48:02 UTC
+--- src/ucs/sys/netlink.c.orig	2026-12-07 03:08:55 UTC
 +++ src/ucs/sys/netlink.c
 @@ -8,6 +8,8 @@
  #include "config.h"
@@ -9,9 +9,9 @@
  #include "netlink.h"
  
  #include <ucs/datastruct/khash.h>
-@@ -384,3 +386,80 @@ int ucs_netlink_is_best_route(int if_index, const stru
- 
-     return (ucs_netlink_max_netmask_len(sa_remote) == netmask_len);
+@@ -418,3 +420,88 @@ void ucs_netlink_foreach_route(int if_index, ucs_netli
+            entry->route_type, arg);
+     }
  }
 +#else
 +
@@ -40,8 +40,7 @@
 +    return UCS_ERR_UNSUPPORTED;
 +}
 +
-+int
-+ucs_netlink_route_exists(int if_index, const struct sockaddr *sa_remote,
++int ucs_netlink_route_exists(int if_index, const struct sockaddr *sa_remote,
 +                         int *netmask_len_p)
 +{
 +    char if_name[IF_NAMESIZE];
@@ -81,12 +80,21 @@
 +    return (remote_ip & mask) == (local_ip & mask);
 +}
 +
-+int
-+ucs_netlink_is_best_route(int if_index, const struct sockaddr *sa_remote)
++int ucs_netlink_route_matches(int if_index, const struct sockaddr *sa_remote,
++				ucs_netlink_route_check_t check_type)
 +{
-+    int netmask_len;
++	int netmask_len;
 +
-+    return ucs_netlink_route_exists(if_index, sa_remote, &netmask_len);
++	/* FreeBSD approximation: only the best-route check is distinguished */
++	(void)check_type;
++	return ucs_netlink_route_exists(if_index, sa_remote, &netmask_len);
 +}
 +
++void ucs_netlink_foreach_route(int if_index, ucs_netlink_route_cb_t cb,
++				void *arg)
++{
++	(void)if_index;
++	(void)cb;
++	(void)arg;
++}
 +#endif

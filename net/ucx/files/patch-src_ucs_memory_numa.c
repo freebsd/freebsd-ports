@@ -1,6 +1,6 @@
---- src/ucs/memory/numa.c.orig	2026-02-04 09:52:46 UTC
+--- src/ucs/memory/numa.c.orig	2026-12-07 02:54:17 UTC
 +++ src/ucs/memory/numa.c
-@@ -20,6 +20,20 @@
+@@ -21,6 +21,20 @@
  #include <sched.h>
  #include <dirent.h>
  

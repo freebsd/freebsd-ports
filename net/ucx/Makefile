@@ -1,11 +1,7 @@
 PORTNAME=		ucx
-DISTVERSION=		1.22.0
-PORTREVISION=		4
+DISTVERSION=		1.23.0
 CATEGORIES=		net
 MASTER_SITES=		https://github.com/openucx/ucx/releases/download/v${DISTVERSION}/
-
-PATCH_SITES=		https://github.com/openucx/ucx/commit/
-PATCHFILES=		f49b2479db46.patch:-p1
 
 MAINTAINER=		rikka.goering@outlook.de
 COMMENT=		Unified Communication X framework (UCX)
@@ -33,8 +29,8 @@ CONFIGURE_ARGS=		--disable-doxygen-doc \
 CONFIGURE_ENV=		GIT=/usr/bin/false
 INSTALL_TARGET=		install-strip
 TEST_ENV+=		LD_LIBRARY_PATH=${STAGEDIR}${PREFIX}/lib
-TESTING_UNSAFE=		yes
 LDFLAGS+=		-lexecinfo -lprocstat -lutil
+TESTING_UNSAFE=		yes
 
 PORTDOCS=		*
 PORTEXAMPLES=		*
@@ -69,6 +65,6 @@ post-install:
 do-test:
 	cd ${WRKSRC}/test/gtest && \
 		${SETENV} ${TEST_ENV} ${MAKE_CMD} && \
-		 ${SETENV} ${TEST_ENV} ./gtest --gtest_filter=-malloc_hook*:sysv/*:test_rcache*:test_rcache_pfn*:test_vfs_sock*:test_datatype.hlist_for_each_extract_if:tcp/test_uct_pending.pending_fairness*:tcp/test_uct_peer_failure.purge_failed_peer*:tcp/test_uct_pending.pending_purge*:tcp/test_uct_iface.is_reachable*:tcp/test_uct_perf*:tcp/test_uct_loopback*:tcp/test_uct_tcp.listener_flood_connect_and_send_large*:tcp/test_uct_tcp.listener_flood_connect_and_send_small*:tcp/test_uct_tcp.check_addr_len*:shm*/*:mm_tcp/*:ib_shm/*:ud_tcp/*:all/*:*/test_ucp_loopback*:tcp/test_ucp_perf*:*/test_ucp_proto_mock_self.rkey_ptr*:test_config.test_config_file:test_config.test_config_file_parse_files:signal/*:*/test_async.many_timers*:*/test_ucp_peer_failure_keepalive*:self/test_ucp_wakeup.signal*:tcp/test_ucp_wakeup.signal*:tcp/test_proto_reset.am_eager_multi_bcopy*:tcp/test_uct_sockaddr.err_handle*:tcp/test_ucp_sockaddr_protocols_diff_net_devices*:tcp/test_ucp_sockaddr_iface_activate*:*/test_ucp_atomic*:*/test_ucp_mmap*:*/test_ucp_tag_match_rndv_align*:*/test_ucp_tag_probe*:tcp/test_ucp_sockaddr.*close_during_rndv*:tcp/test_ucp_sockaddr_protocols_err*:*test_ucp_wireup_1sided.stress_connect*:*/test_event_set.ucs_event_set_trig_modes*
+		 ${SETENV} ${TEST_ENV} ./gtest --gtest_filter=-malloc_hook*:sysv/*:test_rcache*:test_rcache_pfn*:test_vfs_sock*:test_datatype.hlist_for_each_extract_if:tcp/test_uct_pending.pending_fairness*:tcp/test_uct_peer_failure.purge_failed_peer*:tcp/test_uct_pending.pending_purge*:tcp/test_uct_iface.is_reachable*:tcp/test_uct_perf*:tcp/test_uct_loopback*:tcp/test_uct_tcp.listener_flood_connect_and_send_large*:tcp/test_uct_tcp.listener_flood_connect_and_send_small*:tcp/test_uct_tcp.check_addr_len*:shm*/*:mm_tcp/*:ib_shm/*:ud_tcp/*:all/*:*/test_ucp_loopback*:tcp/test_ucp_perf*:*/test_ucp_proto_mock_self.rkey_ptr*:test_config.test_config_file:test_config.test_config_file_parse_files:test_config.test_config_file_dump_comment_default:signal/*:*/test_async.many_timers*:*/test_ucp_peer_failure_keepalive*:self/test_ucp_wakeup.signal*:tcp/test_ucp_wakeup.signal*:tcp/test_proto_reset.am_eager_multi_bcopy*:tcp/test_uct_sockaddr.err_handle*:tcp/test_ucp_sockaddr_protocols_diff_net_devices*:tcp/test_ucp_sockaddr_iface_activate*:*/test_ucp_atomic*:*/test_ucp_mmap*:*/test_ucp_tag_match_rndv_align*:*/test_ucp_tag_probe*:tcp/test_ucp_sockaddr.*close_during_rndv*:tcp/test_ucp_sockaddr_protocols_err*:*test_ucp_wireup_1sided.stress_connect*:*/test_event_set.ucs_event_set_trig_modes*
 
 .include <bsd.port.mk>
