@@ -1,6 +1,6 @@
 PORTNAME=	wandb
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.31.2
+DISTVERSION=	0.31.3
 CATEGORIES=	misc # machine-learning
 #MASTER_SITES=	PYPI # no tests
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -152,6 +152,6 @@ post-install:
 		${MV} ${STAGEDIR}${PREFIX}/bin/wb-${PYTHON_VER} ${STAGEDIR}${PREFIX}/bin/wb; \
 	fi
 
-# tests as of 0.31.2: 3518 passed, 281 skipped, 26 deselected, 4 xfailed, 2 xpassed in 85.13s (0:01:25)
+# tests as of 0.31.3: 3658 passed, 281 skipped, 26 deselected, 4 xfailed, 2 xpassed in 118.96s (0:01:58)
 
 .include <bsd.port.mk>
