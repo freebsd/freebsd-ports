@@ -1,6 +1,5 @@
 PORTNAME=	blake3
-DISTVERSION=	1.0.11
-PORTREVISION=	1
+DISTVERSION=	1.0.12
 CATEGORIES=	security python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -19,36 +18,37 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools-rust>0:devel/py-setuptools-rust
 USES=		cargo python
 USE_PYTHON=	pep517 autoplist pytest
 
-CARGO_CRATES=	arrayvec-0.7.7 \
-		blake3-1.8.7 \
-		cc-1.2.65 \
-		cfg-if-1.0.4 \
-		constant_time_eq-0.4.2 \
-		cpufeatures-0.3.0 \
-		crossbeam-deque-0.8.6 \
-		crossbeam-epoch-0.9.18 \
-		crossbeam-utils-0.8.21 \
-		either-1.16.0 \
-		find-msvc-tools-0.1.9 \
+CARGO_CRATES=	arrayvec-0.7.9 \
+		blake3-1.8.9 \
+		cc-1.13.0 \
+		cfg-if-1.0.5 \
+		constant_time_eq-0.6.2 \
+		cpufeatures-0.3.1 \
+		crossbeam-deque-0.8.8 \
+		crossbeam-epoch-0.9.21 \
+		crossbeam-utils-0.8.23 \
+		either-1.19.0 \
+		find-msvc-tools-0.1.17 \
 		heck-0.5.0 \
 		hex-0.4.3 \
-		libc-0.2.186 \
-		memmap2-0.9.11 \
+		libc-0.2.191 \
+		memmap2-0.9.12 \
 		once_cell-1.21.4 \
-		portable-atomic-1.13.1 \
-		proc-macro2-1.0.106 \
-		pyo3-0.29.2 \
-		pyo3-build-config-0.29.2 \
-		pyo3-ffi-0.29.2 \
-		pyo3-macros-0.29.2 \
-		pyo3-macros-backend-0.29.2 \
-		quote-1.0.46 \
+		portable-atomic-1.15.0 \
+		proc-macro2-1.0.107 \
+		pyo3-0.30.1 \
+		pyo3-build-config-0.30.1 \
+		pyo3-ffi-0.30.1 \
+		pyo3-macros-0.30.1 \
+		pyo3-macros-backend-0.30.1 \
+		quote-1.0.47 \
 		rayon-1.12.0 \
 		rayon-core-1.13.0 \
+		rustversion-1.0.23 \
 		shlex-2.0.1 \
-		syn-2.0.118 \
-		target-lexicon-0.13.5 \
-		unicode-ident-1.0.24
+		syn-3.0.10 \
+		target-lexicon-0.13.6 \
+		unicode-ident-1.0.27
 
 CARGO_BUILD=	no
 CARGO_INSTALL=	no
@@ -59,6 +59,6 @@ TEST_WRKSRC=	${WRKSRC}/tests
 TEST_ARGS=	--disable-plugin-autoload \
 		test_blake3.py
 
-# tests as of 1.0.11: 28 passed in 0.31s
+# tests as of 1.0.12: 28 passed in 0.33s
 
 .include <bsd.port.mk>
