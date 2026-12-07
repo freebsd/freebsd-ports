@@ -1,4 +1,4 @@
---- third_party/blink/renderer/platform/BUILD.gn.orig	2026-10-30 11:54:04 UTC
+--- third_party/blink/renderer/platform/BUILD.gn.orig	2026-12-06 03:33:01 UTC
 +++ third_party/blink/renderer/platform/BUILD.gn
 @@ -186,6 +186,19 @@ group("make_platform_generated") {
    ]
@@ -56,7 +56,7 @@
      "//base:base_static",
      "//base/allocator:buildflags",
      "//build:chromecast_buildflags",
-@@ -2247,7 +2255,6 @@ source_set("blink_platform_unittests_sources") {
+@@ -2257,7 +2265,6 @@ source_set("blink_platform_unittests_sources") {
      "fonts/font_test.cc",
      "fonts/font_test_utilities.cc",
      "fonts/generic_font_family_settings_test.cc",

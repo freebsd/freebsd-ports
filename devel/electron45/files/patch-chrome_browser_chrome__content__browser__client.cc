@@ -1,4 +1,4 @@
---- chrome/browser/chrome_content_browser_client.cc.orig	2026-10-26 21:13:45 UTC
+--- chrome/browser/chrome_content_browser_client.cc.orig	2026-11-30 22:16:15 UTC
 +++ chrome/browser/chrome_content_browser_client.cc
 @@ -642,7 +642,7 @@
  #include "third_party/cros_system_api/switches/chrome_switches.h"
@@ -45,7 +45,7 @@
    // If a user requests Read Aloud audio playbaback through the "Listen to this
    // page" entry point in the context menu, page distillation and TTS engine
    // readiness may take longer than the user gesture timeout. Thus, we allow
-@@ -1614,7 +1614,7 @@ void ChromeContentBrowserClient::RegisterLocalStatePre
+@@ -1628,7 +1628,7 @@ void ChromeContentBrowserClient::RegisterLocalStatePre
    registry->RegisterBooleanPref(prefs::kDataURLWhitespacePreservationEnabled,
                                  true);
    registry->RegisterBooleanPref(prefs::kEnableUnsafeSwiftShader, false);
@@ -54,7 +54,7 @@
    registry->RegisterBooleanPref(prefs::kOutOfProcessSystemDnsResolutionEnabled,
                                  true);
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_ANDROID)
-@@ -2927,7 +2927,9 @@ void ChromeContentBrowserClient::AppendExtraCommandLin
+@@ -2941,7 +2941,9 @@ void ChromeContentBrowserClient::AppendExtraCommandLin
  void ChromeContentBrowserClient::AppendExtraCommandLineSwitches(
      base::CommandLine* command_line,
      int child_process_id) {
@@ -64,7 +64,7 @@
  #if BUILDFLAG(IS_MAC)
    std::unique_ptr<metrics::ClientInfo> client_info =
        GoogleUpdateSettings::LoadMetricsClientInfo();
-@@ -2936,7 +2938,7 @@ void ChromeContentBrowserClient::AppendExtraCommandLin
+@@ -2950,7 +2952,7 @@ void ChromeContentBrowserClient::AppendExtraCommandLin
                                      client_info->client_id);
    }
  #elif BUILDFLAG(IS_POSIX)
@@ -73,7 +73,7 @@
    pid_t pid;
    if (crash_reporter::GetHandlerSocket(nullptr, &pid)) {
      command_line->AppendSwitchASCII(
-@@ -3307,7 +3309,7 @@ void ChromeContentBrowserClient::AppendExtraCommandLin
+@@ -3321,7 +3323,7 @@ void ChromeContentBrowserClient::AppendExtraCommandLin
      }
    }
  
@@ -82,7 +82,7 @@
    // Opt into a hardened stack canary mitigation if it hasn't already been
    // force-disabled.
    if (!browser_command_line.HasSwitch(switches::kChangeStackGuardOnFork)) {
-@@ -4136,7 +4138,7 @@ std::optional<SkColor> GetRootScrollbarThemeColor(WebC
+@@ -4150,7 +4152,7 @@ std::optional<SkColor> GetRootScrollbarThemeColor(WebC
  
  std::optional<SkColor> GetRootScrollbarThemeColor(WebContents* web_contents) {
    bool root_scrollbar_follows_browser_theme = false;
@@ -91,7 +91,7 @@
    root_scrollbar_follows_browser_theme = base::FeatureList::IsEnabled(
        blink::features::kRootScrollbarFollowsBrowserTheme);
  #endif
-@@ -4973,7 +4975,7 @@ void ChromeContentBrowserClient::OverrideWebPreference
+@@ -4987,7 +4989,7 @@ void ChromeContentBrowserClient::OverrideWebPreference
    web_prefs->touch_drag_drop_enabled =
        base::FeatureList::IsEnabled(features::kTouchDragAndDrop);
  
@@ -100,7 +100,7 @@
    web_prefs->touch_dragend_context_menu =
        base::FeatureList::IsEnabled(features::kTouchDragAndDrop);
  #endif
-@@ -5232,7 +5234,7 @@ void ChromeContentBrowserClient::GetAdditionalAllowedS
+@@ -5246,7 +5248,7 @@ void ChromeContentBrowserClient::GetAdditionalAllowedS
    additional_allowed_schemes->push_back(content::kChromeUIScheme);
    additional_allowed_schemes->push_back(content::kChromeUIUntrustedScheme);
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -109,7 +109,7 @@
    additional_allowed_schemes->push_back(webapps::kIsolatedAppScheme);
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) ||
          // BUILDFLAG(IS_CHROMEOS)
-@@ -5286,7 +5288,7 @@ void ChromeContentBrowserClient::GetAdditionalFileSyst
+@@ -5300,7 +5302,7 @@ void ChromeContentBrowserClient::GetAdditionalFileSyst
    }
  }
  
@@ -118,7 +118,7 @@
  void ChromeContentBrowserClient::GetAdditionalMappedFilesForChildProcess(
      const base::CommandLine& command_line,
      int child_process_id,
-@@ -6304,7 +6306,7 @@ ChromeContentBrowserClient::CreateNonNetworkNavigation
+@@ -6318,7 +6320,7 @@ ChromeContentBrowserClient::CreateNonNetworkNavigation
    }
  #endif  // BUILDFLAG(IS_CHROMEOS)
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -127,7 +127,7 @@
    if (scheme == webapps::kIsolatedAppScheme) {
      if (content::AreIsolatedWebAppsEnabled(browser_context) &&
          !browser_context->ShutdownStarted()) {
-@@ -6376,7 +6378,7 @@ void ChromeContentBrowserClient::
+@@ -6390,7 +6392,7 @@ void ChromeContentBrowserClient::
    DCHECK(factories);
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -136,7 +136,7 @@
    if (content::AreIsolatedWebAppsEnabled(browser_context) &&
        !browser_context->ShutdownStarted()) {
      std::optional<url::Origin> app_origin;
-@@ -6422,7 +6424,7 @@ void ChromeContentBrowserClient::
+@@ -6436,7 +6438,7 @@ void ChromeContentBrowserClient::
    DCHECK(factories);
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -145,7 +145,7 @@
    if (content::AreIsolatedWebAppsEnabled(browser_context) &&
        !browser_context->ShutdownStarted()) {
      factories->emplace(webapps::kIsolatedAppScheme,
-@@ -6704,7 +6706,7 @@ void ChromeContentBrowserClient::
+@@ -6718,7 +6720,7 @@ void ChromeContentBrowserClient::
  #endif  // BUILDFLAG(IS_CHROMEOS)
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -154,7 +154,7 @@
    {
      auto* rph = content::RenderProcessHost::FromID(render_process_id);
      content::BrowserContext* browser_context = rph->GetBrowserContext();
-@@ -6823,7 +6825,7 @@ void ChromeContentBrowserClient::WillCreateURLLoaderFa
+@@ -6837,7 +6839,7 @@ void ChromeContentBrowserClient::WillCreateURLLoaderFa
  #endif
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -163,7 +163,7 @@
    // Install the HTTP Header Injection proxying factory.
    enterprise_custom_headers::HttpHeaderInjectionProxyingURLLoaderFactory::
        MaybeProxyRequest(browser_context, factory_builder);
-@@ -6874,7 +6876,7 @@ void ChromeContentBrowserClient::WillCreateURLLoaderFa
+@@ -6888,7 +6890,7 @@ void ChromeContentBrowserClient::WillCreateURLLoaderFa
                          factory_builder, is_for_network_service);
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -172,7 +172,7 @@
    // WARNING: This must be the last wrapper in the chain for
    // TrustedURLLoaderHeaderClient. This ensures that our client is the outermost
    // wrapper of `header_client`, allowing us to apply enterprise headers AFTER
-@@ -6981,7 +6983,7 @@ ChromeContentBrowserClient::GetWebSocketOptions(
+@@ -6995,7 +6997,7 @@ ChromeContentBrowserClient::GetWebSocketOptions(
    options.options = network::mojom::kWebSocketOptionNone;
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -181,16 +181,16 @@
    if (frame) {
      enterprise_custom_headers::MaybeCreateWebSocketHeaderClient(
          frame->GetBrowserContext(), &options.header_client);
-@@ -7389,7 +7391,7 @@ bool ChromeContentBrowserClient::HandleExternalProtoco
-   CHECK(content::BrowserThread::CurrentlyOn(content::BrowserThread::UI));
- 
+@@ -7405,7 +7407,7 @@ bool ChromeContentBrowserClient::HandleExternalProtoco
+   // Direct launch schemes (google-chrome:, chromium:) are not supported on
+   // Android.
  #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \
 -    BUILDFLAG(IS_WIN)
 +    BUILDFLAG(IS_WIN) || BUILDFLAG(IS_BSD)
    // Handle the google-chrome:// scheme (and chromium://).
    // If the scheme is present, we strip it and navigate to the inner URL.
    // This avoids launching a new browser instance via the OS handler.
-@@ -7535,7 +7537,7 @@ bool ChromeContentBrowserClient::HandleWebUI(
+@@ -7561,7 +7563,7 @@ bool ChromeContentBrowserClient::HandleWebUI(
    }
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -199,7 +199,7 @@
  
    // Rewrite chrome://settings/addresses to chrome://settings/contactInfo.
    if (url->SchemeIs(content::kChromeUIScheme) &&
-@@ -7810,7 +7812,7 @@ bool ChromeContentBrowserClient::ShouldRunOutOfProcess
+@@ -7836,7 +7838,7 @@ bool ChromeContentBrowserClient::ShouldRunOutOfProcess
  bool ChromeContentBrowserClient::ShouldRunOutOfProcessSystemDnsResolution() {
  // This enterprise policy is supported on Android, but the feature will not be
  // launched there.
@@ -208,7 +208,7 @@
    // This is possibly called before `g_browser_process` is initialized.
    PrefService* local_state;
    if (g_browser_process) {
-@@ -8225,7 +8227,7 @@ void ChromeContentBrowserClient::
+@@ -8251,7 +8253,7 @@ void ChromeContentBrowserClient::
      GrantAdditionalRequestPrivilegesToWorkerProcess(int child_id,
                                                      const GURL& script_url) {
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -217,7 +217,7 @@
    // IWA Service Workers need to be explicitly granted access to their origin
    // because isolated-app: isn't a web-safe scheme that can be accessed by
    // default.
-@@ -8909,7 +8911,7 @@ base::FilePath ChromeContentBrowserClient::GetChildPro
+@@ -8935,7 +8937,7 @@ base::FilePath ChromeContentBrowserClient::GetChildPro
  base::FilePath ChromeContentBrowserClient::GetChildProcessPath(int flags) {
    // TODO(crbug.com/558598893): Support launching patched renderer binaries on
    // macOS.
