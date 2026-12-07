@@ -1,5 +1,5 @@
 PORTNAME=	xfun
-DISTVERSION=	0.62
+DISTVERSION=	0.63
 CATEGORIES=	misc
 DISTNAME=	${PORTNAME}_${PORTVERSION}
 
@@ -19,7 +19,7 @@ TEST_DEPENDS=	R-cran-curl>0:ftp/R-cran-curl \
 		R-cran-pak>0:devel/R-cran-pak \
 		R-cran-remotes>0:devel/R-cran-remotes \
 		R-cran-rstudioapi>0:devel/R-cran-rstudioapi \
-		R-cran-testit>0:devel/R-cran-testit \
+		R-cran-testit>=1.3:devel/R-cran-testit \
 		R-cran-tinytex>=0.30:print/R-cran-tinytex \
 		R-cran-xml2>0:textproc/R-cran-xml2 \
 		R-cran-yaml>0:textproc/R-cran-yaml \
