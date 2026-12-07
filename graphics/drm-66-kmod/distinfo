@@ -1,3 +1,3 @@
-TIMESTAMP = 1788982113
-SHA256 (freebsd-drm-kmod-6.6.25-drm_v6.6.25_14_GH0.tar.gz) = 7239e96b0f61e50f099aa08bd5de8507fb9357baea81462a3337d361ed4fbbea
-SIZE (freebsd-drm-kmod-6.6.25-drm_v6.6.25_14_GH0.tar.gz) = 38488401
+TIMESTAMP = 1796637457
+SHA256 (freebsd-drm-kmod-6.6.25-drm_v6.6.25_15_GH0.tar.gz) = c8c6179e8910420471844a4de5f4ade1ea8d59b32509f32676b02abf3582076f
+SIZE (freebsd-drm-kmod-6.6.25-drm_v6.6.25_15_GH0.tar.gz) = 38489460

@@ -1,6 +1,6 @@
 PORTNAME=	drm-66-kmod
 PORTVERSION=	${DRM_KMOD_DISTVERSION}
-PORTREVISION=	11
+PORTREVISION=	12
 CATEGORIES=	graphics kld
 
 .include "Makefile.version"
