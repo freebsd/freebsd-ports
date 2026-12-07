@@ -1,7 +1,7 @@
 %%DATADIR%%/README.markdown
-%%DATADIR%%/data/default.conf
 %%DATADIR%%/data/FrontPage.page
 %%DATADIR%%/data/Help.page
+%%DATADIR%%/data/default.conf
 %%DATADIR%%/data/markup.DocBook
 %%DATADIR%%/data/markup.HTML
 %%DATADIR%%/data/markup.LaTeX
@@ -52,7 +52,6 @@
 %%DATADIR%%/data/static/js/jquery-ui.tabs-1.6rc2.js
 %%DATADIR%%/data/static/js/jquery.hotkeys-0.7.9.js
 %%DATADIR%%/data/static/js/jquery.hotkeys-0.7.9.min.js
-%%DATADIR%%/data/static/js/MathMLinHTML.js
 %%DATADIR%%/data/static/js/preview.js
 %%DATADIR%%/data/static/js/search.js
 %%DATADIR%%/data/static/js/uploadForm.js
