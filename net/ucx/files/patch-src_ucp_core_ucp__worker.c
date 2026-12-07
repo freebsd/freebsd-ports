@@ -1,4 +1,4 @@
---- src/ucp/core/ucp_worker.c.orig	2026-09-09 02:32:02 UTC
+--- src/ucp/core/ucp_worker.c.orig	2026-12-07 02:54:17 UTC
 +++ src/ucp/core/ucp_worker.c
 @@ -9,6 +9,8 @@
  #  include "config.h"
@@ -88,7 +88,7 @@
      }
  }
  
-@@ -424,12 +464,24 @@ static ucs_status_t ucp_worker_wakeup_signal_fd(ucp_wo
+@@ -430,12 +470,24 @@ static ucs_status_t ucp_worker_wakeup_signal_fd(ucp_wo
  static ucs_status_t ucp_worker_wakeup_signal_fd(ucp_worker_h worker)
  {
      uint64_t dummy = 1;
@@ -115,7 +115,7 @@
          if (ret == sizeof(dummy)) {
              return UCS_OK;
          } else if (ret == -1) {
-@@ -3501,7 +3553,7 @@ void ucp_worker_print_info(ucp_worker_h worker, FILE *
+@@ -3589,7 +3641,7 @@ void ucp_worker_print_info(ucp_worker_h worker, FILE *
      UCP_WORKER_THREAD_CS_EXIT_CONDITIONAL(worker);
  }
  
@@ -124,7 +124,7 @@
  ucp_worker_keepalive_timerfd_init(ucp_worker_h worker)
  {
      ucs_time_t ka_interval = worker->context->config.ext.keepalive_interval;
-@@ -3511,14 +3563,18 @@ ucp_worker_keepalive_timerfd_init(ucp_worker_h worker)
+@@ -3599,14 +3651,18 @@ ucp_worker_keepalive_timerfd_init(ucp_worker_h worker)
  
      if (!(worker->context->config.features & UCP_FEATURE_WAKEUP) ||
          (worker->keepalive.timerfd >= 0)) {
@@ -147,7 +147,7 @@
      }
  
      ucs_assert(ka_interval > 0);
-@@ -3538,10 +3594,11 @@ ucp_worker_keepalive_timerfd_init(ucp_worker_h worker)
+@@ -3626,10 +3682,11 @@ ucp_worker_keepalive_timerfd_init(ucp_worker_h worker)
      ucp_worker_wakeup_ctl_fd(worker, UCP_WORKER_EPFD_OP_ADD,
                               worker->keepalive.timerfd);
  
@@ -160,7 +160,7 @@
  }
  
  static UCS_F_ALWAYS_INLINE void
-@@ -3704,6 +3761,7 @@ void ucp_worker_keepalive_add_ep(ucp_ep_h ep)
+@@ -3792,6 +3849,7 @@ void ucp_worker_keepalive_add_ep(ucp_ep_h ep)
  void ucp_worker_keepalive_add_ep(ucp_ep_h ep)
  {
      ucp_worker_h worker = ep->worker;
@@ -168,7 +168,7 @@
  
      if (ucp_ep_config(ep)->key.keepalive_lane == UCP_NULL_LANE) {
          ucs_trace("ep %p flags 0x%x cfg_index %d err_mode %d: keepalive lane"
-@@ -3712,7 +3770,12 @@ void ucp_worker_keepalive_add_ep(ucp_ep_h ep)
+@@ -3800,7 +3858,12 @@ void ucp_worker_keepalive_add_ep(ucp_ep_h ep)
          return;
      }
  

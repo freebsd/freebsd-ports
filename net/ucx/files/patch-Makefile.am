@@ -1,6 +1,6 @@
---- Makefile.am.orig	2026-09-09 00:55:51 UTC
+--- Makefile.am.orig	2026-12-07 02:54:17 UTC
 +++ Makefile.am
-@@ -55,8 +55,10 @@ SUBDIRS += \
+@@ -57,8 +57,10 @@ SUBDIRS += \
  	cmake \
  	config
  

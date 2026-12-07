@@ -1,6 +1,6 @@
---- src/uct/base/uct_iface.c.orig	2026-09-09 16:00:25 UTC
+--- src/uct/base/uct_iface.c.orig	2026-12-07 02:54:17 UTC
 +++ src/uct/base/uct_iface.c
-@@ -1053,6 +1053,11 @@ int uct_iface_local_is_reachable(uct_iface_local_addr_
+@@ -1062,6 +1062,11 @@ int uct_iface_local_is_reachable(uct_iface_local_addr_
                                   ucs_sys_namespace_type_t sys_ns_type,
                                   const uct_iface_is_reachable_params_t *params)
  {
@@ -12,7 +12,7 @@
      uct_iface_local_addr_ns_t my_addr = {};
  
      uct_iface_get_local_address(&my_addr, sys_ns_type);
-@@ -1080,6 +1085,7 @@ int uct_iface_local_is_reachable(uct_iface_local_addr_
+@@ -1089,6 +1094,7 @@ int uct_iface_local_is_reachable(uct_iface_local_addr_
          return 0;
      }
      return 1;

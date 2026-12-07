@@ -1,6 +1,6 @@
---- configure.ac.orig	2026-09-09 00:44:04 UTC
+--- configure.ac.orig	2026-12-07 02:54:17 UTC
 +++ configure.ac
-@@ -122,7 +122,38 @@ AC_FUNC_STRERROR_R
+@@ -127,7 +127,38 @@ AC_FUNC_STRERROR_R
  AC_C_RESTRICT
  AC_FUNC_STRERROR_R
  

@@ -1,4 +1,4 @@
---- src/ucs/sys/sys.c.orig	2026-09-12 01:59:18 UTC
+--- src/ucs/sys/sys.c.orig	2026-12-07 02:54:17 UTC
 +++ src/ucs/sys/sys.c
 @@ -23,16 +23,29 @@
  #include <ucm/util/sys.h>
@@ -94,7 +94,7 @@
  }
  
  static uint64_t __sumup_host_name(unsigned prime_index)
-@@ -699,6 +753,22 @@ size_t ucs_get_memfree_size()
+@@ -708,6 +762,22 @@ size_t ucs_get_memfree_size()
  {
      ssize_t mem_free;
  
@@ -117,7 +117,7 @@
      mem_free = ucs_get_meminfo_entry("MemFree", 1);
      if (mem_free == -1) {
          mem_free = UCS_DEFAULT_MEM_FREE;
-@@ -707,12 +777,16 @@ size_t ucs_get_memfree_size()
+@@ -716,12 +786,16 @@ size_t ucs_get_memfree_size()
      }
  
      return mem_free;
@@ -134,7 +134,7 @@
      /* Cache the huge page size value */
      if (huge_page_size == 0) {
          huge_page_size = ucs_get_meminfo_entry("Hugepagesize", 1);
-@@ -724,6 +798,7 @@ ssize_t ucs_get_huge_page_size()
+@@ -733,6 +807,7 @@ ssize_t ucs_get_huge_page_size()
      }
  
      return huge_page_size;
@@ -142,7 +142,7 @@
  }
  
  static ssize_t ucs_get_huge_pages_count()
-@@ -777,6 +852,17 @@ size_t ucs_get_shmmax()
+@@ -786,6 +861,17 @@ size_t ucs_get_shmmax()
  #define UCS_PROC_SYS_SHMMAX_FILE "/proc/sys/kernel/shmmax"
  size_t ucs_get_shmmax()
  {
@@ -160,7 +160,7 @@
      ucs_status_t status;
      long size;
  
-@@ -787,12 +873,17 @@ size_t ucs_get_shmmax()
+@@ -796,12 +882,17 @@ size_t ucs_get_shmmax()
      }
  
      return size;
@@ -178,7 +178,7 @@
      unsigned long new_used_ids;
      unsigned long new_shm_tot;
      struct shm_info shm_info;
-@@ -824,6 +915,7 @@ static void ucs_sysv_shmget_error_check_ENOSPC(size_t 
+@@ -833,6 +924,7 @@ static void ucs_sysv_shmget_error_check_ENOSPC(size_t 
                   " limit in /proc/sys/kernel/shmall (=%lu)",
                   new_shm_tot, ipc_info->shmall);
      }
@@ -186,7 +186,7 @@
  }
  
  ucs_status_t ucs_sys_get_proc_cap(uint32_t *effective)
-@@ -884,6 +976,14 @@ static void ucs_sysv_shmget_format_error(size_t alloc_
+@@ -893,6 +985,14 @@ static void ucs_sysv_shmget_format_error(size_t alloc_
                                           const char *alloc_name, int sys_errno,
                                           char *buf, size_t max)
  {
@@ -201,7 +201,7 @@
      struct shminfo ipc_info;
      char *p, *endp, *errp;
      int ret;
-@@ -921,6 +1021,7 @@ static void ucs_sysv_shmget_format_error(size_t alloc_
+@@ -930,6 +1030,7 @@ static void ucs_sysv_shmget_format_error(size_t alloc_
      if (p == errp) {
          snprintf(p, endp - p, ", please check shared memory limits by 'ipcs -l'");
      }
@@ -209,7 +209,7 @@
  }
  
  ucs_status_t ucs_sysv_alloc(size_t *size, size_t max_size, void **address_p,
-@@ -1315,11 +1416,44 @@ void *ucs_sys_realloc(void *old_ptr, size_t old_length
+@@ -1324,11 +1425,44 @@ void *ucs_sys_realloc(void *old_ptr, size_t old_length
  {
      void *ptr;
  
@@ -255,7 +255,7 @@
                               MAP_PRIVATE|MAP_ANONYMOUS, -1, 0ul);
          if (ptr == MAP_FAILED) {
              ucs_log_fatal_error("mmap(NULL, %zu, READ|WRITE, PRIVATE|ANON) failed: %m",
-@@ -1328,7 +1462,7 @@ void *ucs_sys_realloc(void *old_ptr, size_t old_length
+@@ -1337,7 +1471,7 @@ void *ucs_sys_realloc(void *old_ptr, size_t old_length
          }
      } else {
          old_length = ucs_align_up_pow2(old_length, ucs_get_page_size());
@@ -264,7 +264,7 @@
                               MREMAP_MAYMOVE);
          if (ptr == MAP_FAILED) {
              ucs_log_fatal_error("mremap(%p, %zu, %zu, MAYMOVE) failed: %m",
-@@ -1338,6 +1472,13 @@ void *ucs_sys_realloc(void *old_ptr, size_t old_length
+@@ -1347,6 +1481,13 @@ void *ucs_sys_realloc(void *old_ptr, size_t old_length
      }
  
      return ptr;
@@ -278,7 +278,7 @@
  }
  
  void ucs_sys_free(void *ptr, size_t length)
-@@ -1345,11 +1486,19 @@ void ucs_sys_free(void *ptr, size_t length)
+@@ -1354,11 +1495,19 @@ void ucs_sys_free(void *ptr, size_t length)
      int ret;
  
      if (ptr != NULL) {
@@ -299,7 +299,7 @@
      }
  }
  
-@@ -1419,12 +1568,32 @@ ucs_status_t ucs_sys_pthread_getaffinity(ucs_sys_cpuse
+@@ -1428,12 +1577,32 @@ ucs_status_t ucs_sys_pthread_getaffinity(ucs_sys_cpuse
  
  ucs_status_t ucs_sys_pthread_getaffinity(ucs_sys_cpuset_t *cpuset)
  {
@@ -332,7 +332,7 @@
  }
  
  void ucs_sys_cpuset_copy(ucs_cpu_set_t *dst, const ucs_sys_cpuset_t *src)
-@@ -1494,6 +1663,10 @@ ucs_status_t ucs_sys_get_boot_id(uint64_t *high, uint6
+@@ -1503,6 +1672,10 @@ ucs_status_t ucs_sys_get_boot_id(uint64_t *high, uint6
  
      static ucs_init_once_t init_once = UCS_INIT_ONCE_INITIALIZER;
      static ucs_status_t status       = UCS_ERR_IO_ERROR;
@@ -343,7 +343,7 @@
      char bootid_str[256];
      ssize_t size;
      uint32_t v1;
-@@ -1503,8 +1676,17 @@ ucs_status_t ucs_sys_get_boot_id(uint64_t *high, uint6
+@@ -1512,8 +1685,17 @@ ucs_status_t ucs_sys_get_boot_id(uint64_t *high, uint6
      uint8_t v5[6];
      int res;
      int i;
@@ -361,7 +361,7 @@
          size = ucs_read_file_str(bootid_str, sizeof(bootid_str), 1,
                                   "%s", UCS_PROCESS_BOOTID_FILE);
          if (size <= 0) {
-@@ -1524,6 +1706,7 @@ ucs_status_t ucs_sys_get_boot_id(uint64_t *high, uint6
+@@ -1533,6 +1715,7 @@ ucs_status_t ucs_sys_get_boot_id(uint64_t *high, uint6
                  boot_id.high |= (uint64_t)v5[i] << (16 + (i * 8));
              }
          }
@@ -369,7 +369,7 @@
      }
  
      if (status == UCS_OK) {
-@@ -1601,7 +1784,8 @@ ucs_status_t ucs_pthread_create(pthread_t *thread_id_p
+@@ -1610,7 +1793,8 @@ ucs_status_t ucs_pthread_create(pthread_t *thread_id_p
  
      ret = pthread_create(&thread_id, NULL, start_routine, arg);
      if (ret != 0) {
@@ -379,7 +379,7 @@
          return UCS_ERR_IO_ERROR;
      }
  
-@@ -1630,6 +1814,52 @@ unsigned long ucs_sys_get_proc_create_time(pid_t pid)
+@@ -1639,6 +1823,52 @@ unsigned long ucs_sys_get_proc_create_time(pid_t pid)
  
  unsigned long ucs_sys_get_proc_create_time(pid_t pid)
  {
@@ -432,7 +432,7 @@
      char stat[1024];
      char *start_str;
      ssize_t size;
-@@ -1658,6 +1888,7 @@ err:
+@@ -1667,6 +1897,7 @@ err:
      ucs_debug("failed to scan "UCS_PROCCESS_STAT_FMT, pid);
  err:
      return 0ul;

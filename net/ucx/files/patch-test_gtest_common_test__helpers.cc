@@ -1,6 +1,6 @@
---- test/gtest/common/test_helpers.cc.orig	2026-09-09 16:59:33 UTC
+--- test/gtest/common/test_helpers.cc.orig	2026-12-07 03:08:55 UTC
 +++ test/gtest/common/test_helpers.cc
-@@ -14,8 +14,18 @@
+@@ -15,8 +15,18 @@
  #include <ucs/config/parser.h>
  
  #include <unistd.h>
@@ -19,7 +19,7 @@
  extern "C" {
  // On some platforms users have to declare environ explicitly
  extern char** environ;
-@@ -504,7 +514,7 @@ std::vector<std::string> read_dir(const std::string &p
+@@ -505,7 +515,7 @@ std::vector<std::string> read_dir(const std::string &p
  
      dir = opendir(path.c_str());
      if (dir == NULL) {
@@ -28,7 +28,7 @@
      }
  
      for (entry = readdir(dir); entry != NULL; entry = readdir(dir)) {
-@@ -513,7 +523,6 @@ std::vector<std::string> read_dir(const std::string &p
+@@ -514,7 +524,6 @@ std::vector<std::string> read_dir(const std::string &p
          }
      }
  
@@ -36,7 +36,7 @@
      closedir(dir);
      return result;
  }
-@@ -521,6 +530,42 @@ std::set<int> get_open_fds()
+@@ -522,6 +531,42 @@ std::set<int> get_open_fds()
  std::set<int> get_open_fds()
  {
      std::set<int> fds;
@@ -79,7 +79,7 @@
      DIR *dir = opendir("/proc/self/fd");
      if (dir == NULL) {
          ucs_fatal("failed to open /proc/self/fd");
-@@ -542,11 +587,54 @@ std::set<int> get_open_fds()
+@@ -543,11 +588,54 @@ std::set<int> get_open_fds()
          }
      }
      closedir(dir);
@@ -134,7 +134,7 @@
      char path[64], link[PATH_MAX];
      const size_t max_len = sizeof(link) - 1;
  
-@@ -559,6 +647,7 @@ std::string readlink_proc_fd(int fd)
+@@ -560,6 +648,7 @@ std::string readlink_proc_fd(int fd)
  
      link[len] = '\0';
      return std::string(link);

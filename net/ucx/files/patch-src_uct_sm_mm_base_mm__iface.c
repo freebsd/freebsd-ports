@@ -1,4 +1,4 @@
---- src/uct/sm/mm/base/mm_iface.c.orig	2026-09-14 16:39:41 UTC
+--- src/uct/sm/mm/base/mm_iface.c.orig	2026-12-07 02:54:17 UTC
 +++ src/uct/sm/mm/base/mm_iface.c
 @@ -19,6 +19,9 @@
  #include <ucs/async/async.h>
@@ -33,7 +33,7 @@
  }
  
  void uct_mm_iface_release_desc(uct_recv_desc_t *self, void *desc)
-@@ -680,6 +691,10 @@ static ucs_status_t uct_mm_iface_create_signal_fd(uct_
+@@ -681,6 +692,10 @@ static ucs_status_t uct_mm_iface_create_signal_fd(uct_
      ucs_status_t status;
      socklen_t addrlen;
      struct sockaddr_un bind_addr;
@@ -44,7 +44,7 @@
      int ret;
  
      /* Create a UNIX domain socket to send and receive wakeup signal from remote processes */
-@@ -699,10 +714,33 @@ static ucs_status_t uct_mm_iface_create_signal_fd(uct_
+@@ -700,10 +715,33 @@ static ucs_status_t uct_mm_iface_create_signal_fd(uct_
      /* Bind the signal socket to automatic address */
      bind_addr.sun_family = AF_UNIX;
      memset(bind_addr.sun_path, 0, sizeof(bind_addr.sun_path));
@@ -78,7 +78,7 @@
          goto err_close;
      }
  
-@@ -717,6 +755,11 @@ static ucs_status_t uct_mm_iface_create_signal_fd(uct_
+@@ -718,6 +756,11 @@ static ucs_status_t uct_mm_iface_create_signal_fd(uct_
      if (ret < 0) {
          ucs_error("Failed to retrieve unix domain socket address: %m");
          status = UCS_ERR_IO_ERROR;
@@ -90,7 +90,7 @@
          goto err_close;
      }
  
-@@ -903,6 +946,17 @@ static UCS_CLASS_CLEANUP_FUNC(uct_mm_iface_t)
+@@ -904,6 +947,17 @@ static UCS_CLASS_CLEANUP_FUNC(uct_mm_iface_t)
  
      ucs_mpool_put(self->last_recv_desc);
      ucs_mpool_cleanup(&self->recv_desc_mp, 1);
