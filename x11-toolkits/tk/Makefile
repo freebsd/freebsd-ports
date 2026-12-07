@@ -51,6 +51,7 @@ MAN_SUFFIX=	${PORTNAME}
 
 DEMOS_INSTALL_TARGET=	install-demos
 TKMAN_INSTALL_TARGET=	install-doc
+TKMAN_MAKE_ARGS_OFF=	INSTALL_DOC_TARGETS=""
 
 .if defined(WITH_DEBUG)
 CONFIGURE_ARGS+=--enable-symbols
@@ -73,6 +74,8 @@ post-patch:
 		-e 's|strip -x|strip --strip-unneeded|' \
 		-e 's|TCL_BUILD_LIB_SPEC|TCL_LIB_SPEC|' \
 		${WRKSRC}/Makefile.in
+
+post-patch-TKMAN-on:
 	${REINPLACE_CMD} \
 		-e '/Target=/s|.$$Section$$Suffix|$$Suffix.$$Section|' \
 		${WRKSRC}/installManPage
