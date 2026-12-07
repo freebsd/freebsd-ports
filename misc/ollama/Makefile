@@ -1,6 +1,6 @@
 PORTNAME=	ollama
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.40.17
+DISTVERSION=	0.40.21
 CATEGORIES=	misc # machine-learning
 
 ## Q: Why does misc/ollama use the fork yurivict/ollama ?
@@ -40,10 +40,10 @@ GO_MODULE=	github.com/yurivict/${PORTNAME} # fork with FreeBSD patches
 GO_TARGET=	.
 GO_ENV+=	CGO_CXXFLAGS="${CXXFLAGS}"
 
-LLAMA_CPP_VERSION=	b12257	# from the LLAMA_CPP_VERSION file in the llama.cpp repo
+LLAMA_CPP_VERSION=	b12973	# from the LLAMA_CPP_VERSION file in the llama.cpp repo
 LLAMA_CPP_UI_VERSION=	b11738
-LLAMA_CPP_SO_VERSION=	0.9.0
-GGML_SO_VERSION=	0.29.0
+LLAMA_CPP_SO_VERSION=	1.1.0
+GGML_SO_VERSION=	1.1.1
 MLX_CORE_VERSION=	0.31.2
 MLX_C_VERSION=		fba4470b89073180056c9ea46c443051375f7399
 JSON_VERSION=		3.11.3
@@ -64,10 +64,10 @@ CPU_DESC=		Build CPU backend shared libraries for various SIMD instruction sets
 CPU_PLIST_FILES=	lib/ollama/llama-server \
 			lib/ollama/llama-quantize \
 			lib/ollama/libggml-base.so \
-			lib/ollama/libggml-base.so.0 \
+			lib/ollama/libggml-base.so.${GGML_SO_VERSION:R:R} \
 			lib/ollama/libggml-base.so.${GGML_SO_VERSION} \
 			lib/ollama/libggml.so \
-			lib/ollama/libggml.so.0 \
+			lib/ollama/libggml.so.${GGML_SO_VERSION:R:R} \
 			lib/ollama/libggml.so.${GGML_SO_VERSION} \
 			lib/ollama/libllama-common.so \
 			lib/ollama/libllama-common.so.${LLAMA_CPP_SO_VERSION:R:R} \
@@ -224,15 +224,15 @@ post-install-CPU-on:
 	${INSTALL_LIB} ${WRKSRC}/build/lib/ollama/libggml-base.so.${GGML_SO_VERSION} \
 		${STAGEDIR}${PREFIX}/lib/ollama/
 	${LN} -sf libggml-base.so.${GGML_SO_VERSION} \
-		${STAGEDIR}${PREFIX}/lib/ollama/libggml-base.so.0
-	${LN} -sf libggml-base.so.0 \
+		${STAGEDIR}${PREFIX}/lib/ollama/libggml-base.so.${GGML_SO_VERSION:R:R}
+	${LN} -sf libggml-base.so.${GGML_SO_VERSION:R:R} \
 		${STAGEDIR}${PREFIX}/lib/ollama/libggml-base.so
-	# versioned libggml
+	# versioned libggml (XXX why is this needed to be done manually?)
 	${INSTALL_LIB} ${WRKSRC}/build/lib/ollama/libggml.so.${GGML_SO_VERSION} \
 		${STAGEDIR}${PREFIX}/lib/ollama/
 	${LN} -sf libggml.so.${GGML_SO_VERSION} \
-		${STAGEDIR}${PREFIX}/lib/ollama/libggml.so.0
-	${LN} -sf libggml.so.0 \
+		${STAGEDIR}${PREFIX}/lib/ollama/libggml.so.${GGML_SO_VERSION:R:R}
+	${LN} -sf libggml.so.${GGML_SO_VERSION:R:R} \
 		${STAGEDIR}${PREFIX}/lib/ollama/libggml.so
 	# versioned libllama-common
 	${INSTALL_LIB} ${WRKSRC}/build/lib/ollama/libllama-common.so.${LLAMA_CPP_SO_VERSION} \
@@ -248,12 +248,12 @@ post-install-CPU-on:
 		${STAGEDIR}${PREFIX}/lib/ollama/libllama.so.${LLAMA_CPP_SO_VERSION:R:R}
 	${LN} -sf libllama.so.${LLAMA_CPP_SO_VERSION:R:R} \
 		${STAGEDIR}${PREFIX}/lib/ollama/libllama.so
-	# versioned libmtmd
+	# versioned libmtmd (XXX why is this needed to be done manually?))
 	${INSTALL_LIB} ${WRKSRC}/build/lib/ollama/libmtmd.so.${LLAMA_CPP_SO_VERSION} \
 		${STAGEDIR}${PREFIX}/lib/ollama/
 	${LN} -sf libmtmd.so.${LLAMA_CPP_SO_VERSION} \
-		${STAGEDIR}${PREFIX}/lib/ollama/libmtmd.so.0
-	${LN} -sf libmtmd.so.0 \
+		${STAGEDIR}${PREFIX}/lib/ollama/libmtmd.so.${LLAMA_CPP_SO_VERSION:R:R}
+	${LN} -sf libmtmd.so.${LLAMA_CPP_SO_VERSION:R:R} \
 		${STAGEDIR}${PREFIX}/lib/ollama/libmtmd.so
 	# unversioned impl libs needed at runtime by llama-server and llama-quantize
 	${INSTALL_LIB} ${WRKSRC}/build/lib/ollama/libllama-server-impl.so \
