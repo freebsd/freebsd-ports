@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "@getpaseo/cli": "0.19.1"
+    "@getpaseo/cli": "0.19.3"
   }
 }
