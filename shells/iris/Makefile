@@ -1,6 +1,6 @@
 PORTNAME=	iris
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.8.1
+DISTVERSION=	0.8.2
 CATEGORIES=	shells
 
 MAINTAINER=	tagattie@FreeBSD.org
@@ -14,7 +14,7 @@ USES=		go:modules
 
 GO_MODULE=	github.com/versenilvis/iris
 GO_TARGET=	./cmd/iris
-GO_LDFLAGS=	-w -X github.com/versenilvis/iris/root.Version=${DISTVERSION}
+GO_LDFLAGS=	-w -X ${GO_MODULE}/root.Version=${DISTVERSION}
 
 PLIST_FILES=	bin/${PORTNAME}
 PORTDOCS=	README.md
