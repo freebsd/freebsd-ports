@@ -9,8 +9,10 @@
 #
 # freediameterd_enable (bool):  Set to NO by default.
 #                               Set it to YES to enable freediameterd.
+# freediameterd_config (str):   Set to %%PREFIX%%/etc/freeDiameter/freeDiameter.conf
+#                               by default.
 # freediameterd_flags (str):    Set to "" by default.
-#                               Extra flags passed to start command.
+#                               Extra flags passed to freeDiameterd.
 
 . /etc/rc.subr
 
@@ -21,25 +23,12 @@ desc="The freeDiameter daemon"
 load_rc_config $name
 
 : ${freediameterd_enable:=NO}
+: ${freediameterd_config:=%%PREFIX%%/etc/freeDiameter/freeDiameter.conf}
 
-command=%%PREFIX%%/sbin/freeDiameterd
 pidfile=/var/run/${name}.pid
-
-start_cmd=freediameterd_start
-stop_postcmd="[ -f ${pidfile} ] && /bin/rm -f ${pidfile}"
-
-freediameterd_start()
-{
-	pid=$(check_pidfile $pidfile $command)
-
-	if [ -n "${pid}" ]; then
-		echo "Already running? (pid=${pid})"
-		return 1
-	fi
-
-	echo "Starting ${name}."
-	( /usr/sbin/daemon -c -p ${pidfile} ${command} ${freediameterd_flags} 2>&1 ) | \
-		/usr/bin/logger -t "`basename ${command}`[`/bin/cat ${pidfile} 2>/dev/null`]" -p daemon.notice &
-}
+procname=%%PREFIX%%/bin/freeDiameterd
+command=/usr/sbin/daemon
+command_args="-p ${pidfile} ${procname} -s -c ${freediameterd_config} ${freediameterd_flags}"
+required_files=${freediameterd_config}
 
 run_rc_command "$1"
