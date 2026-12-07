@@ -1,3 +1,318 @@
+  <vuln vid="299209ee-f235-11f1-9efa-bc241121aa0a">
+    <topic>FreeBSD -- Use-after-free via process generation counter wraparound</topic>
+    <affects>
+      <package>
+	<name>FreeBSD-kernel</name>
+	<range><ge>15.1</ge><lt>15.1_8</lt></range>
+	<range><ge>14.5</ge><lt>14.5_5</lt></range>
+	<range><ge>14.4</ge><lt>14.4_14</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<h1>Problem Description:</h1>
+	  <p>The generation counter could wrap around.  A thread sleeping
+	  in the kernel could retain an old counter value indefinitely, so
+	  after a wraparound its stale value could appear current.  setrlimit(2)
+	  relied on this comparison to decide which references to release,
+	  and could free a set of resource limits that was still in use.</p>
+	<h1>Impact:</h1>
+	  <p>An unprivileged local user may be able to exploit the resulting
+	  use-after-free to escalate privileges.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-127763</cvename>
+      <freebsdsa>SA-26:104.proc</freebsdsa>
+    </references>
+    <dates>
+      <discovery>2026-12-02</discovery>
+      <entry>2026-12-07</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="025966e8-f235-11f1-9efa-bc241121aa0a">
+    <topic>FreeBSD -- Use-after-free via ptrace(PT_SC_REMOTE) and execve(2)</topic>
+    <affects>
+      <package>
+	<name>FreeBSD-kernel</name>
+	<range><ge>15.1</ge><lt>15.1_8</lt></range>
+	<range><ge>14.5</ge><lt>14.5_5</lt></range>
+	<range><ge>14.4</ge><lt>14.4_14</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<h1>Problem Description:</h1>
+	  <p>While a traced process was stopped to report a signal, the
+	  debugger could use PT_SC_REMOTE to make it call execve(2), which
+	  may replace the process's signal handling state and allow the old
+	  state to be freed.  The kernel's signal processing code did not
+	  account for this and continued to use the old state once the process
+	  resumed.</p>
+	<h1>Impact:</h1>
+	  <p>An unprivileged local user may be able to exploit the resulting
+	  use-after-free to escalate privileges.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-127758</cvename>
+      <freebsdsa>SA-26:103.ptrace</freebsdsa>
+    </references>
+    <dates>
+      <discovery>2026-12-02</discovery>
+      <entry>2026-12-07</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="db68a5fa-f234-11f1-9efa-bc241121aa0a">
+    <topic>FreeBSD -- Privilege escalation via listen(2) race on TCP sockets</topic>
+    <affects>
+      <package>
+	<name>FreeBSD-kernel</name>
+	<range><ge>15.1</ge><lt>15.1_8</lt></range>
+	<range><ge>14.5</ge><lt>14.5_5</lt></range>
+	<range><ge>14.4</ge><lt>14.4_14</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<h1>Problem Description:</h1>
+	  <p>listen(2) permitted a socket to become a listening socket after
+	  it had been disconnected.  However, TCP may continue to operate on
+	  a socket's data buffers for some time after marking it disconnected,
+	  for example while handling shutdown(2).  A concurrent call to
+	  listen(2) could thus cause TCP to operate on the connection queue
+	  as if it were a data buffer.</p>
+	<h1>Impact:</h1>
+	  <p>An unprivileged local user may be able to exploit the resulting
+	  memory corruption to escalate privileges.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-127762</cvename>
+      <freebsdsa>SA-26:102.socket</freebsdsa>
+    </references>
+    <dates>
+      <discovery>2026-12-02</discovery>
+      <entry>2026-12-07</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="b4a5863b-f234-11f1-9efa-bc241121aa0a">
+    <topic>FreeBSD -- Use-after-free when changing another process's limits</topic>
+    <affects>
+      <package>
+	<name>FreeBSD-kernel</name>
+	<range><ge>15.1</ge><lt>15.1_8</lt></range>
+	<range><ge>14.5</ge><lt>14.5_5</lt></range>
+	<range><ge>14.4</ge><lt>14.4_14</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<h1>Problem Description:</h1>
+	  <p>When a process changed its own limits, the kernel switched the
+	  calling thread to the new limits immediately and released two
+	  references to the old ones: the process's and the calling thread's.
+	  The kernel did not check that the target was the calling thread's
+	  own process, so this path could also be taken when changing another
+	  process's limits.  The target's old limits could then be freed while
+	  one of its threads still referenced them.</p>
+	<h1>Impact:</h1>
+	  <p>An unprivileged local user may be able to exploit the resulting
+	  use-after-free to escalate privileges.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-127760</cvename>
+      <freebsdsa>SA-26:101.setrlimit</freebsdsa>
+    </references>
+    <dates>
+      <discovery>2026-12-02</discovery>
+      <entry>2026-12-07</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="8d2e5764-f234-11f1-9efa-bc241121aa0a">
+    <topic>FreeBSD -- Use-after-free via MSG_PEEK on unix(4) datagram sockets</topic>
+    <affects>
+      <package>
+	<name>FreeBSD-kernel</name>
+	<range><ge>15.1</ge><lt>15.1_8</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<h1>Problem Description:</h1>
+	  <p>When a datagram on a unix(4) socket was received with MSG_PEEK,
+	  the kernel moved it out of the receive queue but left it linked to
+	  the next queued datagram.  That datagram could later be freed, for
+	  example when the sending socket was closed, but the garbage collector
+	  still followed the stale link when scanning the socket.  The collector
+	  would then access freed memory and could reclaim a socket that was
+	  still in use.</p>
+	<h1>Impact:</h1>
+	  <p>An unprivileged local user may be able to exploit the resulting
+	  use-after-free to escalate privileges.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-127759</cvename>
+      <freebsdsa>SA-26:100.unix</freebsdsa>
+    </references>
+    <dates>
+      <discovery>2026-12-02</discovery>
+      <entry>2026-12-07</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="4d8912df-f234-11f1-9efa-bc241121aa0a">
+    <topic>FreeBSD -- Memory corruption of set-ID Linux programs via execve(2)</topic>
+    <affects>
+      <package>
+	<name>FreeBSD-kernel</name>
+	<range><ge>15.1</ge><lt>15.1_8</lt></range>
+	<range><ge>14.5</ge><lt>14.5_5</lt></range>
+	<range><ge>14.4</ge><lt>14.4_14</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<h1>Problem Description:</h1>
+	  <p>During execve(2) of a multithreaded process, FreeBSD suspended
+	  sibling threads before replacing the process image but did not
+	  terminate them until after the new address space was installed.
+	  The Linuxulator then performed thread-exit cleanup using clear_child_tid
+	  and robust futex pointers registered by the old image.</p>
+	  <p>Consequently, an address selected by an unprivileged process could
+	  be dereferenced in the address space of the newly executed program.
+	  For a set-user-ID or set-group-ID Linux executable, this cleanup
+	  occurred after the privileged image was installed and before it
+	  received user-mode control.</p>
+	<h1>Impact:</h1>
+	  <p>An unprivileged local user can cause chosen four-byte words at
+	  writable addresses in a set-user-ID or set-group-ID Linux process
+	  to be set to zero.  This can corrupt or terminate a privileged
+	  program and may permit privilege escalation.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-127757</cvename>
+      <freebsdsa>SA-26:99.linux</freebsdsa>
+    </references>
+    <dates>
+      <discovery>2026-12-02</discovery>
+      <entry>2026-12-07</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="21d67915-f234-11f1-9efa-bc241121aa0a">
+    <topic>FreeBSD -- Unauthenticated remote denial of service in bsnmpd(1)</topic>
+    <affects>
+      <package>
+	<name>FreeBSD</name>
+	<range><ge>15.1</ge><lt>15.1_8</lt></range>
+	<range><ge>14.5</ge><lt>14.5_5</lt></range>
+	<range><ge>14.4</ge><lt>14.4_14</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<h1>Problem Description:</h1>
+	  <p>When decoding a message carrying an SNMP version other than
+	  SNMPv1, SNMPv2c, or SNMPv3, bsnmplib(3) reported an encoding error
+	  rather than an unsupported version.  bsnmpd(1) did not treat this
+	  error as fatal, so its unsupported version check was skipped and
+	  the message proceeded to access control.  With the VACM module
+	  loaded, the access control code called abort(3) on encountering the
+	  unsupported version.</p>
+	<h1>Impact:</h1>
+	  <p>An unauthenticated remote attacker able to send a single UDP
+	  packet to bsnmpd(1) can cause the daemon to terminate, resulting
+	  in a Denial of Service (DoS).  bsnmpd(1) is not restarted
+	  automatically.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-127756</cvename>
+      <freebsdsa>SA-26:98.bsnmp</freebsdsa>
+    </references>
+    <dates>
+      <discovery>2026-12-02</discovery>
+      <entry>2026-12-07</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="dbd896a4-f233-11f1-9efa-bc241121aa0a">
+    <topic>FreeBSD -- Arbitrary file deletion via pam_xdg(8) symlink race</topic>
+    <affects>
+      <package>
+	<name>FreeBSD</name>
+	<range><ge>15.1</ge><lt>15.1_8</lt></range>
+	<range><ge>14.5</ge><lt>14.5_5</lt></range>
+	<range><ge>14.4</ge><lt>14.4_14</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<h1>Problem Description:</h1>
+	  <p>pam_xdg(8) removed the runtime directory as root, taking each
+	  entry's type from readdir(3) and then opening subdirectories by
+	  name without O_NOFOLLOW.  Since the directory is owned by the user,
+	  a process left running by the user could replace a subdirectory
+	  with a symbolic link between these steps, causing the module to
+	  delete the contents of the link's target.</p>
+	<h1>Impact:</h1>
+	  <p>An unprivileged local user can delete arbitrary files and
+	  directories as root, resulting in a Denial of Service (DoS) and,
+	  depending on the system configuration, possibly privilege escalation.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-127761</cvename>
+      <freebsdsa>SA-26:97.pam_xdg</freebsdsa>
+    </references>
+    <dates>
+      <discovery>2026-12-02</discovery>
+      <entry>2026-12-07</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="0e094a0f-f232-11f1-9efa-bc241121aa0a">
+    <topic>FreeBSD -- Privilege escalation via stale arm64 large page mappings</topic>
+    <affects>
+      <package>
+	<name>FreeBSD-kernel</name>
+	<range><ge>15.1</ge><lt>15.1_8</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<h1>Problem Description:</h1>
+	  <p>The ARM64_GUARD_PAGE handler did not reject address ranges that
+	  partially overlapped a large page mapping.  Such a request split
+	  the mapping into base pages, and a later page fault could restore
+	  the large page mapping without invalidating the Translation Lookaside
+	  Buffer (TLB) entries for those base pages.  The stale entries
+	  survived destruction of the large page object, leaving its freed
+	  memory accessible to the process.</p>
+	<h1>Impact:</h1>
+	  <p>An unprivileged local user may be able to access freed physical
+	  memory, potentially disclosing sensitive data or escalating
+	  privileges.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-127755</cvename>
+      <freebsdsa>SA-26:95.arm64</freebsdsa>
+    </references>
+    <dates>
+      <discovery>2026-12-02</discovery>
+      <entry>2026-12-07</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="3c67bffa-eff5-11f1-a5c0-98b78501ef2a">
     <topic>xrdp -- multiple vulnerabilities</topic>
     <affects>
