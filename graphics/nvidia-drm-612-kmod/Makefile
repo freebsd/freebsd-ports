@@ -1,5 +1,5 @@
 PORTNAME=	nvidia-drm-612-kmod
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	graphics
 
 RUN_DEPENDS+=	drm-612-kmod>=0:graphics/drm-612-kmod

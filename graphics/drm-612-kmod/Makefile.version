@@ -2,4 +2,4 @@
 #
 # This will be included from consumers such as nvidia-drm
 DRM_KMOD_DISTVERSION=	6.12.110
-DRM_KMOD_GH_TAGNAME=	drm_v6.12.110_1
+DRM_KMOD_GH_TAGNAME=	drm_v6.12.110_3

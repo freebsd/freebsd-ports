@@ -1,3 +1,3 @@
-TIMESTAMP = 1788982349
-SHA256 (freebsd-drm-kmod-6.1.128-drm_v6.1.128_12_GH0.tar.gz) = 0a885b238bffb23f2d4054b9a34e7101613b31fc2469f7a00932f458cc953529
-SIZE (freebsd-drm-kmod-6.1.128-drm_v6.1.128_12_GH0.tar.gz) = 37112282
+TIMESTAMP = 1796637477
+SHA256 (freebsd-drm-kmod-6.1.128-drm_v6.1.128_13_GH0.tar.gz) = ffcf656da3d04fc868a248e7c8e3313da01027cc58eb4be9a32357da72741a7b
+SIZE (freebsd-drm-kmod-6.1.128-drm_v6.1.128_13_GH0.tar.gz) = 37112474
