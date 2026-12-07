@@ -1,3 +1,77 @@
+  <vuln vid="101bcc98-f248-11f1-96a4-f1830faf1187">
+    <topic>strongSwan -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>strongswan</name>
+	<range><lt>6.2.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The strongSwan project reports:</p>
+	<blockquote cite="https://www.strongswan.org/blog/2026/12/07/strongswan-6.2.0-released.html">
+	  <p>strongSwan 6.2.0 fixes ten vulnerabilities:</p>
+	  <ul>
+	  <li>CVE-2026-132811: A flaw in libcharon in the handling of
+	    IKE_AUTH responses without an AUTH payload in EAP scenarios
+	    can result in the disclosure of the client's password or
+	    password hash to an unauthenticated server.  Affects 4.3.6 and
+	    newer.</li>
+	  <li>CVE-2026-132812: A flaw in libcharon, libstrongswan and the
+	    revocation plugin in the handling of CRLs received in CERT
+	    payloads can prevent a revoked peer certificate from being
+	    rejected.  Affects 4.4.1 and newer.</li>
+	  <li>CVE-2026-132813: A flaw in libpttls in the handling of PT-TLS
+	    messages can result in a denial of service through resource
+	    exhaustion or a crash.  Affects 5.0.3 and newer.</li>
+	  <li>CVE-2026-132815: A flaw in libstrongswan in the handling of
+	    hash-and-URL encoded certificate payloads can result in
+	    server-side request forgery or a denial of service.  Affects
+	    4.2.1 and newer.</li>
+	  <li>CVE-2026-132816: A flaw in libcharon in the handling of
+	    fragmented initial IKEv1 messages can result in resource
+	    exhaustion through unlimited creation of IKE SA objects.
+	    Affects 5.0.2 and newer.</li>
+	  <li>CVE-2026-132817: A flaw in libcharon in the handling of an
+	    INFORMATIONAL request with an AUTH_LIFETIME notify on an
+	    unestablished IKE SA can result in a crash.  Affects 4.1.9 and
+	    newer.</li>
+	  <li>CVE-2026-132818: A flaw in the gmp and botan plugins in the
+	    handling of very large RSA public keys can result in a denial
+	    of service.  Affects 4.0.0 and newer.</li>
+	  <li>CVE-2026-132819: A flaw in the ha plugin in the encoding of
+	    long IKE and EAP identities can result in a deadlock or
+	    potential state manipulation.  Affects 4.4.0 and newer.</li>
+	  <li>CVE-2026-132820: A flaw in libstrongswan in the parsing of
+	    OIDs for X.509 extensions can result in a potential
+	    authentication bypass.  Affects 4.0.0 and newer.</li>
+	  <li>CVE-2026-132821: A flaw in libcharon in the handling of
+	    unprotected IKEv1 INFORMATIONAL messages can result in a crash
+	    on a responder or redirect a client.  Affects 5.0.0 and newer.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-132811</cvename>
+      <cvename>CVE-2026-132812</cvename>
+      <cvename>CVE-2026-132813</cvename>
+      <cvename>CVE-2026-132815</cvename>
+      <cvename>CVE-2026-132816</cvename>
+      <cvename>CVE-2026-132817</cvename>
+      <cvename>CVE-2026-132818</cvename>
+      <cvename>CVE-2026-132819</cvename>
+      <cvename>CVE-2026-132820</cvename>
+      <cvename>CVE-2026-132821</cvename>
+      <url>https://www.strongswan.org/blog/2026/12/07/strongswan-6.2.0-released.html</url>
+      <url>https://github.com/strongswan/strongswan/releases/tag/6.2.0</url>
+    </references>
+    <dates>
+      <discovery>2026-12-07</discovery>
+      <entry>2026-12-07</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="299209ee-f235-11f1-9efa-bc241121aa0a">
     <topic>FreeBSD -- Use-after-free via process generation counter wraparound</topic>
     <affects>
