@@ -15,6 +15,7 @@
     SUBDIR += bibcursed
     SUBDIR += bibview
     SUBDIR += brlaser
+    SUBDIR += brother-ql570
     SUBDIR += c2ps
     SUBDIR += catdvi
     SUBDIR += cdlabelgen
@@ -206,7 +207,6 @@
     SUBDIR += py-uharfbuzz
     SUBDIR += py-vharfbuzz
     SUBDIR += py-weasyprint
-    SUBDIR += ql570
     SUBDIR += qpdf
     SUBDIR += qpdfview
     SUBDIR += qt5-printsupport

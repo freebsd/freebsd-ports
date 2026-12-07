@@ -1,4 +1,4 @@
-PORTNAME=	ql570
+PORTNAME=	brother-ql570
 DISTVERSION=	${GIT_SRC_DATE}
 CATEGORIES=	print
 
@@ -11,25 +11,28 @@ LICENSE_FILE=   ${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libpng.so:graphics/png
 
-USES=		gmake pkgconfig
+USES=		pkgconfig
 
 USE_GITHUB=	yes
 
 GH_ACCOUNT=	sudomesh
+GH_PROJECT=	ql570
 GH_TAGNAME=	${GIT_SRC_HASH}
 
 .include "Makefile.git_rev"
 
 .include <bsd.port.pre.mk>
 
-post-patch:
-		@${REINPLACE_CMD} -e 's|gcc|${CC}|' \
-			${WRKSRC}/Makefile
+do-build:
+		(cd ${WRKSRC} && ${SETENVI} ${CC} ${GH_PROJECT}.c -o ${GH_PROJECT} \
+			${CFLAGS} `pkg-config --cflags libpng` ${CPPFLAGS} ${LDFLAGS} \
+			`pkg-config --libs libpng`)
 
 do-install:
 		${INSTALL_PROGRAM} ${WRKSRC}/ql570 ${STAGEDIR}${PREFIX}/bin
 		${MKDIR} ${STAGEDIR}${DATADIR}
-		${CP} -R ${WRKSRC}/README.md ${STAGEDIR}${DATADIR}/README.md
-		${CP} -R ${WRKSRC}/examples ${STAGEDIR}${DATADIR}/examples
+		${INSTALL_MAN} ${WRKSRC}/README.md ${STAGEDIR}${DATADIR}/README.md
+		${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
+		${INSTALL_DATA} ${WRKSRC}/examples/*.png ${STAGEDIR}${EXAMPLESDIR}
 
 .include <bsd.port.post.mk>
