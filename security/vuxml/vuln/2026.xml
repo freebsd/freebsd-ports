@@ -1,3 +1,45 @@
+  <vuln vid="847a475d-f266-11f1-92ea-3c7c3fba4204">
+    <topic>py-pyppmd -- multiple vulnerabilities</topic>
+    <affects>
+	<package>
+	  <name>py311-pyppmd</name>
+	  <name>py312-pyppmd</name>
+	  <name>py313-pyppmd</name>
+	  <name>py313t-pyppmd</name>
+	  <name>py314-pyppmd</name>
+	  <name>py314t-pyppmd</name>
+	  <name>py315-pyppmd</name>
+	  <range><lt>1.3.2</lt></range>
+	</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Hiroshi Miura reports:</p>
+	<blockquote cite="https://github.com/miurahr/pyppmd/blob/v1.3.3/Changelog.rst">
+	  <ul>
+	    <li>GHSA-292h-wr4f-7p88: Out-of-bounds read in Ppmd_thread_Reader when decode()
+		receives empty input while the decoder thread is waiting.</li>
+	    <li>GHSA-8pqq-65h4-fmhg: Double free in Ppmd7Decoder error path.</li>
+	    <li>GHSA-56q7-p87j-g8vc: Heap use-after-free in Ppmd7Decoder / Ppmd8Decoder when
+		requesting more output than the stream contains.</li>
+	    <li>GHSA-rhhf-rggw-xcx8: Process crash when decoding after end of PPMd stream in Ppmd7Decoder / Ppmd8Decoder </li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/miurahr/pyppmd/blob/v1.3.3/Changelog.rst</url>
+      <url>https://github.com/miurahr/pyppmd/security/advisories/GHSA-292h-wr4f-7p88</url>
+      <url>https://github.com/miurahr/pyppmd/security/advisories/GHSA-8pqq-65h4-fmhg</url>
+      <url>https://github.com/miurahr/pyppmd/security/advisories/GHSA-56q7-p87j-g8vc</url>
+      <url>https://github.com/miurahr/pyppmd/security/advisories/GHSA-rhhf-rggw-xcx8</url>
+    </references>
+    <dates>
+      <discovery>2026-12-05</discovery>
+      <entry>2026-12-07</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="101bcc98-f248-11f1-96a4-f1830faf1187">
     <topic>strongSwan -- multiple vulnerabilities</topic>
     <affects>
