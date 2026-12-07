@@ -1,5 +1,5 @@
-TIMESTAMP = 1796604005
-SHA256 (go/net_sing-box/sing-box-v1.14.7/v1.14.7.mod) = 7474d73a63c67cf73253f7d3bd771deecbc096d3fa939bd365480e4d04cb2c21
-SIZE (go/net_sing-box/sing-box-v1.14.7/v1.14.7.mod) = 11202
-SHA256 (go/net_sing-box/sing-box-v1.14.7/v1.14.7.zip) = c1ea3b4393ec46ee4b66d0b03f171d04cdc8566510a747605e539f3a0a940f04
-SIZE (go/net_sing-box/sing-box-v1.14.7/v1.14.7.zip) = 2751047
+TIMESTAMP = 1796663442
+SHA256 (go/net_sing-box/sing-box-v1.14.8/v1.14.8.mod) = a2511018880bc787feb7ed1e1caa4fb91487c56ec502f98850b3d01e4a398917
+SIZE (go/net_sing-box/sing-box-v1.14.8/v1.14.8.mod) = 11235
+SHA256 (go/net_sing-box/sing-box-v1.14.8/v1.14.8.zip) = 4c032415809153b489d70d738ddfe14ecca33ad6524dda80b75c6902e21c6ba1
+SIZE (go/net_sing-box/sing-box-v1.14.8/v1.14.8.zip) = 2755685
