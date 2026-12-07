@@ -1,4 +1,8 @@
 TIMESTAMP = 1796134718
+SHA256 (dotnet/Private.SourceBuilt.Artifacts.10.0.114-servicing.26522.126.freebsd-arm64.tar.gz) = 5c73d8e940b654c5f4e533c5d6f5560e24b4f319abd222d5dcd814e2601faff7
+SIZE (dotnet/Private.SourceBuilt.Artifacts.10.0.114-servicing.26522.126.freebsd-arm64.tar.gz) = 1205816325
+SHA256 (dotnet/dotnet-sdk-10.0.114-freebsd-arm64.tar.gz) = 938dd87b709079f206dd4bc5758d786e9973744d75002c21abd330f16d74d261
+SIZE (dotnet/dotnet-sdk-10.0.114-freebsd-arm64.tar.gz) = 652518465
 SHA256 (dotnet/release.json-10.0.15) = a73ff8d9c1ebdd96e6999f7a90b3db2e2e3a35ba4ed7e42a6ad890e85c6899d8
 SIZE (dotnet/release.json-10.0.15) = 319
 SHA256 (dotnet/Private.SourceBuilt.Artifacts.10.0.114-servicing.26522.126.freebsd-x64.tar.gz) = 3a3a4b279eb630d570b28ace25fee85fd898e3b83fc59fe8035723b24c346463
