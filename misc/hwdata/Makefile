@@ -1,6 +1,6 @@
 PORTNAME=	hwdata
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.413
+DISTVERSION=	0.414
 PORTEPOCH=	1
 CATEGORIES=	misc
 
@@ -8,8 +8,8 @@ MAINTAINER=	desktop@FreeBSD.org
 COMMENT=	Database of IDs used in PCI, PNP and USB devices
 WWW=		https://github.com/vcrhonek/hwdata
 
-LICENSE=	GPLv2+ MIT
-LICENSE_COMB=	dual
+LICENSE=	GPL-2.0-or-later
+LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	ginstall:sysutils/coreutils
 
