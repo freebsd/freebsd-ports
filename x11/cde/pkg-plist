@@ -5906,7 +5906,7 @@ dt/backdrops
 dt/bin/Xsession
 dt/bin/dsdm
 dt/bin/dtaction
-dt/bin/dtappgather
+@(root,wheel,4755) dt/bin/dtappgather
 dt/bin/dtappintegrate
 dt/bin/dtbuilder
 dt/bin/dtcalc
