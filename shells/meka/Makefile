@@ -1,5 +1,5 @@
 PORTNAME=	meka
-DISTVERSION=	0.96.2
+DISTVERSION=	0.97.1
 CATEGORIES=	shells # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -9,6 +9,8 @@ WWW=		https://docs.meka.so/ \
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+LIB_DEPENDS=	libzstd.so:archivers/zstd
 
 USES=		cargo
 
@@ -21,6 +23,10 @@ DISTFILES+=	v5.17.14.zip:swaggerui
 
 MAKE_ENV+=	SWAGGER_UI_DOWNLOAD_URL=file:${WRKDIR}/v5.17.14.zip
 MAKE_ENV+=	AWS_LC_SYS_NO_JITTER_ENTROPY=1
+
+CARGO_BUILD_ARGS=	--package meka
+CARGO_INSTALL_PATH=	crates/meka
+CARGO_TEST=		no # upstream tests are not FreeBSD-compatible and also reference meka_provider::mock which is gated behind debug_assertions/ mock-provider; leaving them enabled breaks the build - this requires further investigation
 
 post-extract:
 	@${CP} ${DISTDIR}/v5.17.14.zip ${WRKDIR}/
@@ -101,7 +107,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		compression-core-0.4.34 \
 		const-oid-0.10.2 \
 		convert_case-0.10.0 \
-		cookie-0.18.2 \
+		cookie-0.18.3 \
 		cookie_store-0.22.1 \
 		core-foundation-0.9.4 \
 		core-foundation-0.10.1 \
@@ -351,7 +357,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		phf_shared-0.13.1 \
 		pin-project-1.1.13 \
 		pin-project-internal-1.1.13 \
-		pin-project-lite-0.2.17 \
+		pin-project-lite-0.2.19 \
 		pkg-config-0.3.34 \
 		png-0.18.1 \
 		portable-atomic-1.15.0 \
@@ -610,6 +616,9 @@ CARGO_CRATES=	adler2-2.0.1 \
 		zerovec-derive-0.11.7 \
 		zlib-rs-0.6.8 \
 		zmij-1.0.23 \
+		zstd-0.14.3 \
+		zstd-safe-8.2.0 \
+		zstd-sys-2.1.2+zstd.1.5.7 \
 		zune-core-0.5.3 \
 		zune-inflate-0.2.54 \
 		zune-jpeg-0.5.15
