@@ -16,7 +16,7 @@ USES=		qt:6 cmake desktop-file-utils pkgconfig
 USE_GITLAB=	yes
 GL_ACCOUNT=	coolreader-ng
 
-USE_QT=		base tools:build
+USE_QT=		base svg tools:build
 
 CMAKE_ARGS=	-D DOC_DATA_COMPRESSION_LEVEL=3 \
 		-D USE_QT=QT6 \
