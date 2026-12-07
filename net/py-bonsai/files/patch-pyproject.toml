@@ -1,0 +1,19 @@
+--- pyproject.toml.orig	2026-11-30 06:23:24 UTC
++++ pyproject.toml
+@@ -1,6 +1,6 @@ requires = [
+ [build-system]
+ requires = [
+-    "setuptools >= 77.0.0",
++    "setuptools >= 63.1.0",
+     "wheel >= 0.30.0",
+ ]
+ build-backend = "setuptools.build_meta"
+@@ -8,7 +8,7 @@ description = "Python 3 module for accessing LDAP dire
+ [project]
+ name = "bonsai"
+ description = "Python 3 module for accessing LDAP directory servers."
+-license = "MIT"
++license = { text = "MIT" }
+ dynamic = ["version"]
+ authors = [{name = "noirello", email = "noirello@gmail.com"}]
+ requires-python = '>=3.10,<4.0'
