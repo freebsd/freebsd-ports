@@ -22,6 +22,7 @@
     SUBDIR += chexedit
     SUBDIR += consult.el
     SUBDIR += cooledit
+    SUBDIR += corfu
     SUBDIR += cpeditor
     SUBDIR += cream
     SUBDIR += croft
