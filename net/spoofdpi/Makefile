@@ -1,6 +1,6 @@
 PORTNAME=	spoofdpi
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.6.1
+DISTVERSION=	1.8.1
 CATEGORIES=	net
 
 MAINTAINER=	nxjoseph@FreeBSD.org
@@ -11,7 +11,7 @@ WWW=		https://spoofdpi.dev/ \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		go:1.27+,modules
 USE_GITHUB=	yes
 GH_ACCOUNT=	xvzc
 GH_TUPLE=	BurntSushi:toml:v1.5.0:burntsushi_toml/vendor/github.com/BurntSushi/toml \
@@ -30,7 +30,6 @@ GH_TUPLE=	BurntSushi:toml:v1.5.0:burntsushi_toml/vendor/github.com/BurntSushi/to
 		erikgeiser:coninput:1c3628e74d0f:erikgeiser_coninput/vendor/github.com/erikgeiser/coninput \
 		go-check:check:41f04d3bba15:go_check_check/vendor/gopkg.in/check.v1 \
 		go-yaml:yaml:v3.0.1:go_yaml_yaml/vendor/gopkg.in/yaml.v3 \
-		golang:crypto:v0.57.0:golang_crypto/vendor/golang.org/x/crypto \
 		golang:exp:9a3e6036ecaa:golang_exp/vendor/golang.org/x/exp \
 		golang:mod:v0.41.0:golang_mod/vendor/golang.org/x/mod \
 		golang:net:v0.60.0:golang_net/vendor/golang.org/x/net \
@@ -43,7 +42,6 @@ GH_TUPLE=	BurntSushi:toml:v1.5.0:burntsushi_toml/vendor/github.com/BurntSushi/to
 		google:btree:v1.1.2:google_btree/vendor/github.com/google/btree \
 		google:gopacket:v1.1.19:google_gopacket/vendor/github.com/google/gopacket \
 		gvisor:gvisor:479e1cc2c3d9:gvisor_gvisor/vendor/gvisor.dev/gvisor \
-		jackpal:gateway:v1.2.0:jackpal_gateway/vendor/github.com/jackpal/gateway \
 		kentik:patricia:v1.2.2:kentik_patricia/vendor/github.com/kentik/patricia \
 		kr:pretty:v0.3.1:kr_pretty/vendor/github.com/kr/pretty \
 		lucasb-eyer:go-colorful:v1.3.0:lucasb_eyer_go_colorful/vendor/github.com/lucasb-eyer/go-colorful \
@@ -55,7 +53,6 @@ GH_TUPLE=	BurntSushi:toml:v1.5.0:burntsushi_toml/vendor/github.com/BurntSushi/to
 		muesli:ansi:276c6243b2f6:muesli_ansi/vendor/github.com/muesli/ansi \
 		muesli:cancelreader:v0.2.2:muesli_cancelreader/vendor/github.com/muesli/cancelreader \
 		muesli:termenv:v0.16.0:muesli_termenv/vendor/github.com/muesli/termenv \
-		mvdan:sh:v2.6.4:mvdan_sh/vendor/mvdan.cc/sh \
 		pmezard:go-difflib:v1.0.0:pmezard_go_difflib/vendor/github.com/pmezard/go-difflib \
 		rivo:uniseg:v0.4.7:rivo_uniseg/vendor/github.com/rivo/uniseg \
 		rogpeppe:go-internal:v1.14.1:rogpeppe_go_internal/vendor/github.com/rogpeppe/go-internal \
