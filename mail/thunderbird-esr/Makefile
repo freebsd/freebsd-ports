@@ -1,5 +1,5 @@
 PORTNAME=	thunderbird
-DISTVERSION=	153.8.0
+DISTVERSION=	153.9.0
 CATEGORIES=	mail news net-im wayland
 MASTER_SITES=	MOZILLA/${PORTNAME}/releases/${DISTVERSION}esr/source \
 		MOZILLA/${PORTNAME}/candidates/${DISTVERSION}esr-candidates/build1/source
