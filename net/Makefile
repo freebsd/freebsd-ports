@@ -1574,6 +1574,7 @@
     SUBDIR += sniproxy
     SUBDIR += sntop
     SUBDIR += socat
+    SUBDIR += socialmediascraper-mcp
     SUBDIR += sock
     SUBDIR += socketapi
     SUBDIR += socketbind

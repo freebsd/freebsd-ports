@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "%%NODE%%" "%%SOURCE_DIR%%/src/cli.js" "$@"

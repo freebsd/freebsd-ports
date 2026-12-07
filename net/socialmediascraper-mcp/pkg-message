@@ -1,0 +1,15 @@
+[
+{ type: install
+  message: <<EOM
+This is an MCP stdio server, not an interactive command with a help screen.
+Configure a compatible MCP client to execute the installed
+socialmediascraper-mcp command and communicate through stdin/stdout.
+
+Local catalog search, schema inspection and request previews need no key.
+Real social-data execution is separately paid and disabled by default.
+Provider documentation and current prices: https://socialmediascraper.org/docs/
+Local process budgets do not enforce an account-level billing cap.
+The bundled catalog is dated; verify current schemas before opt-in execution.
+EOM
+}
+]
