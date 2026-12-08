@@ -1,5 +1,6 @@
 PORTNAME=	kwin-x11
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11-wm kde kde-plasma6lts
 
 COMMENT=	Easy to use, but flexible, X Window Manager

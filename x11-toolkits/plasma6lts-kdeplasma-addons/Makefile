@@ -1,5 +1,6 @@
 PORTNAME=	kdeplasma-addons
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11-toolkits kde kde-plasma6lts
 
 MAINTAINER=	kde@FreeBSD.org

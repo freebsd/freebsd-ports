@@ -1,5 +1,6 @@
 PORTNAME=	plasma-activities
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11 kde kde-plasma6lts
 
 COMMENT=	Core components for the KDE Activity concept

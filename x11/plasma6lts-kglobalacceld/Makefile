@@ -1,5 +1,6 @@
 PORTNAME=	kglobalacceld
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11 kde kde-plasma6lts
 
 COMMENT=	Daemon providing Global Keyboard Shortcut (Accelerator) functionality

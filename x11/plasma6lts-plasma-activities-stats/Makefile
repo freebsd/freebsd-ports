@@ -1,5 +1,6 @@
 PORTNAME=	plasma-activities-stats
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11 kde kde-plasma6lts
 
 MAINTAINER=	kde@FreeBSD.org
