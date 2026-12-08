@@ -21,11 +21,8 @@ _DRM_ARCHS=	amd64
 .  elif ${ARCH} == amd64
 RUN_DEPENDS+=	drm-515-kmod>=0:graphics/drm-515-kmod
 _DRM_ARCHS=	amd64
-.  else
-RUN_DEPENDS+=	drm-61-kmod>=0:graphics/drm-61-kmod
-_DRM_ARCHS=	powerpc64 powerpc64le
 .  endif
-.  if ! ${_DRM_ARCHS:M${ARCH}}
+.  if !defined(_DRM_ARCHS) || ! ${_DRM_ARCHS:M${ARCH}}
 IGNORE=		not supported for this configuration
 .  endif
 .endif
