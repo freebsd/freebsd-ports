@@ -1,7 +1,6 @@
 PORTNAME=	xrdp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.10.80.b20260702
-PORTREVISION=	4
+DISTVERSION=	0.10.80.b20261204
 PORTEPOCH=	1
 CATEGORIES=	net
 PKGNAMESUFFIX=	-devel
@@ -18,17 +17,16 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	${LOCALBASE}/bin/nasm:devel/nasm
 LIB_DEPENDS=	libImlib2.so:graphics/imlib2
-RUN_DEPENDS=	${LOCALBASE}/lib/xorg/modules/libxorgxrdp.so:x11-drivers/xorgxrdp-devel \
-		xterm:x11/xterm
+RUN_DEPENDS=	xterm:x11/xterm
 
 USES=		autoreconf:build compiler:c11 cpe jpeg libtool localbase \
 		pkgconfig ssl xorg
 CPE_VENDOR=	neutrinolabs
 USE_GITHUB=	yes
 GH_ACCOUNT=	neutrinolabs
-GH_TAGNAME=	3af31df3
+GH_TAGNAME=	5a35dfdb
 GH_TUPLE=	neutrinolabs:librfxcodec:0badc06:librfxcodec/librfxcodec \
-		neutrinolabs:libpainter:379b8fb:libpainter/libpainter
+		neutrinolabs:libpainter:19e7099:libpainter/libpainter
 USE_LDCONFIG=	${PREFIX}/lib/xrdp
 USE_XORG=	ice pixman sm x11 xfixes xkbfile xrandr
 
