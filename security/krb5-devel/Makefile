@@ -9,8 +9,8 @@ PKGNAME_X=		-${FLAVOR:S/default//}
 .endif
 PKGNAMESUFFIX=		${PKGNAME_X:S/--/-/:C/-$//}
 
-HASH=			0e354f026
-MIT_COMMIT_DATE=	2026.12.07
+HASH=			dcc979916
+MIT_COMMIT_DATE=	2026.12.08
 
 PATCH_SITES=		http://web.mit.edu/kerberos/advisories/
 PATCH_DIST_STRIP=	-p2
