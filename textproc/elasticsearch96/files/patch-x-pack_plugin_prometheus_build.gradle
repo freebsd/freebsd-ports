@@ -1,6 +1,6 @@
---- x-pack/plugin/prometheus/build.gradle.orig	2026-11-18 21:35:56 UTC
+--- x-pack/plugin/prometheus/build.gradle.orig	2026-12-01 21:11:56 UTC
 +++ x-pack/plugin/prometheus/build.gradle
-@@ -57,7 +57,17 @@ protobuf {
+@@ -60,7 +60,17 @@ protobuf {
  
  protobuf {
    protoc {

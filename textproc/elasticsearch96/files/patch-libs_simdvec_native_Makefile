@@ -1,49 +1,54 @@
---- libs/simdvec/native/Makefile.orig	2026-10-28 21:58:41 UTC
+--- libs/simdvec/native/Makefile.orig	2026-12-01 21:11:56 UTC
 +++ libs/simdvec/native/Makefile
-@@ -44,12 +44,15 @@ CXX_X64     = $(CLANG_CXX) --target=x86_64-linux-gnu -
+@@ -53,6 +53,7 @@ CXX_X64     = $(CLANG_CXX) --target=x86_64-linux-gnu -
  CLANG_LINK  = $(CLANG_CXX) --target=arm64-apple-macos14 -fuse-ld=lld -nostdlib -Wl,-undefined,dynamic_lookup
  CXX_ARM     = $(CLANG_CXX) --target=aarch64-linux-gnu -Winline
  CXX_X64     = $(CLANG_CXX) --target=x86_64-linux-gnu -Winline
 +CXX_FBSD_X64 = $(CLANG_CXX) --target=x86_64-unknown-freebsd -Winline
+ CXX_WIN     = x86_64-w64-mingw32-clang++
  
  # Strip and debug-info commands per target platform
- DARWIN_STRIP    = llvm-strip$(LLVM_SUFFIX) --strip-debug
- LINUX_STRIP     = llvm-strip$(LLVM_SUFFIX) --strip-unneeded
+@@ -61,6 +62,8 @@ LLVM_PDBUTIL    = llvm-pdbutil$(LLVM_SUFFIX)
  LINUX_OBJCOPY   = llvm-objcopy$(LLVM_SUFFIX)
  DARWIN_DSYMUTIL = $(shell llvm-config$(LLVM_SUFFIX) --bindir)/dsymutil
+ LLVM_PDBUTIL    = llvm-pdbutil$(LLVM_SUFFIX)
 +FREEBSD_STRIP     = llvm-strip$(LLVM_SUFFIX) --strip-unneeded
 +FREEBSD_OBJCOPY   = llvm-objcopy$(LLVM_SUFFIX)
  
  # Sources split by tier
  SRC_AARCH64_TIER1 = $(filter-out %_2.cpp, $(wildcard src/vec/c/aarch64/*.cpp))
-@@ -62,6 +65,7 @@ OBJ_LIN_X64 = build/obj/linux-x64
+@@ -73,6 +76,7 @@ OBJ_LIN_X64 = build/obj/linux-x64
  OBJ_DARWIN  = build/obj/darwin-aarch64
  OBJ_LIN_ARM = build/obj/linux-aarch64
  OBJ_LIN_X64 = build/obj/linux-x64
 +OBJ_FBSD_X64 = build/obj/freebsd-x64
+ OBJ_WIN_X64 = build/obj/windows-x64
  
  # Object files
- OBJ_DARWIN_TIER1  = $(SRC_AARCH64_TIER1:src/vec/c/aarch64/%.cpp=$(OBJ_DARWIN)/%.o)
-@@ -71,13 +75,18 @@ OBJ_LIN_X64_TIER3 = $(SRC_AMD64_TIER3:src/vec/c/amd64/
+@@ -83,6 +87,9 @@ OBJ_LIN_X64_TIER3 = $(SRC_AMD64_TIER3:src/vec/c/amd64/
  OBJ_LIN_X64_TIER1 = $(SRC_AMD64_TIER1:src/vec/c/amd64/%.cpp=$(OBJ_LIN_X64)/%.o)
  OBJ_LIN_X64_TIER2 = $(SRC_AMD64_TIER2:src/vec/c/amd64/%.cpp=$(OBJ_LIN_X64)/%.o)
  OBJ_LIN_X64_TIER3 = $(SRC_AMD64_TIER3:src/vec/c/amd64/%.cpp=$(OBJ_LIN_X64)/%.o)
 +OBJ_FBSD_X64_TIER1 = $(SRC_AMD64_TIER1:src/vec/c/amd64/%.cpp=$(OBJ_FBSD_X64)/%.o)
 +OBJ_FBSD_X64_TIER2 = $(SRC_AMD64_TIER2:src/vec/c/amd64/%.cpp=$(OBJ_FBSD_X64)/%.o)
 +OBJ_FBSD_X64_TIER3 = $(SRC_AMD64_TIER3:src/vec/c/amd64/%.cpp=$(OBJ_FBSD_X64)/%.o)
- 
+ OBJ_WIN_X64_TIER1 = $(SRC_AMD64_TIER1:src/vec/c/amd64/%.cpp=$(OBJ_WIN_X64)/%.o)
+ OBJ_WIN_X64_TIER2 = $(SRC_AMD64_TIER2:src/vec/c/amd64/%.cpp=$(OBJ_WIN_X64)/%.o)
+ OBJ_WIN_X64_TIER3 = $(SRC_AMD64_TIER3:src/vec/c/amd64/%.cpp=$(OBJ_WIN_X64)/%.o)
+@@ -90,10 +97,12 @@ OUT_DIR_AMD64   = build/libs/vec/shared/amd64
  # Output files
  OUT_DIR_AARCH64 = build/libs/vec/shared/aarch64
  OUT_DIR_AMD64   = build/libs/vec/shared/amd64
 +OUT_DIR_FBSD_AMD64 = build/libs/vec/freebsd/amd64
- DYLIB  = $(OUT_DIR_AARCH64)/libvec.dylib
- SO_ARM = $(OUT_DIR_AARCH64)/libvec.so
- SO_X64 = $(OUT_DIR_AMD64)/libvec.so
+ OUT_DIR_WIN_X64 = build/libs/vec/shared/windows-x64
+ DYLIB   = $(OUT_DIR_AARCH64)/libvec.dylib
+ SO_ARM  = $(OUT_DIR_AARCH64)/libvec.so
+ SO_X64  = $(OUT_DIR_AMD64)/libvec.so
 +SO_FBSD_X64 = $(OUT_DIR_FBSD_AMD64)/libvec.so
+ DLL_WIN = $(OUT_DIR_WIN_X64)/vec.dll
+ PDB_WIN = $(OUT_DIR_WIN_X64)/vec.pdb
  
- # --- local: build for the current platform using the native compiler ---
- # On macOS, overrides CLANG/CLANG_LINK to use the system clang (SDK available natively).
-@@ -101,6 +110,13 @@ else ifeq ($(shell uname -m),aarch64)
+@@ -127,6 +136,13 @@ else ifeq ($(shell uname -m),aarch64)
    local: LINUX_STRIP = strip --strip-unneeded
    local: LINUX_OBJCOPY = objcopy
    local: $(SO_ARM)
@@ -57,16 +62,16 @@
  else
    LOCAL_PLATFORM = linux-x64
    LOCAL_OUTPUT   = $(SO_X64)
-@@ -118,7 +134,7 @@ install: local
+@@ -147,7 +163,7 @@ endif
  
- # --- all: cross-compile all three targets (inside Docker) ---
+ # --- all: cross-compile all four targets (inside Docker) ---
  
--all: $(DYLIB) $(SO_ARM) $(SO_X64)
-+all: $(DYLIB) $(SO_ARM) $(SO_X64) $(SO_FBSD_X64)
+-all: $(DYLIB) $(SO_ARM) $(SO_X64) $(DLL_WIN)
++all: $(DYLIB) $(SO_ARM) $(SO_X64) $(SO_FBSD_X64) $(DLL_WIN)
  
  # --- darwin-aarch64 ---
  
-@@ -164,10 +180,27 @@ $(SO_X64): $(OBJ_LIN_X64_TIER1) $(OBJ_LIN_X64_TIER2) $
+@@ -193,6 +209,23 @@ $(SO_X64): $(OBJ_LIN_X64_TIER1) $(OBJ_LIN_X64_TIER2) $
  	$(LINUX_STRIP) $@
  	$(LINUX_OBJCOPY) --add-gnu-debuglink=$@.debug $@
  
@@ -87,10 +92,15 @@
 +	$(FREEBSD_STRIP) $@
 +	$(FREEBSD_OBJCOPY) --add-gnu-debuglink=$@.debug $@
 +
+ # --- windows-x64 ---
+ # -gcodeview emits CodeView debug info; -Wl,--pdb= writes the corresponding
+ # PDB next to the DLL; -Wl,-S strips the residual DWARF sections but keeps
+@@ -218,8 +251,8 @@ $(DLL_WIN): $(OBJ_WIN_X64_TIER1) $(OBJ_WIN_X64_TIER2) 
+ 
  # --- directories ---
  
--$(OBJ_DARWIN) $(OBJ_LIN_ARM) $(OBJ_LIN_X64) $(OUT_DIR_AARCH64) $(OUT_DIR_AMD64):
-+$(OBJ_DARWIN) $(OBJ_LIN_ARM) $(OBJ_LIN_X64) $(OBJ_FBSD_X64) $(OUT_DIR_AARCH64) $(OUT_DIR_AMD64) $(OUT_DIR_FBSD_AMD64):
+-$(OBJ_DARWIN) $(OBJ_LIN_ARM) $(OBJ_LIN_X64) $(OBJ_WIN_X64) $(OUT_DIR_AARCH64) $(OUT_DIR_AMD64) $(OUT_DIR_WIN_X64):
++$(OBJ_DARWIN) $(OBJ_LIN_ARM) $(OBJ_LIN_X64) $(OBJ_FBSD_X64) $(OBJ_WIN_X64) $(OUT_DIR_AARCH64) $(OUT_DIR_AMD64) $(OUT_DIR_FBSD_AMD64) $(OUT_DIR_WIN_X64):
  	mkdir -p $@
  
  clean:

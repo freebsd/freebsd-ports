@@ -1,6 +1,6 @@
---- libs/native/src/main/java/org/elasticsearch/nativeaccess/FreebsdNativeAccess.java.orig	2026-11-05 15:10:31 UTC
+--- libs/native/src/main/java/org/elasticsearch/nativeaccess/FreebsdNativeAccess.java.orig	2026-12-07 18:00:00 UTC
 +++ libs/native/src/main/java/org/elasticsearch/nativeaccess/FreebsdNativeAccess.java
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,66 @@
 +/*
 + * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
 + * or more contributor license agreements. Licensed under the "Elastic License
@@ -12,8 +12,8 @@
 +
 +package org.elasticsearch.nativeaccess;
 +
++import org.elasticsearch.foreign.LibraryProvider;
 +import org.elasticsearch.nativeaccess.lib.FreebsdCLibrary;
-+import org.elasticsearch.nativeaccess.lib.NativeLibraryProvider;
 +import org.elasticsearch.nativeaccess.lib.PosixCLibrary;
 +
 +public class FreebsdNativeAccess extends PosixNativeAccess {
@@ -21,13 +21,9 @@
 +    private final FreebsdCLibrary bsdLibc;
 +    static final int RLIMIT_NPROC = 7;
 +
-+    // https://man.freebsd.org/cgi/man.cgi?stat(2)
-+    // sys/sys/resource.h and sys/sys/stat.h
-+    // Offset of st_size: 112 bytes
-+    // Offset of st_blocks: 120 bytes
-+    FreebsdNativeAccess(NativeLibraryProvider libraryProvider) {
-+        super("FreeBSD", libraryProvider, new PosixConstants(-1L, 10, 1, 6, 512, 224, 112, 120));
-+        this.bsdLibc = libraryProvider.getLibrary(FreebsdCLibrary.class);
++    FreebsdNativeAccess() {
++        super("FreeBSD", new PosixConstants(-1L, 10, 1, 6, 512));
++        this.bsdLibc = LibraryProvider.lookupLibrary(FreebsdCLibrary.class);
 +    }
 +
 +    // sys/sys/resource.h

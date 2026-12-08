@@ -1,6 +1,6 @@
---- build.gradle.orig	2026-11-18 21:35:56 UTC
+--- build.gradle.orig	2026-12-01 21:11:56 UTC
 +++ build.gradle
-@@ -470,6 +470,10 @@ tasks.named("updateDaemonJvm") {
+@@ -488,6 +488,10 @@ tasks.named("updateDaemonJvm") {
        org.gradle.platform.Architecture.AARCH64,
        org.gradle.platform.OperatingSystem.WINDOWS
      ),
@@ -11,7 +11,7 @@
      // anyone still using x86 osx?
      BuildPlatformFactory.of(
        org.gradle.platform.Architecture.X86_64,
-@@ -478,7 +482,7 @@ tasks.named("updateDaemonJvm") {
+@@ -496,7 +500,7 @@ tasks.named("updateDaemonJvm") {
    ]
    toolchainPlatforms.set(myPlatforms)
    languageVersion = JavaLanguageVersion.of(21)

@@ -1,6 +1,6 @@
---- libs/native/src/main/java/org/elasticsearch/nativeaccess/NativeAccess.java.orig	2026-10-28 21:58:41 UTC
+--- libs/native/src/main/java/org/elasticsearch/nativeaccess/NativeAccess.java.orig	2026-12-01 21:11:56 UTC
 +++ libs/native/src/main/java/org/elasticsearch/nativeaccess/NativeAccess.java
-@@ -125,6 +125,29 @@ public interface NativeAccess {
+@@ -123,6 +123,29 @@ public interface NativeAccess {
      }
  
      /**

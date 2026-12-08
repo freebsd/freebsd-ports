@@ -1,6 +1,6 @@
---- x-pack/plugin/otel-data/build.gradle.orig	2026-11-18 21:35:56 UTC
+--- x-pack/plugin/otel-data/build.gradle.orig	2026-12-01 21:11:56 UTC
 +++ x-pack/plugin/otel-data/build.gradle
-@@ -106,8 +106,17 @@ protobuf {
+@@ -108,8 +108,17 @@ protobuf {
  
  protobuf {
    protoc {

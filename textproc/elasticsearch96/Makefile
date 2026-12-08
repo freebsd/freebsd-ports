@@ -1,6 +1,6 @@
 PORTNAME=	elasticsearch
 DISTVERSIONPREFIX=	v
-DISTVERSION=	9.5.7
+DISTVERSION=	9.6.0
 CATEGORIES=	textproc java devel
 PKGNAMESUFFIX=	${DISTVERSION:R:S|.||}
 
@@ -26,7 +26,7 @@ BUILD_DEPENDS=		gradle>=9.9.1:devel/gradle \
 			${LOCALBASE}/openjdk21/bin/java:java/openjdk21
 RUN_DEPENDS=		bash:shells/bash
 
-USES=		cpe java shebangfix
+USES=		cpe gmake java shebangfix
 CPE_VENDOR=	elastic
 USE_GITHUB=	yes
 GH_ACCOUNT=	elastic
@@ -81,8 +81,8 @@ OPTIONS_DEFAULT=	LIBVEC
 OPTIONS_EXCLUDE_powerpc64=	LIBVEC
 OPTIONS_EXCLUDE_powerpc64le=	LIBVEC
 
-LIBVEC_DESC=		Build vector library (libvec.so)
-LIBVEC_USES=		compiler:c++17-lang gmake
+LIBVEC_DESC=		Install vector library (libvec.so)
+LIBVEC_USES=		compiler:c++17-lang
 LIBVEC_VARS=		LIBVEC_BOOL=true
 LIBVEC_VARS_OFF=	LIBVEC_BOOL=false
 
@@ -105,6 +105,8 @@ _GRADLE_ENV=	GRADLE_USER_HOME=${WRKDIR}/gradle-${PORTNAME} \
 		RUNTIME_JAVA_HOME=${JAVA_HOME} \
 		LOCAL_VEC_BINARY_OS=true \
 		LOCAL_ZSTD_BINARY=true \
+		SIMDJSON_NATIVE_BUILD=host \
+		VEC_NATIVE_BUILD=host \
 		CLANG_CXX=clang++
 
 _GRADLE_RUN=	${SETENV} ${_GRADLE_ENV} gradle --no-daemon \
@@ -218,6 +220,9 @@ do-install:
 	${INSTALL} -lrs ${STAGEDIR}${ETCDIR} ${STAGEDIR}${PREFIX}/lib/elasticsearch/config
 	${LN} -s ${JAVASHAREDIR}/classes/jna.jar ${STAGEDIR}${PREFIX}/lib/elasticsearch/lib/jna-0.0.0.jar
 	${TOUCH} ${STAGEDIR}${ETCDIR}/users.sample ${STAGEDIR}${ETCDIR}/users_roles.sample
+	${INSTALL_LIB} ${WRKSRC}/libs/simdjson/native/build/libs/simdjson/shared/freebsd-amd64/libsimdjson-es.so \
+		${STAGEDIR}${PREFIX}/lib
+	${ECHO} "${PREFIX}/lib/libsimdjson-es.so" >> ${TMPPLIST}
 
 do-install-DOCS-on:
 	${MKDIR} ${STAGEDIR}${DOCSDIR}

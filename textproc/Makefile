@@ -187,6 +187,7 @@
     SUBDIR += elasticsearch8
     SUBDIR += elasticsearch94
     SUBDIR += elasticsearch95
+    SUBDIR += elasticsearch96
     SUBDIR += en-aspell
     SUBDIR += en-hunspell
     SUBDIR += en-mythes

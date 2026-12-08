@@ -1,6 +1,6 @@
---- libs/foreign-library/src/main/java/org/elasticsearch/foreign/LoaderHelper.java.orig	2026-10-28 21:58:41 UTC
+--- libs/foreign-library/src/main/java/org/elasticsearch/foreign/LoaderHelper.java.orig	2026-12-01 21:11:56 UTC
 +++ libs/foreign-library/src/main/java/org/elasticsearch/foreign/LoaderHelper.java
-@@ -37,6 +37,8 @@ public class LoaderHelper {
+@@ -42,6 +42,8 @@ public class LoaderHelper {
              os = "linux";
          } else if (osname.startsWith("Mac OS")) {
              os = "darwin";
