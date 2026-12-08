@@ -1,5 +1,5 @@
 PORTNAME=	uptime-kuma
-DISTVERSION=	2.5.12
+DISTVERSION=	2.5.13
 CATEGORIES=	net-mgmt www
 MASTER_SITES=	LOCAL/dch/${PORTNAME}/:npmcache \
 		https://github.com/louislam/${PORTNAME}/releases/download/${DISTVERSION}/:dist
