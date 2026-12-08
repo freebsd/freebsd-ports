@@ -19,8 +19,6 @@ IGNORE=         not supported on anything but FreeBSD (missing linuxkpi function
 RUN_DEPENDS+=	${KMODDIR}/nvidia-drm.ko:graphics/nvidia-drm-612-kmod${PKGNAMESUFFIX}
 .  elif ${ARCH} == amd64
 RUN_DEPENDS+=	${KMODDIR}/nvidia-drm.ko:graphics/nvidia-drm-515-kmod${PKGNAMESUFFIX}
-.  else
-RUN_DEPENDS+=  ${KMODDIR}/nvidia-drm.ko:graphics/nvidia-drm-61-kmod${PKGNAMESUFFIX}
 .  endif
 .endif
 

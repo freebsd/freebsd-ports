@@ -34,6 +34,8 @@ SUB_LIST=	OPSYS=${OPSYS} OSREL=${OSREL}
 
 .if ${OPSYS} != FreeBSD
 IGNORE=		not supported on anything but FreeBSD (missing linuxkpi functionality)
+.elif ${OSVERSION} >= 1500000
+IGNORE=		only for FreeBSD 14, use drm-66-kmod or drm-612-kmod on FreeBSD 15 and later
 .endif
 
 .if ${ARCH} == "amd64"
