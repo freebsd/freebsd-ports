@@ -83,7 +83,17 @@
  #
  #
  # libraries for Qt 3
-@@ -373,7 +406,7 @@ WINBELIB ?= -lbe
+@@ -363,7 +396,8 @@ WINQT4LIB ?= `pkg-config QtGui --libs`
+ WINQT4LIB ?= `pkg-config QtGui --libs`
+ #
+ # libraries for Qt 5 (use with WINQTSRC and WINQTOBJ)
+-WINQT5LIB ?= `pkg-config Qt5Gui Qt5Widgets Qt5Multimedia --libs`
++#WINQT5LIB ?= `pkg-config Qt5Gui Qt5Widgets Qt5Multimedia --libs`
++WINQT5LIB ?= `pkg-config Qt6Gui Qt6Widgets Qt6Multimedia --libs`
+ #
+ # libraries for KDE (with Qt)
+ WINKDELIB ?= -lkdecore -lkdeui -lXext
+@@ -373,7 +407,7 @@ WINBELIB ?= -lbe
  #
  # libraries for curses port
  # link with ncurses
@@ -92,7 +102,7 @@
  # link with pdcurses for SDL, installed in a separate directory
  #WINCURSESLIB = -L/usr/local/lib/pdcurses -lpdcurses -lSDL
  # same as above, for XCurses
-@@ -383,6 +416,18 @@ WINCURSESLIB ?= -lncurses
+@@ -383,6 +417,18 @@ WINCURSESLIB ?= -lncurses
  #
  # For Curses
  #WINLIB = $(WINCURSESLIB)
@@ -111,7 +121,7 @@
  #
  # some platforms need to build the support libraries
  # BUILDMORE = $(TARGETPFX)pdcurses.a
-@@ -442,7 +487,7 @@ AWK	?= awk
+@@ -442,7 +488,7 @@ AWK	?= awk
  # skip it--if nethack's sources don't reside in a git repository than
  # the script which creates that file will fail benignly and 'makedefs -v'
  # will proceed without it
@@ -120,7 +130,7 @@
  
  # if you change this to 1, feedback while building will omit -Dthis -Wthat
  # -Isomewhere so that each file being compiled is listed on one short line;
-@@ -450,7 +495,7 @@ GITINFO=1
+@@ -450,7 +496,7 @@ GITINFO=1
  # (rather than just in suffix default rule), such as is implemented by
  # gnu make and others which have picked up its extensions;
  # allowed values are 0, 1, and empty (which behaves like 0)
@@ -129,7 +139,7 @@
  
  # ----------------------------------------
  #
-@@ -512,7 +557,7 @@ LUALIB ?= ../lib/lua/$(LUABASE)
+@@ -512,7 +558,7 @@ LUALIB ?= ../lib/lua/$(LUABASE)
  LUA_VERSION ?=5.4.8
  LUABASE ?= liblua-$(LUA_VERSION).a
  LUALIB ?= ../lib/lua/$(LUABASE)
@@ -138,7 +148,7 @@
  LUAHEADERS ?= lib/lua-$(LUA_VERSION)/src
  
  # timestamp files to reduce `make' overhead and shorten .o dependency lists
-@@ -658,7 +703,7 @@ pregame: $(RESPONSEFILES)
+@@ -658,7 +704,7 @@ pregame: $(RESPONSEFILES)
  pregame: $(RESPONSEFILES)
  	$(PREGAME)
  
@@ -147,22 +157,7 @@
  	@echo "$(GAME) is up to date."
  
  #$(info DATE_O=$(DATE_O))
-@@ -754,11 +799,11 @@ qt3_kde0.moc: ../win/Qt3/qt3_kde0.h
- 
- # outdated Qt 3 windowport meta-object-compiler output
- qt3_kde0.moc: ../win/Qt3/qt3_kde0.h
--	$(QTDIR)/bin/moc -o qt3kde0.moc ../win/Qt3/qt3_kde0.h
-+	${MOC} -o qt3kde0.moc ../win/Qt3/qt3_kde0.h
- qt3_win.moc: ../win/Qt3/qt3_win.h
--	$(QTDIR)/bin/moc -o qt3win.moc ../win/Qt3/qt3_win.h
-+	${MOC} -o qt3win.moc ../win/Qt3/qt3_win.h
- qt3tableview.moc: ../win/Qt3/qt3tableview.h
--	$(QTDIR)/bin/moc -o qt3tableview.moc ../win/Qt3/qt3tableview.h
-+	${MOC} -o qt3tableview.moc ../win/Qt3/qt3tableview.h
- 
- #	build monst.o and objects.o before executing '$(MAKE) makedefs'
- $(MAKEDEFS): $(FIRSTOBJ) \
-@@ -849,7 +894,7 @@ updatedepend: updatedepend-setup
+@@ -849,7 +895,7 @@ updatedepend: updatedepend-setup
  #   cd sys/unix ; make -f Makefile.src updatedepend
  updatedepend: updatedepend-setup
  	cp Makefile.src ../../src && \

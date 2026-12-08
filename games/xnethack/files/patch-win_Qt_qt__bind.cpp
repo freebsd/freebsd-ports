@@ -1,4 +1,4 @@
---- win/Qt/qt_bind.cpp.orig	2023-06-05 12:34:50 UTC
+--- win/Qt/qt_bind.cpp.orig	2026-05-27 00:15:32 UTC
 +++ win/Qt/qt_bind.cpp
 @@ -11,7 +11,6 @@ extern "C" {
  #include "qt_pre.h"
@@ -8,9 +8,12 @@
  #if QT_VERSION < 0x050000
  #include <QtGui/QSoundEffect>
  #elif QT_VERSION < 0x060000
-@@ -22,7 +21,6 @@ extern "C" {
+@@ -20,9 +19,8 @@ extern "C" {
+ #else
+ /* Qt6 or above */
  #include <QtWidgets/QtWidgets>
- #include <QSoundEffect>
+-#include <QSoundEffect>
++#include <QtMultimedia/QSoundEffect>
  #endif  /* QT_VERSION */
 -#endif /* USER_SOUNDS && !QT_NO_SOUND */
  #include "qt_post.h"

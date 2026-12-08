@@ -32,3 +32,12 @@
  
  OBJDIR = ../src
  
+@@ -555,7 +566,7 @@ tileedit: tileedit.o $(TEXT_IO)
+ tileedit.o: ../win/Qt/tileedit.cpp
+ 	$(CXX) -I../include -I$(QTDIR)/include ../win/Qt/tileedit.cpp
+ tileedit: tileedit.o $(TEXT_IO)
+-	$(QTDIR)/bin/moc -o tileedit.moc tileedit.h
++	$(MOCPATH) -o tileedit.moc tileedit.h
+ 	$(CXXLINK) -o tileedit -L$(QTDIR)/lib tileedit.o $(TEXT_IO) -lqt
+ 
+ uudecode: uudecode.o
