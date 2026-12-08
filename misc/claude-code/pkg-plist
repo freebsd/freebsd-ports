@@ -9,7 +9,6 @@ lib/node_modules/@anthropic-ai/claude-code/cli
 lib/node_modules/@anthropic-ai/claude-code/clipboard-napi.js
 lib/node_modules/@anthropic-ai/claude-code/follow-dir-links.cjs
 lib/node_modules/@anthropic-ai/claude-code/hljsBundle.generated.min.js
-lib/node_modules/@anthropic-ai/claude-code/mermaid.min.js
 lib/node_modules/@anthropic-ai/claude-code/node_modules/.package-lock.json
 lib/node_modules/@anthropic-ai/claude-code/node_modules/ansi-regex/index.d.ts
 lib/node_modules/@anthropic-ai/claude-code/node_modules/ansi-regex/index.js
@@ -531,5 +530,4 @@ lib/node_modules/@anthropic-ai/claude-code/node_modules/yaml/dist/visit.js
 lib/node_modules/@anthropic-ai/claude-code/node_modules/yaml/package.json
 lib/node_modules/@anthropic-ai/claude-code/node_modules/yaml/util.js
 lib/node_modules/@anthropic-ai/claude-code/package.json
-lib/node_modules/@anthropic-ai/claude-code/rm-stand-in-6t4j0e28.sh
 lib/node_modules/@anthropic-ai/claude-code/src/plugins/functionHooks/hooks-worker/hooks-worker.js
