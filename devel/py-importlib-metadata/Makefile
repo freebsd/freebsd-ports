@@ -1,6 +1,6 @@
 PORTNAME=	importlib-metadata
 DISTVERSION=	10.2.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	devel
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -28,7 +28,7 @@ TESTING_UNSAFE=	ModuleNotFoundError: No module named 'pyfakefs'
 
 .include <bsd.port.pre.mk>
 
-.if ${PYTHON_REL} <= 31400
+.if ${PYTHON_REL} < 31500
 RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}lazy-importer>=0.1:devel/py-lazy-importer@${PY_FLAVOR}
 .endif
 
