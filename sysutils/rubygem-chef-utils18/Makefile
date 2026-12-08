@@ -13,7 +13,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	rubygem-concurrent-ruby>=0:devel/rubygem-concurrent-ruby
 
-USES=		gem
+USES=		cpe gem
+CPE_PRODUCT=	chef
 
 NO_ARCH=	yes
 

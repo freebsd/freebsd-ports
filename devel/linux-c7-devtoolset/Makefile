@@ -15,10 +15,14 @@ WWW=		https://gcc.gnu.org/
 
 ONLY_FOR_ARCHS=	amd64
 
-USES=		linux:c7
+USES=		cpe linux:c7
 USE_LINUX=	devtools
 USE_LINUX_RPM=	nolib
 USE_LDCONFIG=	yes
+CPE_VENDOR=	gnu
+CPE_PRODUCT=	gcc
+CPE_TARGET_SW=	linux
+CPE_VERSION=	${BIN_DISTNAMES:M*gcc-[0-9]*:C/.*gcc-([0-9.]+)-.*/\1/}
 
 BIN_DISTNAMES=	${DISTNAME} \
 		${PORTNAME}-${DISTVERSIONPREFIX}binutils-2.36.1-1.el7.2 \

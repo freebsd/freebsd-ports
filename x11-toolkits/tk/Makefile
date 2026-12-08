@@ -87,4 +87,8 @@ post-install:
 do-test:
 	cd ${WRKSRC} && ${MAKE} test
 
+USES+=		cpe
+CPE_VENDOR=	tcl
+CPE_PRODUCT=	tcl\/tk
+
 .include <bsd.port.mk>

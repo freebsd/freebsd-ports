@@ -33,8 +33,9 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}freezegun>=1.2.2:devel/py-freezegun@${PY_FL
 		${PYTHON_PKGNAMEPREFIX}syrupy>=5.0.0:devel/py-syrupy@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}vcrpy>=8.2.0:devel/py-vcrpy@${PY_FLAVOR}
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	pep517 autoplist pytest
+CPE_VENDOR=	langchain
 
 NO_ARCH=	yes
 

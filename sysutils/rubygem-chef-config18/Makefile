@@ -18,7 +18,8 @@ RUN_DEPENDS=	rubygem-addressable>=0:www/rubygem-addressable \
 		rubygem-mixlib-shellout>=2.0<4.0:devel/rubygem-mixlib-shellout \
 		rubygem-tomlrb1>=1.2<2:textproc/rubygem-tomlrb1
 
-USES=		gem
+USES=		cpe gem
+CPE_PRODUCT=	chef
 
 NO_ARCH=	yes
 

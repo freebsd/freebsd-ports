@@ -16,7 +16,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${JAM}:devel/jam
 
-USES=		tar:tgz
+USES=		cpe tar:tgz
+CPE_VENDOR=	perforce
+CPE_PRODUCT=	helix_core
+CPE_VERSION=	${PORTVERSION:R}
 
 PATCHDIR=	${.CURDIR}/../p4/files
 

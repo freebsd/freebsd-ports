@@ -13,8 +13,9 @@ WWW=		https://www.zeromq.org/
 LICENSE=	MPL20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		gmake libtool pathfix pkgconfig
+USES=		cpe gmake libtool pathfix pkgconfig
 USE_LDCONFIG=	yes
+CPE_PRODUCT=	zeromq
 
 HAS_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--prefix=${PREFIX} \

@@ -23,8 +23,10 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}email-validator>=2.0.0:mail/py-email-validat
 		${PYTHON_PKGNAMEPREFIX}rich>=13.9.4:textproc/py-rich@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}typing-extensions>=4.0.0:devel/py-typing-extensions@${PY_FLAVOR}
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	pep517 autoplist
+CPE_VENDOR=	jlowin
+CPE_PRODUCT=	fastmcp
 
 BINARY_ALIAS=	python=${PYTHON_CMD}
 

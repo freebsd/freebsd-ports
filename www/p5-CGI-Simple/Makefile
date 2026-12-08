@@ -14,8 +14,9 @@ LICENSE_COMB=	dual
 TEST_DEPENDS=	p5-Test-Exception>=0:devel/p5-Test-Exception \
 		p5-Test-NoWarnings>=0:devel/p5-Test-NoWarnings
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	andy_armstrong
 
 NO_ARCH=	yes
 

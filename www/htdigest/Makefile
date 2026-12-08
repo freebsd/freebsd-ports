@@ -15,7 +15,9 @@ LICENSE=	APACHE20
 LIB_DEPENDS=	libaprutil-1.so:devel/apr1 \
 		libexpat.so:textproc/expat2
 
-USES=		iconv
+USES=		cpe iconv
+CPE_VENDOR=	apache
+CPE_PRODUCT=	http_server
 
 PLIST_FILES=	bin/apache-${PORTNAME} share/man/man1/apache-${PORTNAME}.1.gz
 

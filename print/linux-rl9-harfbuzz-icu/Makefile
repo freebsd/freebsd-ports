@@ -9,10 +9,13 @@ WWW=		https://harfbuzz.github.io/
 
 LICENSE=	MIT
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX=	harfbuzz icu
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	harfbuzz_project
+CPE_PRODUCT=	harfbuzz
+CPE_TARGET_SW=	linux
 WANT_LINUX32=	yes
 
 SRC_DISTFILES=	harfbuzz-${DISTVERSIONFULL}${SRC_SUFX}:SOURCE

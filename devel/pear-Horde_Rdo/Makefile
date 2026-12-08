@@ -7,8 +7,10 @@ MAINTAINER=	horde@FreeBSD.org
 COMMENT=	Horde Rampage Data Objects
 WWW=		https://pear.horde.org
 
-USES=	horde
+USES=		cpe horde
 USE_HORDE_RUN=	Horde_Db \
 		Horde_Exception
+CPE_VENDOR=	horde
+CPE_PRODUCT=	horde_rampage_data_objects
 
 .include <bsd.port.mk>

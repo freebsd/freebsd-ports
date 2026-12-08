@@ -13,7 +13,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	${LOCALBASE}/bin/pass:sysutils/password-store
 
-USES=		go
+USES=		cpe go
+CPE_VENDOR=	docker
+CPE_PRODUCT=	credential_helpers
 
 GO_PKGNAME=	github.com/docker/docker-credential-helpers
 GO_TARGET=	./pass/cmd:${PORTNAME}

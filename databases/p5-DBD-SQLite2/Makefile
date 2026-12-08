@@ -14,8 +14,12 @@ LICENSE_COMB=	dual
 BUILD_DEPENDS=	${RUN_DEPENDS}
 RUN_DEPENDS=	p5-DBI>=1.625:databases/p5-DBI
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	sqlite
+CPE_PRODUCT=	sqlite
+# Bundled SQLite version; recheck when updating DBD-SQLite2.
+CPE_VERSION=	2.8.15
 
 post-patch:
 	@${RM} ${WRKSRC}/getsqlite.pl

@@ -15,7 +15,9 @@ BUILD_DEPENDS=	ca_root_nss>0:security/ca_root_nss
 LIB_DEPENDS=	libsoup-2.4.so:devel/libsoup
 RUN_DEPENDS:=	${BUILD_DEPENDS}
 
-USES=		gmake gnome libtool pathfix pkgconfig tar:xz
+USES=		cpe gmake gnome libtool pathfix pkgconfig tar:xz
+CPE_VENDOR=	gnome
+CPE_PRODUCT=	librest
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--with-ca-certificates=${LOCALBASE}/share/certs/ca-root-nss.crt
 USE_LDCONFIG=	yes

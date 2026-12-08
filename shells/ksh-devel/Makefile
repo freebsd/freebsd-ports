@@ -14,7 +14,8 @@ LICENSE_FILE_EPL=	${WRKSRC}/LICENSE.md
 HASH=			b7620f41
 AST_COMMIT_DATE=	2026.10.27
 
-USES=		compiler:c11
+USES=		compiler:c11 cpe
+CPE_VENDOR=	ksh_project
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	ksh93

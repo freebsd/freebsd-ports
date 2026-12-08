@@ -9,7 +9,9 @@ WWW=		https://coppermine-gallery.net/
 
 LICENSE=	GPLv3
 
-USES=		php
+USES=		cpe php
+CPE_VENDOR=	coppermine-gallery
+CPE_PRODUCT=	coppermine_gallery
 
 OPTIONS_DEFINE=	DOCS IMAGEMAGICK
 IMAGEMAGICK_DESC=	Use ImageMagick instead of PHP GD extension

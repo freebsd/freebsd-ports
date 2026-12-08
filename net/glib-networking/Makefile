@@ -15,9 +15,10 @@ RUN_DEPENDS=	gsettings-desktop-schemas>=0:devel/gsettings-desktop-schemas
 
 PORTSCOUT=	limitw:1,even
 
-USES=		compiler:c11 gettext gnome localbase meson pkgconfig \
+USES=		compiler:c11 cpe gettext gnome localbase meson pkgconfig \
 		python:build ssl tar:xz
 USE_GNOME=	glib20
+CPE_VENDOR=	gnome
 
 BINARY_ALIAS=	python3=${PYTHON_VERSION}
 

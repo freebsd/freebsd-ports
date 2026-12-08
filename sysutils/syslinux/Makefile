@@ -14,8 +14,9 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 BUILD_DEPENDS=	nasm:devel/nasm
 RUN_DEPENDS=	mtools:filesystems/mtools
 
-USES=		perl5 gmake tar:xz
+USES=		cpe perl5 gmake tar:xz
 USE_PERL5=	build
+CPE_VENDOR=	gentoo
 MAKE_ARGS=	CC="${CC}"
 ALL_TARGET=	bios
 

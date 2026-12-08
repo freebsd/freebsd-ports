@@ -37,4 +37,6 @@ do-install:
 	(cd ${WRKSRC} && ${COPYTREE_SHARE} . \
 		${STAGEDIR}/${PREFIX}/www/opensearch-dashboards/plugins/)
 
+USES+=		cpe
+
 .include <bsd.port.mk>

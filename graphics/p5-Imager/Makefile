@@ -21,7 +21,9 @@ TEST_DEPENDS=	p5-Inline-C>=0:devel/p5-Inline-C \
 		p5-Inline-CPP>=0:devel/p5-Inline-CPP \
 		p5-Inline>=0:devel/p5-Inline
 
-USES=		jpeg perl5
+USES=		cpe jpeg perl5
+CPE_VENDOR=	tonycoz
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 CONFIGURE_ENV=	IM_CFLAGS="${CFLAGS}" \

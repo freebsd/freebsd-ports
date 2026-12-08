@@ -14,7 +14,9 @@ RUN_DEPENDS=	p5-Email-Address>0:mail/p5-Email-Address
 
 NO_ARCH=	yes
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	email\:\:address\:\:list_project
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
 USE_PERL5=	configure
 
 .include <bsd.port.mk>

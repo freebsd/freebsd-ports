@@ -21,7 +21,9 @@ RUN_DEPENDS=	intellij-fsnotifier>0:java/intellij-fsnotifier \
 		jetbrains-sqlite>=241.15989.150:devel/jetbrains-sqlite \
 		lsof:sysutils/lsof
 
-USES=		java
+USES=		cpe java
+CPE_VENDOR=	jetbrains
+CPE_PRODUCT=	intellij_idea
 JAVA_VERSION=	21+
 
 CONFLICTS=	idea intellij

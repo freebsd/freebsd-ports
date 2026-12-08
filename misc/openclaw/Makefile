@@ -20,8 +20,10 @@ BUILD_DEPENDS=	npm:www/npm \
 		vips>=8.17.2:graphics/vips
 RUN_DEPENDS=	vips>=8.17.2:graphics/vips
 
-USES=		cmake:indirect nodejs:run pkgconfig python:build
+USES=		cmake:indirect cpe nodejs:run pkgconfig python:build
 USE_RC_SUBR=	${PORTNAME}
+CPE_UPDATE=	-
+CPE_TARGET_SW=	node.js
 
 OPTIONS_DEFINE=		EXTEND_AI_TIMEOUT EXTEND_TYPING_TTL_TIMEOUT SKILL_DEPENDENCIES
 OPTIONS_DEFAULT=	EXTEND_AI_TIMEOUT EXTEND_TYPING_TTL_TIMEOUT SKILL_DEPENDENCIES

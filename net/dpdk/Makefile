@@ -25,9 +25,11 @@ LIB_DEPENDS=	libelf.so.1:devel/elfutils \
 LIB_DEPENDS+=	${LIB_DEPENDS_${ARCH}}
 LIB_DEPENDS_amd64=	libIPSec_MB.so:security/intel-ipsec-mb
 
-USES=		kmod meson libarchive localbase:ldflags pkgconfig:both \
+USES=		cpe kmod meson libarchive localbase:ldflags pkgconfig:both \
 		python shebangfix ssl tar:xz
 USE_LDCONFIG=	yes
+CPE_VENDOR=	dpdk
+CPE_PRODUCT=	data_plane_development_kit
 LDFLAGS+=	-Wl,--undefined-version
 SHEBANG_GLOB=	*.py *.sh
 BINARY_ALIAS=	python3=${PYTHON_CMD}

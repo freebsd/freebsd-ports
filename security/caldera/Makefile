@@ -70,8 +70,9 @@ GH_TUPLE=	mitre:access:775181b:access/plugins/access \
 		mitre:stockpile:08f37d8:stockpile/plugins/stockpile \
 		mitre:training:d4d19a2:training/plugins/training
 
-USES=		dos2unix go:run nodejs:24,build python
+USES=		cpe dos2unix go:run nodejs:24,build python
 USE_PYTHON=	cryptography
+CPE_VENDOR=	mitre
 
 NO_ARCH=	yes
 

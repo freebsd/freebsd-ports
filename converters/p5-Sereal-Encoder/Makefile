@@ -19,8 +19,11 @@ TEST_DEPENDS=	p5-Sereal-Decoder>=${PORTVERSION}:converters/p5-Sereal-Decoder \
 		p5-Test-LongString>=0:devel/p5-Test-LongString \
 		p5-Test-Warn>=0:devel/p5-Test-Warn
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	yves
+CPE_PRODUCT=	sereal\:\:encoder
+CPE_TARGET_SW=	perl
 
 CONFIGURE_ENV=	NO_ASM=no USE_UNALIGNED=no
 MAKE_ENV=	PASTHRU_DEFINE="-I${LOCALBASE}/include"

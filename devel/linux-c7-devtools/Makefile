@@ -9,8 +9,12 @@ WWW=		https://gcc.gnu.org/
 
 # LICENSE=	Various GNU
 
-USES=		linux:c7
+USES=		cpe linux:c7
 USE_LDCONFIG=	yes
+CPE_VENDOR=	gnu
+CPE_PRODUCT=	gcc
+CPE_TARGET_SW=	linux
+CPE_VERSION=	${BIN_DISTNAMES:Mgcc-[0-9]*:C/^gcc-([0-9.]+)-.*/\1/}
 NO_SHLIB_REQUIRES_GLOB=	libquadmath.so.0:Linux*
 USE_LINUX_RPM=	yes
 

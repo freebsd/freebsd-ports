@@ -11,7 +11,10 @@ WWW=		https://choria.io/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		cpe go:modules
+CPE_VENDOR=	linuxfoundation
+CPE_PRODUCT=	nats-server
+CPE_VERSION=	${GH_TUPLE:Mnats-io\:nats-server\:*:C/^[^:]+\:[^:]+\:v([^:]+)\:.*/\1/}
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	choria-io

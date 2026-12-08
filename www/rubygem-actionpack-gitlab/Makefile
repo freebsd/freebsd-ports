@@ -22,7 +22,9 @@ RUN_DEPENDS=	rubygem-actionview-gitlab>=${PORTVERSION}<${PORTVERSION}_99:devel/r
 		rubygem-rails-html-sanitizer-gitlab>=1.6<2:textproc/rubygem-rails-html-sanitizer-gitlab \
 		rubygem-useragent>=0.16<1:devel/rubygem-useragent
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	actionpack_project
+CPE_TARGET_SW=	ruby
 
 NO_ARCH=	yes
 

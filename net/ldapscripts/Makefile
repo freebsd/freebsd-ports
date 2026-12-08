@@ -15,7 +15,8 @@ NO_ARCH=	yes
 
 OPTIONS_DEFINE=	SASL DOCS
 
-USES=		iconv ldap tar:tgz
+USES=		cpe iconv ldap tar:tgz
+CPE_VENDOR=	debian
 LIBDIR=	${PREFIX}/lib/${PORTNAME}
 MAKE_ENV+=	ETCDIR=${ETCDIR}
 

@@ -78,4 +78,8 @@ do-install:
 	${INSTALL_DATA} ${FILESDIR}/index.html ${STAGEDIR}${EXAMPLESDIR}/index.html
 	${INSTALL_SCRIPT} ${FILESDIR}/shibboleth-idp.sh ${STAGEDIR}${PREFIX}/sbin
 
+USES+=		cpe
+CPE_VENDOR=	shibboleth
+CPE_PRODUCT=	identity_provider
+
 .include <bsd.port.mk>

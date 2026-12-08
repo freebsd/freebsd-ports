@@ -43,7 +43,9 @@ LICENSE=	MIT
 ONLY_FOR_ARCHS=		aarch64 amd64
 ONLY_FOR_ARCHS_REASON=	OpenTUI's Zig core is only wired up for FreeBSD/aarch64 and FreeBSD/amd64
 
-USES=		python:build cargo
+USES=		cpe python:build cargo
+CPE_VENDOR=	anoma
+CPE_TARGET_SW=	-
 
 # The port drives the whole build; keep cargo.mk from adding its own
 # do-build/do-install/do-test.

@@ -10,9 +10,10 @@ WWW=		https://github.com/besser82/libxcrypt
 
 LICENSE=	LGPL21
 
-USES=		gmake libtool pathfix perl5 tar:xz
+USES=		cpe gmake libtool pathfix perl5 tar:xz
 USE_PERL5=	build
 USE_LDCONFIG=	yes
+CPE_VENDOR=	elektrobit
 
 GNU_CONFIGURE=	yes
 

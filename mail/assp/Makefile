@@ -14,7 +14,9 @@ RUN_DEPENDS=	p5-Net-DNS>=0.68:dns/p5-Net-DNS \
 		p5-libwww>=6.04:www/p5-libwww \
 		p5-HTML-Parser>=3.69:www/p5-HTML-Parser
 
-USES=		perl5 zip:infozip shebangfix
+USES=		cpe perl5 zip:infozip shebangfix
+CPE_VENDOR=	anti-spam_smtp_proxy_project
+CPE_PRODUCT=	anti-spam_smtp_proxy
 SHEBANG_FILES=	*.pl
 NO_BUILD=	yes
 NO_ARCH=	yes

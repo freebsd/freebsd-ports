@@ -37,8 +37,10 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}greenlet>=3.1.1:devel/py-greenlet@${PY_FLAVO
 RUN_DEPENDS+=	node24>0:www/node24 \
 		${LINUX_DEPENDS}
 
-USES=		linux:rl9 python
+USES=		cpe linux:rl9 python
 USE_PYTHON=	pep517 concurrent autoplist
+CPE_VENDOR=	microsoft
+CPE_TARGET_SW=	linux
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	Microsoft

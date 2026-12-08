@@ -33,7 +33,9 @@ RUN_DEPENDS=	p5-File-Copy-Recursive>=0:devel/p5-File-Copy-Recursive \
 		p5-URI>=1.54:net/p5-URI
 TEST_DEPENDS=	p5-Test-Requires>=0.06:devel/p5-Test-Requires
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	tokuhirom
+CPE_TARGET_SW=	perl
 USE_PERL5=	modbuildtiny
 
 NO_ARCH=	yes

@@ -14,11 +14,12 @@ LIB_DEPENDS=	libjasper.so:graphics/jasper \
 		libtiff.so:graphics/tiff \
 		libwebp.so:graphics/webp
 
-USES=		cmake compiler:c++17-lang gl jpeg pkgconfig python:build \
+USES=		cmake compiler:c++17-lang cpe gl jpeg pkgconfig python:build \
 		qt-dist:6
 USE_GL=		opengl
 USE_LDCONFIG=	${PREFIX}/${QT_LIBDIR_REL}
 USE_QT=		base
+CPE_PRODUCT=	qt
 
 CMAKE_ON=	FEATURE_jasper \
 		FEATURE_mng

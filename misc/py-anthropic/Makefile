@@ -23,8 +23,11 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}anyio>=4.1.0:devel/py-anyio@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}sniffio>=0:devel/py-sniffio@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}typing-extensions>=4.14:devel/py-typing-extensions@${PY_FLAVOR}
 
-USES=		python:3.11+
+USES=		cpe python:3.11+
 USE_PYTHON=	pep517 autoplist
+CPE_VENDOR=	anthropic
+CPE_PRODUCT=	claude_sdk_for_python
+CPE_TARGET_SW=	python
 
 NO_ARCH=	yes
 

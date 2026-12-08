@@ -147,4 +147,9 @@ post-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/tools/frr-reload ${STAGEDIR}${PREFIX}/sbin
 .endif
 
+.if ${.CURDIR:H:T}/${.CURDIR:T} == net/frr9-pythontools
+USES+=		cpe
+CPE_PRODUCT=	frrouting
+.endif
+
 .include <bsd.port.mk>

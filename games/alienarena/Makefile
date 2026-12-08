@@ -12,9 +12,11 @@ LICENSE_FILE=	${WRKSRC}/../docs/license.txt
 
 RUN_DEPENDS=	${LOCALBASE}/${DATADIR_REL}/arena/default.cfg:games/alienarena-data
 
-USES=		compiler:c++11-lib desktop-file-utils dos2unix gmake localbase pkgconfig
+USES=		compiler:c++11-lib cpe desktop-file-utils dos2unix gmake localbase pkgconfig
 USE_CXXSTD=	c++11
 USE_GITHUB=	yes
+CPE_VENDOR=	cor-entertainment
+CPE_PRODUCT=	alien-arena
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS+=--with-xf86vm \

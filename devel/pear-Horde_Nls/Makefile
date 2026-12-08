@@ -8,8 +8,10 @@ MAINTAINER=	horde@FreeBSD.org
 COMMENT=	Horde Native Language Support
 WWW=		https://pear.horde.org
 
-USES=		horde
+USES=		cpe horde
 USE_HORDE_RUN=	Horde_Translation \
 		Horde_Util
+CPE_VENDOR=	horde
+CPE_PRODUCT=	horde_native_language_support
 
 .include <bsd.port.mk>

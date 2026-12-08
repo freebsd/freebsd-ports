@@ -40,8 +40,10 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}anyio>=3.6.2:devel/py-anyio@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}typing-extensions>=4.0.0:devel/py-typing-extensions@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}uvicorn>0:www/py-uvicorn@${PY_FLAVOR}
 
-USES=		python shebangfix
+USES=		cpe python shebangfix
 USE_PYTHON=	pep517 autoplist concurrent
+CPE_VENDOR=	lfprojects
+CPE_PRODUCT=	mlflow
 
 SHEBANG_FILES=	mlflow/assistant/skills/hooks/mlflow-suggest-hook.py \
 		mlflow/assistant/skills/mlflow-sagemaker/scripts/discover_arns.py \

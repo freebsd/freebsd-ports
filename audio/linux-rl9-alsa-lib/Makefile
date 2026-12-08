@@ -11,9 +11,11 @@ LICENSE=	GPLv3
 
 RUN_DEPENDS=	alsa-lib>0:audio/alsa-lib
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	alsa-project
+CPE_TARGET_SW=	linux
 WANT_LINUX32=	yes
 
 CONFLICTS=	linux-c7-${PORTNAME}

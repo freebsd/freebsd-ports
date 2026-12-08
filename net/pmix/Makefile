@@ -16,8 +16,9 @@ NOT_FOR_ARCHS_REASON=	Not supported on 32-bits
 LIB_DEPENDS=	libevent_core.so:devel/libevent \
 		libhwloc.so:devel/hwloc2
 
-USES=		gmake libtool pathfix pkgconfig tar:bz2
+USES=		cpe gmake libtool pathfix pkgconfig tar:bz2
 USE_LDCONFIG=	yes
+CPE_PRODUCT=	openpmix
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--disable-static \

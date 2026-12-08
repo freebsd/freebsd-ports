@@ -30,13 +30,16 @@ LIB_DEPENDS=	libdbus-1.so:devel/dbus \
 RUN_DEPENDS=	${LOCALBASE}/include/vulkan/vulkan.h:graphics/vulkan-headers \
 		xdg-open:devel/xdg-utils
 
-USES=			compiler:c++11-lang gl gnome jpeg localbase \
+USES=		compiler:c++11-lang cpe gl gnome jpeg localbase \
 			perl5 qmake:no_env qt-dist:5,base
 USE_GL=			egl gl
 USE_GNOME=		glib20
 USE_PERL5=		extract
 USE_QT=			core dbus network buildtools:build qmake:build
 USE_LDCONFIG=		${PREFIX}/${QT_LIBDIR_REL}
+CPE_VENDOR=	qt
+CPE_PRODUCT=	qtbase
+CPE_VERSION=	${PORTVERSION:C/p[0-9]+$//}
 QT_BINARIES=		yes
 QT_CONFIG=		accessibility accessibility-atspi-bridge dbus \
 			fontconfig glib opengl png system-freetype system-jpeg \

@@ -16,7 +16,9 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	waitman
 GH_TAGNAME=	1392579
 
-USES=		jpeg magick:6 pkgconfig
+USES=		cpe jpeg magick:6 pkgconfig
+CPE_VENDOR=	dcraw_project
+CPE_PRODUCT=	dcraw
 
 CFLAGS+=	-Wall -I${LOCALBASE}/include \
 		`pkg-config MagickWand --cflags` \

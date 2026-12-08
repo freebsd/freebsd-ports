@@ -27,8 +27,9 @@ TEST_DEPENDS=	p5-DBD-SQLite>=0:databases/p5-DBD-SQLite \
 		p5-Test-TCP>=0:devel/p5-Test-TCP \
 		p5-YAML>=0:textproc/p5-YAML
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	modbuildtiny
+CPE_VENDOR=	plack
 
 NO_ARCH=	yes
 

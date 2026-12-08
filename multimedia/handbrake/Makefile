@@ -42,9 +42,11 @@ LIB_DEPENDS=	libdrm.so:graphics/libdrm \
 		libopus.so:audio/opus \
 		libjansson.so:devel/jansson
 
-USES=		autoreconf:build cmake:indirect compiler:c11 gmake iconv \
+USES=		autoreconf:build cmake:indirect compiler:c11 cpe gmake iconv \
 		libtool:build localbase:ldflags ninja:build pkgconfig \
 		python:build
+CPE_PRODUCT=	ffmpeg
+CPE_VERSION=	${DISTFILES:Mffmpeg-*:C/^ffmpeg-//:C/\.tar.*//}
 
 CONTRIB_FILES=	SVT-AV1-v4.1.0.tar.gz \
 		fdk-aac-2.0.3.tar.gz \

@@ -15,7 +15,9 @@ LICENSE_NAME_PERSONAL=	Personal use
 LICENSE_TEXT_PERSONAL=	Free for personal use only
 LICENSE_PERMS_PERSONAL=	auto-accept
 
-USES=		mysql shebangfix php:web python
+USES=		cpe mysql shebangfix php:web python
+CPE_VENDOR=	intermesh
+CPE_PRODUCT=	group-office
 IGNORE_WITH_PHP=	86
 
 NO_ARCH=	yes

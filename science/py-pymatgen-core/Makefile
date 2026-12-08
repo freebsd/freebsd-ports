@@ -35,8 +35,10 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}bibtexparser>=1:textproc/py-bibtexparser@${P
 		${PYTHON_PKGNAMEPREFIX}tqdm>=4.67.3:misc/py-tqdm@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}uncertainties>=3.1:math/py-uncertainties@${PY_FLAVOR}
 
-USES=		compiler:c++11-lang python
+USES=		compiler:c++11-lang cpe python
 USE_PYTHON=	pep517 cython concurrent autoplist pytest
+CPE_VENDOR=	materialsvirtuallab
+CPE_PRODUCT=	pymatgen
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	materialsproject

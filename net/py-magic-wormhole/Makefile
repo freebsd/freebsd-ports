@@ -30,8 +30,11 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}attrs>=19.2.0:devel/py-attrs@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}txtorcon>=18.0.2:security/py-txtorcon@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}zipstream-ng>=1.7.1:archivers/py-zipstream-ng@${PY_FLAVOR}
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	autoplist cryptography pep517
+CPE_VENDOR=	magic_wormhole_project
+CPE_PRODUCT=	magic_wormhole
+CPE_TARGET_SW=	python
 
 NO_ARCH=	yes
 

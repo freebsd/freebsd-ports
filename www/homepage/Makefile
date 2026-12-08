@@ -12,7 +12,8 @@ WWW=		https://gethomepage.dev
 
 LICENSE=	GPLv3
 
-USES=		nodejs:22,run
+USES=		cpe nodejs:22,run
+CPE_VENDOR=	gethomepage
 
 USE_RC_SUBR=	${PORTNAME}
 

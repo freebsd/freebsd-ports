@@ -15,7 +15,11 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 BUILD_DEPENDS=	capnp:devel/capnproto
 LIB_DEPENDS=	libnettle.so:security/nettle
 
-USES=	cargo llvm sqlite ssl
+USES=		cargo cpe llvm sqlite ssl
+CPE_VENDOR=	sequoia-pgp
+CPE_PRODUCT=	sequoia-openpgp
+CPE_TARGET_SW=	rust
+CPE_VERSION=	${CARGO_CRATES:Msequoia-openpgp-[0-9]*:C/^sequoia-openpgp-//}
 
 CARGO_ENV+=	ASSET_OUT_DIR=${CARGO_TARGET_DIR}
 

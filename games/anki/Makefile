@@ -39,9 +39,10 @@ RUN_DEPENDS=	lame:audio/lame \
 		${PYTHON_PKGNAMEPREFIX}waitress>=2.0.0:www/py-waitress@${PY_FLAVOR}
 
 # USES=ssl is required for the compilation of the Rust code
-USES=		cargo desktop-file-utils ninja nodejs:build npm:yarn4 pyqt:6 \
+USES=		cargo cpe desktop-file-utils ninja nodejs:build npm:yarn4 pyqt:6 \
 	        python shebangfix ssl
 USE_GITHUB=	yes
+CPE_VENDOR=	ankitects
 GH_ACCOUNT=	ankitects
 # Translation files
 GH_TUPLE=	ankitects:anki-core-i18n:4992570:ftlrslib \

@@ -15,7 +15,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libblake3.so:devel/libblake3
 
-USES=		cmake:testing compiler:c++11-lang pathfix
+USES=		cmake:testing compiler:c++11-lang cpe pathfix
+CPE_VENDOR=	xdelta
+CPE_PRODUCT=	xdelta3
 
 CMAKE_ARGS=	-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS \
 		-DXD3_LZMA_MODE=on

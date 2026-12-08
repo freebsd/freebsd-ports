@@ -11,9 +11,10 @@ WWW=		https://pgpool.net/
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		gmake libtool pgsql
+USES=		cpe gmake libtool pgsql
 USE_LDCONFIG=	yes
 USE_RC_SUBR=	pgpool
+CPE_VENDOR=	pgpool
 
 GNU_CONFIGURE=	yes
 

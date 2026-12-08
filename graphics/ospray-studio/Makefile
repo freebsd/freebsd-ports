@@ -16,9 +16,11 @@ LIB_DEPENDS=	libbenchmark.so:devel/benchmark \
 		librkcommon.so:devel/rkcommon \
 		libtbb.so:devel/onetbb
 
-USES=		cmake gl pkgconfig
+USES=		cmake cpe gl pkgconfig
 USE_GL=		gl glu
 USE_LDCONFIG=	yes
+CPE_VENDOR=	intel
+CPE_PRODUCT=	ospray_studio
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	RenderKit

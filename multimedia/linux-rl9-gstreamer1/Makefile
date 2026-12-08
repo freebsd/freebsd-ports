@@ -10,10 +10,12 @@ WWW=		https://gstreamer.freedesktop.org/
 
 LICENSE=	LGPL20+
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX=	gtk3 libnghttp2 orc vulkan xorglibs
 USE_LINUX_RPM=	yes
+CPE_PRODUCT=	gstreamer
+CPE_TARGET_SW=	linux
 WANT_LINUX32=	yes
 
 LIB_DISTNAMES=	${PORTNAME}-${DISTVERSIONFULL} \

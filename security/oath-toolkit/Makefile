@@ -16,9 +16,11 @@ GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
 CONFIGURE_ARGS=	--with-html-dir=${DOCSDIR} \
 		--disable-pam-tests
-USES=		gmake libtool pathfix pkgconfig
+USES=		cpe gmake libtool pathfix pkgconfig
 USE_GNOME=	libxslt
 USE_LDCONFIG=	yes
+CPE_VENDOR=	nongnu
+CPE_PRODUCT=	oath_toolkit
 INSTALL_TARGET=	install-strip
 TEST_TARGET=	check
 

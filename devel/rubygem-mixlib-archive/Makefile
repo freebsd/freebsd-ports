@@ -13,7 +13,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	rubygem-mixlib-log>=0:devel/rubygem-mixlib-log
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	progress
 
 NO_ARCH=	yes
 

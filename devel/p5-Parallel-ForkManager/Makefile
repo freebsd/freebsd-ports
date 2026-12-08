@@ -15,7 +15,9 @@ BUILD_DEPENDS=	${RUN_DEPENDS}
 RUN_DEPENDS=	p5-Moo>=0:devel/p5-Moo
 TEST_DEPENDS=	p5-Test-Warn>=0:devel/p5-Test-Warn
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	cpan
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
 USE_PERL5=	configure
 
 NO_ARCH=	yes

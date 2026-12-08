@@ -157,4 +157,8 @@ do-test-TEST-on:
 	@cd ${BUILD_WRKSRC} && ${SETENV} ARGS=-V ${MAKE_CMD} test
 .endif # SLAVE_PORT
 
+.if ${.CURDIR:H:T}/${.CURDIR:T} == graphics/openimageio
+USES+=		cpe
+.endif
+
 .include <bsd.port.mk>

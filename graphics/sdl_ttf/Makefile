@@ -14,10 +14,11 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libfreetype.so:print/freetype2
 
-USES=		gmake iconv gl libtool pathfix pkgconfig sdl xorg
+USES=		cpe gmake iconv gl libtool pathfix pkgconfig sdl xorg
 USE_SDL=	sdl
 USE_XORG=	x11
 USE_GL=		gl
+CPE_VENDOR=	libsdl
 GNU_CONFIGURE=	yes
 USE_LDCONFIG=	yes
 

@@ -19,7 +19,10 @@ RUN_DEPENDS=	\
 	p5-Amon2>0:www/p5-Amon2
 BUILD_DEPENDS=	${RUN_DEPENDS}
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	tokuhirom
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	modbuildtiny
 NO_ARCH=	YES
 

@@ -12,8 +12,11 @@ WWW=		https://tug.org/texlive/
 
 LIB_DEPENDS=	libpng.so:graphics/png
 
-USES=		libtool localbase pkgconfig tar:xz tex
+USES=		cpe libtool localbase pkgconfig tar:xz tex
 USE_TEX=	kpathsea web2c
+CPE_VENDOR=	tug
+CPE_PRODUCT=	texlive
+CPE_VERSION=	${TEXLIVE_YEAR}
 
 GNU_CONFIGURE=		yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share

@@ -8,7 +8,8 @@ MAINTAINER=	ed@FreeBSD.org
 COMMENT=	DNS proxy that supports IPv6 <==> IPv4 record translation
 WWW=		https://BSDforge.com/projects/dns/totd/
 
-USES=		desthack uidfix
+USES=		cpe desthack uidfix
+CPE_VENDOR=	totd_project
 
 USE_RC_SUBR=	totd
 GNU_CONFIGURE=	yes

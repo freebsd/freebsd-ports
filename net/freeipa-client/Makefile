@@ -44,8 +44,9 @@ RUN_DEPENDS=	${LOCALBASE}/bin/chronyc:net/chrony \
 		sssd2>0:security/sssd2 \
 		${PYTHON_PKGNAMEPREFIX}urllib3>0:net/py-urllib3@${PY_FLAVOR}
 
-USES=		autoreconf gettext gmake gssapi:mit ldap libtool \
+USES=		autoreconf cpe gettext gmake gssapi:mit ldap libtool \
 		localbase:ldflags ssl pkgconfig python
+CPE_PRODUCT=	freeipa
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share

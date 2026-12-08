@@ -11,9 +11,10 @@ WWW=		https://www.drupal.org/
 
 LICENSE=	GPLv2+
 
-USES=		php:web shebangfix
+USES=		cpe php:web shebangfix
 USE_PHP=	dom filter gd mbstring opcache pdo session \
 		simplexml tokenizer xml
+CPE_PRODUCT=	drupal
 SHEBANG_FILES=	core/scripts/password-hash.sh
 
 NO_ARCH=	yes

@@ -11,8 +11,11 @@ WWW=		https://getbootstrap.com/
 
 LICENSE=	MIT
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	autoplist distutils
+CPE_VENDOR=	getbootstrap
+CPE_PRODUCT=	bootstrap
+CPE_VERSION=	${PORTVERSION:R}
 
 NO_ARCH=	yes
 

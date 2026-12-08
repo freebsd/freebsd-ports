@@ -14,7 +14,9 @@ WWW=		https://github.com/Stirling-Tools/Stirling-PDF \
 
 LICENSE=	MIT
 
-USES=		java
+USES=		cpe java
+CPE_VENDOR=	stirlingpdf
+CPE_PRODUCT=	stirling_pdf
 JAVA_VERSION=	21+
 USE_RC_SUBR=	stirlingpdf
 

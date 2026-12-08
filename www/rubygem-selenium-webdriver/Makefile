@@ -16,7 +16,8 @@ RUN_DEPENDS=	rubygem-base64>=0.2<1:converters/rubygem-base64 \
 		rubygem-rubyzip>=1.2.2<4.0:archivers/rubygem-rubyzip \
 		rubygem-websocket>=1.0<2:www/rubygem-websocket
 
-USES=		gem
+USES=		cpe gem
+CPE_PRODUCT=	selenium
 
 NO_ARCH=	yes
 

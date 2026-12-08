@@ -45,6 +45,9 @@ USES+=		iconv pkgconfig
 OPTIONS_SUB=	yes
 
 .include "${.CURDIR}/../../multimedia/mplayer/Makefile.optvars"
+USES+=		cpe
+CPE_VENDOR=	mplayerhq
+
 .include <bsd.port.pre.mk>
 
 CONFIGURE_ARGS+=	--disable-arts \

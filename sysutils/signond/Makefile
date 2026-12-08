@@ -12,10 +12,12 @@ WWW=		https://gitlab.com/accounts-sso/signond
 LICENSE=	LGPL20
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		compiler:c++11-lang gettext gl pathfix pkgconfig python qmake \
+USES=		compiler:c++11-lang cpe gettext gl pathfix pkgconfig python qmake \
 		qt:6 tar:bz2
 USE_GL=		gl
 USE_QT=	base
+CPE_VENDOR=	signond_project
+CPE_PRODUCT=	signond
 
 # gitlab variables
 USE_GITLAB=	yes

@@ -11,7 +11,8 @@ WWW=		https://openjdk.org/projects/openjfx/
 
 LICENSE=	GPLv2
 
-USES=		java:run zip
+USES=		cpe java:run zip
+CPE_VENDOR=	oracle
 JAVA_VERSION=	21
 
 NO_BUILD=	yes

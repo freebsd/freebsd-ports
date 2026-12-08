@@ -17,7 +17,10 @@ BUILD_DEPENDS=	p5-Crypt-OpenSSL-Guess>=0:security/p5-Crypt-OpenSSL-Guess \
 RUN_DEPENDS=	p5-Convert-ASN1>=0.33:converters/p5-Convert-ASN1
 TEST_DEPENDS=	p5-Test-Pod>=1.00:devel/p5-Test-Pod
 
-USES=		perl5 ssl
+USES=		cpe perl5 ssl
+CPE_VENDOR=	jonasbn
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 MAKE_ARGS=	PASTHRU_INC=-I${OPENSSLINC}

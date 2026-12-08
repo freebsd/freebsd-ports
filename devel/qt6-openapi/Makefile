@@ -13,7 +13,8 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cyclonedx-python-lib>0:textproc/py-cyclone
 		openapi-generator>0:devel/openapi-generator
 RUN_DEPENDS=	openapi-generator>0:devel/openapi-generator
 
-USES=		cmake compiler:c++17-lang gl java pkgconfig python:build qt-dist:6
+USES=		cmake compiler:c++17-lang cpe gl java pkgconfig python:build qt-dist:6
+CPE_PRODUCT=	qt
 JAVA_VERSION=	17+
 USE_GL=		opengl
 USE_QT=		base declarative

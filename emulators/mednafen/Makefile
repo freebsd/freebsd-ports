@@ -18,10 +18,11 @@ LIB_DEPENDS=	libFLAC.so:audio/flac \
 		libvorbisfile.so:audio/libvorbis \
 		libzstd.so:archivers/zstd
 
-USES=		autoreconf compiler:c++11-lang gettext-tools gl iconv \
+USES=		autoreconf compiler:c++11-lang cpe gettext-tools gl iconv \
 		localbase pkgconfig sdl tar:xz
 USE_GL=		egl
 USE_SDL=	sdl2
+CPE_VENDOR=	david_shadoff
 
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--with-external-libzstd \

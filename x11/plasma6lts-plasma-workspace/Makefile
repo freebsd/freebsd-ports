@@ -30,7 +30,7 @@ RUN_DEPENDS=	kio-extras>=24.12.3:devel/kio-extras \
 		xrdb:x11/xrdb \
 		xset:x11/xset
 
-USES=		cmake desktop-file-utils gettext gl kde:6 pkgconfig python \
+USES=		cmake cpe desktop-file-utils gettext gl kde:6 pkgconfig python \
 		qt:6 shebangfix tar:xz xorg
 USE_GL=		gl opengl
 USE_KDE=	activities activities-stats archive attica auth baloo \
@@ -49,6 +49,7 @@ USE_KDE=	activities activities-stats archive attica auth baloo \
 		kwin-x11:run
 USE_QT=		5compat base declarative location svg wayland
 USE_XORG=	ice sm x11 xau xcb xcursor xext xfixes xft xi xrender xtst
+CPE_VENDOR=	kde
 SHEBANG_FILES=	components/calendar/kconf_update/migrate-calendar-to-plugin-id.py.in
 
 CMAKE_ON=	CMAKE_DISABLE_FIND_PACKAGE_KF6NetworkManagerQt

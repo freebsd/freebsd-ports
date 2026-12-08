@@ -18,9 +18,10 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}autobahn25>=0.16.0:www/py-autobahn25@${PY_FL
 		${PYTHON_PKGNAMEPREFIX}twisted>=21.2.0:devel/py-twisted@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}mock>0:devel/py-mock@${PY_FLAVOR}
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	autoplist concurrent distutils
 USE_RC_SUBR=	buildbot-worker
+CPE_PRODUCT=	buildbot
 
 NO_ARCH=	yes
 SUB_LIST+=	PYTHON_CMD=${PYTHON_CMD} \

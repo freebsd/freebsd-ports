@@ -11,7 +11,11 @@ WWW=		https://www.typescriptlang.org/ \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/../LICENSE.txt
 
-USES=		go:modules
+USES=		cpe go:modules
+CPE_VENDOR=	microsoft
+CPE_PRODUCT=	typescript
+CPE_VERSION=	${DISTVERSION:C/-.*//}
+CPE_UPDATE=	${DISTVERSION:C/^[^-]*-//}
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	microsoft

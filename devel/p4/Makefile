@@ -18,7 +18,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_DEPENDS=	${JAM}:devel/jam
 
 # p4 links libssl and libcrypto statically, so specify :build
-USES=		ssl:build tar:tgz
+USES=		cpe ssl:build tar:tgz
+CPE_VENDOR=	perforce
+CPE_PRODUCT=	helix_core
+CPE_VERSION=	${PORTVERSION:R}
 
 WRKSRC=		${WRKDIR}/p4source-${PORTVERSION}
 

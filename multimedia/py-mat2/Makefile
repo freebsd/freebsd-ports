@@ -18,9 +18,10 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pycairo>0:graphics/py-pycairo@${PY_FLAVOR} \
 		librsvg2-rust>0:graphics/librsvg2-rust \
 		poppler-glib>0:graphics/poppler-glib
 
-USES=		gnome python
+USES=		cpe gnome python
 USE_GNOME=	pygobject3:run
 USE_PYTHON=	autoplist concurrent pep517
+CPE_VENDOR=	0xacab
 
 NO_ARCH=	yes
 

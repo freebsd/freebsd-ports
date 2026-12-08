@@ -11,8 +11,10 @@ WWW=		https://rainloop.net/
 
 LICENSE=	MIT
 
-USES=		php:web,flavors zip
+USES=		cpe php:web,flavors zip
 USE_PHP=	curl dom iconv simplexml xml zlib
+CPE_VENDOR=	rainloop
+CPE_PRODUCT=	webmail
 
 NO_ARCH=	yes
 NO_BUILD=	yes

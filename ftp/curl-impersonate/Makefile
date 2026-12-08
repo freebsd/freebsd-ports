@@ -33,7 +33,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BROKEN_i386=	compilation fails: x86 assembly requires SSE2
 
-USES=		cmake localbase:ldflags pkgconfig ssl
+USES=		cmake cpe localbase:ldflags pkgconfig ssl
+CPE_VENDOR=	haxx
+CPE_PRODUCT=	curl
+CPE_VERSION=	${DISTFILES:Mcurl-*:C/^curl-//:C/\.tar.*//:S/_/./g}
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	lexiforest

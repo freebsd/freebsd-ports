@@ -10,9 +10,11 @@ WWW=		https://www.webmproject.org/
 
 LICENSE=	BSD3CLAUSE
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	webmproject
+CPE_TARGET_SW=	linux
 WANT_LINUX32=	yes
 
 LIB_DISTNAMES=	${PORTNAME}-${DISTVERSIONFULL}

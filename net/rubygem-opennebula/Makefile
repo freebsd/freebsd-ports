@@ -18,7 +18,7 @@ RUN_DEPENDS=	rubygem-ipaddress>=0:net/rubygem-ipaddress \
 		rubygem-treetop>=0:devel/rubygem-treetop \
 		rubygem-xmlrpc>=0:net/rubygem-xmlrpc
 
-USES=		gem
+USES=		cpe gem
 
 NO_ARCH=	yes
 

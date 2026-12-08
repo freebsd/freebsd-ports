@@ -25,7 +25,10 @@ BUILD_RUN_DEPENDS=	p5-Cookie-Baker>0:www/p5-Cookie-Baker \
 			p5-Mouse>0:devel/p5-Mouse
 TEST_DEPENDS=	p5-Test-WWW-Mechanize-PSGI>0:devel/p5-Test-WWW-Mechanize-PSGI
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	tokuhirom
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	modbuildtiny
 
 NO_ARCH=	yes

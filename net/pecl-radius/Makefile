@@ -10,7 +10,10 @@ WWW=		https://pecl.php.net/package/radius \
 
 LICENSE=	BSD3CLAUSE
 
-USES=		php:pecl
+USES=		cpe php:pecl
+CPE_VENDOR=	radius_extension_project
+CPE_VERSION=	${PORTVERSION:C/b.*//}
+CPE_UPDATE=	${PORTVERSION:C/.*b/beta/}
 
 CONFIGURE_ARGS=	--enable-radius
 

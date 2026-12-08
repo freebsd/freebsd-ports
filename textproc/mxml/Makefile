@@ -26,4 +26,8 @@ post-patch:
 	@${REINPLACE_CMD} -e '/^\.SILENT/d' -e '/(INSTALL_LIB) libmxml.a/ s/_LIB/_DATA/' \
 		${WRKSRC}/Makefile.in
 
+USES+=		cpe
+CPE_VENDOR=	mini-xml_project
+CPE_PRODUCT=	mini-xml
+
 .include <bsd.port.mk>

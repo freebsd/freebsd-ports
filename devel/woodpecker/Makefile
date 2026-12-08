@@ -19,7 +19,8 @@ RUN_DEPENDS=	git:devel/git \
 		plugin-git:devel/woodpecker-plugin-git
 .endif
 
-USES=		go:1.27+,modules
+USES=		cpe go:1.27+,modules
+CPE_VENDOR=	woodpecker-ci
 
 # The release's source tarball carries vendor/ and the built web UI
 # (web/dist), so neither Go modules nor pnpm are fetched at build time.

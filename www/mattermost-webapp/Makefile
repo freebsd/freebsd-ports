@@ -29,4 +29,8 @@ do-install:
 	cd ${WRKSRC} && ${COPYTREE_SHARE} client ${STAGEDIR}${WWWDIR}
 	${MKDIR} ${STAGEDIR}${WWWDIR}/client/plugins
 
+USES+=		cpe
+CPE_VENDOR=	mattermost
+CPE_PRODUCT=	mattermost_server
+
 .include <bsd.port.mk>

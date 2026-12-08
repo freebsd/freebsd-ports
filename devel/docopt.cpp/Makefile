@@ -11,8 +11,9 @@ WWW=		https://github.com/docopt/docopt.cpp
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE-MIT
 
-USES=		cmake:testing compiler:c++11-lang python:test
+USES=		cmake:testing compiler:c++11-lang cpe python:test
 USE_LDCONFIG=	yes
+CPE_VENDOR=	docopt
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	docopt

@@ -16,12 +16,14 @@ LIB_DEPENDS=	libmaeparser.so:science/maeparser	\
 		libcoordgen.so:science/coordgenlibs	\
 		libboost_thread.so:devel/boost-libs
 
-USES=		cmake:testing compiler:c++11-lang eigen:3 gnome perl5 pkgconfig tar:bz2
+USES=		cmake:testing compiler:c++11-lang cpe eigen:3 gnome perl5 pkgconfig tar:bz2
 USE_CXXSTD=	c++11
 USE_GNOME=	libxml2
 USE_LDCONFIG=	yes
 USE_GITHUB=	yes
 USE_PERL5=	build
+CPE_VENDOR=	openbabel
+CPE_PRODUCT=	open_babel
 
 CMAKE_ON=	WITH_COORDGEN WITH_JSON OPENBABEL_USE_SYSTEM_RAPIDJSON WITH_MAEPARSER
 CMAKE_OFF=	ENABLE_TESTS PYTHON_BINDINGS

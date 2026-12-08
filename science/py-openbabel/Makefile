@@ -21,8 +21,10 @@ LIB_DEPENDS=	libcoordgen.so:science/coordgenlibs \
 		libopenbabel.so:science/openbabel \
 		libxml2.so:textproc/libxml2
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	pep517 autoplist pytest
+CPE_VENDOR=	openbabel
+CPE_PRODUCT=	open_babel
 
 BINARY_ALIAS=	python=${PYTHON_CMD}
 

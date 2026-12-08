@@ -13,8 +13,10 @@ LICENSE_FILE=	${WRKDIR}/libucl-${PORTVERSION}/COPYING
 
 LIB_DEPENDS=	libucl.so:textproc/libucl
 
-USES=		localbase python
+USES=		cpe localbase python
 USE_GITHUB=	yes
+CPE_VENDOR=	vstakhov
+CPE_PRODUCT=	libucl
 GH_ACCOUNT=	vstakhov
 GH_PROJECT=	libucl
 USE_PYTHON=	autoplist concurrent distutils

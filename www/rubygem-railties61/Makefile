@@ -18,7 +18,9 @@ RUN_DEPENDS=	rubygem-actionpack61>=${PORTVERSION}<${PORTVERSION}_99:www/rubygem-
 		rubygem-rake>=12.2:devel/rubygem-rake \
 		rubygem-thor>=1.0<2:devel/rubygem-thor
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	rubyonrails
+CPE_PRODUCT=	rails
 
 NO_ARCH=	yes
 

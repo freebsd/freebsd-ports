@@ -17,8 +17,9 @@ BROKEN_aarch64=		fails to build: see https://bugs.freebsd.org/bugzilla/show_bug.
 
 LIB_DEPENDS=	libtbb.so:devel/onetbb
 
-USES=		cmake python:test
+USES=		cmake cpe python:test
 USE_GITHUB=	yes
+CPE_VENDOR=	pixar
 GH_ACCOUNT=	PixarAnimationStudios
 GH_PROJECT=	OpenUSD
 USE_LDCONFIG=	yes

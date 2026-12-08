@@ -18,8 +18,10 @@ RUN_DEPENDS=	p5-CGI>=0:www/p5-CGI \
 		p5-URI>=0:net/p5-URI \
 		xclip:x11/xclip
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	modbuild
+CPE_VENDOR=	clipboard_project
+CPE_TARGET_SW=	perl
 
 NO_ARCH=	yes
 

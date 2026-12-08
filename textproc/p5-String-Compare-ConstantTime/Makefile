@@ -11,7 +11,10 @@ WWW=		https://metacpan.org/release/String-Compare-ConstantTime
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	fractal
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 post-install:

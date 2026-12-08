@@ -9,7 +9,9 @@ MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Utility to create TS and M2TS files for IP broadcasting
 WWW=		http://www.smlabs.net/en/products/tsmuxer/
 
-USES=		linux
+USES=		cpe linux
+CPE_VENDOR=	justdan96
+CPE_TARGET_SW=	linux
 NO_WRKSUBDIR=	yes
 NO_BUILD=	yes
 PLIST_FILES=	bin/tsMuxeR bin/tsMuxerGUI

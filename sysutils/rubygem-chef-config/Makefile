@@ -18,7 +18,8 @@ RUN_DEPENDS=	rubygem-addressable>=2.9.0:www/rubygem-addressable \
 		rubygem-racc>=0:devel/rubygem-racc \
 		rubygem-tomlrb2>=1.2<3.0:textproc/rubygem-tomlrb2
 
-USES=		gem
+USES=		cpe gem
+CPE_PRODUCT=	chef
 
 NO_ARCH=	yes
 

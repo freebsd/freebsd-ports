@@ -25,8 +25,11 @@ LIB_DEPENDS=	libaws-c-auth.so:security/aws-c-auth \
 		libpulse.so:audio/pulseaudio \
 		libs2n.so:security/s2n-tls
 
-USES=		cmake:testing localbase:ldflags pkgconfig ssl
+USES=		cmake:testing cpe localbase:ldflags pkgconfig ssl
 USE_GITHUB=	yes
+CPE_VENDOR=	amazon
+CPE_PRODUCT=	aws_software_development_kit
+CPE_TARGET_SW=	c\+\+
 GH_ACCOUNT=	aws
 USE_LDCONFIG=	yes
 

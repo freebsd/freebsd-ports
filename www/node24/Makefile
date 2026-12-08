@@ -34,7 +34,9 @@ LIB_DEPENDS=	libada.so:devel/libada \
 		libzstd.so:archivers/zstd
 RUN_DEPENDS=	corepack>=0:www/corepack
 
-USES=		compiler:c++20-lang gmake localbase pkgconfig python:build shebangfix sqlite tar:xz
+USES=		compiler:c++20-lang cpe gmake localbase pkgconfig python:build shebangfix sqlite tar:xz
+CPE_VENDOR=	nodejs
+CPE_PRODUCT=	node.js
 
 # merve stays bundled: devel/merve links the system libsimdutf, while node
 # bundles and exports its own simdutf. rtld binds libsimdutf's internal calls

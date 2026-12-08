@@ -24,7 +24,10 @@ RUN_DEPENDS=	p5-Class-Tiny-Chained>0:devel/p5-Class-Tiny-Chained \
 		p5-WWW-Form-UrlEncoded>0:www/p5-WWW-Form-UrlEncoded
 TEST_DEPENDS=	p5-Test-Needs>=0:devel/p5-Test-Needs
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	dbook
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 NO_ARCH=	yes

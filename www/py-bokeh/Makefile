@@ -24,8 +24,9 @@ RUN_DEPENDS=	${PY_PILLOW} \
 		${PYTHON_PKGNAMEPREFIX}tornado>=6.2:www/py-tornado@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}xyzservices>=2021.09.1:www/py-xyzservices@${PY_FLAVOR}
 
-USES=		python:3.12+
+USES=		cpe python:3.12+
 USE_PYTHON=	autoplist concurrent pep517
+CPE_TARGET_SW=	python
 
 NO_ARCH=	yes
 

@@ -12,7 +12,8 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 CONFLICTS_INSTALL=	ja-gawk # bin/gawk
 
-USES=		iconv libtool readline tar:lz
+USES=		cpe iconv libtool readline tar:lz
+CPE_VENDOR=	fossies
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	${ICONV_CONFIGURE_ARG} \
 		--with-libintl-prefix=${LOCALBASE} \

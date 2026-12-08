@@ -12,11 +12,12 @@ WWW=		https://suitercrm.com/
 LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-USES=		php
+USES=		cpe php
 USE_PHP=	curl ctype dom filter gd iconv imap intl ldap \
 		mysqli pdo pdo_mysql posix session simplexml \
 		soap sodium tokenizer xml mbstring xmlreader \
 		xmlwriter zip zlib
+CPE_VENDOR=	salesagility
 IGNORE_WITH_PHP=	86
 
 NO_BUILD=	yes

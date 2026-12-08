@@ -23,9 +23,10 @@ RUN_DEPENDS=	xkbcomp:x11/xkbcomp \
 
 CONFLICTS_INSTALL=	${PORTNAME}-devel
 
-USES=		compiler:c11 gl meson pkgconfig xorg tar:xz
+USES=		compiler:c11 cpe gl meson pkgconfig xorg tar:xz
 USE_GL=		gbm gl
 USE_XORG=	pixman xau xdmcp xfont2 xkbfile xshmfence xtrans
+CPE_VENDOR=	x.org
 
 MESON_ARGS=	-Dxvfb=false \
 		-Dxcsecurity=true \

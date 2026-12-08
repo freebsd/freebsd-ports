@@ -13,7 +13,7 @@ LICENSE=	GPLv2
 LIB_DEPENDS=	libmhash.so:security/mhash \
 		libgcrypt.so:security/libgcrypt
 
-USES=		libtool pgsql
+USES=		cpe libtool pgsql
 GNU_CONFIGURE=	yes
 SUB_FILES=	pkg-message
 

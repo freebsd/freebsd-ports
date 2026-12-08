@@ -17,9 +17,11 @@ LIB_DEPENDS=	libpulsar.so:net-p2p/pulsar-client-cpp
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}certifi>0:security/py-certifi@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}fastavro>=1.9.2:textproc/py-fastavro@${PY_FLAVOR}
 
-USES=		cmake:indirect python
+USES=		cmake:indirect cpe python
 USE_PYTHON=	flavors
 USE_PYTHON=	distutils autoplist pytest
+CPE_VENDOR=	apache
+CPE_PRODUCT=	pulsar
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	apache

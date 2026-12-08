@@ -11,8 +11,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	${PEAR_PKGNAMEPREFIX}Console_CommandLine>=1.1.10:devel/pear-Console_CommandLine@${PHP_FLAVOR}
 
-USES=		pear
+USES=		cpe pear
 USE_PHP=	mbstring posix
+CPE_VENDOR=	pear
 
 NO_ARCH=	yes
 

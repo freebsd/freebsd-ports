@@ -355,7 +355,8 @@ RUN_DEPENDS=	gmake>=4.4.1:devel/gmake \
 FLAVORS=	ce ee
 FLAVOR?=	${FLAVORS:[1]}
 
-USES=		nodejs:env python:run ruby shebangfix
+USES=		cpe nodejs:env python:run ruby shebangfix
+CPE_PRODUCT=	gitlab
 
 USE_GITLAB=	yes
 GL_ACCOUNT=	gitlab-org

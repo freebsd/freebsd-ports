@@ -24,8 +24,10 @@ FLAVOR?=	${FLAVORS:[1]}
 iodbc_PKGNAMESUFFIX=		-iodbc
 unixodbc_PKGNAMESUFFIX=		-unixodbc
 
-USES=		cmake localbase:ldflags mysql ssl
+USES=		cmake cpe localbase:ldflags mysql ssl
 USE_LDCONFIG=	yes
+CPE_VENDOR=	oracle
+CPE_PRODUCT=	mysql_connector\/odbc
 
 CMAKE_ARGS=		-DINSTALL_DOCDIR=${DOCSDIR} \
 				-DINSTALL_TESTDIR=${DATADIR}/test

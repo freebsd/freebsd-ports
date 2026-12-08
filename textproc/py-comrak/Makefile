@@ -14,8 +14,11 @@ LICENSE=	MIT
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}maturin>=1.13<2.0:devel/py-maturin@${PY_FLAVOR}
 
-USES=		cargo python
+USES=		cargo cpe python
 USE_PYTHON=	autoplist concurrent pep517
+CPE_VENDOR=	comrak_project
+CPE_TARGET_SW=	rust
+CPE_VERSION=	${CARGO_CRATES:Mcomrak-[0-9]*:C/^comrak-//}
 
 CARGO_BUILD=	no
 CARGO_INSTALL=	no

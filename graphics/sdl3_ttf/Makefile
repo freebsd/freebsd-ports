@@ -13,8 +13,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 LIB_DEPENDS=	libfreetype.so:print/freetype2
 
-USES=		cmake pkgconfig sdl
+USES=		cmake cpe pkgconfig sdl
 USE_GITHUB=	yes
+CPE_VENDOR=	libsdl
+CPE_PRODUCT=	sdl_ttf
 GH_ACCOUNT=	libsdl-org
 GH_PROJECT=	SDL_ttf
 USE_LDCONFIG=	yes

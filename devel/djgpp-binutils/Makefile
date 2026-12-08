@@ -13,7 +13,8 @@ LICENSE=	GPLv2
 
 TARGET=		i586-pc-msdosdjgpp
 
-USES=		gmake makeinfo tar:bzip2
+USES=		cpe gmake makeinfo tar:bzip2
+CPE_VENDOR=	gnu
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 CONFIGURE_OUTSOURCE=	yes

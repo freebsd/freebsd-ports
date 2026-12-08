@@ -23,9 +23,11 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}covdefaults>=2.3:devel/py-covdefaults@${PY_
 		${PYTHON_PKGNAMEPREFIX}pytest-timeout>=2.4:devel/py-pytest-timeout@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}virtualenv>=21.2:devel/py-virtualenv@${PY_FLAVOR}
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	pep517 autoplist pytest
 USE_GITHUB=	yes
+CPE_VENDOR=	tox-dev
+CPE_TARGET_SW=	python
 GH_ACCOUNT=	tox-dev
 GH_PROJECT=	filelock
 

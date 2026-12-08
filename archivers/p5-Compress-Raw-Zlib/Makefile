@@ -15,7 +15,10 @@ LICENSE_COMB=	dual
 TEST_DEPENDS=	p5-Test-CPAN-Meta>=0:devel/p5-Test-CPAN-Meta \
 		p5-Test-Pod>=1:devel/p5-Test-Pod
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	pmqs
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 TEST_ENV=	COMPRESS_ZLIB_RUN_ALL=yes

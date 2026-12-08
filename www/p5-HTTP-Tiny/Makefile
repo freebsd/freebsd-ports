@@ -13,8 +13,10 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE_GPLv1+ =	${WRKSRC}/LICENSE
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	http\:\:tiny_project
+CPE_PRODUCT=	http\:\:tiny
 
 NO_ARCH=	yes
 

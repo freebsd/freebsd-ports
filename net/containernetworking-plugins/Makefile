@@ -11,7 +11,9 @@ WWW=		https://www.cni.dev/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:no_targets
+USES=		cpe go:no_targets
+CPE_VENDOR=	linuxfoundation
+CPE_PRODUCT=	cni_network_plugins
 BUILD_DEPENDS=	bash:shells/bash
 
 USE_GITHUB=	yes

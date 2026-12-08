@@ -11,7 +11,7 @@ WWW=		https://github.com/grpc/grpc-php-ext
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		compiler:c++17-lang php:ext
+USES=		compiler:c++17-lang cpe php:ext
 IGNORE_WITH_PHP=	86
 USE_GITHUB=	yes
 GH_ACCOUNT=	grpc

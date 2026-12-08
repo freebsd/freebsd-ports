@@ -16,8 +16,10 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}flit-core>=3.11:devel/py-flit-core@${PY_FL
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}flask>=3.0:www/py-flask@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}cachelib>=0.17.0:www/py-cachelib@${PY_FLAVOR}
 
-USES=		python:3.11+
+USES=		cpe python:3.11+
 USE_PYTHON=	autoplist pep517
+CPE_VENDOR=	flask-caching_project
+CPE_TARGET_SW=	flask
 
 NO_ARCH=	yes
 

@@ -15,7 +15,9 @@ FETCH_DEPENDS=	npm:www/npm \
 		${LOCALBASE}/share/certs/ca-root-nss.crt:security/ca_root_nss
 BUILD_DEPENDS=	npm:www/npm
 
-USES=		compiler:c++20-lang gmake nodejs:run python:build
+USES=		compiler:c++20-lang cpe gmake nodejs:run python:build
+CPE_VENDOR=	byvoid
+CPE_PRODUCT=	open_chinese_convert
 
 WRKSRC=		${WRKDIR}/opencc-${DISTVERSION}
 

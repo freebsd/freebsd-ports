@@ -16,7 +16,7 @@ LIB_DEPENDS=		${PY_BOOST} \
 			libpng.so:graphics/png \
 			libgif.so:graphics/giflib
 
-USES=			cmake:indirect compiler:c++11-lang jpeg pkgconfig python \
+USES=		cmake:indirect compiler:c++11-lang cpe jpeg pkgconfig python \
 			shebangfix sqlite xorg
 USE_PYTHON=		autoplist distutils
 USE_XORG=		ice sm x11 xext

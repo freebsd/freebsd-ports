@@ -16,7 +16,7 @@ LIB_DEPENDS=	libcanberra.so:audio/libcanberra \
 RUN_DEPENDS=	noto-emoji>0:x11-fonts/noto-emoji \
 		xdg-user-dir:devel/xdg-user-dirs
 
-USES=		cmake gettext gl gnome kde:6 pkgconfig python qt:6 tar:xz xorg
+USES=		cmake cpe gettext gl gnome kde:6 pkgconfig python qt:6 tar:xz xorg
 USE_GL=		gl opengl
 USE_GNOME=	intltool
 USE_KDE=	activities activities-stats attica baloo bookmarks \
@@ -31,6 +31,7 @@ USE_KDE=	activities activities-stats attica baloo bookmarks \
 		qqc2-desktop-style:run
 USE_QT=		5compat base declarative svg wayland
 USE_XORG=	x11 xcb
+CPE_VENDOR=	kde
 
 OPTIONS_DEFINE=		SDL
 OPTIONS_GROUP=		IM

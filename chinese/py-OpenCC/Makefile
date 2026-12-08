@@ -16,8 +16,10 @@ BUILD_DEPENDS=	cmake-core>=0:devel/cmake-core \
 		${PYTHON_PKGNAMEPREFIX}setuptools>=63.1.0:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
 
-USES=		compiler:c++17-lang python
+USES=		compiler:c++17-lang cpe python
 USE_PYTHON=	autoplist concurrent pep517 pytest
+CPE_VENDOR=	byvoid
+CPE_PRODUCT=	open_chinese_convert
 
 TEST_ARGS=	--disable-plugin-autoload python/tests
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}

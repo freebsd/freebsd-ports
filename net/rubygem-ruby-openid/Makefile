@@ -12,6 +12,7 @@ LICENSE_COMB=	dual
 
 NO_ARCH=	yes
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	openid
 
 .include <bsd.port.mk>

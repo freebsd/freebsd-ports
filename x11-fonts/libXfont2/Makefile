@@ -12,8 +12,10 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libfreetype.so:print/freetype2
 
-USES=		xorg xorg-cat:lib
+USES=		cpe xorg xorg-cat:lib
 USE_XORG=	xorgproto xtrans fontenc
+CPE_VENDOR=	x
+CPE_PRODUCT=	libxfont
 INSTALL_TARGET=	install-strip
 #USES+=	cpe
 #CPE_PRODUCT=	libxfont

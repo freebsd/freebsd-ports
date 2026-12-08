@@ -19,7 +19,10 @@ RUN_DEPENDS=	p5-AnyEvent>=0,1:devel/p5-AnyEvent \
 TEST_DEPENDS=	p5-Test-LeakTrace>=0:devel/p5-Test-LeakTrace \
 		p5-Test-TCP>=0:devel/p5-Test-TCP
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	crux
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	modbuildtiny
 
 NO_ARCH=	yes

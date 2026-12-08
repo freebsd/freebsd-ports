@@ -339,4 +339,10 @@ qtwebengine-upload-security-rollup:
 	ssh "$${remote}" "chmod 664 '${FREEFALL_DISTDIR}/${SECURITY_ROLLUP_DISTFILE}'" && \
 	${ECHO_CMD} "===> Upload complete. Run 'make makesum' to update distinfo."
 
+.if ${.CURDIR:H:T}/${.CURDIR:T} == print/qt6-pdf || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == www/qt6-webengine
+USES+=		cpe
+CPE_PRODUCT=	qt
+.endif
+
 .include <bsd.port.mk>

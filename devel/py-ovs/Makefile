@@ -13,7 +13,8 @@ LICENSE=	APACHE20
 
 NO_ARCH=	yes
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	autoplist distutils
+CPE_PRODUCT=	openvswitch
 
 .include <bsd.port.mk>

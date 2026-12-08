@@ -16,10 +16,13 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}scikit-build-core>=0.11:devel/py-scikit-build-core@${PY_FLAVOR}
 
-USES=		cmake:indirect compiler:c++20-lang ninja python
+USES=		cmake:indirect compiler:c++20-lang cpe ninja python
 USE_PYTHON=	autoplist pep517 pytest
 USE_GITHUB=	nodefault
 # Z3 source pinned by version.py; the build uses it instead of downloading it
+CPE_VENDOR=	microsoft
+CPE_PRODUCT=	z3
+CPE_VERSION=	${DISTVERSION:C/\.post.*//}
 GH_TUPLE=	Z3Prover:z3:ac9156f97cb44e56472e1c841f7a2beb1e976b24:z3
 
 MAKE_ENV+=	CMAKE_BUILD_PARALLEL_LEVEL=${MAKE_JOBS_NUMBER} \

@@ -14,8 +14,10 @@ LICENSE=		BSD3CLAUSE GPLv1+
 LICENSE_COMB=		dual
 LICENSE_FILE=		${WRKSRC}/LICENSE
 
-USES=			gmake libtool perl5
+USES=		cpe gmake libtool perl5
 USE_PERL5=		build
+CPE_VENDOR=	pam-krb5_project
+CPE_PRODUCT=	pam-krb5
 
 CONFLICTS=		pam_krb5-rh-2.*
 GNU_CONFIGURE=		yes

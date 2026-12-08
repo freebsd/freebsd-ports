@@ -17,8 +17,11 @@ BROKEN_i386=	compilation fails, see https://gitlab.com/sequoia-pgp/nettle-sys/-/
 LIB_DEPENDS=	libgmp.so:math/gmp \
 		libnettle.so:security/nettle
 
-USES=		cargo pkgconfig llvm:15
+USES=		cargo cpe pkgconfig llvm:15
 USE_LDCONFIG=	yes
+CPE_VENDOR=	fedoraproject
+CPE_PRODUCT=	rpm_sequoia
+CPE_TARGET_SW=	rust
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	rpm-software-management

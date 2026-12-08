@@ -39,7 +39,9 @@ RUN_DEPENDS=	rubygem-addressable>=2.9<3:www/rubygem-addressable \
 		rubygem-tty-prompt>=0.17<1:devel/rubygem-tty-prompt \
 		rubygem-tty-table>=0.10<1:devel/rubygem-tty-table
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	chef
+CPE_PRODUCT=	inspec
 
 NO_ARCH=	yes
 

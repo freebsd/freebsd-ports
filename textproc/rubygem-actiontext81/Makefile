@@ -20,7 +20,9 @@ RUN_DEPENDS=	rubygem-action_text-trix>=2.1.15<2.2:textproc/rubygem-action_text-t
 		rubygem-globalid-rails81>=0.6.0:databases/rubygem-globalid-rails81 \
 		rubygem-nokogiri>=1.8.5:textproc/rubygem-nokogiri
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	rubyonrails
+CPE_PRODUCT=	rails
 
 NO_ARCH=	yes
 

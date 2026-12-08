@@ -17,9 +17,12 @@ LICENSE_PERMS=	no-auto-accept no-dist-mirror no-dist-sell no-pkg-mirror no-pkg-s
 
 ONLY_FOR_ARCHS=	amd64
 
-USES=		desktop-file-utils linux:rl9 shebangfix ssl
+USES=		cpe desktop-file-utils linux:rl9 shebangfix ssl
 USE_LINUX=	cups-libs gtk3 imageformats-libs libglvnd libxslt \
 		pulseaudio-libs xorglibs
+CPE_VENDOR=	kingsoft
+CPE_PRODUCT=	wps_office
+CPE_TARGET_SW=	linux
 
 SHEBANG_FILES=	usr/bin/et \
 		usr/bin/wpp \

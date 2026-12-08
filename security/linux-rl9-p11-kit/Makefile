@@ -7,10 +7,12 @@ MAINTAINER=	emulation@FreeBSD.org
 COMMENT=	Library for loading and enumerating of PKCS\#11 modules (Rocky Linux ${LINUX_DIST_VER})
 WWW=		https://p11-glue.freedesktop.org/p11-kit.html
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX=	libtasn1
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	p11-kit_project
+CPE_TARGET_SW=	linux
 WANT_LINUX32=	yes
 
 LIB_DISTNAMES=	${DISTNAME} \

@@ -9,9 +9,12 @@ WWW=		https://www.littlecms.com/
 
 LICENSE=	MIT
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	littlecms
+CPE_PRODUCT=	little_cms
+CPE_TARGET_SW=	linux
 WANT_LINUX32=	yes
 
 DESCR=		${PORTSDIR}/${PKGCATEGORY}/${PORTNAME}/pkg-descr

@@ -10,7 +10,9 @@ WWW=		https://github.com/faye/websocket-extensions-ruby
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	websocket-extensions_project
+CPE_TARGET_SW=	ruby
 
 NO_ARCH=	yes
 

@@ -17,7 +17,10 @@ TEST_DEPENDS=	p5-JSON>=0:converters/p5-JSON \
 		p5-Mojolicious>=6.11:www/p5-Mojolicious \
 		p5-common-sense>=3.50:devel/p5-common-sense
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	rurban
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 PORTSCOUT=	limit:^[0-9\.]*$$

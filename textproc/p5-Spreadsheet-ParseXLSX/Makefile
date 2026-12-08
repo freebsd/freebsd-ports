@@ -17,7 +17,10 @@ RUN_DEPENDS=	p5-CryptX>=0:security/p5-CryptX \
 		p5-Spreadsheet-ParseExcel>=0:textproc/p5-Spreadsheet-ParseExcel \
 		p5-Graphics-ColorUtils>=0:graphics/p5-Graphics-ColorUtils
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	tozt
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 
 USE_PERL5=	configure
 NO_ARCH=	yes

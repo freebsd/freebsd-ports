@@ -12,8 +12,9 @@ LICENSE_FILE=	${WRKSRC}/COPYING.LIB
 
 BUILD_DEPENDS=	bash:shells/bash
 
-USES=		autoreconf compiler:c11 gmake libtool pkgconfig
+USES=		autoreconf compiler:c11 cpe gmake libtool pkgconfig
 USE_LDCONFIG=	yes
+CPE_VENDOR=	redhat
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--disable-golang \

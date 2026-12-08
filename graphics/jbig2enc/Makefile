@@ -12,8 +12,9 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 LIB_DEPENDS=	libgif.so:graphics/giflib \
 		libleptonica.so:graphics/leptonica
 
-USES=		autoreconf gmake compiler:c++17-lang libtool:build \
+USES=		autoreconf cpe gmake compiler:c++17-lang libtool:build \
 		localbase pkgconfig:build python:build,run shebangfix
+CPE_VENDOR=	jbig2enc_project
 SHEBANG_FILES=	jbig2topdf.py
 GNU_CONFIGURE=	yes
 USE_GITHUB=	yes

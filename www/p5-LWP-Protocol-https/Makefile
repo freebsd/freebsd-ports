@@ -19,8 +19,10 @@ RUN_DEPENDS=	p5-IO-Socket-SSL>=1.970:security/p5-IO-Socket-SSL \
 		p5-libwww>=6.06:www/p5-libwww
 TEST_DEPENDS=	p5-Test-Needs>=0.002010:devel/p5-Test-Needs
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	lwp\:\:protocol\:\:https_project
+CPE_PRODUCT=	lwp\:\:protocol\:\:https
 
 NO_ARCH=	yes
 

@@ -10,10 +10,12 @@ WWW=		https://webkitgtk.org/
 LICENSE=	BSD2CLAUSE LGPL21
 LICENSE_COMB=	multi
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX=	icu systemd-libs
 USE_LINUX_RPM=	yes
+CPE_PRODUCT=	webkitgtk
+CPE_TARGET_SW=	linux
 WANT_LINUX32=	yes
 
 SRC_DISTFILES=	webkit2gtk3-${DISTVERSIONFULL}${SRC_SUFX}:SOURCE

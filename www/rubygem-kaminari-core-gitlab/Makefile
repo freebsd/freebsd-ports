@@ -11,7 +11,9 @@ WWW=		https://github.com/kaminari/kaminari/tree/master/kaminari-core
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/MIT-LICENSE
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	kaminari_project
+CPE_PRODUCT=	kaminari
 
 NO_ARCH=	yes
 

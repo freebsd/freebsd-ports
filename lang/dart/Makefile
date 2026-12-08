@@ -23,7 +23,9 @@ ONLY_FOR_ARCHS_REASON=	no bootstrap SDK for other architectures yet
 
 BUILD_DEPENDS=	gn:devel/gn
 
-USES=		ninja:build python:build tar:xz
+USES=		cpe ninja:build python:build tar:xz
+CPE_VENDOR=	dart
+CPE_PRODUCT=	dart_software_development_kit
 
 MAKE_ENV=	HOME=${WRKDIR}
 

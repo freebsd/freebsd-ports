@@ -17,7 +17,9 @@ LIB_DEPENDS=	libexpat.so:textproc/expat2 \
 		libpng.so:graphics/png \
 		libwebp.so:graphics/webp
 
-USES=		jpeg ninja python:build
+USES=		cpe jpeg ninja python:build
+CPE_VENDOR=	google
+CPE_PRODUCT=	skia
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	mono

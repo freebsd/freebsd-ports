@@ -48,7 +48,9 @@ TEST_DEPENDS=	p5-Authen-Simple-Passwd>=0:security/p5-Authen-Simple-Passwd \
 		p5-Test-Requires>=0:devel/p5-Test-Requires \
 		p5-Test-TCP>=0:devel/p5-Test-TCP
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	plackperl
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 NO_ARCH=	yes

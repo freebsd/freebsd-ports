@@ -10,9 +10,11 @@ WWW=		https://jpeg.org/jpegxl/
 
 LICENSE=	BSD2CLAUSE
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	libjxl_project
+CPE_TARGET_SW=	linux
 
 LIB_DISTNAMES=	${PORTNAME}-${DISTVERSIONFULL}
 SRC_DISTFILES=	jpegxl-${DISTVERSIONFULL}${SRC_SUFX}:SOURCE

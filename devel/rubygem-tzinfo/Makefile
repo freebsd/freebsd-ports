@@ -12,7 +12,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	rubygem-concurrent-ruby>=1.0<2:devel/rubygem-concurrent-ruby
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	tzinfo_project
 
 NO_ARCH=	yes
 

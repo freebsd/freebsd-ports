@@ -12,8 +12,10 @@ LIB_DEPENDS=	libjson-c.so:devel/json-c \
 		libcurl.so:ftp/curl \
 		libuuid.so:misc/libuuid
 
-USES=		compiler:c11 gmake libtool pkgconfig ssl
+USES=		compiler:c11 cpe gmake libtool pkgconfig ssl
 USE_LDCONFIG=	yes
+CPE_VENDOR=	tpm2_software_stack_project
+CPE_PRODUCT=	tpm2_software_stack
 
 GNU_CONFIGURE=	yes
 KEYDIR=		/var/lib/tpm2-tss/system/keystore

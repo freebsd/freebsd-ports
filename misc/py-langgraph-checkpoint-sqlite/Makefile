@@ -25,8 +25,10 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}langgraph-checkpoint-conformance>=0.0.2:mis
 		${PYTHON_PKGNAMEPREFIX}pytest-retry>=1.7.0:devel/py-pytest-retry@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pytest-watcher>0:devel/py-pytest-watcher@${PY_FLAVOR}
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	pep517 autoplist pytest
+CPE_VENDOR=	langchain
+CPE_TARGET_SW=	python
 
 NO_ARCH=	yes
 

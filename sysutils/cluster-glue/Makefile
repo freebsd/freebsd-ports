@@ -19,8 +19,10 @@ LIB_DEPENDS=	libltdl.so:devel/libltdl \
 		libuuid.so:misc/libuuid \
 		libnet.so:net/libnet
 
-USES=		autoreconf gettext gmake gnome libtool localbase perl5 pkgconfig python shebangfix \
+USES=		autoreconf cpe gettext gmake gnome libtool localbase perl5 pkgconfig python shebangfix \
 		tar:bz2 ssl
+CPE_VENDOR=	clusterlabs
+CPE_PRODUCT=	cluster_glue
 SHEBANG_FILES=	lib/plugins/stonith/external/ibmrsa-telnet \
 		lib/plugins/stonith/external/vmware \
 		lib/plugins/stonith/external/xen0-ha.in \

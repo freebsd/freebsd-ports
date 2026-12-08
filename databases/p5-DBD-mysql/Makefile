@@ -19,7 +19,8 @@ LIB_DEPENDS=	libunwind.so:devel/libunwind
 RUN_DEPENDS=	p5-DBI>=1.08:databases/p5-DBI
 TEST_DEPENDS=	p5-Test-Deep>=0:devel/p5-Test-Deep
 
-USES=		compiler:c11 mysql perl5 ssl
+USES=		compiler:c11 cpe mysql perl5 ssl
+CPE_VENDOR=	dbd-mysql_project
 USE_PERL5=	configure
 
 CONFIGURE_ARGS=		${_CONFIGURE_ARGS_${CHOSEN_COMPILER_TYPE}}

@@ -15,8 +15,10 @@ LIB_DEPENDS=	libcryptopp.so:security/cryptopp \
 		liblmdb0.so:databases/lmdb0 \
 		libzstd.so:archivers/zstd
 
-USES=		autoreconf compiler:c++11-lang dos2unix fakeroot fuse libtool \
+USES=		autoreconf compiler:c++11-lang cpe dos2unix fakeroot fuse libtool \
 		localbase lua:53 pkgconfig sqlite:3
+CPE_VENDOR=	urbackup
+CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
 DOS2UNIX_GLOB=	*.am *.c *.cpp *.h
 USE_CXXSTD=	c++14
 USE_RC_SUBR=	urbackup_server

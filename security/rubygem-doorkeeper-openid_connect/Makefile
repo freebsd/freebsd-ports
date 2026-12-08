@@ -14,7 +14,10 @@ RUN_DEPENDS=	rubygem-doorkeeper-rails-gitlab>=5.5<6:security/rubygem-doorkeeper-
 		rubygem-jwt>=2.5:www/rubygem-jwt \
 		rubygem-ostruct>=0.5:devel/rubygem-ostruct
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	openid
+CPE_PRODUCT=	openid_connect
+CPE_TARGET_SW=	doorkeeper
 
 NO_ARCH=	yes
 

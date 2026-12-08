@@ -23,9 +23,10 @@ LIB_DEPENDS=	libsoup-3.0.so:devel/libsoup3 \
 		libwebkit2gtk-4.1.so:www/webkit2-gtk@41
 RUN_DEPENDS=	evolution>0:mail/evolution
 
-USES=		compiler:c11 cmake gettext gnome localbase pathfix \
+USES=		compiler:c11 cmake cpe gettext gnome localbase pathfix \
 		pkgconfig sqlite tar:xz
 USE_GNOME=	cairo gdkpixbuf glib20 gtk30 evolutiondataserver3 \
 		intltool:build
+CPE_VENDOR=	gnome
 
 .include <bsd.port.mk>

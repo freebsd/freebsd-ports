@@ -17,7 +17,11 @@ LIB_DEPENDS=	libgit2.so:devel/libgit2 \
 		libcurl.so:ftp/curl \
 		libssh2.so:security/libssh2
 
-USES=		cargo ssl
+USES=		cargo cpe ssl
+CPE_VENDOR=	rust-lang
+CPE_PRODUCT=	cargo
+CPE_VERSION=	${CARGO_CRATES:Mcargo-[0-9]*:C/^cargo-//}
+CPE_TARGET_SW=	rust
 PLIST_FILES=	bin/cargo-capi \
 		bin/cargo-cbuild \
 		bin/cargo-cinstall \

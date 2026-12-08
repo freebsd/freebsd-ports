@@ -19,7 +19,8 @@ BUILD_DEPENDS=	${RUN_DEPENDS} \
 RUN_DEPENDS=	p5-DBI>=1.08:databases/p5-DBI
 TEST_DEPENDS=	p5-Test-Deep>=0:devel/p5-Test-Deep
 
-USES=		compiler:c11 mysql perl5
+USES=		compiler:c11 cpe mysql perl5
+CPE_VENDOR=	dbd-mysql_project
 USE_PERL5=	configure
 
 CONFIGURE_ARGS=		${_CONFIGURE_ARGS_${CHOSEN_COMPILER_TYPE}}

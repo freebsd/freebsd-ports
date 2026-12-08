@@ -16,8 +16,10 @@ LICENSE=	APACHE20
 DEPRECATED=	Support for ${DISTVERSION:R}.x has ended 04 Aug 2026 - use ${PORTNAME}94 or ${PORTNAME}95 instead
 EXPIRATION_DATE=	2026-12-31
 
-USES=		go:modules
+USES=		cpe go:modules
 USE_GITHUB=	yes
+CPE_VENDOR=	elastic
+CPE_PRODUCT=	elastic_beats
 
 GH_ACCOUNT=	elastic
 

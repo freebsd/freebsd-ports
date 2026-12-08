@@ -21,7 +21,10 @@ RUN_DEPENDS=	p5-Class-Data-Inheritable>=0:devel/p5-Class-Data-Inheritable \
 		p5-XML-XPath>=1.20:textproc/p5-XML-XPath \
 		p5-libwww>=0:www/p5-libwww
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	xml\:\:atom_project
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	modbuildtiny
 
 NO_ARCH=	yes

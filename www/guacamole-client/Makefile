@@ -66,4 +66,8 @@ do-install-TOMCAT-on:
 		${RLN} ${STAGEDIR}${DATADIR}/guacamole.war \
 			${STAGEDIR}${PREFIX}/apache-tomcat-${TOMCAT_VER}/webapps
 
+USES+=		cpe
+CPE_VENDOR=	apache
+CPE_PRODUCT=	guacamole
+
 .include <bsd.port.mk>

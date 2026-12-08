@@ -20,10 +20,12 @@ BUILD_DEPENDS=	bash:shells/bash \
 
 # For some reason, configure wants autopoint from gettext-tools even when
 # NLS is disabled.
-USES=		gettext-tools:build gmake gnome libtool pathfix pkgconfig \
+USES=		cpe gettext-tools:build gmake gnome libtool pathfix pkgconfig \
 		tar:bz2
 USE_GNOME=	glib20
 USE_LDCONFIG=	yes
+CPE_VENDOR=	freedesktop
+CPE_PRODUCT=	udisks
 
 GNU_CONFIGURE=	yes
 # --with-libintl-prefix is needed because otherwise

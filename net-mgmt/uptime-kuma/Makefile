@@ -20,8 +20,10 @@ BUILD_DEPENDS=	${LOCALBASE}/bin/npm:www/npm \
 		${PYTHON_PKGNAMEPREFIX}setuptools>0:devel/py-setuptools@${PY_FLAVOR} \
 		esbuild:devel/esbuild
 
-USES=		gmake nodejs:lts,build,run python:build sqlite
+USES=		cpe gmake nodejs:lts,build,run python:build sqlite
 USE_GITHUB=	yes
+CPE_VENDOR=	uptime_kuma_project
+CPE_PRODUCT=	uptime_kuma
 GH_ACCOUNT=	louislam
 USE_RC_SUBR=	uptimekuma
 

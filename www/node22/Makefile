@@ -31,7 +31,9 @@ LIB_DEPENDS=	libada.so:devel/libada \
 		libzstd.so:archivers/zstd
 RUN_DEPENDS=	corepack>=0:www/corepack
 
-USES=		compiler:c++20-lang gmake localbase pkgconfig python:build shebangfix sqlite tar:xz
+USES=		compiler:c++20-lang cpe gmake localbase pkgconfig python:build shebangfix sqlite tar:xz
+CPE_VENDOR=	nodejs
+CPE_PRODUCT=	node.js
 
 CONFIGURE_ARGS=	--prefix=${PREFIX:S|^${DESTDIR}||} \
 		--shared-ada \

@@ -11,8 +11,10 @@ WWW=		https://exiftool.org/
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-USES=		perl5
+USES=		cpe perl5
 USE_GITHUB=	yes
+CPE_VENDOR=	exiftool_project
+CPE_PRODUCT=	exiftool
 GH_ACCOUNT=	exiftool
 GH_PROJECT=	exiftool
 USE_PERL5=	configure

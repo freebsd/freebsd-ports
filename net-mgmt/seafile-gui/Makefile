@@ -17,8 +17,11 @@ LIB_DEPENDS=	libsearpc.so:devel/libsearpc \
 		libevent.so:devel/libevent \
 		libuuid.so:misc/libuuid
 
-USES=		compiler:c++11-lang cmake gl gnome pkgconfig qt:6 shebangfix \
+USES=		compiler:c++11-lang cmake cpe gl gnome pkgconfig qt:6 shebangfix \
 		sqlite ssl
+CPE_VENDOR=	seafile
+CPE_PRODUCT=	seafile-client
+CPE_TARGET_SW=	seafile
 SHEBANG_FILES=	extensions/*.sh scripts/*.sh fsplugin/*.sh \
 		scripts/*.py
 

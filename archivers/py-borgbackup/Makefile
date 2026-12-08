@@ -31,8 +31,10 @@ TEST_DEPENDS=	${RUN_DEPENDS} \
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR} \
 		fakeroot:security/fakeroot
 
-USES=		pkgconfig python ssl
+USES=		cpe pkgconfig python ssl
 USE_PYTHON=	autoplist cython distutils
+CPE_VENDOR=	borgbackup
+CPE_PRODUCT=	borg
 MAKE_ENV=	BORG_OPENSSL_PREFIX=${OPENSSLBASE}
 
 OPTIONS_DEFINE=		FUSE

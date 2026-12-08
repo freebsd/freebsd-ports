@@ -18,9 +18,10 @@ BUILD_DEPENDS=	${PY_SETUPTOOLS} \
 		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}dbus>0:devel/py-dbus@${PY_FLAVOR}
 
-USES=		gnome python
+USES=		cpe gnome python
 USE_GNOME=	pygobject3
 USE_PYTHON=	autoplist pep517 pytest
+CPE_VENDOR=	python-dbusmock_project
 
 BINARY_ALIAS=	python3=${PYTHON_CMD}
 NO_ARCH=	yes

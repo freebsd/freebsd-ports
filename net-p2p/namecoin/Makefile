@@ -113,4 +113,12 @@ regression-test: build
 
 	@cd ${WRKSRC} && ${GMAKE} check
 
+.if ${.CURDIR:H:T}/${.CURDIR:T} == net-p2p/namecoin || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-p2p/namecoin-daemon || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-p2p/namecoin-utils
+USES+=		cpe
+CPE_VENDOR=	namecoin
+CPE_PRODUCT=	namecoin_core
+.endif
+
 .include <bsd.port.mk>

@@ -11,8 +11,9 @@ WWW=		https://telepathy.freedesktop.org/
 LIB_DEPENDS=	libdbus-glib-1.so:devel/dbus-glib \
 		libtelepathy-glib.so:net-im/telepathy-glib
 
-USES=		gmake gnome libtool pathfix pkgconfig python:build ssl
+USES=		cpe gmake gnome libtool pathfix pkgconfig python:build ssl
 USE_GNOME=	glib20 libxslt:build
+CPE_VENDOR=	canonical
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 CPPFLAGS+=	-I${LOCALBASE}/include

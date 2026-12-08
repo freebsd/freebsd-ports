@@ -17,10 +17,12 @@ LIB_DEPENDS=	libjson-glib-1.0.so:devel/json-glib \
 		libsoup-3.0.so:devel/libsoup3 \
 		librest-1.0.so:net/librest1
 
-USES=		compiler:c++11-lib desktop-file-utils gettext-tools gnome \
+USES=		compiler:c++11-lib cpe desktop-file-utils gettext-tools gnome \
 		localbase meson pkgconfig tar:xz vala:build
 USE_GNOME=	glib20 gtk40 introspection:build libadwaita libxml2 \
 		libxslt:build
+CPE_VENDOR=	gnome
+CPE_PRODUCT=	gnome_online_accounts
 GLIB_SCHEMAS=	org.gnome.online-accounts.gschema.xml
 
 USE_LDCONFIG=	yes

@@ -12,7 +12,8 @@ WWW=		https://drawio.com/
 
 LICENSE=	APACHE20
 
-USES=		desktop-file-utils electronfix:42 shared-mime-info
+USES=		cpe desktop-file-utils electronfix:42 shared-mime-info
+CPE_VENDOR=	diagrams
 
 NO_BUILD=	yes
 SUB_FILES=	drawio

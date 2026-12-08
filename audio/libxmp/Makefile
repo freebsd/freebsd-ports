@@ -10,8 +10,10 @@ WWW=		https://xmp.sourceforge.net/
 LICENSE=	LGPL21
 LICENSE_FILE=	${WRKSRC}/docs/COPYING
 
-USES=		cmake:testing pathfix
+USES=		cmake:testing cpe pathfix
 USE_LDCONFIG=	yes
+CPE_VENDOR=	extended_module_player_project
+CPE_PRODUCT=	extended_module_player
 
 PLIST_SUB=	DISTVERSION=${DISTVERSION}
 

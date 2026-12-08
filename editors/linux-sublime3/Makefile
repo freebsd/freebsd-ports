@@ -18,8 +18,11 @@ LICENSE_PERMS=	dist-mirror no-dist-sell pkg-mirror no-pkg-sell auto-accept
 ONLY_FOR_ARCHS=	amd64 i386
 ONLY_FOR_ARCHS_REASON=	upstream only supports amd64 and i386
 
-USES=		desktop-file-utils gnome linux tar:bzip2
+USES=		cpe desktop-file-utils gnome linux tar:bzip2
 USE_LINUX=	gtk3
+CPE_VENDOR=	sublimetext
+CPE_PRODUCT=	sublime_text_3
+CPE_TARGET_SW=	linux
 
 CONFLICTS_INSTALL=	linux-sublime[0-9]*
 

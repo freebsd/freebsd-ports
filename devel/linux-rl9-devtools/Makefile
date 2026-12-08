@@ -8,10 +8,14 @@ WWW=		https://gcc.gnu.org/
 
 # LICENSE=	Various GNU
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX=	elfutils-libs
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	gnu
+CPE_PRODUCT=	gcc
+CPE_TARGET_SW=	linux
+CPE_VERSION=	${GCCVERSION:C/-.*//}
 WANT_LINUX32=	yes
 
 QA_ENV+=		USESLIBTOOL=no

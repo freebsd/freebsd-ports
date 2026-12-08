@@ -94,4 +94,11 @@ do-test:
 	cd ${WRKSRC}/${component} && ${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS:NINS_*BASE=*:NDESTDIR=*} tests
 .endfor
 
+.if ${.CURDIR:H:T}/${.CURDIR:T} == net/rscsi
+USES+=		cpe
+CPE_VENDOR=	cdrtools_project
+CPE_PRODUCT=	cdrtools
+CPE_VERSION=	3.02
+.endif
+
 .include <bsd.port.mk>

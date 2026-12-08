@@ -11,7 +11,9 @@ WWW=		https://github.com/util-linux/util-linux
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		pkgconfig shebangfix tar:xz
+USES=		cpe pkgconfig shebangfix tar:xz
+CPE_VENDOR=	kernel
+CPE_PRODUCT=	util-linux
 
 CONFIGURE_ARGS=	--disable-asciidoc \
 		--disable-all-programs \

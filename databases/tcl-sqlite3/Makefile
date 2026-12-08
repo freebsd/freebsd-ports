@@ -11,7 +11,8 @@ WWW=		https://www.sqlite.org/
 
 LICENSE=	PD
 
-USES=		sqlite tcl:tea
+USES=		cpe sqlite tcl:tea
+CPE_PRODUCT=	sqlite
 
 MAKE_ENV+=	STRIPPROG=${STRIP_CMD}
 

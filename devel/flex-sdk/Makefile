@@ -10,7 +10,9 @@ COMMENT=	Adobe Flex SDK
 WWW=		http://opensource.adobe.com/wiki/display/flexsdk/Flex+4
 
 CONFLICTS=	flex-sdk3
-USES=		java zip
+USES=		cpe java zip
+CPE_VENDOR=	adobe
+CPE_PRODUCT=	flex_sdk
 SUB_FILES=	${SCRIPTS:C/\$/.sh/g}
 NO_ARCH=	yes
 NO_BUILD=	yes

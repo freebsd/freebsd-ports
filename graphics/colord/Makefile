@@ -20,8 +20,9 @@ RUN_DEPENDS=	hwdata>0:misc/hwdata
 USERS=		colord
 GROUPS=		colord
 
-USES=		gettext gnome localbase meson pathfix pkgconfig sqlite tar:xz
+USES=		cpe gettext gnome localbase meson pathfix pkgconfig sqlite tar:xz
 USE_GNOME=	glib20 introspection:build
+CPE_VENDOR=	colord_project
 
 USE_LDCONFIG=	yes
 MAKE_JOBS_UNSAFE=	yes

@@ -6,8 +6,10 @@ PKGNAMEPREFIX=	qt5-
 MAINTAINER=	kde@FreeBSD.org
 COMMENT=	Qt 5 graphical interface to D-Bus
 
-USES=		compiler:c++11-lang qmake qt-dist:5,tools
+USES=		compiler:c++11-lang cpe qmake qt-dist:5,tools
 USE_QT=		core dbus gui widgets xml buildtools:build
+CPE_PRODUCT=	qt
+CPE_VERSION=	${PORTVERSION:C/p[0-9]+$//}
 
 DESKTOP_ENTRIES="Qt 5 D-Bus Viewer" "" \
 		"${PREFIX}/share/pixmaps/qdbusviewer-qt5.png" \

@@ -27,12 +27,15 @@ LICENSE_DISTFILES_LGPL21+ =	${DISTFL_FFMPEG}
 LICENSE_DISTFILES_MAKEMKV=	${DISTFL_MAKEMKV}
 
 ONLY_FOR_ARCHS=	aarch64 amd64 i386
-USES=		gmake linux:c7 pkgconfig
+USES=		cpe gmake linux:c7 pkgconfig
 USE_CSTD=	c11
 USE_CXXSTD=	c++11
 USE_LINUX=	base expat \
 		devtools:build expat-devel:build openssl-devel:build \
 		zlib-devel:build
+CPE_PRODUCT=	ffmpeg
+CPE_TARGET_SW=	linux
+CPE_VERSION=	${FFMPEGVERSION}
 BUILD_DEPENDS=	patchelf:sysutils/patchelf \
 		${BUILD_DEPENDS_${FFMPEG_ARCH}}
 BUILD_DEPENDS_x86=	nasm:devel/nasm

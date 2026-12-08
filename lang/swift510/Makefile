@@ -18,10 +18,12 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libxml2.so:textproc/libxml2 \
 		libzstd.so:archivers/zstd
 
-USES=		libedit ninja:build perl5 pkgconfig python:3.6+ \
+USES=		cpe libedit ninja:build perl5 pkgconfig python:3.6+ \
 		shebangfix sqlite:3
 USE_GITHUB=	nodefault
 # The common tag which applies to most repos.
+CPE_VENDOR=	apple
+CPE_PRODUCT=	swift
 tag=		swift-${DISTVERSION}-RELEASE
 GH_TUPLE=\
 	swiftlang:indexstore-db:${tag}:indexstore_db/indexstore-db \

@@ -17,9 +17,10 @@ BROKEN_i386=	Mark BROKEN on i386: rustc runs out of memory.
 BUILD_DEPENDS=	protoc:devel/protobuf
 LIB_DEPENDS=	libzstd.so:archivers/zstd
 
-USES=		cargo cmake:indirect
+USES=		cargo cmake:indirect cpe
 USE_GITHUB=	yes
 USE_RC_SUBR=	${PORTNAME}
+CPE_TARGET_SW=	rust
 
 CONSOLE_VERSION=	0.1.44
 

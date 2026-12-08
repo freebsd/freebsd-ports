@@ -6,8 +6,11 @@ PKGNAMEPREFIX=	qt5-
 MAINTAINER=	kde@FreeBSD.org
 COMMENT=	Qt build tools
 
-USES=		compiler:c++11-lang libtool perl5 qmake:no_env qt-dist:5,base
+USES=		compiler:c++11-lang cpe libtool perl5 qmake:no_env qt-dist:5,base
 USE_PERL5=	extract
+CPE_VENDOR=	qt
+CPE_PRODUCT=	qtbase
+CPE_VERSION=	${PORTVERSION:C/p[0-9]+$//}
 HAS_CONFIGURE=	yes
 CONFIGURE_ARGS=	-no-gui -no-xcb
 QT_BINARIES=	yes

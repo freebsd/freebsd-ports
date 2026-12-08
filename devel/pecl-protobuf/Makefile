@@ -11,6 +11,7 @@ WWW=		https://pecl.php.net/package/protobuf \
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		localbase php:pecl
+USES=		cpe localbase php:pecl
+CPE_VENDOR=	google
 
 .include <bsd.port.mk>

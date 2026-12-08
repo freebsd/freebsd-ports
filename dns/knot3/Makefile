@@ -17,8 +17,10 @@ BUILD_DEPENDS=	gsed:textproc/gsed \
 LIB_DEPENDS=	libgnutls.so:security/gnutls \
 		liblmdb.so:databases/lmdb
 
-USES=		compiler:c11 libtool localbase pkgconfig tar:xz
+USES=		compiler:c11 cpe libtool localbase pkgconfig tar:xz
 USE_LDCONFIG=	yes
+CPE_VENDOR=	nic
+CPE_PRODUCT=	knot_cms
 
 HAS_CONFIGURE=	yes
 CONFIGURE_ARGS=	--enable-cap-ng=no \

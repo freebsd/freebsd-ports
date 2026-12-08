@@ -14,7 +14,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.md
 RUN_DEPENDS=	rubygem-oauth2-gitlab>=2.0.2<3:net/rubygem-oauth2-gitlab \
 		rubygem-omniauth-gl>=2.0<3:security/rubygem-omniauth-gl
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	omniauth-oauth2_project
+CPE_TARGET_SW=	ruby
 
 NO_ARCH=	yes
 

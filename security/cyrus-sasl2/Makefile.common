@@ -71,6 +71,15 @@ PLIST_FILES+=	lib/sasl2/lib${CYRUS_BUILD_TARGET}.a \
 
 .endif
 
+.if ${.CURDIR:H:T}/${.CURDIR:T} == security/cyrus-sasl2-gssapi || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == security/cyrus-sasl2-ldapdb || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == security/cyrus-sasl2-saslauthd || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == security/cyrus-sasl2-sql || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == security/cyrus-sasl2-srp
+USES+=		cpe
+CPE_VENDOR=	cmu
+.endif
+
 .include <bsd.port.pre.mk>
 
 .if ${OPENSSLBASE} == /usr

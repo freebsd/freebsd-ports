@@ -21,11 +21,12 @@ RUN_DEPENDS=	consolekit2>0:sysutils/consolekit2 \
 		dbus-daemon:devel/dbus \
 		zenity:x11/zenity
 
-USES=		compiler:c11 gettext gl gnome localbase:ldflags meson \
+USES=		compiler:c11 cpe gettext gl gnome localbase:ldflags meson \
 		pkgconfig python:build tar:xz xorg
 USE_GNOME=	glib20 gnomedesktop3 gtk30 libxslt:build
 USE_XORG=	ice sm x11 xcomposite xtrans
 USE_GL=		egl gl glesv2
+CPE_VENDOR=	gnome
 MESON_ARGS=	-Ddocbook=false \
 		-Dsystemd=false \
 		-Dsystemd_session=disable \

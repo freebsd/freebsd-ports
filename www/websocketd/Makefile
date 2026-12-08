@@ -12,7 +12,10 @@ WWW=		http://websocketd.com/ \
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		cpe go:modules
+CPE_VENDOR=	gorillatoolkit
+CPE_PRODUCT=	websocket
+CPE_VERSION=	${GH_TUPLE:Mgorilla\:websocket\:*:C/^[^:]+\:[^:]+\:v([^:]+)\:.*/\1/}
 
 # https://github.com/joewalnes/websocketd/commit/0aa12c3913f5b86e15c232e4191a6ef1953a354f
 #GO_MODULE=	github.com/joewalnes/websocketd

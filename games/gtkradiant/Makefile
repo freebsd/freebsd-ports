@@ -18,8 +18,9 @@ LIB_DEPENDS=	libgtkglext-x11-1.0.so:x11-toolkits/gtkglext \
 		libmhash.so:security/mhash \
 		libpng.so:graphics/png
 
-USES=		compiler:c++11-lang gnome pkgconfig python:build scons zip
+USES=		compiler:c++11-lang cpe gnome pkgconfig python:build scons zip
 USE_GNOME=	gdkpixbuf gtk20 libxml2
+CPE_VENDOR=	gtkradiant_project
 MAKE_ARGS=	${MAKE_ENV} BUILD=release
 SSP_UNSAFE=	yes
 

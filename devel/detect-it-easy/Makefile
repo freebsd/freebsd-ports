@@ -11,7 +11,8 @@ WWW=		https://github.com/horsicq/Detect-It-Easy
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		cmake compiler:c++17-lang desktop-file-utils dos2unix gl qt:6
+USES=		cmake compiler:c++17-lang cpe desktop-file-utils dos2unix gl qt:6
+CPE_VENDOR=	horsicq
 
 DOS2UNIX_FILES=	dep/XOptions/xoptions.cpp
 

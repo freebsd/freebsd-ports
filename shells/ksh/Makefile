@@ -19,7 +19,8 @@ WWW=		http://www.kornshell.com/
 
 LICENSE=	EPL
 
-USES=		compiler:c11
+USES=		compiler:c11 cpe
+CPE_VENDOR=	ksh_project
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	ksh93

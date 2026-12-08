@@ -17,7 +17,9 @@ RUN_DEPENDS=	git>=1.6:devel/git \
 		rubygem-process_executer>=4.1<5:devel/rubygem-process_executer \
 		rubygem-rchardet>=1.9<2:textproc/rubygem-rchardet
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	ruby-git_project
+CPE_PRODUCT=	ruby-git
 
 NO_ARCH=	yes
 

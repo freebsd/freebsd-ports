@@ -57,8 +57,9 @@ LIB_DEPENDS=	libzstd.so:archivers/zstd \
 		libcurl.so:ftp/curl \
 		libuuid.so:misc/libuuid
 
-USES=		cmake:indirect gnome libedit ninja:build perl5 pkgconfig \
+USES=		cmake:indirect cpe gnome libedit ninja:build perl5 pkgconfig \
 		python shebangfix sqlite:3 tar:xz
+CPE_VENDOR=	apple
 
 USE_GITHUB=	nodefault
 GH_TUPLE=	\

@@ -18,7 +18,9 @@ LICENSE_PERMS=	dist-mirror no-dist-sell pkg-mirror no-pkg-sell auto-accept
 RUN_DEPENDS=	openjfx14>=0:java/openjfx14 \
 		bash:shells/bash
 
-USES=		gnome java zip
+USES=		cpe gnome java zip
+CPE_VENDOR=	oracle
+CPE_PRODUCT=	sql_developer
 JAVA_VERSION=	17
 
 DATADIR=	${JAVASHAREDIR}/${PORTNAME}

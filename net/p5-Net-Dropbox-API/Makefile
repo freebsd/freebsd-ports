@@ -18,7 +18,10 @@ RUN_DEPENDS=	p5-Data-Random>=0:devel/p5-Data-Random \
 		p5-common-sense>=0:devel/p5-common-sense \
 		p5-libwww>=0:www/p5-libwww
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	norbu09
+CPE_PRODUCT=	net\:\:dropbox\:\:api
+CPE_TARGET_SW=	perl
 
 .include <bsd.port.mk>

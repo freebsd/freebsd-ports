@@ -24,8 +24,9 @@ LIB_DEPENDS_i386=	libunwind.so:devel/libunwind
 LIB_DEPENDS_powerpc64=	libunwind.so:devel/libunwind
 LIB_DEPENDS_powerpc64le=	libunwind.so:devel/libunwind
 
-USES=		cmake compiler:c11 libarchive libedit pathfix pkgconfig python ssl localbase:ldflags
+USES=		cmake compiler:c11 cpe libarchive libedit pathfix pkgconfig python ssl localbase:ldflags
 USE_LDCONFIG=	${PREFIX}/lib/swipl/lib/${ARCH}-${OPSYS:tl}
+CPE_PRODUCT=	swi-prolog
 
 CMAKE_ARGS=	-DSWIPL_PACKAGES_JAVA=OFF -DBUILD_TESTING=OFF -DSYSTEM_LIBEDIT=ON
 .ifndef WITH_DEBUG

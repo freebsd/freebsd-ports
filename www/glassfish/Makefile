@@ -10,7 +10,8 @@ WWW=		https://projects.eclipse.org/projects/ee4j.glassfish
 
 LICENSE=	EPL
 
-USES=		java zip
+USES=		cpe java zip
+CPE_VENDOR=	eclipse
 JAVA_VERSION=	21+
 USE_RC_SUBR=	${PORTNAME}
 

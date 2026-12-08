@@ -16,13 +16,15 @@ LICENSE_FILE_LGPL21=	${WRKSRC}/COPYING.LIB
 
 LIB_DEPENDS=	libharfbuzz.so:print/harfbuzz
 
-USES=		compiler:c11 gettext-tools gmake gnome libtool pathfix perl5 \
+USES=		compiler:c11 cpe gettext-tools gmake gnome libtool pathfix perl5 \
 		pkgconfig tar:bzip2 xfce xorg
 USE_GNOME=	cairo gdkpixbuf glib20 gtk30
 USE_LDCONFIG=	yes
 USE_PERL5=	build
 USE_XFCE=	libmenu
 USE_XORG=	ice sm x11
+CPE_VENDOR=	xfce
+CPE_PRODUCT=	exo
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--disable-silent-rules \

@@ -49,7 +49,8 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}aiohttp>=3.11.8:www/py-aiohttp@${PY_FLAVOR} 
 		${PYTHON_PKGNAMEPREFIX}transformers>=4.50.3:misc/py-transformers@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}yarl>=1.18.0:www/py-yarl@${PY_FLAVOR}
 
-USES=		python shebangfix
+USES=		cpe python shebangfix
+CPE_VENDOR=	comfy
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	Comfy-Org

@@ -44,7 +44,9 @@ OPTIONS_DEFINE=	MODPERL2 DOCS EXAMPLES
 OPTIONS_DEFAULT=MODPERL2
 MODPERL2_DESC=	mod_perl2 support
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	teejay
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 SUB_FILES=	pkg-message

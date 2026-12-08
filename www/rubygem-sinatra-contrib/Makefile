@@ -17,7 +17,9 @@ RUN_DEPENDS=	rubygem-multi_json>=0.0.2:devel/rubygem-multi_json \
 		rubygem-sinatra>=${PORTVERSION}<${PORTVERSION}_99:www/rubygem-sinatra \
 		rubygem-tilt>=2.0<3:devel/rubygem-tilt
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	sinatrarb
+CPE_PRODUCT=	sinatra
 
 NO_ARCH=	yes
 

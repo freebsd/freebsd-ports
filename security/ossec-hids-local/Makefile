@@ -199,6 +199,13 @@ OSSEC_ARGS+=	INSTALL_CMD=install
 BUILD_ARGS+=	${MAKE_ARGS} ${OSSEC_ARGS} PREFIX=${OSSEC_HOME}
 INSTALL_ARGS+=	${USER_ARGS} ${OSSEC_ARGS} PREFIX=${STAGEDIR}${OSSEC_HOME}
 
+.if ${.CURDIR:H:T}/${.CURDIR:T} == security/ossec-hids-agent || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == security/ossec-hids-local || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == security/ossec-hids-server
+USES+=		cpe
+CPE_PRODUCT=	ossec
+.endif
+
 .include <bsd.port.pre.mk>
 
 PKGMSG_FILES+=	message-firewall message-config

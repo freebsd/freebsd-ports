@@ -15,8 +15,11 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 TEST_DEPENDS=	p5-IPC-Run3>=0.048:devel/p5-IPC-Run3 \
 		p5-Test-Requires>=0:devel/p5-Test-Requires
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	rschupp
+CPE_PRODUCT=	module\:\:scandeps
+CPE_TARGET_SW=	perl
 
 NO_ARCH=	yes
 

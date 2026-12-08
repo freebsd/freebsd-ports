@@ -14,7 +14,7 @@ LIB_DEPENDS=	libassuan.so:security/libassuan \
 		libgpgmepp.so:security/gpgmepp \
 		libqgpgmeqt6.so:security/qgpgme@qt6
 
-USES=		cmake compiler:c++11-lang desktop-file-utils gettext kde:6 \
+USES=		cmake compiler:c++11-lang cpe desktop-file-utils gettext kde:6 \
 		qt:6 shared-mime-info tar:xz xorg
 USE_KDE=	colorscheme config coreaddons crash dbusaddons \
 		doctools i18n iconthemes itemmodels kio \
@@ -25,6 +25,8 @@ USE_KDE+=	akonadimime identitymanagement libkleo mailtransport \
 		mime mimetreeparser
 USE_QT=		base
 USE_XORG=	x11
+CPE_VENDOR=	kleopatra_project
+CPE_TARGET_SW=	gnupg
 
 OPTIONS_DEFINE=	DOCS
 

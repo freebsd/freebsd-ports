@@ -20,7 +20,9 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libsnappy.so:archivers/snappy \
 		libzstd.so:archivers/zstd
 
-USES=		cmake:testing ssl
+USES=		cmake:testing cpe ssl
+CPE_VENDOR=	apache
+CPE_PRODUCT=	pulsar
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	apache

@@ -14,7 +14,8 @@ LICENSE_COMB=	dual
 BUILD_DEPENDS=	jgem:lang/jruby
 RUN_DEPENDS=	jruby:lang/jruby
 
-USES=		gem java
+USES=		cpe gem java
+CPE_PRODUCT=	jruby
 
 RUBYGEMBIN=	${LOCALBASE}/bin/jgem
 

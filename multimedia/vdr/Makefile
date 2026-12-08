@@ -17,9 +17,10 @@ LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \
 		libfreetype.so:print/freetype2
 RUN_DEPENDS=	xorg-fonts-truetype>0:x11-fonts/xorg-fonts-truetype
 
-USES=		gettext gmake iconv:wchar_t jpeg localbase:ldflags ncurses \
+USES=		cpe gettext gmake iconv:wchar_t jpeg localbase:ldflags ncurses \
 		perl5 pkgconfig shebangfix
 USE_GITHUB=	yes
+CPE_VENDOR=	tvdr
 GH_ACCOUNT=	vdr-projects
 USE_PERL5=	run
 USE_RC_SUBR=	vdr

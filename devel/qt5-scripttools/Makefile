@@ -7,10 +7,12 @@ PKGNAMEPREFIX=	qt5-
 MAINTAINER=	kde@FreeBSD.org
 COMMENT=	Qt Script additional components
 
-USES=		compiler:c++11-lang perl5 qmake qt-dist:5,script
+USES=		compiler:c++11-lang cpe perl5 qmake qt-dist:5,script
 USE_PERL5=	build
 USE_QT=		core gui script widgets buildtools:build
 USE_LDCONFIG=	${PREFIX}/${QT_LIBDIR_REL}
+CPE_PRODUCT=	qt
+CPE_VERSION=	${PORTVERSION:C/p[0-9]+$//}
 
 BUILD_WRKSRC=	${WRKSRC}/src/${PORTNAME}
 INSTALL_WRKSRC=	${WRKSRC}/src/${PORTNAME}

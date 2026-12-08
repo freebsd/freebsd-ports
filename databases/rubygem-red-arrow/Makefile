@@ -20,6 +20,8 @@ RUN_DEPENDS=	rubygem-bigdecimal>=3.1.0:math/rubygem-bigdecimal \
 		rubygem-gio2>=4.2.3:devel/rubygem-gio2 \
 		rubygem-pkg-config>=0:devel/rubygem-pkg-config \
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	apache
+CPE_PRODUCT=	arrow
 
 .include <bsd.port.mk>

@@ -16,8 +16,11 @@ LICENSE_FILE_MIT=	${WRKSRC}/LICENSE-MIT
 BUILD_DEPENDS=	cargo-cbuild:devel/cargo-c \
 		bindgen:devel/rust-bindgen-cli
 
-USES=		cargo
+USES=		cargo cpe
 USE_LDCONFIG=	yes
+CPE_VENDOR=	rustls_project
+CPE_PRODUCT=	rustls
+CPE_VERSION=	${CARGO_CRATES:Mrustls-[0-9]*:C/^rustls-//}
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	rustls

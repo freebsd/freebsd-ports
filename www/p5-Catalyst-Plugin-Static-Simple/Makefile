@@ -18,7 +18,9 @@ RUN_DEPENDS=	p5-Catalyst-Runtime>=5.80008:www/p5-Catalyst-Runtime \
 		p5-Moose>=0:devel/p5-Moose \
 		p5-namespace-autoclean>=0:devel/p5-namespace-autoclean
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	catalyst-plugin-static-simple_project
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 NO_ARCH=	yes

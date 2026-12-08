@@ -11,7 +11,10 @@ LICENSE=	MIT
 
 RUN_DEPENDS=	rubygem-rest-client>=2.0:www/rubygem-rest-client
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	discordrb_project
+CPE_PRODUCT=	discordrb
+CPE_TARGET_SW=	ruby
 
 NO_ARCH=	yes
 

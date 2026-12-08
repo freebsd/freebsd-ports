@@ -15,7 +15,8 @@ LICENSE=	MIT
 #BUILD_DEPENDS=	heimdal>=0:security/heimdal
 BUILD_DEPENDS=	bash:shells/bash
 
-USES=		gmake go:modules,no_targets pkgconfig
+USES=		cpe gmake go:modules,no_targets pkgconfig
+CPE_VENDOR=	gitlab
 
 USE_GITLAB=	yes
 GL_ACCOUNT=	gitlab-org

@@ -20,8 +20,12 @@ RUN_DEPENDS=	p5-CGI-Application>=0:www/p5-CGI-Application \
 		p5-IO-String>=0:devel/p5-IO-String \
 		p5-XML-Writer>=0:textproc/p5-XML-Writer
 
-USES=		perl5 shebangfix
+USES=		cpe perl5 shebangfix
 USE_PERL5=	modbuild
+CPE_VENDOR=	jquery
+CPE_PRODUCT=	jquery
+# Bundled JavaScript implementation; recheck when updating JQuery.
+CPE_VERSION=	1.1.2
 
 NO_ARCH=	yes
 

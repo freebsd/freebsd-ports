@@ -23,10 +23,12 @@ LIB_DEPENDS=	libavif.so:graphics/libavif \
 		libavcodec.so:multimedia/ffmpeg \
 		libopenblas.so:math/openblas
 
-USES=		cmake:indirect gnome gstreamer jpeg python
+USES=		cmake:indirect cpe gnome gstreamer jpeg python
 USE_GNOME=	glib20
 USE_GSTREAMER1=	yes
 USE_PYTHON=	pep517 autoplist pytest
+CPE_PRODUCT=	opencv
+CPE_VERSION=	${PORTVERSION:R}
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	opencv

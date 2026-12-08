@@ -34,7 +34,9 @@ XPROBE_DESC=	Install xprobe
 PGSQL_DESC=	Use PostgreSQL backend (experimental)
 EXTRAS_DESC=	Extra dependencies for util scripts
 
-USES=		mysql perl5 shebangfix
+USES=		cpe mysql perl5 shebangfix
+CPE_VENDOR=	pandorafms
+CPE_PRODUCT=	pandora_fms
 SHEBANG_FILES=	FreeBSD/pandora_server \
 		bin/pandora_server \
 		util/integrity_check \

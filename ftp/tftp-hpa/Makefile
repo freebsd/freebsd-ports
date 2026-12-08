@@ -9,7 +9,8 @@ COMMENT=	Advanced TFTP server
 
 LICENSE=	BSD4CLAUSE
 
-USES=		gmake tar:xz
+USES=		cpe gmake tar:xz
+CPE_VENDOR=	tftp-hpa_project
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 USE_RC_SUBR=	tftpd

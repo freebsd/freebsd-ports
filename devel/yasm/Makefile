@@ -11,7 +11,8 @@ WWW=		https://yasm.tortall.net/
 
 LICENSE=	BSD3CLAUSE
 
-USES=		cmake:testing localbase:ldflags python:build
+USES=		cmake:testing cpe localbase:ldflags python:build
+CPE_VENDOR=	tortall
 
 USE_GITHUB=	yes
 

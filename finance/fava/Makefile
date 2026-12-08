@@ -28,8 +28,9 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}babel>=2.11:devel/py-babel@${PY_FLAVOR} \
 		beangulp>=0.2:finance/beangulp \
 		beanquery>=0.1:finance/beanquery
 
-USES=		python # same as finance/beancount
+USES=		cpe python # same as finance/beancount
 USE_PYTHON=	autoplist noflavors pep517
+CPE_VENDOR=	fava_project
 
 NO_ARCH=	yes
 

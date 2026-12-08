@@ -10,10 +10,13 @@ WWW=		https://www.libsdl.org/
 
 LICENSE=	ZLIB
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX=	xorglibs
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	libsdl
+CPE_PRODUCT=	simple_directmedia_layer
+CPE_TARGET_SW=	linux
 WANT_LINUX32=	yes
 
 CONFLICTS=	linux-c7-${PORTNAME}

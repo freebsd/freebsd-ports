@@ -20,8 +20,10 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}django52>=2.2:www/py-django52@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}django-treebeard>=4.3:www/py-django-treebeard@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}packaging>0:devel/py-packaging@${PY_FLAVOR}
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	distutils autoplist
+CPE_VENDOR=	django-cms
+CPE_PRODUCT=	django_cms
 
 NO_ARCH=	yes
 

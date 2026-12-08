@@ -16,7 +16,9 @@ LIB_DEPENDS=	libboost_regex.so:devel/boost-libs \
 		libprotobuf.so:devel/protobuf \
 		libzstd.so:archivers/zstd
 
-USES=		cmake:noninja compiler:c++17-lang gmake mysql ssl
+USES=		cmake:noninja compiler:c++17-lang cpe gmake mysql ssl
+CPE_VENDOR=	oracle
+CPE_PRODUCT=	mysql_connectors
 IGNORE_WITH_MYSQL=	105m 106m 1011m
 #CPE_VENDOR=	oracle
 USE_CXXSTD=	c++17

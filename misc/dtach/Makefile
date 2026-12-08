@@ -27,4 +27,7 @@ do-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}
 	${INSTALL_DATA} ${WRKSRC}/${PORTDOCS} ${STAGEDIR}${DOCSDIR}
 
+USES+=		cpe
+CPE_VENDOR=	redhat
+
 .include <bsd.port.mk>

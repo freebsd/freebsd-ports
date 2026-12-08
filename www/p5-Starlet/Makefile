@@ -19,7 +19,9 @@ RUN_DEPENDS=	p5-Parallel-Prefork>=0.18:devel/p5-Parallel-Prefork \
 TEST_DEPENDS=	p5-libwww>=5.80:www/p5-libwww \
 		p5-Test-TCP>=2.10:devel/p5-Test-TCP
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	kazuho
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 NO_ARCH=	yes

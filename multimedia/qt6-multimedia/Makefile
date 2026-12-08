@@ -11,11 +11,12 @@ BUILD_DEPENDS=	vulkan-headers>0:graphics/vulkan-headers \
 		${PYTHON_PKGNAMEPREFIX}spdx-tools>=0.8.3:misc/py-spdx-tools@${PY_FLAVOR}
 LIB_DEPENDS=	libxkbcommon.so:x11/libxkbcommon
 
-USES=		cmake compiler:c++17-lang gl localbase:ldflags pkgconfig \
+USES=		cmake compiler:c++17-lang cpe gl localbase:ldflags pkgconfig \
 		python:build qt-dist:6
 USE_GL=		opengl
 USE_LDCONFIG=	${PREFIX}/${QT_LIBDIR_REL}
 USE_QT=		base declarative shadertools:build
+CPE_PRODUCT=	qt
 
 CFLAGS_powerpc=		-DPFFFT_SIMD_DISABLE
 

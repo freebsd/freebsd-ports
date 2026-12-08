@@ -11,10 +11,12 @@ WWW=		https://aomedia.org/
 
 LICENSE=	BSD2CLAUSE
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX=	highway libjxl
 USE_LINUX_RPM=	yes
+CPE_PRODUCT=	aomedia
+CPE_TARGET_SW=	linux
 
 #BIN_DISTNAMES=	${PORTNAME}-${DISTVERSIONFULL}
 LIB_DISTNAMES=	lib${PORTNAME}-${DISTVERSIONFULL}

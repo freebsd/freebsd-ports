@@ -8,7 +8,7 @@ COMMENT=	Qt audio, video, radio and camera support module
 
 # LICENSE set via USES_QT5 (bsd.qt.mk)
 
-USES=		compiler:c++11-lang gl gnome perl5 pkgconfig qmake:norecursive \
+USES=		compiler:c++11-lang cpe gl gnome perl5 pkgconfig qmake:norecursive \
 		qt-dist:5,multimedia xorg
 USE_GL=		gl
 USE_GNOME=	glib20
@@ -17,6 +17,8 @@ USE_QT=		core declarative gui network opengl widgets \
 		buildtools:build
 USE_LDCONFIG=	${PREFIX}/${QT_LIBDIR_REL}
 USE_XORG=	x11 xext xv
+CPE_PRODUCT=	qt
+CPE_VERSION=	${PORTVERSION:C/p[0-9]+$//}
 
 QT_CONFIG=	xlib
 

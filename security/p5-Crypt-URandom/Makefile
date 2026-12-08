@@ -15,7 +15,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 TEST_DEPENDS=	p5-Test-Pod>=1.14:devel/p5-Test-Pod
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	ddick
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 post-install:

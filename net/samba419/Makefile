@@ -15,6 +15,8 @@ LICENSE_FILE=			${WRKSRC}/COPYING
 DEPRECATED=	Discontinued upstream; transition to a supported versions of Samba (refer to https://wiki.samba.org/index.php/Samba_Release_Planning)
 
 USES=				cpe
+CPE_VENDOR=	samba
+CPE_PRODUCT=	samba
 
 CONFLICTS_INSTALL?=		samba4*
 
@@ -100,7 +102,7 @@ CONFIGURE_ENV=			PTHREAD_LDFLAGS="-lpthread" \
 FORTIFY_UNSAFE=			yes
 MAKE_ENV=			PYTHONHASHSEED=1
 
-USES=				compiler:c++11-lang iconv localbase:ldflags \
+USES=		compiler:c++11-lang cpe iconv localbase:ldflags \
 				perl5 pkgconfig shebangfix waf gettext-runtime
 USE_PERL5=			build
 USE_LDCONFIG=			${SAMBA4_LIBDIR}

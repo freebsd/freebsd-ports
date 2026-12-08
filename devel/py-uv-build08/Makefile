@@ -19,8 +19,11 @@ LICENSE_FILE_MIT=	${WRKSRC}/LICENSE-MIT
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}maturin>=1.0<2.0:devel/py-maturin@${PY_FLAVOR}
 
-USES=		cargo python
+USES=		cargo cpe python
 USE_PYTHON=	autoplist concurrent pep517
+CPE_VENDOR=	astral
+CPE_PRODUCT=	uv
+CPE_TARGET_SW=	python
 
 CARGO_BUILD=	no
 CARGO_INSTALL=	no

@@ -36,10 +36,11 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	ConsoleKit2
 GH_PROJECT=	ConsoleKit2
 
-USES=		autoreconf gettext gmake gnome libtool localbase pathfix pkgconfig \
+USES=		autoreconf cpe gettext gmake gnome libtool localbase pathfix pkgconfig \
 		tar:bzip2
 USE_CSTD=	gnu99
 USE_GNOME=	glib20 libxslt introspection:build
+CPE_VENDOR=	consolekit_project
 GNU_CONFIGURE=	yes
 USE_LDCONFIG=	yes
 CONFIGURE_ARGS=	--with-pid-file=/var/run/${PORTNAME}.pid \

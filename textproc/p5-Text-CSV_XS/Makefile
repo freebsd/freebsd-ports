@@ -16,7 +16,10 @@ LICENSE_FILE=	${WRKSRC}/README
 TEST_DEPENDS=	p5-Test-Pod-Coverage>=1.10:devel/p5-Test-Pod-Coverage \
 		p5-Test-Pod>=1.51:devel/p5-Test-Pod
 
-USES=		perl5 tar:tgz
+USES=		cpe perl5 tar:tgz
+CPE_VENDOR=	hmbrand
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 post-install:

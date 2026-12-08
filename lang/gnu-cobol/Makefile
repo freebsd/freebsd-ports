@@ -15,9 +15,10 @@ BUILD_DEPENDS=	help2man:misc/help2man
 LIB_DEPENDS=	libgmp.so:math/gmp \
 		libcjson.so:devel/libcjson
 
-USES=		autoreconf bdb gmake gnome libtool ncurses tar:xz
+USES=		autoreconf bdb cpe gmake gnome libtool ncurses tar:xz
 USE_GNOME=	libxml2
 USE_LDCONFIG=	yes
+CPE_VENDOR=	gnucobol_project
 GNU_CONFIGURE=	yes
 CONFIGURE_ENV=	MATH_LIBS=-lm
 

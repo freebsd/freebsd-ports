@@ -9,8 +9,9 @@ WWW=		http://www.beanshell.org/
 
 LICENSE=	APACHE20
 
-USES=		java:ant,run
+USES=		cpe java:ant,run
 USE_GITHUB=	yes
+CPE_PRODUCT=	beanshell
 GH_ACCOUNT=	beanshell
 GH_PROJECT=	beanshell
 

@@ -23,7 +23,9 @@ TEST_DEPENDS=	p5-HTTP-Message>=0:www/p5-HTTP-Message \
 		p5-Plack>=0:www/p5-Plack \
 		p5-Test-TCP>=2:devel/p5-Test-TCP
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	kazeburo
+CPE_TARGET_SW=	perl
 
 USE_PERL5=	modbuild
 

@@ -22,7 +22,9 @@ RUN_DEPENDS=	rubygem-actionpack-gitlab>=${PORTVERSION}<${PORTVERSION}_99:www/rub
 		rubygem-tsort>=0.2:devel/rubygem-tsort \
 		rubygem-zeitwerk>=2.6<3:devel/rubygem-zeitwerk
 
-USES=		gem shebangfix
+USES=		cpe gem shebangfix
+CPE_VENDOR=	rubyonrails
+CPE_PRODUCT=	rails
 
 SHEBANG_FILES=	lib/rails/generators/rails/app/templates/docker-entrypoint.tt
 

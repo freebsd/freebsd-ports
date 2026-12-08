@@ -18,10 +18,11 @@ LIB_DEPENDS=	libpcre2-8.so:devel/pcre2 \
 		liblz4.so:archivers/liblz4 \
 		libicuuc.so:devel/icu
 
-USES=		compiler:c++20-lang gettext-tools gnome localbase meson \
+USES=		compiler:c++20-lang cpe gettext-tools gnome localbase meson \
 		pkgconfig python:build tar:xz vala:build
 USE_GNOME=	cairo gdkpixbuf gtk30 introspection:build
 USE_LDCONFIG=	yes
+CPE_VENDOR=	nalin_dahyabhai
 
 MESON_ARGS=	-Da11y=true \
 		-Dgir=true \

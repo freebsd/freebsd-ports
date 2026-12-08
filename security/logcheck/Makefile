@@ -18,7 +18,8 @@ RUN_DEPENDS=	bash:shells/bash \
 
 
 # Enable Perl dependency for logtail script
-USES=		perl5 shebangfix tar:xz
+USES=		cpe perl5 shebangfix tar:xz
+CPE_VENDOR=	debian
 SHEBANG_FILES=	src/detectrotate/*.dtr src/logcheck src/logtail src/logtail2
 BINMODE=	755
 SUB_FILES=	pkg-deinstall pkg-install pkg-message

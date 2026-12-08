@@ -22,7 +22,8 @@ RUN_DEPENDS=	gpg:security/gnupg \
 		p5-Text-Template>=0:textproc/p5-Text-Template \
 		p5-GD>=0:graphics/p5-GD
 
-USES=		perl5 python gmake shebangfix
+USES=		cpe perl5 python gmake shebangfix
+CPE_VENDOR=	signing-party_project
 SHEBANG_FILES=	${SCRIPTS}
 BINARY_ALIAS=	sed=gsed
 CONFLICTS_INSTALL= pgpdir sig2dot springgraph # bin/gpgdir bin/sig2dot bin/springgraph

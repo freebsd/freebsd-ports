@@ -6,12 +6,14 @@ PKGNAMEPREFIX=	qt5-
 MAINTAINER=	kde@FreeBSD.org
 COMMENT=	Accessibilty features for Qt5
 
-USES=		compiler:c++11-lang gl pkgconfig perl5 qmake:outsource,norecursive \
+USES=		compiler:c++11-lang cpe gl pkgconfig perl5 qmake:outsource,norecursive \
 		qt-dist:5,speech xorg
 USE_GL=		gl
 USE_PERL5=	extract
 USE_QT=		core gui buildtools:build qmake:build
 USE_LDCONFIG=	${PREFIX}/${QT_LIBDIR_REL}
+CPE_PRODUCT=	qt
+CPE_VERSION=	${PORTVERSION:C/p[0-9]+$//}
 
 OPTIONS_DEFINE=		ALSA
 OPTIONS_GROUP=		BACKEND

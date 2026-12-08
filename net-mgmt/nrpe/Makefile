@@ -14,8 +14,10 @@ FLAVORS=	default monplugins
 FLAVOR?=	${FLAVORS:[1]}
 monplugins_PKGNAMESUFFIX=	-monplugins
 
-USES=		perl5
+USES=		cpe perl5
 USE_GITHUB=	yes
+CPE_VENDOR=	nagios
+CPE_PRODUCT=	remote_plug_in_executor
 GH_ACCOUNT=	NagiosEnterprises
 USE_PERL5=	build
 USE_RC_SUBR=	nrpe

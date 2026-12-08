@@ -26,8 +26,9 @@ BUILD_DEPENDS=	spirv-llvm-translator-${FLAVOR}>0:devel/spirv-llvm-translator@${F
 
 FLAVORS=	${16 17 18 19 20 21 22:L:S/^/llvm/}
 
-USES=		cmake compiler:c++11-lib llvm:${FLAVOR:S/llvm//},build python:build tar:xz
+USES=		cmake compiler:c++11-lib cpe llvm:${FLAVOR:S/llvm//},build python:build tar:xz
 USE_LDCONFIG=	${PREFIX}/${FLAVOR}/lib
+CPE_PRODUCT=	llvm
 
 BINARY_ALIAS=	python=${PYTHON_CMD}
 CMAKE_ARGS+=	-DLLVM_DIR:PATH="${LOCALBASE}/${FLAVOR}" \

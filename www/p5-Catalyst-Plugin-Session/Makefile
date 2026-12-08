@@ -25,8 +25,9 @@ TEST_DEPENDS=	p5-Plack>=0:www/p5-Plack \
 		p5-Test-Deep>=0:devel/p5-Test-Deep \
 		p5-Test-Needs>=0:devel/p5-Test-Needs
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	catalyst-plugin-session_project
 
 NO_ARCH=	yes
 

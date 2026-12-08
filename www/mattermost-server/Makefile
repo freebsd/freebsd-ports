@@ -18,8 +18,10 @@ ONLY_FOR_ARCHS_REASON=	module modernc.org/sqlite only supported on aarch64 and a
 RUN_DEPENDS=	${LOCALBASE}/share/certs/ca-root-nss.crt:security/ca_root_nss \
 		mattermost-webapp>=${PORTVERSION}:www/mattermost-webapp
 
-USES=		go:modules tar:xz
+USES=		cpe go:modules tar:xz
 USE_RC_SUBR=	mattermostd
+CPE_VENDOR=	mattermost
+CPE_PRODUCT=	mattermost_server
 
 GO_TARGET=	./cmd/mattermost ./cmd/mmctl ./scripts/config_generator
 GO_BUILDFLAGS=	-ldflags=" \

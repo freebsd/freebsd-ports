@@ -19,8 +19,9 @@ LIB_DEPENDS=	libbenchmark.so:devel/benchmark \
 		librkcommon.so:devel/rkcommon \
 		libtbb.so:devel/onetbb
 
-USES=		cmake:testing compiler:c++11-lang gl pkgconfig
+USES=		cmake:testing compiler:c++11-lang cpe gl pkgconfig
 USE_GITHUB=	yes
+CPE_VENDOR=	intel
 GH_TUPLE=	ocornut:imgui:cb16be3a3fc1f9cd146ae24d52b615f8a05fa93d:imgui/apps/common/external/imgui-src \
 		nothings:stb:013ac3beddff3dbffafd5177e7972067cd2b5083:stb/apps/common/external/stb-src
 USE_GL=		gl glu

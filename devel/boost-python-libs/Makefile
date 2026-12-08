@@ -14,8 +14,9 @@ BUILD_DEPENDS=	bjam:devel/boost-jam \
 LIB_DEPENDS=	libboost_thread.so:devel/boost-libs \
 		libboost_container.so:devel/boost-libs
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	flavors
+CPE_PRODUCT=	boost
 
 USES+=		compiler:c++17-lang
 USE_CXXSTD=	gnu++17

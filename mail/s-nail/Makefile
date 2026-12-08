@@ -19,7 +19,8 @@ LICENSE_PERMS_RSA=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 LIB_DEPENDS=	libidn2.so:dns/libidn2
 RUN_DEPENDS=	mime-support>0:misc/mime-support
 
-USES=		compiler:c11 iconv localbase ncurses ssl tar:xz
+USES=		compiler:c11 cpe iconv localbase ncurses ssl tar:xz
+CPE_VENDOR=	s-nail_project
 
 MAKEFILE=	makefile
 MAKE_ENV=	EXTRA_CFLAGS="-DLIBICONV_PLUG" \

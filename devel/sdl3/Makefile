@@ -11,8 +11,10 @@ WWW=		https://www.libsdl.org/ \
 LICENSE=	ZLIB
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-USES=		cmake iconv localbase pkgconfig
+USES=		cmake cpe iconv localbase pkgconfig
 USE_GITHUB=	yes
+CPE_VENDOR=	libsdl
+CPE_PRODUCT=	simple_directmedia_layer
 GH_ACCOUNT=	libsdl-org
 GH_PROJECT=	SDL
 CMAKE_OFF=	SDL_RPATH SDL_DEPS_SHARED

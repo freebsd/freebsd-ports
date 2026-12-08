@@ -20,8 +20,10 @@ LICENSE=	APACHE20
 ONLY_FOR_ARCHS=	aarch64 amd64
 ONLY_FOR_ARCHS_REASON=	module modernc.org/sqlite only supported on aarch64 and amd64
 
-USES=		go:1.27+,modules
+USES=		cpe go:1.27+,modules
 USE_GITHUB=	yes
+CPE_VENDOR=	filebrowserquantum
+CPE_PRODUCT=	filebrowser_quantum
 GH_ACCOUNT=	gtsteffaniak
 GH_PROJECT=	filebrowser
 GH_TAGNAME=	${DISTVERSIONPREFIX}${DISTVERSION}-${FILEBROWSER_QUANTUM_CHANNEL}

@@ -18,7 +18,7 @@ ONLY_FOR_ARCHS_REASON=	the bundled russh library provides no native module \
 LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \
 		libsecret-1.so:security/libsecret
 
-USES=		cargo desktop-file-utils electron:43 gmake nodejs:24,build \
+USES=		cargo cpe desktop-file-utils electron:43 gmake nodejs:24,build \
 		npm:yarn1 pkgconfig python:build
 
 USE_GITHUB=	yes

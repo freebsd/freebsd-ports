@@ -9,11 +9,14 @@ MAINTAINER=	emulation@FreeBSD.org
 COMMENT=	Graphical toolkit for TCL (Linux CentOS ${LINUX_DIST_VER})
 WWW=		https://www.tcl.tk/
 
-USES=		linux:c7
+USES=		cpe linux:c7
 USE_LDCONFIG=	yes
 USE_LINUX=	xorglibs
 USE_LINUX_RPM=	yes
 USE_LINUX_RPM_BAD_PERMS=	yes
+CPE_VENDOR=	tcl
+CPE_PRODUCT=	tcl\/tk
+CPE_TARGET_SW=	linux
 
 CONFLICTS=	linux-c6-${PORTNAME}${PKGNAMESUFFIX}
 DATADIR=	${PREFIX}/usr/share/tk${PORTVERSION:R}

@@ -16,11 +16,14 @@ ONLY_FOR_ARCHS_REASON=	upstream only supports 64-bit
 
 LIB_DEPENDS=	libharfbuzz.so:print/harfbuzz
 
-USES=		gl gnome go:modules pkgconfig xorg
+USES=		cpe gl gnome go:modules pkgconfig xorg
 USE_GL=		gl
 USE_GNOME=	cairo gdkpixbuf gtk30
 USE_XORG=	x11 xau xcb xdmcp
 USE_GITHUB=	yes
+CPE_VENDOR=	golang
+CPE_PRODUCT=	crypto
+CPE_VERSION=	${GH_TUPLE:Mgolang\:crypto\:*:C/^[^:]+\:[^:]+\:v([^:]+)\:.*/\1/}
 GH_ACCOUNT=	Picocrypt
 GH_PROJECT=	Picocrypt
 GH_TUPLE=	Picocrypt:dialog:78f7b909315b:picocrypt_dialog/vendor/github.com/Picocrypt/dialog \

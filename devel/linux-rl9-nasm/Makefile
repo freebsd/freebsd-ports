@@ -9,8 +9,11 @@ WWW=		https://www.nasm.us/
 
 LICENSE=	BSD3CLAUSE
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LINUX_RPM=	nolib
+CPE_VENDOR=	nasm
+CPE_PRODUCT=	netwide_assembler
+CPE_TARGET_SW=	linux
 
 DOCSDIR=	${PREFIX}/usr/share/doc/${PORTNAME}${PKGNAMESUFFIX}
 

@@ -11,7 +11,7 @@ RUN_DEPENDS=	ck-list-sessions:sysutils/consolekit2 \
 		dbus-send:devel/dbus \
 		unix-selfauth-helper>=1.0:security/unix-selfauth-helper
 
-USES=		cmake gettext-tools gl kde:6 pkgconfig qt:6 tar:xz xorg
+USES=		cmake cpe gettext-tools gl kde:6 pkgconfig qt:6 tar:xz xorg
 USE_GL=		opengl
 USE_KDE=	crash globalaccel i18n idletime kcmutils kio \
 		notifications solid svg windowsystem xmlgui \
@@ -21,6 +21,7 @@ USE_KDE+=	layer-shell-qt libkscreen libplasma
 USE_QT=		base declarative \
 		tools:build
 USE_XORG=	x11
+CPE_VENDOR=	kde
 
 SUB_FILES=	kde.pam
 

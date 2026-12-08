@@ -13,9 +13,11 @@ LICENSE=	GPLv2+
 
 RUN_DEPENDS=	gdk-pixbuf-extra>0:graphics/gdk-pixbuf-extra
 
-USES=		compiler:c++11-lang gmake gnome perl5 pkgconfig
+USES=		compiler:c++11-lang cpe gmake gnome perl5 pkgconfig
 USE_GNOME=	gtk20
 USE_PERL5=	build
+CPE_VENDOR=	nicolas_boullis
+CPE_PRODUCT=	mah-jong
 MAKE_ENV=	CCLINK="${CC}" CDEBUGFLAGS="${CFLAGS}" PERL="${PERL}"
 
 PLIST_FILES=	bin/mj-server bin/mj-player bin/xmj \

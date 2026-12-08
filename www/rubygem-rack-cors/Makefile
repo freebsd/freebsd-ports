@@ -12,7 +12,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 RUN_DEPENDS=	rubygem-rack>=2.0.0,3:www/rubygem-rack
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	rack-cors_project
+CPE_TARGET_SW=	ruby
 
 NO_ARCH=	yes
 
