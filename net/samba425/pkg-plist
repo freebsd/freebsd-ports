@@ -434,6 +434,8 @@ libexec/samba/samba-dcerpcd
 %%BUNDLED_CMOCKA%%%%SAMBA4_LIBDIR%%/private/libcmocka-private-samba.so
 %%PYTHON3%%%%PYTHON_SITELIBDIR%%/_ldb_text.py
 %%PYTHON3%%%%PYTHON_SITELIBDIR%%/ldb%%PYTHON_TAG%%.so
+%%PYTHON3%%%%PYTHON_SITELIBDIR%%/samba/tests/blackbox/durable_file_id.py
+%%PYTHON3%%%%PYTHON_SITELIBDIR%%/samba/tests/libsmb_lock.py
 %%PYTHON3%%%%SAMBA4_LIBDIR%%/private/libpyldb-util%%PYTHON_TAG%%-private-samba.so
 bin/ldbadd
 bin/ldbdel
