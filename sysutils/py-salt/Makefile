@@ -1,10 +1,15 @@
 PORTNAME=	salt
-PORTVERSION=	3008.5
-PORTREVISION=	2
+PORTVERSION=	3008.6
 PORTEPOCH=	1
 CATEGORIES=	sysutils python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
+# gitfs fixes from the 3008.x branch, not in 3008.6:
+# https://github.com/saltstack/salt/pull/70362
+# https://github.com/saltstack/salt/pull/70684
+PATCH_SITES=	https://github.com/saltstack/salt/commit/
+PATCHFILES=	f56859779a701bfe610fac46b29b4fb53261b11f.patch:-p1 \
+		3ff88c02d39336498932fae6042265b68f5798c1.patch:-p1
 
 MAINTAINER=	krion@FreeBSD.org
 COMMENT=	Distributed remote execution and configuration management system
