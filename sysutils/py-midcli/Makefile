@@ -1,6 +1,6 @@
 PORTNAME=	midcli
 DISTVERSIONPREFIX=	TS-
-DISTVERSION=	25.10.8
+DISTVERSION=	27.0.0
 CATEGORIES=	sysutils python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -25,6 +25,9 @@ USES=		python
 USE_GITHUB=	yes
 GH_ACCOUNT=	truenas
 USE_PYTHON=	autoplist concurrent pep517 pytest
+
+# integration_tests need a running TrueNAS middleware.
+TEST_ARGS=	tests
 
 NO_ARCH=	yes
 
