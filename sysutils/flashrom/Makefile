@@ -1,7 +1,6 @@
 PORTNAME=	flashrom
-PORTVERSION=	1.6.0
+PORTVERSION=	1.8.0
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	https://download.flashrom.org/releases/
 
@@ -10,12 +9,12 @@ COMMENT=	Utility for reading, writing, verifying, and erasing flash ROM chips
 WWW=		https://www.flashrom.org/
 
 LICENSE=	GPLv2
-LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE_FILE=	${WRKSRC}/COPYING.rst
 
 NOT_FOR_ARCHS=	riscv64
 NOT_FOR_ARCHS_REASON=	Unable to determine endianness.
 
-BUILD_DEPENDS=	cmocka>=0:sysutils/cmocka
+BUILD_DEPENDS=	cmocka>=2.0.4:sysutils/cmocka
 LIB_DEPENDS=	libpci.so:devel/libpci
 
 USES=		meson pkgconfig ssl tar:xz
