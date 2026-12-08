@@ -30,7 +30,14 @@ IGNORE=	USES=zig has invalid arguments: ${zig_ARGS:N[0-9][0-9][0-9]}
 
 ZIG_CMD?=	zig
 ZIG_PORT?=	lang/zig${zig_ARGS}
-ZIG_DEPSDIR=	${WRKDIR}/zig-packages
+# zig 0.17+ roots the system package directory (--system [pkgdir]) at its
+# absolute store path, so a `.path` dependency in any build.zig.zon
+# resolves to an absolute path, which it refuses with this error:
+# "expected path relative to build root; found absolute path".
+# To fix this, we pass a relative pkgdir to --system instead
+# of an absolute path.
+_FBSDZIGDEPS=	_zig_deps
+ZIG_DEPSDIR=	${BUILD_WRKSRC}/${_FBSDZIGDEPS}
 ZIG_TMPDEPSDIR=	${WRKDIR}/zig-packages-tmp
 
 # Check alternative Zig version if requested
@@ -91,7 +98,7 @@ zig-pre-extract:
 .  endfor
 	@${RMDIR} ${ZIG_TMPDEPSDIR}
 
-ZIG_ARGS+=	--system ${ZIG_DEPSDIR} --verbose \
+ZIG_ARGS+=	--system ${_FBSDZIGDEPS} --verbose \
 		-Dcpu=${ZIG_CPUTYPE} \
 		${"${WITH_DEBUG}" != "":?:--release=fast} \
 		${"${WITH_DEBUG}" != "":?-Doptimize=Debug:-Doptimize=ReleaseSmall} \
