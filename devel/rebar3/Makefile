@@ -1,6 +1,5 @@
 PORTNAME=	rebar3
-PORTVERSION=	3.27.1
-PORTREVISION=	1
+PORTVERSION=	3.28.1
 PORTEPOCH=	1
 CATEGORIES=	devel
 MASTER_SITES+=	https://repo.hex.pm/tarballs/:hex
