@@ -46,6 +46,10 @@ CMAKE_TESTING_ON=	WITH_TESTS
 # has no SKIP_IF_EXISTS guard, so it would run even with them already staged.
 CMAKE_TESTING_OFF=	DOWNLOAD_REPLAYS
 
+# libzip.pc puts -Wl,-R/usr/local/lib ahead of the build tree in RUNPATH, so
+# openrct2-cli run during the build would load an installed libopenrct2.so.
+MAKE_ENV+=	LD_LIBRARY_PATH=${BUILD_WRKSRC}
+
 OPTIONS_DEFINE=		DOCS FLAC FREETYPE HTTP OPENGL SCRIPTING VORBIS
 OPTIONS_DEFAULT=	FLAC FREETYPE HTTP OPENGL SCRIPTING VORBIS
 
