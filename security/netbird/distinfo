@@ -1,5 +1,5 @@
-TIMESTAMP = 1793284414
-SHA256 (go/security_netbird/netbird-v0.82.0/v0.82.0.mod) = 9fa4a0e5a8048e69699df4e3706996fa08d0694180e95416cb4937b2ac81fbb5
-SIZE (go/security_netbird/netbird-v0.82.0/v0.82.0.mod) = 17645
-SHA256 (go/security_netbird/netbird-v0.82.0/v0.82.0.zip) = 493f47ef93af2a2a5c0dc7e2a158c9ec0ae330889b890f1722a02467996b6390
-SIZE (go/security_netbird/netbird-v0.82.0/v0.82.0.zip) = 11748831
+TIMESTAMP = 1796672297
+SHA256 (go/security_netbird/netbird-v0.85.0/v0.85.0.mod) = 31da3d3f28a30e2660b76f300f7de6398d88dd065d9254568205e34a7cf17b8e
+SIZE (go/security_netbird/netbird-v0.85.0/v0.85.0.mod) = 17775
+SHA256 (go/security_netbird/netbird-v0.85.0/v0.85.0.zip) = 257e3062c8335add2425b69eba767334928553af0db2d7fdc05aba208dd3e309
+SIZE (go/security_netbird/netbird-v0.85.0/v0.85.0.zip) = 12945021
