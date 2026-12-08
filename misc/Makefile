@@ -610,6 +610,7 @@
     SUBDIR += py-mmsegmentation
     SUBDIR += py-model-hosting-container-standards
     SUBDIR += py-model-index
+    SUBDIR += py-modelindex
     SUBDIR += py-modelscope
     SUBDIR += py-modelscope-hub
     SUBDIR += py-molequeue
