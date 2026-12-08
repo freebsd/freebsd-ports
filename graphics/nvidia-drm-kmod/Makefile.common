@@ -58,6 +58,11 @@ post-patch:
 	${REINPLACE_CMD} -e '/DRMKMODDIR.*\/linuxkpi\/dummy\/include/d' \
 		${WRKSRC}/Makefile
 
+	# drm-kmod master no longer has linuxkpi/gplv2
+	[ -d ${WRKDIR}/drm-kmod-${DRM_KMOD_GH_TAGNAME}/linuxkpi/gplv2/include ] || \
+		${REINPLACE_CMD} -e '/DRMKMODDIR.*\/linuxkpi\/gplv2\/include/d' \
+		${WRKSRC}/Makefile
+
 	# Workaround for the issue that X11 cannot acquire modesetting
 	# permission by disabling hw.nvidiadrm.fbdev tunable which is
 	# enabled on 570 series and later of the driver.
