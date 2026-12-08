@@ -46,6 +46,39 @@
     </dates>
   </vuln>
 
+  <vuln vid="435a9661-f270-11f1-9b74-3497f65b111b">
+    <topic>naxsi -- multiple vulnerabilities</topic>
+    <affects>
+	<package>
+	  <name>nginx-module-naxsi</name>
+	  <range><lt>1.8</lt></range>
+	</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	  <p>The naxsi project reports:</p>
+	  <blockquote cite="https://github.com/wargio/naxsi/releases/tag/1.8">
+	    <p>JSON \uXXXX escapes bypass BODY XSS rules when 1205 is
+	      whitelisted.</p>
+	    <p>$HEADERS_VAR_X whitelist ignores the header name, enabling
+	      a WAF bypass.</p>
+	    <p>The multipart parser fails open on parse errors, which
+	      allows a WAF body bypass.</p>
+	  </blockquote>
+	</body>
+    </description>
+    <references>
+	<url>https://github.com/wargio/naxsi/security/advisories/GHSA-qgfg-7cvq-7vh3</url>
+	<url>https://github.com/wargio/naxsi/security/advisories/GHSA-8pvp-wgv9-xx3q</url>
+	<url>https://github.com/wargio/naxsi/security/advisories/GHSA-7mf3-9gcr-72gv</url>
+	<url>https://github.com/wargio/naxsi/releases/tag/1.8</url>
+    </references>
+    <dates>
+	<discovery>2026-12-06</discovery>
+	<entry>2026-12-07</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="59629bf8-f286-11f1-92ea-3c7c3fba4204">
     <topic>dnsjava -- multiple vulnerabilities</topic>
     <affects>
