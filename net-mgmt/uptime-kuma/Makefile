@@ -1,5 +1,5 @@
 PORTNAME=	uptime-kuma
-DISTVERSION=	2.5.9
+DISTVERSION=	2.5.12
 CATEGORIES=	net-mgmt www
 MASTER_SITES=	LOCAL/dch/${PORTNAME}/:npmcache \
 		https://github.com/louislam/${PORTNAME}/releases/download/${DISTVERSION}/:dist
@@ -251,6 +251,7 @@ _npm-cache:
 		${TAR} czf ${_NPM_CACHE_TARBALL} .npm)
 
 _upload-npm-cache:
+	cp -av ${WRKDIR}/${_NPM_CACHE_TARBALL} ${DISTDIR}/${DIST_SUBDIR}
 	rsync -Phv --chmod=F0644 ${WRKDIR}/${_NPM_CACHE_TARBALL} freefall.freebsd.org:public_distfiles/${PORTNAME}/
 
 .include <bsd.port.mk>

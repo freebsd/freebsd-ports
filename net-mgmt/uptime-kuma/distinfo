@@ -1,7 +1,7 @@
-TIMESTAMP = 1793883480
-SHA256 (uptime-kuma/uptime-kuma-npm-cache-2.5.9.tar.gz) = 18755deaada528e113e39c7849ffbf787f37d4c68c50d51932651b2e50da7a91
-SIZE (uptime-kuma/uptime-kuma-npm-cache-2.5.9.tar.gz) = 91260389
+TIMESTAMP = 1795527288
+SHA256 (uptime-kuma/uptime-kuma-npm-cache-2.5.12.tar.gz) = 706c7237ba9b6ec4d9ec21174dfa3c0f31f23b2223977f557b00751d0fa10fd3
+SIZE (uptime-kuma/uptime-kuma-npm-cache-2.5.12.tar.gz) = 91473698
 SHA256 (uptime-kuma/dist.tar.gz) = f979084bbc74dc80a142d91d09b807f0a4ed52c06830c0e44c36adc9e77c064b
 SIZE (uptime-kuma/dist.tar.gz) = 7557888
-SHA256 (uptime-kuma/louislam-uptime-kuma-2.5.9_GH0.tar.gz) = ec8f96ca282f958c26b99a8001d7cb469b4ab7b00765458d062920aae6010527
-SIZE (uptime-kuma/louislam-uptime-kuma-2.5.9_GH0.tar.gz) = 2233838
+SHA256 (uptime-kuma/louislam-uptime-kuma-2.5.12_GH0.tar.gz) = 48f32d9651081f35cd69c84bf7cf26e131a5d9b9b1549b9f84980d67e67acb5e
+SIZE (uptime-kuma/louislam-uptime-kuma-2.5.12_GH0.tar.gz) = 2238519
