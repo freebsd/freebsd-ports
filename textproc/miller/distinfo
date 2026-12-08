@@ -1,5 +1,5 @@
-TIMESTAMP = 1796103022
-SHA256 (go/textproc_miller/johnkerl-miller-v6.23.1_GH0/go.mod) = 0e889f9a751d09cc35b2dfdbe837f76f115280bd9cd6c1da6064a39518e9cdea
-SIZE (go/textproc_miller/johnkerl-miller-v6.23.1_GH0/go.mod) = 2132
-SHA256 (go/textproc_miller/johnkerl-miller-v6.23.1_GH0/johnkerl-miller-v6.23.1_GH0.tar.gz) = 7e568d4193b4b824f66b5fc5721d353f6177f65e426829ae6a03959108b0efdc
-SIZE (go/textproc_miller/johnkerl-miller-v6.23.1_GH0/johnkerl-miller-v6.23.1_GH0.tar.gz) = 12693345
+TIMESTAMP = 1796706109
+SHA256 (go/textproc_miller/johnkerl-miller-v6.24.0_GH0/go.mod) = b39830c634b538b1eb5193de25f5b0d7ad3d39893fe06f4144405c6af2ed01c5
+SIZE (go/textproc_miller/johnkerl-miller-v6.24.0_GH0/go.mod) = 2132
+SHA256 (go/textproc_miller/johnkerl-miller-v6.24.0_GH0/johnkerl-miller-v6.24.0_GH0.tar.gz) = e9ace8bc040a8e560899867b2b7d18023e3281c9d442de6583a75130adbfd776
+SIZE (go/textproc_miller/johnkerl-miller-v6.24.0_GH0/johnkerl-miller-v6.24.0_GH0.tar.gz) = 12712831
