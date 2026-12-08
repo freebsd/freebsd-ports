@@ -1,5 +1,5 @@
 PORTNAME=	fjord
-DISTVERSION=	0.4.5
+DISTVERSION=	0.5.0
 CATEGORIES=	sysutils
 MASTER_SITES=	https://github.com/daemonless/${PORTNAME}/releases/download/v${DISTVERSION}/
 
