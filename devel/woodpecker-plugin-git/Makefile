@@ -1,5 +1,6 @@
 PORTNAME=	woodpecker-plugin-git
 DISTVERSION=	2.12.1
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	ahze@FreeBSD.org

@@ -1,5 +1,6 @@
 PORTNAME=	seaweedfs
 DISTVERSION=	4.55
+PORTREVISION=	1
 CATEGORIES=	net sysutils
 
 MAINTAINER=	drtr0jan@yandex.ru

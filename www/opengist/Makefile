@@ -1,7 +1,7 @@
 PORTNAME=	opengist
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.16.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	www textproc
 MASTER_SITES+=	https://github.com/thomiceli/${PORTNAME}/releases/download/${DISTVERSIONFULL}/:webdist
 DISTFILES+=	${PORTNAME}${DISTVERSION}-webdist.tar.gz:webdist

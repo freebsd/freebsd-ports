@@ -1,6 +1,7 @@
 PORTNAME=	helm-docs
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.15.1
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	owlandrews@protonmail.com

@@ -1,6 +1,6 @@
 PORTNAME=	honeytrap
 DISTVERSION=	g20210510
-PORTREVISION=	48
+PORTREVISION=	49
 CATEGORIES=	security
 
 MAINTAINER=	ezri.mudde@dutchsec.com

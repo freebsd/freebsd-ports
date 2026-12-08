@@ -1,6 +1,6 @@
 PORTNAME=	metasploit
 DISTVERSION=	6.5.8
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	security
 
 MAINTAINER=	tanawts@gmail.com

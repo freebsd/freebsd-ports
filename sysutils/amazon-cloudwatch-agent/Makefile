@@ -1,6 +1,7 @@
 PORTNAME=	amazon-cloudwatch-agent
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.300074.1
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	olivier@FreeBSD.org

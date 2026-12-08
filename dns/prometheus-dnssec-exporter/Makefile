@@ -1,6 +1,6 @@
 PORTNAME=		prometheus-dnssec-exporter
 DISTVERSION=		g20220925
-PORTREVISION=	42
+PORTREVISION=	43
 CATEGORIES=		dns
 
 MAINTAINER=		philip@FreeBSD.org

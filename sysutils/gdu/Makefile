@@ -1,6 +1,7 @@
 PORTNAME=	gdu
 DISTVERSIONPREFIX=	v
 DISTVERSION=	5.39.0
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	daniel.engberg.lists@pyret.net

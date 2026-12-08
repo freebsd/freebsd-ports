@@ -1,5 +1,6 @@
 PORTNAME=	typescript-devel
 DISTVERSION=	7.1.0-dev.20261105.1
+PORTREVISION=	1
 CATEGORIES=	lang
 
 MAINTAINER=	tagattie@FreeBSD.org

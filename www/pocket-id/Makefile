@@ -1,6 +1,7 @@
 PORTNAME=	pocket-id
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2.19.3
+PORTREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	LOCAL/dtxdf/${PORTNAME}/:assets
 # For instructions on how to create assets:

@@ -1,6 +1,6 @@
 PORTNAME=	ipp-usb
 DISTVERSION=	0.9.24
-PORTREVISION=	25
+PORTREVISION=	26
 CATEGORIES=	print
 
 MAINTAINER=	chuanwei.foo@hotmail.com

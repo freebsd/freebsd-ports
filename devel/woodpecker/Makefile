@@ -1,6 +1,7 @@
 PORTNAME=	woodpecker
 DISTVERSIONPREFIX=	v
 DISTVERSION=	3.20.1
+PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/woodpecker-ci/woodpecker/releases/download/${DISTVERSIONPREFIX}${DISTVERSION}/
 DISTNAME=	woodpecker-src

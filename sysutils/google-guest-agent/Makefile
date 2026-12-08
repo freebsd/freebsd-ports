@@ -1,6 +1,6 @@
 PORTNAME=	google-guest-agent
 DISTVERSION=	20260724.00
-PORTREVISION=	6
+PORTREVISION=	7
 CATEGORIES=	sysutils
 
 MAINTAINER=	spadhi@google.com
