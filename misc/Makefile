@@ -607,6 +607,7 @@
     SUBDIR += py-mmcv
     SUBDIR += py-mmdet
     SUBDIR += py-mmengine
+    SUBDIR += py-mmpretrain
     SUBDIR += py-mmsegmentation
     SUBDIR += py-model-hosting-container-standards
     SUBDIR += py-model-index
