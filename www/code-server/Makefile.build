@@ -21,8 +21,8 @@ post-extract:
 	${MKDIR} ${WRKDIR}/copilot-sdk
 	${TAR} -xzf ${DISTDIR}/copilot-sdk-linux-x64-${COPILOT_SDK_VERSION}.tgz \
 		-C ${WRKDIR}/copilot-sdk
-	${MKDIR} ${WRKSRC}/lib/vscode/remote/node_modules/@github/copilot-sdk-linux-x64
-	${CP} -R ${WRKDIR}/copilot-sdk/package/ ${WRKSRC}/lib/vscode/remote/node_modules/@github/copilot-sdk-linux-x64
+	${MKDIR} ${WRKSRC}/lib/vscode/remote/node_modules/@microsoft/copilot-sdk-linux-x64
+	${CP} -R ${WRKDIR}/copilot-sdk/package/ ${WRKSRC}/lib/vscode/remote/node_modules/@microsoft/copilot-sdk-linux-x64
 
 post-patch:
 	cd ${WRKSRC} && while read patchfile; do \
@@ -30,8 +30,6 @@ post-patch:
 	done < ${WRKSRC}/patches/series
 	${CP} ${WRKSRC}/lib/vscode/build/.moduleignore.linux \
 		${WRKSRC}/lib/vscode/build/.moduleignore.freebsd
-	${REINPLACE_CMD} -e '/"typeRoots": \[/,+2d' \
-		${WRKSRC}/lib/vscode/extensions/configuration-editing/tsconfig.json
 	${LOCALBASE}/bin/jq \
 		'.version = "${DISTVERSION}" | .commit = "${DISTVERSION}"' \
 		${WRKSRC}/package.json > ${WRKSRC}/package.json.tmp
@@ -83,7 +81,7 @@ do-build:
 # names are kept as-is (Copilot resolves them by that label); only the
 # binary contents are swapped so no Linux ELF binaries ship in the package.
 .for _rg in extensions/copilot/node_modules/@github/copilot/sdk/ripgrep/bin/linux-x64/rg \
-		node_modules/@github/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/rg
+		node_modules/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/rg
 	${CP} ${LOCALBASE}/bin/rg \
 		${WRKSRC}/lib/vscode-reh-web-linux-x64/${_rg}
 .endfor
@@ -93,7 +91,7 @@ do-build:
 	${RM} ${WRKSRC}/lib/vscode-reh-web-linux-x64/node_modules/@vscode/ripgrep-universal/bin/linux-x64/rg
 .for _tgrep in extensions/copilot/node_modules/@github/copilot/tgrep/bin/linux-x64/tgrep \
 		extensions/copilot/node_modules/@github/copilot/sdk/tgrep/bin/linux-x64/tgrep \
-		node_modules/@github/copilot-sdk-linux-x64/tgrep/bin/linux-x64/tgrep
+		node_modules/@microsoft/copilot-sdk-linux-x64/tgrep/bin/linux-x64/tgrep
 	${CP} ${LOCALBASE}/bin/tgrep \
 		${WRKSRC}/lib/vscode-reh-web-linux-x64/${_tgrep}
 .endfor

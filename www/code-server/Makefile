@@ -1,10 +1,9 @@
 PORTNAME=	code-server
-DISTVERSION=	4.146.0
-PORTREVISION=	1
+DISTVERSION=	4.149.0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/joneum/FreeBSD-CodeServer/releases/download/code-server-${DISTVERSION}/:code_server \
 		https://github.com/github/copilot-cli/releases/download/v${COPILOT_CLI_VERSION}/:copilot_cli \
-		https://registry.npmjs.org/@github/copilot-sdk-linux-x64/-/:copilot_sdk \
+		https://registry.npmjs.org/@microsoft/copilot-sdk-linux-x64/-/:copilot_sdk \
 		https://registry.npmjs.org/@pnpm/exe.freebsd-x64/-/:pnpm_exe
 DISTFILES=	vscode-node-modules-${VSCODE_VERSION}${EXTRACT_SUFX}:code_server \
 		vscode-reh-web-linux-x64-${DISTVERSION}${EXTRACT_SUFX}:code_server \
@@ -59,11 +58,11 @@ PORTDOCS=	README.md EXTENSIONS.md
 
 NO_CCACHE=	yes
 
-VSCODE_VERSION=		1.146.0
+VSCODE_VERSION=		1.149.0
 # Copilot CLI SDK, only needed so the VS Code extension build passes.
 # GitHub Copilot is closed-source and not usable on FreeBSD.
 COPILOT_CLI_VERSION=	1.0.73
-COPILOT_SDK_VERSION=	1.0.30-preview.0
+COPILOT_SDK_VERSION=	2.0.3
 PNPM_VERSION=		12.16.0
 
 MAKE_ENV+=	NODE_OPTIONS=--max-old-space-size=6144 \
