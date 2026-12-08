@@ -1,6 +1,6 @@
 PORTNAME=	libspecbleach
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.4.1
+DISTVERSION=	0.4.2
 CATEGORIES=	audio
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -10,12 +10,14 @@ WWW=		https://github.com/lucianodato/libspecbleach
 LICENSE=	LGPL21
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		cmake pkgconfig
+USES=		cmake:testing pkgconfig
 USE_LDCONFIG=	yes
+
 USE_GITHUB=	yes
 GH_ACCOUNT=	lucianodato
 
 CMAKE_ON=	SPECBLEACH_BUILD_EXTRAS
+CMAKE_TESTING_ON=	ENABLE_TESTS
 
 PLIST_FILES=	include/specbleach.hpp \
 		include/specbleach_denoiser.h \
@@ -37,5 +39,7 @@ PLIST_FILES=	include/specbleach.hpp \
 		lib/cmake/libspecbleach/libspecbleachExtrasTargets.cmake \
 		lib/cmake/libspecbleach/libspecbleachTargets-release.cmake \
 		lib/cmake/libspecbleach/libspecbleachTargets.cmake
+
+# tests as of 0.4.2: 100% tests passed, 0 tests failed out of 43
 
 .include <bsd.port.mk>
