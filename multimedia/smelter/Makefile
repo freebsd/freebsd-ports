@@ -1,7 +1,7 @@
 PORTNAME=	smelter
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.6.0
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	multimedia
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -74,6 +74,7 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		base64ct-1.6.0 \
 		bindgen-0.65.1 \
 		bindgen-0.72.1 \
+		bindgen-0.73.2 \
 		bit-set-0.10.0 \
 		bit-vec-0.9.1 \
 		bit_field-0.10.2 \
@@ -95,7 +96,7 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		calloop-0.12.4 \
 		calloop-wayland-source-0.2.0 \
 		cbc-0.1.2 \
-		cc-1.4.6 \
+		cc-1.12.0 \
 		ccm-0.5.0 \
 		cesu8-1.1.0 \
 		cexpr-0.6.0 \
@@ -182,11 +183,11 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		fdeflate-0.3.7 \
 		fdk-aac-sys-0.5.0 \
 		ff-0.13.0 \
-		ffmpeg-next-9.0.0 \
-		ffmpeg-sys-next-9.0.0 \
+		ffmpeg-next-9.1.0 \
+		ffmpeg-sys-next-9.1.1 \
 		fiat-crypto-0.2.9 \
 		filetime-0.2.26 \
-		find-msvc-tools-0.1.12 \
+		find-msvc-tools-0.1.16 \
 		flate2-1.1.4 \
 		float-cmp-0.9.0 \
 		float-cmp-0.10.0 \
