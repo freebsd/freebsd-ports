@@ -10,8 +10,8 @@ WWW=		https://github.com/thentenaar/motif
 USE_GITHUB=	yes
 GH_ACCOUNT=	thentenaar
 GH_PROJECT=	motif
-GH_TAGNAME=	6a762cbb
-COMMIT_DATE=	2026.09.25
+GH_TAGNAME=	cbe4bb0c
+COMMIT_DATE=	2026.11.27
 
 LICENSE=	LGPL21
 LICENSE_FILE=	${WRKSRC}/LICENSE
