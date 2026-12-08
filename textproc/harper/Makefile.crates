@@ -218,7 +218,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		getrandom-0.4.3 \
 		gl_generator-0.14.0 \
 		glob-0.3.4 \
-		globset-0.4.20 \
+		globset-0.4.22 \
 		glow-0.16.0 \
 		glutin_wgl_sys-0.6.1 \
 		gpu-alloc-0.6.2 \
@@ -390,9 +390,9 @@ CARGO_CRATES=	adler2-2.0.1 \
 		redox_syscall-0.5.18 \
 		redox_users-0.4.6 \
 		redox_users-0.5.3 \
-		regex-1.13.1 \
-		regex-automata-0.4.18 \
-		regex-syntax-0.8.11 \
+		regex-1.13.2 \
+		regex-automata-0.4.19 \
+		regex-syntax-0.8.12 \
 		relative-path-1.9.3 \
 		renderdoc-sys-1.1.0 \
 		reqwest-0.12.28 \
@@ -528,6 +528,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		tree-sitter-go-0.25.0 \
 		tree-sitter-groovy-0.1.2 \
 		tree-sitter-haskell-0.24.1 \
+		tree-sitter-hcl-1.1.0 \
 		tree-sitter-html-0.23.2 \
 		tree-sitter-ink-lbz-0.0.5 \
 		tree-sitter-java-0.23.5 \
@@ -564,7 +565,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		unicode-ident-1.0.27 \
 		unicode-math-class-0.1.0 \
 		unicode-normalization-0.1.25 \
-		unicode-script-0.5.8 \
+		unicode-script-0.5.9 \
 		unicode-segmentation-1.13.3 \
 		unicode-width-0.2.2 \
 		unicode-xid-0.2.6 \
