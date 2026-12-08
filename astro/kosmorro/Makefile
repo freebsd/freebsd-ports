@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Ephemerides computation
 WWW=		https://kosmorro.space/
 
-LICENSE=	AGPLv3
+LICENSE=	AGPL-3.0-only
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}babel>0:devel/py-babel@${PY_FLAVOR}\
 		${PYTHON_PKGNAMEPREFIX}tabulate>0:devel/py-tabulate@${PY_FLAVOR}\

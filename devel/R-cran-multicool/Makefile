@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Permutations of Multisets in Cool-Lex Order
 WWW=		https://cran.r-project.org/package=multicool
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 BUILD_RUN_DEPENDS=	R-cran-gmp>0:math/R-cran-gmp
 RUN_DEPENDS=		R-cran-Rcpp>0:devel/R-cran-Rcpp

@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Common Annotations for the Java Platform
 WWW=		https://jcp.org/en/jsr/detail?id=250
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 USES=		java:run
 

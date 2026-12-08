@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Common code shared by many ISCD softwares
 WWW=		https://github.com/ISCDtoolbox/Commons
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		cmake

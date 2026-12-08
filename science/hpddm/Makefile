@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Framework for high-performance domain decomposition methods
 WWW=		https://github.com/hpddm/hpddm
 
-LICENSE=	LGPL3
+LICENSE=	LGPL-3.0-only
 
 BUILD_DEPENDS=	${PY_DEPENDS}
 LIB_DEPENDS=	libarpack.so:math/arpack-ng	\

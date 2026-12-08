@@ -14,10 +14,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Unicode Character Database
 WWW=		https://unicode.org/ucd/
 
-LICENSE=	Unicode_License_Agreement
-LICENSE_NAME=	Unicode License Agreement
+LICENSE=	Unicode-3.0
 LICENSE_FILE=	${_DISTDIR}/LICENSE
-LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 OPTIONS_DEFINE=	HAN
 OPTIONS_DEFAULT=HAN

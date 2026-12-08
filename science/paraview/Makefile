@@ -9,7 +9,7 @@ COMMENT=	Powerful scientific data visualization application
 WWW=		https://www.paraview.org/
 
 # See https://www.paraview.org/license/
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR}	\
 		cli11>0:devel/cli11	\

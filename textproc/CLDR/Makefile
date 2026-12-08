@@ -11,10 +11,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Unicode Common Locale Data Repository
 WWW=		https://cldr.unicode.org/
 
-LICENSE=	Unicode_License_Agreement
-LICENSE_NAME=	Unicode License Agreement
+LICENSE=	Unicode-3.0
 LICENSE_FILE=	${_DISTDIR}/copyright.html
-LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 SRCFILE=	${PORTNAME:tl}-common-${PORTVERSION}.zip
 

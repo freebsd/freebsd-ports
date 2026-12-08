@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	C++ library to parse/evaluate mathematical expressions
 WWW=		https://sscilib.sourceforge.net/
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
 LICENSE_FILE=	${WRKSRC}/license.txt
 
 USES=		dos2unix zip

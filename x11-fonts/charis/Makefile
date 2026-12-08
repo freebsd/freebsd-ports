@@ -7,7 +7,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Charis SIL TrueType font collection
 WWW=		https://software.sil.org/charis/
 
-LICENSE=	OFL11
+LICENSE=	OFL-1.1
+LICENSE_FILE=	${WRKSRC}/OFL.txt
 
 USES=		fonts zip
 

@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Elas, a solver for linear elasticity
 WWW=		https://github.com/ISCDtoolbox/LinearElasticity
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
 LIB_DEPENDS=	libCommons.so:devel/iscd-commons

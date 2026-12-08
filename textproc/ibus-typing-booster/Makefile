@@ -6,8 +6,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Faster typing by context sensitive completion
 WWW=		https://mike-fabian.github.io/ibus-typing-booster/
 
-LICENSE=	GPLv3
-LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE=	GPL-3.0-or-later
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyxdg>0:devel/py-pyxdg@${PY_FLAVOR}		\
 		${PYTHON_PKGNAMEPREFIX}sqlite3>0:databases/py-sqlite3@${PY_FLAVOR}

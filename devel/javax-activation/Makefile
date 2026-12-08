@@ -10,7 +10,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Java Activation Framework
 WWW=		https://mvnrepository.com/artifact/javax.activation
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 USES=		java:run
 

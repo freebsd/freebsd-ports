@@ -1,14 +1,14 @@
 PORTNAME=	SLICOT
 PORTVERSION=	5.9.1
-PORTREVISION=	1
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	math
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Fortran subroutines library for systems and control
 WWW=		https://slicot.org/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 USE_GITHUB=	yes
 GH_PROJECT=	SLICOT-Reference

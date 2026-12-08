@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	C++ library for arithmetic on elliptic curves
 WWW=		https://johncremona.github.io/mwrank/index.html
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 LIB_DEPENDS=	libntl.so:math/ntl		\
 		libpari.so:math/pari		\

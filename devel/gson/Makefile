@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Java library to convert Java Objects into JSON and back
 WWW=		https://github.com/google/gson
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 USES=		cpe java:run
 

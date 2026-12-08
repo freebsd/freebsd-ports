@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Java components implementing the base HTTP protocol v.5
 WWW=		https://hc.apache.org/httpcomponents-core-5.5.x/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 USES=		java:run
 

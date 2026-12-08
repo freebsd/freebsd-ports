@@ -7,7 +7,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	C! (cbang) is a library of cross-platform C++ utilities
 WWW=		https://cbang.org/
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	boost-libs>0:devel/boost-libs
 LIB_DEPENDS=	libv8.so:lang/v8		\

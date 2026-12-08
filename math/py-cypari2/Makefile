@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Python interface to the number theory library PARI/GP
 WWW=		https://github.com/sagemath/cypari2
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 # See https://github.com/sagemath/cypari2/pull/233 and https://github.com/sagemath/cypari2/pull/234
 BROKEN=		broken with PARI 2.19

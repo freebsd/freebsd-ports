@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Java components implementing the client side HTTP services v5
 WWW=		https://hc.apache.org/httpcomponents-client-5.6.x/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 USES=		cpe java:run
 CPE_VENDOR=	apache

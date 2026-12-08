@@ -10,7 +10,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Code generation tool dedicated to material knowledge
 WWW=		https://github.com/thelfer/tfel
 
-LICENSE=	GPLv3
+LICENSE=	CECILL-B GPL-3.0-only LGPL-3.0-only
+LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	gnuplot:math/gnuplot	\
 		pybind11>0:devel/pybind11

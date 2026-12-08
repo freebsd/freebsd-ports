@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Shell scripts and Python module to figure out terminal background
 WWW=		https://github.com/rocky/shell-term-background
 
-LICENSE=	GPLv3
+LICENSE=	GPL-2.0-only
 
 #USE_GITHUB=	yes
 #GH_ACCOUNT=	rocky

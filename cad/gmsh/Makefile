@@ -10,8 +10,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Automatic 3D finite element mesh generator
 WWW=		https://gmsh.info/
 
-LICENSE=	AGPLv3+ APACHE20 GPLv3+ GPLv2+ LGPL21
-LICENSE_COMB=	multi
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS=	getdp:science/getdp \

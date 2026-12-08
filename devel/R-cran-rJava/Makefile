@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	R to Java interface
 WWW=		https://cran.r-project.org/package=rJava
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
 
 LIB_DEPENDS=	libicuuc.so:devel/icu	\
 		libpcre2-8.so:devel/pcre2	\

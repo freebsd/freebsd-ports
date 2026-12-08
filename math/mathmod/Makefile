@@ -7,7 +7,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Mathematical modeling software
 WWW=		https://sourceforge.net/projects/mathmod/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
+LICENSE_FILE=	${WRKSRC}/Licence.txt
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	parisolab

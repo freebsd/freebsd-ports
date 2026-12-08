@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Exact Distributions for Rank and Permutation Tests
 WWW=		https://cran.r-project.org/package=exactRankTests
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 
 USES=		cran:compiles
 

@@ -10,6 +10,7 @@ COMMENT=	Python bindings for the simdjson project
 WWW=		https://pysimdjson.tkte.ch/
 
 LICENSE=	MIT
+LICENSE_FILES=	${WRKSRC}/LICENSE
 
 #TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR}	\
 #		${PYTHON_PKGNAMEPREFIX}flake8>=0:devel/py-flake8@${PY_FLAVOR} \

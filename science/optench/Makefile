@@ -6,7 +6,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Virtual optical bench
 WWW=		https://amini-allight.org/optench
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 USES=		cmake compiler:c++20-lang desktop-file-utils gl localbase	\
 		qt:6 shared-mime-info tar:bz2

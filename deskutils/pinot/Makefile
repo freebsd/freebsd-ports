@@ -7,7 +7,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Personal search and metasearch for the Free Desktop
 WWW=		https://github.com/FabriceColin/pinot/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 DEPRECATED=	Depends on expired and vulnerable textproc/antiword
 EXPIRATION_DATE=2026-12-31

@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	David Scott's ASH Routines
 WWW=		https://cran.r-project.org/package=ash
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 
 USES=		cran:compiles
 

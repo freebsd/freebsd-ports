@@ -8,10 +8,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	CFD General Notation System library code
 WWW=		https://cgns.github.io/
 
-LICENSE=	AS-IS
-LICENSE_NAME=	AS-IS
+LICENSE=	Zlib
 LICENSE_FILE=	${WRKSRC}/license.txt
-LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	CGNS

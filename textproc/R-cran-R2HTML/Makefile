@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	HTML exportation for R objects
 WWW=		https://cran.r-project.org/package=R2HTML
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 USES=		cran
 
