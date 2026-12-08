@@ -1,0 +1,3 @@
+mat4py is a Python package for reading and writing MATLAB MAT-files.
+It provides a simple interface to load variables from MAT-files into Python
+and save Python data structures as MAT-files.
