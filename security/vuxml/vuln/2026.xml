@@ -1,3 +1,51 @@
+  <vuln vid="435a7172-f270-11f1-9b74-3497f65b111b">
+    <topic>phpmailer -- multiple vulnerabilities</topic>
+    <affects>
+	<package>
+	  <name>phpmailer7</name>
+	  <range><lt>7.4.0</lt></range>
+	</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	  <p>The PHPMailer project reports:</p>
+	  <blockquote cite="https://github.com/PHPMailer/PHPMailer/releases/tag/v7.4.0">
+	    <p>Backslashes in attachment filenames are now escaped in
+	      addition to double quotes.</p>
+	    <p>Quoting of address names is now applied consistently to
+	      prevent address injection when in SMTPUTF8 mode with
+	      non-SMTP mailers.</p>
+	    <p>Header injection through the Priority property, through
+	      DKIM parameters, and MIME sub-part header injection through
+	      attachment MIME-type values are no longer possible.</p>
+	    <p>html2text() no longer uses a regex vulnerable to
+	      quadratic-time regular expression backtracking.</p>
+	    <p>Data left in the input buffer after STARTTLS would have
+	      been read as if it had been inside the TLS tunnel; the
+	      connection is now aborted instead.</p>
+	    <p>Punycoded addresses malformed due to using a mismatched
+	      CharSet could allow attacker-provided addresses to be used
+	      for sending.</p>
+	  </blockquote>
+	</body>
+    </description>
+    <references>
+	<url>https://github.com/PHPMailer/PHPMailer/security/advisories/GHSA-jqw7-rprw-3x24</url>
+	<url>https://github.com/PHPMailer/PHPMailer/security/advisories/GHSA-wpxm-6j67-ccr4</url>
+	<url>https://github.com/PHPMailer/PHPMailer/security/advisories/GHSA-m63c-qqvj-57cp</url>
+	<url>https://github.com/PHPMailer/PHPMailer/security/advisories/GHSA-6p6c-7gc2-3mpg</url>
+	<url>https://github.com/PHPMailer/PHPMailer/security/advisories/GHSA-8pm4-gwh7-hq8h</url>
+	<url>https://github.com/PHPMailer/PHPMailer/security/advisories/GHSA-69mx-xjj2-3m35</url>
+	<url>https://github.com/PHPMailer/PHPMailer/security/advisories/GHSA-48ww-9fvv-776g</url>
+	<url>https://github.com/PHPMailer/PHPMailer/security/advisories/GHSA-jr68-w5cp-4rp7</url>
+	<url>https://github.com/PHPMailer/PHPMailer/releases/tag/v7.4.0</url>
+    </references>
+    <dates>
+	<discovery>2026-12-04</discovery>
+	<entry>2026-12-07</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="59629bf8-f286-11f1-92ea-3c7c3fba4204">
     <topic>dnsjava -- multiple vulnerabilities</topic>
     <affects>
