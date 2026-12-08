@@ -21,6 +21,7 @@ include/fizz/backend/openssl/crypto/Sha.h
 include/fizz/backend/openssl/crypto/aead/OpenSSLEVPCipher-inl.h
 include/fizz/backend/openssl/crypto/aead/OpenSSLEVPCipher.h
 include/fizz/backend/openssl/crypto/exchange/OpenSSLKeyExchange.h
+include/fizz/backend/openssl/crypto/exchange/X25519.h
 include/fizz/backend/openssl/crypto/signature/Signature-inl.h
 include/fizz/backend/openssl/crypto/signature/Signature.h
 include/fizz/client/Actions.h
@@ -56,6 +57,7 @@ include/fizz/crypto/Hasher.h
 include/fizz/crypto/Hkdf.h
 include/fizz/crypto/Hmac.h
 include/fizz/crypto/KeyDerivation.h
+include/fizz/crypto/Random.h
 include/fizz/crypto/RandomGenerator.h
 include/fizz/crypto/Utils.h
 include/fizz/crypto/aead/Aead.h
@@ -160,6 +162,7 @@ include/fizz/record/PlaintextRecordLayer.h
 include/fizz/record/RecordLayer.h
 include/fizz/record/Types-inl.h
 include/fizz/record/Types.h
+include/fizz/record/test/ClientHelloTestData.h
 include/fizz/record/test/ExtensionTestsBase.h
 include/fizz/record/test/Mocks.h
 include/fizz/server/Actions.h
@@ -210,6 +213,7 @@ include/fizz/util/Status.h
 include/fizz/util/Tracing.h
 include/fizz/util/Variant.h
 include/fizz/util/Workarounds.h
+lib/cmake/fizz/FindSodium.cmake
 lib/cmake/fizz/fizz-config.cmake
 lib/cmake/fizz/fizz-targets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/fizz/fizz-targets.cmake
