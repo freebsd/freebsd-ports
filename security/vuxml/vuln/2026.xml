@@ -1,3 +1,54 @@
+  <vuln vid="9a5f4537-f31b-11f1-a1b3-4c526214c986">
+    <topic>rebar3 -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>rebar3</name>
+	<range><lt>3.28.1,1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The rebar3 and hex_core security advisories report:</p>
+	<blockquote cite="https://github.com/erlang/rebar3/security/advisories/GHSA-6ggr-r7mh-2mv8">
+	  <ul>
+	    <li>CVE-2026-103060: rebar3 uses the publisher-controlled
+	      Hex <code>app</code> name of a dependency as its directory
+	      under <code>_build/</code> without validating it, so a
+	      published package, even a transitive dependency, can make
+	      <code>rebar3 get-deps</code> delete and overwrite a
+	      directory outside the build tree.</li>
+	    <li>CVE-2026-105274: the vendored hex_core decompresses
+	      registry and Erlang term API responses without size
+	      limits, so an untrusted mirror or API server can exhaust
+	      the memory of the Erlang VM.</li>
+	    <li>CVE-2026-141265: the vendored hex_core sends the user's
+	      Hex.pm OAuth token, or a CI job's OIDC token, to the API of
+	      any configured repository that has no API key of its
+	      own.</li>
+	    <li>CVE-2026-141137: on Windows, the vendored hex_core runs
+	      commands embedded in the device authorization verification
+	      URL when opening the browser.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-103060</cvename>
+      <cvename>CVE-2026-105274</cvename>
+      <cvename>CVE-2026-141137</cvename>
+      <cvename>CVE-2026-141265</cvename>
+      <url>https://github.com/erlang/rebar3/security/advisories/GHSA-6ggr-r7mh-2mv8</url>
+      <url>https://github.com/hexpm/hex_core/security/advisories/GHSA-7c4r-cgf9-9jmq</url>
+      <url>https://github.com/hexpm/hex_core/security/advisories/GHSA-f4x4-qhcf-rrwh</url>
+      <url>https://github.com/hexpm/hex_core/security/advisories/GHSA-jpr7-62cv-j99c</url>
+      <url>https://github.com/erlang/rebar3/releases/tag/3.28.1</url>
+    </references>
+    <dates>
+      <discovery>2026-10-12</discovery>
+      <entry>2026-12-08</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="435a7172-f270-11f1-9b74-3497f65b111b">
     <topic>phpmailer -- multiple vulnerabilities</topic>
     <affects>
