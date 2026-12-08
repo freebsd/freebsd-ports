@@ -1,20 +1,19 @@
 PORTNAME=	osquery
-DISTVERSION=	5.23.0
-PORTREVISION=	1
+DISTVERSION=	5.24.1
 CATEGORIES=	sysutils
 MASTER_SITES+=	https://github.com/ocochard/osquery/commit/:patches
-DISTFILES+=	0c61e05a6.patch:patches
+DISTFILES+=	1eb360f76232.patch?full_index=1:patches
 EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX} \
 		ocochard-linenoise-ng-2c90f29_GH0${EXTRACT_SUFX}
 
 PATCH_SITES=	https://github.com/ocochard/osquery/commit/
-PATCHFILES=	48489383b.patch:-p1 \
-		410f2e4c1.patch:-p1 \
-		3a9eca878.patch:-p1 \
-		1adc6ed41.patch:-p1 \
-		b8433155f.patch:-p1 \
-		fb97abae5.patch:-p1 \
-		797000ae7.patch:-p1
+PATCHFILES=	76fe7ee80d2f.patch?full_index=1:-p1 \
+		f50cf066421b.patch?full_index=1:-p1 \
+		d4eedb72da3a.patch?full_index=1:-p1 \
+		a6ae53ad805a.patch?full_index=1:-p1 \
+		177ff5d49241.patch?full_index=1:-p1 \
+		29c59acbcf48.patch?full_index=1:-p1 \
+		69fa85dc48b5.patch?full_index=1:-p1
 
 MAINTAINER=	olivier@FreeBSD.org
 COMMENT=	SQL powered operating system instrumentation and analytics
@@ -40,6 +39,7 @@ LIB_DEPENDS=	libaugeas.so:textproc/augeas \
 		libtsk.so:sysutils/sleuthkit \
 		libthrift.so:devel/thrift-cpp \
 		libyara.so:security/yara \
+		libyaml-cpp.so:devel/yaml-cpp \
 		libzstd.so:archivers/zstd
 
 USES=		cmake compiler:c++17-lang cpe localbase:ldflags \
@@ -53,7 +53,7 @@ GH_ACCOUNT=	osquery
 GH_TAGNAME=	${DISTVERSION}
 GH_TUPLE=	ocochard:linenoise-ng:2c90f29:linenoiseng/libraries/cmake/source/linenoise-ng/src
 
-EXTRA_PATCHES=	${WRKDIR}/0c61e05a6-freebsd.patch:-p1
+EXTRA_PATCHES=	${WRKDIR}/1eb360f76232-freebsd.patch:-p1
 
 .include <bsd.port.options.mk>
 
@@ -76,6 +76,7 @@ PLIST_FILES=	bin/osqueryd \
 post-extract:
 	@${SED} \
 		-e '/^diff --git a\/libraries\/cmake\/source\/linenoise-ng\/src/,/^diff --git/{/^diff --git a\/libraries\/cmake\/source\/linenoise-ng\/src/d; /^diff --git/!d;}' \
-		${DISTDIR}/0c61e05a6.patch > ${WRKDIR}/0c61e05a6-freebsd.patch
+		'${DISTDIR}/1eb360f76232.patch?full_index=1' \
+		> ${WRKDIR}/1eb360f76232-freebsd.patch
 
 .include <bsd.port.mk>
