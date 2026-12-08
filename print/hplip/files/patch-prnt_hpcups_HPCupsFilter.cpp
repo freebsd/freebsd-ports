@@ -1,20 +1,20 @@
---- prnt/hpcups/HPCupsFilter.cpp.orig	2022-02-23 07:41:04 UTC
+--- prnt/hpcups/HPCupsFilter.cpp.orig	2026-11-12 09:33:02 UTC
 +++ prnt/hpcups/HPCupsFilter.cpp
-@@ -754,7 +754,7 @@ int HPCupsFilter::processRasterData(cups_raster_t *cup
+@@ -807,7 +807,7 @@ int HPCupsFilter::processRasterData(cups_raster_t *cup
                  createTempFile(szFileName, &cfp);
                  if (cfp)
                  {
--                    chmod (szFileName, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP | S_IROTH);
-+                    chmod (szFileName, S_IRUSR | S_IWUSR | S_IRGRP | 0 | S_IROTH);
+-                    fchmod (fileno(cfp), S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP | S_IROTH);
++                    fchmod (fileno(cfp), S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
                  }
              }
  
-@@ -765,7 +765,7 @@ int HPCupsFilter::processRasterData(cups_raster_t *cup
+@@ -818,7 +818,7 @@ int HPCupsFilter::processRasterData(cups_raster_t *cup
                  createTempFile(szFileName, &kfp);
                  if (kfp)
                  {
--                    chmod (szFileName, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP | S_IROTH);
-+                    chmod (szFileName, S_IRUSR | S_IWUSR | S_IRGRP | 0 | S_IROTH);
+-                    fchmod (fileno(kfp), S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP | S_IROTH);
++                    fchmod (fileno(kfp), S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
                  }
              }
  
