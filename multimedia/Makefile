@@ -41,6 +41,7 @@
     SUBDIR += deforaos-player
     SUBDIR += dovi_tool
     SUBDIR += dragon
+    SUBDIR += dragon-media-backend
     SUBDIR += droidcam
     SUBDIR += dtv-scan-tables
     SUBDIR += dv2sub
