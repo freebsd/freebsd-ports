@@ -1,5 +1,5 @@
 PORTNAME=	emscripten
-DISTVERSION=	6.0.3
+DISTVERSION=	7.0.4
 CATEGORIES=	devel www
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -17,7 +17,10 @@ RUN_DEPENDS=	bash:shells/bash \
 		llvm-devel>0:devel/llvm-devel
 		# the upstream requires to use either the latest llvm version, or their own llvm fork called emscripten-fastcomp
 
-USES=		nodejs:run python shebangfix
+USES=		nodejs:run python shebangfix npm:npm,extract
+
+NPM_FETCH_FLAGS=	--ignore-scripts --no-progress --no-audit --no-fund \
+			--no-update-notifier --loglevel=error --production
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	emscripten-core
@@ -50,7 +53,7 @@ post-patch:
 
 do-install: # the native install target installs files into root, see https://github.com/emscripten-core/emscripten/issues/17193
 	${MKDIR} ${STAGEDIR}${PREFIX}/lib/${PORTNAME}
-	cd ${WRKSRC} && ${CP} -r em* cmake site src system third_party tools ${STAGEDIR}${PREFIX}/lib/${PORTNAME}/
+	cd ${WRKSRC} && ${CP} -r em* cmake site src system third_party tools node_modules ${STAGEDIR}${PREFIX}/lib/${PORTNAME}/
 	${FIND} ${STAGEDIR}${PREFIX}/lib/${PORTNAME} \( -name "*.bat" -o -name "*.orig" \) -delete
 .for s in ${PYSCRIPTS}
 	@(echo "#!/bin/sh"; \
@@ -85,5 +88,7 @@ test-quick: install
 		${PREFIX}/bin/emcc ${FILESDIR}/hello_world.c && \
 		node a.out.js && \
 		${ECHO} "Test succeeded."
+
+# tests as of 7.0.4: Test suite completed successfully.
 
 .include <bsd.port.mk>

@@ -1,3 +1,5 @@
-TIMESTAMP = 1784005053
-SHA256 (emscripten-core-emscripten-6.0.3_GH0.tar.gz) = 033241f96a5c50993b43d8383c3356d2804932f5b3548e94c9839c4f68e8b5bd
-SIZE (emscripten-core-emscripten-6.0.3_GH0.tar.gz) = 32718278
+TIMESTAMP = 1796766658
+SHA256 (emscripten-7.0.4-node-modules.tar.gz) = f0fe73e5e8a6056e9267c222936e16690ffc7c1be6c140cdf11afe2ea4ff4ca6
+SIZE (emscripten-7.0.4-node-modules.tar.gz) = 18679987
+SHA256 (emscripten-core-emscripten-7.0.4_GH0.tar.gz) = c8b454ee3a62807cdcfd074465d61e44ae04f5ae34f689da4a1466ae1215dd3e
+SIZE (emscripten-core-emscripten-7.0.4_GH0.tar.gz) = 33136979
