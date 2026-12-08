@@ -845,6 +845,10 @@
 	<name>xrdp</name>
 	<range><lt>0.10.7,1</lt></range>
       </package>
+      <package>
+	<name>xrdp-devel</name>
+	<range><lt>0.10.80.b20261204,1</lt></range>
+      </package>
     </affects>
     <description>
 	<body xmlns="http://www.w3.org/1999/xhtml">
@@ -910,6 +914,7 @@
     <dates>
       <discovery>2026-12-04</discovery>
       <entry>2026-12-05</entry>
+      <modified>2026-12-08</modified>
     </dates>
   </vuln>
 
