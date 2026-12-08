@@ -1,6 +1,6 @@
 PORTNAME=	qbittorrent
 DISTVERSION=	5.3.1
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	net-p2p
 MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}/${PORTNAME}-${PORTVERSION}
 
@@ -57,13 +57,15 @@ DEBUG_CMAKE_BOOL=	debug
 DBUS_CMAKE_BOOL=	DBUS
 
 PYTHON_DESC=		Install Python to support some plugin functionality
-PYTHON_USES=		python:run
+#PYTHON_USES=		python:run # not high enough for search engine plugins when Python 3.12 is a default
+PYTHON_RUN_DEPENDS=	python${PYTHON_VERSION}:lang/python${PYTHON_VERSION:S/.//} # for search engine plugins which require minimum Python 3.13
+PYTHON_VERSION=		3.13
 
 .include <bsd.port.options.mk>
 
 post-patch-PYTHON-on:
 	@${REINPLACE_CMD} \
-		-e 's|"python3"|"${PYTHON_CMD}"|' \
+		-e 's|"python3"|"${PREFIX}/bin/python${PYTHON_VERSION}"|' \
 		${WRKSRC}/src/base/utils/foreignapps.cpp
 
 post-install:
