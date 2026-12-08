@@ -1,6 +1,5 @@
 PORTNAME=	zookeeper
-PORTVERSION=	3.8.3
-PORTREVISION=	1
+PORTVERSION=	3.9.7
 CATEGORIES=	devel
 MASTER_SITES=	APACHE/${PORTNAME}/${PORTNAME}-${PORTVERSION}
 PKGNAMEPREFIX=	lib
@@ -15,7 +14,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libcppunit.so:devel/cppunit
 
-USES=		autoreconf cpe libtool pkgconfig
+USES=		autoreconf cpe libtool pkgconfig ssl
 CPE_VENDOR=	apache
 USE_LDCONFIG=	yes
 

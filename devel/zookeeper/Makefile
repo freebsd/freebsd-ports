@@ -1,11 +1,8 @@
 PORTNAME=	zookeeper
-PORTVERSION=	3.8.3
-PORTREVISION=	3
+PORTVERSION=	3.9.7
 CATEGORIES=	devel java
-MASTER_SITES=	APACHE/${PORTNAME}/${PORTNAME}-${PORTVERSION} \
-		APACHE/logging/log4j/${ZOOKEEPER_LOG4J2_VERSION}/:log4j2
+MASTER_SITES=	APACHE/${PORTNAME}/${PORTNAME}-${PORTVERSION}
 DISTNAME=	apache-${PORTNAME}-${PORTVERSION}-bin
-DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
 
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Coordination Service for Distributed Applications
@@ -33,7 +30,6 @@ ZOOKEEPER_USER?=		zookeeper
 ZOOKEEPER_GROUP?=		zookeeper
 ZOOKEEPER_DBDIR?=		/var/db/zookeeper
 ZOOKEEPER_LOGDIR?=		/var/log/zookeeper
-ZOOKEEPER_LOG4J2_VERSION?=	2.22.0
 
 USERS=		${ZOOKEEPER_USER}
 GROUPS=		${ZOOKEEPER_GROUP}
@@ -49,11 +45,8 @@ OPTIONS_DEFINE=	DOCS LOG4J2
 OPTIONS_SUB=	yes
 
 LOG4J2_DESC=		Use log4j-2 instead Logback
-LOG4J2_DISTFILES=	apache-log4j-${ZOOKEEPER_LOG4J2_VERSION}-bin.zip:log4j2
-LOG4J2_PLIST_SUB=	ZOOKEEPER_LOG4J2_VERSION=${ZOOKEEPER_LOG4J2_VERSION}
-LOG4J2_JARS=		log4j-api-${ZOOKEEPER_LOG4J2_VERSION}.jar \
-			log4j-core-${ZOOKEEPER_LOG4J2_VERSION}.jar \
-			log4j-slf4j-impl-${ZOOKEEPER_LOG4J2_VERSION}.jar
+LOG4J2_RUN_DEPENDS=	${JAVAJARDIR}/log4j-slf4j2-impl.jar:devel/apache-log4j2
+LOG4J2_JARS=		log4j-api.jar log4j-core.jar log4j-slf4j2-impl.jar
 
 post-extract:
 	@${REINPLACE_CMD} "/dataDir/s|=.*|=${ZOOKEEPER_DBDIR}|" ${WRKDIR}/${DISTNAME}/conf/zoo_sample.cfg
@@ -78,7 +71,7 @@ do-install-DOCS-on:
 do-install-LOG4J2-on:
 	${RM} ${STAGEDIR}${DATADIR}/logback-*
 .for f in ${LOG4J2_JARS}
-	${INSTALL_DATA} ${WRKDIR}/${f} ${STAGEDIR}${DATADIR}/
+	${LN} -s ${JAVAJARDIR}/${f} ${STAGEDIR}${DATADIR}/${f}
 .endfor
 	${INSTALL_DATA} ${FILESDIR}/log4j2.properties ${STAGEDIR}${ETCDIR}/log4j2.properties.sample
 
