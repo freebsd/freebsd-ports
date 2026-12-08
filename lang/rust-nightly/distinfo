@@ -1,6 +1,6 @@
-TIMESTAMP = 1795454357
-SHA256 (rust/2026-11-22/rustc-nightly-src.tar.xz) = a7beb017fe505b8d6011c97e6cb115f171c1d4cf82b9e76065723cacac473dbb
-SIZE (rust/2026-11-22/rustc-nightly-src.tar.xz) = 276292572
+TIMESTAMP = 1796659183
+SHA256 (rust/2026-12-06/rustc-nightly-src.tar.xz) = b9589f63e47d307f8e5e8f5a4cb4b6f07cf70543122ce1c250d7f6fea20d67a0
+SIZE (rust/2026-12-06/rustc-nightly-src.tar.xz) = 271786980
 SHA256 (rust/2026-11-10/rustc-beta-aarch64-unknown-freebsd.tar.xz) = 2d5aa4abd78846b1e93274ff14c46561f2a24429ed7ddf51329d56a88b9e720c
 SIZE (rust/2026-11-10/rustc-beta-aarch64-unknown-freebsd.tar.xz) = 96472228
 SHA256 (rust/2026-11-10/rust-std-beta-aarch64-unknown-freebsd.tar.xz) = 7d13c21e4fbbc59f3d3c91d3f57d744a64288ddb49f9071f8c88057702ef6e2e
