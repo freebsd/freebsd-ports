@@ -1,0 +1,27 @@
+#!/bin/sh
+
+# PROVIDE: vector
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+
+# vector_enable (bool):   Set to YES to enable vector. Default: NO
+# vector_config (path):   Configuration file. Default: %%PREFIX%%/etc/vector/vector.yaml
+# vector_flags (str):     Extra flags passed to vector.
+
+. /etc/rc.subr
+
+name=vector
+rcvar=vector_enable
+
+load_rc_config $name
+
+: ${vector_enable:=NO}
+: ${vector_config:="%%PREFIX%%/etc/vector/vector.yaml"}
+
+pidfile=/var/run/${name}.pid
+command=/usr/sbin/daemon
+procname=%%PREFIX%%/bin/vector
+command_args="-f -p ${pidfile} %%PREFIX%%/bin/vector --config ${vector_config} ${vector_flags}"
+required_files="${vector_config}"
+
+run_rc_command "$1"

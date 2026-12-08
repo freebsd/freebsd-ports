@@ -1,0 +1,944 @@
+--- Cargo.lock.orig	2026-12-06 10:01:28 UTC
++++ Cargo.lock
+@@ -627,27 +627,6 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "arrow-flight"
+-version = "60.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8709a798bd0825cb6207861aad09093133d64314c25569132dbc7f9f083879a5"
+-dependencies = [
+- "arrow-array 60.2.0",
+- "arrow-buffer 60.2.0",
+- "arrow-cast 60.2.0",
+- "arrow-data 60.2.0",
+- "arrow-ipc 60.2.0",
+- "arrow-schema 60.2.0",
+- "base64 0.23.1",
+- "bytes",
+- "futures",
+- "prost 0.14.3",
+- "prost-types 0.14.3",
+- "tonic",
+- "tonic-prost",
+-]
+-
+-[[package]]
+ name = "arrow-ipc"
+ version = "58.3.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -675,8 +654,6 @@ dependencies = [
+  "arrow-schema 60.2.0",
+  "arrow-select 60.2.0",
+  "flatbuffers 25.9.23",
+- "lz4_flex 0.14.0",
+- "zstd 0.14.5",
+ ]
+ 
+ [[package]]
+@@ -901,7 +878,7 @@ dependencies = [
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "20cd0e2e25ea8e5f7e9df04578dc6cf5c83577fd09b1a46aaf5c85e1c33f2a7e"
+ dependencies = [
+- "event-listener 5.4.2",
++ "event-listener",
+  "event-listener-strategy",
+  "futures-core",
+  "pin-project-lite",
+@@ -959,17 +936,6 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "async-fs"
+-version = "2.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8034a681df4aed8b8edbd7fbe472401ecf009251c8b40556b304567052e294c5"
+-dependencies = [
+- "async-lock 3.4.0",
+- "blocking",
+- "futures-lite",
+-]
+-
+-[[package]]
+ name = "async-global-executor"
+ version = "3.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -977,47 +943,19 @@ dependencies = [
+ dependencies = [
+  "async-channel",
+  "async-executor",
+- "async-lock 3.4.0",
++ "async-lock",
+  "blocking",
+  "futures-lite",
+  "tokio",
+ ]
+ 
+ [[package]]
+-name = "async-io"
+-version = "2.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "43a2b323ccce0a1d90b449fd71f2a06ca7faa7c54c2751f06c9bd851fc061059"
+-dependencies = [
+- "async-lock 3.4.0",
+- "cfg-if",
+- "concurrent-queue",
+- "futures-io",
+- "futures-lite",
+- "parking",
+- "polling",
+- "rustix 0.38.40",
+- "slab",
+- "tracing 0.1.44",
+- "windows-sys 0.59.0",
+-]
+-
+-[[package]]
+ name = "async-lock"
+-version = "2.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "287272293e9d8c41773cec55e365490fe034813a2f172f502d6ddcf75b2f582b"
+-dependencies = [
+- "event-listener 2.5.3",
+-]
+-
+-[[package]]
+-name = "async-lock"
+ version = "3.4.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ff6e472cdea888a4bd64f342f09b3f50e1886d32afe8df3d663c01140b811b18"
+ dependencies = [
+- "event-listener 5.4.2",
++ "event-listener",
+  "event-listener-strategy",
+  "pin-project-lite",
+ ]
+@@ -1070,35 +1008,6 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "async-net"
+-version = "2.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b948000fad4873c1c9339d60f2623323a0cfd3816e5181033c6a5cb68b2accf7"
+-dependencies = [
+- "async-io",
+- "blocking",
+- "futures-lite",
+-]
+-
+-[[package]]
+-name = "async-process"
+-version = "2.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fc50921ec0055cdd8a16de48773bfeec5c972598674347252c0399676be7da75"
+-dependencies = [
+- "async-channel",
+- "async-io",
+- "async-lock 3.4.0",
+- "async-signal",
+- "async-task",
+- "blocking",
+- "cfg-if",
+- "event-listener 5.4.2",
+- "futures-lite",
+- "rustix 1.1.6",
+-]
+-
+-[[package]]
+ name = "async-recursion"
+ version = "1.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1126,24 +1035,6 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "async-signal"
+-version = "0.2.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9e47d90f65a225c4527103a8d747001fc56e375203592b25ad103e1ca13124c5"
+-dependencies = [
+- "async-io",
+- "async-lock 2.8.0",
+- "atomic-waker",
+- "cfg-if",
+- "futures-core",
+- "futures-io",
+- "rustix 0.38.40",
+- "signal-hook-registry",
+- "slab",
+- "windows-sys 0.48.0",
+-]
+-
+-[[package]]
+ name = "async-stream"
+ version = "0.3.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -2014,7 +1905,7 @@ dependencies = [
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4e41cbd819986ba41904c207d8ffc4106f8f8352a548d773e9554906379bb2fb"
+ dependencies = [
+- "async-lock 3.4.0",
++ "async-lock",
+  "async-trait",
+  "azure_core_macros",
+  "bytes",
+@@ -2047,7 +1938,7 @@ dependencies = [
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "32edf96b356ca7c51d7590c4925cc36efc3947a5da4468e8e0b25c56ecbb3de5"
+ dependencies = [
+- "async-lock 3.4.0",
++ "async-lock",
+  "async-trait",
+  "azure_core",
+  "futures",
+@@ -3665,49 +3556,6 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "databricks-zerobus-ingest-sdk"
+-version = "3.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f04ec9f3607646b70c70fad9c99bd55910dadd141826dfdf41666d5c191ce079"
+-dependencies = [
+- "arrow-array 60.2.0",
+- "arrow-flight 60.1.0",
+- "arrow-ipc 60.2.0",
+- "arrow-schema 60.2.0",
+- "async-trait",
+- "base64 0.22.1",
+- "bytes",
+- "futures",
+- "http-body",
+- "hyper-http-proxy",
+- "hyper-rustls",
+- "hyper-util",
+- "prost 0.14.3",
+- "prost-reflect",
+- "prost-types 0.14.3",
+- "protoc-bin-vendored",
+- "rand 0.9.4",
+- "reqwest 0.12.28",
+- "rustls-pki-types",
+- "rustls-webpki",
+- "serde",
+- "serde_json",
+- "sha2 0.10.9",
+- "smallvec",
+- "thiserror 1.0.68",
+- "tokio",
+- "tokio-retry",
+- "tokio-stream",
+- "tokio-util",
+- "tonic",
+- "tonic-prost",
+- "tonic-prost-build",
+- "tonic-types",
+- "tracing 0.1.44",
+- "webpki-roots 1.0.11",
+-]
+-
+-[[package]]
+ name = "datadog-agent-metrics-v3"
+ version = "0.1.0"
+ dependencies = [
+@@ -4429,12 +4277,6 @@ name = "event-listener"
+ 
+ [[package]]
+ name = "event-listener"
+-version = "2.5.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0206175f82b8d6bf6652ff7d71a1e27fd2e4efde587fd368662814d6ec1d9ce0"
+-
+-[[package]]
+-name = "event-listener"
+ version = "5.4.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5a23add41df1562121a9393cb065eab5146a1242410f23a644851e90cfd669d2"
+@@ -4449,7 +4291,7 @@ dependencies = [
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0f214dc438f977e6d4e3500aaa277f5ad94ca83fbbd9b1a15713ce2344ccc5a1"
+ dependencies = [
+- "event-listener 5.4.2",
++ "event-listener",
+  "pin-project-lite",
+ ]
+ 
+@@ -5160,7 +5002,7 @@ dependencies = [
+ dependencies = [
+  "arrow 58.3.0",
+  "arrow-array 58.3.0",
+- "arrow-flight 58.3.0",
++ "arrow-flight",
+  "arrow-ipc 58.3.0",
+  "arrow-schema 58.3.0",
+  "async-stream",
+@@ -5379,142 +5221,12 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c
+ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+ 
+ [[package]]
+-name = "heim"
+-version = "0.1.0-rc.1"
+-source = "git+https://github.com/vectordotdev/heim.git?branch=update-deps#b62e0420231552ef079e86ecff1e6b98def6a553"
+-dependencies = [
+- "heim-common",
+- "heim-cpu",
+- "heim-disk",
+- "heim-host",
+- "heim-memory",
+- "heim-net",
+- "heim-runtime",
+-]
+-
+-[[package]]
+-name = "heim-common"
+-version = "0.1.0-rc.1"
+-source = "git+https://github.com/vectordotdev/heim.git?branch=update-deps#b62e0420231552ef079e86ecff1e6b98def6a553"
+-dependencies = [
+- "cfg-if",
+- "core-foundation 0.9.3",
+- "futures-core",
+- "futures-util",
+- "lazy_static",
+- "libc",
+- "mach2",
+- "nix 0.23.2",
+- "pin-utils",
+- "uom",
+- "winapi",
+-]
+-
+-[[package]]
+-name = "heim-cpu"
+-version = "0.1.0-rc.1"
+-source = "git+https://github.com/vectordotdev/heim.git?branch=update-deps#b62e0420231552ef079e86ecff1e6b98def6a553"
+-dependencies = [
+- "cfg-if",
+- "futures",
+- "glob",
+- "heim-common",
+- "heim-runtime",
+- "lazy_static",
+- "libc",
+- "mach2",
+- "ntapi 0.3.7",
+- "smol",
+- "winapi",
+-]
+-
+-[[package]]
+-name = "heim-disk"
+-version = "0.1.0-rc.1"
+-source = "git+https://github.com/vectordotdev/heim.git?branch=update-deps#b62e0420231552ef079e86ecff1e6b98def6a553"
+-dependencies = [
+- "bitflags 1.3.2",
+- "cfg-if",
+- "core-foundation 0.9.3",
+- "heim-common",
+- "heim-runtime",
+- "libc",
+- "mach2",
+- "widestring 0.4.3",
+- "winapi",
+-]
+-
+-[[package]]
+-name = "heim-host"
+-version = "0.1.0-rc.1"
+-source = "git+https://github.com/vectordotdev/heim.git?branch=update-deps#b62e0420231552ef079e86ecff1e6b98def6a553"
+-dependencies = [
+- "cfg-if",
+- "heim-common",
+- "heim-runtime",
+- "lazy_static",
+- "libc",
+- "log",
+- "mach2",
+- "ntapi 0.3.7",
+- "platforms",
+- "winapi",
+-]
+-
+-[[package]]
+-name = "heim-memory"
+-version = "0.1.0-rc.1"
+-source = "git+https://github.com/vectordotdev/heim.git?branch=update-deps#b62e0420231552ef079e86ecff1e6b98def6a553"
+-dependencies = [
+- "cfg-if",
+- "heim-common",
+- "heim-runtime",
+- "lazy_static",
+- "libc",
+- "mach2",
+- "winapi",
+-]
+-
+-[[package]]
+-name = "heim-net"
+-version = "0.1.0-rc.1"
+-source = "git+https://github.com/vectordotdev/heim.git?branch=update-deps#b62e0420231552ef079e86ecff1e6b98def6a553"
+-dependencies = [
+- "bitflags 1.3.2",
+- "cfg-if",
+- "heim-common",
+- "heim-runtime",
+- "libc",
+- "macaddr",
+- "nix 0.23.2",
+- "widestring 0.4.3",
+- "winapi",
+-]
+-
+-[[package]]
+-name = "heim-runtime"
+-version = "0.1.0-rc.1"
+-source = "git+https://github.com/vectordotdev/heim.git?branch=update-deps#b62e0420231552ef079e86ecff1e6b98def6a553"
+-dependencies = [
+- "futures",
+- "futures-timer",
+- "once_cell",
+- "smol",
+-]
+-
+-[[package]]
+ name = "hermit-abi"
+ version = "0.3.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d231dfb89cfffdbc30e7fc41579ed6066ad03abda9e567ccafae602b97ec5024"
+ 
+ [[package]]
+-name = "hermit-abi"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fbf6a919d6cf397374f7dfeeea91d974c7c0a7221d0d0f4f20d859d329e53fcc"
+-
+-[[package]]
+ name = "hex"
+ version = "0.4.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -5751,23 +5463,6 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "hyper-http-proxy"
+-version = "1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7ad4b0a1e37510028bc4ba81d0e38d239c39671b0f0ce9e02dfa93a8133f7c08"
+-dependencies = [
+- "bytes",
+- "futures-util",
+- "headers",
+- "http",
+- "hyper",
+- "hyper-util",
+- "pin-project-lite",
+- "tokio",
+- "tower-service",
+-]
+-
+-[[package]]
+ name = "hyper-named-pipe"
+ version = "0.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -6186,7 +5881,7 @@ dependencies = [
+ checksum = "b58db92f96b720de98181bbbe63c831e87005ab460c1bf306eb2622b4707997f"
+ dependencies = [
+  "socket2 0.5.10",
+- "widestring 1.0.2",
++ "widestring",
+  "windows-sys 0.48.0",
+  "winreg",
+ ]
+@@ -6231,7 +5926,7 @@ dependencies = [
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "cb0889898416213fab133e1d33a0e5858a48177452750691bde3666d0fdbaf8b"
+ dependencies = [
+- "hermit-abi 0.3.9",
++ "hermit-abi",
+  "rustix 0.38.40",
+  "windows-sys 0.48.0",
+ ]
+@@ -6770,7 +6465,7 @@ dependencies = [
+  "async-trait",
+  "backon",
+  "cfg-if",
+- "event-listener 5.4.2",
++ "event-listener",
+  "flume 0.12.0",
+  "futures-core",
+  "futures-io",
+@@ -7108,21 +6803,6 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "macaddr"
+-version = "1.0.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "baee0bbc17ce759db233beb01648088061bf678383130602a298e6998eedb2d8"
+-
+-[[package]]
+-name = "mach2"
+-version = "0.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6a1b95cd5421ec55b445b5ae102f5ea0e768de1f82bd3001e11f426c269c3aea"
+-dependencies = [
+- "libc",
+-]
+-
+-[[package]]
+ name = "macro_magic"
+ version = "0.5.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -7252,15 +6932,6 @@ name = "memoffset"
+ 
+ [[package]]
+ name = "memoffset"
+-version = "0.6.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5aa361d4faea93603064a027415f07bd8e1d5c88c9fbf68bf56a285428fd79ce"
+-dependencies = [
+- "autocfg",
+-]
+-
+-[[package]]
+-name = "memoffset"
+ version = "0.9.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5a634b1c61a95585bd15607c6ab0c4e5b226e695ff2800ba0cdccddf208c406c"
+@@ -7625,19 +7296,6 @@ name = "nix"
+ 
+ [[package]]
+ name = "nix"
+-version = "0.23.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8f3790c00a0150112de0f4cd161e3d7fc4b2d8a5542ffc35f099a2562aecb35c"
+-dependencies = [
+- "bitflags 1.3.2",
+- "cc",
+- "cfg-if",
+- "libc",
+- "memoffset 0.6.5",
+-]
+-
+-[[package]]
+-name = "nix"
+ version = "0.31.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "cf20d2fde8ff38632c426f1165ed7436270b44f199fc55284c38276f9db47c3d"
+@@ -7646,7 +7304,7 @@ dependencies = [
+  "cfg-if",
+  "cfg_aliases",
+  "libc",
+- "memoffset 0.9.0",
++ "memoffset",
+ ]
+ 
+ [[package]]
+@@ -7746,14 +7404,6 @@ name = "ntapi"
+ 
+ [[package]]
+ name = "ntapi"
+-version = "0.3.7"
+-source = "git+https://github.com/MSxDOS/ntapi.git?rev=24fc1e47677fc9f6e38e5f154e6011dc9b270da6#24fc1e47677fc9f6e38e5f154e6011dc9b270da6"
+-dependencies = [
+- "winapi",
+-]
+-
+-[[package]]
+-name = "ntapi"
+ version = "0.4.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e8a3895c6391c39d7fe7ebc444a87eb2991b2a0bc718fdabd071eec617fc68e4"
+@@ -7780,7 +7430,7 @@ dependencies = [
+  "num-complex",
+  "num-integer",
+  "num-iter",
+- "num-rational 0.4.2",
++ "num-rational",
+  "num-traits",
+ ]
+ 
+@@ -7890,17 +7540,6 @@ name = "num-rational"
+ 
+ [[package]]
+ name = "num-rational"
+-version = "0.3.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "12ac428b1cb17fce6f731001d307d351ec70a6d202fc2e60f7d4c5e42d8f4f07"
+-dependencies = [
+- "autocfg",
+- "num-integer",
+- "num-traits",
+-]
+-
+-[[package]]
+-name = "num-rational"
+ version = "0.4.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824"
+@@ -7926,7 +7565,7 @@ dependencies = [
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4161fcb6d602d4d2081af7c3a45852d875a03dd337a6bfdd6e06407b61342a43"
+ dependencies = [
+- "hermit-abi 0.3.9",
++ "hermit-abi",
+  "libc",
+ ]
+ 
+@@ -8789,12 +8428,6 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b
+ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
+ 
+ [[package]]
+-name = "platforms"
+-version = "1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "989d43012e2ca1c4a02507c67282691a0a3207f9dc67cec596b43fe925b3d325"
+-
+-[[package]]
+ name = "plotters"
+ version = "0.3.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -8823,21 +8456,6 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "polling"
+-version = "3.7.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a604568c3202727d1507653cb121dbd627a58684eb09a820fd746bee38b4442f"
+-dependencies = [
+- "cfg-if",
+- "concurrent-queue",
+- "hermit-abi 0.4.0",
+- "pin-project-lite",
+- "rustix 0.38.40",
+- "tracing 0.1.44",
+- "windows-sys 0.59.0",
+-]
+-
+-[[package]]
+ name = "poly1305"
+ version = "0.8.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -9194,8 +8812,6 @@ dependencies = [
+  "prettyplease",
+  "prost 0.14.3",
+  "prost-types 0.14.3",
+- "pulldown-cmark",
+- "pulldown-cmark-to-cmark",
+  "regex",
+  "syn 2.0.119",
+  "tempfile",
+@@ -9280,70 +8896,6 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "protoc-bin-vendored"
+-version = "3.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d1c381df33c98266b5f08186583660090a4ffa0889e76c7e9a5e175f645a67fa"
+-dependencies = [
+- "protoc-bin-vendored-linux-aarch_64",
+- "protoc-bin-vendored-linux-ppcle_64",
+- "protoc-bin-vendored-linux-s390_64",
+- "protoc-bin-vendored-linux-x86_32",
+- "protoc-bin-vendored-linux-x86_64",
+- "protoc-bin-vendored-macos-aarch_64",
+- "protoc-bin-vendored-macos-x86_64",
+- "protoc-bin-vendored-win32",
+-]
+-
+-[[package]]
+-name = "protoc-bin-vendored-linux-aarch_64"
+-version = "3.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c350df4d49b5b9e3ca79f7e646fde2377b199e13cfa87320308397e1f37e1a4c"
+-
+-[[package]]
+-name = "protoc-bin-vendored-linux-ppcle_64"
+-version = "3.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a55a63e6c7244f19b5c6393f025017eb5d793fd5467823a099740a7a4222440c"
+-
+-[[package]]
+-name = "protoc-bin-vendored-linux-s390_64"
+-version = "3.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1dba5565db4288e935d5330a07c264a4ee8e4a5b4a4e6f4e83fad824cc32f3b0"
+-
+-[[package]]
+-name = "protoc-bin-vendored-linux-x86_32"
+-version = "3.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8854774b24ee28b7868cd71dccaae8e02a2365e67a4a87a6cd11ee6cdbdf9cf5"
+-
+-[[package]]
+-name = "protoc-bin-vendored-linux-x86_64"
+-version = "3.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b38b07546580df720fa464ce124c4b03630a6fb83e05c336fea2a241df7e5d78"
+-
+-[[package]]
+-name = "protoc-bin-vendored-macos-aarch_64"
+-version = "3.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "89278a9926ce312e51f1d999fee8825d324d603213344a9a706daa009f1d8092"
+-
+-[[package]]
+-name = "protoc-bin-vendored-macos-x86_64"
+-version = "3.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "81745feda7ccfb9471d7a4de888f0652e806d5795b61480605d4943176299756"
+-
+-[[package]]
+-name = "protoc-bin-vendored-win32"
+-version = "3.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "95067976aca6421a523e491fce939a3e65249bac4b977adee0ee9771568e8aa3"
+-
+-[[package]]
+ name = "psl"
+ version = "2.1.22"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -9389,26 +8941,6 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "pulldown-cmark"
+-version = "0.13.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3db2be46835f013dd3f4fa7f5f7402c537787b54ebb6fe2b94bbdd7e2669bb7b"
+-dependencies = [
+- "bitflags 2.13.2",
+- "memchr",
+- "unicase",
+-]
+-
+-[[package]]
+-name = "pulldown-cmark-to-cmark"
+-version = "22.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "50793def1b900256624a709439404384204a5dc3a6ec580281bfaac35e882e90"
+-dependencies = [
+- "pulldown-cmark",
+-]
+-
+-[[package]]
+ name = "pulsar"
+ version = "6.9.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -10149,7 +9681,6 @@ dependencies = [
+  "pin-project-lite",
+  "quinn",
+  "rustls",
+- "rustls-native-certs",
+  "rustls-pki-types",
+  "serde",
+  "serde_json",
+@@ -10649,7 +10180,7 @@ dependencies = [
+  "libc",
+  "log",
+  "memchr",
+- "nix 0.31.3",
++ "nix",
+  "unicode-segmentation",
+  "unicode-width 0.2.3",
+  "utf8parse",
+@@ -11270,23 +10801,6 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "smol"
+-version = "2.0.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a33bd3e260892199c3ccfc487c88b2da2265080acb316cd920da72fdfd7c599f"
+-dependencies = [
+- "async-channel",
+- "async-executor",
+- "async-fs",
+- "async-io",
+- "async-lock 3.4.0",
+- "async-net",
+- "async-process",
+- "blocking",
+- "futures-lite",
+-]
+-
+-[[package]]
+ name = "smpl_jwt"
+ version = "0.8.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -11465,7 +10979,7 @@ dependencies = [
+  "crc",
+  "crossbeam-queue",
+  "either",
+- "event-listener 5.4.2",
++ "event-listener",
+  "futures-core",
+  "futures-intrusive",
+  "futures-io",
+@@ -11851,7 +11365,7 @@ dependencies = [
+ dependencies = [
+  "libc",
+  "memchr",
+- "ntapi 0.4.1",
++ "ntapi",
+  "objc2-core-foundation",
+  "objc2-io-kit",
+  "windows 0.62.2",
+@@ -12525,17 +12039,6 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "tonic-types"
+-version = "0.14.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2a875a902255423d34c1f20838ab374126db8eb41625b7947a1d54113b0b7399"
+-dependencies = [
+- "prost 0.14.3",
+- "prost-types 0.14.3",
+- "tonic",
+-]
+-
+-[[package]]
+ name = "tower"
+ version = "0.5.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -12621,7 +12124,6 @@ version = "0.2.0"
+ [[package]]
+ name = "tracing"
+ version = "0.2.0"
+-source = "git+https://github.com/tokio-rs/tracing?rev=e0642d949891546a3bb7e47080365ee7274f05cd#e0642d949891546a3bb7e47080365ee7274f05cd"
+ dependencies = [
+  "cfg-if",
+  "pin-project-lite",
+@@ -12652,7 +12154,6 @@ version = "0.2.0"
+ [[package]]
+ name = "tracing-core"
+ version = "0.2.0"
+-source = "git+https://github.com/tokio-rs/tracing?rev=e0642d949891546a3bb7e47080365ee7274f05cd#e0642d949891546a3bb7e47080365ee7274f05cd"
+ dependencies = [
+  "lazy_static",
+ ]
+@@ -12671,7 +12172,6 @@ version = "0.3.0"
+ [[package]]
+ name = "tracing-futures"
+ version = "0.3.0"
+-source = "git+https://github.com/tokio-rs/tracing?rev=e0642d949891546a3bb7e47080365ee7274f05cd#e0642d949891546a3bb7e47080365ee7274f05cd"
+ dependencies = [
+  "pin-project-lite",
+  "tracing 0.2.0",
+@@ -12756,7 +12256,6 @@ version = "0.1.0"
+ [[package]]
+ name = "tracing-tower"
+ version = "0.1.0"
+-source = "git+https://github.com/tokio-rs/tracing?rev=e0642d949891546a3bb7e47080365ee7274f05cd#e0642d949891546a3bb7e47080365ee7274f05cd"
+ dependencies = [
+  "futures",
+  "tower-service",
+@@ -13066,17 +12565,6 @@ checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f
+ checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
+ 
+ [[package]]
+-name = "uom"
+-version = "0.31.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b1ee6bfd0a27bf614353809a035cf6880b74239ec6c5e39a7b2860ca16809137"
+-dependencies = [
+- "num-rational 0.3.2",
+- "num-traits",
+- "typenum",
+-]
+-
+-[[package]]
+ name = "url"
+ version = "2.5.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -13263,7 +12751,6 @@ dependencies = [
+  "csv",
+  "cuckoo-clock",
+  "databend-client",
+- "databricks-zerobus-ingest-sdk",
+  "datadog-agent-metrics-v3",
+  "datadog-proto",
+  "deadpool 0.13.1",
+@@ -13292,7 +12779,6 @@ dependencies = [
+  "hash_hasher",
+  "hashbrown 0.14.5",
+  "headers",
+- "heim",
+  "hex",
+  "hostname 0.4.2",
+  "http",
+@@ -13320,7 +12806,7 @@ dependencies = [
+  "metrics-tracing-context",
+  "mlua",
+  "mongodb",
+- "nix 0.31.3",
++ "nix",
+  "nkeys",
+  "nom 8.0.0",
+  "notify",
+@@ -14359,12 +13845,6 @@ name = "widestring"
+ 
+ [[package]]
+ name = "widestring"
+-version = "0.4.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c168940144dd21fd8046987c16a46a33d5fc84eec29ef9dcddc2ac9e31526b7c"
+-
+-[[package]]
+-name = "widestring"
+ version = "1.0.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "653f141f39ec16bba3c5abe400a0c60da7468261cc2cbf36805022876bc721a8"
+@@ -14562,7 +14042,7 @@ dependencies = [
+ checksum = "857224b3b211c6f3616921f081ee54721ee3ad2ace2fac6a6337e032f7b4dcf2"
+ dependencies = [
+  "bitflags 2.13.2",
+- "widestring 1.0.2",
++ "widestring",
+  "windows-sys 0.61.2",
+ ]
+ 
+@@ -15158,3 +14638,39 @@ dependencies = [
+  "cc",
+  "pkg-config",
+ ]
++
++[[patch.unused]]
++name = "ntapi"
++version = "0.3.7"
++
++[[patch.unused]]
++name = "heim"
++version = "0.1.0-rc.1"
++
++[[patch.unused]]
++name = "heim-common"
++version = "0.1.0-rc.1"
++
++[[patch.unused]]
++name = "heim-cpu"
++version = "0.1.0-rc.1"
++
++[[patch.unused]]
++name = "heim-disk"
++version = "0.1.0-rc.1"
++
++[[patch.unused]]
++name = "heim-host"
++version = "0.1.0-rc.1"
++
++[[patch.unused]]
++name = "heim-memory"
++version = "0.1.0-rc.1"
++
++[[patch.unused]]
++name = "heim-net"
++version = "0.1.0-rc.1"
++
++[[patch.unused]]
++name = "heim-runtime"
++version = "0.1.0-rc.1"
