@@ -1,3 +1,72 @@
+  <vuln vid="1a69be7f-7e54-4924-aa4c-0baa8aeb38a1">
+    <topic>Apache ZooKeeper -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>zookeeper</name>
+	<name>libzookeeper</name>
+	<range><lt>3.9.7</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache ZooKeeper project reports:</p>
+	<blockquote cite="https://zookeeper.apache.org/security.html">
+	  <ul>
+	    <li>CVE-2026-115448: Unbounded recursion in snapshot
+	      serialization allows a client to render the server
+	      unrecoverable.</li>
+	    <li>CVE-2026-100302: Denial of service through unbounded memory
+	      allocation in multiRead request handling.</li>
+	    <li>CVE-2026-100300: Unauthenticated persistent denial of service
+	      via unvalidated quota-node data and paths crashing the
+	      transaction-apply thread.</li>
+	    <li>CVE-2026-100252: SASL authorization bypass on the client port
+	      through a client-supplied authorization ID.</li>
+	    <li>CVE-2026-100235: ACL enforcement bypass allows unauthorized
+	      operations to commit after an ACL revocation.</li>
+	    <li>CVE-2026-84501: Operational log forgery via newline injection
+	      in EnsembleAuthenticationProvider.</li>
+	    <li>CVE-2026-84439: Audit log injection via unsanitized output
+	      from multiple sources.</li>
+	    <li>CVE-2026-79993: Missing ACL check on deleteContainer opcode
+	      allows unauthorized deletion of any empty persistent/container
+	      znode.</li>
+	    <li>CVE-2026-59969: Improper validation of certificate with host
+	      mismatch in FIPS mode.</li>
+	    <li>CVE-2026-59739: Information disclosure via SetWatches
+	      reconnect replay.</li>
+	    <li>CVE-2026-24308: Sensitive information disclosure in client
+	      configuration handling.</li>
+	    <li>CVE-2026-24281: Reverse-DNS fallback enables hostname
+	      verification bypass in ZooKeeper ZKTrustManager.</li>
+	    <li>CVE-2024-23944: Information disclosure in persistent watcher
+	      handling.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-115448</cvename>
+      <cvename>CVE-2026-100302</cvename>
+      <cvename>CVE-2026-100300</cvename>
+      <cvename>CVE-2026-100252</cvename>
+      <cvename>CVE-2026-100235</cvename>
+      <cvename>CVE-2026-84501</cvename>
+      <cvename>CVE-2026-84439</cvename>
+      <cvename>CVE-2026-79993</cvename>
+      <cvename>CVE-2026-59969</cvename>
+      <cvename>CVE-2026-59739</cvename>
+      <cvename>CVE-2026-24308</cvename>
+      <cvename>CVE-2026-24281</cvename>
+      <cvename>CVE-2024-23944</cvename>
+      <url>https://zookeeper.apache.org/security.html</url>
+    </references>
+    <dates>
+      <discovery>2024-03-04</discovery>
+      <entry>2026-12-08</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="ba4f5953-f3da-11f1-a1b3-4c526214c986">
     <topic>Erlang/OTP -- multiple vulnerabilities in erts, compiler, ssh, public_key and ssl</topic>
     <affects>
