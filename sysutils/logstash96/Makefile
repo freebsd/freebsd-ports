@@ -1,5 +1,5 @@
 PORTNAME=	logstash
-DISTVERSION=	9.5.7
+DISTVERSION=	9.6.0
 DISTVERSIONSUFFIX=	-darwin-x86_64
 CATEGORIES=	sysutils java
 MASTER_SITES=	https://artifacts.elastic.co/downloads/logstash/ \

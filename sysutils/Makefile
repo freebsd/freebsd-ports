@@ -713,6 +713,7 @@
     SUBDIR += logstash93
     SUBDIR += logstash94
     SUBDIR += logstash95
+    SUBDIR += logstash96
     SUBDIR += logtool
     SUBDIR += logwatch
     SUBDIR += loki
