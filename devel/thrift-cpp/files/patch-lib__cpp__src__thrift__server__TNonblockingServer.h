@@ -1,6 +1,6 @@
---- lib/cpp/src/thrift/server/TNonblockingServer.h.orig	2021-02-04 23:07:31 UTC
+--- lib/cpp/src/thrift/server/TNonblockingServer.h.orig	2026-09-18 06:58:00 UTC
 +++ lib/cpp/src/thrift/server/TNonblockingServer.h
-@@ -43,6 +43,9 @@
+@@ -45,6 +45,9 @@
  #include <event2/event_compat.h>
  #include <event2/event_struct.h>
  

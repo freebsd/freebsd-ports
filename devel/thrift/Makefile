@@ -1,11 +1,10 @@
 PORTNAME=	thrift
 PORTVERSION=	${THRIFT_PORTVERSION}	# get these from bsd.thrift.mk. any upgrade needs to check ALL dependencies
-PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	devel
 MASTER_SITES=	APACHE/thrift/${PORTVERSION}
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	olivier@FreeBSD.org
 COMMENT=	Framework for scalable cross-language services development
 WWW=		https://thrift.apache.org/
 
@@ -25,7 +24,8 @@ USE_LDCONFIG=	yes
 # For nodejs support, use devel/node-thrift
 # Other languages are not yet supported, please feel free to contribute
 # using one of the leaf ports as an example.
-CMAKE_OFF=	BUILD_CPP BUILD_C_GLIB BUILD_JAVA BUILD_JAVASCRIPT BUILD_NODEJS BUILD_PYTHON BUILD_HASKELL
+CMAKE_OFF=	BUILD_CPP BUILD_C_GLIB BUILD_JAVA BUILD_JAVASCRIPT BUILD_NODEJS BUILD_PYTHON BUILD_HASKELL \
+		BUILD_TESTING
 
 .include <bsd.port.pre.mk>
 .include "bsd.thrift.mk"

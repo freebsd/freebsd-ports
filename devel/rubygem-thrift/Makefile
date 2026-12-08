@@ -1,5 +1,5 @@
 PORTNAME=	thrift
-PORTVERSION=	${THRIFT_PORTVERSION} # to keep in sync with ../thrift
+PORTVERSION=	0.22.0 # held back: www/gitlab requires <0.23
 PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	devel rubygems
