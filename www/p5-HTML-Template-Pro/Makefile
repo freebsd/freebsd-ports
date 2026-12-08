@@ -16,8 +16,9 @@ LICENSE_FILE_LGPL21+ =	${WRKSRC}/LGPL
 BUILD_DEPENDS=	${RUN_DEPENDS}
 RUN_DEPENDS=	p5-JSON>=2.0:converters/p5-JSON
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	igor_vlasenko
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/${SITE_ARCH_REL}/auto/HTML/Template/Pro/Pro.so

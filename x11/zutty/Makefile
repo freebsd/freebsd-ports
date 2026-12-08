@@ -13,9 +13,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 LIB_DEPENDS=	libfreetype.so:print/freetype2
 RUN_DEPENDS=	font-misc-misc>1.1.0:x11-fonts/font-misc-misc
 
-USES=		gl pkgconfig waf xorg
+USES=		cpe gl pkgconfig waf xorg
 USE_GL=		egl glesv2
 USE_XORG=	x11 xmu xt
+CPE_VENDOR=	zutty_project
 
 WRKSRC=		${WRKDIR}/${PORTNAME}-f88edf7
 ZUTTY_COMMIT=	f88edf7ecc87708415dbfb2c7d6a886fbe4e5a01

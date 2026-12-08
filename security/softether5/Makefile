@@ -21,12 +21,15 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libsodium.so:security/libsodium
 
-USES+=		cmake:noninja compiler:c11 iconv:wchar_t localbase:ldflags \
+USES+=		cmake:noninja compiler:c11 cpe iconv:wchar_t localbase:ldflags \
 		ncurses pkgconfig readline ssl
 USE_RC_SUBR=	softether_bridge softether_client softether_server \
 		softether_trafficserver
 USE_LDCONFIG=	yes
 USE_GITHUB=	yes
+CPE_VENDOR=	softether
+CPE_PRODUCT=	softethervpn
+CPE_SW_EDITION=	developer
 
 GH_ACCOUNT=	SoftEtherVPN
 GH_PROJECT=	SoftEtherVPN

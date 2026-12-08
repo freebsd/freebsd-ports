@@ -13,8 +13,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_DEPENDS=	hidapi>0:comms/hidapi
 LIB_DEPENDS=	libhidapi.so:comms/hidapi
 
-USES=		gmake
+USES=		cpe gmake
 USE_GCC=	yes
+CPE_VENDOR=	g810-led_project
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	MatMoul

@@ -17,8 +17,9 @@ _BR_DEPENDS=	${PYTHON_PKGNAMEPREFIX}future>=0:devel/py-future@${PY_FLAVOR} \
 BUILD_DEPENDS=	${_BR_DEPENDS}
 RUN_DEPENDS=	${_BR_DEPENDS}
 
-USES=		python shebangfix tar:xz
+USES=		cpe python shebangfix tar:xz
 USE_PYTHON=	py3kplist
+CPE_PRODUCT=	fetchmail
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	PKG_CONFIG=:

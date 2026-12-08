@@ -11,7 +11,8 @@ WWW=		https://www.payara.fish/
 LICENSE=	GPLv2 CDDL
 LICENSE_COMB=	dual
 
-USES=		java zip
+USES=		cpe java zip
+CPE_SW_EDITION=	community
 JAVA_VERSION=	21+
 USE_RC_SUBR=	${PORTNAME}
 

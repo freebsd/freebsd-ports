@@ -15,7 +15,9 @@ LICENSE_FILE=	${WRKSRC}/MIT-LICENSE
 RUN_DEPENDS=	rubygem-actionview-gitlab>=0:devel/rubygem-actionview-gitlab \
 		rubygem-kaminari-core-gitlab>=${PORTVERSION}:www/rubygem-kaminari-core-gitlab
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	kaminari_project
+CPE_PRODUCT=	kaminari
 
 NO_ARCH=	yes
 

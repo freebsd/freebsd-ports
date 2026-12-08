@@ -27,10 +27,11 @@ EXTRACT_DEPENDS=	brotli:archivers/brotli
 PATCH_DEPENDS=	jq:textproc/jq
 RUN_DEPENDS=	pulseaudio:audio/pulseaudio
 
-USES=		desktop-file-utils linux:rl9
+USES=		cpe desktop-file-utils linux:rl9
 USE_LINUX=	alsa-plugins-oss alsa-plugins-pulseaudio alsalib at-spi2-atk \
 		atk ca-certificates cups-libs dbuslibs devtools gtk3 \
 		imageformats-libs libdrm libva nspr nss opus
+CPE_TARGET_SW=	linux
 
 DATADIR=	${PREFIX}/share/${PKGBASE}
 

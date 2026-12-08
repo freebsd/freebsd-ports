@@ -32,7 +32,12 @@ LICENSE_FILE_MIT=	${WRKSRC}/rustc-nightly-${RUST_TARGET}/LICENSE-MIT
 ONLY_FOR_ARCHS=		aarch64 amd64
 ONLY_FOR_ARCHS_REASON=	upstream publishes FreeBSD nightly binaries only for these architectures
 
-USES=		tar:xz
+USES=		cpe tar:xz
+CPE_VENDOR=	rust-lang
+CPE_PRODUCT=	rust
+# Strip the snapshot date from the Rust toolchain version.
+CPE_VERSION=	${PORTVERSION:R}
+CPE_UPDATE=	nightly
 NO_BUILD=	yes
 WRKSRC=		${WRKDIR}
 

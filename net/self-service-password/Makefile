@@ -14,8 +14,10 @@ LICENSE_FILE=	${WRKSRC}/LICENCE
 
 RUN_DEPENDS=	${LOCALBASE}/share/smarty3-${PHP_FLAVOR}/Smarty.class.php:www/smarty3@${PHP_FLAVOR}
 
-USES=		php:flavors,web
+USES=		cpe php:flavors,web
 USE_PHP=	filter ldap mbstring phar session
+CPE_VENDOR=	ltb-project
+CPE_PRODUCT=	self_service_password
 
 NO_ARCH=	yes
 NO_BUILD=	yes

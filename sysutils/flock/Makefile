@@ -11,7 +11,9 @@ WWW=		https://www.kernel.org/pub/linux/utils/util-linux/
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		libtool pkgconfig
+USES=		cpe libtool pkgconfig
+CPE_VENDOR=	kernel
+CPE_PRODUCT=	util-linux
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--disable-liblastlog2 --disable-nls

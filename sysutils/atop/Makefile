@@ -8,7 +8,10 @@ WWW=		https://github.com/samm-git/atop-freebsd
 
 LICENSE=	GPLv2
 
-USES=		ncurses
+USES=		cpe ncurses
+CPE_VENDOR=	atop_project
+# Upstream version, without the FreeBSD port beta suffix.
+CPE_VERSION=	${PORTVERSION:R}
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	samm-git

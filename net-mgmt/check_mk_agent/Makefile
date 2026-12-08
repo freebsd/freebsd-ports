@@ -21,8 +21,11 @@ RUN_DEPENDS=	bash:shells/bash \
 		statgrab:devel/libstatgrab \
 		wget:ftp/wget
 
-USES=		perl5 python:run shebangfix
+USES=		cpe perl5 python:run shebangfix
 USE_PERL5=	run
+CPE_PRODUCT=	checkmk
+CPE_VERSION=	${PORTVERSION:C/p.*//}
+CPE_UPDATE=	${PORTVERSION:C/^[^p]*//}
 
 SHEBANG_FILES=	${_CHECKMK_AGENT}
 

@@ -13,8 +13,11 @@ WWW=		https://github.com/aws/aws-sdk-php
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		php:flavors zip
+USES=		cpe php:flavors zip
 USE_PHP=	filter mbstring simplexml
+CPE_VENDOR=	amazon
+CPE_PRODUCT=	aws_software_development_kit
+CPE_TARGET_SW=	php
 
 NO_ARCH=	yes
 NO_BUILD=	yes
