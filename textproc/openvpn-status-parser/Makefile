@@ -1,7 +1,7 @@
 PORTNAME=	openvpn-status-parser
 PORTVERSION=	0.1.0
 DISTVERSIONPREFIX=	v
-PORTREVISION=	8
+PORTREVISION=	9
 CATEGORIES=	textproc
 
 MAINTAINER=	zeus@gnu.org.ua

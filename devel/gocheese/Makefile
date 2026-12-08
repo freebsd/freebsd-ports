@@ -1,6 +1,6 @@
 PORTNAME=	gocheese
 DISTVERSION=	6.0.0
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	devel python
 MASTER_SITES=	http://www.gocheese.stargrave.org/download/
 

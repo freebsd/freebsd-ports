@@ -1,6 +1,6 @@
 PORTNAME=	gomuks
 DISTVERSION=	26.08
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	net-im
 
 MAINTAINER=	dereks@lifeofadishwasher.com

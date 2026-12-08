@@ -1,6 +1,6 @@
 PORTNAME=	cbsd-mq-api
 DISTVERSION=	0.5
-PORTREVISION=	25
+PORTREVISION=	26
 CATEGORIES=	sysutils
 
 MAINTAINER=	fbsd-ports@convectix.com
