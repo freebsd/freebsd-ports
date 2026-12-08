@@ -1,6 +1,6 @@
 PORTNAME=	lean-ctx
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.12.10
+DISTVERSION=	3.12.16
 CATEGORIES=	misc # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -319,7 +319,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		pbkdf2-0.13.0 \
 		pdf-extract-0.12.0 \
 		percent-encoding-2.3.2 \
-		pin-project-lite-0.2.17 \
+		pin-project-lite-0.2.19 \
 		pkcs8-0.10.2 \
 		pkcs8-0.11.0 \
 		pkg-config-0.3.33 \
@@ -405,7 +405,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		serde_core-1.0.229 \
 		serde_derive-1.0.229 \
 		serde_derive_internals-0.30.0 \
-		serde_json-1.0.151 \
+		serde_json-1.0.157 \
 		serde_path_to_error-0.1.20 \
 		serde_repr-0.1.21 \
 		serde_spanned-1.1.1 \
