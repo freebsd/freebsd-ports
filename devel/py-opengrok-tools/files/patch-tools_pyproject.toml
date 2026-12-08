@@ -21,14 +21,3 @@ TODO: Drop the license hunk once devel/py-setuptools supports PEP 639; the
  classifiers = [
      "Development Status :: 5 - Production/Stable",
      "Natural Language :: English",
-@@ -20,10 +19,8 @@ classifiers = [
-     "Programming Language :: Python :: 3.11",
- ]
- dependencies = [
--    'jsonschema==2.6.0',    # to avoid Rust
-     'pyyaml',
-     'requests>=2.20.0',
--    'resource',
-     'filelock',
- ]
- 
