@@ -33,4 +33,16 @@ these will hang indefinitely due to an irreducible loop in rc(8) startup
 files. This flag is disabled by default.
 EOM
 }
+{ type: upgrade
+  maximum_version: "1.16.2"
+  message: <<EOM
+The zerotier rc(8) script now applies rc.conf(5) alias variables to
+ZeroTier interfaces once they are RUNNING, address ranges included:
+
+ifconfig_zt0123456789abc_aliases="inet6 fc::2-1f/128"
+
+zerotier_alias_6addrs still works, but only on the first network.
+Move to ifconfig_<zt-interface>_aliases instead.
+EOM
+}
 ]
