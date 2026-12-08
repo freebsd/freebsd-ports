@@ -1,11 +1,11 @@
 PORTNAME=	paho-mqtt
-DISTVERSION=	2.1.0
+DISTVERSION=	2.2.0
 CATEGORIES=	net python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 DISTNAME=	paho_mqtt-${DISTVERSION}
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	mzar@FreeBSD.org
 COMMENT=	MQTT version 3.1/3.1.1 client class
 WWW=		https://www.eclipse.org/paho/
 
