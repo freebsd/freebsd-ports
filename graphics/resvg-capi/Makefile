@@ -1,6 +1,6 @@
 PORTNAME=	resvg-c-api
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.50.0
+DISTVERSION=	0.51.0
 CATEGORIES=	graphics
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -40,6 +40,11 @@ CARGO_CRATES=	adler2-2.0.1 \
 		either-1.17.0 \
 		euclid-0.22.14 \
 		fdeflate-0.3.7 \
+		fearless_simd-1.3.0 \
+		filtra-0.1.0 \
+		filtra_core-0.1.0 \
+		filtra_kernels-0.1.0 \
+		filtra_types-0.1.0 \
 		flate2-1.1.9 \
 		float-cmp-0.9.0 \
 		foldhash-0.2.0 \
@@ -48,7 +53,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		fontdb-0.24.0 \
 		fuchsia-cprng-0.1.1 \
 		gif-0.14.2 \
-		harfrust-0.15.0 \
+		harfrust-0.16.1 \
 		image-webp-0.2.4 \
 		imagesize-0.15.0 \
 		itertools-0.14.0 \
@@ -81,7 +86,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		rand_pcg-0.1.2 \
 		rand_xorshift-0.1.1 \
 		rdrand-0.4.0 \
-		read-fonts-0.46.0 \
+		read-fonts-0.47.0 \
 		rgb-0.8.53 \
 		roxmltree-0.20.0 \
 		roxmltree-0.21.1 \
@@ -89,7 +94,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		simplecss-0.2.2 \
 		siphasher-0.2.3 \
 		siphasher-1.0.3 \
-		skrifa-0.49.0 \
+		skrifa-0.50.0 \
 		slotmap-1.1.1 \
 		smallvec-1.15.2 \
 		stable_deref_trait-1.2.1 \
