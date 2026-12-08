@@ -1,5 +1,6 @@
 PORTNAME=	zeek
 DISTVERSION=	9.0.2
+PORTREVISION=	1
 CATEGORIES=	security
 MASTER_SITES=	https://download.zeek.org/
 
@@ -22,6 +23,8 @@ USES=		bison cmake compiler:c++20-lang cpe gettext-runtime perl5 \
 		python shebangfix ssl
 
 USE_LDCONFIG=	yes
+
+EXTRA_PATCHES=	${PATCHDIR}/extra-patch-fix-size-t-printf-formats-2.txt:-p1
 
 EXTRACT_AFTER_ARGS=	--exclude ${DISTNAME}/auxil/c-ares \
 			--no-same-owner --no-same-permissions

@@ -1,0 +1,166 @@
+From 950a20abc15bef791117e39d02f730c9664c0225 Mon Sep 17 00:00:00 2001
+From: Tim Wojtulewicz <tim@corelight.com>
+Date: Tue, 8 Dec 2026 10:37:32 -0700
+Subject: [PATCH 1/2] Fix printf-formatting directive used for size_t
+
+---
+ src/Hash.cc                | 22 +++++++++++-----------
+ src/Val.cc                 |  2 +-
+ src/logging/Manager.cc     |  2 +-
+ tools/bifcl/builtin-func.y |  4 ++--
+ 4 files changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/src/Hash.cc b/src/Hash.cc
+index 90b29e60982..9e8cf4d53d6 100644
+--- a/src/Hash.cc
++++ b/src/Hash.cc
+@@ -305,7 +305,7 @@ void HashKey::Reserve(const char* tag, size_t addl_size, size_t alignment) {
+     size_t s1 = util::memory_size_align(key_size, alignment);
+     key_size = s1 + addl_size;
+ 
+-    DBG_LOG(DBG_HASHKEY, "HashKey %p reserving %lu/%lu: %lu -> %lu -> %lu [%s]", this, addl_size, alignment, s0, s1,
++    DBG_LOG(DBG_HASHKEY, "HashKey %p reserving %zu/%zu: %zu -> %zu -> %zu [%s]", this, addl_size, alignment, s0, s1,
+             key_size, tag);
+ }
+ 
+@@ -378,12 +378,12 @@ void HashKey::Write(const char* tag, const void* bytes, size_t n, size_t alignme
+     memcpy(key + write_size, bytes, n);
+     write_size += n;
+ 
+-    DBG_LOG(DBG_HASHKEY, "HashKey %p writing %lu/%lu: %lu -> %lu -> %lu [%s]", this, n, alignment, s0, s1, write_size,
++    DBG_LOG(DBG_HASHKEY, "HashKey %p writing %zu/%zu: %zu -> %zu -> %zu [%s]", this, n, alignment, s0, s1, write_size,
+             tag);
+ }
+ 
+ void HashKey::SkipWrite(const char* tag, size_t n) {
+-    DBG_LOG(DBG_HASHKEY, "HashKey %p skip-writing %lu: %lu -> %lu [%s]", this, n, write_size, write_size + n, tag);
++    DBG_LOG(DBG_HASHKEY, "HashKey %p skip-writing %zu: %zu -> %zu [%s]", this, n, write_size, write_size + n, tag);
+ 
+     EnsureWriteSpace(n);
+     write_size += n;
+@@ -402,7 +402,7 @@ void HashKey::AlignWrite(size_t alignment) {
+     if ( write_size > key_size )
+         reporter->InternalError(
+             "buffer overflow in HashKey::AlignWrite(): "
+-            "after alignment, %lu bytes used of %lu allocated",
++            "after alignment, %zu bytes used of %zu allocated",
+             write_size, key_size);
+ 
+     while ( old_size < write_size )
+@@ -422,7 +422,7 @@ void HashKey::AlignRead(size_t alignment) const {
+     if ( read_size > key_size )
+         reporter->InternalError(
+             "buffer overflow in HashKey::AlignRead(): "
+-            "after alignment, %lu bytes used of %lu allocated",
++            "after alignment, %zu bytes used of %zu allocated",
+             read_size, key_size);
+ }
+ 
+@@ -458,12 +458,12 @@ void HashKey::Read(const char* tag, void* out, size_t n, size_t alignment) const
+         read_size += n;
+     }
+ 
+-    DBG_LOG(DBG_HASHKEY, "HashKey %p reading %lu/%lu: %lu -> %lu -> %lu [%s]", this, n, alignment, s0, s1, read_size,
++    DBG_LOG(DBG_HASHKEY, "HashKey %p reading %zu/%zu: %zu -> %zu -> %zu [%s]", this, n, alignment, s0, s1, read_size,
+             tag);
+ }
+ 
+ void HashKey::SkipRead(const char* tag, size_t n) const {
+-    DBG_LOG(DBG_HASHKEY, "HashKey %p skip-reading %lu: %lu -> %lu [%s]", this, n, read_size, read_size + n, tag);
++    DBG_LOG(DBG_HASHKEY, "HashKey %p skip-reading %zu: %zu -> %zu [%s]", this, n, read_size, read_size + n, tag);
+ 
+     EnsureReadSpace(n);
+     read_size += n;
+@@ -479,8 +479,8 @@ void HashKey::EnsureWriteSpace(size_t n) const {
+             "size-checking unreserved buffer");
+     if ( write_size + n > key_size )
+         reporter->InternalError(
+-            "buffer overflow in HashKey::Write(): writing %lu "
+-            "bytes with %lu remaining",
++            "buffer overflow in HashKey::Write(): writing %zu "
++            "bytes with %zu remaining",
+             n, key_size - write_size);
+ }
+ 
+@@ -494,8 +494,8 @@ void HashKey::EnsureReadSpace(size_t n) const {
+             "size-checking unreserved buffer");
+     if ( read_size + n > key_size )
+         reporter->InternalError(
+-            "buffer overflow in HashKey::EnsureReadSpace(): reading %lu "
+-            "bytes with %lu remaining",
++            "buffer overflow in HashKey::EnsureReadSpace(): reading %zu "
++            "bytes with %zu remaining",
+             n, key_size - read_size);
+ }
+ 
+diff --git a/src/Val.cc b/src/Val.cc
+index cc277c5f36b..798c8061f15 100644
+--- a/src/Val.cc
++++ b/src/Val.cc
+@@ -1335,7 +1335,7 @@ zeek::expected<ValPtr, std::string> detail::ValFromJSON(std::string_view json_st
+ 
+     if ( ! ok )
+         return zeek::unexpected<std::string>(
+-            util::fmt("JSON parse error: %s Offset: %lu", rapidjson::GetParseError_En(ok.Code()), ok.Offset()));
++            util::fmt("JSON parse error: %s Offset: %zu", rapidjson::GetParseError_En(ok.Code()), ok.Offset()));
+ 
+     return BuildVal(doc, t, key_func);
+ }
+diff --git a/src/logging/Manager.cc b/src/logging/Manager.cc
+index a3f45acc5e8..b12fb1d4908 100644
+--- a/src/logging/Manager.cc
++++ b/src/logging/Manager.cc
+@@ -446,6 +446,6 @@ void Manager::Stream::EvictDelayedWrites() {
+ 
+             if ( current == start_queue_size ) {
+-                reporter->Warning("unable to evict delayed records for stream %s queue_size=%ld, all re-delayed?",
++                reporter->Warning("unable to evict delayed records for stream %s queue_size=%zu, all re-delayed?",
+                                   id->GetType<EnumType>()->Lookup(id->InternalInt()), delay_queue.size());
+                 break;
+             }
+diff --git a/tools/bifcl/builtin-func.y b/tools/bifcl/builtin-func.y
+index 0d41b6bdcbe..c4b1b041e08 100644
+--- a/tools/bifcl/builtin-func.y
++++ b/tools/bifcl/builtin-func.y
+@@ -250,7 +250,7 @@ static void append_argc_check(std::string& s, int argc, bool at_least) {
+     appendf(s, "\tif ( %s->size() %s %d ) // NOLINT(readability-container-size-empty)\n", arg_list_name, op, argc);
+     appendf(s, "\t\t{\n");
+     appendf(s,
+-            "\t\tzeek::emit_builtin_error(zeek::util::fmt(\"%s() takes %s %d argument(s), got %%lu\", %s->size()));\n",
++            "\t\tzeek::emit_builtin_error(zeek::util::fmt(\"%s() takes %s %d argument(s), got %%zu\", %s->size()));\n",
+             func_emit.zeek_fullname.c_str(), word, argc, arg_list_name);
+     appendf(s, "\t\treturn nullptr;\n");
+     appendf(s, "\t\t}\n");
+@@ -941,7 +941,7 @@ body_start:	TOK_LPB c_code_begin
+ 				emit_body("\tif ( %s->size() < %d ) // NOLINT(readability-container-size-empty)\n", arg_list_name, argc);
+ 				emit_body("\t\t{\n");
+ 				emit_body(
+-					"\t\tzeek::emit_builtin_error(zeek::util::fmt(\"%s() takes at least %d argument(s), got %%lu\", %s->size()));\n",
++					"\t\tzeek::emit_builtin_error(zeek::util::fmt(\"%s() takes at least %d argument(s), got %%zu\", %s->size()));\n",
+ 					decl.zeek_fullname.c_str(), argc, arg_list_name);
+ 				emit_body("\t\treturn nullptr;\n");
+ 				emit_body("\t\t}\n");
+
+From 2554af74527c8610e88f37b242dae32c905dcb6e Mon Sep 17 00:00:00 2001
+From: Tim Wojtulewicz <tim@corelight.com>
+Date: Tue, 8 Dec 2026 21:22:42 +0000
+Subject: [PATCH 2/2] websocket: Cast max_subscriptions to size_t when making
+ handler
+
+---
+ src/cluster/websocket/WebSocket.cc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/cluster/websocket/WebSocket.cc b/src/cluster/websocket/WebSocket.cc
+index 310d5adb49b..902796172fd 100644
+--- a/src/cluster/websocket/WebSocket.cc
++++ b/src/cluster/websocket/WebSocket.cc
+@@ -484,7 +484,7 @@ void WebSocketEventDispatcher::HandleSubscriptions(WebSocketClientEntry& entry,
+         zeek::id::find_val<CountVal>("Cluster::max_websocket_client_subscriptions")->AsCount();
+ 
+     rapidjson::Reader reader;
+-    SubscriptionsArrayHandler subscriptions_array_handler{max_subscriptions};
++    SubscriptionsArrayHandler subscriptions_array_handler{static_cast<size_t>(max_subscriptions)};
+     rapidjson::MemoryStream stream{buf.data(), buf.size()};
+ 
+     auto result = reader.Parse<rapidjson::ParseFlag::kParseIterativeFlag>(stream, subscriptions_array_handler);
