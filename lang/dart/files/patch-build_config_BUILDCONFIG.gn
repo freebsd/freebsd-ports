@@ -1,8 +1,4 @@
-Build FreeBSD as a Linux variant in GN (series 0003): is_linux and
-is_clang are true for current_os "freebsd", matching the C++ side,
-where __FreeBSD__ already selects DART_HOST_OS_LINUX.
-FreeBSD-specific, not submitted upstream yet.
---- build/config/BUILDCONFIG.gn.orig	2026-09-29 08:00:52 UTC
+--- build/config/BUILDCONFIG.gn.orig	2026-12-08 08:01:08 UTC
 +++ build/config/BUILDCONFIG.gn
 @@ -117,7 +117,8 @@ declare_args() {
  
@@ -14,7 +10,7 @@ FreeBSD-specific, not submitted upstream yet.
  
    # Compile for Address Sanitizer to find memory bugs.
    is_asan = false
-@@ -201,7 +202,10 @@ if (current_os == "win") {
+@@ -202,7 +203,10 @@ if (current_os == "win") {
    is_posix = true
    is_watchos = false
    is_win = false

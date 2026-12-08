@@ -1,11 +1,4 @@
-Process fixes for FreeBSD:
-- Use the large-file names from platform/largefile.h (series 0006).
-- Get open-file paths from fcntl(F_KINFO) and the RSS from sysctl,
-  since procfs isn't mounted by default (series 0013).
-- Translate dart:io ProcessSignal numbers (Linux numbering) with
-  SignalMap() from process_signal_map.h, as macOS does (series 0017).
-FreeBSD-specific, not submitted upstream yet.
---- runtime/bin/process_linux.cc.orig	2026-09-29 08:00:52 UTC
+--- runtime/bin/process_linux.cc.orig	2026-12-08 08:01:08 UTC
 +++ runtime/bin/process_linux.cc
 @@ -17,13 +17,22 @@
  #include <sys/wait.h>      // NOLINT
@@ -30,7 +23,7 @@ FreeBSD-specific, not submitted upstream yet.
  #include "platform/syslog.h"
  
  #include "platform/signal_blocker.h"
-@@ -269,6 +278,17 @@ static bool PathInNamespace(char* realpath,
+@@ -268,6 +277,17 @@ static bool PathInNamespace(char* realpath,
    if (fd == -1) {
      return false;
    }
@@ -48,7 +41,7 @@ FreeBSD-specific, not submitted upstream yet.
    char procpath[PATH_MAX];
    snprintf(procpath, PATH_MAX, "/proc/self/fd/%d", fd);
    const intptr_t length =
-@@ -278,6 +298,7 @@ static bool PathInNamespace(char* realpath,
+@@ -277,6 +297,7 @@ static bool PathInNamespace(char* realpath,
      return false;
    }
    realpath[length] = '\0';
@@ -56,7 +49,7 @@ FreeBSD-specific, not submitted upstream yet.
    FDUtils::SaveErrorAndClose(fd);
    return true;
  }
-@@ -954,8 +975,18 @@ int Process::Exec(Namespace* namespc,
+@@ -982,8 +1003,18 @@ int Process::Exec(Namespace* namespc,
    return -1;
  }
  
@@ -76,7 +69,7 @@ FreeBSD-specific, not submitted upstream yet.
  }
  
  void Process::TerminateExitCodeHandler() {
-@@ -966,13 +997,25 @@ intptr_t Process::CurrentProcessId() {
+@@ -994,13 +1025,25 @@ intptr_t Process::CurrentProcessId() {
    return static_cast<intptr_t>(getpid());
  }
  
@@ -102,7 +95,7 @@ FreeBSD-specific, not submitted upstream yet.
    // The second value in /proc/self/statm is the current RSS in pages.
    // It is not possible to use getrusage() because the interested fields are not
    // implemented by the linux kernel.
-@@ -988,6 +1031,7 @@ int64_t Process::CurrentRSS() {
+@@ -1016,6 +1059,7 @@ int64_t Process::CurrentRSS() {
    }
    fclose(statm);
    return current_rss_pages * getpagesize();
@@ -110,7 +103,7 @@ FreeBSD-specific, not submitted upstream yet.
  }
  
  int64_t Process::MaxRSS() {
-@@ -1025,6 +1069,10 @@ intptr_t Process::SetSignalHandler(intptr_t signal) {
+@@ -1053,6 +1097,10 @@ intptr_t Process::SetSignalHandler(intptr_t signal) {
  }
  
  intptr_t Process::SetSignalHandler(intptr_t signal) {
@@ -121,7 +114,7 @@ FreeBSD-specific, not submitted upstream yet.
    bool found = false;
    for (int i = 0; i < kSignalsCount; i++) {
      if (kSignals[i] == signal) {
-@@ -1076,6 +1124,10 @@ void Process::ClearSignalHandler(intptr_t signal, Dart
+@@ -1104,6 +1152,10 @@ void Process::ClearSignalHandler(intptr_t signal, Dart
  }
  
  void Process::ClearSignalHandler(intptr_t signal, Dart_Port port) {

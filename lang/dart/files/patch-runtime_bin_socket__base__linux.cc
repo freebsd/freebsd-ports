@@ -1,20 +1,14 @@
-Socket fixes for FreeBSD:
-- Use the large-file names from platform/largefile.h (series 0006).
-- Join multicast groups with IP_ADD_MEMBERSHIP/ip_mreqn and
-  IPV6_JOIN_GROUP: FreeBSD rejects interface index 0 with
-  MCAST_JOIN_GROUP (series 0018).
-FreeBSD-specific, not submitted upstream yet.
---- runtime/bin/socket_base_linux.cc.orig	2026-09-29 08:00:52 UTC
+--- runtime/bin/socket_base_linux.cc.orig	2026-12-08 08:01:08 UTC
 +++ runtime/bin/socket_base_linux.cc
 @@ -21,6 +21,7 @@
  #include "bin/file.h"
  #include "bin/socket_base_linux.h"
  #include "bin/thread.h"
 +#include "platform/largefile.h"
+ #include "platform/memory_sanitizer.h"
  #include "platform/signal_blocker.h"
  
- namespace dart {
-@@ -140,10 +141,50 @@ bool SocketBase::GetOption(intptr_t fd,
+@@ -157,10 +158,50 @@ bool SocketBase::GetOption(intptr_t fd,
    return result == 0;
  }
  
@@ -65,7 +59,7 @@ FreeBSD-specific, not submitted upstream yet.
    int proto = addr.addr.sa_family == AF_INET ? IPPROTO_IP : IPPROTO_IPV6;
    struct group_req mreq;
    mreq.gr_interface = interfaceIndex;
-@@ -163,6 +204,7 @@ bool SocketBase::LeaveMulticast(intptr_t fd,
+@@ -180,6 +221,7 @@ bool SocketBase::LeaveMulticast(intptr_t fd,
    return NO_RETRY_EXPECTED(setsockopt(fd, proto, MCAST_LEAVE_GROUP, &mreq,
                                        sizeof(mreq))) == 0;
  }

@@ -4,6 +4,7 @@ lib/dart/LICENSE
 lib/dart/README
 lib/dart/bin/dart
 lib/dart/bin/dartaotruntime
+lib/dart/bin/dartcliruntime
 lib/dart/bin/dartvm
 lib/dart/bin/resources/dartdoc/resources/blank.txt
 lib/dart/bin/resources/dartdoc/resources/docs.dart.js
@@ -453,6 +454,7 @@ lib/dart/bin/resources/devtools/assets/packages/devtools_app_shared/fonts/Roboto
 lib/dart/bin/resources/devtools/assets/packages/devtools_app_shared/fonts/Roboto_Mono/RobotoMono-Medium.ttf
 lib/dart/bin/resources/devtools/assets/packages/devtools_app_shared/fonts/Roboto_Mono/RobotoMono-Regular.ttf
 lib/dart/bin/resources/devtools/assets/packages/devtools_app_shared/fonts/Roboto_Mono/RobotoMono-Thin.ttf
+lib/dart/bin/resources/devtools/assets/packages/material_ui/shaders/ink_sparkle.frag
 lib/dart/bin/resources/devtools/assets/packages/perfetto_ui_compiled/dist/devtools/devtools_dark.css
 lib/dart/bin/resources/devtools/assets/packages/perfetto_ui_compiled/dist/devtools/devtools_light.css
 lib/dart/bin/resources/devtools/assets/packages/perfetto_ui_compiled/dist/devtools/devtools_shared.css
@@ -516,6 +518,8 @@ lib/dart/bin/snapshots/analysis_server_aot.dart.snapshot
 lib/dart/bin/snapshots/dart2bytecode.dart.snapshot
 lib/dart/bin/snapshots/dart2js_aot.dart.snapshot
 lib/dart/bin/snapshots/dart2wasm_product.snapshot
+lib/dart/bin/snapshots/dart_runtime_service_vm.dart.snapshot
+lib/dart/bin/snapshots/dart_runtime_service_vm_aot.dart.snapshot
 lib/dart/bin/snapshots/dart_tooling_daemon_aot.dart.snapshot
 lib/dart/bin/snapshots/dartdev_aot.dart.snapshot
 lib/dart/bin/snapshots/dartdevc.dart.snapshot
@@ -547,6 +551,7 @@ lib/dart/lib/_http/http_testing.dart
 lib/dart/lib/_http/overrides.dart
 lib/dart/lib/_http/websocket.dart
 lib/dart/lib/_http/websocket_impl.dart
+lib/dart/lib/_http/websocket_profiler.dart
 lib/dart/lib/_internal/allowed_experiments.json
 lib/dart/lib/_internal/dart2js_platform.dill
 lib/dart/lib/_internal/dart2js_server_platform.dill
