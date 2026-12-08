@@ -1,5 +1,5 @@
 PORTNAME=	kibana
-DISTVERSION=	9.5.7
+DISTVERSION=	9.6.0
 DISTVERSIONSUFFIX=	-linux-x86_64
 CATEGORIES=	textproc www
 MASTER_SITES=	https://artifacts.elastic.co/downloads/kibana/ \
