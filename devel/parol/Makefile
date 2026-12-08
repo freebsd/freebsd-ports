@@ -1,6 +1,6 @@
 PORTNAME=	parol
 DISTVERSIONPREFIX=	parol-v
-DISTVERSION=	5.0.4
+DISTVERSION=	5.0.6
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -30,7 +30,7 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		anstyle-parse-1.0.0 \
 		anstyle-query-1.1.5 \
 		anstyle-wincon-3.0.11 \
-		anyhow-1.0.104 \
+		anyhow-1.0.105 \
 		assert_cmd-2.2.2 \
 		autocfg-1.5.0 \
 		bitflags-1.3.2 \
@@ -69,7 +69,7 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		displaydoc-0.2.5 \
 		either-1.15.0 \
 		env_filter-2.0.0 \
-		env_logger-0.11.11 \
+		env_logger-0.11.12 \
 		equivalent-1.0.2 \
 		errno-0.3.14 \
 		fastrand-2.3.0 \
@@ -80,7 +80,7 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		fluent-uri-0.1.4 \
 		fnv-1.0.7 \
 		foldhash-0.1.5 \
-		form_urlencoded-1.2.2 \
+		form_urlencoded-1.2.3 \
 		function_name-0.3.0 \
 		function_name-proc-macro-0.3.0 \
 		getrandom-0.4.1 \
@@ -88,7 +88,6 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		hashbrown-0.15.5 \
 		hashbrown-0.16.1 \
 		heck-0.5.0 \
-		hermit-abi-0.5.2 \
 		icu_collections-2.1.1 \
 		icu_locale_core-2.1.1 \
 		icu_normalizer-2.1.1 \
@@ -105,25 +104,25 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		itertools-0.13.0 \
 		itertools-0.15.0 \
 		itoa-1.0.17 \
-		jiff-0.2.23 \
-		jiff-static-0.2.23 \
+		jiff-1.0.2 \
+		jiff-core-1.0.1 \
+		jiff-static-1.0.2 \
 		js-sys-0.3.83 \
 		lalry-0.1.0 \
 		leb128fmt-0.1.0 \
 		libc-0.2.182 \
 		linux-raw-sys-0.12.1 \
 		litemap-0.8.1 \
-		log-0.4.34 \
+		log-0.4.35 \
 		lsp-server-0.10.0 \
 		lsp-types-0.97.0 \
 		memchr-2.7.6 \
 		normalize-line-endings-0.3.0 \
 		num-traits-0.2.19 \
-		num_cpus-1.17.0 \
 		once_cell-1.21.4 \
 		once_cell_polyfill-1.70.2 \
 		oorandom-11.1.5 \
-		owo-colors-4.4.0 \
+		owo-colors-4.4.2 \
 		page_size-0.6.0 \
 		percent-encoding-2.3.2 \
 		petgraph-0.8.3 \
@@ -148,9 +147,9 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		rand_regex-0.19.0 \
 		rayon-1.12.0 \
 		rayon-core-1.13.0 \
-		regex-1.13.1 \
-		regex-automata-0.4.18 \
-		regex-syntax-0.8.11 \
+		regex-1.13.2 \
+		regex-automata-0.4.19 \
+		regex-syntax-0.8.12 \
 		rustc-hash-2.1.3 \
 		rustix-1.1.4 \
 		rustversion-1.0.22 \
@@ -169,10 +168,10 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		stable_deref_trait-1.2.1 \
 		strsim-0.11.1 \
 		syn-2.0.119 \
-		syn-3.0.9 \
+		syn-3.0.10 \
 		synstructure-0.13.2 \
-		syntree-0.19.0 \
-		syntree_layout-0.5.0 \
+		syntree-0.20.3 \
+		syntree_layout-0.5.1 \
 		tempfile-3.27.0 \
 		termcolor-1.4.1 \
 		termtree-0.5.1 \
@@ -187,7 +186,7 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		unicode-ident-1.0.22 \
 		unicode-width-0.2.2 \
 		unicode-xid-0.2.6 \
-		url-2.5.8 \
+		url-2.5.9 \
 		utf8_iter-1.0.4 \
 		utf8parse-0.2.2 \
 		wait-timeout-0.2.1 \
