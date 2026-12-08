@@ -1,6 +1,7 @@
 PORTNAME=	opennurbs
 PORTVERSION=	9.1.26314.09001
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	graphics
 
@@ -11,6 +12,7 @@ WWW=		http://opennurbs.org/
 LICENSE=	ZLIB
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+BROKEN_aarch64	= error: non-const lvalue reference to type '__builtin_va_list' cannot bind to a value of unrelated type 'va_list' (aka 'std::__va_list')
 BROKEN_i386	= error: constructor cannot be redeclared
 
 LIB_DEPENDS=	libuuid.so:misc/libuuid
