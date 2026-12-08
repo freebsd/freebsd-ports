@@ -2,6 +2,7 @@ PORTNAME=	sqlitebrowser
 DISTVERSIONPREFIX=	v
 DISTVERSION=	3.14.0
 DISTVERSIONSUFFIX=	-rc1
+PORTREVISION=	1
 CATEGORIES=	databases
 
 MAINTAINER=	mce@FreeBSD.org
@@ -25,6 +26,7 @@ USE_QT=		5compat base tools:build
 
 CMAKE_ARGS=	-DFORCE_INTERNAL_QCUSTOMPLOT=OFF \
 		-DFORCE_INTERNAL_QHEXEDIT=OFF \
+		-DQCustomPlot_INCLUDE_DIR=${LOCALBASE}/include/QCustomPlotQt6 \
 		-DQCustomPlot_LIBRARY=${LOCALBASE}/lib/libQCustomPlotQt6.so \
 		-DQHexEdit_INCLUDE_DIR=${QT_INCDIR}/qhexedit2 \
 		-DQHexEdit_LIBRARY=${QT_LIBDIR}/libqhexedit.so \
