@@ -1,5 +1,6 @@
 PORTNAME=	freerdp
 DISTVERSION=	3.34.2
+PORTREVISION=	1
 CATEGORIES=	net comms
 MASTER_SITES=	https://pub.freerdp.com/releases/:freerdp \
 		https://github.com/FreeRDP/FreeRDP/releases/download/${DISTVERSION}/:freerdp
@@ -47,8 +48,8 @@ OPTIONS_DEFINE=			ALSA AOM BROKENFOCUS CUPS DAV1D FAAC FAAD \
 				FDKAAC FFMPEG FFMPEG_HWACCEL GSM ICU JPEG LAME \
 				MANPAGES OPENH264 OPUS PCSC PKCS11 PULSEAUDIO \
 				RDPECAM RDPECAM_GSTREAMER RDPECAM_MOVIE SDL2 \
-				SDL3 SNDIO SOXR URIPARSER WAYLAND WEBVIEW \
-				WEBVIEW_QT X11 YUV
+				SDL3 SNDIO SOXR URIPARSER WAYLAND WEBAUTHN \
+				WEBVIEW WEBVIEW_QT X11 YUV
 # TODO: WITH_GFX_AV2 WITH_DAV2D WITH_AVM requires libavm dav2d
 OPTIONS_DEFINE_aarch64=		SIMD
 OPTIONS_DEFINE_amd64=		SIMD
@@ -58,7 +59,8 @@ OPTIONS_DEFAULT=		AAD AOM CUPS FFMPEG FFMPEG_HWACCEL DAV1D \
 				GSSAPI_MIT ICU JPEG JPEG_CB JSON_C \
 				KEYBOARD_LAYOUT MANPAGES PNG RDPECAM \
 				RDPECAM_GSTREAMER RDPECAM_MOVIE SDL2 SDL3 \
-				SNDIO SWSCALE TIMEZONE_FILE WAYLAND WEBP X11 YUV
+				SNDIO SWSCALE TIMEZONE_FILE WAYLAND WEBAUTHN \
+				WEBP X11 YUV
 OPTIONS_DEFAULT_aarch64=	SIMD
 OPTIONS_DEFAULT_amd64=		SIMD
 OPTIONS_DEFAULT_armv7=		SIMD
@@ -97,6 +99,7 @@ SWSCALE_DESC=		Use SWScale image library for screen resizing (recommended)
 TIMEZONE_FILE_DESC=	Support timezones as JSON resources (if OFF, compiled in is used)
 URIPARSER_DESC=		Use uriparser RFC 3986 URI parsing library to handle URIs
 WAYLAND_DESC=		Build FreeRDP Wayland client
+WEBAUTHN_DESC=		WebAuthn/FIDO2 redirection (rdpewa channel)
 WEBVIEW_DESC=		Build with WebView support for AAD login popup browser (webkit gtk4)
 WEBVIEW_QT_DESC=	Build with WebView support for AAD login popup browser (Qt6)
 X11_DESC=		Build FreeRDP X11 client
@@ -240,6 +243,10 @@ WAYLAND_LIB_DEPENDS=	libwayland-client.so:graphics/wayland \
 			libxkbcommon.so:x11/libxkbcommon
 WAYLAND_RUN_DEPENDS=	wayland-scanner:graphics/wayland
 WAYLAND_CMAKE_BOOL=	WITH_WAYLAND
+
+WEBAUTHN_LIB_DEPENDS=	libcbor.so:devel/libcbor \
+			libfido2.so:security/libfido2
+WEBAUTHN_CMAKE_BOOL=	CHANNEL_RDPEWA
 
 WEBP_LIB_DEPENDS=	libwebp.so:graphics/webp
 WEBP_CMAKE_BOOL=	WINPR_UTILS_IMAGE_WEBP
