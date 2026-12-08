@@ -1,7 +1,7 @@
---- Cargo.lock.orig	2026-10-24 12:25:48 UTC
+--- Cargo.lock.orig	2026-11-22 14:42:14 UTC
 +++ Cargo.lock
-@@ -3110,15 +3110,6 @@ checksum = "7c87def4c32ab89d880effc9e097653c8da5d6ef28
- checksum = "7c87def4c32ab89d880effc9e097653c8da5d6ef28e6b539d313baaacfbafcbe"
+@@ -3154,15 +3154,6 @@ checksum = "7e036b411754132fd6b74e94b74e9a13c5cf606fa9
+ checksum = "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1"
  
  [[package]]
 -name = "openssl-src"
@@ -14,9 +14,9 @@
 -
 -[[package]]
  name = "openssl-sys"
- version = "0.9.117"
+ version = "0.9.118"
  source = "registry+https://github.com/rust-lang/crates.io-index"
-@@ -3126,7 +3117,6 @@ dependencies = [
+@@ -3170,7 +3161,6 @@ dependencies = [
  dependencies = [
   "cc",
   "libc",
