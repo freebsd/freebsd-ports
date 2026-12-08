@@ -1,5 +1,5 @@
 PORTNAME=	xfce4-screenshooter-plugin
-PORTVERSION=	1.11.3
+PORTVERSION=	1.11.4
 CATEGORIES=	x11 xfce
 MASTER_SITES=	XFCE/apps
 DISTNAME=	xfce4-screenshooter-${DISTVERSIONFULL}
@@ -28,8 +28,9 @@ OPTIONS_SUB=		yes
 
 NLS_USES=	gettext-runtime
 
-WAYLAND_LIB_DEPENDS=	libwayland-client.so:graphics/wayland
 WAYLAND_BUILD_DEPENDS=	wayland-protocols>0:graphics/wayland-protocols
+WAYLAND_LIB_DEPENDS=	libgtk-layer-shell.so:x11-toolkits/gtk-layer-shell \
+			libwayland-client.so:graphics/wayland
 WAYLAND_MESON_ENABLED=	wayland
 
 post-patch-NLS-off:

@@ -15,6 +15,7 @@ share/applications/xfce4-screenshooter.desktop
 %%NLS%%share/locale/cs/LC_MESSAGES/xfce4-screenshooter.mo
 %%NLS%%share/locale/da/LC_MESSAGES/xfce4-screenshooter.mo
 %%NLS%%share/locale/de/LC_MESSAGES/xfce4-screenshooter.mo
+%%NLS%%share/locale/lo/LC_MESSAGES/xfce4-screenshooter.mo
 %%NLS%%share/locale/el/LC_MESSAGES/xfce4-screenshooter.mo
 %%NLS%%share/locale/en_AU/LC_MESSAGES/xfce4-screenshooter.mo
 %%NLS%%share/locale/en_GB/LC_MESSAGES/xfce4-screenshooter.mo
