@@ -1,5 +1,5 @@
 PORTNAME=	elastic-apm
-PORTVERSION=	4.9.0
+PORTVERSION=	4.10.0
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 
