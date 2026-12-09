@@ -1,4 +1,3 @@
 amdgpu, i915, and radeon DRM drivers modules.
-Currently corresponding to Linux 6.12 DRM.
-This version is for FreeBSD 15 1500509
-and above, or FreeBSD 16 1600018 and above.
+Currently corresponding to Linux 6.14 DRM.
+This version is for FreeBSD 16-CURRENT 1600018 and above only.
