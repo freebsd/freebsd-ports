@@ -1,5 +1,5 @@
-TIMESTAMP = 1789239613
-SHA256 (google-shaderc-v2026.4_GH0.tar.gz) = f06ce5bcca94e5df7f34e115743597d0ad2e13c5fe9213c67dc8c76031241947
-SIZE (google-shaderc-v2026.4_GH0.tar.gz) = 237528
-SHA256 (KhronosGroup-SPIRV-Headers-v1.202609.0_GH0.tar.gz) = 0bac674ba1fd0a0d969b9c539a58322d37cb890a8af13b71177a64534c03b473
-SIZE (KhronosGroup-SPIRV-Headers-v1.202609.0_GH0.tar.gz) = 594123
+TIMESTAMP = 1796735483
+SHA256 (google-shaderc-v2026.5_GH0.tar.gz) = 3fc77a44b18ab866009575675fb0cfd0c2953677d78d78e99b787f898c8b0d4b
+SIZE (google-shaderc-v2026.5_GH0.tar.gz) = 240755
+SHA256 (KhronosGroup-SPIRV-Headers-v1.202609.0-16-gfb13794_GH0.tar.gz) = ff1e6957389af5a64910a18c67685a79416c539df788b2448edfa060840ffc0f
+SIZE (KhronosGroup-SPIRV-Headers-v1.202609.0-16-gfb13794_GH0.tar.gz) = 599351
