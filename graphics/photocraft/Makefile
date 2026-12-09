@@ -1,6 +1,6 @@
 PORTNAME=	photocraft
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.24.3
+DISTVERSION=	0.24.4
 CATEGORIES=	graphics
 
 MAINTAINER=	pkubaj@FreeBSD.org
@@ -33,6 +33,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		accesskit_winit-0.34.2 \
 		adler2-2.0.1 \
 		aes-0.8.4 \
+		aes-0.9.4 \
 		ahash-0.8.12 \
 		aho-corasick-1.1.5 \
 		alloc-no-stdlib-2.0.4 \
@@ -127,6 +128,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		ciborium-io-0.2.2 \
 		ciborium-ll-0.2.2 \
 		cipher-0.4.4 \
+		cipher-0.5.2 \
 		clang-sys-1.9.1 \
 		clap-4.6.7 \
 		clap_builder-4.6.7 \
@@ -156,6 +158,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		core-graphics2-0.6.1 \
 		core_detect-1.0.0 \
 		core_maths-0.1.1 \
+		cpubits-0.1.1 \
 		cpufeatures-0.2.17 \
 		cpufeatures-0.3.1 \
 		crc32fast-1.5.5 \
@@ -295,7 +298,6 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		http-1.5.0 \
 		httparse-1.10.1 \
 		hybrid-array-0.4.15 \
-		hypher-0.1.8 \
 		iana-time-zone-0.1.65 \
 		iana-time-zone-haiku-0.1.2 \
 		icu_calendar-2.3.0 \
@@ -329,6 +331,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		inotify-0.11.5 \
 		inotify-sys-0.1.8 \
 		inout-0.1.4 \
+		inout-0.2.6 \
 		inventory-0.3.25 \
 		io-extras-0.19.0 \
 		io-lifetimes-2.0.4 \
@@ -394,6 +397,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		lz4_flex-0.11.6 \
 		maybe-owned-0.3.4 \
 		md-5-0.10.6 \
+		md-5-0.11.0 \
 		memchr-2.8.3 \
 		memmap2-0.9.12 \
 		memoffset-0.9.1 \
@@ -658,6 +662,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		syn-3.0.10 \
 		synstructure-0.14.0 \
 		sys-locale-0.3.2 \
+		sysinfo-0.39.6 \
 		sysinfo-0.40.1 \
 		system-deps-7.0.8 \
 		tar-0.4.46 \
@@ -881,11 +886,11 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		zvariant_derive-5.15.1 \
 		zvariant_utils-4.2.0 \
 		craft-winprint-gdi@git+https://github.com/storytold/winprint.rs?rev=64e7afd4d1483512385012c340ecaaaf0f3beb7f\#64e7afd4d1483512385012c340ecaaaf0f3beb7f \
-		winprint@git+https://github.com/storytold/winprint.rs?rev=148d4a68ac16b2e8cfae21621ce71163d4747550\#148d4a68ac16b2e8cfae21621ce71163d4747550 \
-		ecolor,eframe,egui,egui-wgpu,egui-winit,egui_extras,egui_glow,egui_kittest,emath,epaint,epaint_default_fonts@git+https://github.com/storytold/egui.git?rev=6efc317490d9aaac118cd7a2bc9471b0a2eca96d\#6efc317490d9aaac118cd7a2bc9471b0a2eca96d \
+		winprint@git+https://github.com/storytold/winprint.rs?rev=96e4a323c54622a05e907c27cb90feb36fb380c7\#96e4a323c54622a05e907c27cb90feb36fb380c7 \
+		ecolor,eframe,egui,egui-wgpu,egui-winit,egui_extras,egui_glow,egui_kittest,emath,epaint,epaint_default_fonts@git+https://github.com/storytold/egui.git?rev=c4550042e06a4bb43b2c453464b21e247e295dff\#c4550042e06a4bb43b2c453464b21e247e295dff \
 		winit@git+https://github.com/storytold/winit.git?rev=3fd7ae64762f82a73b78bd24f453f82c4291067d\#3fd7ae64762f82a73b78bd24f453f82c4291067d \
-		craft,craft-affinity,craft-appkit,craft-atomic,craft-automation,craft-behavior,craft-browse,craft-cloud-ui,craft-cms,craft-codepage,craft-color,craft-color-transform,craft-color-ui,craft-control,craft-control-protocol,craft-crop-geom,craft-crs,craft-crw,craft-dds,craft-develop,craft-develop-model,craft-dialogs,craft-docpath,craft-draw,craft-drawingml,craft-eps,craft-file-formats,craft-flags,craft-font-catalog,craft-font-manager,craft-font-os-windows,craft-font-store,craft-fonts-build,craft-geom,craft-heif,craft-host,craft-i18n,craft-idml,craft-image-codecs,craft-imaging,craft-ipp,craft-jpeg,craft-keymap,craft-kra,craft-layers,craft-menu,craft-metadata,craft-nightly,craft-ora,craft-pages,craft-palette,craft-pathops,craft-pcraft-bundle,craft-pcraft-format,craft-pdf,craft-pdn,craft-platform,craft-plist,craft-print,craft-psd,craft-quit,craft-raw,craft-review,craft-settings,craft-svg,craft-table,craft-testkit,craft-text,craft-theme,craft-theme-editor,craft-theme-store,craft-tiff,craft-time,craft-timeline,craft-tracked,craft-ui,craft-ui-canvas,craft-ui-contract,craft-ui-macros,craft-ui-panels,craft-ui-patterns,craft-ui-shell,craft-ui-widgets,craft-update,craft-webp,craft-win32,craft-window,craft-xcf,craft-xml,craft-zip,hayro,hayro-interpret,hayro-jbig2,hayro-syntax,linesweeper,vello_common,vello_cpu@git+https://github.com/storytold/craft-libs?rev=a7ad9b7039edd9fdde0fe497af2b24a513a431ac\#a7ad9b7039edd9fdde0fe497af2b24a513a431ac \
-		craft-ai-agents@git+https://github.com/storytold/craft-ai-integrations?rev=d94a3593adcff504eaaad9e5aee4c84fd2f07a72\#d94a3593adcff504eaaad9e5aee4c84fd2f07a72
+		craft-ai-agents@git+https://github.com/storytold/craft-ai-integrations?rev=d94a3593adcff504eaaad9e5aee4c84fd2f07a72\#d94a3593adcff504eaaad9e5aee4c84fd2f07a72 \
+		craft,craft-affinity,craft-appkit,craft-atomic,craft-audio,craft-automation,craft-behavior,craft-browse,craft-cloud-ui,craft-cms,craft-codepage,craft-color,craft-color-transform,craft-color-ui,craft-control,craft-control-protocol,craft-crop-geom,craft-crs,craft-crw,craft-dds,craft-develop,craft-develop-model,craft-dialogs,craft-docpath,craft-draw,craft-drawingml,craft-eps,craft-file-formats,craft-flags,craft-font-catalog,craft-font-manager,craft-font-os-windows,craft-font-store,craft-fonts-build,craft-geom,craft-heif,craft-host,craft-i18n,craft-idml,craft-image-codecs,craft-imaging,craft-ipp,craft-jpeg,craft-keymap,craft-kra,craft-layers,craft-media,craft-menu,craft-metadata,craft-nightly,craft-ora,craft-pages,craft-palette,craft-pathops,craft-pcraft-bundle,craft-pcraft-format,craft-pdf,craft-pdn,craft-platform,craft-plist,craft-print,craft-psd,craft-quit,craft-raw,craft-review,craft-settings,craft-stream-codecs,craft-svg,craft-table,craft-testkit,craft-text,craft-theme,craft-theme-editor,craft-theme-store,craft-tiff,craft-time,craft-timeline,craft-tracked,craft-ui,craft-ui-canvas,craft-ui-contract,craft-ui-macros,craft-ui-panels,craft-ui-patterns,craft-ui-shell,craft-ui-widgets,craft-update,craft-webp,craft-win32,craft-window,craft-xcf,craft-xml,craft-zip,hayro,hayro-interpret,hayro-jbig2,hayro-syntax,linesweeper,vello_common,vello_cpu@git+https://github.com/storytold/craft-libs?rev=bf148459cffbad3554fd174ab1f4e1dc55c9604c\#bf148459cffbad3554fd174ab1f4e1dc55c9604c
 
 CARGO_BUILD_ARGS=	-p ${PORTNAME} -p ${PORTNAME}-cli
 # Embed the craft-fonts set like upstream's release builds do
@@ -903,7 +908,7 @@ HEIF_DESC=	Open HEIC/HEIF photos (pure Rust decoder)
 HEIF_VARS=	CARGO_FEATURES+=heif
 
 APP_ID=		ai.storyteller.photocraft
-RELEASE_DATE=	2026-12-07
+RELEASE_DATE=	2026-12-08
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|@VERSION@|${DISTVERSION}|; s|@DATE@|${RELEASE_DATE}|' \
