@@ -1,3 +1,3 @@
-TIMESTAMP = 1796285244
-SHA256 (rsyslog-librelp-v1.15.0_GH0.tar.gz) = 4d3cdb5a6c72c6b31dd94b5b1f72e1fd1d62f4c3aaa04828cb64784425f7b1d2
-SIZE (rsyslog-librelp-v1.15.0_GH0.tar.gz) = 202303
+TIMESTAMP = 1796847234
+SHA256 (rsyslog-librelp-v2.0.0_GH0.tar.gz) = cc241eff4f104bd554d454c7152060859a975291cbed7eef57c30140d9f0c6d7
+SIZE (rsyslog-librelp-v2.0.0_GH0.tar.gz) = 219148
