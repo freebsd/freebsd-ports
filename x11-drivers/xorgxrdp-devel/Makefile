@@ -1,8 +1,8 @@
 PORTNAME=	xorgxrdp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.10.80.b20260203
+DISTVERSION=	0.10.80.b20261005
 # Be sure to bump PORTREVISION after xorg-server update to force rebuild
-PORTREVISION=	3
+PORTREVISION=	0
 CATEGORIES=	x11-drivers
 PKGNAMESUFFIX=	-devel
 DIST_SUBDIR=	xrdp
@@ -29,8 +29,8 @@ USE_XORG=	xorgproto
 USE_GITHUB=	yes
 
 GH_ACCOUNT=	neutrinolabs
-GH_TAGNAME=	7abffbf
-GH_TUPLE=	neutrinolabs:xrdp:4d9dde8:xrdp
+GH_TAGNAME=	59d0735
+GH_TUPLE=	neutrinolabs:xrdp:5a35dfd:xrdp
 
 .if ${FLAVOR} == xlibre
 PKGNAMEPREFIX=	xlibre-
