@@ -1,6 +1,6 @@
 PORTNAME=	aiohttp
 PORTVERSION=	3.14.5
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	www python
 MASTER_SITES=	PYPI \
 		https://github.com/aio-libs/aiohttp/releases/download/v${PORTVERSION}/
