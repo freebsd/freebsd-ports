@@ -1,0 +1,17 @@
+commit 797d797ee75d451af8799f1f593c22ed0a94b8ea
+Author: Christoph Moench-Tegeder <cmt@FreeBSD.org>
+
+    qmt_map2img uses pthreads
+
+diff --git src/qmt_map2img/CMakeLists.txt src/qmt_map2img/CMakeLists.txt
+index 2bae88a9e..2387ea31c 100644
+--- src/qmt_map2img/CMakeLists.txt
++++ src/qmt_map2img/CMakeLists.txt
+@@ -109,6 +109,7 @@ target_link_libraries(${APPLICATION_NAME} PRIVATE
+     qms_options
+     GDAL::GDAL
+     PROJ::proj
++    pthread
+ )
+ 
+ install(

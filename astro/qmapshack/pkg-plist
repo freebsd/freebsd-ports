@@ -2,6 +2,7 @@ bin/qmapshack
 bin/qmaptool
 bin/qms_surfacedb
 bin/qmt_map2jnx
+bin/qmt_map2img
 bin/qmt_rgb2pct
 share/applications/qmapshack.desktop
 share/applications/qmaptool.desktop
@@ -572,6 +573,7 @@ share/icons/hicolor/96x96/apps/QMapTool.png
 share/man/man1/qmapshack.1.gz
 share/man/man1/qmaptool.1.gz
 share/man/man1/qms_surfacedb.1.gz
+share/man/man1/qmt_map2img.1.gz
 share/man/man1/qmt_map2jnx.1.gz
 share/man/man1/qmt_rgb2pct.1.gz
 share/pixmaps/QMapShack.png
@@ -592,5 +594,3 @@ share/qmaptool/translations/qmaptool_es.qm
 share/qmaptool/translations/qmaptool_hr.qm
 share/qmaptool/translations/qmaptool_it.qm
 share/qmaptool/translations/qmaptool_ru.qm
-share/qmt_rgb2pct/translations/qmt_rgb2pct.qm
-share/qmt_rgb2pct/translations/qmt_rgb2pct_de.qm

@@ -1,6 +1,6 @@
 PORTNAME=	qmapshack
 DISTVERSIONPREFIX=	V_
-DISTVERSION=	1.22.0
+DISTVERSION=	1.23.0
 CATEGORIES=	astro
 
 MAINTAINER=	cmt@FreeBSD.org
@@ -22,9 +22,8 @@ RUN_DEPENDS=	${LOCALBASE}/bin/bsdisks:sysutils/bsdisks
 USES=		cmake desktop-file-utils gl jpeg qt:6
 USE_GITHUB=	yes
 GH_ACCOUNT=	Maproom
-USE_GL=	gl
-USE_QT=		5compat base declarative positioning svg tools webchannel \
-		webengine
+USE_GL=		gl
+USE_QT=		base declarative positioning svg tools webchannel webengine
 
 OPTIONS_DEFINE=	DOCS
 
