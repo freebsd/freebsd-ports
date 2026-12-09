@@ -1,7 +1,7 @@
-TIMESTAMP = 1789834546
-SHA256 (unifont-18.0.01.otf) = 88d0a14d4aa9a96419720b39ba5da921a59560d76d4ec7d523acc06ed85cd3c2
-SIZE (unifont-18.0.01.otf) = 5320148
-SHA256 (unifont_csur-18.0.01.otf) = 43754c3162b2edfaf518d0e2f4a00a3491d1ed22d98131bd3673cbbe9df3b112
-SIZE (unifont_csur-18.0.01.otf) = 678624
-SHA256 (unifont_upper-18.0.01.otf) = 472201e45a050bff4c7658208b8c73e34ebce3764b287a5a46c7774038ef9391
-SIZE (unifont_upper-18.0.01.otf) = 5954156
+TIMESTAMP = 1796505708
+SHA256 (unifont-18.0.02.otf) = 0ff8da810d395c4211187c4a2dcb5e0daf93a97e175ffc68f1a96d99d622a8e7
+SIZE (unifont-18.0.02.otf) = 5320384
+SHA256 (unifont_csur-18.0.02.otf) = 3a3d006d6ee12d784dcc5f5afd444a3f894daf8e43b84a5f4c085af9c49238ff
+SIZE (unifont_csur-18.0.02.otf) = 678624
+SHA256 (unifont_upper-18.0.02.otf) = 3d2b61b5f5b30cd161932f5d0dd6c66a65bcb8e3a25d2430aebe21f2f875140d
+SIZE (unifont_upper-18.0.02.otf) = 6796340

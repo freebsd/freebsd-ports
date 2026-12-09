@@ -1,5 +1,5 @@
 PORTNAME=	unifont
-PORTVERSION=	18.0.01
+PORTVERSION=	18.0.02
 CATEGORIES=	x11-fonts
 MASTER_SITES=	GNU/unifont/unifont-${PORTVERSION} \
 		https://unifoundry.com/pub/unifont/unifont-${PORTVERSION}/font-builds/
