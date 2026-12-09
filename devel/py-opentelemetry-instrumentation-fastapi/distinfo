@@ -1,3 +1,3 @@
-TIMESTAMP = 1796404645
-SHA256 (opentelemetry_instrumentation_fastapi-0.66b3.tar.gz) = fed9b49f183a0f205475c3dcf8d3b516726e93153bf7f3eba562b1dd95b6c9c7
-SIZE (opentelemetry_instrumentation_fastapi-0.66b3.tar.gz) = 26631
+TIMESTAMP = 1796505752
+SHA256 (opentelemetry_instrumentation_fastapi-0.67b1.tar.gz) = b1db989507f9d4b404ba7dfd1204a2e8cd29a31bda90a05cc3195ecafa7c27c2
+SIZE (opentelemetry_instrumentation_fastapi-0.67b1.tar.gz) = 26826
