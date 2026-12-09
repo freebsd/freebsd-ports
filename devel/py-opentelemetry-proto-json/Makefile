@@ -1,9 +1,9 @@
 PORTNAME=	opentelemetry-proto-json
-PORTVERSION=	0.66b3
+DISTVERSION=	0.67b1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	opentelemetry_proto_json-${PORTVERSION}
+DISTNAME=	opentelemetry_proto_json-${DISTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	OpenTelemetry Python JSON Proto
