@@ -1,0 +1,4 @@
+pixelmatch is a Python port of Mapbox's pixelmatch. It counts the pixels
+that differ between two images of the same size, with anti-aliasing
+detection and a perceptual color difference metric, and can draw a diff
+image. It is mostly used to compare screenshots in tests.
