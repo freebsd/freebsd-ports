@@ -1,6 +1,5 @@
 PORTNAME=	graylog
-DISTVERSION=	7.1.12
-PORTREVISION=	1
+DISTVERSION=	7.1.13
 CATEGORIES=	sysutils java
 MASTER_SITES=	https://downloads.graylog.org/releases/${PORTNAME}/ \
 		LOCAL/vvd
