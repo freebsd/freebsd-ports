@@ -41,6 +41,12 @@ PLIST_SUB=	DBDIR=${RUSTFS_DBDIR} GROUP=${GROUPS} USER=${USERS}
 
 RUSTFS_DBDIR?=	/var/db/${PORTNAME}
 
+.include <bsd.port.options.mk>
+
+.if ${ARCH} == powerpc64le
+CARGO_ENV+=	RUSTC_BOOTSTRAP=rustfs_erasure_codec
+.endif
+
 post-extract:
 	@${MKDIR} ${WRKSRC}/rustfs/static
 	@${UNZIP_NATIVE_CMD} -oq ${DISTDIR}/rustfs-console-v${CONSOLE_VERSION}.zip \
