@@ -37,6 +37,6 @@ ASYNC_REST_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}aiohttp>=3.13.4:www/py-aiohttp@${
 			${PYTHON_PKGNAMEPREFIX}google-auth>=2.14.1<3.0.0:security/py-google-auth@${PY_FLAVOR}
 GRPC_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}grpcio>=1.75.1<2.0.0:devel/py-grpcio@${PY_FLAVOR} \
 			${PYTHON_PKGNAMEPREFIX}grpcio-status>=1.75.1<2.0.0:devel/py-grpcio-status@${PY_FLAVOR}
-TRACING_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}opentelemetry-instrumentation-grpc>=0.65b0<1.0.0:devel/py-opentelemetry-instrumentation-grpc@${PY_FLAVOR}
+TRACING_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}opentelemetry-instrumentation-grpc>=0.65.b0<1.0.0:devel/py-opentelemetry-instrumentation-grpc@${PY_FLAVOR}
 
 .include <bsd.port.mk>
