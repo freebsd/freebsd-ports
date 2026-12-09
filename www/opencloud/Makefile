@@ -1,7 +1,6 @@
 PORTNAME=	opencloud
 DISTVERSIONPREFIX=	v
-DISTVERSION=	9.2.0
-PORTREVISION=	1
+DISTVERSION=	9.3.0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/opencloud-eu/web/releases/download/${WEB_ASSETS_VERSION}/:web \
 		https://github.com/jostreff/opencloud-idp-assets/releases/download/v${DISTVERSION}/:idp

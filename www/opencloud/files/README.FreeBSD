@@ -91,6 +91,9 @@ on the same host and terminates TLS:
   # TLS is terminated by the web server. Without this OpenCloud expects
   # TLS and a certificate on its own port.
   PROXY_TLS=false
+  # Trust X-Forwarded-* headers from the local reverse proxy so client IPs
+  # and audit logs record the real client address instead of 127.0.0.1.
+  PROXY_TRUSTED_PROXIES=127.0.0.1
 
 Restart the service after changes:  # service opencloud restart
 
@@ -183,9 +186,11 @@ applied as the service user, so that the file keeps its owner:
   # su -m opencloud -c 'patch -b opencloud.yaml opencloud.config.patch'
   # service opencloud restart
 
+To regenerate opencloud.yaml from scratch:
+
   # service opencloud reconfig
 
-runs "opencloud init --force-overwrite". OpenCloud saves the old file as
+This runs "opencloud init --force-overwrite". OpenCloud saves the old file as
 opencloud.yaml.<date>.backup first. WARNING: the new file contains NEW
 secrets and service passwords, and the internal services of an existing
 instance were set up with the old ones, so this can lock them out. Use it on
@@ -226,8 +231,17 @@ for example:
   # opencloud-cli version
   # opencloud-cli posixfs consistency /var/db/opencloud/storage/users
 
-Without the option, load the environment file in a Bourne shell and use
-su(8), which keeps the environment with -m:
+Without the option, invoke a Bourne shell via su(8) so that opencloud.env
+is sourced regardless of root's login shell:
 
-  # set -a; . /usr/local/etc/opencloud/opencloud.env; set +a
-  # su -m opencloud -c '/usr/local/bin/opencloud version'
+  # su -m opencloud -c '/bin/sh -c "set -a; . /usr/local/etc/opencloud/opencloud.env; set +a; /usr/local/bin/opencloud version"'
+
+7. Optional maintenance and audit features
+------------------------------------------
+
+See the commented examples at the end of
+/usr/local/etc/opencloud/opencloud.env.sample for enabling automatic
+cleanup of old file revisions (STORAGE_USERS_FILEMETADATA_CACHE_STORE and
+STORAGE_USERS_REVISIONS_CLEANUP_STRATEGY) and structured SIEM audit
+logging (OC_AUDIT_ENABLED and OC_ADD_RUN_SERVICES=audit).
+

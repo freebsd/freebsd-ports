@@ -93,10 +93,18 @@ opencloud_prestart()
 # there is no terminal, so default to "no" (certificate checking stays on).
 # Set OC_INSECURE=true in the environment file to configure OpenCloud for
 # self-signed certificates.
+
 opencloud_initrun()
 {
-	env SHELL=/bin/sh su -m "${_opencloud_user}" -c \
-	    "umask 077; ${_opencloud_loadenv} OC_INSECURE=\${OC_INSECURE:-no}; export OC_INSECURE; $1"
+	su -m "${_opencloud_user}" -c /bin/sh <<EOF
+umask 077
+if [ -r "${opencloud_envfile}" ]; then
+	set -a
+	. "${opencloud_envfile}"
+	set +a
+fi
+$1
+EOF
 }
 
 opencloud_init()
