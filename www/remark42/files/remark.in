@@ -13,8 +13,13 @@
 # remark_url (str): 		URL to Remark42 server, required
 #
 # Options:
-# remark_secret (str):	256-bit shared key used to sign JWT.
-#				Default: random string
+# remark_secret (str):	shared key used to sign JWTs, image proxy URLs
+#				and anonymous user IDs.  Changing it signs out
+#				all users and changes anonymous user IDs.
+#				Default: read from remark_secret_file
+# remark_secret_file (str):	file holding the secret when remark_secret is
+#				unset; created with a random value if missing
+#				Default: %%REMARK_DATADIR%%/secret
 # remark_site (str):		site name(s), multi
 #				Default: remark
 # remark_store_type (str):	type of storage, bolt or rpc
@@ -43,6 +48,9 @@
 # remark_remark_web_root (str):	directory overriding the embedded frontend,
 #				e.g. %%WWWDIR%% (not created by the package)
 #				Default: unset (use the embedded frontend)
+# remark_premoderation (str):	hold new comments for admin approval:
+#				links, first, all or none
+#				Default: unset (upstream default: links)
 #
 # Additional configuration variables available at https://remark42.com/docs/configuration/parameters/
 # are exposed with similar naming convention.
@@ -54,7 +62,8 @@ rcvar=remark_enable
 load_rc_config ${name}
 
 : ${remark_enable:="NO"}
-: ${remark_secret:="$(head -c32 /dev/urandom| uuencode -r -m -)"}
+: ${remark_secret:=""}
+: ${remark_secret_file:="%%REMARK_DATADIR%%/secret"}
 : ${remark_url:=""}
 : ${remark_site:="remark"}
 : ${remark_store_type:="bolt"}
@@ -96,6 +105,7 @@ load_rc_config ${name}
 : ${remark_image_max_size:="5000000"}
 : ${remark_image_resize_width:="2400"}
 : ${remark_image_resize_height:="900"}
+: ${remark_image_disable:=""}
 : ${remark_auth_same_site:="default"}
 : ${remark_auth_ttl_jwt:=""}
 : ${remark_auth_ttl_cookie:=""}
@@ -132,6 +142,7 @@ load_rc_config ${name}
 : ${remark_auth_custom_name_field:=""}
 : ${remark_auth_custom_picture_field:=""}
 : ${remark_auth_custom_email_field:=""}
+: ${remark_auth_custom_gravatar:=""}
 : ${remark_auth_telegram:=""}
 : ${remark_user:="%%REMARK_USER%%"}
 : ${remark_auth_anon:="false"}
@@ -180,9 +191,11 @@ load_rc_config ${name}
 : ${remark_critical_score:=""}
 : ${remark_positive_score:=""}
 : ${remark_restricted_words:=""}
+: ${remark_restricted_words_file:=""}
 : ${remark_restricted_names:=""}
 : ${remark_edit_time:=""}
 : ${remark_admin_edit:=""}
+: ${remark_premoderation:=""}
 : ${remark_readonly_age:=""}
 : ${remark_image_proxy_http2https:=""}
 : ${remark_image_proxy_cache_external:=""}
@@ -222,6 +235,16 @@ remark_precmd()
 
 	if [ -z "${remark_url}" ]; then
 		err 1 "remark_url must be set"
+	fi
+	if [ -z "${remark_secret}" ]; then
+		if [ ! -s "${remark_secret_file}" ]; then
+			install -d "${remark_secret_file%/*}" || return 1
+			(umask 077; head -c32 /dev/urandom | b64encode -r - > "${remark_secret_file}") || return 1
+		fi
+		remark_secret="$(cat "${remark_secret_file}")"
+		if [ -z "${remark_secret}" ]; then
+			err 1 "cannot read the secret from ${remark_secret_file}"
+		fi
 	fi
 	export REMARK_URL="${remark_url}"
 	export REMARK_SITE="${remark_site}"
@@ -281,7 +304,7 @@ remark_precmd()
 		err 1 "remark_image_type has to be 'fs', 'bolt' or 'rpc'"
 		;;
 	esac
-	export_variables IMAGE_MAX_SIZE IMAGE_RESIZE_WIDTH IMAGE_RESIZE_HEIGHT AUTH_SAME_SITE AUTH_TELEGRAM
+	export_variables IMAGE_MAX_SIZE IMAGE_RESIZE_WIDTH IMAGE_RESIZE_HEIGHT IMAGE_DISABLE AUTH_SAME_SITE AUTH_TELEGRAM
 	export_variables AUTH_TTL_JWT AUTH_TTL_COOKIE AUTH_SEND_JWT_HEADER
 	# Export Apple auth separately due to different parameters
 	export_variables AUTH_APPLE_CID AUTH_APPLE_TID AUTH_APPLE_KID AUTH_APPLE_PRIVATE_KEY_FILEPATH
@@ -291,7 +314,7 @@ remark_precmd()
 	done
 	export_variables AUTH_MICROSOFT_TENANT AUTH_CUSTOM_NAME AUTH_CUSTOM_CID AUTH_CUSTOM_CSEC AUTH_CUSTOM_AUTH_URL
 	export_variables AUTH_CUSTOM_TOKEN_URL AUTH_CUSTOM_INFO_URL AUTH_CUSTOM_SCOPES AUTH_CUSTOM_ID_FIELD
-	export_variables AUTH_CUSTOM_NAME_FIELD AUTH_CUSTOM_PICTURE_FIELD AUTH_CUSTOM_EMAIL_FIELD
+	export_variables AUTH_CUSTOM_NAME_FIELD AUTH_CUSTOM_PICTURE_FIELD AUTH_CUSTOM_EMAIL_FIELD AUTH_CUSTOM_GRAVATAR
 	export_variables AUTH_ANON AUTH_EMAIL_ENABLE AUTH_EMAIL_FROM AUTH_EMAIL_SUBJ AUTH_EMAIL_CONTENT_TYPE
 	export_variables NOTIFY_USERS NOTIFY_ADMINS NOTIFY_QUEUE NOTIFY_TELEGRAM_CHAN NOTIFY_SLACK_TOKEN NOTIFY_SLACK_CHAN
 	export_variables NOTIFY_WEBHOOK_URL NOTIFY_WEBHOOK_TEMPLATE NOTIFY_WEBHOOK_HEADERS NOTIFY_WEBHOOK_TIMEOUT
@@ -299,8 +322,8 @@ remark_precmd()
 	export_variables SMTP_HOST SMTP_HELO_HOST SMTP_INSECURE_SKIP_VERIFY SMTP_PORT SMTP_USERNAME SMTP_PASSWORD SMTP_LOGIN_AUTH SMTP_TLS
 	export_variables SMTP_STARTTLS SMTP_TIMEOUT SSL_TYPE SSL_PORT SSL_CERT SSL_KEY SSL_ACME_LOCATION
 	export_variables SSL_ACME_EMAIL MAX_COMMENT_SIZE MIN_COMMENT_SIZE MAX_VOTES VOTES_IP ANON_VOTE VOTES_IP_TIME
-	export_variables LOW_SCORE CRITICAL_SCORE POSITIVE_SCORE RESTRICTED_WORDS RESTRICTED_NAMES
-	export_variables EDIT_TIME ADMIN_EDIT READONLY_AGE IMAGE_PROXY_HTTP2HTTPS IMAGE_PROXY_CACHE_EXTERNAL
+	export_variables LOW_SCORE CRITICAL_SCORE POSITIVE_SCORE RESTRICTED_WORDS RESTRICTED_WORDS_FILE RESTRICTED_NAMES
+	export_variables EDIT_TIME ADMIN_EDIT PREMODERATION READONLY_AGE IMAGE_PROXY_HTTP2HTTPS IMAGE_PROXY_CACHE_EXTERNAL
 	export_variables EMOJI SIMPLE_VIEW PROXY_CORS ALLOWED_HOSTS REMARK_ADDRESS REMARK_PORT REMARK_WEB_ROOT
 	export_variables UPDATE_LIMIT TRUSTED_PROXY SUBSCRIBERS_ONLY DISABLE_FANCY_TEXT_FORMATTING DISABLE_SIGNATURE ADMIN_PASSWD DEBUG
 }

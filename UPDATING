@@ -5,7 +5,25 @@ they are unavoidable.
 You should get into the habit of checking this file for changes each time
 you update your ports collection, before attempting any port upgrades.
 
-29261208:
+20261208:
+  AFFECTS: users of www/remark42
+  AUTHOR: delphij@FreeBSD.org
+
+  remark42 has been updated to 1.19.0, which has incompatible changes.
+  Back up your data (service remark backup) and read the upstream
+  upgrade notes before restarting the service:
+
+    https://github.com/umputun/remark42/releases/tag/v1.19.0
+
+  Most notably, comments with links are now held for admin approval by
+  default (set remark_premoderation="none" to keep the old behaviour),
+  and email sign-in and notifications are disabled unless
+  remark_auth_email_from and remark_notify_email_from are set.
+
+  The rc script now stores a generated secret in /var/db/remark42/secret
+  when remark_secret is unset, instead of making a new one on every start.
+
+20261208:
   AFFECTS: open-motif users
   AUTHOR: cy@FreeBSD.org
 
