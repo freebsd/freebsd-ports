@@ -1,3 +1,584 @@
+  <vuln vid="e4a846e3-5dfe-4a1e-84a0-b008a2b8950b">
+    <topic>chromium -- security fixes</topic>
+    <affects>
+      <package>
+       <name>chromium</name>
+       <range><lt>159.0.8154.58</lt></range>
+      </package>
+      <package>
+       <name>ungoogled-chromium</name>
+       <range><lt>159.0.8154.58</lt></range>
+      </package>
+      <package>
+       <name>linux-chrome</name>
+       <range><lt>159.0.8154.58</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+       <p>Chrome Releases reports:</p>
+       <blockquote cite="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html">
+	 <p>This update includes 273 security fixes:</p>
+	 <ul>
+	    <li>Critical CVE-2026-147933: Buffer overflow in ANGLE.</li>
+	    <li>Critical CVE-2026-148045: Buffer overflow in Dawn.</li>
+	    <li>Critical CVE-2026-147989: Use of uninitialized variable in Dawn.</li>
+	    <li>Critical CVE-2026-147913: Use after free in ANGLE.</li>
+	    <li>Critical CVE-2026-147937: Use after free in WebAudio.</li>
+	    <li>Critical CVE-2026-147970: Buffer overflow in ShapeDetection.</li>
+	    <li>High CVE-2026-147976: Uninitialized resource in Internals.</li>
+	    <li>High CVE-2026-148031: Buffer overflow in GPU.</li>
+	    <li>High CVE-2026-147961: Incorrect authorization in Autofill.</li>
+	    <li>High CVE-2026-147941: Out of bounds write in ANGLE.</li>
+	    <li>High CVE-2026-148039: Buffer overflow in V8.</li>
+	    <li>High CVE-2026-147973: Privilege elevation in OptimizationGuide.</li>
+	    <li>High CVE-2026-147994: Incorrect authorization in Modularization.</li>
+	    <li>High CVE-2026-148103: Missing authorization in Core.</li>
+	    <li>High CVE-2026-148023: Buffer overflow in WebGL.</li>
+	    <li>High CVE-2026-148017: Use after free in Chromecast.</li>
+	    <li>High CVE-2026-147866: Incorrect authorization in Passwords.</li>
+	    <li>High CVE-2026-147915: Uninitialized resource in ANGLE.</li>
+	    <li>High CVE-2026-147894: Uninitialized resource in ANGLE.</li>
+	    <li>High CVE-2026-148112: Uninitialized resource in ANGLE.</li>
+	    <li>High CVE-2026-147864: Uninitialized resource in ANGLE.</li>
+	    <li>High CVE-2026-147857: Use after free in WebMCP.</li>
+	    <li>High CVE-2026-148096: Uninitialized resource in GPU.</li>
+	    <li>High CVE-2026-148114: Use after free in Contextual Tasks.</li>
+	    <li>High CVE-2026-148036: Use after free in Payments.</li>
+	    <li>High CVE-2026-148106: Buffer overflow in ANGLE.</li>
+	    <li>High CVE-2026-147884: Out of bounds read in ANGLE.</li>
+	    <li>High CVE-2026-148048: Use after free in WebRTC.</li>
+	    <li>High CVE-2026-147945: Incorrect reference resolution in ANGLE.</li>
+	    <li>High CVE-2026-148066: Buffer overflow in ANGLE.</li>
+	    <li>High CVE-2026-148077: Out of bounds write in ANGLE.</li>
+	    <li>High CVE-2026-148116: Uninitialized resource in ANGLE.</li>
+	    <li>High CVE-2026-148120: Uninitialized resource in ANGLE.</li>
+	    <li>High CVE-2026-147874: Uninitialized resource in GPU.</li>
+	    <li>High CVE-2026-147881: Buffer overflow in GPU.</li>
+	    <li>High CVE-2026-147922: Use of uninitialized variable in ANGLE.</li>
+	    <li>High CVE-2026-148012: Use after free in Compositing.</li>
+	    <li>High CVE-2026-147930: Missing authorization in ReaderMode.</li>
+	    <li>High CVE-2026-148062: Missing authorization in Extensions.</li>
+	    <li>High CVE-2026-147947: Origin validation error in Offline.</li>
+	    <li>High CVE-2026-148007: Uninitialized resource in GPU.</li>
+	    <li>High CVE-2026-147969: Incorrect authorization in Autofill.</li>
+	    <li>High CVE-2026-147910: Out of bounds write in GPU.</li>
+	    <li>High CVE-2026-147871: Incorrect authorization in Paint.</li>
+	    <li>High CVE-2026-148009: Incorrect authorization in Paint.</li>
+	    <li>High CVE-2026-148033: Type confusion in V8.</li>
+	    <li>High CVE-2026-147926: Race condition in Canvas.</li>
+	    <li>High CVE-2026-147895: Use after free in Loader.</li>
+	    <li>High CVE-2026-147882: Uninitialized resource in ANGLE.</li>
+	    <li>High CVE-2026-147907: Uninitialized resource in ANGLE.</li>
+	    <li>High CVE-2026-147987: Memory corruption in ANGLE.</li>
+	    <li>High CVE-2026-148037: Use after free in ANGLE.</li>
+	    <li>High CVE-2026-148121: Use after free in Permissions.</li>
+	    <li>High CVE-2026-148038: Out of bounds read in Skia.</li>
+	    <li>High CVE-2026-148091: Use after free in Proxy.</li>
+	    <li>High CVE-2026-148030: Missing authorization in Offline.</li>
+	    <li>High CVE-2026-148081: Incorrect authorization in Paint.</li>
+	    <li>High CVE-2026-147955: Out of bounds write in Tint.</li>
+	    <li>High CVE-2026-148024: Security issue in CacheStorage.</li>
+	    <li>High CVE-2026-147965: Out of bounds write in Tint.</li>
+	    <li>High CVE-2026-147856: Uninitialized resource in GPU.</li>
+	    <li>High CVE-2026-148108: Uninitialized resource in GPU.</li>
+	    <li>High CVE-2026-147916: Out of bounds read in ANGLE.</li>
+	    <li>High CVE-2026-147852: Improper input validation in FileSystem.</li>
+	    <li>High CVE-2026-147905: Use after free in Views.</li>
+	    <li>High CVE-2026-147863: Incorrect type conversion or cast in Skia.</li>
+	    <li>High CVE-2026-148093: Out of bounds write in ANGLE.</li>
+	    <li>High CVE-2026-147996: Out of bounds write in GPU.</li>
+	    <li>High CVE-2026-147873: Uninitialized resource in WebXR.</li>
+	    <li>High CVE-2026-147998: Use after free in Mobile.</li>
+	    <li>High CVE-2026-147993: Missing authorization in Web Authentication (Passkeys &amp; Security Keys).</li>
+	    <li>High CVE-2026-148117: Use after free in Ruby.</li>
+	    <li>High CVE-2026-147878: Uninitialized resource in ANGLE.</li>
+	    <li>High CVE-2026-147980: Incorrect authorization in Media.</li>
+	    <li>High CVE-2026-148052: Use after free in MediaStream.</li>
+	    <li>High CVE-2026-148083: Use after free in Core.</li>
+	    <li>High CVE-2026-148097: Race condition in Canvas.</li>
+	    <li>High CVE-2026-147862: Use after free in Compositing.</li>
+	    <li>High CVE-2026-147885: Incorrect authorization in Core.</li>
+	    <li>High CVE-2026-148071: Incorrect authorization in Chromecast.</li>
+	    <li>High CVE-2026-148016: Uninitialized resource in Skia.</li>
+	    <li>High CVE-2026-148085: Use after free in V8.</li>
+	    <li>High CVE-2026-147960: Use after free in Blink.</li>
+	    <li>High CVE-2026-147927: Buffer overflow in CrashReporting.</li>
+	    <li>High CVE-2026-148032: Information leak in Autofill.</li>
+	    <li>High CVE-2026-148105: Use after free in WebGL.</li>
+	    <li>High CVE-2026-147911: Use after free in DNS.</li>
+	    <li>High CVE-2026-148080: Use after free in DOM.</li>
+	    <li>High CVE-2026-148109: Inappropriate implementation in Navigation.</li>
+	    <li>High CVE-2026-148078: Out of bounds read in Compositing.</li>
+	    <li>High CVE-2026-148107: Use after free in DOM.</li>
+	    <li>High CVE-2026-148051: Use after free in DOM.</li>
+	    <li>High CVE-2026-147890: Use after free in USB.</li>
+	    <li>High CVE-2026-147938: Memory corruption in Media.</li>
+	    <li>High CVE-2026-147903: Use of released resource in Skia.</li>
+	    <li>High CVE-2026-148088: Improper output encoding in WebUI.</li>
+	    <li>High CVE-2026-148115: Buffer overflow in Turbolev.</li>
+	    <li>High CVE-2026-147952: Improper state validation in V8.</li>
+	    <li>High CVE-2026-148089: Use after free in CSS.</li>
+	    <li>High CVE-2026-147982: Use after free in Browser.</li>
+	    <li>High CVE-2026-147966: Use after free in DOM.</li>
+	    <li>High CVE-2026-148124: Use after free in WebRTC.</li>
+	    <li>High CVE-2026-148125: Race condition in V8.</li>
+	    <li>High CVE-2026-147984: Out of bounds read in CSS.</li>
+	    <li>High CVE-2026-147931: Buffer overflow in Fonts.</li>
+	    <li>High CVE-2026-148026: Incorrect authorization in Cache.</li>
+	    <li>Medium CVE-2026-147855: Use after free in Ozone.</li>
+	    <li>Medium CVE-2026-147972: Type confusion in Extensions.</li>
+	    <li>Medium CVE-2026-147975: Type confusion in Extensions.</li>
+	    <li>Medium CVE-2026-147967: Use after free in Bindings.</li>
+	    <li>Medium CVE-2026-147940: Incorrect authorization in CustomElements.</li>
+	    <li>Medium CVE-2026-148102: Improper input validation in Extensions.</li>
+	    <li>Medium CVE-2026-147954: Use after free in Proxy.</li>
+	    <li>Medium CVE-2026-148056: Confused deputy in Session.</li>
+	    <li>Medium CVE-2026-147962: Use after free in FileSystem.</li>
+	    <li>Medium CVE-2026-148076: Out of bounds read in Skia.</li>
+	    <li>Medium CVE-2026-148044: Use after free in Safebrowsing.</li>
+	    <li>Medium CVE-2026-147956: Use after free in Core.</li>
+	    <li>Medium CVE-2026-148061: Improper authorization in Workers.</li>
+	    <li>Medium CVE-2026-148040: Improper input validation in DOM.</li>
+	    <li>Medium CVE-2026-147897: Use after free in Google Lens.</li>
+	    <li>Medium CVE-2026-147876: Information leak in Autofill.</li>
+	    <li>Medium CVE-2026-147880: Use after free in Cast.</li>
+	    <li>Medium CVE-2026-147858: Incorrect provision of specified functionality in WebRTC.</li>
+	    <li>Medium CVE-2026-148011: Incorrect authorization in Interstitials.</li>
+	    <li>Medium CVE-2026-147896: Use after free in Media.</li>
+	    <li>Medium CVE-2026-148065: Use after free in PictureInPicture.</li>
+	    <li>Medium CVE-2026-148086: Use after free in UI.</li>
+	    <li>Medium CVE-2026-147854: Improper input validation in Navigation.</li>
+	    <li>Medium CVE-2026-147928: Information leak in Viz.</li>
+	    <li>Medium CVE-2026-148075: Incorrect authorization in Extensions.</li>
+	    <li>Medium CVE-2026-148041: Incorrect authorization in API.</li>
+	    <li>Medium CVE-2026-147898: Incorrect authorization in Payments.</li>
+	    <li>Medium CVE-2026-147919: Improper input validation in Save to Drive.</li>
+	    <li>Medium CVE-2026-147892: Information leak in ProtocolHandling.</li>
+	    <li>Medium CVE-2026-147860: Incorrect authorization in Mobile.</li>
+	    <li>Medium CVE-2026-147959: Protection mechanism failure in ReaderMode.</li>
+	    <li>Medium CVE-2026-148053: Incomplete cleanup in Network.</li>
+	    <li>Medium CVE-2026-147988: Security issue in Desktop.</li>
+	    <li>Medium CVE-2026-148003: Improper input validation in WebAppInstalls.</li>
+	    <li>Medium CVE-2026-148073: Missing authorization in API.</li>
+	    <li>Medium CVE-2026-147943: Observable discrepancy in Autofill.</li>
+	    <li>Medium CVE-2026-147932: Missing authorization in WebView.</li>
+	    <li>Medium CVE-2026-148057: Information leak in Payments.</li>
+	    <li>Medium CVE-2026-147942: Privilege elevation in Workers.</li>
+	    <li>Medium CVE-2026-147950: Use after free in Extensions.</li>
+	    <li>Medium CVE-2026-147891: Use after free in Device.</li>
+	    <li>Medium CVE-2026-147951: Improper state validation in Interstitials.</li>
+	    <li>Medium CVE-2026-148020: Incorrect authorization in Autofill.</li>
+	    <li>Medium CVE-2026-147875: Use after free in WebView.</li>
+	    <li>Medium CVE-2026-147853: Incorrect authorization in Paint.</li>
+	    <li>Medium CVE-2026-148094: Incorrect authorization in AddressesAndMore.</li>
+	    <li>Medium CVE-2026-147953: Missing authorization in ChromeDriver.</li>
+	    <li>Medium CVE-2026-148101: Confused deputy in FedCM.</li>
+	    <li>Medium CVE-2026-148095: Security issue in Build.</li>
+	    <li>Medium CVE-2026-147906: Missing authorization in Chromoting.</li>
+	    <li>Medium CVE-2026-148000: Expired pointer dereference in DOM.</li>
+	    <li>Medium CVE-2026-148004: Missing authorization in GuestView.</li>
+	    <li>Medium CVE-2026-147936: Uninitialized resource in Audio.</li>
+	    <li>Medium CVE-2026-148008: Information leak in Media.</li>
+	    <li>Medium CVE-2026-148098: Privilege elevation in Chromoting.</li>
+	    <li>Medium CVE-2026-147964: Use after free in PDFium.</li>
+	    <li>Medium CVE-2026-147986: Information leak in Paint.</li>
+	    <li>Medium CVE-2026-147939: Use after free in Chromoting.</li>
+	    <li>Medium CVE-2026-148068: Use after free in Extensions.</li>
+	    <li>Medium CVE-2026-147900: Incorrect authorization in Paint.</li>
+	    <li>Medium CVE-2026-147992: Uninitialized resource in Skia.</li>
+	    <li>Medium CVE-2026-147879: Buffer overflow in DevTools.</li>
+	    <li>Medium CVE-2026-147918: UI misrepresentation in Browser.</li>
+	    <li>Medium CVE-2026-148028: Incorrect reference resolution in Metrics.</li>
+	    <li>Medium CVE-2026-147904: Information leak in HTML.</li>
+	    <li>Medium CVE-2026-148122: Incorrect authorization in UI.</li>
+	    <li>Medium CVE-2026-148084: Integer overflow in Partition.</li>
+	    <li>Medium CVE-2026-148013: Incorrect authorization in Bindings.</li>
+	    <li>Medium CVE-2026-148099: Information leak in Editing.</li>
+	    <li>Medium CVE-2026-148074: Observable discrepancy in MediaRecording.</li>
+	    <li>Medium CVE-2026-148029: Use after free in Printing.</li>
+	    <li>Medium CVE-2026-147999: Uninitialized resource in Skia.</li>
+	    <li>Medium CVE-2026-148002: Use after free in Network.</li>
+	    <li>Medium CVE-2026-148042: Incorrect authorization in Extensions.</li>
+	    <li>Medium CVE-2026-148035: UI misrepresentation in PageInfo.</li>
+	    <li>Medium CVE-2026-147963: Use after free in Desktop.</li>
+	    <li>Medium CVE-2026-147865: Improper control of a resource through its lifetime in Skia.</li>
+	    <li>Medium CVE-2026-148069: Improper input validation in Network.</li>
+	    <li>Medium CVE-2026-148005: Use after free in Paint.</li>
+	    <li>Medium CVE-2026-147991: Improper input validation in Sync.</li>
+	    <li>Medium CVE-2026-147971: Uninitialized resource in Skia.</li>
+	    <li>Medium CVE-2026-147883: Incorrect reference resolution in DevTools.</li>
+	    <li>Medium CVE-2026-148059: Type confusion in V8.</li>
+	    <li>Medium CVE-2026-147924: Information leak in MediaRecording.</li>
+	    <li>Medium CVE-2026-148050: Missing authorization in Updater.</li>
+	    <li>Medium CVE-2026-147886: Missing authorization in Headless.</li>
+	    <li>Medium CVE-2026-147995: Use after free in PDFium.</li>
+	    <li>Medium CVE-2026-147983: Information leak in Animation.</li>
+	    <li>Medium CVE-2026-148010: UI misrepresentation in SVG.</li>
+	    <li>Medium CVE-2026-147899: Incorrect authorization in Glic.</li>
+	    <li>Medium CVE-2026-147870: Use after free in Images.</li>
+	    <li>Medium CVE-2026-147920: Use after free in Device.</li>
+	    <li>Medium CVE-2026-147877: Use after free in Media.</li>
+	    <li>Medium CVE-2026-148110: Improper input validation in ContentSecurityPolicy.</li>
+	    <li>Medium CVE-2026-147921: Use after free in Autofill.</li>
+	    <li>Medium CVE-2026-147979: Improper state validation in Canvas.</li>
+	    <li>Medium CVE-2026-148100: Buffer overflow in CrashReporting.</li>
+	    <li>Medium CVE-2026-147997: Improper state validation in WebRTC.</li>
+	    <li>Medium CVE-2026-148049: Use after free in Google Lens.</li>
+	    <li>Medium CVE-2026-147909: Use after free in Google Lens.</li>
+	    <li>Low CVE-2026-147929: Improper neutralization of special elements in output used by a downstream component in Printing.</li>
+	    <li>Low CVE-2026-148022: Improper input validation in Cookies.</li>
+	    <li>Low CVE-2026-147944: Incorrect authorization in Interstitials.</li>
+	    <li>Low CVE-2026-147917: Confused deputy in Network.</li>
+	    <li>Low CVE-2026-148092: Missing authorization in Popover.</li>
+	    <li>Low CVE-2026-148072: Incorrect authorization in FileSystem.</li>
+	    <li>Low CVE-2026-147861: Incorrect authorization in Network.</li>
+	    <li>Low CVE-2026-147935: Race condition in Autofill.</li>
+	    <li>Low CVE-2026-148064: Privilege elevation in Mobile.</li>
+	    <li>Low CVE-2026-147934: Information leak in Prefetch.</li>
+	    <li>Low CVE-2026-148060: Type confusion in V8.</li>
+	    <li>Low CVE-2026-147977: Missing authorization in SplitView.</li>
+	    <li>Low CVE-2026-147887: Incorrect reference resolution in DevTools.</li>
+	    <li>Low CVE-2026-148006: Out of bounds read in Instrumentation.</li>
+	    <li>Low CVE-2026-147990: Missing authorization in Enterprise.</li>
+	    <li>Low CVE-2026-148025: Confused deputy in Proxy.</li>
+	    <li>Low CVE-2026-148123: Improper certificate validation in HTTP2.</li>
+	    <li>Low CVE-2026-147867: Incorrect authorization in DevTools.</li>
+	    <li>Low CVE-2026-147901: Privilege elevation in Sandbox.</li>
+	    <li>Low CVE-2026-147889: Incorrect authorization in Bindings.</li>
+	    <li>Low CVE-2026-147968: Incorrect authorization in DevTools.</li>
+	    <li>Low CVE-2026-148015: Race condition in WebAppInstalls.</li>
+	    <li>Low CVE-2026-148119: Missing authorization in Chromecast.</li>
+	    <li>Low CVE-2026-147893: Incorrect authorization in DevTools.</li>
+	    <li>Low CVE-2026-148046: Confused deputy in Media.</li>
+	    <li>Low CVE-2026-147946: UI misrepresentation in Payments.</li>
+	    <li>Low CVE-2026-147872: Incorrect authorization in DevTools.</li>
+	    <li>Low CVE-2026-148043: Inappropriate implementation in Browser.</li>
+	    <li>Low CVE-2026-147948: Observable discrepancy in Privacy.</li>
+	    <li>Low CVE-2026-148070: Missing authorization in Frames.</li>
+	    <li>Low CVE-2026-147978: Race condition in Extensions.</li>
+	    <li>Low CVE-2026-147923: Missing authorization in Passwords.</li>
+	    <li>Low CVE-2026-147958: Incorrect authorization in Interstitials.</li>
+	    <li>Low CVE-2026-148118: UI misrepresentation in Browser.</li>
+	    <li>Low CVE-2026-148034: Use after free in Input.</li>
+	    <li>Low CVE-2026-147957: Incorrect authorization in Modularization.</li>
+	    <li>Low CVE-2026-147949: Incorrect authorization in WebView.</li>
+	    <li>Low CVE-2026-148001: Improper state validation in V8.</li>
+	    <li>Low CVE-2026-147868: Use after free in PDFium.</li>
+	    <li>Low CVE-2026-148021: Incorrect authorization in Autofill.</li>
+	    <li>Low CVE-2026-148054: Use after free in Video.</li>
+	    <li>Low CVE-2026-148087: Incorrect authorization in Browser.</li>
+	    <li>Low CVE-2026-148104: Incorrect authorization in Core.</li>
+	    <li>Low CVE-2026-148063: Observable discrepancy in Animation.</li>
+	    <li>Low CVE-2026-147869: Incorrect authorization in Network.</li>
+	    <li>Low CVE-2026-148014: Incorrect authorization in Autofill.</li>
+	    <li>Low CVE-2026-147974: UI misrepresentation in Browser.</li>
+	    <li>Low CVE-2026-148047: Use after free in Media.</li>
+	    <li>Low CVE-2026-148067: Out of bounds read in V8.</li>
+	    <li>Low CVE-2026-147908: Information leak in Autofill.</li>
+	    <li>Low CVE-2026-147902: Concurrent execution using shared resource with improper synchronization in V8.</li>
+	    <li>Low CVE-2026-147985: Out of bounds read in Instrumentation.</li>
+	    <li>Low CVE-2026-148079: Use after free in Notifications.</li>
+	    <li>Low CVE-2026-147888: Race condition in V8.</li>
+	    <li>Low CVE-2026-148019: Missing authorization in Autofill.</li>
+	    <li>Low CVE-2026-148090: Missing authorization in Canvas.</li>
+	    <li>Low CVE-2026-147981: Missing authorization in Actor.</li>
+	    <li>Low CVE-2026-148111: UI misrepresentation in Payments.</li>
+	    <li>Low CVE-2026-148058: Use after free in Network.</li>
+	    <li>Low CVE-2026-148027: Buffer overflow in PDFium.</li>
+	    <li>Low CVE-2026-147859: Missing authorization in Core.</li>
+	    <li>Low CVE-2026-148082: UI misrepresentation in Browser.</li>
+	    <li>Low CVE-2026-147925: Race condition in Views.</li>
+	    <li>Low CVE-2026-148055: Improper output encoding in Navigation.</li>
+	    <li>Low CVE-2026-147914: Privilege elevation in Core.</li>
+	    <li>Low CVE-2026-147912: Out of bounds read in Fonts.</li>
+	    <li>Low CVE-2026-148018: Privilege elevation in FreezeDriedTabs.</li>
+	 </ul>
+       </blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-147933</cvename>
+      <cvename>CVE-2026-148045</cvename>
+      <cvename>CVE-2026-147989</cvename>
+      <cvename>CVE-2026-147913</cvename>
+      <cvename>CVE-2026-147937</cvename>
+      <cvename>CVE-2026-147970</cvename>
+      <cvename>CVE-2026-147976</cvename>
+      <cvename>CVE-2026-148031</cvename>
+      <cvename>CVE-2026-147961</cvename>
+      <cvename>CVE-2026-147941</cvename>
+      <cvename>CVE-2026-148039</cvename>
+      <cvename>CVE-2026-147973</cvename>
+      <cvename>CVE-2026-147994</cvename>
+      <cvename>CVE-2026-148103</cvename>
+      <cvename>CVE-2026-148023</cvename>
+      <cvename>CVE-2026-148017</cvename>
+      <cvename>CVE-2026-147866</cvename>
+      <cvename>CVE-2026-147915</cvename>
+      <cvename>CVE-2026-147894</cvename>
+      <cvename>CVE-2026-148112</cvename>
+      <cvename>CVE-2026-147864</cvename>
+      <cvename>CVE-2026-147857</cvename>
+      <cvename>CVE-2026-148096</cvename>
+      <cvename>CVE-2026-148114</cvename>
+      <cvename>CVE-2026-148036</cvename>
+      <cvename>CVE-2026-148106</cvename>
+      <cvename>CVE-2026-147884</cvename>
+      <cvename>CVE-2026-148048</cvename>
+      <cvename>CVE-2026-147945</cvename>
+      <cvename>CVE-2026-148066</cvename>
+      <cvename>CVE-2026-148077</cvename>
+      <cvename>CVE-2026-148116</cvename>
+      <cvename>CVE-2026-148120</cvename>
+      <cvename>CVE-2026-147874</cvename>
+      <cvename>CVE-2026-147881</cvename>
+      <cvename>CVE-2026-147922</cvename>
+      <cvename>CVE-2026-148012</cvename>
+      <cvename>CVE-2026-147930</cvename>
+      <cvename>CVE-2026-148062</cvename>
+      <cvename>CVE-2026-147947</cvename>
+      <cvename>CVE-2026-148007</cvename>
+      <cvename>CVE-2026-147969</cvename>
+      <cvename>CVE-2026-147910</cvename>
+      <cvename>CVE-2026-147871</cvename>
+      <cvename>CVE-2026-148009</cvename>
+      <cvename>CVE-2026-148033</cvename>
+      <cvename>CVE-2026-147926</cvename>
+      <cvename>CVE-2026-147895</cvename>
+      <cvename>CVE-2026-147882</cvename>
+      <cvename>CVE-2026-147907</cvename>
+      <cvename>CVE-2026-147987</cvename>
+      <cvename>CVE-2026-148037</cvename>
+      <cvename>CVE-2026-148121</cvename>
+      <cvename>CVE-2026-148038</cvename>
+      <cvename>CVE-2026-148091</cvename>
+      <cvename>CVE-2026-148030</cvename>
+      <cvename>CVE-2026-148081</cvename>
+      <cvename>CVE-2026-147955</cvename>
+      <cvename>CVE-2026-148024</cvename>
+      <cvename>CVE-2026-147965</cvename>
+      <cvename>CVE-2026-147856</cvename>
+      <cvename>CVE-2026-148108</cvename>
+      <cvename>CVE-2026-147916</cvename>
+      <cvename>CVE-2026-147852</cvename>
+      <cvename>CVE-2026-147905</cvename>
+      <cvename>CVE-2026-147863</cvename>
+      <cvename>CVE-2026-148093</cvename>
+      <cvename>CVE-2026-147996</cvename>
+      <cvename>CVE-2026-147873</cvename>
+      <cvename>CVE-2026-147998</cvename>
+      <cvename>CVE-2026-147993</cvename>
+      <cvename>CVE-2026-148117</cvename>
+      <cvename>CVE-2026-147878</cvename>
+      <cvename>CVE-2026-147980</cvename>
+      <cvename>CVE-2026-148052</cvename>
+      <cvename>CVE-2026-148083</cvename>
+      <cvename>CVE-2026-148097</cvename>
+      <cvename>CVE-2026-147862</cvename>
+      <cvename>CVE-2026-147885</cvename>
+      <cvename>CVE-2026-148071</cvename>
+      <cvename>CVE-2026-148016</cvename>
+      <cvename>CVE-2026-148085</cvename>
+      <cvename>CVE-2026-147960</cvename>
+      <cvename>CVE-2026-147927</cvename>
+      <cvename>CVE-2026-148032</cvename>
+      <cvename>CVE-2026-148105</cvename>
+      <cvename>CVE-2026-147911</cvename>
+      <cvename>CVE-2026-148080</cvename>
+      <cvename>CVE-2026-148109</cvename>
+      <cvename>CVE-2026-148078</cvename>
+      <cvename>CVE-2026-148107</cvename>
+      <cvename>CVE-2026-148051</cvename>
+      <cvename>CVE-2026-147890</cvename>
+      <cvename>CVE-2026-147938</cvename>
+      <cvename>CVE-2026-147903</cvename>
+      <cvename>CVE-2026-148088</cvename>
+      <cvename>CVE-2026-148115</cvename>
+      <cvename>CVE-2026-147952</cvename>
+      <cvename>CVE-2026-148089</cvename>
+      <cvename>CVE-2026-147982</cvename>
+      <cvename>CVE-2026-147966</cvename>
+      <cvename>CVE-2026-148124</cvename>
+      <cvename>CVE-2026-148125</cvename>
+      <cvename>CVE-2026-147984</cvename>
+      <cvename>CVE-2026-147931</cvename>
+      <cvename>CVE-2026-148026</cvename>
+      <cvename>CVE-2026-147855</cvename>
+      <cvename>CVE-2026-147972</cvename>
+      <cvename>CVE-2026-147975</cvename>
+      <cvename>CVE-2026-147967</cvename>
+      <cvename>CVE-2026-147940</cvename>
+      <cvename>CVE-2026-148102</cvename>
+      <cvename>CVE-2026-147954</cvename>
+      <cvename>CVE-2026-148056</cvename>
+      <cvename>CVE-2026-147962</cvename>
+      <cvename>CVE-2026-148076</cvename>
+      <cvename>CVE-2026-148044</cvename>
+      <cvename>CVE-2026-147956</cvename>
+      <cvename>CVE-2026-148061</cvename>
+      <cvename>CVE-2026-148040</cvename>
+      <cvename>CVE-2026-147897</cvename>
+      <cvename>CVE-2026-147876</cvename>
+      <cvename>CVE-2026-147880</cvename>
+      <cvename>CVE-2026-147858</cvename>
+      <cvename>CVE-2026-148011</cvename>
+      <cvename>CVE-2026-147896</cvename>
+      <cvename>CVE-2026-148065</cvename>
+      <cvename>CVE-2026-148086</cvename>
+      <cvename>CVE-2026-147854</cvename>
+      <cvename>CVE-2026-147928</cvename>
+      <cvename>CVE-2026-148075</cvename>
+      <cvename>CVE-2026-148041</cvename>
+      <cvename>CVE-2026-147898</cvename>
+      <cvename>CVE-2026-147919</cvename>
+      <cvename>CVE-2026-147892</cvename>
+      <cvename>CVE-2026-147860</cvename>
+      <cvename>CVE-2026-147959</cvename>
+      <cvename>CVE-2026-148053</cvename>
+      <cvename>CVE-2026-147988</cvename>
+      <cvename>CVE-2026-148003</cvename>
+      <cvename>CVE-2026-148073</cvename>
+      <cvename>CVE-2026-147943</cvename>
+      <cvename>CVE-2026-147932</cvename>
+      <cvename>CVE-2026-148057</cvename>
+      <cvename>CVE-2026-147942</cvename>
+      <cvename>CVE-2026-147950</cvename>
+      <cvename>CVE-2026-147891</cvename>
+      <cvename>CVE-2026-147951</cvename>
+      <cvename>CVE-2026-148020</cvename>
+      <cvename>CVE-2026-147875</cvename>
+      <cvename>CVE-2026-147853</cvename>
+      <cvename>CVE-2026-148094</cvename>
+      <cvename>CVE-2026-147953</cvename>
+      <cvename>CVE-2026-148101</cvename>
+      <cvename>CVE-2026-148095</cvename>
+      <cvename>CVE-2026-147906</cvename>
+      <cvename>CVE-2026-148000</cvename>
+      <cvename>CVE-2026-148004</cvename>
+      <cvename>CVE-2026-147936</cvename>
+      <cvename>CVE-2026-148008</cvename>
+      <cvename>CVE-2026-148098</cvename>
+      <cvename>CVE-2026-147964</cvename>
+      <cvename>CVE-2026-147986</cvename>
+      <cvename>CVE-2026-147939</cvename>
+      <cvename>CVE-2026-148068</cvename>
+      <cvename>CVE-2026-147900</cvename>
+      <cvename>CVE-2026-147992</cvename>
+      <cvename>CVE-2026-147879</cvename>
+      <cvename>CVE-2026-147918</cvename>
+      <cvename>CVE-2026-148028</cvename>
+      <cvename>CVE-2026-147904</cvename>
+      <cvename>CVE-2026-148122</cvename>
+      <cvename>CVE-2026-148084</cvename>
+      <cvename>CVE-2026-148013</cvename>
+      <cvename>CVE-2026-148099</cvename>
+      <cvename>CVE-2026-148074</cvename>
+      <cvename>CVE-2026-148029</cvename>
+      <cvename>CVE-2026-147999</cvename>
+      <cvename>CVE-2026-148002</cvename>
+      <cvename>CVE-2026-148042</cvename>
+      <cvename>CVE-2026-148035</cvename>
+      <cvename>CVE-2026-147963</cvename>
+      <cvename>CVE-2026-147865</cvename>
+      <cvename>CVE-2026-148069</cvename>
+      <cvename>CVE-2026-148005</cvename>
+      <cvename>CVE-2026-147991</cvename>
+      <cvename>CVE-2026-147971</cvename>
+      <cvename>CVE-2026-147883</cvename>
+      <cvename>CVE-2026-148059</cvename>
+      <cvename>CVE-2026-147924</cvename>
+      <cvename>CVE-2026-148050</cvename>
+      <cvename>CVE-2026-147886</cvename>
+      <cvename>CVE-2026-147995</cvename>
+      <cvename>CVE-2026-147983</cvename>
+      <cvename>CVE-2026-148010</cvename>
+      <cvename>CVE-2026-147899</cvename>
+      <cvename>CVE-2026-147870</cvename>
+      <cvename>CVE-2026-147920</cvename>
+      <cvename>CVE-2026-147877</cvename>
+      <cvename>CVE-2026-148110</cvename>
+      <cvename>CVE-2026-147921</cvename>
+      <cvename>CVE-2026-147979</cvename>
+      <cvename>CVE-2026-148100</cvename>
+      <cvename>CVE-2026-147997</cvename>
+      <cvename>CVE-2026-148049</cvename>
+      <cvename>CVE-2026-147909</cvename>
+      <cvename>CVE-2026-147929</cvename>
+      <cvename>CVE-2026-148022</cvename>
+      <cvename>CVE-2026-147944</cvename>
+      <cvename>CVE-2026-147917</cvename>
+      <cvename>CVE-2026-148092</cvename>
+      <cvename>CVE-2026-148072</cvename>
+      <cvename>CVE-2026-147861</cvename>
+      <cvename>CVE-2026-147935</cvename>
+      <cvename>CVE-2026-148064</cvename>
+      <cvename>CVE-2026-147934</cvename>
+      <cvename>CVE-2026-148060</cvename>
+      <cvename>CVE-2026-147977</cvename>
+      <cvename>CVE-2026-147887</cvename>
+      <cvename>CVE-2026-148006</cvename>
+      <cvename>CVE-2026-147990</cvename>
+      <cvename>CVE-2026-148025</cvename>
+      <cvename>CVE-2026-148123</cvename>
+      <cvename>CVE-2026-147867</cvename>
+      <cvename>CVE-2026-147901</cvename>
+      <cvename>CVE-2026-147889</cvename>
+      <cvename>CVE-2026-147968</cvename>
+      <cvename>CVE-2026-148015</cvename>
+      <cvename>CVE-2026-148119</cvename>
+      <cvename>CVE-2026-147893</cvename>
+      <cvename>CVE-2026-148046</cvename>
+      <cvename>CVE-2026-147946</cvename>
+      <cvename>CVE-2026-147872</cvename>
+      <cvename>CVE-2026-148043</cvename>
+      <cvename>CVE-2026-147948</cvename>
+      <cvename>CVE-2026-148070</cvename>
+      <cvename>CVE-2026-147978</cvename>
+      <cvename>CVE-2026-147923</cvename>
+      <cvename>CVE-2026-147958</cvename>
+      <cvename>CVE-2026-148118</cvename>
+      <cvename>CVE-2026-148034</cvename>
+      <cvename>CVE-2026-147957</cvename>
+      <cvename>CVE-2026-147949</cvename>
+      <cvename>CVE-2026-148001</cvename>
+      <cvename>CVE-2026-147868</cvename>
+      <cvename>CVE-2026-148021</cvename>
+      <cvename>CVE-2026-148054</cvename>
+      <cvename>CVE-2026-148087</cvename>
+      <cvename>CVE-2026-148104</cvename>
+      <cvename>CVE-2026-148063</cvename>
+      <cvename>CVE-2026-147869</cvename>
+      <cvename>CVE-2026-148014</cvename>
+      <cvename>CVE-2026-147974</cvename>
+      <cvename>CVE-2026-148047</cvename>
+      <cvename>CVE-2026-148067</cvename>
+      <cvename>CVE-2026-147908</cvename>
+      <cvename>CVE-2026-147902</cvename>
+      <cvename>CVE-2026-147985</cvename>
+      <cvename>CVE-2026-148079</cvename>
+      <cvename>CVE-2026-147888</cvename>
+      <cvename>CVE-2026-148019</cvename>
+      <cvename>CVE-2026-148090</cvename>
+      <cvename>CVE-2026-147981</cvename>
+      <cvename>CVE-2026-148111</cvename>
+      <cvename>CVE-2026-148058</cvename>
+      <cvename>CVE-2026-148027</cvename>
+      <cvename>CVE-2026-147859</cvename>
+      <cvename>CVE-2026-148082</cvename>
+      <cvename>CVE-2026-147925</cvename>
+      <cvename>CVE-2026-148055</cvename>
+      <cvename>CVE-2026-147914</cvename>
+      <cvename>CVE-2026-147912</cvename>
+      <cvename>CVE-2026-148018</cvename>
+      <url>https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-08</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="d0f36a56-f3b8-11f1-8477-3c7c3fba4204">
     <topic>p5-TimeDate -- Denial of Service via crafted timezone string</topic>
     <affects>
