@@ -1,0 +1,8 @@
+Pi is a minimal, extensible coding agent for the terminal.  It works
+with many model providers, including Anthropic, OpenAI, Google and
+Amazon Bedrock.
+
+Pi is customized with extensions, skills, prompt templates and themes,
+which can be bundled as Pi packages and shared via npm or git.  Besides
+the interactive terminal UI it offers print and JSON modes for
+automation and an RPC mode for control from other programs.

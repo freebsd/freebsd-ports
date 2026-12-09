@@ -438,6 +438,7 @@
     SUBDIR += php84-calendar
     SUBDIR += php85-calendar
     SUBDIR += php86-calendar
+    SUBDIR += pi-coding-agent
     SUBDIR += picoclaw
     SUBDIR += pinfo
     SUBDIR += pipe
