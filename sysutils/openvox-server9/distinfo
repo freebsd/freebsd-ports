@@ -1,5 +1,5 @@
-TIMESTAMP = 1793736624
-SHA256 (openvox-server-9.2.0.tar.gz) = 1cdae9f6344a9b8aac3e98da9b9c7c8eaaff690fb22178504aba2872448583c0
-SIZE (openvox-server-9.2.0.tar.gz) = 76976234
+TIMESTAMP = 1796767798
+SHA256 (openvox-server-9.3.0.tar.gz) = 189de6f7bc560ae3abd8a4826926ffbcca21e39d3d66f5f05d709d4061ef9470
+SIZE (openvox-server-9.3.0.tar.gz) = 77627837
 SHA256 (json-2.21.2-java.gem) = f01521cd90639cc26b63040fb00d2b949f18f41ecaab5c82b02fb31d0b8b736c
 SIZE (json-2.21.2-java.gem) = 143360
