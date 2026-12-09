@@ -1,3 +1,3 @@
-TIMESTAMP = 1796404637
-SHA256 (opentelemetry_instrumentation_asgi-0.66b3.tar.gz) = ebc0fcbbc51e2cc6946b68e2ea8fdd85d7aa439d3dca01aad34b997f362b4559
-SIZE (opentelemetry_instrumentation_asgi-0.66b3.tar.gz) = 26177
+TIMESTAMP = 1796505744
+SHA256 (opentelemetry_instrumentation_asgi-0.67b1.tar.gz) = 0e3454a7c3a7e689826031965446b21c5110cd701b6f85250e8af140283732cc
+SIZE (opentelemetry_instrumentation_asgi-0.67b1.tar.gz) = 29984

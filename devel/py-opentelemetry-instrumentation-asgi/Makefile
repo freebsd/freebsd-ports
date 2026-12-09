@@ -1,9 +1,9 @@
 PORTNAME=	opentelemetry-instrumentation-asgi
-PORTVERSION=	0.66b3
+DISTVERSION=	0.67b1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	opentelemetry_instrumentation_asgi-${PORTVERSION}
+DISTNAME=	opentelemetry_instrumentation_asgi-${DISTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	ASGI instrumentation for OpenTelemetry
