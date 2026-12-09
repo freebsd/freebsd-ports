@@ -1,9 +1,9 @@
 PORTNAME=	opentelemetry-exporter-http-transport
-PORTVERSION=	0.66b3
+DISTVERSION=	0.67b1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	opentelemetry_exporter_http_transport-${PORTVERSION}
+DISTNAME=	opentelemetry_exporter_http_transport-${DISTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	OpenTelemetry Exporters HTTP transport
