@@ -1,5 +1,5 @@
 PORTNAME=	spiritvnc
-PORTVERSION=	0.6.5
+PORTVERSION=	0.8.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	net
 
@@ -17,11 +17,14 @@ LIB_DEPENDS=	libfltk.so:x11-toolkits/fltk \
 
 USES=		gmake jpeg pkgconfig xorg
 USE_GITHUB=	yes
-USE_XORG=	x11 xcursor xext xfixes xft xinerama xpm xrender
+USE_XORG=	x11 xcursor xfixes xft xinerama xrender
 
 GH_ACCOUNT=	willbprog127
 GH_PROJECT=	${PORTNAME}-fltk-no-libssh2
 
 PLIST_FILES=	bin/${PORTNAME}
+
+post-patch:
+	@${REINPLACE_CMD} -e '/#include/s,<Fl,<FL,' ${WRKSRC}/src/app.h
 
 .include <bsd.port.mk>

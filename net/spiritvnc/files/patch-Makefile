@@ -1,27 +1,27 @@
---- Makefile.orig	2023-12-14 21:25:00 UTC
+--- Makefile.orig	2026-07-22 06:04:01 UTC
 +++ Makefile
 @@ -1,5 +1,5 @@
- CC       =  c++
--CFLAGS   =  -O2 -Wall -Wunused -lpthread $(shell fltk-config --use-images --cxxflags --ldflags) \
-+CFLAGS  += -Wall -Wunused -lpthread $(shell fltk-config --use-images --cxxflags --ldflags) \
- 			--std=c++11 -finline-functions
- DEBUGFLGS=  -g -O0
- BINDIR   = /usr/local/bin
-@@ -10,6 +10,8 @@ LIBVNC   = $(shell pkg-config --cflags --libs libvnccl
- OSNAME   = $(shell uname -s)
- 
+ cc_cmd   = c++
+-cflags   = -O2 -Wall -Wunused -lpthread $(shell fltk-config --use-images --cxxflags --ldflags) --std=c++11 \
++cflags   = $(CXXFLAGS) -Wall -Wunused -lpthread $(shell fltk-config --use-images --cxxflags --ldflags) --std=c++11 \
+   -finline-functions -Wunused-variable -Wunused-function -Wpedantic
+ dbg_flgs = -g -O0
+ bindir   = /usr/local/bin
+@@ -9,6 +9,8 @@ pkgconf  = $(shell command -v pkg-config)
+ libvnc   = $(shell pkg-config --cflags --libs libvncclient libvncserver)
+ osname   = $(shell uname -s)
  
 +all: spiritvnc-fltk
 +
+ # make teh thing
  spiritvnc-fltk:
- 	@echo "Building on '$(OSNAME)'"
- 	@echo
-@@ -41,7 +43,7 @@ clean::
- 	rm -f $(TARGET)
+ 	@echo "Building on '$(osname)'"
+@@ -43,7 +45,7 @@ clean::
+ 	rm -f $(target)
  
  install:
--	install -c -s -o root -m 555 $(TARGET) $(BINDIR)
-+	$(BSD_INSTALL_PROGRAM) $(TARGET) $(DESTDIR)$(BINDIR)/spiritvnc
+-	install -c -s -o root -m 555 $(target) $(bindir)
++	$(BSD_INSTALL_PROGRAM) $(target) $(DESTDIR)$(PREFIX)/bin/spiritvnc
  	@echo
  
  uninstall:
