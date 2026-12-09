@@ -1,6 +1,5 @@
 PORTNAME=	openvoxdb
-DISTVERSION=	9.2.1
-PORTREVISION=	1
+DISTVERSION=	9.3.0
 CATEGORIES=	databases java
 MASTER_SITES=	https://artifacts.voxpupuli.org/${PORTNAME}/${DISTVERSION:S/-/~/}/
 PKGNAMESUFFIX=	9
