@@ -1,0 +1,7 @@
+goose is an open source, extensible AI agent that runs in the terminal.
+It goes beyond code suggestions: it can install, execute, edit and test
+with any LLM provider, including local models run through llama.cpp.
+
+goose is extended through the Model Context Protocol (MCP), can run
+recipes and scheduled jobs, and speaks the Agent Client Protocol (ACP)
+so editors can drive it.

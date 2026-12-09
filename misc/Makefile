@@ -199,6 +199,7 @@
     SUBDIR += gobuster
     SUBDIR += gollama
     SUBDIR += gone
+    SUBDIR += goose-cli
     SUBDIR += goplaces
     SUBDIR += gplink
     SUBDIR += gpsim
