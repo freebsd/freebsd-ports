@@ -1,9 +1,9 @@
 PORTNAME=	opentelemetry-instrumentation-dbapi
-PORTVERSION=	0.66b3
+DISTVERSION=	0.67b1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	opentelemetry_instrumentation_dbapi-${PORTVERSION}
+DISTNAME=	opentelemetry_instrumentation_dbapi-${DISTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	OpenTelemetry Database API instrumentation

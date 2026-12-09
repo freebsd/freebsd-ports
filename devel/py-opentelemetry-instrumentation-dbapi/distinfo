@@ -1,3 +1,3 @@
-TIMESTAMP = 1796404641
-SHA256 (opentelemetry_instrumentation_dbapi-0.66b3.tar.gz) = 12fc75da43841db40830cbd69636bc09ef2c9150f06167356ec973d7d1e1f920
-SIZE (opentelemetry_instrumentation_dbapi-0.66b3.tar.gz) = 19987
+TIMESTAMP = 1796505748
+SHA256 (opentelemetry_instrumentation_dbapi-0.67b1.tar.gz) = 3b1d7a1903d41be4b19f9db9ade62a5fdfc54515f8358826606bfda22280f497
+SIZE (opentelemetry_instrumentation_dbapi-0.67b1.tar.gz) = 21681
