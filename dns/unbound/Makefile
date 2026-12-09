@@ -1,6 +1,5 @@
 PORTNAME=	unbound
-DISTVERSION=	1.26.2
-PORTREVISION=	1
+DISTVERSION=	1.26.3
 CATEGORIES=	dns
 MASTER_SITES=	https://www.nlnetlabs.nl/downloads/unbound/
 
