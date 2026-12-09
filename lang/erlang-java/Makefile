@@ -15,9 +15,9 @@ LICENSE=	APACHE20
 RUN_DEPENDS=	erl:lang/erlang
 
 USES=		autoreconf:build cpe gmake java perl5
-USE_GITHUB=	yes
 CPE_VENDOR=	erlang
 CPE_PRODUCT=	erlang\/otp
+USE_GITHUB=	yes
 GH_PROJECT=	otp
 USE_PERL5=	build
 
