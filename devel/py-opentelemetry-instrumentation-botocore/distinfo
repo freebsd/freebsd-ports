@@ -1,3 +1,3 @@
-TIMESTAMP = 1796404639
-SHA256 (opentelemetry_instrumentation_botocore-0.66b3.tar.gz) = fd27c41cd145a890f1c903cbf1f8ae976cd1335c3738fb24ceae42a617d11bd5
-SIZE (opentelemetry_instrumentation_botocore-0.66b3.tar.gz) = 129128
+TIMESTAMP = 1796505746
+SHA256 (opentelemetry_instrumentation_botocore-0.67b1.tar.gz) = 1f06a878174017e8e167896ed7c2300e269c06284ade8d32b593323cc079712a
+SIZE (opentelemetry_instrumentation_botocore-0.67b1.tar.gz) = 130360
