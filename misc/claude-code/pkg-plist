@@ -5,6 +5,13 @@ lib/node_modules/@anthropic-ai/claude-code/audio-capture.js
 lib/node_modules/@anthropic-ai/claude-code/bun-ant-shim.cjs
 lib/node_modules/@anthropic-ai/claude-code/bun-polyfill.cjs
 lib/node_modules/@anthropic-ai/claude-code/chart.umd.min.js
+lib/node_modules/@anthropic-ai/claude-code/node_modules/@devm33/node-pty/build/Release/pty.node
+lib/node_modules/@anthropic-ai/claude-code/node_modules/@devm33/node-pty/lib/eventEmitter2.js
+lib/node_modules/@anthropic-ai/claude-code/node_modules/@devm33/node-pty/lib/index.js
+lib/node_modules/@anthropic-ai/claude-code/node_modules/@devm33/node-pty/lib/terminal.js
+lib/node_modules/@anthropic-ai/claude-code/node_modules/@devm33/node-pty/lib/unixTerminal.js
+lib/node_modules/@anthropic-ai/claude-code/node_modules/@devm33/node-pty/lib/utils.js
+lib/node_modules/@anthropic-ai/claude-code/node_modules/@devm33/node-pty/package.json
 lib/node_modules/@anthropic-ai/claude-code/cli
 lib/node_modules/@anthropic-ai/claude-code/clipboard-napi.js
 lib/node_modules/@anthropic-ai/claude-code/follow-dir-links.cjs

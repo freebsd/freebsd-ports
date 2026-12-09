@@ -21,6 +21,22 @@ const net = require('net');
 const crypto = require('crypto');
 const os = require('os');
 
+// node-pty is built and installed by the port to polyfill Bun.Terminal / Bun.spawn
+// terminal: for the background PTY host. Keep it optional: without it the bundle
+// still starts, but background sessions cannot create a real PTY.
+let nodePty;
+
+for (const spec of ['@devm33/node-pty', 'node-pty']) {
+	try {
+		nodePty = require(spec);
+		if (nodePty && typeof nodePty.spawn === 'function')
+			break;
+		nodePty = undefined;
+	} catch {
+		/* not installed or not loadable; keep looking */
+	}
+}
+
 // Bun.Image, from graphics/node-bun-image: Bun's own codec sources behind the
 // same chainable API, so the image parts of the bundle work rather than falling
 // back to sending an unresized original (or refusing one that is over the API
@@ -282,8 +298,11 @@ function bunSpawn(command, opts)
 		args = [];
 	}
 
-	// The PTY option is ignored: a real terminal is handled out of line,
-	// by the --bg-pty-host subprocess.
+	// When a Bun.Terminal is passed, use node-pty to spawn the process in a
+	// real PTY. This is what the --bg-pty-host subprocess needs.
+	if (opts.terminal && nodePty)
+		return (bunSpawnPty(exe, args, opts));
+
 	const spawnOpts = {
 		cwd: opts.cwd || process.cwd(),
 		env: opts.env || process.env,
@@ -336,6 +355,83 @@ function bunSpawn(command, opts)
 		unref: () => {
 			proc.unref();
 		},
+	};
+
+	exitedPromise.then((code) => {
+		result.exitCode = code;
+	});
+
+	return (result);
+}
+
+// Bun.spawn with a Bun.Terminal: use node-pty to run the child in a real PTY.
+function bunSpawnPty(exe, args, opts)
+{
+	const terminal = opts.terminal;
+	const cols = terminal._cols || 80;
+	const rows = terminal._rows || 24;
+	const cwd = opts.cwd || process.cwd();
+	const env = { ...(opts.env || process.env) };
+
+	if (!env.TERM)
+		env.TERM = 'xterm-256color';
+
+	let pty;
+
+	try {
+		pty = nodePty.spawn(exe, args, {
+			name: env.TERM,
+			cols,
+			rows,
+			cwd,
+			env,
+		});
+	} catch (e) {
+		return ({
+			pid: -1,
+			stdin: null,
+			stdout: null,
+			stderr: null,
+			exited: Promise.resolve(1),
+			exitCode: 1,
+			signalCode: null,
+			kill: () => {},
+			ref: () => {},
+			unref: () => {},
+		});
+	}
+
+	terminal._attach(pty);
+
+	let exitCode = null;
+	let signalCode = null;
+	let resolveExited;
+
+	const exitedPromise = new Promise((resolve) => {
+		resolveExited = resolve;
+	});
+
+	pty.onExit(({ exitCode: code, signal }) => {
+		exitCode = code;
+		signalCode = signal;
+		resolveExited(code ?? (signal ? 1 : 0));
+	});
+
+	const result = {
+		pid: pty.pid,
+		stdin: null,
+		stdout: null,
+		stderr: null,
+		exited: exitedPromise,
+		exitCode,
+		signalCode,
+		kill: (sig) => {
+			try {
+				pty.kill(sig);
+			} catch {}
+		},
+		ref: () => {},
+		unref: () => {},
 	};
 
 	exitedPromise.then((code) => {
@@ -718,15 +814,51 @@ class BunTranspiler {
 	}
 }
 
-// Bun.Terminal - stub. The real PTY runs in the --bg-pty-host subprocess.
+// Bun.Terminal - backed by node-pty when available. The --bg-pty-host
+// subprocess creates one of these and passes it to Bun.spawn as the
+// terminal: option; the resulting PTY is what the background worker runs in.
 class BunTerminal {
-	constructor(_opts) {
-		this._buf = [];
+	constructor(opts) {
+		opts = opts || {};
+		this._cols = opts.cols || 80;
+		this._rows = opts.rows || 24;
+		this._data = opts.data;
+		this._pty = null;
+	}
+	_attach(pty) {
+		this._pty = pty;
+		pty.onData((data) => {
+			if (!this._data)
+				return;
+			const buf = Buffer.isBuffer(data) ? data : Buffer.from(String(data), 'utf8');
+
+			this._data(this, toArrayBuffer(buf));
+		});
 	}
 	write(data) {
-		process.stdout.write(data);
+		if (this._pty) {
+			try {
+				this._pty.write(data);
+			} catch {}
+		}
 	}
-	resize(_cols, _rows) {}
+	resize(cols, rows) {
+		this._cols = cols;
+		this._rows = rows;
+		if (this._pty) {
+			try {
+				this._pty.resize(cols, rows);
+			} catch {}
+		}
+	}
+	close() {
+		if (this._pty) {
+			try {
+				this._pty.kill();
+			} catch {}
+			this._pty = null;
+		}
+	}
 	get bufferedAmount() {
 		return (0);
 	}

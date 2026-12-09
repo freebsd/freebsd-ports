@@ -1,5 +1,6 @@
 PORTNAME=	claude-code
 DISTVERSION=	2.1.337 # last release that still ships JS code; later ones use Bun's AOT-compiled binary and contain no extractable JavaScript
+PORTREVISION=	1
 CATEGORIES=	misc # machine-learning
 # The linux-x64 package is fetched regardless of our own architecture,
 # because we extract the actual NodeJS code from it anyway.
@@ -22,13 +23,27 @@ LICENSE_PERMS_Proprietary=	dist-mirror pkg-mirror auto-accept
 
 # post-extract runs unhare to unpack the JS out of the Bun binary, so the
 # dependency has to be satisfied by the extract phase rather than the build one.
+FETCH_DEPENDS=	${LOCALBASE}/bin/jq:textproc/jq \
+		${LOCALBASE}/share/certs/ca-root-nss.crt:security/ca_root_nss
 EXTRACT_DEPENDS=${LOCALBASE}/bin/unhare:archivers/unhare
+BUILD_DEPENDS=	npm:www/npm
 RUN_DEPENDS=	${LOCALBASE}/bin/bash:shells/bash \
 		${LOCALBASE}/bin/rg:textproc/ripgrep
 
-USES=		cpe nodejs:run npm:npm,build
+USES=		cpe nodejs:run npm:npm,build pkgconfig python:build
 CPE_VENDOR=	anthropic
 CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
+
+# node-pty is needed to polyfill Bun.Terminal / Bun.spawn terminal: for the
+# background session PTY host. The upstream package uses these as Bun built-ins,
+# so they are not in the npm dependency tree; build the addon separately and
+# install it into the package's node_modules.
+NODE_PTY_NAME=		@devm33/node-pty
+NODE_PTY_VERSION=	1.0.9
+NODE_PTY_DISTFILE=	claude-code-node-pty-${NODE_PTY_VERSION}.tar.gz
+DISTFILES+=		${NODE_PTY_DISTFILE}
+
+NPMJS_FETCH_SCRIPT=	${PORTSDIR}/Tools/scripts/npmjs-fetch-with-dependencies.sh
 
 # Since 2.1.271 the Ink renderer builds its cell grid through
 # Bun.ant.CellSegmenter, an Anthropic-private Bun API that exists only inside
@@ -53,8 +68,6 @@ USE_GITHUB=	nodefault
 GH_TUPLE=	0Chencc:clawgod:${CLAWGOD_COMMIT}:clawgod
 
 WRKSRC=		${WRKDIR}/package
-NO_BUILD=	yes
-NO_ARCH=	yes
 
 OPTIONS_DEFINE=		USE_CURL_USER_AGENT
 OPTIONS_DEFAULT=	USE_CURL_USER_AGENT
@@ -79,6 +92,23 @@ SCRIPTS_ENV+=		EXTRACTED_JS=${EXTRACTED_JS} APPDIR=${APPDIR}
 NPM_EXTRACT_WRKSRC=	${EXTRACTED_JS}
 
 SUB_FILES=	claude
+
+pre-fetch:
+	@if ! [ -f ${DISTDIR}/${NODE_PTY_DISTFILE} ]; then \
+		${ECHO_MSG} "====> Fetching node-pty dependency tarball..."; \
+		${SETENV} TMPDIR=${WRKDIR} LOCALBASE=${LOCALBASE} ${NPMJS_FETCH_SCRIPT} \
+			${NODE_PTY_NAME} ${NODE_PTY_VERSION} \
+			${FILESDIR}/package-lock-node-pty.json \
+			${DISTDIR}/${NODE_PTY_DISTFILE}; \
+	fi
+
+do-build:
+	@${ECHO_MSG} "====> Building node-pty..."
+	@cd ${WRKDIR}/node-pty-${NODE_PTY_VERSION}/node_modules/${NODE_PTY_NAME} && \
+		${SETENV} HOME=${WRKDIR} PYTHON=${PYTHON_CMD} \
+			CFLAGS="-I${LOCALBASE}/include" \
+			CXXFLAGS="-I${LOCALBASE}/include" \
+			node-gyp rebuild --nodedir=${LOCALBASE} --python=${PYTHON_CMD}
 
 find-new-version:
 	@TAB=$$(printf '\t'); \
@@ -108,6 +138,25 @@ do-install:
 	# npm adds .bin shims for dependencies that also ship a CLI (semver, yaml).
 	# They are not on PATH here and the polyfill only needs the libraries.
 	@${RM} -r ${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/node_modules/.bin
+	# Install the node-pty addon built above so the bun-polyfill can implement
+	# Bun.Terminal / Bun.spawn terminal: for the background PTY host. Only the
+	# JS wrapper and the built .node are needed at runtime.
+	@${MKDIR} ${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/node_modules/@devm33/node-pty/lib
+	@${MKDIR} ${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/node_modules/@devm33/node-pty/build/Release
+	${INSTALL_DATA} ${WRKDIR}/node-pty-${NODE_PTY_VERSION}/node_modules/${NODE_PTY_NAME}/package.json \
+		${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/node_modules/@devm33/node-pty/package.json
+	${INSTALL_DATA} ${WRKDIR}/node-pty-${NODE_PTY_VERSION}/node_modules/${NODE_PTY_NAME}/lib/index.js \
+		${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/node_modules/@devm33/node-pty/lib/index.js
+	${INSTALL_DATA} ${WRKDIR}/node-pty-${NODE_PTY_VERSION}/node_modules/${NODE_PTY_NAME}/lib/unixTerminal.js \
+		${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/node_modules/@devm33/node-pty/lib/unixTerminal.js
+	${INSTALL_DATA} ${WRKDIR}/node-pty-${NODE_PTY_VERSION}/node_modules/${NODE_PTY_NAME}/lib/terminal.js \
+		${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/node_modules/@devm33/node-pty/lib/terminal.js
+	${INSTALL_DATA} ${WRKDIR}/node-pty-${NODE_PTY_VERSION}/node_modules/${NODE_PTY_NAME}/lib/utils.js \
+		${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/node_modules/@devm33/node-pty/lib/utils.js
+	${INSTALL_DATA} ${WRKDIR}/node-pty-${NODE_PTY_VERSION}/node_modules/${NODE_PTY_NAME}/lib/eventEmitter2.js \
+		${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/node_modules/@devm33/node-pty/lib/eventEmitter2.js
+	${INSTALL_PROGRAM} ${WRKDIR}/node-pty-${NODE_PTY_VERSION}/node_modules/${NODE_PTY_NAME}/build/Release/pty.node \
+		${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/node_modules/@devm33/node-pty/build/Release/pty.node
 	# undici ships the source of its documentation website -- 48 markdown files
 	# under docs/docs/ -- which no runtime path reads. The other dependencies
 	# ship a README and a licence, and those stay; this is a different thing.

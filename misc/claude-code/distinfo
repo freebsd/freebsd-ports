@@ -1,6 +1,8 @@
-TIMESTAMP = 1796701659
+TIMESTAMP = 1796849837
 SHA256 (claude-code-linux-x64-2.1.337.tgz) = 707ad7e061a871d06bb8bc6ef2d0b8ea9b75402b106bfc31fae0b3e0806740e9
 SIZE (claude-code-linux-x64-2.1.337.tgz) = 196161336
+SHA256 (claude-code-node-pty-1.0.9.tar.gz) = 0f7550a42239ed4deae3429cf1a568aba8683baa829ff40d7b0d3ae751323dd6
+SIZE (claude-code-node-pty-1.0.9.tar.gz) = 14897699
 SHA256 (claude-code-2.1.337-node-modules.tar.gz) = ecf3f7880178d2696ebe00ff9c47c4ead90bb2a40fd77ac52878e5e8a72ed0f2
 SIZE (claude-code-2.1.337-node-modules.tar.gz) = 817003
 SHA256 (0Chencc-clawgod-f9d2dcde3d2977f9015c9a7002b427b8453e8536_GH0.tar.gz) = 6a11c14af684944142073f45cc727fae7ed1cda0f9d0e0df248f5cc9f7b7d430
