@@ -5,6 +5,25 @@ they are unavoidable.
 You should get into the habit of checking this file for changes each time
 you update your ports collection, before attempting any port upgrades.
 
+29261208:
+  AFFECTS: open-motif users
+  AUTHOR: cy@FreeBSD.org
+
+  The default Motif has changed from x11-toolkits/open-motif to
+  x11-toolkits/thentenaar-motif. Some bugs and quirks have been either
+  fixed or rectified, i.e. editres support has been removed and now
+  provided by the Xmu library instead.
+
+  Users who wish to remain with open-motif must put WANT_OPEN_MOTIF=yes in
+  make.conf. It is not advised to place WANT_OPEN_MOTIF in a port's Makefile
+  as this will result in dependency conflicts.
+
+  Users of editors/nedit will need to put WANT_OPEN_MOTIF=yes in make.conf.
+
+  When switching from open-motif to thentenaar-motif, to the respecitive
+  -devel ports, or lesstif, all installed Motif ports must be rebuilt and
+  reinstalled.
+
 20261206:
   AFFECTS: users of net/xrdp
   AUTHOR: meta@FreeBSD.org
