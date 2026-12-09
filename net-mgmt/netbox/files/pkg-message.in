@@ -452,4 +452,30 @@ Then run following command:
 
 EOD
 }
+{ type: upgrade
+  maximum_version: 4.7.7
+  message: <<EOD
+The 4.7.7 release contains important changes regarding view permissions and
+resolving related objects.
+
+Related objects referenced by attributes (e.g. '{"site": {"slug": "dc1"}'}
+in a REST API serializer, or a "site.slug" column in a CSV import form) are
+now resolved with the view permissions of the requesting user.
+
+Custom scripts, plugins, and other code (e.g. management commands or "nbshell"
+sessions) which validate REST API serializers or CSV import forms outside a
+web request, including scripts run with commit disabled, must now supply the
+user:
+
+Include a request in the serializer context, or pass "user=" to the import form.
+Otherwise, these references fail with a validation error. References by numeric
+ID are unaffected.
+
+See following issues for details:
+
+* https://github.com/netbox-community/netbox/issues/23943
+* https://github.com/netbox-community/netbox/issues/23944
+
+EOD
+}
 ]

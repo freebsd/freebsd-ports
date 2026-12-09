@@ -121,6 +121,7 @@
 %%DATADIR%%/core/jobs.py
 %%DATADIR%%/core/management/__init__.py
 %%DATADIR%%/core/management/commands/__init__.py
+%%DATADIR%%/core/management/commands/makemessages.py
 %%DATADIR%%/core/management/commands/makemigrations.py
 %%DATADIR%%/core/management/commands/nbshell.py
 %%DATADIR%%/core/management/commands/rqworker.py
@@ -174,6 +175,7 @@
 %%DATADIR%%/core/tests/query_counts.json
 %%DATADIR%%/core/tests/test_api.py
 %%DATADIR%%/core/tests/test_changelog.py
+%%DATADIR%%/core/tests/test_changelog_replay.py
 %%DATADIR%%/core/tests/test_checks.py
 %%DATADIR%%/core/tests/test_data_backends.py
 %%DATADIR%%/core/tests/test_filtersets.py
@@ -325,6 +327,7 @@
 %%DATADIR%%/dcim/migrations/0249_interface_channels.py
 %%DATADIR%%/dcim/migrations/0250_cooling_infrastructure.py
 %%DATADIR%%/dcim/migrations/0251_fix_ltree_cascade_triggers.py
+%%DATADIR%%/dcim/migrations/0252_default_ordering_tiebreakers.py
 %%DATADIR%%/dcim/migrations/__init__.py
 %%DATADIR%%/dcim/migrations/initial_data/module_type_profiles/cpu.json
 %%DATADIR%%/dcim/migrations/initial_data/module_type_profiles/expansion_card.json
@@ -816,6 +819,7 @@
 %%DATADIR%%/extras/migrations/0143_event_rule_action_registry.py
 %%DATADIR%%/extras/migrations/0144_customfield_status.py
 %%DATADIR%%/extras/migrations/0145_taggeditem_object_id_bigint.py
+%%DATADIR%%/extras/migrations/0146_default_ordering_tiebreakers.py
 %%DATADIR%%/extras/migrations/__init__.py
 %%DATADIR%%/extras/models/__init__.py
 %%DATADIR%%/extras/models/configs.py
@@ -1758,6 +1762,7 @@
 %%DATADIR%%/tenancy/migrations/0025_ltree_paths.py
 %%DATADIR%%/tenancy/migrations/0026_consolidate_unique_constraints.py
 %%DATADIR%%/tenancy/migrations/0027_fix_ltree_cascade_triggers.py
+%%DATADIR%%/tenancy/migrations/0028_default_ordering_tiebreakers.py
 %%DATADIR%%/tenancy/migrations/__init__.py
 %%DATADIR%%/tenancy/models/__init__.py
 %%DATADIR%%/tenancy/models/contacts.py
@@ -1854,6 +1859,7 @@
 %%DATADIR%%/users/migrations/0014_users_token_v2.py
 %%DATADIR%%/users/migrations/0015_owner.py
 %%DATADIR%%/users/migrations/0016_default_ordering_indexes.py
+%%DATADIR%%/users/migrations/0017_default_ordering_tiebreakers.py
 %%DATADIR%%/users/migrations/__init__.py
 %%DATADIR%%/users/models/__init__.py
 %%DATADIR%%/users/models/owners.py
@@ -2011,6 +2017,7 @@
 %%DATADIR%%/utilities/testing/mixins.py
 %%DATADIR%%/utilities/testing/query_counts.py
 %%DATADIR%%/utilities/testing/tables.py
+%%DATADIR%%/utilities/testing/transactions.py
 %%DATADIR%%/utilities/testing/utils.py
 %%DATADIR%%/utilities/testing/views.py
 %%DATADIR%%/utilities/tests/__init__.py
@@ -2043,6 +2050,7 @@
 %%DATADIR%%/utilities/tests/test_serialization.py
 %%DATADIR%%/utilities/tests/test_string.py
 %%DATADIR%%/utilities/tests/test_templatetags.py
+%%DATADIR%%/utilities/tests/test_testing.py
 %%DATADIR%%/utilities/tests/test_utils.py
 %%DATADIR%%/utilities/tracking.py
 %%DATADIR%%/utilities/urls.py
@@ -2099,6 +2107,7 @@
 %%DATADIR%%/virtualization/migrations/0058_denormalization_triggers.py
 %%DATADIR%%/virtualization/migrations/0059_virtualmachine__config_context_data.py
 %%DATADIR%%/virtualization/migrations/0060_consolidate_unique_constraints.py
+%%DATADIR%%/virtualization/migrations/0061_default_ordering_tiebreakers.py
 %%DATADIR%%/virtualization/migrations/__init__.py
 %%DATADIR%%/virtualization/models/__init__.py
 %%DATADIR%%/virtualization/models/clusters.py
@@ -2158,6 +2167,7 @@
 %%DATADIR%%/vpn/migrations/0011_add_comments_to_organizationalmodel.py
 %%DATADIR%%/vpn/migrations/0012_default_ordering_indexes.py
 %%DATADIR%%/vpn/migrations/0013_consolidate_unique_constraints.py
+%%DATADIR%%/vpn/migrations/0014_default_ordering_tiebreakers.py
 %%DATADIR%%/vpn/migrations/__init__.py
 %%DATADIR%%/vpn/models/__init__.py
 %%DATADIR%%/vpn/models/crypto.py

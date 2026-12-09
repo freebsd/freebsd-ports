@@ -1,6 +1,6 @@
 PORTNAME=	netbox
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.7.6
+DISTVERSION=	4.7.7
 CATEGORIES=	net-mgmt python
 
 MAINTAINER=	kai@FreeBSD.org
@@ -23,9 +23,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 # - www/py-dj61-django-tables2
 # - www/py-dj61-djangorestframework
 #
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}django61>=6.1.3<6.2:www/py-django61@${PY_FLAVOR} \
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}django61>=6.1.4<6.2:www/py-django61@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}dj61-django-cors-headers>=4.9.0<5:www/py-dj61-django-cors-headers@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}dj61-django-debug-toolbar>=8.0.0<9:www/py-dj61-django-debug-toolbar@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}dj61-django-debug-toolbar>=8.0.0<10:www/py-dj61-django-debug-toolbar@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}dj61-django-filter>=26.2<27:www/py-dj61-django-filter@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}dj61-django-htmx>=1.29.0<2:www/py-dj61-django-htmx@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}dj61-django-mptt>=0.18.0<0.19:www/py-dj61-django-mptt@${PY_FLAVOR} \
