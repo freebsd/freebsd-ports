@@ -1,3 +1,97 @@
+  <vuln vid="ba4f5953-f3da-11f1-a1b3-4c526214c986">
+    <topic>Erlang/OTP -- multiple vulnerabilities in erts, compiler, ssh, public_key and ssl</topic>
+    <affects>
+      <package>
+	<name>erlang</name>
+	<range><lt>28.5.0.10,4</lt></range>
+      </package>
+      <package>
+	<name>erlang-runtime27</name>
+	<range><lt>27.3.4.21</lt></range>
+      </package>
+      <package>
+	<name>erlang-runtime28</name>
+	<range><lt>28.5.0.10</lt></range>
+      </package>
+      <package>
+	<name>erlang-runtime29</name>
+	<range><lt>29.2</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Erlang/OTP project reports:</p>
+	<blockquote cite="https://github.com/erlang/otp/security/advisories">
+	  <p>OTP 29.2, 28.5.0.10 and 27.3.4.21 fix the following
+	  issues:</p>
+	  <ul>
+	    <li>CVE-2026-128875: a bug in the packet parsing of
+	    inet_drv TCP sockets using {read_ahead,false}, some
+	    {packet,Type} options and/or a small {buffer,Size} could
+	    let a connecting peer crash the VM, or, for a server that
+	    sends back parts of the received data, perform a remote
+	    code execution attack.</li>
+	    <li>CVE-2026-133565: erlang:decode_packet/3 with packet
+	    type 4 and sizes close to UINT_MAX could return a broken
+	    binary exposing VM memory, exhaust memory, or crash the
+	    VM.  gen_tcp and ssl sockets using the corresponding
+	    options are also affected.</li>
+	    <li>CVE-2026-125415: the x86-64 JIT could let some binary
+	    matches with a skipped variable-size segment succeed when
+	    they should fail.</li>
+	    <li>CVE-2026-133560: the destructive update pass in the
+	    compiler has been disabled by default due to security
+	    risks.</li>
+	    <li>CVE-2026-116963: an SFTP server with the root option
+	    set followed symbolic links inside the root that pointed
+	    outside it, so clients could read, create, modify and
+	    delete files outside the root directory.</li>
+	    <li>CVE-2026-129343: public_key:pkix_path_validation/3 did
+	    not intersect the permitted name constraints of all CA
+	    certificates in a chain, so a subordinate CA could issue
+	    certificates for names it was constrained out of.  This
+	    also affected certificate verification in ssl.</li>
+	    <li>CVE-2026-130425: the signature algorithm identifier of
+	    a certificate, CRL or OCSP response was not checked
+	    against the signer's public key, so the
+	    signature_algs_cert and signature_algs options of ssl did
+	    not restrict ML-DSA, SLH-DSA and EdDSA parameter sets as
+	    intended in TLS 1.3.</li>
+	    <li>CVE-2026-123639: the fix for CVE-2026-58227 only
+	    mitigated the problem; an unordered certificate chain
+	    with extra certificates could still keep a TLS or DTLS
+	    handshake busy for minutes.</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-116963</cvename>
+      <cvename>CVE-2026-123639</cvename>
+      <cvename>CVE-2026-125415</cvename>
+      <cvename>CVE-2026-128875</cvename>
+      <cvename>CVE-2026-129343</cvename>
+      <cvename>CVE-2026-130425</cvename>
+      <cvename>CVE-2026-133560</cvename>
+      <cvename>CVE-2026-133565</cvename>
+      <url>https://github.com/erlang/otp/security/advisories/GHSA-3mmc-xjxm-qx9w</url>
+      <url>https://github.com/erlang/otp/security/advisories/GHSA-2h93-86rm-vw2c</url>
+      <url>https://github.com/erlang/otp/security/advisories/GHSA-w529-g9cj-9xcv</url>
+      <url>https://github.com/erlang/otp/security/advisories/GHSA-2vvw-vjfq-f59r</url>
+      <url>https://github.com/erlang/otp/security/advisories/GHSA-c27v-55x7-wfvf</url>
+      <url>https://github.com/erlang/otp/security/advisories/GHSA-89j7-9chq-5cc9</url>
+      <url>https://github.com/erlang/otp/security/advisories/GHSA-75q3-ppwc-2ghp</url>
+      <url>https://github.com/erlang/otp/security/advisories/GHSA-jg9p-6p65-g6mj</url>
+      <url>https://github.com/erlang/otp/releases/tag/OTP-29.2</url>
+      <url>https://github.com/erlang/otp/releases/tag/OTP-28.5.0.10</url>
+      <url>https://github.com/erlang/otp/releases/tag/OTP-27.3.4.21</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="e4a846e3-5dfe-4a1e-84a0-b008a2b8950b">
     <topic>chromium -- security fixes</topic>
     <affects>
