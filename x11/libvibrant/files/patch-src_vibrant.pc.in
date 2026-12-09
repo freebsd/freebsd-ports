@@ -1,0 +1,8 @@
+--- src/vibrant.pc.in.orig	2024-05-10 19:33:14 UTC
++++ src/vibrant.pc.in
+@@ -9,5 +9,4 @@ Libs: -L${libdir} -lvibrant -lm
+ 
+ Requires: x11 xrandr
+ Libs: -L${libdir} -lvibrant -lm
+-Libs.private: -lXNVCtrl
+ Cflags: -I${includedir}

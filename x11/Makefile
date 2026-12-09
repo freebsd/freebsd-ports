@@ -251,6 +251,7 @@
     SUBDIR += libmatekbd
     SUBDIR += libsx
     SUBDIR += libsynaptics
+    SUBDIR += libvibrant
     SUBDIR += libwacom
     SUBDIR += libwinpos
     SUBDIR += libxcb
