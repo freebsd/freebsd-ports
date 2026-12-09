@@ -1,9 +1,9 @@
 PORTNAME=	opentelemetry-instrumentation-tornado
-PORTVERSION=	0.66b3
+DISTVERSION=	0.67b1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	opentelemetry_instrumentation_tornado-${PORTVERSION}
+DISTNAME=	opentelemetry_instrumentation_tornado-${DISTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Tornado instrumentation for OpenTelemetry

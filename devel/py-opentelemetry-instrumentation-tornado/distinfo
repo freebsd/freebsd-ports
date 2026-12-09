@@ -1,3 +1,3 @@
-TIMESTAMP = 1796404663
-SHA256 (opentelemetry_instrumentation_tornado-0.66b3.tar.gz) = 2dd642a9b69c87aab9557cab48581e81a0e3294125cadacab7ec75a1599bf3d0
-SIZE (opentelemetry_instrumentation_tornado-0.66b3.tar.gz) = 24088
+TIMESTAMP = 1796505770
+SHA256 (opentelemetry_instrumentation_tornado-0.67b1.tar.gz) = 6c0ccd94704302863a944c875ae33729f4d877d9121c3da123223f3b7eb607ea
+SIZE (opentelemetry_instrumentation_tornado-0.67b1.tar.gz) = 26222
