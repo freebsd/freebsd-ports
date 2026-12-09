@@ -1,3 +1,93 @@
+  <vuln vid="9793212f-f41d-11f1-98c4-04421a04139e">
+    <topic>rsyslog -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>rsyslog</name>
+	<name>rsyslog-mysql</name>
+	<name>rsyslog-pgsql</name>
+	<range><lt>8.2612.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The rsyslog project reports:</p>
+	<blockquote cite="https://github.com/rsyslog/rsyslog/blob/v8.2612.1/ChangeLog">
+	  <ul>
+	    <li>omdtls: <code>tls.authmode="name"</code> and
+	    <code>"fingerprint"</code> validate the receiver certificate
+	    chain but do not bind the certificate to the expected name
+	    or fingerprint.  An attacker who can redirect DTLS traffic
+	    to a receiver with any certificate accepted by the
+	    configured CA may receive forwarded logs.</li>
+	    <li>imdtls: a remote client can stall the listener thread by
+	    leaving a DTLS handshake incomplete or a session idle,
+	    preventing other clients from being served.  A CA-signed
+	    client that is not a permitted peer can also bypass the
+	    <code>tls.permittedpeer</code> check by pacing the final
+	    handshake flight.</li>
+	    <li>imuxsock: with the special parser and
+	    <code>UseSysTimeStamp</code> enabled, a local sender can
+	    trigger an out-of-bounds write in the system-timestamp
+	    rewrite, and a separate one-byte out-of-bounds read in TAG
+	    parsing.</li>
+	    <li>A template that formats a crafted low-year RFC5424
+	    timestamp as a weekday name reads outside a 7-element
+	    array, allowing a remote, unauthenticated sender to crash
+	    rsyslogd.</li>
+	    <li>String and list templates with
+	    <code>option.json="on"</code> emit malformed JSON for
+	    field values consisting only of double quotes and
+	    backslashes.</li>
+	    <li>gtls driver: the <code>x509/name</code> check could take
+	    the text after a <code>CN=</code> sequence anywhere in the
+	    certificate subject, so a peer with a certificate from a
+	    trusted CA could be authenticated as any permitted peer
+	    name.</li>
+	    <li>Messages marked as discarded (for example by a UDP
+	    allowed-sender list with hostname or wildcard entries, or
+	    by parser errors) were still processed and written, allowing
+	    forged log entries and an out-of-bounds access that can
+	    crash rsyslogd.</li>
+	    <li>imklog: a second <code>&lt;PRI&gt;</code> inside kernel
+	    log text (e.g. in a process name) is trusted, letting a
+	    local user choose the facility and severity of
+	    kernel-tagged messages or have them dropped.  Control
+	    characters from kernel log text are also passed through
+	    unescaped, allowing terminal escape sequences to reach log
+	    files and terminals.</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-129829</cvename>
+      <cvename>CVE-2026-129830</cvename>
+      <cvename>CVE-2026-129836</cvename>
+      <cvename>CVE-2026-129837</cvename>
+      <cvename>CVE-2026-129839</cvename>
+      <cvename>CVE-2026-132145</cvename>
+      <cvename>CVE-2026-146717</cvename>
+      <cvename>CVE-2026-146718</cvename>
+      <cvename>CVE-2026-146723</cvename>
+      <cvename>CVE-2026-146724</cvename>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-xrxr-7942-54fr</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-jcrj-xmp8-8hqf</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-4chq-f2r9-5jp8</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-5pc2-f2v7-5w5p</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-cg8j-rwxh-vrg3</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-85fj-w7cw-38fv</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-gp9m-f4cv-wxvg</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-2j6x-gq6h-q426</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-vj8g-x55g-mp3x</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-pw82-9r22-hjqg</url>
+      <url>https://github.com/rsyslog/rsyslog/blob/v8.2612.1/ChangeLog</url>
+    </references>
+    <dates>
+      <discovery>2026-11-17</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="7151b390-f40f-11f1-98c4-04421a04139e">
     <topic>librelp -- multiple vulnerabilities</topic>
     <affects>
