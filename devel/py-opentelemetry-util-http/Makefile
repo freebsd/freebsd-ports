@@ -1,9 +1,9 @@
 PORTNAME=	opentelemetry-util-http
-PORTVERSION=	0.66b3
+DISTVERSION=	0.67b1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	opentelemetry_util_http-${PORTVERSION}
+DISTNAME=	opentelemetry_util_http-${DISTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Web util for OpenTelemetry
