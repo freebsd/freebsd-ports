@@ -1,9 +1,9 @@
 PORTNAME=	opentelemetry-instrumentation-urllib
-PORTVERSION=	0.66b3
+DISTVERSION=	0.67b1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	opentelemetry_instrumentation_urllib-${PORTVERSION}
+DISTNAME=	opentelemetry_instrumentation_urllib-${DISTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	OpenTelemetry urllib instrumentation
