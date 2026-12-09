@@ -1,9 +1,9 @@
 PORTNAME=	opentelemetry-exporter-credential-provider-gcp
-PORTVERSION=	0.66b3
+DISTVERSION=	0.67b1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	opentelemetry_exporter_credential_provider_gcp-${PORTVERSION}
+DISTNAME=	opentelemetry_exporter_credential_provider_gcp-${DISTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	GCP OTLP Exporter Credential Provider for OpenTelemetry
