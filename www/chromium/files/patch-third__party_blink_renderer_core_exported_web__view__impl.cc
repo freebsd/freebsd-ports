@@ -1,6 +1,6 @@
---- third_party/blink/renderer/core/exported/web_view_impl.cc.orig	2026-11-19 12:25:27 UTC
+--- third_party/blink/renderer/core/exported/web_view_impl.cc.orig	2026-11-30 23:13:45 UTC
 +++ third_party/blink/renderer/core/exported/web_view_impl.cc
-@@ -197,7 +197,7 @@
+@@ -199,7 +199,7 @@
  #include "ui/gfx/geometry/skia_conversions.h"
  
  #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \
@@ -9,7 +9,7 @@
  #include "ui/native_theme/native_theme.h"
  #endif
  
-@@ -403,7 +403,7 @@ void RecordPrerenderActivationSignalDelay(const String
+@@ -405,7 +405,7 @@ SkFontHinting RendererPreferencesToSkiaHinting(
  #if !BUILDFLAG(IS_MAC) && !BUILDFLAG(IS_WIN)
  SkFontHinting RendererPreferencesToSkiaHinting(
      const blink::RendererPreferences& prefs) {
@@ -18,7 +18,7 @@
    if (!prefs.should_antialias_text) {
      // When anti-aliasing is off, GTK maps all non-zero hinting settings to
      // 'Normal' hinting so we do the same. Otherwise, folks who have 'Slight'
-@@ -463,7 +463,7 @@ void MaybePreloadSystemFonts(Page* page) {
+@@ -465,7 +465,7 @@ void MaybePreloadSystemFonts(Page* page) {
  }
  
  #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \
@@ -27,7 +27,7 @@
  void UpdateUseOverlayScrollbar(bool use_overlay_scrollbar) {
    ui::NativeTheme::GetInstanceForWeb()->set_use_overlay_scrollbar(
        use_overlay_scrollbar);
-@@ -3719,7 +3719,7 @@ void WebViewImpl::UpdateFontRenderingFromRendererPrefs
+@@ -3787,7 +3787,7 @@ void WebViewImpl::UpdateFontRenderingFromRendererPrefs
        gfx::FontRenderParams::SUBPIXEL_RENDERING_NONE);
    WebFontRenderStyle::SetSubpixelPositioning(
        renderer_preferences_.use_subpixel_positioning);
@@ -36,7 +36,7 @@
    if (!renderer_preferences_.system_font_family_name.empty()) {
      WebFontRenderStyle::SetSystemFontFamily(blink::WebString::FromUtf8(
          renderer_preferences_.system_font_family_name));
-@@ -3863,7 +3863,7 @@ void WebViewImpl::UpdateRendererPreferences(
+@@ -3931,7 +3931,7 @@ void WebViewImpl::UpdateRendererPreferences(
        renderer_preferences_.selection_clipboard_buffer_available);
  #endif  // BUILDFLAG(IS_OZONE)
  
@@ -45,7 +45,7 @@
    GetSettings()->SetMiddleClickPasteAllowed(
        renderer_preferences_.middle_click_paste_allowed);
  #endif  // BUILDFLAG(IS_LINUX)
-@@ -3872,7 +3872,7 @@ void WebViewImpl::UpdateRendererPreferences(
+@@ -3940,7 +3940,7 @@ void WebViewImpl::UpdateRendererPreferences(
        renderer_preferences_.explicitly_allowed_network_ports);
  
  #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \
