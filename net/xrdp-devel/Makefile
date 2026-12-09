@@ -1,6 +1,6 @@
 PORTNAME=	xrdp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.10.80.b20261204
+DISTVERSION=	0.10.80.b20261209
 PORTEPOCH=	1
 CATEGORIES=	net
 PKGNAMESUFFIX=	-devel
@@ -24,7 +24,7 @@ USES=		autoreconf:build compiler:c11 cpe jpeg libtool localbase \
 CPE_VENDOR=	neutrinolabs
 USE_GITHUB=	yes
 GH_ACCOUNT=	neutrinolabs
-GH_TAGNAME=	5a35dfdb
+GH_TAGNAME=	2ffb909
 GH_TUPLE=	neutrinolabs:librfxcodec:0badc06:librfxcodec/librfxcodec \
 		neutrinolabs:libpainter:19e7099:libpainter/libpainter
 USE_LDCONFIG=	${PREFIX}/lib/xrdp
@@ -48,7 +48,7 @@ INSTALL_TARGET=	install-strip
 LDFLAGS+=	-lssl
 CONFLICTS=	xrdp
 ETCDIR=		${PREFIX}/etc/${PORTNAME}${PKGNAMESUFFIX}
-SUB_FILES=	pkg-deinstall pkg-install pkg-message
+SUB_FILES=	pkg-message
 SUB_LIST=	OPENSSLBASE=${OPENSSLBASE}
 
 OPTIONS_DEFINE=			DEBUG FUSE IPV6
@@ -102,7 +102,12 @@ post-patch:
 		-e "s|^LogFile=xrdp-sesman\.log|LogFile=xrdp-sesman${PKGNAMESUFFIX}.log|" \
 		${WRKSRC}/sesman/sesman.ini.in
 	${REINPLACE_CMD} -e "s|^LogFile=xrdp\.log|LogFile=xrdp${PKGNAMESUFFIX}.log|" \
+		-e "s|runtime_user=xrdp|runtime_user=_xrdp|" \
+		-e "s|runtime_group=xrdp|runtime_group=_xrdp|" \
 		${WRKSRC}/xrdp/xrdp.ini.in
+	${REINPLACE_CMD} \
+		-e "s|SessionSockdirGroup=xrdp|SessionSockdirGroup=_xrdp|" \
+		${WRKSRC}/sesman/sesman.ini.in
 
 post-install:
 	${INSTALL_SCRIPT} ${FILESDIR}/startwm.sh ${STAGEDIR}${ETCDIR}
