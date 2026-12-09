@@ -1,6 +1,6 @@
---- plugins/imkafka/imkafka.c.orig	2026-02-28 14:27:13 UTC
+--- plugins/imkafka/imkafka.c.orig	2026-12-08 14:20:39 UTC
 +++ plugins/imkafka/imkafka.c
-@@ -27,6 +27,7 @@
+@@ -29,6 +29,7 @@
      #define _GNU_SOURCE /* for timegm */
  #endif
  #define _XOPEN_SOURCE 700 /* for strptime */

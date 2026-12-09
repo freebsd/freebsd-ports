@@ -1,6 +1,5 @@
 PORTNAME=	rsyslog
-PORTVERSION=	8.2610.0
-PORTREVISION=	1
+PORTVERSION=	8.2612.1
 CATEGORIES=	sysutils
 MASTER_SITES=	http://www.rsyslog.com/files/download/rsyslog/
 
@@ -10,10 +9,15 @@ WWW=		https://www.rsyslog.com/
 
 LICENSE=	GPLv3 LGPL3 APACHE20
 LICENSE_COMB=	multi
+LICENSE_FILE_GPLv3=	${WRKSRC}/COPYING
+LICENSE_FILE_APACHE20=	${WRKSRC}/COPYING.ASL20
+LICENSE_FILE_LGPL3=	${WRKSRC}/COPYING.LESSER
 
 FLAVORS=		default mysql pgsql
 mysql_PKGNAMESUFFIX=	-mysql
 pgsql_PKGNAMESUFFIX=	-pgsql
+
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}docutils>0:textproc/py-docutils@${PY_FLAVOR}
 
 LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libestr.so:devel/libestr \
@@ -23,7 +27,6 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libsnappy.so:archivers/snappy \
 		libuuid.so:misc/libuuid \
 		libyaml.so:textproc/libyaml
-BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}docutils>0:textproc/py-docutils@${PY_FLAVOR}
 
 USES=		cpe libtool pkgconfig autoreconf python:env
 
