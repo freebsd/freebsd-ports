@@ -1,3 +1,63 @@
+  <vuln vid="63c0c1d1-4621-4af5-a7e4-b7e3fd8cf431">
+    <topic>Unbound -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>unbound</name>
+	<range><lt>1.26.3</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>NLnet Labs released Unbound 1.26.3 with fixes for the following
+	  vulnerabilities:</p>
+	<ul>
+	  <li>CVE-2026-129515: a reply with an empty CNAME RRset to an ANY
+	    or RRSIG query crashes the resolver.</li>
+	  <li>CVE-2026-129554: possible heap use-after-free when a client
+	    query over a stream transport is jostled out.</li>
+	  <li>CVE-2026-131913: a DNS-over-QUIC CONNECTION_CLOSE frame with an
+	    empty reason crashes the logging path at verbosity 3 and
+	    above.</li>
+	  <li>CVE-2026-133557: possible arbitrary code execution through the
+	    DNS-over-QUIC acknowledgment callback.</li>
+	  <li>CVE-2026-133569: possible arbitrary code execution when a
+	    DNS-over-QUIC stream is jostled out.</li>
+	  <li>CVE-2026-133572: uninitialized heap memory is leaked on the
+	    cleartext error path of DNSCrypt processing.</li>
+	  <li>CVE-2026-134904: possible crash when fast_reload is used
+	    together with respip and tags.</li>
+	  <li>CVE-2026-134909: a race on outbound TCP traffic can lead to
+	    denial of service.</li>
+	  <li>CVE-2026-134912: a case-sensitive name comparison for DNS64 PTR
+	    queries can partially prevent synthesis.</li>
+	  <li>CVE-2026-134918: possible crash when fast_reload loads a
+	    logically malformed configuration.</li>
+	  <li>CVE-2026-137154: possible denial of service with
+	    tcp-connection-limit.</li>
+	</ul>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-129515</cvename>
+      <cvename>CVE-2026-129554</cvename>
+      <cvename>CVE-2026-131913</cvename>
+      <cvename>CVE-2026-133557</cvename>
+      <cvename>CVE-2026-133569</cvename>
+      <cvename>CVE-2026-133572</cvename>
+      <cvename>CVE-2026-134904</cvename>
+      <cvename>CVE-2026-134909</cvename>
+      <cvename>CVE-2026-134912</cvename>
+      <cvename>CVE-2026-134918</cvename>
+      <cvename>CVE-2026-137154</cvename>
+      <url>https://community.nlnetlabs.nl/t/unbound-1-26-3-released/3531</url>
+      <url>https://github.com/NLnetLabs/unbound/releases/tag/release-1.26.3</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="1a69be7f-7e54-4924-aa4c-0baa8aeb38a1">
     <topic>Apache ZooKeeper -- multiple vulnerabilities</topic>
     <affects>
