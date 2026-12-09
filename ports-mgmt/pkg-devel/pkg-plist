@@ -21,6 +21,7 @@ share/man/man3/pkg_printf.3.gz
 share/man/man3/pkg_repo_create.3.gz
 share/man/man3/pkg_repos.3.gz
 share/man/man5/pkg-keywords.5.gz
+share/man/man5/pkg-filesdb.5.gz
 share/man/man5/pkg-lua-script.5.gz
 share/man/man5/pkg-repository.5.gz
 share/man/man5/pkg-script.5.gz
@@ -61,6 +62,8 @@ share/man/man8/pkg-unlock.8.gz
 share/man/man8/pkg-unregister.8.gz
 share/man/man8/pkg-update.8.gz
 share/man/man8/pkg-updating.8.gz
+share/man/man8/pkg-upgradable.8.gz
+share/man/man8/pkg-upgradeable.8.gz
 share/man/man8/pkg-upgrade.8.gz
 share/man/man8/pkg-version.8.gz
 share/man/man8/pkg-which.8.gz
