@@ -1,6 +1,6 @@
 PORTNAME=	python-lsp-server
 PORTVERSION=	1.12.2
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	textproc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -44,7 +44,7 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}coverage>=0:devel/py-coverage@${PY_FLAVOR} 
 		${PYTHON_PKGNAMEPREFIX}pytest>0:devel/py-pytest@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pytest-cov>0:devel/py-pytest-cov@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pytest-isort>0:devel/py-pytest-isort@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}qt5-pyqt>0:devel/py-qt5-pyqt@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}qt6-pyqt>0:devel/py-qt6-pyqt@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}rope>0:devel/py-rope@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}whatthepatch>0:textproc/py-whatthepatch@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}yapf>0:textproc/py-yapf@${PY_FLAVOR} \
@@ -54,7 +54,7 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}coverage>=0:devel/py-coverage@${PY_FLAVOR} 
 # python_lsp_server-1.12.0/test/plugins/test_autoimport.py:l277ff
 # if math/openblas is built with option INTERFACE64=ON (nondefault)!
 #
-# make test: 5 failed, 185 passed, 8 skipped, 10 warnings
+# make test: 5 failed, 183 passed, 8 skipped, 71 warnings, 2 errors
 USES=		python
 USE_PYTHON=	autoplist concurrent pep517 pytest
 
@@ -62,8 +62,8 @@ NO_ARCH=	yes
 
 WRKSRC=		${WRKDIR}/${DISTFILES:R:R}
 
-TEST_USES=	qt:5
-TEST_USE_PYQT=	pyqt5:test
+TEST_USES=	qt:6
+TEST_USE_PYQT=	pyqt6:test
 TEST_USE_QT=	testlib
 
 .include <bsd.port.mk>
