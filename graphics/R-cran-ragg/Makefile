@@ -1,5 +1,5 @@
 PORTNAME=	ragg
-DISTVERSION=	1.5.2
+DISTVERSION=	1.6.0
 CATEGORIES=	graphics
 DISTNAME=	${PORTNAME}_${DISTVERSION}
 
@@ -12,8 +12,8 @@ LICENSE_COMB=	multi
 LICENSE_FILE_BSD2CLAUSE=	${WRKSRC}/LICENSE.note
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE
 
-CRAN_DEPENDS=	R-cran-systemfonts>=1.0.3:devel/R-cran-systemfonts \
-		R-cran-textshaping>=0.3.0:print/R-cran-textshaping
+CRAN_DEPENDS=	R-cran-systemfonts>=1.3.3:devel/R-cran-systemfonts \
+		R-cran-textshaping>=1.0.5.9000:print/R-cran-textshaping
 LIB_DEPENDS=	libfreetype.so:print/freetype2 \
 		libjpeg.so:graphics/jpeg-turbo \
 		libpng16.so:graphics/png \
