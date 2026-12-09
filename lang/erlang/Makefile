@@ -13,7 +13,7 @@ LICENSE=	APACHE20
 
 USES=		compiler cpe gmake ncurses perl5
 CPE_VENDOR=	erlang
-CPE_PRODUCT=	erlang/otp
+CPE_PRODUCT=	erlang\/otp
 USE_GITHUB=	nodefault
 
 GH_ACCOUNT=	erlang:otp,corba
