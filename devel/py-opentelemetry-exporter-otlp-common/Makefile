@@ -1,9 +1,9 @@
 PORTNAME=	opentelemetry-exporter-otlp-common
-PORTVERSION=	0.66b3
+DISTVERSION=	0.67b1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	opentelemetry_exporter_otlp_common-${PORTVERSION}
+DISTNAME=	opentelemetry_exporter_otlp_common-${DISTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	OpenTelemetry OTLP HTTP export utilities
@@ -15,7 +15,7 @@ LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatchling>=0:devel/py-hatchling@${PY_FLAVOR}
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}opentelemetry-sdk>=1.45.${PORTVERSION:C|.*b||}<1.46:devel/py-opentelemetry-sdk@${PY_FLAVOR}
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}opentelemetry-sdk>=1.46.${PORTVERSION:C|.*b||}<1.47:devel/py-opentelemetry-sdk@${PY_FLAVOR}
 
 USES=		python
 USE_PYTHON=	autoplist concurrent pep517
