@@ -1,5 +1,5 @@
 PORTNAME=	vips
-PORTVERSION=	8.18.8
+PORTVERSION=	8.19.0
 CATEGORIES=	graphics
 MASTER_SITES=	https://github.com/libvips/libvips/releases/download/v${PORTVERSION}/
 
@@ -16,36 +16,41 @@ LIB_DEPENDS=	libexpat.so:textproc/expat2 \
 		libharfbuzz.so:print/harfbuzz
 RUN_DEPENDS=	bash:shells/bash
 
-USES=		compiler:c++14-lang cpe gettext-tools gnome localbase meson pkgconfig python tar:xz
+USES=		compiler:c++14-lang cpe gnome localbase meson pkgconfig python tar:xz
 USE_GNOME=	glib20
 
 BINARY_ALIAS=	python3=${PYTHON_CMD}
-MESON_ARGS=	--default-library=both \
-		-Danalyze=true \
-		-Dcplusplus=true \
-		-Dcpp-docs=false \
-		-Ddeprecated=true \
-		-Dexamples=true \
-		-Dmodules=disabled \
-		-Dnifti=disabled \
-		-Dnsgif=true \
-		-Dopenslide=disabled \
-		-Dpdfium=disabled \
-		-Dppm=true \
-		-Dquantizr=disabled \
-		-Dradiance=true \
-		-Dvapi=false \
-		-Dzlib=enabled
+MESON_ARGS=	--default-library=both
+MESON_DISABLED=	modules \
+		nifti \
+		openslide \
+		pdfium \
+		quantizr
+MESON_ENABLED=	zlib
+MESON_FALSE=	cpp-docs \
+		deprecated \
+		fuzz \
+		fuzzer_ldflags \
+		tests \
+		vapi
+MESON_TRUE=	analyze \
+		cplusplus \
+		examples \
+		nsgif \
+		ppm \
+		qoi \
+		radiance
 USE_LDCONFIG=	yes
 
 PLIST_SUB=	PATCH_VERSION=${PORTVERSION:E} \
 		VERSION=${PORTVERSION:R}
 
-OPTIONS_DEFINE=	CFITSIO DOCS FFTW FONTCONFIG GIF HEIF IMAGEQUANT JPEG JXL LCMS2 LIBARCHIVE LIBEXIF LIBRSVG2 MATIO OPENEXR PANGO PNG POPPLER RAW SPNG TIFF UHDR WEBP
+OPTIONS_DEFINE=	CFITSIO DOCS FFTW FONTCONFIG GIF HEIF IMAGEQUANT JPEG JXL LCMS2 LIBARCHIVE LIBEXIF LIBRSVG2 MANPAGES MATIO NLS OPENEXR PANGO PNG POPPLER RAW SPNG TIFF TOOLS UHDR WEBP
 OPTIONS_RADIO=	MAGICK SIMD
 OPTIONS_RADIO_MAGICK=	IMAGEMAGICK GRAPHICSMAGICK
 OPTIONS_RADIO_SIMD=	HIGHWAY ORC
-OPTIONS_DEFAULT=CFITSIO FFTW FONTCONFIG GIF HEIF HIGHWAY IMAGEMAGICK JPEG JXL LCMS2 LIBARCHIVE LIBEXIF LIBRSVG2 MATIO OPENEXR PANGO PNG POPPLER RAW SPNG TIFF UHDR WEBP
+OPTIONS_DEFAULT=CFITSIO FFTW FONTCONFIG GIF HEIF HIGHWAY IMAGEMAGICK JPEG JXL LCMS2 LIBARCHIVE LIBEXIF LIBRSVG2 MANPAGES MATIO OPENEXR PANGO PNG POPPLER RAW SPNG TIFF TOOLS UHDR WEBP
+OPTIONS_SUB=	yes
 FONTCONFIG_IMPLIES=	PANGO
 LIBARCHIVE_DESC=Save image pyramid via libarchive
 HIGHWAY_DESC=	SIMD support via Highway (preferred)
@@ -93,13 +98,16 @@ LCMS2_MESON_ENABLED=	lcms
 LIBEXIF_BUILD_DEPENDS=	libexif>=0.6:graphics/libexif
 LIBEXIF_LIB_DEPENDS=	libexif.so:graphics/libexif
 LIBEXIF_MESON_ENABLED=	exif
-LIBARCHIVE_BUILD_DEPENDS=	libarchive>=3.0.0:archivers/libarchive
+LIBARCHIVE_BUILD_DEPENDS=	libarchive>=3.2.0:archivers/libarchive
 LIBARCHIVE_MESON_ENABLED=	archive
 LIBARCHIVE_USES=	libarchive
 LIBRSVG2_MESON_ENABLED=	rsvg
 LIBRSVG2_USE=		GNOME=cairo,librsvg2
+MANPAGES_MESON_TRUE=	man
 MATIO_LIB_DEPENDS=	libmatio.so:math/matio
 MATIO_MESON_ENABLED=	matio
+NLS_MESON_TRUE=		po
+NLS_USES=		gettext-tools
 OPENEXR_BUILD_DEPENDS=	openexr>=1.2.2:graphics/openexr
 OPENEXR_LIB_DEPENDS=	libOpenEXR.so:graphics/openexr
 OPENEXR_MESON_ENABLED=	openexr
@@ -108,7 +116,7 @@ ORC_LIB_DEPENDS=	liborc-0.4.so:devel/orc
 ORC_MESON_ENABLED=	orc
 PANGO_MESON_ENABLED=	pangocairo
 PANGO_USE=		GNOME=pango
-PNG_BUILD_DEPENDS=	png>=1.2.9:graphics/png
+PNG_BUILD_DEPENDS=	png>=1.4.0:graphics/png
 PNG_LIB_DEPENDS=	libpng.so:graphics/png
 PNG_MESON_ENABLED=	png
 POPPLER_LIB_DEPENDS=	libpoppler-glib.so:graphics/poppler-glib
@@ -121,6 +129,7 @@ SPNG_LIB_DEPENDS=	libspng.so:graphics/libspng
 SPNG_MESON_ENABLED=	spng
 TIFF_LIB_DEPENDS=	libtiff.so:graphics/tiff
 TIFF_MESON_ENABLED=	tiff
+TOOLS_MESON_TRUE=	tools
 UHDR_LIB_DEPENDS=	libuhdr.so:graphics/libultrahdr
 UHDR_MESON_ENABLED=	uhdr
 WEBP_BUILD_DEPENDS=	webp>=0.6:graphics/webp

@@ -1,13 +1,12 @@
-bin/vips
-bin/vipsedit
-bin/vipsheader
-bin/vipsthumbnail
+%%TOOLS%%bin/vips
+%%TOOLS%%bin/vipsedit
+%%TOOLS%%bin/vipsheader
+%%TOOLS%%bin/vipsthumbnail
 include/vips/VConnection8.h
 include/vips/VError8.h
 include/vips/VImage8.h
 include/vips/VInterpolate8.h
 include/vips/VRegion8.h
-include/vips/almostdeprecated.h
 include/vips/arithmetic.h
 include/vips/basic.h
 include/vips/buf.h
@@ -18,8 +17,6 @@ include/vips/convolution.h
 include/vips/create.h
 include/vips/dbuf.h
 include/vips/debug.h
-include/vips/deprecated.h
-include/vips/dispatch.h
 include/vips/draw.h
 include/vips/enumtypes.h
 include/vips/error.h
@@ -32,8 +29,6 @@ include/vips/header.h
 include/vips/histogram.h
 include/vips/image.h
 include/vips/interpolate.h
-include/vips/intl.h
-include/vips/mask.h
 include/vips/memory.h
 include/vips/morphology.h
 include/vips/mosaicing.h
@@ -52,19 +47,17 @@ include/vips/type.h
 include/vips/util.h
 include/vips/vector.h
 include/vips/version.h
-include/vips/video.h
 include/vips/vips.h
-include/vips/vips7compat.h
 include/vips/vips8
 %%PORTDOCS%%lib/girepository-1.0/Vips-8.0.typelib
 lib/libvips-cpp.a
 lib/libvips-cpp.so
 lib/libvips-cpp.so.42
-lib/libvips-cpp.so.42.20.%%PATCH_VERSION%%
+lib/libvips-cpp.so.42.21.%%PATCH_VERSION%%
 lib/libvips.a
 lib/libvips.so
 lib/libvips.so.42
-lib/libvips.so.42.20.%%PATCH_VERSION%%
+lib/libvips.so.42.21.%%PATCH_VERSION%%
 libdata/pkgconfig/vips-cpp.pc
 libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/Combine.png
@@ -128,6 +121,9 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/callback.ThreadpoolWorkFn.html
 %%PORTDOCS%%%%DOCSDIR%%/callback.TypeMap2Fn.html
 %%PORTDOCS%%%%DOCSDIR%%/callback.TypeMapFn.html
+%%PORTDOCS%%%%DOCSDIR%%/cicp-car-small.avif
+%%PORTDOCS%%%%DOCSDIR%%/cicp-car-small.png
+%%PORTDOCS%%%%DOCSDIR%%/cicp.html
 %%PORTDOCS%%%%DOCSDIR%%/cite.html
 %%PORTDOCS%%%%DOCSDIR%%/class.Connection.html
 %%PORTDOCS%%%%DOCSDIR%%/class.Foreign.html
@@ -186,6 +182,9 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/const.E_X0.html
 %%PORTDOCS%%%%DOCSDIR%%/const.E_Y0.html
 %%PORTDOCS%%%%DOCSDIR%%/const.E_Z0.html
+%%PORTDOCS%%%%DOCSDIR%%/const.FOREIGN_CODING_ALL_MASK.html
+%%PORTDOCS%%%%DOCSDIR%%/const.FOREIGN_KEEP_ALL_MASK.html
+%%PORTDOCS%%%%DOCSDIR%%/const.FOREIGN_SAVEABLE_ALL_MASK.html
 %%PORTDOCS%%%%DOCSDIR%%/const.INTERPOLATE_SCALE.html
 %%PORTDOCS%%%%DOCSDIR%%/const.INTERPOLATE_SHIFT.html
 %%PORTDOCS%%%%DOCSDIR%%/const.LIBRARY_AGE.html
@@ -195,6 +194,12 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/const.MAGIC_SPARC.html
 %%PORTDOCS%%%%DOCSDIR%%/const.MAJOR_VERSION.html
 %%PORTDOCS%%%%DOCSDIR%%/const.META_BITS_PER_SAMPLE.html
+%%PORTDOCS%%%%DOCSDIR%%/const.META_CICP_COLOUR_PRIMARIES.html
+%%PORTDOCS%%%%DOCSDIR%%/const.META_CICP_FULL_RANGE_FLAG.html
+%%PORTDOCS%%%%DOCSDIR%%/const.META_CICP_MATRIX_COEFFICIENTS.html
+%%PORTDOCS%%%%DOCSDIR%%/const.META_CICP_TRANSFER_CHARACTERISTICS.html
+%%PORTDOCS%%%%DOCSDIR%%/const.META_CLLI_MAX_CONTENT_LIGHT_LEVEL.html
+%%PORTDOCS%%%%DOCSDIR%%/const.META_CLLI_MAX_FRAME_AVERAGE_LIGHT_LEVEL.html
 %%PORTDOCS%%%%DOCSDIR%%/const.META_CONCURRENCY.html
 %%PORTDOCS%%%%DOCSDIR%%/const.META_EXIF_NAME.html
 %%PORTDOCS%%%%DOCSDIR%%/const.META_ICC_NAME.html
@@ -315,6 +320,9 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/ctor.Image.ppmload.html
 %%PORTDOCS%%%%DOCSDIR%%/ctor.Image.ppmload_buffer.html
 %%PORTDOCS%%%%DOCSDIR%%/ctor.Image.ppmload_source.html
+%%PORTDOCS%%%%DOCSDIR%%/ctor.Image.qoiload.html
+%%PORTDOCS%%%%DOCSDIR%%/ctor.Image.qoiload_buffer.html
+%%PORTDOCS%%%%DOCSDIR%%/ctor.Image.qoiload_source.html
 %%PORTDOCS%%%%DOCSDIR%%/ctor.Image.radload.html
 %%PORTDOCS%%%%DOCSDIR%%/ctor.Image.radload_buffer.html
 %%PORTDOCS%%%%DOCSDIR%%/ctor.Image.radload_source.html
@@ -373,6 +381,9 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/enum.Angle45.html
 %%PORTDOCS%%%%DOCSDIR%%/enum.BandFormat.html
 %%PORTDOCS%%%%DOCSDIR%%/enum.BlendMode.html
+%%PORTDOCS%%%%DOCSDIR%%/enum.CICPColourPrimaries.html
+%%PORTDOCS%%%%DOCSDIR%%/enum.CICPMatrixCoefficients.html
+%%PORTDOCS%%%%DOCSDIR%%/enum.CICPTransferCharacteristics.html
 %%PORTDOCS%%%%DOCSDIR%%/enum.Coding.html
 %%PORTDOCS%%%%DOCSDIR%%/enum.Combine.html
 %%PORTDOCS%%%%DOCSDIR%%/enum.CombineMode.html
@@ -386,7 +397,6 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/enum.ForeignDzLayout.html
 %%PORTDOCS%%%%DOCSDIR%%/enum.ForeignHeifCompression.html
 %%PORTDOCS%%%%DOCSDIR%%/enum.ForeignHeifEncoder.html
-%%PORTDOCS%%%%DOCSDIR%%/enum.ForeignJpegSubsample.html
 %%PORTDOCS%%%%DOCSDIR%%/enum.ForeignPdfPageBox.html
 %%PORTDOCS%%%%DOCSDIR%%/enum.ForeignPpmFormat.html
 %%PORTDOCS%%%%DOCSDIR%%/enum.ForeignSubsample.html
@@ -455,6 +465,7 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/func.COUNT_PIXELS.html
 %%PORTDOCS%%%%DOCSDIR%%/func.DEG.html
 %%PORTDOCS%%%%DOCSDIR%%/func.DEPRECATED_ENUMERATOR_FOR.html
+%%PORTDOCS%%%%DOCSDIR%%/func.DEPRECATED_ENUMERATOR_IN_8_18_FOR.html
 %%PORTDOCS%%%%DOCSDIR%%/func.DEPRECATED_FOR.html
 %%PORTDOCS%%%%DOCSDIR%%/func.DEPRECATED_MACRO_FOR.html
 %%PORTDOCS%%%%DOCSDIR%%/func.FABS.html
@@ -480,6 +491,7 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/func.MALLOC.html
 %%PORTDOCS%%%%DOCSDIR%%/func.MATRIX.html
 %%PORTDOCS%%%%DOCSDIR%%/func.MAX.html
+%%PORTDOCS%%%%DOCSDIR%%/func.MEMCPY.html
 %%PORTDOCS%%%%DOCSDIR%%/func.MIN.html
 %%PORTDOCS%%%%DOCSDIR%%/func.NEW.html
 %%PORTDOCS%%%%DOCSDIR%%/func.NUMBER.html
@@ -550,6 +562,7 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/func.check_coding_noneorlabq.html
 %%PORTDOCS%%%%DOCSDIR%%/func.check_coding_same.html
 %%PORTDOCS%%%%DOCSDIR%%/func.check_complex.html
+%%PORTDOCS%%%%DOCSDIR%%/func.check_draw.html
 %%PORTDOCS%%%%DOCSDIR%%/func.check_format.html
 %%PORTDOCS%%%%DOCSDIR%%/func.check_format_same.html
 %%PORTDOCS%%%%DOCSDIR%%/func.check_hist.html
@@ -679,6 +692,8 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/func.type_find.html
 %%PORTDOCS%%%%DOCSDIR%%/func.type_map.html
 %%PORTDOCS%%%%DOCSDIR%%/func.type_map_all.html
+%%PORTDOCS%%%%DOCSDIR%%/func.unlimited_get.html
+%%PORTDOCS%%%%DOCSDIR%%/func.unlimited_set.html
 %%PORTDOCS%%%%DOCSDIR%%/func.value_get_area.html
 %%PORTDOCS%%%%DOCSDIR%%/func.value_get_array.html
 %%PORTDOCS%%%%DOCSDIR%%/func.value_get_array_double.html
@@ -787,6 +802,7 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/method.Dbuf.write.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Dbuf.write_amp.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Dbuf.writef.html
+%%PORTDOCS%%%%DOCSDIR%%/method.Image.CICP2scRGB.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.CMC2LCh.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.CMYK2XYZ.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.HSV2sRGB.html
@@ -804,6 +820,7 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.Oklab2Oklch.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.Oklab2XYZ.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.Oklch2Oklab.html
+%%PORTDOCS%%%%DOCSDIR%%/method.Image.UHDR2scRGB.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.XYZ2CMYK.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.XYZ2Lab.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.XYZ2Oklab.html
@@ -875,6 +892,7 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.convi.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.convsep.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.copy.html
+%%PORTDOCS%%%%DOCSDIR%%/method.Image.copy_draw.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.copy_file.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.copy_memory.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.cos.html
@@ -944,6 +962,7 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.get_as_string.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.get_bands.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.get_blob.html
+%%PORTDOCS%%%%DOCSDIR%%/method.Image.get_blob_value.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.get_coding.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.get_concurrency.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.get_data.html
@@ -957,6 +976,7 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.get_image.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.get_int.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.get_interpretation.html
+%%PORTDOCS%%%%DOCSDIR%%/method.Image.get_loop.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.get_mode.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.get_n_pages.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.get_n_subifds.html
@@ -1089,6 +1109,7 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.orimage_const.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.orimage_const1.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.percent.html
+%%PORTDOCS%%%%DOCSDIR%%/method.Image.percent_lum.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.phasecor.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.pio_input.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.pio_output.html
@@ -1109,6 +1130,9 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.print_field.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.profile.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.project.html
+%%PORTDOCS%%%%DOCSDIR%%/method.Image.qoisave.html
+%%PORTDOCS%%%%DOCSDIR%%/method.Image.qoisave_buffer.html
+%%PORTDOCS%%%%DOCSDIR%%/method.Image.qoisave_target.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.quadratic.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.rad2float.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.radsave.html
@@ -1150,6 +1174,7 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.sRGB2HSV.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.sRGB2scRGB.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.scRGB2BW.html
+%%PORTDOCS%%%%DOCSDIR%%/method.Image.scRGB2CICP.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.scRGB2XYZ.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.scRGB2sRGB.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.scale.html
@@ -1196,7 +1221,6 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.tiffsave_target.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.tilecache.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.transpose3d.html
-%%PORTDOCS%%%%DOCSDIR%%/method.Image.uhdr2scRGB.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.uhdrsave.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.uhdrsave_buffer.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Image.uhdrsave_target.html
@@ -1266,6 +1290,7 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/method.Rect.unionrect.html
 %%PORTDOCS%%%%DOCSDIR%%/method.RefString.get.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Region.black.html
+%%PORTDOCS%%%%DOCSDIR%%/method.Region.blend_over.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Region.buffer.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Region.copy.html
 %%PORTDOCS%%%%DOCSDIR%%/method.Region.equalsregion.html
@@ -1446,6 +1471,7 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/type_func.Operation.block_set.html
 %%PORTDOCS%%%%DOCSDIR%%/type_func.Progress.set.html
 %%PORTDOCS%%%%DOCSDIR%%/type_func.ThreadState.set.html
+%%PORTDOCS%%%%DOCSDIR%%/uhdr-car-small.jpg
 %%PORTDOCS%%%%DOCSDIR%%/uhdr.html
 %%PORTDOCS%%%%DOCSDIR%%/urlmap.js
 %%PORTDOCS%%%%DOCSDIR%%/using-from-c.html
@@ -1494,9 +1520,9 @@ libdata/pkgconfig/vips.pc
 %%PORTDOCS%%%%DOCSDIR%%/vfunc.TargetCustom.write.html
 %%PORTDOCS%%%%DOCSDIR%%/vips.toml
 %%PORTDOCS%%share/gir-1.0/Vips-8.0.gir
-share/locale/de/LC_MESSAGES/vips%%VERSION%%.mo
-share/locale/en_GB/LC_MESSAGES/vips%%VERSION%%.mo
-share/man/man1/vips.1.gz
-share/man/man1/vipsedit.1.gz
-share/man/man1/vipsheader.1.gz
-share/man/man1/vipsthumbnail.1.gz
+%%NLS%%share/locale/de/LC_MESSAGES/vips%%VERSION%%.mo
+%%NLS%%share/locale/en_GB/LC_MESSAGES/vips%%VERSION%%.mo
+%%MANPAGES%%%%TOOLS%%share/man/man1/vips.1.gz
+%%MANPAGES%%%%TOOLS%%share/man/man1/vipsedit.1.gz
+%%MANPAGES%%%%TOOLS%%share/man/man1/vipsheader.1.gz
+%%MANPAGES%%%%TOOLS%%share/man/man1/vipsthumbnail.1.gz
