@@ -1,5 +1,5 @@
-TIMESTAMP = 1793034987
-SHA256 (unifi10-10.6.109/unifi_sysvinit_all.deb) = bbbd514b786c27bfc13c2e075e0ecd3b279dab12aa80077b4b351c3501662bf2
-SIZE (unifi10-10.6.109/unifi_sysvinit_all.deb) = 147571678
-SHA256 (unifi10-10.6.109/javax.activation-api-1.2.0.jar) = 43fdef0b5b6ceb31b0424b208b930c74ab58fac2ceeb7b3f6fd3aeb8b5ca4393
-SIZE (unifi10-10.6.109/javax.activation-api-1.2.0.jar) = 56674
+TIMESTAMP = 1796778239
+SHA256 (unifi10-10.6.111/unifi_sysvinit_all.deb) = 7948541a8e12461d4cd06e804f63b61dcc05f1c2467b4a62a17b8bdb66ae0362
+SIZE (unifi10-10.6.111/unifi_sysvinit_all.deb) = 147558660
+SHA256 (unifi10-10.6.111/javax.activation-api-1.2.0.jar) = 43fdef0b5b6ceb31b0424b208b930c74ab58fac2ceeb7b3f6fd3aeb8b5ca4393
+SIZE (unifi10-10.6.111/javax.activation-api-1.2.0.jar) = 56674
