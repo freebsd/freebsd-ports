@@ -1,3 +1,3 @@
-TIMESTAMP = 1796404649
-SHA256 (opentelemetry_instrumentation_grpc-0.66b3.tar.gz) = 7d667bd69bbcb8862ad3de24a616fedf7a36e293328eb80f5af8fe79a0f9b2d5
-SIZE (opentelemetry_instrumentation_grpc-0.66b3.tar.gz) = 31921
+TIMESTAMP = 1796505756
+SHA256 (opentelemetry_instrumentation_grpc-0.67b1.tar.gz) = fe03a4d438ce88dbfb148f489a68cbbc809eae68a9b607c5eebc44fc9965947d
+SIZE (opentelemetry_instrumentation_grpc-0.67b1.tar.gz) = 31952

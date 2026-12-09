@@ -1,9 +1,9 @@
 PORTNAME=	opentelemetry-instrumentation-grpc
-PORTVERSION=	0.66b3
+DISTVERSION=	0.67b1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	opentelemetry_instrumentation_grpc-${PORTVERSION}
+DISTNAME=	opentelemetry_instrumentation_grpc-${DISTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	OpenTelemetry grpc Instrumentation
