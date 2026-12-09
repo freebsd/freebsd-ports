@@ -1,6 +1,5 @@
 PORTNAME=	jupyterlab
-PORTVERSION=	4.6.6
-PORTREVISION=	1
+PORTVERSION=	4.6.7
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI \
 		https://github.com/jupyterlab/jupyterlab/releases/download/v${PORTVERSION}/
