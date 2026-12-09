@@ -1,7 +1,6 @@
 PORTNAME=	usbmuxd
-DISTVERSION=	1.1.1-69
-DISTVERSIONSUFFIX=	-g523f700
-PORTREVISION=	1
+DISTVERSION=	1.1.1-89
+DISTVERSIONSUFFIX=	-g78a75a3
 CATEGORIES=	comms
 #MASTER_SITES=	https://github.com/libimobiledevice/${PORTNAME}/releases/download/${DISTVERSION}/
 
@@ -34,7 +33,8 @@ USERS=		${PORTNAME}
 GROUPS=		${PORTNAME}
 
 PLIST_FILES=	share/man/man8/${PORTNAME}.8.gz \
-		sbin/${PORTNAME}
+		sbin/${PORTNAME} \
+		share/metainfo/org.libimobiledevice.usbmuxd.metainfo.xml
 PORTDOCS=	AUTHORS NEWS README.md
 
 OPTIONS_DEFINE=		DEVD DOCS

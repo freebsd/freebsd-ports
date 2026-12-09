@@ -1,6 +1,6 @@
 PORTNAME=	libplist
-PORTVERSION=	2.7.0
-PORTREVISION?=	1
+PORTVERSION=	2.8.1
+PORTREVISION?=	0
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/libimobiledevice/${PORTNAME}/releases/download/${PORTVERSION}/
 
@@ -17,10 +17,7 @@ CPE_VENDOR=	libimobiledevice
 GNU_CONFIGURE=	yes
 INSTALL_TARGET=	install-strip
 
-SLAVE_PORT?=	no
-
-.if ${SLAVE_PORT} == no
-
+.if !defined(_LIBPLIST_BINDING)
 USE_LDCONFIG=	yes
 
 CONFIGURE_ARGS=	--without-cython
@@ -34,7 +31,6 @@ OPTIONS_DEFINE=	DOCS
 post-install:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}
 	${INSTALL_DATA} ${PORTDOCS:S|^|${WRKSRC}/|} ${STAGEDIR}${DOCSDIR}
-
-.endif # ${SLAVE_PORT} == no
+.endif
 
 .include <bsd.port.mk>
