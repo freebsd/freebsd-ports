@@ -1,6 +1,6 @@
 PORTNAME=	curv
 DISTVERSION=	0.5
-PORTREVISION=	33
+PORTREVISION=	34
 CATEGORIES=	math lang graphics
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -10,10 +10,6 @@ WWW=		https://curv3d.org/ \
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
-
-.if !exists(/usr/include/omp.h)
-BROKEN=		requires OpenMP support that is missing on this architecture
-.endif
 
 BUILD_DEPENDS=	glm>0:math/glm
 LIB_DEPENDS=	libboost_filesystem.so:devel/boost-libs \
@@ -43,12 +39,26 @@ PLIST_FILES=	bin/curv \
 		lib/curv/std.curv \
 		share/gtksourceview-3.0/language-specs/curv.lang
 
+.if !exists(/usr/include/omp.h)
+BROKEN=		requires OpenMP support that is missing on this architecture
+.endif
+
 post-patch:
+	# remove Boost::system in cmake script
 	@${REINPLACE_CMD} -e '/find_package/s| system||' \
 			  -e 's| Boost::system||' \
 			${WRKSRC}/CMakeLists.txt
+	# replace %%PREFIX%% from a patch in libcurv/io/cpp_program.cc
+	@${REINPLACE_CMD} -e 's|%%PREFIX%%|${PREFIX}|g' \
+			${WRKSRC}/libcurv/io/cpp_program.cc
 
 post-install:
 	@${RM} ${STAGEDIR}${PREFIX}/lib/curv/lib/README
+
+test-quick: stage
+	@for model in ${FILESDIR}/test-models/*.curv; do \
+		${ECHO} "Running test model: $${model}"; \
+		(cd ${TEST_WRKSRC} && ${STAGEDIR}${PREFIX}/bin/curv -l $${model}); \
+	done
 
 .include <bsd.port.mk>
