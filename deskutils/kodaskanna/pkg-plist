@@ -1,8 +1,8 @@
 bin/kodaskanna
 %%QT_PLUGINDIR%%/kf6/purpose/kodaskannaplugin.so
 share/applications/org.kde.kodaskanna.desktop
-share/kio/servicemenus/kodaskanna_scan_image.desktop
 share/icons/hicolor/scalable/apps/kodaskanna.svg
+share/kio/servicemenus/kodaskanna_scan_image.desktop
 share/locale/ar/LC_MESSAGES/kodaskanna.mo
 share/locale/ca/LC_MESSAGES/kodaskanna.mo
 share/locale/ca@valencia/LC_MESSAGES/kodaskanna.mo
@@ -30,6 +30,7 @@ share/locale/nn/LC_MESSAGES/kodaskanna.mo
 share/locale/pl/LC_MESSAGES/kodaskanna.mo
 share/locale/pt/LC_MESSAGES/kodaskanna.mo
 share/locale/pt_BR/LC_MESSAGES/kodaskanna.mo
+share/locale/ru/LC_MESSAGES/kodaskanna.mo
 share/locale/sa/LC_MESSAGES/kodaskanna.mo
 share/locale/sk/LC_MESSAGES/kodaskanna.mo
 share/locale/sl/LC_MESSAGES/kodaskanna.mo
