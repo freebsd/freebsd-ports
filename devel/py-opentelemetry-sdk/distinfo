@@ -1,3 +1,3 @@
-TIMESTAMP = 1796404675
-SHA256 (opentelemetry_sdk-1.45.3.tar.gz) = 59c446f0e5468b6b009abc6b256514a19fab8f1e57c876b21f7576392979c37e
-SIZE (opentelemetry_sdk-1.45.3.tar.gz) = 221701
+TIMESTAMP = 1796505782
+SHA256 (opentelemetry_sdk-1.46.1.tar.gz) = 11de3f580ca275c8b7e57429c74edb5cea129f5d23222055380be67a683940ce
+SIZE (opentelemetry_sdk-1.46.1.tar.gz) = 237381
