@@ -139,6 +139,7 @@
     SUBDIR += cy-hunspell
     SUBDIR += da-aspell
     SUBDIR += dadadodo
+    SUBDIR += dart-sass
     SUBDIR += dasel
     SUBDIR += datamash
     SUBDIR += db2latex
