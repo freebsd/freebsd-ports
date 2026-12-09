@@ -1,6 +1,5 @@
 PORTNAME=	minitar
-PORTVERSION=	1.2.0
-PORTREVISION=	1
+PORTVERSION=	1.2.1
 CATEGORIES=	archivers rubygems
 MASTER_SITES=	RG
 
@@ -10,8 +9,8 @@ WWW=		https://github.com/halostatue/minitar
 
 LICENSE=	BSD2CLAUSE RUBY
 LICENSE_COMB=	dual
-LICENSE_FILE_BSD2CLAUSE=${WRKSRC}/licenses/bsdl.txt
-LICENSE_FILE_RUBY=	${WRKSRC}/licenses/ruby.txt
+LICENSE_FILE_BSD2CLAUSE=${WRKSRC}/licences/bsdl.txt
+LICENSE_FILE_RUBY=	${WRKSRC}/licences/ruby.txt
 
 USES=		cpe gem
 
