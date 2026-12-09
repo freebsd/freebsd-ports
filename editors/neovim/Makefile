@@ -1,7 +1,6 @@
 PORTNAME=	neovim
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.12.7
-PORTREVISION=	1
+DISTVERSION=	0.13.0
 CATEGORIES=	editors
 
 MAINTAINER=	adamw@FreeBSD.org
@@ -28,6 +27,7 @@ USES=		cmake cpe iconv lua:51,build luajit pathfix pkgconfig
 
 USE_GITHUB=	yes
 GH_TUPLE=	tree-sitter:tree-sitter-c:v0.24.2:treesitter_c \
+		tree-sitter-grammars:tree-sitter-diff:v0.2.0:treesitter_diff \
 		tree-sitter-grammars:tree-sitter-lua:v0.5.0:treesitter_lua \
 		tree-sitter-grammars:tree-sitter-markdown:v0.5.4:treesitter_markdown \
 		tree-sitter-grammars:tree-sitter-query:v0.8.0:treesitter_query \
@@ -58,6 +58,7 @@ PYNVIM_USES=		python:run
 post-configure:
 	${MKDIR} ${BUILD_WRKSRC}/.deps/build/src
 	${MV} ${WRKSRC_treesitter_c} ${BUILD_WRKSRC}/.deps/build/src/treesitter_c
+	${MV} ${WRKSRC_treesitter_diff} ${BUILD_WRKSRC}/.deps/build/src/treesitter_diff
 	${MV} ${WRKSRC_treesitter_lua} ${BUILD_WRKSRC}/.deps/build/src/treesitter_lua
 	${MV} ${WRKSRC_treesitter_markdown} ${BUILD_WRKSRC}/.deps/build/src/treesitter_markdown
 	${MV} ${WRKSRC_treesitter_query} ${BUILD_WRKSRC}/.deps/build/src/treesitter_query
@@ -81,6 +82,7 @@ do-test:
 versions:
 	for r in \
 		tree-sitter/tree-sitter-c \
+		tree-sitter-grammars/tree-sitter-diff \
 		tree-sitter-grammars/tree-sitter-lua \
 		tree-sitter-grammars/tree-sitter-markdown \
 		tree-sitter-grammars/tree-sitter-query \
