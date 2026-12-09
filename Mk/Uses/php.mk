@@ -426,7 +426,7 @@ mbstring_DEPENDS=	converters/php${PHP_VER}-mbstring
 .    if ${PHP_VER} <= 85
 mcrypt_DEPENDS=	security/php-mcrypt@${PHP_FLAVOR}
 .    endif
-memcache_DEPENDS=	databases/pecl-memcache@${PHP_FLAVOR}
+memcache_DEPENDS=	databases/php-memcache@${PHP_FLAVOR}
 memcached_DEPENDS=	databases/pecl-memcached@${PHP_FLAVOR}
 mysqli_DEPENDS=	databases/php${PHP_VER}-mysqli
 odbc_DEPENDS=	databases/php${PHP_VER}-odbc

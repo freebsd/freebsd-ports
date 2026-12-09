@@ -555,7 +555,6 @@
     SUBDIR += pear-XML_Query2XML
     SUBDIR += pecl-couchbase
     SUBDIR += pecl-leveldb
-    SUBDIR += pecl-memcache
     SUBDIR += pecl-memcached
     SUBDIR += pecl-mongodb
     SUBDIR += pecl-rrd
@@ -619,6 +618,7 @@
     SUBDIR += pgtui
     SUBDIR += pguri
     SUBDIR += pgvector
+    SUBDIR += php-memcache
     SUBDIR += php-memvector
     SUBDIR += php-redis
     SUBDIR += php-tarantool
