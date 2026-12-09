@@ -122,7 +122,7 @@ POST_BUILD_DIST_TARGETS=electron_dist_zip electron_chromedriver_zip \
 LDFLAGS+=	${INOTIFY_LIB}
 
 DATADIR=	${PREFIX}/share/${PORTNAME}${PKGNAMESUFFIX}
-BINARY_ALIAS=	python3=${PYTHON_CMD}
+BINARY_ALIAS=	python3=${WRKDIR}/python3-S
 BUNDLE_LIBS=	yes
 TARGET_ORDER_OVERRIDE=	750:cargo-extract
 
@@ -347,6 +347,9 @@ post-extract:
 	${MV} ${WRKDIR}/${GH_PROJECT_rollup}-${ROLLUP_VER} \
 		${WRKSRC}/rollup
 	${MV} ${WRKDIR}/package ${WRKSRC}/esbuild
+	# Create python wrapper for disabling system python packages
+	@${PRINTF} '#!/bin/sh\nexec ${PYTHON_CMD} -S "$$@"\n' > ${WRKDIR}/python3-S
+	@${CHMOD} +x ${WRKDIR}/python3-S
 
 pre-patch:
 	${SH} ${FILESDIR}/apply-electron-patches.sh ${WRKSRC}
