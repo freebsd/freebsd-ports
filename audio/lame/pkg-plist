@@ -1,6 +1,9 @@
 bin/lame
-bin/mp3rtp
+%%MP3RTP%%bin/mp3rtp
+%%MP3X%%bin/mp3x
 share/man/man1/lame.1.gz
+%%MP3RTP%%share/man/man1/mp3rtp.1.gz
+%%MP3X%%share/man/man1/mp3x.1.gz
 include/lame/lame.h
 lib/libmp3lame.a
 lib/libmp3lame.so
@@ -19,10 +22,16 @@ libdata/pkgconfig/lame.pc
 %%PORTDOCS%%%%DOCSDIR%%/html/contributors.html
 %%PORTDOCS%%%%DOCSDIR%%/html/detailed.html
 %%PORTDOCS%%%%DOCSDIR%%/html/history.html
+%%PORTDOCS%%%%DOCSDIR%%/html/images/logo.gif
+%%PORTDOCS%%%%DOCSDIR%%/html/images/sflogo.gif
+%%PORTDOCS%%%%DOCSDIR%%/html/images/valid-css.png
+%%PORTDOCS%%%%DOCSDIR%%/html/images/valid-html401.png
+%%PORTDOCS%%%%DOCSDIR%%/html/images/valid-xhtml10.png
 %%PORTDOCS%%%%DOCSDIR%%/html/index.html
 %%PORTDOCS%%%%DOCSDIR%%/html/introduction.html
 %%PORTDOCS%%%%DOCSDIR%%/html/links.html
 %%PORTDOCS%%%%DOCSDIR%%/html/list.html
 %%PORTDOCS%%%%DOCSDIR%%/html/ms_stereo.html
+%%PORTDOCS%%%%DOCSDIR%%/html/styles/lame.css
 %%PORTDOCS%%%%DOCSDIR%%/html/usage.html
 %%PORTDOCS%%%%DOCSDIR%%/html/vbr.html
