@@ -1,12 +1,12 @@
 PORTNAME=	teams
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.32.1
-PORTREVISION=	3
+DISTVERSION=	2.33.1
 CATEGORIES=	net-im
 
 MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Unofficial Microsoft Teams client
-WWW=		https://ismaelmartinez.github.io/teams-for-linux/
+WWW=		https://ismaelmartinez.github.io/teams-for-linux/ \
+		https://github.com/IsmaelMartinez/teams-for-linux
 
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
