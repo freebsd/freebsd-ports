@@ -1,3 +1,3 @@
-TIMESTAMP = 1796404669
-SHA256 (opentelemetry_instrumentation_wsgi-0.66b3.tar.gz) = 829ec87ab46bd36da4cab51eb1bb1fb7878becd1bd05dd4d56acdf2872ccc917
-SIZE (opentelemetry_instrumentation_wsgi-0.66b3.tar.gz) = 21058
+TIMESTAMP = 1796505776
+SHA256 (opentelemetry_instrumentation_wsgi-0.67b1.tar.gz) = 38d26fa948603115dabca8578da121f6499a435c58523f201783568c112db851
+SIZE (opentelemetry_instrumentation_wsgi-0.67b1.tar.gz) = 22507
