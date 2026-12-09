@@ -1,4 +1,4 @@
-TIMESTAMP = 1794427669
+TIMESTAMP = 1796809069
 SHA256 (rust/crates/Inflector-0.11.4.crate) = fe438c63458706e03479442743baae6c88256498e6431708f6dfc520a26515d3
 SIZE (rust/crates/Inflector-0.11.4.crate) = 17438
 SHA256 (rust/crates/addr2line-0.27.1.crate) = e567177890eb1617b1f774005b66b26b2377afd138a2ca37aae7d8f0c81429d4
@@ -1427,5 +1427,5 @@ SHA256 (rust/crates/zmij-1.0.23.crate) = 29666d0abbfad1e3dc4dcf6144730dd3a3ab225
 SIZE (rust/crates/zmij-1.0.23.crate) = 28612
 SHA256 (rust/crates/zopfli-0.8.4.crate) = aaf7fc5d30c28483d93805c4a5e12b05bbb52407fa67c5f8bd552374cd01fb11
 SIZE (rust/crates/zopfli-0.8.4.crate) = 52551
-SHA256 (leptos-rs-cargo-leptos-v0.3.12_GH0.tar.gz) = de4ed3b8fbf88b1948499778968e11be0d289a5ecb6dfa466c0ed7573db10cfb
-SIZE (leptos-rs-cargo-leptos-v0.3.12_GH0.tar.gz) = 258986
+SHA256 (leptos-rs-cargo-leptos-v0.3.13_GH0.tar.gz) = c53c9f4892e0a62757cd3b1971a4cb8fff4f5acc945d835d96c52375414aacf9
+SIZE (leptos-rs-cargo-leptos-v0.3.13_GH0.tar.gz) = 262546
