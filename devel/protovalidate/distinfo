@@ -1,5 +1,5 @@
-TIMESTAMP = 1783784356
-SHA256 (go/devel_protovalidate/protovalidate-v1.2.2/v1.2.2.mod) = 744bb4b378809edc37f9993246c0c0cefa261308ea3c829a81132ffc83a50500
-SIZE (go/devel_protovalidate/protovalidate-v1.2.2/v1.2.2.mod) = 823
-SHA256 (go/devel_protovalidate/protovalidate-v1.2.2/v1.2.2.zip) = 1ef57ece79a2d2721272aacba9104ebfe5ebd603cc9da26f2eeb120fa32e577e
-SIZE (go/devel_protovalidate/protovalidate-v1.2.2/v1.2.2.zip) = 362954
+TIMESTAMP = 1796505692
+SHA256 (go/devel_protovalidate/protovalidate-v1.3.0/v1.3.0.mod) = b0ea4e4d1ec72df8b30ecbdd02c89b7300e86b6a034041e02ee8059f42647f51
+SIZE (go/devel_protovalidate/protovalidate-v1.3.0/v1.3.0.mod) = 715
+SHA256 (go/devel_protovalidate/protovalidate-v1.3.0/v1.3.0.zip) = ff9d1c023c5c7007eb5d0e1319672156809dec0b54142ac23a1de206e4122c86
+SIZE (go/devel_protovalidate/protovalidate-v1.3.0/v1.3.0.zip) = 382585
