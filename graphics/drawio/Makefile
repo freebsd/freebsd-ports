@@ -1,6 +1,7 @@
 PORTNAME=	drawio
 PORTVERSION=	32.8.0
 DISTVERSIONPREFIX=	amd64-
+PORTREVISION=	1
 CATEGORIES=	graphics
 MASTER_SITES=	https://github.com/jgraph/drawio-desktop/releases/download/v${PORTVERSION}/
 EXTRACT_SUFX=	.deb
