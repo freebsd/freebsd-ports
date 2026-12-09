@@ -1,3 +1,39 @@
+  <vuln vid="50c524de-f39c-11f1-aff8-901b0edee044">
+    <topic>py-inflection -- Quadratic-time CPU DoS</topic>
+    <affects>
+    <package>
+      <name>py311-inflection</name>
+      <name>py312-inflection</name>
+      <name>py313-inflection</name>
+      <name>py313t-inflection</name>
+      <name>py314-inflection</name>
+      <name>py314t-inflection</name>
+      <name>py315-inflection</name>
+      <range><lt>0.6.0</lt></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Janne Vanhala reports:</p>
+	<blockquote cite="https://github.com/jpvanhal/inflection/security/advisories/GHSA-288c-gcx2-3h8m">
+	<p>Three of inflection's core name-transform functions - "underscore",
+	"titleize", "tableize" - contain a catastrophic-backtracking regex that scales
+	as O(n²) on long runs of uppercase letters. On the current PyPI release
+	(inflection 0.5.1, 2020-08-22, the only release in the 0.5.x line), a 50 KB
+	input of "'A' × 50 000" takes ~21 seconds of single-core CPU. Doubling the
+	input quadruples the time.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/jpvanhal/inflection/security/advisories/GHSA-288c-gcx2-3h8m</url>
+    </references>
+    <dates>
+      <discovery>2026-12-05</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="9a5f4537-f31b-11f1-a1b3-4c526214c986">
     <topic>rebar3 -- multiple vulnerabilities</topic>
     <affects>
