@@ -12501,6 +12501,7 @@
 %%DATADIR%%/out/common/http.js
 %%DATADIR%%/out/common/util.js
 %%DATADIR%%/out/node/app.js
+%%DATADIR%%/out/node/appIcon.js
 %%DATADIR%%/out/node/cli.js
 %%DATADIR%%/out/node/constants.js
 %%DATADIR%%/out/node/entry.js
@@ -12551,6 +12552,7 @@
 %%DATADIR%%/src/common/http.ts
 %%DATADIR%%/src/common/util.ts
 %%DATADIR%%/src/node/app.ts
+%%DATADIR%%/src/node/appIcon.ts
 %%DATADIR%%/src/node/cli.ts
 %%DATADIR%%/src/node/constants.ts
 %%DATADIR%%/src/node/entry.ts
