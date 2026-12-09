@@ -1,9 +1,9 @@
 PORTNAME=	opentelemetry-instrumentation-aiohttp-server
-PORTVERSION=	0.66b3
+DISTVERSION=	0.67b1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	opentelemetry_instrumentation_aiohttp_server-${PORTVERSION}
+DISTNAME=	opentelemetry_instrumentation_aiohttp_server-${DISTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	OpenTelemetry aiohttp server instrumentation
