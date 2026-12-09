@@ -1,4 +1,4 @@
---- v8/src/execution/isolate.cc.orig	2026-11-19 12:25:27 UTC
+--- v8/src/execution/isolate.cc.orig	2026-11-30 23:13:45 UTC
 +++ v8/src/execution/isolate.cc
 @@ -180,6 +180,10 @@
  #include "src/execution/simulator-base.h"
@@ -11,7 +11,7 @@
  extern "C" const uint8_t v8_Default_embedded_blob_code_[];
  extern "C" uint32_t v8_Default_embedded_blob_code_size_;
  extern "C" const uint8_t v8_Default_embedded_blob_data_[];
-@@ -5833,6 +5837,13 @@ void Isolate::InitializeDefaultEmbeddedBlob() {
+@@ -5836,6 +5840,13 @@ void Isolate::InitializeDefaultEmbeddedBlob() {
    uint32_t code_size = DefaultEmbeddedBlobCodeSize();
    const uint8_t* data = DefaultEmbeddedBlobData();
    uint32_t data_size = DefaultEmbeddedBlobDataSize();
