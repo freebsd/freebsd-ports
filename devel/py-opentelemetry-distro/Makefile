@@ -1,9 +1,9 @@
 PORTNAME=	opentelemetry-distro
-PORTVERSION=	0.66b3
+DISTVERSION=	0.67b1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	opentelemetry_distro-${PORTVERSION}
+DISTNAME=	opentelemetry_distro-${DISTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	OpenTelemetry Python Distro
@@ -27,6 +27,6 @@ OPTIONS_DEFINE=	OTLP
 OPTIONS_DEFAULT=OTLP
 OTLP_DESC=	OpenTelemetry Protocol support
 
-OTLP_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}opentelemetry-exporter-otlp>=1.45.${PORTVERSION:C|.*b||}<1.45.${PORTVERSION:C|.*b||}_99:devel/py-opentelemetry-exporter-otlp@${PY_FLAVOR}
+OTLP_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}opentelemetry-exporter-otlp>=1.46.${PORTVERSION:C|.*b||}<1.46.${PORTVERSION:C|.*b||}_99:devel/py-opentelemetry-exporter-otlp@${PY_FLAVOR}
 
 .include <bsd.port.mk>
