@@ -1,9 +1,9 @@
 PORTNAME=	opentelemetry-instrumentation-sqlalchemy
-PORTVERSION=	0.66b3
+DISTVERSION=	0.67b1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	opentelemetry_instrumentation_sqlalchemy-${PORTVERSION}
+DISTNAME=	opentelemetry_instrumentation_sqlalchemy-${DISTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	OpenTelemetry SQLAlchemy instrumentation
@@ -26,10 +26,14 @@ USE_PYTHON=	autoplist concurrent pep517
 
 NO_ARCH=	yes
 
-OPTIONS_DEFINE=	INSTRUMENTS
-OPTIONS_DEFAULT=INSTRUMENTS
+OPTIONS_RADIO=	INSTRUMENTS
+OPTIONS_RADIO_INSTRUMENTS=	SQLALCHEMY20 SQLALCHEMY21
+OPTIONS_DEFAULT=SQLALCHEMY21
 INSTRUMENTS_DESC=	Instrumentation library
+SQLALCHEMY20_DESC=	Instrumentation library via SQLAlchemy 2.0
+SQLALCHEMY21_DESC=	Instrumentation library via SQLAlchemy 2.1
 
-INSTRUMENTS_RUN_DEPENDS=${PYTHON_PKGNAMEPREFIX}sqlalchemy20>=1.0.0<2.1.0:databases/py-sqlalchemy20@${PY_FLAVOR}
+INSTRUMENTS_SQLALCHEMY20_RUN_DEPENDS=${PYTHON_PKGNAMEPREFIX}sqlalchemy20>=1.4.3<2.2.0:databases/py-sqlalchemy20@${PY_FLAVOR}
+INSTRUMENTS_SQLALCHEMY21_RUN_DEPENDS=${PYTHON_PKGNAMEPREFIX}sqlalchemy21>=1.4.3<2.2.0:databases/py-sqlalchemy21@${PY_FLAVOR}
 
 .include <bsd.port.mk>
