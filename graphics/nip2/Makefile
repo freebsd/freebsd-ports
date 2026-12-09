@@ -13,6 +13,10 @@ WWW=		https://github.com/jcupitt/nip2
 
 LICENSE=	GPLv2
 
+BROKEN=		fatal error: 'vips/vips7compat.h' file not found
+DEPRECATED=	This project has now been fully replaced by the new and better nip4, and upstream don't plan to do any more updates
+EXPIRATION_DATE=2027-01-31
+
 BUILD_DEPENDS=	xdg-open:devel/xdg-utils
 LIB_DEPENDS=	libvips.so:graphics/vips \
 		libfontconfig.so:x11-fonts/fontconfig \
