@@ -7,10 +7,10 @@
  build-backend = "setuptools.build_meta"
  
  [project]
-@@ -11,8 +11,7 @@ requires-python = ">=3.9"
+@@ -11,8 +11,7 @@ requires-python = ">=3.10"
  ]
  readme = "README.md"
- requires-python = ">=3.9"
+ requires-python = ">=3.10"
 -license = "Apache-2.0"
 -license-files = ["LICEN[CS]E*"]
 +license = {text = "Apache-2.0"}
