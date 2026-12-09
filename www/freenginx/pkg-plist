@@ -15,8 +15,6 @@
 %%DSO%%%%BROTLI%%libexec/freenginx/ngx_http_brotli_static_module.so
 %%DSO%%%%CACHE_PURGE%%libexec/freenginx/ngx_http_cache_purge_module.so
 %%DSO%%%%CERT_EXPIRY%%libexec/freenginx/ngx_http_cert_expiry_module.so
-%%DSO%%%%CT%%libexec/freenginx/ngx_http_ssl_ct_module.so
-%%DSO%%%%CT%%libexec/freenginx/ngx_ssl_ct_module.so
 %%DSO%%%%DEVEL_KIT%%libexec/freenginx/ndk_http_module.so
 %%DSO%%%%DRIZZLE%%libexec/freenginx/ngx_http_drizzle_module.so
 %%DSO%%%%DYNAMIC_UPSTREAM%%libexec/freenginx/ngx_http_dynamic_upstream_module.so
@@ -61,7 +59,6 @@
 %%DSO%%%%LINK%%libexec/freenginx/ngx_http_link_func_module.so
 %%DSO%%%%LUA%%libexec/freenginx/ngx_http_lua_module.so
 %%DSO%%%%LUASTREAM%%libexec/freenginx/ngx_stream_lua_module.so
-%%DSO%%%%MAIL%%%%CT%%libexec/freenginx/ngx_mail_ssl_ct_module.so
 %%DSO%%%%MAIL%%libexec/freenginx/ngx_mail_module.so
 %%DSO%%%%MEMC%%libexec/freenginx/ngx_http_memc_module.so
 %%DSO%%%%MODSECURITY3%%libexec/freenginx/ngx_http_modsecurity_module.so
@@ -78,7 +75,6 @@
 %%DSO%%%%SHIBBOLETH%%libexec/freenginx/ngx_http_shibboleth_module.so
 %%DSO%%%%SLOWFS_CACHE%%libexec/freenginx/ngx_http_slowfs_module.so
 %%DSO%%%%SRCACHE%%libexec/freenginx/ngx_http_srcache_filter_module.so
-%%DSO%%%%STREAM%%%%CT%%libexec/freenginx/ngx_stream_ssl_ct_module.so
 %%DSO%%%%STREAM%%%%HTTP_GEOIP2%%libexec/freenginx/ngx_stream_geoip2_module.so
 %%DSO%%%%STREAM%%%%NJS%%libexec/freenginx/ngx_stream_js_module.so
 %%DSO%%%%STREAM%%libexec/freenginx/ngx_stream_module.so
