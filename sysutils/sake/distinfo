@@ -1,7 +1,7 @@
-TIMESTAMP = 1796585069
-SHA256 (go/sysutils_sake/alajmo-sake-v0.16.0_GH0/v0.16.0.mod) = 1c3162610d7752f72d21636ad0e897c8e8f79d4e02cd4eb0034ee863cbbcbea3
-SIZE (go/sysutils_sake/alajmo-sake-v0.16.0_GH0/v0.16.0.mod) = 1210
-SHA256 (go/sysutils_sake/alajmo-sake-v0.16.0_GH0/v0.16.0.zip) = b7d46c9fa5bc37ee06d844cd6bb207451b45300524afca20e20c3448b9b0fd2b
-SIZE (go/sysutils_sake/alajmo-sake-v0.16.0_GH0/v0.16.0.zip) = 1575737
-SHA256 (go/sysutils_sake/alajmo-sake-v0.16.0_GH0/alajmo-sake-v0.16.0_GH0.tar.gz) = 02f40e4bd6e532126f63176bfb9a1691a058a016edbb1dfd09b103bf7d2b8112
-SIZE (go/sysutils_sake/alajmo-sake-v0.16.0_GH0/alajmo-sake-v0.16.0_GH0.tar.gz) = 1407328
+TIMESTAMP = 1796799054
+SHA256 (go/sysutils_sake/alajmo-sake-v0.18.0_GH0/v0.18.0.mod) = de0fa9ec43cd7a0419dc1895bbd1f3bc4bc27d02422da40296189b389da1ecf8
+SIZE (go/sysutils_sake/alajmo-sake-v0.18.0_GH0/v0.18.0.mod) = 1266
+SHA256 (go/sysutils_sake/alajmo-sake-v0.18.0_GH0/v0.18.0.zip) = 77c4b371ad1d785591b137dffcfe523ab1c018a68117eaea449a5151ff2f7f2c
+SIZE (go/sysutils_sake/alajmo-sake-v0.18.0_GH0/v0.18.0.zip) = 1624126
+SHA256 (go/sysutils_sake/alajmo-sake-v0.18.0_GH0/alajmo-sake-v0.18.0_GH0.tar.gz) = 47ffa4c793f2ff1ed3be45387953e76e417cb96d284c8c9682ae4cbab88bd31b
+SIZE (go/sysutils_sake/alajmo-sake-v0.18.0_GH0/alajmo-sake-v0.18.0_GH0.tar.gz) = 1444464
