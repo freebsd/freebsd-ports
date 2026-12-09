@@ -11,9 +11,11 @@
 %%DATADIR%%/Data/RawCodeCoverageData.php
 %%DATADIR%%/Driver/Driver.php
 %%DATADIR%%/Driver/Granularity.php
+%%DATADIR%%/Driver/PathPrefixBuilder.php
 %%DATADIR%%/Driver/PcovDriver.php
 %%DATADIR%%/Driver/Selector.php
 %%DATADIR%%/Driver/XdebugDriver.php
+%%DATADIR%%/Exception/BasePathMismatchException.php
 %%DATADIR%%/Exception/BranchAndPathCoverageNotSupportedException.php
 %%DATADIR%%/Exception/BranchCoverageNotSupportedException.php
 %%DATADIR%%/Exception/DataNotFilteredUsingTargetsNotCollectedException.php
@@ -24,6 +26,7 @@
 %%DATADIR%%/Exception/FileCouldNotBeReadException.php
 %%DATADIR%%/Exception/FileCouldNotBeWrittenException.php
 %%DATADIR%%/Exception/GitInformationMismatchException.php
+%%DATADIR%%/Exception/GranularityMismatchException.php
 %%DATADIR%%/Exception/InvalidArgumentException.php
 %%DATADIR%%/Exception/InvalidCodeCoverageTargetException.php
 %%DATADIR%%/Exception/InvalidCoverageDataException.php
@@ -145,12 +148,17 @@
 %%DATADIR%%/Serialization/Merger.php
 %%DATADIR%%/Serialization/Serializer.php
 %%DATADIR%%/Serialization/Unserializer.php
+%%DATADIR%%/StaticAnalysis/BytecodeDumpParser.php
+%%DATADIR%%/StaticAnalysis/BytecodeLines.php
+%%DATADIR%%/StaticAnalysis/BytecodeSourceAnalyser.php
 %%DATADIR%%/StaticAnalysis/CacheWarmer.php
 %%DATADIR%%/StaticAnalysis/CachingSourceAnalyser.php
+%%DATADIR%%/StaticAnalysis/ExecutableLinesClassifier.php
 %%DATADIR%%/StaticAnalysis/FileAnalyser.php
 %%DATADIR%%/StaticAnalysis/ParsingSourceAnalyser.php
 %%DATADIR%%/StaticAnalysis/Registry.php
 %%DATADIR%%/StaticAnalysis/SourceAnalyser.php
+%%DATADIR%%/StaticAnalysis/SourceLines.php
 %%DATADIR%%/StaticAnalysis/Value/AnalysisResult.php
 %%DATADIR%%/StaticAnalysis/Value/Class_.php
 %%DATADIR%%/StaticAnalysis/Value/Function_.php
