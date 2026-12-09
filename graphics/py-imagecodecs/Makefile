@@ -1,6 +1,6 @@
 PORTNAME=	imagecodecs
 PORTVERSION=	2026.11.11
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	graphics python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -35,7 +35,6 @@ LIB_DEPENDS=	libaec.so:science/libaec \
 		liblz4.so:archivers/liblz4 \
 		liblzfse.so:archivers/lzfse \
 		libOpenEXRCore-3_4.so:graphics/openexr \
-		libopenjp2.so:graphics/openjpeg \
 		libopenjph.so:graphics/openjph \
 		libopenzl.so:archivers/openzl \
 		libpng16.so:graphics/png \
@@ -54,8 +53,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=2.1,1:math/py-numpy@${PY_FLAVOR}
 USES=		dos2unix jpeg localbase python:3.12+
 USE_PYTHON=	autoplist concurrent cython pep517
 
-CPPFLAGS+=	-I${LOCALBASE}/include/jxrlib \
-		-I${LOCALBASE}/include/openjpeg-2.5
+CPPFLAGS+=	-I${LOCALBASE}/include/jxrlib
 MAKE_ENV=	CG_LIMITED_API=0
 
 OPTIONS_DEFINE=	ALL
