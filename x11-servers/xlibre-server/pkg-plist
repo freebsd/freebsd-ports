@@ -166,6 +166,16 @@ share/man/man4/modesetting.4.gz
 %%SUID%%share/man/man5/Xwrapper.config.5.gz
 share/man/man5/xorg.conf.5.gz
 share/man/man5/xorg.conf.d.5.gz
+share/xorg-server/abi/README.md
+share/xorg-server/abi/abigail-compare.sh
+share/xorg-server/abi/build-driver.sh
+share/xorg-server/abi/build-server.sh
+share/xorg-server/abi/check-private-includes.py
+share/xorg-server/abi/check-symbols.sh
+share/xorg-server/abi/common.sh
+share/xorg-server/abi/gate-driver.sh
+share/xorg-server/abi/run-matrix.sh
+share/xorg-server/abi/staged-pc.sh
 @dir %%FONTPATHD%%
 @dir etc/X11/xorg.conf.d
 @dir lib/xorg/modules/drivers
