@@ -1,3 +1,54 @@
+  <vuln vid="7151b390-f40f-11f1-98c4-04421a04139e">
+    <topic>librelp -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>librelp</name>
+	<range><lt>2.0.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The librelp project reports:</p>
+	<blockquote cite="https://github.com/rsyslog/librelp/blob/v2.0.0/ChangeLog">
+	  <p>TLS: a permitted-peer list was ignored when no
+	  <code>tls.authmode</code> was set.  If permitted peers were
+	  configured but <code>tls.authmode</code> was left at its
+	  default, librelp used anonymous TLS instead of checking the
+	  peer list (always with OpenSSL, and with GnuTLS when no own
+	  certificate was set).	 Any network peer could then connect
+	  to a listener and inject messages, and a client accepted any
+	  server.</p>
+	  <p>OpenSSL: a memory leak per connection when
+	  <code>tls.tlscfgcmd</code> is set.  An
+	  <code>SSL_CONF_CTX</code> was allocated and never freed for
+	  every accepted connection and every client connect.  Any
+	  host that can reach a listener can grow its memory use by
+	  opening connections, without credentials and without
+	  completing the TLS handshake.</p>
+	  <p>Server: reverse DNS lookups blocked the event loop.  With
+	  DNS lookups enabled (the rsyslog <code>imrelp</code>
+	  default), the host name of each new connection was resolved
+	  in the single event loop thread.  A peer whose PTR records
+	  do not answer could stall RELP reception for all senders for
+	  about ten seconds per connection.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-146709</cvename>
+      <cvename>CVE-2026-146710</cvename>
+      <cvename>CVE-2026-146711</cvename>
+      <url>https://github.com/rsyslog/librelp/security/advisories/GHSA-8pw7-jx9p-rrp7</url>
+      <url>https://github.com/rsyslog/librelp/security/advisories/GHSA-p489-3798-m6fx</url>
+      <url>https://github.com/rsyslog/librelp/security/advisories/GHSA-w3p8-4q7g-cj6v</url>
+      <url>https://github.com/rsyslog/librelp/blob/v2.0.0/ChangeLog</url>
+    </references>
+    <dates>
+      <discovery>2026-12-08</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="63c0c1d1-4621-4af5-a7e4-b7e3fd8cf431">
     <topic>Unbound -- Multiple vulnerabilities</topic>
     <affects>
