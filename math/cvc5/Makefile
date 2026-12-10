@@ -1,6 +1,6 @@
 PORTNAME=	cvc5
 DISTVERSIONPREFIX=	cvc5-
-DISTVERSION=	1.4.2
+DISTVERSION=	1.5.0
 CATEGORIES=	math java
 EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX}
 
@@ -14,8 +14,8 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	bash:shells/bash \
 		${PYTHON_PKGNAMEPREFIX}pexpect>0:misc/py-pexpect@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}pyparsing>0:devel/py-pyparsing@${PY_FLAVOR} \
-		${LOCALBASE}/lib/symfpu.a:math/symfpu
+		${PYTHON_PKGNAMEPREFIX}pyparsing>0:devel/py-pyparsing@${PY_FLAVOR}
+		#${LOCALBASE}/lib/symfpu.a:math/symfpu # disabled due to the patched bundled version of symfpu being used instead of the port version
 LIB_DEPENDS=	libcadical.so:math/cadical
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pexpect>0:misc/py-pexpect@${PY_FLAVOR}
 
@@ -23,6 +23,12 @@ USES=		cmake:testing ncurses compiler:c++17-lang \
 		localbase:ldflags pkgconfig python:build
 USE_LDCONFIG=	yes
 USE_GITHUB=	yes
+
+# cmake/FindSymFPU.cmake: patched symfpu is needed for cvc5 to build
+MASTER_SITES=	https://github.com/martin-cs/symfpu/archive/:symfpu
+DISTFILES+=	40bdec00e99f8ea1b96c3dac0a05eed11c541639${EXTRACT_SUFX}:symfpu
+
+CMAKE_ON=	ENABLE_AUTO_DOWNLOAD # for the bundled symfpu to be picked up
 
 TEST_ENV=	ARGS=-V
 
@@ -35,7 +41,7 @@ CMAKE_BUILD_TYPE=	Debug
 .endif
 CMAKE_ARGS+=		-DFREEBSD_DISTDIR=${DISTDIR} \
 			-DPython_EXECUTABLE:STRING=${PYTHON_CMD}
-CMAKE_ON=		BUILD_SHARED_LIBS
+CMAKE_ON+=		BUILD_SHARED_LIBS
 CMAKE_OFF=		BUILD_BINDINGS_PYTHON USE_PYTHON3 # Python binding should be a separate port
 CMAKE_TESTING_ON=	ENABLE_UNIT_TESTING
 CMAKE_TESTING_TARGET=	check # check target runs only quick tests (based on https://github.com/cvc5/cvc5/issues/9569#issuecomment-1484943348)
@@ -104,8 +110,13 @@ LICENSE=		GPLv3
 CMAKE_ARGS+=		-DENABLE_GPL:BOOL=ON
 .endif
 
+post-patch: # change https://github.com/martin-cs/symfpu/archive/ to the same file downloaded through file:// from DISTFILES in cmake/FindSymFPU.cmake
+	@${REINPLACE_CMD} \
+		-e 's|https://github.com/martin-cs/symfpu/archive/|file://${DISTDIR}/|' \
+		${WRKSRC}/cmake/FindSymFPU.cmake
+
 PORTSCOUT=	limit:^[1-9]\.[0-9]+\.[0-9]+ # prevent older generation versions like 1.8, 1.7, etc.
 
-# tests as of 1.4.2: 100% tests passed out of 4523
+# tests as of 1.5.0: 100% tests passed, 0 tests failed out of 4749
 
 .include <bsd.port.mk>
