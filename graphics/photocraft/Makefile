@@ -1,6 +1,6 @@
 PORTNAME=	photocraft
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.24.4
+DISTVERSION=	0.24.5
 CATEGORIES=	graphics
 
 MAINTAINER=	pkubaj@FreeBSD.org
@@ -145,7 +145,6 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		colored-2.2.0 \
 		combine-4.6.9 \
 		concurrent-queue-2.5.0 \
-		const-oid-0.9.6 \
 		const-oid-0.10.3 \
 		constant_time_eq-0.4.2 \
 		constant_time_eq-0.6.1 \
@@ -172,13 +171,13 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		crypto-common-0.1.7 \
 		crypto-common-0.2.2 \
 		cursor-icon-1.2.0 \
-		curve25519-dalek-4.1.3 \
+		curve25519-dalek-5.1.0 \
 		curve25519-dalek-derive-0.1.1 \
 		darling-0.24.1 \
 		darling_core-0.24.1 \
 		darling_macro-0.24.1 \
 		data-url-0.3.2 \
-		der-0.7.10 \
+		der-0.8.3 \
 		deranged-0.5.9 \
 		dify-0.8.0 \
 		digest-0.10.7 \
@@ -200,8 +199,8 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		dunce-1.0.5 \
 		dyn-clone-1.0.20 \
 		ecb-0.1.2 \
-		ed25519-2.2.3 \
-		ed25519-dalek-2.2.0 \
+		ed25519-3.0.0 \
+		ed25519-dalek-3.0.0 \
 		either-1.19.0 \
 		embedded-io-0.4.0 \
 		embedded-io-0.6.1 \
@@ -225,7 +224,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		fax-0.2.7 \
 		fdeflate-0.3.7 \
 		fearless_simd-0.4.1 \
-		fiat-crypto-0.2.9 \
+		fiat-crypto-0.3.0 \
 		filetime-0.2.29 \
 		find-msvc-tools-0.1.15 \
 		fixed_decimal-0.7.3 \
@@ -343,6 +342,9 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		itertools-0.13.0 \
 		itertools-0.15.0 \
 		itoa-1.0.19 \
+		jiff-1.1.1 \
+		jiff-core-1.1.1 \
+		jiff-static-1.1.1 \
 		jni-0.21.1 \
 		jni-0.22.4 \
 		jni-macros-0.22.4 \
@@ -490,7 +492,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		parley-0.11.1 \
 		parley_data-0.11.1 \
 		pastey-0.2.3 \
-		pem-rfc7468-0.7.0 \
+		pem-rfc7468-1.0.0 \
 		peniko-0.6.1 \
 		percent-encoding-2.3.2 \
 		petgraph-0.8.3 \
@@ -510,7 +512,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		piper-0.2.5 \
 		pipewire-0.10.1 \
 		pipewire-sys-0.10.1 \
-		pkcs8-0.10.2 \
+		pkcs8-0.11.0 \
 		pkg-config-0.3.34 \
 		plain-0.2.3 \
 		plist-1.10.3 \
@@ -547,7 +549,6 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		rand-0.9.5 \
 		rand-0.10.3 \
 		rand_chacha-0.9.0 \
-		rand_core-0.6.4 \
 		rand_core-0.9.5 \
 		rand_core-0.10.1 \
 		rand_xorshift-0.5.0 \
@@ -625,7 +626,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		shlex-1.3.0 \
 		shlex-2.0.1 \
 		signal-hook-registry-1.4.8 \
-		signature-2.2.0 \
+		signature-3.0.0 \
 		simd-adler32-0.3.10 \
 		simd_cesu8-1.2.0 \
 		simdutf8-0.1.5 \
@@ -644,7 +645,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		socket2-0.6.5 \
 		spin-0.9.9 \
 		spirv-0.4.0+sdk-1.4.341.0 \
-		spki-0.7.3 \
+		spki-0.8.1 \
 		stable_deref_trait-1.2.1 \
 		static_assertions-1.1.0 \
 		strength_reduce-0.2.4 \
@@ -698,6 +699,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		tracing-attributes-0.1.31 \
 		tracing-core-0.1.36 \
 		transpose-0.2.3 \
+		trash-5.4.0 \
 		tree_magic_mini-3.2.2 \
 		ttf-parser-0.25.1 \
 		twox-hash-2.1.5 \
@@ -722,6 +724,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		ureq-3.5.1 \
 		ureq-proto-0.7.1 \
 		url-2.5.8 \
+		urlencoding-2.1.3 \
 		usvg-0.45.1 \
 		usvg-0.48.1 \
 		utf16_iter-1.1.0 \
@@ -888,9 +891,9 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		craft-winprint-gdi@git+https://github.com/storytold/winprint.rs?rev=64e7afd4d1483512385012c340ecaaaf0f3beb7f\#64e7afd4d1483512385012c340ecaaaf0f3beb7f \
 		winprint@git+https://github.com/storytold/winprint.rs?rev=96e4a323c54622a05e907c27cb90feb36fb380c7\#96e4a323c54622a05e907c27cb90feb36fb380c7 \
 		ecolor,eframe,egui,egui-wgpu,egui-winit,egui_extras,egui_glow,egui_kittest,emath,epaint,epaint_default_fonts@git+https://github.com/storytold/egui.git?rev=c4550042e06a4bb43b2c453464b21e247e295dff\#c4550042e06a4bb43b2c453464b21e247e295dff \
+		craft,craft-affinity,craft-appkit,craft-atomic,craft-audio,craft-automation,craft-behavior,craft-browse,craft-cloud-ui,craft-cms,craft-codepage,craft-color,craft-color-transform,craft-color-ui,craft-control,craft-control-protocol,craft-crop-geom,craft-crs,craft-crw,craft-dds,craft-develop,craft-develop-model,craft-dialogs,craft-docpath,craft-draw,craft-drawingml,craft-eps,craft-file-formats,craft-flags,craft-font-catalog,craft-font-manager,craft-font-os-windows,craft-font-store,craft-fonts-build,craft-geom,craft-heif,craft-host,craft-i18n,craft-idml,craft-image-codecs,craft-imaging,craft-ipp,craft-jpeg,craft-keymap,craft-kra,craft-layers,craft-media,craft-menu,craft-metadata,craft-naming,craft-nightly,craft-ora,craft-pages,craft-palette,craft-pathops,craft-pcraft-bundle,craft-pcraft-format,craft-pdf,craft-pdn,craft-platform,craft-plist,craft-print,craft-psd,craft-quit,craft-raw,craft-review,craft-settings,craft-stream-codecs,craft-svg,craft-table,craft-tablet,craft-testkit,craft-text,craft-theme,craft-theme-editor,craft-theme-store,craft-tiff,craft-time,craft-timeline,craft-tracked,craft-ui,craft-ui-canvas,craft-ui-contract,craft-ui-macros,craft-ui-panels,craft-ui-patterns,craft-ui-shell,craft-ui-widgets,craft-update,craft-wayland,craft-webp,craft-win32,craft-window,craft-xcf,craft-xml,craft-zip,hayro,hayro-interpret,hayro-jbig2,hayro-syntax,linesweeper,vello_common,vello_cpu@git+https://github.com/storytold/craft-libs?rev=16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d\#16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d \
 		winit@git+https://github.com/storytold/winit.git?rev=3fd7ae64762f82a73b78bd24f453f82c4291067d\#3fd7ae64762f82a73b78bd24f453f82c4291067d \
-		craft-ai-agents@git+https://github.com/storytold/craft-ai-integrations?rev=d94a3593adcff504eaaad9e5aee4c84fd2f07a72\#d94a3593adcff504eaaad9e5aee4c84fd2f07a72 \
-		craft,craft-affinity,craft-appkit,craft-atomic,craft-audio,craft-automation,craft-behavior,craft-browse,craft-cloud-ui,craft-cms,craft-codepage,craft-color,craft-color-transform,craft-color-ui,craft-control,craft-control-protocol,craft-crop-geom,craft-crs,craft-crw,craft-dds,craft-develop,craft-develop-model,craft-dialogs,craft-docpath,craft-draw,craft-drawingml,craft-eps,craft-file-formats,craft-flags,craft-font-catalog,craft-font-manager,craft-font-os-windows,craft-font-store,craft-fonts-build,craft-geom,craft-heif,craft-host,craft-i18n,craft-idml,craft-image-codecs,craft-imaging,craft-ipp,craft-jpeg,craft-keymap,craft-kra,craft-layers,craft-media,craft-menu,craft-metadata,craft-nightly,craft-ora,craft-pages,craft-palette,craft-pathops,craft-pcraft-bundle,craft-pcraft-format,craft-pdf,craft-pdn,craft-platform,craft-plist,craft-print,craft-psd,craft-quit,craft-raw,craft-review,craft-settings,craft-stream-codecs,craft-svg,craft-table,craft-testkit,craft-text,craft-theme,craft-theme-editor,craft-theme-store,craft-tiff,craft-time,craft-timeline,craft-tracked,craft-ui,craft-ui-canvas,craft-ui-contract,craft-ui-macros,craft-ui-panels,craft-ui-patterns,craft-ui-shell,craft-ui-widgets,craft-update,craft-webp,craft-win32,craft-window,craft-xcf,craft-xml,craft-zip,hayro,hayro-interpret,hayro-jbig2,hayro-syntax,linesweeper,vello_common,vello_cpu@git+https://github.com/storytold/craft-libs?rev=bf148459cffbad3554fd174ab1f4e1dc55c9604c\#bf148459cffbad3554fd174ab1f4e1dc55c9604c
+		craft-ai-agents@git+https://github.com/storytold/craft-ai-integrations?rev=d94a3593adcff504eaaad9e5aee4c84fd2f07a72\#d94a3593adcff504eaaad9e5aee4c84fd2f07a72
 
 CARGO_BUILD_ARGS=	-p ${PORTNAME} -p ${PORTNAME}-cli
 # Embed the craft-fonts set like upstream's release builds do
@@ -908,7 +911,7 @@ HEIF_DESC=	Open HEIC/HEIF photos (pure Rust decoder)
 HEIF_VARS=	CARGO_FEATURES+=heif
 
 APP_ID=		ai.storyteller.photocraft
-RELEASE_DATE=	2026-12-08
+RELEASE_DATE=	2026-12-10
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|@VERSION@|${DISTVERSION}|; s|@DATE@|${RELEASE_DATE}|' \
