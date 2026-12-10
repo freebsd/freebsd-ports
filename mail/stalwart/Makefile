@@ -13,7 +13,7 @@ WWW=		https://stalw.art/
 # post-patch-ENTERPRISE-off), so the package may be.
 LICENSE=				AGPL-3.0-only LicenseRef-SEL
 LICENSE_COMB=				multi
-LICENSE_NAME_LicenseRef-SEL=		Stalwart Enterprise License 2.0
+LICENSE_NAME_LicenseRef-SEL=		Stalwart Enterprise License 3.0
 LICENSE_FILE_AGPL-3.0-only=		${WRKSRC}/LICENSES/AGPL-3.0-only.txt
 LICENSE_FILE_LicenseRef-SEL=		${WRKSRC}/LICENSES/LicenseRef-SEL.txt
 LICENSE_PERMS_LicenseRef-SEL=		pkg-mirror auto-accept
