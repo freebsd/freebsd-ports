@@ -4,6 +4,7 @@
 %%MANPAGES%%share/man/man1/glab-alias.1.gz
 %%MANPAGES%%share/man/man1/glab-api.1.gz
 %%MANPAGES%%share/man/man1/glab-artifact-registry-get-token.1.gz
+%%MANPAGES%%share/man/man1/glab-artifact-registry-go-auth.1.gz
 %%MANPAGES%%share/man/man1/glab-artifact-registry-login.1.gz
 %%MANPAGES%%share/man/man1/glab-artifact-registry-status.1.gz
 %%MANPAGES%%share/man/man1/glab-artifact-registry.1.gz
@@ -119,6 +120,7 @@
 %%MANPAGES%%share/man/man1/glab-issue-delete.1.gz
 %%MANPAGES%%share/man/man1/glab-issue-list.1.gz
 %%MANPAGES%%share/man/man1/glab-issue-note.1.gz
+%%MANPAGES%%share/man/man1/glab-issue-note-update.1.gz
 %%MANPAGES%%share/man/man1/glab-issue-reopen.1.gz
 %%MANPAGES%%share/man/man1/glab-issue-subscribe.1.gz
 %%MANPAGES%%share/man/man1/glab-issue-unsubscribe.1.gz
