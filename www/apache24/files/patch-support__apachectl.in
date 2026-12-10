@@ -1,6 +1,6 @@
---- support/apachectl.in.orig	2012-02-01 03:47:28 UTC
+--- support/apachectl.in.orig	2026-12-06 21:25:29 UTC
 +++ support/apachectl.in
-@@ -43,6 +43,7 @@ ARGV="$@"
+@@ -43,6 +43,7 @@ HTTPD='@exp_sbindir@/@progname@'
  # 
  # the path to your httpd binary, including options if necessary
  HTTPD='@exp_sbindir@/@progname@'
@@ -34,12 +34,12 @@
      ERROR=$?
      ;;
  startssl|sslstart|start-SSL)
-@@ -88,11 +91,13 @@ startssl|sslstart|start-SSL)
-     ERROR=2
+@@ -89,11 +92,13 @@ configtest)
      ;;
  configtest)
--    $HTTPD -t
-+#    $HTTPD -t
+     shift
+-    $HTTPD -t "$@"
++#    $HTTPD -t "$@"
 +    $SERVICE $ACMD
      ERROR=$?
      ;;
