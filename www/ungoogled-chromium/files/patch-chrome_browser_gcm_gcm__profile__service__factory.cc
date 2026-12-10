@@ -1,6 +1,6 @@
---- chrome/browser/gcm/gcm_profile_service_factory.cc.orig	2026-11-17 11:49:09 UTC
+--- chrome/browser/gcm/gcm_profile_service_factory.cc.orig	2026-11-30 23:13:45 UTC
 +++ chrome/browser/gcm/gcm_profile_service_factory.cc
-@@ -109,7 +109,7 @@ GCMProfileServiceFactory::ScopedTestingFactoryInstalle
+@@ -108,7 +108,7 @@ GCMProfileService* GCMProfileServiceFactory::GetForPro
  // static
  GCMProfileService* GCMProfileServiceFactory::GetForProfile(
      content::BrowserContext* profile) {
@@ -9,7 +9,7 @@
    // On desktop, incognito profiles are checked with IsIncognitoProfile().
    // It's possible for non-incognito profiles to also be off-the-record.
    bool is_profile_supported =
-@@ -152,7 +152,7 @@ std::unique_ptr<KeyedService>
+@@ -149,7 +149,7 @@ GCMProfileServiceFactory::BuildServiceInstanceForBrows
  GCMProfileServiceFactory::BuildServiceInstanceForBrowserContext(
      content::BrowserContext* context) const {
    Profile* profile = Profile::FromBrowserContext(context);

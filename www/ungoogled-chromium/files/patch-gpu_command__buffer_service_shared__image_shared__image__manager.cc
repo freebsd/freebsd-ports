@@ -1,6 +1,6 @@
---- gpu/command_buffer/service/shared_image/shared_image_manager.cc.orig	2026-10-31 12:09:36 UTC
+--- gpu/command_buffer/service/shared_image/shared_image_manager.cc.orig	2026-11-30 23:13:45 UTC
 +++ gpu/command_buffer/service/shared_image/shared_image_manager.cc
-@@ -655,7 +655,7 @@ bool SharedImageManager::SupportsScanoutImages() {
+@@ -634,7 +634,7 @@ bool SharedImageManager::SupportsScanoutImages() {
    return true;
  #elif BUILDFLAG(IS_ANDROID)
    return true;

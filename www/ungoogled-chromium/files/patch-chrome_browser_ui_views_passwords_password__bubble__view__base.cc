@@ -1,4 +1,4 @@
---- chrome/browser/ui/views/passwords/password_bubble_view_base.cc.orig	2026-10-31 12:09:36 UTC
+--- chrome/browser/ui/views/passwords/password_bubble_view_base.cc.orig	2026-11-30 23:13:45 UTC
 +++ chrome/browser/ui/views/passwords/password_bubble_view_base.cc
 @@ -37,7 +37,7 @@
  #include "content/public/browser/navigation_controller.h"
@@ -9,7 +9,7 @@
  #include "chrome/browser/ui/views/passwords/password_relaunch_chrome_view.h"
  #endif
  
-@@ -159,7 +159,7 @@ PasswordBubbleViewBase* PasswordBubbleViewBase::Create
+@@ -160,7 +160,7 @@ PasswordBubbleViewBase* PasswordBubbleViewBase::Create
    } else if (model_state ==
               password_manager::ui::NOTIFY_RECEIVED_SHARED_CREDENTIALS) {
      view = new SharedPasswordsNotificationView(web_contents, anchor_view);

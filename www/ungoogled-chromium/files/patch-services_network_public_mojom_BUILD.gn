@@ -1,4 +1,4 @@
---- services/network/public/mojom/BUILD.gn.orig	2026-11-17 11:49:09 UTC
+--- services/network/public/mojom/BUILD.gn.orig	2026-11-30 23:13:45 UTC
 +++ services/network/public/mojom/BUILD.gn
 @@ -711,11 +711,11 @@ mojom("url_loader_base") {
    ]
@@ -23,8 +23,8 @@
      cpp_typemaps += [
        {
          types = [
-@@ -2046,7 +2046,7 @@ mojom("mojom") {
-     }
+@@ -2052,7 +2052,7 @@ mojom("mojom") {
+     enabled_features += [ "enable_reporting" ]
    }
  
 -  if (is_linux) {

@@ -1,6 +1,6 @@
---- chrome/browser/ui/views/app_menu/send_tab_to_self_dynamic_menu.cc.orig	2026-11-17 11:49:09 UTC
+--- chrome/browser/ui/views/app_menu/send_tab_to_self_dynamic_menu.cc.orig	2026-11-30 23:13:45 UTC
 +++ chrome/browser/ui/views/app_menu/send_tab_to_self_dynamic_menu.cc
-@@ -149,7 +149,7 @@ bool SendTabToSelfDynamicMenu::ShouldShowSubmenu() con
+@@ -103,7 +103,7 @@ bool SendTabToSelfDynamicMenu::ShouldShowSubmenu() con
        return base::FeatureList::IsEnabled(
            send_tab_to_self::kSendTabToSelfSubmenuSigninPromos);
      case send_tab_to_self::EntryPointDisplayReason::kInformNoTargetDevice:

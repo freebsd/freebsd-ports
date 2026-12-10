@@ -1,6 +1,6 @@
---- components/sync/base/pref_names.h.orig	2026-10-31 12:09:36 UTC
+--- components/sync/base/pref_names.h.orig	2026-11-30 23:13:45 UTC
 +++ components/sync/base/pref_names.h
-@@ -146,7 +146,7 @@ inline constexpr char kMigrateExtensionsFromLocalToAcc
+@@ -141,7 +141,7 @@ inline constexpr char kMigrateThemeFromLocalToAccount[
  inline constexpr char kMigrateThemeFromLocalToAccount[] =
      "sync.migrate_theme_from_local_to_account";
  

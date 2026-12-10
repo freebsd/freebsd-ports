@@ -1,11 +1,29 @@
---- chrome/browser/ui/browser_commands.cc.orig	2026-11-17 11:49:09 UTC
+--- chrome/browser/ui/browser_commands.cc.orig	2026-12-09 13:05:12 UTC
 +++ chrome/browser/ui/browser_commands.cc
-@@ -2861,7 +2861,7 @@ void OpenUpdateChromeDialog(BrowserWindowInterface* br
+@@ -280,7 +280,7 @@
+ #include "chrome/browser/ui/views/contextual_tasks/contextual_tasks_close_button_controller.h"
+ #endif
+ 
+-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+ #include "chrome/browser/ui/views/scheduled_restart/scheduled_restart_bubble_controller.h"
+ #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+ 
+@@ -2843,7 +2843,7 @@ void MaybeUpdateChrome(BrowserWindowInterface* browser
      ShowOutdatedUpgradeBubble(browser, browser,
                                /*auto_update_enabled=*/false);
    } else {
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
-     if (base::FeatureList::IsEnabled(features::kFewerUpdateConfirmations)) {
-       chrome::AttemptRelaunch();
-       return;
+     chrome::AttemptRelaunch();
+ #else
+     base::RecordAction(UserMetricsAction("UpdateChrome"));
+@@ -2852,7 +2852,7 @@ void MaybeUpdateChrome(BrowserWindowInterface* browser
+   }
+ }
+ 
+-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+ void OpenScheduledRestartDialog(BrowserWindowInterface* browser) {
+   if (auto* controller =
+           scheduled_restart::ScheduledRestartBubbleController::From(

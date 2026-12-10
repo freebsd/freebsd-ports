@@ -1,6 +1,6 @@
---- content/browser/renderer_host/delegated_frame_host.cc.orig	2026-11-17 11:49:09 UTC
+--- content/browser/renderer_host/delegated_frame_host.cc.orig	2026-11-30 23:13:45 UTC
 +++ content/browser/renderer_host/delegated_frame_host.cc
-@@ -351,7 +351,7 @@ void DelegatedFrameHost::EmbedSurface(
+@@ -357,7 +357,7 @@ void DelegatedFrameHost::EmbedSurface(
  
    if (!primary_surface_id ||
        primary_surface_id->local_surface_id() != local_surface_id_) {

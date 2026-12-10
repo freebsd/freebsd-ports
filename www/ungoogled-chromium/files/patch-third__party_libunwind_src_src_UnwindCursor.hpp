@@ -1,6 +1,6 @@
---- third_party/libunwind/src/src/UnwindCursor.hpp.orig	2026-10-31 12:09:36 UTC
+--- third_party/libunwind/src/src/UnwindCursor.hpp.orig	2026-11-30 23:13:45 UTC
 +++ third_party/libunwind/src/src/UnwindCursor.hpp
-@@ -114,6 +114,8 @@ extern "C" _Unwind_Reason_Code __libunwind_seh_persona
+@@ -125,6 +125,8 @@ namespace libunwind {
  
  namespace libunwind {
  
@@ -9,7 +9,7 @@
  #if defined(_LIBUNWIND_SUPPORT_DWARF_UNWIND)
  /// Cache of recently found FDEs.
  template <typename A>
-@@ -2939,7 +2941,14 @@ void UnwindCursor<A, R>::setInfoBasedOnIPRegister(bool
+@@ -2955,7 +2957,14 @@ void UnwindCursor<A, R>::setInfoBasedOnIPRegister(bool
  
    // Ask address space object to find unwind sections for this pc.
    UnwindInfoSections sects;

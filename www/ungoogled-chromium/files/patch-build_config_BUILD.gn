@@ -1,6 +1,6 @@
---- build/config/BUILD.gn.orig	2026-10-31 12:09:36 UTC
+--- build/config/BUILD.gn.orig	2026-11-30 23:13:45 UTC
 +++ build/config/BUILD.gn
-@@ -207,6 +207,10 @@ config("default_libs") {
+@@ -208,6 +208,10 @@ config("default_libs") {
      # Targets should choose to explicitly link frameworks they require. Since
      # linking can have run-time side effects, nothing should be listed here.
      libs = []

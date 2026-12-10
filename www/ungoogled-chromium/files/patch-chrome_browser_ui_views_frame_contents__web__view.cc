@@ -1,6 +1,6 @@
---- chrome/browser/ui/views/frame/contents_web_view.cc.orig	2026-11-17 11:49:09 UTC
+--- chrome/browser/ui/views/frame/contents_web_view.cc.orig	2026-11-30 23:13:45 UTC
 +++ chrome/browser/ui/views/frame/contents_web_view.cc
-@@ -28,7 +28,7 @@
+@@ -29,7 +29,7 @@
  #include "ui/wm/core/window_util.h"
  #endif
  
@@ -9,7 +9,7 @@
  #include "chrome/browser/actor/actor_util.h"  // nogncheck
  #endif
  
-@@ -174,7 +174,7 @@ void ContentsWebView::SetWebContents(content::WebConte
+@@ -181,7 +181,7 @@ void ContentsWebView::SetWebContents(content::WebConte
        .Then(&web_modal::WebContentsModalDialogManager::UpdateDialogHost);
  }
  

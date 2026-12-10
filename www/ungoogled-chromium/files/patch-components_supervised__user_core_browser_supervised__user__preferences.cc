@@ -1,6 +1,6 @@
---- components/supervised_user/core/browser/supervised_user_preferences.cc.orig	2026-11-17 11:49:09 UTC
+--- components/supervised_user/core/browser/supervised_user_preferences.cc.orig	2026-11-30 23:13:45 UTC
 +++ components/supervised_user/core/browser/supervised_user_preferences.cc
-@@ -148,7 +148,7 @@ void RegisterProfilePrefs(PrefRegistrySimple* registry
+@@ -146,7 +146,7 @@ void RegisterProfilePrefs(PrefRegistrySimple* registry
    registry->RegisterBooleanPref(prefs::kChildAccountStatusKnown, false);
    registry->RegisterStringPref(prefs::kFamilyLinkUserMemberRole, std::string());
  #if BUILDFLAG(ENABLE_EXTENSIONS_CORE) && \

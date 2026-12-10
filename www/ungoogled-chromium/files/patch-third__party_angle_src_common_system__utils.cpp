@@ -1,6 +1,6 @@
---- third_party/angle/src/common/system_utils.cpp.orig	2024-02-03 15:42:55 UTC
+--- third_party/angle/src/common/system_utils.cpp.orig	2026-11-30 23:13:45 UTC
 +++ third_party/angle/src/common/system_utils.cpp
-@@ -25,7 +25,7 @@ namespace angle
+@@ -22,7 +22,7 @@ std::string GetExecutableName()
  {
  std::string GetExecutableName()
  {

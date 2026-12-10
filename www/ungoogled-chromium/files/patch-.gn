@@ -1,6 +1,6 @@
---- .gn.orig	2026-10-31 12:09:36 UTC
+--- .gn.orig	2026-11-30 23:13:45 UTC
 +++ .gn
-@@ -11,7 +11,7 @@ import("//third_party/angle/dotfile_settings.gni")
+@@ -12,7 +12,7 @@ buildconfig = "//build/config/BUILDCONFIG.gn"
  buildconfig = "//build/config/BUILDCONFIG.gn"
  
  # The hermetic Python interpreter to use by default.

@@ -1,6 +1,6 @@
---- chrome/browser/extensions/BUILD.gn.orig	2026-11-17 11:49:09 UTC
+--- chrome/browser/extensions/BUILD.gn.orig	2026-12-09 13:05:11 UTC
 +++ chrome/browser/extensions/BUILD.gn
-@@ -1222,6 +1222,10 @@ source_set("extensions") {
+@@ -1230,6 +1230,10 @@ source_set("extensions") {
        ]
      }
  

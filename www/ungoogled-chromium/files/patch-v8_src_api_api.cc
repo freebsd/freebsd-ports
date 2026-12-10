@@ -1,4 +1,4 @@
---- v8/src/api/api.cc.orig	2026-11-17 11:49:09 UTC
+--- v8/src/api/api.cc.orig	2026-11-30 23:13:45 UTC
 +++ v8/src/api/api.cc
 @@ -176,7 +176,7 @@
  
@@ -9,7 +9,7 @@
  #include <signal.h>
  #include <unistd.h>
  
-@@ -6532,7 +6532,7 @@ bool v8::V8::Initialize(const int build_config) {
+@@ -6578,7 +6578,7 @@ bool v8::V8::Initialize(const int build_config) {
    return true;
  }
  

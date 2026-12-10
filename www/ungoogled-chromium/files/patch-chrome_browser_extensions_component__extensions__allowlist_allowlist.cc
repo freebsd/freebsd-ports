@@ -1,6 +1,6 @@
---- chrome/browser/extensions/component_extensions_allowlist/allowlist.cc.orig	2026-11-17 11:49:09 UTC
+--- chrome/browser/extensions/component_extensions_allowlist/allowlist.cc.orig	2026-12-09 13:05:11 UTC
 +++ chrome/browser/extensions/component_extensions_allowlist/allowlist.cc
-@@ -54,7 +54,7 @@ bool IsComponentExtensionAllowlisted(const std::string
+@@ -62,7 +62,7 @@ bool IsComponentExtensionAllowlisted(const std::string
        extension_misc::kQuickOfficeComponentExtensionId,
  #endif  // BUILDFLAG(GOOGLE_CHROME_BRANDING)
  #endif  // BUILDFLAG(IS_CHROMEOS)

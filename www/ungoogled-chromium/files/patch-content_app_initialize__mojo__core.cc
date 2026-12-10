@@ -1,6 +1,6 @@
---- content/app/initialize_mojo_core.cc.orig	2026-11-17 11:49:09 UTC
+--- content/app/initialize_mojo_core.cc.orig	2026-11-30 23:13:45 UTC
 +++ content/app/initialize_mojo_core.cc
-@@ -49,7 +49,7 @@ void InitializeMojoCore() {
+@@ -48,7 +48,7 @@ void InitializeMojoCore() {
      config.force_direct_shared_memory_allocation = true;
  #endif
  

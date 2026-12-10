@@ -1,4 +1,4 @@
---- chrome/browser/ui/webui/user_education_internals/user_education_internals_page_handler_impl.cc.orig	2026-10-31 12:09:36 UTC
+--- chrome/browser/ui/webui/user_education_internals/user_education_internals_page_handler_impl.cc.orig	2026-11-30 23:13:45 UTC
 +++ chrome/browser/ui/webui/user_education_internals/user_education_internals_page_handler_impl.cc
 @@ -52,7 +52,7 @@
  #include "ui/base/webui/resource_path.h"
@@ -9,7 +9,7 @@
  #include "chrome/browser/ui/navigator/browser_navigator.h"
  #include "chrome/browser/ui/navigator/browser_navigator_params.h"
  #include "net/base/url_util.h"
-@@ -92,7 +92,7 @@ user_education::NewBadgeRegistry* GetNewBadgeRegistry(
+@@ -92,7 +92,7 @@ whats_new::WhatsNewRegistry* GetWhatsNewRegistry() {
  }
  
  whats_new::WhatsNewRegistry* GetWhatsNewRegistry() {
@@ -18,7 +18,7 @@
    return g_browser_process->GetFeatures()->whats_new_registry();
  #else
    return nullptr;
-@@ -940,7 +940,7 @@ void UserEducationInternalsPageHandlerImpl::ClearWhats
+@@ -967,7 +967,7 @@ void UserEducationInternalsPageHandlerImpl::LaunchWhat
  }
  
  void UserEducationInternalsPageHandlerImpl::LaunchWhatsNewStaging() {

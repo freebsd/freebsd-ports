@@ -1,6 +1,6 @@
---- third_party/blink/renderer/platform/graphics/begin_frame_provider.cc.orig	2026-04-15 11:25:12 UTC
+--- third_party/blink/renderer/platform/graphics/begin_frame_provider.cc.orig	2026-11-30 23:13:45 UTC
 +++ third_party/blink/renderer/platform/graphics/begin_frame_provider.cc
-@@ -71,7 +71,11 @@ void BeginFrameProvider::CreateCompositorFrameSinkIfNe
+@@ -75,7 +75,11 @@ void BeginFrameProvider::CreateCompositorFrameSinkIfNe
  
    // Once we are using RAF, this thread is driving user interactive display
    // updates. Update priority accordingly.

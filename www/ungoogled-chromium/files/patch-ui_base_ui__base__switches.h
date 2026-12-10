@@ -1,6 +1,6 @@
---- ui/base/ui_base_switches.h.orig	2025-10-21 16:57:35 UTC
+--- ui/base/ui_base_switches.h.orig	2026-11-30 23:13:45 UTC
 +++ ui/base/ui_base_switches.h
-@@ -37,13 +37,13 @@ inline constexpr char kDisableModalAnimations[] = "dis
+@@ -33,13 +33,13 @@ inline constexpr char kShowMacOverlayBorders[] = "show
  inline constexpr char kShowMacOverlayBorders[] = "show-mac-overlay-borders";
  #endif
  

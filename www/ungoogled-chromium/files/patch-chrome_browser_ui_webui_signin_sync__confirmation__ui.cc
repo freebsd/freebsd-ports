@@ -1,7 +1,7 @@
---- chrome/browser/ui/webui/signin/sync_confirmation_ui.cc.orig	2026-10-31 12:09:36 UTC
+--- chrome/browser/ui/webui/signin/sync_confirmation_ui.cc.orig	2026-11-30 23:13:46 UTC
 +++ chrome/browser/ui/webui/signin/sync_confirmation_ui.cc
-@@ -180,7 +180,7 @@ SyncConfirmationUI::SyncConfirmationUI(content::WebUI*
-                     IDS_SYNC_LOADING_CONFIRMATION_TITLE);
+@@ -175,7 +175,7 @@ SyncConfirmationUI::SyncConfirmationUI(content::WebUI*
+   source->AddResourcePaths(kResources);
  
    bool is_first_run_desktop_refresh_enabled = false;
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)

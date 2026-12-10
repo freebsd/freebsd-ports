@@ -1,6 +1,6 @@
---- components/feature_engagement/public/feature_configurations.cc.orig	2026-11-17 11:49:09 UTC
+--- components/feature_engagement/public/feature_configurations.cc.orig	2026-11-30 23:13:45 UTC
 +++ components/feature_engagement/public/feature_configurations.cc
-@@ -104,7 +104,7 @@ std::optional<FeatureConfig> CreateNewUserGestureInPro
+@@ -106,7 +106,7 @@ std::optional<FeatureConfig> GetClientSideFeatureConfi
  std::optional<FeatureConfig> GetClientSideFeatureConfig(
      const base::Feature* feature) {
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) || \
@@ -9,7 +9,7 @@
    if (kIPHPasswordsManagementBubbleAfterSaveFeature.name == feature->name) {
      FeatureConfig config;
      config.valid = true;
-@@ -2282,7 +2282,7 @@ std::optional<FeatureConfig> GetClientSideFeatureConfi
+@@ -2662,7 +2662,7 @@ std::optional<FeatureConfig> GetClientSideFeatureConfi
  #endif  // BUILDFLAG(IS_ANDROID)
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) || \
