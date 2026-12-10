@@ -1,5 +1,5 @@
-TIMESTAMP = 1794106320
-SHA256 (go/sysutils_mkr/mkr-v0.67.0/v0.67.0.mod) = 15bcb1d12884e609eef5d4035a80894a36bae128c14f6b8e5e69fa0da3471483
-SIZE (go/sysutils_mkr/mkr-v0.67.0/v0.67.0.mod) = 2877
-SHA256 (go/sysutils_mkr/mkr-v0.67.0/v0.67.0.zip) = 82407f209c63b13d864eb6bebad1bc8bc8855f33a7a8c97bc986dd91373471c2
-SIZE (go/sysutils_mkr/mkr-v0.67.0/v0.67.0.zip) = 161253
+TIMESTAMP = 1796859807
+SHA256 (go/sysutils_mkr/mkr-v0.68.0/v0.68.0.mod) = 87f9e7d708042833c88fa7a3d01899960d758db437d7ca719d6450ae6f560f4c
+SIZE (go/sysutils_mkr/mkr-v0.68.0/v0.68.0.mod) = 2877
+SHA256 (go/sysutils_mkr/mkr-v0.68.0/v0.68.0.zip) = 1825a16d577b2a8a12e98d5c3564234b100ebe5a5e9da7951681bb1ff92df421
+SIZE (go/sysutils_mkr/mkr-v0.68.0/v0.68.0.zip) = 161814
