@@ -4,7 +4,7 @@ DISTVERSION=	1.8.0
 PORTEPOCH=	1
 CATEGORIES=	audio
 
-MAINTAINER=	bapt@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Fast, local text to speech system
 WWW=		https://github.com/OHF-Voice/piper1-gpl
 
