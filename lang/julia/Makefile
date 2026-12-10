@@ -1,7 +1,6 @@
 PORTNAME=	julia
-DISTVERSION=	1.13.4
+DISTVERSION=	1.13.5
 DISTVERSIONSUFFIX=	-full
-PORTREVISION=	1
 CATEGORIES=	lang math science
 MASTER_SITES=	https://github.com/JuliaLang/${PORTNAME}/releases/download/v${DISTVERSION}/
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
@@ -158,7 +157,7 @@ DEBUG_MAKE_ARGS=	FORCE_ASSERTIONS=1 \
 			MAKECMDGOALS=debug
 
 DOCS_MAKE_ENV+=		JULIA_PKG_OFFLINE="true"
-DOCS_VARS=		ALL_TARGET+=docs  \
+DOCS_VARS=		ALL_TARGET+=docs	\
 			INSTALL_TARGET+=install-docs
 
 TEST_ENV+=		OMP_NUM_THREADS=1
@@ -226,7 +225,7 @@ DOCPKGDIR_registryinstances=	RegistryInstances
 DOCPKGDIR_structutils=	StructUtils
 DOCPKGDIR_transcodingstreams=	TranscodingStreams
 JPKGUUID=	23338594-aafe-5451-b93e-139f81909106
-JPKGSHA1=	74c06bb87bf55f1de007a9e61b53a3891d4f32e8
+JPKGSHA1=	ea9ca499631e2f1c5dcf2310c4ef72419999f6c5
 ADIR_afexpat=	a764c804bdcc4e2d454b972688bf8b3b8f527ab0
 ADIR_afgit=	809f55a48211bb703df70cf2f348ea2b10253bb6
 ADIR_afgitlfs=	407b2d6a1112f15186d59fdebe33c77aa9c669ed
@@ -302,7 +301,7 @@ pre-configure:
 
 pre-install:
 	${MAKE} SHEBANG_GLOB="${LATE_SHEBANG_GLOB}" fix-shebang
-	${CP} ${WRKSRC}/deps/srccache/cacert-2026-11-05.pem ${WRKSRC}/usr/share/julia/cert.pem
+	${CP} ${WRKSRC}/deps/srccache/cacert-2026-12-03.pem ${WRKSRC}/usr/share/julia/cert.pem
 .for patch in ${LATE_PATCHES}
 	${PATCH} -d ${WRKSRC} -p0 < ${PATCHDIR}/${patch}
 .endfor
