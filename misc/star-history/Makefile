@@ -1,5 +1,5 @@
 PORTNAME=	star-history
-DISTVERSION=	1.0.35
+DISTVERSION=	1.0.36
 PORTREVISION=	0
 CATEGORIES=	misc
 
@@ -35,12 +35,11 @@ CARGO_CRATES=	android_system_properties-0.1.7 \
 		chacha20-0.10.2 \
 		chrono-0.4.45 \
 		cmake-0.1.58 \
-		combine-4.6.9 \
-		core-foundation-0.9.4 \
+		combine-4.6.10 \
 		core-foundation-0.10.1 \
 		core-foundation-sys-0.8.7 \
 		core_detect-1.0.0 \
-		cpufeatures-0.3.1 \
+		cpufeatures-0.3.2 \
 		displaydoc-0.2.7 \
 		dunce-1.0.5 \
 		encoding_rs-0.8.44 \
@@ -66,7 +65,7 @@ CARGO_CRATES=	android_system_properties-0.1.7 \
 		httparse-1.10.1 \
 		hyper-1.13.1 \
 		hyper-rustls-0.27.10 \
-		hyper-util-0.1.21 \
+		hyper-util-0.1.22 \
 		iana-time-zone-0.1.65 \
 		iana-time-zone-haiku-0.1.2 \
 		icu_collections-2.4.0 \
@@ -110,7 +109,7 @@ CARGO_CRATES=	android_system_properties-0.1.7 \
 		quinn-udp-0.5.16 \
 		quote-1.0.47 \
 		r-efi-7.2.0 \
-		rand-0.10.4 \
+		rand-0.10.5 \
 		rand_core-0.10.1 \
 		rand_pcg-0.10.3 \
 		reqwest-0.13.5 \
@@ -126,18 +125,18 @@ CARGO_CRATES=	android_system_properties-0.1.7 \
 		rustversion-1.0.23 \
 		ryu-1.0.23 \
 		same-file-1.0.6 \
-		schannel-0.1.30 \
+		schannel-0.1.31 \
 		scopeguard-1.2.0 \
 		security-framework-3.7.0 \
 		security-framework-sys-2.17.0 \
 		semver-1.0.28 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
+		serde-1.0.230 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
 		serde_json-1.0.157 \
 		serde_yaml-0.9.34+deprecated \
 		shlex-2.0.1 \
-		simd_cesu8-1.2.0 \
+		simd_cesu8-1.2.1 \
 		simdutf8-0.1.5 \
 		slab-0.4.12 \
 		smallvec-1.16.6 \
@@ -148,7 +147,7 @@ CARGO_CRATES=	android_system_properties-0.1.7 \
 		syn-3.0.10 \
 		sync_wrapper-1.0.3 \
 		synstructure-0.14.0 \
-		system-configuration-0.7.0 \
+		system-configuration-0.8.0 \
 		system-configuration-sys-0.6.0 \
 		thiserror-2.0.21 \
 		thiserror-impl-2.0.21 \
@@ -186,9 +185,12 @@ CARGO_CRATES=	android_system_properties-0.1.7 \
 		windows-implement-0.60.2 \
 		windows-interface-0.59.3 \
 		windows-link-0.2.1 \
-		windows-registry-0.6.1 \
+		windows-link-0.101.0 \
+		windows-registry-0.101.0 \
 		windows-result-0.4.1 \
+		windows-result-0.101.0 \
 		windows-strings-0.5.1 \
+		windows-strings-0.101.0 \
 		windows-sys-0.52.0 \
 		windows-sys-0.61.2 \
 		windows-targets-0.52.6 \
