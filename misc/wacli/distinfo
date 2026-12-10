@@ -1,5 +1,5 @@
-TIMESTAMP = 1796603530
-SHA256 (go/misc_wacli/wacli-v0.27.0/v0.27.0.mod) = 2c1b47c8aaa04dc2da078f4cafe11e6734230a001161e8d3069ccec8a36360a6
-SIZE (go/misc_wacli/wacli-v0.27.0/v0.27.0.mod) = 3390
-SHA256 (go/misc_wacli/wacli-v0.27.0/v0.27.0.zip) = 63e3de79179b8b6b172172c8e27cf31330a110b8ad0656d961848839a3eb972d
-SIZE (go/misc_wacli/wacli-v0.27.0/v0.27.0.zip) = 1127989
+TIMESTAMP = 1796896876
+SHA256 (go/misc_wacli/wacli-v0.28.0/v0.28.0.mod) = 2c1b47c8aaa04dc2da078f4cafe11e6734230a001161e8d3069ccec8a36360a6
+SIZE (go/misc_wacli/wacli-v0.28.0/v0.28.0.mod) = 3390
+SHA256 (go/misc_wacli/wacli-v0.28.0/v0.28.0.zip) = f51c6ef3decedab95fa2951a91b2b3fb84e1f76119061e2f359faef51ef42942
+SIZE (go/misc_wacli/wacli-v0.28.0/v0.28.0.zip) = 1225864
