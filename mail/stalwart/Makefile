@@ -3,7 +3,7 @@ DISTVERSIONPREFIX=	v
 DISTVERSION=	0.16.27
 CATEGORIES=	mail
 
-MAINTAINER=	orville@anislet.dev
+MAINTAINER=	jsi@jules.de
 COMMENT=	Stalwart Mail Server
 WWW=		https://stalw.art/
 
