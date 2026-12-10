@@ -1,5 +1,6 @@
 PORTNAME=	sidplayfp
 DISTVERSION=	3.3.0
+PORTREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/lib${PORTNAME}/${PORTNAME}/releases/download/v${DISTVERSION}/
 
