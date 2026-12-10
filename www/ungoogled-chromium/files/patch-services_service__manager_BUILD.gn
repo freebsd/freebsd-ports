@@ -1,6 +1,6 @@
---- services/service_manager/BUILD.gn.orig	2025-02-20 09:59:21 UTC
+--- services/service_manager/BUILD.gn.orig	2026-11-30 23:13:45 UTC
 +++ services/service_manager/BUILD.gn
-@@ -65,7 +65,7 @@ source_set("service_manager") {
+@@ -63,7 +63,7 @@ source_set("service_manager") {
      ]
    }
  

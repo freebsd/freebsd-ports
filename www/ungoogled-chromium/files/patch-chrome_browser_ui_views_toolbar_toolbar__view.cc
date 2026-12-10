@@ -1,6 +1,6 @@
---- chrome/browser/ui/views/toolbar/toolbar_view.cc.orig	2026-11-17 11:49:09 UTC
+--- chrome/browser/ui/views/toolbar/toolbar_view.cc.orig	2026-12-09 13:05:12 UTC
 +++ chrome/browser/ui/views/toolbar/toolbar_view.cc
-@@ -417,7 +417,7 @@ void ToolbarView::Init() {
+@@ -422,7 +422,7 @@ void ToolbarView::Init() {
    }
  
    std::unique_ptr<MediaToolbarButtonView> media_button;

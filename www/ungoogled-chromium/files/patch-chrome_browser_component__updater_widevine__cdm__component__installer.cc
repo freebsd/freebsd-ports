@@ -1,4 +1,4 @@
---- chrome/browser/component_updater/widevine_cdm_component_installer.cc.orig	2026-10-31 12:09:36 UTC
+--- chrome/browser/component_updater/widevine_cdm_component_installer.cc.orig	2026-11-30 23:13:45 UTC
 +++ chrome/browser/component_updater/widevine_cdm_component_installer.cc
 @@ -40,7 +40,7 @@
  #include "third_party/widevine/cdm/buildflags.h"
@@ -9,8 +9,8 @@
  #include "base/path_service.h"
  #include "chrome/common/chrome_paths.h"
  #include "chrome/common/media/component_widevine_cdm_hint_file_linux.h"
-@@ -72,7 +72,7 @@ static_assert(std::size(kWidevineSha2Hash) == crypto::
- const char ImageLoaderComponentName[] = "WidevineCdm";
+@@ -72,7 +72,7 @@ constexpr char kImageLoaderComponentName[] = "Widevine
+ constexpr char kImageLoaderComponentName[] = "WidevineCdm";
  #endif
  
 -#if !BUILDFLAG(IS_LINUX) && !BUILDFLAG(IS_CHROMEOS)

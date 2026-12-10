@@ -1,6 +1,6 @@
---- sandbox/linux/BUILD.gn.orig	2026-10-31 12:09:36 UTC
+--- sandbox/linux/BUILD.gn.orig	2026-12-09 13:05:11 UTC
 +++ sandbox/linux/BUILD.gn
-@@ -10,11 +10,11 @@ if (is_android) {
+@@ -10,11 +10,11 @@ declare_args() {
  }
  
  declare_args() {
@@ -15,7 +15,7 @@
  
    # On Android, use plain GTest.
    use_base_test_suite = is_linux || is_chromeos
-@@ -384,6 +384,17 @@ component("sandbox_services") {
+@@ -385,6 +385,17 @@ component("sandbox_services") {
        "services/libc_interceptor.h",
      ]
    }

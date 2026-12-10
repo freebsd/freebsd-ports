@@ -1,4 +1,4 @@
---- chrome/browser/profiles/profiles_state.cc.orig	2026-01-16 13:40:34 UTC
+--- chrome/browser/profiles/profiles_state.cc.orig	2026-12-09 13:05:11 UTC
 +++ chrome/browser/profiles/profiles_state.cc
 @@ -193,7 +193,7 @@ bool IsGuestModeRequested(const base::CommandLine& com
                            PrefService* local_state,
@@ -6,7 +6,7 @@
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_WIN) || \
 -    BUILDFLAG(IS_MAC)
 +    BUILDFLAG(IS_MAC) || BUILDFLAG(IS_BSD)
-   DCHECK(local_state);
+   CHECK(local_state, base::NotFatalUntil::M162);
  
    // Check if guest mode enforcement commandline switch or policy are provided.
 @@ -229,7 +229,7 @@ bool IsGuestModeEnabled() {
@@ -18,7 +18,7 @@
    // If there are any supervised profiles, disable guest mode.
    if (std::ranges::any_of(g_browser_process->profile_manager()
                                ->GetProfileAttributesStorage()
-@@ -245,7 +245,7 @@ bool IsGuestModeEnabled() {
+@@ -245,7 +245,7 @@ bool IsGuestModeEnabled(const Profile& profile) {
  }
  
  bool IsGuestModeEnabled(const Profile& profile) {

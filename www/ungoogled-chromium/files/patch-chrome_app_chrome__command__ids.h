@@ -1,6 +1,6 @@
---- chrome/app/chrome_command_ids.h.orig	2026-10-31 12:09:36 UTC
+--- chrome/app/chrome_command_ids.h.orig	2026-11-30 23:13:46 UTC
 +++ chrome/app/chrome_command_ids.h
-@@ -83,11 +83,11 @@
+@@ -67,11 +67,11 @@
  #define IDC_TOGGLE_MULTITASK_MENU       34050
  #endif
  

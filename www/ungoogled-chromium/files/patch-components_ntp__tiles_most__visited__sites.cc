@@ -1,6 +1,6 @@
---- components/ntp_tiles/most_visited_sites.cc.orig	2026-11-17 11:49:09 UTC
+--- components/ntp_tiles/most_visited_sites.cc.orig	2026-11-30 23:13:45 UTC
 +++ components/ntp_tiles/most_visited_sites.cc
-@@ -51,7 +51,7 @@
+@@ -52,7 +52,7 @@
  #endif
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || \
@@ -9,7 +9,7 @@
  #include "components/ntp_tiles/enterprise/enterprise_shortcuts_pref_names.h"
  #include "components/ntp_tiles/enterprise/enterprise_shortcuts_store.h"
  #endif
-@@ -1007,7 +1007,7 @@ bool MostVisitedSites::IsNtpTileFromPreinstalledApp(GU
+@@ -1012,7 +1012,7 @@ bool MostVisitedSites::HasEnterpriseShortcuts(const Pr
  // static
  bool MostVisitedSites::HasEnterpriseShortcuts(const PrefService& prefs) {
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || \
@@ -18,7 +18,7 @@
    return EnterpriseShortcutsStore::HasPolicyLinks(prefs);
  #else
    return false;
-@@ -1019,7 +1019,7 @@ void MostVisitedSites::AddEnterpriseShortcutsObserver(
+@@ -1024,7 +1024,7 @@ void MostVisitedSites::AddEnterpriseShortcutsObserver(
      PrefChangeRegistrar& registrar,
      const base::RepeatingClosure& callback) {
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || \

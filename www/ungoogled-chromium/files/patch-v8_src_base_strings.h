@@ -1,8 +1,8 @@
---- v8/src/base/strings.h.orig	2026-06-05 13:45:06 UTC
+--- v8/src/base/strings.h.orig	2026-11-30 23:13:45 UTC
 +++ v8/src/base/strings.h
-@@ -9,6 +9,8 @@
+@@ -10,6 +10,8 @@
+ #include "src/base/base-export.h"
  #include "src/base/macros.h"
- #include "src/base/vector.h"
  
 +#include <cstdarg>
 +

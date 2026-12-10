@@ -1,6 +1,6 @@
---- ui/gl/BUILD.gn.orig	2026-11-17 11:49:09 UTC
+--- ui/gl/BUILD.gn.orig	2026-11-30 23:13:45 UTC
 +++ ui/gl/BUILD.gn
-@@ -434,7 +434,7 @@ component("gl") {
+@@ -433,7 +433,7 @@ component("gl") {
      ]
    }
  

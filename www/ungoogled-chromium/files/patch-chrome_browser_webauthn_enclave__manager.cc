@@ -1,6 +1,6 @@
---- chrome/browser/webauthn/enclave_manager.cc.orig	2026-10-31 12:09:36 UTC
+--- chrome/browser/webauthn/enclave_manager.cc.orig	2026-11-30 23:13:46 UTC
 +++ chrome/browser/webauthn/enclave_manager.cc
-@@ -795,7 +795,7 @@ base::flat_set<GaiaId> GetGaiaIDs(
+@@ -767,7 +767,7 @@ std::string UserVerifyingLabelToString(crypto::UserVer
  
  std::string UserVerifyingLabelToString(crypto::UserVerifyingKeyLabel label) {
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -9,7 +9,7 @@
    return label;
  #else
    return std::string("placeholder");
-@@ -805,7 +805,7 @@ std::string UserVerifyingLabelToString(crypto::UserVer
+@@ -777,7 +777,7 @@ std::optional<crypto::UserVerifyingKeyLabel> UserVerif
  std::optional<crypto::UserVerifyingKeyLabel> UserVerifyingKeyLabelFromString(
      std::string saved_label) {
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \

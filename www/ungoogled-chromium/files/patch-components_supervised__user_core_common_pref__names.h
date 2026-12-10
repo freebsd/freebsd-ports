@@ -1,6 +1,6 @@
---- components/supervised_user/core/common/pref_names.h.orig	2026-11-17 11:49:09 UTC
+--- components/supervised_user/core/common/pref_names.h.orig	2026-11-30 23:13:45 UTC
 +++ components/supervised_user/core/common/pref_names.h
-@@ -126,7 +126,7 @@ inline constexpr char kDefaultSupervisedUserFilteringB
+@@ -118,7 +118,7 @@ inline constexpr char kDefaultSupervisedUserFilteringB
      "profile.managed.default_filtering_behavior";
  
  #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)

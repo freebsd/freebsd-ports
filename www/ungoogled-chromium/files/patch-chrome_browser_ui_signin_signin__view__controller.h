@@ -1,6 +1,6 @@
---- chrome/browser/ui/signin/signin_view_controller.h.orig	2026-11-17 11:49:09 UTC
+--- chrome/browser/ui/signin/signin_view_controller.h.orig	2026-11-30 23:13:45 UTC
 +++ chrome/browser/ui/signin/signin_view_controller.h
-@@ -195,7 +195,7 @@ class SigninViewController {
+@@ -196,7 +196,7 @@ class SigninViewController {
    void ShowModalSyncConfirmationDialog(bool is_signin_intercept,
                                         bool is_sync_promo);
  

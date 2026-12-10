@@ -1,6 +1,6 @@
---- components/webui/flags/flags_state.cc.orig	2026-10-31 12:09:36 UTC
+--- components/webui/flags/flags_state.cc.orig	2026-12-09 13:05:12 UTC
 +++ components/webui/flags/flags_state.cc
-@@ -803,7 +803,7 @@ unsigned short FlagsState::GetCurrentPlatform() {
+@@ -804,7 +804,7 @@ unsigned short FlagsState::GetCurrentPlatform() {
    return kOsWin;
  #elif BUILDFLAG(IS_CHROMEOS)
    return kOsCrOS;

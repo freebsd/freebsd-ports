@@ -1,6 +1,6 @@
---- media/mojo/mojom/BUILD.gn.orig	2026-11-17 11:49:09 UTC
+--- media/mojo/mojom/BUILD.gn.orig	2026-11-30 23:13:45 UTC
 +++ media/mojo/mojom/BUILD.gn
-@@ -1124,7 +1124,7 @@ source_set("test_support") {
+@@ -1128,7 +1128,7 @@ source_set("test_support") {
    sources = []
    deps = []
  

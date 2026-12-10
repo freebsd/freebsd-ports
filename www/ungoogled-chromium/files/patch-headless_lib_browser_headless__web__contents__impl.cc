@@ -1,6 +1,6 @@
---- headless/lib/browser/headless_web_contents_impl.cc.orig	2026-10-31 12:09:36 UTC
+--- headless/lib/browser/headless_web_contents_impl.cc.orig	2026-11-30 23:13:45 UTC
 +++ headless/lib/browser/headless_web_contents_impl.cc
-@@ -79,7 +79,7 @@ BASE_FEATURE(kPrerender2InHeadlessMode, base::FEATURE_
+@@ -75,7 +75,7 @@ void UpdatePrefsFromSystemSettings(blink::RendererPref
  namespace {
  
  void UpdatePrefsFromSystemSettings(blink::RendererPreferences* prefs) {

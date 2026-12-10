@@ -1,6 +1,6 @@
---- components/enterprise/browser/reporting/chrome_profile_request_generator.cc.orig	2026-10-31 12:09:36 UTC
+--- components/enterprise/browser/reporting/chrome_profile_request_generator.cc.orig	2026-12-09 13:05:11 UTC
 +++ components/enterprise/browser/reporting/chrome_profile_request_generator.cc
-@@ -213,7 +213,7 @@ void ChromeProfileRequestGenerator::OnBaseReportsReady
+@@ -214,7 +214,7 @@ void ChromeProfileRequestGenerator::OnBaseReportsReady
    signals_request.signal_names.emplace(device_signals::SignalName::kHotfixes);
  #endif  // BUILDFLAG(IS_WIN)
  

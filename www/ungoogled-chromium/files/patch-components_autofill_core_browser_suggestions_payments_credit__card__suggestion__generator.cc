@@ -1,6 +1,6 @@
---- components/autofill/core/browser/suggestions/payments/credit_card_suggestion_generator.cc.orig	2026-10-31 12:09:36 UTC
+--- components/autofill/core/browser/suggestions/payments/credit_card_suggestion_generator.cc.orig	2026-11-30 23:13:45 UTC
 +++ components/autofill/core/browser/suggestions/payments/credit_card_suggestion_generator.cc
-@@ -175,7 +175,7 @@ using SuggestionDataSource = SuggestionGenerator::Sugg
+@@ -176,7 +176,7 @@ bool IsSaveAndFillEnabled() {
  
  bool IsSaveAndFillEnabled() {
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \

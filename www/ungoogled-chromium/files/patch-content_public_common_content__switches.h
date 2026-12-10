@@ -1,6 +1,6 @@
---- content/public/common/content_switches.h.orig	2026-11-17 11:49:09 UTC
+--- content/public/common/content_switches.h.orig	2026-11-30 23:13:45 UTC
 +++ content/public/common/content_switches.h
-@@ -108,6 +108,7 @@ CONTENT_EXPORT extern const char kEnableGpuMemoryBuffe
+@@ -108,6 +108,7 @@ CONTENT_EXPORT extern const char kEnableLogging[];
  CONTENT_EXPORT extern const char kEnableIsolatedWebAppsInRenderer[];
  CONTENT_EXPORT extern const char kEnableLCDText[];
  CONTENT_EXPORT extern const char kEnableLogging[];
@@ -8,7 +8,7 @@
  CONTENT_EXPORT extern const char kEnableNetworkInformationDownlinkMax[];
  CONTENT_EXPORT extern const char kEnableCanvas2DLayers[];
  CONTENT_EXPORT extern const char kEnablePluginPlaceholderTesting[];
-@@ -257,7 +258,7 @@ CONTENT_EXPORT extern const char kJavalessRenderers[];
+@@ -256,7 +257,7 @@ CONTENT_EXPORT extern const char kPreventResizingConte
  CONTENT_EXPORT extern const char kPreventResizingContentsForTesting[];
  #endif
  

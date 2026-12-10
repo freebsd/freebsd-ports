@@ -1,4 +1,4 @@
---- chrome/browser/ui/views/profiles/signin_view_controller_delegate_views.cc.orig	2026-11-17 11:49:09 UTC
+--- chrome/browser/ui/views/profiles/signin_view_controller_delegate_views.cc.orig	2026-11-30 23:13:45 UTC
 +++ chrome/browser/ui/views/profiles/signin_view_controller_delegate_views.cc
 @@ -64,7 +64,7 @@
  #include "chrome/browser/ui/webui/signin/signout_confirmation/signout_confirmation_ui.h"
@@ -9,7 +9,7 @@
  #include "chrome/browser/ui/webui/signin/history_sync_optin/history_sync_optin_ui.h"
  #include "chrome/browser/ui/webui/signin/managed_user_profile_notice_ui.h"
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN)
-@@ -72,7 +72,7 @@
+@@ -72,7 +72,7 @@ const int kModalDialogWidth = 448;
  namespace {
  
  const int kModalDialogWidth = 448;
@@ -36,7 +36,7 @@
  // static
  std::unique_ptr<views::WebView>
  SigninViewControllerDelegateViews::CreateManagedUserNoticeConfirmationWebView(
-@@ -438,7 +438,7 @@ SigninViewControllerDelegateViews::SigninViewControlle
+@@ -423,7 +423,7 @@ SigninViewControllerDelegateViews::SigninViewControlle
  
    SetButtons(static_cast<int>(ui::mojom::DialogButton::kNone));
  
@@ -45,7 +45,7 @@
    // On the local profile creation dialog, cancelling the dialog (for instance
    // through the VKEY_ESCAPE accelerator) should delete the profile.
    if (delete_profile_on_cancel) {
-@@ -557,7 +557,7 @@ void SigninViewControllerDelegateViews::DetachFromWebC
+@@ -550,7 +550,7 @@ void SigninViewControllerDelegateViews::DetachFromWebC
    }
  }
  
@@ -54,7 +54,7 @@
  void SigninViewControllerDelegateViews::DeleteProfileOnCancel() {
    ProfileAttributesEntry* entry =
        g_browser_process->profile_manager()
-@@ -595,7 +595,7 @@ SigninViewControllerDelegate::CreateSyncConfirmationDe
+@@ -588,7 +588,7 @@ SigninViewControllerDelegate::CreateSyncConfirmationDe
        /*animate_on_resize=*/true);
  }
  
@@ -63,7 +63,7 @@
  // static
  SigninViewControllerDelegate*
  SigninViewControllerDelegate::CreateSyncHistoryOptInDelegate(
-@@ -658,7 +658,7 @@ SigninViewControllerDelegate::CreateSignoutConfirmatio
+@@ -651,7 +651,7 @@ SigninViewControllerDelegate::CreateSignoutConfirmatio
  }
  #endif  // BUILDFLAG(ENABLE_DICE_SUPPORT)
  

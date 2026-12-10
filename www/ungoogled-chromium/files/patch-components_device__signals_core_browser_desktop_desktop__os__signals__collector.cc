@@ -1,6 +1,6 @@
---- components/device_signals/core/browser/desktop/desktop_os_signals_collector.cc.orig	2026-02-15 10:01:45 UTC
+--- components/device_signals/core/browser/desktop/desktop_os_signals_collector.cc.orig	2026-11-30 23:13:45 UTC
 +++ components/device_signals/core/browser/desktop/desktop_os_signals_collector.cc
-@@ -44,7 +44,7 @@ std::unique_ptr<OsSignalsResponse> AddAsyncOsSignals(
+@@ -46,7 +46,7 @@ std::unique_ptr<OsSignalsResponse> AddAsyncOsSignals(
      os_signals_response->disk_encryption = device_signals::GetDiskEncrypted();
      os_signals_response->os_firewall = device_signals::GetOSFirewall();
  

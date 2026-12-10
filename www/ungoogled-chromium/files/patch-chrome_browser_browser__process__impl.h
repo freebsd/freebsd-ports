@@ -1,6 +1,6 @@
---- chrome/browser/browser_process_impl.h.orig	2026-10-31 12:09:36 UTC
+--- chrome/browser/browser_process_impl.h.orig	2026-12-09 13:05:11 UTC
 +++ chrome/browser/browser_process_impl.h
-@@ -428,7 +428,7 @@ class BrowserProcessImpl : public BrowserProcess,
+@@ -434,7 +434,7 @@ class BrowserProcessImpl : public BrowserProcess,
  
    std::unique_ptr<BatteryMetrics> battery_metrics_;
  

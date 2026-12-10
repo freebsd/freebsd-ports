@@ -1,4 +1,4 @@
---- third_party/blink/renderer/platform/fonts/font_description.cc.orig	2026-11-17 11:49:09 UTC
+--- third_party/blink/renderer/platform/fonts/font_description.cc.orig	2026-11-30 23:13:46 UTC
 +++ third_party/blink/renderer/platform/fonts/font_description.cc
 @@ -45,7 +45,7 @@
  #include "third_party/blink/renderer/platform/wtf/text/string_hash.h"
@@ -9,7 +9,7 @@
  #include "third_party/blink/renderer/platform/fonts/font_cache.h"
  #endif
  
-@@ -319,7 +319,7 @@ FontCacheKey FontDescription::CacheKey(
+@@ -311,7 +311,7 @@ FontCacheKey FontDescription::CacheKey(
        static_cast<uint32_t>(fields_.orientation_) << 1 |            // bit 2-3
        static_cast<uint32_t>(fields_.subpixel_text_position_);       // bit 1
  
