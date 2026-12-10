@@ -1,6 +1,6 @@
 PORTNAME=	blacs
 PORTVERSION=	1.7
-PORTREVISION=	42
+PORTREVISION=	43
 CATEGORIES=	math
 MASTER_SITES=	NETLIB/blacs
 DISTNAME=	BLACS
@@ -90,7 +90,7 @@ post-build:
 	${MV} ${WRKSRC_SHARED}/LIB/blacsCinit_MPI-FreeBSD-${DEBUG_LEVEL}.a     ${WRKSRC_SHARED}/LIB/libblacs.a
 	${FIND} ${WRKSRC_SHARED} -name "*\.a" -exec ${MV} {} ${WRKDIR}/tmp_shared \;
 	cd ${WRKDIR}/tmp_shared ; for i in `ls *.a | ${SED}  's/\.a//' `; do \
-		${LD} -Bshareable -o $${i}.so.${SVERSION} -x -soname $${i}.so.${SVERSION} --whole-archive $${i}.a ;\
+		${CC} -shared -nostdlib -o $${i}.so.${SVERSION} -Wl,-x -Wl,-soname,$${i}.so.${SVERSION} -Wl,--whole-archive $${i}.a -Wl,--no-whole-archive ;\
 	${LN} -s $${i}.so.${SVERSION} $${i}.so ;\
 	done
 
