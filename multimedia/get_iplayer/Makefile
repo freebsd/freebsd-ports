@@ -1,6 +1,6 @@
 PORTNAME=	get_iplayer
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.36
+DISTVERSION=	3.37
 CATEGORIES=	multimedia net
 
 MAINTAINER=	jamie@catflap.org
@@ -12,8 +12,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 RUN_DEPENDS=	p5-XML-LibXML>=0:textproc/p5-XML-LibXML \
 		p5-Mojolicious>=0:www/p5-Mojolicious \
-		p5-LWP-Protocol-https>=0:www/p5-LWP-Protocol-https \
-		p5-CGI>=0:www/p5-CGI
+		p5-LWP-Protocol-https>=0:www/p5-LWP-Protocol-https
 
 USES=		perl5 shebangfix
 USE_GITHUB=	yes
@@ -50,7 +49,7 @@ post-patch:
 do-install:
 	${MKDIR} ${STAGEDIR}${WWWDIR}
 	(cd ${WRKSRC}; ${INSTALL_SCRIPT} ${SCRIPTS} ${STAGEDIR}${WWWDIR})
-	${LN} -sf ${WWWDIR}/${PORTNAME} ${STAGEDIR}${PREFIX}/bin/${PORTNAME}
+	${RLN} ${WWWDIR}/${PORTNAME} ${STAGEDIR}${PREFIX}/bin/${PORTNAME}
 	${INSTALL_MAN} ${WRKSRC}/${PORTNAME}.1 ${STAGEDIR}${PREFIX}/share/man/man1
 
 do-install-DOCS-on:
