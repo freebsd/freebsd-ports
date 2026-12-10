@@ -1,3 +1,40 @@
+  <vuln vid="661f38bc-f4b2-11f1-b4fe-274a4648f70a">
+    <topic>PHP composer -- Code execution via script commands in untrusted project</topic>
+    <affects>
+	<package>
+	  <name>php82-composer</name>
+	  <name>php83-composer</name>
+	  <name>php84-composer</name>
+	  <name>php85-composer</name>
+	  <name>php86-composer</name>
+	  <range><ge>2.9.6</ge><lt>2.11.4</lt></range>
+	</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Composer Project reports:</p>
+	<blockquote cite="https://github.com/composer/composer/security/advisories/GHSA-9hpw-685q-356f">
+	  <p>Composer could run PHP code from a project even when it was run with --no-plugins and --no-scripts,
+	     the options meant to keep Composer from executing third-party code. This is local code execution in
+	     the context of the user running Composer. It requires that user to run Composer in a project directory
+	     whose files someone else controls. It is not remotely exploitable, and it can not be triggered by a
+	     dependency being installed: only the root composer.json of the project is involved.<br/>
+	     When a project's composer.json defines custom scripts, Composer registers them as commands. To do so
+	     it loaded the project's own classes to check whether a script points to a command class, and it did
+	     this without taking --no-scripts into account.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/composer/composer/releases/tag/2.11.4</url>
+      <url>https://github.com/composer/composer/security/advisories/GHSA-9hpw-685q-356f</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="3b103546-f4ac-11f1-b486-3c7c3fba4204">
     <topic>Transmission BitTorrent client -- multiple vulnerabilities</topic>
     <affects>
