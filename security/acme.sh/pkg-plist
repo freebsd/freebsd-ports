@@ -71,10 +71,12 @@ sbin/acme.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_1984hosting.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_abion.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_acmedns.sh
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_acmedns_multi.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_acmeproxy.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_active24.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_ad.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_ali.sh
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_aliesa.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_alviy.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_artfiles.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_anx.sh
@@ -185,6 +187,7 @@ sbin/acme.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_lua.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_dnsmint.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_maradns.sh
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_matchdns.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_me.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_mgwm.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_miab.sh
@@ -198,6 +201,7 @@ sbin/acme.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_mydnsjp.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_myloc.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_mythic_beasts.sh
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_n24dns.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_namecheap.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_namecom.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_nameocean.sh
@@ -211,6 +215,7 @@ sbin/acme.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_nic.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_njalla.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_nm.sh
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_noderings.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_nsd.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_nsone.sh
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/dnsapi/dns_nsupdate.sh
