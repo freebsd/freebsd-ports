@@ -1,6 +1,6 @@
 PORTNAME=	cargo-hack
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.6.47
+DISTVERSION=	0.6.48
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -24,7 +24,7 @@ CARGO_CRATES=	anyhow-1.0.104 \
 		cargo-config2-0.1.45 \
 		cfg-if-1.0.5 \
 		cfg_aliases-0.2.2 \
-		ctrlc-3.5.2 \
+		ctrlc-3.5.3 \
 		dispatch2-0.3.1 \
 		easy-ext-1.0.3 \
 		equivalent-1.0.3 \
@@ -45,19 +45,19 @@ CARGO_CRATES=	anyhow-1.0.104 \
 		quote-1.0.47 \
 		rustix-1.1.6 \
 		same-file-1.0.6 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
-		serde_json-1.0.154 \
+		serde-1.0.228 \
+		serde_core-1.0.228 \
+		serde_derive-1.0.228 \
+		serde_json-1.0.157 \
 		serde_spanned-1.1.3 \
-		syn-3.0.10 \
+		syn-2.0.119 \
 		taiki-e-test-helper-0.2.0 \
 		tempfile-3.27.0 \
 		termcolor-1.4.1 \
 		toml-1.2.1+spec-1.1.0 \
 		toml_datetime-1.1.3+spec-1.1.0 \
-		toml_edit-0.25.19+spec-1.1.0 \
-		toml_parser-1.1.5+spec-1.1.0 \
+		toml_edit-0.25.20+spec-1.1.0 \
+		toml_parser-1.1.7+spec-1.1.0 \
 		toml_writer-1.2.0+spec-1.1.0 \
 		unicode-ident-1.0.27 \
 		winapi-util-0.1.11 \
