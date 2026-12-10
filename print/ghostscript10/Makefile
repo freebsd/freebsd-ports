@@ -1,6 +1,6 @@
 PORTNAME=	ghostscript
 DISTVERSION=	10.08.0
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	print
 MASTER_SITES=	https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${DISTVERSION:S/.//g}/
 PKGNAMESUFFIX=	${GS_MAJOR_VERSION}
@@ -18,6 +18,7 @@ LIB_DEPENDS=	libbrotlicommon.so:archivers/brotli \
 		libidn.so:dns/libidn \
 		libjbig2dec.so:graphics/jbig2dec \
 		liblcms2.so:graphics/lcms2 \
+		libopenjp2.so:graphics/openjpeg \
 		libpaper.so:print/libpaper \
 		libpng16.so:graphics/png \
 		libtiff.so:graphics/tiff
@@ -36,6 +37,7 @@ CONFIGURE_ARGS=		--disable-compile-inits \
 			--enable-contrib \
 			--enable-fontconfig \
 			--enable-freetype \
+			--enable-openjpeg \
 			--with-fontpath=${LOCALBASE}/share/fonts \
 			--with-jbig2dec \
 			--with-libiconv=maybe \
