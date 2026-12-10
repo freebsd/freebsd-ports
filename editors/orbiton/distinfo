@@ -1,5 +1,5 @@
-TIMESTAMP = 1794687894
-SHA256 (go/editors_orbiton/orbiton-v2.75.0/v2.75.0.mod) = 91c292f62b4d6ffafd59b3f6285b57cb3aeaf0cd0e37d30075971f3573abbf98
-SIZE (go/editors_orbiton/orbiton-v2.75.0/v2.75.0.mod) = 2587
-SHA256 (go/editors_orbiton/orbiton-v2.75.0/v2.75.0.zip) = 152cbf8cfd856f2bccce387031ea0b12dacec0d9a35b1ef8a6893fbbf3edfcc0
-SIZE (go/editors_orbiton/orbiton-v2.75.0/v2.75.0.zip) = 2367059
+TIMESTAMP = 1796896951
+SHA256 (go/editors_orbiton/orbiton-v2.75.1/v2.75.1.mod) = 2603b81c10668cceb2450b10c12b5bcfc70a992c21e9747b5e5ba69f3b71edd6
+SIZE (go/editors_orbiton/orbiton-v2.75.1/v2.75.1.mod) = 2587
+SHA256 (go/editors_orbiton/orbiton-v2.75.1/v2.75.1.zip) = 865b3f95be02e49d709a3aad207cf908eca53b2f89bdfa6ccad5df5fef1b0449
+SIZE (go/editors_orbiton/orbiton-v2.75.1/v2.75.1.zip) = 2377497
