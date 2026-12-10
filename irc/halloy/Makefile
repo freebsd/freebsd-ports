@@ -1,5 +1,5 @@
 PORTNAME=	halloy
-DISTVERSION=	2026.10
+DISTVERSION=	2026.10.1
 CATEGORIES=	irc
 
 MAINTAINER=	pokeysquirrel@gmail.com
