@@ -1,5 +1,5 @@
-TIMESTAMP = 1793288979
-SHA256 (go/security_crowdsec/crowdsec-v1.8.2/v1.8.2.mod) = 808b0ddbc0b1fbf94f1ce06ddb8ed84c43881af87e695ef9261993583f51b6d3
-SIZE (go/security_crowdsec/crowdsec-v1.8.2/v1.8.2.mod) = 13563
-SHA256 (go/security_crowdsec/crowdsec-v1.8.2/v1.8.2.zip) = 2b60638cbc1b193350db7072b000f3cd914ed879effce409939b901a77167d66
-SIZE (go/security_crowdsec/crowdsec-v1.8.2/v1.8.2.zip) = 4645161
+TIMESTAMP = 1796916760
+SHA256 (go/security_crowdsec/crowdsec-v1.8.3/v1.8.3.mod) = 8398b7f1f76521f3fab7c116bf9cc7152f81341966ec6d35bfc8df8367411799
+SIZE (go/security_crowdsec/crowdsec-v1.8.3/v1.8.3.mod) = 13425
+SHA256 (go/security_crowdsec/crowdsec-v1.8.3/v1.8.3.zip) = 5043518d7bf6855f42e0ee38975fdf810b2c630841cf7cc9cabd9869b4bfabda
+SIZE (go/security_crowdsec/crowdsec-v1.8.3/v1.8.3.zip) = 4679879
