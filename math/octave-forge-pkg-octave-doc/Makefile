@@ -1,6 +1,6 @@
 PORTNAME=	octave-forge-pkg-octave-doc
 DISTVERSIONPREFIX=	release-
-DISTVERSION=	0.8.6
+DISTVERSION=	0.8.7
 CATEGORIES=	math
 
 MAINTAINER=	stephen@FreeBSD.org
