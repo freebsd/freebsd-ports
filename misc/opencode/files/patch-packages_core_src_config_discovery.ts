@@ -9,10 +9,10 @@ Upstream PR: https://github.com/anomalyco/opencode/pull/58347
 
 --- packages/core/src/config/discovery.ts.orig
 +++ packages/core/src/config/discovery.ts
-@@ -29,6 +29,7 @@
- export function systemDirectory(platform: NodeJS.Platform = process.platform, env: NodeJS.ProcessEnv = process.env) {
-   if (platform === "darwin") return AbsolutePath.make("/Library/Application Support/opencode")
-   if (platform === "win32") return AbsolutePath.make(path.join(env.ProgramData || "C:\\ProgramData", "opencode"))
+@@ -35,6 +35,7 @@
+   // and managed policy must not follow it.
+   if (platform === "win32")
+     return AbsolutePath.make(path.win32.join(path.win32.parse(windowsDirectory()).root, "ProgramData", "opencode"))
 +  if (platform === "freebsd") return AbsolutePath.make("/usr/local/etc/opencode")
    return AbsolutePath.make("/etc/opencode")
  }
