@@ -1,3 +1,39 @@
+  <vuln vid="c9c0ae1a-f4d1-11f1-9b15-8447094a420f">
+    <topic>liboqs -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>liboqs</name>
+	<range><lt>0.17.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenQuantumProject reports:</p>
+	<blockquote cite="https://github.com/open-quantum-safe/liboqs/releases/tag/0.17.0">
+	  <ul>
+	    <li>thread-unsafe static rct_vf_ppair buffer in SNOVA AVX2 verify</li>
+	    <li>out-of-bounds read in SLH-DSA verification on a short signature</li>
+	    <li>missing signature length check in CROSS crypto_sign_verify</li>
+	    <li>out-of-bounds access in xmss_core_sign on secret key OID mismatch</li>
+	    <li>Locked the secret key in XMSS/XMSS^MT sigs_remaining</li>
+	    <li>Made LMS stateful signing fail closed and validated LMS parameter sets</li>
+	    <li>out-of-bounds read in hss_validate_signature_init</li>
+	    <li>out-of-bounds write in SHA-256 inc_blocks on a zero-block call</li>
+	    <li>undersized allocation in oqs_aes128_load_schedule_no_bitslice</li>
+	    <li>integer overflow in OQS_MEM_aligned_alloc size calculation</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/open-quantum-safe/liboqs/releases/tag/0.17.0</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="661f38bc-f4b2-11f1-b4fe-274a4648f70a">
     <topic>PHP composer -- Code execution via script commands in untrusted project</topic>
     <affects>
