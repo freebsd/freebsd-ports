@@ -1,7 +1,6 @@
 PORTNAME=	syncthingtray
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.1.9
-PORTREVISION=	1
+DISTVERSION=	2.1.10
 CATEGORIES=	deskutils
 
 MAINTAINER=	dsh@bamus.cz
@@ -11,7 +10,8 @@ WWW=		https://martchus.github.io/syncthingtray/
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKDIR}/syncthingtray/LICENSE
 
-BUILD_DEPENDS=	p5-YAML-LibYAML>0:textproc/p5-YAML-LibYAML
+BUILD_DEPENDS=	p5-YAML-LibYAML>0:textproc/p5-YAML-LibYAML \
+		vulkan-headers>0:graphics/vulkan-headers
 LIB_DEPENDS=	libboost_iostreams.so:devel/boost-libs
 
 USES=		cmake:insource compiler:c++20-lang gl iconv perl5 qt:6 xorg
@@ -19,11 +19,11 @@ USES=		cmake:insource compiler:c++20-lang gl iconv perl5 qt:6 xorg
 USE_GITHUB=	nodefault
 GH_ACCOUNT=	Martchus
 GH_TUPLE:=	${GH_ACCOUNT}:${PORTNAME}:${DISTVERSIONPREFIX}${DISTVERSION}:${PORTNAME}/../${PORTNAME} \
-		${GH_ACCOUNT}:cpp-utilities:v5.37.0:cpputilities/../c++utilities \
-		${GH_ACCOUNT}:qtutilities:v6.23.0:qtutilities/../qtutilities \
-		${GH_ACCOUNT}:qtforkawesome:v0.3.4:qtforkawesome/../qtforkawesome \
+		${GH_ACCOUNT}:cpp-utilities:v5.38.0:cpputilities/../c++utilities \
+		${GH_ACCOUNT}:qtutilities:v6.24.0:qtutilities/../qtutilities \
+		${GH_ACCOUNT}:qtforkawesome:v0.3.5:qtforkawesome/../qtforkawesome \
 		ForkAwesome:Fork-Awesome:4fef70f:ForkAwesome/../forkawesome \
-		${GH_ACCOUNT}:subdirs:62ab51a:subdirs/../subdirs
+		${GH_ACCOUNT}:subdirs:8b3e543:subdirs/../subdirs
 
 USE_GL=		opengl
 USE_PERL5=	build
