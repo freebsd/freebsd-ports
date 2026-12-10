@@ -1,7 +1,6 @@
 PORTNAME=	data-prepper
-DISTVERSION=	2.12.0
-PORTREVISION=	3
-DISTVERSIONSUFFIX=	-linux-x64
+DISTVERSION=	2.17.1
+DISTVERSIONSUFFIX=	-linux-${DATA_PREPPER_ARCH}
 CATEGORIES=	sysutils java
 MASTER_SITES=	https://artifacts.opensearch.org/${PORTNAME}/${DISTVERSION}/
 DISTNAME=	opensearch-${PORTNAME}-jdk-${DISTVERSIONFULL}
@@ -12,18 +11,21 @@ WWW=		https://opensearch.org
 
 LICENSE=	APACHE20
 
+ONLY_FOR_ARCHS=	aarch64 amd64
+
 RUN_DEPENDS=	bash>0:shells/bash
 
-USES=		cpe shebangfix java
+USES=		cpe java shebangfix
 JAVA_VERSION=	17+
 USE_RC_SUBR=	${PORTNAME}
 
 SHEBANG_FILES=	bin/data-prepper
 
-NO_ARCH=	yes
 NO_BUILD=	yes
 SUB_FILES=	data-prepper pkg-message
-SUB_LIST=	SEARCHUSER=${SEARCHUSER} SEARCHGROUP=${SEARCHGROUP} JAVA_HOME=${JAVA_HOME}
+SUB_LIST=	JAVA_HOME=${JAVA_HOME} \
+		SEARCHUSER=${SEARCHUSER} \
+		SEARCHGROUP=${SEARCHGROUP}
 
 BINS=		data-prepper
 CONFIG_FILES=	data-prepper-config.yaml log4j2-rolling.properties
@@ -32,6 +34,8 @@ SEARCHUSER=	opensearch
 SEARCHGROUP=	${SEARCHUSER}
 USERS=		${SEARCHUSER}
 GROUPS=		${SEARCHGROUP}
+
+DATA_PREPPER_ARCH?=	${ARCH:S|aarch64|arm64|:S|amd64|x64|}
 
 do-install:
 	${MKDIR} ${STAGEDIR}${ETCDIR}
