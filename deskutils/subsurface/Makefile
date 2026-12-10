@@ -1,55 +1,56 @@
 PORTNAME=	subsurface
-DISTVERSIONPREFIX=v
-DISTVERSION=	5.0.10
-PORTREVISION=	8
+DISTVERSION=	6.0.5854
 CATEGORIES=	deskutils
 
-MAINTAINER=	romain@FreeBSD.org
+MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Manage and display dive computer data
 WWW=		https://subsurface-divelog.org/
 
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-LIB_DEPENDS=	libdivecomputer.so:comms/libdc \
-		libzip.so:archivers/libzip \
+BUILD_DEPENDS=	bash:shells/bash \
+		libdc>=6.0.5854:comms/libdc
+LIB_DEPENDS=	libcurl.so:ftp/curl \
+		libdivecomputer.so:comms/libdc \
 		libgit2.so:devel/libgit2 \
-		libcurl.so:ftp/curl \
-		libssh2.so:security/libssh2
+		libmtp.so:multimedia/libmtp \
+		libraw_r.so:graphics/libraw \
+		libssh2.so:security/libssh2 \
+		libxkbcommon.so:x11/libxkbcommon \
+		libzip.so:archivers/libzip
 
-USES=		cmake:noninja desktop-file-utils gl gmake pkgconfig qt:5 gnome \
-		qmake:no_configure sqlite ssl
+USES=		cmake:noninja compiler:c++20-lang gl gmake gnome pkgconfig \
+		qmake:no_configure,no_env qt:6 shebangfix sqlite ssl
 USE_GITHUB=	yes
+GH_TAGNAME=	ad0094b7557d39e4b2ce0ae0082dfc32f812e6ad
+GH_TUPLE=	subsurface:googlemaps:5da48f37eae976f12b59a3823a5c59af405708be:maps/googlemaps
 USE_GL=		gl
-GH_TUPLE=	subsurface:googlemaps:7ce7124b385b2ebac0f72c38b094f436d4fe5c58:subsurface/googlemaps
 USE_GNOME=	libxml2 libxslt
-USE_QT=		buildtools:build concurrent connectivity core declarative \
-		declarative-test:build gui linguisttools:build location network \
-		quickcontrols2 svg testlib:build widgets
+USE_QT=		5compat base connectivity declarative location positioning svg \
+		tools:build
 
-# Disable the built-in user manual and printing support which require qt5-webkit
-CMAKE_ON=	NO_PRINTING \
+SHEBANG_FILES=	scripts/get-version.sh
+
+CMAKE_ARGS=	-DQT_DIR:PATH=${LOCALBASE}/lib/cmake/Qt6
+CMAKE_ON=	BUILD_WITH_QT6 LIBDC_FROM_PKGCONFIG LIBGIT2_DYNAMIC NO_PRINTING \
 		NO_USERMANUAL
-MAKE_ENV+=	DESTDIR=${STAGEDIR}
+
+# Supply the same inputs as upstream CI so version generation stays offline.
+post-patch:
+	${ECHO_CMD} ${DISTVERSION:E} > ${WRKSRC}/latest-subsurface-buildnumber
+	${ECHO_CMD} CICD-release > ${WRKSRC}/latest-subsurface-buildnumber-extension
+	${ECHO_CMD} 2026-11-29 > ${WRKSRC}/.gitdate
+	${REINPLACE_CMD} -e 's|^prefix="/usr"|prefix="${PREFIX}"|' ${WRKSRC}/subsurface.debug
 
 pre-configure:
-	(cd ${WRKSRC}/googlemaps && ${QMAKE})
+	(cd ${WRKSRC}/googlemaps && ${SETENV} ${QMAKE_ENV} ${QMAKE} ${QMAKE_ARGS} \
+		"QT+=core-private gui-private qml-private quick-private" googlemaps.pro)
 
 pre-build:
-	(cd ${WRKSRC}/googlemaps && ${MAKE})
+	(cd ${WRKSRC}/googlemaps && ${DO_MAKE_BUILD} all)
 
 pre-install:
-	(cd ${WRKSRC}/googlemaps && ${SETENV} INSTALL_ROOT=${STAGEDIR} make install)
-
-post-build:
-	${MV} ${WRKSRC}/Documentation/user-manual.html.git ${BUILD_WRKSRC}/Documentation/user-manual.html
-
-dxo-install:
-	${INSTALL_PROGRAM} ${INSTALL_WRKSRC}/subsurface ${STAGEDIR}${PREFIX}/bin
-	${INSTALL_DATA} ${WRKSRC}/subsurface.desktop ${STAGEDIR}${PREFIX}/share/applications
-	${MKDIR} ${STAGEDIR}${PREFIX}/share/icons/hicolor/scalable/apps
-	${INSTALL_DATA} ${WRKSRC}/icons/subsurface-icon.svg ${STAGEDIR}${PREFIX}/share/icons/hicolor/scalable/apps
-	${MKDIR} ${STAGEDIR}${DATADIR}
-	(cd ${WRKSRC} && ${COPYTREE_SHARE} "Documentation theme printing_templates translations" ${STAGEDIR}${DATADIR})
+	(cd ${WRKSRC}/googlemaps && ${SETENV} ${MAKE_ENV} ${MAKE_CMD} INSTALL_ROOT=${STAGEDIR} install)
 
 .include <bsd.port.mk>

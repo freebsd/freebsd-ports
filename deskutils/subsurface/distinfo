@@ -1,5 +1,5 @@
-TIMESTAMP = 1666849457
-SHA256 (subsurface-subsurface-v5.0.10_GH0.tar.gz) = f9059c58d4063961c62fa4bdc1060637f39bed9360d6ffbfc36b0394016f02c6
-SIZE (subsurface-subsurface-v5.0.10_GH0.tar.gz) = 19958830
-SHA256 (subsurface-googlemaps-7ce7124b385b2ebac0f72c38b094f436d4fe5c58_GH0.tar.gz) = 5be7e98e29aad314c49f44a77312d3a416b6b7220921871b945b3e30ed4f4eba
-SIZE (subsurface-googlemaps-7ce7124b385b2ebac0f72c38b094f436d4fe5c58_GH0.tar.gz) = 18899
+TIMESTAMP = 1795966124
+SHA256 (subsurface-subsurface-6.0.5854-ad0094b7557d39e4b2ce0ae0082dfc32f812e6ad_GH0.tar.gz) = 4275ad4eacf31825e255e0a46c91d9a3d00298a68b9bb207dc5dcbc035f98eff
+SIZE (subsurface-subsurface-6.0.5854-ad0094b7557d39e4b2ce0ae0082dfc32f812e6ad_GH0.tar.gz) = 28897043
+SHA256 (subsurface-googlemaps-5da48f37eae976f12b59a3823a5c59af405708be_GH0.tar.gz) = db3343c71c23a35a29cf5ecef39cd00e88ebe78d6ab81dc62eb43e900877ce8c
+SIZE (subsurface-googlemaps-5da48f37eae976f12b59a3823a5c59af405708be_GH0.tar.gz) = 19610
