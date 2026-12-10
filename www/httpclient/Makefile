@@ -1,6 +1,5 @@
 PORTNAME=	httpclient
-DISTVERSION=	4.5.12
-PORTREVISION=	3
+DISTVERSION=	4.5.14
 CATEGORIES=	www java
 MASTER_SITES=	APACHE/httpcomponents/${PORTNAME}/binary
 DISTNAME=	httpcomponents-client-${DISTVERSION}-bin
@@ -12,51 +11,36 @@ WWW=		https://hc.apache.org/httpcomponents-client-4.5.x/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-RUN_DEPENDS=	${JAVALIBDIR}/httpcore.jar:www/httpcore \
+RUN_DEPENDS=	${JAVALIBDIR}/commons-codec.jar:java/apache-commons-codec \
 		${JAVALIBDIR}/commons-logging.jar:java/apache-commons-logging \
-		${JAVALIBDIR}/commons-codec.jar:java/apache-commons-codec
+		${JAVALIBDIR}/httpcore.jar:www/httpcore
+
+USES=		cpe java
+CPE_VENDOR=	apache
+CPE_PRODUCT=	commons-httpclient
+
+NO_ARCH=	yes
+NO_BUILD=	yes
+
+NO_WRKSUBDIR=	yes
+
+PLIST_FILES=	${JAVAJARDIR}/fluent-hc.jar \
+		${JAVAJARDIR}/${PORTNAME}.jar \
+		${JAVAJARDIR}/${PORTNAME}-cache.jar \
+		${JAVAJARDIR}/httpmime.jar
+PORTDOCS=	RELEASE_NOTES.txt
 
 OPTIONS_DEFINE=	DOCS
 
-USES=		cpe java
-CPE_PRODUCT=	commons-httpclient
-CPE_VENDOR=	apache
-
-NO_BUILD=	yes
-NO_ARCH=	yes
-WRKSRC=		${WRKDIR}/httpcomponents-client-${DISTVERSION}
-
-PLIST_FILES=	%%JAVAJARDIR%%/${PORTNAME}.jar \
-		%%JAVAJARDIR%%/${PORTNAME}-cache.jar \
-		%%JAVAJARDIR%%/${PORTNAME:S/client/mime/}.jar \
-		%%JAVAJARDIR%%/fluent-hc.jar
-
-PORTDOCS=	*
-
-.include <bsd.port.options.mk>
-
 do-install:
-	@${ECHO_MSG} -n ">> Installing JAR file as ${JAVAJARDIR}/${PORTNAME}.jar..."
-	@${INSTALL_DATA} ${WRKSRC}/lib/${PORTNAME}-${DISTVERSION}.jar \
-		${STAGEDIR}/${JAVAJARDIR}/${PORTNAME}.jar
-	@${ECHO_MSG} " [DONE]"
-	@${ECHO_MSG} -n ">> Installing JAR file as ${JAVAJARDIR}/${PORTNAME}-cache.jar..."
-	@${INSTALL_DATA} ${WRKSRC}/lib/${PORTNAME}-cache-${DISTVERSION}.jar \
-		${STAGEDIR}/${JAVAJARDIR}/${PORTNAME}-cache.jar
-	@${ECHO_MSG} " [DONE]"
-	@${ECHO_MSG} -n ">> Installing JAR file as ${JAVAJARDIR}/${PORTNAME:S/client/mime/}.jar..."
-	@${INSTALL_DATA} ${WRKSRC}/lib/${PORTNAME:S/client/mime/}-${DISTVERSION}.jar \
-		${STAGEDIR}/${JAVAJARDIR}/${PORTNAME:S/client/mime/}.jar
-	@${ECHO_MSG} " [DONE]"
-	@${ECHO_MSG} -n ">> Installing JAR file as ${JAVAJARDIR}/fluent-hc.jar..."
-	@${INSTALL_DATA} ${WRKSRC}/lib/fluent-hc-${DISTVERSION}.jar \
-		${STAGEDIR}/${JAVAJARDIR}/fluent-hc.jar
-	@${ECHO_MSG} " [DONE]"
-.if ${PORT_OPTIONS:MDOCS}
-	@${ECHO_MSG} -n ">> Installing documentation..."
-	@${MKDIR} ${STAGEDIR}/${DOCSDIR}
-	@${INSTALL_DATA} ${WRKSRC}/RELEASE_NOTES.txt ${STAGEDIR}/${DOCSDIR}/
-	@${ECHO_MSG} " [DONE]"
-.endif
+	${MKDIR} ${STAGEDIR}${JAVAJARDIR}
+.for j in fluent-hc ${PORTNAME} ${PORTNAME}-cache httpmime
+	${INSTALL_DATA} ${WRKSRC}/lib/${j}-${DISTVERSION}.jar \
+		${STAGEDIR}${JAVAJARDIR}/${j}.jar
+.endfor
+
+do-install-DOCS-on:
+	${MKDIR} ${STAGEDIR}${DOCSDIR}
+	${INSTALL_DATA} ${WRKSRC}/RELEASE_NOTES.txt ${STAGEDIR}${DOCSDIR}
 
 .include <bsd.port.mk>
