@@ -7,12 +7,12 @@ MAINTAINER=	jsi@jules.de
 COMMENT=	Command line and TUI administration tool for Stalwart
 WWW=		https://stalw.art/docs/management/cli/
 
-LICENSE=		AGPLv3 SELv2
-LICENSE_COMB=		multi
-LICENSE_NAME_SELv2=	Stalwart Enterprise License 2.0
-LICENSE_FILE_AGPLv3=	${WRKSRC}/LICENSES/AGPL-3.0-only.txt
-LICENSE_FILE_SELv2=	${WRKSRC}/LICENSES/LicenseRef-SEL.txt
-LICENSE_PERMS_SELv2=	pkg-mirror auto-accept
+LICENSE=			AGPL-3.0-only LicenseRef-SEL
+LICENSE_COMB=			dual
+LICENSE_NAME_LicenseRef-SEL=	Stalwart Enterprise License 2.0
+LICENSE_FILE_AGPL-3.0-only=	${WRKSRC}/LICENSES/AGPL-3.0-only.txt
+LICENSE_FILE_LicenseRef-SEL=	${WRKSRC}/LICENSES/LicenseRef-SEL.txt
+LICENSE_PERMS_LicenseRef-SEL=	pkg-mirror auto-accept
 
 USES=		cargo
 USE_GITHUB=	yes
