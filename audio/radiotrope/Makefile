@@ -1,5 +1,5 @@
 PORTNAME=	radiotrope
-DISTVERSION=	g20261122
+DISTVERSION=	g20261206
 PORTREVISION=	0
 CATEGORIES=	audio
 
@@ -15,26 +15,23 @@ LICENSE_NAME_FDK-AAC=	Fraunhofer FDK AAC Codec Library
 LICENSE_TEXT_FDK-AAC=	See https://spdx.org/licenses/FDK-AAC.html
 LICENSE_PERMS_FDK-AAC=	dist-mirror pkg-mirror auto-accept
 
+BUILD_DEPENDS=	gmake:devel/gmake
 LIB_DEPENDS=	libasound.so:audio/alsa-lib \
 		libfontconfig.so:x11-fonts/fontconfig
 
 USES=		cargo ssl
 USE_GITHUB=	yes
 GH_ACCOUNT=	goten002
-GH_TAGNAME=	f1a1806
+GH_TAGNAME=	5d5a94d
 
 CARGO_INSTALL_PATH=	crates/radiotrope-app crates/radiotrope-cli \
 			crates/radiotrope-probe
 
+MAKE_ENV=	FREEBSD_PORT=on \
+		RADIOTROPE_UPDATES=off
+
 post-install:
-.for size in 16 32 48 64 128 256
-	${MKDIR} ${STAGEDIR}${PREFIX}/share/icons/hicolor/${size}x${size}/apps
-	cd ${WRKSRC}/assets/icons && \
-	${INSTALL_DATA} icon-${size}.png \
-	${STAGEDIR}${PREFIX}/share/icons/hicolor/${size}x${size}/apps/${PORTNAME}.png
-.endfor
-	${MKDIR} ${STAGEDIR}${PREFIX}/share/applications
-	${INSTALL_DATA} ${WRKSRC}/packaging/linux/radiotrope.desktop \
-		${STAGEDIR}${PREFIX}/share/applications/
+	@cd ${WRKSRC} && \
+		${SETENVI} ${MAKE_ENV} DESTDIR=${STAGEDIR} ${GMAKE} install
 
 .include <bsd.port.mk>
