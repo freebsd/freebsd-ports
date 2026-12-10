@@ -1,0 +1,44 @@
+--- opencl/source/sharings/gl/linux/gl_sharing_linux.cpp	2026-11-12 06:33:09.000000000 -0500
++++ opencl/source/sharings/gl/linux/gl_sharing_linux.cpp	2026-12-09 20:53:41.374997000 -0500
+@@ -28,8 +28,8 @@
+     cl_int numberOfExtensions = 0;
+     glGetIntegerv(GL_NUM_EXTENSIONS, &numberOfExtensions);
+     for (cl_int i = 0; i < numberOfExtensions; i++) {
+-        std::basic_string<unsigned char> pString = glGetStringi(GL_EXTENSIONS, i);
+-        if (pString == pExtensionString) {
++        std::string pString = reinterpret_cast<const char *>(glGetStringi(GL_EXTENSIONS, i));
++        if (pString == reinterpret_cast<const char *>(pExtensionString)) {
+             return true;
+         }
+     }
+@@ -38,25 +38,25 @@
+ 
+ bool GLSharingFunctionsLinux::isOpenGlSharingSupported() {
+ 
+-    std::basic_string<unsigned char> vendor = glGetString(GL_VENDOR);
+-    const unsigned char intelVendor[] = "Intel";
++    std::string vendor = reinterpret_cast<const char *>(glGetString(GL_VENDOR));
++    const char intelVendor[] = "Intel";
+ 
+     if ((vendor.empty()) || (vendor != intelVendor)) {
+         return false;
+     }
+-    std::basic_string<unsigned char> version = glGetString(GL_VERSION);
++    std::string version = reinterpret_cast<const char *>(glGetString(GL_VERSION));
+     if (version.empty()) {
+         return false;
+     }
+ 
+     bool isOpenGLES = false;
+-    const unsigned char versionES[] = "OpenGL ES";
++    const char versionES[] = "OpenGL ES";
+     if (version.find(versionES) != std::string::npos) {
+         isOpenGLES = true;
+     }
+ 
+     if (isOpenGLES == true) {
+-        const unsigned char versionES1[] = "OpenGL ES 1.";
++        const char versionES1[] = "OpenGL ES 1.";
+         if (version.find(versionES1) != std::string::npos) {
+             const unsigned char supportGLOES[] = "GL_OES_framebuffer_object";
+             if (isOpenGlExtensionSupported(supportGLOES) == false) {

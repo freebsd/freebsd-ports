@@ -1,0 +1,47 @@
+/sys/bus/pci/devices doesn't exist as kms-drm exports sysfs via sysctl
+
+--- shared/source/os_interface/linux/drm_neo.cpp.orig	2026-11-20 00:00:00 UTC
++++ shared/source/os_interface/linux/drm_neo.cpp
+@@ -55,6 +55,13 @@
+ #include "shared/source/utilities/cpu_info.h"
+ #include "shared/source/utilities/directory.h"
+ 
++#if defined(__FreeBSD__)
++#include <sys/param.h>
++#include <sys/sysctl.h>
++#include <cstdio>
++#include <cstdlib>
++#endif
++
+ namespace NEO {
+ 
+ namespace {
+@@ -1147,7 +1154,28 @@ int readMaxGpuFrequencyFromFile(Drm &drm, const std::s
+ }
+ 
+ int getMaxGpuFrequencyOfDevice(Drm &drm, int &maxGpuFrequency) {
++#if defined(__FreeBSD__)
++    maxGpuFrequency = 0;
++    char name[SPECNAMELEN + 1];
++    if (!fdevname_r(drm.getFileDescriptor(), name, sizeof(name))) {
++        return 0;
++    }
++    int id;
++    if (!sscanf(name, "drm/%d", &id) && !sscanf(name, "dri/renderD%d", &id)) {
++        return 0;
++    }
++    char oid[MAXPATHLEN + 1];
++    char max_freq[PAGE_SIZE];
++    size_t len = sizeof(max_freq);
++    snprintf(oid, sizeof(oid), "sys.class.drm.card%d.gt_max_freq_mhz", id - 128);
++    if (sysctlbyname(oid, &max_freq, &len, NULL, 0)) {
++        return 0;
++    }
++    maxGpuFrequency = std::stoi(max_freq);
++    return 0;
++#else
+     return readMaxGpuFrequencyFromFile(drm, drm.getIoctlHelper()->getFileForMaxGpuFrequency(), maxGpuFrequency);
++#endif
+ }
+ 
+ int getMaxGpuFrequencyOfSubDevice(Drm &drm, int subDeviceId, int &maxGpuFrequency) {

@@ -153,6 +153,7 @@
     SUBDIR += huc
     SUBDIR += idris2
     SUBDIR += inko
+    SUBDIR += intel-compute-runtime
     SUBDIR += intercal
     SUBDIR += itcl
     SUBDIR += itcl4

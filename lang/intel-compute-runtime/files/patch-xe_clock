@@ -1,0 +1,14 @@
+--- shared/source/os_interface/linux/xe/ioctl_helper_xe.cpp	2026-11-12 06:33:09.000000000 -0500
++++ shared/source/os_interface/linux/xe/ioctl_helper_xe.cpp	2026-12-09 20:51:13.726308000 -0500
+@@ -599,7 +599,11 @@
+     deviceQuery.data = castToUint64(retVal.data());
+ 
+     drm_xe_query_engine_cycles *queryEngineCycles = reinterpret_cast<drm_xe_query_engine_cycles *>(retVal.data());
++#ifdef CLOCK_MONOTONIC_RAW
+     queryEngineCycles->clockid = CLOCK_MONOTONIC_RAW;
++#else
++    queryEngineCycles->clockid = CLOCK_MONOTONIC;
++#endif
+     queryEngineCycles->eci = *this->defaultEngine;
+ 
+     ret = IoctlHelper::ioctl(DrmIoctl::query, &deviceQuery);

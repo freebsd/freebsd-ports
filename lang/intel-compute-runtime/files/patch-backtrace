@@ -1,0 +1,25 @@
+Adjust for backtrace(3) on BSDs
+
+--- shared/offline_compiler/source/utilities/linux/safety_guard_linux.h.orig	2026-11-20 00:00:00 UTC
++++ shared/offline_compiler/source/utilities/linux/safety_guard_linux.h
+@@ -33,7 +33,7 @@ class SafetyGuardLinux {
+         char **callstack;
+         int backtraceSize = 0;
+ 
+-        backtraceSize = backtrace(addresses, callstackDepth);
++        backtraceSize = (int)backtrace(addresses, callstackDepth);
+         callstack = backtrace_symbols(addresses, backtraceSize);
+ 
+         for (int i = 0; i < backtraceSize; ++i) {
+--- shared/offline_compiler/source/CMakeLists.txt.orig	2026-11-20 00:00:00 UTC
++++ shared/offline_compiler/source/CMakeLists.txt
+@@ -400,6 +400,9 @@ endif()
+ 
+ if(UNIX)
+   target_link_libraries(${OCLOC_NAME}_lib dl pthread)
++  if(CMAKE_SYSTEM_NAME MATCHES "DragonFly|FreeBSD|NetBSD|OpenBSD")
++    target_link_libraries(${OCLOC_NAME}_lib execinfo)
++  endif()
+   set_property(TARGET ${OCLOC_NAME}_lib
+                APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/ocloc.exports"
+   )

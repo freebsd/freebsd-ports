@@ -1,0 +1,100 @@
+--- shared/source/os_interface/linux/drm_memory_manager.cpp	2026-11-12 06:33:09.000000000 -0500
++++ shared/source/os_interface/linux/drm_memory_manager.cpp	2026-12-09 21:09:11.945062000 -0500
+@@ -83,8 +83,20 @@
+                                    bool forcePinAllowed,
+                                    bool validateHostPtrMemory,
+                                    ExecutionEnvironment &executionEnvironment) : MemoryManager(executionEnvironment),
+-                                                                                 forcePinEnabled(forcePinAllowed),
+-                                                                                 validateHostPtrMemory(validateHostPtrMemory) {
++                                                                                 forcePinEnabled(
++#if defined(__FreeBSD__)
++                                                                                     false
++#else
++                                                                                     forcePinAllowed
++#endif
++                                                                                 ),
++                                                                                 validateHostPtrMemory(
++#if defined(__FreeBSD__)
++                                                                                     false
++#else
++                                                                                     validateHostPtrMemory
++#endif
++                                                                                 ) {
+
+     if (debugManager.flags.PrintMmapAndMunMapCalls.get() == 1) {
+         this->munmapFunction = debugMunmap;
+@@ -430,7 +442,17 @@
+     auto ioctlHelper = drm.getIoctlHelper();
+
+     if (ioctlHelper->ioctl(DrmIoctl::gemUserptr, &userptr) != 0) {
+-        return nullptr;
++        if (errno == ENODEV && userptr.flags == 0) {
++            userptr.flags = 1u << 31; // I915_USERPTR_UNSYNCHRONIZED
++            if (ioctlHelper->ioctl(DrmIoctl::gemUserptr, &userptr) != 0) {
++                if (geteuid() != 0) {
++                    PRINT_STRING(true, stderr, "%s", "ioctl(I915_GEM_USERPTR) failed. Try running as root but expect poor stability.\n");
++                }
++                return nullptr;
++            }
++        } else {
++            return nullptr;
++        }
+     }
+
+     PRINT_STRING(debugManager.flags.PrintBOCreateDestroyResult.get(), stdout, "Created new BO with GEM_USERPTR, handle: BO-%d\n", userptr.handle);
+@@ -691,6 +713,18 @@
+     const size_t minAlignment = getUserptrAlignment();
+     size_t alignedSize = alignUp(allocationData.size, minAlignment);
+
++#if defined(__FreeBSD__)
++    {
++        UNRECOVERABLE_IF(allocationData.gpuAddress == 0);
++        auto bsdAlloc = createAllocWithAlignment(allocationData, alignedSize, minAlignment, alignedSize, allocationData.gpuAddress);
++        if (bsdAlloc != nullptr) {
++            bsdAlloc->storageInfo = allocationData.storageInfo;
++            bsdAlloc->setOsContext(osContextLinux);
++        }
++        return bsdAlloc;
++    }
++#endif
++
+     auto res = alignedMallocWrapper(alignedSize, minAlignment);
+     if (!res) {
+         return nullptr;
+@@ -886,7 +920,11 @@
+     if (!keepReservationPlaceholder) {
+         return this->munmapFunction(address, size) == 0;
+     }
++#ifdef MAP_NORESERVE
+     return this->mmapFunction(address, size, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED | MAP_NORESERVE, -1, 0) == address;
++#else
++    return this->mmapFunction(address, size, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0) == address;
++#endif
+ }
+
+ bool DrmMemoryManager::isPhysicalHostMemoryOffsetFoldRequired(uint32_t rootDeviceIndex) {
+@@ -1379,6 +1417,12 @@
+         return allocation;
+     }
+
++#if defined(__FreeBSD__)
++    if (auto allocation = allocateKmdMappedIsaIn32BitHeap(allocationData, allocatorToUse)) {
++        return allocation;
++    }
++#endif
++
+     if (GraphicsAllocation::isKernelIsaAllocationType(allocationData.type)) {
+         auto useKmdAllocationForIsa = getDrm(allocationData.rootDeviceIndex).getIoctlHelper()->useKmdAllocationForIsa();
+         if (debugManager.flags.UseKmdAllocationForIsa.get() != -1) {
+@@ -3433,7 +3477,11 @@
+
+ DrmAllocation *DrmMemoryManager::createAllocWithAlignment(const AllocationData &allocationData, size_t size, size_t alignment, size_t alignedSize, uint64_t gpuAddress) {
+     auto &drm = this->getDrm(allocationData.rootDeviceIndex);
++#if defined(__FreeBSD__)
++    bool useBooMmap = true;
++#else
+     bool useBooMmap = drm.getMemoryInfo() && allocationData.useMmapObject;
++#endif
+
+     if (debugManager.flags.EnableBOMmapCreate.get() != -1) {
+         useBooMmap = debugManager.flags.EnableBOMmapCreate.get();

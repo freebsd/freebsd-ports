@@ -1,0 +1,24 @@
+Relax Linux checks so the code works on any non-Windows platform
+
+--- shared/source/helpers/string.h.orig	2026-11-20 00:00:00 UTC
++++ shared/source/helpers/string.h
+@@ -10,7 +10,7 @@
+ #include <memory>
+ #include <type_traits>
+
+-#if defined(__linux__)
++#if !defined(_WIN32)
+
+ #include <cstring>
+ #include <errno.h>
+--- shared/source/os_interface/linux/drm_neo.cpp.orig	2026-11-20 00:00:00 UTC
++++ shared/source/os_interface/linux/drm_neo.cpp
+@@ -1059,7 +1059,7 @@ int Drm::queryAdapterBDF() {
+
+ void Drm::setGmmInputArgs(void *args) {
+     auto gmmInArgs = reinterpret_cast<GMM_INIT_IN_ARGS *>(args);
+-#if defined(__linux__)
++#if !defined(_WIN32)
+     gmmInArgs->FileDescriptor = adapterBDF.data;
+ #endif
+     gmmInArgs->ClientType = GMM_CLIENT::GMM_OCL_VISTA;

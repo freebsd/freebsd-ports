@@ -1,0 +1,14 @@
+RTLD_DEEPBIND isn't available on non-Linux
+
+--- shared/source/os_interface/linux/os_library_helper.cpp.orig	2026-11-20 00:00:00 UTC
++++ shared/source/os_interface/linux/os_library_helper.cpp
+@@ -14,7 +14,9 @@ namespace NEO {
+ namespace Linux {
+ void adjustLibraryFlags(int &dlopenFlag) {
+     if (debugManager.flags.DisableDeepBind.get()) {
++#ifdef RTLD_DEEPBIND
+         dlopenFlag &= ~RTLD_DEEPBIND;
++#endif
+     }
+ }
+ } // namespace Linux

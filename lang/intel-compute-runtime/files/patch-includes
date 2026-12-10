@@ -1,0 +1,100 @@
+--- shared/source/os_interface/linux/xe/eudebug/eudebug_wrappers.h	2026-11-12 06:33:09.000000000 -0500
++++ shared/source/os_interface/linux/xe/eudebug/eudebug_wrappers.h	2026-12-09 20:36:30.593370000 -0500
+@@ -7,7 +7,7 @@
+
+ #pragma once
+ #include <cstdint>
+-#include <linux/limits.h>
++#include <climits>
+ namespace NEO {
+ struct EuDebugConnect {
+     uint64_t extensions;
+--- shared/source/debugger/linux/debugger_xe.h	2026-11-12 06:33:09.000000000 -0500
++++ shared/source/debugger/linux/debugger_xe.h	2026-12-09 20:41:28.587457000 -0500
+@@ -8,7 +8,7 @@
+ #pragma once
+
+ #include <atomic>
+-#include <linux/limits.h>
++#include <climits>
+ #include <unordered_map>
+ #include <vector>
+
+--- shared/source/os_interface/linux/i915.h	2026-11-12 06:33:09.000000000 -0500
++++ shared/source/os_interface/linux/i915.h	2026-12-09 20:49:54.750025000 -0500
+@@ -8,7 +8,11 @@
+ #pragma once
+
+ #ifndef _I915_DRM_H_
++#if defined(__linux__)
+ #include <linux/types.h>
++#else
++#include <drm.h>
++#endif
+ #include <sys/ioctl.h>
+ namespace NEO {
+ namespace I915 {
+--- shared/source/os_interface/linux/i915_prelim.h	2026-11-12 06:33:09.000000000 -0500
++++ shared/source/os_interface/linux/i915_prelim.h	2026-12-09 20:49:54.806427000 -0500
+@@ -7,7 +7,11 @@
+
+ #pragma once
+
++#if defined(__linux__)
+ #include <linux/types.h>
++#else
++#include <drm.h>
++#endif
+ #include <sys/ioctl.h>
+ namespace NEO {
+ namespace PrelimI915 {
+--- shared/source/os_interface/linux/xe/xedrm.h	2026-11-12 06:33:09.000000000 -0500
++++ shared/source/os_interface/linux/xe/xedrm.h	2026-12-09 20:49:54.869887000 -0500
+@@ -8,7 +8,11 @@
+ #pragma once
+
+ #ifndef _XE_DRM_H_
++#if defined(__linux__)
+ #include <linux/types.h>
++#else
++#include <drm.h>
++#endif
+ #include <sys/ioctl.h>
+ namespace NEO {
+ namespace XeDrm {
+--- shared/source/os_interface/linux/xe/xedrm_prelim.h	2026-11-12 06:33:09.000000000 -0500
++++ shared/source/os_interface/linux/xe/xedrm_prelim.h	2026-12-09 20:49:54.924385000 -0500
+@@ -8,7 +8,11 @@
+ #pragma once
+
+ #ifndef _XE_DRM_PRELIM_H_
++#if defined(__linux__)
+ #include <linux/types.h>
++#else
++#include <drm.h>
++#endif
+ #include <sys/ioctl.h>
+ namespace NEO {
+ namespace XeDrmPrelim {
+--- third_party/uapi/drm-next/drm/drm_mode.h	2026-11-12 06:33:09.000000000 -0500
++++ third_party/uapi/drm-next/drm/drm_mode.h	2026-12-09 20:50:27.722712000 -0500
+@@ -10,8 +10,20 @@
+ #ifndef _DRM_MODE_H
+ #define _DRM_MODE_H
+
++#if defined(__linux__)
+ #include <linux/bits.h>
+ #include <linux/const.h>
++#else
++#ifndef _BITUL
++#define _BITUL(x) (1UL << (x))
++#endif
++#ifndef _BITULL
++#define _BITULL(x) (1ULL << (x))
++#endif
++#ifndef __ULL
++#define __ULL(x) (x##ULL)
++#endif
++#endif
+
+ #include "drm.h"
