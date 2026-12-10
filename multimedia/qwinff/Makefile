@@ -2,7 +2,7 @@ PORTNAME=	qwinff
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.2.1-22
 DISTVERSIONSUFFIX=	-g17e987e
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	multimedia
 
 MAINTAINER=	ehaupt@FreeBSD.org
@@ -11,6 +11,9 @@ WWW=		https://qwinff.github.io/
 
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/COPYING.txt
+
+DEPRECATED=	Abandoned, depends on unsupported Qt5
+EXPIRATION_DATE=	2027-04-01
 
 RUN_DEPENDS=	ffmpeg:multimedia/ffmpeg \
 		sox:audio/sox
