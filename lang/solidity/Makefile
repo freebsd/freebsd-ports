@@ -1,6 +1,5 @@
 PORTNAME=	solidity
-DISTVERSION=	0.8.39
-PORTREVISION=	1
+DISTVERSION=	0.9.0
 CATEGORIES=	lang
 MASTER_SITES=	https://github.com/argotorg/solidity/releases/download/v${DISTVERSION}/
 DISTNAME=	${PORTNAME}_${DISTVERSION}
