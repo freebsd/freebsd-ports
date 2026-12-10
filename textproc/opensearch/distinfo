@@ -1,5 +1,5 @@
-TIMESTAMP = 1786597681
-SHA256 (opensearch-3.8.0-linux-arm64.tar.gz) = 1ed8b6e9e3be799fe08688ea73791cc03d98269d6831646df2905f42c318e05e
-SIZE (opensearch-3.8.0-linux-arm64.tar.gz) = 801461518
-SHA256 (opensearch-3.8.0-linux-x64.tar.gz) = ff4e18c34c8b3a294544dde3d463459ee4d1c62b2a42595b68b9d63838ef16de
-SIZE (opensearch-3.8.0-linux-x64.tar.gz) = 1072637307
+TIMESTAMP = 1796936326
+SHA256 (opensearch-3.10.1-linux-arm64.tar.gz) = 67d17810c4012477e4de6ade179a4424fc51b6a0cbe4d4b366fbc6b5e7a8d002
+SIZE (opensearch-3.10.1-linux-arm64.tar.gz) = 824963520
+SHA256 (opensearch-3.10.1-linux-x64.tar.gz) = 7f4d4fa764661b9095b39afaf00249cf7de7b4e4fabe38f984e94be93af78348
+SIZE (opensearch-3.10.1-linux-x64.tar.gz) = 1096521534
