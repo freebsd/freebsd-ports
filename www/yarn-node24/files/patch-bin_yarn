@@ -1,0 +1,11 @@
+--- bin/yarn.orig	2024-03-09 21:34:01 UTC
++++ bin/yarn
+@@ -4,7 +4,7 @@ case "$(uname -s)" in
+ 
+ case "$(uname -s)" in
+   Darwin) basedir="$( cd "$( dirname "$argv0" )" && pwd )";;
+-  Linux) basedir=$(dirname "$(readlink -f "$0" || echo "$argv0")");;
++  Linux|FreeBSD) basedir=$(dirname "$(readlink -f "$0" || echo "$argv0")");;
+   *CYGWIN*) basedir=`cygpath -w "$basedir"`;;
+   *MSYS*) basedir=`cygpath -w "$basedir"`;;
+ esac

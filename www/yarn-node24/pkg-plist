@@ -1,4 +1,4 @@
-%%NO_HADOOPCOMPAT%%bin/yarn
+bin/yarn
 bin/yarn.js
 bin/yarnpkg
 lib/node_modules/yarn/LICENSE
