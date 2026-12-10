@@ -1,3 +1,48 @@
+  <vuln vid="3b103546-f4ac-11f1-b486-3c7c3fba4204">
+    <topic>Transmission BitTorrent client -- multiple vulnerabilities</topic>
+    <affects>
+	<package>
+	  <name>transmission</name>
+	  <range><lt>4.1.5</lt></range>
+	</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Charles Kerr reports:</p>
+	<blockquote cite="https://github.com/transmission/transmission/releases/tag/4.1.5">
+	  <p>This is Transmission 4.1.5, a security and bugfix release. It fixes several
+	     security vulnerabilities, the most serious of which affects 32-bit builds.
+	     We are not aware of any of them being exploited, but we recommend that all
+	     users upgrade promptly, especially on 32-bit systems such as 32-bit Raspberry Pi
+	     OS and some NAS devices and routers. This release also fixes UI freezes in the
+	     macOS app and other bugs.</p>
+	  <ul>
+	    <li>GHSA-g78f-m68j-jpcj: Heap buffer overflow in magnet metadata exchange on 32-bit builds.</li>
+	    <li>GHSA-qf4r-2hpj-q78p: Remote crash via malformed data from a peer or web seed.</li>
+	    <li>GHSA-mg49-3ff7-v2jx: Denial of service in magnet metadata exchange.</li>
+	    <li>GHSA-mqww-q6jr-6r8w: Remote crash via DHT on 32-bit builds.</li>
+	    <li>GHSA-64w6-85q6-37g8: Remote memory exhaustion during magnet metadata download.</li>
+	    <li>GHSA-87jf-vg7p-vwjc: Crash from a malformed RPC request in builds with assertions enabled.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/transmission/transmission/releases/tag/4.1.5</url>
+      <url>https://github.com/transmission/transmission/security/advisories</url>
+      <url>https://github.com/transmission/transmission/security/advisories/GHSA-g78f-m68j-jpcj</url>
+      <url>https://github.com/transmission/transmission/security/advisories/GHSA-qf4r-2hpj-q78p</url>
+      <url>https://github.com/transmission/transmission/security/advisories/GHSA-mg49-3ff7-v2jx</url>
+      <url>https://github.com/transmission/transmission/security/advisories/GHSA-mqww-q6jr-6r8w</url>
+      <url>https://github.com/transmission/transmission/security/advisories/GHSA-64w6-85q6-37g8</url>
+      <url>https://github.com/transmission/transmission/security/advisories/GHSA-87jf-vg7p-vwjc</url>
+    </references>
+    <dates>
+      <discovery>2026-12-08</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="d7df3f2e-f456-11f1-8d35-618324248633">
     <topic>www/apache24 -- Multiple vulnerabilities</topic>
     <affects>
