@@ -1296,7 +1296,6 @@
     SUBDIR += ufraw
     SUBDIR += unpaper
     SUBDIR += upscaler
-    SUBDIR += urho3d
     SUBDIR += vapoursynth-fmtconv
     SUBDIR += vapoursynth-waifu2x-w2xc
     SUBDIR += variety
