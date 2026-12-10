@@ -1,3 +1,71 @@
+  <vuln vid="d7df3f2e-f456-11f1-8d35-618324248633">
+    <topic>www/apache24 -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>apache24</name>
+	<range><lt>2.4.72</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache httpd project reports:</p>
+	<blockquote cite="https://httpd.apache.org/security/vulnerabilities_24.html#2.4.72">
+	<p>Fixed in Apache HTTP Server 2.4.72:</p>
+	<ul>
+	  <li>CVE-2026-137827 (critical): mod_http2 RCE via host name
+	    lookups</li>
+	  <li>CVE-2026-121991 (important): mod_ssl: use after free affecting
+	    ssl_callback_SSLVerify with per-directory SSLVerifyClient</li>
+	  <li>CVE-2026-130807 (important): mod_ssl UAF in connection shutdown
+	    with HTTP/2</li>
+	  <li>CVE-2026-138782 (important): mod_http2 method pseudo-header NULL
+	    pointer dereference</li>
+	  <li>CVE-2026-141404 (important): mod_http2 assertion in stream
+	    setup</li>
+	  <li>CVE-2026-106165 (moderate): mod_ssl HTTP/2 per-location
+	    authentication bypass</li>
+	  <li>CVE-2026-128881 (moderate): mod_authn_socache race
+	    conditions</li>
+	  <li>CVE-2026-136280 (moderate): event MPM defer_linger_chain
+	    UAF</li>
+	  <li>CVE-2026-137884 (moderate): mod_http2 mmap() use-after-free</li>
+	  <li>CVE-2026-58577 (low): mod_http2 Use-After-Free in nghttp2
+	    user_data</li>
+	  <li>CVE-2026-130902 (low): htcacheclean escalation of
+	    privileges</li>
+	  <li>CVE-2026-135118 (low): mod_authnz_ldap incorrect authorization
+	    with "AuthLDAPCompareDNOnServer ON" and "Require ldap-dn"</li>
+	  <li>CVE-2026-138785 (low): mod_http2 race condition in
+	    allocator</li>
+	  <li>CVE-2026-140065 (low): mod_ssl per-directory SSLVerifyDepth
+	    bypass</li>
+	</ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-58577</cvename>
+      <cvename>CVE-2026-106165</cvename>
+      <cvename>CVE-2026-121991</cvename>
+      <cvename>CVE-2026-128881</cvename>
+      <cvename>CVE-2026-130807</cvename>
+      <cvename>CVE-2026-130902</cvename>
+      <cvename>CVE-2026-135118</cvename>
+      <cvename>CVE-2026-136280</cvename>
+      <cvename>CVE-2026-137827</cvename>
+      <cvename>CVE-2026-137884</cvename>
+      <cvename>CVE-2026-138782</cvename>
+      <cvename>CVE-2026-138785</cvename>
+      <cvename>CVE-2026-140065</cvename>
+      <cvename>CVE-2026-141404</cvename>
+      <url>https://httpd.apache.org/security/vulnerabilities_24.html#2.4.72</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="9793212f-f41d-11f1-98c4-04421a04139e">
     <topic>rsyslog -- multiple vulnerabilities</topic>
     <affects>
