@@ -3,9 +3,6 @@ DISTVERSIONPREFIX=	v
 DISTVERSION=	0.27.2
 CATEGORIES=	devel
 
-# When updating this port, make sure that editors/neovim can
-# build against it. Updates may need to be delayed until
-# neovim gains support.
 MAINTAINER=	adamw@FreeBSD.org
 COMMENT=	Incremental parser generator
 WWW=		https://tree-sitter.github.io/tree-sitter/
@@ -13,11 +10,13 @@ WWW=		https://tree-sitter.github.io/tree-sitter/
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		gmake
+USES=		cmake
 USE_GITHUB=	yes
 USE_LDCONFIG=	yes
 
-post-install:
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libtree-sitter.so.*
+PLIST_FILES=	include/tree_sitter/api.h \
+		lib/libtree-sitter.so \
+		lib/libtree-sitter.so.0.27 \
+		libdata/pkgconfig/tree-sitter.pc
 
 .include <bsd.port.mk>
