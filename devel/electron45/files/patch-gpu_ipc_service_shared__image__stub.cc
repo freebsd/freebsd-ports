@@ -1,6 +1,6 @@
---- gpu/ipc/service/shared_image_stub.cc.orig	2026-03-13 16:54:03 UTC
+--- gpu/ipc/service/shared_image_stub.cc.orig	2026-12-10 03:27:15 UTC
 +++ gpu/ipc/service/shared_image_stub.cc
-@@ -48,7 +48,7 @@ SharedImageStub::SharedImageStub(GpuChannel* channel, 
+@@ -58,7 +58,7 @@ SharedImageStub::SharedImageStub(GpuChannel* channel, 
        command_buffer_id_(
            CommandBufferIdFromChannelAndRoute(channel->client_id(), route_id)),
        sequence_(channel->scheduler()->CreateSequence(

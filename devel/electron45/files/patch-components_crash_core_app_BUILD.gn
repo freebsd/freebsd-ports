@@ -1,4 +1,4 @@
---- components/crash/core/app/BUILD.gn.orig	2026-10-19 21:50:55 UTC
+--- components/crash/core/app/BUILD.gn.orig	2026-12-10 03:27:15 UTC
 +++ components/crash/core/app/BUILD.gn
 @@ -104,6 +104,10 @@ static_library("app") {
      ]
@@ -29,7 +29,7 @@
      deps += [
        "//base:base_static",
        "//components/crash/core/common",
-@@ -283,11 +287,6 @@ if (is_mac || is_android || is_linux || is_chromeos) {
+@@ -274,11 +278,6 @@ if (is_mac || is_android || is_linux || is_chromeos) {
    # define custom UserStreamDataSources.
    executable("chrome_crashpad_handler") {
      sources = [ "chrome_crashpad_handler.cc" ]

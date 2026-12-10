@@ -1,4 +1,4 @@
---- electron/shell/browser/electron_browser_main_parts.cc.orig	2026-10-30 20:58:17 UTC
+--- electron/shell/browser/electron_browser_main_parts.cc.orig	2026-12-09 04:21:13 UTC
 +++ electron/shell/browser/electron_browser_main_parts.cc
 @@ -78,7 +78,7 @@
  #include "ui/wm/core/wm_state.h"
@@ -50,7 +50,7 @@
    JoinSystemFontConfigInit();
  #endif
  }
-@@ -323,7 +327,7 @@ void ElectronBrowserMainParts::PostEarlyInitialization
+@@ -331,7 +335,7 @@ void ElectronBrowserMainParts::PostEarlyInitialization
  
    node_bindings_->Initialize(isolate, context);
  
@@ -59,7 +59,7 @@
    // Runs during Node.js environment creation and is joined before any app
    // code can run, so nothing else touches FontConfig or the environment.
    const auto fontconfig_env = SnapshotFontConfigEnv();
-@@ -377,7 +381,7 @@ void ElectronBrowserMainParts::PostEarlyInitialization
+@@ -385,7 +389,7 @@ void ElectronBrowserMainParts::PostEarlyInitialization
    // Wrap the uv loop with global env.
    node_bindings_->set_uv_env(node_env_.get());
  
@@ -68,7 +68,7 @@
    JoinSystemFontConfigInit();
  #endif
  
-@@ -387,7 +391,7 @@ void ElectronBrowserMainParts::PostEarlyInitialization
+@@ -395,7 +399,7 @@ void ElectronBrowserMainParts::PostEarlyInitialization
    // Wait for app
    node_bindings_->JoinAppCode();
  
@@ -77,7 +77,7 @@
    // Reload if the app's main script changed the FontConfig environment.
    if (fontconfig_env != SnapshotFontConfigEnv()) {
      if (auto fc_reinit = reinterpret_cast<int (*)()>(
-@@ -452,7 +456,7 @@ int ElectronBrowserMainParts::PreCreateThreads() {
+@@ -460,7 +464,7 @@ int ElectronBrowserMainParts::PreCreateThreads() {
    // happen before the ResourceBundle is loaded
    if (locale.empty())
      l10n_util::OverrideLocaleWithCocoaLocale();
@@ -86,7 +86,7 @@
    // l10n_util::GetApplicationLocaleInternal uses g_get_language_names(),
    // which keys off of getenv("LC_ALL").
    // We must set this env first to make ui::ResourceBundle accept the custom
-@@ -481,7 +485,7 @@ int ElectronBrowserMainParts::PreCreateThreads() {
+@@ -489,7 +493,7 @@ int ElectronBrowserMainParts::PreCreateThreads() {
    ElectronBrowserClient::SetApplicationLocale(app_locale);
    fake_browser_process_->SetApplicationLocale(app_locale);
  
@@ -95,7 +95,7 @@
    // Reset to the original LC_ALL since we should not be changing it.
    if (!locale.empty()) {
      if (lc_all)
-@@ -538,7 +542,7 @@ void ElectronBrowserMainParts::ToolkitInitialized() {
+@@ -546,7 +550,7 @@ void ElectronBrowserMainParts::ToolkitInitialized() {
  }
  
  void ElectronBrowserMainParts::ToolkitInitialized() {
@@ -104,7 +104,7 @@
    // GTK3's gtk_init() probes the display for OpenGL and loads the GL driver
    // into this process; nothing here uses GdkGLContext. GDK_GL is read once at
    // init and only by GTK3 (GTK4 renders with GL itself and ignores it).
-@@ -588,14 +592,14 @@ void ElectronBrowserMainParts::ToolkitInitialized() {
+@@ -597,14 +601,14 @@ void ElectronBrowserMainParts::ToolkitInitialized() {
  #endif
  }
  
@@ -121,7 +121,7 @@
  
  int ElectronBrowserMainParts::PreMainMessageLoopRun() {
    // Run user's main script before most things get initialized, so we can have
-@@ -668,19 +672,23 @@ void ElectronBrowserMainParts::PostCreateMainMessageLo
+@@ -677,19 +681,23 @@ void ElectronBrowserMainParts::PostCreateMainMessageLo
  }
  
  void ElectronBrowserMainParts::PostCreateMainMessageLoop() {
@@ -147,7 +147,7 @@
    // Set up crypt config. This needs to be done before anything starts the
    // network service, as the raw encryption key needs to be shared with the
    // network service for encrypted cookie storage.
-@@ -760,7 +768,7 @@ void ElectronBrowserMainParts::PostMainMessageLoopRun(
+@@ -769,7 +777,7 @@ void ElectronBrowserMainParts::PostMainMessageLoopRun(
    fake_browser_process_->PostMainMessageLoopRun();
    content::DevToolsAgentHost::StopRemoteDebuggingPipeHandler();
  

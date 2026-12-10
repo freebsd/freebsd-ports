@@ -1,6 +1,6 @@
---- sandbox/policy/features.cc.orig	2026-10-19 21:50:55 UTC
+--- sandbox/policy/features.cc.orig	2026-12-10 07:16:41 UTC
 +++ sandbox/policy/features.cc
-@@ -17,7 +17,11 @@ namespace sandbox::policy::features {
+@@ -17,9 +17,13 @@ namespace sandbox::policy::features {
  #if !BUILDFLAG(IS_MAC) && !BUILDFLAG(IS_FUCHSIA)
  // Enables network service sandbox.
  // (Only causes an effect when feature kNetworkServiceInProcess is disabled.)
@@ -10,9 +10,21 @@
  BASE_FEATURE(kNetworkServiceSandbox, base::FEATURE_DISABLED_BY_DEFAULT);
 +#endif
  
- #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
  // Enables a fine-grained seccomp-BPF syscall filter for the network service.
-@@ -109,7 +113,7 @@ BASE_FEATURE(kSpectreVariant2Mitigation, base::FEATURE
+ // Only has an effect if IsNetworkSandboxEnabled() returns true.
+ // If the network service sandbox is enabled and |kNetworkServiceSyscallFilter|
+@@ -34,7 +38,7 @@ BASE_FEATURE(kOnDeviceModelExecutionMultiThreadedSandb
+ BASE_FEATURE(kNetworkServiceFileAllowlist, base::FEATURE_ENABLED_BY_DEFAULT);
+ BASE_FEATURE(kOnDeviceModelExecutionMultiThreadedSandbox,
+              base::FEATURE_ENABLED_BY_DEFAULT);
+-#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
++#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
+ #endif  // !BUILDFLAG(IS_MAC) && !BUILDFLAG(IS_FUCHSIA)
+ 
+ #if BUILDFLAG(IS_WIN)
+@@ -111,7 +115,7 @@ BASE_FEATURE(kSpectreVariant2Mitigation, base::FEATURE
  BASE_FEATURE(kSpectreVariant2Mitigation, base::FEATURE_ENABLED_BY_DEFAULT);
  #endif  // BUILDFLAG(IS_CHROMEOS)
  

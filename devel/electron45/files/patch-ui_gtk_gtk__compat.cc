@@ -1,6 +1,6 @@
---- ui/gtk/gtk_compat.cc.orig	2026-01-18 20:29:18 UTC
+--- ui/gtk/gtk_compat.cc.orig	2026-11-30 22:16:15 UTC
 +++ ui/gtk/gtk_compat.cc
-@@ -74,22 +74,38 @@ void* GetLibGio() {
+@@ -74,27 +74,47 @@ void* GetLibGio() {
  }
  
  void* GetLibGio() {
@@ -10,6 +10,15 @@
    static void* libgio = DlOpen("libgio-2.0.so.0");
 +#endif
    return libgio;
+ }
+ 
+ void* GetLibGdkPixbuf() {
++#if BUILDFLAG(IS_BSD)
++  static void* libgdk_pixbuf = DlOpen("libgdk_pixbuf-2.0.so");
++#else
+   static void* libgdk_pixbuf = DlOpen("libgdk_pixbuf-2.0.so.0");
++#endif
+   return libgdk_pixbuf;
  }
  
  void* GetLibGdk3() {
@@ -39,15 +48,22 @@
    return libgtk4;
  }
  
-@@ -171,7 +187,11 @@ void* GetLibGdkPixbuf() {
- }  // namespace
- 
- void* GetLibGdkPixbuf() {
+@@ -135,10 +155,18 @@ bool LoadGtkImpl(ui::LinuxUiBackend backend) {
+   // If GTK3 or GTK4 is somehow already loaded, then the preloaded library must
+   // be used, because GTK3 and GTK4 have conflicting symbols and cannot be
+   // loaded simultaneously.
 +#if BUILDFLAG(IS_BSD)
-+  static void* libgdk_pixbuf = DlOpen("libgdk_pixbuf-2.0.so");
++  if (dlopen("libgtk-3.so", RTLD_LAZY | RTLD_GLOBAL | RTLD_NOLOAD)) {
 +#else
-   static void* libgdk_pixbuf = DlOpen("libgdk_pixbuf-2.0.so.0");
+   if (dlopen("libgtk-3.so.0", RTLD_LAZY | RTLD_GLOBAL | RTLD_NOLOAD)) {
 +#endif
-   return libgdk_pixbuf;
- }
+     return LoadGtk3();
+   }
++#if BUILDFLAG(IS_BSD)
++  if (dlopen("libgtk-4.so", RTLD_LAZY | RTLD_GLOBAL | RTLD_NOLOAD)) {
++#else
+   if (dlopen("libgtk-4.so.1", RTLD_LAZY | RTLD_GLOBAL | RTLD_NOLOAD)) {
++#endif
+     return LoadGtk4();
+   }
  

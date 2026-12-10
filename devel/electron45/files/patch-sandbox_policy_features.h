@@ -1,6 +1,24 @@
---- sandbox/policy/features.h.orig	2026-10-19 21:50:55 UTC
+--- sandbox/policy/features.h.orig	2026-12-10 07:16:41 UTC
 +++ sandbox/policy/features.h
-@@ -45,7 +45,7 @@ SANDBOX_POLICY_EXPORT BASE_DECLARE_FEATURE(kSpectreVar
+@@ -17,7 +17,7 @@ SANDBOX_POLICY_EXPORT BASE_DECLARE_FEATURE(kNetworkSer
+ #if !BUILDFLAG(IS_MAC) && !BUILDFLAG(IS_FUCHSIA)
+ SANDBOX_POLICY_EXPORT BASE_DECLARE_FEATURE(kNetworkServiceSandbox);
+ 
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
+ SANDBOX_POLICY_EXPORT BASE_DECLARE_FEATURE(kNetworkServiceSyscallFilter);
+ SANDBOX_POLICY_EXPORT BASE_DECLARE_FEATURE(kNetworkServiceFileAllowlist);
+ // Gating multi-threaded sandbox initialization for OnDeviceModelExecution with
+@@ -25,7 +25,7 @@ SANDBOX_POLICY_EXPORT BASE_DECLARE_FEATURE(
+ // such issues are found.
+ SANDBOX_POLICY_EXPORT BASE_DECLARE_FEATURE(
+     kOnDeviceModelExecutionMultiThreadedSandbox);
+-#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
++#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
+ 
+ #endif
+ 
+@@ -50,7 +50,7 @@ SANDBOX_POLICY_EXPORT BASE_DECLARE_FEATURE(kSpectreVar
  SANDBOX_POLICY_EXPORT BASE_DECLARE_FEATURE(kSpectreVariant2Mitigation);
  #endif  // BUILDFLAG(IS_CHROMEOS)
  

@@ -1,6 +1,6 @@
---- chrome/browser/file_system_access/chrome_file_system_access_permission_context_unittest.cc.orig	2026-11-30 22:16:15 UTC
+--- chrome/browser/file_system_access/chrome_file_system_access_permission_context_unittest.cc.orig	2026-12-10 03:27:15 UTC
 +++ chrome/browser/file_system_access/chrome_file_system_access_permission_context_unittest.cc
-@@ -711,7 +711,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
+@@ -712,7 +712,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
        IsOpenAbort(app_data_dir.AppendASCII("foo"), HandleType::kDirectory));
  #endif  // BUILDFLAG(IS_ANDROID)
  
@@ -9,7 +9,7 @@
    base::FilePath cache_dir = temp_dir_.GetPath().AppendASCII("cache");
    base::ScopedPathOverride cache_override(base::DIR_CACHE, cache_dir, true,
                                            true);
-@@ -724,7 +724,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
+@@ -725,7 +725,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
    EXPECT_TRUE(
        IsOpenAbort(cache_dir.AppendASCII("foo"), HandleType::kDirectory));
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) ||
@@ -18,7 +18,7 @@
  }
  
  // ~/.cache should be blocked on all platforms even when base::DIR_CACHE points
-@@ -734,7 +734,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
+@@ -735,7 +735,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
         ConfirmSensitiveEntryAccess_HomeCacheBlockedOnAllPlatforms) {
    base::FilePath home_dir = temp_dir_.GetPath().AppendASCII("home");
    ScopedHomeDirOverride home_override = OverrideHomeDir(home_dir);
@@ -27,7 +27,7 @@
    base::FilePath xdg_cache_dir = temp_dir_.GetPath().AppendASCII("xdg_cache");
    base::ScopedPathOverride cache_override(base::DIR_CACHE, xdg_cache_dir, true,
                                            true);
-@@ -762,7 +762,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
+@@ -763,7 +763,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
                  HandleType::kFile, AccessTrigger::kProgrammaticWrite),
              SensitiveDirectoryResult::kAbort);
  
@@ -36,7 +36,7 @@
    // Custom $XDG_CACHE_HOME / Android cache directory remains blocked too.
    EXPECT_TRUE(IsOpenAbort(xdg_cache_dir, HandleType::kDirectory));
    EXPECT_TRUE(IsOpenAbort(xdg_cache_dir.AppendASCII("foo"), HandleType::kFile));
-@@ -996,7 +996,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
+@@ -1167,7 +1167,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
  TEST_F(ChromeFileSystemAccessPermissionContextTest,
         ConfirmSensitiveEntryAccess_ExplicitPathBlock) {
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || \
@@ -45,7 +45,7 @@
    // /dev should be blocked.
    EXPECT_EQ(ConfirmSensitiveEntryAccessSync(
                  permission_context(), PathInfo(FILE_PATH_LITERAL("/dev")),
-@@ -1020,7 +1020,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
+@@ -1191,7 +1191,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
                  permission_context(), PathInfo(FILE_PATH_LITERAL("/dev")),
                  HandleType::kDirectory, AccessTrigger::kProgrammaticWrite),
              SensitiveDirectoryResult::kAbort);
@@ -54,7 +54,7 @@
    // /run and its children should be blocked across access triggers.
    EXPECT_EQ(ConfirmSensitiveEntryAccessSync(
                  permission_context(), PathInfo(FILE_PATH_LITERAL("/run")),
-@@ -1042,7 +1042,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
+@@ -1213,7 +1213,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
                  HandleType::kDirectory, AccessTrigger::kOpen),
              SensitiveDirectoryResult::kAllowed);
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) ||
@@ -63,7 +63,7 @@
  #elif BUILDFLAG(IS_WIN)
    EXPECT_EQ(ConfirmSensitiveEntryAccessSync(
                  permission_context(),
-@@ -2767,7 +2767,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
+@@ -2938,7 +2938,7 @@ TEST_F(ChromeFileSystemAccessPermissionContextTest,
         false},
  #endif
  
