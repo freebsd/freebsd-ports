@@ -1,4 +1,4 @@
-TIMESTAMP = 1796905970
+TIMESTAMP = 1796984736
 SHA256 (rust/crates/accesskit-0.25.2.crate) = 4e883d1d28c5fd5568c79ed2d2bd48d9f2fd3945c8974ed0f53690ceddb051be
 SIZE (rust/crates/accesskit-0.25.2.crate) = 41312
 SHA256 (rust/crates/accesskit_atspi_common-0.21.1.crate) = 24f5baf62e34a4a6c30e3d697e4782f821a7337049c44c3b40576a27dfbb580d
@@ -1735,13 +1735,13 @@ SHA256 (storytold-winprint.rs-96e4a323c54622a05e907c27cb90feb36fb380c7_GH0.tar.g
 SIZE (storytold-winprint.rs-96e4a323c54622a05e907c27cb90feb36fb380c7_GH0.tar.gz) = 945462
 SHA256 (storytold-egui-c4550042e06a4bb43b2c453464b21e247e295dff_GH0.tar.gz) = a11022b90ce822703f99bf19cb6f10715dfd231ee11269ff0f69d3651f6503c6
 SIZE (storytold-egui-c4550042e06a4bb43b2c453464b21e247e295dff_GH0.tar.gz) = 4227847
-SHA256 (storytold-craft-libs-16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d_GH0.tar.gz) = f2367c9c106f98753562d821583b4cefaba31fb8599187496c5223d41070ec1b
-SIZE (storytold-craft-libs-16bddc30a99520a1cd356cd0ffc61d7a0ecc1a7d_GH0.tar.gz) = 39995626
+SHA256 (storytold-craft-libs-5645472602bd6021c93542c3706c83d58ee1795d_GH0.tar.gz) = e9e41ed3f4ed9d55a8dc591cbdb21f21ea98ec93394d9b6624c4f9acd082985e
+SIZE (storytold-craft-libs-5645472602bd6021c93542c3706c83d58ee1795d_GH0.tar.gz) = 39996435
 SHA256 (storytold-winit-3fd7ae64762f82a73b78bd24f453f82c4291067d_GH0.tar.gz) = 9b61386c930c99c7bac560794675d2f1b36acf3c4d2530dc338790091d08440c
 SIZE (storytold-winit-3fd7ae64762f82a73b78bd24f453f82c4291067d_GH0.tar.gz) = 841040
 SHA256 (storytold-craft-ai-integrations-d94a3593adcff504eaaad9e5aee4c84fd2f07a72_GH0.tar.gz) = d1ccd7ae2debe64ccb329f337051e064068f064b88ca9c580a1942840a18db6a
 SIZE (storytold-craft-ai-integrations-d94a3593adcff504eaaad9e5aee4c84fd2f07a72_GH0.tar.gz) = 1496275
-SHA256 (storytold-photocraft-v0.24.5_GH0.tar.gz) = d0a6d1a4774d4b1d878531538e6dcb4db36a57ec866d77ec4ecab440a78e8d94
-SIZE (storytold-photocraft-v0.24.5_GH0.tar.gz) = 36905592
+SHA256 (storytold-photocraft-v0.24.6_GH0.tar.gz) = d07697ebbc992b8a2bb6dc7d02c5e58aa898812ceef686131c1ecb1db519c34d
+SIZE (storytold-photocraft-v0.24.6_GH0.tar.gz) = 36928703
 SHA256 (storytold-craft-fonts-cc9269cd8d8258785dac603fba3122e5d2556795_GH0.tar.gz) = aee799c3c160d36dbc845d569e2adb0a3e1566768e42e133f2e10602433c9a88
 SIZE (storytold-craft-fonts-cc9269cd8d8258785dac603fba3122e5d2556795_GH0.tar.gz) = 51420454
