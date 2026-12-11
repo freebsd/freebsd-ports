@@ -1,5 +1,5 @@
-TIMESTAMP = 1795507406
-SHA256 (nginx-1.30.8.tar.gz) = f867314ada32e717b949930859656c48a72dc6657aec598db58af2f98a40e1c1
-SIZE (nginx-1.30.8.tar.gz) = 1333387
+TIMESTAMP = 1797005216
+SHA256 (nginx-1.30.9.tar.gz) = ac9d2bdee6da1f98e12eedf25775048dab2ca2253a4979f54f0402eaaf414039
+SIZE (nginx-1.30.9.tar.gz) = 1335461
 SHA256 (owasp-modsecurity-ModSecurity-nginx-b7cf44e_GH0.tar.gz) = 357d608de60b00ca5cb5a86dcd3b8bc398dd0922c3024b8ed8112185ad3e6024
 SIZE (owasp-modsecurity-ModSecurity-nginx-b7cf44e_GH0.tar.gz) = 1162451
