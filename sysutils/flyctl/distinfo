@@ -1,5 +1,5 @@
-TIMESTAMP = 1796681084
-SHA256 (go/sysutils_flyctl/flyctl-v0.5.27/v0.5.27.mod) = e8dd26211b92bafb990e79989edba9465b79dcdf9e7731d2c148bf60169a5bfb
-SIZE (go/sysutils_flyctl/flyctl-v0.5.27/v0.5.27.mod) = 14322
-SHA256 (go/sysutils_flyctl/flyctl-v0.5.27/v0.5.27.zip) = 6299d4b0440be95b1ee86f9d7991d521c6c122cfdc0d3c5e81ec21f29c01e59f
-SIZE (go/sysutils_flyctl/flyctl-v0.5.27/v0.5.27.zip) = 4302650
+TIMESTAMP = 1796990404
+SHA256 (go/sysutils_flyctl/flyctl-v0.5.31/v0.5.31.mod) = b1705a5337375b7393761e04f0f8055d87219e464a5d85bcec8ba6ad4dbec967
+SIZE (go/sysutils_flyctl/flyctl-v0.5.31/v0.5.31.mod) = 14482
+SHA256 (go/sysutils_flyctl/flyctl-v0.5.31/v0.5.31.zip) = 4e9eca4eb4073980e3bbeccbeabf2eb69b42a00577eb9037f2232daea2eb3200
+SIZE (go/sysutils_flyctl/flyctl-v0.5.31/v0.5.31.zip) = 4600133
