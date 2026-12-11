@@ -5928,3 +5928,4 @@ databases/pecl-memcache|databases/php-memcache|2026-12-09|PECL is deprecated. Mi
 graphics/openjpeg15|graphics/openjpeg|2026-12-09|Remove obsoleted port. Use graphics/openjpeg instead
 graphics/urho3d||2026-12-10|Has expired: Project was archived upstream on 2023-01-25
 devel/rubygem-cms_scanner||2026-12-11|Removed, indirectly depends on vulnerable and expired www/rubygem-addressable28
+devel/rubygem-opt_parse_validator||2026-12-11|Removed, depends on vulnerable and expired www/rubygem-addressable28

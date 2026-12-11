@@ -1,3 +1,0 @@
-Implementation of validators for the ruby OptionParser lib.
-
-Mainly used in the CMSScanner gem to define the cli options available.
