@@ -1,6 +1,5 @@
 PORTNAME=	vctrs
-DISTVERSION=	0.7.3
-PORTREVISION=	1
+DISTVERSION=	0.7.4
 CATEGORIES=	devel
 DISTNAME=	${PORTNAME}_${PORTVERSION}
 
@@ -17,7 +16,7 @@ CRAN_DEPENDS=	R-cran-cli>=3.4.0:devel/R-cran-cli \
 RUN_DEPENDS=	${CRAN_DEPENDS}
 TEST_DEPENDS=	R-cran-bit64>0:devel/R-cran-bit64 \
 		R-cran-covr>0:devel/R-cran-covr \
-		R-cran-crayon>=0.8.5:devel/R-cran-crayon \
+		R-cran-crayon>0:devel/R-cran-crayon \
 		R-cran-dplyr>=0.8.5:math/R-cran-dplyr \
 		R-cran-generics>0:devel/R-cran-generics \
 		R-cran-knitr>0:print/R-cran-knitr \
