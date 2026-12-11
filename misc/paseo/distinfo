@@ -1,5 +1,5 @@
-TIMESTAMP = 1796804158
-SHA256 (paseo-0.20.3-node-modules-arm64.tar.gz) = 9dfe703888f250602dd9efa02582d7b1db8b9e3441ce9d69e4e8b7f320d59b7c
-SIZE (paseo-0.20.3-node-modules-arm64.tar.gz) = 69223947
-SHA256 (paseo-0.20.3-node-modules-x64.tar.gz) = 83323e621246cd06efa5cb11eb65d5bc771456898eef2a4c7dd801b1b253199d
-SIZE (paseo-0.20.3-node-modules-x64.tar.gz) = 69610009
+TIMESTAMP = 1796967676
+SHA256 (paseo-0.21.0-node-modules-arm64.tar.gz) = bded9a6323f16ecbe8adc2044b7e70296bd89cc76b2c4c8ea85e572d636b955a
+SIZE (paseo-0.21.0-node-modules-arm64.tar.gz) = 69598710
+SHA256 (paseo-0.21.0-node-modules-x64.tar.gz) = f83b6114e9b65b48525e3052174ef581519094978178b5173d58d895c408f453
+SIZE (paseo-0.21.0-node-modules-x64.tar.gz) = 69992715
