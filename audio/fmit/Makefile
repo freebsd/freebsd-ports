@@ -1,7 +1,6 @@
 PORTNAME=	fmit
-PORTVERSION=	1.2.14
+PORTVERSION=	1.4.7
 DISTVERSIONPREFIX=	v
-PORTREVISION=	3
 CATEGORIES=	audio
 
 MAINTAINER=	danilo@FreeBSD.org
@@ -15,10 +14,10 @@ LICENSE_FILE_LGPL21=	${WRKSRC}/COPYING_LGPL.txt
 
 LIB_DEPENDS=	libfftw3.so:math/fftw3
 
-USES=		compiler:c++11-lang gl gnome pkgconfig qmake qt:5 tar:bzip2 xorg
+USES=		compiler:c++17-lang gl gnome pkgconfig qmake qt:6 tar:bzip2 xorg
 
-USE_QT=		buildtools:build core gui opengl qmake:build multimedia network svg widgets
-USE_GL=		gl glut
+USE_QT=		base multimedia svg
+USE_GL=		gl
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	gillesdegottex
