@@ -1,5 +1,5 @@
 PORTNAME=	lfcbase
-PORTVERSION=	1.23.7
+PORTVERSION=	1.23.8
 CATEGORIES=	devel
 MASTER_SITES=	http://www.lemke-it.com/
 
