@@ -10,9 +10,6 @@ WWW=		https://www.khronos.org/anari/
 
 LICENSE=	APACHE20
 
-LIB_DEPENDS=	libembree4.so:graphics/embree	\
-		libtbb.so:devel/onetbb
-
 USES=		cmake:testing python
 
 USE_GITHUB=	yes
@@ -43,6 +40,8 @@ BROKEN=		unsupported (Unknown ISA)
 CMAKE_ARGS+=	-DBUILD_HELIDE_DEVICE=OFF
 PLIST_SUB+=	HELIDE="@comment "
 .else
+LIB_DEPENDS+=	libembree4.so:graphics/embree \
+		libtbb.so:devel/onetbb
 PLIST_SUB+=	HELIDE=""
 .endif
 
