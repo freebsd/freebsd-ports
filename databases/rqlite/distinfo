@@ -1,5 +1,5 @@
-TIMESTAMP = 1796805768
-SHA256 (go/databases_rqlite/rqlite-v10.9.0/v10.9.0.mod) = 91a95dd6984b74fabe7cb682f0d9f146fa1f8b6ad8f2cbafd24d3542cd0d19ad
-SIZE (go/databases_rqlite/rqlite-v10.9.0/v10.9.0.mod) = 4623
-SHA256 (go/databases_rqlite/rqlite-v10.9.0/v10.9.0.zip) = 629cb0819963aeee54f8b42e7383a0edd1f0e7764668e2e233b7ee1612686a01
-SIZE (go/databases_rqlite/rqlite-v10.9.0/v10.9.0.zip) = 1595416
+TIMESTAMP = 1797005794
+SHA256 (go/databases_rqlite/rqlite-v10.9.1/v10.9.1.mod) = 738e4d9e9f11b85e08d0bad1a571d4636d40ea6f7f1b0b32926ac24508b2039c
+SIZE (go/databases_rqlite/rqlite-v10.9.1/v10.9.1.mod) = 4623
+SHA256 (go/databases_rqlite/rqlite-v10.9.1/v10.9.1.zip) = 46938a867e90bc0e1b8212eca36ba010d773c1eee9448d6e9566503f5d1b70e5
+SIZE (go/databases_rqlite/rqlite-v10.9.1/v10.9.1.zip) = 1596152
