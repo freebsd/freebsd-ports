@@ -1,6 +1,5 @@
 PORTNAME=	nextcloud
-PORTVERSION=	35.0.3
-PORTREVISION=	1
+PORTVERSION=	35.0.4
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/nextcloud-releases/server/releases/download/v${PORTVERSION}/ \
 		https://download.nextcloud.com/server/releases/
