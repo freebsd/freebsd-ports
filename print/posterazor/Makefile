@@ -1,5 +1,6 @@
 PORTNAME=	posterazor
-PORTVERSION=	1.9.7.g20260115
+DISTVERSION=	1.9.7
+PORTREVISION=	2
 DISTVERSIONPREFIX=	v
 CATEGORIES=	print graphics
 
@@ -13,7 +14,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 USES=		compiler:c++17-lang dos2unix gl localbase:ldflags qmake qt:6
 USE_GITHUB=	yes
 GH_ACCOUNT=	aportale
-GH_TAGNAME=	e300115eda53bb49f2246bada560b01fcdc0edcb
+GH_TAGNAME=	e300115
 USE_GL=		gl opengl
 USE_QT=		base
 
@@ -21,7 +22,7 @@ QMAKE_SOURCE_PATH=	${WRKSRC}/src/posterazor.pro
 
 DESKTOP_ENTRIES=	"PosteRazor" \
 			"Make your own poster!" \
-			"${PREFIX}/share/pixmaps/posterazor.xpm" \
+			"${PREFIX}/share/pixmaps/posterazor.png" \
 			"posterazor" \
 			"Application;Graphics;" \
 			""
