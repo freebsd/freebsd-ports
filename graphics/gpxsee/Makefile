@@ -1,5 +1,5 @@
 PORTNAME=	gpxsee
-DISTVERSION=	16.20
+DISTVERSION=	16.21
 CATEGORIES=	graphics geography
 
 MAINTAINER=	mce@FreeBSD.org
