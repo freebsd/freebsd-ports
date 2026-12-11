@@ -3,6 +3,8 @@ GNUstep/System/Applications/StepSync.app/Resources/MainMenu.gorm/data.classes
 GNUstep/System/Applications/StepSync.app/Resources/MainMenu.gorm/data.info
 GNUstep/System/Applications/StepSync.app/Resources/MainMenu.gorm/objects.gorm
 GNUstep/System/Applications/StepSync.app/Resources/StepSync.desktop
+GNUstep/System/Applications/StepSync.app/Resources/StepSync.help/main.xlp
+GNUstep/System/Applications/StepSync.app/Resources/StepSyncIcon_48.tiff
 GNUstep/System/Applications/StepSync.app/StepSync
 GNUstep/System/Applications/StepSync.app/stamp.make
 GNUstep/System/Tools/StepSync
