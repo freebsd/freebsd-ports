@@ -11,7 +11,7 @@ WWW=		https://www.openinterpreter.com/ \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-ONLY_FOR_ARCHS=	amd64
+ONLY_FOR_ARCHS=	amd64 powerpc64 powerpc64le
 
 BUILD_DEPENDS=	gn:devel/gn \
 		protoc:devel/protobuf \
@@ -71,6 +71,13 @@ COMPLETIONS_PLIST_FILES=etc/bash_completion.d/interpreter \
 			share/fish/completions/interpreter.fish \
 			share/zsh/site-functions/_interpreter
 
+.include <bsd.port.options.mk>
+
+.if ${ARCH} == powerpc64
+PATCH_DEPENDS=	${LOCALBASE}/sbin/icupkg:devel/icu
+ICUDATA_MAJOR=	${WRKSRC_crate_deno_core_icudata:T:R:E}
+.endif
+
 post-extract:
 	@${MKDIR} ${WRKSRC_crate_v8}/third_party/icu/common
 	@${CP} ${WRKSRC_crate_deno_core_icudata}/src/icudtl.dat \
@@ -99,6 +106,15 @@ post-patch:
 		${BUILD_WRKSRC}/tui/src/debug_config.rs \
 		${BUILD_WRKSRC}/tui/src/exec_command.rs \
 		${BUILD_WRKSRC}/tui/src/render/highlight.rs
+.if ${ARCH} == powerpc64
+# ICU refuses data that is not in the host byte order
+	@${CP} ${WRKSRC_crate_deno_core_icudata}/src/icudtl.dat \
+		${WRKDIR}/icudt${ICUDATA_MAJOR}l.dat
+	@${LOCALBASE}/sbin/icupkg -tb --ignore-deps \
+		${WRKDIR}/icudt${ICUDATA_MAJOR}l.dat ${WRKDIR}/icudt${ICUDATA_MAJOR}b.dat
+	@${CP} ${WRKDIR}/icudt${ICUDATA_MAJOR}b.dat \
+		${WRKSRC_crate_deno_core_icudata}/src/icudtl.dat
+.endif
 
 post-build-COMPLETIONS-on:
 	@${MKDIR} ${WRKSRC}/completions
