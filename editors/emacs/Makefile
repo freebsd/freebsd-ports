@@ -1,6 +1,6 @@
 PORTNAME=	emacs
 DISTVERSION=	31.1
-PORTREVISION=	8
+PORTREVISION=	9
 PORTEPOCH=	3
 CATEGORIES=	editors
 MASTER_SITES=	GNU
@@ -52,10 +52,6 @@ CONFIGURE_ARGS=		--disable-build-details \
 			--without-selinux
 .if ${FLAVOR:U} == canna
 CONFIGURE_ARGS+=	--with-canna
-# isearch-ext.el is a file that comes with the canna patch.  Native compiling it
-# during bootstrap creates the native-lisp directory early on in the build, and
-# that causes AOT to be silently skipped.
-MAKE_ARGS+=		BYTE_COMPILE_EXTRA_FLAGS="--eval '(setq native-comp-bootstrap-deny-list (list \"isearch-ext\"))'"
 .elif ${FLAVOR:U} == nox
 CONFIGURE_ARGS+=	--with-sound=no \
 			--with-x-toolkit=no \
@@ -86,6 +82,11 @@ CONFIGURE_ARGS+=	--with-x
 .endif
 # See r468320 to determine if/when the next line can be removed
 CONFIGURE_ENV=		ac_cv_header_sys_sysinfo_h=no
+# Patching .el files causes them to be native compiled at the bootstrap stage,
+# which creates the native-lisp directory.  This in turn causes AOT to be
+# silently skipped.  Only byte-compile them then, so the AOT pass native
+# compiles everything later.
+MAKE_ARGS+=		BYTE_COMPILE_EXTRA_FLAGS="--eval '(setq native-comp-bootstrap-deny-list (list \".\"))'"
 
 CONFLICTS_INSTALL=	emacs-devel emacs-devel-nox
 
