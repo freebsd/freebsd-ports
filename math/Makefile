@@ -671,6 +671,7 @@
     SUBDIR += octave-forge-parallel
     SUBDIR += octave-forge-parts
     SUBDIR += octave-forge-pde1dm
+    SUBDIR += octave-forge-peico
     SUBDIR += octave-forge-piqp
     SUBDIR += octave-forge-pkg-octave-doc
     SUBDIR += octave-forge-plot
