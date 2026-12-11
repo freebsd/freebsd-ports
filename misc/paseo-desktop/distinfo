@@ -1,5 +1,5 @@
-TIMESTAMP = 1796804312
-SHA256 (paseo-desktop-0.20.3-node-modules-x64.tar.gz) = c34fba72abdf2d4483133665a07db40b57c2da55245e50b6927578c6656e59b8
-SIZE (paseo-desktop-0.20.3-node-modules-x64.tar.gz) = 352932984
-SHA256 (getpaseo-paseo-v0.20.3_GH0.tar.gz) = cec79b15a577b21b6239af0c1bbf57076c4f4029df24cffea0a968fcdc65ef4a
-SIZE (getpaseo-paseo-v0.20.3_GH0.tar.gz) = 52479422
+TIMESTAMP = 1796967836
+SHA256 (paseo-desktop-0.21.0-node-modules-x64.tar.gz) = 31d4563b117f4586c34e45de7795b27ee498e4828c3f4579a6c8d8240efedfcb
+SIZE (paseo-desktop-0.21.0-node-modules-x64.tar.gz) = 352933047
+SHA256 (getpaseo-paseo-v0.21.0_GH0.tar.gz) = 68afe220bb5e213205d1383f709929f3cdf44b94563008cc85a538816d194d64
+SIZE (getpaseo-paseo-v0.21.0_GH0.tar.gz) = 52959074
