@@ -1,6 +1,6 @@
-TIMESTAMP = 1795788566
-SHA256 (nginx-1.31.10.tar.gz) = a9b690957fca84abdae8a9b52d66b1bb459282d7f01fe4b94b498ed8e977bdb3
-SIZE (nginx-1.31.10.tar.gz) = 1388715
+TIMESTAMP = 1797005189
+SHA256 (nginx-1.31.11.tar.gz) = 70a9423c0adb82c6092ce2aed7b724c0fb5a50ca15749b1be36f5d76eb19915e
+SIZE (nginx-1.31.11.tar.gz) = 1391900
 SHA256 (ip2location-ip2proxy-nginx-f3e7e7d_GH0.tar.gz) = 90dc4a10dd8fc4af3ffdd2cf451368eca1d3b90261ec1944ad629b2302932638
 SIZE (ip2location-ip2proxy-nginx-f3e7e7d_GH0.tar.gz) = 5253
 SHA256 (kr-nginx-notice-3c95966_GH0.tar.gz) = e829fc94178cc8c91fef15a1fc44ee7ac162c13eddc0bba4c9427aaa23386885
