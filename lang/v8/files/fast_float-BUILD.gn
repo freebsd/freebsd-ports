@@ -1,0 +1,17 @@
+# Replaces third_party/fast_float/BUILD.gn: V8's includes of
+# "third_party/fast_float/src/include/fast_float/*.h" are forwarded to
+# <fast_float/*.h> from math/fast_float.
+
+import("//build/shim_headers.gni")
+
+shim_headers("fast_float_shim") {
+  root_path = "src/include"
+  headers = [
+    "fast_float/fast_float.h",
+    "fast_float/float_common.h",
+  ]
+}
+
+source_set("fast_float") {
+  public_deps = [ ":fast_float_shim" ]
+}

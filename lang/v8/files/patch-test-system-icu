@@ -1,0 +1,17 @@
+The ICU of devel/icu carries all of the data, while Chromium trims the one it
+bundles.
+
+--- test/test262/test262.status
++++ test/test262/test262.status
+@@ -28,6 +28,11 @@
+ [
+ 
+ [ALWAYS, {
++  # Chromium trims its ICU data to the names of the circulating currencies;
++  # with all of them, DisplayNames also names withdrawn ones (ADP...), which
++  # supportedValuesOf leaves out
++  'intl402/Intl/supportedValuesOf/currencies-accepted-by-DisplayNames': [FAIL],
++
+   # tc39/test262 PR #4999: these tests have incorrect expectations.
+   # They assume super.prop = val on a deferred namespace doesn't trigger
+   # [[GetOwnProperty]], but OrdinarySetWithOwnDescriptor requires it.
