@@ -1,7 +1,6 @@
 PORTNAME=	pocketbase
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.40.6
-PORTREVISION=	2
+DISTVERSION=	0.43.1
 CATEGORIES=	www
 
 MAINTAINER=	longros@FreeBSD.org
@@ -13,9 +12,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
 USES=		cpe go:1.27+,modules
 
-GO_MODULE=	github.com/pocketbase/pocketbase
+GO_MODULE=	ganigeorgiev.com/pocketbase/pocketbase
 GO_TARGET=	./examples/base:${PORTNAME}
-GO_BUILDFLAGS=	-ldflags="-s -w -X github.com/pocketbase/pocketbase.Version=${DISTVERSION}"
+GO_BUILDFLAGS=	-ldflags="-s -w -X ganigeorgiev.com/pocketbase/pocketbase.Version=${DISTVERSION}"
 
 PLIST_FILES=	bin/${PORTNAME}
 
