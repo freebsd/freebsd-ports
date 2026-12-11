@@ -1,6 +1,6 @@
 PORTNAME=	c3c
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.8.6
+DISTVERSION=	0.8.7
 CATEGORIES=	lang
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -11,6 +11,8 @@ WWW=		https://c3-lang.org/ \
 LICENSE=	LGPL3 MIT
 LICENSE_COMB=	multi
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE
+
+LIB_DEPENDS=	libzstd.so:archivers/zstd
 
 USES=		cmake compiler:c++17-lang llvm:19
 
