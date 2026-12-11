@@ -1,6 +1,6 @@
 PORTNAME=	youtui
 DISTVERSIONPREFIX=	youtui/v
-DISTVERSION=	0.0.40
+DISTVERSION=	0.0.41
 CATEGORIES=	multimedia
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -131,7 +131,7 @@ CARGO_CRATES=	ab_glyph-0.2.32 \
 		const_format-0.2.37 \
 		const_format_proc_macros-0.2.37 \
 		convert_case-0.10.0 \
-		cookie-0.18.2 \
+		cookie-0.18.3 \
 		cookie_store-0.22.1 \
 		core-foundation-0.9.4 \
 		core-foundation-0.10.1 \
@@ -505,7 +505,7 @@ CARGO_CRATES=	ab_glyph-0.2.32 \
 		ratatui-0.30.2 \
 		ratatui-core-0.1.2 \
 		ratatui-crossterm-0.1.2 \
-		ratatui-image-10.0.8 \
+		ratatui-image-12.0.0 \
 		ratatui-macros-0.7.2 \
 		ratatui-termina-0.1.0 \
 		ratatui-termwiz-0.1.2 \
@@ -561,6 +561,7 @@ CARGO_CRATES=	ab_glyph-0.2.32 \
 		security-framework-3.7.0 \
 		security-framework-sys-2.17.0 \
 		selectors-0.33.0 \
+		self_cell-1.3.0 \
 		semver-1.0.28 \
 		serde-1.0.229 \
 		serde_core-1.0.229 \
