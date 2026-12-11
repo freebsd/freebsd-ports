@@ -1,5 +1,5 @@
 PORTNAME=	libspectrum
-PORTVERSION=	1.8.0
+PORTVERSION=	1.9.0
 CATEGORIES=	emulators devel
 MASTER_SITES=	SF/fuse-emulator/${PORTNAME}/${PORTVERSION}
 
