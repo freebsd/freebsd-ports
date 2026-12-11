@@ -1,5 +1,5 @@
 PORTNAME=	ruff
-DISTVERSION=	0.17.6
+DISTVERSION=	0.17.7
 CATEGORIES=	devel python
 
 MAINTAINER=	yuri@FreeBSD.org
