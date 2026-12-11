@@ -1,3 +1,90 @@
+  <vuln vid="be664767-f53f-11f1-b557-2cf05da270f3">
+    <topic>Gitlab -- Vulnerabilities</topic>
+    <affects>
+<package>
+	<name>gitlab-ce</name>
+	<name>gitlab-ee</name>
+	<range><ge>19.6.0</ge><lt>19.6.3</lt></range>
+	<range><ge>19.5.0</ge><lt>19.5.10</lt></range>
+	<range><ge>2.1.0</ge><lt>19.4.12</lt></range>
+</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Gitlab reports:</p>
+	<blockquote cite="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/?nav=19.6.3">
+	  <p>Incorrect Authorization issue in merge request pipelines impacts GitLab CE/EE</p>
+	  <p>Incorrect Authorization issue in composite identity impacts GitLab CE/EE</p>
+	  <p>Denial of Service issue in outbound HTTP requests impacts GitLab CE/EE</p>
+	  <p>Denial of Service issue in snippets impacts GitLab CE/EE</p>
+	  <p>Reliance on Untrusted Inputs in a Security Decision issue in scan execution policies impacts GitLab EE</p>
+	  <p>Missing Authorization issue in CRM contacts impacts GitLab CE/EE</p>
+	  <p>Cross-site Scripting issue in file uploads impacts GitLab CE/EE</p>
+	  <p>Incorrect Authorization issue in pipeline execution policies impacts GitLab EE</p>
+	  <p>Cross-site Scripting issue in Kroki integration impacts GitLab CE/EE</p>
+	  <p>Denial of Service issue in request handling impacts GitLab CE/EE</p>
+	  <p>Denial of Service issue in email notifications impacts GitLab CE/EE</p>
+	  <p>Missing Authentication for Critical Function issue in GitLab Pages impacts GitLab CE/EE</p>
+	  <p>Improper Authentication issue in GitLab for Slack impacts GitLab CE/EE</p>
+	  <p>External Control of Assumed-Immutable Web Parameter issue in GitLab Duo Agent Platform impacts GitLab EE</p>
+	  <p>Missing Authorization issue in GitLab Duo settings impacts GitLab EE</p>
+	  <p>Improper Protection of Alternate Path issue in File Locking impacts GitLab EE</p>
+	  <p>Incorrect Authorization issue in GitLab Duo access rules impacts GitLab EE</p>
+	  <p>Incorrect Authorization issue in issues impacts GitLab CE/EE</p>
+	  <p>Missing Authorization issue in deployment approvals impacts GitLab EE</p>
+	  <p>Improper Authorization issue in epics impacts GitLab EE</p>
+	  <p>Incorrect Authorization issue in Compliance Frameworks impacts GitLab EE</p>
+	  <p>Missing Authorization issue in GitLab Duo Agent Platform impacts GitLab EE</p>
+	  <p>Improper Validation of Specified Type of Input issue in merge request discussions impacts GitLab CE/EE</p>
+	  <p>Incorrect Authorization issue in customer relations group migration impacts GitLab CE/EE</p>
+	  <p>Incorrect Authorization issue in pull mirroring impacts GitLab EE</p>
+	  <p>Missing Authorization issue in Group Milestones impacts GitLab CE/EE</p>
+	  <p>Missing Authorization issue in protected branches impacts GitLab EE</p>
+	  <p>Missing Authorization issue in merge request to-do items impacts GitLab CE/EE</p>
+	  <p>Missing Authorization issue in to-do items impacts GitLab CE/EE</p>
+	  <p>Improper Privilege Management issue in GitLab Duo automations impacts GitLab EE</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-109113</cvename>
+      <cvename>CVE-2026-137111</cvename>
+      <cvename>CVE-2026-137112</cvename>
+      <cvename>CVE-2026-1006</cvename>
+      <cvename>CVE-2026-13349</cvename>
+      <cvename>CVE-2026-100167</cvename>
+      <cvename>CVE-2026-144707</cvename>
+      <cvename>CVE-2026-92884</cvename>
+      <cvename>CVE-2026-137740</cvename>
+      <cvename>CVE-2026-141365</cvename>
+      <cvename>CVE-2026-145260</cvename>
+      <cvename>CVE-2026-141181</cvename>
+      <cvename>CVE-2026-110942</cvename>
+      <cvename>CVE-2026-135063</cvename>
+      <cvename>CVE-2026-107339</cvename>
+      <cvename>CVE-2026-146781</cvename>
+      <cvename>CVE-2026-108294</cvename>
+      <cvename>CVE-2026-102431</cvename>
+      <cvename>CVE-2026-140331</cvename>
+      <cvename>CVE-2026-18735</cvename>
+      <cvename>CVE-2026-102494</cvename>
+      <cvename>CVE-2026-137125</cvename>
+      <cvename>CVE-2026-137811</cvename>
+      <cvename>CVE-2026-108091</cvename>
+      <cvename>CVE-2026-19227</cvename>
+      <cvename>CVE-2026-104903</cvename>
+      <cvename>CVE-2026-103689</cvename>
+      <cvename>CVE-2026-144987</cvename>
+      <cvename>CVE-2026-144986</cvename>
+      <cvename>CVE-2026-139868</cvename>
+      <url>https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/?nav=19.6.3</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-11</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="aa923e16-b6a9-431e-af5c-aaa15a927c4b">
     <topic>gstreamer1 -- multiple vulnerabilities</topic>
     <affects>
