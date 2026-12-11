@@ -1,6 +1,5 @@
 PORTNAME=	javaservicewrapper
-PORTVERSION=	3.7.3
-PORTREVISION=	3
+PORTVERSION=	3.7.5
 CATEGORIES=	sysutils java
 MASTER_SITES=	https://wrapper.tanukisoftware.com/download/${PORTVERSION}/
 DISTNAME=	wrapper_${PORTVERSION}_src
