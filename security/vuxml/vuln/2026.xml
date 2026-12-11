@@ -1,3 +1,48 @@
+  <vuln vid="1955b29f-f58a-11f1-bca9-74d4ddd549e7">
+    <topic>orjson -- CWE-1025: Comparison Using Wrong Factors</topic>
+    <affects>
+    <package>
+	<name>py312-orjson</name>
+	<name>py313-orjson</name>
+	<name>py313t-orjson</name>
+	<name>py314-orjson</name>
+	<name>py314t-orjson</name>
+	<name>py315-orjson</name>
+	<range><ge>2.0.10</ge><le>3.13.0</le></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>http://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/ reports:</p>
+	<blockquote cite="http://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/">
+	  <p>Affects orjson 2.0.10 through 3.13.0.  orjson.loads() caches JSON
+object keys by their 64-bit hashes.  Releases beginning with 3.10.6
+use XXH3, while earlier releases use WyHash or AHash; none of these
+hash functions are cryptographically secure.  In all affected
+versions, the decoder reuses a cached key on a hash match without
+comparing the key strings.  An attacker can supply a colliding key
+and thus poison the cache, causing the decoder to assign a value
+to the wrong field within the same document or in a later request
+handled by the same process.  This can overwrite or hide a field
+used for authorization, potentially bypassing access controls even
+when the application first verifies a signature over the byte-level
+contents as in a JWT.
+
+Unfixed in upstream orjson as of 3.13.0.  We are not aware of
+evidence of exploitation in the wild.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-111182</cvename>
+      <url>https://cveawg.mitre.org/api/cve/CVE-2026-111182</url>
+    </references>
+    <dates>
+      <discovery>2026-12-10</discovery>
+      <entry>2026-12-11</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="c8bedf95-f553-11f1-8c09-5404a68ad561">
     <topic>traefik -- Multiple vulnerabilities</topic>
     <affects>
