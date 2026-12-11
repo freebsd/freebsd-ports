@@ -1,8 +1,8 @@
---- vita3k/io/src/io.cpp.orig	2026-11-30 22:57:59 UTC
+--- vita3k/io/src/io.cpp.orig	2026-12-10 02:12:22 UTC
 +++ vita3k/io/src/io.cpp
-@@ -44,7 +44,7 @@
- #include <iterator>
- #include <string>
+@@ -54,7 +54,7 @@
+ #include <string_view>
+ #include <vector>
  
 -#if defined(__aarch64__) && defined(__APPLE__)
 +#if defined(__aarch64__) && defined(__APPLE__) || defined(__FreeBSD__)

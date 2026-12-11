@@ -1,4 +1,4 @@
---- vita3k/modules/SceNet/SceNet.cpp.orig	2026-11-26 04:54:07 UTC
+--- vita3k/modules/SceNet/SceNet.cpp.orig	2026-12-10 02:12:22 UTC
 +++ vita3k/modules/SceNet/SceNet.cpp
 @@ -33,6 +33,10 @@
  #include <net/if.h>
@@ -11,7 +11,7 @@
  #include <util/tracy.h>
  TRACY_MODULE_NAME(SceNet);
  
-@@ -342,9 +346,15 @@ EXPORT(int, sceNetGetMacAddress, SceNetEtherAddr *addr
+@@ -346,9 +350,15 @@ EXPORT(int, sceNetGetMacAddress, SceNetEtherAddr *addr
  
      if (ifr.ifr_flags & IFF_LOOPBACK)
          RET_NET_ERRNO(SCE_NET_ERROR_EINVAL);

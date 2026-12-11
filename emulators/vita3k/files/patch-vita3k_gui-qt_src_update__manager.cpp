@@ -1,9 +1,23 @@
---- vita3k/gui-qt/src/update_manager.cpp.orig	2026-11-24 15:09:49 UTC
+--- vita3k/gui-qt/src/update_manager.cpp.orig	2026-12-10 02:12:22 UTC
 +++ vita3k/gui-qt/src/update_manager.cpp
-@@ -271,29 +271,9 @@ void UpdateManager::check_for_updates(const updater::U
+@@ -306,43 +306,9 @@ void UpdateManager::check_for_updates(const updater::U
  }
  
  void UpdateManager::check_for_updates(const updater::UpdateCheckMode mode, QWidget *parent) {
+-    if (m_restart_pending) {
+-        if (mode == updater::UpdateCheckMode::ManualInteractive) {
+-            m_parent_widget = parent;
+-            prompt_restart();
+-        }
+-        return;
+-    }
+-
+-    if (m_download_reply) {
+-        if (mode == updater::UpdateCheckMode::ManualInteractive)
+-            QMessageBox::information(parent, tr_update("Check for Updates"), tr_update("An update download is already running."));
+-        return;
+-    }
+-
 -    if (m_worker_thread) {
 -        if (mode == updater::UpdateCheckMode::ManualInteractive)
 -            QMessageBox::information(parent, tr_update("Check for Updates"), tr_update("An update check is already running."));

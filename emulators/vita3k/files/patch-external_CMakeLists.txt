@@ -1,4 +1,4 @@
---- external/CMakeLists.txt.orig	2026-11-26 16:21:13 UTC
+--- external/CMakeLists.txt.orig	2026-12-10 02:12:22 UTC
 +++ external/CMakeLists.txt
 @@ -47,7 +47,7 @@ target_include_directories(printf INTERFACE "${CMAKE_C
  add_library(printf INTERFACE)
@@ -9,7 +9,7 @@
  add_subdirectory(fmt)
  set(fmt_DIR fmt)
  
-@@ -220,6 +220,7 @@ target_compile_definitions(dlmalloc PUBLIC USE_LOCK=0)
+@@ -224,6 +224,7 @@ target_compile_definitions(dlmalloc PUBLIC USE_LOCK=0)
  target_compile_definitions(dlmalloc PUBLIC ONLY_MSPACES=1)
  target_compile_definitions(dlmalloc PUBLIC USE_LOCK=0)
  
