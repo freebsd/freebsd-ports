@@ -1,8 +1,11 @@
 bin/heidisql
 share/applications/heidisql.desktop
+%%DATADIR%%/functions-firebird.ini
+%%DATADIR%%/functions-interbase.ini
 %%DATADIR%%/functions-mariadb.ini
+%%DATADIR%%/functions-mssql.ini
 %%DATADIR%%/functions-mysql.ini
-%%DATADIR%%/functions-mysql8.ini
+%%DATADIR%%/functions-oracle.ini
 %%DATADIR%%/functions-postgresql.ini
 %%DATADIR%%/functions-redshift.ini
 %%DATADIR%%/functions-sqlite.ini

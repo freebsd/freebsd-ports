@@ -1,53 +1,56 @@
---- source/main.pas.orig	2026-08-03 17:17:06 UTC
+--- source/main.pas.orig	2026-12-05 11:56:47 UTC
 +++ source/main.pas
-@@ -15,9 +15,12 @@ uses
-   LazStringUtils, dbconnection, dbstructures, dbstructures.mysql, generic_types,
-   apphelpers, extra_controls, createdatabase, SynEditMarkup, SynEditMarkupBracket,
+@@ -17,9 +17,12 @@ uses
    searchreplace, ImgList, IniFiles, LazFileUtils, LazUTF8, tabletools,
--  lazaruscompat, extfiledialog, process, SynEditMiscClasses, Contnrs, SynExportHTML;
-+  lazaruscompat, extfiledialog, process, SynEditMiscClasses, Contnrs, SynExportHTML
-+{$IFDEF CPUAARCH64 AND $IFDEF FREEBSD}
+   lazaruscompat, extfiledialog, process, SynEditMiscClasses, Contnrs, SynExportHTML,
+   progress_dialog
+-  {$IFDEF WINDOWS}, ComObj{$ENDIF};
++  {$IFDEF WINDOWS}, ComObj{$ENDIF}
++  {$IFDEF CPUAARCH64 AND $IFDEF FREEBSD}
 +  , LazEditTextAttributes
-+{$ENDIF}
++  {$ENDIF}
 +  ;
  
 -
- type
- 
-   // Bind parameters for query tabs
-@@ -7287,7 +7290,11 @@ var
-   Editor: TSynMemo;
+ {$IFDEF WINDOWS}
+ const
+   // Taskbar COM GUIDs from shlobj.h (FPC's ShlObj does not define them)
+@@ -7590,7 +7593,11 @@ var
+   Editor: TSynEdit;
    Token: String;
    CaretStart, CaretTokenTypeInt: Integer;
+-  Attri: TSynHighlighterAttributes;
 +{$IFDEF CPUAARCH64 AND $IFDEF FREEBSD}
 +  Attri: TLazEditTextAttribute;
 +{$ELSE}
-   Attri: TSynHighlighterAttributes;
++  Attri: TSynHighlighterAttributes;
 +{$ENDIF}
    LineIdx, ColIdx, StartCol, EndCol: Integer;
    TableIndex: Integer;
    LineText, Word, Replacement: string;
-@@ -7516,7 +7523,11 @@ var
+@@ -7802,7 +7809,11 @@ var
  var
    Edit: TSynEdit;
    Token: String;
+-  Attri: TSynHighlighterAttributes;
 +{$IFDEF CPUAARCH64 AND $IFDEF FREEBSD}
 +  Attri: TLazEditTextAttribute;
 +{$ELSE}
-   Attri: TSynHighlighterAttributes;
++  Attri: TSynHighlighterAttributes;
 +{$ENDIF}
    TokenType, TokenStart: Integer;
    RowColPos: TPoint;
    SQLFunc: TSQLFunction;
-@@ -13634,7 +13645,11 @@ var
+@@ -14013,7 +14024,11 @@ var
    Editors: TComponentList;
-   BaseEditor: TSynMemo;
+   BaseEditor: TSynEdit;
    KeyStroke: TSynEditKeyStroke;
+-  Attri: TSynHighlighterAttributes;
 +{$IFDEF CPUAARCH64 AND $IFDEF FREEBSD}
 +  Attri: TLazEditTextAttribute;
 +{$ELSE}
-   Attri: TSynHighlighterAttributes;
++  Attri: TSynHighlighterAttributes;
 +{$ENDIF}
    Shortcut1, Shortcut2: TShortcut;
  begin
-   // Setup all known TSynMemo's
+   // Setup all known TSynEdit's
