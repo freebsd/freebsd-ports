@@ -360,6 +360,8 @@ CARGO_CRATES=	ab_glyph-0.2.32 \
 		system-fonts-0.1.2 \
 		tap-1.0.1 \
 		tendril-0.4.3 \
+		terminal-colorsaurus-1.0.3 \
+		terminal-trx-0.2.6 \
 		terminfo-0.9.0 \
 		termios-0.3.3 \
 		termwiz-0.23.3 \
@@ -492,6 +494,7 @@ CARGO_CRATES=	ab_glyph-0.2.32 \
 		x11rb-protocol-0.13.2 \
 		xml5ever-0.35.0 \
 		xmlwriter-0.1.0 \
+		xterm-color-1.0.2 \
 		y4m-0.8.0 \
 		yoke-0.8.1 \
 		yoke-derive-0.8.1 \
