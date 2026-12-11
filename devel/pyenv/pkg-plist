@@ -11,6 +11,7 @@ bin/pyenv
 libexec/pyenv
 libexec/pyenv-commands
 libexec/pyenv-completions
+libexec/pyenv-do
 libexec/pyenv-exec
 libexec/pyenv-global
 libexec/pyenv-help
@@ -20,13 +21,18 @@ libexec/pyenv-latest
 libexec/pyenv-local
 libexec/pyenv-plugins/pyenv-binary/README.md
 libexec/pyenv-plugins/pyenv-binary/bin/pyenv-binary
+libexec/pyenv-plugins/pyenv-binary/lib/common.bash
+libexec/pyenv-plugins/pyenv-binary/libexec/pyenv-binary-find
 libexec/pyenv-plugins/pyenv-binary/libexec/pyenv-binary-generate-installer
 libexec/pyenv-plugins/pyenv-binary/libexec/pyenv-binary-install
 libexec/pyenv-plugins/pyenv-binary/libexec/pyenv-binary-package
 libexec/pyenv-plugins/pyenv-binary/libexec/pyenv-binary-package-name
 libexec/pyenv-plugins/pyenv-binary/libexec/pyenv-binary-relocate
 libexec/pyenv-plugins/pyenv-binary/libexec/pyenv-binary-save
-libexec/pyenv-plugins/pyenv-binary/share/pyenv-binary/versions/3.14
+libexec/pyenv-plugins/pyenv-binary/share/pyenv-binary/versions/3.14.7
+libexec/pyenv-plugins/pyenv-binary/test/binary.bats
+libexec/pyenv-plugins/pyenv-binary/test/binary_helper.bash
+libexec/pyenv-plugins/pyenv-binary/test/find.bats
 libexec/pyenv-plugins/pyenv-binary/test/generate-installer.bats
 libexec/pyenv-plugins/pyenv-binary/test/install.bats
 libexec/pyenv-plugins/pyenv-binary/test/package-name.bats
@@ -52,6 +58,7 @@ libexec/pyenv-plugins/python-build/scripts/add_cpython.py
 libexec/pyenv-plugins/python-build/scripts/add_miniconda.py
 libexec/pyenv-plugins/python-build/scripts/add_miniforge.py
 libexec/pyenv-plugins/python-build/scripts/add_pypy.py
+libexec/pyenv-plugins/python-build/scripts/add_rustpython.py
 libexec/pyenv-plugins/python-build/scripts/backport.sh
 libexec/pyenv-plugins/python-build/scripts/requirements.txt
 libexec/pyenv-plugins/python-build/share/python-build/2.1.3
@@ -340,6 +347,8 @@ libexec/pyenv-plugins/python-build/share/python-build/3.14.0t
 libexec/pyenv-plugins/python-build/share/python-build/3.14.1
 libexec/pyenv-plugins/python-build/share/python-build/3.14.10
 libexec/pyenv-plugins/python-build/share/python-build/3.14.10t
+libexec/pyenv-plugins/python-build/share/python-build/3.14.11
+libexec/pyenv-plugins/python-build/share/python-build/3.14.11t
 libexec/pyenv-plugins/python-build/share/python-build/3.14.1t
 libexec/pyenv-plugins/python-build/share/python-build/3.14.2
 libexec/pyenv-plugins/python-build/share/python-build/3.14.2t
@@ -365,6 +374,8 @@ libexec/pyenv-plugins/python-build/share/python-build/3.15.1
 libexec/pyenv-plugins/python-build/share/python-build/3.15.1t
 libexec/pyenv-plugins/python-build/share/python-build/3.15.2
 libexec/pyenv-plugins/python-build/share/python-build/3.15.2t
+libexec/pyenv-plugins/python-build/share/python-build/3.15.3
+libexec/pyenv-plugins/python-build/share/python-build/3.15.3t
 libexec/pyenv-plugins/python-build/share/python-build/3.16t-dev
 libexec/pyenv-plugins/python-build/share/python-build/3.16-dev
 libexec/pyenv-plugins/python-build/share/python-build/3.16.0a2
@@ -484,6 +495,7 @@ libexec/pyenv-plugins/python-build/share/python-build/graalpy-25.0.0
 libexec/pyenv-plugins/python-build/share/python-build/graalpy-25.0.1
 libexec/pyenv-plugins/python-build/share/python-build/graalpy-25.0.2
 libexec/pyenv-plugins/python-build/share/python-build/graalpy-25.0.3
+libexec/pyenv-plugins/python-build/share/python-build/graalpy-25.0.5.1
 libexec/pyenv-plugins/python-build/share/python-build/graalpy-community-23.1.0
 libexec/pyenv-plugins/python-build/share/python-build/graalpy-community-23.1.2
 libexec/pyenv-plugins/python-build/share/python-build/graalpy-community-24.0.0
@@ -505,9 +517,11 @@ libexec/pyenv-plugins/python-build/share/python-build/graalpy3.12-community-25.2
 libexec/pyenv-plugins/python-build/share/python-build/graalpy3.13-25.3.4.1
 libexec/pyenv-plugins/python-build/share/python-build/graalpy3.13-25.4.4
 libexec/pyenv-plugins/python-build/share/python-build/graalpy3.13-25.5.5
+libexec/pyenv-plugins/python-build/share/python-build/graalpy3.13-25.6.5
 libexec/pyenv-plugins/python-build/share/python-build/graalpy3.13-community-25.3.4.1
 libexec/pyenv-plugins/python-build/share/python-build/graalpy3.13-community-25.4.4
 libexec/pyenv-plugins/python-build/share/python-build/graalpy3.13-community-25.5.5
+libexec/pyenv-plugins/python-build/share/python-build/graalpy3.13-community-25.6.5
 libexec/pyenv-plugins/python-build/share/python-build/ironpython-2.7.4
 libexec/pyenv-plugins/python-build/share/python-build/ironpython-2.7.5
 libexec/pyenv-plugins/python-build/share/python-build/ironpython-2.7.6.3
@@ -1358,6 +1372,7 @@ libexec/pyenv-plugins/python-build/share/python-build/patches/3.14.0/Python-3.14
 libexec/pyenv-plugins/python-build/share/python-build/patches/3.14.0/Python-3.14.0/0004-3.14-gh-153711-Avoid-use-of-dup3-and-pipe2-calls-int.patch
 libexec/pyenv-plugins/python-build/share/python-build/patches/3.14.0t
 libexec/pyenv-plugins/python-build/share/python-build/patches/3.14.10t
+libexec/pyenv-plugins/python-build/share/python-build/patches/3.14.11t
 libexec/pyenv-plugins/python-build/share/python-build/patches/3.14.0/Python-3.14.0/0001-3.14-gh-141801-Use-accessors-for-ASN1_STRING-fields-.patch
 libexec/pyenv-plugins/python-build/share/python-build/patches/3.14.0/Python-3.14.0/0002-3.14-gh-148292-Add-OpenSSL-4-support.patch
 libexec/pyenv-plugins/python-build/share/python-build/patches/3.14.1/Python-3.14.1/0002-3.14-gh-150443-Exclude-explicit-dup3-and-pipe2-check.patch
@@ -1678,6 +1693,10 @@ libexec/pyenv-plugins/python-build/share/python-build/pypy-c-jit-latest
 libexec/pyenv-plugins/python-build/share/python-build/pypy-dev
 libexec/pyenv-plugins/python-build/share/python-build/pypy-stm-2.3
 libexec/pyenv-plugins/python-build/share/python-build/pypy-stm-2.5.1
+libexec/pyenv-plugins/python-build/share/python-build/pypy2.7-8.1.1
+libexec/pyenv-plugins/python-build/share/python-build/pypy2.7-8.1.1-src
+libexec/pyenv-plugins/python-build/share/python-build/pypy3.12-8.1.1
+libexec/pyenv-plugins/python-build/share/python-build/pypy3.12-8.1.1-src
 libexec/pyenv-plugins/python-build/share/python-build/pyston-2.2
 libexec/pyenv-plugins/python-build/share/python-build/pyston-2.3
 libexec/pyenv-plugins/python-build/share/python-build/pyston-2.3.1
@@ -1685,6 +1704,9 @@ libexec/pyenv-plugins/python-build/share/python-build/pyston-2.3.2
 libexec/pyenv-plugins/python-build/share/python-build/pyston-2.3.3
 libexec/pyenv-plugins/python-build/share/python-build/pyston-2.3.4
 libexec/pyenv-plugins/python-build/share/python-build/pyston-2.3.5
+libexec/pyenv-plugins/python-build/share/python-build/rustpython-0.5.0
+libexec/pyenv-plugins/python-build/share/python-build/rustpython-0.6.0
+libexec/pyenv-plugins/python-build/share/python-build/rustpython-dev
 libexec/pyenv-plugins/python-build/share/python-build/stackless-2.7-dev
 libexec/pyenv-plugins/python-build/share/python-build/stackless-2.7.2
 libexec/pyenv-plugins/python-build/share/python-build/stackless-2.7.3
@@ -1760,3 +1782,4 @@ libexec/pyenv-plugins/python-build/share/python-build/patches/3.11.18/Python-3.1
 libexec/pyenv-plugins/python-build/share/python-build/patches/3.11.18/Python-3.11.18/0003-downstream-3.11-gh-153711-Avoid-use-of-dup3-and-pipe.patch
 libexec/pyenv-plugins/python-build/share/python-build/patches/3.12.16/Python-3.12.16/0001-downstream-3.12-gh-153711-Avoid-use-of-dup3-and-pipe.patch
 libexec/pyenv-plugins/python-build/share/python-build/patches/3.14.10/Python-3.14.10/0001-3.14-gh-148292-Add-OpenSSL-4-support.patch
+libexec/pyenv-plugins/python-build/share/python-build/patches/3.14.11/Python-3.14.11/0001-3.14-gh-148292-Add-OpenSSL-4-support.patch
