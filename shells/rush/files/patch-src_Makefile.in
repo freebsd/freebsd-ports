@@ -1,0 +1,14 @@
+-- fix chown failure, it began to fail somewhere in 2026
+-- w/out -f
+
+--- src/Makefile.in.orig	2026-12-11 20:17:53 UTC
++++ src/Makefile.in
+@@ -1897,7 +1897,7 @@ change-suid-mode:
+ 	@proglist='$(sbin_PROGRAMS)'; \
+ 	for prog in $$proglist; do \
+ 	  prog=$(DESTDIR)$(sbindir)/`echo $$prog | sed '$(transform)'`; \
+-	  if chown 0:0 $$prog && chmod u+s $$prog; then :; else \
++	  if chown -f 0:0 $$prog && chmod u+s $$prog; then :; else \
+ 	    echo "Cannot change $$prog to setuid root"; \
+ 	  fi;\
+ 	done
