@@ -1,7 +1,7 @@
-TIMESTAMP = 1793263063
-SHA256 (go/devel_bazel-buildtools/bazelbuild-buildtools-v10.2.0_GH0/v10.2.0.mod) = 3b1d2865f20e75b4a646170ee6350b2fce1ff374db9eacaa6a334c5df7885d8e
-SIZE (go/devel_bazel-buildtools/bazelbuild-buildtools-v10.2.0_GH0/v10.2.0.mod) = 332
-SHA256 (go/devel_bazel-buildtools/bazelbuild-buildtools-v10.2.0_GH0/v10.2.0.zip) = fb60f96b6ffcb6b0623947c3655689af9af1f3b9098d44eb604f7be6c1623550
-SIZE (go/devel_bazel-buildtools/bazelbuild-buildtools-v10.2.0_GH0/v10.2.0.zip) = 537845
-SHA256 (go/devel_bazel-buildtools/bazelbuild-buildtools-v10.2.0_GH0/bazelbuild-buildtools-v10.2.0_GH0.tar.gz) = 5af90068e9e8812abdc455ad04cc474470bccc8bbabc8b571e3f58a66799680f
-SIZE (go/devel_bazel-buildtools/bazelbuild-buildtools-v10.2.0_GH0/bazelbuild-buildtools-v10.2.0_GH0.tar.gz) = 373185
+TIMESTAMP = 1797005822
+SHA256 (go/devel_bazel-buildtools/bazelbuild-buildtools-v10.3.0_GH0/v10.3.0.mod) = ac06c454339d3aef4cc59fe7a49f28a6436dec76427af824215bfccfde103e46
+SIZE (go/devel_bazel-buildtools/bazelbuild-buildtools-v10.3.0_GH0/v10.3.0.mod) = 396
+SHA256 (go/devel_bazel-buildtools/bazelbuild-buildtools-v10.3.0_GH0/v10.3.0.zip) = 117e12d04d68d4d4f15ec9f1436ed997d61566d38c94ed8b072ab8ebc0fe3bfa
+SIZE (go/devel_bazel-buildtools/bazelbuild-buildtools-v10.3.0_GH0/v10.3.0.zip) = 550374
+SHA256 (go/devel_bazel-buildtools/bazelbuild-buildtools-v10.3.0_GH0/bazelbuild-buildtools-v10.3.0_GH0.tar.gz) = 702c430e765721c7936e60904bbd61d66a1830940caefc03b8f0df08281a50f1
+SIZE (go/devel_bazel-buildtools/bazelbuild-buildtools-v10.3.0_GH0/bazelbuild-buildtools-v10.3.0_GH0.tar.gz) = 383279
