@@ -1,0 +1,13 @@
+# go2rtc configuration file
+# See https://github.com/AlexxIT/go2rtc#configuration for full documentation.
+
+api:
+  listen: ":1984"
+
+rtsp:
+  listen: ":8554"
+
+webrtc:
+  listen: ":8555"
+
+streams: {}

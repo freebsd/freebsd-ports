@@ -72,6 +72,7 @@
     SUBDIR += get_iplayer
     SUBDIR += gmmlib
     SUBDIR += gmp-api
+    SUBDIR += go2rtc
     SUBDIR += go2tv
     SUBDIR += gpac
     SUBDIR += gpodder

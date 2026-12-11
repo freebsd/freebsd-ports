@@ -1,0 +1,52 @@
+#!/bin/sh
+
+# PROVIDE: go2rtc
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+#
+# Configuration settings for go2rtc in /etc/rc.conf
+#
+# go2rtc_enable (bool):     Enable go2rtc. (default: NO)
+# go2rtc_user (str):        User to run go2rtc as. (default: nobody)
+# go2rtc_group (str):       Group to run go2rtc as. (default: nobody)
+# go2rtc_config (str):      Path to go2rtc.yaml.
+#                           (default: %%PREFIX%%/etc/go2rtc.yaml)
+# go2rtc_data_dir (str):    Working directory for go2rtc.
+#                           (default: /var/db/go2rtc)
+# go2rtc_log (str):         Log file path. (default: /var/log/go2rtc.log)
+# go2rtc_args (str):        Extra arguments passed to go2rtc.
+
+. /etc/rc.subr
+
+name="go2rtc"
+desc="go2rtc camera streaming server"
+rcvar="${name}_enable"
+
+load_rc_config $name
+
+: ${go2rtc_enable:="NO"}
+: ${go2rtc_user:="nobody"}
+: ${go2rtc_group:="nobody"}
+: ${go2rtc_config:="%%PREFIX%%/etc/${name}.yaml"}
+: ${go2rtc_data_dir:="/var/db/${name}"}
+: ${go2rtc_log:="/var/log/${name}.log"}
+: ${go2rtc_args:=""}
+
+pidfile="/var/run/${name}/${name}.pid"
+procname="%%PREFIX%%/bin/${name}"
+command="/usr/sbin/daemon"
+command_args="-f -H -p ${pidfile} -t ${name} -o ${go2rtc_log} ${procname} -c ${go2rtc_config} ${go2rtc_args}"
+go2rtc_chdir="${go2rtc_data_dir}"
+
+start_precmd="${name}_prestart"
+
+go2rtc_prestart()
+{
+	install -d -o "${go2rtc_user}" -g "${go2rtc_group}" -m 0755 "/var/run/${name}"
+	install -d -o "${go2rtc_user}" -g "${go2rtc_group}" -m 0750 "${go2rtc_data_dir}"
+	install -o "${go2rtc_user}" -g "${go2rtc_group}" -m 0640 /dev/null "${go2rtc_log}" 2>/dev/null || true
+	export PATH="%%LOCALBASE%%/sbin:%%LOCALBASE%%/bin:${PATH}"
+	export HOME="${go2rtc_data_dir}"
+}
+
+run_rc_command "$1"
