@@ -1,3 +1,33 @@
+  <vuln vid="c8bedf95-f553-11f1-8c09-5404a68ad561">
+    <topic>traefik -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+      <name>traefik</name>
+      <range><lt>3.7.21</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+      <p>The traefik project releases a new version addressing multiple vulnerabilities:</p>
+      <blockquote cite="https://github.com/traefik/traefik/releases/tag/v3.7.21">
+      <ul>
+      <li>GHSA-h422-c34x-hh7w (Erroneously shared entrypoint TLS options)</li>
+      <li>GHSA-m3gr-xf9r-m4pm (File provider silently disables client-certificate authentication)</li>
+      <li>GHSA-mr26-95m4-7g93 (Symbolic links and give the guest access to the host filesystem)</li>
+      <li>GHSA-wggr-xpvg-397w (Kubernetes deny-all namespace config still allows cross-provider reference</li>
+      </ul>
+      </blockquote>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/traefik/traefik/releases/tag/v3.7.21</url>
+    </references>
+   <dates>
+      <discovery>2026-12-07</discovery>
+      <entry>2026-12-11</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="be664767-f53f-11f1-b557-2cf05da270f3">
     <topic>Gitlab -- Vulnerabilities</topic>
     <affects>
