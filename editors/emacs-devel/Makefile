@@ -288,6 +288,8 @@ post-install-MAILUTILS-on:
 post-install-NATIVECOMP-on:
 	@(cd ${WRKSRC} && ${FIND} native-lisp -type f | ${SED} -e 's,^,lib/emacs/${DISTVERSION:R}/,') >> ${TMPPLIST}
 	@${FIND} ${STAGEDIR}${PREFIX}/lib/emacs/${DISTVERSION:R}/native-lisp/ -name '*.eln*' -exec ${STRIP_CMD} {} +
+	@${TEST} $$(${FIND} ${STAGEDIR}${PREFIX}/lib/emacs/${DISTVERSION:R}/native-lisp -name '*.eln' | wc -l) -ge 1500 || \
+		(${ECHO_MSG} "===> AOT native compilation was skipped"; ${FALSE})
 
 post-install-SOURCES-on:
 	@${MKDIR} ${STAGEDIR}${DATADIR}/${DISTVERSION:R}/src
