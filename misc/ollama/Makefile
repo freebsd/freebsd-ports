@@ -1,7 +1,6 @@
 PORTNAME=	ollama
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.40.21
-PORTREVISION=	1
+DISTVERSION=	0.40.22
 CATEGORIES=	misc # machine-learning
 
 ## Q: Why does misc/ollama use the fork yurivict/ollama ?
@@ -41,10 +40,10 @@ GO_MODULE=	github.com/yurivict/${PORTNAME} # fork with FreeBSD patches
 GO_TARGET=	.
 GO_ENV+=	CGO_CXXFLAGS="${CXXFLAGS}"
 
-LLAMA_CPP_VERSION=	b12973	# from the LLAMA_CPP_VERSION file in the llama.cpp repo
+LLAMA_CPP_VERSION=	b13085	# from the LLAMA_CPP_VERSION file in the llama.cpp repo
 LLAMA_CPP_UI_VERSION=	b11738
-LLAMA_CPP_SO_VERSION=	1.1.0
-GGML_SO_VERSION=	1.1.1
+LLAMA_CPP_SO_VERSION=	1.1.1
+GGML_SO_VERSION=	1.2.0
 MLX_CORE_VERSION=	0.31.2
 MLX_C_VERSION=		fba4470b89073180056c9ea46c443051375f7399
 JSON_VERSION=		3.11.3
@@ -148,8 +147,8 @@ post-patch:
 	#@${PATCH} -d ${WRKDIR}/llama.cpp-${LLAMA_CPP_VERSION} -p1 \
 	#	< ${WRKSRC}/llama/compat/models/003-llama-cpp-laguna.patch
 	# Apply Ollama llama.cpp compat hooks patch (vision model support)
-	#@${PATCH} -d ${WRKDIR}/llama.cpp-${LLAMA_CPP_VERSION} -p1 \
-	#	< ${WRKSRC}/llama/compat/001-llama-cpp-hooks.patch
+	@${PATCH} -d ${WRKDIR}/llama.cpp-${LLAMA_CPP_VERSION} -p1 \
+		< ${WRKSRC}/llama/compat/001-llama-cpp-hooks.patch
 	# FreeBSD: copy llm/llm_freebsd.go for LlamaServerSysProcAttr
 	@${CP} ${FILESDIR}/llm_freebsd.go ${WRKSRC}/llm/
 	# update version in version.go
