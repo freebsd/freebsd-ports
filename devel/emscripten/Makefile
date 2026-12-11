@@ -1,5 +1,5 @@
 PORTNAME=	emscripten
-DISTVERSION=	7.0.4
+DISTVERSION=	7.0.5
 CATEGORIES=	devel www
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -63,6 +63,8 @@ do-install: # the native install target installs files into root, see https://gi
 	@${CHMOD} +x ${STAGEDIR}${PREFIX}/lib/${PORTNAME}/${s}
 	${RLN} ${STAGEDIR}${PREFIX}/lib/${PORTNAME}/${s} ${STAGEDIR}${PREFIX}/bin/${s}
 .endfor
+	# correct the path mismatch that appeared in 7.x releases
+	@cd ${STAGEDIR}${PREFIX}/lib/emscripten && ${LN} -s tools dist
 
 do-test: install # some tests fail: Unknown option '--no-stack-ir', see https://github.com/emscripten-core/emscripten/issues/22408
 	@cd ${WRKDIR} && \
