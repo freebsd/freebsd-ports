@@ -3,6 +3,9 @@ PORTVERSION=	3.3.1.20261127
 CATEGORIES=	lang
 PKGNAMESUFFIX?=	-wasip1-devel
 DIST_SUBDIR=	freepascal
+PATCH_SITES=	https://gitlab.com/freepascal.org/fpc/source/-/commit/
+PATCHFILES=	482e0b602413d281c62685d2ef18c7703dc2379b.patch:-p1 \
+		e20d254dce9756a366f581b81fabd983b16c0b25.patch:-p1
 
 MAINTAINER=	acm@FreeBSD.org
 COMMENT?=	Free Pascal wasm wasip1 compiler (devel)
