@@ -1,8 +1,7 @@
 PORTNAME=	river-classic
-DISTVERSION=	0.3.17
+DISTVERSIONPREFIX=	v
+DISTVERSION=	0.3.18
 CATEGORIES=	x11-wm wayland
-MASTER_SITES=	https://codeberg.org/river/river-classic/releases/download/v${DISTVERSIONFULL}/
-DISTFILES=	river-classic-${DISTVERSIONFULL}${EXTRACT_SUFX}
 
 MAINTAINER=	siva@FreeBSD.org
 COMMENT=	Dynamic tiling Wayland compositor
@@ -19,8 +18,11 @@ LIB_DEPENDS=	libevdev.so:devel/libevdev \
 		libinput.so:x11/libinput \
 		libxkbcommon.so:x11/libxkbcommon
 
-USES=		pkgconfig xorg zig:016
+USES=		pkgconfig xorg zig
 USE_XORG=	pixman
+
+USE_FORGEJO=	yes
+FJ_ACCOUNT=	river
 
 OPTIONS_DEFINE=	MANPAGES X11
 OPTIONS_DEFAULT=MANPAGES X11
@@ -35,13 +37,7 @@ X11_CONFIGURE_OFF=	-Dxwayland=false
 
 ZIG_ARGS+=	-Dstrip
 
-.include <bsd.port.options.mk>
-
-.if ${ARCH} != amd64
-ZIG_ARGS+=	-Dllvm=true
-.endif
-
 do-test:
-	@(cd ${WRKSRC} && ${TEST_ENV} zig build test ${CONFIGURE_ARGS})
+	@(cd ${BUILD_WRKSRC} && ${SETENVI} ${WRK_ENV} ${ZIG_ENV} ${ZIG_CMD} build test ${ZIG_ARGS})
 
 .include <bsd.port.mk>
