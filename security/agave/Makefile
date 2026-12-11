@@ -1,11 +1,11 @@
 PORTNAME=	agave
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.4.1
+DISTVERSION=	4.5.0
 CATEGORIES=	security
 PKGNAMESUFFIX=	-blockchain
 
 PATCH_SITES=	https://github.com/zkcrypto/merlin/commit/
-PATCHFILES=	c4808f6a99bb074f120673c65eac31c0cba23cfa.patch?full_index=1:-p1
+PATCHFILES=	c4808f6a99bb074f120673c65eac31c0cba23cfa.patch:-p1
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Web-scale blockchain for decentralized apps and marketplaces
@@ -38,10 +38,12 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		aead-0.6.1 \
 		aes-0.9.3 \
 		aes-gcm-siv-0.12.1 \
-		agave-geyser-plugin-interface-5.0.0 \
-		agave-scheduler-bindings-6.0.0 \
-		agave-scheduler-handshake-7.0.0 \
-		agave-transaction-view-7.0.0 \
+		agave-event-system-0.3.1 \
+		agave-event-system-derive-0.3.0 \
+		agave-geyser-plugin-interface-6.0.0 \
+		agave-scheduler-bindings-8.0.0 \
+		agave-scheduler-handshake-10.0.0 \
+		agave-transaction-view-10.1.0 \
 		ahash-0.7.8 \
 		ahash-0.8.12 \
 		aho-corasick-0.7.18 \
@@ -60,10 +62,11 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		anstyle-query-1.1.2 \
 		anstyle-wincon-3.0.6 \
 		anyhow-1.0.104 \
-		anza-quinn-0.11.12-issue2860.1 \
-		anza-quinn-proto-0.11.18-issue2860.1 \
-		arbitrary-1.4.2 \
-		arc-swap-1.9.2 \
+		anza-blstrs-0.7.1 \
+		anza-quinn-0.11.12-vendor.2 \
+		anza-quinn-proto-0.11.19-vendor.2 \
+		arbitrary-1.5.0 \
+		arc-swap-1.9.3 \
 		archery-1.2.2 \
 		ark-bn254-0.5.0 \
 		ark-ec-0.5.0 \
@@ -95,8 +98,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		aya-ebpf-cty-0.3.0 \
 		aya-ebpf-macros-0.2.0 \
 		aya-obj-0.3.0 \
-		base16ct-0.2.0 \
-		base64-0.13.1 \
+		base16ct-1.0.0 \
 		base64-0.22.1 \
 		base64-0.23.1 \
 		base64ct-1.8.0 \
@@ -104,8 +106,8 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		bincode-1.3.3 \
 		bindgen-0.72.1 \
 		bip39-2.2.2 \
-		bit-set-0.8.0 \
-		bit-vec-0.8.0 \
+		bit-set-0.11.1 \
+		bit-vec-0.10.1 \
 		bitcoin-private-0.1.0 \
 		bitcoin_hashes-0.12.0 \
 		bitcoin_hashes-0.14.100 \
@@ -146,7 +148,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		cc-1.2.56 \
 		cexpr-0.6.0 \
 		cfg-if-0.1.10 \
-		cfg-if-1.0.4 \
+		cfg-if-1.0.5 \
 		cfg_aliases-0.2.1 \
 		cfg_eval-0.1.2 \
 		chacha20-0.10.1 \
@@ -170,17 +172,17 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		combine-4.6.7 \
 		concurrent-queue-2.5.0 \
 		console-0.15.11 \
-		console-0.16.4 \
-		const-oid-0.9.6 \
+		console-0.16.6 \
 		const-oid-0.10.2 \
-		const_format-0.2.36 \
-		const_format_proc_macros-0.2.34 \
+		const-siphasher-1.0.2 \
 		constant_time_eq-0.4.2 \
 		convert_case-0.4.0 \
 		convert_case-0.10.0 \
 		core-foundation-0.9.4 \
 		core-foundation-0.10.0 \
 		core-foundation-sys-0.8.7 \
+		core_detect-1.0.0 \
+		corosensei-0.3.4 \
 		cpubits-0.1.1 \
 		cpufeatures-0.2.17 \
 		cpufeatures-0.3.0 \
@@ -194,7 +196,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		crossbeam-queue-0.3.14 \
 		crossbeam-utils-0.8.23 \
 		crunchy-0.2.2 \
-		crypto-bigint-0.5.5 \
+		crypto-bigint-0.7.10 \
 		crypto-common-0.1.6 \
 		crypto-common-0.2.2 \
 		crypto-mac-0.8.0 \
@@ -202,7 +204,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		csv-core-0.1.11 \
 		ctr-0.10.1 \
 		ctrlc-3.5.2 \
-		ctutils-0.4.0 \
+		ctutils-0.4.6 \
 		curve25519-dalek-3.2.0 \
 		curve25519-dalek-4.1.3 \
 		curve25519-dalek-derive-0.1.1 \
@@ -213,14 +215,13 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		darling_macro-0.23.0 \
 		darling_macro-0.24.1 \
 		dary_heap-0.3.9 \
-		dashmap-5.5.3 \
+		dashmap-6.2.1 \
 		data-encoding-2.3.2 \
-		der-0.7.10 \
+		der-0.8.3 \
 		deranged-0.5.5 \
 		derivation-path-0.2.0 \
 		derive-into-owned-0.2.0 \
-		derive-where-1.6.1 \
-		derive_arbitrary-1.4.1 \
+		derive_arbitrary-1.5.0 \
 		derive_more-0.99.16 \
 		derive_more-2.1.1 \
 		derive_more-impl-2.1.1 \
@@ -229,22 +230,20 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		difflib-0.4.0 \
 		digest-0.9.0 \
 		digest-0.10.7 \
-		digest-0.11.2 \
+		digest-0.11.3 \
 		dirs-next-2.0.0 \
 		dirs-sys-next-0.1.2 \
 		dispatch2-0.3.0 \
 		displaydoc-0.2.3 \
 		downcast-0.11.0 \
 		eager-0.1.0 \
-		ecdsa-0.16.9 \
+		ecdsa-0.17.0 \
 		ed25519-1.2.0 \
 		ed25519-2.2.3 \
 		ed25519-dalek-1.0.1 \
-		ed25519-dalek-2.2.0 \
-		educe-0.5.11 \
 		educe-0.6.0 \
 		either-1.11.0 \
-		elliptic-curve-0.13.8 \
+		elliptic-curve-0.14.3 \
 		encode_unicode-1.0.0 \
 		enum-as-inner-0.6.1 \
 		enum-iterator-2.3.0 \
@@ -262,6 +261,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		fd-lock-4.0.4 \
 		feature-probe-0.1.1 \
 		ff-0.13.1 \
+		ff-0.14.0 \
 		fiat-crypto-0.2.9 \
 		filedescriptor-0.8.1 \
 		filetime-0.2.15 \
@@ -280,7 +280,6 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		foreign-types-shared-0.1.1 \
 		form_urlencoded-1.2.2 \
 		fragile-2.0.0 \
-		fs_extra-1.3.0 \
 		funty-2.0.0 \
 		futures-0.1.31 \
 		futures-0.3.34 \
@@ -294,7 +293,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		futures-util-0.3.34 \
 		gag-1.0.0 \
 		gdbstub-0.6.6 \
-		generator-0.8.1 \
+		generator-0.8.10 \
 		generic-array-0.14.7 \
 		gethostname-1.1.0 \
 		getrandom-0.1.16 \
@@ -305,14 +304,15 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		globset-0.4.8 \
 		goauth-0.17.0 \
 		group-0.13.0 \
+		group-0.14.0 \
 		h2-0.4.16 \
 		half-1.8.2 \
 		hash32-0.3.1 \
 		hashbrown-0.12.3 \
-		hashbrown-0.14.3 \
+		hashbrown-0.14.5 \
 		hashbrown-0.15.1 \
 		hashbrown-0.16.1 \
-		hashbrown-0.17.0 \
+		hashbrown-0.17.1 \
 		heck-0.4.1 \
 		heck-0.5.0 \
 		hermit-abi-0.5.1 \
@@ -334,14 +334,13 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		httparse-1.10.1 \
 		httpdate-1.0.1 \
 		humantime-2.4.0 \
-		hxdmp-0.2.1 \
-		hybrid-array-0.4.10 \
+		hybrid-array-0.4.15 \
 		hyper-0.14.32 \
-		hyper-1.8.1 \
-		hyper-rustls-0.27.5 \
+		hyper-1.11.1 \
+		hyper-rustls-0.27.7 \
 		hyper-timeout-0.5.2 \
 		hyper-tls-0.6.0 \
-		hyper-util-0.1.20 \
+		hyper-util-0.1.21 \
 		iana-time-zone-0.1.46 \
 		icu_collections-1.5.0 \
 		icu_locid-1.5.0 \
@@ -391,16 +390,14 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		jsonrpc-ipc-server-18.0.0 \
 		jsonrpc-pubsub-18.0.0 \
 		jsonrpc-server-utils-18.0.0 \
-		k256-0.13.4 \
+		k256-0.14.0 \
 		keccak-0.1.6 \
 		keccak-0.2.2 \
 		keystone-ur-0.1.1 \
-		konst-0.2.20 \
-		konst_macro_rules-0.2.19 \
 		lazy-lru-0.1.3 \
 		lazy_static-1.5.0 \
 		libbz2-rs-sys-0.2.2 \
-		libc-0.2.189 \
+		libc-0.2.191 \
 		libflate-2.2.2 \
 		libflate_lz77-2.3.0 \
 		libloading-0.9.0 \
@@ -410,23 +407,25 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		libsecp256k1-gen-ecmult-0.3.0 \
 		libsecp256k1-gen-genmult-0.3.0 \
 		libusb1-sys-0.7.0 \
-		libz-sys-1.1.3 \
-		light-poseidon-0.4.0 \
+		libz-sys-1.1.31 \
+		light-poseidon-0.4.1 \
 		linux-raw-sys-0.4.14 \
 		linux-raw-sys-0.12.1 \
 		litemap-0.7.3 \
 		lock_api-0.4.14 \
 		log-0.4.34 \
+		loom-0.7.2 \
 		lru-0.7.8 \
-		lru-0.18.4 \
+		lru-0.19.0 \
 		lru-slab-0.1.2 \
 		lz4-1.28.1 \
 		lz4-sys-1.11.1+lz4-1.10.0 \
 		managed-0.8.0 \
+		matchers-0.2.0 \
 		matches-0.1.10 \
 		memchr-2.6.3 \
 		memmap2-0.5.10 \
-		memmap2-0.9.11 \
+		memmap2-0.9.12 \
 		memoffset-0.9.1 \
 		merlin-3.0.0 \
 		min-max-heap-1.3.0 \
@@ -446,6 +445,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		no_std_io2-0.9.4 \
 		nom-7.0.0 \
 		normalize-line-endings-0.3.0 \
+		nu-ansi-term-0.50.3 \
 		num-bigint-0.4.6 \
 		num-conv-0.2.0 \
 		num-derive-0.4.2 \
@@ -458,7 +458,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		objc2-0.6.3 \
 		objc2-encode-4.1.0 \
 		object-0.39.1 \
-		once_cell-1.21.3 \
+		once_cell-1.21.4 \
 		oorandom-11.1.3 \
 		opaque-debug-0.3.0 \
 		openssl-0.10.81 \
@@ -469,7 +469,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		opentelemetry-0.32.0 \
 		opentelemetry-semantic-conventions-0.32.1 \
 		os_str_bytes-6.0.0 \
-		owo-colors-3.5.0 \
+		owo-colors-4.4.0 \
 		page_size-0.6.0 \
 		pairing-0.23.0 \
 		parity-tokio-ipc-0.9.0 \
@@ -482,7 +482,6 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		pastey-0.2.3 \
 		pbkdf2-0.11.0 \
 		pcap-file-2.0.0 \
-		pem-1.1.1 \
 		percent-encoding-1.0.1 \
 		percent-encoding-2.3.2 \
 		pest-2.1.3 \
@@ -496,8 +495,8 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		pin-project-1.1.13 \
 		pin-project-internal-1.1.13 \
 		pin-project-lite-0.2.14 \
-		pin-utils-0.1.0 \
-		pkcs8-0.10.2 \
+		pinocchio-0.11.2 \
+		pkcs8-0.11.0 \
 		pkg-config-0.3.34 \
 		plotters-0.3.4 \
 		plotters-backend-0.3.4 \
@@ -514,11 +513,13 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		pretty_assertions-1.4.1 \
 		prettyplease-0.1.25 \
 		prettyplease-0.2.37 \
+		primefield-0.14.0 \
+		primeorder-0.14.0 \
 		proc-macro-crate-0.1.5 \
-		proc-macro-crate-3.1.0 \
+		proc-macro-crate-3.5.0 \
 		proc-macro2-1.0.106 \
 		proc-macro2-diagnostics-0.10.1 \
-		proptest-1.11.0 \
+		proptest-1.12.0 \
 		prost-0.11.9 \
 		prost-0.14.4 \
 		prost-build-0.11.9 \
@@ -530,16 +531,14 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		protobuf-3.7.2 \
 		protobuf-src-1.1.0+21.5 \
 		protobuf-support-3.7.2 \
-		protosol-15.0.0 \
-		pulldown-cmark-0.13.1 \
-		pulldown-cmark-to-cmark-22.0.0 \
+		protosol-17.0.0 \
 		qstring-0.7.2 \
 		qualifier_attr-0.2.2 \
 		quick-error-1.2.3 \
 		quinn-0.11.12 \
-		quinn-proto-0.11.18 \
-		quinn-udp-0.5.5 \
-		quote-1.0.45 \
+		quinn-proto-0.11.19 \
+		quinn-udp-0.5.16 \
+		quote-1.0.47 \
 		r-efi-5.2.0 \
 		r-efi-6.0.0 \
 		radium-0.7.0 \
@@ -558,7 +557,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		rand_pcg-0.3.1 \
 		rand_pcg-0.10.2 \
 		rand_xorshift-0.3.0 \
-		rand_xorshift-0.4.0 \
+		rand_xorshift-0.5.0 \
 		rand_xoshiro-0.6.0 \
 		rand_xoshiro-0.7.0 \
 		rayon-1.12.0 \
@@ -574,10 +573,9 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		reqwest-0.12.28 \
 		reqwest-0.13.2 \
 		reqwest-middleware-0.4.2 \
-		rfc6979-0.4.0 \
+		rfc6979-0.6.0 \
 		ring-0.17.14 \
 		rle-decode-fast-1.0.3 \
-		rolling-file-0.2.0 \
 		rpassword-7.5.4 \
 		rtoolbox-0.0.1 \
 		rts-alloc-5.1.0 \
@@ -588,7 +586,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		rustc_version-0.4.1 \
 		rustix-0.38.39 \
 		rustix-1.1.4 \
-		rustls-0.23.45 \
+		rustls-0.23.46 \
 		rustls-native-certs-0.8.1 \
 		rustls-pki-types-1.12.0 \
 		rustls-platform-verifier-0.7.0 \
@@ -602,7 +600,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		schannel-0.1.19 \
 		scoped-tls-1.0.1 \
 		scopeguard-1.2.0 \
-		sec1-0.7.3 \
+		sec1-0.8.1 \
 		security-framework-2.11.1 \
 		security-framework-3.7.0 \
 		security-framework-sys-2.17.0 \
@@ -615,11 +613,12 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		serde_bytes-0.11.19 \
 		serde_core-1.0.229 \
 		serde_derive-1.0.229 \
-		serde_json-1.0.151 \
+		serde_json-1.0.154 \
 		serde_urlencoded-0.7.1 \
 		serde_with-3.23.0 \
 		serde_with_macros-3.23.0 \
 		serde_yaml-0.9.34+deprecated \
+		serdect-0.4.3 \
 		serial_test-4.0.1 \
 		serial_test_derive-4.0.1 \
 		sha1-0.10.5 \
@@ -629,15 +628,19 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		sha2-const-stable-0.1.0 \
 		sha3-0.10.8 \
 		shake-0.1.0 \
-		shaq-4.4.0 \
+		shaq-5.1.1 \
 		sharded-slab-0.1.4 \
 		shell-words-1.1.0 \
 		shlex-1.3.0 \
-		shuttle-0.7.1 \
-		signal-hook-0.4.4 \
+		shuttle-0.9.8 \
+		shuttle-engine-0.1.6 \
+		shuttle-schedulers-0.1.1 \
+		shuttle-std-0.1.4 \
+		signal-hook-0.4.5 \
 		signal-hook-registry-1.4.0 \
 		signature-1.4.0 \
 		signature-2.2.0 \
+		signature-3.0.0 \
 		simd-adler32-0.3.8 \
 		simd_cesu8-1.2.0 \
 		simdutf8-0.1.5 \
@@ -646,28 +649,28 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		siphasher-1.0.2 \
 		sized-chunks-0.6.5 \
 		slab-0.4.12 \
-		slotmap-1.1.1 \
-		smallvec-1.16.1 \
+		smallvec-1.16.4 \
 		smpl_jwt-0.9.0 \
 		socket2-0.5.10 \
 		socket2-0.6.5 \
 		soketto-0.8.1 \
-		solana-account-5.0.0 \
+		solana-account-5.1.1 \
 		solana-account-info-3.1.1 \
+		solana-account-view-2.1.0 \
+		solana-account-view-3.0.0 \
 		solana-address-1.1.0 \
-		solana-address-2.7.0 \
+		solana-address-2.9.0 \
 		solana-address-lookup-table-interface-4.0.0 \
 		solana-atomic-u64-3.0.1 \
 		solana-big-mod-exp-4.0.0 \
-		solana-bincode-4.0.0 \
 		solana-blake3-hasher-3.1.0 \
-		solana-bls-signatures-4.0.0 \
+		solana-bls-signatures-4.0.2 \
 		solana-bls12-381-syscall-0.1.1 \
 		solana-bn254-3.2.1 \
 		solana-borsh-3.0.2 \
-		solana-client-traits-5.0.0 \
+		solana-client-traits-6.0.0 \
 		solana-clock-4.0.0 \
-		solana-cluster-type-3.2.0 \
+		solana-cluster-type-3.2.1 \
 		solana-commitment-config-3.1.1 \
 		solana-compute-budget-interface-3.1.0 \
 		solana-config-interface-2.0.1 \
@@ -675,69 +678,71 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		solana-curve25519-4.0.1 \
 		solana-define-syscall-3.0.0 \
 		solana-define-syscall-4.0.1 \
-		solana-define-syscall-5.2.0 \
+		solana-define-syscall-5.3.0 \
 		solana-derivation-path-3.0.0 \
 		solana-ed25519-0.2.4 \
 		solana-ed25519-program-3.0.0 \
 		solana-epoch-info-3.1.0 \
 		solana-epoch-rewards-3.2.0 \
 		solana-epoch-rewards-hasher-3.1.0 \
-		solana-epoch-schedule-3.3.0 \
+		solana-epoch-schedule-3.4.0 \
 		solana-epoch-stake-3.0.0 \
 		solana-example-mocks-4.0.0 \
 		solana-feature-gate-interface-5.0.0 \
-		solana-fee-calculator-3.3.0 \
+		solana-fee-calculator-3.4.0 \
 		solana-fee-structure-4.1.0 \
 		solana-file-download-3.1.4 \
-		solana-frozen-abi-3.8.0 \
-		solana-frozen-abi-macro-3.6.0 \
-		solana-genesis-config-5.0.0 \
+		solana-frozen-abi-3.9.1 \
+		solana-frozen-abi-macro-3.7.0 \
+		solana-genesis-config-5.0.1 \
 		solana-get-sysvar-1.0.0 \
-		solana-hard-forks-3.2.0 \
-		solana-hash-4.6.0 \
+		solana-hard-forks-3.3.0 \
+		solana-hash-4.7.0 \
 		solana-hash-512-1.2.0 \
-		solana-inflation-3.2.0 \
+		solana-inflation-3.3.0 \
 		solana-instruction-3.5.1 \
 		solana-instruction-4.0.0 \
 		solana-instruction-error-2.5.0 \
-		solana-instruction-error-3.0.0 \
-		solana-instructions-sysvar-3.0.1 \
+		solana-instruction-error-3.1.0 \
+		solana-instruction-view-2.1.0 \
+		solana-instructions-sysvar-4.0.0 \
 		solana-instructions-sysvar-5.0.0 \
 		solana-keccak-hasher-3.1.0 \
 		solana-keypair-4.0.0 \
 		solana-last-restart-slot-3.2.0 \
-		solana-loader-v2-interface-3.0.0 \
+		solana-loader-v2-interface-3.1.0 \
 		solana-loader-v3-interface-9.0.0 \
 		solana-loader-v4-interface-3.1.0 \
-		solana-message-5.0.0 \
+		solana-message-6.0.0 \
 		solana-msg-3.1.0 \
 		solana-native-token-3.0.0 \
 		solana-nohash-hasher-0.2.1 \
-		solana-nonce-3.3.0 \
+		solana-nonce-3.4.0 \
 		solana-nonce-account-5.0.0 \
 		solana-nullable-1.3.0 \
 		solana-offchain-message-4.0.0 \
-		solana-packet-4.3.0 \
-		solana-poh-config-3.1.0 \
-		solana-poseidon-5.0.0 \
+		solana-packet-4.4.1 \
+		solana-poh-config-3.1.1 \
+		solana-poseidon-5.0.1 \
 		solana-precompile-error-3.0.0 \
 		solana-presigner-4.0.0 \
-		solana-program-5.0.0 \
+		solana-program-5.1.0 \
 		solana-program-entrypoint-3.1.1 \
 		solana-program-error-3.0.1 \
 		solana-program-memory-3.0.0 \
 		solana-program-option-3.1.0 \
 		solana-program-pack-3.1.0 \
 		solana-pubkey-3.0.0 \
-		solana-pubkey-4.3.0 \
-		solana-rent-4.4.0 \
-		solana-reward-info-7.0.0 \
+		solana-pubkey-4.4.0 \
+		solana-rent-4.5.0 \
+		solana-reward-info-9.0.0 \
 		solana-sanitize-3.0.1 \
-		solana-sbpf-0.24.0 \
+		solana-sbpf-0.27.0 \
 		solana-sdk-ids-3.1.0 \
 		solana-sdk-macro-3.0.1 \
-		solana-secp256k1-program-3.0.1 \
-		solana-secp256k1-recover-3.3.0 \
+		solana-secp256k1-program-3.1.1 \
+		solana-secp256k1-recover-3.3.1 \
+		solana-secp256r1-0.1.0 \
 		solana-secp256r1-program-3.0.0 \
 		solana-seed-derivable-3.0.0 \
 		solana-seed-phrase-3.0.0 \
@@ -749,41 +754,40 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		solana-sha512-hasher-1.0.1 \
 		solana-short-vec-3.3.0 \
 		solana-shred-version-3.0.1 \
-		solana-signature-3.5.2 \
+		solana-signature-3.6.0 \
 		solana-signer-4.0.0 \
 		solana-signer-store-0.1.0 \
 		solana-slot-hashes-4.0.0 \
 		solana-slot-history-3.2.0 \
 		solana-stable-layout-3.0.1 \
 		solana-stable-layout-4.0.0 \
-		solana-stake-history-2.0.0 \
-		solana-stake-interface-5.0.0 \
-		solana-svm-transaction-6.0.0 \
+		solana-stake-history-2.1.0 \
+		solana-stake-interface-5.1.1 \
+		solana-svm-transaction-8.0.0 \
 		solana-system-interface-3.3.0 \
-		solana-system-transaction-5.0.0 \
+		solana-system-transaction-6.0.1 \
 		solana-sysvar-5.0.0 \
 		solana-sysvar-id-3.1.0 \
 		solana-time-utils-3.0.0 \
-		solana-transaction-5.0.0 \
-		solana-transaction-error-4.0.0 \
+		solana-transaction-6.0.0 \
+		solana-transaction-error-4.1.0 \
 		solana-validator-exit-3.0.0 \
-		solana-vote-interface-7.0.0 \
+		solana-vote-interface-7.3.0 \
 		solana-wincode-varint-1.1.0 \
 		solana-zero-copy-1.1.1 \
-		solana-zk-elgamal-proof-interface-0.1.3 \
 		solana-zk-elgamal-proof-interface-1.0.0 \
-		solana-zk-sdk-8.0.1 \
+		solana-zk-sdk-8.1.0 \
 		solana-zk-sdk-pod-0.1.2 \
 		spin-0.9.8 \
-		spki-0.7.3 \
+		spki-0.8.1 \
 		spl-associated-token-account-interface-2.0.0 \
 		spl-discriminator-0.5.2 \
 		spl-discriminator-derive-0.2.0 \
 		spl-discriminator-syn-0.2.0 \
 		spl-generic-token-2.0.1 \
 		spl-memo-interface-2.1.0 \
-		spl-token-2022-interface-3.1.1 \
-		spl-token-confidential-transfer-proof-extraction-0.6.1 \
+		spl-token-2022-interface-4.0.0 \
+		spl-token-confidential-transfer-proof-extraction-0.7.0 \
 		spl-token-group-interface-0.7.2 \
 		spl-token-interface-3.0.0 \
 		spl-token-metadata-interface-1.0.1 \
@@ -798,10 +802,9 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		strum-0.28.0 \
 		strum_macros-0.28.0 \
 		subtle-2.6.1 \
-		symlink-0.1.0 \
 		syn-1.0.109 \
 		syn-2.0.117 \
-		syn-3.0.3 \
+		syn-3.0.6 \
 		sync_wrapper-1.0.2 \
 		synstructure-0.13.1 \
 		sys-info-0.9.1 \
@@ -812,17 +815,17 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		tarpc-plugins-0.15.0 \
 		tempfile-3.27.0 \
 		termtree-0.2.3 \
-		test-case-3.3.1 \
-		test-case-core-3.3.1 \
-		test-case-macros-3.3.1 \
+		test-case-3.4.0 \
+		test-case-core-3.4.0 \
+		test-case-macros-3.4.0 \
 		textwrap-0.11.0 \
 		textwrap-0.16.0 \
 		thiserror-1.0.69 \
-		thiserror-2.0.20 \
+		thiserror-2.0.21 \
 		thiserror-core-1.0.50 \
 		thiserror-core-impl-1.0.50 \
 		thiserror-impl-1.0.69 \
-		thiserror-impl-2.0.20 \
+		thiserror-impl-2.0.21 \
 		thread_local-1.1.4 \
 		threadpool-1.8.1 \
 		tikv-jemalloc-ctl-0.6.1 \
@@ -834,18 +837,18 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		tinytemplate-1.2.1 \
 		tinyvec-1.6.0 \
 		tinyvec_macros-0.1.0 \
-		tokio-1.53.1 \
+		tokio-1.53.3 \
 		tokio-macros-2.7.0 \
 		tokio-native-tls-0.3.0 \
 		tokio-rustls-0.26.2 \
-		tokio-serde-0.9.0 \
 		tokio-stream-0.1.19 \
 		tokio-tungstenite-0.28.0 \
 		tokio-util-0.6.10 \
 		tokio-util-0.7.19 \
 		toml-0.5.8 \
-		toml_datetime-0.6.5 \
-		toml_edit-0.21.1 \
+		toml_datetime-1.1.1+spec-1.1.0 \
+		toml_edit-0.25.4+spec-1.1.0 \
+		toml_parser-1.1.3+spec-1.1.0 \
 		tonic-0.14.6 \
 		tonic-build-0.14.6 \
 		tonic-prost-0.14.6 \
@@ -857,13 +860,14 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		tracing-0.1.44 \
 		tracing-attributes-0.1.31 \
 		tracing-core-0.1.36 \
+		tracing-log-0.2.0 \
 		tracing-opentelemetry-0.33.0 \
 		tracing-subscriber-0.3.23 \
 		trees-0.4.2 \
 		trezor-client-0.1.6 \
 		try-lock-0.2.3 \
 		tungstenite-0.28.0 \
-		typenum-1.19.0 \
+		typenum-1.20.1 \
 		ucd-trie-0.1.7 \
 		unarray-0.1.4 \
 		unicase-2.6.0 \
@@ -879,8 +883,8 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		unreachable-1.0.0 \
 		unsafe-libyaml-0.2.11 \
 		untrusted-0.9.0 \
-		ur-parse-lib-1.0.8 \
-		ur-registry-1.0.8 \
+		ur-parse-lib-1.0.9 \
+		ur-registry-1.0.9 \
 		uriparse-0.6.4 \
 		url-1.7.2 \
 		url-2.5.8 \
@@ -905,9 +909,9 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		wasm-bindgen-shared-0.2.114 \
 		web-sys-0.3.55 \
 		web-time-1.1.0 \
-		webpki-root-certs-1.0.2 \
-		webpki-roots-0.26.8 \
-		webpki-roots-1.0.0 \
+		webpki-root-certs-1.0.10 \
+		webpki-roots-0.26.11 \
+		webpki-roots-1.0.10 \
 		which-4.4.2 \
 		which-8.0.4 \
 		wide-0.7.33 \
@@ -915,12 +919,12 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		winapi-i686-pc-windows-gnu-0.4.0 \
 		winapi-util-0.1.5 \
 		winapi-x86_64-pc-windows-gnu-0.4.0 \
-		wincode-0.6.1 \
+		wincode-0.6.3 \
 		wincode-derive-0.5.1 \
-		windows-0.54.0 \
-		windows-core-0.54.0 \
+		wincode-dynamic-0.3.1 \
+		wincode-dynamic-derive-0.2.1 \
 		windows-link-0.2.1 \
-		windows-result-0.1.1 \
+		windows-result-0.4.1 \
 		windows-sys-0.42.0 \
 		windows-sys-0.52.0 \
 		windows-sys-0.59.0 \
@@ -941,14 +945,16 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		windows_x86_64_gnullvm-0.52.6 \
 		windows_x86_64_msvc-0.42.2 \
 		windows_x86_64_msvc-0.52.6 \
-		winnow-0.5.16 \
+		winnow-0.7.13 \
+		winnow-1.0.4 \
 		winreg-0.55.0 \
 		wit-bindgen-0.46.0 \
+		wnaf-0.14.1 \
 		write16-1.0.0 \
 		writeable-0.5.5 \
 		wyz-0.5.1 \
 		xattr-1.3.1 \
-		xxhash-rust-0.8.18 \
+		xxhash-rust-0.8.19 \
 		yansi-1.0.1 \
 		yoke-0.7.4 \
 		yoke-derive-0.7.4 \
@@ -962,9 +968,9 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		zerovec-derive-0.10.3 \
 		zlib-rs-0.6.7 \
 		zmij-1.0.10 \
-		zstd-0.14.0 \
-		zstd-safe-8.0.0 \
-		zstd-sys-2.1.0+zstd.1.5.7 \
+		zstd-0.14.3 \
+		zstd-safe-8.2.0 \
+		zstd-sys-2.1.2+zstd.1.5.7 \
 		blstrs@git+https://github.com/anza-xyz/blstrs?rev=a1faffa3420bdaf4102425c43f00cdd815d4f145\#a1faffa3420bdaf4102425c43f00cdd815d4f145 \
 		librocksdb-sys,rocksdb@git+https://github.com/anza-xyz/rust-rocksdb?rev=4dba80dfe9434e595a971f5b2985ff9ba4fb31e7\#4dba80dfe9434e595a971f5b2985ff9ba4fb31e7 \
 		crossbeam-epoch@git+https://github.com/anza-xyz/crossbeam?rev=5ee1c6ec671d94db14ed9238eb99e59a84555aad\#5ee1c6ec671d94db14ed9238eb99e59a84555aad

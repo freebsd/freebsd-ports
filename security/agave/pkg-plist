@@ -4,7 +4,6 @@ bin/agave-store-histogram
 bin/agave-validator
 bin/agave-watchtower
 bin/solana
-bin/solana-accounts-cluster-bench
 bin/solana-faucet
 bin/solana-genesis
 bin/solana-gossip
