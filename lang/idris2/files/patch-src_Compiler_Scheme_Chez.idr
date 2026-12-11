@@ -4,7 +4,7 @@
        [(i3le ti3le a6le ta6le tarm64le)
           (with-exception-handler (lambda(x) (load-shared-object "libc.so"))
              (lambda () (load-shared-object "libc.so.6")))]
-+      [(tarm64fb tpb64l)
++      [(tarm64fb tpb64l tpb64b)
 +         (with-exception-handler (lambda(x) (load-shared-object "libc.so"))
 +            (lambda () (load-shared-object "libc.so.7")))]
        [(i3osx ti3osx a6osx ta6osx tarm64osx tppc32osx tppc64osx) (load-shared-object "libc.dylib")]
