@@ -1,5 +1,5 @@
 PORTNAME=	Workflow
-DISTVERSION=	2.12
+DISTVERSION=	2.13
 CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:JONASBN
@@ -41,14 +41,9 @@ NO_ARCH=	yes
 
 OPTIONS_DEFINE=		EXAMPLES LINKS
 LINKS_DESC=		Test if pod web links are reachable during "make test"
-LINKS_TEST_DEPENDS=	p5-Test-Pod-Links>=0:devel/p5-Test-Pod-Links
-
-.include <bsd.port.options.mk>
-
-.if ${PORT_OPTIONS:MLINKS}
-TEST_ENV+=	POD_LINKS=yes
-TEST_DEPENDS+=	p5-LWP-Protocol-https>=0:www/p5-LWP-Protocol-https
-.endif
+LINKS_TEST_DEPENDS=	p5-LWP-Protocol-https>=0:www/p5-LWP-Protocol-https \
+			p5-Test-Pod-Links>=0:devel/p5-Test-Pod-Links
+LINKS_MAKE_ENV+=	POD_LINKS=yes
 
 post-install:
 	@${MKDIR} ${STAGEDIR}${DATADIR}
