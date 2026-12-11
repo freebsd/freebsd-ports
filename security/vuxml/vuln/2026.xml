@@ -1,3 +1,70 @@
+  <vuln vid="0209e966-f57d-11f1-ba22-a0369f7f7be0">
+    <topic>nginx -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+       <name>nginx</name>
+       <name>nginx-full</name>
+       <name>nginx-lite</name>
+       <name>nginx-naxsi</name>
+       <range><lt>1.30.9,3</lt></range>
+      </package>
+      <package>
+       <name>nginx-devel</name>
+       <range><lt>1.31.11</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+       <p>The nginx developers report:</p>
+       <blockquote cite="https://nginx.org/en/security_advisories.html">
+       <p>
+       use-after-free might occur in a worker process if a subrequest was
+       created while discarding the request body (CVE-2026-137663).
+       </p>
+       <p>
+       A segmentation fault might occur in a worker process when using
+       TLSv1.3 if a connection switched to the keepalive state with a
+       pending write operation (CVE-2026-141128).
+       </p>
+       <p>
+       A buffer overflow might occur in a worker process when using the
+       "underscores_in_headers" directive while proxying a specially
+       crafted request to FastCGI, SCGI, or uwsgi backends
+       (CVE-2026-141132).
+       </p>
+       <p>
+       Uninitialized memory of a worker process might be disclosed to a
+       client via the $document_root variable if the "root" or "alias"
+       directives used variables that might contain null characters
+       (CVE-2026-141133).
+       </p>
+       <p>
+       use-after-free might occur in a worker process when using HTTP/3
+       with OCSP stapling or the "ssl_ocsp" directive (CVE-2026-141135).
+       </p>
+       <p>
+       A buffer overflow might occur in a worker process while processing a
+       specially crafted mp4 file with the ngx_http_mp4_module
+       (CVE-2026-141138).
+       </p>
+      </blockquote>
+     </body>
+    </description>
+    <references>
+      <url>https://nginx.org/en/security_advisories.html</url>
+      <cvename>CVE-2026-137663</cvename>
+      <cvename>CVE-2026-141128</cvename>
+      <cvename>CVE-2026-141132</cvename>
+      <cvename>CVE-2026-141133</cvename>
+      <cvename>CVE-2026-141135</cvename>
+      <cvename>CVE-2026-141138</cvename>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-11</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="1955b29f-f58a-11f1-bca9-74d4ddd549e7">
     <topic>orjson -- CWE-1025: Comparison Using Wrong Factors</topic>
     <affects>
