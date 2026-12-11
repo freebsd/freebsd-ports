@@ -1,7 +1,6 @@
 PORTNAME=	sudo-rs
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.2.15
-PORTREVISION=	1
+DISTVERSION=	0.2.16
 CATEGORIES=	security
 
 MAINTAINER=	marc@trifectatech.org
@@ -51,6 +50,8 @@ USES+=			gettext
 CARGO_FEATURES+=	gettext
 RUSTFLAGS+=		-L ${LOCALBASE}/lib
 .endif
+
+CARGO_ENV+=	"SUDO_RS_SUDOERS_PATH=${LOCALBASE}/etc"
 
 post-install:
 	${MV} ${STAGEDIR}${PREFIX}/bin/visudo ${STAGEDIR}${PREFIX}/sbin/visudo${RS_SUFFIX}
