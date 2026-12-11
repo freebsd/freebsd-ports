@@ -1,6 +1,6 @@
 PORTNAME=	rust
 PORTVERSION?=	1.99.1
-PORTREVISION?=	4
+PORTREVISION?=	5
 CATEGORIES=	lang
 MASTER_SITES=	https://static.rust-lang.org/dist/:src \
 		https://dev-static.rust-lang.org/dist/:src \
@@ -76,7 +76,7 @@ EXTRACT_AFTER_ARGS=	--exclude .github --no-same-owner --no-same-permissions
 BOOTSTRAPS_DATE?=		2026-08-20
 RUST_BOOTSTRAP_VERSION?=	1.98.1
 
-_LLVM_VERSION=	21
+_LLVM_VERSION=	22
 
 CARGO_VENDOR_DIR?=		${WRKSRC}/vendor
 
