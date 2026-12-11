@@ -1,5 +1,6 @@
 PORTNAME=	dooble
 DISTVERSION=	2026.10.17
+PORTREVISION=	1
 CATEGORIES=	www
 
 MAINTAINER=	eric@camachat.org
@@ -11,7 +12,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libgpgme.so:security/gpgme
 
-USES=		compiler:c++17-lang gl gmake qmake qt:6 tar xorg
+USES=		compiler:c++17-lang desktop-file-utils gl gmake qmake qt:6 tar xorg
 USE_GITHUB=	yes
 GH_ACCOUNT=	textbrowser
 GH_TUPLE=	textbrowser:dooble-dictionaries:0f1e715:dictionaries
@@ -37,5 +38,13 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/Icons/Logo/${PORTNAME}.png ${STAGEDIR}${PREFIX}/share/pixmaps
 	${INSTALL_DATA} ${WRKSRC}/qtwebengine_dictionaries/*.bdic ${STAGEDIR}${QTWEBENGINE_DICTIONARIES}
 	${INSTALL_DATA} ${WRKSRC}/Distributions/${PORTNAME}.desktop ${STAGEDIR}${DESKTOPDIR}
+	${LOCALBASE}/bin/desktop-file-edit \
+		--remove-category=Web \
+		--add-category=Network \
+		--add-category=WebBrowser \
+		--set-key=Exec \
+		--set-value="${PREFIX}/bin/${PORTNAME}" \
+		--set-icon=${PREFIX}/share/pixmaps/${PORTNAME}.png \
+		${STAGEDIR}${DESKTOPDIR}/${PORTNAME}.desktop
 
 .include <bsd.port.mk>
