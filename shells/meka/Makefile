@@ -1,5 +1,5 @@
 PORTNAME=	meka
-DISTVERSION=	0.97.1
+DISTVERSION=	0.97.3
 CATEGORIES=	shells # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -27,9 +27,6 @@ MAKE_ENV+=	AWS_LC_SYS_NO_JITTER_ENTROPY=1
 CARGO_BUILD_ARGS=	--package meka
 CARGO_INSTALL_PATH=	crates/meka
 CARGO_TEST=		no # upstream tests are not FreeBSD-compatible and also reference meka_provider::mock which is gated behind debug_assertions/ mock-provider; leaving them enabled breaks the build - this requires further investigation
-
-post-extract:
-	@${CP} ${DISTDIR}/v5.17.14.zip ${WRKDIR}/
 
 CARGO_CRATES=	adler2-2.0.1 \
 		agent-client-protocol-5.1.0 \
@@ -430,11 +427,11 @@ CARGO_CRATES=	adler2-2.0.1 \
 		security-framework-sys-2.17.0 \
 		selectors-0.37.0 \
 		semver-1.0.28 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
+		serde-1.0.230 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
 		serde_derive_internals-0.30.0 \
-		serde_json-1.0.154 \
+		serde_json-1.0.157 \
 		serde_path_to_error-0.1.20 \
 		serde_spanned-1.1.3 \
 		serde_urlencoded-0.7.1 \
@@ -624,6 +621,9 @@ CARGO_CRATES=	adler2-2.0.1 \
 		zune-jpeg-0.5.15
 
 PLIST_FILES=	bin/${PORTNAME}
+
+post-extract:
+	@${CP} ${DISTDIR}/v5.17.14.zip ${WRKDIR}/
 
 post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/${PORTNAME}
