@@ -11,7 +11,7 @@ WWW=		https://opensearch.org
 
 LICENSE=	APACHE20
 
-ONLY_FOR_ARCHS=	aarch64 amd64
+ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64 powerpc64le
 
 RUN_DEPENDS=	bash>0:shells/bash
 
@@ -35,7 +35,8 @@ SEARCHGROUP=	${SEARCHUSER}
 USERS=		${SEARCHUSER}
 GROUPS=		${SEARCHGROUP}
 
-DATA_PREPPER_ARCH?=	${ARCH:S|aarch64|arm64|:S|amd64|x64|}
+# The archives differ only in the bundled JDK, which is not installed
+DATA_PREPPER_ARCH?=	${ARCH:S|aarch64|arm64|:S|amd64|x64|:C|^powerpc64.*|x64|}
 
 do-install:
 	${MKDIR} ${STAGEDIR}${ETCDIR}
