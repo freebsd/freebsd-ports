@@ -1,5 +1,5 @@
-TIMESTAMP = 1795692808
-SHA256 (go/www_gitlab-pages/gitlab-pages-v19.6.2/go.mod) = 04595c01545ce70b4f53268b3757ba3f8f772b9546c92e5f07426238fc61ebb0
-SIZE (go/www_gitlab-pages/gitlab-pages-v19.6.2/go.mod) = 3753
-SHA256 (go/www_gitlab-pages/gitlab-pages-v19.6.2/gitlab-pages-v19.6.2.tar.bz2) = e8c40c9f6fbc84b5cc6f21a1fcc7daf058650f0a0f44eb7bd2d8dab3c972a990
-SIZE (go/www_gitlab-pages/gitlab-pages-v19.6.2/gitlab-pages-v19.6.2.tar.bz2) = 247343
+TIMESTAMP = 1796978897
+SHA256 (go/www_gitlab-pages/gitlab-pages-v19.6.3/go.mod) = 04595c01545ce70b4f53268b3757ba3f8f772b9546c92e5f07426238fc61ebb0
+SIZE (go/www_gitlab-pages/gitlab-pages-v19.6.3/go.mod) = 3753
+SHA256 (go/www_gitlab-pages/gitlab-pages-v19.6.3/gitlab-pages-v19.6.3.tar.bz2) = ea58a889386fcc94dd8c7c251d74cc780dbacb31ce54f855dd525a62fd6c2803
+SIZE (go/www_gitlab-pages/gitlab-pages-v19.6.3/gitlab-pages-v19.6.3.tar.bz2) = 252670
