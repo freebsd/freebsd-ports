@@ -163,13 +163,6 @@ post-build:
 # @vscode/ripgrep-universal
 	@${MKDIR} ${VSCODE_REH_OUT_DIR}/node_modules/@vscode/ripgrep-universal/bin/freebsd-${NODEJS_ARCH}
 	${CP} ${LOCALBASE}/bin/rg ${VSCODE_REH_OUT_DIR}/node_modules/@vscode/ripgrep-universal/bin/freebsd-${NODEJS_ARCH}
-# @github/copilot in extensions
-	@${MKDIR} ${VSCODE_REH_OUT_DIR}/extensions/copilot/node_modules/@github/copilot/sdk/ripgrep/bin/freebsd-${NODEJS_ARCH}
-	${CP} ${LOCALBASE}/bin/rg ${VSCODE_REH_OUT_DIR}/extensions/copilot/node_modules/@github/copilot/sdk/ripgrep/bin/freebsd-${NODEJS_ARCH}
-	@${MKDIR} ${VSCODE_REH_OUT_DIR}/extensions/copilot/node_modules/@github/copilot/sdk/tgrep/bin/freebsd-${NODEJS_ARCH} \
-		${VSCODE_REH_OUT_DIR}/extensions/copilot/node_modules/@github/copilot/tgrep/bin/freebsd-${NODEJS_ARCH}
-	${CP} ${LOCALBASE}/bin/tgrep ${VSCODE_REH_OUT_DIR}/extensions/copilot/node_modules/@github/copilot/sdk/tgrep/bin/freebsd-${NODEJS_ARCH}
-	${CP} ${LOCALBASE}/bin/tgrep ${VSCODE_REH_OUT_DIR}/extensions/copilot/node_modules/@github/copilot/tgrep/bin/freebsd-${NODEJS_ARCH}
 # remove directories containing linux-specific binaries
 	@${FIND} ${VSCODE_REH_OUT_DIR} \
 		-type d \( -name linux-arm64 -o -name linux-x64 \) -exec ${RM} -r {} +
