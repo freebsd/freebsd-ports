@@ -1,5 +1,5 @@
 PORTNAME=	astroid
-PORTVERSION=	4.3.4
+PORTVERSION=	4.4.1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI \
 		https://github.com/pylint-dev/astroid/releases/download/v${PORTVERSION}/
