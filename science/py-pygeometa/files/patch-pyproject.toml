@@ -1,8 +1,8 @@
---- pyproject.toml.orig	2026-04-28 06:00:06 UTC
+--- pyproject.toml.orig	2026-12-02 15:11:21 UTC
 +++ pyproject.toml
 @@ -1,5 +1,5 @@
  [build-system]
--requires = ["setuptools<69", "wheel"]
+-requires = ["setuptools<78.1.1", "wheel"]
 +requires = ["setuptools", "wheel"]
  build-backend = "setuptools.build_meta"
  
