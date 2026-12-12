@@ -1,5 +1,5 @@
 PORTNAME=	googleauth
-PORTVERSION=	1.17.9
+PORTVERSION=	1.17.10
 CATEGORIES=	security rubygems
 MASTER_SITES=	RG
 
