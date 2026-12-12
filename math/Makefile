@@ -1097,6 +1097,7 @@
     SUBDIR += py-mpmath
     SUBDIR += py-munkres
     SUBDIR += py-narwhals
+    SUBDIR += py-narwhals-dask
     SUBDIR += py-ndindex
     SUBDIR += py-ndonnx
     SUBDIR += py-networkx

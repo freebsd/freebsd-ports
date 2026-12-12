@@ -1,0 +1,6 @@
+narwhals-dask provides Dask backend for Narwhals.
+
+Dask support is moving out of Narwhals and into this package. Narwhals still
+ships a built-in Dask backend for now, but emits a FutureWarning when it's used.
+Installing narwhals-dask silences that warning, and will be required in a future
+release.
