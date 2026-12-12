@@ -1,10 +1,11 @@
 PORTNAME=	workrave
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.10.53
+PORTREVISION=	1
 CATEGORIES=	x11
 MASTER_SITES=	https://github.com/rcaelers/workrave/releases/download/v${DISTVERSION:S/./_/g}/
 
-MAINTAINER=	pauamma@gundo.com
+MAINTAINER=	pauamma@chezdork.com
 COMMENT=	RSI prevention tool (${FLAVOR} flavor)
 WWW=		https://www.workrave.org/
 

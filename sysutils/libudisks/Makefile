@@ -1,10 +1,11 @@
 PORTNAME=	libudisks
 DISTVERSION=	2.11.0
+PORTREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	https://github.com/storaged-project/udisks/releases/download/udisks-${DISTVERSION}/
 DISTNAME=	udisks-${DISTVERSION}
 
-MAINTAINER=	pauamma@gundo.com
+MAINTAINER=	pauamma@chezdork.com
 COMMENT=	Library to manipulate storage devices, from udisks
 WWW=		https://www.freedesktop.org/wiki/Software/udisks/
 
