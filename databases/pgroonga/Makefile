@@ -1,5 +1,5 @@
 PORTNAME=	pgroonga
-DISTVERSION=	4.1.0
+DISTVERSION=	4.1.1
 CATEGORIES=	databases textproc
 MASTER_SITES=	http://packages.groonga.org/source/pgroonga/
 
@@ -13,6 +13,9 @@ WWW=		https://pgroonga.github.io/
 
 LICENSE=	PostgreSQL
 LICENSE_FILE=	${WRKSRC}/COPYING
+
+NOT_FOR_ARCHS= i386
+NOT_FOR_ARCHS_REASON=  Not supported on 32-bits
 
 LIB_DEPENDS=	libgroonga.so:textproc/groonga \
 		libmsgpack-c.so:devel/msgpack-c \
