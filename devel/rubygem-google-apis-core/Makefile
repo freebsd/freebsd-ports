@@ -1,5 +1,5 @@
 PORTNAME=	google-apis-core
-PORTVERSION=	1.4.1
+PORTVERSION=	1.4.2
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -18,7 +18,7 @@ RUN_DEPENDS=	rubygem-addressable>=2.9<3:www/rubygem-addressable \
 		rubygem-mini_mime>=1.1<2:mail/rubygem-mini_mime \
 		rubygem-multi_json>=1.21.2<2:devel/rubygem-multi_json \
 		rubygem-representable>=3.3.1<4:textproc/rubygem-representable \
-		rubygem-retriable4>=3.1<5.0:devel/rubygem-retriable4
+		rubygem-retriable>=3.1<6.0:devel/rubygem-retriable
 
 USES=		gem
 
