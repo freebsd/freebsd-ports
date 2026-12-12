@@ -7,12 +7,14 @@
         "clean": "rm -rf ../build/docs/",
         "build": "yarn run clean && hugo -DF --gc --minify --environment=edge",
         "build:prod": "yarn run clean && hugo --gc --minify --environment=production",
-        "start": "hugo server -DFO"
+        "start": "hugo server -DFO",
+        "test": "node --test --test-concurrency=1 'test/**/*.test.mjs'"
     },
     "devDependencies": {
         "@fortawesome/fontawesome-free": "^7.3.1",
         "@popperjs/core": "^2.11.8",
-        "bootstrap": "^5.3.8",
-        "jquery": "^4.0.0"
+        "bootstrap": "^5.3.9",
+        "jquery": "^4.1.0",
+        "sass-embedded": "^1.108.2"
     }
 }

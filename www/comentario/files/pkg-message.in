@@ -22,4 +22,15 @@ Comentario has been installed.
 Documentation: https://docs.comentario.app/
 EOM
 }
+{ type: upgrade
+  maximum_version: "3.20.0"
+  message: <<EOM
+Comentario 3.20 renamed the option that disables log colouring. If you
+use it, update your configuration before restarting the service.
+
+  In %%ETCDIR%%/comentario.conf, change LOG_NO_COLOR to LOG_NO_COLOUR.
+  In comentario_flags, change --log.no-color to --log.no-colour.
+  In YAML configuration, change log.noColor to log.noColour.
+EOM
+}
 ]

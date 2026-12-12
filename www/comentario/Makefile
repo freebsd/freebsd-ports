@@ -1,7 +1,6 @@
 PORTNAME=	comentario
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.19.0
-PORTREVISION=	1
+DISTVERSION=	3.20.1
 CATEGORIES=	www
 
 MAINTAINER=	kbowling@FreeBSD.org
@@ -76,11 +75,15 @@ post-fetch:
 		GOPROXY=${GO_GOPROXY} \
 		${GO_CMD} get ${_SWAG_MOD}
 
+# Use the JavaScript Sass compiler for the embed widget as well.
+post-patch:
+	@${REINPLACE_CMD} -e 's|sass-embedded|sass|' ${WRKSRC}/embed/gulpfile.mjs
+
 pre-build:
 	@${ECHO_MSG} "===>  Generating frontend API client"
 	@${RM} -r ${WRKSRC}/frontend/generated-api
 	@openapi-generator generate \
-		--additional-properties=ngVersion=22.2.3 \
+		--additional-properties=ngVersion=22.3.0 \
 		-i ${WRKSRC}/resources/swagger/swagger.yml \
 		-g typescript-angular \
 		-o ${WRKSRC}/frontend/generated-api
