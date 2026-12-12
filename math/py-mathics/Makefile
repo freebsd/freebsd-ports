@@ -73,6 +73,8 @@ LDFLAGS+=	-s
 
 WRKSRC=		${WRKDIR}/${PORTNAME:tl}-${PORTVERSION}
 
-PLIST_SUB=	VER=${PORTVERSION}
+post-install:
+	@cd ${STAGEDIR}${PREFIX} && ${FIND} ${PYTHON_SITELIBDIR:S|^${PREFIX}/||}/*.dist-info \
+		-type f >> ${TMPPLIST}
 
 .include <bsd.port.mk>
