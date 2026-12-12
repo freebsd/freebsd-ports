@@ -8121,7 +8121,7 @@ evidence of exploitation in the wild.</p>
       </package>
       <package>
 	<name>krb5-devel</name>
-	<range><lt>2026-11-05</lt></range>
+	<range><lt>1.23.2026.11.05</lt></range>
       </package>
       <package>
 	<name>FreeBSD</name>
