@@ -2522,7 +2522,7 @@
 %%DATADIR%%/sdk/%%SDKVERSION%%/FSharp/ko/FSharp.Compiler.Service.resources.dll
 %%DATADIR%%/sdk/%%SDKVERSION%%/FSharp/ko/FSharp.Core.resources.dll
 %%DATADIR%%/sdk/%%SDKVERSION%%/FSharp/ko/FSharp.DependencyManager.Nuget.resources.dll
-%%DATADIR%%/sdk/%%SDKVERSION%%/FSharp/library-packs/FSharp.Core.%%SDKVERSION%%.nupkg
+%%DATADIR%%/sdk/%%SDKVERSION%%/FSharp/library-packs/FSharp.Core.%%DOTNETVERSION%%.115.nupkg
 %%DATADIR%%/sdk/%%SDKVERSION%%/FSharp/pl/FSharp.Build.resources.dll
 %%DATADIR%%/sdk/%%SDKVERSION%%/FSharp/pl/FSharp.Compiler.Interactive.Settings.resources.dll
 %%DATADIR%%/sdk/%%SDKVERSION%%/FSharp/pl/FSharp.Compiler.Service.resources.dll
