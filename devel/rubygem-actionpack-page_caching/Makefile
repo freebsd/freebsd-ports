@@ -1,6 +1,5 @@
 PORTNAME=	actionpack-page_caching
-PORTVERSION=	1.2.5
-PORTREVISION=	1
+PORTVERSION=	1.2.6
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
