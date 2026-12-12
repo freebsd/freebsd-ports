@@ -1,5 +1,5 @@
 PORTNAME=	wildfly
-DISTVERSION=	41.0.1
+DISTVERSION=	42.0.1
 CATEGORIES=	java www
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}/releases/download/${WILDFLY_VERSION}/
 DISTNAME=	wildfly-${WILDFLY_VERSION}
@@ -8,7 +8,20 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Replacement for JBoss Application Server
 WWW=		https://wildfly.org/
 
-LICENSE=	GPLv2
+LICENSE=	Apache-2.0 CC-BY-2.5 CPL-1.0 EPL-1.0 EPL-2.0 \
+		GPL-2.0-only Classpath-exception-2.0 LGPL-2.0-or-later \
+		LGPL-2.1-only LGPL-2.1-or-later
+LICENSE_COMB=	multi
+LICENSE_FILE_Apache-2.0=	${WRKSRC}/LICENSE.txt
+LICENSE_FILE_CC-BY-2.5=	${WRKDIR}/CC-BY-2.5
+LICENSE_FILE_CPL-1.0=	${WRKDIR}/CPL-1.0
+LICENSE_FILE_EPL-1.0=	${WRKDIR}/EPL-1.0
+LICENSE_FILE_EPL-2.0=	${WRKDIR}/EPL-2.0
+LICENSE_FILE_GPL-2.0-only=	${WRKDIR}/GPL-2.0-only
+LICENSE_FILE_Classpath-exception-2.0=	${WRKDIR}/GPL-2.0-only
+LICENSE_FILE_LGPL-2.0-or-later=	${WRKDIR}/LGPL-2.0-or-later
+LICENSE_FILE_LGPL-2.1-only=	${WRKDIR}/LGPL-2.1-only
+LICENSE_FILE_LGPL-2.1-or-later=	${WRKDIR}/LGPL-2.1-or-later
 
 USES=		cpe java
 JAVA_VERSION=	21+
@@ -58,6 +71,14 @@ CONFIG_FILES=	appclient/configuration/appclient.xml \
 		standalone/configuration/standalone.xml
 
 post-extract:
+	${CP} "${WRKSRC}/docs/licenses/creative commons attribution 2.5.html" ${WRKDIR}/CC-BY-2.5
+	${CP} "${WRKSRC}/docs/licenses/common public license 1.0.txt" ${WRKDIR}/CPL-1.0
+	${CP} "${WRKSRC}/docs/licenses/eclipse public license 1.0.txt" ${WRKDIR}/EPL-1.0
+	${CP} "${WRKSRC}/docs/licenses/eclipse public license 2.0.txt" ${WRKDIR}/EPL-2.0
+	${CP} "${WRKSRC}/docs/licenses/gnu general public license v2.0 only, with classpath exception.txt" ${WRKDIR}/GPL-2.0-only
+	${CP} "${WRKSRC}/docs/licenses/gnu library general public license v2 only.txt" ${WRKDIR}/LGPL-2.0-or-later
+	${CP} "${WRKSRC}/docs/licenses/gnu lesser general public license v2.1 only.txt" ${WRKDIR}/LGPL-2.1-only
+	${CP} "${WRKSRC}/docs/licenses/gnu lesser general public license v2.1 or later.txt" ${WRKDIR}/LGPL-2.1-or-later
 	${RM} ${WRKSRC}/bin/add-user.sh.orig
 	${RM} ${WRKSRC}/bin/*.bat
 	${RM} ${WRKSRC}/bin/*.ps1
