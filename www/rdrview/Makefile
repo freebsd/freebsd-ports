@@ -13,7 +13,7 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libiconv.so:converters/libiconv \
 		libxml2.so:textproc/libxml2
 
-USES=		gmake
+USES=		gmake pkgconfig
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	eafer
