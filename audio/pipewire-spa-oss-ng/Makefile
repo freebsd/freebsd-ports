@@ -1,6 +1,6 @@
 PORTNAME=	pipewire-spa-oss-ng
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.9.14
+DISTVERSION=	0.9.15
 CATEGORIES=	audio
 
 MAINTAINER=	kbowling@FreeBSD.org
