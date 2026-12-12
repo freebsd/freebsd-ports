@@ -43,6 +43,11 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		defmt-macros-1.2.0 \
 		defmt-parser-1.1.0 \
 		deranged-0.5.9 \
+		domain-0.13.1 \
+		domain-base-0.13.0 \
+		domain-kmip-0.0.2 \
+		domain-macros-0.13.0 \
+		domain-new-0.13.1 \
 		dtoa-1.0.11 \
 		dyn-clone-1.0.20 \
 		either-1.19.0 \
@@ -91,11 +96,15 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		is_terminal_polyfill-1.70.2 \
 		itoa-1.0.18 \
 		jiff-0.2.39 \
+		jiff-1.0.3 \
 		jiff-core-0.1.2 \
+		jiff-core-1.0.2 \
 		jiff-static-0.2.39 \
+		jiff-static-1.0.3 \
 		jiff-tzdb-0.1.9 \
 		jiff-tzdb-platform-0.1.3 \
 		js-sys-0.3.107 \
+		kmip-protocol-0.5.2 \
 		lazy_static-1.5.1 \
 		libc-0.2.191 \
 		linux-raw-sys-0.12.1 \
@@ -246,7 +255,4 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		windows_x86_64_msvc-0.52.6 \
 		winnow-1.0.5 \
 		zeroize-1.9.1 \
-		zmij-1.0.23 \
-		kmip-protocol@git+https://github.com/NLnetLabs/kmip-protocol.git?tag=v0.5.1\#a5154c42f60c2646a3e332ce084d299581d67871 \
-		domain-kmip@git+https://github.com/NLnetLabs/domain-kmip?branch=main\#b5b66b112b17d5598de4b1e98f1d1f1f7dbc7751 \
-		domain,domain-macros@git+https://github.com/NLnetLabs/domain?rev=f4ca391\#f4ca391238d5d80eeaafc140f38ecdf4488903e5
+		zmij-1.0.23

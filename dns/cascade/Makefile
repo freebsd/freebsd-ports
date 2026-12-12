@@ -1,6 +1,6 @@
 PORTNAME=	cascade
 DISTVERSION=	0.1.0-RC1
-PORTREVISION=	21
+PORTREVISION=	22
 CATEGORIES=	dns net
 PKGNAMESUFFIX=	-dns
 
@@ -8,7 +8,7 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Friendly DNSSEC signing solution
 WWW=		https://github.com/NLnetLabs/cascade
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	dnst:dns/dnst
@@ -16,7 +16,7 @@ RUN_DEPENDS=	dnst:dns/dnst
 USES=		cargo ssl
 USE_GITHUB=	yes
 GH_ACCOUNT=	NLnetLabs
-GH_TAGNAME=	92340329e
+GH_TAGNAME=	aa026cc82
 USE_RC_SUBR=	${PORTNAME}
 
 SUB_LIST=	USERS=${USERS} \
