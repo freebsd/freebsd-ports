@@ -1,0 +1,11 @@
+--- chrome/browser/extensions/api/image_writer_private/BUILD.gn.orig	2026-12-02 00:03:02 UTC
++++ chrome/browser/extensions/api/image_writer_private/BUILD.gn
+@@ -114,7 +114,7 @@ source_set("image_writer_private") {
+     ]
+   }
+ 
+-  if (is_linux) {
++  if (is_linux && !is_bsd) {
+     sources += [ "removable_storage_provider_linux.cc" ]
+     if (use_udev) {
+       deps += [ "//device/udev_linux" ]

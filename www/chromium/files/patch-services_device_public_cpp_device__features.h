@@ -1,6 +1,6 @@
---- services/device/public/cpp/device_features.h.orig	2026-11-19 12:25:27 UTC
+--- services/device/public/cpp/device_features.h.orig	2026-12-02 00:03:02 UTC
 +++ services/device/public/cpp/device_features.h
-@@ -69,11 +69,11 @@ DEVICE_FEATURES_EXPORT bool IsOsLevelGeolocationPermis
+@@ -69,15 +69,15 @@ GetLocationProviderManagerMode();
  DEVICE_FEATURES_EXPORT device::mojom::LocationProviderManagerMode
  GetLocationProviderManagerMode();
  
@@ -13,4 +13,9 @@
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
  DEVICE_FEATURES_EXPORT BASE_DECLARE_FEATURE(kProductNameOverHidName);
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+ 
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+ DEVICE_FEATURES_EXPORT BASE_DECLARE_FEATURE(kWakeLockInhibitPortal);
+ #endif  // BUILDFLAG(IS_LINUX)
  

@@ -1,6 +1,6 @@
---- chrome/common/chrome_features.cc.orig	2026-11-19 12:25:27 UTC
+--- chrome/common/chrome_features.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/common/chrome_features.cc
-@@ -66,7 +66,7 @@ BASE_FEATURE(kKeychainKeyProviderUserDataDirProtection
+@@ -69,7 +69,7 @@ BASE_FEATURE(kKeychainKeyProviderUserDataDirProtection
  #endif  // BUILDFLAG(IS_MAC)
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -9,7 +9,7 @@
  // Enables or disables the Autofill survey triggered by opening a prompt to
  // save address info.
  BASE_FEATURE(kAutofillAddressSurvey, base::FEATURE_DISABLED_BY_DEFAULT);
-@@ -227,7 +227,7 @@ BASE_FEATURE(kEnableFullscreenToAnyScreenAndroid,
+@@ -240,7 +240,7 @@ BASE_FEATURE(kEnableFullscreenToAnyScreenAndroid,
               base::FEATURE_DISABLED_BY_DEFAULT);
  #endif
  
@@ -18,16 +18,16 @@
  // Controls whether Chrome Apps are supported. See https://crbug.com/40186761.
  // If the feature is disabled, Chrome Apps continue to work. If enabled, Chrome
  // Apps will not launch and will be marked in the UI as deprecated.
-@@ -1366,7 +1366,7 @@ BASE_FEATURE(kIsolatedWebAppUnmanagedInstall,
+@@ -1355,7 +1355,7 @@ BASE_FEATURE(kIsolatedWebAppBundleCache, base::FEATURE
  BASE_FEATURE(kIsolatedWebAppBundleCache, base::FEATURE_ENABLED_BY_DEFAULT);
  #endif  // BUILDFLAG(IS_CHROMEOS)
  
 -#if BUILDFLAG(IS_LINUX) && !BUILDFLAG(IS_CHROMEOS)
 +#if (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)) && !BUILDFLAG(IS_CHROMEOS)
- // Controls whether Chromium requests a delay shutdown inhibitor and listens
- // for session end events via D-Bus on Linux to allow flushing state cleanly.
- BASE_FEATURE(kLinuxLogindShutdownInhibitor, base::FEATURE_ENABLED_BY_DEFAULT);
-@@ -1381,7 +1381,7 @@ constexpr base::FeatureParam<int> kLinuxLowMemoryMonit
+ BASE_FEATURE(kLinuxLowMemoryMonitor, base::FEATURE_DISABLED_BY_DEFAULT);
+ // Values taken from the low-memory-monitor documentation and also apply to the
+ // portal API:
+@@ -1366,7 +1366,7 @@ constexpr base::FeatureParam<int> kLinuxLowMemoryMonit
      &kLinuxLowMemoryMonitor, "critical_level", 255};
  #endif  // BUILDFLAG(IS_LINUX) && !BUILDFLAG(IS_CHROMEOS)
  

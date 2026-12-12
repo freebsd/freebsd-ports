@@ -1,5 +1,5 @@
---- chrome/browser/safe_browsing/safe_browsing_pref_change_handler.h.orig	2026-07-01 06:24:19 UTC
-+++ chrome/browser/safe_browsing/safe_browsing_pref_change_handler.h
+--- chrome/browser/safe_browsing/settings/safe_browsing_pref_change_handler.h.orig	2026-12-02 00:03:02 UTC
++++ chrome/browser/safe_browsing/settings/safe_browsing_pref_change_handler.h
 @@ -21,7 +21,7 @@
  #endif
  

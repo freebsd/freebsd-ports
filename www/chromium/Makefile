@@ -1,5 +1,5 @@
 PORTNAME=	chromium
-PORTVERSION=	158.0.8127.107
+PORTVERSION=	159.0.8154.58
 PULSEMV=	16
 PULSEV=		${PULSEMV}.1
 TSV=		7.0.2
@@ -138,6 +138,7 @@ GN_ARGS+=	clang_use_chrome_plugins=false \
 		optimize_webui=true \
 		toolkit_views=true \
 		treat_warnings_as_errors=false \
+		use_alloc_token=false \
 		use_allocator_shim=false \
 		use_aura=true \
 		use_custom_libcxx=true \

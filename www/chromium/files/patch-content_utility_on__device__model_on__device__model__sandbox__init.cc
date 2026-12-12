@@ -1,15 +1,25 @@
---- content/utility/on_device_model/on_device_model_sandbox_init.cc.orig	2026-03-13 06:02:14 UTC
+--- content/utility/on_device_model/on_device_model_sandbox_init.cc.orig	2026-12-02 00:03:02 UTC
 +++ content/utility/on_device_model/on_device_model_sandbox_init.cc
-@@ -18,16 +18,20 @@
+@@ -18,22 +18,30 @@
  #include "services/on_device_model/ml/gpu_blocklist.h"  // nogncheck
  #endif
  
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
+ #include <dlfcn.h>
  #include <errno.h>
+ #include <sys/stat.h>
++#if BUILDFLAG(IS_BSD)
++#include <sys/types.h>
++#else
+ #include <sys/sysmacros.h>
++#endif
  
+ #include "base/files/file_enumerator.h"
+ #include "base/strings/stringprintf.h"
  #include "content/common/gpu_pre_sandbox_hook_linux.h"
  #include "gpu/config/gpu_info_collector.h"  // nogncheck
+ #include "sandbox/policy/features.h"
 +#if BUILDFLAG(IS_BSD)
 +#include "sandbox/policy/sandbox.h"
 +#else
@@ -23,7 +33,7 @@
  #include "base/feature_list.h"
  #include "third_party/dawn/include/dawn/dawn_proc.h"          // nogncheck
  #include "third_party/dawn/include/dawn/native/DawnNative.h"  // nogncheck
-@@ -38,7 +42,7 @@ namespace on_device_model {
+@@ -44,7 +52,7 @@ namespace {
  
  namespace {
  
@@ -32,7 +42,7 @@
  constexpr uint32_t kVendorIdAMD = 0x1002;
  constexpr uint32_t kVendorIdIntel = 0x8086;
  constexpr uint32_t kVendorIdNVIDIA = 0x10DE;
-@@ -67,12 +71,12 @@ void UpdateSandboxOptionsForGpu(
+@@ -107,12 +115,12 @@ void AddVulkanDriverPermissions(
  #endif
  
  #if !BUILDFLAG(IS_FUCHSIA) && \
@@ -47,7 +57,7 @@
               base::FEATURE_ENABLED_BY_DEFAULT
  #else
               base::FEATURE_DISABLED_BY_DEFAULT
-@@ -82,7 +86,7 @@ BASE_FEATURE(kOnDeviceModelWarmDrivers,
+@@ -122,7 +130,7 @@ bool ShouldWarmDrivers() {
  
  bool ShouldWarmDrivers() {
  #if BUILDFLAG(IS_FUCHSIA) || \
@@ -56,7 +66,7 @@
    return false;
  #else
    bool is_gpu_not_blocklisted = true;
-@@ -122,7 +126,7 @@ bool PreSandboxInit() {
+@@ -166,7 +174,7 @@ bool PreSandboxInit() {
      // good measure we initialize a device instance for any adapter with an
      // appropriate backend on top of any integrated or discrete GPU.
  #if !BUILDFLAG(IS_FUCHSIA) && \
@@ -65,8 +75,8 @@
      dawnProcSetProcs(&dawn::native::GetProcs());
      auto instance = std::make_unique<dawn::native::Instance>();
      const wgpu::RequestAdapterOptions adapter_options{
-@@ -154,7 +158,7 @@ bool PreSandboxInit() {
-   return true;
+@@ -212,7 +220,7 @@ bool WasPreSandboxInitCalled() {
+   return g_pre_sandbox_init_called;
  }
  
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
@@ -74,7 +84,18 @@
  void AddSandboxLinuxOptions(sandbox::policy::SandboxLinux::Options& options) {
    // Make sure any necessary vendor-specific options are set.
    gpu::GPUInfo info;
-@@ -166,6 +170,7 @@ void AddSandboxLinuxOptions(sandbox::policy::SandboxLi
+@@ -227,15 +235,18 @@ void AddSandboxLinuxOptions(sandbox::policy::SandboxLi
+   // is only needed for the chroot layer.
+   options.check_for_open_directories = false;
+ 
++#if !BUILDFLAG(IS_BSD)
+   if (base::FeatureList::IsEnabled(
+           sandbox::policy::features::
+               kOnDeviceModelExecutionMultiThreadedSandbox)) {
+     // Allow threads during sandbox init. Seccomp-BPF will be applied via TSYNC.
+     options.allow_threads_during_sandbox_init = true;
+   }
++#endif
  }
  
  bool PreSandboxHook(sandbox::policy::SandboxLinux::Options options) {
@@ -82,11 +103,11 @@
    std::vector<sandbox::syscall_broker::BrokerFilePermission> file_permissions =
        content::FilePermissionsForGpu(options);
    file_permissions.push_back(
-@@ -174,6 +179,7 @@ bool PreSandboxHook(sandbox::policy::SandboxLinux::Opt
- 
+@@ -253,6 +264,7 @@ bool PreSandboxHook(sandbox::policy::SandboxLinux::Opt
+   command_set.set(sandbox::syscall_broker::COMMAND_READLINK);
    sandbox::policy::SandboxLinux::GetInstance()->StartBrokerProcess(
-       content::CommandSetForGPU(options), file_permissions, options);
+       command_set, file_permissions, options);
 +#endif
  
-   if (!content::LoadLibrariesForGpu(options)) {
-     return false;
+   // Now that the broker process has been forked from a single-threaded process,
+   // warm drivers and load internal libraries. Any threads spawned here will be

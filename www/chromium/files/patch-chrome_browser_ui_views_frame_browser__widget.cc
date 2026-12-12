@@ -1,15 +1,15 @@
---- chrome/browser/ui/views/frame/browser_widget.cc.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/ui/views/frame/browser_widget.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/views/frame/browser_widget.cc
-@@ -51,7 +51,7 @@
+@@ -52,7 +52,7 @@
  #include "ui/aura/window.h"
  #endif
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  #include "ui/linux/linux_ui.h"
+ #include "ui/views/views_features.h"
  #endif
- 
-@@ -88,7 +88,7 @@ class ThemeChangedObserver : public views::WidgetObser
+@@ -89,7 +89,7 @@ bool IsUsingLinuxSystemTheme(Profile* profile) {
  };
  
  bool IsUsingLinuxSystemTheme(Profile* profile) {
@@ -18,7 +18,7 @@
    return ThemeServiceFactory::GetForProfile(profile)->UsingSystemTheme();
  #else
    return false;
-@@ -166,7 +166,7 @@ void BrowserWidget::InitBrowserWidget() {
+@@ -167,7 +167,7 @@ void BrowserWidget::InitBrowserWidget() {
  #endif
    }
  
@@ -27,16 +27,16 @@
    params.startup_id =
        BrowserInitState::From(browser)->create_params().startup_id;
  #endif
-@@ -218,7 +218,7 @@ void BrowserWidget::InitBrowserWidget() {
+@@ -228,7 +228,7 @@ void BrowserWidget::InitBrowserWidget() {
  
    Init(std::move(params));
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
-   SelectNativeTheme();
- #else
-   SetNativeTheme(ui::NativeTheme::GetInstanceForNativeUi());
-@@ -528,7 +528,7 @@ void BrowserWidget::OnMenuClosed() {
+   if (!base::FeatureList::IsEnabled(
+           views::features::kSkipRedundantSetNativeThemeUpdate)) {
+     SelectNativeTheme();
+@@ -560,7 +560,7 @@ void BrowserWidget::SelectNativeTheme() {
  }
  
  void BrowserWidget::SelectNativeTheme() {
@@ -45,7 +45,7 @@
    // Use the regular NativeTheme instance if running incognito mode or
    // enterprise isolated mode, regardless of system theme (gtk, qt etc).
    ui::NativeTheme* native_theme = ui::NativeTheme::GetInstanceForNativeUi();
-@@ -569,7 +569,7 @@ void BrowserWidget::OnTouchUiChanged() {
+@@ -601,7 +601,7 @@ bool BrowserWidget::RegenerateFrameOnThemeChange(
  bool BrowserWidget::RegenerateFrameOnThemeChange(
      BrowserThemeChangeType theme_change_type) {
    bool need_regenerate = false;

@@ -1,6 +1,6 @@
---- chrome/common/chrome_features.h.orig	2026-11-19 12:25:27 UTC
+--- chrome/common/chrome_features.h.orig	2026-12-02 00:03:02 UTC
 +++ chrome/common/chrome_features.h
-@@ -59,7 +59,7 @@ BASE_DECLARE_FEATURE(kKeychainKeyProviderUserDataDirPr
+@@ -61,7 +61,7 @@ BASE_DECLARE_FEATURE(kKeychainKeyProviderUserDataDirPr
  #endif  // BUILDFLAG(IS_MAC)
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -9,7 +9,7 @@
  COMPONENT_EXPORT(CHROME_FEATURES) BASE_DECLARE_FEATURE(kAutofillAddressSurvey);
  COMPONENT_EXPORT(CHROME_FEATURES) BASE_DECLARE_FEATURE(kAutofillCardSurvey);
  COMPONENT_EXPORT(CHROME_FEATURES) BASE_DECLARE_FEATURE(kAutofillPasswordSurvey);
-@@ -143,7 +143,7 @@ BASE_DECLARE_FEATURE(kDesktopPWAsWindowControlsOverlay
+@@ -153,7 +153,7 @@ BASE_DECLARE_FEATURE(kDocumentPipStandaloneWindow);
  COMPONENT_EXPORT(CHROME_FEATURES)
  BASE_DECLARE_FEATURE(kDocumentPipStandaloneWindow);
  
@@ -18,16 +18,16 @@
  COMPONENT_EXPORT(CHROME_FEATURES) BASE_DECLARE_FEATURE(kChromeAppsDeprecation);
  #endif
  
-@@ -953,7 +953,7 @@ COMPONENT_EXPORT(CHROME_FEATURES)
+@@ -935,7 +935,7 @@ BASE_DECLARE_FEATURE(kIsolatedWebAppBundleCache);
  BASE_DECLARE_FEATURE(kIsolatedWebAppBundleCache);
  #endif
  
 -#if BUILDFLAG(IS_LINUX) && !BUILDFLAG(IS_CHROMEOS)
-+#if (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD))&& !BUILDFLAG(IS_CHROMEOS)
- COMPONENT_EXPORT(CHROME_FEATURES)
- BASE_DECLARE_FEATURE(kLinuxLogindShutdownInhibitor);
++#if (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)) && !BUILDFLAG(IS_CHROMEOS)
  COMPONENT_EXPORT(CHROME_FEATURES) BASE_DECLARE_FEATURE(kLinuxLowMemoryMonitor);
-@@ -963,7 +963,7 @@ COMPONENT_EXPORT(CHROME_FEATURES)
+ COMPONENT_EXPORT(CHROME_FEATURES)
+ extern const base::FeatureParam<int> kLinuxLowMemoryMonitorModerateLevel;
+@@ -943,7 +943,7 @@ extern const base::FeatureParam<int> kLinuxLowMemoryMo
  extern const base::FeatureParam<int> kLinuxLowMemoryMonitorCriticalLevel;
  #endif  // BUILDFLAG(IS_LINUX) && !BUILDFLAG(IS_CHROMEOS)
  

@@ -1,16 +1,18 @@
---- third_party/dawn/src/utils/BUILD.gn.orig	2026-10-18 13:29:39 UTC
+--- third_party/dawn/src/utils/BUILD.gn.orig	2026-12-02 00:03:02 UTC
 +++ third_party/dawn/src/utils/BUILD.gn
-@@ -206,13 +206,6 @@ config("dawn_warnings") {
-       "-Wno-float-equal",
-       "-Wno-undefined-func-template",
-       "-Wno-unused-parameter",
--
--      # The lifetime-safety-* warnings are part of an experimental analysis.
--      # Many individual diagnostics (like
--      # -Wlifetime-safety-lifetimebound-violation) are not yet mapped to
--      # toggleable warning flags, so we suppress the entire group and disable
--      # the analysis pass.
--      "-Wno-lifetime-safety-all",
-     ]
+@@ -136,15 +136,6 @@ config("dawn_warnings") {
+           "-Wc++98-compat-extra-semi",
+         ]
  
-     # P3. Checks that could be nice but probably don't help with hardening.
+-        cflags += [
+-          # The lifetime-safety-* warnings are part of an experimental analysis.
+-          # Many individual diagnostics (like
+-          # -Wlifetime-safety-lifetimebound-violation) are not yet mapped to
+-          # toggleable warning flags, so we suppress the entire group and
+-          # disable the analysis pass.
+-          "-Wno-lifetime-safety-all",
+-        ]
+-
+         # Experimental lifetime-safety diagnostic that is not part of the
+         # lifetime-safety-all group. Not known by the (older) emsdk clang used
+         # for WASM builds.
