@@ -46,8 +46,9 @@ post-patch:
 		-e '/IGC_PYTHON/s/"python"/"${PYTHON_CMD:T}"/' \
 		${WRKSRC}/IGC/CMakeLists.txt \
 		${WRKSRC}/IGC/BiFModule/linux/CMakeLists.txt
-# Disable debug symbols unless WITH_DEBUG passed via CXXFLAGS
+# Disable debug symbols unless WITH_DEBUG passed via CXXFLAGS and use sh for linker script
 	@${REINPLACE_CMD} -e 's/"-g"//' \
+		-e 's,COMMAND bash ,COMMAND ${SH} ,' \
 		${WRKSRC}/IGC/CMakeLists.txt
 # Search LLVMSPIRVLib.pc where devel/spirv-llvm-translator installs
 	@${REINPLACE_CMD} -e '/pkgconfig/s,$${_libdir},&/../libdata,' \
