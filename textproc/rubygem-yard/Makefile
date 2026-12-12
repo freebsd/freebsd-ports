@@ -1,5 +1,5 @@
 PORTNAME=	yard
-PORTVERSION=	0.9.46
+PORTVERSION=	0.9.47
 CATEGORIES=	textproc devel rubygems
 MASTER_SITES=	RG
 
