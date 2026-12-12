@@ -1,0 +1,11 @@
+--- pyproject.toml.orig	2020-02-02 00:00:00 UTC
++++ pyproject.toml
+@@ -42,7 +42,7 @@ full = [
+     "opentelemetry-api",
+     "python-multipart>=0.0.18",
+     "pyyaml",
+-    "httpx>=0.27.0,<0.29.0",
++    "httpx>=0.27.0,<0.30.0",
+     "httpx2>=2.0.0",
+ ]
+ 
