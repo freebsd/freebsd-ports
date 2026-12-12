@@ -1,6 +1,5 @@
 PORTNAME=	jupyterlab-server
-PORTVERSION=	2.28.1
-PORTREVISION=	1
+PORTVERSION=	2.29.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI \
 		https://github.com/jupyterlab/jupyterlab_server/releases/download/v${PORTVERSION}/
@@ -32,7 +31,7 @@ NO_ARCH=	yes
 OPTIONS_DEFINE=	OPENAPI
 OPENAPI_DESC=	OpenAPI support
 
-OPENAPI_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}openapi-core>=0.18.0<0.19:devel/py-openapi-core@${PY_FLAVOR} \
+OPENAPI_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}openapi-core>=0.19<0.24:devel/py-openapi-core@${PY_FLAVOR} \
 			${PYTHON_PKGNAMEPREFIX}ruamel.yaml>=0:devel/py-ruamel.yaml@${PY_FLAVOR}
 
 .include <bsd.port.mk>
