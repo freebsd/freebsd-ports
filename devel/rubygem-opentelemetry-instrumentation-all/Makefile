@@ -1,5 +1,5 @@
 PORTNAME=	opentelemetry-instrumentation-all
-PORTVERSION=	0.102.0
+PORTVERSION=	0.103.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -27,7 +27,7 @@ RUN_DEPENDS=	rubygem-opentelemetry-instrumentation-active_model_serializers>=0.2
 		rubygem-opentelemetry-instrumentation-graphql>=0.32.0<0.33:devel/rubygem-opentelemetry-instrumentation-graphql \
 		rubygem-opentelemetry-instrumentation-grpc>=0.5.0<0.6:devel/rubygem-opentelemetry-instrumentation-grpc \
 		rubygem-opentelemetry-instrumentation-gruf>=0.6.0<0.7:devel/rubygem-opentelemetry-instrumentation-gruf \
-		rubygem-opentelemetry-instrumentation-http>=0.30.0<0.31:devel/rubygem-opentelemetry-instrumentation-http \
+		rubygem-opentelemetry-instrumentation-http>=0.31.0<0.32:devel/rubygem-opentelemetry-instrumentation-http \
 		rubygem-opentelemetry-instrumentation-http_client>=0.29.0<0.30:devel/rubygem-opentelemetry-instrumentation-http_client \
 		rubygem-opentelemetry-instrumentation-httpx>=0.8.0<0.9:devel/rubygem-opentelemetry-instrumentation-httpx \
 		rubygem-opentelemetry-instrumentation-koala>=0.24.0<0.25:devel/rubygem-opentelemetry-instrumentation-koala \
