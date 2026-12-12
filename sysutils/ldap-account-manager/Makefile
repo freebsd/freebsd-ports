@@ -1,5 +1,5 @@
 PORTNAME=	ldap-account-manager
-DISTVERSION=	9.7
+DISTVERSION=	9.8
 CATEGORIES=	sysutils www
 MASTER_SITES=	SF/${SHORTNAME}/LAM/${PORTVERSION}
 
@@ -7,18 +7,25 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Webfrontend for managing accounts stored in an OpenLDAP server
 WWW=		https://www.ldap-account-manager.org/lamcms/
 
-LICENSE=	GPLv2
-LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE=	GPL-3.0-or-later LGPL-3.0-or-later LGPL-2.1-only \
+		Bitstream-Vera LicenseRef-Arev-ldap-account-manager
+LICENSE_COMB=	multi
+LICENSE_NAME_LicenseRef-Arev-ldap-account-manager=	Arev Fonts License
+LICENSE_FILE_Bitstream-Vera=	${WRKSRC}/copyright
+LICENSE_FILE_GPL-3.0-or-later=	${WRKSRC}/COPYING
+LICENSE_FILE_LGPL-2.1-only=	${WRKSRC}/copyright
+LICENSE_FILE_LGPL-3.0-or-later=	${WRKSRC}/copyright
+LICENSE_FILE_LicenseRef-Arev-ldap-account-manager=	${WRKSRC}/copyright
+LICENSE_PERMS_LicenseRef-Arev-ldap-account-manager=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 RUN_DEPENDS=	p5-perl-ldap>=0:net/p5-perl-ldap \
 		p5-Quota>=0:sysutils/p5-Quota
 
 USES=		cpe perl5 php:web shebangfix tar:bzip2
-USE_PHP=	curl filter gd gettext gmp iconv ldap mbstring \
-		session simplexml xml xmlreader xmlwriter zip
-
 CPE_VENDOR=	${PORTNAME:tl}
 CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
+USE_PHP=	curl filter gd gettext gmp iconv ldap mbstring \
+		session simplexml xml xmlreader xmlwriter zip
 
 SHEBANG_FILES=	lib/lamdaemon.pl
 
@@ -28,6 +35,7 @@ NO_BUILD=	yes
 SUB_FILES=	pkg-message
 
 PORTDOCS=	COPYING HISTORY README copyright docs
+
 OPTIONS_DEFINE=	DOCS
 
 DOCS_DESC=	Install documentation and dhcp.schema
