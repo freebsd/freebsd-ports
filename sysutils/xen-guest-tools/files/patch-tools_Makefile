@@ -1,6 +1,6 @@
---- tools/Makefile.orig	2025-03-31 16:57:40 UTC
+--- tools/Makefile.orig	2026-11-27 08:38:20 UTC
 +++ tools/Makefile
-@@ -53,6 +53,10 @@ endif
+@@ -52,6 +52,10 @@ export CROSS_SYS_ROOT # exported for che
  export CROSS_BIN_PATH # exported for cross-install.sh
  endif
  
