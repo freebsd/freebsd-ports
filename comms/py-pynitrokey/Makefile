@@ -13,7 +13,7 @@ LICENSE=	MIT
 _BR_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cffi>=0:devel/py-cffi@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}click>=8.2,<9:devel/py-click@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}fido2>=2,<3:security/py-fido2@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}hidapi>=0.14,<0.16:comms/py-hidapi@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}hidapi>=0.14,<0.17:comms/py-hidapi@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}intelhex>=0:devel/py-intelhex@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}nkdfu>=0:comms/py-nkdfu@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}nitrokey>=0.5<0.6:security/py-nitrokey@${PY_FLAVOR} \
