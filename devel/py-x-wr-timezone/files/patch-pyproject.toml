@@ -1,0 +1,19 @@
+--- pyproject.toml.orig	2026-12-09 15:20:13 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=77"]
++requires = ["setuptools>=61"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -7,8 +7,7 @@ readme = "README.rst"
+ version = "3.0.0"
+ description = "Repair Google Calendar - This Python module and CLI program makes ICS/iCalendar files using X-WR-TIMEZONE compatible with the RFC 5545 standard."
+ readme = "README.rst"
+-license = "LGPL-3.0-or-later"
+-license-files = ["LICENSE"]
++license = { text = "LGPL-3.0-or-later" }
+ authors = [
+     { name = "Nicco Kunzmann", email = "niccokunzmann@rambler.ru" },
+ ]
