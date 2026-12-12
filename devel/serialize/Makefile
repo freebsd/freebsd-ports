@@ -1,6 +1,6 @@
 PORTNAME=	serialize
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.1.5
+DISTVERSION=	2.2.0
 CATEGORIES=	devel
 
 MAINTAINER=	glenn@mas-bandwidth.com
