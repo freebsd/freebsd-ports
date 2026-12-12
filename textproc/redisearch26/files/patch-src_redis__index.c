@@ -1,6 +1,6 @@
---- src/redis_index.c.orig	2023-01-30 16:15:52 UTC
+--- src/redis_index.c.orig	2025-04-21 14:51:34 UTC
 +++ src/redis_index.c
-@@ -114,7 +114,7 @@ int InvertedIndex_RegisterType(RedisModuleCtx *ctx) {
+@@ -115,7 +115,7 @@ int InvertedIndex_RegisterType(RedisModuleCtx *ctx) {
                                 .rdb_load = InvertedIndex_RdbLoad,
                                 .rdb_save = InvertedIndex_RdbSave,
                                 .aof_rewrite = GenericAofRewrite_DisabledHandler,
