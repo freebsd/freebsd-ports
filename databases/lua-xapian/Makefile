@@ -1,5 +1,5 @@
 PORTNAME=	xapian
-PORTVERSION=	2.2.0
+PORTVERSION=	2.2.1
 DISTVERSIONPREFIX=	bindings-
 CATEGORIES=	databases
 MASTER_SITES=	https://oligarchy.co.uk/xapian/${PORTVERSION}/ \
@@ -43,8 +43,6 @@ INSTALL_TARGET=	install-strip
 USE_CXXSTD=	c++17
 
 DOCSDIR=	${LUA_DOCSDIR}
-
-CONFLICTS_INSTALL=	xapian-bindings12
 
 PORTSCOUT=	limitw:1,even
 
