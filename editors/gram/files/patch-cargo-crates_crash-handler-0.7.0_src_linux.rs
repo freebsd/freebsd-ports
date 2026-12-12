@@ -1,3 +1,6 @@
+-- Gate the Linux-only ptrace helper to target_os = "linux"; use a plain siginfo_t for the simulated-signal path on FreeBSD.
+-- upstreamed: https://github.com/EmbarkStudios/crash-handling/pull/129
+
 --- cargo-crates/crash-handler-0.7.0/src/linux.rs.orig	2006-07-24 01:21:28 UTC
 +++ cargo-crates/crash-handler-0.7.0/src/linux.rs
 @@ -52,6 +52,7 @@ impl CrashHandler {

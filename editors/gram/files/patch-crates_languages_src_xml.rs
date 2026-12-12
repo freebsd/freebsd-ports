@@ -1,6 +1,9 @@
---- crates/languages/src/xml.rs.orig	2026-03-26 00:34:06 UTC
+-- Use Linux binary release names for the XML LSP on FreeBSD.
+-- upstreamed: https://github.com/zed-industries/zed/pull/68160
+
+--- crates/languages/src/xml.rs.orig	2026-12-01 21:44:36 UTC
 +++ crates/languages/src/xml.rs
-@@ -23,6 +23,11 @@ impl XmlLspAdapter {
+@@ -22,6 +22,11 @@ impl XmlLspAdapter {
      const OS_NAME: &str = "linux";
  }
  

@@ -1,14 +1,30 @@
---- crates/languages/src/toml.rs.orig	2026-03-26 00:34:06 UTC
+-- Use Linux binary release names for the Tombi/Taplo LSPs on FreeBSD.
+-- upstreamed: https://github.com/zed-industries/zed/pull/68160
+
+--- crates/languages/src/toml.rs.orig	2026-12-01 21:44:36 UTC
 +++ crates/languages/src/toml.rs
-@@ -22,6 +22,11 @@ impl TomlLspAdapter {
-     const OS_NAME: &str = "linux";
+@@ -25,6 +25,12 @@ impl TombiLspAdapter {
+     const OS_NAME: &str = "unknown-linux-musl";
  }
  
 +#[cfg(target_os = "freebsd")]
-+impl TomlLspAdapter {
-+    const OS_NAME: &str = "linux";
++impl TombiLspAdapter {
++    const GITHUB_ASSET_KIND: AssetKind = AssetKind::TarGz;
++    const OS_NAME: &str = "unknown-linux-musl";
 +}
 +
  #[cfg(target_os = "windows")]
- impl TomlLspAdapter {
-     const OS_NAME: &str = "windows";
+ impl TombiLspAdapter {
+     const GITHUB_ASSET_KIND: AssetKind = AssetKind::Zip;
+@@ -179,6 +185,11 @@ impl TaploLspAdapter {
+ }
+ 
+ #[cfg(target_os = "linux")]
++impl TaploLspAdapter {
++    const OS_NAME: &str = "linux";
++}
++
++#[cfg(target_os = "freebsd")]
+ impl TaploLspAdapter {
+     const OS_NAME: &str = "linux";
+ }

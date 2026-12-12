@@ -1,3 +1,6 @@
+-- Add the uds crate as a FreeBSD target dependency for Unix-domain socket IPC.
+-- upstreamed: https://github.com/EmbarkStudios/crash-handling/pull/129
+
 --- cargo-crates/minidumper-0.10.1/Cargo.toml.orig	2006-07-24 01:21:28 UTC
 +++ cargo-crates/minidumper-0.10.1/Cargo.toml
 @@ -84,6 +84,9 @@ version = "0.4"

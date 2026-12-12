@@ -1,3 +1,6 @@
+-- Restrict abstract Unix socket names to Linux/Android; use path-based sockets on FreeBSD.
+-- upstreamed: https://github.com/EmbarkStudios/crash-handling/pull/129
+
 --- cargo-crates/minidumper-0.10.1/src/ipc/client.rs.orig	2006-07-24 01:21:28 UTC
 +++ cargo-crates/minidumper-0.10.1/src/ipc/client.rs
 @@ -23,11 +23,12 @@ impl Client {

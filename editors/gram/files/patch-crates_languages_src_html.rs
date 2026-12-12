@@ -1,3 +1,6 @@
+-- Use Linux binary release names for the Superhtml LSP on FreeBSD.
+-- upstreamed: https://github.com/zed-industries/zed/pull/68160
+
 --- crates/languages/src/html.rs.orig	2026-08-25 07:40:58 UTC
 +++ crates/languages/src/html.rs
 @@ -33,6 +33,12 @@ impl SuperhtmlLspAdapter {
