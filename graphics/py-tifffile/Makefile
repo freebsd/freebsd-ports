@@ -1,5 +1,5 @@
 PORTNAME=	tifffile
-PORTVERSION=	2026.11.16
+PORTVERSION=	2026.11.26
 CATEGORIES=	graphics python
 MASTER_SITES=	PYPI \
 		https://github.com/cgohlke/tifffile/releases/download/v${PORTVERSION}/
