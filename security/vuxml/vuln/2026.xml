@@ -223,6 +223,60 @@
     </dates>
   </vuln>
 
+  <vuln vid="9ca9550c-f61c-11f1-a5d5-bd6508b3356d">
+    <topic>orjson -- out-of-bounds write and use-after-free</topic>
+    <affects>
+      <package>
+	<name>py311-orjson</name>
+	<name>py312-orjson</name>
+	<name>py313-orjson</name>
+	<name>py313t-orjson</name>
+	<name>py314-orjson</name>
+	<name>py314t-orjson</name>
+	<name>py315-orjson</name>
+	<range><ge>3.5.0</ge><le>3.13.0</le></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CVE.org reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-120506">
+	  <p>Out-of-bounds write in the compact serializer of orjson. In
+	    affected releases through 3.11.9 the flaw is in
+	    Formatter::end_array; in versions 3.12.0 and 3.13.0 it is in
+	    CompactFormatter::array_close. [...] In versions 3.10.6 through
+	    3.13.0 the buffer-capacity checks performed before writing each
+	    closing ] are implemented as debug_assert! calls, which are
+	    compiled out in release builds and provide no protection [...].
+	    When nested JSON arrays are serialized, they can consume the
+	    pre-reserved buffer space, causing closing brackets to be
+	    written beyond the allocated buffer boundary and producing a
+	    heap buffer overflow.</p>
+	</blockquote>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-111189">
+	  <p>Affects orjson 3.5.0 through 3.13.0. orjson.loads() reads the
+	    buffer address and length from a C-contiguous memoryview without
+	    checking whether the view has been released. If an application
+	    erroneously passes a released view after its backing storage has
+	    been freed, the decoder reads through a dangling pointer. This
+	    can crash the process or, if the allocator has reused the
+	    storage for another request, disclose that request’s data to the
+	    caller.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-120506</cvename>
+      <url>https://kb.cert.org/vuls/id/691395</url>
+      <cvename>CVE-2026-111189</cvename>
+      <url>https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/</url>
+    </references>
+    <dates>
+      <discovery>2026-12-08</discovery>
+      <entry>2026-12-12</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="3118a237-ffc3-11f1-b5eb-1c697a616631">
     <topic>Emacs -- Multiple arbitrary code execution vulnerabilities</topic>
     <affects>
@@ -2910,6 +2964,7 @@
     <topic>orjson -- CWE-1025: Comparison Using Wrong Factors</topic>
     <affects>
     <package>
+	<name>py311-orjson</name>
 	<name>py312-orjson</name>
 	<name>py313-orjson</name>
 	<name>py313t-orjson</name>
@@ -2948,6 +3003,7 @@ evidence of exploitation in the wild.</p>
     <dates>
       <discovery>2026-12-10</discovery>
       <entry>2026-12-11</entry>
+      <modified>2026-12-12</modified>
     </dates>
   </vuln>
 
