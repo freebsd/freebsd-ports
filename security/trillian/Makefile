@@ -1,15 +1,16 @@
 PORTNAME=	trillian
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.8.0
-PORTREVISION=	4
+DISTVERSION=	1.8.1
 CATEGORIES=	security
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	General transparency
 WWW=		https://github.com/google/trillian
 
-LICENSE=	APACHE20
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE=	Apache-2.0 MPL-2.0
+LICENSE_COMB=	multi
+LICENSE_FILE_Apache-2.0=	${WRKSRC}/LICENSE
+LICENSE_FILE_MPL-2.0=	${WRKDIR}/go/pkg/mod/github.com/go-sql-driver/mysql@v1.10.1/LICENSE
 
 USES=		go:modules
 USE_RC_SUBR=	trillian_log_server trillian_log_signer

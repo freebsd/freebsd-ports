@@ -1,5 +1,5 @@
-TIMESTAMP = 1790603712
-SHA256 (go/security_trillian/trillian-v1.8.0/v1.8.0.mod) = d17de8d829ccbb2e76c96d2f1a5fcebbb136562f6a2c94526116fad9b9730790
-SIZE (go/security_trillian/trillian-v1.8.0/v1.8.0.mod) = 10927
-SHA256 (go/security_trillian/trillian-v1.8.0/v1.8.0.zip) = d8d77fd29d1cb84322590e725348550f4ca7690ec8a6ce7e3b39c2ad95b365a9
-SIZE (go/security_trillian/trillian-v1.8.0/v1.8.0.zip) = 2501472
+TIMESTAMP = 1797083509
+SHA256 (go/security_trillian/trillian-v1.8.1/v1.8.1.mod) = 736bf0ebc247de9a9b19dda998439acecbf35ce3a84b7bda6bead5b55e024097
+SIZE (go/security_trillian/trillian-v1.8.1/v1.8.1.mod) = 11020
+SHA256 (go/security_trillian/trillian-v1.8.1/v1.8.1.zip) = 666d04f16fe6b08e4f5b90cd7f505ab5c9d505b4a8e6e9501d622820f17f3408
+SIZE (go/security_trillian/trillian-v1.8.1/v1.8.1.zip) = 2503301
