@@ -198,6 +198,7 @@ foreach my $n (keys %in_tarballs) {
         if ($l=~s/^Depends:\s*//i) {
           foreach my $ll (split ",",$l) {
             $ll = lc($ll);
+            $ll =~ s/\(.*//;
             $ll =~ s/^\s+//;
             $ll =~ s/\s.*//;
             if ($ll ne "octave") {
