@@ -1,5 +1,6 @@
 PORTNAME=	ta2as
-PORTVERSION=	0.8.2
+DISTVERSION=	0.8.2
+PORTREVISION=	1
 CATEGORIES=	converters devel
 
 MAINTAINER=	bofh@FreeBSD.org
@@ -10,6 +11,9 @@ LICENSE=	TA2AS
 LICENSE_NAME=	TA2AS license
 LICENSE_FILE=	${WRKSRC}/legal.txt
 LICENSE_PERMS=	dist-mirror pkg-mirror auto-accept
+
+DEPRECATED=	Crashes on every input since 2023 (missing prototype in port-supplied strtolower.c), no users
+EXPIRATION_DATE=	2026-01-12
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	mefistotelis
