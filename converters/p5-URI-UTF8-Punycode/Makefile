@@ -1,5 +1,6 @@
 PORTNAME=	URI-UTF8-Punycode
-PORTVERSION=	1.05
+DISTVERSION=	1.05
+PORTREVISION=	1
 CATEGORIES=	converters perl5
 MASTER_SITES=	CPAN
 PKGNAMEPREFIX=	p5-
@@ -9,6 +10,9 @@ COMMENT=	Punycode conversion of UTF-8 string
 WWW=		https://metacpan.org/release/URI-UTF8-Punycode
 
 LICENSE=	GPLv3
+
+DEPRECATED=	Superseded by Net::IDN::Punycode, use textproc/p5-Net-IDN-Encode instead
+EXPIRATION_DATE=	2027-01-13
 
 USES=		perl5
 USE_PERL5=	configure
