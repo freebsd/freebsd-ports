@@ -1,5 +1,5 @@
-TIMESTAMP = 1794364482
-SHA256 (pydata_sphinx_theme-0.24.0.tar.gz) = bc9050daac696ab62c817e324ef29ee43720c2e6068fde809c76a52d4c788ac2
-SIZE (pydata_sphinx_theme-0.24.0.tar.gz) = 5020159
-SHA256 (pydata_sphinx_theme-0.24.0-static.tar.gz) = 681d4dae2bafa64d5d930d2405cd7f382f4591fbd9b0c2d434030e22e9eb6d34
-SIZE (pydata_sphinx_theme-0.24.0-static.tar.gz) = 3215872
+TIMESTAMP = 1796886450
+SHA256 (pydata_sphinx_theme-0.25.0.tar.gz) = d007ed48d20bc6a55440a294e3528f019ec33d8a0b129445d8a6ee41b696c706
+SIZE (pydata_sphinx_theme-0.25.0.tar.gz) = 5021189
+SHA256 (pydata_sphinx_theme-0.25.0-static.tar.gz) = cc3596d79fd804192c44344f96523fa3c8205d0ba4977d7c586014bd6826f251
+SIZE (pydata_sphinx_theme-0.25.0-static.tar.gz) = 3226112
