@@ -595,6 +595,7 @@
     SUBDIR += octave-forge-doctest
     SUBDIR += octave-forge-drafting
     SUBDIR += octave-forge-dsppack
+    SUBDIR += octave-forge-dynamicprops
     SUBDIR += octave-forge-econometrics
     SUBDIR += octave-forge-fda
     SUBDIR += octave-forge-femoctave
