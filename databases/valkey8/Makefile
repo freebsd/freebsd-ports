@@ -1,6 +1,5 @@
 PORTNAME=	valkey
-DISTVERSION=	8.1.12
-PORTREVISION=	1
+DISTVERSION=	8.1.13
 CATEGORIES=	databases
 PKGNAMESUFFIX=	8
 
@@ -8,7 +7,7 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	High-performance data structure server that primarily serves key/value workloads (8.X.X series)
 WWW=		https://valkey.io/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		cpe gmake pkgconfig tcl:test
