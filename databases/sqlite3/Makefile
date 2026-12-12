@@ -1,6 +1,5 @@
 PORTNAME=	sqlite
-PORTVERSION=	3.54.1
-PORTREVISION=	1
+PORTVERSION=	3.55.0
 PORTEPOCH=	1
 CATEGORIES=	databases
 MASTER_SITES=	https://sqlite.org/2026/ \
@@ -255,7 +254,7 @@ post-install:
 	${RM} ${STAGEDIR}${PREFIX}/include/msvc.h
 	${SETENV} LD_LIBMAP_DISABLE=1 ldd -a ${STAGEDIR}${PREFIX}/bin/sqlite3 ${STAGEDIR}${PREFIX}/lib/libsqlite3.so
 	${INSTALL_PROGRAM} ${WRKSRC}/sqldiff ${STAGEDIR}${PREFIX}/bin
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/sqlite3 ${STAGEDIR}${PREFIX}/lib/libsqlite3.so
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/sqlite3 ${STAGEDIR}${PREFIX}/lib/libsqlite3.so.${PORTVERSION}
 .else
 	${RM} ${STAGEDIR}${PREFIX}/lib/libsqlite3.a ${STAGEDIR}${PREFIX}/lib/libsqlite3.so.${PORTVERSION}
 .endif
