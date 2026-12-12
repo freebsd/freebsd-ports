@@ -1,6 +1,5 @@
 PORTNAME=	wand
-PORTVERSION=	0.7.2
-PORTREVISION=	1
+PORTVERSION=	0.7.3
 CATEGORIES=	graphics python
 MASTER_SITES=	PYPI \
 		https://github.com/emcconville/wand/releases/download/${PORTVERSION}/
