@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2026-11-21 14:17:06 UTC
+--- pyproject.toml.orig	2026-12-02 10:13:17 UTC
 +++ pyproject.toml
 @@ -4,7 +4,7 @@ requires-python = ">=3.11"
  description = "Rich MySQL terminal client with autocompletion, syntax highlighting, and dataframes"
@@ -21,7 +21,7 @@
 +    "sqlglot >= 30.25.0",
 +    "sqlglotc >= 30.25.0",
      "configobj ~= 5.0.9",
-     "cli_helpers[styles] ~= 2.15.3",
+     "cli_helpers[styles] ~= 2.15.6",
      "wcwidth ~= 0.9.4",
 @@ -54,7 +54,7 @@ Changelog = 'https://github.com/dbcli/mycli/blob/main/
  Changelog = 'https://github.com/dbcli/mycli/blob/main/changelog.md'
