@@ -1,6 +1,5 @@
 PORTNAME=	moodle
-PORTVERSION=	4.5.16       # 4.5 is LTS version
-PORTREVISION=	1
+PORTVERSION=	4.5.17       # 4.5 is LTS version
 CATEGORIES=	www education
 MASTER_SITES=	https://packaging.moodle.org/stable405/ \
 		LOCAL/wen
