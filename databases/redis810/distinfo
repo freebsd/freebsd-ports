@@ -1,3 +1,3 @@
-TIMESTAMP = 1796454631
-SHA256 (redis-8.10.4.tar.gz) = a75e62d460ab2ffadd228574ac9b917fd7bdd5ad7b793f72fe55d527eac6c00f
-SIZE (redis-8.10.4.tar.gz) = 21656015
+TIMESTAMP = 1797091197
+SHA256 (redis-8.10.5.tar.gz) = d121690b2d54a3b04fe4f90a39be74408e1ea8b2e9b2dba47ea0fbda86a87962
+SIZE (redis-8.10.5.tar.gz) = 21656861
