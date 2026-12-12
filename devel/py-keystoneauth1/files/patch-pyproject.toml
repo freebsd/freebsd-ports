@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2026-05-13 09:07:01 UTC
+--- pyproject.toml.orig	2026-11-26 12:00:19 UTC
 +++ pyproject.toml
 @@ -9,7 +9,7 @@ readme = {file = "README.rst", content-type = "text/x-
      {name = "OpenStack", email = "openstack-discuss@lists.openstack.org"},
@@ -6,6 +6,6 @@
  readme = {file = "README.rst", content-type = "text/x-rst"}
 -license = "Apache-2.0"
 +license = {text = "Apache-2.0"}
- dynamic = ["version", "dependencies"]
- requires-python = ">=3.10"
- classifiers = [
+ dynamic = ["version"]
+ dependencies = [
+     # NOTE(morgan): At no time may any oslo library be added to the
