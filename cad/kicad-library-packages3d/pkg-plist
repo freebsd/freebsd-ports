@@ -5677,6 +5677,7 @@
 %%DATADIR%%/3dmodels/Package_BGA.3dshapes/Texas_DSBGA-49_3.33x3.488mm_Layout7x7_P0.4mm.step
 %%DATADIR%%/3dmodels/Package_BGA.3dshapes/Texas_DSBGA-6_0.757x1.01mm_Layout2x3_P0.35mm.step
 %%DATADIR%%/3dmodels/Package_BGA.3dshapes/Texas_DSBGA-8_0.705x1.468mm_Layout2x4_P0.4mm.step
+%%DATADIR%%/3dmodels/Package_BGA.3dshapes/Texas_DSBGA-8_0.861x1.6mm_Layout2x4_P0.35mm.step
 %%DATADIR%%/3dmodels/Package_BGA.3dshapes/Texas_DSBGA-8_0.9x1.9mm_Layout2x4_P0.5mm.step
 %%DATADIR%%/3dmodels/Package_BGA.3dshapes/Texas_Junior_DSBGA-48_4.0x4.0mm_Layout7x7_P0.5mm.step
 %%DATADIR%%/3dmodels/Package_BGA.3dshapes/Texas_MicroStar_Junior_BGA-113_7x7mm_Layout12x12_P0.5mm.step
@@ -6298,6 +6299,7 @@
 %%DATADIR%%/3dmodels/Package_SO.3dshapes/SOIC-28W_7.5x18.7mm_P1.27mm.step
 %%DATADIR%%/3dmodels/Package_SO.3dshapes/SOIC-5-6_4.4x3.6mm_P1.27mm.step
 %%DATADIR%%/3dmodels/Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm.step
+%%DATADIR%%/3dmodels/Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.05mm.step
 %%DATADIR%%/3dmodels/Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm.step
 %%DATADIR%%/3dmodels/Package_SO.3dshapes/SOIC-8-N7_3.9x4.9mm_P1.27mm.step
 %%DATADIR%%/3dmodels/Package_SO.3dshapes/SOIC-8_3.81x9.347mm_P2.54mm.step
