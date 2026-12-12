@@ -1,5 +1,5 @@
 PORTNAME=	uproot
-PORTVERSION=	5.7.7
+PORTVERSION=	5.7.9
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -7,7 +7,7 @@ PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	ROOT I/O in pure Python and NumPy
 WWW=		https://uproot.readthedocs.io/en/latest/ \
-		https://github.com/scikit-hep/uproot5
+		https://github.com/scikit-hep/uproot
 
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
