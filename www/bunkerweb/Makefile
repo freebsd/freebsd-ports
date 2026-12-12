@@ -1,5 +1,5 @@
 PORTNAME=	bunkerweb
-DISTVERSION=	1.6.19
+DISTVERSION=	1.6.20
 CATEGORIES=	www security
 
 MAINTAINER=	joneum@FreeBSD.org
