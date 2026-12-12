@@ -1,6 +1,5 @@
 PORTNAME=	google-protobuf
-PORTVERSION=	4.36.2
-PORTREVISION=	1
+PORTVERSION=	4.37.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -12,8 +11,7 @@ WWW=		https://protobuf.dev/ \
 
 LICENSE=	BSD3CLAUSE
 
-RUN_DEPENDS=	rubygem-bigdecimal>=0:math/rubygem-bigdecimal \
-		rubygem-rake>=13.3<14:devel/rubygem-rake
+RUN_DEPENDS=	rubygem-rake>=13.3<14:devel/rubygem-rake
 
 USES=		cpe gem shebangfix
 
