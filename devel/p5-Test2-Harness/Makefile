@@ -1,5 +1,5 @@
 PORTNAME=	Test2-Harness
-PORTVERSION=	1.000182
+PORTVERSION=	1.000183
 CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:EXODIST
@@ -21,8 +21,9 @@ RUN_DEPENDS=	p5-App-Yath-Script>=2.000017:devel/p5-App-Yath-Script \
 		p5-Scope-Guard>=0:devel/p5-Scope-Guard \
 		p5-Term-Table>=0.015:devel/p5-Term-Table \
 		p5-Test2-Plugin-MemUsage>=0.002002:devel/p5-Test2-Plugin-MemUsage \
-		p5-Test2-Plugin-UUID>=0.002001:devel/p5-Test2-Plugin-UUID \
+		p5-Test2-Plugin-UUID>=0.003000:devel/p5-Test2-Plugin-UUID \
 		p5-Test-Simple>=1.302200:devel/p5-Test-Simple \
+		p5-UUID>=0.35:devel/p5-UUID \
 		p5-YAML-Tiny>=0:textproc/p5-YAML-Tiny \
 		p5-goto-file>=0.005:devel/p5-goto-file
 
