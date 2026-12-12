@@ -1,5 +1,5 @@
 PORTNAME=	aws-sdk-workspaces
-PORTVERSION=	1.182.0
+PORTVERSION=	1.183.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
