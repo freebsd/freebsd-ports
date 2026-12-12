@@ -1,5 +1,5 @@
 PORTNAME=	pillow-heif
-PORTVERSION=	1.8.1
+PORTVERSION=	1.9.0
 CATEGORIES=	graphics python
 MASTER_SITES=	PYPI \
 		https://github.com/bigcat88/pillow_heif/releases/download/v${PORTVERSION}/
@@ -17,7 +17,7 @@ BUILD_DEPENDS=	libheif>=1.23.6:graphics/libheif \
 		${PYTHON_PKGNAMEPREFIX}setuptools>=61:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
 LIB_DEPENDS=	libheif.so:graphics/libheif
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pillow>=11.1.0:graphics/py-pillow@${PY_FLAVOR}
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pillow>=13.0.0:graphics/py-pillow@${PY_FLAVOR}
 
 USES=		cpe localbase python
 USE_PYTHON=	autoplist concurrent pep517
