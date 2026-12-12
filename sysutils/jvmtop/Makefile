@@ -1,8 +1,9 @@
 PORTNAME=	jvmtop
 DISTVERSION=	0.9.0
+PORTREVISION=	1
 CATEGORIES=	sysutils java
 MASTER_SITES=	LOCAL/ronald:source2
-DISTFILES=	jvmtop-maven-repository-${GH_ACCOUNT}-${DISTVERSION}.tar.gz:source2
+DISTFILES=	jvmtop-maven-repository-${GH_ACCOUNT}-${MAVEN_REPO_VERSION}.tar.gz:source2
 EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX}
 
 MAINTAINER=	jgh@FreeBSD.org
@@ -11,7 +12,7 @@ WWW=		https://github.com/MOschIT/jvmtop
 
 LICENSE=	GPLv2
 
-BUILD_DEPENDS=	maven38>0:devel/maven38
+BUILD_DEPENDS=	maven39>0:devel/maven39
 
 USES=		java
 USE_GITHUB=	yes
@@ -25,11 +26,13 @@ PLIST_FILES=	${JAVAJARDIR}/${PORTNAME}.jar \
 		${JAVAJARDIR}/lib/jopt-simple-4.5.jar \
 		bin/${PORTNAME}
 
+MAVEN_REPO_VERSION=	1
+
 post-extract:
-	@${TAR} -xf ${DISTDIR}/jvmtop-maven-repository-${GH_ACCOUNT}-${DISTVERSION}.tar.gz -C ${WRKSRC}
+	@${TAR} -xf ${DISTDIR}/jvmtop-maven-repository-${GH_ACCOUNT}-${MAVEN_REPO_VERSION}.tar.gz -C ${WRKSRC}
 
 do-build:
-	cd ${WRKSRC} && JAVA_HOME=${JAVA_HOME} ${LOCALBASE}/bin/mvn -e -o -Dmaven.repo.local=.m2/repository ${INSTALL}
+	cd ${WRKSRC} && JAVA_HOME=${JAVA_HOME} ${LOCALBASE}/bin/mvn -e --offline -Dmaven.repo.local=.m2/repository install
 
 do-install:
 	@${MKDIR} ${STAGEDIR}${JAVAJARDIR}
