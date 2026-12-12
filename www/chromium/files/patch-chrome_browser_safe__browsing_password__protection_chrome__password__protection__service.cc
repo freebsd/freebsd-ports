@@ -1,6 +1,6 @@
---- chrome/browser/safe_browsing/chrome_password_protection_service.cc.orig	2026-11-19 12:25:27 UTC
-+++ chrome/browser/safe_browsing/chrome_password_protection_service.cc
-@@ -1413,7 +1413,7 @@ std::string ChromePasswordProtectionService::GetOrgani
+--- chrome/browser/safe_browsing/password_protection/chrome_password_protection_service.cc.orig	2026-12-02 00:03:02 UTC
++++ chrome/browser/safe_browsing/password_protection/chrome_password_protection_service.cc
+@@ -1414,7 +1414,7 @@ std::string ChromePasswordProtectionService::GetOrgani
      ReusedPasswordAccountType password_type) const {
    if (base::FeatureList::IsEnabled(
            safe_browsing::kEnterprisePasswordReuseUiRefresh)) {

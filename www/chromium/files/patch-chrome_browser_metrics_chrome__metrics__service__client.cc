@@ -27,6 +27,21 @@
    metrics::structured::StructuredMetricsService::RegisterPrefs(registry);
  
  #if !BUILDFLAG(IS_CHROMEOS)
+@@ -697,12 +697,14 @@ void ChromeMetricsServiceClient::OnEnvironmentUpdate(s
+   // Updates the environment (system profile) for the crash reporter. Note that
+   // there is a window from startup to this point during which crash reports
+   // will not have an environment set.
++#if !BUILDFLAG(IS_BSD)
+   if (base::FeatureList::IsEnabled(
+           metrics::features::kSharedMemorySystemProfileMinidump)) {
+     metrics::WriteSystemProfileUserStream(*environment,
+                                           &crash_reporter::WriteUserStreamData);
+     return;
+   }
++#endif
+ 
+   // TODO(crbug.com/514425492): The old SystemProfile to crashpad sharing
+   // flow is deprecated and will be removed once
 @@ -797,7 +797,7 @@ void ChromeMetricsServiceClient::Initialize() {
          this, local_state);
    }

@@ -1,14 +1,14 @@
---- net/socket/udp_socket_unittest.cc.orig	2026-09-25 15:26:43 UTC
+--- net/socket/udp_socket_unittest.cc.orig	2026-12-02 00:03:02 UTC
 +++ net/socket/udp_socket_unittest.cc
-@@ -517,7 +517,7 @@ TEST_F(UDPSocketTest, PartialRecv) {
-   EXPECT_EQ(second_packet, received);
- }
- 
--#if BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_ANDROID)
-+#if BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)
+@@ -520,7 +520,7 @@ TEST_F(UDPSocketTest, PartialRecv) {
+ // Verifies that two `UDPServerSocket` instances listening on `0.0.0.0` with
+ // `AllowAddressReuse()` and `AllowBroadcast()` both receive packets sent to the
+ // loopback broadcast address `127.255.255.255`.
+-#if BUILDFLAG(IS_APPLE)
++#if BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_BSD)
  // - MacOS: requires root permissions on OSX 10.7+.
- // - Android: devices attached to testbots don't have default network, so
- // broadcasting to 255.255.255.255 returns error -109 (Address not reachable).
+ #define MAYBE_LocalBroadcast DISABLED_LocalBroadcast
+ #else
 @@ -829,7 +829,7 @@ TEST_F(UDPSocketTest, ClientSetDoNotFragment) {
      EXPECT_THAT(rv, IsOk());
  

@@ -1,4 +1,4 @@
---- remoting/host/peer_connection_process_main.cc.orig	2026-09-25 15:26:43 UTC
+--- remoting/host/peer_connection_process_main.cc.orig	2026-12-02 00:03:02 UTC
 +++ remoting/host/peer_connection_process_main.cc
 @@ -26,7 +26,7 @@
  #include "base/files/file_descriptor_watcher_posix.h"
@@ -6,10 +6,10 @@
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- #include <memory>
+ #include <unistd.h>
  
- #include "base/logging.h"
-@@ -83,7 +83,7 @@ int PeerConnectionProcessMain() {
+ #include <memory>
+@@ -152,7 +152,7 @@ int PeerConnectionProcessMain() {
      return kInitializationFailed;
    }
  
