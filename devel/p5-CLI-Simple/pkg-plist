@@ -6,11 +6,17 @@ bin/create-modulino
 %%SITE_PERL%%/CLI/Simple/Helpers.pm
 %%SITE_PERL%%/CLI/Simple/Migrate.pm
 %%SITE_PERL%%/CLI/Simple/Modulino.pm
+%%SITE_PERL%%/CLI/Simple/Options.pm
 %%SITE_PERL%%/CLI/Simple/Scaffold.pm
 %%SITE_PERL%%/CLI/Simple/Shell.pm
+%%SITE_PERL%%/CLI/Simple/TempDir.pm
+%%SITE_PERL%%/CLI/Simple/TempFile.pm
 %%SITE_PERL%%/CLI/Simple/Utils.pm
 %%PERL5_MAN3%%/CLI::Simple.3.gz
 %%PERL5_MAN3%%/CLI::Simple::Constants.3.gz
 %%PERL5_MAN3%%/CLI::Simple::Modulino.3.gz
+%%PERL5_MAN3%%/CLI::Simple::Options.3.gz
 %%PERL5_MAN3%%/CLI::Simple::Shell.3.gz
+%%PERL5_MAN3%%/CLI::Simple::TempDir.3.gz
+%%PERL5_MAN3%%/CLI::Simple::TempFile.3.gz
 %%PERL5_MAN3%%/CLI::Simple::Utils.3.gz
