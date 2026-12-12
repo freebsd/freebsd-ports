@@ -267,7 +267,7 @@ NAXSI_BUILD_DEPENDS=	nginx-module-naxsi>0:www/nginx-module-naxsi
 WRKSRC_naxsi=		${WRKDIR}/naxsi
 NAXSI_VARS=		DSO_EXTMODS+=naxsi NAXSI_SUBDIR=/naxsi_src
 
-NJS_BUILD_DEPENDS=	nginx-module-njs>=1.0.1:www/nginx-module-njs
+NJS_BUILD_DEPENDS=	nginx-module-njs>0:www/nginx-module-njs
 WRKSRC_njs=		${WRKDIR}/njs
 NJS_VARS=		DSO_EXTMODS+=njs NJS_SUBDIR=/nginx
 NJS_IMPLIES=		STREAM
