@@ -1,5 +1,5 @@
 PORTNAME=	google-cloud-env
-PORTVERSION=	2.4.2
+PORTVERSION=	2.4.3
 CATEGORIES=	net rubygems
 MASTER_SITES=	RG
 
