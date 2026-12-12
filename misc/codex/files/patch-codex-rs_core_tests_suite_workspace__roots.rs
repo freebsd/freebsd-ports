@@ -1,4 +1,4 @@
---- codex-rs/core/tests/suite/workspace_roots.rs.orig	2026-10-05 17:16:58 UTC
+--- codex-rs/core/tests/suite/workspace_roots.rs.orig	2026-12-11 02:33:27 UTC
 +++ codex-rs/core/tests/suite/workspace_roots.rs
 @@ -75,7 +75,7 @@ fn command_arguments(path: &str, contents: &str) -> Re
  

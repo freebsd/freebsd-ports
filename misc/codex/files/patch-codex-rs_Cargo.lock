@@ -1,6 +1,6 @@
---- codex-rs/Cargo.lock.orig	2026-12-02 01:08:25 UTC
+--- codex-rs/Cargo.lock.orig	2026-12-11 09:25:08 UTC
 +++ codex-rs/Cargo.lock
-@@ -7950,15 +7950,6 @@ checksum = "42703706b716c37f96a77aea830392ad231f44c9e9
+@@ -8115,15 +8115,6 @@ checksum = "42703706b716c37f96a77aea830392ad231f44c9e9
  checksum = "42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c"
  
  [[package]]
@@ -16,7 +16,7 @@
  name = "fslock"
  version = "0.2.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
-@@ -9974,9 +9965,9 @@ name = "inotify"
+@@ -10139,9 +10130,9 @@ name = "inotify"
  
  [[package]]
  name = "inotify"
@@ -28,7 +28,7 @@
  dependencies = [
   "bitflags 2.13.1",
   "inotify-sys",
-@@ -9985,9 +9976,9 @@ name = "inotify-sys"
+@@ -10150,9 +10141,9 @@ name = "inotify-sys"
  
  [[package]]
  name = "inotify-sys"
@@ -40,7 +40,7 @@
  dependencies = [
   "libc",
  ]
-@@ -10365,9 +10356,9 @@ name = "kqueue"
+@@ -10546,9 +10537,9 @@ name = "kqueue"
  
  [[package]]
  name = "kqueue"
@@ -52,7 +52,7 @@
  dependencies = [
   "kqueue-sys",
   "libc",
-@@ -10375,11 +10366,11 @@ name = "kqueue-sys"
+@@ -10556,11 +10547,11 @@ name = "kqueue-sys"
  
  [[package]]
  name = "kqueue-sys"
@@ -67,7 +67,7 @@
   "libc",
  ]
  
-@@ -11066,27 +11057,29 @@ name = "notify"
+@@ -11259,27 +11250,29 @@ name = "notify"
  
  [[package]]
  name = "notify"
@@ -103,7 +103,7 @@
  dependencies = [
   "bitflags 2.13.1",
  ]
-@@ -11415,6 +11408,16 @@ dependencies = [
+@@ -11629,6 +11622,16 @@ dependencies = [
  ]
  
  [[package]]
@@ -120,25 +120,7 @@
  name = "objc2-core-text"
  version = "0.3.2"
  source = "registry+https://github.com/rust-lang/crates.io-index"
-@@ -12750,7 +12753,7 @@ dependencies = [
-  "once_cell",
-  "socket2 0.6.3",
-  "tracing",
-- "windows-sys 0.59.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -12763,7 +12766,7 @@ dependencies = [
-  "libc",
-  "log",
-  "socket2 0.6.3",
-- "windows-sys 0.59.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -18381,6 +18384,12 @@ checksum = "66fee0b777b0f5ac1c69bb06d361268faafa61cd46
+@@ -18646,6 +18649,12 @@ checksum = "66fee0b777b0f5ac1c69bb06d361268faafa61cd46
  version = "0.13.6"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "66fee0b777b0f5ac1c69bb06d361268faafa61cd4682ae064a171c16c433e9e4"

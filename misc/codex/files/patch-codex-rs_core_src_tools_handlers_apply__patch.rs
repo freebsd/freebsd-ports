@@ -1,14 +1,14 @@
---- codex-rs/core/src/tools/handlers/apply_patch.rs.orig	2026-11-18 02:28:28 UTC
+--- codex-rs/core/src/tools/handlers/apply_patch.rs.orig	2026-12-11 02:33:27 UTC
 +++ codex-rs/core/src/tools/handlers/apply_patch.rs
-@@ -48,6 +48,7 @@ use codex_exec_server::ExecutorFileSystem;
+@@ -50,6 +50,7 @@ use codex_async_utils::OrCancelExt;
  use codex_apply_patch::Hunk;
  use codex_apply_patch::StreamingPatchParser;
- use codex_exec_server::ExecutorFileSystem;
+ use codex_async_utils::OrCancelExt;
 +use codex_exec_server::FileSystemSandboxContext;
  use codex_features::Feature;
  use codex_protocol::models::AdditionalPermissionProfile;
  use codex_protocol::models::FileSystemPermissions;
-@@ -63,6 +64,23 @@ const APPLY_PATCH_ARGUMENT_DIFF_BUFFER_INTERVAL: Durat
+@@ -65,6 +66,23 @@ const APPLY_PATCH_ARGUMENT_DIFF_BUFFER_INTERVAL: Durat
  
  const APPLY_PATCH_ARGUMENT_DIFF_BUFFER_INTERVAL: Duration = Duration::from_millis(500);
  
@@ -32,28 +32,24 @@
  /// Handles freeform `apply_patch` requests and routes verified patches to the
  /// selected environment filesystem.
  #[derive(Default)]
-@@ -456,7 +474,8 @@ pub(crate) async fn prepare_intercepted_patch(
-     step_context: &StepContext,
- ) -> Result<Option<ApplyPatchRequest>, FunctionCallError> {
-     let sandbox = turn_environment.sandbox_context(/*additional_permissions*/ None);
--    match codex_apply_patch::maybe_parse_apply_patch_verified(command, cwd, fs, Some(&sandbox))
+@@ -526,8 +544,9 @@ pub(crate) async fn prepare_intercepted_patch(
+         .turn
+         .granted_permissions(&turn_environment.selection.environment_id);
+     let sandbox = turn_environment.sandbox_context(grants);
 +    let verification_sandbox = apply_patch_file_system_sandbox(&turn_environment, Some(&sandbox));
-+    match codex_apply_patch::maybe_parse_apply_patch_verified(command, cwd, fs, verification_sandbox)
-         .await
-     {
-         codex_apply_patch::MaybeApplyPatchVerified::Body(changes) => {
-@@ -490,11 +509,13 @@ pub(crate) async fn prepare_patch_request(
-     };
+     let (patch_cwd, physical_cwd) =
+-        codex_apply_patch::checked_patch_cwd(cwd, workdir.as_deref(), fs.as_ref(), Some(&sandbox))
++        codex_apply_patch::checked_patch_cwd(cwd, workdir.as_deref(), fs.as_ref(), verification_sandbox)
+             .await
+             .map_err(patch_verification_error)?;
+     let hook_use_id = uuid::Uuid::now_v7().to_string();
+@@ -608,7 +627,8 @@ async fn prepare_parsed_patch(
+ ) -> Result<ApplyPatchRequest, FunctionCallError> {
      let fs = turn_environment.environment().get_filesystem();
      let sandbox = turn_environment.sandbox_context(/*additional_permissions*/ None);
-+    let verification_sandbox =
-+        apply_patch_file_system_sandbox(turn_environment, Some(&sandbox));
-     match codex_apply_patch::verify_apply_patch_args(
-         args,
-         turn_environment.cwd(),
-         fs.as_ref(),
--        Some(&sandbox),
-+	verification_sandbox,
-     )
-     .await
-     {
+-    let action = codex_apply_patch::verify_apply_patch_args(args, cwd, fs.as_ref(), Some(&sandbox))
++    let verification_sandbox = apply_patch_file_system_sandbox(turn_environment, Some(&sandbox));
++    let action = codex_apply_patch::verify_apply_patch_args(args, cwd, fs.as_ref(), verification_sandbox)
+         .await
+         .map_err(patch_verification_error)?;
+     prepare_verified_patch(action, turn_environment.clone(), step_context)

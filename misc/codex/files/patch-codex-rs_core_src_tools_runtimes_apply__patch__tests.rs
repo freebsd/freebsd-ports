@@ -1,6 +1,6 @@
---- codex-rs/core/src/tools/runtimes/apply_patch_tests.rs.orig	2026-11-19 23:07:36 UTC
+--- codex-rs/core/src/tools/runtimes/apply_patch_tests.rs.orig	2026-12-11 02:33:27 UTC
 +++ codex-rs/core/src/tools/runtimes/apply_patch_tests.rs
-@@ -51,6 +51,15 @@ fn test_turn_environment(environment_id: &str) -> crat
+@@ -52,6 +52,15 @@ fn test_turn_environment(environment_id: &str) -> crat
      )
  }
  

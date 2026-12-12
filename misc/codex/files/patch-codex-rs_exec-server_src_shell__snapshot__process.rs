@@ -1,4 +1,4 @@
---- codex-rs/exec-server/src/shell_snapshot_process.rs.orig	2026-10-09 19:40:23 UTC
+--- codex-rs/exec-server/src/shell_snapshot_process.rs.orig	2026-12-11 02:33:27 UTC
 +++ codex-rs/exec-server/src/shell_snapshot_process.rs
 @@ -51,7 +51,7 @@ impl SnapshotCapture {
                  if unsafe {

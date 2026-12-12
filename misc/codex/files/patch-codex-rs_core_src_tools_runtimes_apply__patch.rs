@@ -1,4 +1,4 @@
---- codex-rs/core/src/tools/runtimes/apply_patch.rs.orig	2026-11-19 23:07:36 UTC
+--- codex-rs/core/src/tools/runtimes/apply_patch.rs.orig	2026-12-11 02:33:27 UTC
 +++ codex-rs/core/src/tools/runtimes/apply_patch.rs
 @@ -5,6 +5,7 @@ use crate::session::turn_context::TurnEnvironment;
  //! sandboxing enforced by the explicit filesystem sandbox context.

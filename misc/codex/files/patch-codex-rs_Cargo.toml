@@ -1,6 +1,6 @@
---- codex-rs/Cargo.toml.orig	2026-12-02 01:08:25 UTC
+--- codex-rs/Cargo.toml.orig	2026-12-11 02:33:27 UTC
 +++ codex-rs/Cargo.toml
-@@ -448,7 +448,7 @@ mxc-sdk = { git = "https://github.com/microsoft/mxc", 
+@@ -458,7 +458,7 @@ mxc-sdk = { git = "https://github.com/microsoft/mxc", 
  mime_guess = "2.0.5"
  multimap = "0.10.0"
  mxc-sdk = { git = "https://github.com/microsoft/mxc", rev = "c66201839d63cae2239db5e92f1f1d6076cf5181" }
