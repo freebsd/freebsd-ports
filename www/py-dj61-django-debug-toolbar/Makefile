@@ -1,5 +1,5 @@
 PORTNAME=	django-debug-toolbar
-DISTVERSION=	8.0.0
+DISTVERSION=	9.0.0
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}dj61-
@@ -10,8 +10,11 @@ COMMENT=	Configurable set of panels to display debug information
 WWW=		https://django-debug-toolbar.readthedocs.io/en/latest/ \
 		https://github.com/django-commons/django-debug-toolbar
 
-LICENSE=	BSD3CLAUSE
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE=	BSD-3-Clause OFL-1.1
+LICENSE_COMB=	multi
+LICENSE_FILE_BSD-3-Clause=	${WRKSRC}/LICENSE
+LICENSE_FILE_OFL-1.1=	${WRKSRC}/debug_toolbar/static/debug_toolbar/fonts/OFL-Geist.txt
+
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatchling>=0:devel/py-hatchling@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}django61>=5.2:www/py-django61@${PY_FLAVOR} \
