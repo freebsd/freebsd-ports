@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2026-11-24 23:43:47 UTC
+--- pyproject.toml.orig	2026-12-04 01:31:56 UTC
 +++ pyproject.toml
 @@ -1,5 +1,5 @@
  [build-system]
@@ -29,7 +29,7 @@
 +    'azure-appconfiguration>=1.10.0b1',
 +    'azure-ai-projects>=1.0.0',
 +    'azure-batch>=15.0.0b1',
-     'azure-cli-core==2.94.0',
+     'azure-cli-core==2.94.1',
 -    'azure-cosmos~=3.0,>=3.0.2',
 -    'azure-data-tables==12.4.0',
 +    'azure-cosmos>=3.0.2',
@@ -224,7 +224,7 @@
      # Even though knack already depends on tabulate, profile module directly uses it for interactive subscription
      # selection
      'tabulate',
-     'urllib3',
+     'urllib3>=2.8.0',
 -    'websocket-client~=1.8.0',
 -    'xmltodict~=0.12',
 +    'websocket-client>=1.8.0',
