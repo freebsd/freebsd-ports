@@ -1,5 +1,5 @@
 PORTNAME=	shtab
-PORTVERSION=	1.13.0
+PORTVERSION=	1.14.1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI \
 		https://github.com/iterative/shtab/releases/download/v${PORTVERSION}/
