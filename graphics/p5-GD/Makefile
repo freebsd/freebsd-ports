@@ -1,5 +1,5 @@
 PORTNAME=	GD
-PORTVERSION=	2.91
+PORTVERSION=	2.92
 CATEGORIES=	graphics perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:RURBAN
@@ -15,8 +15,8 @@ LICENSE_COMB=	dual
 BUILD_DEPENDS=	p5-ExtUtils-PkgConfig>=0:devel/p5-ExtUtils-PkgConfig \
 		p5-File-Which>=0:sysutils/p5-File-Which
 LIB_DEPENDS=	libgd.so:graphics/gd
-TEST_DEPENDS=	p5-Test-NoWarnings>=1.00:devel/p5-Test-NoWarnings
 RUN_DEPENDS=	p5-File-Which>=0:sysutils/p5-File-Which
+TEST_DEPENDS=	p5-Test-NoWarnings>=1.00:devel/p5-Test-NoWarnings
 
 USES=		perl5
 USE_PERL5=	configure
