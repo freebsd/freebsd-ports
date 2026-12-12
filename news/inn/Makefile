@@ -62,8 +62,10 @@ CONFIG_FILES+=	actsync.cfg actsync.ign buffindexed.conf control.ctl \
 		send-uucp.cf storage.conf subscriptions
 
 .if ${BRANCH:U} == 2.8
+SITE_RULES=	rules.mk.in
 PLIST_SUB+=	SNAPSHOT=""
 .else
+SITE_RULES=	Makefile
 PLIST_SUB+=	SNAPSHOT="@comment "
 .endif
 PLIST_SUB+=	ETCFILES="${CONFIG_FILES}" \
@@ -161,7 +163,7 @@ GID?=		${.MAKE.GID}
 
 post-patch:
 	@${REINPLACE_CMD} -E 's!\$$[{(]PATHETC[})]!${EXAMPLESDIR}!g' \
-	                  ${WRKSRC}/site/Makefile
+	                  ${WRKSRC}/site/${SITE_RULES}
 .if ${PORT_OPTIONS:MBERKELEYDB}
 	@${REINPLACE_CMD} -e 's!-ldb!-ldb-${BDB_VER}!' ${WRKSRC}/configure
 .endif
