@@ -1,6 +1,5 @@
 PORTNAME=	haproxy
-DISTVERSION=	2.8.32
-PORTREVISION=	1
+DISTVERSION=	2.8.33
 CATEGORIES=	net www
 PKGNAMESUFFIX=	28
 MASTER_SITES=	http://www.haproxy.org/download/2.8/src/
