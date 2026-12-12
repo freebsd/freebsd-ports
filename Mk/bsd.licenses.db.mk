@@ -83,10 +83,11 @@ _LICENSE_LIST+= NONE
 # deprecated alias, so nothing here steers a new port toward a spelling SPDX
 # itself no longer recommends.
 #
-# 3 of these are SPDX *exceptions* (used as "<license> WITH <exception>" in
+# 4 of these are SPDX *exceptions* (used as "<license> WITH <exception>" in
 # a real SPDX expression), not standalone licenses on their own;
-# GCC-exception-3.1, Independent-modules-exception, cryptsetup-OpenSSL-
-# exception. This framework has no WITH-expression support, so they are
+# Classpath-exception-2.0, GCC-exception-3.1, Independent-modules-exception,
+# cryptsetup-OpenSSL-exception. This framework has no WITH-expression
+# support, so they are
 # registered here as plain standalone LICENSE= tokens like everything else;
 # flagged individually below so nobody mistakes one for a complete license
 # grant by itself.
@@ -114,7 +115,7 @@ _LICENSE_SPDX_LIST+= \
 				GPL-2.0-only GPL-2.0-or-later GPL-3.0-only GPL-3.0-or-later LGPL-2.0-or-later \
 				LGPL-2.0-only LGPL-2.1-only LGPL-2.1-or-later LGPL-3.0-only LGPL-3.0-or-later \
 				GFDL-1.2-or-later GFDL-1.3-invariants-or-later GFDL-1.3-no-invariants-or-later \
-				GCC-exception-3.1
+				Classpath-exception-2.0 GCC-exception-3.1
 
 # BSD family (SPDX variants)
 _LICENSE_SPDX_LIST+= \
@@ -165,7 +166,7 @@ _LICENSE_SPDX_LIST+= \
 
 # Vendor/project-specific named licenses
 _LICENSE_SPDX_LIST+= \
-				Adobe-Utopia Aladdin Artistic-dist bzip2-1.0.6 \
+				Adobe-Utopia Aladdin Artistic-dist Bitstream-Vera bzip2-1.0.6 \
 				CC-PDDC CFITSIO checkmk CMU-Mach \
 				cryptsetup-OpenSSL-exception curl DocBook-XML dtoa \
 				GD HDF5 Hippocratic-2.1 ICU \
@@ -249,6 +250,9 @@ _LICENSE_GROUPS_GFDL-1.3-invariants-or-later= # empty
 
 _LICENSE_NAME_GFDL-1.3-no-invariants-or-later= GNU Free Documentation License v1.3 or later - no invariants
 _LICENSE_GROUPS_GFDL-1.3-no-invariants-or-later= # empty
+
+_LICENSE_NAME_Classpath-exception-2.0=	Classpath exception 2.0  # SPDX exception, used as "<license> WITH ${this}"
+_LICENSE_GROUPS_Classpath-exception-2.0=	# empty
 
 _LICENSE_NAME_GCC-exception-3.1= GCC Runtime Library exception 3.1  # SPDX exception, used as "<license> WITH ${this}"
 _LICENSE_GROUPS_GCC-exception-3.1= # empty
@@ -572,6 +576,9 @@ _LICENSE_GROUPS_Aladdin= # empty
 
 _LICENSE_NAME_Artistic-dist= Artistic License 1.0 (dist)
 _LICENSE_GROUPS_Artistic-dist= # empty
+
+_LICENSE_NAME_Bitstream-Vera=	Bitstream Vera Font License
+_LICENSE_GROUPS_Bitstream-Vera=	# empty
 
 _LICENSE_NAME_bzip2-1.0.6= bzip2 and libbzip2 License v1.0.6
 _LICENSE_GROUPS_bzip2-1.0.6= # empty
