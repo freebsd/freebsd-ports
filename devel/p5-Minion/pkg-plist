@@ -13,6 +13,7 @@
 %%SITE_PERL%%/Minion/Worker.pm
 %%SITE_PERL%%/Mojolicious/Plugin/Minion.pm
 %%SITE_PERL%%/Mojolicious/Plugin/Minion/Admin.pm
+%%SITE_PERL%%/Mojolicious/Plugin/Minion/resources/public/minion/app/assets/DSEG7Classic-Regular.woff2
 %%SITE_PERL%%/Mojolicious/Plugin/Minion/resources/public/minion/app/assets/fa-brands-400.woff2
 %%SITE_PERL%%/Mojolicious/Plugin/Minion/resources/public/minion/app/assets/fa-regular-400.woff2
 %%SITE_PERL%%/Mojolicious/Plugin/Minion/resources/public/minion/app/assets/fa-solid-900.woff2
