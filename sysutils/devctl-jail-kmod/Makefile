@@ -1,5 +1,6 @@
 PORTNAME=	devctl-jail-kmod
 DISTVERSION=	g20230518
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	bofh@FreeBSD.org
@@ -9,9 +10,6 @@ LICENSE=	BSD-2-Clause BSD-3-Clause
 LICENSE_COMB= multi
 LICENSE_FILE_BSD-2-Clause=    ${WRKSRC}/devctl.h
 LICENSE_FILE_BSD-3-Clause=    ${WRKSRC}/LICENSE
-
-BROKEN_FreeBSD_15=	fails to build: sys/vnode.h requires the generated vnode_if.h
-BROKEN_FreeBSD_16=	fails to build: sys/vnode.h requires the generated vnode_if.h
 
 USES=	kmod uidfix
 USE_GITHUB=	yes
