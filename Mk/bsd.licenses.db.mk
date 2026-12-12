@@ -131,7 +131,7 @@ _LICENSE_SPDX_LIST+= \
 				MIT-0 MIT-advertising MIT-Festival MIT-Khronos-old \
 				MIT-Modern-Variant MIT-open-group MIT-STK MIT-testregex \
 				X11 X11-distribute-modifications-variant X11-swapped Xdebug-1.03 \
-				Xnet HPND-MIT-disclaimer HPND-Netrek HPND-sell-MIT-disclaimer-xserver \
+				Xnet HPND HPND-MIT-disclaimer HPND-Netrek HPND-sell-MIT-disclaimer-xserver \
 				HPND-sell-variant HPND-UC-export-US
 
 # Artistic family (SPDX)
@@ -379,6 +379,9 @@ _LICENSE_GROUPS_Xdebug-1.03= # empty
 
 _LICENSE_NAME_Xnet=	X.Net License
 _LICENSE_GROUPS_Xnet=	OSI
+
+_LICENSE_NAME_HPND=	Historical Permission Notice and Disclaimer
+_LICENSE_GROUPS_HPND=	FSF OSI
 
 _LICENSE_NAME_HPND-MIT-disclaimer= Historical Permission Notice and Disclaimer with MIT disclaimer
 _LICENSE_GROUPS_HPND-MIT-disclaimer= # empty
