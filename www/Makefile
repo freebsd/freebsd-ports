@@ -276,6 +276,7 @@
     SUBDIR += h2o
     SUBDIR += habari
     SUBDIR += hedgedoc
+    SUBDIR += heimdall-dashboard
     SUBDIR += hiawatha
     SUBDIR += hiawatha-monitor
     SUBDIR += homepage

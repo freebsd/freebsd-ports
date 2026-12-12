@@ -1,0 +1,42 @@
+[
+{ type: install
+  message: <<EOM
+Heimdall is installed in %%WWWDIR%%. Point your web server at the
+public/ directory and hand PHP requests to php-fpm, for example with nginx:
+
+    server {
+        listen 80;
+        server_name heimdall.example.org;
+        root %%WWWDIR%%/public;
+        index index.php;
+        client_max_body_size 8m;
+
+        location / {
+            try_files $uri $uri/ /index.php?$query_string;
+        }
+
+        location = /index.php {
+            fastcgi_pass 127.0.0.1:9000;
+            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+            include fastcgi_params;
+        }
+    }
+
+Settings live in %%WWWDIR%%/.env. On the first request Heimdall
+generates its application key there and creates its SQLite database.
+The database, uploaded icons and logs are kept in %%DBDIR%%.
+
+Set APP_URL and TRUSTED_HOSTS in the .env file to the name the dashboard
+is reached under.
+
+The admin user has no password after installation, so anybody who can
+reach the dashboard can change it. Set a password right after the first
+login, or restrict access in the web server.
+
+Heimdall refuses to download icons or look up sites on private
+addresses. If you add tiles for services on your local network that
+way, set ALLOW_INTERNAL_REQUESTS=true in the .env file, but only if
+the dashboard is not reachable from the internet.
+EOM
+}
+]
