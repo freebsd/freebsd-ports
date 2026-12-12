@@ -1,3 +1,49 @@
+  <vuln vid="d1c671bd-f5f6-11f1-a9e4-f13060287c8f">
+    <topic>py-multidict -- reference leak in items-view union and subtraction</topic>
+    <affects>
+      <package>
+	<name>py311-multidict</name>
+	<name>py312-multidict</name>
+	<name>py313-multidict</name>
+	<name>py313t-multidict</name>
+	<name>py314-multidict</name>
+	<name>py314t-multidict</name>
+	<name>py315-multidict</name>
+	<range><ge>6.7.0</ge><lt>6.9.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The multidict developers report:</p>
+	<blockquote cite="https://github.com/aio-libs/multidict/security/advisories/GHSA-54p9-h82j-f925">
+	  <p>A reference leak in the items-view union and subtraction
+	    operators of aio-libs/multidict 6.7.0 through 6.9.0 (C extension)
+	    lets a remote client drive unbounded, unreclaimable memory growth
+	    by having each operand element leak one key-identity object and
+	    one value object. The reflected-union path (operand | d.items(),
+	    multidict_itemsview_or2_impl) and the subtraction path
+	    (d.items() - operand, multidict_itemsview_sub1_impl) parse each
+	    element into new strong references but release only the tuple
+	    wrapper, never the identity and value. Servers in the aio-libs
+	    stack build these views over attacker-supplied HTTP headers and
+	    query strings, so the operand size is under remote control.
+	    Forced garbage collection does not recover the leaked objects, so
+	    resident memory rises monotonically until the process is
+	    killed.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-104874</cvename>
+      <url>https://github.com/aio-libs/multidict/security/advisories/GHSA-54p9-h82j-f925</url>
+      <url>https://nvd.nist.gov/vuln/detail/cve-2026-104874</url>
+    </references>
+    <dates>
+      <discovery>2026-09-21</discovery>
+      <entry>2026-12-24</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="dcf0a421-ff9e-11f1-a7ce-5404a68ad561">
     <topic>traefik -- Multiple vulnerabilities</topic>
     <affects>
