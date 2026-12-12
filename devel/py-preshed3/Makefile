@@ -1,5 +1,5 @@
 PORTNAME=	preshed
-PORTVERSION=	3.0.15
+PORTVERSION=	3.0.16
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI \
 		https://github.com/explosion/preshed/releases/download/release-v${PORTVERSION}/
