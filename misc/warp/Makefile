@@ -1,11 +1,12 @@
 PORTNAME=	warp
 DISTVERSIONPREFIX=	v
-PORTVERSION=	0.2026.11.11.14.46
+PORTVERSION=	0.2026.12.09.04.05
 CATEGORIES=	misc devel x11
 
 MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Open agentic development environment born from the terminal
-WWW=		https://warp.dev/
+WWW=		https://warp.dev/ \
+		https://github.com/warpdotdev/warp
 
 LICENSE=		AGPLv3 MIT
 LICENSE_COMB=		dual
@@ -38,7 +39,7 @@ USE_GL=		egl
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	warpdotdev
-GH_TAGNAME=	2b2ed236f087b47b463f1cd55598485dd7965338
+GH_TAGNAME=	7c3f1f9e7850e430c13d478f3bd73f0826c24829
 
 SHEBANG_FILES=	script/prepare_bundled_resources
 SHEBANG_REGEX=	./resources/bundled/.*/.*.py
