@@ -1,5 +1,5 @@
 PORTNAME=	signet
-PORTVERSION=	0.22.2
+PORTVERSION=	0.22.4
 CATEGORIES=	security rubygems
 MASTER_SITES=	RG
 
@@ -12,7 +12,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	rubygem-addressable>=2.8<3:www/rubygem-addressable \
 		rubygem-faraday>=0.17.5<3.0:www/rubygem-faraday \
-		rubygem-jwt>=1.5<4.0:www/rubygem-jwt
+		rubygem-jwt>=2.2.2<4.0:www/rubygem-jwt
 
 USES=		gem
 
