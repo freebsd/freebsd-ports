@@ -1,5 +1,6 @@
 PORTNAME=	slump
-PORTVERSION=	0.003.02
+DISTVERSION=	0.003.02
+PORTREVISION=	1
 CATEGORIES=	games
 MASTER_SITES=	http://www.samiam.org/slump/old/slump/
 
@@ -8,6 +9,9 @@ COMMENT=	Fork of SLIGE that is optimized for making FreeDoom maps
 WWW=		https://www.samiam.org/slump.html
 
 LICENSE=	GPLv2+
+
+DEPRECATED=	Crashes on every run (pointer truncation), upstream retired in favour of OBLIGE forks, use games/oblige instead
+EXPIRATION_DATE=2026-01-12
 
 USES=	tar:bzip2
 
