@@ -1,9 +1,8 @@
 PORTNAME?=	x3270
-PORTVERSION=	4.5
-PORTREVISION=	1
+DISTVERSION=	4.5.6
 CATEGORIES?=	x11 net
-MASTER_SITES=	http://x3270.bgp.nu/download/04.05/
-DISTFILES=	suite3270-${PORTVERSION}ga5-src.tgz
+MASTER_SITES=	https://x3270.bgp.nu/download/04.05/
+DISTNAME=	suite3270-${DISTVERSION:R}ga${DISTVERSION:E}-src
 
 MAINTAINER=	kbowling@FreeBSD.org
 COMMENT?=	3270 Terminal emulator
@@ -14,7 +13,7 @@ LICENSE=	BSD3CLAUSE
 BUILD_DEPENDS=	tclsh:lang/tcl-wrapper
 LIB_DEPENDS=	libexpat.so:textproc/expat2
 
-USES=			cpe gmake iconv python:build readline shebangfix tcl
+USES=			cpe gmake iconv python:build readline shebangfix tar:tgz tcl
 CPE_VENDOR=		paul_mattes
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS=		--enable-unix
@@ -29,7 +28,7 @@ CONFLICTS_INSTALL?=	c3270
 
 SUB_FILES=	pkg-message
 
-WRKSRC=		${WRKDIR}/suite3270-${PORTVERSION}
+WRKSRC=		${WRKDIR}/suite3270-${DISTVERSION:R}
 
 PORTEXAMPLES=	*
 
