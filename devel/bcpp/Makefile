@@ -1,5 +1,5 @@
 PORTNAME=	bcpp
-DISTVERSION=	20250914
+DISTVERSION=	20261127
 CATEGORIES=	devel
 MASTER_SITES=	https://invisible-mirror.net/archives/${PORTNAME}/
 
@@ -7,7 +7,7 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Utility similar to indent for C++ code
 WWW=		https://invisible-island.net/bcpp/bcpp.html
 
-LICENSE=	MIT
+LICENSE=	X11-distribute-modifications-variant
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		tar:tgz
