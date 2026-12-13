@@ -1,0 +1,12 @@
+DFU Buddy is a cross-platform GUI utility
+for performing firmware upgrades on embedded devices via USB.
+
+It is based on the DFU standard USB Device Firmware Upgrade Specification,
+Revision 1.1,
+published by the USB Implementers Forum and
+supports the DfuSe extensions by STMicroelectronics.
+
+Operation is designed to be simple and straightforward for non-expert users.
+Therefore, a number of more advanced (and potentially dangerous) features
+are not provided. If you need these and you know what you're doing,
+use a tool like dfu-util.
