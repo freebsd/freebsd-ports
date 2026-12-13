@@ -27,6 +27,8 @@ LDFLAGS+=	-s
 
 TEST_ENV=	PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 
-PLIST_SUB=	VER=${PORTVERSION}
+post-install: # dist-info contents differ between setuptools versions (licenses/ subdirectory)
+	@cd ${STAGEDIR}${PREFIX} && ${FIND} ${PYTHON_SITELIBDIR:S|^${PREFIX}/||}/*.dist-info \
+		-type f >> ${TMPPLIST}
 
 .include <bsd.port.mk>
