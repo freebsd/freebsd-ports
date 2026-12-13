@@ -336,7 +336,9 @@ FreeCAD/Mod/BIM/bimtests/TestArchWall.py
 FreeCAD/Mod/BIM/bimtests/TestArchWallGui.py
 FreeCAD/Mod/BIM/bimtests/TestArchWindow.py
 FreeCAD/Mod/BIM/bimtests/TestArchWindowGui.py
+FreeCAD/Mod/BIM/bimtests/TestBimNudgeGui.py
 FreeCAD/Mod/BIM/bimtests/TestBimTrimexGui.py
+FreeCAD/Mod/BIM/bimtests/TestIfcExportImport2D.py
 FreeCAD/Mod/BIM/bimtests/TestNativeIfc.py
 FreeCAD/Mod/BIM/bimtests/TestNativeIfcGui.py
 FreeCAD/Mod/BIM/bimtests/TestWebGLExport.py
@@ -437,6 +439,7 @@ FreeCAD/Mod/CAM/CAMTests/TestMassoG3Post.py
 FreeCAD/Mod/CAM/CAMTests/TestOpenSBPPost.py
 FreeCAD/Mod/CAM/CAMTests/TestPathAdaptive.py
 FreeCAD/Mod/CAM/CAMTests/TestPathCommandAnnotations.py
+FreeCAD/Mod/CAM/CAMTests/TestPathCommandToolAxis.py
 FreeCAD/Mod/CAM/CAMTests/TestPathCore.py
 FreeCAD/Mod/CAM/CAMTests/TestPathCustom.py
 FreeCAD/Mod/CAM/CAMTests/TestPathDepthParams.py
@@ -459,6 +462,7 @@ FreeCAD/Mod/CAM/CAMTests/TestPathHelixGenerator.py
 FreeCAD/Mod/CAM/CAMTests/TestPathHelpers.py
 FreeCAD/Mod/CAM/CAMTests/TestPathJobModelLinks.py
 FreeCAD/Mod/CAM/CAMTests/TestPathJobRemove.py
+FreeCAD/Mod/CAM/CAMTests/TestPathJobZero.py
 FreeCAD/Mod/CAM/CAMTests/TestPathLanguage.py
 FreeCAD/Mod/CAM/CAMTests/TestPathLeadInOutGenerator.py
 FreeCAD/Mod/CAM/CAMTests/TestPathLog.py
@@ -502,11 +506,14 @@ FreeCAD/Mod/CAM/CAMTests/TestPathToolChangeGenerator.py
 FreeCAD/Mod/CAM/CAMTests/TestPathToolController.py
 FreeCAD/Mod/CAM/CAMTests/TestPathToolDocObject.py
 FreeCAD/Mod/CAM/CAMTests/TestPathToolDocumentObjectEditorWidget.py
+FreeCAD/Mod/CAM/CAMTests/TestPathToolHolder.py
 FreeCAD/Mod/CAM/CAMTests/TestPathToolLibrary.py
 FreeCAD/Mod/CAM/CAMTests/TestPathToolLibrarySerializer.py
 FreeCAD/Mod/CAM/CAMTests/TestPathToolShapeClasses.py
 FreeCAD/Mod/CAM/CAMTests/TestPathToolShapeDoc.py
 FreeCAD/Mod/CAM/CAMTests/TestPathToolShapeIcon.py
+FreeCAD/Mod/CAM/CAMTests/TestPathToolpathAnnotations.py
+FreeCAD/Mod/CAM/CAMTests/TestPathToolpathStore.py
 FreeCAD/Mod/CAM/CAMTests/TestPathUtil.py
 FreeCAD/Mod/CAM/CAMTests/TestPathVcarve.py
 FreeCAD/Mod/CAM/CAMTests/TestPathVoronoi.py
@@ -826,6 +833,9 @@ FreeCAD/Mod/CAM/Path/Tool/docobject/models/docobject.py
 FreeCAD/Mod/CAM/Path/Tool/docobject/ui/__init__.py
 FreeCAD/Mod/CAM/Path/Tool/docobject/ui/docobject.py
 FreeCAD/Mod/CAM/Path/Tool/docobject/ui/property.py
+FreeCAD/Mod/CAM/Path/Tool/holder/__init__.py
+FreeCAD/Mod/CAM/Path/Tool/holder/models.py
+FreeCAD/Mod/CAM/Path/Tool/holder/sketch.py
 FreeCAD/Mod/CAM/Path/Tool/library/__init__.py
 FreeCAD/Mod/CAM/Path/Tool/library/models/__init__.py
 FreeCAD/Mod/CAM/Path/Tool/library/models/library.py
@@ -852,6 +862,7 @@ FreeCAD/Mod/CAM/Path/Tool/shape/models/custom.py
 FreeCAD/Mod/CAM/Path/Tool/shape/models/dovetail.py
 FreeCAD/Mod/CAM/Path/Tool/shape/models/drill.py
 FreeCAD/Mod/CAM/Path/Tool/shape/models/endmill.py
+FreeCAD/Mod/CAM/Path/Tool/shape/models/facemill.py
 FreeCAD/Mod/CAM/Path/Tool/shape/models/icon.py
 FreeCAD/Mod/CAM/Path/Tool/shape/models/keyway.py
 FreeCAD/Mod/CAM/Path/Tool/shape/models/lollipop.py
@@ -883,6 +894,7 @@ FreeCAD/Mod/CAM/Path/Tool/toolbit/models/custom.py
 FreeCAD/Mod/CAM/Path/Tool/toolbit/models/dovetail.py
 FreeCAD/Mod/CAM/Path/Tool/toolbit/models/drill.py
 FreeCAD/Mod/CAM/Path/Tool/toolbit/models/endmill.py
+FreeCAD/Mod/CAM/Path/Tool/toolbit/models/facemill.py
 FreeCAD/Mod/CAM/Path/Tool/toolbit/models/keyway.py
 FreeCAD/Mod/CAM/Path/Tool/toolbit/models/lollipop.py
 FreeCAD/Mod/CAM/Path/Tool/toolbit/models/probe.py
@@ -951,6 +963,8 @@ FreeCAD/Mod/CAM/Tools/Shape/drill.fcstd
 FreeCAD/Mod/CAM/Tools/Shape/drill.svg
 FreeCAD/Mod/CAM/Tools/Shape/endmill.fcstd
 FreeCAD/Mod/CAM/Tools/Shape/endmill.svg
+FreeCAD/Mod/CAM/Tools/Shape/facemill.fcstd
+FreeCAD/Mod/CAM/Tools/Shape/facemill.svg
 FreeCAD/Mod/CAM/Tools/Shape/keyway.fcstd
 FreeCAD/Mod/CAM/Tools/Shape/keyway.svg
 FreeCAD/Mod/CAM/Tools/Shape/lollipop.fcstd
@@ -972,6 +986,8 @@ FreeCAD/Mod/CAM/Tools/Shape/thread-mill.fcstd
 FreeCAD/Mod/CAM/Tools/Shape/thread-mill.svg
 FreeCAD/Mod/CAM/Tools/Shape/v-bit.fcstd
 FreeCAD/Mod/CAM/Tools/Shape/v-bit.svg
+FreeCAD/Mod/CAM/Tools/ToolHolder/Generic.fcholder
+FreeCAD/Mod/CAM/Tools/ToolHolder/ToolHolderTemplate.FCStd
 FreeCAD/Mod/Draft/Draft.py
 FreeCAD/Mod/Draft/DraftGeomUtils.py
 FreeCAD/Mod/Draft/DraftGui.py
@@ -1799,6 +1815,8 @@ FreeCAD/Mod/Fem/femtest/data/z88/ccx_cantilever_nodeload/z88i5.txt
 FreeCAD/Mod/Fem/femtest/data/z88/ccx_cantilever_nodeload/z88int.txt
 FreeCAD/Mod/Fem/femtest/data/z88/ccx_cantilever_nodeload/z88man.txt
 FreeCAD/Mod/Fem/femtest/data/z88/ccx_cantilever_nodeload/z88mat.txt
+FreeCAD/Mod/Fem/femtest/function_tests/__init__.py
+FreeCAD/Mod/Fem/femtest/function_tests/test_support_utils.py
 FreeCAD/Mod/Fem/femtest/gui/__init__.py
 FreeCAD/Mod/Fem/femtest/gui/test_open.py
 FreeCAD/Mod/Fem/femtest/test_commands.sh

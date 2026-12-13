@@ -15,7 +15,6 @@ CONFLICTS_INSTALL=      freecad # bin/FreeCAD
 
 BUILD_DEPENDS=	doxygen:devel/doxygen \
 		googletest>0:devel/googletest \
-		pybind11-config:devel/py-pybind11@${PY_FLAVOR} \
 		pybind11>0:devel/pybind11 \
 		${PYTHON_PKGNAMEPREFIX}pyside6-tools>0:devel/pyside6-tools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pivy>0:graphics/py-pivy@${PY_FLAVOR} \
@@ -47,6 +46,7 @@ LIB_DEPENDS=	libexpat.so:textproc/expat2 \
 		libicui18n.so:devel/icu
 
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}defusedxml>=0.7.1<0.8:devel/py-defusedxml@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}lark>0:devel/py-lark@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pivy>0:graphics/py-pivy@${PY_FLAVOR} \
 		${PYTHON_SITELIBDIR}/matplotlib/__init__.py:math/py-matplotlib@${PY_FLAVOR}
 
@@ -60,10 +60,7 @@ GH_TAGNAME=	${GIT_SRC_HASH} ${GIT_ONDSEL_HASH}:ondsel ${GIT_GSL_HASH}:gsl ${GIT_
 GH_SUBDIR=	src/3rdParty/OndselSolver:ondsel src/3rdParty/GSL:gsl src/Mod/AddonManager:addonmgr src/3rdParty/coin:coin src/3rdParty/pivy:pivy
 USE_XORG=	ice sm x11 xext xt
 USE_GL=		gl glu
-USE_QT=		base svg tools
-#USE_QT=		buildtools concurrent core declarative designer gui \
-#		linguisttools location network opengl printsupport \
-#		qmake:build svg webchannel widgets xml xmlpatterns
+USE_QT=		base declarative svg tools
 USE_LDCONFIG=	yes
 
 CPE_VENDOR=	freecad_project
