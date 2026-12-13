@@ -2,33 +2,67 @@
 
 ;; Installed by editors/emacs and editors/emacs-devel.
 ;;
-;; This file is interpreted before user configuration.
-;; See the header of %%PREFIX%%/share/emacs/site-lisp/default.el for
-;; documentation on FreeBSD's site-wide Emacs startup configuration.
+;; This file is interpreted before any user configuration.  See the header of
+;; %%PREFIX%%/share/emacs/site-lisp/default.el for documentation on FreeBSD's
+;; site-wide Emacs startup configuration.
 
 ;;; Code:
 
-(defvar freebsd-inhibit-byte-compile nil
+;;; User options
+
+(defgroup freebsd nil
+  "Emacs Lisp installed by FreeBSD ports."
+  :group 'environment)
+
+(defcustom freebsd-inhibit-byte-compile nil
   "When non-nil, inhibit byte-compilation of FreeBSD ports elisp.
-Only applies to Emacs builds without native compilation support.")
+Bytecode cached earlier is not used either.  Only applies to Emacs
+builds without native compilation support."
+  :type 'boolean
+  :group 'freebsd)
+
+(defcustom freebsd-elc-cache-dir nil
+  "Per-user cache directory for byte-compiled FreeBSD ports elisp.
+Byte-compiled .elc files are stored in a subdirectory named after
+`emacs-version' and, for a development snapshot of Emacs, after
+`emacs-repository-version'.  It mirrors the subdirectory structure of
+`freebsd-site-lisp-dir'.  If nil, the directory freebsd-elc-cache under
+`user-emacs-directory' is used.
+
+Set this before any ports elisp is loaded, such as at the start of the
+init file.  A library loaded earlier is looked up in the directory that
+was in effect then, and runs as source if its bytecode is not there.
+
+Only applies to Emacs builds without native compilation support."
+  :type '(choice (const :tag "Default" nil) directory)
+  :group 'freebsd)
+
+;;; Internal variables
 
 (defvar freebsd-site-lisp-dir "%%PREFIX%%/share/emacs/site-lisp"
   "Root directory for FreeBSD ports-installed elisp files.
 This value is substituted at package build time by the FreeBSD
 ports infrastructure.")
 
-(defvar freebsd-elc-cache-dir
-  (expand-file-name "freebsd-elc-cache" user-emacs-directory)
-  "Per-user cache directory for byte-compiled FreeBSD ports elisp.
-Byte-compiled .elc files are stored here mirroring the subdirectory
-structure of `freebsd-site-lisp-dir', allowing load-path priority
-to select compiled files over .el source files.")
+(defvar freebsd--deferred-functions (make-hash-table :test 'eq)
+  "Functions of ports elisp that are waiting for their native versions.
+A ports library that has no .eln file yet is loaded from its .el file
+and compiled in the background.  Its functions are entered here, and
+removed once they are native.  See `freebsd--note-functions' for the
+values.")
 
-;;; Path to Emacs C Sources, which is used by `find-function' for C-defined
-;;; symbols.
-(when (string-match (regexp-quote "%%EMACS_VER%%") emacs-version)
-  (setq find-function-C-source-directory
-        "%%DATADIR%%/%%EMACS_VER%%/src"))
+(defvar freebsd--deferred-libraries (make-hash-table :test 'eq)
+  "The ports library that defined each function awaiting a native version.
+If more than one library defined it, the value is t and the function
+keeps whatever definition it has.")
+
+(defvar freebsd--byte-compile-queue nil
+  "Ports elisp files to byte-compile when Emacs is idle.")
+
+(defvar freebsd--byte-compile-timer nil
+  "The timer that is to compile `freebsd--byte-compile-queue', if any.")
+
+;;; Autoloading
 
 (defun freebsd--load-autoloads ()
   "Load all autoloads files installed by FreeBSD elisp ports.
@@ -37,8 +71,11 @@ autoloaded functions are available without requiring users to explicitly
 load each package.  An error in one file is reported and does not
 prevent the others from loading."
   (when (file-directory-p freebsd-site-lisp-dir)
+    ;; Skip a subdirectory that cannot be read, or that is removed while this
+    ;; runs.  An error here would end the startup of Emacs before the user's
+    ;; init file is loaded.
     (dolist (autoloads (directory-files-recursively
-                        freebsd-site-lisp-dir "-autoloads\\.el\\'"))
+                        freebsd-site-lisp-dir "-autoloads\\.el\\'" nil t))
       (condition-case-unless-debug err
           (load autoloads t t)
         (error
@@ -47,11 +84,405 @@ prevent the others from loading."
           (format "Error loading %s: %s"
                   autoloads (error-message-string err))))))))
 
-;; Load ports' autoloads before the user's init file, as package.el
-;; does for ELPA packages, so init code can use autoloaded commands.
-;; Skip them under -q and in batch runs (e.g. port builds), like
-;; package activation.
+;;; Common helpers
+
+(defun freebsd--ports-elisp-p (fullname)
+  "Return non-nil if FULLNAME is a ports elisp file to load compiled.
+These are the .el and .el.gz files under `freebsd-site-lisp-dir', except
+default.el.  That file uses variables and functions from site-start.el
+without declaring them, and the native compiler works in a separate
+Emacs process that does not load site-start.el."
+  (and (string-prefix-p (file-name-as-directory freebsd-site-lisp-dir)
+                        fullname)
+       (or (string-suffix-p ".el" fullname)
+           (string-suffix-p ".el.gz" fullname))
+       (not (string= fullname
+                     (expand-file-name "default.el" freebsd-site-lisp-dir)))))
+
+(defun freebsd--load-source (load-source fullname file noerror nomessage
+                                         &optional eval-function)
+  "Call LOAD-SOURCE to load the ports elisp source file FULLNAME.
+FILE, NOERROR and NOMESSAGE are the same arguments in
+`freebsd--load-native'.  If EVAL-FUNCTION (described under
+`load-with-code-conversion') is non-nil, pass it to LOAD-SOURCE as well."
+  ;; Ignore any value of `coding-system-for-read'.  If it is set for some other
+  ;; file, it could garble this one.
+  (let ((coding-system-for-read nil)
+        (arguments (append (list fullname file noerror nomessage)
+                           (and eval-function (list eval-function))))
+        ;; The handler that uncompresses .gz files can be missing from
+        ;; `file-name-handler-alist'.
+        (entry (and (string-suffix-p ".gz" fullname)
+                    (not (memq jka-compr-file-name-handler-entry
+                               file-name-handler-alist))
+                    jka-compr-file-name-handler-entry)))
+    (if (null entry)
+        (apply load-source arguments)
+      ;; Add the handler instead of binding the list.  FULLNAME, or a library
+      ;; that it loads, can register a handler of its own, and a binding
+      ;; would discard that one.
+      (push entry file-name-handler-alist)
+      (unwind-protect
+          (apply load-source arguments)
+        (setq file-name-handler-alist
+              (delq entry file-name-handler-alist))))))
+
+;;; Native Compilation
+
+;; Problem: `load' looks for an .eln file only after it has found an .elc file,
+;; but our ports no longer install .elc files.
+;;
+;; This function arranges for ports elisp to be native compiled and loaded
+;; without .elc present when it is wrapped around the function stored in
+;; `load-source-file-function'.  Like with ELPA, native code is compiled in the
+;; background the first time a file is loaded, and loaded directly from then on.
+(defun freebsd--load-native (load-source fullname file noerror nomessage)
+  "Load ports elisp file FULLNAME as native code, or arrange for it.
+This applies to the files that `freebsd--ports-elisp-p' accepts.  For
+any other file call LOAD-SOURCE, the original value of
+`load-source-file-function', which takes arguments FULLNAME, FILE,
+NOERROR and NOMESSAGE from `load'.  If an up-to-date .eln file for
+FULLNAME exists, load it.  The .eln file's name contains two hashes, one
+of FULLNAME's location and one of its contents, so an up-to-date .eln
+file is one with the expected name.  Otherwise load the source and
+compile it in the background."
+  ;; Determine the .eln name.
+  (let ((eln (and (freebsd--ports-elisp-p fullname)
+                  (ignore-errors (comp-el-to-eln-filename fullname)))))
+    (cond
+     ((not eln)
+      ;; If it's not a ports file, fall back to a normal load.
+      (funcall load-source fullname file noerror nomessage))
+     ;; The .eln exists.
+     ((file-readable-p eln)
+      ;; Have `load' use the library's name, not the .eln file's, for
+      ;; `load-file-name' and `load-history', as it does when it finds an .eln
+      ;; file through an .elc file.
+      (puthash (file-name-nondirectory eln) fullname comp-eln-to-el-h)
+      ;; Emacs reads the constants of an .eln file with the Lisp reader.  Do
+      ;; not let it apply the symbol shorthands of a file that is loading
+      ;; FULLNAME, or of the current buffer, to them.
+      (let ((read-symbol-shorthands nil))
+        (load eln noerror nomessage t)))
+     (t
+      ;; First, just load the source.  Note the functions it defines as soon
+      ;; as its code has run, for `freebsd--enter-deferred-functions'.  The
+      ;; user's `eval-after-load' code runs before the load returns, and it
+      ;; can redefine them.  `load-with-code-conversion' takes a function to
+      ;; evaluate the source with.  A function that another package has put
+      ;; in its place may not, so note the functions after the load then.
+      (let* ((noted nil)
+             (eval-function
+              (and native-comp-jit-compilation
+                   (eq load-source 'load-with-code-conversion)
+                   (lambda (buffer name)
+                     ;; Evaluate as `load-with-code-conversion' does itself.
+                     (eval-buffer buffer nil name nil t)
+                     (freebsd--note-functions fullname)
+                     (setq noted t)))))
+        (prog1 (freebsd--load-source load-source fullname file noerror nomessage
+                                     eval-function)
+          (when native-comp-jit-compilation
+            (unless noted
+              (freebsd--note-functions fullname))
+            ;; Call the internal function.  If we called
+            ;; `native-compile-async', it would load the .eln file the normal
+            ;; way and so evaluate FULLNAME a second time.
+            ;;
+            ;; FULLNAME is loaded at this point, so an error here must not
+            ;; become an error of the load.  Emacs cannot start a compilation
+            ;; when the directory for temporary files is full, for example.
+            (condition-case-unless-debug err
+                ;; The load can be a part of a command that binds these, with
+                ;; C-x RET c for example.  They must not apply to the file
+                ;; that tells the compiler where to find and put things.
+                (let ((coding-system-for-read nil)
+                      (coding-system-for-write nil))
+                  (native--compile-async fullname nil 'late))
+              (error
+               (message "Could not native-compile %s: %s"
+                        fullname (error-message-string err)))))))))))
+
+;; Problem: when a compilation finishes, Emacs replaces a function with its
+;; native version only if the function's definition is the one recorded in
+;; `comp-deferred-pending-h'.  Emacs records definitions there when it loads an
+;; .elc file (not applicable for our ports without .elc), and it empties the
+;; table whenever no compilation is running.
+;;
+;; So we keep our own record.  `freebsd--note-functions' fills it when a file is
+;; loaded as source, and `freebsd--enter-deferred-functions' copies it into
+;; `comp-deferred-pending-h' just before Emacs loads a finished compilation.
+
+(defun freebsd--note-functions (fullname)
+  "Record the functions that the ports elisp file FULLNAME has just defined.
+Enter each function into `freebsd--deferred-functions'.  The value
+entered is the function's current definition.  The native version may
+replace the function later, as long as it still has that definition.
+
+Enter nil instead, so that the native version never replaces the
+function, in three cases:
+- the definition is not interpreted code;
+- a file that FULLNAME loaded has already redefined the function;
+- another library has defined the function as well."
+  (dolist (entry (cdr (assoc fullname load-history)))
+    (when (eq (car-safe entry) 'defun)
+      (let* ((symbol (cdr entry))
+             (function (symbol-function symbol))
+             ;; This list starts with the file that redefined SYMBOL last.
+             (history (get symbol 'function-history)))
+        (cond
+         ;; FULLNAME only declared that another library defines SYMBOL.
+         ((autoloadp function))
+         ((not (interpreted-function-p function))
+          (puthash symbol nil freebsd--deferred-functions))
+         ((equal (gethash symbol freebsd--deferred-libraries fullname)
+                 fullname)
+          (puthash symbol fullname freebsd--deferred-libraries)
+          (puthash symbol
+                   (and (or (null history)
+                            (equal (car history) fullname))
+                        function)
+                   freebsd--deferred-functions))
+         ;; Another library has defined SYMBOL as well.  Emacs does not check
+         ;; which library a native version comes from, so SYMBOL could get the
+         ;; native version from the library that was loaded first.
+         (t
+          (puthash symbol t freebsd--deferred-libraries)
+          (puthash symbol nil freebsd--deferred-functions)))))))
+
+(defun freebsd--enter-deferred-functions (&rest _)
+  "Tell Emacs which functions of ports elisp native versions may replace.
+These are the functions in `freebsd--deferred-functions' that still have
+the definitions noted there.  A function that was redefined since its
+library was loaded, by the user's init file for example, keeps its new
+definition."
+  (maphash
+   (lambda (symbol function)
+     (let ((current (symbol-function symbol)))
+       (cond
+        ((and function (eq current function))
+         (puthash symbol function comp-deferred-pending-h))
+        ;; The native version has replaced FUNCTION, or the function was
+        ;; redefined by a library that was loaded as native code.
+        ((native-comp-function-p current)
+         (remhash symbol freebsd--deferred-functions))
+        ;; Emacs has entered the new definition itself if that came from an
+        ;; .elc file, and it takes a missing entry to match a function that
+        ;; is no longer defined.  Enter a value that is not the definition
+        ;; of any function.
+        (t
+         (puthash symbol t comp-deferred-pending-h)))))
+   freebsd--deferred-functions))
+
+;;; Byte Compilation
+
+;; The functions below keep a bytecode cache for each user.  When
+;; `freebsd--load-bytecode' is wrapped around the function stored in
+;; `load-source-file-function', a ports elisp file is byte-compiled into the
+;; cache the first time it is loaded, and its bytecode is loaded from then on.
+;; The cache is not in `load-path', and the bytecode is loaded under the name of
+;; its source file, so a library still finds what was installed next to it.
+
+(defun freebsd--elc-cache-root ()
+  "Return the absolute name of the user's bytecode cache directory.
+It is computed at each call, so that it follows a `user-emacs-directory'
+changed by the user's init files.  A relative `freebsd-elc-cache-dir' is
+taken to be under `user-emacs-directory'."
+  (expand-file-name (or freebsd-elc-cache-dir "freebsd-elc-cache")
+                    user-emacs-directory))
+
+(defun freebsd--elc-cache-version-dir ()
+  "Return the directory of the bytecode cache that this Emacs uses.
+It is named after `emacs-version'.  The development snapshots of Emacs
+all have the same version, so `emacs-repository-version' is added to the
+name when it is known."
+  (expand-file-name (if emacs-repository-version
+                        (concat emacs-version "-" emacs-repository-version)
+                      emacs-version)
+                    (freebsd--elc-cache-root)))
+
+(defun freebsd--elc-cache-dest (el-file)
+  "Map EL-FILE under `freebsd-site-lisp-dir' to its cache path.
+The path starts with `freebsd--elc-cache-version-dir', so that bytecode
+compiled by another version of Emacs is never loaded.  Below it the
+subdirectory structure of `freebsd-site-lisp-dir' is mirrored to avoid
+filename collisions across ports.  The suffix .elc is added to the whole
+name of EL-FILE, so that foo.el and foo.el.gz do not share a file."
+  (concat (expand-file-name
+           (file-relative-name el-file freebsd-site-lisp-dir)
+           (freebsd--elc-cache-version-dir))
+          ".elc"))
+
+(defun freebsd--elc-cache-fresh-p (el elc)
+  "Return non-nil if ELC is the compiled form of the installed EL.
+ELC must be readable and not empty.  It must have the modification time
+of EL, which it is given when it is compiled, and must have been written
+after EL was installed.  Checking that EL is not newer than ELC is not
+enough because pkg(8) gives an installed file the modification time it
+had when its package was built, which can be earlier than that of an
+.elc file compiled from the previous version.  If EL is a symbolic link,
+the times are those of the file it points to."
+  (let ((el-attributes (file-attributes (file-truename el)))
+        (elc-attributes (file-attributes elc)))
+    (and elc-attributes
+         (file-readable-p elc)
+         (> (file-attribute-size elc-attributes) 0)
+         (= (time-convert (file-attribute-modification-time el-attributes)
+                          'integer)
+            (time-convert (file-attribute-modification-time elc-attributes)
+                          'integer))
+         (time-less-p (file-attribute-status-change-time el-attributes)
+                      (file-attribute-status-change-time elc-attributes)))))
+
+(defun freebsd--load-elc (elc fullname file nomessage)
+  "Evaluate the bytecode in ELC as the contents of the library FULLNAME.
+FILE and NOMESSAGE are as for `load-with-code-conversion', which this
+function follows.  `load-file-name' and `load-history' get FULLNAME, not
+ELC, as they would if ELC had been installed next to FULLNAME."
+  (let ((buffer (generate-new-buffer " *load*"))
+        (load-in-progress t))
+    (unless nomessage
+      (message "Loading %s..." file))
+    (unwind-protect
+        (let ((load-file-name fullname)
+              (load-true-file-name fullname)
+              (inhibit-file-name-operation nil)
+              ;; Symbol shorthands were expanded when ELC was compiled.  As
+              ;; `load' does for a compiled file, do not apply those of a file
+              ;; that is loading FULLNAME, or of the current buffer.
+              (read-symbol-shorthands nil))
+          (with-current-buffer buffer
+            (let ((coding-system-for-read 'utf-8-emacs-unix)
+                  deactivate-mark)
+              (insert-file-contents elc))
+            ;; As for a compiled file that `load' reads itself, do not look
+            ;; for a `lexical-binding' cookie or warn that there is none.
+            (setq-local lexical-binding
+                        (default-toplevel-value 'lexical-binding))
+            (set-buffer-modified-p nil))
+          (eval-buffer buffer nil fullname nil t))
+      (let (kill-buffer-hook kill-buffer-query-functions)
+        (kill-buffer buffer)))
+    (do-after-load-evaluation fullname)
+    (unless (or nomessage noninteractive)
+      (message "Loading %s...done" file))
+    t))
+
+(defun freebsd--byte-compile-queued ()
+  "Byte-compile the files in `freebsd--byte-compile-queue' into the cache.
+A file that cannot be compiled is skipped.  The next session that uses
+it loads it as source and queues it again."
+  ;; A timer function has to preserve the match data.
+  (save-match-data
+    ;; Load these libraries before the `let' below so that their variables are
+    ;; bound dynamically.
+    (require 'bytecomp)
+    (require 'warnings)
+    (unwind-protect
+        (while freebsd--byte-compile-queue
+          (let* ((el (pop freebsd--byte-compile-queue))
+                 (elc (freebsd--elc-cache-dest el)))
+            (unless (or freebsd-inhibit-byte-compile
+                        (freebsd--elc-cache-fresh-p el elc))
+              (condition-case-unless-debug err
+                  ;; Note the times of EL before it is read.  If EL is replaced
+                  ;; while it is compiled, the bytecode of the former file must
+                  ;; not be kept.
+                  (let ((attributes (file-attributes (file-truename el))))
+                    ;; Never keep bytecode of another version, even if the
+                    ;; compilation below fails.
+                    (when (file-exists-p elc)
+                      (delete-file elc))
+                    (make-directory (file-name-directory elc) t)
+                    ;; Compile from a new buffer.  A variable bound below can
+                    ;; have a buffer-local value in the current buffer, and the
+                    ;; compiler would then not see the value it is given here.
+                    (with-temp-buffer
+                      (let ((byte-compile-warnings nil)
+                            ;; Keep the doc strings in the bytecode.  A
+                            ;; reference to them would be resolved against EL
+                            ;; when the bytecode is loaded under that name.
+                            (byte-compile-dynamic-docstrings nil)
+                            ;; EL cannot ask for such references either.
+                            (ignored-local-variables
+                             (cons 'byte-compile-dynamic-docstrings
+                                   ignored-local-variables))
+                            ;; Log errors in *Compile-Log* without
+                            ;; displaying it.
+                            (warning-minimum-level :emergency)
+                            (byte-compile-dest-file-function
+                             #'freebsd--elc-cache-dest)
+                            ;; The timer can run while Emacs waits for input in
+                            ;; the middle of a load or of a command, for example
+                            ;; in the debugger or in the minibuffer.  Do not
+                            ;; compile EL as a part of that load, with its
+                            ;; symbol shorthands, or with a coding system given
+                            ;; by C-x RET c.
+                            (load-in-progress nil)
+                            (load-file-name nil)
+                            (load-true-file-name nil)
+                            (read-symbol-shorthands nil)
+                            (coding-system-for-read nil))
+                        (byte-compile-file el)))
+                    (when (file-exists-p elc)
+                      (set-file-times
+                       elc (file-attribute-modification-time attributes))
+                      (unless (equal
+                               (file-attribute-status-change-time attributes)
+                               (file-attribute-status-change-time
+                                (file-attributes (file-truename el))))
+                        (delete-file elc))))
+                (error
+                 (message "Could not byte-compile %s: %s"
+                          el (error-message-string err)))))))
+      (setq freebsd--byte-compile-timer nil))))
+
+(defun freebsd--load-bytecode (load-source fullname file noerror nomessage)
+  "Load ports elisp file FULLNAME as bytecode, or arrange for it.
+This applies to the files that `freebsd--ports-elisp-p' accepts.  For
+any other file call LOAD-SOURCE, the original value of
+`load-source-file-function', which takes arguments FULLNAME, FILE,
+NOERROR and NOMESSAGE from `load'.  If the cache has an up-to-date .elc
+file for FULLNAME, load it.  Otherwise, load the source and queue it for
+byte-compilation when Emacs is idle."
+  (let ((elc (and (not freebsd-inhibit-byte-compile)
+                  (freebsd--ports-elisp-p fullname)
+                  (freebsd--elc-cache-dest fullname))))
+    (cond
+     ((not elc)
+      ;; Not a ports file or byte-compilation is inhibited, so load normally.
+      (funcall load-source fullname file noerror nomessage))
+     ((freebsd--elc-cache-fresh-p fullname elc)
+      (freebsd--load-elc elc fullname file nomessage))
+     (t
+      (prog1 (freebsd--load-source load-source fullname file noerror nomessage)
+        (push fullname freebsd--byte-compile-queue)
+        (unless freebsd--byte-compile-timer
+          (setq freebsd--byte-compile-timer
+                (run-with-idle-timer
+                 3 nil #'freebsd--byte-compile-queued))))))))
+
+;;; Entry Point
+
+;; Path to Emacs C Sources, which is used by `find-function' for C-defined
+;; symbols.
+(when (string-match (regexp-quote "%%EMACS_VER%%") emacs-version)
+  (setq find-function-C-source-directory
+        "%%DATADIR%%/%%EMACS_VER%%/src"))
+
+;; Load ports' autoloads before the user's init file so that init code can use
+;; autoloaded commands.  Also use compiled code for ports elisp from here on
+;; out.  Skip both these steps if we're running under -q or a batch run like
+;; when we're building a port.
 (when (and init-file-user (not noninteractive))
-  (freebsd--load-autoloads))
+  (freebsd--load-autoloads)
+  (if (native-comp-available-p)
+      (when (and (boundp 'comp-eln-to-el-h)
+                 (boundp 'comp-deferred-pending-h)
+                 (fboundp 'native--compile-async))
+        (add-hook 'native-comp-async-cu-done-functions
+                  #'freebsd--enter-deferred-functions)
+        (add-function :around load-source-file-function #'freebsd--load-native))
+    (add-function :around load-source-file-function #'freebsd--load-bytecode)))
 
 ;;; site-start.el ends here

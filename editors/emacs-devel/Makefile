@@ -1,6 +1,6 @@
 PORTNAME=	emacs
 DISTVERSION=	32.0.50.20261224
-PORTREVISION=	1
+PORTREVISION=	2
 PORTEPOCH=	3
 CATEGORIES=	editors
 PKGNAMESUFFIX=	-devel
@@ -290,6 +290,12 @@ post-install-NATIVECOMP-on:
 	@${FIND} ${STAGEDIR}${PREFIX}/lib/emacs/${DISTVERSION:R}/native-lisp/ -name '*.eln*' -exec ${STRIP_CMD} {} +
 	@${TEST} $$(${FIND} ${STAGEDIR}${PREFIX}/lib/emacs/${DISTVERSION:R}/native-lisp -name '*.eln' | wc -l) -ge 1500 || \
 		(${ECHO_MSG} "===> AOT native compilation was skipped"; ${FALSE})
+# site-start.el relies on these internals to load ports' elisp as native code; fail if they have disappeared
+	@${WRKSRC}/src/emacs -Q --batch --eval "(unless (and \
+		(boundp 'comp-eln-to-el-h) \
+		(boundp 'comp-deferred-pending-h) \
+		(fboundp 'native--compile-async)) (kill-emacs 1))" || \
+		(${ECHO_MSG} "===> site-start.el: native compilation internals have changed"; ${FALSE})
 
 post-install-SOURCES-on:
 	@${MKDIR} ${STAGEDIR}${DATADIR}/${DISTVERSION:R}/src
