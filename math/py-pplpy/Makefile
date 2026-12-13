@@ -29,10 +29,15 @@ USES=		compiler:c++14-lang localbase python
 USE_PYTHON=	cython pep517
 
 CFLAGS+=	-std=c++14
+CXXFLAGS+=	-std=c++14 # newer setuptools compiles C++ with CXXFLAGS only
 
 .if !defined(WITH_DEBUG)
 LDFLAGS+=	-s
 .endif
+
+post-install: # dist-info contents differ between setuptools versions (licenses/ subdirectory)
+	@cd ${STAGEDIR}${PREFIX} && ${FIND} ${PYTHON_SITELIBDIR:S|^${PREFIX}/||}/*.dist-info \
+		-type f >> ${TMPPLIST}
 
 do-test: install
 	(cd ${WRKSRC} && py.test)
