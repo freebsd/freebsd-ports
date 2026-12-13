@@ -1,9 +1,8 @@
-This port uses Intel's FreeBSD NVMUpdate executable with Lenovo's current
-E810 AnyOS firmware payload.  Lenovo publishes the four adapters as one AnyOS
-bundle, but does not include an nvmupdate.cfg in that bundle.  The FreeBSD
-configuration combines the four device entries and complete ETrack histories
-from Lenovo's corresponding first-party per-adapter NVMUpdate packages.
+This port pairs Intel's FreeBSD NVMUpdate utility with Lenovo's E810 AnyOS
+firmware bundle.  The bundle contains four PLDM images and no nvmupdate.cfg.
+The port installs the images unchanged with .bin filenames for NVMUpdate.
 
-The .pldm files inside Lenovo's AnyOS payload are byte-for-byte identical to
-the NVM .bin files in those per-adapter packages.  They are renamed at install
-time only so the combined configuration uses Lenovo's original NVM filenames.
+The configuration retains the device entries and ETrack histories from
+Lenovo's 4.90 per-adapter NVMUpdate packages.  Each entry uses the target
+ETrack ID from its 5.00 AnyOS inventory file and adds that ID to REPLACES.
+See source_manifest.txt for the PCI IDs and image checksums.
