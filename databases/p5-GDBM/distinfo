@@ -1,2 +1,3 @@
-SHA256 (perl/perl-5.14.2.tar.bz2) = c2a2362e8d1fdd2bfbfde801fcd78241f154c164f00fba76065ab8cc5c7b06cd
-SIZE (perl/perl-5.14.2.tar.bz2) = 13226972
+TIMESTAMP = 1785766569
+SHA256 (perl/perl-5.42.3.tar.xz) = c9387e1473a1866935cb047ece7c2e0a80767a3acdecb79d4a375f8a95970ddc
+SIZE (perl/perl-5.42.3.tar.xz) = 14495300
