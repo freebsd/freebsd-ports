@@ -1,5 +1,6 @@
 PORTNAME=	openvino
 DISTVERSION=	2026.1.2
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	freebsd@sysctl.cz
