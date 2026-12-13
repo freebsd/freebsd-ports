@@ -5,7 +5,7 @@ MASTER_SITES=	https://github.com/InterNetNews/inn/releases/download/nightly/
 DISTNAME=	inn-CURRENT-${SNAPSHOT}
 
 BRANCH=		2.8
-SNAPSHOT=	20261212
+SNAPSHOT=	20261213
 
 CONFLICTS=	inn-2.[0-9]*
 
