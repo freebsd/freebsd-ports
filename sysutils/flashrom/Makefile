@@ -20,6 +20,7 @@ LIB_DEPENDS=	libpci.so:devel/libpci
 USES=		meson pkgconfig ssl tar:xz
 USE_LDCONFIG=	yes
 
+MESON_DISABLED=	use_git_version
 CFLAGS+=	-Wno-deprecated-declarations
 
 PORTDOCS=	*
