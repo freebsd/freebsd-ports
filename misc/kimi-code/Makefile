@@ -1,5 +1,5 @@
 PORTNAME=	kimi-code
-DISTVERSION=	2.8.1
+DISTVERSION=	2.10.0
 CATEGORIES=	misc
 
 MAINTAINER=	joneum@FreeBSD.org
