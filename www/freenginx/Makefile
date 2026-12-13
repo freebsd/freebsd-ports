@@ -307,6 +307,12 @@ pre-configure-HTTP_IP2LOCATION-on:
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-ip2location ${WRKSRC_ip2location}
 	@${CHMOD} -R u+w ${WRKSRC_ip2location}
 
+pre-configure-HTTP_IP2PROXY-on:
+	@${RM} -rf ${WRKSRC_ip2proxy}
+	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-ip2proxy \
+		${WRKSRC_ip2proxy}
+	@${CHMOD} -R u+w ${WRKSRC_ip2proxy}
+
 pre-configure-SMALL_LIGHT-on:
 	( cd ${WRKSRC_small_light} && ./setup )
 
@@ -400,6 +406,12 @@ pre-configure-HTTP_UPLOAD-on:
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-upload ${WRKSRC_upload}
 	@${CHMOD} -R u+w ${WRKSRC_upload}
 
+pre-configure-HTTP_UPLOAD_PROGRESS-on:
+	@${RM} -rf ${WRKSRC_uploadprogress}
+	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-upload-progress \
+		${WRKSRC_uploadprogress}
+	@${CHMOD} -R u+w ${WRKSRC_uploadprogress}
+
 pre-configure-HTTP_DAV_EXT-on:
 	@${RM} -rf ${WRKSRC_dav_ext}
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-dav-ext ${WRKSRC_dav_ext}
@@ -419,6 +431,12 @@ pre-configure-HTTP_UPSTREAM_CHECK-on:
 	@${RM} -rf ${WRKSRC_upstreamcheck}
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-upstream-check ${WRKSRC_upstreamcheck}
 	@${CHMOD} -R u+w ${WRKSRC_upstreamcheck}
+
+pre-configure-HTTP_VIDEO_THUMBEXTRACTOR-on:
+	@${RM} -rf ${WRKSRC_vte}
+	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-video-thumbextractor \
+		${WRKSRC_vte}
+	@${CHMOD} -R u+w ${WRKSRC_vte}
 
 pre-configure-HTTP_UPSTREAM_STICKY-on:
 	@${RM} -rf ${WRKSRC_upstreamsticky}

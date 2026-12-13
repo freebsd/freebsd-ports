@@ -145,7 +145,8 @@ HTTP_IP2LOCATION_BUILD_DEPENDS=	nginx-module-ip2location>0:www/nginx-module-ip2l
 WRKSRC_ip2location=		${WRKDIR}/nginx-module-ip2location
 HTTP_IP2LOCATION_VARS=		DSO_EXTMODS+=ip2location
 
-HTTP_IP2PROXY_GH_TUPLE=		ip2location:ip2proxy-nginx:f3e7e7d:ip2proxy
+HTTP_IP2PROXY_BUILD_DEPENDS=	nginx-module-ip2proxy>0:www/nginx-module-ip2proxy
+WRKSRC_ip2proxy=		${WRKDIR}/nginx-module-ip2proxy
 HTTP_IP2PROXY_LIB_DEPENDS=	libIP2Proxy.so:net/ip2proxy
 HTTP_IP2PROXY_VARS=		DSO_EXTMODS+=ip2proxy
 
@@ -190,7 +191,8 @@ HTTP_UPLOAD_BUILD_DEPENDS=	nginx-module-upload>0:www/nginx-module-upload
 WRKSRC_upload=		${WRKDIR}/nginx-upload-module
 HTTP_UPLOAD_VARS=		DSO_EXTMODS+=upload
 
-HTTP_UPLOAD_PROGRESS_GH_TUPLE=		masterzen:nginx-upload-progress-module:v0.9.3:uploadprogress
+HTTP_UPLOAD_PROGRESS_BUILD_DEPENDS=	nginx-module-upload-progress>0:www/nginx-module-upload-progress
+WRKSRC_uploadprogress=		${WRKDIR}/nginx-module-upload-progress
 HTTP_UPLOAD_PROGRESS_VARS=		DSO_EXTMODS+=uploadprogress
 
 HTTP_UPSTREAM_CHECK_PATCH_DEPENDS=	nginx-module-upstream-check>0:www/nginx-module-upstream-check
@@ -211,9 +213,9 @@ HTTP_VIDEO_THUMBEXTRACTOR_LIB_DEPENDS=	libavformat.so:multimedia/ffmpeg \
 					libavutil.so:multimedia/ffmpeg \
 					libswscale.so:multimedia/ffmpeg
 HTTP_VIDEO_THUMBEXTRACTOR_USES=		jpeg
-HTTP_VIDEO_THUMBEXTRACTOR_GH_TUPLE=	wandenberg:nginx-video-thumbextractor-module:e81f850:vte
+HTTP_VIDEO_THUMBEXTRACTOR_BUILD_DEPENDS=	nginx-module-video-thumbextractor>0:www/nginx-module-video-thumbextractor
+WRKSRC_vte=			${WRKDIR}/nginx-module-video-thumbextractor
 HTTP_VIDEO_THUMBEXTRACTOR_VARS=		DSO_EXTMODS+=vte
-HTTP_VIDEO_THUMBEXTRACTOR_EXTRA_PATCHES=${PATCHDIR}/extra-patch-nginx-thumbextractor-module-config
 
 HTTP_ZIP_BUILD_DEPENDS=	nginx-module-zip>0:www/nginx-module-zip
 WRKSRC_mod_zip=		${WRKDIR}/nginx-module-zip
@@ -266,9 +268,9 @@ MODSECURITY3_BUILD_DEPENDS=	nginx-module-modsecurity3>0:www/nginx-module-modsecu
 WRKSRC_modsecurity3=		${WRKDIR}/ModSecurity-nginx
 MODSECURITY3_VARS=		DSO_EXTMODS+=modsecurity3
 
-NATS_GH_TUPLE=		nats-io:nginx-nats:6f7adf1:nats
-NATS_EXTRA_PATCHES=	${PATCHDIR}/extra-patch-ngx_nats.c
-NATS_VARS=		DSO_EXTMODS+=nats NATS_SUBDIR=/src
+NATS_BUILD_DEPENDS=	nginx-module-nats>0:www/nginx-module-nats
+WRKSRC_nats=		${WRKDIR}/nginx-module-nats
+NATS_VARS=		DSO_EXTMODS+=nats
 
 NAXSI_LIB_DEPENDS=	libinjection.so:devel/libinjection
 NAXSI_USES=		pkgconfig
