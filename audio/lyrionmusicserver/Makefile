@@ -95,6 +95,10 @@ CONFFILES=	convert.conf types.conf
 
 .include <bsd.port.pre.mk>
 
+.if ${PERL_LEVEL} >= 504400
+BROKEN=	some bundled perl modules missing
+.endif
+
 # ARCHNAME=$(shell ${PERL} -V:archname | ${awk} -F\' '{print $2}')
 .if ${ARCH} == "i386"
 ARCHNAME=	i386-freebsd-thread-multi-64int
