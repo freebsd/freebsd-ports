@@ -605,6 +605,7 @@
     SUBDIR += nginx-module-syslog5424
     SUBDIR += nginx-module-tarantool
     SUBDIR += nginx-module-upload
+    SUBDIR += nginx-module-upload-progress
     SUBDIR += nginx-module-upstream-check
     SUBDIR += nginx-module-vod
     SUBDIR += nginx-module-vts
