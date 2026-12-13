@@ -23,7 +23,7 @@ GH_SUBDIR=	yara-python:yp yara-python/yara:yp2
 CONFLICTS_INSTALL=	${PYTHON_PKGNAMEPREFIX}yara
 
 USES=		pytest python ssl
-USE_PYTHON=	pep517
+USE_PYTHON=	autoplist pep517
 
 .if !defined(WITH_DEBUG)
 LDFLAGS+=	-s
