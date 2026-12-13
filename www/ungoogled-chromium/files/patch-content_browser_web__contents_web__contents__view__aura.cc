@@ -1,6 +1,6 @@
---- content/browser/web_contents/web_contents_view_aura.cc.orig	2026-11-30 23:13:45 UTC
+--- content/browser/web_contents/web_contents_view_aura.cc.orig	2026-12-02 00:03:02 UTC
 +++ content/browser/web_contents/web_contents_view_aura.cc
-@@ -190,7 +190,7 @@ class WebDragSourceAura : public content::WebContentsO
+@@ -192,7 +192,7 @@ class WebDragSourceAura : public content::WebContentsO
    raw_ptr<aura::Window> window_;
  };
  
@@ -9,7 +9,7 @@
  // Fill out the OSExchangeData with a file contents, synthesizing a name if
  // necessary.
  void PrepareDragForFileContents(const DropData& drop_data,
-@@ -273,7 +273,7 @@ void PrepareDragData(RenderFrameHost& source_rfh,
+@@ -275,7 +275,7 @@ void PrepareDragData(RenderFrameHost& source_rfh,
      PrepareDragForDownload(source_rfh, drop_data, provider);
    }
  #endif
@@ -18,7 +18,7 @@
    // We set the file contents before the URL because the URL also sets file
    // contents (to a .URL shortcut).  We want to prefer file content data over
    // a shortcut so we add it first.
-@@ -1501,7 +1501,7 @@ void WebContentsViewAura::OnMouseEvent(ui::MouseEvent*
+@@ -1514,7 +1514,7 @@ void WebContentsViewAura::OnMouseEvent(ui::MouseEvent*
      // Linux window managers like to handle raise-on-click themselves.  If we
      // raise-on-click manually, this may override user settings that prevent
      // focus-stealing.

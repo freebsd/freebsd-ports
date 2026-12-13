@@ -1,6 +1,6 @@
---- chrome/browser/ui/startup/bad_flags_prompt.cc.orig	2026-11-17 11:49:09 UTC
+--- chrome/browser/ui/startup/bad_flags_prompt.cc.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/ui/startup/bad_flags_prompt.cc
-@@ -126,7 +126,7 @@ const char* const kBadFlags[] = {
+@@ -128,7 +128,7 @@ const char* const kBadFlags[] = {
      extensions::switches::kAllowlistedExtensionID,
  #endif
  

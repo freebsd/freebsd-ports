@@ -1,6 +1,6 @@
---- ui/views/test/ui_controls_factory_desktop_aura_ozone.cc.orig	2026-08-13 07:41:05 UTC
+--- ui/views/test/ui_controls_factory_desktop_aura_ozone.cc.orig	2026-12-02 00:03:02 UTC
 +++ ui/views/test/ui_controls_factory_desktop_aura_ozone.cc
-@@ -241,7 +241,7 @@ bool SendMouseClick(MouseButton type, gfx::NativeWindo
+@@ -243,7 +243,7 @@ bool SendMouseClick(MouseButton type, gfx::NativeWindo
                           window_hint);
  }
  

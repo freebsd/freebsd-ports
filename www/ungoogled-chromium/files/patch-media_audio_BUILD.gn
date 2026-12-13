@@ -1,6 +1,6 @@
---- media/audio/BUILD.gn.orig	2026-08-13 07:41:05 UTC
+--- media/audio/BUILD.gn.orig	2026-12-02 00:03:02 UTC
 +++ media/audio/BUILD.gn
-@@ -290,9 +290,23 @@ source_set("audio") {
+@@ -292,9 +292,23 @@ source_set("audio") {
      deps += [ "//media/base/android:media_jni_headers" ]
    }
  

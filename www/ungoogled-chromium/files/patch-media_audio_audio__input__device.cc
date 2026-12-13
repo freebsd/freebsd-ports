@@ -1,6 +1,6 @@
---- media/audio/audio_input_device.cc.orig	2026-03-15 18:32:51 UTC
+--- media/audio/audio_input_device.cc.orig	2026-12-02 00:03:02 UTC
 +++ media/audio/audio_input_device.cc
-@@ -269,7 +269,7 @@ void AudioInputDevice::OnStreamCreated(
+@@ -274,7 +274,7 @@ void AudioInputDevice::OnStreamCreated(
  // here. See comments in AliveChecker and PowerObserverHelper for details and
  // todos.
    if (detect_dead_stream_ == DeadStreamDetection::kEnabled) {

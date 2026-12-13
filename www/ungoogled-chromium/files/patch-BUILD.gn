@@ -1,4 +1,4 @@
---- BUILD.gn.orig	2026-12-09 13:05:13 UTC
+--- BUILD.gn.orig	2026-12-12 11:01:30 UTC
 +++ BUILD.gn
 @@ -69,7 +69,7 @@ declare_args() {
    root_extra_deps = []
@@ -87,7 +87,7 @@
        # Using the default toolchain for this tool, as it's run during tests not
        # during the build. This places a symlink in the root_build_dir for scrips
        # to use.
-@@ -1572,7 +1580,7 @@ group("chromium_builder_perf") {
+@@ -1564,7 +1572,7 @@ group("chromium_builder_perf") {
        data_deps += [ "//chrome/test:performance_browser_tests" ]
      }
  

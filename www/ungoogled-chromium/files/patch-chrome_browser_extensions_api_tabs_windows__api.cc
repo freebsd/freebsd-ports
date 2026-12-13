@@ -1,6 +1,6 @@
---- chrome/browser/extensions/api/tabs/windows_api.cc.orig	2026-11-17 11:49:09 UTC
+--- chrome/browser/extensions/api/tabs/windows_api.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/extensions/api/tabs/windows_api.cc
-@@ -932,7 +932,7 @@ ExtensionFunction::ResponseValue WindowsCreateFunction
+@@ -937,7 +937,7 @@ ExtensionFunction::ResponseValue WindowsCreateFunction
  // created as minimized.
  // TODO(crbug.com/40254339): Remove this workaround when linux is fixed.
  // TODO(crbug.com/40254339): Find a fix for wayland as well.

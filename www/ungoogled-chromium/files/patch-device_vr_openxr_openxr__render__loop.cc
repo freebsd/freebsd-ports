@@ -1,6 +1,6 @@
---- device/vr/openxr/openxr_render_loop.cc.orig	2026-11-19 12:25:27 UTC
+--- device/vr/openxr/openxr_render_loop.cc.orig	2026-12-02 00:03:02 UTC
 +++ device/vr/openxr/openxr_render_loop.cc
-@@ -1047,7 +1047,7 @@ void OpenXrRenderLoop::SubmitFrameDrawnIntoTexture(
+@@ -1076,7 +1076,7 @@ void OpenXrRenderLoop::SubmitFrameDrawnIntoTexture(
  
    // No GPU fence: a CPU finish guarantees the WebGL write completed before the
    // binding reads the shared image. WaitOnFence is a no-op without a fence FD.
@@ -9,7 +9,7 @@
    // The finish is only needed if the flushed write left no fence to wait on.
    gpu::ClientSharedImage::WaitSyncTokenAndSignal(
        std::move(shared_images), std::move(combined_sync_tokens), gl,
-@@ -1065,7 +1065,7 @@ void OpenXrRenderLoop::SubmitFrameDrawnIntoTexture(
+@@ -1094,7 +1094,7 @@ void OpenXrRenderLoop::SubmitFrameDrawnIntoTexture(
  #endif
  }
  

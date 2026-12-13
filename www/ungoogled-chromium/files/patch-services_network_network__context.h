@@ -1,6 +1,6 @@
---- services/network/network_context.h.orig	2026-11-30 23:13:46 UTC
+--- services/network/network_context.h.orig	2026-12-02 00:03:03 UTC
 +++ services/network/network_context.h
-@@ -837,7 +837,7 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) NetworkContext
+@@ -865,7 +865,7 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) NetworkContext
     public:
      explicit NetworkContextHttpAuthPreferences(NetworkService* network_service);
      ~NetworkContextHttpAuthPreferences() override;

@@ -1,6 +1,6 @@
---- base/memory_coordinator/memory_coordinator_features.cc.orig	2026-10-31 12:09:36 UTC
+--- base/memory_coordinator/memory_coordinator_features.cc.orig	2026-12-02 00:03:02 UTC
 +++ base/memory_coordinator/memory_coordinator_features.cc
-@@ -9,7 +9,7 @@
+@@ -14,7 +14,7 @@ BASE_FEATURE(kStatefulMemoryPressure,
  namespace base {
  
  BASE_FEATURE(kStatefulMemoryPressure,

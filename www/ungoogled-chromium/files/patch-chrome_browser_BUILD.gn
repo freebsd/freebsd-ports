@@ -1,6 +1,6 @@
---- chrome/browser/BUILD.gn.orig	2026-12-09 13:05:12 UTC
+--- chrome/browser/BUILD.gn.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/BUILD.gn
-@@ -2186,6 +2186,10 @@ source_set("core") {
+@@ -2189,6 +2189,10 @@ source_set("core") {
  
    if (is_chrome_for_testing) {
      deps += [ "//chrome/browser/chrome_for_testing:browser" ]
@@ -11,7 +11,7 @@
    }
  
    if (safe_browsing_mode == 1) {
-@@ -4195,12 +4199,6 @@ source_set("browser") {
+@@ -4189,12 +4193,6 @@ source_set("browser") {
    }
    if (is_chrome_for_testing) {
      deps += [ "//chrome/browser/chrome_for_testing" ]

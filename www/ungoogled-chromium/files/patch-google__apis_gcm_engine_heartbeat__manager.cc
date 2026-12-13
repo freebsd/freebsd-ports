@@ -1,6 +1,6 @@
---- google_apis/gcm/engine/heartbeat_manager.cc.orig	2025-04-15 08:30:07 UTC
+--- google_apis/gcm/engine/heartbeat_manager.cc.orig	2026-12-02 00:03:02 UTC
 +++ google_apis/gcm/engine/heartbeat_manager.cc
-@@ -31,7 +31,7 @@ const int kMinClientHeartbeatIntervalMs = 1000 * 30;  
+@@ -29,7 +29,7 @@ const int kMinSuspendTimeMs = 1000 * 10; // 10 seconds
  // Minimum time spent sleeping before we force a new heartbeat.
  const int kMinSuspendTimeMs = 1000 * 10; // 10 seconds.
  
@@ -9,7 +9,7 @@
  // The period at which to check if the heartbeat time has passed. Used to
  // protect against platforms where the timer is delayed by the system being
  // suspended.  Only needed on linux because the other OSes provide a standard
-@@ -190,7 +190,7 @@ void HeartbeatManager::RestartTimer() {
+@@ -173,7 +173,7 @@ void HeartbeatManager::RestartTimer() {
        base::BindRepeating(&HeartbeatManager::OnHeartbeatTriggered,
                            weak_ptr_factory_.GetWeakPtr()));
  
@@ -18,7 +18,7 @@
    // Windows, Mac, Android, iOS, and Chrome OS all provide a way to be notified
    // when the system is suspending or resuming.  The only one that does not is
    // Linux so we need to poll to check for missed heartbeats.
-@@ -213,7 +213,7 @@ void HeartbeatManager::CheckForMissedHeartbeat() {
+@@ -196,7 +196,7 @@ void HeartbeatManager::CheckForMissedHeartbeat() {
      return;
    }
  

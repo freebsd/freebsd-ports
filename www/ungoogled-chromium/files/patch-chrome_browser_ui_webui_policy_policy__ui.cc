@@ -1,6 +1,6 @@
---- chrome/browser/ui/webui/policy/policy_ui.cc.orig	2026-10-31 12:09:36 UTC
+--- chrome/browser/ui/webui/policy/policy_ui.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/webui/policy/policy_ui.cc
-@@ -188,7 +188,7 @@ void CreateAndAddPolicyUIHtmlSource(Profile* profile) 
+@@ -195,7 +195,7 @@ void CreateAndAddPolicyUIHtmlSource(Profile* profile) 
        {"statusFlexOrgNoPolicy", IDS_POLICY_STATUS_FLEX_ORG_NO_POLICY},
        {"statusDevice", IDS_POLICY_STATUS_DEVICE},
        {"statusMachine", IDS_POLICY_STATUS_MACHINE},

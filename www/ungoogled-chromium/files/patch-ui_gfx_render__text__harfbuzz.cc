@@ -1,6 +1,6 @@
---- ui/gfx/render_text_harfbuzz.cc.orig	2026-11-30 23:13:45 UTC
+--- ui/gfx/render_text_harfbuzz.cc.orig	2026-12-02 00:03:02 UTC
 +++ ui/gfx/render_text_harfbuzz.cc
-@@ -207,7 +207,7 @@ const char* GetPlatformColorEmojiFontName() {
+@@ -208,7 +208,7 @@ const char* GetPlatformColorEmojiFontName() {
    return "Segoe UI Emoji";
  #elif BUILDFLAG(IS_APPLE)
    return "Apple Color Emoji";

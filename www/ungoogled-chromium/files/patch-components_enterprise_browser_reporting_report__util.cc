@@ -1,6 +1,6 @@
---- components/enterprise/browser/reporting/report_util.cc.orig	2026-10-31 12:09:36 UTC
+--- components/enterprise/browser/reporting/report_util.cc.orig	2026-12-12 11:01:29 UTC
 +++ components/enterprise/browser/reporting/report_util.cc
-@@ -183,7 +183,7 @@ std::string GetSecuritySignalsInReport(
+@@ -191,7 +191,7 @@ bool PopulateSecuritySignalsDict(
      signals_dict.Set("antivirus_info", std::move(anti_virus_list));
  
      signals_dict.Set("hotfixes", RepeatedFieldptrToList(os_report.hotfixes()));
