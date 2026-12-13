@@ -49,6 +49,10 @@ SHEBANG_GLOB=	*.py
 MAKE_ENV+=	PYTHON=${PYTHON_CMD}
 NO_ARCH=	yes
 
+post-install: # dist-info contents differ between setuptools versions (licenses/ subdirectory)
+	@cd ${STAGEDIR}${PREFIX} && ${FIND} ${PYTHON_SITELIBDIR:S|^${PREFIX}/||}/*.dist-info \
+		-type f >> ${TMPPLIST}
+
 post-stage:
 	${RM} -r ${STAGEDIR}/${PYTHON_SITELIBDIR}/test
 
