@@ -1,4 +1,4 @@
---- html/main.php.orig	2026-08-05 14:54:35 UTC
+--- html/main.php.orig	2026-12-09 15:49:10 UTC
 +++ html/main.php
 @@ -69,37 +69,6 @@ if ($theme != 'dark' && $theme != 'light') {
  
@@ -7,7 +7,7 @@
 -<div id="currentversioninfo">
 -	<div>
 -		<div class="version">Version <b><?php echo $this_version; ?></b></div>
--		<div class="releasedate">August 05, 2026</div>
+-		<div class="releasedate">December 09, 2026</div>
 -	</div>
 -	<div><span id="core-status"></span></div>
 -	<a class="checkforupdates" href="https://www.nagios.org/checkforupdates/?version=<?php echo $this_version; ?>&amp;product=nagioscore" target="_blank">Check for updates</a>
@@ -35,6 +35,6 @@
 -?>
 -</div>
 -
- <div id="mainsplash">
- 	<a href="https://www.nagios.org/?utm_campaign=csp&utm_source=nagioscore&utm_medium=splash_thumbnail&utm_content=<?php echo $this_version; ?>" target="_blank"><img src="images/csp-dashboard.avif" /></a>
- 	<div id="splashtext">
+ 
+ <div style="padding: 60px 0 100px 0;">
+ <div id="splashboxes">
