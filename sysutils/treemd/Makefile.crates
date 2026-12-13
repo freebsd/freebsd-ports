@@ -1,19 +1,22 @@
 CARGO_CRATES=	addr2line-0.27.1 \
 		adler2-2.0.1 \
 		aho-corasick-1.1.5 \
-		allocator-api2-0.2.21 \
-		android_system_properties-0.1.6 \
-		anstream-1.0.0 \
-		anstyle-1.0.14 \
-		anstyle-parse-1.0.0 \
-		anstyle-query-1.1.5 \
-		anstyle-wincon-3.0.11 \
-		anyhow-1.0.104 \
+		allocator-api2-0.2.22 \
+		android_system_properties-0.1.7 \
+		anes-0.1.6 \
+		anstream-1.0.1 \
+		anstyle-1.0.15 \
+		anstyle-parse-1.0.1 \
+		anstyle-query-1.1.6 \
+		anstyle-wincon-3.0.12 \
+		anyhow-1.0.105 \
 		approx-0.5.1 \
 		arboard-3.7.0 \
 		arrayref-0.3.9 \
-		arrayvec-0.7.8 \
+		arrayvec-0.7.9 \
 		autocfg-1.5.1 \
+		aws-lc-rs-1.19.0 \
+		aws-lc-sys-0.47.0 \
 		backtrace-0.3.77 \
 		base64-0.23.1 \
 		base64-simd-0.8.0 \
@@ -31,23 +34,28 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		bytemuck_derive-1.12.1 \
 		byteorder-lite-0.1.0 \
 		bytes-1.12.2 \
+		cast-0.3.0 \
 		castaway-0.2.4 \
-		cc-1.11.2 \
+		cc-1.13.0 \
 		cfg-if-1.0.5 \
 		cfg_aliases-0.2.2 \
 		chacha20-0.10.2 \
 		chrono-0.4.45 \
-		clap-4.6.9 \
-		clap_builder-4.6.7 \
+		ciborium-0.2.2 \
+		ciborium-io-0.2.2 \
+		ciborium-ll-0.2.2 \
+		clap-4.6.10 \
+		clap_builder-4.6.10 \
 		clap_complete-4.6.12 \
 		clap_derive-4.6.9 \
 		clap_lex-1.1.2 \
 		clap_mangen-0.3.4 \
-		clipboard-win-5.4.3 \
+		clipboard-win-5.5.0 \
+		cmake-0.1.58 \
 		color-eyre-0.6.5 \
 		color-spantrace-0.3.0 \
 		color_quant-1.1.0 \
-		colorchoice-1.0.5 \
+		colorchoice-1.0.6 \
 		compact_str-0.9.1 \
 		const-oid-0.10.3 \
 		convert_case-0.10.0 \
@@ -55,7 +63,9 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		core_detect-1.0.0 \
 		core_maths-0.1.1 \
 		cpufeatures-0.3.1 \
-		crc32fast-1.5.5 \
+		crc32fast-1.5.6 \
+		criterion-0.7.0 \
+		criterion-plot-0.6.0 \
 		critical-section-1.2.0 \
 		crossterm-0.29.0 \
 		crossterm_winapi-0.9.1 \
@@ -75,6 +85,7 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		dispatch2-0.3.1 \
 		document-features-0.2.12 \
 		downcast-rs-1.2.1 \
+		dunce-1.0.5 \
 		either-1.19.0 \
 		equivalent-1.0.3 \
 		errno-0.3.15 \
@@ -85,7 +96,7 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		fax-0.2.7 \
 		fdeflate-0.3.7 \
 		filedescriptor-0.8.3 \
-		find-msvc-tools-0.1.15 \
+		find-msvc-tools-0.1.17 \
 		fixedbitset-0.5.9 \
 		flate2-1.1.11 \
 		float-cmp-0.9.0 \
@@ -93,9 +104,10 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		foldhash-0.1.5 \
 		foldhash-0.2.0 \
 		font-types-0.12.7 \
-		fontconfig-parser-0.5.8 \
+		fontconfig-parser-0.5.9 \
 		fontdb-0.23.0 \
 		fontdb-0.24.0 \
+		fs_extra-1.3.0 \
 		funty-2.0.0 \
 		futures-core-0.3.34 \
 		futures-task-0.3.34 \
@@ -110,9 +122,9 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		half-2.7.1 \
 		harfrust-0.15.0 \
 		hashbrown-0.15.5 \
-		hashbrown-0.17.1 \
+		hashbrown-0.17.2 \
 		heck-0.5.0 \
-		http-1.5.0 \
+		http-1.6.0 \
 		httparse-1.10.1 \
 		hybrid-array-0.4.15 \
 		iana-time-zone-0.1.65 \
@@ -120,7 +132,7 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		icy_sixel-0.5.1 \
 		ident_case-1.0.1 \
 		image-0.25.10 \
-		image-webp-0.2.4 \
+		image-webp-0.2.5 \
 		imagesize-0.15.0 \
 		indenter-0.3.4 \
 		indexmap-2.14.2 \
@@ -133,10 +145,12 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		is_ci-1.2.0 \
 		is_executable-1.0.6 \
 		is_terminal_polyfill-1.70.2 \
+		itertools-0.13.0 \
 		itertools-0.14.0 \
 		itoa-1.0.19 \
+		jobserver-0.1.35 \
 		js-sys-0.3.107 \
-		json5-1.3.7 \
+		json5-1.3.8 \
 		kasuari-0.4.13 \
 		keybinds-0.2.0 \
 		kqueue-1.2.1 \
@@ -150,7 +164,7 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		line-clipping-0.3.8 \
 		linux-raw-sys-0.4.15 \
 		linux-raw-sys-0.12.1 \
-		litrs-1.0.1 \
+		litrs-1.1.0 \
 		lock_api-0.4.14 \
 		log-0.4.35 \
 		lru-0.18.5 \
@@ -180,13 +194,14 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		once_cell_polyfill-1.70.2 \
 		onig-6.5.3 \
 		onig_sys-69.9.3 \
+		oorandom-11.1.5 \
 		open-5.4.5 \
 		opensesame-0.1.1 \
 		option-ext-0.2.0 \
 		ordered-float-5.5.1 \
-		os_pipe-1.2.3 \
+		os_pipe-1.2.4 \
 		outref-0.5.2 \
-		owo-colors-4.4.0 \
+		owo-colors-4.4.2 \
 		palette-0.7.7 \
 		palette_derive-0.7.7 \
 		palette_math-0.7.7 \
@@ -195,9 +210,9 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		percent-encoding-2.3.2 \
 		petgraph-0.8.3 \
 		pico-args-0.5.0 \
-		pin-project-lite-0.2.17 \
+		pin-project-lite-0.2.19 \
 		pkg-config-0.3.34 \
-		plist-1.10.4 \
+		plist-1.10.5 \
 		png-0.18.1 \
 		polycool-0.4.0 \
 		portable-atomic-1.15.0 \
@@ -224,11 +239,11 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		rand_core-0.6.4 \
 		rand_core-0.10.1 \
 		rand_xorshift-0.5.0 \
-		rand_xoshiro-0.8.1 \
+		rand_xoshiro-0.8.2 \
 		ratatui-0.30.2 \
 		ratatui-core-0.1.2 \
 		ratatui-crossterm-0.1.2 \
-		ratatui-image-11.1.0 \
+		ratatui-image-12.0.0 \
 		ratatui-widgets-0.3.2 \
 		read-fonts-0.46.0 \
 		redox_syscall-0.5.18 \
@@ -242,13 +257,12 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		rgb-0.8.53 \
 		ring-0.17.14 \
 		roff-1.1.1 \
-		roxmltree-0.20.0 \
 		roxmltree-0.21.2 \
 		rustc-demangle-0.1.28 \
 		rustc_version-0.4.1 \
 		rustix-0.38.44 \
 		rustix-1.1.6 \
-		rustls-0.23.46 \
+		rustls-0.23.48 \
 		rustls-pki-types-1.16.0 \
 		rustls-webpki-0.103.17 \
 		rustversion-1.0.23 \
@@ -259,19 +273,20 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		scopeguard-1.2.0 \
 		self_cell-1.3.0 \
 		semver-1.0.28 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
-		serde_json-1.0.154 \
+		serde-1.0.228 \
+		serde_core-1.0.228 \
+		serde_derive-1.0.228 \
+		serde_ignored-0.1.14 \
+		serde_json-1.0.157 \
 		serde_spanned-1.1.3 \
-		sha2-0.11.1 \
+		sha2-0.11.3 \
 		sharded-slab-0.1.7 \
 		shellexpand-3.1.2 \
 		shlex-2.0.1 \
 		signal-hook-0.3.18 \
 		signal-hook-0.4.6 \
 		signal-hook-mio-0.2.5 \
-		signal-hook-registry-1.4.8 \
+		signal-hook-registry-1.4.9 \
 		simd-adler32-0.3.10 \
 		simplecss-0.2.2 \
 		siphasher-1.0.4 \
@@ -308,12 +323,13 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		time-macros-0.2.32 \
 		tiny-skia-0.12.0 \
 		tiny-skia-path-0.12.0 \
+		tinytemplate-1.2.1 \
 		tinyvec-1.13.3 \
 		tokio-1.54.1 \
 		tokio-macros-2.7.2 \
-		toml-1.2.2+spec-1.1.0 \
+		toml-1.2.3+spec-1.1.0 \
 		toml_datetime-1.1.3+spec-1.1.0 \
-		toml_edit-0.25.20+spec-1.1.0 \
+		toml_edit-0.25.21+spec-1.1.0 \
 		toml_parser-1.1.7+spec-1.1.0 \
 		toml_writer-1.2.0+spec-1.1.0 \
 		tracing-0.1.44 \
@@ -323,10 +339,10 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		tracing-subscriber-0.3.23 \
 		tree_magic_mini-3.2.2 \
 		ttf-parser-0.25.1 \
-		turbovault-core-4.1.0 \
-		turbovault-parser-4.1.0 \
+		turbovault-core-4.2.1 \
+		turbovault-parser-4.2.1 \
 		typenum-1.20.1 \
-		ucd-trie-0.1.7 \
+		ucd-trie-0.1.8 \
 		unarray-0.1.4 \
 		unicase-2.10.0 \
 		unicode-bidi-0.3.18 \
@@ -338,8 +354,8 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		unicode-vo-0.1.0 \
 		unicode-width-0.2.2 \
 		untrusted-0.9.0 \
-		ureq-3.5.2 \
-		ureq-proto-0.7.1 \
+		ureq-3.6.0 \
+		ureq-proto-0.7.2 \
 		usvg-0.50.0 \
 		utf8-zero-0.8.1 \
 		utf8parse-0.2.2 \
@@ -348,7 +364,7 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		version_check-0.9.5 \
 		vsimd-0.8.0 \
 		wait-timeout-0.2.1 \
-		walkdir-2.5.0 \
+		walkdir-2.5.1 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
 		wasm-bindgen-0.2.130 \
 		wasm-bindgen-macro-0.2.130 \
@@ -362,7 +378,7 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		wayland-sys-0.31.11 \
 		webpki-roots-1.0.12 \
 		weezl-0.1.12 \
-		which-8.0.6 \
+		which-8.0.7 \
 		wide-1.7.1 \
 		winapi-0.3.9 \
 		winapi-i686-pc-windows-gnu-0.4.0 \
@@ -370,16 +386,11 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		winapi-x86_64-pc-windows-gnu-0.4.0 \
 		windows-0.58.0 \
 		windows-core-0.58.0 \
-		windows-core-0.62.2 \
 		windows-implement-0.58.0 \
-		windows-implement-0.60.2 \
 		windows-interface-0.58.0 \
-		windows-interface-0.59.3 \
 		windows-link-0.2.1 \
 		windows-result-0.2.0 \
-		windows-result-0.4.1 \
 		windows-strings-0.1.0 \
-		windows-strings-0.5.1 \
 		windows-sys-0.52.0 \
 		windows-sys-0.59.0 \
 		windows-sys-0.61.2 \
@@ -397,17 +408,18 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		wyz-0.5.1 \
 		x11rb-0.13.2 \
 		x11rb-protocol-0.13.2 \
+		xattr-1.7.0 \
 		xmlwriter-0.1.0 \
 		xterm-color-1.0.2 \
 		yaml_serde-0.10.7 \
 		yoke-0.8.4 \
 		yoke-derive-0.8.4 \
-		zerocopy-0.8.63 \
-		zerocopy-derive-0.8.63 \
+		zerocopy-0.8.66 \
+		zerocopy-derive-0.8.66 \
 		zerofrom-0.1.8 \
 		zerofrom-derive-0.1.8 \
 		zeroize-1.9.2 \
-		zlib-rs-0.6.8 \
+		zlib-rs-0.6.9 \
 		zmij-1.0.23 \
-		zune-core-0.5.3 \
+		zune-core-0.5.4 \
 		zune-jpeg-0.5.15
