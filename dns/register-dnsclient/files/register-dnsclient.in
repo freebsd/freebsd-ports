@@ -34,6 +34,16 @@ clean_exit() {
     fi
 }
 
+# Defaults, overridable via %%LOCALBASE%%/etc/$name.conf
+# NSUPDATE_FLAGS carries additional flags only; -g (GSS-API) is mandatory
+# for this script to work and is always passed regardless of this setting.
+NSUPDATE_FLAGS=""
+RETRY_MAX=1
+RETRY_BASE_DELAY=5
+RETRY_MAX_DELAY=60
+
+[ -f "%%LOCALBASE%%/etc/$name.conf" ] && . "%%LOCALBASE%%/etc/$name.conf"
+
 export KRB5CCNAME="$(mktemp /tmp/krb5cc_${name}.XXXXXXXXXX)"
 KRB5_CLIENT_PRINCIPAL="$(hostname -s)\$"
 
@@ -54,11 +64,23 @@ fi
 
 [ $rc -ne 0 ] && clean_exit $rc
 
-%%LOCALBASE%%/bin/nsupdate -g %%LOCALBASE%%/etc/$name.nsupdate
-rc=$?
+attempt=1
+delay=$RETRY_BASE_DELAY
+while true
+do
+    %%LOCALBASE%%/bin/nsupdate -g $NSUPDATE_FLAGS %%LOCALBASE%%/etc/$name.nsupdate
+    rc=$?
+    [ $rc -eq 0 ] && break
+    [ $attempt -ge $RETRY_MAX ] && break
+    >&2 echo "$name: nsupdate failed (attempt $attempt/$RETRY_MAX), retrying in ${delay} s"
+    sleep $delay
+    attempt=$((attempt + 1))
+    delay=$((delay * 2))
+    [ $delay -gt $RETRY_MAX_DELAY ] && delay=$RETRY_MAX_DELAY
+done
 if [ $rc -ne 0 ]
 then
-    >&2 echo "$name: nsupdate failed"
+    >&2 echo "$name: nsupdate failed after $attempt attempt(s)"
     rc=2
 fi
 
