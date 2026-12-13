@@ -58,6 +58,7 @@
     SUBDIR += beets
     SUBDIR += bespokesynth
     SUBDIR += bharvestr-lv2
+    SUBDIR += birdnet-go
     SUBDIR += bjumblr-lv2
     SUBDIR += bliss
     SUBDIR += blop

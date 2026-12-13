@@ -1,0 +1,55 @@
+#!/bin/sh
+
+# PROVIDE: birdnet_go
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+#
+# Configuration settings for birdnet_go in /etc/rc.conf
+#
+# birdnet_go_enable (bool):     Enable birdnet-go. (default: NO)
+# birdnet_go_user (str):        User to run birdnet-go as. (default: nobody)
+# birdnet_go_group (str):       Group to run birdnet-go as. (default: nobody)
+# birdnet_go_data_dir (str):    Data directory for models, clips, and database.
+#                               (default: /var/db/birdnet-go)
+# birdnet_go_config (str):      Path to config.yaml.
+#                               (default: /var/db/birdnet-go/config.yaml)
+# birdnet_go_log (str):         Log file path. (default: /var/log/birdnet-go.log)
+# birdnet_go_args (str):        Extra arguments passed to birdnet-go serve.
+
+. /etc/rc.subr
+
+name="birdnet_go"
+desc="BirdNET-Go realtime soundscape analyzer"
+rcvar="${name}_enable"
+
+load_rc_config $name
+
+: ${birdnet_go_enable:="NO"}
+: ${birdnet_go_user:="nobody"}
+: ${birdnet_go_group:="nobody"}
+: ${birdnet_go_data_dir:="/var/db/birdnet-go"}
+: ${birdnet_go_config:="${birdnet_go_data_dir}/config.yaml"}
+: ${birdnet_go_log:="/var/log/birdnet-go.log"}
+: ${birdnet_go_args:=""}
+
+pidfile="/var/run/${name}/${name}.pid"
+procname="%%PREFIX%%/bin/birdnet-go"
+command="/usr/sbin/daemon"
+command_args="-f -H -p ${pidfile} -t ${name} -o ${birdnet_go_log} ${procname} -c ${birdnet_go_config} serve ${birdnet_go_args}"
+birdnet_go_chdir="${birdnet_go_data_dir}"
+
+start_precmd="${name}_prestart"
+
+birdnet_go_prestart()
+{
+	install -d -o "${birdnet_go_user}" -g "${birdnet_go_group}" -m 0755 "/var/run/${name}"
+	install -d -o "${birdnet_go_user}" -g "${birdnet_go_group}" -m 0750 "${birdnet_go_data_dir}"
+	install -o "${birdnet_go_user}" -g "${birdnet_go_group}" -m 0640 /dev/null "${birdnet_go_log}" 2>/dev/null || true
+	export PATH="%%LOCALBASE%%/sbin:%%LOCALBASE%%/bin:${PATH}"
+	export HOME="${birdnet_go_data_dir}"
+	export XDG_CONFIG_HOME="${birdnet_go_data_dir}"
+	export XDG_DATA_HOME="${birdnet_go_data_dir}"
+	export XDG_CACHE_HOME="${birdnet_go_data_dir}/cache"
+}
+
+run_rc_command "$1"

@@ -1,0 +1,6 @@
+BirdNET-Go is a self-hosted realtime soundscape analyzer for birds, bats,
+and other wildlife using local AI inference.
+
+It supports continuous audio capture from local audio devices or RTSP/HTTP
+streams, multi-model ONNX inference, spectrogram generation, notifications,
+and an embedded web interface for browsing detections and analytics.
