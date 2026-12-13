@@ -169,7 +169,7 @@ _LICENSE_SPDX_LIST+= \
 				Adobe-Utopia Aladdin Artistic-dist Bitstream-Vera bzip2-1.0.6 \
 				CC-PDDC CFITSIO checkmk CMU-Mach \
 				cryptsetup-OpenSSL-exception curl DocBook-XML dtoa \
-				GD HDF5 Hippocratic-2.1 ICU \
+				GD gSOAP-1.3b  HDF5 Hippocratic-2.1 ICU \
 				ImageMagick Independent-modules-exception Info-ZIP jove \
 				JSON libpng-2.0 Linux-OpenIB mplus \
 				Multics MVT-1.1 NCL NRL NTP \
@@ -606,6 +606,9 @@ _LICENSE_GROUPS_DocBook-XML= # empty
 
 _LICENSE_NAME_dtoa=	David M. Gay dtoa License
 _LICENSE_GROUPS_dtoa=	# empty
+
+_LICENSE_NAME_gSOAP-1.3b=	gSOAP Public License v1.3b
+_LICENSE_GROUPS_gSOAP-1.3b=	# empty
 
 _LICENSE_NAME_GD=	GD License
 _LICENSE_GROUPS_GD=	# empty
