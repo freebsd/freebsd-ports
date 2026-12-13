@@ -1,0 +1,11 @@
+--- configure.ac.orig	2026-12-13 13:35:27 UTC
++++ configure.ac
+@@ -38,7 +38,7 @@ AC_CHECK_HEADERS([gd.h], [], [AC_MSG_ERROR([libgd head
+ # Checks for header files.
+ AC_CHECK_HEADERS([fcntl.h libintl.h stdint.h stdlib.h string.h])
+ AC_CHECK_HEADERS([gd.h], [], [AC_MSG_ERROR([libgd headers missing - maybe you need to install package gd-dev or gd-devel?])])
+-AC_CHECK_HEADERS([libusb-1.0/libusb.h], [], [AC_MSG_ERROR([libusb headers missing - maybe you need to install package libusb-dev or libusb-devel?])])
++AC_CHECK_HEADERS([libusb.h], [], [AC_MSG_ERROR([libusb headers missing - maybe you need to install package libusb-dev or libusb-devel?])])
+ 
+ # Checks for typedefs, structures, and compiler characteristics.
+ AC_TYPE_SSIZE_T

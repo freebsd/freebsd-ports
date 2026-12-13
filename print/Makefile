@@ -15,6 +15,7 @@
     SUBDIR += bibcursed
     SUBDIR += bibview
     SUBDIR += brlaser
+    SUBDIR += brother-ptouch-print
     SUBDIR += brother-ql570
     SUBDIR += c2ps
     SUBDIR += catdvi
