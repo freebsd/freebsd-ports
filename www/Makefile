@@ -607,6 +607,7 @@
     SUBDIR += nginx-module-upload
     SUBDIR += nginx-module-upload-progress
     SUBDIR += nginx-module-upstream-check
+    SUBDIR += nginx-module-video-thumbextractor
     SUBDIR += nginx-module-vod
     SUBDIR += nginx-module-vts
     SUBDIR += nginx-module-websockify
