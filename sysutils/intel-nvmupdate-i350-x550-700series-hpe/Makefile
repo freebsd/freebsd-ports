@@ -1,8 +1,8 @@
 PORTNAME=	nvmupdate
-DISTVERSION=	1.37.0
+DISTVERSION=	1.38.0
 CATEGORIES=	sysutils
-MASTER_SITES=	https://downloads.linux.hpe.com/SDR/repo/fwpp-gen10/2026.07.00.00/:hpe \
-		https://downloadmirror.intel.com/920687/:intel
+MASTER_SITES=	https://downloads.linux.hpe.com/SDR/repo/fwpp-gen10/2026.09.00.00/:hpe \
+		https://downloadmirror.intel.com/930919/:intel
 PKGNAMEPREFIX=	intel-
 PKGNAMESUFFIX=	-i350-x550-700series-hpe
 DISTFILES=	${HPE_DISTFILE}:hpe \
@@ -36,7 +36,7 @@ SUB_LIST=	NVMUPDATE_DIR=${NVMUPDATE_DIR}
 WRKSRC=		${WRKDIR}
 
 HPE_DISTFILE=	firmware-nic-intel-${DISTVERSION}-1.1.x86_64.rpm
-INTEL_DISTFILE=	700Series_NVMUpdatePackage_v9_57_FreeBSD.tar.gz
+INTEL_DISTFILE=	700Series_NVMUpdatePackage_v9_58_FreeBSD.tar.gz
 
 INTEL_WRKSRC=		${WRKDIR}/700Series/FreeBSDx64
 HPE_EXTRACT_ROOT=	${WRKDIR}/hpe
