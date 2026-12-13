@@ -1,5 +1,5 @@
 PORTNAME=	libc6-shim
-DISTVERSION=	20261019
+DISTVERSION=	20261111
 CATEGORIES=	emulators
 
 MAINTAINER=	iwtcex@gmail.com
@@ -17,6 +17,7 @@ RUN_DEPENDS=	libepoll-shim-i386>=0:devel/libepoll-shim@i386
 USES=	ruby
 USE_GITHUB=	yes
 GH_ACCOUNT=	shkhln
+GH_TAGNAME=	4097c59ce990f6ae8d442fbede2db97e1ae3d52c
 
 PORTSCOUT=	ignore:1
 
