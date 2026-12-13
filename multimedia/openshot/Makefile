@@ -30,7 +30,6 @@ SHEBANG_FILES=	src/language/generate_translations.py\
 EXTRACT_AFTER_ARGS=	--no-same-owner --no-same-permissions\
 		--exclude '${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/installer/'
 NO_ARCH=	yes
-PLIST_SUB=	VERSION=${DISTVERSION:C/-.+//}
 
 OPTIONS_DEFINE=	DOCS
 OPTIONS_DEFAULT=
@@ -53,5 +52,9 @@ do-build-DOCS-on:
 do-install-DOCS-on:
 	@(cd ${INSTALL_WRKSRC}/doc/_build &&\
 		${COPYTREE_SHARE} html ${STAGEDIR}${DOCSDIR} "-not -name \.*")
+
+post-install: # dist-info contents differ between setuptools versions (licenses/ subdirectory)
+	@cd ${STAGEDIR}${PREFIX} && ${FIND} ${PYTHON_SITELIBDIR:S|^${PREFIX}/||}/*.dist-info \
+		-type f >> ${TMPPLIST}
 
 .include <bsd.port.mk>
