@@ -10,6 +10,8 @@ WWW=		https://github.com/BlackMIDIDevs/wasabi
 
 LICENSE=	APACHE20 # Don't Be a Dick Public License based on Apache 2.0, see http://www.dbad-license.org/
 
+BROKEN_i386=	compilation fails: cannot find function `_mm_cvtsi128_si64` in this scope
+
 LIB_DEPENDS=	libasound.so:audio/alsa-lib
 
 USES=		cargo gmake perl5 pkgconfig python:build
