@@ -1,3 +1,43 @@
+  <vuln vid="01ed9906-f6f3-11f1-9eec-58d812477294">
+  <topic>mailpit -- Unbounded memory amplification in `/proxy` CSS rewriting via long stylesheet URLs enables single-request OOM DoS</topic>
+  <affects>
+    <package>
+	<name>mailpit</name>
+	<range>
+	  <ge>1.8.3</ge>
+	  <lt>1.35.1</lt>
+	</range>
+    </package>
+  </affects>
+  <description>
+     <body xmlns="http://www.w3.org/1999/xhtml">
+     <p>Mailpit author reports:</p>
+     <blockquote cite="https://github.com/axllent/mailpit/security/advisories/GHSA-9m8h-fcwh-x67p">
+	<p>ProxyHandler in server/handlers/proxy.go enforces
+	maxProxyCSSSize (2 MiB), maxCSSAssets (1000 unique assets),
+	and maxConcurrentCSSRewrites (4) to prevent out-of-memory
+	(OOM) crashes when rewriting proxied stylesheets. However,
+	rewriteCSS imposes no upper bound on rewritten output
+	size, recordAsset does not count duplicate URLs against
+	maxCSSAssets, and neither buildAssets nor CheckRedirect
+	bounds stylesheet or redirect URL length.  As a result,
+	a single email referencing an external stylesheet (or
+	redirecting via HTTP 302 to a long URL) that serves a
+	small CSS body (&lt;= 2 MiB) filled with repeated short
+	url(x) tokens amplifies memory usage by 1,000x+ in a
+	single /proxy request.</p>
+     </blockquote>
+     </body>
+  </description>
+  <references>
+    <url>https://github.com/axllent/mailpit/security/advisories/GHSA-9m8h-fcwh-x67p</url>
+  </references>
+  <dates>
+    <discovery>2026-12-13</discovery>
+    <entry>2026-12-13</entry>
+  </dates>
+  </vuln>
+
   <vuln vid="d36fde7e-f6d7-11f1-abde-8447094a420f">
     <topic>WeeChat -- Out of bounds read</topic>
     <affects>
