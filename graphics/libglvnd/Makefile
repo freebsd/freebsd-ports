@@ -1,7 +1,7 @@
 PORTNAME=	libglvnd
-DISTVERSION=	1.7.0
+DISTVERSION=	1.7.1
 CATEGORIES=	graphics
-MASTER_SITES=	https://gitlab.freedesktop.org/glvnd/${PORTNAME}/uploads/c24806c283070dc70700234ca8ffacf8/
+MASTER_SITES=	https://gitlab.freedesktop.org/-/project/4399/uploads/520c593669a402f6d5f108dd775f5d50/
 
 MAINTAINER=	x11@FreeBSD.org
 COMMENT=	GL Vendor-Neutral Dispatch library
