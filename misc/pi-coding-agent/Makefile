@@ -1,5 +1,5 @@
 PORTNAME=	pi-coding-agent
-DISTVERSION=	1.8.0
+DISTVERSION=	1.10.0
 CATEGORIES=	misc
 
 MAINTAINER=	joneum@FreeBSD.org
