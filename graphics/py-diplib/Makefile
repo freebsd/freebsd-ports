@@ -35,4 +35,8 @@ do-install:
 	# remove the file conficting with the C++ diplib package
 	@${RM} ${STAGEDIR}${PREFIX}/bin/dipview
 
+post-install: # dist-info contents differ between setuptools versions (licenses/ subdirectory)
+	@cd ${STAGEDIR}${PREFIX} && ${FIND} ${PYTHON_SITELIBDIR:S|^${PREFIX}/||}/*.dist-info \
+		-type f >> ${TMPPLIST}
+
 .include <bsd.port.mk>
