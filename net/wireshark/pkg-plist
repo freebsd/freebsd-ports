@@ -415,9 +415,10 @@ libexec/wireshark/extcap/udpdump
 %%DOCS%%%%DOCSDIR%%/COPYING
 %%DOCS%%%%DOCSDIR%%/Wireshark Release Notes.html
 %%DOCS%%%%DOCSDIR%%/README.xml-output
-%%MANPAGES%%%%DOCS%%%%DOCSDIR%%/androiddump.html
+%%ANDROIDDUMP%%%%MANPAGES%%%%DOCS%%%%DOCSDIR%%/androiddump.html
 %%MANPAGES%%%%DOCS%%%%DOCSDIR%%/capinfos.html
 %%MANPAGES%%%%DOCS%%%%DOCSDIR%%/captype.html
+%%LIBSSH%%%%MANPAGES%%%%DOCS%%%%DOCSDIR%%/ciscodump.html
 %%MANPAGES%%%%DOCS%%%%DOCSDIR%%/dumpcap.html
 %%MANPAGES%%%%DOCS%%%%DOCSDIR%%/editcap.html
 %%MANPAGES%%%%DOCS%%%%DOCSDIR%%/extcap.html
@@ -429,9 +430,11 @@ libexec/wireshark/extcap/udpdump
 %%MANPAGES%%%%DOCS%%%%DOCSDIR%%/rawshark.html
 %%MANPAGES%%%%DOCS%%%%DOCSDIR%%/sharkd.html
 %%MANPAGES%%%%DOCS%%%%DOCSDIR%%/reordercap.html
+%%LIBSSH%%%%MANPAGES%%%%DOCS%%%%DOCSDIR%%/sshdump.html
 %%MANPAGES%%%%DOCS%%%%DOCSDIR%%/text2pcap.html
 %%MANPAGES%%%%DOCS%%%%DOCSDIR%%/tshark.html
 %%MANPAGES%%%%DOCS%%%%DOCSDIR%%/udpdump.html
+%%LIBSSH%%%%MANPAGES%%%%DOCS%%%%DOCSDIR%%/wifidump.html
 %%MANPAGES%%%%DOCS%%%%DOCSDIR%%/wireshark-filter.html
 %%MANPAGES%%%%DOCS%%%%DOCSDIR%%/wireshark.html
 %%DOCS%%%%DOCSDIR%%/ws.css
