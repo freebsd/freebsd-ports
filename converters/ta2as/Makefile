@@ -13,7 +13,7 @@ LICENSE_FILE=	${WRKSRC}/legal.txt
 LICENSE_PERMS=	dist-mirror pkg-mirror auto-accept
 
 DEPRECATED=	Crashes on every input since 2023 (missing prototype in port-supplied strtolower.c), no users
-EXPIRATION_DATE=	2026-01-12
+EXPIRATION_DATE=	2027-01-12
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	mefistotelis
