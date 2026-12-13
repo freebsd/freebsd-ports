@@ -1,6 +1,6 @@
---- hermes_cli/gateway_runtime_service.py.orig	2026-12-02 04:20:31 UTC
+--- hermes_cli/gateway_runtime_service.py.orig	2026-12-13 20:25:58 UTC
 +++ hermes_cli/gateway_runtime_service.py
-@@ -312,8 +312,10 @@ def discover_existing_gateway_service(home: Path, *, d
+@@ -317,8 +317,10 @@ def discover_existing_gateway_service(home: Path, *, d
  def discover_existing_gateway_service(home: Path, *, deadline: float) -> ExistingService | None:
      from hermes_cli.service_manager import _s6_running
  
