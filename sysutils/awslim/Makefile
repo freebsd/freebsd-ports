@@ -1,7 +1,7 @@
 PORTNAME=	awslim
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.9.0
-PORTREVISION=	1
+DISTVERSION=	0.9.2
+PORTREVISION=	0
 CATEGORIES=	sysutils
 
 MAINTAINER=	nork@FreeBSD.org
@@ -20,9 +20,9 @@ compact_PKGNAMESUFFIX=	-compact
 USES=		go:modules
 USE_GITHUB=	yes
 GH_ACCOUNT=	fujiwara
-GH_TUPLE=	alecthomas:kong:v1.16.1:alecthomas_kong/vendor/github.com/alecthomas/kong \
-		aws:aws-sdk-go-v2:v1.47.4:aws_aws_sdk_go_v2/vendor/github.com/aws/aws-sdk-go-v2 \
-		aws:smithy-go:v1.28.9:aws_smithy_go/vendor/github.com/aws/smithy-go \
+GH_TUPLE=	alecthomas:kong:v1.17.0:alecthomas_kong/vendor/github.com/alecthomas/kong \
+		aws:aws-sdk-go-v2:release-2026-12-10:aws_aws_sdk_go_v2/vendor/github.com/aws/aws-sdk-go-v2 \
+		aws:smithy-go:v1.29.0:aws_smithy_go/vendor/github.com/aws/smithy-go \
 		goccy:go-yaml:v1.19.2:goccy_go_yaml/vendor/github.com/goccy/go-yaml \
 		golang:crypto:v0.55.0:golang_crypto/vendor/golang.org/x/crypto \
 		golang:sys:v0.47.0:golang_sys/vendor/golang.org/x/sys \
@@ -30,7 +30,7 @@ GH_TUPLE=	alecthomas:kong:v1.16.1:alecthomas_kong/vendor/github.com/alecthomas/k
 		google:go-jsonnet:v0.22.0:google_go_jsonnet/vendor/github.com/google/go-jsonnet \
 		jmespath:go-jmespath:v0.4.0:jmespath_go_jmespath/vendor/github.com/jmespath/go-jmespath \
 		kubernetes-sigs:yaml:v1.6.0:kubernetes_sigs_yaml/vendor/sigs.k8s.io/yaml \
-		mattn:go-shellwords:v1.0.16:mattn_go_shellwords/vendor/github.com/mattn/go-shellwords \
+		mattn:go-shellwords:v1.0.17:mattn_go_shellwords/vendor/github.com/mattn/go-shellwords \
 		yaml:go-yaml:v2.4.4:yaml_go_yaml/vendor/go.yaml.in/yaml/v2
 
 GO_ENV+=	GO_CMD="${GO_CMD}"
@@ -43,8 +43,10 @@ COMMENT_default=	all services
 COMMENT_compact=	selected services
 
 post-extract:
+.if !make(maintainer-check-update)
 	${CP} ${FILESDIR}/modules.txt ${WRKSRC}/vendor/
 	${CP} ${FILESDIR}/go.*        ${WRKSRC}/
+.endif
 .if ${FLAVOR:U} == compact
 	${LN} -sf ${FILESDIR}/compact-gen.yaml ${WRKSRC}/gen.yaml
 .else
@@ -56,11 +58,11 @@ pre-build:
 
 maintainer-check-update: do-extract
 	cd ${WRKSRC} && ${LN} -sf all-services.yaml gen.yaml
-	${REINPLACE_CMD} -e "/go:generate/s|go |${GO_CMD} |" ${WRKSRC}/cmd/awslim-gen/main.go
+	${REINPLACE_CMD} -e "/go:generate/s|go |${GO_CMD} |" ${WRKSRC}/cmd/awslim-gen/main.go ${WRKSRC}/main.go
 	cd ${WRKSRC} && ${GO_CMD} generate ./cmd/awslim-gen .
 	cd ${WRKSRC} && ${GO_CMD} mod tidy
 	cd ${WRKSRC} && ${GO_CMD} mod vendor
-	cd ${WRKSRC} && ${_MODULES2TUPLE_CMD} -offline vendor/modules.txt | ${GREP} -Fve aws_aws_sdk_go_v2_
+	cd ${WRKSRC} && ${_MODULES2TUPLE_CMD} vendor/modules.txt | ${GREP} -Fve aws_aws_sdk_go_v2_
 	${CP} ${WRKSRC}/vendor/modules.txt ${WRKSRC}/go.* files/
 
 .include <bsd.port.mk>
