@@ -1,3 +1,28 @@
+  <vuln vid="d36fde7e-f6d7-11f1-abde-8447094a420f">
+    <topic>WeeChat -- Out of bounds read</topic>
+    <affects>
+      <package>
+	<name>weechat</name>
+	<range><lt>4.10.6</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The WeeChat project reports:</p>
+	<blockquote cite="https://github.com/weechat/weechat/releases/tag/v4.10.6">
+	  <p>out-of-bounds read and write when displaying a WeeChat color code with an invalid background color, which could be received from a remote relay</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/weechat/weechat/releases/tag/v4.10.6</url>
+    </references>
+    <dates>
+      <discovery>2026-12-13</discovery>
+      <entry>2026-12-13</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="86dbbfc1-f6c2-11f1-8ead-93299b7f89e8">
     <topic>fluidsynth -- out-of-bounds write via SoundFont modulator destination</topic>
     <affects>
