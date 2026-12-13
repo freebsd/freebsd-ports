@@ -1,19 +1,14 @@
 PORTNAME=	broot
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.56.2
-PORTREVISION=	5
+DISTVERSION=	1.63.0
 CATEGORIES=	misc
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	eduardo@FreeBSD.org
 COMMENT=	Quick and easy new way to see and navigate directory trees
 WWW=		https://dystroy.org/broot/
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
-
-LIB_DEPENDS=	libgit2.so:devel/libgit2 \
-		libonig.so:devel/oniguruma
-RUN_DEPENDS=	git:devel/git
 
 USES=		cargo
 USE_GITHUB=	yes
@@ -28,25 +23,19 @@ OPTIONS_DEFINE=		CLIPBOARD DOCS
 OPTIONS_DEFAULT=	CLIPBOARD
 
 CLIPBOARD_DESC=	Enable terminal X11 clipboard support
+CLIPBOARD_VARS=	CARGO_FEATURES+=clipboard
 
-CLIPBOARD_USES=		python:build xorg
-CLIPBOARD_USE=		XORG=xcb
-CLIPBOARD_BINARY_ALIAS=	python3=${PYTHON_CMD}
-CLIPBOARD_VARS=		CARGO_FEATURES+=clipboard
+_BUILD_DATE=	$$(date -r $$(grep TIMESTAMP ${DISTINFO_FILE} | \
+		${SED} -e 's/[^0-9]//g') '+%Y/%m/%d')
 
-_BUILD_VERSION=	${DISTVERSION}
-_BUILD_DATE=	$$(date +'%Y/%m/%d')
-
-pre-build:
-	@${MV} ${WRKSRC}/man/page \
-		${WRKSRC}/man/${PORTNAME}.1
-	@${REINPLACE_CMD} -e 's|#version|${_BUILD_VERSION}|g' \
+post-patch:
+	@${REINPLACE_CMD} -e 's|#version|${DISTVERSION}|g' \
 		-e "s|#date|${_BUILD_DATE}|g" \
-		${WRKSRC}/man/${PORTNAME}.1
+		${WRKSRC}/man/page
 
 post-install:
-	${INSTALL_MAN} ${WRKSRC}/man/${PORTNAME}.1 \
-		${STAGEDIR}${PREFIX}/share/man/man1
+	${INSTALL_MAN} ${WRKSRC}/man/page \
+		${STAGEDIR}${PREFIX}/share/man/man1/${PORTNAME}.1
 
 post-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}
