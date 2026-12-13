@@ -1,0 +1,4 @@
+meteorjson is a drop-in fork of orjson and keeps an orjson 3.13.0 API
+stability guarantee.
+
+meteorjson supports CPython from 3.10 and up to 3.15.
