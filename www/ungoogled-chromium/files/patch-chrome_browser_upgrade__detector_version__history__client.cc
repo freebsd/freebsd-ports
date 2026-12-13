@@ -1,6 +1,6 @@
---- chrome/browser/upgrade_detector/version_history_client.cc.orig	2026-04-15 11:25:12 UTC
+--- chrome/browser/upgrade_detector/version_history_client.cc.orig	2026-12-02 00:03:03 UTC
 +++ chrome/browser/upgrade_detector/version_history_client.cc
-@@ -177,7 +177,7 @@ GURL GetVersionReleasesUrl(base::Version version) {
+@@ -178,7 +178,7 @@ GURL GetVersionReleasesUrl(base::Version version) {
  #define CURRENT_PLATFORM "win"
  #endif
  

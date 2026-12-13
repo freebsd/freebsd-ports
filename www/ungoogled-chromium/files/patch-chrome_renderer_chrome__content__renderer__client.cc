@@ -1,4 +1,4 @@
---- chrome/renderer/chrome_content_renderer_client.cc.orig	2026-12-09 13:05:11 UTC
+--- chrome/renderer/chrome_content_renderer_client.cc.orig	2026-12-12 11:01:29 UTC
 +++ chrome/renderer/chrome_content_renderer_client.cc
 @@ -191,7 +191,7 @@
  #include "v8/include/v8-isolate.h"
@@ -28,7 +28,7 @@
    // policy. In either case the kEnableIsolatedWebAppsInRenderer flag is passed
    // to the renderer process.
 @@ -589,7 +589,7 @@ void ChromeContentRendererClient::RenderThreadStarted(
-   WebSecurityPolicy::RegisterURLSchemeAsDisplayIsolated(dom_distiller_scheme);
+   WebSecurityPolicy::RegisterURLSchemeAsDisplayIsolated(web_distiller_scheme);
  
  #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \
 -    BUILDFLAG(IS_WIN)

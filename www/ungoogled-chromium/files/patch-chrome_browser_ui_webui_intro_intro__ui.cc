@@ -1,6 +1,6 @@
---- chrome/browser/ui/webui/intro/intro_ui.cc.orig	2026-10-31 12:09:36 UTC
+--- chrome/browser/ui/webui/intro/intro_ui.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/webui/intro/intro_ui.cc
-@@ -55,7 +55,7 @@ int GetBackupCardDescriptionId(bool is_first_run_deskt
+@@ -50,7 +50,7 @@ int GetBackupCardDescriptionId(bool is_first_run_deskt
               : IDS_UNO_FRE_BACKUP_CARD_DESCRIPTION_WITH_PASSWORDS;
  }
  
@@ -9,7 +9,7 @@
  bool IsDefaultBrowserDisabledByPolicy() {
    const auto* local_state = g_browser_process->local_state();
    return local_state->IsManagedPreference(
-@@ -65,7 +65,7 @@ bool IsDefaultBrowserDisabledByPolicy() {
+@@ -60,7 +60,7 @@ bool ShouldShowDefaultBrowserToggle() {
  #endif  // BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
  
  bool ShouldShowDefaultBrowserToggle() {
@@ -18,7 +18,7 @@
    return !IsDefaultBrowserDisabledByPolicy() &&
           shell_integration::CanSetAsDefaultBrowser();
  #else
-@@ -75,7 +75,7 @@ bool ShouldShowDefaultBrowserToggle() {
+@@ -70,7 +70,7 @@ bool ShouldShowMetricsOptIn() {
  
  bool ShouldShowMetricsOptIn() {
  #if BUILDFLAG(GOOGLE_CHROME_BRANDING) && \

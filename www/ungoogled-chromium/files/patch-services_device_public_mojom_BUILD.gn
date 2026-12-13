@@ -1,6 +1,6 @@
---- services/device/public/mojom/BUILD.gn.orig	2025-09-10 13:22:16 UTC
+--- services/device/public/mojom/BUILD.gn.orig	2026-12-02 00:03:02 UTC
 +++ services/device/public/mojom/BUILD.gn
-@@ -95,7 +95,7 @@ mojom("device_service") {
+@@ -96,7 +96,7 @@ mojom("device_service") {
    enable_js_fuzzing = false
  
    enabled_features = []

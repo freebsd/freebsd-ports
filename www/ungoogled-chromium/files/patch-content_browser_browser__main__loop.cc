@@ -1,6 +1,6 @@
---- content/browser/browser_main_loop.cc.orig	2026-11-17 11:49:09 UTC
+--- content/browser/browser_main_loop.cc.orig	2026-12-02 00:03:02 UTC
 +++ content/browser/browser_main_loop.cc
-@@ -264,6 +264,12 @@
+@@ -269,6 +269,12 @@
  #include "mojo/public/cpp/bindings/lib/test_random_mojo_delays.h"
  #endif
  
@@ -13,7 +13,7 @@
  // One of the linux specific headers defines this as a macro.
  #ifdef DestroyAll
  #undef DestroyAll
-@@ -547,6 +553,12 @@ int BrowserMainLoop::EarlyInitialization() {
+@@ -592,6 +598,12 @@ int BrowserMainLoop::EarlyInitialization() {
    // before the browser main loop starts.
    CHECK(SandboxHostLinux::GetInstance()->IsInitialized(),
          base::NotFatalUntil::M159);
@@ -26,7 +26,7 @@
  #endif
  
    // GLib's spawning of new processes is buggy, so it's important that at this
-@@ -578,7 +590,7 @@ int BrowserMainLoop::EarlyInitialization() {
+@@ -623,7 +635,7 @@ int BrowserMainLoop::EarlyInitialization() {
    base::PlatformThread::SetDefaultThreadType(base::ThreadType::kPresentation);
  
  #if BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \

@@ -1,6 +1,6 @@
---- media/capture/video/linux/video_capture_device_factory_v4l2.cc.orig	2026-10-31 12:09:36 UTC
+--- media/capture/video/linux/video_capture_device_factory_v4l2.cc.orig	2026-12-02 00:03:02 UTC
 +++ media/capture/video/linux/video_capture_device_factory_v4l2.cc
-@@ -43,6 +43,7 @@ bool CompareCaptureDevices(const VideoCaptureDeviceInf
+@@ -44,6 +44,7 @@ bool CompareCaptureDevices(const VideoCaptureDeviceInf
    return a.descriptor < b.descriptor;
  }
  
@@ -8,7 +8,7 @@
  // USB VID and PID are both 4 bytes long.
  const size_t kVidPidSize = 4;
  const size_t kMaxInterfaceNameSize = 256;
-@@ -72,11 +73,24 @@ std::string ExtractFileNameFromDeviceId(const std::str
+@@ -94,11 +95,24 @@ std::string ExtractFileNameFromDeviceId(const std::str
    DCHECK(device_id.starts_with(kDevDir));
    return device_id.substr(kDevDir.length());
  }
@@ -33,7 +33,7 @@
      const base::FilePath path("/dev/");
      base::FileEnumerator enumerator(path, false, base::FileEnumerator::FILES,
                                      "video*");
-@@ -84,9 +98,13 @@ class DevVideoFilePathsDeviceProvider
+@@ -106,9 +120,13 @@ class DevVideoFilePathsDeviceProvider
        const base::FileEnumerator::FileInfo info = enumerator.GetInfo();
        target_container->emplace_back(path.value() + info.GetName().value());
      }
@@ -47,7 +47,7 @@
      const std::string file_name = ExtractFileNameFromDeviceId(device_id);
      std::string usb_id;
      const std::string vid_path =
-@@ -103,9 +121,13 @@ class DevVideoFilePathsDeviceProvider
+@@ -125,9 +143,13 @@ class DevVideoFilePathsDeviceProvider
      }
  
      return usb_id;
@@ -61,7 +61,7 @@
      const std::string file_name = ExtractFileNameFromDeviceId(device_id);
      const std::string interface_path =
          base::StringPrintf(kInterfacePathTemplate, file_name.c_str());
-@@ -116,6 +138,7 @@ class DevVideoFilePathsDeviceProvider
+@@ -138,6 +160,7 @@ class DevVideoFilePathsDeviceProvider
        return std::string();
      }
      return display_name;
@@ -69,7 +69,7 @@
    }
  };
  
-@@ -221,7 +244,7 @@ void VideoCaptureDeviceFactoryV4L2::GetDevicesInfo(
+@@ -243,7 +266,7 @@ void VideoCaptureDeviceFactoryV4L2::GetDevicesInfo(
    std::move(callback).Run(std::move(devices_info));
  }
  

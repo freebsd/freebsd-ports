@@ -1,6 +1,6 @@
---- chrome/browser/chrome_browser_interface_binders.cc.orig	2026-12-10 03:04:14 UTC
+--- chrome/browser/chrome_browser_interface_binders.cc.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/chrome_browser_interface_binders.cc
-@@ -90,7 +90,7 @@
+@@ -93,7 +93,7 @@
  #endif  // BUILDFLAG(ENABLE_UNHANDLED_TAP)
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -9,7 +9,7 @@
  #include "chrome/browser/web_applications/sub_apps/sub_apps_service_impl.h"
  #endif
  
-@@ -557,7 +557,7 @@ void PopulateChromeFrameBinders(
+@@ -574,7 +574,7 @@ void PopulateChromeFrameBinders(
  #endif  // BUILDFLAG(ENABLE_SPEECH_SERVICE)
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \

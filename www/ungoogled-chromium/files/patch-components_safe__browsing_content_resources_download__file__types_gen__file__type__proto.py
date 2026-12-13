@@ -1,5 +1,5 @@
---- components/safe_browsing/content/resources/gen_file_type_proto.py.orig	2026-11-19 12:25:27 UTC
-+++ components/safe_browsing/content/resources/gen_file_type_proto.py
+--- components/safe_browsing/content/resources/download_file_types/gen_file_type_proto.py.orig	2026-12-02 00:03:02 UTC
++++ components/safe_browsing/content/resources/download_file_types/gen_file_type_proto.py
 @@ -38,6 +38,8 @@ def PlatformTypes():
          "android": download_file_types_pb2.DownloadFileType.PLATFORM_TYPE_ANDROID,  # noqa: F821
          "chromeos": download_file_types_pb2.DownloadFileType.PLATFORM_TYPE_CHROME_OS,  # noqa: F821

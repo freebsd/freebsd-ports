@@ -1,4 +1,4 @@
---- chrome/browser/ui/toolbar/app_menu_model.cc.orig	2026-12-10 03:04:15 UTC
+--- chrome/browser/ui/toolbar/app_menu_model.cc.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/ui/toolbar/app_menu_model.cc
 @@ -196,7 +196,7 @@
  #include "content/public/browser/gpu_data_manager.h"
@@ -9,7 +9,7 @@
  #include "chrome/browser/global_features.h"
  #include "chrome/browser/lifetime/scheduled_restart_manager.h"
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-@@ -1085,7 +1085,7 @@ std::u16string AppMenuModel::GetUpgradeDialogTitleText
+@@ -1084,7 +1084,7 @@ std::u16string AppMenuModel::GetUpgradeDialogTitleText
      return l10n_util::GetStringUTF16(IDS_UPGRADE_BUBBLE_MENU_ITEM);
    }
  #if BUILDFLAG(GOOGLE_CHROME_BRANDING) && \
@@ -18,7 +18,7 @@
    return l10n_util::GetStringUTF16(IDS_RELAUNCH_TO_UPDATE_ALT);
  #else
    return l10n_util::GetStringUTF16(IDS_RELAUNCH_TO_UPDATE);
-@@ -1095,7 +1095,7 @@ std::u16string AppMenuModel::GetUpgradeDialogSubstring
+@@ -1094,7 +1094,7 @@ std::u16string AppMenuModel::GetUpgradeDialogSubstring
  // static
  std::u16string AppMenuModel::GetUpgradeDialogSubstringText() {
  #if BUILDFLAG(GOOGLE_CHROME_BRANDING) && \
@@ -27,7 +27,7 @@
    if (!UpgradeDetector::GetInstance()->is_outdated_install() &&
        !UpgradeDetector::GetInstance()->is_outdated_install_no_au()) {
      return l10n_util::GetStringUTF16(IDS_RELAUNCH_TO_UPDATE_ALT_MINOR_TEXT);
-@@ -1197,7 +1197,7 @@ void AppMenuModel::LogMenuMetrics(int command_id) {
+@@ -1196,7 +1196,7 @@ void AppMenuModel::LogMenuMetrics(int command_id) {
        }
        LogMenuAction(MENU_ACTION_UPGRADE_DIALOG);
        break;
@@ -36,16 +36,16 @@
      case IDC_SCHEDULED_RESTART_DIALOG:
        if (!uma_action_recorded_) {
          base::UmaHistogramMediumTimes(
-@@ -2374,7 +2374,7 @@ void AppMenuModel::Build() {
+@@ -2382,7 +2382,7 @@ void AppMenuModel::Build() {
  
      SetAccessibleNameAt(GetIndexOfCommandId(IDC_SHOW_MANAGEMENT_PAGE).value(),
                          GetManagedUiMenuItemTooltip(browser_->GetProfile()));
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
-     if (enterprise_util::IsBrowserManaged(browser_->GetProfile()) &&
-         base::FeatureList::IsEnabled(features::kEnterpriseReleaseNotes)) {
+     if (enterprise_util::IsBrowserManaged(browser_->GetProfile())) {
        AddItemWithStringIdAndVectorIcon(
-@@ -2420,7 +2420,7 @@ bool AppMenuModel::AddScheduledRestartMenuItem() {
+           this, IDC_CHROME_ENTERPRISE_RELEASE_NOTES,
+@@ -2427,7 +2427,7 @@ bool AppMenuModel::AddScheduledRestartMenuItem() {
  }
  
  bool AppMenuModel::AddScheduledRestartMenuItem() {

@@ -1,4 +1,4 @@
---- content/utility/speech/speech_recognition_sandbox_hook_linux.cc.orig	2026-11-17 11:49:09 UTC
+--- content/utility/speech/speech_recognition_sandbox_hook_linux.cc.orig	2026-12-02 00:03:02 UTC
 +++ content/utility/speech/speech_recognition_sandbox_hook_linux.cc
 @@ -12,11 +12,14 @@
  #include "sandbox/linux/syscall_broker/broker_command.h"
@@ -15,7 +15,7 @@
  namespace {
  
  // Gets the file permissions required by the Speech On-Device API (SODA).
-@@ -53,6 +56,7 @@ std::vector<BrokerFilePermission> GetSodaFilePermissio
+@@ -57,6 +60,7 @@ std::vector<BrokerFilePermission> GetSodaFilePermissio
  }
  
  }  // namespace
@@ -23,7 +23,7 @@
  
  const char* GetSodaBinaryPathSwitch() {
    return kSodaBinaryPathSwitch;
-@@ -61,6 +65,7 @@ const char* GetSodaBinaryPathSwitch() {
+@@ -65,6 +69,7 @@ bool SpeechRecognitionPreSandboxHook(
  bool SpeechRecognitionPreSandboxHook(
      base::FilePath binary_path,
      sandbox::policy::SandboxLinux::Options options) {
@@ -31,7 +31,7 @@
  #if BUILDFLAG(ENABLE_SODA_INTEGRATION_TESTS)
    base::FilePath test_binary_path = GetSodaTestBinaryPath();
    DCHECK(base::PathExists(test_binary_path));
-@@ -88,6 +93,7 @@ bool SpeechRecognitionPreSandboxHook(
+@@ -92,6 +97,7 @@ bool SpeechRecognitionPreSandboxHook(
                                 }),
                                 GetSodaFilePermissions(), options);
    instance->EngageNamespaceSandboxIfPossible();

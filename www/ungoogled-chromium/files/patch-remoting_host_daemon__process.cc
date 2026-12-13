@@ -1,6 +1,6 @@
---- remoting/host/daemon_process.cc.orig	2026-10-31 12:09:36 UTC
+--- remoting/host/daemon_process.cc.orig	2026-12-02 00:03:02 UTC
 +++ remoting/host/daemon_process.cc
-@@ -300,7 +300,7 @@ void DaemonProcess::GetDesktopSession(
+@@ -301,7 +301,7 @@ void DaemonProcess::GetDesktopSession(
    // Windows, user sessions and applications are persisted natively by the OS,
    // and the desktop process is purely a transient capture/input agent that is
    // recreated per connection.

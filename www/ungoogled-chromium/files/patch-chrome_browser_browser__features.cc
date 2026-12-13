@@ -1,6 +1,6 @@
---- chrome/browser/browser_features.cc.orig	2026-10-31 12:09:36 UTC
+--- chrome/browser/browser_features.cc.orig	2026-12-12 11:01:30 UTC
 +++ chrome/browser/browser_features.cc
-@@ -63,7 +63,7 @@ BASE_FEATURE(kCertVerificationNetworkTime, base::FEATU
+@@ -63,7 +63,7 @@ BASE_FEATURE(kClearUserDataUponProfileDestruction,
  BASE_FEATURE(kClearUserDataUponProfileDestruction,
               base::FEATURE_ENABLED_BY_DEFAULT);
  
@@ -9,7 +9,7 @@
  // Enables usage of os_crypt_async::SecretPortalKeyProvider.  Once
  // `kSecretPortalKeyProviderUseForEncryption` is enabled, this flag cannot be
  // disabled without losing data.
-@@ -73,7 +73,7 @@ BASE_FEATURE(kDbusSecretPortal, base::FEATURE_ENABLED_
+@@ -73,7 +73,7 @@ BASE_FEATURE(kDestroyProfileOnBrowserClose,
  // Destroy profiles when their last browser window is closed, instead of when
  // the browser exits.
  BASE_FEATURE(kDestroyProfileOnBrowserClose,
@@ -18,8 +18,8 @@
               base::FEATURE_ENABLED_BY_DEFAULT);
  #else
               base::FEATURE_DISABLED_BY_DEFAULT);
-@@ -155,7 +155,7 @@ BASE_FEATURE(kSandboxExternalProtocolBlocked, base::FE
- BASE_FEATURE(kSandboxExternalProtocolBlockedWarning,
+@@ -131,7 +131,7 @@ BASE_FEATURE(kRestartNetworkServiceUnsandboxedForFaile
+ BASE_FEATURE(kRestartNetworkServiceUnsandboxedForFailedLaunch,
               base::FEATURE_ENABLED_BY_DEFAULT);
  
 -#if BUILDFLAG(IS_LINUX)

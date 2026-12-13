@@ -1,4 +1,4 @@
---- chrome/browser/download/download_prefs.cc.orig	2026-12-09 13:05:11 UTC
+--- chrome/browser/download/download_prefs.cc.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/download/download_prefs.cc
 @@ -11,6 +11,7 @@
  #include <vector>
@@ -9,7 +9,7 @@
  #include "base/files/file_util.h"
  #include "base/functional/bind.h"
 @@ -68,6 +69,10 @@
- #include "components/safe_browsing/content/common/file_type_policies.h"
+ #include "components/safe_browsing/content/common/file_type_policies/file_type_policies.h"
  #endif
  
 +#if BUILDFLAG(IS_BSD)

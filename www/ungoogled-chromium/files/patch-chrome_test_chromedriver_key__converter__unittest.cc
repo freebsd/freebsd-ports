@@ -1,4 +1,4 @@
---- chrome/test/chromedriver/key_converter_unittest.cc.orig	2026-10-31 12:09:36 UTC
+--- chrome/test/chromedriver/key_converter_unittest.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/test/chromedriver/key_converter_unittest.cc
 @@ -270,7 +270,7 @@ TEST(KeyConverter, ToggleModifiers) {
    CheckEventsReleaseModifiers(keys, key_events);
@@ -9,7 +9,7 @@
  // Fails on bots: crbug.com/40301345
  #define MAYBE_AllEnglishKeyboardSymbols DISABLED_AllEnglishKeyboardSymbols
  #else
-@@ -328,7 +328,7 @@ TEST(KeyConverter, AllEnglishKeyboardTextChars) {
+@@ -327,7 +327,7 @@ TEST(KeyConverter, AllSpecialWebDriverKeysOnEnglishKey
  TEST(KeyConverter, AllSpecialWebDriverKeysOnEnglishKeyboard) {
    ui::ScopedKeyboardLayout keyboard_layout(ui::KEYBOARD_LAYOUT_ENGLISH_US);
    const auto kTextForKeys = std::to_array<char>({

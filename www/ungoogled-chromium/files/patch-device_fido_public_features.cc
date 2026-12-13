@@ -1,6 +1,6 @@
---- device/fido/public/features.cc.orig	2026-10-31 12:09:36 UTC
+--- device/fido/public/features.cc.orig	2026-12-02 00:03:02 UTC
 +++ device/fido/public/features.cc
-@@ -34,7 +34,7 @@ namespace device {
+@@ -26,7 +26,7 @@ namespace device {
  // comment.
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \

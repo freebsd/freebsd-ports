@@ -1,6 +1,6 @@
---- chrome/browser/renderer_context_menu/render_view_context_menu.cc.orig	2026-12-09 13:05:11 UTC
+--- chrome/browser/renderer_context_menu/render_view_context_menu.cc.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/renderer_context_menu/render_view_context_menu.cc
-@@ -307,7 +307,7 @@
+@@ -309,7 +309,7 @@
  #include "url/url_constants.h"
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -9,7 +9,7 @@
  #include "components/webapps/isolated_web_apps/scheme.h"
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) ||
          // BUILDFLAG(IS_CHROMEOS)
-@@ -6363,7 +6363,7 @@ void RenderViewContextMenu::AppendRevisedTextSelection
+@@ -6537,7 +6537,7 @@ void RenderViewContextMenu::AppendRevisedTextSelection
  }
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
