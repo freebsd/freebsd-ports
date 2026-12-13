@@ -1,8 +1,9 @@
 PORTNAME=	nvmupdate
 DISTVERSION=	25.0.4
+PORTREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	https://dl.dell.com/FOLDER14206109M/1/:dell \
-		https://downloadmirror.intel.com/923633/:intel
+		https://downloadmirror.intel.com/930913/:intel
 PKGNAMEPREFIX=	intel-
 PKGNAMESUFFIX=	-e810-e823-dell
 DISTFILES=	${DELL_DISTFILE}:dell \
@@ -37,7 +38,7 @@ SUB_LIST=	NVMUPDATE_DIR=${NVMUPDATE_DIR}
 WRKSRC=		${WRKDIR}
 
 DELL_DISTFILE=	Network_Firmware_FCG2V_LN_25.0.4_A00.BIN
-INTEL_DISTFILE=	E810_NVMUpdatePackage_v5_01_FreeBSD.tar.gz
+INTEL_DISTFILE=	E810_NVMUpdatePackage_v5_10_FreeBSD.tar.gz
 
 INTEL_WRKSRC=	${WRKDIR}/E810/FreeBSDx64
 DELL_WRKSRC=	${WRKDIR}/dell
