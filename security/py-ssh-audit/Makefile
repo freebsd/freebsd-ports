@@ -16,7 +16,9 @@ BUILD_DEPENDS=	${PY_SETUPTOOLS} \
 USES=		python
 USE_GITHUB=	yes
 GH_ACCOUNT=	jtesta
-USE_PYTHON=	pep517
+USE_PYTHON=	autoplist pep517
+
+PLIST_FILES=	share/man/man1/ssh-audit.1.gz
 
 post-install:
 	${INSTALL_MAN} ${WRKSRC}/ssh-audit.1 ${STAGEDIR}${PREFIX}/share/man/man1
