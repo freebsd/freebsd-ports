@@ -848,6 +848,7 @@
     SUBDIR += photopc
     SUBDIR += photoqt
     SUBDIR += phototonic
+    SUBDIR += php-bacon-qr-code
     SUBDIR += php-facedetect
     SUBDIR += php-geos
     SUBDIR += php-qrencode
