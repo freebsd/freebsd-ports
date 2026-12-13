@@ -10,7 +10,7 @@ COMMENT=	Normalization of domain names (Nameprep, RFC 3491)
 WWW=		https://metacpan.org/release/Net-IDN-Nameprep
 
 DEPRECATED=	Implements IDNA2003 Nameprep, obsoleted by IDNA2008; use textproc/p5-Net-IDN-Encode (UTS #46)
-EXPIRATION_DATE=2026-01-12
+EXPIRATION_DATE=2027-01-12
 
 BUILD_DEPENDS=	${RUN_DEPENDS} \
 		p5-Test-NoWarnings>=0:devel/p5-Test-NoWarnings
