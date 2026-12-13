@@ -1,6 +1,6 @@
 --- pyproject.toml.orig	2006-07-24 01:21:28 UTC
 +++ pyproject.toml
-@@ -329,7 +329,7 @@ benchmarks = [
+@@ -343,7 +343,7 @@ benchmarks = [
  ]
  
  [build-system]
