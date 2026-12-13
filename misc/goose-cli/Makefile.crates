@@ -692,7 +692,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		rustc_version-0.4.1 \
 		rusticata-macros-4.1.0 \
 		rustix-1.1.4 \
-		rustls-0.23.46 \
+		rustls-0.23.48 \
 		rustls-cert-file-reader-0.4.2 \
 		rustls-cert-read-0.3.0 \
 		rustls-cert-reloadable-resolver-0.7.1 \
@@ -735,7 +735,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		serde_core-1.0.229 \
 		serde_derive-1.0.229 \
 		serde_derive_internals-0.30.0 \
-		serde_json-1.0.154 \
+		serde_json-1.0.157 \
 		serde_json_canonicalizer-0.4.1 \
 		serde_path_to_error-0.1.20 \
 		serde_plain-1.0.2 \
