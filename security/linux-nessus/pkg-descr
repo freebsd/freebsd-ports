@@ -1,0 +1,7 @@
+Nessus is a vulnerability scanner by Tenable. It checks hosts and network
+services for known vulnerabilities, misconfigurations and missing patches,
+and is driven through a web interface on port 8834.
+
+This port installs the Linux build and runs it under the Linux binary
+compatibility layer. An activation code from Tenable is required to
+register the scanner and download plugins.
