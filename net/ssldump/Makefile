@@ -1,6 +1,6 @@
 PORTNAME=	ssldump
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.9
+DISTVERSION=	2.0
 CATEGORIES=	net security
 
 MAINTAINER=	longros@FreeBSD.org
@@ -13,10 +13,12 @@ LICENSE_FILE=	${WRKSRC}/COPYRIGHT
 LIB_DEPENDS=	libjson-c.so:devel/json-c \
 		libnet.so:net/libnet
 
-USES=		cmake cpe ssl
+USES=		cmake:testing cpe python:test ssl
 CPE_VENDOR=	rtfm
 USE_GITHUB=	yes
 GH_ACCOUNT=	adulau
+
+CMAKE_OFF=	BUILD_TESTING
 
 PLIST_FILES=	bin/ssldump \
 		share/man/man1/ssldump.1.gz
