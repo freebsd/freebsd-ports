@@ -21,4 +21,9 @@ CPE_PRODUCT=	selenium
 
 NO_ARCH=	yes
 
-.include <bsd.port.mk>
+.include <bsd.port.pre.mk>
+
+# The gem ships a read-only ${PORTNAME}.gemspec. Generate ours separately.
+GEMSPEC=	${DISTNAME}.gemspec
+
+.include <bsd.port.post.mk>
