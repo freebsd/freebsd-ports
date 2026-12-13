@@ -1,33 +1,39 @@
 PORTNAME=	basic256
-PORTVERSION=	2.0.0.11
-PORTREVISION=	2
+DISTVERSIONPREFIX=	v
+DISTVERSION=	2.3.3
 CATEGORIES=	lang
-MASTER_SITES=	SF/kidbasic/
-DISTNAME=	${PORTNAME}_${PORTVERSION}.orig
 
 MAINTAINER=	fernape@FreeBSD.org
 COMMENT=	Easy to use BASIC language and IDE for education
 WWW=		https://www.basic256.org
 
-LICENSE=	GPLv2
+LICENSE=	GPLv3+
 
-BUILD_DEPENDS=	flex:textproc/flex \
-		sqlite3:databases/sqlite3
-LIB_DEPENDS=	libespeak-ng.so:audio/espeak-ng
+BUILD_DEPENDS=	flex:textproc/flex
 
-USES=		bison compiler:c++11-lib dos2unix gl qmake qt:5 sdl
-DOS2UNIX_FILES=	BASIC256.pro Interpreter.cpp
-USE_GL+=	gl
-USE_QT=		buildtools core gui multimedia network printsupport sql widgets serialport
-USE_SDL=	sdl mixer
-QMAKE_ARGS+=	LOCALBASE="${LOCALBASE}"
-QMAKE_SOURCE_PATH=	BASIC256.pro
+USES=		bison cmake compiler:c++17-lang qt:6
+
+USE_GITHUB=	yes
+GH_ACCOUNT=	uglymike17
+
+USE_QT=		base multimedia serialport speech tools:build
+
+OPTIONS_DEFINE=		EXAMPLES NLS
+OPTIONS_DEFAULT=	EXAMPLES NLS
+OPTIONS_SUB=		yes
 
 #MAKE_JOBS_UNSAFE=	yes
 
-WRKSRC=		${WRKDIR}/${PORTNAME}-${PORTVERSION}
+post-install:
+	@${MKDIR} ${STAGEDIR}${PREFIX}/lib/basic256
+	${INSTALL_DATA} ${WRKSRC}/Modules/*.kbs ${STAGEDIR}${PREFIX}/lib/basic256
 
-post-stage:
-		${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/basic256
+post-install-EXAMPLES-on:
+	@${MKDIR} ${STAGEDIR}${DATADIR}/Examples
+	cd ${WRKSRC}/Examples && ${COPYTREE_SHARE} . ${STAGEDIR}${DATADIR}/Examples
+
+post-install-NLS-on:
+	@${MKDIR} ${STAGEDIR}${DATADIR}
+	${INSTALL_DATA} ${WRKSRC}/Translations/*.qm ${STAGEDIR}${DATADIR}
 
 .include <bsd.port.mk>
