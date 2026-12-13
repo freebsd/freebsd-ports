@@ -1,10 +1,12 @@
 bin/subnetcalc
 share/bash-completion/completions/subnetcalc
 %%NLS%%share/locale/ar/LC_MESSAGES/subnetcalc.mo
+%%NLS%%share/locale/be/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/bg/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/bn/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/bs/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/ca/LC_MESSAGES/subnetcalc.mo
+%%NLS%%share/locale/cnr/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/cs/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/da/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/de/LC_MESSAGES/subnetcalc.mo
@@ -13,6 +15,7 @@ share/bash-completion/completions/subnetcalc
 %%NLS%%share/locale/fa/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/fi/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/fr/LC_MESSAGES/subnetcalc.mo
+%%NLS%%share/locale/ga/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/he/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/hi/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/hr/LC_MESSAGES/subnetcalc.mo
@@ -23,6 +26,7 @@ share/bash-completion/completions/subnetcalc
 %%NLS%%share/locale/ja/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/ka/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/subnetcalc.mo
+%%NLS%%share/locale/la/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/mi/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/mn/LC_MESSAGES/subnetcalc.mo
@@ -35,6 +39,7 @@ share/bash-completion/completions/subnetcalc
 %%NLS%%share/locale/ru/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/sk/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/sl/LC_MESSAGES/subnetcalc.mo
+%%NLS%%share/locale/sq/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/sr/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/sv/LC_MESSAGES/subnetcalc.mo
 %%NLS%%share/locale/th/LC_MESSAGES/subnetcalc.mo
