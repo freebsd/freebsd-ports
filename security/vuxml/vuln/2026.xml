@@ -1,3 +1,37 @@
+  <vuln vid="86dbbfc1-f6c2-11f1-8ead-93299b7f89e8">
+    <topic>fluidsynth -- out-of-bounds write via SoundFont modulator destination</topic>
+    <affects>
+      <package>
+	<name>fluidsynth</name>
+	<range><lt>2.6.3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>VulnCheck reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-111123">
+	  <p>FluidSynth contains an out-of-bounds write vulnerability that
+	    allows attackers to corrupt heap and stack memory by supplying
+	    unvalidated SoundFont modulator destination values. Attackers can
+	    craft an SF2 file with PMOD/IMOD destinations of 63 to 255 that,
+	    when loaded and played, write past the voice generator array and
+	    updated_gen_bit, causing memory corruption and crashes.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-111123</cvename>
+      <url>https://github.com/FluidSynth/fluidsynth/security/advisories/GHSA-xx3f-mq9p-5prg</url>
+      <url>https://github.com/FluidSynth/fluidsynth/releases/tag/v2.6.3</url>
+      <url>https://github.com/FluidSynth/fluidsynth/pull/1900</url>
+      <url>https://github.com/FluidSynth/fluidsynth/pull/1901</url>
+    </references>
+    <dates>
+      <discovery>2026-10-15</discovery>
+      <entry>2026-12-13</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="0209e966-f57d-11f1-ba22-a0369f7f7be0">
     <topic>nginx -- multiple vulnerabilities</topic>
     <affects>
