@@ -1,12 +1,13 @@
 PORTNAME=	power10-functional-sim
-PORTVERSION=	1.1
-DISTVERSIONSUFFIX=	-0.rhel7
+DISTVERSION=	1.2-4
 CATEGORIES=	emulators linux
-MASTER_SITES=	http://public.dhe.ibm.com/software/server/powerfuncsim/p10/packages/v1.1-0/
+MASTER_SITES=	https://public.dhe.ibm.com/software/server/powerfuncsim/p10/packages/v${DISTVERSION}/rhel8/
+DISTFILES_amd64=	systemsim-p10-${DISTVERSION}${EXTRACT_SUFX_amd64}
+SRC_DISTFILES=
 
 MAINTAINER=	kbowling@FreeBSD.org
-COMMENT=	IBM POWER10 Functional Simulator (mambo) (CentOS ${LINUX_DIST_VER})
-WWW=		https://www14.software.ibm.com/webapp/set2/sas/f/pwrfs/pwr10/home.html
+COMMENT=	IBM POWER10 Functional Simulator (mambo) (Rocky Linux ${LINUX_DIST_VER})
+WWW=		https://www.ibm.com/support/pages/node/6491145
 
 LICENSE=	IBMFUNCTIONALSIM
 LICENSE_NAME=	IBM Functional Simulator License
@@ -15,15 +16,20 @@ LICENSE_PERMS=	dist-mirror pkg-mirror auto-accept
 
 ONLY_FOR_ARCHS=	amd64
 
-USES=		linux:c7 perl5 shebangfix
-SHEBANG_FILES=	opt/ibm/systemsim-p10-1.1-0/bin/systemsim
+RUN_DEPENDS=	bash:shells/bash
+
+USES=		linux:rl9 perl5 shebangfix
+SHEBANG_FILES=	opt/ibm/systemsim-p10-${DISTVERSION}/bin/systemsim
 SHEBANG_GLOB=	*.sh *.pl
 USE_LDCONFIG=	yes
-USE_LINUX=	tcl85
+USE_LINUX=	tcl86
 USE_LINUX_RPM=	nolib
 USE_PERL5=	run
 
-BIN_DISTNAMES=	systemsim-p10-${DISTVERSION}${DISTVERSIONSUFFIX}
-SRC_DISTFILES=
+PLIST_SUB=	DISTVERSION=${DISTVERSION}
+
+post-install:
+# The RPM only uses usr for build ID links, which linux.mk skips.
+	${RMDIR} ${STAGEDIR}${PREFIX}/usr
 
 .include <bsd.port.mk>
