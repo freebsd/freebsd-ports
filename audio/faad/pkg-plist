@@ -1,4 +1,3 @@
-bin/faad
 include/faad.h
 include/neaacdec.h
 lib/libfaad.so
@@ -8,4 +7,4 @@ lib/libfaad_drm.so
 lib/libfaad_drm.so.2
 lib/libfaad_drm.so.%%SOVERSION%%
 libdata/pkgconfig/faad2.pc
-share/man/man1/faad.1.gz
+share/man/man3/libfaad.3.gz
