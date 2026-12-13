@@ -1,5 +1,5 @@
-TIMESTAMP = 1787268609
-SHA256 (yubal-v0.10.0.frontend.tar.gz) = 7af9fd3b9b044430462a4612eb49bb5a982e24acbbfbf1a2dd4a7ebf83619077
-SIZE (yubal-v0.10.0.frontend.tar.gz) = 1340527
-SHA256 (guillevc-yubal-v0.10.0_GH0.tar.gz) = d700703994311618177bc3b706836edd1693daa48523dfe66a80447a5e47d2e4
-SIZE (guillevc-yubal-v0.10.0_GH0.tar.gz) = 12892532
+TIMESTAMP = 1797123808
+SHA256 (yubal-v0.11.0.frontend.tar.gz) = 43ad90f332051297494e495e6455fd9d5dc1b170694767442a021cec1501cce8
+SIZE (yubal-v0.11.0.frontend.tar.gz) = 1693952
+SHA256 (guillevc-yubal-v0.11.0_GH0.tar.gz) = a0852490176d2141e24e2b64da6ef56751c663fda27511ae9dacc46edf31e356
+SIZE (guillevc-yubal-v0.11.0_GH0.tar.gz) = 12946400
