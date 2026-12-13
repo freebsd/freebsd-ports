@@ -1,5 +1,42 @@
+  <vuln vid="9386dfe0-f73b-11f1-84ab-74563cf85f9d">
+    <topic>ssldump -- Private key passphrase visible in process arguments</topic>
+    <affects>
+      <package>
+	<name>ssldump</name>
+	<range><lt>2.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CIRCL reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-150727">
+	  <p>When ssldump is used to decrypt traffic protected by an
+	  encrypted private key, the key's passphrase can be supplied
+	  on the command line with the -p option.  Command-line
+	  arguments are readable by other local users through ordinary
+	  process-inspection interfaces such as ps and
+	  /proc/&lt;pid&gt;/cmdline on many systems.  Consequently, a
+	  local attacker who can observe the process table may read
+	  the passphrase while ssldump runs, exposing a sensitive
+	  credential.  This could allow an unauthorized local user to
+	  decrypt captured traffic or otherwise misuse the protected
+	  private key.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-150727</cvename>
+      <url>https://github.com/adulau/ssldump/commit/3cabcb7c393fad0ebe5b81884dc590083e598d4c</url>
+      <url>https://github.com/adulau/ssldump/releases/tag/v2.0</url>
+    </references>
+    <dates>
+      <discovery>2026-12-12</discovery>
+      <entry>2026-12-13</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="01ed9906-f6f3-11f1-9eec-58d812477294">
-  <topic>mailpit -- Unbounded memory amplification in `/proxy` CSS rewriting via long stylesheet URLs enables single-request OOM DoS</topic>
+  <topic>mailpit --Unbounded memory amplification in `/proxy` CSS rewriting via long stylesheet URLs enables single-request OOM DoS</topic>
   <affects>
     <package>
 	<name>mailpit</name>
