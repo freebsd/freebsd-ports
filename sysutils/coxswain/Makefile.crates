@@ -603,12 +603,12 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		selectors-0.41.0 \
 		semver-1.0.28 \
 		seq-macro-0.3.6 \
-		serde-1.0.229 \
+		serde-1.0.230 \
 		serde-untagged-0.1.9 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
 		serde_derive_internals-0.29.1 \
-		serde_json-1.0.154 \
+		serde_json-1.0.157 \
 		serde_plain-1.0.2 \
 		serde_repr-0.1.21 \
 		serde_spanned-1.1.2 \
