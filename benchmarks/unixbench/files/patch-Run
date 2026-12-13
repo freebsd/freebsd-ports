@@ -1,6 +1,6 @@
---- Run.orig	2023-02-09 22:21:08.690117000 +0100
-+++ Run	2023-02-09 22:20:31.633214000 +0100
-@@ -91,10 +91,10 @@
+--- Run.orig	2026-12-13 16:53:35 UTC
++++ Run
+@@ -96,10 +96,10 @@ my $BINDIR = getDir('UB_BINDIR', $FindBin::Bin . "/pgm
  my $BINDIR = getDir('UB_BINDIR', $FindBin::Bin . "/pgms");
  
  # Temp directory, for temp files.
@@ -13,7 +13,7 @@
  
  # Directory where the tests are executed.
  my $TESTDIR = getDir('UB_TESTDIR', $FindBin::Bin . "/testdir");
-@@ -698,6 +698,18 @@
+@@ -836,6 +836,18 @@ sub getCpuInfo {
  # future: on systems without /proc/cpuinfo, might check for Perl modules:
  #   Sys::Info::Device::CPU or Sys::CpuAffinity
  sub getCpuInfo {
@@ -21,18 +21,18 @@
 +    my $cpus = [ ];
 +    my $i;
 +    for ($i=0;$i<$ncpu;$i++) {
-+       $cpus->[$i]{'model'} = getCmdOutput("sysctl -n hw.model");
-+       $cpus->[$i]{'bogo'} = 0;
-+       $cpus->[$i]{'flags'} = getCmdOutput("sysctl -n hw.machine");
-+    }
++	       $cpus->[$i]{'model'} = getCmdOutput("sysctl -n hw.model");
++	       $cpus->[$i]{'bogo'} = 0;
++	       $cpus->[$i]{'flags'} = getCmdOutput("sysctl -n hw.machine");
++	}
 +    $cpus;
 +}
 +
 +sub getCpuInfoBak {
-     if (!("$^O" eq "darwin")) {
-         open(my $fd, "<", "/proc/cpuinfo") || return undef;
- 
-@@ -815,15 +827,11 @@
+     my $mach = $^O ne "aix"
+       ? getCmdOutput("uname -m")
+       : getCmdOutput("uname -p");
+@@ -977,15 +989,11 @@ sub getSystemInfo {
      # Get the language info.
      my $lang = getCmdOutput("printenv LANG");
      my $map = $^O ne "aix"
@@ -50,8 +50,8 @@
 +                                   $lang, $map;
  
      # Get details on the CPUs, if possible.
-     my $cpus = getCpuInfo();
-@@ -839,10 +847,9 @@
+     if ($verbose != $briefMode) {
+@@ -1003,10 +1011,9 @@ sub getSystemInfo {
      }
  
      # Get graphics hardware info.
@@ -63,7 +63,7 @@
      $info->{'load'} = getCmdOutput("uptime");
      $info->{'numUsers'} = getCmdOutput("who | wc -l");
  
-@@ -870,6 +877,7 @@
+@@ -1034,6 +1041,7 @@ sub preChecks {
  
  # Do checks that everything's ready for testing.
  sub preChecks {
@@ -71,7 +71,7 @@
      # Set the language.
      $ENV{'LANG'} = $language;
  
-@@ -1476,7 +1484,7 @@
+@@ -1644,7 +1652,7 @@ sub displaySystem {
      }
  
      # Display system load and usage info.
@@ -80,7 +80,7 @@
  }
  
  
-@@ -1587,7 +1595,7 @@
+@@ -1755,7 +1763,7 @@ sub summarizeRun {
  
  # Write CSV Headers.
  #   e.g.: "Concurrency,Dhrystone 2 using register variables,Double-Precision Whetstone"
@@ -89,7 +89,7 @@
  sub summarizeRunCsvHeader {
      my ( $results, $reportFd ) = @_;
  
-@@ -1612,7 +1620,7 @@
+@@ -1780,7 +1788,7 @@ sub summarizeRunCsvRows {
  
      # Write concurrency value.
      printf $reportFd "%d", $results->{'copies'};
@@ -98,7 +98,7 @@
      # Write test results.
      my $isFirstColumn = 1;
      foreach my $bench (@{$results->{'list'}}) {
-@@ -1735,8 +1743,8 @@
+@@ -1905,8 +1913,8 @@ sub displaySystemHtml {
      # Display system runlevel, load and usage info.
      printf $fd "<tr>\n";
      printf $fd "   <td><b>Uptime:</b></td>\n";
@@ -109,7 +109,7 @@
      printf $fd "</tr>\n";
  
      printf $fd "</table></p>\n\n";
-@@ -1896,7 +1904,7 @@
+@@ -2066,7 +2074,7 @@ sub main {
          $tests = $index;
      }
  
@@ -118,7 +118,7 @@
      my @creatingDirectories = ( ${TMPDIR}, ${RESULTDIR} );
      createDirrectoriesIfNotExists(@creatingDirectories);
  
-@@ -1937,7 +1945,7 @@
+@@ -2107,7 +2115,7 @@ sub main {
      my $isOutputFormatCsv = defined($ubOutputCsv) && $ubOutputCsv eq "true";
      # If write CSV, header needs only once.
      my $is_csv_header_written = 0;
@@ -127,7 +127,7 @@
      # Open the log file for writing.
      open(my $reportFd, ">", $reportFile) ||
                              die("Run: can't write to $reportFile\n");
-@@ -1998,4 +2006,3 @@
+@@ -2168,4 +2176,3 @@ exit(main(@ARGV));
  
  
  exit(main(@ARGV));

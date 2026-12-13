@@ -1,33 +1,31 @@
 PORTNAME=	unixbench
 DISTVERSIONPREFIX=	v
-DISTVERSION=	5.1.3-51
-DISTVERSIONSUFFIX=	-g6705203
-PORTREVISION=	2
+DISTVERSION=	6.0.0
 CATEGORIES=	benchmarks
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	BYTE magazine's Public Domain benchmark for UNIX
 WWW=		https://github.com/kdlucas/byte-unixbench
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/../LICENSE.txt
 
 RUN_DEPENDS=	x11perf:x11/x11perf
 
 USES=		gmake gl localbase:ldflags perl5 shebangfix xorg
-USE_GL=		gl
-SHEBANG_FILES=	Run pgms/gfx-x11
-USE_XORG=	x11 xext
-
 USE_GITHUB=	yes
 GH_ACCOUNT=	kdlucas
-GH_PROJECT=	byte-unixbench
+GH_PROJECT=	byte-${PORTNAME}
+USE_GL=		gl
+USE_XORG=	x11 xext
 
-WRKSRC_SUBDIR=	UnixBench
+SHEBANG_FILES=	Run pgms/gfx-x11
 
 MAKE_ENV=	UB_GCC_OPTIONS=" "
 
 SUB_FILES=	unixbench
+
+WRKSRC_SUBDIR=	UnixBench
 
 post-patch:
 	${REINPLACE_CMD} -e 's/^CC=gcc/#CC=gcc/' ${WRKSRC}/Makefile
