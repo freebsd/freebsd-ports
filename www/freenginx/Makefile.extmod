@@ -24,6 +24,7 @@ ARRAYVAR_BUILD_DEPENDS=	nginx-module-array-var>0:www/nginx-module-array-var
 WRKSRC_arrayvar=	${WRKDIR}/array-var-nginx-module
 ARRAYVAR_VARS=		DSO_EXTMODS+=arrayvar
 
+AWS_AUTH_PATCH_DEPENDS=	nginx-module-aws-auth>0:www/nginx-module-aws-auth
 AWS_AUTH_BUILD_DEPENDS=	nginx-module-aws-auth>0:www/nginx-module-aws-auth
 WRKSRC_aws_auth=	${WRKDIR}/ngx_aws_auth
 AWS_AUTH_EXTRA_PATCHES=	${PATCHDIR}/extra-patch-ngx_aws_auth-freenginx

@@ -1,5 +1,5 @@
---- ../ngx_aws_auth-f3d9862/aws_functions.h.orig
-+++ ../ngx_aws_auth-f3d9862/aws_functions.h
+--- ../ngx_aws_auth/aws_functions.h.orig
++++ ../ngx_aws_auth/aws_functions.h
 @@ -401,5 +401,6 @@
  	struct AwsSignedRequestDetails retval;
 
