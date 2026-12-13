@@ -1,6 +1,5 @@
 PORTNAME=	gsoap
-DISTVERSION=	2.8.147
-PORTREVISION=	1
+DISTVERSION=	2.8.148
 CATEGORIES=	devel
 MASTER_SITES=	SF/${PORTNAME}2
 DISTNAME=	${PORTNAME}_${PORTVERSION}
@@ -9,7 +8,13 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Generator Tools for Coding SOAP/XML Web Services in C and C++
 WWW=		https://www.genivia.com/dev.html
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later gSOAP-1.3b MPL-2.0 LicenseRef-OASIS-gsoap
+LICENSE_COMB=	multi
+LICENSE_NAME_LicenseRef-OASIS-gsoap=	OASIS specification copyright notice
+LICENSE_FILE_GPL-2.0-or-later=	${WRKSRC}/GPLv2_license.txt
+LICENSE_FILE_gSOAP-1.3b=	${WRKSRC}/license.pdf
+LICENSE_FILE_LicenseRef-OASIS-gsoap=	${WRKSRC}/gsoap/WS/LEGAL.txt
+LICENSE_PERMS_LicenseRef-OASIS-gsoap=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 USES=		autoreconf cpe pathfix ssl zip
 CPE_VENDOR=	genivia
