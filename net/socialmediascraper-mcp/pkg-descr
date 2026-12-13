@@ -1,0 +1,10 @@
+SocialMediaScraper Node stdio MCP client for local operation discovery,
+schema inspection and request previews from a dated 197-operation catalog.
+It exposes search_operations, inspect_operation, preview_request and
+execute_request. Synthetic previews do not send social-data requests.
+
+The MIT client is free software. Real data execution requires a separate
+provider account, API key and payment, and is disabled by default. An
+operator can explicitly opt in; process budgets are not account billing caps.
+No API credits or service account are included. This port preserves the
+upstream development archive 0.1.1 and its serverInfo version 0.1.0.
