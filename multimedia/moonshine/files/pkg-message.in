@@ -41,6 +41,13 @@ moonshine has been installed. Notes for setting it up:
      service virtual_oss start
    The default virtual_oss configuration creates /dev/dsp.loop; point your
    playback applications at it so their audio is streamed to the client.
+
+6. A web control panel listens on http://localhost:47990, reachable from
+   this computer only by default (see the [ui] table). It edits the
+   configuration file, so that file must be writable by moonshine_user.
+
+7. Applications start directly, without the bubblewrap sandbox moonshine
+   uses on Linux, so they see every gamepad on the host.
 EOM
 }
 ]
