@@ -1,4 +1,3 @@
-PORTREVISION=	2
 PKGNAMESUFFIX=	-qt5
 
 COMMENT=	Qt5 modules of uim input method

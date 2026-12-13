@@ -1,6 +1,15 @@
---- emacs/Makefile.am.orig	2026-10-10 10:29:44 UTC
+--- emacs/Makefile.am.orig	2026-12-13 15:40:17 UTC
 +++ emacs/Makefile.am
-@@ -13,9 +13,6 @@ uimel_lispdir = $(UIMEL_LISP_DIR)
+@@ -8,18 +8,12 @@ if UIM_EL
+ 	uim-version.el.in
+ 
+ if UIM_EL
+-emacsdocdir = $(docdir)/emacs
+-emacsdoc_DATA = README README.ja
+-
+ AM_CPPFLAGS =					\
+ 	-I$(top_builddir)/uim			\
+ 	-I$(top_srcdir)/replace			\
  	-I$(top_srcdir)
  
  uimel_lispdir = $(UIMEL_LISP_DIR)

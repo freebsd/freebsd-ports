@@ -1,6 +1,6 @@
---- ibus/Makefile.am.orig	2026-10-10 16:49:17 UTC
+--- ibus/Makefile.am.orig	2026-12-06 08:38:46 UTC
 +++ ibus/Makefile.am
-@@ -22,8 +22,8 @@ ibus_engine_uim_CFLAGS = @IBUS_CFLAGS@ -Wall
+@@ -23,8 +23,8 @@ ibus_engine_uim_CFLAGS = @IBUS_CFLAGS@ -Wall
  	text.c
  ibus_engine_uim_CPPFLAGS = $(AM_CPPFLAGS)
  ibus_engine_uim_CFLAGS = @IBUS_CFLAGS@ -Wall

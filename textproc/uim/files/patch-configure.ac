@@ -1,6 +1,6 @@
---- configure.ac.orig	2026-09-20 00:33:22 UTC
+--- configure.ac.orig	2026-12-12 06:05:46 UTC
 +++ configure.ac
-@@ -126,7 +126,7 @@ if test "x$with_anthy" = xyes; then
+@@ -127,7 +127,7 @@ if test "x$with_anthy" = xyes; then
    ANTHY_LIBS="-lanthy -lanthydic"
    ANTHY_CFLAGS=""
    PKG_CHECK_EXISTS(
@@ -9,7 +9,7 @@
      [AC_DEFINE(LIBANTHY_UTF8_CAPABLE, 1, "libanthy can handle UTF-8")],
      [PKG_CHECK_EXISTS(
         anthy < 1000, # https://salsa.debian.org/debian/anthy supports UTF-8.
-@@ -154,7 +154,7 @@ if test "x$with_anthy_utf8" != xno; then
+@@ -155,7 +155,7 @@ if test "x$with_anthy_utf8" != xno; then
       [libanthy-unicode can handle UTF-8])],
      [PKG_CHECK_MODULES(
         ANTHY_UTF8,

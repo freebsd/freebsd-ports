@@ -1,15 +1,16 @@
 PORTNAME=	uim-el
-PORTVERSION=	1.9.9
+PORTVERSION=	2.0.1
 CATEGORIES=	textproc
 
 MAINTAINER=	nobutaka@FreeBSD.org
-COMMENT?=	Emacs lisp for uim input method library
+COMMENT=	Emacs lisp for uim input method library
 WWW=		https://github.com/uim/uim
 
 LICENSE=	BSD3CLAUSE GPLv2+ GPLv3+ LGPL21+ PD
 LICENSE_COMB=	multi
 LICENSE_FILE=	${WRKSRC}/COPYING
 
+BUILD_DEPENDS=	autoconf-archive>0:devel/autoconf-archive
 RUN_DEPENDS=	uim-el-agent:textproc/uim
 
 USES=		autoreconf:build,2.69 emacs gettext gmake gnome iconv libtool \

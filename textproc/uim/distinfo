@@ -1,7 +1,7 @@
-TIMESTAMP = 1791624866
-SHA256 (uim-uim-1.9.9_GH0.tar.gz) = b2d32faef1b7ce026df4332b326fccd68adbd7b17700b5eeb0829a59889b7eec
-SIZE (uim-uim-1.9.9_GH0.tar.gz) = 2482626
-SHA256 (uim-sigscheme-ccf1f92_GH0.tar.gz) = 320e0e9af6c64fb9fa2b58643792b9ed5b66b9add3ed233a391b6a2518a6313f
-SIZE (uim-sigscheme-ccf1f92_GH0.tar.gz) = 570780
-SHA256 (uim-libgcroots-f019129_GH0.tar.gz) = b88a61336ddf230b083f7185eb94aa0f1d3168204a84d35578eccaf0a61c1800
-SIZE (uim-libgcroots-f019129_GH0.tar.gz) = 88746
+TIMESTAMP = 1797164887
+SHA256 (uim-uim-2.0.1_GH0.tar.gz) = c4e20edd3ba8ba9fe40ec495457fdd9baa1bec48d46987d7d924107af8410274
+SIZE (uim-uim-2.0.1_GH0.tar.gz) = 2492363
+SHA256 (uim-sigscheme-694e9b0_GH0.tar.gz) = c486731ba584c1254aa59fcbcf3abc0a1fbaf6207a785ccacbbc8e7576eaa8b6
+SIZE (uim-sigscheme-694e9b0_GH0.tar.gz) = 703176
+SHA256 (uim-libgcroots-d1f1183_GH0.tar.gz) = 8614ba8957d0f9dd91588a2d989d40ee111df73ceaad2b3f7aa2c374cbc616b9
+SIZE (uim-libgcroots-d1f1183_GH0.tar.gz) = 95494

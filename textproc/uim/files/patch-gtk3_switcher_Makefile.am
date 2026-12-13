@@ -1,6 +1,6 @@
---- gtk3/switcher/Makefile.am.orig	2025-05-18 07:42:28 UTC
+--- gtk3/switcher/Makefile.am.orig	2026-12-06 08:35:44 UTC
 +++ gtk3/switcher/Makefile.am
-@@ -6,10 +6,7 @@ uim_im_switcher_gtk3_SOURCES  = gtk.c
+@@ -8,10 +8,7 @@ uim_im_switcher_gtk3_SOURCES  = gtk.c
  
  bin_PROGRAMS = uim-im-switcher-gtk3
  uim_im_switcher_gtk3_SOURCES  = gtk.c

@@ -1,6 +1,6 @@
---- gtk4/immodule/Makefile.am.orig	2026-09-20 13:23:35 UTC
+--- gtk4/immodule/Makefile.am.orig	2026-12-06 08:38:46 UTC
 +++ gtk4/immodule/Makefile.am
-@@ -15,8 +15,8 @@ libim_uim_la_LDFLAGS = -module -avoid-version
+@@ -17,8 +17,8 @@ libim_uim_la_LDFLAGS = -module -avoid-version
  
  libim_uim_la_SOURCES = $(LIBIM_UIM_SOURCES)
  libim_uim_la_LDFLAGS = -module -avoid-version
