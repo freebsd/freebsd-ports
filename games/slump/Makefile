@@ -11,7 +11,7 @@ WWW=		https://www.samiam.org/slump.html
 LICENSE=	GPLv2+
 
 DEPRECATED=	Crashes on every run (pointer truncation), upstream retired in favour of OBLIGE forks, use games/oblige instead
-EXPIRATION_DATE=2026-01-12
+EXPIRATION_DATE=2027-01-12
 
 USES=	tar:bzip2
 
