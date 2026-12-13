@@ -1,6 +1,6 @@
 PORTNAME=	open-interpreter
 DISTVERSIONPREFIX=	rust-v
-DISTVERSION=	0.0.70
+DISTVERSION=	0.0.71
 CATEGORIES=	misc devel
 
 MAINTAINER=	joneum@FreeBSD.org
