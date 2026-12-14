@@ -1,3 +1,3 @@
-TIMESTAMP = 1794977058
-SHA256 (sagemaker_mlops-1.30.0.tar.gz) = da86b9da3058ce18a66e56755717760c2a4c3d59779bc83ae440f31fe7860901
-SIZE (sagemaker_mlops-1.30.0.tar.gz) = 190755
+TIMESTAMP = 1796903490
+SHA256 (sagemaker_mlops-1.32.0.tar.gz) = d756d2ba37729d6a04f9930f27590e654e843da1566ac2c0daefa167e7aca45a
+SIZE (sagemaker_mlops-1.32.0.tar.gz) = 194788
