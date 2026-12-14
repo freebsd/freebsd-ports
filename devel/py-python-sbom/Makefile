@@ -1,5 +1,5 @@
 PORTNAME=	python-sbom
-DISTVERSION=	0.3.1
+DISTVERSION=	0.5.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -49,6 +49,6 @@ TEST_ARGS=	--disable-plugin-autoload \
 		--import-mode=importlib \
 		--no-cov
 
-# tests as of 0.3.1: 689 passed, 9 skipped in 313.55s
+# tests as of 0.5.0: 699 passed, 9 skipped
 
 .include <bsd.port.mk>
