@@ -1,5 +1,5 @@
 PORTNAME=	google-cloud-bigquery
-DISTVERSION=	3.47.0
+DISTVERSION=	3.47.1
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -38,6 +38,6 @@ TEST_WRKSRC=	${WRKSRC}/tests/unit
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 TEST_ARGS=	--disable-plugin-autoload -k 'not from_dataframe' # from_dataframe tests write parquet via pyarrow, which crashes (SIGTRAP) on FreeBSD 16
 
-# tests as of 3.47.0: 2743 passed, 97 skipped, 36 deselected, 43 warnings, 18 subtests passed in 20.26s
+# tests as of 3.47.1: 2737 passed, 113 skipped, 36 deselected, 40 warnings, 18 subtests passed
 
 .include <bsd.port.mk>

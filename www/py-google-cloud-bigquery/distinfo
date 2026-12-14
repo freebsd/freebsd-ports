@@ -1,3 +1,3 @@
-TIMESTAMP = 1793847439
-SHA256 (google_cloud_bigquery-3.47.0.tar.gz) = bca7a5ff52326172dc8c292e4592a5b46b491b6872010d242d7663d8ea89b12f
-SIZE (google_cloud_bigquery-3.47.0.tar.gz) = 553095
+TIMESTAMP = 1796904065
+SHA256 (google_cloud_bigquery-3.47.1.tar.gz) = b8ff7ecdb16a3897fceaa972b164ee772a303442fb413e65703ce8d378e54db2
+SIZE (google_cloud_bigquery-3.47.1.tar.gz) = 553681
