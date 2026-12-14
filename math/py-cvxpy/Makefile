@@ -1,5 +1,5 @@
 PORTNAME=	cvxpy
-DISTVERSION=	1.9.3
+DISTVERSION=	1.9.4
 CATEGORIES=	math python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -24,7 +24,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}clarabel>=0.5.0:math/py-clarabel@${PY_FLAVOR
 		${PYTHON_PKGNAMEPREFIX}qdldl>=0.1.7.post0:math/py-qdldl@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}scipy>=1.13.0:science/py-scipy@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}scs>=3.2.4.post1:math/py-scs@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}sparsediffpy>=0.6.0:math/py-sparsediffpy@${PY_FLAVOR}
+		${PYTHON_PKGNAMEPREFIX}sparsediffpy>=0.10.0:math/py-sparsediffpy@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cvxopt>0:math/py-cvxopt@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}diffcp>0:math/py-diffcp@${PY_FLAVOR}
 
@@ -42,6 +42,6 @@ post-install:
 		@${STRIP_CMD} \
 			${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/_cvxcore${PYTHON_TAG}.so
 
-# tests as of 1.9.3: 21 failed, 2607 passed, 753 skipped, 6 deselected, 640 warnings, 91 subtests passed in 56.68s (all failures are due to a mistake in format stmt in tests)
+# tests as of 1.9.4: 2701 passed, 755 skipped, 6 deselected, 469 warnings, 153 subtests passed
 
 .include <bsd.port.mk>
