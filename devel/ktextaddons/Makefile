@@ -1,5 +1,5 @@
 PORTNAME=	ktextaddons
-DISTVERSION=	2.2.0
+DISTVERSION=	2.3.0
 CATEGORIES=	devel kde
 MASTER_SITES=	KDE/stable/${PORTNAME}/
 
@@ -11,7 +11,7 @@ LICENSE=	LGPL20+
 
 LIB_DEPENDS=	libqt6keychain.so:security/qtkeychain
 
-USES=		gettext cmake kde:6 python:run qt:6 shebangfix tar:xz xorg
+USES=	 	cmake gettext-tools kde:6 python:run qt:6 shebangfix tar:xz xorg
 USE_KDE=	archive colorscheme coreaddons i18n iconthemes \
 		itemviews kio service sonnet \
 		syntaxhighlighting textwidgets widgetsaddons \
