@@ -1,3 +1,33 @@
+  <vuln vid="2cfef148-f7fa-11f1-9dbd-771f9ab30480">
+    <topic>miniupnpd -- Divide by zero in SSDP M-SEARCH handling</topic>
+    <affects>
+      <package>
+	<name>miniupnpd</name>
+	<range><lt>2.3.12,1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>When miniupnpd is built with the UPNP_STRICT option, an
+	  SSDP M-SEARCH request with an MX header value of 0 leads to
+	  a division by zero in ProcessSSDPData() when the response
+	  delay is computed.  An unauthenticated attacker on the local
+	  network can crash the daemon with a single multicast
+	  datagram, denying UPnP IGD service.  Builds without the
+	  UPNP_STRICT option (the default) are not affected.</p>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-107159</cvename>
+      <url>https://www.vulncheck.com/advisories/miniupnpd-through-2.3.11-divide-by-zero-dos-via-ssdp-m-search-mx-header</url>
+      <url>https://github.com/miniupnp/miniupnp/commit/8f13b7a5843f5270db684099c0a083f98869636a</url>
+    </references>
+    <dates>
+      <discovery>2026-10-03</discovery>
+      <entry>2026-12-14</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="06be5345-f7a8-11f1-9cbe-3c7c3fba4204">
     <topic>p5-TimeDate -- Inefficient Algorithmic/Regular Expression Complexity</topic>
     <affects>
