@@ -1,3 +1,41 @@
+  <vuln vid="06be5345-f7a8-11f1-9cbe-3c7c3fba4204">
+    <topic>p5-TimeDate -- Inefficient Algorithmic/Regular Expression Complexity</topic>
+    <affects>
+	<package>
+	  <name>p5-TimeDate</name>
+	  <range><lt>2.37</lt></range>
+	</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>TimeDate Project reports:</p>
+	<blockquote cite="https://metacpan.org/release/ATOOMIC/TimeDate-2.37/source/Changes">
+	  <ul>
+	    <li>CVE-2026-124547 / GHSA-g2g8-x385-9cv3: str2time() and strptime() strip
+		parenthesised comments in one linear pass (nested parens were quadratic)
+		and return empty for input longer than 1024 characters.</li>
+	    <li>CVE-2026-124548 / GHSA-7m4f-44h5-c839: str2time() and strptime() no longer take
+		quadratic time on a number followed by a long whitespace run and no month
+		name (day-then-month regex backtracked over every split of the run).<br/>
+		str2time() and strptime() no longer take quadratic time on a long run of
+		repeated month or day name prefixes (such as "janjanjan...").</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-124547</cvename>
+      <cvename>CVE-2026-124548</cvename>
+      <url>https://metacpan.org/release/ATOOMIC/TimeDate-2.37/source/Changes</url>
+      <url>https://nvd.nist.gov/vuln/detail/cve-2026-124547</url>
+      <url>https://nvd.nist.gov/vuln/detail/cve-2026-124548</url>
+    </references>
+    <dates>
+      <discovery>2026-12-13</discovery>
+      <entry>2026-12-14</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="9386dfe0-f73b-11f1-84ab-74563cf85f9d">
     <topic>ssldump -- Private key passphrase visible in process arguments</topic>
     <affects>
