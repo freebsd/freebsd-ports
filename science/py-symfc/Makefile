@@ -1,5 +1,5 @@
 PORTNAME=	symfc
-DISTVERSION=	1.8.0
+DISTVERSION=	1.9.0
 CATEGORIES=	science python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -28,6 +28,6 @@ TEST_WRKSRC=	${WRKSRC}/tests
 
 NO_ARCH=	yes
 
-# tests as of 1.8.0: 131 passed in 15.74s
+# tests as of 1.9.0: 144 passed
 
 .include <bsd.port.mk>
