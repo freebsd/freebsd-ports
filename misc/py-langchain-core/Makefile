@@ -1,5 +1,5 @@
 PORTNAME=	langchain-core
-DISTVERSION=	1.8.1
+DISTVERSION=	1.9.3
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -16,7 +16,7 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatchling>0:devel/py-hatchling@${PY_FLAVOR
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}certifi>=2026.10.19:security/py-certifi@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}httpx>=0.23.0:www/py-httpx@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}jsonpatch>=1.33.0:devel/py-jsonpatch@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}langchain-protocol>=0.0.20:misc/py-langchain-protocol@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}langchain-protocol>=0.0.22:misc/py-langchain-protocol@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}langsmith>=0.14.9:misc/py-langsmith@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}packaging>=23.2.0:devel/py-packaging@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pydantic2>=2.7.4:devel/py-pydantic2@${PY_FLAVOR} \
@@ -108,6 +108,6 @@ TEST_ARGS=	${TEST_ARGS_part} \
 		--snapshot-warn-unused
 # failures in deselected tets reported upstream: https://github.com/langchain-ai/langchain/issues/40852
 
-# tests as of 1.8.1: 2496 passed, 12 skipped, 36 deselected, 9 xfailed, 5 warnings
+# tests as of 1.9.3: 2709 passed, 12 skipped, 36 deselected, 9 xfailed, 7 warnings
 
 .include <bsd.port.mk>
