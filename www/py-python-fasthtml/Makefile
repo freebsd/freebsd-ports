@@ -1,5 +1,5 @@
 PORTNAME=	python-fasthtml
-DISTVERSION=	0.14.23
+DISTVERSION=	0.15.2
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -36,6 +36,6 @@ TEST_ARGS=	--disable-plugin-autoload -p asyncio tests
 
 NO_ARCH=	yes
 
-# tests as of 0.14.23: 2 passed, 1 warning in 0.53s
+# tests as of 0.15.2: 3 passed
 
 .include <bsd.port.mk>
