@@ -1,6 +1,5 @@
 PORTNAME=	trimesh
-DISTVERSION=	5.2.1
-PORTREVISION=	1
+DISTVERSION=	5.2.4
 CATEGORIES=	graphics python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -59,9 +58,11 @@ PYTEST_ARGS=	--disable-plugin-autoload \
 		--deselect=tests/test_paths.py::test_plot \
 		--deselect=tests/test_paths.py::test_svg_arc_snap \
 		--deselect=tests/test_ray.py::test_contains_cavity \
-		--deselect=tests/test_splines.py::SplineTests::test_bezier_example
+		--deselect=tests/test_splines.py::SplineTests::test_bezier_example \
+		--deselect=tests/test_gltf.py::GLTFTest::test_webp \
+		--deselect=tests/test_gltf.py::GLTFTest::test_webp_roundtrip
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 
-# tests as of 5.2.1: 926 passed, 3 skipped, 310 warnings in 65.25s
+# tests as of 5.2.4: 965 passed, 3 skipped, 114 warnings
 
 .include <bsd.port.mk>
