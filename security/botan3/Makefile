@@ -1,6 +1,5 @@
 PORTNAME=	botan
-DISTVERSION=	3.13.0
-PORTREVISION=	1
+DISTVERSION=	3.14.1
 CATEGORIES=	security
 MASTER_SITES=	https://botan.randombit.net/releases/
 PKGNAMESUFFIX=	${_BOTANMAJOR}
@@ -58,6 +57,7 @@ LLVM_FROM_PORTS_DESC=		Use LLVM from ports to build
 MANPAGES_BUILD_DEPENDS=		${PYTHON_PKGNAMEPREFIX}sphinx>=0:textproc/py-sphinx@${PY_FLAVOR} \
 				${PYTHON_PKGNAMEPREFIX}furo>=2022.6.21:textproc/py-furo@${PY_FLAVOR}
 MANPAGES_CONFIGURE_WITH=	sphinx
+MANPAGES_BINARY_ALIAS=		sphinx-build=sphinx-build-${PYTHON_VER}
 
 PYTHON_USES=		python
 PYTHON_USES_OFF=	python:build

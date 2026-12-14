@@ -22,6 +22,7 @@ include/botan-%%BOTANMAJOR%%/botan/bcrypt.h
 include/botan-%%BOTANMAJOR%%/botan/ber_dec.h
 include/botan-%%BOTANMAJOR%%/botan/bigint.h
 include/botan-%%BOTANMAJOR%%/botan/block_cipher.h
+include/botan-%%BOTANMAJOR%%/botan/bls12_381.h
 include/botan-%%BOTANMAJOR%%/botan/buf_comp.h
 include/botan-%%BOTANMAJOR%%/botan/build.h
 include/botan-%%BOTANMAJOR%%/botan/bzip2.h
@@ -79,6 +80,7 @@ include/botan-%%BOTANMAJOR%%/botan/gost_3410.h
 include/botan-%%BOTANMAJOR%%/botan/hash.h
 include/botan-%%BOTANMAJOR%%/botan/hex.h
 include/botan-%%BOTANMAJOR%%/botan/hmac_drbg.h
+include/botan-%%BOTANMAJOR%%/botan/hpke.h
 include/botan-%%BOTANMAJOR%%/botan/hss_lms.h
 include/botan-%%BOTANMAJOR%%/botan/ipv4_address.h
 include/botan-%%BOTANMAJOR%%/botan/ipv6_address.h
@@ -90,6 +92,7 @@ include/botan-%%BOTANMAJOR%%/botan/mceliece.h
 include/botan-%%BOTANMAJOR%%/botan/mem_ops.h
 include/botan-%%BOTANMAJOR%%/botan/ml_dsa.h
 include/botan-%%BOTANMAJOR%%/botan/ml_kem.h
+include/botan-%%BOTANMAJOR%%/botan/module_lattice_keys.h
 include/botan-%%BOTANMAJOR%%/botan/mutex.h
 include/botan-%%BOTANMAJOR%%/botan/nist_keywrap.h
 include/botan-%%BOTANMAJOR%%/botan/numthry.h
@@ -116,6 +119,8 @@ include/botan-%%BOTANMAJOR%%/botan/pk_algs.h
 include/botan-%%BOTANMAJOR%%/botan/pk_keys.h
 include/botan-%%BOTANMAJOR%%/botan/pk_ops.h
 include/botan-%%BOTANMAJOR%%/botan/pk_ops_fwd.h
+include/botan-%%BOTANMAJOR%%/botan/pk_options.h
+include/botan-%%BOTANMAJOR%%/botan/pk_options_readers.h
 include/botan-%%BOTANMAJOR%%/botan/pkcs10.h
 include/botan-%%BOTANMAJOR%%/botan/pkcs11.h
 include/botan-%%BOTANMAJOR%%/botan/pkcs12.h
@@ -147,9 +152,11 @@ include/botan-%%BOTANMAJOR%%/botan/srp6.h
 include/botan-%%BOTANMAJOR%%/botan/stateful_rng.h
 include/botan-%%BOTANMAJOR%%/botan/stream_cipher.h
 include/botan-%%BOTANMAJOR%%/botan/strong_type.h
+include/botan-%%BOTANMAJOR%%/botan/strong_type_helpers.h
 include/botan-%%BOTANMAJOR%%/botan/sym_algo.h
 include/botan-%%BOTANMAJOR%%/botan/symkey.h
 include/botan-%%BOTANMAJOR%%/botan/system_rng.h
+include/botan-%%BOTANMAJOR%%/botan/telephone_number.h
 include/botan-%%BOTANMAJOR%%/botan/tls.h
 include/botan-%%BOTANMAJOR%%/botan/tls_alert.h
 include/botan-%%BOTANMAJOR%%/botan/tls_algos.h
@@ -188,6 +195,7 @@ include/botan-%%BOTANMAJOR%%/botan/types.h
 include/botan-%%BOTANMAJOR%%/botan/uri.h
 include/botan-%%BOTANMAJOR%%/botan/uuid.h
 include/botan-%%BOTANMAJOR%%/botan/version.h
+include/botan-%%BOTANMAJOR%%/botan/work_executor.h
 include/botan-%%BOTANMAJOR%%/botan/x25519.h
 include/botan-%%BOTANMAJOR%%/botan/x448.h
 include/botan-%%BOTANMAJOR%%/botan/x509_ca.h
