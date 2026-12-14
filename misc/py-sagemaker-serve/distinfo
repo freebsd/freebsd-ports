@@ -1,3 +1,3 @@
-TIMESTAMP = 1794977059
-SHA256 (sagemaker_serve-1.30.0.tar.gz) = 7a1769dae8244c7e8a9ad7225603059a53435c7d2c4c8382c2364c176a7369de
-SIZE (sagemaker_serve-1.30.0.tar.gz) = 258482
+TIMESTAMP = 1796903491
+SHA256 (sagemaker_serve-1.32.0.tar.gz) = 777e8080f956e5f8f62fbdb447bcbfb7aaca3d3fbdc821b8a4e291afc02d71cd
+SIZE (sagemaker_serve-1.32.0.tar.gz) = 286871
