@@ -2,9 +2,10 @@
 -- Remove PEP 639 license fields not supported by older setuptools.
 -- Replace packages list (invalid in setuptools <82) with find-based discovery and include-package-data.
 -- Remove [tool.setuptools.package-data] section (invalid in setuptools <82); MANIFEST.in is used instead.
---- pyproject.toml.orig	2026-11-05 03:02:20 UTC
+
+--- pyproject.toml.orig
 +++ pyproject.toml
-@@ -1,12 +1,10 @@ build-backend = "setuptools.build_meta"
+@@ -1,12 +1,10 @@
  [build-system]
  build-backend = "setuptools.build_meta"
 -requires = ["setuptools>=82.0.1"]
@@ -12,13 +13,13 @@
  
  [project]
  name = "types-aws-xray-sdk"
- version = "2.16.0.20261104"
+ version = "2.16.0.20261204"
 -license = "Apache-2.0"
 -license-files = ["LICENSE"]
  description = "Typing stubs for aws-xray-sdk"
  readme = { text = """\
  ## Typing stubs for aws-xray-sdk
-@@ -50,8 +48,5 @@ dependencies = []
+@@ -50,8 +48,5 @@
  "Chat" = "https://gitter.im/python/typing"
  
  [tool.setuptools]
