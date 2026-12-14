@@ -1,6 +1,5 @@
 PORTNAME=	cudatext
-PORTVERSION=	1.241.1.0
-PORTREVISION=	1
+DISTVERSION=	1.242.0.0
 CATEGORIES=	editors
 PKGNAMESUFFIX=	${LAZARUS_PKGNAMESUFFIX}
 
@@ -20,11 +19,11 @@ GH_PROJECT=	CudaText
 GH_TUPLE=	bgrabitmap:bgrabitmap:96bbb01:bgrabitmap/bgrabitmap \
 		Alexey-T:EncConv:8caaa6b:encconv/encconv \
 		Alexey-T:ATBinHex-Lazarus:ac03d54:atbinhex/atbinhex \
-		Alexey-T:ATFlatControls:7419c2e:atflatcontrols/atflatcontrols  \
-		Alexey-T:ATSynEdit:1570f51:atsynedit/atsynedit \
-		Alexey-T:ATSynEdit_Cmp:76e996c:atsyneditcmp/atsyneditcmp \
-		Alexey-T:EControl:4b69acc:econtrol/econtrol \
-		Alexey-T:ATSynEdit_Ex:b89a6b7:atsyneditex/atsyneditex \
+		Alexey-T:ATFlatControls:fa2e422:atflatcontrols/atflatcontrols  \
+		Alexey-T:ATSynEdit:09d35b2:atsynedit/atsynedit \
+		Alexey-T:ATSynEdit_Cmp:558225a:atsyneditcmp/atsyneditcmp \
+		Alexey-T:EControl:abceaae:econtrol/econtrol \
+		Alexey-T:ATSynEdit_Ex:d84e7ef:atsyneditex/atsyneditex \
 		Alexey-T:Python-for-Lazarus:fda3fdb:python4lazarus/python4lazarus \
 		Alexey-T:Emmet-Pascal:df69312:emmet/emmet \
 		Alexey-T:UniqueInstance:753f823:uniqueinstance/uniqueinstance
