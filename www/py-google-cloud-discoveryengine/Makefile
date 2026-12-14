@@ -1,5 +1,5 @@
 PORTNAME=	google-cloud-discoveryengine
-DISTVERSION=	0.20.7
+DISTVERSION=	0.20.9
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -33,6 +33,6 @@ NO_ARCH=	yes
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 TEST_ARGS=	--disable-plugin-autoload -p asyncio -p pytest_asyncio
 
-# tests as of 0.20.7: 20195 passed, 2234 warnings in 37.16s
+# tests as of 0.20.9: 20195 passed, 2234 warnings
 
 .include <bsd.port.mk>
