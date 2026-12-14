@@ -1,6 +1,6 @@
-TIMESTAMP = 1792096320
-SHA256 (swiftlang-swift-corelibs-libdispatch-6.4.0-swift-6.4.0-RELEASE_GH0.tar.gz) = af15fcc3da4514def6454ed672b82daa9ac1d40cb1d08fb69a6611cb8fc104c6
-SIZE (swiftlang-swift-corelibs-libdispatch-6.4.0-swift-6.4.0-RELEASE_GH0.tar.gz) = 600377
+TIMESTAMP = 1796652893
+SHA256 (swiftlang-swift-corelibs-libdispatch-6.4.3-swift-6.4.3-RELEASE_GH0.tar.gz) = 87c3778dd2b3c9278a650bdaaf9ae42e5d85ef4d6c8bda70fb446a0a1c8f2b30
+SIZE (swiftlang-swift-corelibs-libdispatch-6.4.3-swift-6.4.3-RELEASE_GH0.tar.gz) = 601870
 SHA256 (493f3fe6f5f6fe80b2a27be08536c55610512ec2.patch) = 07fe770449ca58b90f95e6ced32743833cb781c978ad55b0cbde7f35f397e1e2
 SIZE (493f3fe6f5f6fe80b2a27be08536c55610512ec2.patch) = 2978
 SHA256 (a37eeb617695310da8cfd330c3af3eb413914d3b.patch) = 7aa01820d6156457e145d04d40a8bd23940a0925b233d3eec2ce64216ee9faf2
