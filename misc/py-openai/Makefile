@@ -1,5 +1,5 @@
 PORTNAME=	openai
-DISTVERSION=	3.50.0
+DISTVERSION=	3.66.0
 CATEGORIES=	misc # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -35,7 +35,9 @@ TEST_ENV=	${MAKE_ENV} \
 		PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR} \
 		OPENAI_API_KEY=sk-test
 # websocket tests that do not work with websockets 17 (upstream requires websockets<16)
-_WEBSOCKET_TESTS=	tests/lib/live/test_delegation_transport.py \
+_WEBSOCKET_TESTS=	tests/lib/live/test_audio_transcript_example.py \
+		tests/lib/live/test_delegation_transport.py \
+		tests/lib/live/test_mcp_transport.py \
 		tests/lib/live/test_sideband_events.py \
 		tests/lib/live/test_websocket_roles.py \
 		tests/lib/responses/test_azure_responses_policy_regression.py \
@@ -54,16 +56,23 @@ _WEBSOCKET_TESTS=	tests/lib/live/test_delegation_transport.py \
 		tests/lib/test_beta_realtime_headers.py \
 		tests/lib/test_beta_realtime_websocket_options.py \
 		tests/lib/test_generated_websocket_compression.py \
+		tests/lib/test_realtime_example_keepalive.py \
 		tests/lib/test_realtime_reference_inputs.py \
 		tests/lib/test_realtime_translation.py \
 		tests/lib/test_realtime_translation_close.py \
 		tests/lib/test_realtime_websocket_contract.py \
 		tests/lib/test_realtime_websocket_recovery.py \
 		tests/lib/test_request_credentials.py \
+		tests/lib/test_websocket_open_errors.py \
 		tests/lib/test_websocket_query_serialization.py \
+		tests/lib/test_websocket_recovery_lifecycle.py \
 		tests/lib/test_websocket_redirects.py \
 		tests/lib/test_websocket_urls.py \
-		tests/test_websocket_raw_reconnect_wire.py
+		tests/test_send_queue_reconnect.py \
+		tests/test_websocket_initial_backlog.py \
+		tests/test_websocket_raw_reconnect_wire.py \
+		tests/test_websocket_recovery_regressions.py \
+		tests/test_websocket_terminal_flush.py
 TEST_ARGS=	--disable-plugin-autoload \
 		-p inline_snapshot \
 		-p pytest_asyncio.plugin \
@@ -78,7 +87,7 @@ TEST_ARGS=	--disable-plugin-autoload \
 
 NO_ARCH=	yes
 
-# tests as of 3.50.0: 9665 passed, 59 skipped in 89.70s
+# tests as of 3.66.0: 9052 passed, 59 skipped
 # (ignored tests require a live OpenAI API endpoint, uv-specific CI fixtures, or websockets<16)
 
 .include <bsd.port.mk>
