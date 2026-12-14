@@ -1,6 +1,6 @@
 PORTNAME=	a2a-sdk
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.3.1
+DISTVERSION=	1.4.1
 CATEGORIES=	misc python # machine-learning
 #MASTER_SITES=	PYPI # no tests
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -74,6 +74,6 @@ TEST_ARGS=	--disable-plugin-autoload \
 
 NO_ARCH=	yes
 
-# tests as of 1.3.1: 2617 passed, 215 skipped, 4 xfailed, 1 xpassed, 208 warnings
+# tests as of 1.4.1: 2965 passed, 221 skipped, 4 xfailed, 1 xpassed, 215 warnings
 
 .include <bsd.port.mk>
