@@ -1,6 +1,6 @@
 PORTNAME=	docling-core
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.107.0
+DISTVERSION=	2.110.0
 CATEGORIES=	textproc python
 #MASTER_SITES=	PYPI # no tests
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -65,7 +65,9 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	docling-project
 GH_PROJECT=	docling-core
 
-TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
+# importing torch fails with 'No space available for static Thread Local Storage' unless libc10 is preloaded
+TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR} \
+		LD_PRELOAD=${PYTHON_SITELIBDIR}/torch/lib/libc10.so
 TEST_ARGS=	--disable-plugin-autoload --ignore=packages/dclq \
 		--ignore=tests/test_code_chunker.py \
 		--ignore=tests/test_code_chunking_strategy.py \
@@ -77,6 +79,6 @@ TEST_ARGS=	--disable-plugin-autoload --ignore=packages/dclq \
 
 NO_ARCH=	yes
 
-# tests as of 2.107.0: 1178 passed, 16 skipped, 1 xfailed, 1 warning in 22.25s
+# tests as of 2.110.0: 1626 passed, 16 skipped, 67 xfailed, 1 warning
 
 .include <bsd.port.mk>
