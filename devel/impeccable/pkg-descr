@@ -1,0 +1,10 @@
+impeccable is a design-quality detector for AI-generated user interfaces.
+
+It scans HTML, CSS, and live pages for the visual anti-patterns that mark
+AI-built UI: gradient text, low-contrast pairings, zero-offset glow shadows,
+and dozens of other tells. It reports each finding with the rule, a
+plain-language explanation, and the file and line where it appears.
+
+This port builds the Rust engine (impeccable detect ...) and nothing else.
+The browser-backed path (impeccable detect http://...) additionally drives a
+locally installed Chrome/Chromium over CDP.
