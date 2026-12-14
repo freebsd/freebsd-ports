@@ -1,5 +1,5 @@
 PORTNAME=	jinxed
-DISTVERSION=	2.1.0
+DISTVERSION=	2.1.1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -25,6 +25,6 @@ do-test:
 
 NO_ARCH=	yes
 
-# tests as of 2.1.0: 210 passed in 0.21s
+# tests as of 2.1.1: 214 passed
 
 .include <bsd.port.mk>
