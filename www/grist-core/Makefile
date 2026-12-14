@@ -1,7 +1,7 @@
 PORTNAME=	grist-core
 PORTVERSION=	1.7.23
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	www
 MASTER_SITES=	LOCAL/mfechner/${PORTNAME}/:yarncache
 DISTFILES=	${PORTNAME}-yarn-offline-cache-${DISTVERSION}${EXTRACT_SUFX}:yarncache
@@ -16,14 +16,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 ONLY_FOR_ARCHS=	amd64
 ONLY_FOR_ARCHS_REASON=	Yarn cache only for amd64 generated
 
-MY_DEPENDS=	yarn${NODEJS_SUFFIX}>=1.10.0:www/yarn${NODEJS_SUFFIX} \
-		bash:shells/bash
-BUILD_DEPENDS=	${MY_DEPENDS} \
-		libuv>=1.34.0:devel/libuv
-RUN_DEPENDS=	${MY_DEPENDS} \
-		${PYTHON_PKGNAMEPREFIX}pip>=22.2.2:devel/py-pip@${PY_FLAVOR}
-
-USES=		compiler:c++17-lang cpe gmake nodejs python shebangfix
+BUILD_RUN_DEPENDS=	bash:shells/bash
+BUILD_DEPENDS=	libuv>=1.34.0:devel/libuv
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pip>=22.2.2:devel/py-pip@${PY_FLAVOR}
+USES=		compiler:c++17-lang cpe gmake nodejs npm:yarn1,build,run python shebangfix
 
 CPE_VENDOR=	getgrist
 
@@ -65,6 +61,11 @@ do-install:
 	# Rebuild production-only node_modules
 	${RM} -r ${WRKSRC}/node_modules
 	@cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} HOME=${WRKDIR} PUPPETEER_SKIP_DOWNLOAD=true npm_config_build_from_source=true yarn install --offline --prod
+
+	# Node >= 24 removed buffer.SlowBuffer; buffer-equal-constant-time (via
+	# jwa/jsonwebtoken) crashes at load time without the Buffer fallback.
+	${REINPLACE_CMD} -e 's/SlowBuffer;/SlowBuffer || Buffer;/' \
+		${WRKSRC}/node_modules/buffer-equal-constant-time/index.js
 
 	# Cleanup broken sqlite3 build leftovers
 	${RM} -r ${WRKSRC}/node_modules/@gristlabs/sqlite3/build-tmp-napi-v6/Release/.deps/Release/obj.target/nothing \
