@@ -1,5 +1,5 @@
 PORTNAME=	gpaw
-DISTVERSION=	26.7.0
+DISTVERSION=	26.11.0
 CATEGORIES=	science python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -35,10 +35,9 @@ post-patch:
 post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/_gpaw*.so
 
-do-test: install # tests fail to run, see https://gitlab.com/gpaw/gpaw/-/issues/1273
-	@${ECHO} "== Performing a test calculation on one CPU =="
-	@gpaw test
-	@${ECHO} "== Performing a test calculation on 8 CPUs =="
-	@gpaw -P 8 test
+do-test: install
+	@cd ${WRKDIR} && ${SETENV} GPAW_SETUP_PATH=${LOCALBASE}/share/gpaw-setups gpaw test # also runs the 2-CPU MPI test
+
+# tests as of 26.11.0: `gpaw test` passed (1-CPU and 2-CPU MPI test calculations)
 
 .include <bsd.port.mk>
