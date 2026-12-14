@@ -1,6 +1,6 @@
 PORTNAME=	ccxt
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.5.92
+DISTVERSION=	4.5.97
 CATEGORIES=	finance python
 #MASTER_SITES=	PYPI # missing file for tests, seee https://github.com/ccxt/ccxt/issues/30798
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -50,12 +50,15 @@ TEST_ARGS=	--disable-plugin-autoload \
 		-p asyncio -p pytest_asyncio -o asyncio_mode=auto \
 		--ignore=language_specific/test_throttler_performance.py
 
+# upstream test is broken: the sample exchange lacks parseMarket()
+PYTEST_BROKEN_TESTS=	test_parse_markets
+
 post-extract: # workaround for https://github.com/ccxt/ccxt/issues/16220
 	@${TOUCH} ${WRKSRC}/README.md
 
 post-install:
 	@${FIND} ${STAGEDIR}${PYTHON_SITELIBDIR}/ccxt -type d \( -name '.benchmarks' -o -name '.pytest_cache' \) -exec ${RM} -rf {} + 2>/dev/null || true
 
-# tests as of 4.5.92: 110 passed, 7 warnings in 13.67s
+# tests as of 4.5.97: 112 passed, 1 deselected, 7 warnings
 
 .include <bsd.port.mk>
