@@ -1,8 +1,10 @@
 PORTNAME=	irccat
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.4.13
-PORTREVISION=	9
+PORTREVISION=	10
 CATEGORIES=	irc
+PATCH_SITES=	https://github.com/skunkwerks/irccat/commit/
+PATCHFILES=	1ec7751398d55af8102120c9553cb0bd91390a40.patch:-p1 # https://github.com/irccloud/irccat/pull/41
 
 MAINTAINER=	dch@FreeBSD.org
 COMMENT=	Send events to IRC channels from scripts and other applications
