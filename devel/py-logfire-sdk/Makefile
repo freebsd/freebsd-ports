@@ -1,5 +1,5 @@
 PORTNAME=	logfire-sdk
-DISTVERSION=	5.6.0
+DISTVERSION=	6.2.0
 CATEGORIES=	devel python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -26,6 +26,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}certifi>=2026.10.19:security/py-certifi@${PY
 		${PYTHON_PKGNAMEPREFIX}rich>=13.4.2:textproc/py-rich@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}typing-extensions>=4.13.0:devel/py-typing-extensions@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}anyio>0:devel/py-anyio@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}backports.zstd>0:devel/py-backports.zstd@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}dirty-equals>0:devel/py-dirty-equals@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}inline-snapshot>0:devel/py-inline-snapshot@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}loguru>0:devel/py-loguru@${PY_FLAVOR} \
@@ -71,7 +72,7 @@ TEST_ARGS=	--disable-plugin-autoload \
 		--ignore=tests/test_secret_scrubbing.py \
 		-k 'not test_logfire_with_its_own_config and not test_span_started_while_suppressed_propagates_outer_span and not test_metrics_in_spans and not test_metrics_in_closed_span_context and not test_log_events and not test_log_events_with_kwargs and not test_api_requests_are_not_instrumented and not test_user_requests_are_still_instrumented'
 
-# tests as of 5.6.0: 1607 passed, 22 skipped, 8 deselected, 2 xfailed, 7 warnings
+# tests as of 6.2.0: 1745 passed, 22 skipped, 8 deselected, 2 xfailed, 7 warnings
 
 NO_ARCH=	yes
 
