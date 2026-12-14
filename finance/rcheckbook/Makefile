@@ -1,6 +1,6 @@
 PORTNAME=	rcheckbook
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.7.1
+DISTVERSION=	0.7.2
 CATEGORIES=	finance
 
 MAINTAINER=	dev@rcheckbook.org
