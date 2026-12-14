@@ -1,5 +1,5 @@
 PORTNAME=	fenics-ufl
-DISTVERSION=	2026.2.0
+DISTVERSION=	2026.3.0
 CATEGORIES=	math
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -21,8 +21,10 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	FEniCS
 GH_PROJECT=	ufl
 
+TEST_ARGS=	--disable-plugin-autoload
+
 NO_ARCH=	yes
 
-# tests as of 2026.2.0: 1034 passed in 19.20s
+# tests as of 2026.3.0: 1548 passed in 5.71s
 
 .include <bsd.port.mk>
