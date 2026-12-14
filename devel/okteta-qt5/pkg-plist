@@ -527,6 +527,8 @@ share/doc/HTML/pt/okteta/index.cache.bz2
 share/doc/HTML/pt/okteta/index.docbook
 share/doc/HTML/pt_BR/okteta/index.cache.bz2
 share/doc/HTML/pt_BR/okteta/index.docbook
+share/doc/HTML/ru/okteta/index.cache.bz2
+share/doc/HTML/ru/okteta/index.docbook
 share/doc/HTML/sr/okteta/index.cache.bz2
 share/doc/HTML/sr/okteta/index.docbook
 share/doc/HTML/sr@latin/okteta/index.cache.bz2
@@ -664,6 +666,10 @@ share/locale/gl/LC_MESSAGES/liboktetagui.mo
 share/locale/gl/LC_MESSAGES/liboktetakasten.mo
 share/locale/gl/LC_MESSAGES/okteta.mo
 share/locale/gl/LC_MESSAGES/oktetapart.mo
+share/locale/he/LC_MESSAGES/liboktetacore.mo
+share/locale/he/LC_MESSAGES/liboktetagui.mo
+share/locale/he/LC_MESSAGES/okteta.mo
+share/locale/he/LC_MESSAGES/oktetapart.mo
 share/locale/hi/LC_MESSAGES/oktetapart.mo
 share/locale/hne/LC_MESSAGES/oktetapart.mo
 share/locale/hr/LC_MESSAGES/libkasten.mo
