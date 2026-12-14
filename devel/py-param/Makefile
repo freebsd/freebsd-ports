@@ -1,5 +1,5 @@
 PORTNAME=	param
-DISTVERSION=	2.4.2
+DISTVERSION=	2.5.0
 CATEGORIES=	devel
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -30,11 +30,12 @@ TEST_ARGS=	--disable-plugin-autoload \
 		-p pytest_asyncio.plugin -p pytest_cov
 PYTEST_IGNORED_TESTS=	test_no_blocklist_imports test_parameterized_warns_explicit_no_ref \
 			test_reactive_gen_pipe_with_dep test_reactive_gen_with_dep \
-			test_reactive_lazy_gen_pipe
+			test_reactive_lazy_gen_pipe test_data_frame_parquet
 
-# tests as of 2.4.2: 1546 passed, 6 skipped, 5 deselected, 2 xfailed in 33.81s
+# tests as of 2.5.0: 2224 passed, 20 skipped, 6 deselected, 2 xfailed, 8 subtests passed
 # test_no_blocklist_imports is ignored because upstream now imports the stdlib
 # html module in param/parameterized.py for _repr_html_ support.
+# test_data_frame_parquet is ignored because pyarrow crashes (SIGTRAP) on this platform.
 # test_parameterized_warns_explicit_no_ref is ignored because it is a known
 # upstream failure/flaky test, see https://github.com/holoviz/param/issues/952
 # test_reactive_gen_pipe_with_dep, test_reactive_gen_with_dep, and
