@@ -1,7 +1,7 @@
-TIMESTAMP = 1791506085
-SHA256 (navidrome-v0.64.2.frontend.tar.gz) = 5088c0055d7c6404aa1fee43ff5702733b21f43cb946e0993af5770ff3f57ed2
-SIZE (navidrome-v0.64.2.frontend.tar.gz) = 8924651
-SHA256 (navidrome-v0.64.2.vendor.tar.gz) = 8110d43f76b6117ebb8307b4047dddf868b2ba01b46ac5afa19bd385c84f89c8
-SIZE (navidrome-v0.64.2.vendor.tar.gz) = 11088118
-SHA256 (navidrome-navidrome-v0.64.2_GH0.tar.gz) = 6d6de86c7509620dd445be9c22f2441225c9d86f009317c9b92923ad3a83ddb5
-SIZE (navidrome-navidrome-v0.64.2_GH0.tar.gz) = 9313533
+TIMESTAMP = 1797188958
+SHA256 (navidrome-v0.65.0.frontend.tar.gz) = f10cc18ce89a092b0787f7811d14a2e1928d1fadb155333cb76a830ae28fcdd5
+SIZE (navidrome-v0.65.0.frontend.tar.gz) = 9424658
+SHA256 (navidrome-v0.65.0.vendor.tar.gz) = f8195834d961fa71e6985758eaa986993250b7c987582f580ac90fde577ed024
+SIZE (navidrome-v0.65.0.vendor.tar.gz) = 11731013
+SHA256 (navidrome-navidrome-v0.65.0_GH0.tar.gz) = 38d2dbc43168f8e2952483a2d06555b48afd563b7d424ccea364b18bb0eab622
+SIZE (navidrome-navidrome-v0.65.0_GH0.tar.gz) = 9575068
