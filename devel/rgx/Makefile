@@ -1,6 +1,6 @@
 PORTNAME=	rgx
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.14.3
+DISTVERSION=	0.14.4
 PORTREVISION=	0
 CATEGORIES=	devel
 
@@ -8,16 +8,9 @@ MAINTAINER=	nivit@FreeBSD.org
 COMMENT=	Regex debugger for the terminal
 WWW=		https://github.com/brevity1swos/rgx
 
-LICENSE=	APACHE20 BSL MIT MPL20 UNICODE UNLICENSE WTFPL ZLIB
+LICENSE=	Apache-2.0 BSL-1.0 MIT MPL-2.0 Unicode-3.0 Unicode-DFS-2016 \
+		Unlicense WTFPL Zlib
 LICENSE_COMB=	multi
-LICENSE_NAME_UNICODE=	UNICODE, INC. LICENSE AGREEMENT - DATA FILES AND SOFTWARE
-LICENSE_NAME_UNICODE-DFS-2016=	Unicode License Agreement - Data Files and Software (2016)
-LICENSE_TEXT_UNICODE=	See https://www.unicode.org/copyright.html
-LICENSE_TEXT_UNICODE-DFS-2016=	See https://spdx.org/licenses/Unicode-DFS-2016.html
-LICENSE_PERMS_UNICODE=		dist-mirror dist-sell pkg-mirror pkg-sell \
-				auto-accept
-LICENSE_PERMS_UNICODE-DFS-2016=	dist-mirror dist-sell pkg-mirror pkg-sell \
-				auto-accept
 
 USES=		cargo
 
