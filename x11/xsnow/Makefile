@@ -1,5 +1,5 @@
 PORTNAME=	xsnow
-DISTVERSION=	3.9.10
+DISTVERSION=	3.9.11
 CATEGORIES=	x11
 MASTER_SITES=	https://ratrabbit.nl/downloads/xsnow/ \
 		SF/${PORTNAME}/
