@@ -1,0 +1,11 @@
+--- pyproject.toml.orig	2026-12-14 05:37:20 UTC
++++ pyproject.toml
+@@ -7,7 +7,7 @@ authors = [{name = "Itamar Turner-Trauring"}]
+ description = "Use Twisted anywhere!"
+ requires-python = ">=3.11.0"
+ authors = [{name = "Itamar Turner-Trauring"}]
+-license = "Apache-2.0"
++license = {file = "LICENSE"}
+ dependencies = [
+    # Internal code documentation:
+    "zope.interface",
