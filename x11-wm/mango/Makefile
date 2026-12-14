@@ -1,5 +1,5 @@
 PORTNAME=	mango
-DISTVERSION=	0.19.14
+DISTVERSION=	0.19.15
 PORTREVISION=	0
 CATEGORIES=	x11-wm
 
@@ -7,7 +7,7 @@ MAINTAINER=	nivit@FreeBSD.org
 COMMENT=	Lightweight, high-performance Wayland compositor built on dwl
 WWW=		https://mangowm.github.io/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	evdev-proto>=5.8:devel/evdev-proto \
