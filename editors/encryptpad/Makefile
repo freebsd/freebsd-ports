@@ -1,5 +1,6 @@
 PORTNAME=	encryptpad
 DISTVERSION=	0.6.0.0
+PORTREVISION=	1
 CATEGORIES=	editors security
 MASTER_SITES=	https://github.com/evpo/EncryptPad/releases/download/v${DISTVERSION}/
 DISTNAME=	${PORTNAME}${DISTVERSION:S/./_/g}_src
