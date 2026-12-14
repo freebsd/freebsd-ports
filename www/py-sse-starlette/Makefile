@@ -1,6 +1,6 @@
 PORTNAME=	sse-starlette
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.7.0
+DISTVERSION=	3.7.1
 CATEGORIES=	www python
 #MASTER_SITES=	PYPI # no tests
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -36,6 +36,6 @@ NO_ARCH=	yes
 
 TEST_ARGS=	--disable-plugin-autoload -p asyncio -p pytest_cov --ignore=tests/integration --ignore=tests/experimentation
 
-# tests as of 3.7.0: 140 passed, 18 warnings in 29.25s
+# tests as of 3.7.1: 148 passed, 25 warnings
 
 .include <bsd.port.mk>
