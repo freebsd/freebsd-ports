@@ -1,0 +1,7 @@
+TIMESTAMP = 1796472684
+SHA256 (esbuild-freebsd-arm64-0.28.2.tgz) = a3269361bfc571ebf6b8361b7a0cac290b23aed8332be81c322d52289ce2cdce
+SIZE (esbuild-freebsd-arm64-0.28.2.tgz) = 4261493
+SHA256 (bulwark-1.22.2-node-modules.tar.gz) = 20721b69cc2afa10d4199cbeb98661622c12fb3dbe4ad5e075fb5148e3d569c7
+SIZE (bulwark-1.22.2-node-modules.tar.gz) = 159306815
+SHA256 (bulwarkmail-webmail-1.22.2_GH0.tar.gz) = 4059be0789eac2512cbbdb62247b9ffdb688f4d6e51f977677fba045fc674c58
+SIZE (bulwarkmail-webmail-1.22.2_GH0.tar.gz) = 19383618
