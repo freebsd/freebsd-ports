@@ -1,0 +1,11 @@
+-- Lower the setuptools requirement to the version available in FreeBSD Ports
+
+--- pyproject.toml.orig
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools >= 64.0.0"]
++requires = ["setuptools >= 63.1.0"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
