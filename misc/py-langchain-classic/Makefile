@@ -1,5 +1,5 @@
 PORTNAME=	langchain-classic
-DISTVERSION=	1.0.8
+DISTVERSION=	1.1.0
 CATEGORIES=	misc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -13,9 +13,9 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatchling>0:devel/py-hatchling@${PY_FLAVOR}
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}langchain-core>=1.4.4:misc/py-langchain-core@${PY_FLAVOR} \
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}langchain-core>=1.4.7:misc/py-langchain-core@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}langchain-text-splitters>=1.1.2:misc/py-langchain-text-splitters@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}langsmith>=0.1.17:misc/py-langsmith@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}langsmith>=0.14.4:misc/py-langsmith@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pydantic2>=2.7.4:devel/py-pydantic2@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pyyaml>=5.3.0:devel/py-pyyaml@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}requests>=2.0.0:www/py-requests@${PY_FLAVOR} \
@@ -62,6 +62,6 @@ TEST_ARGS=	--disable-plugin-autoload \
 		--deselect=tests/unit_tests/chat_models/test_base.py::test_configurable_with_default \
 		--deselect=tests/unit_tests/test_pytest_config.py::test_socket_disabled
 
-# tests as of 1.0.8: 720 passed, 5 skipped, 3 deselected, 1 xfailed, 24 warnings
+# tests as of 1.1.0: 753 passed, 5 skipped, 3 deselected, 1 xfailed, 24 warnings
 
 .include <bsd.port.mk>
