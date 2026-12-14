@@ -1,5 +1,5 @@
 PORTNAME=	jose
-DISTVERSION=	2.0.0
+DISTVERSION=	3.0.0
 CATEGORIES=	www
 DISTNAME=	${PORTNAME}_${PORTVERSION}
 
@@ -10,7 +10,7 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	R-cran-jsonlite>0:converters/R-cran-jsonlite \
-		R-cran-openssl>=1.2.1:security/R-cran-openssl
+		R-cran-openssl>=2.6.0:security/R-cran-openssl
 TEST_DEPENDS=	R-cran-knitr>0:print/R-cran-knitr \
 		R-cran-rmarkdown>0:textproc/R-cran-rmarkdown \
 		R-cran-spelling>0:textproc/R-cran-spelling \
