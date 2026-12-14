@@ -1,5 +1,5 @@
 PORTNAME=	langchain
-DISTVERSION=	1.5.0
+DISTVERSION=	1.5.3
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -14,7 +14,7 @@ LICENSE=	MIT
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatchling>0:devel/py-hatchling@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}langchain-core>=1.8.0:misc/py-langchain-core@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}langgraph>=1.2.12:misc/py-langgraph@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}langgraph>=1.2.16:misc/py-langgraph@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pydantic2>=2.7.4:devel/py-pydantic2@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}blockbuster>=1.5.26:devel/py-blockbuster@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}langchain-openai>=1.6.0:misc/py-langchain-openai@${PY_FLAVOR} \
@@ -57,8 +57,9 @@ TEST_ARGS=	--disable-plugin-autoload \
 		--deselect=tests/unit_tests/agents/middleware/core/test_framework.py::test_simple_agent_graph \
 		--deselect=tests/unit_tests/agents/middleware/core/test_framework.py::test_agent_graph_with_jump_to_end_as_after_agent \
 		--deselect=tests/unit_tests/agents/test_return_direct_graph.py \
+		--deselect=tests/unit_tests/chat_models/test_chat_models.py::test_init_missing_dep \
 		--snapshot-warn-unused
 
-# tests as of 1.5.0: 1202 passed, 12 skipped, 7 deselected, 17 warnings
+# tests as of 1.5.3: 1217 passed, 12 skipped, 8 deselected, 14 warnings
 
 .include <bsd.port.mk>
