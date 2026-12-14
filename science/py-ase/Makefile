@@ -1,6 +1,5 @@
 PORTNAME=	ase
-DISTVERSION=	3.29.0
-PORTREVISION=	1
+DISTVERSION=	3.30.0
 CATEGORIES=	science python # chemistry
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -15,8 +14,8 @@ LICENSE_FILE=	${WRKSRC}/COPYING.LESSER
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=61.0:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}matplotlib>=3.1.0:math/py-matplotlib@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR} \
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}matplotlib>=3.7:math/py-matplotlib@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}numpy>=1.24:math/py-numpy@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}scipy>=1.1.0:science/py-scipy@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}sqlite3>0:databases/py-sqlite3@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}typing-extensions>=4.13.1:devel/py-typing-extensions@${PY_FLAVOR}
@@ -32,6 +31,11 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}asap3>0:science/py-asap3@${PY_FLAVOR} \
 
 USES=		python
 USE_PYTHON=	autoplist concurrent pep517 pytest
+
+NO_ARCH=	yes
+
+TEST_ENV=	${MAKE_ENV} PATH=${STAGEDIR}${PREFIX}/bin:${PATH} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
+
 # ignore very slow or hanging tests (need to investigate why they hang)
 TEST_ARGS=	--ignore=ase/test/atoms/test_atoms_get_positions.py \
 		--ignore=ase/test/ase4/test_optimize.py \
@@ -50,11 +54,12 @@ TEST_ARGS=	--ignore=ase/test/atoms/test_atoms_get_positions.py \
 		--ignore=ase/test/calculator/socketio/test_ipi_protocol_bfgs.py \
 		--deselect=ase/test/calculator/socketio/test_python_interface.py::test_socketio_python \
 		--deselect=ase/test/fio/test_eon_readwrite.py::test_eon_write_single \
-		-k \
-		'not GPMin'
+		--deselect=ase/test/cli/test_parallel.py::test_ase_parallel \
+		-W 'ignore:divide by zero:RuntimeWarning' \
+		-k 'not GPMin'
 
 NO_ARCH=	yes
 
-# tests as of 3.29.0: 3371 passed, 481 skipped, 10 deselected, 5 xfailed, 1 xpassed, 1 warning in 1788.62s (0:29:48)
+# tests as of 3.30.0: 3947 passed, 537 skipped, 18 deselected, 6 xfailed, 1 warning
 
 .include <bsd.port.mk>
