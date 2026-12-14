@@ -1,5 +1,5 @@
 PORTNAME=	babashka
-DISTVERSION=	1.13.230
+DISTVERSION=	1.13.231
 CATEGORIES=	lang java linux
 MASTER_SITES=	https://github.com/babashka/babashka/releases/download/v${DISTVERSION}/
 DISTFILES_amd64=	babashka-${DISTVERSION}-linux-amd64.tar.gz
@@ -18,12 +18,6 @@ USES=		linux:rl9
 NO_BUILD=	yes
 NO_WRKSUBDIR=	yes
 STRIP=
-
-OPTIONS_DEFINE=	JAVA
-OPTIONS_DEFAULT=	JAVA
-JAVA_DESC=	Install OpenJDK for Clojure/Java interop
-JAVA_USES=	java:run
-JAVA_VARS=	JAVA_VERSION=17+ JAVA_OS=native JAVA_VENDOR=openjdk
 
 PLIST_FILES=	bin/bb
 
