@@ -1,14 +1,13 @@
 PORTNAME=	Ymir
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.4.1
-PORTREVISION=	1
+DISTVERSION=	0.4.3
 CATEGORIES=	emulators
 
 MAINTAINER=	bsdcode@disroot.org
 COMMENT=	Sega Saturn emulator
 WWW=		https://github.com/ymir-emu/Ymir/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 ONLY_FOR_ARCHS=		aarch64 amd64
@@ -64,16 +63,17 @@ CMAKE_OFF=	Ymir_DEV_BUILD \
 		Ymir_ENABLE_IMGUI_DEMO \
 		Ymir_ENABLE_SANDBOX \
 		Ymir_ENABLE_TESTS \
-		Ymir_ENABLE_UPDATE_CHECKS \
-		Ymir_FF_ENABLE_UNIMPL_GFX_BACKENDS
+		Ymir_ENABLE_UPDATE_CHECKS
 
 CFLAGS+=	-I${LOCALBASE}/include/concurrentqueue/moodycamel \
 		-I${LOCALBASE}/include/stb \
 		-I${WRKSRC}/vendor/imgui/ymir
 
-EXTRACT_AFTER_ARGS=	--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/vendor/concurrentqueue \
+EXTRACT_AFTER_ARGS=	--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/vendor/SDL3 \
+			--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/vendor/concurrentqueue \
 			--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/vendor/libchdr \
 			--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/vendor/lz4 \
+			--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/vendor/volk \
 			--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/vendor/xxHash \
 			--no-same-owner --no-same-permissions
 
@@ -85,7 +85,7 @@ PLIST_FILES=	bin/ymir-sdl3 \
 OPTIONS_DEFINE=		LTO YMDASM
 OPTIONS_DEFAULT=	LTO
 
-YMDASM_DESC=		Include Ymir disassembly tool
+YMDASM_DESC=	Include Ymir disassembly tool
 
 LTO_CMAKE_BOOL=		Ymir_ENABLE_IPO
 
