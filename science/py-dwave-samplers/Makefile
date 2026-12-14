@@ -1,5 +1,5 @@
 PORTNAME=	dwave-samplers
-DISTVERSION=	1.8.0
+DISTVERSION=	1.9.0
 CATEGORIES=	science python # quantum-computing
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -25,6 +25,7 @@ USE_PYTHON=	autoplist cython pep517
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	dwavesystems
+GH_TUPLE=	dwavesystems:dimod:43df3c8361132ebde273d2dbbb4bb274c899b3b7:dimod/subprojects/dimod # subproject, see subprojects/dimod.wrap
 
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 TEST_WRKSRC=	${WRKSRC}/tests
