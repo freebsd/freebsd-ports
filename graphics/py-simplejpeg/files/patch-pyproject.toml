@@ -1,25 +1,26 @@
 -- Lower the build-system version requirements and fix the PEP 621 license
 -- field so that simplejpeg builds with the versions available in FreeBSD Ports.
---- pyproject.toml.orig	2025-10-10 10:46:58 UTC
+
+--- pyproject.toml.orig
 +++ pyproject.toml
-@@ -7,7 +7,7 @@ requires-python = ">=3.9"
-     "Intended Audience :: Science/Research",
+@@ -8,7 +8,7 @@
+     "Programming Language :: Python :: Free Threading",
  ]
- requires-python = ">=3.9"
+ requires-python = ">=3.10"
 -license = "MIT"
 +license = {text = "MIT"}
  authors = [{ name = "Joachim Folz", email = "joachim.folz@dfki.de" }]
  keywords = [
      "the",
-@@ -28,9 +28,9 @@ requires = [
+@@ -29,9 +29,9 @@
  
  [build-system]
  requires = [
 -    "setuptools>=77.0.0",
 +    "setuptools>=63.1.0",
      "wheel",
--    "cython~=3.1.0",
-+    "cython>=3.1.0",
+-    "cython~=3.0",
++    "cython>=3.0",
      "numpy>=2.0.0",
  ]
  backend-path = ["custom_build_backend"]
