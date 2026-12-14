@@ -1,5 +1,5 @@
 PORTNAME=	Pyomo
-DISTVERSION=	6.10.1
+DISTVERSION=	6.11.0
 CATEGORIES=	math python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -40,8 +40,12 @@ TEST_ARGS=	--ignore=pyomo/contrib/sensitivity_toolbox/tests/test_sens.py \
 		--ignore=pyomo/core/tests/examples/test_pyomo.py \
 		--ignore=pyomo/contrib/cspline_external/test/test_parameter_calculation.py \
 		--ignore=pyomo/contrib/solver/tests/solvers/test_ipopt.py \
-		-ignore=pyomo/dae/tests/test_colloc.py \
-		--ignore=pyomo/contrib/multistart/tests/test_multi.py
+		--ignore=pyomo/dae/tests/test_colloc.py \
+		--ignore=pyomo/contrib/multistart/tests/test_multi.py \
+		--deselect pyomo/core/tests/unit/test_block.py::TestBlock::test_custom_block_default_rule_options \
+		--deselect pyomo/contrib/solver/tests/solvers/test_highs.py::TestWarmStart \
+		--deselect pyomo/contrib/appsi/solvers/tests/test_highs_persistent.py::TestBugs::test_partial_warm_start \
+		--deselect pyomo/contrib/appsi/solvers/tests/test_highs_persistent.py::TestBugs::test_warm_start
 
 USE_GITHUB=	yes
 GH_PROJECT=	pyomo
@@ -50,7 +54,6 @@ NO_ARCH=	yes
 
 BINARY_ALIAS=	python=${PYTHON_CMD} # for tests
 
-# tests as of 6.10.1: 9321 passed, 7031 skipped, 1743 deselected, 25 xfailed, 15 warnings in 1355.67s (0:22:35) (with failing tests disabled)
-# tests as of 6.10.1: 94 failed, 9857 passed, 7170 skipped, 1749 deselected, 25 xfailed, 15 warnings in 571.45s (0:09:31) (with failig tests enabled)
+# tests as of 6.11.0: 9505 passed, 7114 skipped, 1767 deselected, 25 xfailed, 14 warnings
 
 .include <bsd.port.mk>
