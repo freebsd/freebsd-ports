@@ -1,6 +1,5 @@
 PORTNAME=	dwave-inspector
-DISTVERSION=	0.5.5
-PORTREVISION=	2
+DISTVERSION=	0.5.6
 CATEGORIES=	science python # quantum-computing
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
