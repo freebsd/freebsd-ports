@@ -5,6 +5,7 @@ lib/libKMediaSession.so
 %%QT_QMLDIR%%/org/kde/kmediasession/libkmediasessionqmlplugin.so
 %%QT_QMLDIR%%/org/kde/kmediasession/qmldir
 share/applications/org.kde.kasts.desktop
+share/config.kcfg/kasts.kcfg
 share/icons/hicolor/scalable/actions/media-playback-cloud.svg
 share/icons/hicolor/scalable/apps/kasts-tray-dark.svg
 share/icons/hicolor/scalable/apps/kasts-tray-light.svg

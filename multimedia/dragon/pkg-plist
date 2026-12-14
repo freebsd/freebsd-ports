@@ -1,5 +1,6 @@
 bin/dragon
 %%QT_QMLDIR%%/org/kde/dragon/AboutPage.qml
+%%QT_QMLDIR%%/org/kde/dragon/AlbumArt.qml
 %%QT_QMLDIR%%/org/kde/dragon/ControlsBar.qml
 %%QT_QMLDIR%%/org/kde/dragon/IconToolButton.qml
 %%QT_QMLDIR%%/org/kde/dragon/Main.qml

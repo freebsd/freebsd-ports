@@ -495,6 +495,8 @@ share/applications/org.kde.kdevelop_git.desktop
 share/applications/org.kde.kdevelop_kdev4.desktop
 share/applications/org.kde.kdevelop_ps.desktop
 share/applications/org.kde.kdevelop_svn.desktop
+share/doc/HTML/ar/kdevelop/index.cache.bz2
+share/doc/HTML/ar/kdevelop/index.docbook
 share/doc/HTML/ca/kdevelop/index.cache.bz2
 share/doc/HTML/ca/kdevelop/index.docbook
 share/doc/HTML/ca/kdevelop/kdevelop4_sessionsprojectsworkingsets.png
@@ -1927,11 +1929,13 @@ share/locale/hi/LC_MESSAGES/plasma_applet_kdevelopsessions.mo
 share/locale/hi/LC_MESSAGES/plasma_runner_kdevelopsessions.mo
 share/locale/hne/LC_MESSAGES/kdevelop.mo
 share/locale/hr/LC_MESSAGES/kdevappwizard.mo
+share/locale/hr/LC_MESSAGES/kdevastyle.mo
 share/locale/hr/LC_MESSAGES/kdevclassbrowser.mo
 share/locale/hr/LC_MESSAGES/kdevcmake.mo
 share/locale/hr/LC_MESSAGES/kdevcmakebuilder.mo
 share/locale/hr/LC_MESSAGES/kdevcontextbrowser.mo
 share/locale/hr/LC_MESSAGES/kdevcustommake.mo
+share/locale/hr/LC_MESSAGES/kdevcustomscript.mo
 share/locale/hr/LC_MESSAGES/kdevdebuggercommon.mo
 share/locale/hr/LC_MESSAGES/kdevdocumentswitcher.mo
 share/locale/hr/LC_MESSAGES/kdevdocumentview.mo
@@ -1948,6 +1952,7 @@ share/locale/hr/LC_MESSAGES/kdevproblemreporter.mo
 share/locale/hr/LC_MESSAGES/kdevprojectmanagerview.mo
 share/locale/hr/LC_MESSAGES/kdevqthelp.mo
 share/locale/hr/LC_MESSAGES/kdevquickopen.mo
+share/locale/hr/LC_MESSAGES/kdevsourceformatter.mo
 share/locale/hr/LC_MESSAGES/kdevstandardoutputview.mo
 share/locale/hr/LC_MESSAGES/kdevsubversion.mo
 share/locale/hu/LC_MESSAGES/kdevandroid.mo

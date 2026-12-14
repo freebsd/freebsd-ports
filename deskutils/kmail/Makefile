@@ -1,6 +1,5 @@
 PORTNAME=	kmail
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
-PORTREVISION=	3
 CATEGORIES=	deskutils kde kde-applications
 
 MAINTAINER=	kde@FreeBSD.org
@@ -31,7 +30,7 @@ USE_KDE=	calendarcore contacts crash dbusaddons guiaddons i18n \
 		ecm:build
 # KDE PIM
 USE_KDE+=	akonadi akonadicontacts akonadimime akonadisearch \
-		calendarutils gravatar identitymanagement \
+		gravatar identitymanagement \
 		kontactinterface ldap libkdepim libkleo libksieve \
 		mailcommon mailtransport messagelib pimcommon \
 		pimtextedit tnef

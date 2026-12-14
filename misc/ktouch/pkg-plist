@@ -177,6 +177,7 @@ share/locale/uk/LC_MESSAGES/ktouch.mo
 share/locale/xh/LC_MESSAGES/ktouch.mo
 share/locale/zh_CN/LC_MESSAGES/ktouch.mo
 share/locale/zh_TW/LC_MESSAGES/ktouch.mo
+share/man/ar/man1/ktouch.1.gz
 share/man/ca/man1/ktouch.1.gz
 share/man/de/man1/ktouch.1.gz
 share/man/es/man1/ktouch.1.gz

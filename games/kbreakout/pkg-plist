@@ -1,5 +1,6 @@
 bin/kbreakout
 share/applications/org.kde.kbreakout.desktop
+share/config.kcfg/kbreakout.kcfg
 share/icons/hicolor/128x128/apps/kbreakout.png
 share/icons/hicolor/16x16/apps/kbreakout.png
 share/icons/hicolor/22x22/apps/kbreakout.png

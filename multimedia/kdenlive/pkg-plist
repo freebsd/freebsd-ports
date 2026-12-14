@@ -2,7 +2,6 @@ bin/kdenlive
 bin/kdenlive_render
 lib/libkdenliveLibplugin.a
 %%QT_PLUGINDIR%%/kf6/thumbcreator/mltpreview.so
-%%QT_QMLDIR%%/org/kde/kdenlive/AssetMenu.qml
 %%QT_QMLDIR%%/org/kde/kdenlive/AudioLevels.qml
 %%QT_QMLDIR%%/org/kde/kdenlive/AudioRecordButton.qml
 %%QT_QMLDIR%%/org/kde/kdenlive/AudioRecordingControls.qml
@@ -75,6 +74,7 @@ share/config.kcfg/kdenlivesettings.kcfg
 %%PORTDOCS%%%%DOCSDIR%%/Kdenlive/LICENSES/GPL-2.0-only.txt
 %%PORTDOCS%%%%DOCSDIR%%/Kdenlive/LICENSES/GPL-3.0-only.txt
 %%PORTDOCS%%%%DOCSDIR%%/Kdenlive/LICENSES/GPL-3.0-or-later.txt
+%%PORTDOCS%%%%DOCSDIR%%/Kdenlive/LICENSES/LGPL-2.1-or-later.txt
 %%PORTDOCS%%%%DOCSDIR%%/Kdenlive/LICENSES/LGPL-3.0-only.txt
 %%PORTDOCS%%%%DOCSDIR%%/Kdenlive/LICENSES/LGPL-3.0-or-later.txt
 %%PORTDOCS%%%%DOCSDIR%%/Kdenlive/LICENSES/LicenseRef-KDE-Accepted-GPL.txt
@@ -271,6 +271,7 @@ share/icons/hicolor/scalable/mimetypes/video-mlt-playlist.svgz
 %%DATADIR%%/effects/fadein.xml
 %%DATADIR%%/effects/fadeout.xml
 %%DATADIR%%/effects/freeze.xml
+%%DATADIR%%/effects/frei0r_3dperspective.xml
 %%DATADIR%%/effects/frei0r_B.xml
 %%DATADIR%%/effects/frei0r_G.xml
 %%DATADIR%%/effects/frei0r_R.xml
@@ -281,6 +282,7 @@ share/icons/hicolor/scalable/mimetypes/video-mlt-playlist.svgz
 %%DATADIR%%/effects/frei0r_alpha0ps_alphaspot.xml
 %%DATADIR%%/effects/frei0r_alphagrad.xml
 %%DATADIR%%/effects/frei0r_alphaspot.xml
+%%DATADIR%%/effects/frei0r_autothresh0ld.xml
 %%DATADIR%%/effects/frei0r_balanc0r.xml
 %%DATADIR%%/effects/frei0r_baltan.xml
 %%DATADIR%%/effects/frei0r_bezier_curves.xml
@@ -300,6 +302,7 @@ share/icons/hicolor/scalable/mimetypes/video-mlt-playlist.svgz
 %%DATADIR%%/effects/frei0r_c0rners.xml
 %%DATADIR%%/effects/frei0r_cairogradient.xml
 %%DATADIR%%/effects/frei0r_cairoimagegrid.xml
+%%DATADIR%%/effects/frei0r_camerashake.xml
 %%DATADIR%%/effects/frei0r_cartoon.xml
 %%DATADIR%%/effects/frei0r_cluster.xml
 %%DATADIR%%/effects/frei0r_colgate.xml
@@ -324,9 +327,11 @@ share/icons/hicolor/scalable/mimetypes/video-mlt-playlist.svgz
 %%DATADIR%%/effects/frei0r_facebl0r.xml
 %%DATADIR%%/effects/frei0r_facedetect.xml
 %%DATADIR%%/effects/frei0r_filmgrain.xml
+%%DATADIR%%/effects/frei0r_flarefx.xml
 %%DATADIR%%/effects/frei0r_flippo.xml
 %%DATADIR%%/effects/frei0r_glitch0r.xml
 %%DATADIR%%/effects/frei0r_glow.xml
+%%DATADIR%%/effects/frei0r_harris0r.xml
 %%DATADIR%%/effects/frei0r_heatmap0r.xml
 %%DATADIR%%/effects/frei0r_hqdn3d.xml
 %%DATADIR%%/effects/frei0r_hueshift0r.xml
@@ -344,12 +349,14 @@ share/icons/hicolor/scalable/mimetypes/video-mlt-playlist.svgz
 %%DATADIR%%/effects/frei0r_measure_pr0file.xml
 %%DATADIR%%/effects/frei0r_medians.xml
 %%DATADIR%%/effects/frei0r_mirr0r.xml
+%%DATADIR%%/effects/frei0r_motiondiff0r.xml
 %%DATADIR%%/effects/frei0r_ndvi.xml
 %%DATADIR%%/effects/frei0r_nervous.xml
 %%DATADIR%%/effects/frei0r_normaliz0r.xml
 %%DATADIR%%/effects/frei0r_nosync0r.xml
 %%DATADIR%%/effects/frei0r_ntsc.xml
 %%DATADIR%%/effects/frei0r_pixeliz0r.xml
+%%DATADIR%%/effects/frei0r_pixels0rt.xml
 %%DATADIR%%/effects/frei0r_pixs0r.xml
 %%DATADIR%%/effects/frei0r_posterize.xml
 %%DATADIR%%/effects/frei0r_pr0be.xml
@@ -363,13 +370,17 @@ share/icons/hicolor/scalable/mimetypes/video-mlt-playlist.svgz
 %%DATADIR%%/effects/frei0r_scale0tilt.xml
 %%DATADIR%%/effects/frei0r_scanline0r.xml
 %%DATADIR%%/effects/frei0r_select0r.xml
+%%DATADIR%%/effects/frei0r_shadert0y.xml
+%%DATADIR%%/effects/frei0r_shake0scillate.xml
 %%DATADIR%%/effects/frei0r_sharpness.xml
 %%DATADIR%%/effects/frei0r_sigmoidaltransfer.xml
+%%DATADIR%%/effects/frei0r_slitscan0r.xml
 %%DATADIR%%/effects/frei0r_sobel.xml
 %%DATADIR%%/effects/frei0r_softglow.xml
 %%DATADIR%%/effects/frei0r_sopsat.xml
 %%DATADIR%%/effects/frei0r_spillsupress.xml
 %%DATADIR%%/effects/frei0r_squareblur.xml
+%%DATADIR%%/effects/frei0r_squigglevision.xml
 %%DATADIR%%/effects/frei0r_tehroxx0r.xml
 %%DATADIR%%/effects/frei0r_three_point_balance.xml
 %%DATADIR%%/effects/frei0r_threelay0r.xml
@@ -381,6 +392,7 @@ share/icons/hicolor/scalable/mimetypes/video-mlt-playlist.svgz
 %%DATADIR%%/effects/frei0r_vectorscope.xml
 %%DATADIR%%/effects/frei0r_vertigo.xml
 %%DATADIR%%/effects/frei0r_vignette.xml
+%%DATADIR%%/effects/frei0r_whirlpinch0r.xml
 %%DATADIR%%/effects/gain.xml
 %%DATADIR%%/effects/gamma.xml
 %%DATADIR%%/effects/gpsgraphic.xml
@@ -624,6 +636,7 @@ share/icons/hicolor/scalable/mimetypes/video-mlt-playlist.svgz
 %%DATADIR%%/scripts/automask/requirements-cuda124.txt
 %%DATADIR%%/scripts/automask/requirements-cuda126.txt
 %%DATADIR%%/scripts/automask/requirements-cuda128.txt
+%%DATADIR%%/scripts/automask/requirements-cuda130.txt
 %%DATADIR%%/scripts/automask/requirements-sam.txt
 %%DATADIR%%/scripts/automask/sam-objectmask.py
 %%DATADIR%%/scripts/checkgpu.py
@@ -636,6 +649,7 @@ share/icons/hicolor/scalable/mimetypes/video-mlt-playlist.svgz
 %%DATADIR%%/scripts/whisper/requirements-cuda124.txt
 %%DATADIR%%/scripts/whisper/requirements-cuda126.txt
 %%DATADIR%%/scripts/whisper/requirements-cuda128.txt
+%%DATADIR%%/scripts/whisper/requirements-cuda130.txt
 %%DATADIR%%/scripts/whisper/requirements-seamless.txt
 %%DATADIR%%/scripts/whisper/requirements-whisper.txt
 %%DATADIR%%/scripts/whisper/seamlessquery.py
@@ -648,6 +662,7 @@ share/icons/hicolor/scalable/mimetypes/video-mlt-playlist.svgz
 %%DATADIR%%/titles/simple-with-date.kdenlivetitle
 %%DATADIR%%/titles/simple.kdenlivetitle
 %%DATADIR%%/transitions/affine.xml
+%%DATADIR%%/transitions/autoduck.xml
 %%DATADIR%%/transitions/composite.xml
 %%DATADIR%%/transitions/dissolve.xml
 %%DATADIR%%/transitions/frei0r_addition.xml
@@ -810,6 +825,7 @@ share/knsrcfiles/kdenlive_wipes.knsrc
 share/locale/ar/LC_MESSAGES/kdenlive.mo
 share/locale/ast/LC_MESSAGES/kdenlive.mo
 share/locale/az/LC_MESSAGES/kdenlive.mo
+share/locale/bg/LC_MESSAGES/kdenlive.mo
 share/locale/bs/LC_MESSAGES/kdenlive.mo
 share/locale/ca/LC_MESSAGES/kdenlive.mo
 share/locale/ca@valencia/LC_MESSAGES/kdenlive.mo

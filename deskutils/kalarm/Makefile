@@ -1,6 +1,5 @@
 PORTNAME=	kalarm
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
-PORTREVISION=	1
 CATEGORIES=	deskutils kde kde-applications
 
 MAINTAINER=	kde@FreeBSD.org
@@ -18,7 +17,7 @@ USE_KDE=	auth calendarcore codecs completion config \
 		widgetsaddons windowsystem xmlgui \
 		ecm:build
 # KDE PIM
-USE_KDE+=	akonadi akonadicontacts akonadimime calendarutils \
+USE_KDE+=	akonadi akonadicontacts akonadimime \
 		identitymanagement mailtransport
 USE_QT=		base
 USE_XORG=	x11

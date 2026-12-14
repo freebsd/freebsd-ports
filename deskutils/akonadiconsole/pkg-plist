@@ -1,6 +1,6 @@
 bin/akonadiconsole
 lib/libakonadiconsole.so.6
-lib/libakonadiconsole.so.%%KDE_PIM_SHLIB_VER%%
+lib/libakonadiconsole.so.%%KDE_PIM_SHLIB_VERSION%%
 share/applications/org.kde.akonadiconsole.desktop
 share/icons/hicolor/128x128/apps/akonadiconsole.png
 share/icons/hicolor/16x16/apps/akonadiconsole.png
@@ -16,7 +16,6 @@ share/locale/ca/LC_MESSAGES/akonadiconsole.mo
 share/locale/ca@valencia/LC_MESSAGES/akonadiconsole.mo
 share/locale/cs/LC_MESSAGES/akonadiconsole.mo
 share/locale/de/LC_MESSAGES/akonadiconsole.mo
-share/locale/el/LC_MESSAGES/akonadiconsole.mo
 share/locale/en_GB/LC_MESSAGES/akonadiconsole.mo
 share/locale/eo/LC_MESSAGES/akonadiconsole.mo
 share/locale/es/LC_MESSAGES/akonadiconsole.mo

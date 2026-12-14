@@ -14,16 +14,18 @@ LIB_DEPENDS=	libaudiofile.so:audio/libaudiofile \
 		libogg.so:audio/libogg \
 		libopus.so:audio/opus \
 		libsamplerate.so:audio/libsamplerate \
+		libtag.so:audio/taglib \
 		libvorbisenc.so:audio/libvorbis
 
-USES=		cmake compiler:c++11-lang desktop-file-utils gettext kde:6 \
+USES=		cmake compiler:c++11-lang desktop-file-utils gettext-tools kde:6 \
 		localbase:ldflags pkgconfig qt:6 tar:xz xorg
-USE_KDE=	archive auth bookmarks codecs completion config configwidgets \
-		coreaddons crash dbusaddons doctools i18n iconthemes itemviews \
-		jobwidgets kio service solid sonnet textwidgets widgetsaddons \
-		windowsystem xmlgui \
+USE_KDE=	archive bookmarks completion config configwidgets \
+		coreaddons crash dbusaddons i18n iconthemes itemviews \
+		jobwidgets kio service solid textwidgets widgetsaddons \
+		xmlgui \
 		ecm:build
-USE_QT=		base
+USE_QT=		base multimedia \
+		declarative:build
 USE_XORG=	x11
 
 OPTIONS_GROUP=			AUDIOPLUGIN

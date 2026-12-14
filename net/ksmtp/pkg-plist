@@ -15,8 +15,8 @@ lib/cmake/KPim6SMTP/KPim6SMTPConfigVersion.cmake
 lib/cmake/KPim6SMTP/KPim6SMTPTargets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/KPim6SMTP/KPim6SMTPTargets.cmake
 lib/libKPim6SMTP.so
-lib/libKPim6SMTP.so.6
 lib/libKPim6SMTP.so.%%KDE_PIM_SHLIB_VER%%
+lib/libKPim6SMTP.so.%%KDE_PIM_SHLIB_VERSION%%
 share/locale/ar/LC_MESSAGES/libksmtp6.mo
 share/locale/ast/LC_MESSAGES/libksmtp6.mo
 share/locale/bg/LC_MESSAGES/libksmtp6.mo
@@ -47,6 +47,7 @@ share/locale/ko/LC_MESSAGES/libksmtp6.mo
 share/locale/lt/LC_MESSAGES/libksmtp6.mo
 share/locale/lv/LC_MESSAGES/libksmtp6.mo
 share/locale/mr/LC_MESSAGES/libksmtp6.mo
+share/locale/nb/LC_MESSAGES/libksmtp6.mo
 share/locale/nds/LC_MESSAGES/libksmtp6.mo
 share/locale/nl/LC_MESSAGES/libksmtp6.mo
 share/locale/nn/LC_MESSAGES/libksmtp6.mo

@@ -118,7 +118,7 @@ KDE_FRAMEWORKS_BRANCH?=		${KDE_FRAMEWORKS${_KDE_VERSION}_BRANCH}
 
 KDE_APPLICATIONS_BRANCH?=	${KDE_APPLICATIONS6_BRANCH}
 KDE_APPLICATIONS_VERSION?=	${KDE_APPLICATIONS6_VERSION}
-KDE_PIM_SHLIB_VER?=		${KDE_PIM6_SHLIB_VER}
+KDE_PIM_VERSION?=		${KDE_PIM6_VERSION}
 
 # Current KDE Plasma desktop.
 KDE_PLASMA6_VERSION?=		6.8.4
@@ -136,13 +136,14 @@ KDE_FRAMEWORKS5_BRANCH?=	stable
 KDE_FRAMEWORKS6_VERSION?=	6.33.0
 KDE_FRAMEWORKS6_BRANCH?=	stable
 
-# Current KDE applications.
+# Current KDE applications and KDE PIM. KDE PIM keeps its own version internaly
+# and exposes it for soversion.
 # On major update:
 # - check and update if needed _${PORTNAME}_PROJECT_VERSION for the following ports:
 #   audio/audiocd-kio, devel/kdevelop, games/libkdegames, games/libkmahjongg, graphics/kgraphviewer
 # - bump SHLIB_VER for editors/calligra.
-KDE_APPLICATIONS6_VERSION?=	26.08.3
-KDE_PIM6_SHLIB_VER?=		6.8.3
+KDE_APPLICATIONS6_VERSION?=	26.12.0
+KDE_PIM6_VERSION?=		6.9.0
 KDE_APPLICATIONS6_BRANCH?=	stable
 
 # Some projects despite being a part of Gear distribution continue to use
@@ -228,7 +229,8 @@ PORTDOCS?=		HTML/*
 USE_KDE+=		doctools:build
 .      endif
 # Further pass along a SHLIB_VER PLIST_SUB
-PLIST_SUB+=		KDE_PIM_SHLIB_VER=${KDE_PIM_SHLIB_VER} \
+PLIST_SUB+=		KDE_PIM_SHLIB_VER=${KDE_PIM_VERSION:R} \
+			KDE_PIM_SHLIB_VERSION=${KDE_PIM_VERSION} \
 			KDE_APPLICATIONS_VERSION_SHORT="${KDE_APPLICATIONS_VERSION:R:R}"
 .      if defined(_${PORTNAME}_PROJECT_VERSION)
 PLIST_SUB+=		SHLIB_VER_LONG=${_${PORTNAME}_PROJECT_VERSION}.${KDE_APPS_BASED_PATCHLEVEL}
@@ -392,7 +394,7 @@ _USE_GEAR_ALL=		${_USE_GEAR${_KDE_VERSION}_ALL}
 _USE_KDEPIM_ALL=	akonadi akonadicalendar akonadiconsole \
 			akonadicontacts akonadiimportwizard akonadimime \
 			akonadisearch akregator calendarsupport \
-			calendarutils eventviews gapi grantlee-editor \
+			eventviews gapi grantlee-editor \
 			grantleetheme gravatar identitymanagement imap \
 			incidenceeditor kaddressbook kalarm kdepim-addons \
 			kdepim-runtime kitinerary kmail kmail-account-wizard \
@@ -894,9 +896,6 @@ kde-akonadisearch_LIB=		libKPim${_KDE_VERSION}AkonadiSearchCore.so
 
 kde-calendarsupport_PORT=	net/calendarsupport
 kde-calendarsupport_LIB=	libKPim${_KDE_VERSION}CalendarSupport.so
-
-kde-calendarutils_PORT=		net/kcalutils
-kde-calendarutils_LIB=		libKPim${_KDE_VERSION}CalendarUtils.so
 
 kde-eventviews_PORT=		net/eventviews
 kde-eventviews_LIB=		libKPim${_KDE_VERSION}EventViews.so

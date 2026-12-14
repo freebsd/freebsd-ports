@@ -317,7 +317,6 @@
     SUBDIR += k6
     SUBDIR += kafka
     SUBDIR += kamailio
-    SUBDIR += kcalutils
     SUBDIR += kcat
     SUBDIR += kdenetwork
     SUBDIR += kdenetwork-filesharing

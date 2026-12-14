@@ -1,6 +1,5 @@
 PORTNAME=	akonadi-calendar
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
-PORTREVISION=	1
 CATEGORIES=	net kde kde-applications
 
 MAINTAINER=	kde@FreeBSD.org
@@ -15,7 +14,7 @@ USE_KDE=	calendarcore codecs crash dbusaddons i18n kio mime \
 		notifications widgetsaddons xmlgui \
 		ecm:build
 # KDE PIM
-USE_KDE+=	akonadi akonadicontacts akonadimime calendarutils \
+USE_KDE+=	akonadi akonadicontacts akonadimime \
 		identitymanagement libkleo mailtransport messagelib
 USE_QT=		base
 USE_LDCONFIG=	yes

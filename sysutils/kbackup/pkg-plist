@@ -53,6 +53,7 @@ share/locale/ug/LC_MESSAGES/kbackup.mo
 share/locale/uk/LC_MESSAGES/kbackup.mo
 share/locale/zh_CN/LC_MESSAGES/kbackup.mo
 share/locale/zh_TW/LC_MESSAGES/kbackup.mo
+share/man/ar/man1/kbackup.1.gz
 share/man/ca/man1/kbackup.1.gz
 share/man/de/man1/kbackup.1.gz
 share/man/es/man1/kbackup.1.gz

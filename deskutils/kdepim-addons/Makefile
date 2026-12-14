@@ -1,6 +1,5 @@
 PORTNAME=	kdepim-addons
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
-PORTREVISION=	1
 CATEGORIES=	deskutils kde kde-applications
 
 MAINTAINER=	kde@FreeBSD.org
@@ -23,7 +22,7 @@ USE_KDE=	calendarcore colorscheme configwidgets contacts \
 		ecm:build
 # KDE PIM
 USE_KDE+=	akonadi akonadicalendar akonadicontacts \
-		akonadiimportwizard calendarsupport calendarutils \
+		akonadiimportwizard calendarsupport \
 		grantleetheme gravatar identitymanagement imap \
 		incidenceeditor kaddressbook kitinerary ldap libkdepim \
 		libkleo libksieve mailcommon mailimporter messagelib \

@@ -1,6 +1,5 @@
 PORTNAME=	korganizer
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
-PORTREVISION=	1
 CATEGORIES=	deskutils kde kde-applications
 
 MAINTAINER=	kde@FreeBSD.org
@@ -16,7 +15,7 @@ USE_KDE=	calendarcore contacts coreaddons crash holidays i18n \
 		ecm:build
 # KDE PIM
 USE_KDE+=	akonadi akonadicalendar akonadicontacts calendarsupport \
-		calendarutils eventviews incidenceeditor \
+		eventviews incidenceeditor \
 		kontactinterface ldap libkdepim mailtransport pimcommon
 # KDE Plasma
 USE_KDE+=	activities

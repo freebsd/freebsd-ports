@@ -1,6 +1,5 @@
 PORTNAME=	incidenceeditor
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
-PORTREVISION=	1
 CATEGORIES=	net kde kde-applications
 
 MAINTAINER=	kde@FreeBSD.org
@@ -16,7 +15,7 @@ USE_KDE=	calendarcore codecs guiaddons i18n iconthemes kio mime \
 		ecm:build
 # KDE PIM
 USE_KDE+=	akonadi akonadicalendar akonadimime calendarsupport \
-		calendarutils eventviews identitymanagement ldap \
+		eventviews identitymanagement ldap \
 		libkdepim pimcommon pimtextedit
 USE_QT=		base
 USE_LDCONFIG=	yes

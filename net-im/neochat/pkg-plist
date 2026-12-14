@@ -55,6 +55,7 @@ share/locale/ug/LC_MESSAGES/neochat.mo
 share/locale/uk/LC_MESSAGES/neochat.mo
 share/locale/zh_CN/LC_MESSAGES/neochat.mo
 share/locale/zh_TW/LC_MESSAGES/neochat.mo
+share/man/ar/man1/neochat.1.gz
 share/man/ca/man1/neochat.1.gz
 share/man/es/man1/neochat.1.gz
 share/man/it/man1/neochat.1.gz

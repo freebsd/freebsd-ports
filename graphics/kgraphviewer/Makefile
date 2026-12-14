@@ -15,10 +15,12 @@ LIB_DEPENDS=	libgvc.so:graphics/graphviz
 USES=		cmake compiler:c++17-lang desktop-file-utils gettext-tools \
 		kde:6 localbase pkgconfig qt:6 tar:xz xorg
 USE_KDE=	coreaddons i18n parts widgetsaddons \
-		ecm:build doctools:build
+		ecm:build
 USE_QT=		5compat base svg \
 		tools:build
 USE_XORG=	x11
+
+OPTIONS_DEFINE=	DOCS
 
 _${PORTNAME}_PROJECT_VERSION=	2.5
 KDE_APPS_BASED_PATCHLEVEL=	${KDE_APPLICATIONS_VERSION:R:S/.//}${KDE_APPLICATIONS_VERSION:E}

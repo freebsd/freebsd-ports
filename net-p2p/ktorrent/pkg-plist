@@ -19,6 +19,7 @@ lib/libktcore.so.16.0.0
 %%QT_PLUGINDIR%%/ktorrent_plugins/UPnPPlugin.so
 %%QT_PLUGINDIR%%/ktorrent_plugins/ZeroconfPlugin.so
 share/applications/org.kde.ktorrent.desktop
+share/config.kcfg/ktorrent.kcfg
 share/icons/hicolor/128x128/apps/ktorrent.png
 %%WEBENGINE%%share/icons/hicolor/16x16/actions/kt-add-feeds.png
 %%WEBENGINE%%share/icons/hicolor/16x16/actions/kt-add-filters.png
