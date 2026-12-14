@@ -1,3 +1,4 @@
+@comment %%QT_PLUGINDIR%%/kf6/kfilemetadata/kfilemetadata_csvextractor.so
 %%QT_PLUGINDIR%%/kf6/kfilemetadata/kfilemetadata_epubextractor.so
 %%QT_PLUGINDIR%%/kf6/kfilemetadata/kfilemetadata_exiv2extractor.so
 @comment %%QT_PLUGINDIR%%/kf6/kfilemetadata/kfilemetadata_fb2extractor.so

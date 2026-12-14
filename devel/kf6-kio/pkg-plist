@@ -21,6 +21,7 @@ include/KF6/KIOCore/KIO/FileCopyJob
 include/KF6/KIOCore/KIO/FileJob
 include/KF6/KIOCore/KIO/FileSystemFreeSpaceJob
 include/KF6/KIOCore/KIO/ForwardingWorkerBase
+include/KF6/KIOCore/KIO/FuseMountJob
 include/KF6/KIOCore/KIO/Global
 include/KF6/KIOCore/KIO/Job
 include/KF6/KIOCore/KIO/JobTracker
@@ -76,6 +77,7 @@ include/KF6/KIOCore/kio/filecopyjob.h
 include/KF6/KIOCore/kio/filejob.h
 include/KF6/KIOCore/kio/filesystemfreespacejob.h
 include/KF6/KIOCore/kio/forwardingworkerbase.h
+include/KF6/KIOCore/kio/fusemountjob.h
 include/KF6/KIOCore/kio/global.h
 include/KF6/KIOCore/kio/ioworker_defaults.h
 include/KF6/KIOCore/kio/job.h
@@ -282,6 +284,20 @@ share/dbus-1/services/org.kde.kiod6.service
 share/dbus-1/services/org.kde.kioexecd6.service
 share/dbus-1/services/org.kde.kpasswdserver6.service
 share/dbus-1/services/org.kde.kssld6.service
+share/doc/HTML/ar/kioworker6/data/index.cache.bz2
+share/doc/HTML/ar/kioworker6/data/index.docbook
+share/doc/HTML/ar/kioworker6/file/index.cache.bz2
+share/doc/HTML/ar/kioworker6/file/index.docbook
+share/doc/HTML/ar/kioworker6/ftp/index.cache.bz2
+share/doc/HTML/ar/kioworker6/ftp/index.docbook
+share/doc/HTML/ar/kioworker6/help/documentationnotfound/index.cache.bz2
+share/doc/HTML/ar/kioworker6/help/documentationnotfound/index.docbook
+share/doc/HTML/ar/kioworker6/help/index.cache.bz2
+share/doc/HTML/ar/kioworker6/help/index.docbook
+share/doc/HTML/ar/kioworker6/http/index.cache.bz2
+share/doc/HTML/ar/kioworker6/http/index.docbook
+share/doc/HTML/ar/kioworker6/webdav/index.cache.bz2
+share/doc/HTML/ar/kioworker6/webdav/index.docbook
 share/doc/HTML/ca/kioworker6/data/index.cache.bz2
 share/doc/HTML/ca/kioworker6/data/index.docbook
 share/doc/HTML/ca/kioworker6/file/index.cache.bz2
@@ -602,7 +618,6 @@ share/kf6/searchproviders/github.desktop
 share/kf6/searchproviders/gitlab.desktop
 share/kf6/searchproviders/google.desktop
 share/kf6/searchproviders/google_advanced.desktop
-share/kf6/searchproviders/google_code.desktop
 share/kf6/searchproviders/google_groups.desktop
 share/kf6/searchproviders/google_images.desktop
 share/kf6/searchproviders/google_lucky.desktop

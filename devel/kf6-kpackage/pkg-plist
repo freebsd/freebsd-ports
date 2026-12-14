@@ -81,6 +81,7 @@ share/locale/ug/LC_MESSAGES/libkpackage6.mo
 share/locale/uk/LC_MESSAGES/libkpackage6.mo
 share/locale/zh_CN/LC_MESSAGES/libkpackage6.mo
 share/locale/zh_TW/LC_MESSAGES/libkpackage6.mo
+share/man/ar/man1/kpackagetool6.1.gz
 share/man/ca/man1/kpackagetool6.1.gz
 share/man/ca@valencia/man1/kpackagetool6.1.gz
 share/man/de/man1/kpackagetool6.1.gz
