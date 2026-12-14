@@ -1,6 +1,6 @@
 PORTNAME=	serializable
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.4.0
+DISTVERSION=	1.8.8
 CATEGORIES=	devel python
 #MASTER_SITES=	PYPI # no test files
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -27,6 +27,6 @@ TEST_WRKDIR=	${WRKSRC}/tests
 
 NO_ARCH=	yes
 
-# tests as of 1.4.0: 113 passed, 1 warning in 0.08s
+# tests as of 1.8.8: 157 passed, 1 warning in 0.08s
 
 .include <bsd.port.mk>
