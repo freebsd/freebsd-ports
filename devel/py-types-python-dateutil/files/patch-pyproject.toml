@@ -2,9 +2,10 @@
 -- tool.setuptools.packages format for compatibility with setuptools 63.x.
 -- FreeBSD ports ship setuptools 63.x which does not support the modern
 -- SPDX license format or the 'packages' key in [tool.setuptools].
---- pyproject.toml.orig	2026-11-16 18:23:03 UTC
+
+--- pyproject.toml.orig
 +++ pyproject.toml
-@@ -1,12 +1,10 @@ build-backend = "setuptools.build_meta"
+@@ -1,12 +1,10 @@
  [build-system]
  build-backend = "setuptools.build_meta"
 -requires = ["setuptools>=82.0.1"]
@@ -12,13 +13,13 @@
  
  [project]
  name = "types-python-dateutil"
- version = "2.9.0.20261104"
+ version = "2.9.0.20261122"
 -license = "Apache-2.0"
 -license-files = ["LICENSE"]
  description = "Typing stubs for python-dateutil"
  readme = { text = """\
  ## Typing stubs for python-dateutil
-@@ -50,8 +48,9 @@ dependencies = []
+@@ -50,8 +48,9 @@
  "Chat" = "https://gitter.im/python/typing"
  
  [tool.setuptools]
