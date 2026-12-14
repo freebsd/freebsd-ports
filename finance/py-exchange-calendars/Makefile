@@ -1,5 +1,5 @@
 PORTNAME=	exchange-calendars
-DISTVERSION=	4.13.3
+DISTVERSION=	4.13.4
 CATEGORIES=	finance python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -33,6 +33,6 @@ NO_ARCH=	yes
 
 TEST_ARGS=	--disable-plugin-autoload -p hypothesis.extra.pytestplugin -p xdist.plugin -n auto
 
-# tests as of 4.13.3: 10185 passed, 1 xfailed in 155.15s (0:02:35)
+# tests as of 4.13.4: 10260 passed, 1 xfailed
 
 .include <bsd.port.mk>
