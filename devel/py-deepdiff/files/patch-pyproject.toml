@@ -1,13 +1,13 @@
---- pyproject.toml.orig	2026-09-26 17:58:25 UTC
+--- pyproject.toml.orig
 +++ pyproject.toml
-@@ -6,8 +6,8 @@ dependencies = [
+@@ -6,8 +6,8 @@
  name = "deepdiff"
- version = "9.1.0"
+ version = "9.2.1"
  dependencies = [
--  "cachebox>=5.2,<6",
+-  "cachebox>=6.1.2,<7",
 -  "orderly-set>=5.5.0,<6",
-+  "cachebox>=5.2",
++  "cachebox>=6.1.2",
 +  "orderly-set>=5.5.0",
  ]
- requires-python = ">=3.10"
+ requires-python = ">=3.11"
  authors = [
