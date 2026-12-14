@@ -1,7 +1,7 @@
-TIMESTAMP = 1796075090
-SHA256 (go/mail_mailpit/mailpit-v1.34.1/mailpit-npm-cache-1.34.1.tar.zst) = 4b505537bb95618d8259753a2630bcabe529cce9a9277a661877c77bef156134
-SIZE (go/mail_mailpit/mailpit-v1.34.1/mailpit-npm-cache-1.34.1.tar.zst) = 41357392
-SHA256 (go/mail_mailpit/mailpit-v1.34.1/v1.34.1.mod) = d165d7393dd241e7b0f359873a1a8104fb6716d3df5e42da51c6d1df69bac2d4
-SIZE (go/mail_mailpit/mailpit-v1.34.1/v1.34.1.mod) = 2668
-SHA256 (go/mail_mailpit/mailpit-v1.34.1/v1.34.1.zip) = cf89b89beb2649eeeb8956021924f522797af107fafd441d0355ab2002979a24
-SIZE (go/mail_mailpit/mailpit-v1.34.1/v1.34.1.zip) = 1041684
+TIMESTAMP = 1797152292
+SHA256 (go/mail_mailpit/mailpit-v1.35.1/mailpit-npm-cache-1.35.1.tar.zst) = 6f90883217360fb8b072ff80390280eeb8132138bba9429b92abb50cb46b9475
+SIZE (go/mail_mailpit/mailpit-v1.35.1/mailpit-npm-cache-1.35.1.tar.zst) = 41682884
+SHA256 (go/mail_mailpit/mailpit-v1.35.1/v1.35.1.mod) = c53a12439fe58c13e3b66283aa1e41b50df05ce99fcfca5ca5bb9e5f147c607a
+SIZE (go/mail_mailpit/mailpit-v1.35.1/v1.35.1.mod) = 2655
+SHA256 (go/mail_mailpit/mailpit-v1.35.1/v1.35.1.zip) = 3e07e5d0477e314ee8153952c4e331782bede79bf7010547012e075c4163da63
+SIZE (go/mail_mailpit/mailpit-v1.35.1/v1.35.1.zip) = 1104862
