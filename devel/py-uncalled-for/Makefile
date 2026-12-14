@@ -1,5 +1,5 @@
 PORTNAME=	uncalled-for
-DISTVERSION=	0.6.1
+DISTVERSION=	0.6.4
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -28,6 +28,6 @@ TEST_ARGS=	--disable-plugin-autoload -p asyncio -p pytest_cov -p randomly -p tim
 
 NO_ARCH=	yes
 
-# tests as of 0.6.1: 195 passed in 2.22s
+# tests as of 0.6.4: 258 passed
 
 .include <bsd.port.mk>
