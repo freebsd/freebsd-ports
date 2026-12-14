@@ -1,5 +1,5 @@
 PORTNAME=	pyvista
-DISTVERSION=	0.49.2
+DISTVERSION=	0.49.3
 CATEGORIES=	graphics python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -37,7 +37,7 @@ PYTEST_IGNORED_TESTS=	test_plotting_attribute_cached test_pyvista_oo_flag test_p
 # helper which is not yet packaged for FreeBSD. Only a small set of safe tests is
 # run. The skipped tests fail because the math/vtk9 package does not include the
 # vtkRenderingMatplotlib module.
-# tests as of 0.49.2: 3 passed, 1 warning in 0.17s (test_init.py removed: imports tests.vtk_backend_divergence which no longer exists)
+# tests as of 0.49.3: 3 passed, 1 warning
 
 NO_ARCH=	yes
 
