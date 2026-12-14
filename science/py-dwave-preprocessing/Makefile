@@ -1,5 +1,6 @@
 PORTNAME=	dwave-preprocessing
 DISTVERSION=	0.6.12
+PORTREVISION=	1
 CATEGORIES=	science python # quantum-computing
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -33,6 +34,9 @@ post-install:
 	@${RM} -r \
 		${STAGEDIR}${PYTHON_SITELIBDIR}/dwave/__init__.py \
 		${STAGEDIR}${PYTHON_SITELIBDIR}/dwave/__pycache__
+	# newer setuptools installs the .pyi stub along with the package, older ones don't
+	${INSTALL_DATA} ${WRKSRC}/dwave/preprocessing/presolve/cypresolve.pyi \
+		${STAGEDIR}${PYTHON_SITELIBDIR}/dwave/preprocessing/presolve
 
 # tests as of 0.6.11: Ran 375 tests in 4.075s (OK)
 
