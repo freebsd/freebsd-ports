@@ -1,6 +1,5 @@
 PORTNAME=	librenms
-PORTVERSION=	26.11.0
-PORTREVISION=	1
+PORTVERSION=	26.12.0
 PORTEPOCH=	1
 CATEGORIES=	net-mgmt
 MASTER_SITES=	LOCAL/dvl:vendor
@@ -45,15 +44,14 @@ SHEBANG_FILES=	../librenms-vendor-${PORTVERSION}/bin/carbon \
 		../librenms-vendor-${PORTVERSION}/symfony/var-dumper/Resources/bin/var-dump-server \
 		../librenms-vendor-${PORTVERSION}/symfony/yaml/Resources/bin/yaml-lint \
 		alerts.php artisan billing-calculate.php check-services.php \
-		config_to_json.php cronic daily.php daily.sh delhost.php \
-		discovery-wrapper.py discovery.php irc.php librenms-service.py \
+		cronic daily.php daily.sh delhost.php discovery-wrapper.py \
+		discovery.php irc.php librenms-service.py \
 		LibreNMS/command_runner.py LibreNMS/wrapper.py lnms \
 		misc/lnms-completion.bash misc/smokeping-debian.example \
 		misc/smokeping-rhel.example ping.php poll-billing.php \
 		poller-wrapper.py poller.php renamehost.php \
-		scripts/auth_test.php scripts/bash_lint.sh \
-		scripts/check_requirements.py scripts/collect-port-polling.php \
-		scripts/composer_wrapper.php \
+		scripts/bash_lint.sh scripts/check_requirements.py \
+		scripts/collect-port-polling.php scripts/composer_wrapper.php \
 		scripts/dynamic_check_requirements.py scripts/gen_rancid.php \
 		scripts/gen_smokeping.php scripts/git-pre-commit-hook.sh \
 		scripts/github-remove scripts/ifAlias \
@@ -109,8 +107,8 @@ X11_RUN_DEPENDS_OFF=	mtr:net/mtr@nox11
 
 _ROOT_FILES=		alerts.php artisan billing-calculate.php \
 			check-services.php composer.json composer.lock \
-			config.php.default config_to_json.php cronic daily.php \
-			delhost.php discovery-wrapper.py discovery.php irc.php \
+			config.php.default cronic daily.php delhost.php \
+			discovery-wrapper.py discovery.php irc.php \
 			librenms-service.py mkdocs.yml phpunit.xml ping.php \
 			poll-billing.php poller.php poller-wrapper.py \
 			renamehost.php snmp-scan.py snmptrap.php syslog.php \
@@ -119,7 +117,7 @@ _SCRIPT_FILES=		daily.sh lnms
 # _RELEASE_TIMESTAMP is used for a patch inside the vendor code
 # it represents the release date via: git show --pretty='%H|%ct' -s 1.42.01
 # It sits here so you remember to update it with each release
-_RELEASE_TIMESTAMP=	1792596286
+_RELEASE_TIMESTAMP=	1797235964
 _ROOT_DIRS=		LibreNMS app bootstrap config database doc html \
 			includes lang licenses mibs misc resources routes \
 			scripts tests
