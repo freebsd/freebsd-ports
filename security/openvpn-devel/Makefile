@@ -1,6 +1,5 @@
 PORTNAME=	openvpn
-DISTVERSION=	g20260907
-PORTREVISION=	1
+DISTVERSION=	g20261212
 #PORTREVISION=	0  # leave in even if 0 to avoid accidental PORTEPOCH bumps
 PORTEPOCH=	2
 CATEGORIES=	security net net-vpn
@@ -20,7 +19,7 @@ LIB_DEPENDS+=	liblzo2.so:archivers/lzo2
 USES=		autoreconf cpe libtool pkgconfig python:build shebangfix tar:xz
 IGNORE_SSL=	libressl libressl-devel
 USE_GITLAB=	yes
-GL_TAGNAME=	22a24132da88b6be9f121e4c6e74c18a46e7741f
+GL_TAGNAME=	21fa5667101956f4d18bd837ecdcb8a1ab0e1e67
 USE_RC_SUBR=	openvpn
 
 SHEBANG_FILES=	sample/sample-plugins/keying-material-exporter-demo/http-client.py \

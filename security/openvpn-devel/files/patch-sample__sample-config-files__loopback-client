@@ -1,8 +1,8 @@
---- sample/sample-config-files/loopback-client.orig	2016-08-23 14:16:22 UTC
+--- sample/sample-config-files/loopback-client.orig	2026-12-11 15:27:46 UTC
 +++ sample/sample-config-files/loopback-client
-@@ -9,8 +9,8 @@
- #  ./openvpn --config sample-config-files/loopback-client  (In one window) 
- #  ./openvpn --config sample-config-files/loopback-server  (Simultaneously in another window) 
+@@ -12,8 +12,8 @@
+ # this config file has the crypto material (cert, key, ..) "inlined",
+ # while the "server" config has it as external reference - test both paths
  
 -rport 16000
 -lport 16001
