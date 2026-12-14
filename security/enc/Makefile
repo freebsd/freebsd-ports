@@ -1,11 +1,9 @@
 PORTNAME=	enc
-DISTVERSION=	1.1.5
-PORTREVISION=	15
+DISTVERSION=	1.2.0
 CATEGORIES=	security
 
 MAINTAINER=	dtxdf@FreeBSD.org
 COMMENT=	Modern and friendly CLI alternative to GnuPG
-WWW=		https://github.com/life4/${PORTNAME}
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
