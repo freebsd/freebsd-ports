@@ -1,5 +1,5 @@
 PORTNAME=	citeproc-py
-DISTVERSION=	0.12.3
+DISTVERSION=	0.13.0
 CATEGORIES=	textproc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -28,6 +28,6 @@ TEST_ARGS=	--disable-plugin-autoload \
 
 NO_ARCH=	yes
 
-# tests as of 0.12.3: 21 passed, 2 skipped, 2 warnings in 0.77s
+# tests as of 0.13.0: 25 passed, 2 skipped, 2 warnings
 
 .include <bsd.port.mk>
