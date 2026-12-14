@@ -1,5 +1,5 @@
 PORTNAME=	homepage
-DISTVERSION=	2.4.0
+DISTVERSION=	2.10.0
 CATEGORIES=	www
 MASTER_SITES=	LOCAL/dtxdf/${PORTNAME}/:assets
 # For instructions on how to create assets:
@@ -12,7 +12,7 @@ WWW=		https://gethomepage.dev
 
 LICENSE=	GPLv3
 
-USES=		cpe nodejs:22,run
+USES=		cpe nodejs:24,run
 CPE_VENDOR=	gethomepage
 
 USE_RC_SUBR=	${PORTNAME}
