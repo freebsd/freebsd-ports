@@ -1,6 +1,5 @@
 PORTNAME=	unifi10
-PORTVERSION=	10.6.109
-PORTREVISION=	1
+PORTVERSION=	10.6.111
 CATEGORIES=	net-mgmt java
 MASTER_SITES=	http://dl.ubnt.com/unifi/%SUBDIR%/:unifi \
 		https://repo1.maven.org/maven2/%SUBDIR%/:jax
