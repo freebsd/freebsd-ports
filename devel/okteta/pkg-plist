@@ -518,6 +518,8 @@ libdata/pkgconfig/Okteta4Core.pc
 libdata/pkgconfig/Okteta4Gui.pc
 share/applications/org.kde.okteta.desktop
 share/config.kcfg/structureviewpreferences.kcfg
+share/doc/HTML/ar/okteta/index.cache.bz2
+share/doc/HTML/ar/okteta/index.docbook
 share/doc/HTML/ca/okteta/index.cache.bz2
 share/doc/HTML/ca/okteta/index.docbook
 share/doc/HTML/de/okteta/index.cache.bz2
