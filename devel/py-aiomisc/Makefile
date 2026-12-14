@@ -1,5 +1,5 @@
 PORTNAME=	aiomisc
-DISTVERSION=	18.0.40
+DISTVERSION=	18.0.55
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -47,6 +47,6 @@ TEST_WRKDIR=	${WRKSRC}/tests
 
 NO_ARCH=	yes
 
-# tests as of 18.0.40: 507 passed, 4 deselected, 15 warnings in 81.96s
+# tests as of 18.0.55: 526 passed, 4 deselected, 15 warnings in 77.59s (0:01:17)
 
 .include <bsd.port.mk>
