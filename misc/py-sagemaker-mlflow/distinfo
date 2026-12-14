@@ -1,3 +1,3 @@
-TIMESTAMP = 1782631060
-SHA256 (sagemaker_mlflow-0.5.0.tar.gz) = 6786b9aa738bf0ec551dc99bd44069ac39ad202fa234f99b2fc914556f1af2f2
-SIZE (sagemaker_mlflow-0.5.0.tar.gz) = 22371
+TIMESTAMP = 1796904226
+SHA256 (sagemaker_mlflow-0.7.0.tar.gz) = d8c17fd50eca1cf2916437f91089a3a41898f4bc38905fe2f270c26bff281525
+SIZE (sagemaker_mlflow-0.7.0.tar.gz) = 33066
