@@ -1,0 +1,22 @@
+-- Lower the setuptools requirement and use the PEP 621 table form of the
+-- license field, since the setuptools in FreeBSD Ports predates PEP 639.
+
+--- pyproject.toml.orig
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=77"]
++requires = ["setuptools>=63.1.0"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -10,8 +10,7 @@
+ requires-python = ">=3.9"
+ authors = [{ name = "Zuzu_Typ", email = "zuzu.typ@gmail.com" }]
+ keywords = ["GLM", "OpenGL", "matrix", "vector", "vec", "mat", "Mathematics", "3D", "python", "python3", "3", "library", "python-c-api", "c-api", "math-library", "numpy", "pyrr", "pip", "pypi", "matrix-manipulation", "matrix-functions", "quaternion", "c", "glsl"]
+-license = "Zlib AND MIT"
+-license-files = ["LICENSE", "COPYING"]
++license = {text = "Zlib AND MIT"}
+ classifiers = [
+     "Development Status :: 5 - Production/Stable",
+     "Intended Audience :: Developers",
