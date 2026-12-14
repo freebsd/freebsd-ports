@@ -1,3 +1,3 @@
-TIMESTAMP = 1794777390
-SHA256 (langchain_google_genai-4.5.0.tar.gz) = 54f2d887b454ff94635af13c5edca7ec4d1b8f4ad77cb51f63d3443ce4a83514
-SIZE (langchain_google_genai-4.5.0.tar.gz) = 370586
+TIMESTAMP = 1796903706
+SHA256 (langchain_google_genai-4.6.0.tar.gz) = dafaa7bef5bdf0f2ae2467c9f4c5338b6afabf67c2c6381145580bc5c66f840b
+SIZE (langchain_google_genai-4.6.0.tar.gz) = 551344
