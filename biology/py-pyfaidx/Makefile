@@ -1,5 +1,5 @@
 PORTNAME=	pyfaidx
-DISTVERSION=	0.9.2.2
+DISTVERSION=	0.9.4
 CATEGORIES=	biology python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -31,6 +31,6 @@ PYTEST_IGNORED_TESTS=	test_read_back_index # uses a Linux-only locale name
 pre-test: # the tests need data files that are downloaded from NCBI and GitHub
 	@cd ${WRKSRC}/tests/data && ${SETENV} ${PYTHON_CMD} download_gene_fasta.py
 
-# tests as of 0.9.2.2: 289 passed, 8 skipped, 1 deselected, 31 xfailed in 10.12s (FastaVariant tests are skipped: PyVCF3 isn't packaged)
+# tests as of 0.9.4: 400 passed, 48 skipped, 1 deselected, 31 xfailed
 
 .include <bsd.port.mk>
