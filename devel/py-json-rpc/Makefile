@@ -1,8 +1,9 @@
 PORTNAME=	json-rpc
-DISTVERSION=	1.15.0
+DISTVERSION=	1.15.3
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
+DISTNAME=	${PORTNAME:S/-/_/}-${DISTVERSION}
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	JSON-RPC transport implementation
@@ -23,6 +24,6 @@ NO_ARCH=	yes
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 TEST_ARGS=	--disable-plugin-autoload --ignore=build
 
-# tests as of 1.15.0: 224 passed, 1 skipped in 0.16s
+# tests as of 1.15.3: 314 passed, 18 warnings in 0.37s
 
 .include <bsd.port.mk>
