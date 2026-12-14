@@ -1,6 +1,5 @@
 PORTNAME=	pydantic-settings
-DISTVERSION=	2.16.3
-PORTREVISION=	1
+DISTVERSION=	2.16.4
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -36,6 +35,6 @@ NO_ARCH=	yes
 
 CPE_VENDOR=	pydantic_project
 
-# tests as of 2.16.3: 1221 passed, 156 skipped
+# tests as of 2.16.4: 1212 passed, 201 skipped
 
 .include <bsd.port.mk>
