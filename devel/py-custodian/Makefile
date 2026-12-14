@@ -1,7 +1,7 @@
 PORTNAME=	custodian
-DISTVERSION=	2026.10.21
+DISTVERSIONPREFIX=	v
+DISTVERSION=	2026.11.30
 CATEGORIES=	devel python
-MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -12,6 +12,7 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS} \
+		${PYTHON_PKGNAMEPREFIX}setuptools-scm>=8:devel/py-setuptools-scm@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}monty>=2026.7.16:devel/py-monty@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}psutil>0:sysutils/py-psutil@${PY_FLAVOR} \
@@ -22,12 +23,16 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pymatgen>=2026.9.24:science/py-pymatgen@${P
 
 USES=		python
 USE_PYTHON=	pep517 autoplist pytest
+USE_GITHUB=	yes # the sdist has no tests
+GH_ACCOUNT=	materialsproject
 
-TEST_ARGS=	--disable-plugin-autoload
-TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
+TEST_ARGS=	--disable-plugin-autoload \
+		--deselect=tests/vasp/test_jobs.py::TestVaspNEBJobExtended::test_setup_auto_continue_readonly_stopcar # fails when run as root
+MAKE_ENV=	SETUPTOOLS_SCM_PRETEND_VERSION=${PORTVERSION}
+TEST_ENV=	${MAKE_ENV} MPLBACKEND=Agg PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 
 NO_ARCH=	yes
 
-# tests as of 2026.10.21: 66 passed, 1 warning in 5.44s
+# tests as of 2026.11.30: 886 passed, 3 skipped, 1 deselected, 681 warnings in 131.08s
 
 .include <bsd.port.mk>
