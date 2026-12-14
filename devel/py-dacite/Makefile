@@ -1,6 +1,6 @@
 PORTNAME=	dacite
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.9.2
+DISTVERSION=	1.9.3
 CATEGORIES=	devel python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -17,6 +17,6 @@ USE_PYTHON=	distutils autoplist pytest
 USE_GITHUB=	yes
 GH_ACCOUNT=	konradhalas
 
-# tests as of 1.9.2: 199 passed, 0 failed (12.11s)
+# tests as of 1.9.3: 211 passed
 
 .include <bsd.port.mk>
