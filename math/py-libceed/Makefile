@@ -1,6 +1,6 @@
 PORTNAME=	libceed
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.1.0
+DISTVERSION=	1.1.2
 CATEGORIES=	math # machine-learning
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -44,6 +44,6 @@ do-test:
 
 # rebuilds and reinstalls the C library, see https://github.com/CEED/libCEED/issues/1707
 
-# tests as of 1.1.0: 64 passed in 1.71s
+# tests as of 1.1.2: 64 passed
 
 .include <bsd.port.mk>
