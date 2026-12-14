@@ -1,5 +1,5 @@
 PORTNAME=	vllm
-DISTVERSION=	0.33.0
+DISTVERSION=	0.35.0
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI \
 		https://github.com/uxlfoundation/oneDNN/archive/refs/tags/:onednn_src
@@ -34,14 +34,14 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}aiohttp>=3.14.4:www/py-aiohttp@${PY_FLAVOR} 
 		${PYTHON_PKGNAMEPREFIX}certifi>=2026.10.19:security/py-certifi@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}cbor2>0:devel/py-cbor2@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}cloudpickle>0:devel/py-cloudpickle@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}compressed-tensors>=0.17.0:misc/py-compressed-tensors@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}compressed-tensors>=0.20.1:misc/py-compressed-tensors@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}depyf>=0.20.0:devel/py-depyf@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}diskcache>=5.6.3:devel/py-diskcache@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}einops>0:misc/py-einops@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}fastapi>=0.133.0:www/py-fastapi@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}filelock>=3.20.3:sysutils/py-filelock@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}filelock>=4.2.4:sysutils/py-filelock@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}gguf>=0.17.0:misc/py-gguf@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}huggingface-hub>=1.31.0:misc/py-huggingface-hub@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}huggingface-hub>=2.0.0:misc/py-huggingface-hub@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}ijson>0:devel/py-ijson@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}Jinja2>=3.1.6:devel/py-Jinja2@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}jsonschema>=4.23.0:devel/py-jsonschema@${PY_FLAVOR} \
@@ -49,7 +49,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}aiohttp>=3.14.4:www/py-aiohttp@${PY_FLAVOR} 
 		${PYTHON_PKGNAMEPREFIX}llguidance>=1.7.0:textproc/py-llguidance@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}lm-format-enforcer>=0.11.3:misc/py-lm-format-enforcer@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}mcp>=2.2.0:misc/py-mcp@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}mistral-common>=1.11.6:misc/py-mistral-common@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}mistral-common>=1.13.0:misc/py-mistral-common@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}model-hosting-container-standards>=0.1.14:misc/py-model-hosting-container-standards@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}msgspec>0:devel/py-msgspec@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}multidict>=6.8.0:www/py-multidict@${PY_FLAVOR} \
@@ -57,9 +57,9 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}aiohttp>=3.14.4:www/py-aiohttp@${PY_FLAVOR} 
 		${PYTHON_PKGNAMEPREFIX}numba>=0.65.0:devel/py-numba@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}numpy>=1.25:math/py-numpy@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}openai>=2.25.0:misc/py-openai@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}opentelemetry-api>=1.27.0:devel/py-opentelemetry-api@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}opentelemetry-exporter-otlp>=1.27.0:devel/py-opentelemetry-exporter-otlp@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}opentelemetry-sdk>=1.27.0:devel/py-opentelemetry-sdk@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}opentelemetry-api>=1.45.1:devel/py-opentelemetry-api@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}opentelemetry-exporter-otlp>=1.45.1:devel/py-opentelemetry-exporter-otlp@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}opentelemetry-sdk>=1.45.1:devel/py-opentelemetry-sdk@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}opentelemetry-semantic-conventions-ai>=0.4.1:devel/py-opentelemetry-semantic-conventions-ai@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}opencv-python-headless>=4.13.0:graphics/py-opencv-python-headless@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}orjson>=3.11.6:devel/py-orjson@${PY_FLAVOR} \
@@ -87,16 +87,16 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}aiohttp>=3.14.4:www/py-aiohttp@${PY_FLAVOR} 
 		${PYTHON_PKGNAMEPREFIX}six>=1.16.0:devel/py-six@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}starlette>=1.0.1:www/py-starlette@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}tiktoken>=0.6.0:textproc/py-tiktoken@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}tokenizers>=0.23.2:textproc/py-tokenizers@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}tokenizers>=0.23.3:textproc/py-tokenizers@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}torchaudio>=0:audio/py-torchaudio@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}torchcodec>=0.14:multimedia/py-torchcodec@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}torchcodec>=0.16:multimedia/py-torchcodec@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}torchvision>=0:misc/py-torchvision@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}tqdm>=4.0:misc/py-tqdm@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}transformers>=5.16.1:misc/py-transformers@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}typing-extensions>=4.10:devel/py-typing-extensions@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}uvloop>=0.20.0:devel/py-uvloop@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}watchfiles>0:devel/py-watchfiles@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}xgrammar>=0.1.33:misc/py-xgrammar@${PY_FLAVOR}
+		${PYTHON_PKGNAMEPREFIX}xgrammar>=0.2.9:misc/py-xgrammar@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}datasets>=3.3.0:misc/py-datasets@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}evaluate>=0.4.6:misc/py-evaluate@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}multiprocess>=0.70.19:devel/py-multiprocess@${PY_FLAVOR} \
@@ -110,11 +110,17 @@ USE_PYTHON=	pep517 autoplist pytest
 # VLLM_TARGET_DEVICE=cpu builds the vllm._C CPU extension.
 # oneDNN (fetched as a distfile) provides optimised GEMM kernels.
 MAKE_ENV+=	VLLM_TARGET_DEVICE=cpu \
+		LD_STATIC_TLS_EXTRA=4096 \
 		CMAKE_ARGS="-DCMAKE_C_COMPILER=${LOCALBASE}/llvm19/bin/clang -DCMAKE_CXX_COMPILER=${LOCALBASE}/llvm19/bin/clang++ -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=TRUE" \
 		FETCHCONTENT_SOURCE_DIR_ONEDNN=${WRKDIR}/oneDNN-3.13
 
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}:${WRKSRC}/tests/vllm_test_utils:${WRKSRC}/tests/plugins/vllm_add_dummy_stat_logger \
 		TMPDIR=${WRKDIR}/.tmp
+
 TEST_WRKDIR=	${WRKSRC}/tests
+
+# oneDNN's xbyak_aarch64 JIT library lacks FreeBSD support
+post-patch:
+	${PATCH} -d ${WRKDIR}/oneDNN-3.13 -p1 -s < ${FILESDIR}/onednn-freebsd-aarch64.diff
 
 .include <bsd.port.mk>
