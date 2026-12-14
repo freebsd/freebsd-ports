@@ -1,21 +1,28 @@
---- pyproject.toml.orig	2026-11-18 08:17:19 UTC
+--- pyproject.toml.orig
 +++ pyproject.toml
-@@ -8,13 +8,13 @@ dependencies = [
+@@ -8,19 +8,18 @@
  ]
  requires-python = ">=3.10, <3.14"
  dependencies = [
 -    "pytube~=15.0.0",
 -    "requests>=2.33.0,<3",
--    "crewai==1.15.41",
+-    "crewai==1.15.51",
 -    "tiktoken>=0.8.0,<0.13",
 -    "beautifulsoup4>=4.13.4,<5",
--    "python-docx~=1.2.0",
--    "youtube-transcript-api~=1.2.2",
 +    "pytube>=15.0.0",
 +    "requests>=2.33.0",
-+    "crewai>=1.15.41",
++    "crewai>=1.15.51",
 +    "tiktoken>=0.8.0",
 +    "beautifulsoup4>=4.13.4",
+     # soupsieve <=2.9.2 has GHSA-4j63-6c4x-wfg4 (quadratic :has()); fixed in 2.10.
+     # <4.0.0 has GHSA-mmhr-3c5m-f64f (descendant-combinator DoS); fixed in 4.0,
+     # which requires Python >=3.11.5. Declared here, not only as a uv override,
+     # so consumers installing crewai-tools get this floor.
+-    "soupsieve>=4.0; python_full_version >= '3.11.5'",
+-    "soupsieve>=2.10; python_full_version < '3.11.5'",
+-    "python-docx~=1.2.0",
+-    "youtube-transcript-api~=1.2.2",
++    "soupsieve>=2.8",
 +    "python-docx>=1.2.0",
 +    "youtube-transcript-api>=1.2.2",
      # 1.26.6 is the floor for Document.open / Page.get_text. <3 admits
