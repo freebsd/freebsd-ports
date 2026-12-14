@@ -1,4 +1,4 @@
-TIMESTAMP = 1796981369
+TIMESTAMP = 1797172842
 SHA256 (codex/build-2c779f961da7f5632d6836113112179e67938868.tar.gz) = 1d63e74e909fcc1ae814eb928bb54dd210565c04d9432e3e4d338916e8b8cf36
 SIZE (codex/build-2c779f961da7f5632d6836113112179e67938868.tar.gz) = 1852097
 SHA256 (codex/buildtools-0d8a204ff274ee12fa9ace5e3ffd8e5fbcb54926.tar.gz) = adb9e0362be5924b57da9147d8605763526b11c9c5a84ca2b51c88326581e66b
@@ -2717,5 +2717,5 @@ SHA256 (codex/modelcontextprotocol-rust-sdk-b11a40d889e022087d7f2b8cd23aa28e19ce
 SIZE (codex/modelcontextprotocol-rust-sdk-b11a40d889e022087d7f2b8cd23aa28e19ceaf5b_GH0.tar.gz) = 775232
 SHA256 (codex/openai-oss-forks-rusty_v8-90a65f887a0c0f048f3784afbcb320b373c8a2e0_GH0.tar.gz) = b0b188d1f1d851abd78337818a28a15e84f143b082ce966976e9206617684373
 SIZE (codex/openai-oss-forks-rusty_v8-90a65f887a0c0f048f3784afbcb320b373c8a2e0_GH0.tar.gz) = 405004
-SHA256 (codex/openai-codex-rust-v0.177.1_GH0.tar.gz) = 0fb61cd1e953058fb6c5687b30e7f6eec2685a8b8ae4083b2161f29bb4b492d5
-SIZE (codex/openai-codex-rust-v0.177.1_GH0.tar.gz) = 25070178
+SHA256 (codex/openai-codex-rust-v0.177.4_GH0.tar.gz) = d1e67f0f56911a1760bb3364e0e9b290cde570f2381974200a58d15c41656549
+SIZE (codex/openai-codex-rust-v0.177.4_GH0.tar.gz) = 25089194
