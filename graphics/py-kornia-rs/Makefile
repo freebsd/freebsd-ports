@@ -1,13 +1,14 @@
 PORTNAME=	kornia-rs
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.2.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	graphics python # machine-learning
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	yuri@FreeBSD.org
-COMMENT=	Differentiable computer vision library for PyTorch
+COMMENT=	Low-level computer vision library in Rust
 WWW=		https://www.kornia.org/ \
+		https://docs.rs/kornia/latest/kornia/ \
 		https://github.com/kornia/kornia-rs
 
 LICENSE=	APACHE20
