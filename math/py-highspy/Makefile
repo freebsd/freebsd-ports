@@ -1,5 +1,5 @@
 PORTNAME=	highspy
-DISTVERSION=	1.16.0
+DISTVERSION=	1.16.1
 CATEGORIES=	math
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -22,6 +22,6 @@ USE_PYTHON=	pep517 autoplist pytest
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 TEST_ARGS=	--disable-plugin-autoload
 
-# tests as of 1.16.0: 77 passed, 2 skipped in 0.23s
+# tests as of 1.16.1: 80 passed, 2 skipped
 
 .include <bsd.port.mk>
