@@ -1,4 +1,4 @@
---- vite.config.ts.orig	2026-10-24 20:14:09 UTC
+--- vite.config.ts.orig	2026-12-12 18:28:03 UTC
 +++ vite.config.ts
 @@ -1,93 +1,17 @@
 -import { defineConfig, lazyPlugins } from "vite-plus";
@@ -97,7 +97,7 @@
    root: "./assets",
    publicDir: "public",
    base: "./",
-@@ -124,7 +48,7 @@
+@@ -125,7 +49,7 @@ export default defineConfig({
        "/ws": { target: backendUrl.replace("http", "ws"), ws: true },
      },
    },
@@ -106,7 +106,7 @@
      legacy({
        modernPolyfills: ["es.promise.all-settled"],
      }),
-@@ -136,5 +60,5 @@
+@@ -137,5 +61,5 @@ export default defineConfig({
        },
      }),
      visualizer({ filename: "asset-stats.html" }),

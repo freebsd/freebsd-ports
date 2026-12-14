@@ -1,16 +1,16 @@
---- package.json.orig	2026-11-29 08:00:00 UTC
+--- package.json.orig	2026-12-12 18:28:03 UTC
 +++ package.json
 @@ -13,7 +13,8 @@
      "playwright:ci": "cross-env CI=true playwright test",
      "simulator": "vp build tests/simulator && vp preview tests/simulator",
      "storybook": "storybook dev -p 6006",
 -    "license": "license-compliance --production --report detailed --allow \"MIT;Apache-2.0;ISC;BSD-2-Clause;BSD-3-Clause;0BSD\""
-+    "license": "license-compliance --production --report detailed --allow \"MIT;Apache-2.0;ISC;BSD-2-Clause;BSD-3-Clause;0BSD\"",
++    "license": "license-compliance --production --report detailed --allow \"MIT;Apache-2.0;ISC;BSD-2-Clause;BSD-3-Clause;0BSD\",",
 +    "build": "vite build"
    },
    "type": "module",
    "main": "index.js",
-@@ -42,8 +43,8 @@
+@@ -41,8 +42,8 @@
      "vue-router": "^5.3.1"
    },
    "engines": {
@@ -21,21 +21,21 @@
    },
    "devEngines": {
      "packageManager": {
-@@ -86,8 +87,7 @@
+@@ -85,8 +86,7 @@
      "ts-json-schema-generator": "^2.10.0",
      "tsx": "^4.23.13",
      "typescript": "^6.0.3",
--    "vite": "npm:@voidzero-dev/vite-plus-core@1.3.0",
--    "vite-plus": "1.3.0",
+-    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+-    "vite-plus": "1.8.0",
 +    "vite": "8.3.2",
      "vue-hot-reload-api": "^2.3.4",
      "vue-tsc": "3.3.11",
      "wait-on": "^9.1.0",
-@@ -100,9 +100,6 @@
+@@ -99,9 +99,6 @@
        "editorconfig": "^4.0.1",
        "glob": "^14.0.2"
      },
--    "vite": "npm:@voidzero-dev/vite-plus-core@1.3.0",
+-    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
 -    "storybook": {
 -      "vite-plus": "$vite-plus"
 -    }
