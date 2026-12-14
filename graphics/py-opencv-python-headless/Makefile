@@ -1,5 +1,5 @@
 PORTNAME=	opencv-python-headless
-DISTVERSION=	5.0.0.93
+DISTVERSION=	5.0.0.95
 CATEGORIES=	graphics
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -58,6 +58,6 @@ post-patch:
 	@${PRINTF} 'opencv_version = "${DISTVERSION}"\ncontrib = False\nheadless = True\nrolling = False\nci_build = False' \
 		> ${WRKSRC}/cv2/version.py
 
-# tests as of 5.0.0.93: 129 passed, 9 skipped, 2 warnings in 1.96s
+# tests as of 5.0.0.95: 129 passed, 9 skipped, 2 warnings in 2.21s
 
 .include <bsd.port.mk>
