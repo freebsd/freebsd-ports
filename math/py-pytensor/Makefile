@@ -1,6 +1,5 @@
 PORTNAME=	pytensor
-DISTVERSION=	3.3.8
-PORTREVISION=	1
+DISTVERSION=	3.4.1
 CATEGORIES=	math python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -41,6 +40,6 @@ post-install:
 # BUG: sdist omits test helpers such as tests/unittest_tools.py and
 # tests/graph/utils.py, so run only tests present in the distfile.
 
-# tests as of 3.3.8: 19 passed in 1.17s
+# tests as of 3.4.1: 19 passed, 1 warning
 
 .include <bsd.port.mk>
