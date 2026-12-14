@@ -1,5 +1,5 @@
 PORTNAME=	poetry-plugin-export
-DISTVERSION=	1.10.1
+DISTVERSION=	1.10.2
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -35,6 +35,6 @@ TEST_ARGS=	--disable-plugin-autoload \
 		-p pytest_randomly \
 		-p xdist.plugin
 
-# tests as of 1.10.1: 178 passed in 21.88s
+# tests as of 1.10.2: 185 passed
 
 .include <bsd.port.mk>
