@@ -6,9 +6,9 @@
 -- and use a wildcard package-data key to avoid the hyphenated package name
 -- that older setuptools rejects in [tool.setuptools.package-data].
 
---- pyproject.toml.orig	2026-10-10 20:44:59 UTC
+--- pyproject.toml.orig
 +++ pyproject.toml
-@@ -1,12 +1,10 @@ build-backend = "setuptools.build_meta"
+@@ -1,12 +1,10 @@
  [build-system]
  build-backend = "setuptools.build_meta"
 -requires = ["setuptools>=82.0.1"]
@@ -16,13 +16,13 @@
  
  [project]
  name = "types-pytz"
- version = "2026.6.0.20261031"
+ version = "2026.6.0.20261206"
 -license = "Apache-2.0"
 -license-files = ["LICENSE"]
  description = "Typing stubs for pytz"
  readme = { text = """\
  ## Typing stubs for pytz
-@@ -50,8 +48,10 @@ dependencies = []
+@@ -50,8 +48,10 @@
  "Chat" = "https://gitter.im/python/typing"
  
  [tool.setuptools]
