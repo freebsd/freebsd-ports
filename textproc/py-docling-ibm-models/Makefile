@@ -1,5 +1,5 @@
 PORTNAME=	docling-ibm-models
-DISTVERSION=	4.0.4
+DISTVERSION=	4.0.5
 CATEGORIES=	textproc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -22,7 +22,8 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}huggingface-hub>=0.23:misc/py-huggingface-hu
 		${PYTHON_PKGNAMEPREFIX}safetensors>=0.4.3:misc/py-safetensors@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}torchvision>0:misc/py-torchvision@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}transformers>=4.42.0:misc/py-transformers@${PY_FLAVOR}
-TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pytest-dependency>=0.6:devel/py-pytest-dependency@${PY_FLAVOR}
+TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}opencv-python-headless>0:graphics/py-opencv-python-headless@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}pytest-dependency>=0.6:devel/py-pytest-dependency@${PY_FLAVOR}
 
 USES=		python
 USE_PYTHON=	autoplist concurrent pep517 pytest
@@ -31,7 +32,7 @@ NO_ARCH=	yes
 
 # importing torch fails with 'No space available for static Thread Local Storage' unless libc10 is preloaded
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR} \
-		LD_PRELOAD=${PYTHON_SITELIBDIR}/torch/lib/libc10.so
+		LD_PRELOAD=${PYTHON_SITELIBDIR}/torch/lib/libc10.so USE_HUB_KERNELS=0
 # sdist lacks tests/test_data samples; some tests download models from Hugging Face
 TEST_ARGS=	--disable-plugin-autoload -p dependency \
 		--deselect tests/test_tableformer_v2.py::test_tableformer_v2_batch_inference \
@@ -41,6 +42,6 @@ TEST_ARGS=	--disable-plugin-autoload -p dependency \
 		--deselect tests/test_tableformer_v2.py::test_tableformer_v2_predict \
 		--deselect tests/test_tf_predictor.py::test_tf_predictor
 
-# tests as of 4.0.4: 25 passed, 6 deselected, 1 warning in 3.06s
+# tests as of 4.0.5: 25 passed, 6 deselected, 1 warning
 
 .include <bsd.port.mk>
