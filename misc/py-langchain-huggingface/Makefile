@@ -1,5 +1,5 @@
 PORTNAME=	langchain-huggingface
-DISTVERSION=	1.2.3
+DISTVERSION=	1.3.0
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -34,6 +34,6 @@ TEST_WRKSRC=	${WRKSRC}/tests/unit_tests
 # test environment.
 TEST_ARGS=	--deselect=test_huggingface_pipeline.py::test_from_model_id_uses_torch_accelerator_device_count
 
-# tests as of 1.2.3: 43 passed, 1 deselected, 19 warnings
+# tests as of 1.3.0: 21 passed, 30 skipped
 
 .include <bsd.port.mk>
