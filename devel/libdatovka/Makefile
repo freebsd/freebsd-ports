@@ -1,5 +1,5 @@
 PORTNAME=	libdatovka
-DISTVERSION=	0.7.3
+DISTVERSION=	0.8.0
 CATEGORIES=	devel
 MASTER_SITES=	https://secure.nic.cz/files/datove_schranky/libdatovka/
 
