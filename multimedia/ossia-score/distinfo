@@ -1,5 +1,5 @@
-TIMESTAMP = 1794807159
-SHA256 (ossia.score-3.9.0-src.tar.xz) = 9c0ebd887aa833ee3b8ac7176098327f7e888058821634e4b98c36ee373bf867
-SIZE (ossia.score-3.9.0-src.tar.xz) = 201753304
-SHA256 (49b2f1a649e16167f36063bf0d18c9dd71f2f064.patch) = 3ed54d3cdf7394490aab70d3c1b44e32b0269ba9e4435bdac9388b35754b1196
-SIZE (49b2f1a649e16167f36063bf0d18c9dd71f2f064.patch) = 3233
+TIMESTAMP = 1797371320
+SHA256 (ossia.score-3.9.1-src.tar.xz) = 13e12d97b767a880396d3fe417da6db16c843d8931dfd83a0019b1fdf40232f4
+SIZE (ossia.score-3.9.1-src.tar.xz) = 253448548
+SHA256 (ossia-essentia-bf06f1dda3e31f79771bad5489da4b7948dcdf88_GH0.tar.gz) = 844e50b1faf0073efd09d8e8f7fe198f9d5df50b1eaa0ac189b8b44a290d8bc3
+SIZE (ossia-essentia-bf06f1dda3e31f79771bad5489da4b7948dcdf88_GH0.tar.gz) = 92675332
