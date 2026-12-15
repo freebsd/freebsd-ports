@@ -11,6 +11,8 @@ WWW=		https://greptime.com/ \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+BROKEN_i386=	link fails: mold: fatal: unknown -m argument: elf_i386_fbsd
+
 BUILD_DEPENDS=	gmake:devel/gmake \
 		protoc:devel/protobuf \
 		${LOCALBASE}/bin/nm:devel/binutils \
