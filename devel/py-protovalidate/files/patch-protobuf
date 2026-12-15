@@ -1,0 +1,18 @@
+Obtained from:	https://github.com/protocolbuffers/protobuf/commit/5d12e5d4147e599a050602d43226283c9a790c5c
+
+--- crates/protovalidate-deps/third_party/protobuf/src/google/protobuf/io/zero_copy_stream_impl.cc.orig	2006-07-24 01:21:28 UTC
++++ crates/protovalidate-deps/third_party/protobuf/src/google/protobuf/io/zero_copy_stream_impl.cc
+@@ -10,7 +10,13 @@
+ //  Sanjay Ghemawat, Jeff Dean, and others.
+ 
+ // We request posix_close if available. See the comment on "robust_close".
++// Not on the BSDs: there _POSIX_C_SOURCE hides everything outside POSIX,
++// including the isascii that libc++'s <locale> uses, and their libc has no
++// posix_close to request.
++#if !defined(__FreeBSD__) && !defined(__OpenBSD__) && !defined(__NetBSD__) && \
++    !defined(__DragonFly__)
+ #define _POSIX_C_SOURCE 202405L
++#endif
+ 
+ #ifndef _MSC_VER
+ #include <fcntl.h>
