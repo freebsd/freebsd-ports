@@ -10,7 +10,4 @@ include/bitwuzla/option.h
 include/bitwuzla/result.h
 lib/libbitwuzla.so
 lib/libbitwuzla.so.0
-lib/libbitwuzlabb.so
-lib/libbitwuzlabv.so
-lib/libbitwuzlals.so
 libdata/pkgconfig/bitwuzla.pc

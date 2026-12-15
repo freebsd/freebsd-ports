@@ -1,46 +1,68 @@
---- src/meson.build.orig	2026-03-16 21:34:48 UTC
+-- Fix detection of system SymFPU.
+-- SymFPU does not install a pkg-config file, so Meson's dependency()
+-- cannot find it. Look up the static library manually and build a
+-- declare_dependency that points to the system headers.
+-- The system SymFPU port is already version 1.2.0, so skip the upstream
+-- probe that would otherwise fall back to a bundled git subproject.
+
+--- src/meson.build.orig	2026-12-02 14:19:42 UTC
 +++ src/meson.build
-@@ -18,14 +18,14 @@ mpfr_dep = dependency('mpfr',
- # Subproject dependencies
+@@ -45,18 +45,12 @@
+   endforeach
+ endif
  
- # CaDiCaL does not provide pkg-config to find dependency
+-# CaDiCaL does not provide pkg-config to find dependency
 -cadical_dep = cpp_compiler.find_library('cadical',
 -                                        has_headers: ['cadical/cadical.hpp',
 -                                                      'cadical/tracer.hpp'],
+-                                        dirs: extra_libdirs,
 -                                        static: build_static,
 -                                        required: false)
 -if not cadical_dep.found()
--  cadical_dep = dependency('cadical', required: get_option('cadical'))
+-  cadical_dep = dependency('cadical',
+-                           include_type: 'system',
+-                           required: get_option('cadical'))
 -endif
-+#cadical_dep = cpp_compiler.find_library('cadical',
-+#                                        has_headers: ['cadical/cadical.hpp',
-+#                                                      'cadical/tracer.hpp'],
-+#                                        static: build_static,
-+#                                        required: false)
-+#if not cadical_dep.found()
-+#  cadical_dep = dependency('cadical', required: get_option('cadical'))
-+#endif
++# CaDiCaL 3.0.1 is bundled as a subproject. The system port is older and lacks
++# the proof tracer / variable declaration API required by Bitwuzla.
++cadical_dep = dependency('cadical',
++                         include_type: 'system',
++                         required: get_option('cadical'),
++                         fallback: ['cadical', 'cadical_dep'])
  
- cms_dep = dependency('cryptominisat5',
-                      version: '5.11.21',
-@@ -45,15 +45,15 @@ gimsatul_dep = dependency('gimsatul', required: get_op
+ # Check version of system CaDiCaL. Query semantic version macros defined in the
+ # CaDiCaL header introduced with version 3.0.
+@@ -126,7 +120,14 @@
  
  # Using system include type suppresses compile warnings originating from the
  # symfpu headers
 -symfpu_dep = dependency('symfpu', include_type: 'system', required: true)
-+#symfpu_dep = dependency('symfpu', include_type: 'system', required: true)
++# SymFPU does not ship a pkg-config file, look it up manually.
++symfpu_lib = cpp_compiler.find_library('symfpu',
++                                         dirs: extra_libdirs,
++                                         static: true,
++                                         required: true)
++symfpu_dep = declare_dependency(dependencies: symfpu_lib,
++                                include_directories: include_directories('/usr/local/include'),
++                                compile_args: ['-isystem', '/usr/local/include'])
  
- dependencies = [
--  gmp_dep, mpfr_dep, symfpu_dep, cadical_dep, cms_dep, kissat_dep, gimsatul_dep]
-+  gmp_dep, mpfr_dep, cms_dep, kissat_dep, gimsatul_dep]
+ # Check version of system SymFPU. SymFPU does not ship any version information
+ # (no version header, no pkg-config version), so we probe for
+@@ -134,7 +135,7 @@
+ # 1.2.0. Earlier versions, including the tagged 1.1.0 release, compute wrong
+ # bit-widths for several floating-point conversions. If the system SymFPU is
+ # too old, fall back to the bundled version.
+-if symfpu_dep.type_name() != 'internal'
++if false # system SymFPU is 1.2.0, skip the probe
+   symfpu_probe = '''
+ #include <symfpu/core/unpackedFloat.h>
  
- cpp_args = []
--if cadical_dep.found()
--  cpp_args += ['-DBZLA_USE_CADICAL']
--endif
-+#if cadical_dep.found()
-+cpp_args += ['-DBZLA_USE_CADICAL']
-+#endif
- if cms_dep.found()
-   cpp_args += ['-DBZLA_USE_CMS']
- endif
+@@ -177,7 +178,7 @@
+ # headers are only copied to the build directory at build time and can
+ # therefore not be probed via compiles(), check the checkout's sources instead.
+ # As a subproject, the checkout's location is determined by the parent project.
+-if symfpu_dep.type_name() == 'internal' and not meson.is_subproject()
++if false and not meson.is_subproject()
+   symfpu_header = meson.project_source_root() / 'subprojects' / 'symfpu' / 'core' / 'unpackedFloat.h'
+   if not import('fs').read(symfpu_header).contains('makeOne(')
+     error('Bundled SymFPU in subprojects/symfpu is older than 1.2.0, ' +
