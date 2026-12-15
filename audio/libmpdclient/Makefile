@@ -1,6 +1,5 @@
 PORTNAME=	libmpdclient
-PORTVERSION=	2.27
-PORTREVISION=	1
+PORTVERSION=	2.28
 CATEGORIES=	audio
 MASTER_SITES=	https://www.musicpd.org/download/libmpdclient/2/
 
