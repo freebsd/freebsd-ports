@@ -7,6 +7,7 @@ share/lua/5.1/resty/openssl/auxiliary/ecdsa.lua
 share/lua/5.1/resty/openssl/auxiliary/jwk.lua
 share/lua/5.1/resty/openssl/auxiliary/nginx.lua
 share/lua/5.1/resty/openssl/auxiliary/nginx_c.lua
+share/lua/5.1/resty/openssl/auxiliary/nginx_legacy.lua
 share/lua/5.1/resty/openssl/bn.lua
 share/lua/5.1/resty/openssl/cipher.lua
 share/lua/5.1/resty/openssl/crypto.lua
