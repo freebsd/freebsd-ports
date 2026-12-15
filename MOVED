@@ -5935,3 +5935,4 @@ www/ljdeps||2026-12-13|Has expired: No consumers with nothing to install and no 
 math/octave-forge-onsas||2026-12-13|Incompatible with octave packaging structure
 net/kcalutils||2026-12-14|Removed, no longer shipped with KDE PIM
 www/py-woob-qt||2026-12-14|Has expired: Depends on EOL Qt5 and has not been updated in 3 years
+devel/pecl-xdebug|devel/php-xdebug|2026-12-15|Converted to standard extension from pecl extension

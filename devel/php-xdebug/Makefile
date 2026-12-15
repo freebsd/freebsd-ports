@@ -1,6 +1,7 @@
 PORTNAME=	xdebug
-DISTVERSION=	3.5.1
+DISTVERSION=	3.5.3
 CATEGORIES=	devel pear
+PKGNAMEPREFIX=	${PHP_PKGNAMEPREFIX}
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Xdebug extension for PHP
@@ -9,7 +10,8 @@ WWW=		https://www.xdebug.org/
 LICENSE=	PHP30
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		php:pecl,zend tar:tgz
+USES=		php:zend tar:tgz
+USE_GITHUB=	yes
 IGNORE_WITH_PHP=	86
 
 CONFIGURE_ARGS=	--enable-xdebug
