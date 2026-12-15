@@ -11,12 +11,9 @@ LICENSE=	LGPL-2.1-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		compiler:c11 meson python:test
-USE_LDCONFIG=	yes
-
 USE_GITHUB=	yes
 GH_ACCOUNT=	FreewareAdvancedAudio
-
-INSTALL_TARGET=	install-strip
+USE_LDCONFIG=	yes
 
 # Only needed for tests (particularly tests/check_symbol_collisions.py).
 BINARY_ALIAS=	python3=${PYTHON_CMD}
