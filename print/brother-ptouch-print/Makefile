@@ -1,5 +1,7 @@
 PORTNAME=	brother-ptouch-print
 DISTVERSION=	${GIT_SRC_DATE}
+PORTREVISION=	1
+
 CATEGORIES=	print
 
 MAINTAINER=	mr@freebsd.org
@@ -11,7 +13,7 @@ LICENSE_FILE=   ${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libgd.so:graphics/gd
 
-USES=		autoreconf iconv libtool localbase:ldflags pkgconfig
+USES=		autoreconf:2.69 gettext-tools iconv libtool localbase:ldflags pkgconfig
 USE_LDCONFIG=	yes
 LIBS+=          ${ICONV_LIB} -lintl
 # USE_GNOME=	intltool
