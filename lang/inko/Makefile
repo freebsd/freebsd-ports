@@ -1,7 +1,6 @@
 PORTNAME=	inko
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.21.1
-PORTREVISION=	4
+DISTVERSION=	0.22.0
 CATEGORIES=	lang devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -59,6 +58,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		getrandom-0.3.4 \
 		gimli-0.32.3 \
 		graviola-0.2.1 \
+		graviola-0.4.1 \
 		hashbrown-0.17.0 \
 		http-1.4.0 \
 		httparse-1.10.1 \
@@ -91,13 +91,14 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		regex-lite-0.1.9 \
 		ring-0.17.14 \
 		rustc-demangle-0.1.27 \
-		rustls-0.23.38 \
+		rustls-0.23.46 \
 		rustls-graviola-0.2.1 \
+		rustls-graviola-0.4.0 \
 		rustls-native-certs-0.8.3 \
 		rustls-pki-types-1.14.0 \
 		rustls-platform-verifier-0.6.2 \
 		rustls-platform-verifier-android-0.1.1 \
-		rustls-webpki-0.103.13 \
+		rustls-webpki-0.103.16 \
 		same-file-1.0.6 \
 		schannel-0.1.29 \
 		security-framework-3.7.0 \
@@ -127,7 +128,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		walkdir-2.5.0 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
 		wasip2-1.0.2+wasi-0.2.9 \
-		webpki-root-certs-1.0.6 \
+		webpki-root-certs-1.0.10 \
 		winapi-util-0.1.11 \
 		windows-link-0.2.1 \
 		windows-sys-0.42.0 \
@@ -165,6 +166,6 @@ do-install:
 	# standard library
 	cd ${WRKSRC}/std/src && ${COPYTREE_SHARE} std ${STAGEDIR}${PREFIX}/lib/inko
 
-# tests as of 0.20.0: 211 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+# tests as of 0.22.0: test result: ok. 223 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
 .include <bsd.port.mk>
