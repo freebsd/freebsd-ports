@@ -930,6 +930,7 @@
     SUBDIR += py-certbot-dns-google
     SUBDIR += py-certbot-dns-linode
     SUBDIR += py-certbot-dns-luadns
+    SUBDIR += py-certbot-dns-manager
     SUBDIR += py-certbot-dns-nsone
     SUBDIR += py-certbot-dns-ovh
     SUBDIR += py-certbot-dns-powerdns
