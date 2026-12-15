@@ -1,5 +1,5 @@
 PORTNAME=	petsc4py
-DISTVERSION=	3.26.1
+DISTVERSION=	3.26.2
 CATEGORIES=	math python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -39,5 +39,6 @@ post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PYTHON_SITELIBDIR}/petsc4py/lib/PETSc${PYTHON_SOABI}.so
 
 # tests as of 3.25.5: 6454 passed 2 deselected
-
+# tests as of 3.26.2: tests fail to run, see https://gitlab.com/petsc/petsc/-/work_items/2031
+#
 .include <bsd.port.mk>
