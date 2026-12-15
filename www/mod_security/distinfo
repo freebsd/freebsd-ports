@@ -1,5 +1,5 @@
-TIMESTAMP = 1791099874
-SHA256 (owasp-modsecurity-ModSecurity-v2.9.15_GH0.tar.gz) = ae2d0e74c534e3c554a118d037d92b28c94caa033c1420ab00a4f110337c623a
-SIZE (owasp-modsecurity-ModSecurity-v2.9.15_GH0.tar.gz) = 3817377
-SHA256 (libinjection-libinjection-2117822_GH0.tar.gz) = 9769f3e9dcfc13f63159b7598c5f9e645c9ab08536f431e99e183773604877bf
-SIZE (libinjection-libinjection-2117822_GH0.tar.gz) = 2237303
+TIMESTAMP = 1797326771
+SHA256 (owasp-modsecurity-ModSecurity-v2.9.16_GH0.tar.gz) = d404f921dc0a78462eecd112c97df552341e4d856e3b6d6004848b0fde4c67e1
+SIZE (owasp-modsecurity-ModSecurity-v2.9.16_GH0.tar.gz) = 3921081
+SHA256 (libinjection-libinjection-40946c5_GH0.tar.gz) = 66ade246dcffaa660e8fcdcd84f61e5e1fdd935c40b4bc011d8239e23a8e7c25
+SIZE (libinjection-libinjection-40946c5_GH0.tar.gz) = 2243869
