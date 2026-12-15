@@ -12,6 +12,8 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BROKEN_powerpc64le=	compilation failure: called `Option::unwrap()` on a `None` value in ring-0.16.20/build.rs: # see https://github.com/TaKO8Ki/gobang/issues/180
+DEPRECATED=		build fails with rust 1.100.1, no more development upstream
+EXPIRATION_DATE=	2027-03-31
 
 USES=		cargo
 USE_GITHUB=	yes
