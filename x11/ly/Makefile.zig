@@ -12,4 +12,4 @@ ZIG_TUPLE=	aro:codeberg.org/ziglang/arocc/archive/d0c8c4d9c55daa7ef6e40cf0f630a5
 		termbox2:github.com/AnErrupTion/termbox2/archive/496730697c662893eec43192f48ff616c2539da6.tar.gz:N-V-__8AAOEWBQDt5tNdIzIFY6n8DdZsCP-6MyLoNS20wgpA \
 		translate_c:codeberg.org/ziglang/translate-c/archive/38d8339d9050eafe5dcf85b4fc9368576ca967e1.tar.gz:translate_c-0.0.0-Q_BUWoROBwAyokT5SJSw4YIrwdLd1w53i-pEYwBDqXZt \
 		zigini:github.com/AshAmetrine/zigini/archive/085badbf90e25016f4609b5bde334689cdb41c5c.tar.gz:zigini-0.6.0-BSkB7UtYAAB6b6HEm3Pjj5WIy-uiuBYsNTNCUENVwL1t \
-		zlua:github.com/AnErrupTion/ziglua/archive/5ff4bcc7b56661125dd93ad81addd473cebbcd14.tar.gz:zlua-0.1.0-hGRpC9eYBQDYOfd1aKlHG8hy8eTgKiaAdIyQEQgLREpI
+		zlua:github.com/natecraddock/ziglua/archive/89b445c92113170c4ca2ff16b256cd24f300c743.tar.gz:zlua-0.1.0-hGRpC1yrBQD9E43yOh9oeuNDrmg2hQwCD_3GmJdI1bCn
