@@ -1,8 +1,8 @@
-PORTNAME=	ookla-speedtest
-PORTVERSION=	1.2.0
+PORTNAME=	speedtest
+PORTVERSION=	1.3.0
 CATEGORIES=	net
 MASTER_SITES=	https://install.speedtest.net/app/cli/
-DISTNAME=	ookla-speedtest-${PORTVERSION}-freebsd13-x86_64
+DISTNAME=	ookla-speedtest-${PORTVERSION}-freebsd15-x86_64
 EXTRACT_SUFX=	.pkg
 
 MAINTAINER=	sunpoet@FreeBSD.org
