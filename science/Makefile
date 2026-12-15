@@ -434,6 +434,7 @@
     SUBDIR += py-pygeometa
     SUBDIR += py-pygmo2
     SUBDIR += py-pyked
+    SUBDIR += py-pymadness
     SUBDIR += py-pymatgen
     SUBDIR += py-pymatgen-analysis-alloys
     SUBDIR += py-pymatgen-core
