@@ -20,9 +20,12 @@ OPTIONS_FILE=	${PORT_DBDIR}/${OPTIONS_NAME:C/-.*//}/options
 
 USES=		cmake:noninja pkgconfig iconv gmake compiler:features sqlite
 USES+=		dos2unix gnome
-DOS2UNIX_FILES=	cmake/admCheckMiscLibs.cmake \
+DOS2UNIX_FILES=	cmake/admCheckAudioEncoderLibs.cmake \
+		cmake/admCheckMiscLibs.cmake \
 		avidemux_core/ADM_coreVideoCodec/include/ADM_coreVideoCodec6_export.h \
-		avidemux_core/ADM_coreVideoCodec/include/ADM_ffmp43.h
+		avidemux_core/ADM_coreVideoCodec/include/ADM_ffmp43.h \
+		avidemux_plugins/ADM_audioEncoders/faac/audioencoder_faac.cpp
+
 CMAKE_ARGS+=	-DGNUMAKE_EXECUTABLE=gmake
 CMAKE_ARGS+=	-DAVIDEMUX_PACKAGER=none
 CMAKE_ARGS+=	-DGTK:BOOL=OFF
