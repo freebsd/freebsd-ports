@@ -10,7 +10,7 @@ MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Display and control your Android device
 WWW=		https://github.com/Genymobile/scrcpy
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${LOCALBASE}/include/va/va.h:multimedia/libva \
