@@ -1,11 +1,11 @@
 PORTNAME=	petl
-PORTVERSION=	1.8.1
+PORTVERSION=	1.8.2
 CATEGORIES=	textproc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	sunpoet@FreeBSD.org
-COMMENT=	Extract, transform and load tables of data
+COMMENT=	Python package for extracting, transforming and loading tables of data
 WWW=		https://github.com/petl-developers/petl
 
 LICENSE=	MIT
