@@ -1255,6 +1255,7 @@
     SUBDIR += skanpage
     SUBDIR += skia
     SUBDIR += skia124
+    SUBDIR += slang
     SUBDIR += spirv-cross
     SUBDIR += spirv-headers
     SUBDIR += spirv-tools

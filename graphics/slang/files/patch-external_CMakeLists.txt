@@ -1,0 +1,74 @@
+--- external/CMakeLists.txt.orig	2026-10-28 10:53:31 UTC
++++ external/CMakeLists.txt
+@@ -81,25 +81,25 @@ endif()
+ endif()
+ 
+ # Miniz
+-if(NOT ${SLANG_USE_SYSTEM_MINIZ})
+-    if(NOT SLANG_OVERRIDE_MINIZ_PATH)
+-        add_subdirectory(miniz EXCLUDE_FROM_ALL ${system})
+-    else()
+-        add_subdirectory(
+-            ${SLANG_OVERRIDE_MINIZ_PATH}/miniz
+-            miniz
+-            EXCLUDE_FROM_ALL
+-            ${system}
+-        )
+-    endif()
+-    set_property(TARGET miniz PROPERTY POSITION_INDEPENDENT_CODE ON)
+-    # Work around https://github.com/richgel999/miniz/pull/292
+-    get_target_property(miniz_c_launcher miniz C_COMPILER_LAUNCHER)
+-    if(MSVC AND miniz_c_launcher MATCHES "ccache")
+-        set_property(TARGET miniz PROPERTY C_COMPILER_LAUNCHER)
+-        set_property(TARGET miniz PROPERTY MSVC_DEBUG_INFORMATION_FORMAT "")
+-    endif()
+-endif()
++# if(NOT ${SLANG_USE_SYSTEM_MINIZ})
++#     if(NOT SLANG_OVERRIDE_MINIZ_PATH)
++#         add_subdirectory(miniz EXCLUDE_FROM_ALL ${system})
++#     else()
++#         add_subdirectory(
++#             ${SLANG_OVERRIDE_MINIZ_PATH}/miniz
++#             miniz
++#             EXCLUDE_FROM_ALL
++#             ${system}
++#         )
++#     endif()
++#     set_property(TARGET miniz PROPERTY POSITION_INDEPENDENT_CODE ON)
++#     # Work around https://github.com/richgel999/miniz/pull/292
++#     get_target_property(miniz_c_launcher miniz C_COMPILER_LAUNCHER)
++#     if(MSVC AND miniz_c_launcher MATCHES "ccache")
++#         set_property(TARGET miniz PROPERTY C_COMPILER_LAUNCHER)
++#         set_property(TARGET miniz PROPERTY MSVC_DEBUG_INFORMATION_FORMAT "")
++#     endif()
++# endif()
+ 
+ # LZ4
+ if(NOT ${SLANG_USE_SYSTEM_LZ4})
+@@ -129,16 +129,16 @@ set(BUILD_SHARED_LIBS OFF)
+ set(_prev_BUILD_SHARED_LIBS ${BUILD_SHARED_LIBS})
+ set(BUILD_TESTING OFF)
+ set(BUILD_SHARED_LIBS OFF)
+-if(NOT SLANG_OVERRIDE_CMARK_PATH)
+-    add_subdirectory(cmark EXCLUDE_FROM_ALL ${system})
+-else()
+-    add_subdirectory(
+-        ${SLANG_OVERRIDE_CMARK_PATH}/cmark
+-        cmark
+-        EXCLUDE_FROM_ALL
+-        ${system}
+-    )
+-endif()
++# if(NOT SLANG_OVERRIDE_CMARK_PATH)
++#     add_subdirectory(cmark EXCLUDE_FROM_ALL ${system})
++# else()
++#     add_subdirectory(
++#         ${SLANG_OVERRIDE_CMARK_PATH}/cmark
++#         cmark
++#         EXCLUDE_FROM_ALL
++#         ${system}
++#     )
++# endif()
+ set(BUILD_TESTING ${_prev_BUILD_TESTING})
+ set(BUILD_SHARED_LIBS ${_prev_BUILD_SHARED_LIBS})
+ 
