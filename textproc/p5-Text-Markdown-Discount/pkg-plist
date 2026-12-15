@@ -1,0 +1,3 @@
+%%SITE_ARCH%%/Text/Markdown/Discount.pm
+%%SITE_ARCH%%/auto/Text/Markdown/Discount/Discount.so
+%%PERL5_MAN3%%/Text::Markdown::Discount.3.gz
