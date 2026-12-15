@@ -1,7 +1,7 @@
-TIMESTAMP = 1794974147
-SHA256 (go/devel_git-town/git-town-v24.2.0/v24.2.0.mod) = f0f5163e66ac1f7f5a2149f1ef5072a9c35e8917da7a7b5753020a680436de04
-SIZE (go/devel_git-town/git-town-v24.2.0/v24.2.0.mod) = 2982
-SHA256 (go/devel_git-town/git-town-v24.2.0/v24.2.0.zip) = 76a6ee0ffe8ed9525c1277629230f93c5fc6198f5c0464429afa45455f28e8ff
-SIZE (go/devel_git-town/git-town-v24.2.0/v24.2.0.zip) = 2306741
-SHA256 (go/devel_git-town/git-town-v24.2.0/golang-sys-v0.6.0_GH0.tar.gz) = b4f6d17c7a128f76169964b437cb66b3f2dbf9a33361928ec19dfecf7b03fc54
-SIZE (go/devel_git-town/git-town-v24.2.0/golang-sys-v0.6.0_GH0.tar.gz) = 1434234
+TIMESTAMP = 1797346408
+SHA256 (go/devel_git-town/git-town-v24.3.0/v24.3.0.mod) = 4d3599f9527e2f0c95150bf1405dc928286e3843d435ecef10ca714e13d315bd
+SIZE (go/devel_git-town/git-town-v24.3.0/v24.3.0.mod) = 2984
+SHA256 (go/devel_git-town/git-town-v24.3.0/v24.3.0.zip) = 6b0eba304de78baba55f6e0928f8773a5f4c8908e2b2617a1554081666c6da6f
+SIZE (go/devel_git-town/git-town-v24.3.0/v24.3.0.zip) = 2325345
+SHA256 (go/devel_git-town/git-town-v24.3.0/golang-sys-v0.6.0_GH0.tar.gz) = b4f6d17c7a128f76169964b437cb66b3f2dbf9a33361928ec19dfecf7b03fc54
+SIZE (go/devel_git-town/git-town-v24.3.0/golang-sys-v0.6.0_GH0.tar.gz) = 1434234
