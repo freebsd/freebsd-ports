@@ -15,6 +15,8 @@ USES=		cargo zig
 USE_GITHUB=	yes
 GH_ACCOUNT=	herdrdev
 
+BROKEN=		build fails with rust 1.100.1
+
 # build.rs drives "zig build" for the vendored libghostty-vt (Zig 0.16).
 CARGO_ENV+=	LIBGHOSTTY_VT_ZIG_SYSTEM_DIR=${ZIG_DEPSDIR} \
 		ZIG=${LOCALBASE}/bin/zig \
