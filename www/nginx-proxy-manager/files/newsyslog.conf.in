@@ -1,0 +1,7 @@
+# Rotated by %%PREFIX%%/libexec/nginx-proxy-manager-logrotate as the owner of
+# %%NPM_LOGDIR%%, see %%PREFIX%%/etc/cron.d/nginx-proxy-manager.
+#
+# logfilename				mode	count	size	when	flags
+%%NPM_LOGDIR%%/*_access.log	644	4	*	$W0D0	GBJN
+%%NPM_LOGDIR%%/*_error.log	644	10	*	$W0D0	GBJN
+%%NPM_LOGDIR%%/backend.log	600	5	10240	*	BJN

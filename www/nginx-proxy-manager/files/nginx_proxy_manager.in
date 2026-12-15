@@ -1,0 +1,258 @@
+#!/bin/sh
+
+# PROVIDE: nginx_proxy_manager
+# REQUIRE: LOGIN NETWORKING
+# KEYWORD: shutdown
+
+# Add the following lines to /etc/rc.conf to enable Nginx Proxy Manager:
+#
+# nginx_proxy_manager_enable (bool):	Set to NO by default.
+# nginx_proxy_manager_admin_port (int):	Port of the admin interface,
+#					81 by default.
+# nginx_proxy_manager_ipv6 (bool):	Set to YES by default.  Set it to NO
+#					if the host has no IPv6.
+# nginx_proxy_manager_user (str):	User to run the backend and nginx as,
+#					root (default) or %%NPM_USER%%.  Allow
+#					%%NPM_USER%% to bind the ports first, see
+#					pkg-message.
+
+. /etc/rc.subr
+
+name=nginx_proxy_manager
+rcvar=nginx_proxy_manager_enable
+
+load_rc_config $name
+
+: ${nginx_proxy_manager_enable:=NO}
+: ${nginx_proxy_manager_admin_port:=81}
+: ${nginx_proxy_manager_ipv6:=YES}
+
+# rc.subr would run the command itself as ${name}_user and stop it as that
+# user, keep the variable to this script.
+npm_user=${nginx_proxy_manager_user:-root}
+unset nginx_proxy_manager_user
+[ "${npm_user}" = root ] || npm_daemon_user="-u ${npm_user}"
+
+npm_datadir=%%NPM_DATADIR%%
+npm_logdir=%%NPM_LOGDIR%%
+npm_rundir=%%NPM_RUNDIR%%
+npm_master="^nginx: master process %%LOCALBASE%%/sbin/nginx -c %%ETCDIR%%/nginx.conf "
+
+pidfile=/var/run/${name}.pid
+command=/usr/sbin/daemon
+command_args="-f -S -T ${name} -r -P ${pidfile} -p /var/run/${name}_backend.pid ${npm_daemon_user} \
+    %%LOCALBASE%%/bin/node --abort_on_uncaught_exception --max_old_space_size=250 index.js"
+nginx_proxy_manager_chdir=%%WWWDIR%%
+start_precmd=nginx_proxy_manager_prestart
+stop_postcmd=nginx_proxy_manager_poststop
+
+# Run a shell command line as the given user.  The files of the service may
+# belong to that user, so root does not work on them.
+npm_as()
+{
+	if [ "$1" = root ]; then
+		/bin/sh -c "$2"
+	else
+		su -m $1 -c "$2"
+	fi
+}
+
+npm_nginx()
+{
+	npm_as ${npm_user} "%%LOCALBASE%%/sbin/nginx -c %%ETCDIR%%/nginx.conf \
+	    -e ${npm_logdir}/fallback_error.log $*"
+}
+
+# The PID of the nginx master, if the PID file names one.  The PID file
+# belongs to the user of the service, so read it as that user, without
+# waiting on it for long, and check what runs under that PID.
+npm_master_pid()
+{
+	local _pid
+
+	[ -d ${npm_rundir} ] || return 1
+	_pid=$(npm_as $(stat -f %Su ${npm_rundir}) \
+	    "timeout 5 head -c 16 ${npm_rundir}/nginx.pid" 2>/dev/null)
+	case ${_pid} in
+	""|*[!0-9]*)
+		return 1
+		;;
+	esac
+	pgrep -j none -f "${npm_master}" | grep -qx ${_pid} && echo ${_pid}
+}
+
+# Hand the files of the service to a new user, after the setting changed.
+# The parents of the three directories belong to root, so once these are
+# root's alone, no process of %%NPM_USER%% started later reaches anything
+# below them.  The marker, kept where only root writes, makes the next start
+# finish an interrupted run.  Files with more than one link may be links to
+# files elsewhere and are removed.
+npm_handover()
+{
+	local _d _n=0 _owner=$1
+
+	: > ${npm_datadir}.handover
+	for _d in ${npm_datadir} ${npm_logdir} ${npm_rundir}; do
+		[ -d ${_d} ] || continue
+		chown -h root:wheel ${_d}
+		chmod 0700 ${_d}
+	done
+	while pkill -KILL -j none -U %%NPM_USER%% ||
+	    pkill -KILL -j none -u %%NPM_USER%%; do
+		_n=$((_n + 1))
+		if [ ${_n} -ge 10 ]; then
+			warn "the processes of %%NPM_USER%% do not end"
+			return 1
+		fi
+		sleep 1
+	done
+	rm -rf ${npm_datadir}/tmp ${npm_datadir}/cache
+	find ${npm_datadir} ${npm_logdir} ${npm_rundir} -type f -links +1 \
+	    -delete || return 1
+	find ${npm_datadir} ${npm_logdir} ${npm_rundir} -type f -links 1 \
+	    -perm +6000 -exec chmod -h ug-s {} + || return 1
+	find ${npm_datadir} ${npm_logdir} ${npm_rundir} \
+	    \( -type d -o -type l -o -type f -links 1 \) \
+	    -exec chown -h ${_owner} {} + || return 1
+	rm -f ${npm_datadir}.handover
+}
+
+nginx_proxy_manager_prestart()
+{
+	local _d _f _group _ns _ipv6 _old _owner _pid _secret _sed _worker
+
+	if [ "${npm_user}" = root ]; then
+		_owner=root:wheel
+		_group=www
+		_worker=www
+	elif [ "${npm_user}" = %%NPM_USER%% ]; then
+		_owner=${npm_user}:${npm_user}
+		_group=${npm_user}
+		_worker=${npm_user}
+	else
+		warn "nginx_proxy_manager_user must be root or %%NPM_USER%%"
+		return 1
+	fi
+
+	_pid=$(npm_master_pid)
+	if [ -n "${_pid}" ] && [ "$(ps -o user= -p ${_pid})" != "${npm_user}" ]; then
+		kill -TERM ${_pid}
+		wait_for_pids ${_pid}
+	fi
+
+	# The log rotation takes the same lock, so it never runs as root while
+	# the files still belong to %%NPM_USER%%.
+	for _d in ${npm_datadir} ${npm_logdir} ${npm_rundir}; do
+		[ -d ${_d} ] || continue
+		if [ "$(stat -f %Su ${_d})" != "${_owner%%:*}" ] ||
+		    [ -e ${npm_datadir}.handover ]; then
+			exec 9>>/var/run/${name}.lock
+			if ! lockf -s -t 300 9; then
+				exec 9>&-
+				warn "cannot lock /var/run/${name}.lock"
+				return 1
+			fi
+			npm_handover ${_owner}
+			_old=$?
+			exec 9>&-
+			[ ${_old} -eq 0 ] || return 1
+			break
+		fi
+	done
+
+	install -d -o ${_owner%%:*} -g ${_group} -m 0750 ${npm_datadir}
+	install -d -o ${_owner%%:*} -g ${_owner##*:} -m 0755 ${npm_logdir}
+	install -d -o ${_owner%%:*} -g ${_owner##*:} -m 0700 ${npm_rundir}
+
+	if checkyesno nginx_proxy_manager_ipv6; then
+		_ipv6=""
+		_sed='s/^([[:space:]]*)#listen \[::\]/\1listen [::]/'
+	else
+		_ipv6=" ipv6=off"
+		_sed='s/^([^#]*)listen \[::\]/\1#listen [::]/'
+		export DISABLE_IPV6=true
+	fi
+
+	npm_as ${npm_user} "/bin/sh -s" <<EOF || return 1
+set -e
+cd ${npm_datadir}
+mkdir -p nginx/default_host nginx/default_www nginx/proxy_host \
+    nginx/redirection_host nginx/stream nginx/dead_host nginx/temp \
+    access letsencrypt-acme-challenge
+mkdir -p -m 0700 custom_ssl letsencrypt
+[ -e database.sqlite ] || install -m 0600 /dev/null database.sqlite
+find . -maxdepth 1 -type f -name 'database.sqlite*' -exec chmod 0600 {} +
+[ -e ${npm_logdir}/backend.log ] || install -m 0600 /dev/null ${npm_logdir}/backend.log
+chmod 0600 ${npm_logdir}/backend.log
+find nginx -type f -name '*.conf' -exec sed -E -i '' '${_sed}' {} +
+EOF
+	# The nginx master hands these paths to the workers, so their parents
+	# must not be writable by the workers.
+	_d="tmp/body tmp/proxy tmp/fastcgi tmp/uwsgi tmp/scgi cache/public cache/private"
+	if [ "${_worker}" = www ]; then
+		for _f in tmp cache; do
+			if [ -d ${npm_datadir}/${_f} ] &&
+			    [ "$(stat -f %Su ${npm_datadir}/${_f})" != root ]; then
+				rm -rf ${npm_datadir}/${_f}
+			fi
+		done
+		install -d -o root -g wheel -m 0755 ${npm_datadir}/tmp ${npm_datadir}/cache
+		for _f in ${_d}; do
+			install -d -o www -g www -m 0700 ${npm_datadir}/${_f}
+		done
+	else
+		npm_as ${npm_user} "cd ${npm_datadir} && mkdir -p ${_d}" || return 1
+	fi
+
+	_secret=$(openssl rand -hex 32)
+	install -m 0600 /dev/null %%ETCDIR%%/conf.d/production.conf
+	sed -e "s/{{NPM_ADMIN_PORT}}/${nginx_proxy_manager_admin_port}/g" \
+	    -e "s/{{NPM_PEER_SECRET}}/${_secret}/g" \
+	    %%ETCDIR%%/conf.d/production.conf.template > %%ETCDIR%%/conf.d/production.conf
+
+	find %%ETCDIR%%/conf.d -type f -name '*.conf' -exec sed -E -i '' "${_sed}" {} +
+
+	_ns=$(awk '$1 == "nameserver" { sub(/%.*$/, "", $2); printf "%s ", ($2 ~ ":") ? "[" $2 "]" : $2 }' /etc/resolv.conf)
+	if [ -n "${_ns}" ]; then
+		echo "resolver ${_ns}valid=10s${_ipv6};" > %%ETCDIR%%/conf.d/include/resolvers.conf
+	else
+		rm -f %%ETCDIR%%/conf.d/include/resolvers.conf
+	fi
+
+	for _f in production.conf include/ip_ranges.conf; do
+		if [ -e %%ETCDIR%%/conf.d/${_f} ]; then
+			chown -h ${_owner} %%ETCDIR%%/conf.d/${_f}
+		fi
+	done
+
+	npm_nginx -t -q || return 1
+	if [ -z "$(npm_master_pid)" ]; then
+		# A PID file nginx cannot write, such as a link, would hide the
+		# new master.
+		rm -f ${npm_rundir}/nginx.pid
+		if [ "${npm_user}" = root ]; then
+			npm_nginx "-g 'user www;'" || return 1
+		else
+			npm_nginx || return 1
+		fi
+	else
+		npm_nginx -s reload || return 1
+	fi
+
+	export NODE_ENV=production
+	export NPM_PEER_SECRET=${_secret}
+	export HOME=${npm_datadir}
+	export TMPDIR=${npm_rundir}
+	export PATH=${PATH}:%%LOCALBASE%%/bin:%%LOCALBASE%%/sbin
+}
+
+nginx_proxy_manager_poststop()
+{
+	local _pid
+
+	_pid=$(npm_master_pid) || return 0
+	kill -TERM ${_pid}
+	wait_for_pids ${_pid}
+}
+
+run_rc_command "$1"

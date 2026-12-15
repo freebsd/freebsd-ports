@@ -1,0 +1,5 @@
+TIMESTAMP = 1797346233
+SHA256 (nginx-proxy-manager-buildkit-2.17.1.tar.xz) = 96751e3798880628db5a0a4d12e82ced67dee0ad5f1f84532eb3d55f029091d3
+SIZE (nginx-proxy-manager-buildkit-2.17.1.tar.xz) = 52280408
+SHA256 (NginxProxyManager-nginx-proxy-manager-v2.17.1_GH0.tar.gz) = e083a580f9a71dea870e49e00b6abade954539e75e6059f38d9230ecdb76ccb3
+SIZE (NginxProxyManager-nginx-proxy-manager-v2.17.1_GH0.tar.gz) = 3445717

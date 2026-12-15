@@ -1,0 +1,2 @@
+# Rotate the logs of Nginx Proxy Manager.
+0	*	*	*	*	root	%%PREFIX%%/libexec/nginx-proxy-manager-logrotate
