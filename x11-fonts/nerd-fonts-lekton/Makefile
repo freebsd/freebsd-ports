@@ -1,7 +1,7 @@
 PORTREVISION=	0
 DISTNAME=	Lekton
 
-LICENSE=	OFL11
+LICENSE=	OFL-1.1
 LICENSE_FILE=	"${WRKSRC}/SIL Open Font License.txt"
 
 MASTERDIR=	${.CURDIR}/../nerd-fonts

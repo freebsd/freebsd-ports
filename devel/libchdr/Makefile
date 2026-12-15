@@ -7,7 +7,7 @@ MAINTAINER=	bsdcode@disroot.org
 COMMENT=	Standalone library for reading MAME CHDv1-v5 formats
 WWW=		https://github.com/rtissera/libchdr
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 LIB_DEPENDS=	libzstd.so:archivers/zstd

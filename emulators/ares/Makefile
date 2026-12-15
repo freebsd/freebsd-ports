@@ -10,7 +10,7 @@ MAINTAINER=	bsdcode@disroot.org
 COMMENT=	Multi-system emulator
 WWW=		https://ares-emu.net
 
-LICENSE=	ISCL
+LICENSE=	ISC
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 # https://github.com/ares-emulator/ares/issues/2350

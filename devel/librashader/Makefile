@@ -8,10 +8,10 @@ MAINTAINER=	bsdcode@disroot.org
 COMMENT=	RetroArch shaders for all
 WWW=		https://github.com/SnowflakePowered/librashader
 
-LICENSE=	GPLv3 MIT MPL20
+LICENSE=	GPL-3.0-only MIT MPL-2.0
 LICENSE_COMB=	multi
-LICENSE_FILE_GPLv3=	${WRKSRC}/LICENSE-GPL.md
-LICENSE_FILE_MPL20=	${WRKSRC}/LICENSE.md
+LICENSE_FILE_GPL-3.0-only=	${WRKSRC}/LICENSE-GPL.md
+LICENSE_FILE_MPL-2.0=	${WRKSRC}/LICENSE.md
 
 BUILD_DEPENDS=	patchelf>0:sysutils/patchelf
 

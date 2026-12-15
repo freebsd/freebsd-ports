@@ -6,7 +6,7 @@ MAINTAINER=	bsdcode@disroot.org
 COMMENT=	Emulate Roland MT-32, CM-32L and LAPC-I synthesiser modules
 WWW=		https://munt.sourceforge.net
 
-LICENSE=	LGPL21+
+LICENSE=	LGPL-2.1-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING.LESSER.txt
 
 TEST_DEPENDS=	doctest>0:devel/doctest
