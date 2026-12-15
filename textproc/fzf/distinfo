@@ -1,5 +1,5 @@
-TIMESTAMP = 1794078019
-SHA256 (go/textproc_fzf/fzf-v0.75.0/v0.75.0.mod) = 5b5ca4b57c52be23bf81e1f89b5baac602c28af4e251d849ae69fc2540125180
-SIZE (go/textproc_fzf/fzf-v0.75.0/v0.75.0.mod) = 529
-SHA256 (go/textproc_fzf/fzf-v0.75.0/v0.75.0.zip) = 4437a99ca5cd66f38ffaf06efc426094e059444db6f6d854a2f562917130119e
-SIZE (go/textproc_fzf/fzf-v0.75.0/v0.75.0.zip) = 582147
+TIMESTAMP = 1797329090
+SHA256 (go/textproc_fzf/fzf-v0.76.0/v0.76.0.mod) = 690fb79b8c4d7abf9b10efd551283c5d6867146ad92334f18551eb3eed5cd61f
+SIZE (go/textproc_fzf/fzf-v0.76.0/v0.76.0.mod) = 517
+SHA256 (go/textproc_fzf/fzf-v0.76.0/v0.76.0.zip) = c27d0f57a0bc05987d3ff1065bf7128f7ad414b44111552a95879331297be25c
+SIZE (go/textproc_fzf/fzf-v0.76.0/v0.76.0.zip) = 599967
