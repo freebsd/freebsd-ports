@@ -3,11 +3,12 @@
 %%MANPAGES%%share/man/man1/glab-alias-set.1.gz
 %%MANPAGES%%share/man/man1/glab-alias.1.gz
 %%MANPAGES%%share/man/man1/glab-api.1.gz
-%%MANPAGES%%share/man/man1/glab-artifact-registry-get-token.1.gz
-%%MANPAGES%%share/man/man1/glab-artifact-registry-go-auth.1.gz
-%%MANPAGES%%share/man/man1/glab-artifact-registry-login.1.gz
-%%MANPAGES%%share/man/man1/glab-artifact-registry-status.1.gz
-%%MANPAGES%%share/man/man1/glab-artifact-registry.1.gz
+%%MANPAGES%%share/man/man1/glab-artifact-central-get-token.1.gz
+%%MANPAGES%%share/man/man1/glab-artifact-central-go-auth.1.gz
+%%MANPAGES%%share/man/man1/glab-artifact-central-login.1.gz
+%%MANPAGES%%share/man/man1/glab-artifact-central-publish.1.gz
+%%MANPAGES%%share/man/man1/glab-artifact-central-status.1.gz
+%%MANPAGES%%share/man/man1/glab-artifact-central.1.gz
 %%MANPAGES%%share/man/man1/glab-attestation-verify.1.gz
 %%MANPAGES%%share/man/man1/glab-attestation.1.gz
 %%MANPAGES%%share/man/man1/glab-auth-configure-docker.1.gz
@@ -240,6 +241,7 @@
 %%MANPAGES%%share/man/man1/glab-runner-controller-token.1.gz
 %%MANPAGES%%share/man/man1/glab-runner-controller-update.1.gz
 %%MANPAGES%%share/man/man1/glab-runner-controller.1.gz
+%%MANPAGES%%share/man/man1/glab-runner-create.1.gz
 %%MANPAGES%%share/man/man1/glab-runner-delete.1.gz
 %%MANPAGES%%share/man/man1/glab-runner-jobs.1.gz
 %%MANPAGES%%share/man/man1/glab-runner-list.1.gz
