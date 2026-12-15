@@ -1,5 +1,5 @@
 PORTNAME=	idna
-PORTVERSION=	3.21
+PORTVERSION=	3.22
 CATEGORIES=	dns python
 MASTER_SITES=	PYPI \
 		https://github.com/kjd/idna/releases/download/v${PORTVERSION}/
