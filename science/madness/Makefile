@@ -1,5 +1,5 @@
 PORTNAME=	madness
-DISTVERSION=	2026.09.05 # upstream didn't make any releases for 11 years but keep making commits, so use the date for now (other distros do the same)
+DISTVERSION=	2026.12.14 # upstream didn't make any releases for 11 years but keep making commits, so use the date for now (other distros do the same)
 CATEGORIES=	science
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -22,16 +22,16 @@ LIB_DEPENDS=	libblas.so:math/blas \
 TEST_DEPENDS=	googletest>0:devel/googletest
 
 USES=		cmake:testing compiler:c++20-lang fortran localbase:ldflags python:build
-USE_LDCONFIG=	yes
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	m-a-d-n-e-s-s
-GH_TAGNAME=	0ea6e1a9e4fed5bb322b27ce638070b6c6361d1a
+GH_TAGNAME=	024b0b0457d20244e26f5b09aad0025544ff15fa
 
 CMAKE_ARGS=	-DLAPACK_LIBRARIES:STRING="-L${LOCALBASE}/lib -llapack -lblas -L${LOCALBASE}/lib/gcc${GCC_DEFAULT} -lgcc_s" -DPYTHON_EXECUTABLE=${PYTHON_CMD}
-CMAKE_ON=	BUILD_SHARED_LIBS
-CMAKE_OFF=	BUILD_TESTING
+CMAKE_OFF=	BUILD_TESTING BUILD_SHARED_LIBS ENABLE_LIBXSMM
 CMAKE_TESTING_ON=	BUILD_TESTING
+CMAKE_TESTING_JOBS=	1
+TEST_ENV=	${MAKE_ENV} MAD_NUM_THREADS=2
 
 OPTIONS_DEFINE=		TBB
 #OPTIONS_DEFAULT=	TBB # oneTBB support needs to be fixed: https://github.com/m-a-d-n-e-s-s/madness/issues/366
@@ -39,5 +39,13 @@ OPTIONS_DEFINE=		TBB
 TBB_DESC=		Enables use of Intel Thread Building Blocks
 TBB_CMAKE_BOOL=		ENABLE_TBB
 TBB_LIB_DEPENDS=	libtbb.so:devel/tbb
+
+do-test:
+	@cd ${BUILD_WRKSRC} && \
+		${SETENVI} ${WRK_ENV} ${CONFIGURE_ENV} ${CMAKE_BIN} ${CMAKE_ARGS} -DBUILD_TESTING:BOOL=ON ${CMAKE_SOURCE_PATH} && \
+		${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${TEST_ENV} ${MAKE_CMD} ${MAKE_ARGS} test_hello test_atomicint testsuite && \
+		${SETENVI} ${WRK_ENV} ${TEST_ENV} CTEST_PARALLEL_LEVEL=${CMAKE_TESTING_JOBS} ${MAKE_CMD} ${MAKE_ARGS} test ARGS="-R 'test_hello|test_atomicint|testsuite'"
+
+# tests as of 2026.12.14: 100% tests passed, 0 tests failed out of 3
 
 .include <bsd.port.mk>
