@@ -241,5 +241,6 @@
     SUBDIR += xnecview
     SUBDIR += yagiuda
     SUBDIR += yfklog
+    SUBDIR += zeenkovna
 
 .include <bsd.port.subdir.mk>
