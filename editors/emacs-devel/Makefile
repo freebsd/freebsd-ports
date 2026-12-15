@@ -1,5 +1,5 @@
 PORTNAME=	emacs
-DISTVERSION=	32.0.50.20261201
+DISTVERSION=	32.0.50.20261215
 PORTEPOCH=	3
 CATEGORIES=	editors
 PKGNAMESUFFIX=	-devel
@@ -24,7 +24,7 @@ USES=		autoreconf:build cpe gmake localbase:ldflags makeinfo ncurses \
 CPE_VENDOR=	gnu
 USE_GITHUB=	yes
 GH_ACCOUNT=	emacs-mirror
-GH_TAGNAME=	535957a34b8d26a45071f031e62e12f3d3073935
+GH_TAGNAME=	b10750703e8b18e00972468f99ff5cf247539d25
 
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS=		--disable-build-details \
