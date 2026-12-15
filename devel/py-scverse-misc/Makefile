@@ -1,5 +1,5 @@
 PORTNAME=	scverse-misc
-PORTVERSION=	0.1.9
+PORTVERSION=	0.1.10
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -7,7 +7,7 @@ DISTNAME=	scverse_misc-${PORTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Miscellaneous utility code used by scverse packages
-WWW=		https://scverse-misc.readthedocs.io/stable/ \
+WWW=		https://misc.scverse.org/stable/ \
 		https://github.com/scverse/scverse-misc
 
 LICENSE=	BSD3CLAUSE
