@@ -109,7 +109,6 @@ include/folly/Uri-inl.h
 include/folly/Uri.h
 include/folly/Utility.h
 include/folly/Varint.h
-include/folly/VirtualExecutor.h
 include/folly/algorithm/BinaryHeap.h
 include/folly/algorithm/StableRadixSort.h
 include/folly/algorithm/gallop.h
@@ -217,6 +216,7 @@ include/folly/container/F14Map.h
 include/folly/container/F14Set-fwd.h
 include/folly/container/F14Set.h
 include/folly/container/FBVector.h
+include/folly/container/FBVectorErased.h
 include/folly/container/FixedCapacityRingQueue.h
 include/folly/container/Foreach-inl.h
 include/folly/container/Foreach.h
@@ -244,6 +244,7 @@ include/folly/container/detail/F14Mask.h
 include/folly/container/detail/F14Policy.h
 include/folly/container/detail/F14SetFallback.h
 include/folly/container/detail/F14Table.h
+include/folly/container/detail/FBVectorStorage.h
 include/folly/container/detail/IntrusiveList.h
 include/folly/container/detail/Util.h
 include/folly/container/detail/tape_detail.h
@@ -750,6 +751,7 @@ include/folly/lang/bind/Named.h
 include/folly/lang/bind/NamedToStorage.h
 include/folly/lang/bind/ToStorage.h
 include/folly/lang/cstring_view.h
+include/folly/lang/pointer.h
 include/folly/lang/source_location.h
 include/folly/logging/AsyncFileWriter.h
 include/folly/logging/AsyncLogWriter.h
@@ -782,7 +784,7 @@ include/folly/logging/RateLimiter.h
 include/folly/logging/StandardLogHandler.h
 include/folly/logging/StandardLogHandlerFactory.h
 include/folly/logging/StreamHandlerFactory.h
-include/folly/logging/test/TestLogHandler.h
+include/folly/logging/testing/TestLogHandler.h
 include/folly/logging/xlog.h
 include/folly/math/AccurateSummation.h
 include/folly/math/Division.h
@@ -998,6 +1000,7 @@ include/folly/synchronization/Rcu.h
 include/folly/synchronization/RelaxedAtomic.h
 include/folly/synchronization/SanitizeThread.h
 include/folly/synchronization/SaturatingSemaphore.h
+include/folly/synchronization/Seq.h
 include/folly/synchronization/SmallLocks.h
 include/folly/synchronization/StripedThrottledLifoSem.h
 include/folly/synchronization/ThreadAnnotations.h
@@ -1006,6 +1009,7 @@ include/folly/synchronization/WaitOptions.h
 include/folly/synchronization/detail/AtomicUtils.h
 include/folly/synchronization/detail/HazptrUtils.h
 include/folly/synchronization/detail/InlineFunctionRef.h
+include/folly/synchronization/detail/ReclamationDeleter.h
 include/folly/synchronization/detail/Sleeper.h
 include/folly/synchronization/detail/Spin.h
 include/folly/synchronization/detail/ThreadCachedLists.h
@@ -1016,6 +1020,8 @@ include/folly/synchronization/example/HazptrSWMRSet.h
 include/folly/synchronization/example/HazptrWideCAS.h
 include/folly/synchronization/test/Barrier.h
 include/folly/synchronization/test/Semaphore.h
+include/folly/synchronization/testing/BufferedAtomic.h
+include/folly/synchronization/testing/DeterministicSchedule.h
 include/folly/system/AtFork.h
 include/folly/system/AuxVector.h
 include/folly/system/EnvUtil.h
@@ -1029,6 +1035,7 @@ include/folly/system/arch/x86.h
 include/folly/system/libc.h
 include/folly/system/os/linux.h
 include/folly/system/os/linux/glibc/rseq.h
+include/folly/test/BufferedAtomic.h
 include/folly/test/DeterministicSchedule.h
 include/folly/test/TestUtils.h
 include/folly/test/common/TestMain.cpp
