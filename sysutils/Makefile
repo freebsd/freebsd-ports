@@ -124,6 +124,7 @@
     SUBDIR += beats94
     SUBDIR += beats95
     SUBDIR += beats96
+    SUBDIR += beszel
     SUBDIR += bfs
     SUBDIR += bhyve-firmware
     SUBDIR += bhyve-rc

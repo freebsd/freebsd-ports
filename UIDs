@@ -589,7 +589,7 @@ _pla:*:636:80::0:0:phpLDAPAdmin Owner:/nonexistent:/usr/sbin/nologin
 caldavd:*:639:639::0:0:Caldavd user:/var/db/caldavd:/usr/sbin/nologin
 # free: 640
 monkeysphere:*:641:641::0:0:Monkeysphere User:/var/monkeysphere:/usr/local/bin/bash
-# free: 642
+beszel:*:642:642::0:0:Beszel monitoring hub:/nonexistent:/usr/sbin/nologin
 # free: 643
 # free: 644
 # free: 645

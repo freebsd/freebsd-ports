@@ -584,7 +584,7 @@ xapsd:*:625:
 caldavd:*:639:
 # free: 640
 monkeysphere:*:641:
-# free: 642
+beszel:*:642:
 # free: 643
 # free: 644
 # free: 645
