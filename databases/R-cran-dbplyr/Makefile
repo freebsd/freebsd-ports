@@ -1,5 +1,5 @@
 PORTNAME=	dbplyr
-DISTVERSION=	2.6.0
+DISTVERSION=	2.6.1
 CATEGORIES=	databases
 DISTNAME=	${PORTNAME}_${DISTVERSION}
 
@@ -12,7 +12,7 @@ LICENSE=	MIT
 RUN_DEPENDS=	R-cran-blob>=1.2.0:devel/R-cran-blob \
 		R-cran-cli>=3.6.1:devel/R-cran-cli \
 		R-cran-DBI>=1.1.3:databases/R-cran-DBI \
-		R-cran-dplyr>=1.1.2:math/R-cran-dplyr \
+		R-cran-dplyr>=1.2.0:math/R-cran-dplyr \
 		R-cran-glue>=1.6.2:devel/R-cran-glue \
 		R-cran-lifecycle>=1.0.3:devel/R-cran-lifecycle \
 		R-cran-magrittr>0:devel/R-cran-magrittr \
@@ -33,7 +33,7 @@ TEST_DEPENDS=	R-cran-bit64>0:devel/R-cran-bit64 \
 		R-cran-RPostgres>=1.4.5:databases/R-cran-RPostgres \
 		R-cran-RPostgreSQL>0:databases/R-cran-RPostgreSQL \
 		R-cran-RSQLite>=2.3.8:databases/R-cran-RSQLite \
-		R-cran-testthat>=3.1.10:devel/R-cran-testthat
+		R-cran-testthat>=3.3.0:devel/R-cran-testthat
 
 USES=		cran:auto-plist
 
