@@ -1,6 +1,15 @@
---- CMakeLists.txt.orig	2026-02-17 12:50:08 UTC
+--- CMakeLists.txt.orig	2026-05-18 10:17:31 UTC
 +++ CMakeLists.txt
-@@ -400,7 +400,7 @@ if(CIFPP_DOWNLOAD_CCD)
+@@ -178,7 +178,7 @@ if(NOT STD_CHARCONV_COMPILING)
+ 
+ if(NOT STD_CHARCONV_COMPILING)
+     message(NOTICE "libcifpp: Using fast_float for std::from_chars")
+-    find_package(FastFloat 8.0 REQUIRED CONFIG)
++    find_package(FastFloat 9.0 REQUIRED CONFIG)
+ endif()
+ 
+ find_package(Threads)
+@@ -389,7 +389,7 @@ if(CIFPP_DOWNLOAD_CCD)
  
          if(WIN32 OR GUNZIP STREQUAL "GUNZIP-NOTFOUND")
              file(
@@ -9,7 +18,7 @@
                  ${COMPONENTS_CIF}
                  SHOW_PROGRESS
                  STATUS CCD_FETCH_STATUS)
-@@ -408,7 +408,7 @@ if(CIFPP_DOWNLOAD_CCD)
+@@ -397,7 +397,7 @@ if(CIFPP_DOWNLOAD_CCD)
              if(NOT EXISTS "${COMPONENTS_CIF}.gz")
                  file(
                      DOWNLOAD
@@ -18,7 +27,7 @@
                      ${COMPONENTS_CIF}.gz
                      SHOW_PROGRESS
                      STATUS CCD_FETCH_STATUS)
-@@ -562,7 +562,7 @@ if(CIFPP_INSTALL_UPDATE_SCRIPT)
+@@ -551,7 +551,7 @@ if(CIFPP_INSTALL_UPDATE_SCRIPT)
  
      # a config file, to make it complete
      # install(DIRECTORY DESTINATION "${CMAKE_INSTALL_LOCALSTATEDIR}/libcifpp")
