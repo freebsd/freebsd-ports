@@ -355,6 +355,7 @@ include/proxygen/lib/utils/Exception.h
 include/proxygen/lib/utils/Export.h
 include/proxygen/lib/utils/FilterChain.h
 include/proxygen/lib/utils/HTTPTime.h
+include/proxygen/lib/utils/LogShim.h
 include/proxygen/lib/utils/Logging.h
 include/proxygen/lib/utils/NullTraceEventObserver.h
 include/proxygen/lib/utils/ParseURL.h
@@ -381,6 +382,7 @@ include/proxygen/lib/utils/ZlibStreamCompressor.h
 include/proxygen/lib/utils/ZlibStreamDecompressor.h
 include/proxygen/lib/utils/ZstdStreamCompressor.h
 include/proxygen/lib/utils/ZstdStreamDecompressor.h
+include/proxygen/proxygen-config.h
 lib/cmake/proxygen/proxygen-config.cmake
 lib/cmake/proxygen/proxygen-targets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/proxygen/proxygen-targets.cmake
