@@ -1,250 +1,235 @@
-#!%%PERL%% -w
+#!%%PYTHON%%
 
-# This script synchronizes the packages in $tardir with those installed by the
-# octave packaging system.  It uninstalls those packages for which it or its
-# dependencies are not contained $tardir.  It installs those packages for which
-# it and its dependencies are in $tardir.  Packages are uninstalled or
-# installed in the correct order, so that dependency requirements are always
-# satisfied.
+'''
+This script synchronizes the packages in tardir with those installed by the
+octave packaging system.  It uninstalls those packages for which it or its
+dependencies are not contained tardir.  It installs those packages for which
+it and its dependencies are in tardir.  Packages are uninstalled or
+installed in the correct order, so that dependency requirements are always
+satisfied.
+'''
 
-my $prefix = defined($ENV{"PKG_PREFIX"}) ? $ENV{"PKG_PREFIX"} : "%%PREFIX%%";
-my $tardir = "$prefix/share/octave/tarballs";
+import os
+import subprocess
+import re
+from pathlib import Path
+import shutil
+import copy
+import tarfile
+import sys
 
-use strict;
-use Archive::Tar;
-use IO::Zlib;
-use File::Remove qw(remove);
+prefix = os.getenv("PKG_PREFIX", "%%PREFIX%%")
+tardir = prefix + "/share/octave/tarballs"
+
+def command_octave(command):
+    '''
+    Tells octave to perform the command.
+    '''
+    try:
+        return subprocess.run(["octave-cli", "-W", "-H", "-q", "--no-site-file", "--eval", f"{command}"], capture_output=True, check=True, text=True)
+    except subprocess.CalledProcessError as e:
+        print(f"Command failed with code {e.returncode}: {e.stderr}")
+        exit(1)
+
+def get_tarballs_set(tardir):
+    '''
+    Get the list of packages in tardir.
+    '''
+    try:
+        return {re.sub(r"\.tar\.gz", "", f.name) for f in Path(tardir).iterdir()
+                if not f.is_symlink() and f.is_file()}
+    except FileNotFoundError:
+        return set()
+
+def get_installed_set(install_prefix):
+    '''
+    Get the list of installed packages according to those
+    listed in install_prefix.
+    '''
+    try:
+        return {f.name for f in Path(install_prefix).iterdir()}
+    except FileNotFoundError:
+        return set()
+
+def get_pkg_list_set():
+    '''
+    Get the list of installed packages according to 'pkg list'
+    '''
+    retval = set()
+    output = command_octave("pkg('list')").stdout.split("\n")
+    for line in output[2:]:
+        match = re.search(r"\s*(\S+)\s*\|\s*(\S+)\s*\|\s*\S+", line)
+        if not match is None:
+            retval.add(f"{match.group(1)}-{match.group(2)}")
+    return retval
+
+def is_p_in_set(p, check_set):
+    '''
+    Checking is p is in check_set, so that 3.5.0 and 3.5
+    are the same package numbers.
+    '''
+    altp = re.sub(r"$", ".0", re.sub(r"\.0$", "", p))
+    return p in check_set or altp in check_set
+
+def get_dependencies_and_non_dependencies_and_version(p):
+    '''
+    Calculate dependencies and version number from the tarball.
+    If dependencies cannot be met, returns None None.
+    '''
+    dependencies = set()
+    non_dependencies = set()
+    version = None
+    with tarfile.open(f"{tardir}/{p}.tar.gz", "r:*") as tar:
+        file_list = [name for name in tar.getnames() if not re.search(r"DESCRIPTION$", name) is None]
+        for name in file_list:
+            file_obj = tar.extractfile(name)
+            if file_obj is not None:
+                while True:
+                    line = file_obj.readline().decode("utf-8", errors='ignore').rstrip()
+                    if line == "":
+                        break
+                    match = re.search(r"^Depends:\s*(.*)", line, re.IGNORECASE)
+                    if not match is None:
+                        for depend in match.group(1).split(","):
+                            depend = re.sub(r"\s+", "", re.sub(r"\(.*", "", depend)).lower()
+                            if depend in long_form:
+                                dependencies.add(long_form[depend])
+                            elif depend != 'octave':
+                                non_dependencies.add(depend)
+                    match = re.search(r"^Version:\s*(.*)", line, re.IGNORECASE)
+                    if not match is None:
+                        version = match.group(1)
+            file_obj.close()
+    return dependencies, non_dependencies, version
 
 # Interrogate octave to see where it stores its packages.
+output = command_octave("pkg('prefix');pkg('global_list')").stdout.split("\n")
+install_prefix = re.sub(r".*\s+", "", output[0].rstrip())
+arch_dep_prefix = re.sub(r".*\s+", "", output[1].rstrip())
+global_list = re.sub(r".*\s+", "", output[2].rstrip())
 
-open(OCTAVE,"octave-cli -W -H -q --no-site-file --eval \"pkg('prefix');pkg('global_list')\" |") || die;
-my $install_prefix = <OCTAVE> || die;
-chomp $install_prefix;
-$install_prefix =~ s/.*\s+//;
-my $arch_dep_prefix = <OCTAVE> || die;
-chomp $arch_dep_prefix;
-$arch_dep_prefix =~ s/.*\s+//;
-my $global_list = <OCTAVE> || die;
-chomp $global_list;
-close OCTAVE;
+tarballs_set = get_tarballs_set(tardir)
+installed_set = get_installed_set(install_prefix)
 
-# %long_form is a hash that does conversions like
-# $long_form{"odepkg"} == "odepkg-0.8.8.tar.gz"
+# long_form is a dictionary that does conversions like
+# long_form["odepkg"] == "odepkg-0.8.8"
+# short_form is the converse.
+long_form = {}
+short_form = {}
+for p in tarballs_set | installed_set:
+    match = re.search(r"(.+)-([^-]+)$", p)
+    long_form[match.group(1)] = f"{match.group(1)}-{match.group(2)}"
+    short_form[p] = match.group(1)
 
-my %long_form;
-while (<$tardir/*>) {
-  if (!-l && /([^\/]+)$/) {
-    my $n = $1;
-    $n =~ /(.*)\-/;
-    $long_form{$1} = $n;
-  }
-}
-while (my $p = <$install_prefix/*>) {
-  $p =~ s+.*/++;
-  $p =~ /(.*)\-/;
-  $long_form{$1} = "$p.tar.gz";
-}
-
-# Get the list of packages in $tardir.
-
-my %in_tarballs;
-while (<$tardir/*>) {
-  if (!-l && /([^\/]+)$/) {
-    my $n = $1;
-    $in_tarballs{$n} = 1;
-  }
-}
-
-my %is_installed;  # Those packages that are installed.  For these the hash
-                   # returns a list of the packages requiring it.
-my %to_remove;     # Those packages that need to be uninstalled.  For these
-                   # the hash returns a list of the packages requiring it.
-my $nr_to_remove;  # The number of packages that need to be uninstalled.
-my %to_install;    # Those packages that remain to be installed.  For these
-                   # the hash returns a list of the dependencies.
-
-# Calculate which entries of %is_installed exist.
-
-%is_installed = ();
-while (my $p = <$install_prefix/*>) {
-  $p =~ s+.*/++;
-  $is_installed{"$p.tar.gz"} = "";
-}
-
-# Compare %is_installed with the output of pkg('list') in octave.  If it is
+# Compare installed_list with the output of pkg('list') in octave.  If it is
 # different then the octave packaging system is probably corrupt, so we clean
 # out everything.
+if installed_set != get_pkg_list_set():
+    print("The octave packaging system is probably corrupt, so it will be rebuilt.")
+    shutil.rmtree(arch_dep_prefix, ignore_errors=True)
+    Path(global_list).unlink(missing_ok=True)
+    shutil.rmtree(install_prefix, ignore_errors=True)
+    installed_set = set()
 
-my %check_installed;
-open(OCTAVE,"octave-cli -W -H -q --no-site-file --eval \"pkg('list')\" |") || die;
-<OCTAVE>;
-my $out = join "",<OCTAVE>;
-while ($out =~ s/^\s*(\S+)\s*\|\s*(\S+).*$//m) {
-  $check_installed{"$1-$2.tar.gz"} = "";
-}
-close OCTAVE;
-foreach my $p (sort keys %is_installed) {
-  if (defined($is_installed{$p}) && !defined($check_installed{$p})) {
-    print "The octave packaging system is probably corrupt, so it will be rebuilt.\n";
-    remove( \1, $arch_dep_prefix, $global_list, $install_prefix);
-    %is_installed = ();
-    last;
-  }
-}
+# Calculate descendents, a dictionary that returns the set of packages that
+# have the input as its dependency.
+descendents = {p:set() for p in installed_set}
+for p in installed_set:
+    try:
+        description_file = open(f"{install_prefix}/{p}/packinfo/DESCRIPTION", "r", encoding="utf-8", errors="ignore")
+    except:
+        print(f"Couldn't open DESCRIPTION file for {p}.")
+    else:
+        while True:
+            line = description_file.readline()
+            if line == "":
+                break
+            match = re.search(r"^Depends:\s*(.*)", line, re.IGNORECASE)
+            if not match is None:
+                for depend in match.group(1).split(","):
+                    depend = re.sub(r"\s+", "", re.sub(r"\(.*", "", depend)).lower()
+                    if depend != 'octave':
+                        descendents[long_form[depend]].add(p)
+        description_file.close()
 
-# Fill in the values of %is_installed by checking the dependencies.
-
-while (my $p = <$install_prefix/*>) {
-  $p =~ s+.*/++;
-  open(D,"$install_prefix/$p/packinfo/DESCRIPTION") || die $!;
-  foreach my $l (<D>) {
-    if ($l=~s/^Depends:\s*//i) {
-      foreach my $ll (split ",",$l) {
-        chomp($ll);
-        $ll = lc($ll);
-        $ll =~ s/^\s+//;
-        $ll =~ s/\s.*//;
-        if (defined $long_form{$ll}) {
-          my $depends = $long_form{$ll};
-          if (defined $is_installed{$depends}) {
-            $is_installed{$depends} .= ($is_installed{$depends} eq ""?"":"|")."$p.tar.gz";
-          }
-        }
-      }
-    }
-  }
-  close D;
-}
- 
 # Find which packages need to be uninstalled.
+to_remove_set = set()
+for p in installed_set:
+    if not is_p_in_set(p, tarballs_set):
+        to_remove_set.add(p)
 
-%to_remove = ();
-$nr_to_remove = 0;
-foreach my $p (keys %is_installed) {
-  if (defined($is_installed{$p})) {
-    my $altp = $p; # so that 3.5.0 and 3.5 are the same package numbers
-    $altp =~ s/(\-\d+\.\d+[^\.]*)\.0(\.tar\.gz)$/$1$2/ || 
-    $altp =~ s/(\-\d+\.\d+[^\.]*)(\.tar\.gz)$/$1\.0$2/;
-    if (!defined($in_tarballs{$p}) && !defined($in_tarballs{$altp})) {
-      $to_remove{$p} = $is_installed{$p};
-      $nr_to_remove++;
-    }
-  }
-}
+if len(to_remove_set) > 0:
+    # Use depth first search to get the proper order to uninstall the packages.
+    ordered_list_to_remove = []
+    def make_ordered_list_to_remove(set_to_remove):
+        global ordered_list_to_remove
+        for p in sorted(set_to_remove):
+            if not p in ordered_list_to_remove:
+                make_ordered_list_to_remove(descendents[p])
+                ordered_list_to_remove.append(p)
+    make_ordered_list_to_remove(to_remove_set)
 
-if ($nr_to_remove>0) {
+    # Remove the packages that need to be uninstalled.
+    for p in ordered_list_to_remove:
+        print(f"load-octave-pkg: octave is uninstalling {p}.")
+        result = command_octave(f"pkg('uninstall','{short_form[p]}')")
+        print(result.stderr, file=sys.stderr, end="")
 
-# The function make_ordered_list_to_remove() is a recursive depth first
-# search to put the packages to be removed in correct order according to
-# dependency.  The result is put into @ordered_list_to_remove.
+# Recalculate installed_set.
+installed_set = get_installed_set(install_prefix)
 
-  my @ordered_list_to_remove;
-
-  sub make_ordered_list_to_remove {
-    foreach my $p (split /\|/,$_[0]) {
-      if (defined $to_remove{$p} || defined $is_installed{$p}) {
-        make_ordered_list_to_remove($is_installed{$p});
-        push @ordered_list_to_remove,$p;
-        undef $to_remove{$p};
-        undef $is_installed{$p};
-      }
-    }
-  }
-
-
-  make_ordered_list_to_remove(join("|",sort keys %to_remove));
-
-# Remove the packages that need to be uninstalled.
-
-  foreach my $p (@ordered_list_to_remove) {
-    print "load-octave-pkg: octave is uninstalling $p.\n";
-    $p =~ s/\-[^\-]+\.tar\.gz//;
-    system "octave-cli -W -H -q --no-site-file --eval \"pkg('uninstall','$p')\" > /dev/null";
-  }
-}
-
-# Clean out any crud that might be left over.
-
-my @pkg = <$install_prefix/*>;
-if ($#pkg==-1) {
-  print "load-octave-pkg: there are currently no octave packages installed.\n";
-  remove( \1, $arch_dep_prefix, $global_list, $install_prefix);
-}
-
-# Recalculate which entries of %is_installed exist.
-
-%is_installed = ();
-while (my $p = <$install_prefix/*>) {
-  $p =~ s+.*/++;
-  $is_installed{"$p.tar.gz"} = "";
-}
+# Clean out any crud that might be left over.  To do later.
+if len(installed_set) == 0:
+    print("load-octave-pkg: there are currently no octave packages installed.")
+    shutil.rmtree(arch_dep_prefix, ignore_errors=True)
+    Path(global_list).unlink(missing_ok=True)
+    shutil.rmtree(install_prefix, ignore_errors=True)
 
 # Calculate which packages need to be installed, and fill in the values of
-# %is_tarballs by checking the dependencies.
+# to_install by checking the dependencies.
+install_dependencies = {}
+# to_install_set is simply the keys of install_dependencies.
+for p in tarballs_set:
+    if not is_p_in_set(p, installed_set):
+        dependencies, non_dependencies, version = get_dependencies_and_non_dependencies_and_version(p)
+        match = re.search(r"[^-]+$", p)
+        if len(non_dependencies) > 0:
+            non_dependencies = ",".join(sorted(non_dependencies))
+            print(f"load_octave_pkg: {p} does not have dependency(s) {non_dependencies} satisfied.")
+        elif match.group() != version:
+            print(f"load_octave_pkg: {p} DESCRIPTION has wrong version number {version}.")
+        else:
+            install_dependencies[p] = dependencies
 
-%to_install = ();
-foreach my $n (keys %in_tarballs) {
-  my $altn = $n; # so that 3.5 and 3.5.0 are the same package numbers
-  $altn =~ s/(\-\d+\.\d+[^\.]*)(\.tar\.gz)$/$1\.0$2/ ||
-  $altn =~ s/(\-\d+\.\d+[^\.]*)\.0(\.tar\.gz)$/$1$2/;
-  if (defined($in_tarballs{$n})) {
-    if (!defined($is_installed{$n}) && !defined($is_installed{$altn})) {
-      my $tar = Archive::Tar->new("$tardir/$n",COMPRESS_GZIP);
-      die if !defined($tar);
-      my @list_of_files = grep /^.*\/DESCRIPTION$/, $tar->list_files();
-      die if $#list_of_files!=0;
-      my $descr = $tar->get_content($list_of_files[0]);
-      foreach my $l (split /\n/,$descr) {
-        if ($l=~s/^Depends:\s*//i) {
-          foreach my $ll (split ",",$l) {
-            $ll = lc($ll);
-            $ll =~ s/\(.*//;
-            $ll =~ s/^\s+//;
-            $ll =~ s/\s.*//;
-            if ($ll ne "octave") {
-              $to_install{$n} .= (defined($to_install{$n})?"|":"").(defined($long_form{$ll})?$long_form{$ll}:$ll);
-            }
-          }
-        }
-      }
-      $to_install{$n} .= "";
-    }
-  }
-}
+# Use depth first search to get the proper order to install the new packages.
+ordered_list_to_install = []
+def make_ordered_list_to_install(set_to_install):
+    non_dependencies = set()
+    global ordered_list_to_install
+    for p in sorted(set_to_install):
+        if not is_p_in_set(p, tarballs_set):
+            retval = False
+            non_dependencies.add(p)
+        elif is_p_in_set(p, install_dependencies.keys()):
+            additional_non_dependencies = make_ordered_list_to_install(install_dependencies[p])
+            if len(additional_non_dependencies) == 0:
+                if not p in ordered_list_to_install:
+                    ordered_list_to_install.append(p)
+            else:
+                non_dependencies = non_dependencies | additional_non_dependencies
+    return non_dependencies
+for p in sorted(install_dependencies.keys()):
+    non_dependencies = make_ordered_list_to_install({p})
+    if len(non_dependencies) > 0:
+        non_dependencies = ",".join(sorted(non_dependencies))
+        print(f"load_octave_pkg: {p} does not have dependency(s) {non_dependencies} satisfied.")
 
-# The function make_ordered_list_to_install() is a recursive depth first
-# search to put the packages to be installed in correct order according to
-# dependency.  The result is put into @ordered_list_to_install.
+# Install the packages that need to be installed.
+for p in ordered_list_to_install:
+    print(f"load-octave-pkg: octave is installing {p}.")
+    result = command_octave(f"pkg('install','{tardir}/{p}.tar.gz')")
+    print(result.stderr, file=sys.stderr, end="")
 
-my @ordered_list_to_install;
-
-sub make_ordered_list_to_install {
-  my $retval = 1;
-  foreach my $p (split /\|/,$_[0]) {
-    if (!defined $in_tarballs{$p}) {
-      $retval = 0;
-    } elsif (defined $to_install{$p}) {
-      if (make_ordered_list_to_install($to_install{$p})) {
-        push @ordered_list_to_install,$p;
-        undef $to_install{$p};
-      } else {
-        $retval = 0;
-      }
-    }
-  }
-  return $retval;
-}
-
-make_ordered_list_to_install(join("|",sort keys %to_install));
-
-# Now install the packages that need to be installed.
-
-foreach my $p (@ordered_list_to_install) {
-  print "load-octave-pkg: octave is installing $p.\n";
-  system "octave-cli -W -H -q --no-site-file --eval \"pkg('install','$tardir/$p')\" > /dev/null\n";
-}
-
-# Remove directories that may have been left behind by the octave packaging
+# Clean directories that may have been left behind by the octave packaging
 # process.
-
-rmdir "$prefix/lib/octave/packages";
+shutil.rmtree(f"{prefix}/lib/octave/packages", ignore_errors=True)

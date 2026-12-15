@@ -1,5 +1,5 @@
 PORTNAME=	octave-forge-base
-PORTVERSION=	1.10
+PORTVERSION=	2.0
 CATEGORIES=	math
 MASTER_SITES=	#none
 DISTFILES=	#none
@@ -13,11 +13,10 @@ LICENSE=	BSD2CLAUSE
 
 RUN_DEPENDS=	octave:math/octave \
 		gmake:devel/gmake \
-		p5-File-Remove>=0:devel/p5-File-Remove
 
-USES=		perl5
+USES=		python
 SUB_FILES=	load-octave-pkg
-SUB_LIST=	PERL=${PERL}
+SUB_LIST=	PYTHON=${PYTHON_CMD}
 NO_BUILD=	yes
 NO_ARCH=	yes
 
