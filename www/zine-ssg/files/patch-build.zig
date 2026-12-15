@@ -1,5 +1,5 @@
---- zine-0.14.1/build.zig.orig	2026-10-30 15:14:15 UTC
-+++ zine-0.14.1/build.zig
+--- build.zig.orig	2026-10-30 15:14:15 UTC
++++ build.zig
 @@ -148,17 +148,11 @@ pub fn build(b: *std.Build) !void {
      const target = b.standardTargetOptions(.{});
      const optimize = b.standardOptimizeOption(.{});
