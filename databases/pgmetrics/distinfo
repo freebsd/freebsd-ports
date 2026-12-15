@@ -1,5 +1,5 @@
-TIMESTAMP = 1788509927
-SHA256 (go/databases_pgmetrics/pgmetrics-v1.19.1/v1.19.1.mod) = 530ee5bd4a3b14da223c4dfa854fa2e5562ae9f1def84e966cf4838fa937b1fd
-SIZE (go/databases_pgmetrics/pgmetrics-v1.19.1/v1.19.1.mod) = 1254
-SHA256 (go/databases_pgmetrics/pgmetrics-v1.19.1/v1.19.1.zip) = 7fb65a6df22501cf7c3a31ec402754ce69e7553ef4e4fd329b93f029b96748da
-SIZE (go/databases_pgmetrics/pgmetrics-v1.19.1/v1.19.1.zip) = 90631
+TIMESTAMP = 1797351984
+SHA256 (go/databases_pgmetrics/pgmetrics-v1.20.0/v1.20.0.mod) = 932cecd065d758a723e83516affd8177d3b70945d2cceefb4151ef8b4d58f23c
+SIZE (go/databases_pgmetrics/pgmetrics-v1.20.0/v1.20.0.mod) = 1253
+SHA256 (go/databases_pgmetrics/pgmetrics-v1.20.0/v1.20.0.zip) = 2bd156bbf47d9a0232ae587e5d1dfb81b64853c2d9c90fd2f6a94dc81b485f30
+SIZE (go/databases_pgmetrics/pgmetrics-v1.20.0/v1.20.0.zip) = 93006
