@@ -1,5 +1,5 @@
 PORTNAME=	SamDruckerClientShell
-DISTVERSION=	0.3.2
+DISTVERSION=	0.3.3
 CATEGORIES=	sysutils
 MASTER_SITES=	GH
 
@@ -18,8 +18,7 @@ NO_BUILD=	YES
 
 SUB_FILES=	999-samdrucker-client
 
-RUN_DEPENDS+=	curl>0:ftp/curl
-RUN_DEPENDS+=	jo>0:textproc/jo
+RUN_DEPENDS=	curl>0:ftp/curl
 
 .include <bsd.port.pre.mk>
 
