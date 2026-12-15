@@ -39,6 +39,7 @@ LIB_DEPENDS=	libonig.so:devel/oniguruma \
 		libzstd.so:archivers/zstd
 
 BROKEN_i386=	fails to build
+BROKEN=		build fails with rust 1.100.1
 USES=		cargo pkgconfig
 USE_GITHUB=	yes
 USE_RC_SUBR=	${PORTNAME}
