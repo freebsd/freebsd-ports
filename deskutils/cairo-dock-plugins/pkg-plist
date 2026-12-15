@@ -6,6 +6,7 @@ lib/cairo-dock/libcd-Clipper.so
 lib/cairo-dock/libcd-Composite-Manager.so
 lib/cairo-dock/libcd-Dbus.so
 lib/cairo-dock/libcd-Folders.so
+lib/cairo-dock/libcd-Global-Menu.so
 lib/cairo-dock/libcd-Indicator-Generic.so
 lib/cairo-dock/libcd-Messaging-Menu.so
 %%GMENU%%lib/cairo-dock/libcd-GMenu.so
@@ -17,6 +18,7 @@ lib/cairo-dock/libcd-Screenshot.so
 lib/cairo-dock/libcd-Toons.so
 %%XGAMMA%%lib/cairo-dock/libcd-Xgamma.so
 lib/cairo-dock/libcd-clock.so
+lib/cairo-dock/libcd_de-integration.so
 lib/cairo-dock/libcd-desklet-rendering.so
 lib/cairo-dock/libcd-dialog-rendering.so
 lib/cairo-dock/libcd-dnd2share.so
@@ -48,7 +50,6 @@ lib/cairo-dock/libcd-tomboy.so
 lib/cairo-dock/libcd-weather.so
 lib/cairo-dock/libcd-wifi.so
 %%GNOME_INTEGRATION%%lib/cairo-dock/libcd_gnome-integration.so
-lib/cairo-dock/libcd_kde-integration.so
 %%XFCE_INTEGRATION%%lib/cairo-dock/libcd_xfce-integration.so
 %%DATADIR%%/gauges/Battery-Mono/0.svg
 %%DATADIR%%/gauges/Battery-Mono/1.svg
@@ -152,6 +153,13 @@ lib/cairo-dock/libcd_kde-integration.so
 %%DATADIR%%/plug-ins/Folders/Folders.conf
 %%DATADIR%%/plug-ins/Folders/icon.png
 %%DATADIR%%/plug-ins/Folders/preview.jpg
+%%DATADIR%%/plug-ins/Global-Menu/Global-Menu.conf
+%%DATADIR%%/plug-ins/Global-Menu/button-close.svg
+%%DATADIR%%/plug-ins/Global-Menu/button-max.svg
+%%DATADIR%%/plug-ins/Global-Menu/button-min.svg
+%%DATADIR%%/plug-ins/Global-Menu/button-restore.svg
+%%DATADIR%%/plug-ins/Global-Menu/icon.svg
+%%DATADIR%%/plug-ins/Global-Menu/preview.jpg
 %%GMENU%%%%DATADIR%%/plug-ins/GMenu/GMenu.conf
 %%GMENU%%%%DATADIR%%/plug-ins/GMenu/icon.svg
 %%GMENU%%%%DATADIR%%/plug-ins/GMenu/preview.jpg
@@ -236,6 +244,8 @@ lib/cairo-dock/libcd_kde-integration.so
 %%DATADIR%%/plug-ins/clock/themes/default/clock-second-hand.svg
 %%DATADIR%%/plug-ins/clock/themes/default/readme
 %%DATADIR%%/plug-ins/clock/themes/default/theme.conf
+%%DATADIR%%/plug-ins/de-integration/de_integration.conf
+%%DATADIR%%/plug-ins/de-integration/icon.png
 %%DATADIR%%/plug-ins/desklet-rendering/board.png
 %%DATADIR%%/plug-ins/desklet-rendering/branche1.svg
 %%DATADIR%%/plug-ins/desklet-rendering/branche2.svg
@@ -286,7 +296,6 @@ lib/cairo-dock/libcd_kde-integration.so
 %%DATADIR%%/plug-ins/illusion/icon.svg
 %%DATADIR%%/plug-ins/illusion/illusion.conf
 %%DATADIR%%/plug-ins/illusion/preview.jpg
-%%DATADIR%%/plug-ins/kde-integration/icon.png
 %%KEYBOARD_INDICATOR%%%%DATADIR%%/plug-ins/keyboard-indicator/caps-lock.png
 %%KEYBOARD_INDICATOR%%%%DATADIR%%/plug-ins/keyboard-indicator/icon.png
 %%KEYBOARD_INDICATOR%%%%DATADIR%%/plug-ins/keyboard-indicator/keyboard-indicator.conf
@@ -491,7 +500,9 @@ share/locale/hu/LC_MESSAGES/cairo-dock-plugins.mo
 share/locale/id/LC_MESSAGES/cairo-dock-plugins.mo
 share/locale/it/LC_MESSAGES/cairo-dock-plugins.mo
 share/locale/ja/LC_MESSAGES/cairo-dock-plugins.mo
+share/locale/ka/LC_MESSAGES/cairo-dock-plugins.mo
 share/locale/ko/LC_MESSAGES/cairo-dock-plugins.mo
+share/locale/lo/LC_MESSAGES/cairo-dock-plugins.mo
 share/locale/lt/LC_MESSAGES/cairo-dock-plugins.mo
 share/locale/nl/LC_MESSAGES/cairo-dock-plugins.mo
 share/locale/pl/LC_MESSAGES/cairo-dock-plugins.mo
