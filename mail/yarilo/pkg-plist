@@ -1,0 +1,35 @@
+@sample(root,yarilo,0640) %%ETCDIR%%/yarilo.yaml.sample
+@dir(root,yarilo,0750) %%ETCDIR%%/tls
+etc/newsyslog.conf.d/yarilo.conf
+libexec/yarilo/yarilo
+libexec/yarilo/yarilo-auth
+libexec/yarilo/yarilo-backend-api
+libexec/yarilo/yarilo-backend-reg
+libexec/yarilo/yarilo-dict
+libexec/yarilo/yarilo-director
+%%FTS%%libexec/yarilo/yarilo-fts
+libexec/yarilo/yarilo-imap
+libexec/yarilo/yarilo-imap-login
+libexec/yarilo/yarilo-jmap
+libexec/yarilo/yarilo-jmap-login
+libexec/yarilo/yarilo-lmtp
+libexec/yarilo/yarilo-lmtp-login
+libexec/yarilo/yarilo-locks
+libexec/yarilo/yarilo-logreopen
+libexec/yarilo/yarilo-managesieve
+libexec/yarilo/yarilo-managesieve-login
+libexec/yarilo/yarilo-pop3
+libexec/yarilo/yarilo-pop3-login
+libexec/yarilo/yarilo-quota-status
+libexec/yarilo/yarilo-sasl-login
+libexec/yarilo/yarilo-submission
+libexec/yarilo/yarilo-submission-login
+libexec/yarilo/yarilo-warden
+sbin/yarctl
+sbin/yarilo-master
+sbin/yarilo-migrate
+@dir(root,wheel,0755) /var/db/yarilo
+@dir(yarilo,yarilo,0700) /var/db/yarilo/auth
+@dir(yarilo,yarilo,0700) /var/db/yarilo/state
+@dir(yarilo,yarilo,0700) /var/mail/vhosts
+@dir(yarilo,wheel,0750) /var/log/yarilo

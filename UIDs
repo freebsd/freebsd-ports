@@ -748,7 +748,7 @@ healthchecks:*:790:790::0:0:Open-source cron and background task monitoring serv
 # free: 798
 # free: 799
 clickhouse:*:800:800::0:0:ClickHouse Daemon:/var/db/clickhouse:/usr/sbin/nologin
-# free: 801
+yarilo:*:801:801::0:0:yarilo mail server:/nonexistent:/usr/sbin/nologin
 languagetool:*:802:802::0:0:LanguageTool HTTP server:/nonexistent:/usr/sbin/nologin
 # free: 803
 # free: 804

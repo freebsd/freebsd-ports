@@ -743,7 +743,7 @@ healthchecks:*:790:
 # free: 798
 # free: 799
 clickhouse:*:800:
-# free: 801
+yarilo:*:801:
 languagetool:*:802:
 # free: 803
 # free: 804

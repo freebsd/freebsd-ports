@@ -796,5 +796,6 @@
     SUBDIR += xmailbox
     SUBDIR += xmailwatcher
     SUBDIR += xpbiff
+    SUBDIR += yarilo
 
 .include <bsd.port.subdir.mk>
