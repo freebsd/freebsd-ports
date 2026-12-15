@@ -1,5 +1,6 @@
 PORTNAME=	nginx-module-modsecurity3
-DISTVERSION=	1.0.4.20260926
+DISTVERSIONPREFIX=	v
+DISTVERSION=	1.0.5
 CATEGORIES=	www
 
 MAINTAINER=	joneum@FreeBSD.org
@@ -12,7 +13,6 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 USE_GITHUB=	yes
 GH_ACCOUNT=	owasp-modsecurity
 GH_PROJECT=	ModSecurity-nginx
-GH_TAGNAME=	b7cf44e
 
 NO_ARCH=	yes
 NO_BUILD=	yes
