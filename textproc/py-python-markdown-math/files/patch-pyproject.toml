@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2025-04-10 10:10:08 UTC
+--- pyproject.toml.orig	2026-12-10 12:57:37 UTC
 +++ pyproject.toml
 @@ -1,5 +1,5 @@
  [build-system]
@@ -13,6 +13,6 @@
  authors = [{ name = "Dmitry Shachnev", email = "mitya57@gmail.com" }]
 -license = "BSD-3-Clause"
 +license = { text = "BSD-3-Clause" }
- requires-python = ">=3.9"
+ requires-python = ">=3.10"
  dependencies = ["Markdown>=3.0"]
  classifiers = [
