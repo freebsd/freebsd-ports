@@ -1,5 +1,5 @@
 PORTNAME=	dimod
-DISTVERSION=	0.12.23
+DISTVERSION=	0.12.24
 CATEGORIES=	science python
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -34,6 +34,6 @@ pre-test:
 do-test:
 	@cd ${WRKSRC} && ${SETENV} ${TEST_ENV} meson test -C builddir --verbose
 
-# tests as of 0.12.23: All tests passed (104295 assertions in 35 test cases)
+# tests as of 0.12.24: All tests passed (3777 assertions in 55 test cases)
 
 .include <bsd.port.mk>
