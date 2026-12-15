@@ -1,7 +1,6 @@
 PORTNAME=	jsongrep
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.10.0
-PORTREVISION=	3
+DISTVERSION=	0.11.0
 CATEGORIES=	textproc
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -73,6 +72,7 @@ CARGO_CRATES=	aho-corasick-1.1.3 \
 		find-msvc-tools-0.1.9 \
 		fnv-1.0.7 \
 		foldhash-0.1.5 \
+		foldhash-0.2.0 \
 		generic-array-0.14.7 \
 		getrandom-0.3.4 \
 		getrandom-0.4.2 \
@@ -159,7 +159,7 @@ CARGO_CRATES=	aho-corasick-1.1.3 \
 		serde-1.0.228 \
 		serde_core-1.0.228 \
 		serde_derive-1.0.228 \
-		serde_json-1.0.149 \
+		serde_json-1.0.157 \
 		serde_json_borrow-0.9.0 \
 		serde_spanned-0.6.9 \
 		sha2-0.10.9 \
