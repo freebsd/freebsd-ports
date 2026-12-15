@@ -1,6 +1,7 @@
 PORTNAME=	cosmic-screenshot
 PORTVERSION=	1.8.0
 DISTVERSIONPREFIX=	epoch-
+PORTREVISION=	1
 CATEGORIES=	deskutils
 
 MAINTAINER=	jo.sh@tutanota.com

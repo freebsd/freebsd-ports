@@ -1,5 +1,6 @@
 PORTNAME=	py-spy # despite its name this is NOT a Python package, but a Rust-based profiler for Python program
 DISTVERSION=	0.4.4
+PORTREVISION=	1
 CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI}
 MASTER_SITE_SUBDIR=	source/p/py_spy

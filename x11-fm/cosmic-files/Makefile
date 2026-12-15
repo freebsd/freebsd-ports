@@ -1,6 +1,7 @@
 PORTNAME=	cosmic-files
 PORTVERSION=	1.8.0
 DISTVERSIONPREFIX=	epoch-
+PORTREVISION=	1
 CATEGORIES=	x11-fm
 
 MAINTAINER=	jo.sh@tutanota.com

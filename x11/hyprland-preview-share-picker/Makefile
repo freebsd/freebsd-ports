@@ -1,6 +1,7 @@
 PORTNAME=	hyprland-preview-share-picker
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.2.1
+PORTREVISION=	1
 CATEGORIES=	x11 wayland
 
 MAINTAINER=	jkh@FreeBSD.org

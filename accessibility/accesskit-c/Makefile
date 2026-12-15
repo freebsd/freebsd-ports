@@ -1,5 +1,6 @@
 PORTNAME=	accesskit-c
 DISTVERSION=	0.18.0
+PORTREVISION=	1
 CATEGORIES=	accessibility
 
 MAINTAINER=	gnome@FreeBSD.org

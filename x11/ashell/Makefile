@@ -1,5 +1,6 @@
 PORTNAME=	ashell
 DISTVERSION=	0.12.1
+PORTREVISION=	1
 CATEGORIES=	x11 wayland
 
 MAINTAINER=	tagattie@FreeBSD.org

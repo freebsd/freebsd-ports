@@ -1,6 +1,7 @@
 PORTNAME=	openpgp-card-tools
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.11.16
+PORTREVISION=	1
 CATEGORIES=	security
 
 MAINTAINER=	christian@hofstede.de

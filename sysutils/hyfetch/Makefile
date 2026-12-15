@@ -1,5 +1,6 @@
 PORTNAME=	hyfetch
 DISTVERSION=	2.1.0
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	Drugmaster1464@outlook.com

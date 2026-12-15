@@ -1,5 +1,6 @@
 PORTNAME=	maolan-plugins
 DISTVERSION=	0.1.5
+PORTREVISION=	1
 CATEGORIES=	audio
 
 MAINTAINER=	meka@sys.it.com

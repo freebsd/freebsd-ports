@@ -1,5 +1,6 @@
 PORTNAME=	codemark
 DISTVERSION=	0.9.5
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	olgeni@FreeBSD.org

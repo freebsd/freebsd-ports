@@ -1,5 +1,6 @@
 PORTNAME=	onefetch
 DISTVERSION=	3.4.0
+PORTREVISION=	1
 CATEGORIES=	sysutils devel
 
 MAINTAINER=	tagattie@FreeBSD.org

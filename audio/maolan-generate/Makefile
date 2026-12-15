@@ -1,5 +1,6 @@
 PORTNAME=	maolan-generate
 DISTVERSION=	0.0.24
+PORTREVISION=	1
 CATEGORIES=	audio
 
 MAINTAINER=	meka@sys.it.com

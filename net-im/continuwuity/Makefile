@@ -1,5 +1,6 @@
 PORTNAME=	continuwuity
 DISTVERSION=	26.11.1
+PORTREVISION=	1
 CATEGORIES=	net-im
 
 MAINTAINER=	joneum@FreeBSD.org

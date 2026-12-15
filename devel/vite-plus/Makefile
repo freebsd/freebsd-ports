@@ -1,7 +1,7 @@
 PORTNAME=	vite-plus
 DISTVERSIONPREFIX=v
 DISTVERSION=	0.2.9
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	devel
 
 # rolldown is a PATH dependency (~48 `path = "./rolldown/crates/*"` entries in

@@ -1,6 +1,7 @@
 PORTNAME=	electron
 DISTVERSIONPREFIX=	v
 DISTVERSION=	${ELECTRON_VER}
+PORTREVISION=	1
 PULSEMV=	16
 PULSEV=		${PULSEMV}.1
 CATEGORIES=	devel
@@ -381,7 +382,6 @@ pre-patch:
 	${FIND} ${WRKSRC} -type f -name '*.orig' -print -delete
 	${FIND} ${WRKSRC} -type f -name '*~' -print -delete
 .endif
-
 
 .ifndef MAINTAINER_MODE
 post-patch:

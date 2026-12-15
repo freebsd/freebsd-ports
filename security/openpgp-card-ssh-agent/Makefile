@@ -1,6 +1,7 @@
 PORTNAME=	openpgp-card-ssh-agent
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.3.9
+PORTREVISION=	1
 CATEGORIES=	security
 
 MAINTAINER=	christian@hofstede.de

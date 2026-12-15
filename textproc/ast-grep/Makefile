@@ -1,5 +1,6 @@
 PORTNAME=	ast-grep
 DISTVERSION=	0.51.4
+PORTREVISION=	1
 CATEGORIES=	textproc devel
 
 MAINTAINER=	tagattie@FreeBSD.org

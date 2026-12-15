@@ -1,5 +1,6 @@
 PORTNAME=	inotify-tools
 DISTVERSION=	4.26.291
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	yuri@FreeBSD.org

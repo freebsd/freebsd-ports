@@ -1,5 +1,6 @@
 PORTNAME=	rustfs
 DISTVERSION=	1.0.7
+PORTREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/rustfs/console/releases/download/v${CONSOLE_VERSION}/:console
 DISTFILES=	rustfs-console-v${CONSOLE_VERSION}.zip:console

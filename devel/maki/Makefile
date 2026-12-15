@@ -1,6 +1,7 @@
 PORTNAME=	maki
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.7.4
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	ghislain.potier@gpotier.org

@@ -1,6 +1,7 @@
 PORTNAME=	coxswain
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2.40.0
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	michael.w.olesen@gmail.com

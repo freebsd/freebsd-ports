@@ -1,5 +1,6 @@
 PORTNAME=	tzupdate
 DISTVERSION=	3.1.0
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	jkh@FreeBSD.org

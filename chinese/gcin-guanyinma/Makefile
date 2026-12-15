@@ -1,6 +1,6 @@
 PKGNAMESUFFIX=	-guanyinma
 
-PORTREVISION=	2
+PORTREVISION=	3
 MASTERDIR=	${.CURDIR}/../../chinese/gcin
 FILESDIR=	${.CURDIR}/files
 PLIST=		${.CURDIR}/pkg-plist

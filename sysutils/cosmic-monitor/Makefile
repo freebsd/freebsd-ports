@@ -1,6 +1,7 @@
 PORTNAME=	cosmic-monitor
 PORTVERSION=	1.8.0
 DISTVERSIONPREFIX=	epoch-
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	jo.sh@tutanota.com

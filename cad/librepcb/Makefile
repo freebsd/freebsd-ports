@@ -1,7 +1,7 @@
 PORTNAME=	librepcb
 DISTVERSION=	2.1.1
 DISTVERSIONSUFFIX=	-source
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	cad
 MASTER_SITES=	https://download.librepcb.org/releases/${DISTVERSION}/:main
 

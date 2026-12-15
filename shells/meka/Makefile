@@ -1,5 +1,6 @@
 PORTNAME=	meka
 DISTVERSION=	0.97.3
+PORTREVISION=	1
 CATEGORIES=	shells # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
