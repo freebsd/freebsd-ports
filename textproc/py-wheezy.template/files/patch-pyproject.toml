@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2026-11-24 10:53:44 UTC
+--- pyproject.toml.orig	2026-12-12 08:16:17 UTC
 +++ pyproject.toml
 @@ -8,8 +8,7 @@ requires-python = ">=3.11"
  description = "A lightweight template library"
