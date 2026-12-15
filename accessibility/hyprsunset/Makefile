@@ -8,7 +8,7 @@ MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Blue light filter on Hyprland
 WWW=		https://github.com/hyprwm/hyprsunset
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	hyprwayland-scanner>=0.4.0:devel/hyprwayland-scanner \
