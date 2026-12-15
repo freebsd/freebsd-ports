@@ -13,9 +13,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 USES=		cpe gem
 
-CPE_VENDOR=	rubyconcurrency
-CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
-
 NO_ARCH=	yes
+
+CPE_VENDOR=	rubyconcurrency
+CPE_PRODUCT=	concurrent_ruby
 
 .include <bsd.port.mk>
