@@ -5,6 +5,33 @@ they are unavoidable.
 You should get into the habit of checking this file for changes each time
 you update your ports collection, before attempting any port upgrades.
 
+20261215:
+  AFFECTS: users of sysutils/anvil
+  AUTHOR: dvl@FreeBSD.org
+
+  anvil 0.0.21 changes the sudoers rules that cert-puller needs.
+  cert-puller now installs certificates with install(1) as root:wheel,
+  mode 0644, instead of with cp -a, which left them owned by anvil:anvil.
+  The old "/bin/cp -a ..." sudoers rules no longer match.
+
+  Until sudoers is updated, every certificate install fails with a FATAL
+  message. The installed certificates stay in place and no services are
+  restarted, but renewed certificates are not installed, and the old
+  ones will eventually expire.
+
+  After upgrading, and before the next cron run of cert-puller, print the
+  new rules:
+
+    # sudo -u anvil cert-puller -s
+
+  In your sudoers file for anvil, replace each "/bin/cp -a ..." line with
+  the matching "/usr/bin/install -o root -g wheel -m 0644 ..." line. The
+  mv and service lines are unchanged.
+
+  Certificates already installed stay anvil:anvil until each one is next
+  renewed; chown them to root:wheel to fix them now. See "Upgrading" in
+  https://github.com/dlangille/anvil/blob/main/README.md
+
 20261208:
   AFFECTS: users of www/remark42
   AUTHOR: delphij@FreeBSD.org

@@ -2,15 +2,16 @@
 { type: install
   message: <<EOM
 After installing anvil, this is a short checklist of things to do, depending
-on which tools are using.
+on which tools you are using.
 
 For cert-puller:
 
-  * adjust /usr/local/etc/anvil/cert-puller.conf
+  * adjust %%ETCDIR%%/cert-puller.conf
 
-  * run 'cert-puller -s' to see the visudo settings you need
+  * run 'sudo -u anvil cert-puller -s' to see the sudoers rules you need,
+    and put them in a file under %%LOCALBASE%%/etc/sudoers.d/
 
-  * adjust the service configuration files (e.g. httpd.conf) if cert filenames 
+  * adjust the service configuration files (e.g. httpd.conf) if cert filenames
     are different from defaults.  By default, anvil uses:
 
     * example.org.fullchain.cer
@@ -18,31 +19,37 @@ For cert-puller:
 
   * anvil does not distribute .key files. Do that manually.
 
-  * install the crontab for anvil: sudo crontab -u anvil -e
-
-###
-# use /bin/sh to run commands, overriding the default set by cron
-SHELL=/bin/sh
-# mail any output to here, no matter whose crontab this is
-MAILTO=you@example.org
-
-7 13 * * * /usr/local/bin/cert-puller
-###
-
 For cert-shifter:
 
-  * adjust /usr/local/etc/anvil/cert-shifter.conf
+  * adjust %%ETCDIR%%/cert-shifter.conf
 
-  * install the crontab for anvil: sudo crontab -u anvil -e
+For both, run the job(s) from cron as anvil. Copy the example cron.d file,
+set MAILTO, and uncomment the job(s) this host runs:
 
-###
-# use /bin/sh to run commands, overriding the default set by cron
-SHELL=/bin/sh
-# mail any output to here, no matter whose crontab this is
-MAILTO=you@example.org
+  cp -i %%EXAMPLESDIR%%/anvil.cron %%LOCALBASE%%/etc/cron.d/anvil
 
-19 20 * * * /usr/local/bin/cert-shifter
-###
+Or put the jobs in anvil's own crontab (sudo crontab -u anvil -e), but not
+both, or each job runs twice. See "Running from cron" in the README.
+EOM
+}
+{ type: upgrade
+  maximum_version: "0.0.20"
+  message: <<EOM
+BREAKING CHANGE: the sudoers rules for cert-puller have changed.
+
+cert-puller now installs certs with install(1) as root:wheel 0644, not
+with "cp -a" (which left them owned by anvil:anvil). The old
+"/bin/cp -a ..." sudoers rules no longer match: until sudoers is updated,
+every cert install fails with a FATAL, and new certs are not installed.
+The old certs stay in place and no services are restarted.
+
+Before the next cron run of cert-puller:
+
+  sudo -u anvil cert-puller -s
+
+and replace each "/bin/cp -a ..." sudoers line with the matching
+"/usr/bin/install -o root -g wheel -m 0644 ..." line it prints. The mv
+and service lines are unchanged. See "Upgrading" in the README.
 EOM
 }
 ]

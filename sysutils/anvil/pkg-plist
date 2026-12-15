@@ -2,4 +2,5 @@
 @sample %%ETCDIR%%/cert-shifter.conf.sample
 bin/cert-puller
 bin/cert-shifter
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/anvil.cron
 @dir(,,755) /var/db/anvil
