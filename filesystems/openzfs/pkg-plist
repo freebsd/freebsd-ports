@@ -32,6 +32,19 @@ etc/zfs/zpool.d/nonmed
 etc/zfs/zpool.d/nvme_err
 etc/zfs/zpool.d/off_ucor
 etc/zfs/zpool.d/pend_sec
+etc/zfs/zpool.d/phy
+etc/zfs/zpool.d/phy_errors
+etc/zfs/zpool.d/phy_invalid_dword_count
+etc/zfs/zpool.d/phy_link
+etc/zfs/zpool.d/phy_loss_of_dword_sync_count
+etc/zfs/zpool.d/phy_maximum_linkrate
+etc/zfs/zpool.d/phy_minimum_linkrate
+etc/zfs/zpool.d/phy_name
+etc/zfs/zpool.d/phy_negotiated_linkrate
+etc/zfs/zpool.d/phy_reset_problem_count
+etc/zfs/zpool.d/phy_running_disparity_error_count
+etc/zfs/zpool.d/phy_topo
+etc/zfs/zpool.d/phy_total_errors
 etc/zfs/zpool.d/pwr_cyc
 etc/zfs/zpool.d/r_proc
 etc/zfs/zpool.d/r_ucor
@@ -369,6 +382,19 @@ libexec/zfs/zpool.d/nonmed
 libexec/zfs/zpool.d/nvme_err
 libexec/zfs/zpool.d/off_ucor
 libexec/zfs/zpool.d/pend_sec
+libexec/zfs/zpool.d/phy
+libexec/zfs/zpool.d/phy_errors
+libexec/zfs/zpool.d/phy_invalid_dword_count
+libexec/zfs/zpool.d/phy_link
+libexec/zfs/zpool.d/phy_loss_of_dword_sync_count
+libexec/zfs/zpool.d/phy_maximum_linkrate
+libexec/zfs/zpool.d/phy_minimum_linkrate
+libexec/zfs/zpool.d/phy_name
+libexec/zfs/zpool.d/phy_negotiated_linkrate
+libexec/zfs/zpool.d/phy_reset_problem_count
+libexec/zfs/zpool.d/phy_running_disparity_error_count
+libexec/zfs/zpool.d/phy_topo
+libexec/zfs/zpool.d/phy_total_errors
 libexec/zfs/zpool.d/pwr_cyc
 libexec/zfs/zpool.d/r_proc
 libexec/zfs/zpool.d/r_ucor
@@ -592,6 +618,7 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/bin/file_check
 %%TESTS%%share/zfs/zfs-tests/bin/file_fadvise
 %%TESTS%%share/zfs/zfs-tests/bin/file_trunc
+%%TESTS%%share/zfs/zfs-tests/bin/file_unlink_fh
 %%TESTS%%share/zfs/zfs-tests/bin/file_write
 %%TESTS%%share/zfs/zfs-tests/bin/get_diff
 %%TESTS%%share/zfs/zfs-tests/bin/largest_file
@@ -619,6 +646,7 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/bin/suid_write_to_file
 %%TESTS%%share/zfs/zfs-tests/bin/threadsappend
 %%TESTS%%share/zfs/zfs-tests/bin/truncate_test
+%%TESTS%%share/zfs/zfs-tests/bin/zcp_support
 %%TESTS%%share/zfs/zfs-tests/bin/zfs_diff-socket
 %%TESTS%%share/zfs/zfs-tests/callbacks/zfs_dbgmsg.ksh
 %%TESTS%%share/zfs/zfs-tests/callbacks/zfs_dmesg.ksh
@@ -734,6 +762,7 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/block_cloning/block_cloning_lwb_buffer_overflow.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/block_cloning/block_cloning_replay.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/block_cloning/block_cloning_replay_encrypted.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/block_cloning/block_cloning_resilver_free.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/block_cloning/block_cloning_rlimit_fsize.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/block_cloning/cleanup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/block_cloning/setup.ksh
@@ -1113,6 +1142,7 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zfs_mount/zfs_multi_mount.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zfs_program/cleanup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zfs_program/setup.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zfs_program/zfs_channel_program_support.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zfs_program/zfs_program_json.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zfs_promote/cleanup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zfs_promote/setup.ksh
@@ -1193,6 +1223,8 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zfs_rewrite/setup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zfs_rewrite/zfs_rewrite.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zfs_rewrite/zfs_rewrite_physical.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zfs_rewrite/zfs_rewrite_skip_clone.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zfs_rewrite/zfs_rewrite_skip_snapshot.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zfs_rollback/cleanup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zfs_rollback/setup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zfs_rollback/zfs_rollback.cfg
@@ -1497,8 +1529,10 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zpool_import/import_devices_missing.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zpool_import/import_log_missing.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zpool_import/import_paths_changed.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zpool_import/import_relax_metadata_damaged.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zpool_import/import_rewind_config_changed.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zpool_import/import_rewind_device_replaced.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zpool_import/import_rewind_metadata_damaged.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zpool_import/setup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zpool_import/zpool_import.cfg
 %%TESTS%%share/zfs/zfs-tests/tests/functional/cli_root/zpool_import/zpool_import.kshlib
@@ -1909,7 +1943,9 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/dedup/dedup_legacy_create.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/dedup/dedup_legacy_fdt_mixed.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/dedup/dedup_legacy_fdt_upgrade.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/dedup/dedup_legacy_gang.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/dedup/dedup_legacy_import.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/dedup/dedup_log_zdb_leak.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/dedup/dedup_prune.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/dedup/dedup_prune_leak.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/dedup/dedup_quota.ksh
@@ -2048,6 +2084,7 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/fault/setup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/fault/suspend_on_probe_errors.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/fault/suspend_resume_single.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/fault/suspend_txg_sync_idle.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/fault/zpool_status_-s.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/features/async_destroy/async_destroy_001_pos.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/features/async_destroy/cleanup.ksh
@@ -2265,6 +2302,7 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/mmp/setup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/mount/cleanup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/mount/mount_loopback.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/mount/mount_null_source.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/mount/setup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/mount/umount_001.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/mount/umount_unlinked_drain.ksh
@@ -2363,6 +2401,7 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/projectquota/projectid_001_pos.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/projectquota/projectid_002_pos.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/projectquota/projectid_003_pos.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/projectquota/projectid_004_pos.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/projectquota/projectquota.cfg
 %%TESTS%%share/zfs/zfs-tests/tests/functional/projectquota/projectquota_001_pos.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/projectquota/projectquota_002_pos.ksh
@@ -2395,9 +2434,14 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/quota/quota_005_pos.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/quota/quota_006_neg.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/quota/setup.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/blockfiles/raidz_dedup_overrun-0.dat.bz2
+%%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/blockfiles/raidz_dedup_overrun-1.dat.bz2
+%%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/blockfiles/raidz_dedup_overrun-2.dat.bz2
+%%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/blockfiles/raidz_dedup_overrun-3.dat.bz2
 %%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/cleanup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/raidz_001_neg.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/raidz_002_pos.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/raidz_dedup_overrun.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/raidz_expand_001_pos.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/raidz_expand_002_pos.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/raidz_expand_003_neg.ksh
@@ -2406,6 +2450,8 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/raidz_expand_005_pos.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/raidz_expand_006_neg.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/raidz_expand_007_neg.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/raidz_expand_008_pos.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/raidz_zinject.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/raidz/setup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/redacted_send/cleanup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/redacted_send/redacted.cfg
@@ -2477,6 +2523,7 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/removal/removal_cancel.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/removal/removal_check_space.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/removal/removal_condense_export.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/removal/removal_indirect_class.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/removal/removal_multiple_indirection.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/removal/removal_nopwrite.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/removal/removal_remap_deadlists.ksh
@@ -2500,6 +2547,7 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/removal/removal_with_snapshot.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/removal/removal_with_write.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/removal/removal_with_zdb.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/removal/removal_with_zil.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/removal/remove_attach_mirror.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/removal/remove_expanded.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/removal/remove_indirect.ksh
@@ -2675,6 +2723,11 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/slog/slog_016_pos.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/slog/slog_replay_fs_001.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/slog/slog_replay_fs_002.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/slog/slog_replay_fs_split_truncate.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/slog/slog_replay_fs_split_write.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/slog/slog_replay_lwb_error.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/slog/slog_replay_volume_split_boundary.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/slog/slog_replay_volume_split_write.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/slog/slog_replay_volume.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/snapshot/cleanup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/snapshot/clone_001_pos.ksh
@@ -2682,6 +2735,7 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/snapshot/rollback_002_pos.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/snapshot/rollback_003_pos.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/snapshot/setup.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/snapshot/snapdir_statfs_fsid.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/snapshot/snapshot.cfg
 %%TESTS%%share/zfs/zfs-tests/tests/functional/snapshot/snapshot_001_pos.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/snapshot/snapshot_002_pos.ksh
@@ -2726,6 +2780,9 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/suid/suid_write_to_suid_sgid.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/suid/suid_write_zil_replay.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/syncfs/syncfs_suspend.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/test_runner/test_runner_report.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/test_runner/test_runner_rerun.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/test_runner/test_runner_selection.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/trim/autotrim_config.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/trim/autotrim_integrity.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/trim/autotrim_trim_integrity.ksh
@@ -2749,6 +2806,9 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/upgrade/upgrade_projectquota_002_pos.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/upgrade/upgrade_readonly_pool.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/upgrade/upgrade_userobj_001_pos.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/unlink/cleanup.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/unlink/setup.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/unlink/unlinked_fh_accessible.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/user_namespace/cleanup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/user_namespace/setup.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/user_namespace/user_namespace.cfg
@@ -2802,6 +2862,7 @@ share/zfs/compatibility.d/zol-0.8
 %%TESTS%%share/zfs/zfs-tests/tests/functional/userquota/userspace_005_pos.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/userquota/userspace_encrypted.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/userquota/userspace_encrypted_13709.ksh
+%%TESTS%%share/zfs/zfs-tests/tests/functional/userquota/userspace_send_encrypted_changes.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/userquota/userspace_send_encrypted.ksh
 %%TESTS%%share/zfs/zfs-tests/tests/functional/vdev_disk/page_alignment
 %%TESTS%%share/zfs/zfs-tests/tests/functional/vdev_zaps/cleanup.ksh
