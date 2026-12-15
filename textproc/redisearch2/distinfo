@@ -1,6 +1,6 @@
-TIMESTAMP = 1797092363
-SHA256 (RediSearch-RediSearch-v2.10.28_GH0.tar.gz) = 29cf9eff88d5c1ab5eef76ad783e5bc54783f928ea3fd8849be8004fa92b3c16
-SIZE (RediSearch-RediSearch-v2.10.28_GH0.tar.gz) = 4819398
+TIMESTAMP = 1797329453
+SHA256 (RediSearch-RediSearch-v2.10.29_GH0.tar.gz) = 4625937f4ad8bc762de62047b4ca192b4742bc4296ff7798cc4accdac567d99b
+SIZE (RediSearch-RediSearch-v2.10.29_GH0.tar.gz) = 4826999
 SHA256 (RedisAI-VectorSimilarity-bcc4d67_GH0.tar.gz) = e3b0d9e7a128825343f8831ff78c8bd3b062fe694ffba42d4517f29d102baea5
 SIZE (RedisAI-VectorSimilarity-bcc4d67_GH0.tar.gz) = 406300
 SHA256 (redis-hiredis-1387948_GH0.tar.gz) = 0086f661ae4137497dd4b89f43770ceb1ae3c88b7f3bd411369d1b27a55f47df
