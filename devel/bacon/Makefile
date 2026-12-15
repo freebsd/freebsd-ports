@@ -1,7 +1,6 @@
 PORTNAME=	bacon
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.26.0
-PORTREVISION=	2
+DISTVERSION=	3.27.0
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -54,7 +53,7 @@ CARGO_CRATES=	aho-corasick-1.1.5 \
 		cfg_aliases-0.2.2 \
 		chrono-0.4.45 \
 		clap-4.6.6 \
-		clap-help-1.6.0 \
+		clap-help-1.7.0 \
 		clap_builder-4.6.6 \
 		clap_complete-4.6.9 \
 		clap_derive-4.6.4 \
