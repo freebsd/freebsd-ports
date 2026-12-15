@@ -23,7 +23,7 @@ ONLY_FOR_ARCHS=	aarch64 amd64
 USES=		linux:rl9
 USE_LINUX=	base
 
-CONFLICTS_INSTALL=	libslang2
+CONFLICTS_INSTALL=	libslang2 slang
 
 NO_BUILD=	yes
 NO_WRKSUBDIR=	yes
