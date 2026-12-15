@@ -1,7 +1,6 @@
 PORTNAME=	rash
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.1.1
-PORTREVISION=	1
+DISTVERSION=	3.1.2
 CATEGORIES=	misc
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -39,31 +38,31 @@ CARGO_CRATES=	adler2-2.0.1 \
 		async-trait-0.1.89 \
 		atomic-waker-1.1.2 \
 		autocfg-1.5.1 \
-		aws-config-1.13.4 \
-		aws-credential-types-1.3.1 \
+		aws-config-1.14.0 \
+		aws-credential-types-1.3.2 \
 		aws-lc-rs-1.18.1 \
 		aws-lc-sys-0.45.0 \
-		aws-runtime-1.10.4 \
-		aws-sdk-s3-1.163.0 \
-		aws-sdk-sso-1.123.0 \
-		aws-sdk-ssooidc-1.125.0 \
-		aws-sdk-sts-1.129.0 \
-		aws-sigv4-1.6.6 \
+		aws-runtime-1.11.0 \
+		aws-sdk-s3-1.165.0 \
+		aws-sdk-sso-1.124.0 \
+		aws-sdk-ssooidc-1.126.0 \
+		aws-sdk-sts-1.132.0 \
+		aws-sigv4-1.7.0 \
 		aws-smithy-async-1.3.1 \
-		aws-smithy-checksums-0.65.1 \
+		aws-smithy-checksums-0.65.2 \
 		aws-smithy-eventstream-0.61.6 \
 		aws-smithy-http-0.64.3 \
-		aws-smithy-http-client-1.5.3 \
-		aws-smithy-json-0.65.1 \
+		aws-smithy-http-client-1.6.0 \
+		aws-smithy-json-0.65.2 \
 		aws-smithy-observability-0.3.1 \
-		aws-smithy-query-0.64.0 \
-		aws-smithy-runtime-1.16.4 \
-		aws-smithy-runtime-api-1.22.1 \
+		aws-smithy-query-0.64.1 \
+		aws-smithy-runtime-1.17.0 \
+		aws-smithy-runtime-api-1.22.2 \
 		aws-smithy-runtime-api-macros-1.2.0 \
-		aws-smithy-schema-1.2.0 \
-		aws-smithy-types-1.9.5 \
-		aws-smithy-xml-0.64.1 \
-		aws-types-1.7.0 \
+		aws-smithy-schema-1.3.0 \
+		aws-smithy-types-1.10.0 \
+		aws-smithy-xml-0.64.2 \
+		aws-types-1.8.0 \
 		base16ct-1.0.0 \
 		base64-0.22.1 \
 		base64-0.23.1 \
@@ -91,7 +90,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		cfg-if-1.0.4 \
 		cfg_aliases-0.2.2 \
 		chacha20-0.10.1 \
-		chrono-0.4.45 \
+		chrono-0.4.46 \
 		ciborium-0.2.2 \
 		ciborium-io-0.2.2 \
 		ciborium-ll-0.2.2 \
@@ -105,7 +104,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		colorchoice-1.0.5 \
 		colored-2.2.0 \
 		combine-4.6.8 \
-		console-0.16.6 \
+		console-0.16.8 \
 		const-oid-0.10.2 \
 		constant_time_eq-0.6.1 \
 		core-foundation-0.10.1 \
@@ -163,7 +162,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		embedded-io-0.6.1 \
 		encode_unicode-1.0.0 \
 		env_filter-2.0.0 \
-		env_logger-0.11.12 \
+		env_logger-0.11.13 \
 		equivalent-1.0.2 \
 		errno-0.3.14 \
 		fastrand-2.4.1 \
@@ -193,7 +192,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		glob-0.3.4 \
 		globset-0.4.22 \
 		group-0.14.0 \
-		h2-0.3.27 \
 		h2-0.4.15 \
 		half-2.7.1 \
 		handlebars-6.4.2 \
@@ -204,17 +202,12 @@ CARGO_CRATES=	adler2-2.0.1 \
 		hex-0.4.3 \
 		hmac-0.13.0 \
 		html5ever-0.39.0 \
-		http-0.2.12 \
 		http-1.4.2 \
-		http-body-0.4.6 \
 		http-body-1.0.1 \
 		http-body-util-0.1.3 \
 		httparse-1.10.1 \
-		httpdate-1.0.3 \
 		hybrid-array-0.4.13 \
-		hyper-0.14.32 \
 		hyper-1.10.1 \
-		hyper-rustls-0.24.2 \
 		hyper-rustls-0.27.9 \
 		hyper-util-0.1.20 \
 		iana-time-zone-0.1.65 \
@@ -231,8 +224,8 @@ CARGO_CRATES=	adler2-2.0.1 \
 		idna_adapter-1.2.2 \
 		ignore-0.4.35 \
 		indexmap-1.9.3 \
-		indexmap-2.14.0 \
-		ipc-channel-0.23.1 \
+		indexmap-2.14.2 \
+		ipc-channel-0.23.2 \
 		ipnet-2.12.0 \
 		is-terminal-0.4.17 \
 		is_terminal_polyfill-1.70.2 \
@@ -348,15 +341,15 @@ CARGO_CRATES=	adler2-2.0.1 \
 		r-efi-6.0.0 \
 		radium-0.7.0 \
 		rand-0.8.6 \
-		rand-0.10.4 \
+		rand-0.10.5 \
 		rand_chacha-0.3.1 \
 		rand_core-0.6.4 \
 		rand_core-0.10.1 \
 		rand_pcg-0.10.2 \
 		rayon-1.12.0 \
 		rayon-core-1.13.0 \
-		rcgen-0.14.10 \
-		redis-1.8.3 \
+		rcgen-0.14.12 \
+		redis-1.8.5 \
 		redox_syscall-0.5.18 \
 		redox_users-0.4.6 \
 		redox_users-0.5.2 \
@@ -382,14 +375,12 @@ CARGO_CRATES=	adler2-2.0.1 \
 		rustify-0.7.0 \
 		rustify_derive-0.5.5 \
 		rustix-1.1.6 \
-		rustls-0.21.12 \
 		rustls-0.23.45 \
 		rustls-native-certs-0.8.4 \
 		rustls-pemfile-2.2.0 \
 		rustls-pki-types-1.15.0 \
 		rustls-platform-verifier-0.7.0 \
 		rustls-platform-verifier-android-0.1.1 \
-		rustls-webpki-0.101.7 \
 		rustls-webpki-0.102.8 \
 		rustls-webpki-0.103.15 \
 		rustversion-1.0.23 \
@@ -400,18 +391,17 @@ CARGO_CRATES=	adler2-2.0.1 \
 		schemars-1.2.3 \
 		schemars_derive-1.2.3 \
 		scopeguard-1.2.0 \
-		sct-0.7.1 \
 		seahash-4.1.0 \
 		sec1-0.8.1 \
 		secstr-0.5.1 \
 		security-framework-3.7.0 \
 		security-framework-sys-2.17.0 \
 		semver-1.0.28 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
+		serde-1.0.230 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
 		serde_derive_internals-0.30.0 \
-		serde_json-1.0.154 \
+		serde_json-1.0.157 \
 		serde_norway-0.9.42 \
 		serde_spanned-1.1.1 \
 		serde_urlencoded-0.7.1 \
@@ -430,11 +420,10 @@ CARGO_CRATES=	adler2-2.0.1 \
 		simd-adler32-0.3.9 \
 		simd_cesu8-1.1.1 \
 		simdutf8-0.1.5 \
-		similar-3.2.1 \
+		similar-3.3.0 \
 		siphasher-1.0.3 \
 		slab-0.4.12 \
 		smallvec-1.15.2 \
-		socket2-0.5.10 \
 		socket2-0.6.4 \
 		spin-0.9.8 \
 		spin-0.10.0 \
@@ -470,7 +459,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		tinyvec_macros-0.1.1 \
 		tokio-1.52.3 \
 		tokio-macros-2.7.0 \
-		tokio-rustls-0.24.1 \
 		tokio-rustls-0.26.4 \
 		tokio-stream-0.1.18 \
 		tokio-util-0.7.18 \
@@ -504,13 +492,13 @@ CARGO_CRATES=	adler2-2.0.1 \
 		utf8-width-0.1.9 \
 		utf8_iter-1.0.4 \
 		utf8parse-0.2.2 \
-		uuid-0.8.2 \
 		uuid-1.29.3 \
 		vaultrs-0.8.0 \
 		version-compare-0.2.1 \
 		version_check-0.9.5 \
 		vsimd-0.8.0 \
 		walkdir-2.5.1 \
+		walkdir-3.1.1 \
 		want-0.3.1 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
 		wasm-bindgen-0.2.126 \
@@ -534,6 +522,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		windows-implement-0.60.2 \
 		windows-interface-0.59.3 \
 		windows-link-0.2.1 \
+		windows-link-0.101.0 \
 		windows-numerics-0.3.1 \
 		windows-result-0.4.1 \
 		windows-strings-0.5.1 \
