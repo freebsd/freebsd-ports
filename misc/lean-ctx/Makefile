@@ -1,7 +1,6 @@
 PORTNAME=	lean-ctx
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.12.17
-PORTREVISION=	1
+DISTVERSION=	3.12.20
 CATEGORIES=	misc # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -148,7 +147,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		dunce-1.0.5 \
 		dyn-clone-1.0.20 \
 		ecb-0.1.2 \
-		ecdsa-0.17.0 \
+		ecdsa-0.17.1 \
 		ed25519-2.2.3 \
 		ed25519-dalek-2.2.0 \
 		either-1.17.0 \
