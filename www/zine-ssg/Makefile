@@ -25,8 +25,6 @@ PLIST_FILES=	bin/zine
 
 .include <bsd.port.pre.mk>
 
-PATCH_WRKSRC=    ${WRKDIR}
-
 # zine uses snapshot testing that leans heavily on git.
 # The build is in fact going to delete some files to ensure they are recreated the same.
 # It counts on git detecting no change. That means we must tar off the tests after
