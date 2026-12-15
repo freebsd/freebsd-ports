@@ -217,6 +217,7 @@
     SUBDIR += mailslurper
     SUBDIR += mailutils
     SUBDIR += mailx
+    SUBDIR += mailyzer
     SUBDIR += mairix
     SUBDIR += mb2md
     SUBDIR += mbar
