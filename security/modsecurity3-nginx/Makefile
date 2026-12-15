@@ -1,6 +1,6 @@
 PORTNAME=	modsecurity3-nginx
-DISTVERSION=	1.0.4.20260926
-PORTREVISION=	4
+DISTVERSIONPREFIX=	v
+DISTVERSION=	1.0.5
 CATEGORIES=	security www
 MASTER_SITES=	https://nginx.org/download/
 DISTFILES=	${_NGINX_DISTNAME}${EXTRACT_SUFX}
@@ -18,7 +18,7 @@ LIB_DEPENDS=	libmodsecurity.so:security/modsecurity3
 
 USES=		compiler:c11
 USE_GITHUB=	nodefault
-GH_TUPLE=	owasp-modsecurity:ModSecurity-nginx:b7cf44e:modsecurity3
+GH_TUPLE=	owasp-modsecurity:ModSecurity-nginx:v1.0.5:modsecurity3
 
 HAS_CONFIGURE=	yes
 # Most arguments should be derived from www/nginx's Makefile to be in sync
