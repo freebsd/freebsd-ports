@@ -1057,7 +1057,7 @@ kde-phonon-mpv_PORT=	multimedia/phonon-mpv
 kde-phonon-mpv_PATH=	${QT_PLUGINDIR}/phonon4${_QT_RELNAME}_backend/phonon_mpv_${_QT_RELNAME}.so
 kde-phonon-mpv_TYPE=	run
 
-kde-phonon-vlc_PORT=	multimedia/phonon-vlc@${_QT_RELNAME}
+kde-phonon-vlc_PORT=	multimedia/phonon-vlc
 kde-phonon-vlc_PATH=	${QT_PLUGINDIR}/phonon4${_QT_RELNAME}_backend/phonon_vlc_${_QT_RELNAME}.so
 kde-phonon-vlc_TYPE=	run
 
