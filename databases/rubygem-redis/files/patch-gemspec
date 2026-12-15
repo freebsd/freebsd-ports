@@ -1,0 +1,10 @@
+--- redis.gemspec.orig	2026-12-13 16:52:59 UTC
++++ redis.gemspec
+@@ -21,6 +21,6 @@ Gem::Specification.new do |s|
+ 
+   s.specification_version = 4
+ 
+-  s.add_runtime_dependency(%q<redis-client>.freeze, ["= 0.31.0".freeze])
++  s.add_runtime_dependency(%q<redis-client>.freeze, [">= 0.31.0".freeze])
+ end
+ 
