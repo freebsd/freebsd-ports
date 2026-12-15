@@ -1,6 +1,6 @@
 PORTNAME=	lean4
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.36.0
+DISTVERSION=	4.37.0
 CATEGORIES=	math lang devel # lean4 is primarily a math theorem prover, but it is also a language and a development environment
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -30,7 +30,7 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	leanprover
 GH_TUPLE=	microsoft:mimalloc:v3.4.5:mimalloc/cmake/mimalloc/src/mimalloc \
 		Kha:lean4lean:lean4-bundle-4.35:lean4lean/ext/lean4lean \
-		arminbiere:cadical:rel-2.1.2:cadical/cadical
+		arminbiere:cadical:rel-3.0.1:cadical/cadical
 
 CFLAGS+=	-fPIC
 CXXFLAGS+=	-fPIC
@@ -128,5 +128,6 @@ post-install:
 # tests as of 4.34.1: 99% tests passed, 1 tests failed out of 4068: the 2 months old test cacheTransfer/test.sh fails, see https://github.com/leanprover/lean4/issues/15335
 # tests as of 4.35.0: 99% tests passed, 2 tests failed out of 4218: same cacheTransfer/test.sh failure, pkg/float failure
 # tests as of 4.36.0: 99% tests passed, 2 tests failed out of 4568: cacheTransfer/test.sh, ltarStable/test.sh fail
+# tests as of 4.37.0: 99% tests passed, 6 tests failed out of 4956
 
 .include <bsd.port.mk>

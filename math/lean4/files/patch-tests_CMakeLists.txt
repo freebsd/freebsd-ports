@@ -7,7 +7,7 @@
 
 -- Disable the lint.py test because it calls git to find the list of tracked files to lint.
 
---- tests/CMakeLists.txt.orig	2026-10-12 15:51:15 UTC
+--- tests/CMakeLists.txt.orig	2026-12-14 17:50:07 UTC
 +++ tests/CMakeLists.txt
 @@ -31,6 +31,13 @@ string(APPEND TEST_VARS " SCRIPT_DIR='${MANGLED_SOURCE
  string(APPEND TEST_VARS " BUILD_DIR='${MANGLED_BINARY_DIR}'")
@@ -36,7 +36,7 @@
  set(WITH_TEST_ENV "${CMAKE_CURRENT_SOURCE_DIR}/with_stage${STAGE}_test_env.sh")
  set(WITH_BENCH_ENV "${CMAKE_CURRENT_SOURCE_DIR}/with_stage${STAGE}_bench_env.sh")
  
-@@ -313,7 +326,7 @@ endforeach(T)
+@@ -314,7 +327,7 @@ endforeach(T)
  endforeach(T)
  
  # Lint test suite and parts of the repository.
@@ -44,4 +44,4 @@
 +#add_test(NAME lint.py COMMAND python3 lint.py WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
  
  add_test_pile(../doc/examples *.lean)
- add_test_pile(compile *.lean BENCH PART2)
+ add_test_pile(async/compile *.lean BENCH PART2)
