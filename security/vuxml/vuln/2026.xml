@@ -1,3 +1,62 @@
+  <vuln vid="a03ff7a2-f7e4-11f1-9f41-4528bf872a3a">
+    <topic>Stalwart -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>stalwart</name>
+	<range><lt>1.3.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Stalwart 1.3.0 changelog reports:</p>
+	<blockquote cite="https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.0">
+	  <ul>
+	    <li>An RSVP link only updates the attendee's copy organized by
+	      the link's organizer, not another event with the same
+	      UID.</li>
+	    <li>EventSource, WebSocket and push subscription notifications
+	      only cover data types the app password or API key may
+	      read.</li>
+	    <li>A WebSocket is closed when the account's group memberships
+	      or permissions change, so a removed member stops receiving
+	      the group's push notifications.</li>
+	    <li>Sharing: a mailbox sharee can no longer grant rights it
+	      does not hold itself, over JMAP Mailbox/set or IMAP
+	      SETACL.</li>
+	    <li>DMARC uses the author domain a mail client shows: a control
+	      character in a From address makes it invalid, a comment or
+	      folded line inside the domain no longer cuts it short, and
+	      unauthenticated messages whose From gives no valid author
+	      domain are rejected.</li>
+	    <li>COPY of a whole calendar and MOVE of an event into another
+	      account apply the hidden attendees view, as a single event
+	      COPY already did.</li>
+	    <li>The acl-principal-prop-set REPORT requires the collection's
+	      PROPFIND permission.</li>
+	    <li>A PUT that fails with 412 only returns the stored resource
+	      for Prefer: return=representation when the caller may read
+	      it.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-9p88-m4rm-chmq</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-qx7r-2j72-4q9f</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-595p-p23g-vmww</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-ghcg-xp2h-7pw4</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-38gc-j5wg-226f</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-j8q8-7gp2-3fvx</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-whgm-9wf9-v2hh</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-qwhw-69fg-jr4w</url>
+      <url>https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.0</url>
+    </references>
+    <dates>
+      <discovery>2026-12-14</discovery>
+      <entry>2026-12-14</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="2cfef148-f7fa-11f1-9dbd-771f9ab30480">
     <topic>miniupnpd -- Divide by zero in SSDP M-SEARCH handling</topic>
     <affects>
