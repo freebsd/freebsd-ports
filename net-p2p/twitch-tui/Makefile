@@ -1,7 +1,7 @@
 PORTNAME=	twitch-tui
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.0.0
-PORTREVISION=	1
+DISTVERSION=	3.0.3
+PORTREVISION=	0
 CATEGORIES=	net-p2p
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -56,6 +56,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		block-buffer-0.10.4 \
 		bon-3.9.3 \
 		bon-macros-3.9.3 \
+		bs58-0.5.1 \
 		built-0.8.0 \
 		bumpalo-3.20.3 \
 		by_address-1.2.1 \
@@ -96,10 +97,13 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		csscolorparser-0.6.2 \
 		darling-0.20.11 \
 		darling-0.21.3 \
+		darling-0.23.0 \
 		darling_core-0.20.11 \
 		darling_core-0.21.3 \
+		darling_core-0.23.0 \
 		darling_macro-0.20.11 \
 		darling_macro-0.21.3 \
+		darling_macro-0.23.0 \
 		data-encoding-2.11.1 \
 		deltae-0.3.2 \
 		deranged-0.5.8 \
@@ -355,8 +359,8 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		serde_json-1.0.151 \
 		serde_spanned-0.6.9 \
 		serde_urlencoded-0.7.1 \
-		serde_with-3.17.0 \
-		serde_with_macros-3.17.0 \
+		serde_with-3.21.0 \
+		serde_with_macros-3.21.0 \
 		sha1-0.10.7 \
 		sha2-0.10.9 \
 		sharded-slab-0.1.7 \
@@ -404,6 +408,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		time-core-0.1.9 \
 		time-macros-0.2.32 \
 		tinystr-0.8.4 \
+		tinyvec-1.13.3 \
 		tokio-1.53.1 \
 		tokio-macros-2.7.2 \
 		tokio-native-tls-0.3.1 \
