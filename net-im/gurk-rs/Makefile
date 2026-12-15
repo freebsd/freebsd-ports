@@ -18,6 +18,9 @@ LIB_DEPENDS=	libsqlcipher.so:databases/sqlcipher
 USES=		cargo perl5 ssl
 USE_PERL5=	build
 
+DEPRECATED=	build fails with rust 1.100.1
+EXPIRATION_DATE=2027-03-31
+
 USE_GITHUB=	yes
 GH_ACCOUNT=	boxdot
 
