@@ -4,7 +4,7 @@ CATEGORIES=	science
 MASTER_SITES=	https://web.cels.anl.gov/projects/petsc/download/release-snapshots/:petsc \
 		http://slepc.upv.es/download/distrib/:slepc
 DISTFILES=	petsc-${PORTVERSION}${EXTRACT_SUFX}:petsc \
-		slepc-${PORTVERSION}${EXTRACT_SUFX}:slepc
+		slepc-${SLEPC_VER}${EXTRACT_SUFX}:slepc
 EXTRACT_ONLY=	petsc-${PORTVERSION}${EXTRACT_SUFX}
 
 MAINTAINER=	thierry@FreeBSD.org
@@ -43,7 +43,7 @@ CONFIGURE_ARGS=	--with-shared-libraries=1 \
 		--with-mpi-dir=${MPI_HOME} \
 		--with-python=1	\
 		--with-python-pkg-config=${LOCALBASE}/libdata/pkgconfig \
-		--download-slepc=${WRKDIR}/slepc-${PORTVERSION}${EXTRACT_SUFX} \
+		--download-slepc=${WRKDIR}/slepc-${SLEPC_VER}${EXTRACT_SUFX} \
 		--with-blaslapack=1 \
 		--with-hpddm=1 \
 		--with-hpddm-include=${LOCALBASE}/include/HPDDM \
@@ -76,7 +76,7 @@ PLIST_SUB+=	NODEBUG="" DEBUG="@comment "
 
 MAKEFILE=	makefile
 
-SLEPC_WRKSRC=	${WRKSRC}/${PETSC_ARCH}/externalpackages/slepc-${PORTVERSION}
+SLEPC_WRKSRC=	${WRKSRC}/${PETSC_ARCH}/externalpackages/slepc-${SLEPC_VER}
 SLEPC_ENV=	SLEPC_DIR=${SLEPC_WRKSRC} PETSC_DIR=${WRKSRC} PETSC_ARCH=${PETSC_ARCH}
 
 LIBS=		${BLASLIB} ${MPI_LIBS}
@@ -86,7 +86,7 @@ BINARY_ALIAS=	python=${PYTHON_CMD}
 PLIST_FILES=	lib/libhpddm_petsc.so lib/libhpddm_petsc.so.0
 
 pre-configure:
-	${CP} ${DISTDIR}/slepc-${PORTVERSION}${EXTRACT_SUFX} ${WRKDIR}
+	${CP} ${DISTDIR}/slepc-${SLEPC_VER}${EXTRACT_SUFX} ${WRKDIR}
 
 post-build:
 	# Build SLEPc while respecting DESTDIR
@@ -111,4 +111,5 @@ post-install:
 		${LN} -sf libhpddm_petsc.so.0 ${STAGEDIR}${PREFIX}/lib/libhpddm_petsc.so)
 
 .include <../../science/PETSc/Makefile.version>
+.include <../../math/slepc/Makefile.version>
 .include <bsd.port.mk>
