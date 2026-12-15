@@ -8,6 +8,7 @@
 %%WWWDIR%%/www/index.php
 %%WWWDIR%%/www/package.php
 %%WWWDIR%%/www/packages.php
+%%WWWDIR%%/www/repo.php
 %%WWWDIR%%/www/repos.php
 %%WWWDIR%%/www/samdrucker.css
 %%WWWDIR%%/www/samdrucker.js
