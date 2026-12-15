@@ -4,6 +4,7 @@
 %%SITE_PERL%%/Data/Frame/Column/Helper.pm
 %%SITE_PERL%%/Data/Frame/Examples.pm
 %%SITE_PERL%%/Data/Frame/IO/CSV.pm
+%%SITE_PERL%%/Data/Frame/IO/Columnar.pm
 %%SITE_PERL%%/Data/Frame/Indexer.pm
 %%SITE_PERL%%/Data/Frame/Indexer/Integer.pm
 %%SITE_PERL%%/Data/Frame/Indexer/Label.pm
@@ -42,6 +43,7 @@
 %%PERL5_MAN3%%/Data::Frame::Column::Helper.3.gz
 %%PERL5_MAN3%%/Data::Frame::Examples.3.gz
 %%PERL5_MAN3%%/Data::Frame::IO::CSV.3.gz
+%%PERL5_MAN3%%/Data::Frame::IO::Columnar.3.gz
 %%PERL5_MAN3%%/Data::Frame::Indexer.3.gz
 %%PERL5_MAN3%%/Data::Frame::Indexer::Integer.3.gz
 %%PERL5_MAN3%%/Data::Frame::Indexer::Label.3.gz
