@@ -1,5 +1,5 @@
-TIMESTAMP = 1794420984
-SHA256 (go/net_mihomo/mihomo-v1.19.34/v1.19.34.mod) = 83ca6bf0ac01be6e27d867bce5e2cd88545e0109569f80918943a1a74ffae2cf
-SIZE (go/net_mihomo/mihomo-v1.19.34/v1.19.34.mod) = 7290
-SHA256 (go/net_mihomo/mihomo-v1.19.34/v1.19.34.zip) = 4db7532b3338a4c1a249a24f3b456a6374b05fac158b6997dd5364c27afc9dca
-SIZE (go/net_mihomo/mihomo-v1.19.34/v1.19.34.zip) = 1781806
+TIMESTAMP = 1797346578
+SHA256 (go/net_mihomo/mihomo-v1.19.35/v1.19.35.mod) = bff3a326039935c835d3c19716fd561255f077ee2d0075030adb1549129a3d05
+SIZE (go/net_mihomo/mihomo-v1.19.35/v1.19.35.mod) = 7290
+SHA256 (go/net_mihomo/mihomo-v1.19.35/v1.19.35.zip) = 1a131d6580b0346aea793843bae68cd8a75fc9e50883c2cb13cc3eb1874cc9ca
+SIZE (go/net_mihomo/mihomo-v1.19.35/v1.19.35.zip) = 1790322
