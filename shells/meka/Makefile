@@ -10,6 +10,8 @@ WWW=		https://docs.meka.so/ \
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+BROKEN_i386=	compilation fails: rustc-LLVM ERROR: out of memory
+
 LIB_DEPENDS=	libzstd.so:archivers/zstd
 
 USES=		cargo
