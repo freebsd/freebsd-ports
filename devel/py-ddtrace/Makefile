@@ -29,6 +29,8 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}bytecode>=0.17.0<1:devel/py-bytecode@${PY_FL
 USES=		cargo cmake:indirect compiler:c++17-lang python shebangfix
 USE_PYTHON=	autoplist concurrent cython pep517
 
+BROKEN=		build fails with rust 1.100.1
+
 CARGO_BUILD=	no
 CARGO_CARGOLOCK=${WRKSRC}/src/native/Cargo.lock
 CARGO_CARGOTOML=${WRKSRC}/src/native/Cargo.toml
