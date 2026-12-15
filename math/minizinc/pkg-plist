@@ -6,14 +6,12 @@ include/minizinc/_thirdparty/gurobi_interface.h
 include/minizinc/_thirdparty/highs_interface.h
 include/minizinc/_thirdparty/miniz.h
 include/minizinc/_thirdparty/scip_interface.h
-include/minizinc/_thirdparty/tree_sitter/api.h
 include/minizinc/_thirdparty/xpress_interface.h
 include/minizinc/algorithms/min_cut.h
 include/minizinc/ast.hh
 include/minizinc/ast.hpp
 include/minizinc/astexception.hh
 include/minizinc/astiterator.hh
-include/minizinc/astmap.hh
 include/minizinc/aststring.hh
 include/minizinc/astvec.hh
 include/minizinc/blackbox.hh
@@ -27,13 +25,15 @@ include/minizinc/file_utils.hh
 include/minizinc/flat_exp.hh
 include/minizinc/flatten.hh
 include/minizinc/flatten_internal.hh
+include/minizinc/flatten_linear.hh
 include/minizinc/flattener.hh
-include/minizinc/gc.hh
 include/minizinc/hash.hh
 include/minizinc/htmlprinter.hh
 include/minizinc/interrupt.hh
 include/minizinc/iter.hh
 include/minizinc/json_parser.hh
+include/minizinc/library_bundle.hh
+include/minizinc/memory.hh
 include/minizinc/model.hh
 include/minizinc/optimize.hh
 include/minizinc/optimize_constraints.hh
@@ -86,8 +86,6 @@ include/minizinc/typecheck.hh
 include/minizinc/utils.hh
 include/minizinc/values.hh
 include/minizinc/warning.hh
-lib/cmake/libminizinc/FindGecode.cmake
-lib/cmake/libminizinc/FindMPFR.cmake
 lib/cmake/libminizinc/FindOsiCBC.cmake
 lib/cmake/libminizinc/libminizincConfig.cmake
 lib/cmake/libminizinc/libminizincConfigVersion.cmake
@@ -146,6 +144,7 @@ lib/libmzn.so
 %%DATADIR%%/chuffed_internal/values_sequences.mzn
 %%DATADIR%%/chuffed_internal/variables_interchange.mzn
 %%DATADIR%%/chuffed_internal/variables_sequences.mzn
+%%DATADIR%%/geas.lib.mzn
 %%DATADIR%%/geas/fzn_all_different_int.mzn
 %%DATADIR%%/geas/fzn_alldifferent_except_0.mzn
 %%DATADIR%%/geas/fzn_cumulative.mzn
@@ -156,6 +155,7 @@ lib/libmzn.so
 %%DATADIR%%/geas/fzn_value_precede_int.mzn
 %%DATADIR%%/geas/redefinitions-2.0.mzn
 %%DATADIR%%/geas/redefinitions.mzn
+%%DATADIR%%/gecode_presolver.lib.mzn
 %%DATADIR%%/gecode_presolver/fzn_all_different_int.mzn
 %%DATADIR%%/gecode_presolver/fzn_all_equal_int.mzn
 %%DATADIR%%/gecode_presolver/fzn_among.mzn
@@ -213,6 +213,7 @@ lib/libmzn.so
 %%DATADIR%%/gecode_presolver/precedence.mzn
 %%DATADIR%%/gecode_presolver/redefinitions-2.0.mzn
 %%DATADIR%%/gecode_presolver/redefinitions.mzn
+%%DATADIR%%/linear.lib.mzn
 %%DATADIR%%/linear/CHANGELOG.txt
 %%DATADIR%%/linear/domain_encodings.mzn
 %%DATADIR%%/linear/fzn_all_different_int.mzn
@@ -250,6 +251,7 @@ lib/libmzn.so
 %%DATADIR%%/linear/redefs_lin_reifs.mzn
 %%DATADIR%%/linear/subcircuit_wDummy.mzn
 %%DATADIR%%/solvers/chuffed_internal.msc
+%%DATADIR%%/std.lib.mzn
 %%DATADIR%%/std/all_different.mzn
 %%DATADIR%%/std/all_different_except.mzn
 %%DATADIR%%/std/all_different_except.mzn.deprecated.mzn
@@ -392,8 +394,10 @@ lib/libmzn.so
 %%DATADIR%%/std/fzn_all_disjoint.mzn
 %%DATADIR%%/std/fzn_all_disjoint_reif.mzn
 %%DATADIR%%/std/fzn_all_equal_int.mzn
+%%DATADIR%%/std/fzn_all_equal_int_opt.mzn
 %%DATADIR%%/std/fzn_all_equal_int_reif.mzn
 %%DATADIR%%/std/fzn_all_equal_set.mzn
+%%DATADIR%%/std/fzn_all_equal_set_opt.mzn
 %%DATADIR%%/std/fzn_all_equal_set_reif.mzn
 %%DATADIR%%/std/fzn_alldifferent_except.mzn
 %%DATADIR%%/std/fzn_alldifferent_except_0.mzn
@@ -645,6 +649,7 @@ lib/libmzn.so
 %%DATADIR%%/std/fzn_if_then_else_opt_bool.mzn
 %%DATADIR%%/std/fzn_if_then_else_opt_float.mzn
 %%DATADIR%%/std/fzn_if_then_else_opt_int.mzn
+%%DATADIR%%/std/fzn_if_then_else_opt_set.mzn
 %%DATADIR%%/std/fzn_if_then_else_partiality.mzn
 %%DATADIR%%/std/fzn_if_then_else_set.mzn
 %%DATADIR%%/std/fzn_if_then_else_var_bool.mzn
@@ -653,6 +658,7 @@ lib/libmzn.so
 %%DATADIR%%/std/fzn_if_then_else_var_opt_bool.mzn
 %%DATADIR%%/std/fzn_if_then_else_var_opt_float.mzn
 %%DATADIR%%/std/fzn_if_then_else_var_opt_int.mzn
+%%DATADIR%%/std/fzn_if_then_else_var_opt_set.mzn
 %%DATADIR%%/std/fzn_if_then_else_var_set.mzn
 %%DATADIR%%/std/fzn_increasing_bool.mzn
 %%DATADIR%%/std/fzn_increasing_bool_opt.mzn
