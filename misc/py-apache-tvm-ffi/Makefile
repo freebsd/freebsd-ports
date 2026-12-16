@@ -14,6 +14,8 @@ WWW=		https://tvm.apache.org/ffi/ \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+BROKEN_i386=	compilation fails: static assertion failed due to requirement 'sizeof(PyCustomAllocHeader) == 16'
+
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cython>=3.2.8:lang/cython@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}ninja>=1.11:devel/py-ninja@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}scikit-build-core>=0.10.0:devel/py-scikit-build-core@${PY_FLAVOR} \
