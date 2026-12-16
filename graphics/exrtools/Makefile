@@ -1,5 +1,6 @@
 PORTNAME=	exrtools
 DISTVERSION=	0.5
+PORTREVISION=	1
 CATEGORIES=	graphics
 MASTER_SITES=	http://scanline.ca/exrtools/ \
 		LOCAL/ehaupt
@@ -8,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Utilities for manipulating with HDR images in OpenEXR format
 WWW=		http://scanline.ca/exrtools/
 
-LICENSE=	GPLv2
+LICENSE=	MIT
 
 LIB_DEPENDS=	libImath.so:math/Imath \
 		libOpenEXR.so:graphics/openexr \
