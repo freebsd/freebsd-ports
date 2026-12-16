@@ -1,21 +1,23 @@
 -- Relax version requirements for dimod and meson-python to match versions available in the ports tree.
 
---- pyproject.toml.orig
+--- pyproject.toml.orig	2026-11-24 15:05:10 UTC
 +++ pyproject.toml
-@@ -2,9 +2,9 @@
+@@ -1,10 +1,10 @@ requires = [
+ [build-system]
  requires = [
      # Same as dependency-groups.build
-     "cython~=3.2.0",
+-    "cython~=3.2.0",
 -    "dimod==0.12.21", # oldest we support
 -    "meson~=1.12.0",  # latest as of November 2026
 -    "meson-python~=0.19.0",  # latest as of July 2026
++    "cython>=3.2.0",
 +    "dimod>=0.12.21", # oldest we support
 +    "meson>=1.9.0",  # latest as of November 2026
 +    "meson-python>=0.18.0",  # latest as of July 2026
      "ninja~=1.13.0",  # latest as of July 2026
  ]
  build-backend = "mesonpy"
-@@ -53,9 +53,9 @@
+@@ -53,9 +53,9 @@ build = [
  build = [
      # Same as build-system.requires
      "cython~=3.2.0",
