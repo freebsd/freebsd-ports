@@ -1,5 +1,5 @@
 PORTNAME=	conserver
-DISTVERSION=	8.3.0
+DISTVERSION=	8.4.2
 CATEGORIES=	comms
 MASTER_SITES=	https://github.com/bstansell/conserver/releases/download/v${DISTVERSION}/
 PKGNAMESUFFIX=	-com
