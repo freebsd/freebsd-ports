@@ -1,5 +1,5 @@
 PORTNAME=	sanitize
-PORTVERSION=	7.0.3
+PORTVERSION=	7.0.4
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 
