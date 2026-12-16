@@ -1,6 +1,6 @@
 PORTNAME=	odin2-synthesizer
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.4.1
+DISTVERSION=	2.4.2
 CATEGORIES=	audio multimedia
 
 MAINTAINER=	yuri@FreeBSD.org
