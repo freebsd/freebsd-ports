@@ -1,5 +1,5 @@
 PORTNAME=	cucumber-html-formatter
-PORTVERSION=	25.0.0
+PORTVERSION=	25.0.1
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 
