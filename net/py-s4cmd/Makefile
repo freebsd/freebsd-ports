@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Command line client for S3 storage
 WWW=		https://github.com/bloomreach/s4cmd
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}boto3>=1.3.1:www/py-boto3@${PY_FLAVOR} \

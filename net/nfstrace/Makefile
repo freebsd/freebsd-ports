@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	NFS and CIFS tracing/monitoring/capturing/analyzing tool
 WWW=		https://github.com/epam/nfstrace
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libjson-c.so:devel/json-c

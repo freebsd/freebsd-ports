@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	UPnP IGD discovery speed enhancer
 WWW=		http://miniupnp.free.fr/minissdpd.html
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 USES=		cpe gmake
 CPE_VENDOR=	miniupnp_project

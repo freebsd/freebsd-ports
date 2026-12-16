@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Pidgin plugin to prevent instant message spam
 WWW=		https://sourceforge.net/projects/pidgin-bs/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 LIB_DEPENDS=	libpurple.so:net-im/libpurple
 RUN_DEPENDS=	pidgin:net-im/pidgin

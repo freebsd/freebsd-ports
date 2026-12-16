@@ -11,7 +11,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Audio and video watermarking tool
 WWW=		https://github.com/swesterfeld/audiowmark
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	${LOCALBASE}/include/fftw3.h:math/fftw3

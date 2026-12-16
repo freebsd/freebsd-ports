@@ -6,7 +6,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Multicast DNS repeater to re-broadcast mDNS packets across interfaces
 WWW=		https://github.com/kennylevinsen/mdns-repeater/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	kennylevinsen

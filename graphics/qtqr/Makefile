@@ -11,7 +11,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	GUI that makes it easy to create and decode QR codes
 WWW=		https://launchpad.net/qr-tools
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENCE
 
 DEPRECATED=	Abandoned, depends on unsupported Qt5

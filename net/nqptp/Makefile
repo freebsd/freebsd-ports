@@ -6,7 +6,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Not Quite PTP
 WWW=		https://github.com/mikebrady/nqptp
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		autoreconf cpe

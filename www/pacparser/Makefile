@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Library to parse proxy auto-config (PAC) files
 WWW=		https://github.com/manugarg/pacparser
 
-LICENSE=	LGPL3
+LICENSE=	LGPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/../COPYING
 
 BUILD_DEPENDS=	bash:shells/bash

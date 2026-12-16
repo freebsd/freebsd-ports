@@ -6,7 +6,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Collection of video game music emulators
 WWW=		https://github.com/libgme/game-music-emu
 
-LICENSE=	LGPL21+
+LICENSE=	LGPL-2.1-or-later
 LICENSE_FILE=	${WRKSRC}/license.txt
 
 USES=		cmake compiler:c++17-lang cpe dos2unix pathfix

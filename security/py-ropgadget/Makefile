@@ -9,7 +9,7 @@ COMMENT=	Tool to search gadgets to facilitate ROP exploitation
 WWW=		https://pypi.org/project/ropgadget/ \
 		https://github.com/JonathanSalwan/ROPgadget
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}capstone>=4.0.1:devel/py-capstone@${PY_FLAVOR}
 

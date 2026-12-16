@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Pure action and puzzle gaming
 WWW=		https://github.com/jorio/CandyCrisis
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 USES=		cmake desktop-file-utils pkgconfig sdl

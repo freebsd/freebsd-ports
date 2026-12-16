@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Qt5 GUI Frontend for FFmpeg
 WWW=		https://qwinff.github.io/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING.txt
 
 DEPRECATED=	Abandoned, depends on unsupported Qt5

@@ -10,7 +10,7 @@ COMMENT=	Asyncio nostr client
 WWW=		https://pypi.org/project/electrum-aionostr/ \
 		https://github.com/spesmilo/electrum-aionostr
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS} \

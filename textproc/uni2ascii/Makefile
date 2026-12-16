@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Convert between UTF-8 Unicode and 7-bit ASCII equivalents
 WWW=		https://billposer.org/Software/uni2ascii.html
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 USES=		tar:bzip2
 GNU_CONFIGURE=	yes

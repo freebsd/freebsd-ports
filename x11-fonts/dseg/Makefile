@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Font family that imitates seven and fourteen segment displays
 WWW=		https://www.keshikan.net/fonts-e.html
 
-LICENSE=	OFL11
+LICENSE=	OFL-1.1
 LICENSE_FILE=	${WRKSRC}/DSEG-LICENSE.txt
 
 USES=		fonts zip

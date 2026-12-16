@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Automatically color Python's uncaught exception tracebacks
 WWW=		https://pypi.org/project/colored-traceback/
 
-LICENSE=	ISCL
+LICENSE=	ISC
 
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pygments>0:textproc/py-pygments@${PY_FLAVOR}
 

@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Recoverjpeg tries to recover JFIF (JPEG) pictures from a peripheral
 WWW=		https://rfc1149.net/devel/recoverjpeg.html
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 RUN_DEPENDS=	exif:graphics/exif
 

@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Backup content from DVD to hard disk
 WWW=		https://dvdbackup.sourceforge.net/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 LIB_DEPENDS=	libdvdread.so:multimedia/libdvdread
 
