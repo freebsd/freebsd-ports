@@ -8,7 +8,7 @@ DISTNAME=	${PORTNAME}_14Aug2014
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Really small HTTP/HTTPS proxy
-WWW=		https://www.acme.com/software/micro_proxy/
+WWW=		http://www.acme.com/software/micro_proxy/
 
 LICENSE=	BSD2CLAUSE
 
