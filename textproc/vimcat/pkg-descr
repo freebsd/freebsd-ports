@@ -1,0 +1,3 @@
+vimcat writes each file to standard output, colored with ANSI sequences
+taken from vim(1) syntax highlighting. vimcatn prints a line number ahead
+of each line. vimcath writes each file as an HTML document.

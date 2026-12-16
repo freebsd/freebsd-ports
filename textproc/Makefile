@@ -2306,6 +2306,7 @@
     SUBDIR += vbindiff
     SUBDIR += ve-hunspell
     SUBDIR += vgrep
+    SUBDIR += vimcat
     SUBDIR += vss-text
     SUBDIR += wa-aspell
     SUBDIR += wa-hunspell
