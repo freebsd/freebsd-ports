@@ -1,6 +1,6 @@
-TIMESTAMP = 1795788567
-SHA256 (freenginx-1.30.3.tar.gz) = 8fa1008c132b6669f3609465afdcd37bc6eda39228d9f0965784770f230d3a6a
-SIZE (freenginx-1.30.3.tar.gz) = 1253828
+TIMESTAMP = 1797454603
+SHA256 (freenginx-1.30.4.tar.gz) = fbf371886a9d9bbb1c62f232caa5d55dc6d2bce0946783c24c1466baf0fb5076
+SIZE (freenginx-1.30.4.tar.gz) = 1253887
 SHA256 (kr-nginx-notice-3c95966_GH0.tar.gz) = e829fc94178cc8c91fef15a1fc44ee7ac162c13eddc0bba4c9427aaa23386885
 SIZE (kr-nginx-notice-3c95966_GH0.tar.gz) = 3343
 SHA256 (jaygooby-nginx-upstream-fair-10ecdcf_GH0.tar.gz) = 93f71b7cf0db9c6dbf97e3ee11cf8efbc149946c0949d7abd19c74c7620eea50
