@@ -5,9 +5,9 @@
 -- Also normalize "arm64" (reported by platform.machine() on FreeBSD/aarch64)
 -- to "aarch64", otherwise native arch detection fails on arm64 hosts.
 
---- cibuildwheel/architecture.py.orig	2026-10-18 16:38:45 UTC
+--- cibuildwheel/architecture.py.orig
 +++ cibuildwheel/architecture.py
-@@ -26,12 +26,13 @@ PRETTY_NAMES: Final[dict[PlatformName, str]] = {
+@@ -26,12 +26,13 @@
      "pyodide": "Pyodide",
      "android": "Android",
      "ios": "iOS",
@@ -24,21 +24,20 @@
  ]
  
  
-@@ -133,6 +134,13 @@ class Architecture(StrEnum):
-     @classmethod
+@@ -134,6 +135,12 @@
      def native_arch(cls, platform: PlatformName) -> Self | None:
          native_machine = platform_module.machine()
-+
+ 
 +        # FreeBSD reports amd64 instead of x86_64; normalize so the enum lookup works.
 +        if sys.platform.startswith("freebsd") and native_machine == "amd64":
 +            native_machine = "x86_64"
 +        elif sys.platform.startswith("freebsd") and native_machine == "arm64":
 +            native_machine = "aarch64"
 +
-         native_architecture = cls(native_machine)
- 
          # Cross-platform support. Used for --print-build-identifiers or docker builds.
-@@ -185,16 +193,18 @@ class Architecture(StrEnum):
+         host_platform: PlatformName = (
+             "windows"
+@@ -199,16 +206,18 @@
  
      @classmethod
      def all_archs(cls, platform: PlatformName) -> set[Self]:
@@ -66,7 +65,7 @@
              "macos": {cls.x86_64, cls.arm64, cls.universal2},
              "windows": {cls.x86, cls.AMD64, cls.ARM64},
              "pyodide": {cls.wasm32},
-@@ -229,7 +239,7 @@ class Architecture(StrEnum):
+@@ -243,7 +252,7 @@
              case "32":
                  if native_arch in archs_map.values():
                      return {native_arch}

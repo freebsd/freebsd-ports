@@ -1,5 +1,5 @@
 PORTNAME=	cibuildwheel # doesn't fully support FreeBSD
-DISTVERSION=	4.3.5
+DISTVERSION=	4.4.0
 CATEGORIES=	devel science
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -45,6 +45,6 @@ TEST_ARGS=	--disable-plugin-autoload \
 post-patch:
 	@${RM} ${WRKSRC}/*/*.orig ${WRKSRC}/*/*/*.orig ${WRKSRC}/*/*/*/*.orig 2>/dev/null || ${TRUE}
 
-# tests as of 4.3.5: 942 passed, 71 skipped, 3 xfailed in 9.25s (unit_test only)
+# tests as of 4.4.0: 1080 passed, 71 skipped in 6.72s
 
 .include <bsd.port.mk>
