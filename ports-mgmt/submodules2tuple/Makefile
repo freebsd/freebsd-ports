@@ -1,5 +1,5 @@
 PORTNAME=	submodules2tuple
-PORTVERSION=	1.0.0
+PORTVERSION=	1.0.1
 DISTVERSIONPREFIX=	v
 CATEGORIES=	ports-mgmt
 
@@ -7,7 +7,8 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	GH_TUPLE generator for GitHub projects with submodules
 WWW=		https://github.com/ehaupt/submodules2tuple
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	bash:shells/bash
 
