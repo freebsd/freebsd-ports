@@ -1,7 +1,6 @@
 PORTNAME=	atuin
 DISTVERSIONPREFIX=	v
-DISTVERSION=	18.27.0
-PORTREVISION=	1
+DISTVERSION=	18.28.0
 CATEGORIES=	shells
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -122,7 +121,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		compression-core-0.4.34 \
 		concurrent-queue-2.5.0 \
 		config-0.15.25 \
-		console-0.16.3 \
+		console-0.16.8 \
 		const-oid-0.9.6 \
 		const-oid-0.10.2 \
 		const_format-0.2.37 \
@@ -234,7 +233,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		form_urlencoded-1.2.3 \
 		frizbee-0.13.0 \
 		fs-err-3.3.1 \
-		fsevent-sys-4.1.0 \
 		funty-2.0.0 \
 		futures-0.3.32 \
 		futures-channel-0.3.34 \
@@ -304,7 +302,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		indenter-0.3.4 \
 		indexmap-1.9.3 \
 		indexmap-2.14.0 \
-		indicatif-0.18.4 \
+		indicatif-0.18.6 \
 		indoc-2.0.7 \
 		inotify-0.11.4 \
 		inotify-sys-0.1.8 \
@@ -398,7 +396,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		nom-7.1.3 \
 		nom-8.0.0 \
 		norm-0.1.1 \
-		notify-8.2.0 \
+		notify-8.2.2 \
 		notify-debouncer-full-0.7.0 \
 		notify-types-2.1.0 \
 		ntapi-0.4.3 \
@@ -412,6 +410,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		objc2-app-kit-0.3.2 \
 		objc2-core-foundation-0.3.2 \
 		objc2-core-graphics-0.3.2 \
+		objc2-core-services-0.3.2 \
 		objc2-encode-4.1.0 \
 		objc2-foundation-0.3.2 \
 		objc2-io-kit-0.3.2 \
@@ -702,10 +701,10 @@ CARGO_CRATES=	adler2-2.0.1 \
 		tracing-serde-0.2.0 \
 		tracing-subscriber-0.3.23 \
 		tracing-tree-0.4.1 \
-		tree-sitter-0.27.0 \
+		tree-sitter-0.27.2 \
 		tree-sitter-bash-0.25.1 \
 		tree-sitter-fish-3.6.0 \
-		tree-sitter-language-0.1.8 \
+		tree-sitter-language-0.1.9 \
 		tree-sitter-powershell-0.26.4 \
 		tree_magic_mini-3.2.2 \
 		try-lock-0.2.5 \
@@ -804,6 +803,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		windows-interface-0.59.3 \
 		windows-link-0.1.3 \
 		windows-link-0.2.1 \
+		windows-link-0.101.0 \
 		windows-numerics-0.2.0 \
 		windows-numerics-0.3.1 \
 		windows-result-0.2.0 \
