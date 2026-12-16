@@ -1,5 +1,5 @@
 PORTNAME=	huey
-DISTVERSION=	3.5.4
+DISTVERSION=	3.5.5
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -26,6 +26,6 @@ NO_ARCH=	yes
 pre-test:
 	@${RM} -rf ${WRKSRC}/build
 
-# tests as of 3.5.4: 293 passed, 136 skipped, 2 warnings in 10.95s
+# tests as of 3.5.5: 286 passed, 160 skipped, 2 warnings in 11.19s
 
 .include <bsd.port.mk>
