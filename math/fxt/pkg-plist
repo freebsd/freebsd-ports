@@ -44,6 +44,8 @@ include/fxt/bits/bit-gray-2close-refl-path.h
 include/fxt/bits/bit-isolate.h
 include/fxt/bits/bit-necklace.h
 include/fxt/bits/bit-paper-fold.h
+include/fxt/bits/bit-pattern-free-lex.h
+include/fxt/bits/bit-pattern-test.h
 include/fxt/bits/bit-rll2.h
 include/fxt/bits/bit-sl-gray-alt.h
 include/fxt/bits/bit-sl-gray-kmax.h
@@ -205,6 +207,7 @@ include/fxt/comb/change-rgs.h
 include/fxt/comb/check-kpermgen.h
 include/fxt/comb/check-mixedradix.h
 include/fxt/comb/check-permgen.h
+include/fxt/comb/colored-perm-rot.h
 include/fxt/comb/comb-print.h
 include/fxt/comb/combination-chase.h
 include/fxt/comb/combination-colex.h
@@ -267,7 +270,11 @@ include/fxt/comb/fact2num.h
 include/fxt/comb/fact2num2perm.h
 include/fxt/comb/fact2perm.h
 include/fxt/comb/fractional-base-number.h
+include/fxt/comb/gray-2close-cycle-max-ac-rec.h
+include/fxt/comb/gray-2close-cycle-max-ac.h
 include/fxt/comb/gray-2close-cycle.h
+include/fxt/comb/gray-2close-nested-cycles-rec.h
+include/fxt/comb/gray-2close-nested-cycles.h
 include/fxt/comb/gray-2close-rank.h
 include/fxt/comb/gray-2close-rec-opt.h
 include/fxt/comb/gray-2close-rec.h
@@ -314,8 +321,10 @@ include/fxt/comb/is-unimodal.h
 include/fxt/comb/is-young-tab-rgs.h
 include/fxt/comb/is-zero-map-rgs.h
 include/fxt/comb/isoscent-rgs.h
+include/fxt/comb/kary-rot.h
 include/fxt/comb/kperm-gray.h
 include/fxt/comb/kperm-lex.h
+include/fxt/comb/kperm-rot.h
 include/fxt/comb/ksubset-gray.h
 include/fxt/comb/ksubset-lex.h
 include/fxt/comb/ksubset-rec.h
@@ -363,6 +372,8 @@ include/fxt/comb/mset-perm-gray.h
 include/fxt/comb/mset-perm-lex-rec.h
 include/fxt/comb/mset-perm-lex.h
 include/fxt/comb/mset-perm-pref.h
+include/fxt/comb/msetpart-gray-rec.h
+include/fxt/comb/msetpart-gray.h
 include/fxt/comb/msetpart-lex-rec.h
 include/fxt/comb/msetpart-lex.h
 include/fxt/comb/msetpart.h
@@ -403,6 +414,7 @@ include/fxt/comb/partition-dist-asc.h
 include/fxt/comb/partition-dist-d-asc.h
 include/fxt/comb/partition-dist-desc.h
 include/fxt/comb/partition-gen.h
+include/fxt/comb/partition-gray-savage.h
 include/fxt/comb/partition-hook-prod.h
 include/fxt/comb/partition-nonsquashing-desc.h
 include/fxt/comb/partition-odd-asc-subset-lex-csh.h
@@ -440,6 +452,7 @@ include/fxt/comb/perm-rot.h
 include/fxt/comb/perm-st-gray.h
 include/fxt/comb/perm-st-pref.h
 include/fxt/comb/perm-st.h
+include/fxt/comb/perm-star-alt-swaps.h
 include/fxt/comb/perm-star-inv.h
 include/fxt/comb/perm-star-swaps.h
 include/fxt/comb/perm-star.h
@@ -480,6 +493,7 @@ include/fxt/comb/setpart-s-zero-map-rgs.h
 include/fxt/comb/setpart-zero-map-rgs.h
 include/fxt/comb/setpart.h
 include/fxt/comb/signed-perm-gray.h
+include/fxt/comb/signed-perm-rot.h
 include/fxt/comb/signed-perm.h
 include/fxt/comb/skew-binary.h
 include/fxt/comb/smooth-rfact-rgs.h
@@ -521,7 +535,6 @@ include/fxt/correlation/slowcorr.h
 include/fxt/dctdst-all.h
 include/fxt/dctdst/dctdst.h
 include/fxt/ds-all.h
-include/fxt/ds/array2d-bb.h
 include/fxt/ds/array2d.h
 include/fxt/ds/array3d.h
 include/fxt/ds/bitarray.h
@@ -781,6 +794,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-paper-fold-general-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-paper-fold-general-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-paper-fold-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-pattern-free-lex-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-pattern-free-lex-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-rll2-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-rll2-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-sl-gray-alt-demo.cc
@@ -1014,6 +1029,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/cayley-perm-stats-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/change-rgs-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/change-rgs-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/colored-perm-rot-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/colored-perm-rot-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/comb2comp-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/comb2comp-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/combination-chase-demo.cc
@@ -1161,7 +1178,17 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-cycle-delta-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-cycle-delta-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-cycle-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-cycle-max-ac-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-cycle-max-ac-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-cycle-max-ac-rec-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-cycle-max-ac-rec-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-cycle-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-nested-cycles-delta-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-nested-cycles-delta-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-nested-cycles-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-nested-cycles-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-nested-cycles-rec-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-nested-cycles-rec-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-rec-delta-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-rec-delta-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-rec-demo.cc
@@ -1192,10 +1219,14 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/isoscent-rgs-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/isoscent-rgs-stats-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/isoscent-rgs-stats-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/kary-rot-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/kary-rot-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/kperm-gray-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/kperm-gray-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/kperm-lex-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/kperm-lex-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/kperm-rot-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/kperm-rot-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/kproducts-colex-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/kproducts-colex-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/ksubset-gray-demo.cc
@@ -1289,6 +1320,10 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/mset-subset-lex-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/mset-subset-lex-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/msetpart-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/msetpart-gray-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/msetpart-gray-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/msetpart-gray-rec-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/msetpart-gray-rec-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/msetpart-lex-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/msetpart-lex-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/msetpart-lex-rec-demo.cc
@@ -1395,6 +1430,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/partition-dist-desc-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/partition-gen-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/partition-gen-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/partition-gray-savage-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/partition-gray-savage-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/partition-nonsquashing-desc-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/partition-nonsquashing-desc-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/partition-odd-asc-demo.cc
@@ -1486,6 +1523,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-st-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-st-pref-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-st-pref-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-star-alt-swaps-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-star-alt-swaps-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-star-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-star-inv-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-star-inv-out.txt
@@ -1556,6 +1595,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/signed-perm-gray-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/signed-perm-gray-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/signed-perm-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/signed-perm-rot-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/signed-perm-rot-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/skew-binary-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/skew-binary-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/smooth-rfact-rgs-demo.cc
