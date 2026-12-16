@@ -1,11 +1,13 @@
 PORTNAME=	rej
 PORTVERSION=	0.16
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	sysutils perl5
 MASTER_SITES=	LOCAL/ehaupt
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Merges patch-rejects and runs a merge program to verify the changes
+
+LICENSE=	GPL-2.0-only
 
 USES=		shebangfix perl5
 NO_ARCH=	yes
