@@ -5938,3 +5938,4 @@ www/py-woob-qt||2026-12-14|Has expired: Depends on EOL Qt5 and has not been upda
 devel/pecl-xdebug|devel/php-xdebug|2026-12-15|Converted to standard extension from pecl extension
 astro/py-pysofa|astro/py-pysofa2|2026-12-15|Remove astro/py-pysofa and create astro/py-pysofa2 which does the same and isn't as outdated
 japanese/skk||2026-12-16|Has expired: The role is over, many new SKK implementations do not require a dictionary server
+java/java-cup||2026-12-16|Has expired: Upstream no longer exists including LICENSE site
