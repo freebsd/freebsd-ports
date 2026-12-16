@@ -1,5 +1,5 @@
-TIMESTAMP = 1797274601
-SHA256 (go/devel_air-go/air-v1.67.6/v1.67.6.mod) = c39a8da27a4f8b06601b3968afb58ff8fc5f1f157e41e42d84347e5d3d2ed004
-SIZE (go/devel_air-go/air-v1.67.6/v1.67.6.mod) = 692
-SHA256 (go/devel_air-go/air-v1.67.6/v1.67.6.zip) = abe312d4838aec710b7efdbd34d337640833874fcc7f5d113885027e8bb211c4
-SIZE (go/devel_air-go/air-v1.67.6/v1.67.6.zip) = 1150238
+TIMESTAMP = 1797431493
+SHA256 (go/devel_air-go/air-v1.67.7/v1.67.7.mod) = c39a8da27a4f8b06601b3968afb58ff8fc5f1f157e41e42d84347e5d3d2ed004
+SIZE (go/devel_air-go/air-v1.67.7/v1.67.7.mod) = 692
+SHA256 (go/devel_air-go/air-v1.67.7/v1.67.7.zip) = ff871e49094ab51882b4d145966269438d3052fa701db4b0e98dc69c90a28105
+SIZE (go/devel_air-go/air-v1.67.7/v1.67.7.zip) = 1152097
