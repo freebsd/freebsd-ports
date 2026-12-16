@@ -1,14 +1,14 @@
 PORTNAME=	furnace
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.6.8.3
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	audio
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Chiptune tracker compatible with DefleMask modules (.dmf)
 WWW=		https://github.com/tildearrow/furnace
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libasound.so:audio/alsa-lib \

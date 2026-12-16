@@ -1,5 +1,6 @@
 PORTNAME=	libxmp
 DISTVERSION=	4.7.4
+PORTREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}/releases/download/${PORTNAME}-${DISTVERSION}/
 
@@ -7,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Module rendering library for xmp
 WWW=		https://xmp.sourceforge.net/
 
-LICENSE=	LGPL21
+LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/docs/COPYING
 
 USES=		cmake:testing cpe pathfix

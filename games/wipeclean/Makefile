@@ -1,6 +1,6 @@
 PORTNAME=	wipeclean
 PORTVERSION=	1.1.2
-PORTREVISION=	4
+PORTREVISION=	5
 PORTEPOCH=	1
 CATEGORIES=	games
 MASTER_SITES=	LOCAL/ehaupt
@@ -9,7 +9,9 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	CLI tool to wipe away your error messages in style
 WWW=		https://github.com/JeanJouliaCode/wipeClean
 
-LICENSE=	ISCL
+LICENSE=	ISC MIT
+LICENSE_COMB=	multi
+LICENSE_FILE_MIT=	${WRKSRC}/node_modules/commander/LICENSE
 
 USES=		dos2unix nodejs:run tar:xz
 

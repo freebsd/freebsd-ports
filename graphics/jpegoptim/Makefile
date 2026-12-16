@@ -1,5 +1,6 @@
 PORTNAME=	jpegoptim
 DISTVERSION=	1.5.7
+PORTREVISION=	1
 CATEGORIES=	graphics
 MASTER_SITES=   https://github.com/tjko/${PORTNAME}/releases/download/v${DISTVERSION}/
 
@@ -7,8 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Utility to optimize jpeg files
 WWW=		http://www.kokkonen.net/tjko/projects.html
 
-LICENSE=	GPLv2 GPLv3
-LICENSE_COMB=	dual
+LICENSE=	GPL-3.0-or-later
 
 USES=		cpe gmake jpeg localbase:ldflags
 CPE_VENDOR=	${PORTNAME}_project

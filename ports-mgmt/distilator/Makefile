@@ -1,5 +1,6 @@
 PORTNAME=	distilator
 PORTVERSION=	1.5.0
+PORTREVISION=	1
 CATEGORIES=	ports-mgmt
 MASTER_SITES=	https://critical.ch/distilator/ \
 		LOCAL/ehaupt
@@ -8,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Command-line script to check the availability of a ports distfiles
 WWW=		https://critical.ch/distilator/
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause-pos-unchanged
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}requests-ftp>=0.3.1:ftp/py-requests-ftp@${PY_FLAVOR} \

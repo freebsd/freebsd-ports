@@ -1,6 +1,6 @@
 PORTNAME=	milter-callback
 DISTVERSION=	1.6.0
-PORTREVISION=	10
+PORTREVISION=	11
 CATEGORIES=	mail
 MASTER_SITES=	LOCAL/ehaupt
 
@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Milter to perform a envelope-from sender verification on target MX
 WWW=		http://unix.zhegan.in
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-or-later
 
 LIB_DEPENDS=	libspf2.so:mail/libspf2
 
