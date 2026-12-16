@@ -1,7 +1,6 @@
 PORTNAME=	meilisearch
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.53.1
-PORTREVISION=	3
+DISTVERSION=	1.60.1
 CATEGORIES=	textproc
 MASTER_SITES=	https://github.com/meilisearch/mini-dashboard/releases/download/v${DASHBOARD_VERSION}/build.zip?dummy=/:mini_dashboard_assets \
 		https://Lindera.dev/:dic_upstream \
@@ -39,8 +38,7 @@ LIB_DEPENDS=	libonig.so:devel/oniguruma \
 		libzstd.so:archivers/zstd
 
 BROKEN_i386=	fails to build
-BROKEN=		build fails with rust 1.100.1
-USES=		cargo pkgconfig
+USES=		cargo gmake pkgconfig
 USE_GITHUB=	yes
 USE_RC_SUBR=	${PORTNAME}
 
