@@ -1,6 +1,5 @@
 PORTNAME=	cachebox
-DISTVERSION=	6.2.11
-PORTREVISION=	1
+DISTVERSION=	6.2.12
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -22,16 +21,16 @@ USES=		cargo python
 USE_PYTHON=	autoplist concurrent pep517 pytest
 
 CARGO_CRATES=	allocator-api2-0.4.0 \
-		android_system_properties-0.1.6 \
+		android_system_properties-0.1.7 \
 		autocfg-1.5.1 \
 		bitflags-2.13.2 \
 		bumpalo-3.20.4 \
-		cc-1.11.2 \
+		cc-1.13.0 \
 		cfg-if-1.0.5 \
 		chrono-0.4.45 \
 		core-foundation-sys-0.8.7 \
 		fastrand-2.5.0 \
-		find-msvc-tools-0.1.15 \
+		find-msvc-tools-0.1.17 \
 		futures-core-0.3.34 \
 		futures-task-0.3.34 \
 		futures-util-0.3.34 \
@@ -46,7 +45,7 @@ CARGO_CRATES=	allocator-api2-0.4.0 \
 		once_cell-1.21.4 \
 		parking_lot-0.12.5 \
 		parking_lot_core-0.9.12 \
-		pin-project-lite-0.2.17 \
+		pin-project-lite-0.2.19 \
 		portable-atomic-1.15.0 \
 		proc-macro2-1.0.107 \
 		pyo3-0.30.1 \
@@ -100,11 +99,6 @@ do-test:
 
 BINARY_ALIAS=	python3=${PYTHON_CMD}
 
-# tests as of 6.2.7: (3 failures are related to self-called black and mypy modules which needs to be investigated)
-# Results (76.64s):
-#          3 failed
-#       3224 passed
-#          9 skipped
-#         11 warnings
+# tests as of 6.2.12: 1234 passed, 9 skipped in 88.04s
 
 .include <bsd.port.mk>
