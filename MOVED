@@ -5936,3 +5936,4 @@ math/octave-forge-onsas||2026-12-13|Incompatible with octave packaging structure
 net/kcalutils||2026-12-14|Removed, no longer shipped with KDE PIM
 www/py-woob-qt||2026-12-14|Has expired: Depends on EOL Qt5 and has not been updated in 3 years
 devel/pecl-xdebug|devel/php-xdebug|2026-12-15|Converted to standard extension from pecl extension
+astro/py-pysofa|astro/py-pysofa2|2026-12-15|Remove astro/py-pysofa and create astro/py-pysofa2 which does the same and isn't as outdated

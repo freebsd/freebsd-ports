@@ -1,0 +1,7 @@
+pysofa2 is a Python module for accessing the International Astronomical
+Union's SOFA library from Python. SOFA (Standards of Fundamental Astronomy) is
+a set of algorithms and procedures that implement standard models used in
+fundamental astronomy.
+
+This version bundles the SOFA C sources and builds a native extension using
+CMake.
