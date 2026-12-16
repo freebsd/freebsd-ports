@@ -1,23 +1,22 @@
 PORTNAME=	librelp
-PORTVERSION=	2.0.0
-DISTVERSIONPREFIX=	v
+DISTVERSION=	2.0.0
 CATEGORIES=	devel
+MASTER_SITES=	https://github.com/rsyslog/${PORTNAME}/releases/download/v${DISTVERSION}/
 
 MAINTAINER=	matthew@FreeBSD.org
 COMMENT=	Reliable event logging protocol library
 WWW=		https://www.rsyslog.com/librelp/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/COPYING.ASL20
 
-USES=		autoreconf cpe libtool pathfix pkgconfig
+USES=		cpe libtool pathfix pkgconfig
 CPE_VENDOR=	rsyslog
 USE_LDCONFIG=	yes
-GNU_CONFIGURE=	yes
-INSTALL_TARGET=	install-strip
 
-USE_GITHUB=	yes
-GH_ACCOUNT=	rsyslog
+GNU_CONFIGURE=	yes
+
+INSTALL_TARGET=	install-strip
 
 OPTIONS_MULTI=			SSLLIB
 OPTIONS_MULTI_SSLLIB=		GNUTLS OPENSSL
