@@ -1,5 +1,5 @@
 PORTNAME=	free42
-DISTVERSION=	3.5.3
+DISTVERSION=	3.5.5
 CATEGORIES=	misc
 MASTER_SITES=	http://thomasokken.com/free42/upstream/
 DISTNAME=	${PORTNAME}-nologo-${DISTVERSION}
@@ -8,8 +8,8 @@ MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Simulation of the HP-42S scientific calculator and HP-82240 printer
 WWW=		https://thomasokken.com/free42
 
-LICENSE=	GPLv2
-LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE=	GPLv2+
+LICENSE_FILE=	${WRKSRC}/GPLv2
 
 LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \
 		libfreetype.so:print/freetype2 \
