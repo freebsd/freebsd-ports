@@ -1,7 +1,6 @@
 PORTNAME=	duckdb
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.0.0
-PORTREVISION=	2
+DISTVERSION=	2.0.1
 CATEGORIES=	databases
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -17,23 +16,23 @@ LIB_DEPENDS=	libcurl.so:ftp/curl
 USES=		cmake:testing compiler:c++11-lang cpe ssl
 USE_GITHUB=	yes
 GH_TUPLE=	\
-		duckdb:duckdb-avro:758fb6063cbb6da49b2e1c16c4044cfcafefc52f:avro/extension/avro \
-		duckdb:duckdb-aws:16ae9c135300f750478d648c2496f2952a6f2827:aws/extension/aws \
-		duckdb:duckdb-azure:906e92458c33309e5d9413e14a85aad7b4d2275f:azure/extension/azure \
-		duckdb:ducklake:417a9117f590e8141742ac0579d02f6a90162e37:ducklake/extension/ducklake \
+		duckdb:duckdb-avro:4176191c961fe5c0763976b8b869e30ba0e93054:avro/extension/avro \
+		duckdb:duckdb-aws:1b96925856ded7c9cbde7403fdb3d467d0cdf779:aws/extension/aws \
+		duckdb:duckdb-azure:bf93a0af8f28fff67c0084c438d20124fd810948:azure/extension/azure \
+		duckdb:ducklake:08089b16dc8a18ce04abb6efd87e25cb4d64803a:ducklake/extension/ducklake \
 		duckdb:duckdb-encodings:2d1447a890302d9dff23ac7c8119ddce53ee65ff:encodings/extension/encodings \
 		duckdb:duckdb-excel:81bb84b115b97cc4edec4827714cac80da0127e1:excel/extension/excel \
-		duckdb:duckdb-fts:2266e67d01c737cb65114e77c7c672e58869a635:fts/extension/fts \
-		duckdb:duckdb-httpfs:77392a72077a85897db2519fae11e2c0da972b8a:httpfs/extension/httpfs \
-		duckdb:duckdb-iceberg:4c0c0874c48ec82a3e29910554891d04bcc0e988:iceberg/extension/iceberg \
+		duckdb:duckdb-fts:623ee80e0bd5a771347f7dd320915cc3ef2fb965:fts/extension/fts \
+		duckdb:duckdb-httpfs:f71cfdb4bff85b9e15b1f3b842d9aa395aff0167:httpfs/extension/httpfs \
+		duckdb:duckdb-iceberg:f979b5b28a044c49c38a26636ac01bc1f7047fa5:iceberg/extension/iceberg \
 		duckdb:duckdb-inet:fe7f60bb60245197680fb07ecd1629a1dc3d91c8:inet/extension/inet \
 		duckdb:duckdb-legacy-parser:bcdf276132fe3a09afcc707c1cdff39096989404:legacy_parser/extension/legacy_parser \
-		duckdb:duckdb-postgres:c0f5a3c0c4b68b02afbf669d36d7f0e503985c88:postgres/extension/postgres_scanner \
-		duckdb:duckdb-mysql:f7fc0d42716534aa5ad48626d21ced9807b33967:mysql/extension/mysql_scanner \
-		duckdb:odbc-scanner:a33698df40f95cc3eb339703dcb085497eabfca3:odbc_scanner/extension/odbc_scanner \
-		duckdb:duckdb-quack:f96420ed46aee9c42064bdb99ddfd1230d6c0086:quack/extension/quack \
-		duckdb:duckdb-spatial:4e066c17e2d1f24625baff4c62430d68ceb4e41f:spatial/extension/spatial \
-		duckdb:duckdb-sqlite:e223dc01493414cef6d5960744f1e048d59fc592:sqlite/extension/sqlite_scanner \
+		duckdb:duckdb-postgres:8b9d0bbe8de4c57fb90d9e2530f9ce39f8c4baf3:postgres/extension/postgres_scanner \
+		duckdb:duckdb-mysql:e04d8eef94c94e70c5d5663895610b1bb475d506:mysql/extension/mysql_scanner \
+		duckdb:odbc-scanner:ef4382fbfcb238e3012373384ae4e1953f3736a3:odbc_scanner/extension/odbc_scanner \
+		duckdb:duckdb-quack:3bc63c01f80a13d57ca02a721dd13908c1d934c1:quack/extension/quack \
+		duckdb:duckdb-spatial:37bff11aea111375eca0acad7b37a7ac41896af9:spatial/extension/spatial \
+		duckdb:duckdb-sqlite:ce0987fda4f6393231c6783ee32f72ab873a6d3e:sqlite/extension/sqlite_scanner \
 		duckdb:database-connector:c305670b5729cc6dbda8d395eeb63b4d1487c064:sqlite_db_connector/extension/sqlite_scanner/database-connector \
 		duckdb:duckdb-sqlsmith:00c4e5796c4e3e1f98ff4adec55d87326d2d2f3c:sqlsmith/extension/sqlsmith \
 		duckdb:duckdb-vss:3685131eacaf0d467d430be5c4e5e7d1d483437a:vss/extension/vss
@@ -124,6 +123,6 @@ post-patch: # remove cmake files of out-of-tree extensions to build them like in
 post-test: # run tests
 	@cd ${TEST_WRKSRC} && test/unittest "test/sql/*" "~*.test_slow"
 
-# tests as of 2.0.0: All tests passed (21 skipped tests, 276555 assertions in 4734 test cases)
+# tests as of 2.0.1: All tests passed (25 skipped tests, 303052 assertions in 5218 test cases)
 
 .include <bsd.port.mk>
