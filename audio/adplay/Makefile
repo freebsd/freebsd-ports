@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	AdLib player using adplug library
 WWW=		https://adplug.github.io/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libadplug.so:audio/libadplug \

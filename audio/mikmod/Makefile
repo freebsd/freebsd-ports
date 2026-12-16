@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Mod player which plays MTM, STM, XM, MOD, S3M, ULT, UNI, and IT mods
 WWW=		https://mikmod.sourceforge.net/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 LIB_DEPENDS=	libmikmod.so:audio/libmikmod
 

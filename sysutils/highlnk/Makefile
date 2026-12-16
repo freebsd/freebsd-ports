@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Tool to save disk space on hard disks by using hardlinks
 WWW=		https://perli.net/projekte/highlnk/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 PLIST_FILES=	bin/highlnk share/man/man1/highlnk.1.gz
 PORTDOCS=	README

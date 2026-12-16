@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	ISO 3166 country code finder
 WWW=		https://sourceforge.net/projects/countrycodes/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 PLIST_FILES=	bin/iso3166 \

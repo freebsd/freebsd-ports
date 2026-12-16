@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Optimally choose files to be put on a CD (or other media)
 WWW=		https://savannah.nongnu.org/projects/bestfit/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 GNU_CONFIGURE=			yes
 

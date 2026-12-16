@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Pager (like less) which has support for windows and binary files
 WWW=		https://www.jedsoft.org/most/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 LIB_DEPENDS=	libslang.so:devel/libslang2
 

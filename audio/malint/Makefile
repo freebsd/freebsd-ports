@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	MPEG Audio stream validator
 WWW=		https://www.nih.at/malint/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 GNU_CONFIGURE=	yes
 

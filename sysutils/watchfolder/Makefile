@@ -7,7 +7,7 @@ MASTER_SITES=	LOCAL/ehaupt
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Watch folders for new files and process them
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 WRKSRC=		${WRKDIR}/watchd-${PORTVERSION}
 USE_RC_SUBR=	watchd

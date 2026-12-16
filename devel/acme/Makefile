@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Crossassembler for 6502, 65c02 and 65816 processors
 WWW=		https://sourceforge.net/projects/acme-crossass/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 USES=		dos2unix tar:xz
 DOS2UNIX_GLOB=	*.txt

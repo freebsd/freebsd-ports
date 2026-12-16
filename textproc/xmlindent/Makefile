@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	XML stream reformatter
 WWW=		https://xmlindent.sourceforge.net
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	penberg
