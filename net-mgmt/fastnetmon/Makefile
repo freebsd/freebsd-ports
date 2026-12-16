@@ -1,12 +1,11 @@
-PORTNAME=		fastnetmon
+PORTNAME=	fastnetmon
 DISTVERSIONPREFIX=	v
-DISTVERSION=		1.2.9
-PORTREVISION=	8
-CATEGORIES=		net-mgmt security
+DISTVERSION=	1.2.10
+CATEGORIES=	net-mgmt security
 
-MAINTAINER=		farrokhi@FreeBSD.org
-COMMENT=		Very fast DDoS analyzer with sflow/netflow/mirror support
-WWW=			https://fastnetmon.com
+MAINTAINER=	farrokhi@FreeBSD.org
+COMMENT=	Very fast DDoS analyzer with sflow/netflow/mirror support
+WWW=		https://fastnetmon.com
 
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/../LICENSE
@@ -14,15 +13,18 @@ LICENSE_FILE=	${WRKSRC}/../LICENSE
 BROKEN_armv6=	does not build: invokes x86 assembler
 BROKEN_armv7=	does not build: invokes x86 assembler
 
-LIB_DEPENDS=	libboost_regex.so:devel/boost-libs \
-		liblog4cpp.so:devel/log4cpp \
-		libmongoc2.so:devel/mongo-c-driver \
+LIB_DEPENDS=	libabsl_base.so:devel/abseil \
+		libboost_regex.so:devel/boost-libs \
 		libbson2.so:devel/libbson \
 		libcapnp.so:devel/capnproto \
 		libgrpc.so:devel/grpc \
+		libhiredis.so:databases/hiredis \
+		liblog4cpp.so:devel/log4cpp \
+		libmongoc2.so:devel/mongo-c-driver \
+		libpcap.so:net/libpcap \
 		libprotobuf.so:devel/protobuf \
-		libabsl_base.so:devel/abseil \
-		libhiredis.so:databases/hiredis
+		libutf8proc.so:textproc/utf8proc \
+		libzstd.so:archivers/zstd
 
 USES=		cmake compiler:c++20-lang cpe localbase:ldflags pkgconfig ssl
 
@@ -31,20 +33,18 @@ CPE_VENDOR=	pavel-odintsov
 USE_GITHUB=	yes
 GH_ACCOUNT=	pavel-odintsov
 
-WRKSRC_SUBDIR=	src
-
 USE_RC_SUBR=	${PORTNAME}
-USERS=		${PORTNAME}
-GROUPS=		${PORTNAME}
-PORTDOCS=	*
+
+CMAKE_ON=	ENABLE_NETMAP_SUPPORT LINK_WITH_ABSL
+CMAKE_OFF=	SET_ABSOLUTE_INSTALL_PATH
 
 CFLAGS_i386=	-march=i586
 CXXFLAGS+=	-D_GNU_SOURCE
 
-CMAKE_OFF=	SET_ABSOLUTE_INSTALL_PATH
-CMAKE_ON=	ENABLE_NETMAP_SUPPORT \
-		LINK_WITH_ABSL
-
+WRKSRC_SUBDIR=	src
+USERS=		${PORTNAME}
+GROUPS=		${PORTNAME}
+PORTDOCS=	*
 OPTIONS_DEFINE=	DOCS
 
 post-patch:
