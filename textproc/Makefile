@@ -1821,6 +1821,7 @@
     SUBDIR += py-tree-sitter-language-pack
     SUBDIR += py-ttp
     SUBDIR += py-ttp-templates
+    SUBDIR += py-turbohtml
     SUBDIR += py-typogrify
     SUBDIR += py-typst
     SUBDIR += py-uc-micro-py

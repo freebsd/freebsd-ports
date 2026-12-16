@@ -1,0 +1,5 @@
+A fast, fully typed HTML toolkit for Python with a C-accelerated core: tokenize,
+parse, query, edit, serialize, and extract HTML several times faster than the
+pure-Python alternatives, with free-threading support. The hot path is C; a thin
+typed facade is the only Python you touch. It is not a drop-in for the libraries
+it replaces.
