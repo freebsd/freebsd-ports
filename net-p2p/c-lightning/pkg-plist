@@ -8,6 +8,7 @@
 %%RUST%%libexec/c-lightning/plugins/clnrest
 %%RUST%%libexec/c-lightning/plugins/wss-proxy
 bin/lightning-cli
+bin/lightning-downgrade
 bin/lightning-hsmtool
 bin/lightningd
 bin/reckless
@@ -50,6 +51,8 @@ share/man/man7/lightning-addpsbtoutput.7.gz
 share/man/man7/lightning-askrene-age.7.gz
 share/man/man7/lightning-askrene-bias-channel.7.gz
 share/man/man7/lightning-askrene-bias-node.7.gz
+share/man/man7/lightning-askrene-channel-observation.7.gz
+share/man/man7/lightning-askrene-constrain-channel.7.gz
 share/man/man7/lightning-askrene-create-channel.7.gz
 share/man/man7/lightning-askrene-create-layer.7.gz
 share/man/man7/lightning-askrene-disable-node.7.gz
