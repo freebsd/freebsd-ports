@@ -1,0 +1,36 @@
+Description: Use shutil.which() instead of distutils.spawn.find_executable().
+  distutils was removed in Python 3.12 and setuptools is not a RUN_DEPENDS,
+  so the installed autokey-shell script fails at import. Without ipython3,
+  fall back to the interpreter running autokey-shell (sys.executable): a
+  python3 command only exists with lang/python3 installed, so the script
+  exited with "No Python 3 shell found".
+Issue ID: https://github.com/autokey/autokey/pull/1315
+Changeset: none (0.96.0 and the develop branch still use distutils.spawn)
+TODO: Drop once a release includes it.
+
+--- autokey-shell.orig	2022-06-05 23:28:30 UTC
++++ autokey-shell
+@@ -2,7 +2,7 @@
+ 
+ # -*- coding: utf-8 -*-
+ # -*- mode: python -*-
+-import distutils.spawn
++import shutil
+ import subprocess
+ import sys
+ 
+@@ -21,12 +21,12 @@ print(system.exec_command('ls'))
+ """)
+ '''
+ 
+-ipython3_cmd = distutils.spawn.find_executable('ipython3')
++ipython3_cmd = shutil.which('ipython3')
+ if ipython3_cmd is not None:
+     retcode = subprocess.call([ipython3_cmd, '-ic', start_script])
+     raise SystemExit(retcode)
+ 
+-python3_path = distutils.spawn.find_executable('python3')
++python3_path = sys.executable or shutil.which('python3')
+ if python3_path is not None:
+     retcode = subprocess.call([python3_path, '-ic', start_script])
+     raise SystemExit(retcode)
