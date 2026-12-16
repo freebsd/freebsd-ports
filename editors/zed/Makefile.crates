@@ -9,9 +9,9 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		adler2-2.0.1 \
 		adler32-1.2.0 \
 		aes-0.8.4 \
-		agent-client-protocol-5.3.0 \
-		agent-client-protocol-derive-5.3.0 \
-		agent-client-protocol-schema-1.18.0 \
+		agent-client-protocol-5.5.1 \
+		agent-client-protocol-derive-5.5.1 \
+		agent-client-protocol-schema-1.21.2 \
 		ahash-0.8.12 \
 		aho-corasick-1.1.3 \
 		aliasable-0.1.3 \
@@ -78,37 +78,38 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		av-scenechange-0.14.1 \
 		av1-grain-0.2.4 \
 		avif-serialize-0.8.6 \
-		aws-config-1.8.14 \
-		aws-credential-types-1.2.12 \
+		aws-config-1.13.3 \
+		aws-credential-types-1.3.1 \
 		aws-lc-rs-1.19.0 \
 		aws-lc-sys-0.47.0 \
-		aws-runtime-1.7.0 \
-		aws-sdk-bedrockruntime-1.125.0 \
-		aws-sdk-kinesis-1.100.0 \
-		aws-sdk-s3-1.123.0 \
-		aws-sdk-sso-1.94.0 \
-		aws-sdk-ssooidc-1.96.0 \
-		aws-sdk-sts-1.98.0 \
-		aws-sigv4-1.4.0 \
-		aws-smithy-async-1.2.14 \
-		aws-smithy-checksums-0.64.4 \
-		aws-smithy-eventstream-0.60.20 \
-		aws-smithy-http-0.63.4 \
-		aws-smithy-http-client-1.1.10 \
-		aws-smithy-json-0.62.7 \
-		aws-smithy-observability-0.2.5 \
-		aws-smithy-query-0.60.15 \
-		aws-smithy-runtime-1.10.1 \
-		aws-smithy-runtime-api-1.12.3 \
-		aws-smithy-runtime-api-macros-1.0.0 \
-		aws-smithy-schema-0.1.0 \
-		aws-smithy-types-1.4.9 \
-		aws-smithy-xml-0.60.15 \
-		aws-types-1.3.12 \
+		aws-runtime-1.10.4 \
+		aws-sdk-bedrock-1.169.0 \
+		aws-sdk-bedrockruntime-1.156.0 \
+		aws-sdk-kinesis-1.133.0 \
+		aws-sdk-s3-1.161.0 \
+		aws-sdk-sso-1.122.0 \
+		aws-sdk-ssooidc-1.124.0 \
+		aws-sdk-sts-1.127.0 \
+		aws-sigv4-1.6.6 \
+		aws-smithy-async-1.3.1 \
+		aws-smithy-checksums-0.65.1 \
+		aws-smithy-eventstream-0.61.6 \
+		aws-smithy-http-0.64.3 \
+		aws-smithy-http-client-1.5.3 \
+		aws-smithy-json-0.65.1 \
+		aws-smithy-observability-0.3.1 \
+		aws-smithy-query-0.64.0 \
+		aws-smithy-runtime-1.16.4 \
+		aws-smithy-runtime-api-1.22.0 \
+		aws-smithy-runtime-api-macros-1.2.0 \
+		aws-smithy-schema-1.2.0 \
+		aws-smithy-types-1.9.4 \
+		aws-smithy-xml-0.64.1 \
+		aws-types-1.7.0 \
 		axum-0.6.20 \
 		axum-core-0.3.4 \
 		backtrace-0.3.76 \
-		base16ct-0.1.1 \
+		base16ct-1.0.0 \
 		base64-0.21.7 \
 		base64-0.22.1 \
 		base64-0.23.1 \
@@ -128,6 +129,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		bitflags-2.13.1 \
 		bitstream-io-4.9.0 \
 		block-buffer-0.10.4 \
+		block-buffer-0.12.1 \
 		block-padding-0.3.3 \
 		block2-0.5.1 \
 		block2-0.6.2 \
@@ -188,6 +190,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		clap_derive-4.5.49 \
 		clap_lex-0.7.6 \
 		cmake-0.1.56 \
+		cmov-0.5.4 \
 		cobs-0.3.0 \
 		codespan-reporting-0.13.0 \
 		color_quant-1.1.0 \
@@ -200,6 +203,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		console-0.16.3 \
 		console_error_panic_hook-0.1.7 \
 		const-oid-0.9.6 \
+		const-oid-0.10.3 \
 		const-random-0.1.18 \
 		const-random-macro-0.1.16 \
 		const_format-0.2.35 \
@@ -221,21 +225,22 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		coreaudio-sys-0.2.18 \
 		cosmic-text-0.19.0 \
 		cpp_demangle-0.5.1 \
+		cpubits-0.1.1 \
 		cpufeatures-0.2.17 \
 		cpufeatures-0.3.0 \
-		cranelift-assembler-x64-0.135.7 \
-		cranelift-assembler-x64-meta-0.135.7 \
-		cranelift-bforest-0.135.7 \
-		cranelift-bitset-0.135.7 \
-		cranelift-codegen-0.135.7 \
-		cranelift-codegen-meta-0.135.7 \
-		cranelift-codegen-shared-0.135.7 \
-		cranelift-control-0.135.7 \
-		cranelift-entity-0.135.7 \
-		cranelift-frontend-0.135.7 \
-		cranelift-isle-0.135.7 \
-		cranelift-native-0.135.7 \
-		cranelift-srcgen-0.135.7 \
+		cranelift-assembler-x64-0.135.9 \
+		cranelift-assembler-x64-meta-0.135.9 \
+		cranelift-bforest-0.135.9 \
+		cranelift-bitset-0.135.9 \
+		cranelift-codegen-0.135.9 \
+		cranelift-codegen-meta-0.135.9 \
+		cranelift-codegen-shared-0.135.9 \
+		cranelift-control-0.135.9 \
+		cranelift-entity-0.135.9 \
+		cranelift-frontend-0.135.9 \
+		cranelift-isle-0.135.9 \
+		cranelift-native-0.135.9 \
+		cranelift-srcgen-0.135.9 \
 		crash-handler-0.8.0 \
 		crc-3.3.0 \
 		crc-catalog-2.4.0 \
@@ -249,14 +254,15 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		crossbeam-queue-0.3.12 \
 		crossbeam-utils-0.8.21 \
 		crunchy-0.2.4 \
-		crypto-bigint-0.4.9 \
-		crypto-bigint-0.5.5 \
+		crypto-bigint-0.7.11 \
 		crypto-common-0.1.6 \
+		crypto-common-0.2.2 \
 		cssparser-0.37.0 \
 		cssparser-0.38.0 \
 		cssparser-macros-0.7.1 \
 		ctor-1.0.12 \
 		ctrlc-3.5.0 \
+		ctutils-0.4.8 \
 		cursor-icon-1.2.0 \
 		cxx-1.0.187 \
 		cxx-build-1.0.187 \
@@ -281,8 +287,8 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		debug-ignore-1.0.5 \
 		debugid-0.8.0 \
 		deflate64-0.1.10 \
-		der-0.6.1 \
 		der-0.7.10 \
+		der-0.8.3 \
 		deranged-0.5.4 \
 		derive_more-2.1.1 \
 		derive_more-impl-2.1.1 \
@@ -291,6 +297,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		diff-0.1.13 \
 		diffy-0.4.2 \
 		digest-0.10.7 \
+		digest-0.11.3 \
 		dioxus-cli-config-0.7.10 \
 		dioxus-core-0.7.10 \
 		dioxus-core-types-0.7.10 \
@@ -315,10 +322,10 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		dwrote-0.11.5 \
 		dyn-clone-1.0.20 \
 		ec4rs-1.2.0 \
-		ecdsa-0.14.8 \
+		ecdsa-0.17.0 \
 		either-1.15.0 \
 		elasticlunr-rs-3.0.2 \
-		elliptic-curve-0.12.3 \
+		elliptic-curve-0.14.3 \
 		email_address-0.2.9 \
 		embed-resource-3.0.6 \
 		embedded-io-0.4.0 \
@@ -360,11 +367,12 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		fax_derive-0.2.0 \
 		fdeflate-0.3.7 \
 		fearless_simd-0.4.1 \
-		ff-0.12.1 \
+		ff-0.14.0 \
 		filedescriptor-0.8.3 \
 		filetime-0.2.29 \
 		find-msvc-tools-0.1.11 \
 		fixedbitset-0.5.7 \
+		flatbuffers-25.12.19 \
 		flate2-1.1.8 \
 		float-cmp-0.9.0 \
 		float-ord-0.3.2 \
@@ -431,7 +439,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		goblin-0.9.3 \
 		gpu-allocator-0.28.0 \
 		granit-parser-2.1.0 \
-		group-0.12.1 \
+		group-0.14.0 \
 		guppy-0.18.0 \
 		guppy-workspace-hack-0.1.0 \
 		h2-0.3.27 \
@@ -462,6 +470,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		hex-0.4.3 \
 		hkdf-0.12.4 \
 		hmac-0.12.1 \
+		hmac-0.13.0 \
 		home-0.5.11 \
 		hound-3.5.1 \
 		html5ever-0.39.0 \
@@ -477,6 +486,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		httpdate-1.0.3 \
 		human_bytes-0.4.3 \
 		humantime-2.3.0 \
+		hybrid-array-0.4.15 \
 		hyper-0.14.32 \
 		hyper-1.11.1 \
 		hyper-rustls-0.27.9 \
@@ -524,7 +534,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		io-lifetimes-2.0.4 \
 		io-lifetimes-3.0.1 \
 		iovec-0.1.4 \
-		ipc-channel-0.23.1 \
+		ipc-channel-0.23.2 \
 		ipnet-2.11.0 \
 		is-docker-0.2.0 \
 		is-terminal-0.4.16 \
@@ -598,6 +608,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		loom-0.7.2 \
 		loop9-0.1.5 \
 		lru-0.16.4 \
+		lru-0.18.5 \
 		lru-slab-0.1.2 \
 		lyon_extra-1.1.0 \
 		lyon_geom-1.0.19 \
@@ -616,6 +627,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		maybe-owned-0.3.4 \
 		maybe-rayon-0.1.1 \
 		md-5-0.10.6 \
+		md-5-0.11.0 \
 		mdbook-0.4.40 \
 		memchr-2.8.3 \
 		memfd-0.6.5 \
@@ -734,7 +746,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		ouroboros-0.18.5 \
 		ouroboros_macro-0.18.5 \
 		outref-0.5.2 \
-		p256-0.11.1 \
+		p256-0.14.0 \
 		page_size-0.6.0 \
 		palette-0.7.6 \
 		palette_derive-0.7.6 \
@@ -759,6 +771,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		peg-runtime-0.8.5 \
 		pem-3.0.6 \
 		pem-rfc7468-0.7.0 \
+		pem-rfc7468-1.0.0 \
 		percent-encoding-2.3.2 \
 		perf-event-data-0.1.8 \
 		perf-event-open-sys2-5.0.6 \
@@ -788,10 +801,10 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		pin-project-internal-1.1.10 \
 		pin-project-lite-0.2.16 \
 		pin-utils-0.1.0 \
-		piper-0.2.4 \
+		piper-0.2.5 \
 		pkcs1-0.7.5 \
-		pkcs8-0.9.0 \
 		pkcs8-0.10.2 \
+		pkcs8-0.11.0 \
 		pkg-config-0.3.32 \
 		plain-0.2.3 \
 		plist-1.10.0 \
@@ -815,6 +828,8 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		presser-0.3.1 \
 		pretty_assertions-1.4.1 \
 		prettyplease-0.2.37 \
+		primefield-0.14.0 \
+		primeorder-0.14.0 \
 		proc-macro-crate-3.4.0 \
 		proc-macro-error-1.0.4 \
 		proc-macro-error-attr-1.0.4 \
@@ -845,8 +860,8 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		pulldown-cmark-0.10.3 \
 		pulldown-cmark-0.13.6 \
 		pulldown-cmark-escape-0.10.1 \
-		pulley-interpreter-48.0.7 \
-		pulley-macros-48.0.7 \
+		pulley-interpreter-48.0.9 \
+		pulley-macros-48.0.9 \
 		pxfm-0.1.25 \
 		qoi-0.4.1 \
 		quick-error-1.2.3 \
@@ -904,7 +919,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		reqwest-0.11.27 \
 		reqwest-0.12.24 \
 		resvg-0.49.0 \
-		rfc6979-0.3.1 \
+		rfc6979-0.6.0 \
 		rgb-0.8.52 \
 		ring-0.17.14 \
 		rle-decode-fast-1.0.3 \
@@ -958,7 +973,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		sea-query-0.32.7 \
 		sea-query-binder-0.7.0 \
 		seahash-4.1.0 \
-		sec1-0.3.0 \
+		sec1-0.8.1 \
 		seccompiler-0.5.0 \
 		secrecy-0.10.3 \
 		security-framework-3.5.1 \
@@ -984,10 +999,13 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		serde_with_macros-3.22.0 \
 		serde_yaml-0.9.34+deprecated \
 		serde_yaml_ng-0.10.0 \
+		serdect-0.4.3 \
 		sha-1-0.10.1 \
 		sha1-0.10.6 \
+		sha1-0.11.0 \
 		sha1_smol-1.0.1 \
 		sha2-0.10.9 \
+		sha2-0.11.1 \
 		sharded-slab-0.1.7 \
 		shell-words-1.1.0 \
 		shellexpand-3.1.1 \
@@ -996,8 +1014,8 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		shlex-2.0.1 \
 		signal-hook-0.4.4 \
 		signal-hook-registry-1.4.6 \
-		signature-1.6.4 \
 		signature-2.2.0 \
+		signature-3.0.0 \
 		simd-adler32-0.3.7 \
 		simd_cesu8-1.2.0 \
 		simd_helpers-0.1.0 \
@@ -1024,8 +1042,8 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		spin-0.9.8 \
 		spin-0.10.0 \
 		spirv-0.4.0+sdk-1.4.341.0 \
-		spki-0.6.0 \
 		spki-0.7.3 \
+		spki-0.8.1 \
 		sqlformat-0.2.6 \
 		sqlx-0.8.6 \
 		sqlx-core-0.8.6 \
@@ -1167,7 +1185,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		tungstenite-0.28.0 \
 		typed-path-0.13.0 \
 		typeid-1.0.3 \
-		typenum-1.19.0 \
+		typenum-1.20.1 \
 		ucd-trie-0.1.7 \
 		uds-0.4.2 \
 		uds_windows-1.1.0 \
@@ -1239,20 +1257,20 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		wasmparser-0.244.0 \
 		wasmparser-0.254.2 \
 		wasmprinter-0.254.2 \
-		wasmtime-48.0.7 \
-		wasmtime-c-api-impl-48.0.7 \
-		wasmtime-environ-48.0.7 \
-		wasmtime-internal-c-api-macros-48.0.7 \
-		wasmtime-internal-component-macro-48.0.7 \
-		wasmtime-internal-component-util-48.0.7 \
-		wasmtime-internal-core-48.0.7 \
-		wasmtime-internal-cranelift-48.0.7 \
-		wasmtime-internal-fiber-48.0.7 \
-		wasmtime-internal-jit-debug-48.0.7 \
-		wasmtime-internal-jit-icache-coherence-48.0.7 \
-		wasmtime-internal-unwinder-48.0.7 \
-		wasmtime-internal-versioned-export-macros-48.0.7 \
-		wasmtime-internal-wit-bindgen-48.0.7 \
+		wasmtime-48.0.9 \
+		wasmtime-c-api-impl-48.0.9 \
+		wasmtime-environ-48.0.9 \
+		wasmtime-internal-c-api-macros-48.0.9 \
+		wasmtime-internal-component-macro-48.0.9 \
+		wasmtime-internal-component-util-48.0.9 \
+		wasmtime-internal-core-48.0.9 \
+		wasmtime-internal-cranelift-48.0.9 \
+		wasmtime-internal-fiber-48.0.9 \
+		wasmtime-internal-jit-debug-48.0.9 \
+		wasmtime-internal-jit-icache-coherence-48.0.9 \
+		wasmtime-internal-unwinder-48.0.9 \
+		wasmtime-internal-versioned-export-macros-48.0.9 \
+		wasmtime-internal-wit-bindgen-48.0.9 \
 		wasmtime-wasi-48.0.7 \
 		wasmtime-wasi-io-48.0.7 \
 		wax-0.7.0 \
@@ -1382,6 +1400,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		wit-parser-0.227.1 \
 		wit-parser-0.244.0 \
 		wit-parser-0.254.2 \
+		wnaf-0.14.1 \
 		writeable-0.6.4 \
 		x11-2.21.0 \
 		x11rb-0.13.2 \
@@ -1439,10 +1458,10 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		windows-capture@git+https://github.com/zed-industries/windows-capture.git?rev=f0d6c1b6691db75461b732f6d5ff56eed002eeb9\#f0d6c1b6691db75461b732f6d5ff56eed002eeb9 \
 		libwebrtc,livekit,livekit-api,livekit-protocol,livekit-runtime,webrtc-sys,webrtc-sys-build@git+https://github.com/zed-industries/livekit-rust-sdks?rev=fbda05eb278b4a7c5be8fc9b2a92e9b62e732236\#fbda05eb278b4a7c5be8fc9b2a92e9b62e732236 \
 		khronos-egl@git+https://github.com/zed-industries/khronos-egl?rev=42214b36347b108fd9630ca6254b96dde59e04fe\#42214b36347b108fd9630ca6254b96dde59e04fe \
-		tree-sitter,tree-sitter-language@git+https://github.com/tree-sitter/tree-sitter?rev=803c6ebaac27d69e1808b45058482e868d073ceb\#803c6ebaac27d69e1808b45058482e868d073ceb \
 		oo7@git+https://github.com/zed-industries/oo7?rev=731c1215edb6905876c6137ab300428c7b8d7c13\#731c1215edb6905876c6137ab300428c7b8d7c13 \
 		notify,notify-types@git+https://github.com/zed-industries/notify?rev=d842f16b2716bd60f09caf3ae3a894237ab38f54\#d842f16b2716bd60f09caf3ae3a894237ab38f54 \
 		tree-sitter-gomod@git+https://github.com/camdencheek/tree-sitter-go-mod?rev=2e886870578eeba1927a2dc4bd2e2b3f598c5f9a\#2e886870578eeba1927a2dc4bd2e2b3f598c5f9a \
+		tree-sitter,tree-sitter-language@git+https://github.com/tree-sitter/tree-sitter?rev=cf5d3a63f9fa069fc32b9a73dc28830e427d5ee0\#cf5d3a63f9fa069fc32b9a73dc28830e427d5ee0 \
 		async-tar@git+https://github.com/zed-industries/async-tar?rev=bd3ad6f89df9a9da7a8535958756d6bf465936a0\#bd3ad6f89df9a9da7a8535958756d6bf465936a0 \
 		crash-context@git+https://github.com/rust-minidump/minidump-writer?rev=911b04e09b79b736cc15cbe712e83e2d3f348bb9\#911b04e09b79b736cc15cbe712e83e2d3f348bb9 \
 		cpal@git+https://github.com/RustAudio/cpal?rev=e1612d5d98152f8dc2a62e1b51ef7cbf4f7f26b7\#e1612d5d98152f8dc2a62e1b51ef7cbf4f7f26b7 \

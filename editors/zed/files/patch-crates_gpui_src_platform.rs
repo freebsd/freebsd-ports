@@ -1,4 +1,4 @@
---- crates/gpui/src/platform.rs.orig	2026-11-25 15:48:16 UTC
+--- crates/gpui/src/platform.rs.orig	2026-12-02 15:06:54 UTC
 +++ crates/gpui/src/platform.rs
 @@ -3,7 +3,7 @@ mod platform_info;
  mod keystroke;
@@ -18,7 +18,7 @@
      feature = "screen-capture"
  ))]
  pub(crate) type PlatformScreenCaptureFrame = scap::frame::Frame;
-@@ -1427,7 +1427,7 @@ pub trait PlatformWindow: HasWindowHandle + HasDisplay
+@@ -1474,7 +1474,7 @@ pub trait PlatformWindow: HasWindowHandle + HasDisplay
      }
      fn start_window_resize(&self, _edge: ResizeEdge) {}
      fn set_exclusive_zone(&self, _zone: Pixels) {}
@@ -27,7 +27,7 @@
      fn set_exclusive_edge(&self, _edge: layer_shell::Anchor) {}
      fn set_input_region(&self, _region: Option<&[Bounds<Pixels>]>) {}
      fn window_decorations(&self) -> Decorations {
-@@ -2901,7 +2901,7 @@ pub enum WindowKind {
+@@ -2954,7 +2954,7 @@ pub enum WindowKind {
  
      /// A Wayland LayerShell window, used to draw overlays or backgrounds for applications such as
      /// docks, notifications or wallpapers.

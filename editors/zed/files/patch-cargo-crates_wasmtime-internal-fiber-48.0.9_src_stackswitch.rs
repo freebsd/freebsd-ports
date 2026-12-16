@@ -1,5 +1,5 @@
---- cargo-crates/wasmtime-internal-fiber-48.0.7/src/stackswitch.rs.orig	2006-07-24 01:21:28 UTC
-+++ cargo-crates/wasmtime-internal-fiber-48.0.7/src/stackswitch.rs
+--- cargo-crates/wasmtime-internal-fiber-48.0.9/src/stackswitch.rs.orig	2006-07-24 01:21:28 UTC
++++ cargo-crates/wasmtime-internal-fiber-48.0.9/src/stackswitch.rs
 @@ -45,6 +45,11 @@ cfg_select! {
          pub(crate) use supported::*;
          pub(crate) use loongarch64::*;
