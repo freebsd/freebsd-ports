@@ -148,6 +148,7 @@ bin/3dMatch
 bin/3dMean
 bin/3dMedianFilter
 bin/3dMultiThresh
+bin/3dNIFTItoInfinityAndBeyond
 bin/3dNLfim
 bin/3dNetCorr
 bin/3dNormalityTest
