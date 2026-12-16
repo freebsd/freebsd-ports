@@ -1,5 +1,5 @@
 PORTNAME=	vimcat
-DISTVERSION=	2.0.2
+DISTVERSION=	2.1
 CATEGORIES=	textproc
 
 MAINTAINER=	dteske@FreeBSD.org
