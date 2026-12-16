@@ -10,7 +10,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	C64 SID tune player
 WWW=		https://sidplayer.cebix.net/
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		sdl

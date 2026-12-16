@@ -6,7 +6,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Collection of tools for manipulating bencoded data
 WWW=		https://gitlab.com/heikkiorsila/bencodetools
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	bash:shells/bash

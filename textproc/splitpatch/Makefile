@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Utility to split a diff patch into separate sections
 WWW=		https://github.com/jaalto/splitpatch
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 
 USES=		gmake perl5 ruby
 USE_GITHUB=	yes

@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Crossplatform music editor for creating Commodore 64 music
 WWW=		https://cadaver.github.io/tools.html
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/copying
 
 USES=		dos2unix gmake sdl zip

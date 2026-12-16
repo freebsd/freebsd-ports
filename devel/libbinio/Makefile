@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Binary I/O stream class library
 WWW=		https://adplug.github.io/libbinio/
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
 
 USES=		autoreconf compiler:c11 libtool pathfix
 USE_CXXSTD=	c++14

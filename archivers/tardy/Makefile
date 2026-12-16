@@ -10,7 +10,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Manipulate the file headers in tar archive files in various ways
 WWW=		https://tardy.sourceforge.net/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 BUILD_DEPENDS=	${LOCALBASE}/include/boost/shared_ptr.hpp:devel/boost-libs \
 		${LOCALBASE}/include/libiberty/libiberty.h:devel/gnulibiberty

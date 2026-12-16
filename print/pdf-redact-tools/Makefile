@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Securely redact and strip metadata from PDF files
 WWW=		https://github.com/firstlookmedia/pdf-redact-tools
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	exiftool:graphics/p5-Image-ExifTool
