@@ -1,6 +1,5 @@
 PORTNAME=	dxx-rebirth
-PORTVERSION=	20250329
-PORTREVISION=	1
+DISTVERSION=	20261214
 CATEGORIES=	games
 
 MAINTAINER=	pkubaj@FreeBSD.org
@@ -20,12 +19,22 @@ LIB_DEPENDS=	libphysfs.so:devel/physfs \
 
 USES=		gl localbase:ldflags pkgconfig scons sdl tar:xz
 USE_GCC=	yes
-USE_GL=		gl glu
 USE_GITHUB=	yes
-GH_TAGNAME=	ddc84fa
+GH_TAGNAME=	5bdea2b
+USE_GL=		gl glu
 USE_SDL=	image2 mixer2 sdl2
 
-MAKE_ARGS=	ignore_unknown_variables=1 sdl2=1
+MAKE_ARGS+=	d1x_sharepath=${DATADIR}/d1x \
+		d2x_sharepath=${DATADIR}/d2x \
+		ignore_unknown_variables=1 \
+		ipv6=yes \
+		prefix=${PREFIX} \
+		sdl2=1 \
+		use_tracker=yes \
+		use_udp=yes \
+		verbosebuild=1 \
+		--install-sandbox=${STAGEDIR} \
+		-j${MAKE_JOBS_NUMBER}
 
 PLIST_FILES=	bin/d1x-rebirth \
 		bin/d2x-rebirth
