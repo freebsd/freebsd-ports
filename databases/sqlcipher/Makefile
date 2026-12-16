@@ -1,6 +1,6 @@
 PORTNAME=	sqlcipher
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.21.0
+DISTVERSION=	4.22.0
 CATEGORIES=	databases
 
 MAINTAINER=	mce@FreeBSD.org
@@ -33,7 +33,7 @@ CFLAGS+=	-DOMIT_MEMLOCK \
 		-I${OPENSSLINC}
 LDFLAGS+=	-L${OPENSSLLIB} -lcrypto -ledit
 
-SOVERSION=	3.54.1
+SOVERSION=	3.55.0
 PLIST_SUB=	SOVERSION=${SOVERSION}
 
 OPTIONS_DEFINE=		TEST
@@ -43,12 +43,6 @@ TEST_CONFIGURE_OFF=	--disable-tcl
 TEST_CFLAGS=		-DSQLCIPHER_TEST
 
 post-install:
-	${MV}   ${STAGEDIR}${PREFIX}/bin/sqlite3 \
-		${STAGEDIR}${PREFIX}/bin/sqlcipher
-	${MV}   ${STAGEDIR}${PREFIX}/lib/libsqlite3.a \
-		${STAGEDIR}${PREFIX}/lib/libsqlcipher.a
-	${MV}   ${STAGEDIR}${PREFIX}/libdata/pkgconfig/sqlite3.pc \
-		${STAGEDIR}${PREFIX}/libdata/pkgconfig/sqlcipher.pc
 	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/sqlcipher \
 		${STAGEDIR}${PREFIX}/lib/libsqlcipher.so.${SOVERSION}
 
