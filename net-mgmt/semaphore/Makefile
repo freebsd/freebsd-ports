@@ -1,7 +1,6 @@
 PORTNAME=	semaphore
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.20.23
-PORTREVISION=	3
+DISTVERSION=	2.20.26
 CATEGORIES=	net-mgmt
 MASTER_SITES+=	https://github.com/joneum/FreeBSD-Semaphore/releases/download/${PORTNAME}-${DISTVERSION}/:webui
 DISTFILES+=	${PORTNAME}-webui-${DISTVERSION}${EXTRACT_SUFX}:webui \

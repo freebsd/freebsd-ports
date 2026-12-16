@@ -1,10 +1,10 @@
-TIMESTAMP = 1794381749
-SHA256 (semaphore-webui-2.20.23.tar.gz) = 68cfd4b6bfaff533f25146450f4b60fac5fc3793bc3e30b4c116dae5cdb5914c
-SIZE (semaphore-webui-2.20.23.tar.gz) = 8680416
-SHA256 (semaphore-provendor-2.20.23.tar.gz) = ad47b7246dd4e85d3b4d3d9ad1ca01c17d90111f2efd9d9a9c2d176d01fe627d
-SIZE (semaphore-provendor-2.20.23.tar.gz) = 10718
-SHA256 (semaphoreui-semaphore-v2.20.23_GH0.tar.gz) = 3712dcece48bf9a7708850d062299849357a9deb1f7e057020aa7610d2fa3e13
-SIZE (semaphoreui-semaphore-v2.20.23_GH0.tar.gz) = 12019558
+TIMESTAMP = 1797447688
+SHA256 (semaphore-webui-2.20.26.tar.gz) = cd234298a2841ade02168a5048dce9a39d0bb81e3fae89c2c9c93f199504453e
+SIZE (semaphore-webui-2.20.26.tar.gz) = 8690403
+SHA256 (semaphore-provendor-2.20.26.tar.gz) = 54989cf7ef258ae27bec4f31c20766474ce031034042813c5dcba7cf5ccbf455
+SIZE (semaphore-provendor-2.20.26.tar.gz) = 10687
+SHA256 (semaphoreui-semaphore-v2.20.26_GH0.tar.gz) = c0670ca007486a2105f242edc270090cb7fae87d6dcac936fc98b48eb263b334
+SIZE (semaphoreui-semaphore-v2.20.26_GH0.tar.gz) = 12027794
 SHA256 (Azure-go-ntlmssp-v0.1.1_GH0.tar.gz) = 9c4d159972a7bde756522e008484e8aa352007151d19baea9db4598f95be628c
 SIZE (Azure-go-ntlmssp-v0.1.1_GH0.tar.gz) = 32269
 SHA256 (FiloSottile-edwards25519-v1.2.0_GH0.tar.gz) = f77655cabfb1b5e599f32fc81459540c20743613c687961a173efe4e9f6c917f
