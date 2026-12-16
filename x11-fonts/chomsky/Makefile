@@ -11,7 +11,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	New York Times masthead, reimagined as a full font
 WWW=		https://github.com/ctrlcctrlv/chomsky
 
-LICENSE=	OFL11
+LICENSE=	OFL-1.1
 
 USES=		fonts
 

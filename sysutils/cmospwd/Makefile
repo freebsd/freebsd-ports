@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	BIOS password recovery tool
 WWW=		https://www.cgsecurity.org/wiki/CmosPwd
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 ONLY_FOR_ARCHS=	amd64 i386

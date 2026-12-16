@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Proxy server with SOCKS4(a), SOCKS5(h), HTTP tunnel support
 WWW=		https://pypi.org/project/tiny-proxy/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \

@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Lightweight Spotify client using Qt
 WWW=		https://github.com/kraxarn/spotify-qt
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/license
 
 RUN_DEPENDS=	librespot:multimedia/librespot

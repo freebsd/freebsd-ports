@@ -10,7 +10,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Really small HTTP/HTTPS proxy
 WWW=		http://www.acme.com/software/micro_proxy/
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 
 SUB_FILES=	pkg-message
 

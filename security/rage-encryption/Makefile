@@ -9,9 +9,9 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Simple, modern, and secure file encryption tool, using the age format
 WWW=		https://github.com/str4d/rage
 
-LICENSE=	APACHE20 MIT
+LICENSE=	Apache-2.0 MIT
 LICENSE_COMB=	dual
-LICENSE_FILE_APACHE20=	${WRKSRC}/LICENSE-APACHE
+LICENSE_FILE_Apache-2.0=	${WRKSRC}/LICENSE-APACHE
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE-MIT
 
 LIB_DEPENDS=	libfuse.so:filesystems/fusefs-libs \

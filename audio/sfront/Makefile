@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Translator that converts MP4-SA files into efficient C programs
 WWW=		https://john-lazzaro.github.io/sa/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 MAKE_ARGS=	CC="${CC}" CFLAGS="${CFLAGS}"
 ALL_TARGET=	${PORTNAME}
