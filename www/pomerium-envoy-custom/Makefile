@@ -38,6 +38,8 @@ WWW=		https://pomerium.io/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+BROKEN=		Fails to build with CMake 4
+
 BUILD_DEPENDS=	${LOCALBASE}/bin/autoconf:devel/autoconf \
 		${LOCALBASE}/bin/automake:devel/automake \
 		${LOCALBASE}/bin/buf:devel/buf \
