@@ -15,9 +15,21 @@
 -- ModuleNotFoundError: No module named 'paddle.incubate.autograd.phi_ops_map'
 -- when setup.py generates the paddle.Tensor stub file, aborting bdist_wheel
 -- with no wheel produced.
+--
+-- Add the same op_map_codegen dependency to the WITH_SETUP_INSTALL branch so
+-- that path also copies an up-to-date phi_ops_map.py into the build tree.
 --- python/CMakeLists.txt.orig	2026-09-09 02:40:49 UTC
 +++ python/CMakeLists.txt
-@@ -161,8 +161,12 @@ else()
+@@ -152,7 +152,7 @@
+               ${PADDLE_BINARY_DIR}/python
+       COMMAND cp -r ${PADDLE_SOURCE_DIR}/test ${PADDLE_BINARY_DIR}/
+       COMMENT "Packing whl packages------>>>"
+-      DEPENDS copy_libpaddle ${FLUID_CORE} framework_py_proto profiler_py_proto
++      DEPENDS copy_libpaddle op_map_codegen ${FLUID_CORE} framework_py_proto
+               pass_desc_py_proto ${PY_FILES})
+   else()
+     add_custom_command(
+@@ -161,8 +161,12 @@
        COMMAND cp -r ${PADDLE_SOURCE_DIR}/python/paddle
                ${PADDLE_BINARY_DIR}/python
        COMMAND cp -r ${PADDLE_SOURCE_DIR}/test ${PADDLE_BINARY_DIR}/
@@ -32,7 +44,7 @@
      if(APPLE AND WITH_ARM)
        add_custom_command(
          OUTPUT ${PADDLE_PYTHON_BUILD_DIR}/.timestamp_wheel
-@@ -172,7 +176,9 @@ else()
+@@ -172,7 +176,9 @@
      else()
        add_custom_command(
          OUTPUT ${PADDLE_PYTHON_BUILD_DIR}/.timestamp_wheel

@@ -1,6 +1,5 @@
 bin/fleetrun
 bin/paddle
-%%PYTHON_SITELIBDIR%%/_foo%%PYTHON_TAG%%.so
 %%PYTHON_SITELIBDIR%%/paddle/_C.py
 %%PYTHON_SITELIBDIR%%/paddle/_C_ops.py
 %%PYTHON_SITELIBDIR%%/paddle/_C_ops.pyi
@@ -48,15 +47,6 @@ bin/paddle
 %%PYTHON_SITELIBDIR%%/paddle/_typing/dtype_like.py
 %%PYTHON_SITELIBDIR%%/paddle/_typing/layout.py
 %%PYTHON_SITELIBDIR%%/paddle/_typing/libs/README.md
-%%PYTHON_SITELIBDIR%%/paddle/_typing/libs/libpaddle/__init__.pyi
-%%PYTHON_SITELIBDIR%%/paddle/_typing/libs/libpaddle/eager/__init__.pyi
-%%PYTHON_SITELIBDIR%%/paddle/_typing/libs/libpaddle/eager/ops/__init__.pyi
-%%PYTHON_SITELIBDIR%%/paddle/_typing/libs/libpaddle/eager/ops/legacy.pyi
-%%PYTHON_SITELIBDIR%%/paddle/_typing/libs/libpaddle/op_proto_and_checker_maker.pyi
-%%PYTHON_SITELIBDIR%%/paddle/_typing/libs/libpaddle/pir/__init__.pyi
-%%PYTHON_SITELIBDIR%%/paddle/_typing/libs/libpaddle/pir/ops.pyi
-%%PYTHON_SITELIBDIR%%/paddle/_typing/libs/libpaddle/torch_compat.pyi
-%%PYTHON_SITELIBDIR%%/paddle/_typing/libs/libpaddle/var_names.pyi
 %%PYTHON_SITELIBDIR%%/paddle/_typing/shape.py
 %%PYTHON_SITELIBDIR%%/paddle/amp/__init__.py
 %%PYTHON_SITELIBDIR%%/paddle/amp/__pycache__/__init__%%PYTHON_TAG%%.pyc
@@ -4559,7 +4549,6 @@ bin/paddle
 %%PYTHON_SITELIBDIR%%/paddle/tensor/search.py
 %%PYTHON_SITELIBDIR%%/paddle/tensor/stat.py
 %%PYTHON_SITELIBDIR%%/paddle/tensor/tensor.py
-%%PYTHON_SITELIBDIR%%/paddle/tensor/tensor.pyi
 %%PYTHON_SITELIBDIR%%/paddle/tensor/to_string.py
 %%PYTHON_SITELIBDIR%%/paddle/testing/__init__.py
 %%PYTHON_SITELIBDIR%%/paddle/testing/__pycache__/__init__%%PYTHON_TAG%%.pyc
@@ -4714,4 +4703,3 @@ bin/paddle
 %%PYTHON_SITELIBDIR%%/paddlepaddle-3.4.0.dev0-py%%PYTHON_VER%%.egg-info/entry_points.txt
 %%PYTHON_SITELIBDIR%%/paddlepaddle-3.4.0.dev0-py%%PYTHON_VER%%.egg-info/requires.txt
 %%PYTHON_SITELIBDIR%%/paddlepaddle-3.4.0.dev0-py%%PYTHON_VER%%.egg-info/top_level.txt
-opt/paddle/share/wheels/paddlepaddle-3.4.0.dev0-cp%%PYTHON_SUFFIX%%-cp%%PYTHON_SUFFIX%%-%%WHEEL_TAG%%.whl

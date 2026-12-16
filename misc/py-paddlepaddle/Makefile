@@ -1,8 +1,7 @@
-# CAVEAT: it needs LD_LIBRARY_PATH=/usr/local/lib/python3.11/site-packages/paddle/libs for now in order for binaries to find the installed libs
-
 PORTNAME=	paddlepaddle
 DISTVERSIONPREFIX=	v
 DISTVERSION=	3.4.0
+PORTREVISION=	1
 CATEGORIES=	misc python # machine-learning
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -14,11 +13,7 @@ WWW=		https://www.paddlepaddle.org.cn/ \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BROKEN_FreeBSD_14=	install fails: "/wrkdirs/usr/ports/misc/py-paddlepaddle/work/.build/python/dist": No such file or directory.
-
-BUILD_DEPENDS=	git:devel/git \
-		gmake:devel/gmake \
-		${PYTHON_PKGNAMEPREFIX}httpx>=0:www/py-httpx@${PY_FLAVOR} \
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}httpx>=0:www/py-httpx@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}Jinja2>=0:devel/py-Jinja2@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}networkx>=0:math/py-networkx@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}numpy>=1.21:math/py-numpy@${PY_FLAVOR} \
@@ -29,9 +24,12 @@ BUILD_DEPENDS=	git:devel/git \
 		${PYTHON_PKGNAMEPREFIX}pybind11-stubgen>0:devel/py-pybind11-stubgen@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pyyaml>0:devel/py-pyyaml@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}safetensors>=0.6.0:misc/py-safetensors@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}setuptools>=63.1.0:devel/py-setuptools@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}setuptools>0:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}typing-extensions>=0:devel/py-typing-extensions@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
+		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR} \
+		git:devel/git \
+		gmake:devel/gmake \
+		patchelf:sysutils/patchelf
 LIB_DEPENDS=	libopenblas.so:math/openblas
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}httpx>=0:www/py-httpx@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}networkx>=0:math/py-networkx@${PY_FLAVOR} \
@@ -44,13 +42,11 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}httpx>=0:www/py-httpx@${PY_FLAVOR} \
 		gfortran${GCC_DEFAULT}:lang/gcc${GCC_DEFAULT}
 
 USES=		cmake cpe llvm:21 python
-USE_PYTHON=	autoplist
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	PaddlePaddle
 GH_PROJECT=	Paddle
-GH_TUPLE=	\
-		NVIDIA:cccl:1f6e4bcae0fbf1bbed87f88544d8d2161c490fc1:NVIDIA_cccl/third_party/cccl \
+GH_TUPLE=	NVIDIA:cccl:1f6e4bcae0fbf1bbed87f88544d8d2161c490fc1:NVIDIA_cccl/third_party/cccl \
 		weidai11:cryptopp:9dcc26c58213abb8351fbb1b2a7a1d2c667366e4:weidai11_cryptopp/third_party/cryptopp \
 		noloader:cryptopp-cmake:6d0666c457fbbf6f81819fd2b80f0cb5b6646593:noloader_cryptopp_cmake/third_party/cryptopp-cmake \
 		NVIDIA:cub:48b555897ee66bcd057a521ed39d62b7688c7d59:NVIDIA_cub/third_party/cub \
@@ -82,23 +78,23 @@ GH_TUPLE=	\
 		mreineck:pocketfft:ea778e37710c07723435b1be58235996d1d43a5a:mreineck_pocketfft/third_party/pocketfft \
 		shibatch:sleef:6ee14bcae5fe92c2ff8b000d5a01102dab08d774:shibatch_sleef/third_party/sleef
 USE_GITLAB=	nodefault
-GL_TUPLE=	\
-		libeigen:eigen:f612df273689a19d25b45ca4f8269463207c4fee:libeigen_eigen/third_party/eigen3
+GL_TUPLE=	libeigen:eigen:f612df273689a19d25b45ca4f8269463207c4fee:libeigen_eigen/third_party/eigen3
+USE_PYTHON=	autoplist concurrent flavors
 
-CMAKE_ON=	WITH_PYTHON
-# WITH_MKL includes MKLML (precompiled Linux binaries: libiomp5.so, libmklml_intel.so)
-# that require libpthread.so.0, which does not exist on FreeBSD. Use OpenBLAS instead.
-CMAKE_OFF=	WITH_MKL
 # Point cmake to the system OpenBLAS in /usr/local so it finds cblas.h,
 # lapacke.h, and openblas_config.h without building OpenBLAS from source.
 CMAKE_ARGS+=	-DOPENBLAS_ROOT=${LOCALBASE}
-
 # On clang 19 (poudriere), check_cxx_compiler_flag(-fPIC) fails so paddle's
 # cmake/flags.cmake does not add -fPIC to CMAKE_CXX_FLAGS.  Force PIC globally
 # via the cmake-native mechanism so all targets (shared and static) compile with
 # position-independent code, which is required when static archives are later
 # linked into libphi_core.so.
 CMAKE_ARGS+=	-DCMAKE_POSITION_INDEPENDENT_CODE=ON
+CMAKE_ON=	WITH_PYTHON \
+		WITH_SETUP_INSTALL
+# WITH_MKL includes MKLML (precompiled Linux binaries: libiomp5.so, libmklml_intel.so)
+# that require libpthread.so.0, which does not exist on FreeBSD. Use OpenBLAS instead.
+CMAKE_OFF=	WITH_MKL
 
 # cmake ExternalProject installs happen during the build phase. FreeBSD's
 # ports system sets DESTDIR=${STAGEDIR} in MAKE_ENV (via ninja.mk) for
@@ -106,8 +102,9 @@ CMAKE_ARGS+=	-DCMAKE_POSITION_INDEPENDENT_CODE=ON
 # third-party library installs to go to ${STAGEDIR}${INSTALL_DIR} instead of
 # ${INSTALL_DIR}. Strip DESTDIR from the build environment so all ExternalProject
 # installs land in the correct paths during the build phase.
-DO_MAKE_BUILD=	${SETENVI} ${WRK_ENV} ${MAKE_ENV:NDESTDIR=*} ${MAKE_CMD} ${MAKE_FLAGS} \
-		${MAKEFILE} ${_MAKE_JOBS} ${MAKE_ARGS:N${DESTDIRNAME}=*}
+DO_MAKE_BUILD=	${SETENVI} ${WRK_ENV} ${MAKE_ENV:NDESTDIR=*} ${MAKE_CMD} ${MAKE_FLAGS} ${MAKEFILE} ${_MAKE_JOBS} ${MAKE_ARGS:N${DESTDIRNAME}=*}
+
+CFLAGS_powerpc64le=	-DNO_WARN_X86_INTRINSICS
 
 # PaddlePaddle's phi/common headers specialise std::is_pod, is_floating_point,
 # is_signed, is_unsigned for custom numeric types (float16, bfloat16, float8,
@@ -115,11 +112,9 @@ DO_MAKE_BUILD=	${SETENVI} ${WRK_ENV} ${MAKE_ENV:NDESTDIR=*} ${MAKE_CMD} ${MAKE_F
 # which triggers -Winvalid-specialization as an error. Suppress globally.
 CXXFLAGS+=	-Wno-invalid-specialization
 
-CFLAGS_powerpc64le=	-DNO_WARN_X86_INTRINSICS
 CXXFLAGS_powerpc64le=	-DNO_WARN_X86_INTRINSICS
 
-WHEEL_TAG=	${:!uname -rm | ${SED} -e 's/[.-]/_/g' -e 's/ /_/g' -e 's/^/freebsd_/' | tr '[:upper:]' '[:lower:]'!}
-PLIST_SUB+=	WHEEL_TAG=${WHEEL_TAG}
+TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 
 # The cmake build generates CMakeLists.txt files in the source tree (at configure
 # time) that are listed as cmake RERUN_CMAKE dependencies. cmake uses
@@ -130,13 +125,18 @@ PLIST_SUB+=	WHEEL_TAG=${WHEEL_TAG}
 post-configure:
 	@${TOUCH} ${CONFIGURE_WRKSRC}/build.ninja
 
-# The cmake build places Python modules under opt/paddle/share/wheels,
-# but they need to be in Python site-packages. Run setup.py from the
-# build directory to place Python modules into STAGEDIR.
+# WITH_SETUP_INSTALL disables the upstream wheel-install path that tries to
+# set up a non-existent .build/python/dist directory.  Instead run setup.py
+# from the build directory to place Python modules directly into STAGEDIR.
 post-install:
 	@${MKDIR} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
+# setup.py generates stubs by importing paddle. The bundled glog Mutex
+# destructor SIGABRTs at Python exit on FreeBSD, and the pybind11-stubgen 3.x
+# API is incompatible with PaddlePaddle's tools/gen_pybind11_stub.py. Skip stub
+# generation; the .pyi files are not required for runtime.
 	cd ${BUILD_WRKSRC}/python && \
 		${SETENV} ${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR} \
+		SKIP_STUB_GEN=1 \
 		${PYTHON_CMD} setup.py install \
 		--root=${STAGEDIR} \
 		--prefix=${PREFIX} \
@@ -144,6 +144,20 @@ post-install:
 	@${REINPLACE_CMD} -e '1s|#!/bin/bash|#!/usr/local/bin/bash|' \
 		${STAGEDIR}${PREFIX}/bin/paddle
 	@${RM} ${STAGEDIR}${PREFIX}/bin/paddle.bak
+# setup.py also installs a top-level _foo test extension; it is not part of paddle
+	@${RM} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/_foo*.so
+# cmake leaves RUNPATHs pointing into the build directory; point libpaddle.so
+# at the bundled libraries in paddle/libs, as upstream's setup.py does.
+	patchelf --set-rpath '$$ORIGIN/../libs:${LOCALBASE}/lib' \
+		${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/paddle/base/libpaddle.so
+.for l in libphi.so libphi_core.so libcommon.so
+	patchelf --set-rpath '$$ORIGIN:${LOCALBASE}/lib' \
+		${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/paddle/libs/${l}
+.endfor
+
+test-quick:
+	@cd ${TEST_WRKSRC} && \
+		${SETENV} ${TEST_ENV} ${PYTHON_CMD} ${FILESDIR}/test-1.py
 
 .include <bsd.port.pre.mk>
 
