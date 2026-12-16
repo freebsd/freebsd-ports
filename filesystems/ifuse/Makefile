@@ -1,6 +1,5 @@
 PORTNAME=	ifuse
-PORTVERSION=	1.1.4
-PORTREVISION=	3
+PORTVERSION=	1.2.1
 CATEGORIES=	filesystems
 MASTER_SITES=	https://github.com/libimobiledevice/${PORTNAME}/releases/download/${PORTVERSION}/
 PKGNAMEPREFIX=	fusefs-
@@ -16,8 +15,7 @@ LIB_DEPENDS=	libplist-2.0.so:devel/libplist \
 		libimobiledevice-1.0.so:comms/libimobiledevice
 RUN_DEPENDS=	usbmuxd:comms/usbmuxd
 
-USES=		fuse localbase gnome pkgconfig tar:bzip2
-USE_GNOME=	glib20
+USES=		fuse:3 localbase pkgconfig tar:bzip2
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
