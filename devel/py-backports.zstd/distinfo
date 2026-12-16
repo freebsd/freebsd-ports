@@ -1,3 +1,3 @@
-TIMESTAMP = 1796886170
-SHA256 (backports_zstd-1.8.1.tar.gz) = c8929bf0ce07c020bc330442fae266c8ef112cae269f85457e8cf857cab57200
-SIZE (backports_zstd-1.8.1.tar.gz) = 1026187
+TIMESTAMP = 1797358020
+SHA256 (backports_zstd-1.9.0.tar.gz) = 18d072683dbfb748642acb90a42a115d67486892828ef39601d1ccd35e7bbe66
+SIZE (backports_zstd-1.9.0.tar.gz) = 1034323
