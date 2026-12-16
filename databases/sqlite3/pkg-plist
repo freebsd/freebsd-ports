@@ -10,7 +10,7 @@
 %%NO_TEA%%lib/libsqlite3.so.%%PORTVERSION%%
 %%NO_TEA%%libdata/pkgconfig/sqlite3.pc
 %%NO_TEA%%share/man/man1/sqlite3.1.gz
-%%TCL%%lib/%%TCLVER%%/sqlite%%PORTVERSION%%/libsqlite%%PORTVERSION%%.so
+%%TCL%%lib/%%TCLVER%%/sqlite%%PORTVERSION%%/lib%%TCL_PKG_LIB_PREFIX%%sqlite%%PORTVERSION%%.so
 %%TCL%%lib/%%TCLVER%%/sqlite%%PORTVERSION%%/pkgIndex.tcl
 %%TCL%%%%EXAMPLES%%%%EXAMPLESDIR%%/example.tcl
 %%TCL%%%%EXAMPLES%%%%EXAMPLESDIR%%/sqlitecon.tcl

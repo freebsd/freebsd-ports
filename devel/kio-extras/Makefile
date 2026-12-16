@@ -12,7 +12,7 @@ LIB_DEPENDS=	libtag.so:audio/taglib \
 		libKDSoapWSDiscoveryClient.so:www/kdsoap-ws-discovery-client\
 		libQCoro6Core.so:devel/qcoro
 
-USES=		cmake compiler:c++11-lib gettext gperf kde:6 pkgconfig qt:6 \
+USES=		cmake compiler:c++11-lib cpe gettext gperf kde:6 pkgconfig qt:6 \
 		shared-mime-info shebangfix tar:xz xorg
 USE_KDE=	activities activities-stats archive auth bookmarks codecs \
 		completion config configwidgets coreaddons crash dbusaddons \
@@ -23,6 +23,7 @@ USE_KDE=	activities activities-stats archive auth bookmarks codecs \
 		ecm:build
 USE_QT=		base declarative
 USE_XORG=	x11 xcursor
+CPE_VENDOR=	kde
 SHEBANG_FILES=	info/kde-info2html
 
 # CVE-2018-19120

@@ -1,9 +1,9 @@
 PORTNAME=	baresip
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.11.0
+DISTVERSION=	4.14.0
 CATEGORIES=	audio
 
-MAINTAINER=	zarychtam@plan-b.pwste.edu.pl
+MAINTAINER=	mzar@freebsd.org
 COMMENT=	Small SIP client
 WWW=		https://github.com/baresip
 
@@ -19,7 +19,7 @@ nox11_CONFLICTS_INSTALL=	baresip
 
 USES=		cmake localbase:ldflags pkgconfig ssl
 USE_GITHUB=	yes
-GH_TUPLE=	baresip:baresip-apps:v4.9.0:e/baresip-apps
+GH_TUPLE=	baresip:baresip-apps:v4.13.0:e/baresip-apps
 PORTDOCS=	CONTRIBUTING.md ChangeLog THANKS
 
 OPTIONS_DEFINE=		AAC ALSA AMR AV1 AVCODEC AVFILTER AVFORMAT CODEC2 DBUS \

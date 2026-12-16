@@ -1,6 +1,6 @@
 PORTNAME=	goobox
 PORTVERSION=	3.6.0
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	audio gnome
 MASTER_SITES=	GNOME
 DIST_SUBDIR=	gnome
@@ -9,6 +9,9 @@ MAINTAINER=	gnome@FreeBSD.org
 COMMENT=	CD player and ripper for GNOME Desktop environment
 
 LICENSE=	GPLv2
+
+DEPRECATED=	Depends on expired audio/libcoverart
+EXPIRATION_DATE=2026-12-31
 
 BUILD_DEPENDS=	itstool:textproc/itstool
 LIB_DEPENDS=	libdiscid.so:audio/libdiscid \

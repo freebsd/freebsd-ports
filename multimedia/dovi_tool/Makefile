@@ -1,5 +1,5 @@
 PORTNAME=	dovi_tool
-DISTVERSION=	2.3.3
+DISTVERSION=	2.3.4
 PORTREVISION=	1
 CATEGORIES=	multimedia
 
@@ -14,7 +14,7 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	quietvoid
 
 CARGO_FEATURES=	--no-default-features \
-	internal-font
+		internal-font
 
 PLIST_FILES=	bin/dovi_tool
 

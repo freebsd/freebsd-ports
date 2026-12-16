@@ -1,6 +1,6 @@
---- pyproject.toml.orig	2026-04-14 13:46:22 UTC
+--- pyproject.toml.orig
 +++ pyproject.toml
-@@ -34,14 +34,16 @@ known-first-party = ["peft"]
+@@ -44,14 +44,16 @@
  lines-after-imports = 2
  known-first-party = ["peft"]
  
@@ -12,7 +12,7 @@
      "NUMBER",
  ]
  
--addopts = ["--cov=src/peft", "--cov-report=term-missing", "--durations=10"]
+-addopts = ["--cov=src/peft", "--cov-report=term-missing"]
 +addopts = ["--durations=10"]
 +testpaths = ["tests"]
 +pythonpath = ["."]

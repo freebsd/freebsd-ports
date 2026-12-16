@@ -17,8 +17,10 @@ LICENSE_FILE_LGPL3+ =	${WRKSRC}/license.lgpl
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}lxml>=0:devel/py-lxml@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}python-dateutil>=0:devel/py-python-dateutil@${PY_FLAVOR}
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	autoplist distutils
+CPE_VENDOR=	feedgen_project
+CPE_TARGET_SW=	python
 
 NO_ARCH=	yes
 

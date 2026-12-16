@@ -1,26 +1,31 @@
 PORTNAME=	maki
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.5.3
+DISTVERSION=	0.7.4
+PORTREVISION=	1
 CATEGORIES=	devel
 
-MAINTAINER=	lbartoletti@FreeBSD.org
+MAINTAINER=	ghislain.potier@gpotier.org
 COMMENT=	Efficient AI coding agent
 WWW=		https://maki.sh
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+RUN_DEPENDS=	bash:shells/bash
+
 USES=		cargo gmake perl5 pkgconfig python:build ssl
 USE_GITHUB=	yes
 GH_ACCOUNT=	tontinton
 USE_PERL5=	build
 
-RUN_DEPENDS=	bash:shells/bash
+MAKE_ENV+=	PYO3_PYTHON=${PYTHON_CMD}
+# Compile-time switch (option_env!, upstream PR tontinton/maki#1776): `maki
+# update`/`maki rollback` exit with an error pointing at the package manager
+# and the startup version check is skipped; updates go through pkg(8).
+MAKE_ENV+=	MAKI_DISABLE_UPDATE=1
 
 BINARY_ALIAS=	python3=${PYTHON_CMD}
 
 PLIST_FILES=	bin/maki
-
-MAKE_ENV+=	PYO3_PYTHON=${PYTHON_CMD}
 
 .include <bsd.port.mk>

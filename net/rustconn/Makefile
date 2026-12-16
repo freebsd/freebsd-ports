@@ -1,22 +1,20 @@
 PORTNAME=	rustconn
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.21.12
-PORTREVISION=	0
+DISTVERSION=	0.27.9
+PORTREVISION=	1
 CATEGORIES=	net
 
 MAINTAINER=	nivit@FreeBSD.org
 COMMENT=	Modern connection manager with GTK4/Wayland-native interface
 WWW=		https://github.com/totoshko88/RustConn
 
-LICENSE=	APACHE20 BSD0CLAUSE BSD2CLAUSE BSD3CLAUSE BSL CC0-1.0 CDLA20 \
-		GPLv3 ISCL MIT MPL20 OpenSSL UNICODE UNLICENSE ZLIB
+LICENSE=	0BSD Apache-2.0 BSD-2-Clause BSD-3-Clause BSL-1.0 CC0-1.0 \
+		CDLA20 GPL-3.0-only ISCL MIT MPL-2.0 OpenSSL Unicode-3.0 \
+		Unlicense Zlib
 LICENSE_COMB=	multi
 LICENSE_NAME_CDLA20=	Community Data License Agreement – Permissive, Version 2.0
-LICENSE_NAME_UNICODE=	UNICODE, INC. LICENSE AGREEMENT - DATA FILES AND SOFTWARE
 LICENSE_TEXT_CDLA20=	See https://cdla.dev/permissive-2-0/
-LICENSE_TEXT_UNICODE=	See https://www.unicode.org/copyright.html
 LICENSE_PERMS_CDLA20=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
-LICENSE_PERMS_UNICODE=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 BROKEN_i386=	does not compile
 
@@ -79,5 +77,10 @@ post-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/share/icons/hicolor/scalable/apps
 	${INSTALL_DATA} ${WRKSRC}/${PORTNAME}/assets/icons/hicolor/scalable/apps/io.github.totoshko88.RustConn.svg \
 		${STAGEDIR}${PREFIX}/share/icons/hicolor/scalable/apps
+	${MKDIR} ${STAGEDIR}${PREFIX}/share/mime/packages
+.for mimetype in rdp vv
+	${INSTALL_DATA} ${WRKSRC}/rustconn/assets/io.github.totoshko88.RustConn-${mimetype}.xml \
+		${STAGEDIR}${PREFIX}/share/mime/packages
+.endfor
 
 .include <bsd.port.mk>

@@ -1,3 +1,3 @@
-TIMESTAMP = 1783682156
-SHA256 (samtools-samtools-1.24_GH0.tar.gz) = 46be6a9c9dc593981d699fb8efa46977faf45160b34c0b29749b35e394c6b61d
-SIZE (samtools-samtools-1.24_GH0.tar.gz) = 5776140
+TIMESTAMP = 1796057885
+SHA256 (samtools-1.25.tar.bz2) = 8bbd2b3cb447953149a74ab0b00e3ec4e88a789a27b8373a31fa6b5b2dee02b1
+SIZE (samtools-1.25.tar.bz2) = 9521878

@@ -1,5 +1,5 @@
 PORTNAME=	activemodel
-PORTVERSION=	8.1.3.1
+PORTVERSION=	8.1.4.1
 CATEGORIES=	databases rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	81
@@ -14,7 +14,9 @@ LICENSE_FILE=	${WRKSRC}/MIT-LICENSE
 
 RUN_DEPENDS=	rubygem-activesupport81>=${PORTVERSION}<${PORTVERSION}_99:devel/rubygem-activesupport81
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	rubyonrails
+CPE_PRODUCT=	rails
 
 NO_ARCH=	yes
 

@@ -1,7 +1,7 @@
 PORTNAME=	routinator
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.15.2
-PORTREVISION=	2
+DISTVERSION=	0.16.2
+PORTREVISION=	1
 CATEGORIES=	net
 
 MAINTAINER=	jaap@NLnetLabs.nl
@@ -30,7 +30,7 @@ SUB_LIST+=	GROUPS=${GROUPS} \
 USERS=		${PORTNAME}
 GROUPS=		${PORTNAME}
 
-ROUTINATOR_UI_VERSION=	0.4.3
+ROUTINATOR_UI_VERSION=	0.5.2
 ROUTINATOR_UI_URL=	https://github.com/NLnetLabs/routinator-ui/releases/download/
 
 .include <bsd.port.options.mk>
@@ -40,10 +40,9 @@ RUSTFLAGS+=	-C target-feature=+sse2
 .endif
 
 post-install:
-	${INSTALL_MAN} ${WRKSRC}/doc/routinator.1 \
-		${STAGEDIR}${PREFIX}/share/man/man1/
-	@${MKDIR} ${STAGEDIR}/${PREFIX}/etc/routinator
-	${INSTALL_DATA} ${WRKSRC}/etc/routinator.conf.example \
-		${STAGEDIR}${PREFIX}/etc/routinator/routinator.conf.example
+	${INSTALL_MAN} ${WRKSRC}/doc/routinator.1 ${STAGEDIR}${PREFIX}/share/man/man1/
+	@${MKDIR} ${STAGEDIR}${ETCDIR}
+	${INSTALL_DATA} ${WRKSRC}/etc/routinator.conf.example ${STAGEDIR}${ETCDIR}
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/${PORTNAME}
 
 .include <bsd.port.mk>

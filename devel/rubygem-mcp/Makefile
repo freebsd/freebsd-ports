@@ -1,5 +1,5 @@
 PORTNAME=	mcp
-PORTVERSION=	1.5.1
+PORTVERSION=	1.13.1
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -12,8 +12,11 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	rubygem-json_schemer>=2.4:devel/rubygem-json_schemer
 
-USES=		gem
+USES=		cpe gem
 
 NO_ARCH=	yes
+
+CPE_VENDOR=	lfprojects
+CPE_PRODUCT=	mcp_ruby_sdk
 
 .include <bsd.port.mk>

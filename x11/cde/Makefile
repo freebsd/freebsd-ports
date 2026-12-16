@@ -1,7 +1,11 @@
 PORTNAME=	cde
 DISTVERSION=	2.5.3
-PORTREVISION=	2
+PORTREVISION=	6
 CATEGORIES=	x11
+CPPFLAGS+=	-I${LOCALBASE}/lmdb0/include \
+		-I${LOCALBASE}/include/freetype2
+LDFLAGS+=	-L${LOCALBASE}/lmdb0/lib
+CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
 MASTER_SITES=	SF/cdesktopenv/src/
 
 MAINTAINER=	cy@FreeBSD.org
@@ -26,9 +30,10 @@ RUN_DEPENDS=	ksh93:shells/ksh			\
 		xrdb:x11/xrdb \
 		xset:x11/xset \
 		sessreg:x11/sessreg
-LIB_DEPENDS=	liblmdb.so:databases/lmdb0
+LIB_DEPENDS=	liblmdb0.so:databases/lmdb0 \
+		libXft.so:x11-fonts/libXft
 
-USES=		autoreconf:build iconv gmake jpeg libtool motif perl5 \
+USES=		autoreconf:build cpe iconv gmake jpeg libtool motif perl5 \
 		shebangfix tcl:86 xorg
 SHEBANG_LANG=	pl
 SHEBANG_FILES=	programs/dtinfo/tools/bin/ccdate \
@@ -37,6 +42,9 @@ DT_PREFIX=	${PREFIX}/dt
 USE_LDCONFIG=	${DT_PREFIX}/lib
 USE_RC_SUBR=	dtcms dtlogin
 USE_XORG=	ice sm x11 xau xdmcp xext xinerama xmu xscrnsaver xt
+
+CPE_VENDOR=	common_desktop_environment_project
+CPE_PRODUCT=	_common_desktop_environment
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_PREFIX=	${DT_PREFIX}
@@ -115,7 +123,11 @@ post-install:
 	@${ECHO_CMD} MANPATH /usr/local/dt/share/man >  ${STAGEDIR}/${PREFIX}/etc/man.d/cde.conf
 	@${FIND} ${STAGEDIR}/${DT_PREFIX} -type f -exec ${SH} -c '${STRIP_CMD} {} > /dev/null 2>&1' \;
 	@${FIND} ${STAGEDIR}/${DT_PREFIX} -type f -name '*.bak' -delete
-	@cd ${WRKSRC}/examples && @${FIND} . | ${CPIO} -pd ${STAGEDIR}/${DT_PREFIX}/share
+	@${FIND} ${WRKSRC}/examples -type f -name '*.bak' -delete
+	cd ${WRKSRC} && ${COPYTREE_SHARE} examples ${STAGEDIR}${DT_PREFIX}/share
+	@${CHMOD} ${BINMODE} ${STAGEDIR}${DT_PREFIX}/share/examples/template/TemplateNew \
+		${STAGEDIR}${DT_PREFIX}/share/examples/template/TemplateOpen \
+		${STAGEDIR}${DT_PREFIX}/share/examples/template/TemplatePrint
 	@cd ${STAGEDIR}/${DT_PREFIX}; ${LN} -s share/examples
 	# Only a problem on armv7 so far
 	${FIND} ${STAGEDIR}/${DT_PREFIX} -type f -name 'ecp.*' -delete

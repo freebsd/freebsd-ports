@@ -1,6 +1,7 @@
 PORTNAME=	hyprpolkitagent
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.2.0
+PORTREVISION=	6
 CATEGORIES=	sysutils
 
 MAINTAINER=	tagattie@FreeBSD.org

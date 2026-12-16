@@ -1,6 +1,6 @@
 PORTNAME=	protonmail-bridge
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.26.0
+DISTVERSION=	3.27.2
 PORTREVISION=	1
 CATEGORIES=	mail
 
@@ -15,7 +15,7 @@ BUILD_DEPENDS=	gsed:textproc/gsed
 LIB_DEPENDS=	libfido2.so:security/libfido2 \
 		libsecret-1.so:security/libsecret
 
-USES=		gettext-runtime gnome go:1.26+,modules pkgconfig ssl
+USES=		gettext-runtime gnome go:modules pkgconfig ssl
 
 GO_MODULE=	github.com/ProtonMail/proton-bridge/v3
 GO_TARGET=	./cmd/Desktop-Bridge
@@ -32,7 +32,7 @@ PLIST_FILES=	bin/${PORTNAME}
 
 CONSTANTS_PREFIX=	github.com/ProtonMail/proton-bridge/v3/internal/constants
 # git ls-remote --tags https://github.com/ProtonMail/proton-bridge 'refs/tags/${DISTVERSIONFULL}'
-COMMIT_HASH=		726f7aa62ac993afc67ec566b36243d1c2bafa3d
+COMMIT_HASH=		3e9f85aa3c676a573b64b1d90829970ded26dbfa
 BUILD_TIME_CMD=		/bin/date -r $$(${AWK} '/TIMESTAMP/ { print $$NF }' ${DISTINFO_FILE}) '+%FT%T%z'
 
 pre-build:

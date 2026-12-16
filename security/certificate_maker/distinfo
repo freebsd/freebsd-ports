@@ -1,5 +1,5 @@
-TIMESTAMP = 1783814749
-SHA256 (go/security_certificate_maker/certificate_maker-v1.8.8/v1.8.8.mod) = 4b9c56c9dbb117a928bb6c24980f76bdfc675bbb44b50d1d05d73883fc581808
-SIZE (go/security_certificate_maker/certificate_maker-v1.8.8/v1.8.8.mod) = 8079
-SHA256 (go/security_certificate_maker/certificate_maker-v1.8.8/v1.8.8.zip) = 78509bc30d9bd207d9923f6ed6a56c2c04296ae23dcf3fee319758ed5ebb1534
-SIZE (go/security_certificate_maker/certificate_maker-v1.8.8/v1.8.8.zip) = 1246656
+TIMESTAMP = 1795430762
+SHA256 (go/security_certificate_maker/certificate_maker-v1.10.2/v1.10.2.mod) = 6c3e93cbef28c1d9a580f6146b4cf012d3bbf9770244769d72b41c88db31c25f
+SIZE (go/security_certificate_maker/certificate_maker-v1.10.2/v1.10.2.mod) = 7863
+SHA256 (go/security_certificate_maker/certificate_maker-v1.10.2/v1.10.2.zip) = b0d83a3eb46b8deb7259afcee0771d98bbfddb2958b63b91d3c3b5563f9d667a
+SIZE (go/security_certificate_maker/certificate_maker-v1.10.2/v1.10.2.zip) = 1323461

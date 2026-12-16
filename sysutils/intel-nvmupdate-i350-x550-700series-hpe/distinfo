@@ -1,0 +1,5 @@
+TIMESTAMP = 1797119151
+SHA256 (firmware-nic-intel-1.38.0-1.1.x86_64.rpm) = c8eee5890978cb99f3c20d922f23c87d4fe1d3806093cab012e8b1ce9673b364
+SIZE (firmware-nic-intel-1.38.0-1.1.x86_64.rpm) = 10426522
+SHA256 (700Series_NVMUpdatePackage_v9_58_FreeBSD.tar.gz) = f4766018c8b8afc7a357baee701b0b5d0cbddc745794e1e0ce7c4bacb80cbd20
+SIZE (700Series_NVMUpdatePackage_v9_58_FreeBSD.tar.gz) = 75171926

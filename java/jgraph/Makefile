@@ -7,7 +7,7 @@ MASTER_SITES=	http://www.jgraph.com/downloads/jgraph/archive/ \
 PKGNAMESUFFIX=	-java
 EXTRACT_SUFX=	.jar
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Java Graph Diagram Component
 WWW=		https://www.jgraph.com/
 

@@ -1,8 +1,11 @@
 Msktutil is a program for interoperability with Active Directory that can:
-
 - Create a computer account in Active Directory
 - Create a service account in Active Directory
 - Create a system Kerberos keytab
 - Create a Kerberos keytab for a dedicated service
 - Add and remove principals to and from keytabs
-- Change the account's password
+- Change the account's password, manually or automatically via a cron job
+- Delete a computer or service account from Active Directory
+- Pre-create a computer account without touching the local keytab
+- Reset an account's keytab and principals back to their defaults
+- Remove stale or unneeded entries from a keytab

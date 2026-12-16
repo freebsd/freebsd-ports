@@ -1,7 +1,7 @@
 PORTNAME=	openblas
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.3.34
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	math
 MASTER_SITES=	NL/lapack/timing/:lapack_tmg
 PKGNAMESUFFIX=	64
@@ -16,7 +16,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	OpenBLAS with 8 byte integers on 64-bits architectures
 WWW=		https://github.com/OpenMathLib/OpenBLAS
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause-Clear
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 NOT_FOR_ARCHS=	armv6 armv7 i386 powerpc

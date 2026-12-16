@@ -85,8 +85,16 @@ lib/cmake/crengine-ng/crengine-ng-config-version.cmake
 lib/cmake/crengine-ng/crengine-ng-config.cmake
 lib/cmake/crengine-ng/crengine-ng-targets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/crengine-ng/crengine-ng-targets.cmake
+lib/cmake/crengine-ng/modules/FindFriBidi.cmake
+lib/cmake/crengine-ng/modules/FindJXL.cmake
+lib/cmake/crengine-ng/modules/FindWebP.cmake
+lib/cmake/crengine-ng/modules/Findharfbuzz.cmake
+lib/cmake/crengine-ng/modules/Findlibunibreak.cmake
+lib/cmake/crengine-ng/modules/Findutf8proc.cmake
+lib/cmake/crengine-ng/modules/FindxxHash.cmake
+lib/cmake/crengine-ng/modules/Findzstd.cmake
 lib/libcrengine-ng.so
-lib/libcrengine-ng.so.0.9.13
+lib/libcrengine-ng.so.0.9.15
 lib/libcrengine-ng.so.7
 libdata/pkgconfig/crengine-ng.pc
 %%DATADIR%%/chm.css

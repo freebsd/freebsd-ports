@@ -90,4 +90,14 @@ CMAKE_ARGS=	-DCMAKE_SYSTEM_NAME=WASI \
 		-DLIBCXX_INCLUDE_BENCHMARKS=OFF \
 		-DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi"
 
+.if ${.CURDIR:H:T}/${.CURDIR:T} == devel/wasi-libcxx17 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == devel/wasi-libcxx18 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == devel/wasi-libcxx19 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == devel/wasi-libcxx20 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == devel/wasi-libcxx21 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == devel/wasi-libcxx22
+USES+=		cpe
+CPE_PRODUCT=	llvm
+.endif
+
 .include <bsd.port.mk>

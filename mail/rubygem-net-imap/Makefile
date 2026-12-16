@@ -1,5 +1,5 @@
 PORTNAME=	net-imap
-PORTVERSION=	0.5.15
+PORTVERSION=	0.6.9
 CATEGORIES=	mail rubygems
 MASTER_SITES=	RG
 
@@ -14,7 +14,10 @@ LICENSE_FILE_BSD2CLAUSE=${WRKSRC}/LICENSE.txt
 RUN_DEPENDS=	rubygem-date>=0:devel/rubygem-date \
 		rubygem-net-protocol>=0:net/rubygem-net-protocol
 
-USES=		gem
+USES=		cpe gem
+
+CPE_VENDOR=	ruby-lang
+CPE_PRODUCT=	net::imap
 
 NO_ARCH=	yes
 

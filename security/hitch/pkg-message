@@ -1,8 +1,16 @@
 [
 { type: install
   message: <<EOM
-Don't forget to append DH params to your pem file using:
-openssl dhparam -rand - 2048 >> /path/to/cert.pem
+Hitch reads the key, the certificate and any intermediate certificates
+from one PEM file per certificate, see hitch.conf(5).
+
+Diffie-Hellman parameters in that file are optional. Without them,
+Hitch logs "no DH parameters found" and uses ECDHE key exchange, which
+provides forward secrecy as well; TLS 1.3 does not use them at all.
+They are only needed for TLS 1.2 clients that require the DHE ciphers
+of the default cipher list:
+
+  openssl dhparam 2048 >> /path/to/cert.pem
 EOM
 }
 ]

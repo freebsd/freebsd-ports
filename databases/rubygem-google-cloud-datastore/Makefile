@@ -1,11 +1,11 @@
 PORTNAME=	google-cloud-datastore
-PORTVERSION=	2.14.0
+PORTVERSION=	2.14.2
 CATEGORIES=	databases rubygems
 MASTER_SITES=	RG
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Official library for Google Cloud Datastore
-WWW=		https://cloud.google.com/ruby/docs/reference/google-cloud-datastore/latest/ \
+WWW=		https://docs.cloud.google.com/ruby/docs/reference/google-cloud-datastore/latest \
 		https://googleapis.github.io/google-cloud-ruby/docs/ \
 		https://github.com/googleapis/google-cloud-ruby/tree/main/google-cloud-datastore \
 		https://github.com/googleapis/google-cloud-ruby

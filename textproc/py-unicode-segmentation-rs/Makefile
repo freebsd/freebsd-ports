@@ -1,5 +1,5 @@
 PORTNAME=	unicode-segmentation-rs
-PORTVERSION=	0.3.3
+PORTVERSION=	1.0.1
 PORTREVISION=	1
 CATEGORIES=	textproc python
 MASTER_SITES=	PYPI

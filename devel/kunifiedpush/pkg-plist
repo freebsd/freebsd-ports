@@ -52,6 +52,10 @@ share/locale/ru/LC_MESSAGES/kcm_push_notifications.mo
 share/locale/sa/LC_MESSAGES/kcm_push_notifications.mo
 share/locale/sk/LC_MESSAGES/kcm_push_notifications.mo
 share/locale/sl/LC_MESSAGES/kcm_push_notifications.mo
+share/locale/sr/LC_MESSAGES/kcm_push_notifications.mo
+share/locale/sr@ijekavian/LC_MESSAGES/kcm_push_notifications.mo
+share/locale/sr@ijekavianlatin/LC_MESSAGES/kcm_push_notifications.mo
+share/locale/sr@latin/LC_MESSAGES/kcm_push_notifications.mo
 share/locale/sv/LC_MESSAGES/kcm_push_notifications.mo
 share/locale/ta/LC_MESSAGES/kcm_push_notifications.mo
 share/locale/tr/LC_MESSAGES/kcm_push_notifications.mo

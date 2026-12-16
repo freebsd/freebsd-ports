@@ -1,7 +1,7 @@
 PORTNAME=	icingadb
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.4.0
-PORTREVISION=	18
+DISTVERSION=	1.6.0
+PORTREVISION=	2
 CATEGORIES=	net-mgmt
 
 MAINTAINER=	dvl@FreeBSD.org
@@ -11,7 +11,7 @@ WWW=		https://icinga.com/docs/icinga-db/latest/doc/02-Installation/
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules pgsql
+USES=		go:1.27+,modules pgsql
 
 WANT_PGSQL=	contrib
 
@@ -38,8 +38,13 @@ GO_TARGET=	./cmd/icingadb
 SUB_LIST+=	ICINGA2USER=${ICINGA2USER} \
 		PREFIX=${PREFIX}
 
+OPTIONS_DEFINE= MIGRATE
+MIGRATE_DESC= 	"Build the icingadb-migrate utility"
+MIGRATE_VARS= 	GO_TARGET+=./cmd/icingadb-migrate
+OPTIONS_SUB=	yes
+
 post-patch:
-	@${REINPLACE_CMD} -e 's|%%PREFIX|${PREFIX}|g' ${WRKSRC}/internal/config/config.go
+	@${REINPLACE_CMD} -e 's|%%PREFIX%%|${PREFIX}|g' ${WRKSRC}/internal/config/config.go
 
 post-install:
 	${MKDIR} ${STAGEDIR}${EXAMPLESDIR}

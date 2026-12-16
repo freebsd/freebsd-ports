@@ -44,8 +44,6 @@
     SUBDIR += aws-lc
     SUBDIR += aws-vault
     SUBDIR += axc
-    SUBDIR += barnyard2
-    SUBDIR += barnyard2-sguil
     SUBDIR += bastillion
     SUBDIR += bcwipe
     SUBDIR += bdes
@@ -124,7 +122,6 @@
     SUBDIR += cryptopp
     SUBDIR += cryptopp-modern
     SUBDIR += ct-submit
-    SUBDIR += cvechecker
     SUBDIR += cvm
     SUBDIR += cyberchef
     SUBDIR += cyrus-sasl2
@@ -198,7 +195,6 @@
     SUBDIR += go-tuf
     SUBDIR += gokart
     SUBDIR += gokey
-    SUBDIR += gonepass
     SUBDIR += gopass
     SUBDIR += gorilla
     SUBDIR += gosec
@@ -237,8 +233,6 @@
     SUBDIR += honeytrap
     SUBDIR += honggfuzz
     SUBDIR += horcrux
-    SUBDIR += howdy
-    SUBDIR += hpenc
     SUBDIR += hs-cryptol
     SUBDIR += hydra
     SUBDIR += hyperhotp
@@ -276,7 +270,6 @@
     SUBDIR += kf5-kdesu
     SUBDIR += kf6-kdesu
     SUBDIR += kgpg
-    SUBDIR += kickpass
     SUBDIR += klee
     SUBDIR += kleopatra
     SUBDIR += knock
@@ -356,6 +349,7 @@
     SUBDIR += linux-c7-openssl-devel
     SUBDIR += linux-c7-p11-kit
     SUBDIR += linux-c7-trousers
+    SUBDIR += linux-nessus
     SUBDIR += linux-rl9-ca-certificates
     SUBDIR += linux-rl9-cyrus-sasl2
     SUBDIR += linux-rl9-gnupg
@@ -364,6 +358,7 @@
     SUBDIR += linux-rl9-libgcrypt
     SUBDIR += linux-rl9-libgpg-error
     SUBDIR += linux-rl9-libksba
+    SUBDIR += linux-rl9-libseccomp
     SUBDIR += linux-rl9-libsecret
     SUBDIR += linux-rl9-libssh
     SUBDIR += linux-rl9-libtasn1
@@ -398,6 +393,7 @@
     SUBDIR += mhash
     SUBDIR += mindterm-binary
     SUBDIR += minisign
+    SUBDIR += mkcacerts
     SUBDIR += mkcert
     SUBDIR += mkp224o
     SUBDIR += modsecurity3
@@ -452,18 +448,20 @@
     SUBDIR += openfhe
     SUBDIR += openfortivpn
     SUBDIR += openiked
+    SUBDIR += openpgp-card-ssh-agent
+    SUBDIR += openpgp-card-tools
+    SUBDIR += openpgp-card-tools-git
     SUBDIR += opensaml
     SUBDIR += opensc
     SUBDIR += openssh-askpass
     SUBDIR += openssh-portable
     SUBDIR += openssl
     SUBDIR += openssl-agent
+    SUBDIR += openssl-fips
     SUBDIR += openssl-oqsprovider
     SUBDIR += openssl-pkcs11provider
     SUBDIR += openssl-unsafe
-    SUBDIR += openssl34
-    SUBDIR += openssl35
-    SUBDIR += openssl36
+    SUBDIR += openssl30
     SUBDIR += openssl40
     SUBDIR += openssl41
     SUBDIR += openvas
@@ -768,7 +766,6 @@
     SUBDIR += pam-pgsql
     SUBDIR += pam_google_authenticator
     SUBDIR += pam_helper
-    SUBDIR += pam_howdy
     SUBDIR += pam_jail
     SUBDIR += pam_kde
     SUBDIR += pam_krb5
@@ -831,7 +828,6 @@
     SUBDIR += pecl-gnupg
     SUBDIR += pecl-krb5
     SUBDIR += pecl-libsodium
-    SUBDIR += pecl-mcrypt
     SUBDIR += pecl-pam
     SUBDIR += pecl-pkcs11
     SUBDIR += pecl-scrypt
@@ -843,6 +839,8 @@
     SUBDIR += pgpdump
     SUBDIR += pgpgpg
     SUBDIR += pgpin
+    SUBDIR += php-lbuchs-webauthn
+    SUBDIR += php-mcrypt
     SUBDIR += php82-filter
     SUBDIR += php82-sodium
     SUBDIR += php83-filter
@@ -877,6 +875,9 @@
     SUBDIR += plasma6-kscreenlocker
     SUBDIR += plasma6-ksshaskpass
     SUBDIR += plasma6-kwallet-pam
+    SUBDIR += plasma6lts-kscreenlocker
+    SUBDIR += plasma6lts-ksshaskpass
+    SUBDIR += plasma6lts-kwallet-pam
     SUBDIR += portacl-rc
     SUBDIR += proftpd-mod_clamav
     SUBDIR += proxytunnel
@@ -914,6 +915,7 @@
     SUBDIR += py-blake3
     SUBDIR += py-btchip-python
     SUBDIR += py-cart
+    SUBDIR += py-casbin
     SUBDIR += py-cerealizer
     SUBDIR += py-cert-human
     SUBDIR += py-certbot
@@ -928,6 +930,7 @@
     SUBDIR += py-certbot-dns-google
     SUBDIR += py-certbot-dns-linode
     SUBDIR += py-certbot-dns-luadns
+    SUBDIR += py-certbot-dns-manager
     SUBDIR += py-certbot-dns-nsone
     SUBDIR += py-certbot-dns-ovh
     SUBDIR += py-certbot-dns-powerdns
@@ -1045,7 +1048,6 @@
     SUBDIR += py-privleap
     SUBDIR += py-pwntools
     SUBDIR += py-pyaes
-    SUBDIR += py-pyaff4
     SUBDIR += py-pyaxo
     SUBDIR += py-pyclamd
     SUBDIR += py-pycryptodome
@@ -1065,6 +1067,7 @@
     SUBDIR += py-pyotp2289
     SUBDIR += py-pysaml2
     SUBDIR += py-pyscard
+    SUBDIR += py-pysequoia
     SUBDIR += py-pysodium
     SUBDIR += py-pyspnego
     SUBDIR += py-pysrp
@@ -1076,7 +1079,6 @@
     SUBDIR += py-python-jose
     SUBDIR += py-python-nmap
     SUBDIR += py-python-nss
-    SUBDIR += py-python-openid
     SUBDIR += py-python-pam
     SUBDIR += py-python-pkcs11
     SUBDIR += py-python-registry
@@ -1106,6 +1108,7 @@
     SUBDIR += py-slip10
     SUBDIR += py-social-auth-core
     SUBDIR += py-social-auth-core4
+    SUBDIR += py-social-auth-core5
     SUBDIR += py-spake2
     SUBDIR += py-ssh-audit
     SUBDIR += py-sshpubkeys
@@ -1151,6 +1154,7 @@
     SUBDIR += ratify
     SUBDIR += ratproxy
     SUBDIR += rats
+    SUBDIR += rauthy
     SUBDIR += rbw
     SUBDIR += rcracki_mt
     SUBDIR += rekor
@@ -1171,6 +1175,7 @@
     SUBDIR += rubygem-attr_encrypted3
     SUBDIR += rubygem-auth-sanitizer
     SUBDIR += rubygem-auth-sanitizer-gitlab
+    SUBDIR += rubygem-az-identity
     SUBDIR += rubygem-bcrypt
     SUBDIR += rubygem-bcrypt-ruby
     SUBDIR += rubygem-bcrypt_pbkdf
@@ -1209,6 +1214,7 @@
     SUBDIR += rubygem-googleauth
     SUBDIR += rubygem-googleauth-gitlab
     SUBDIR += rubygem-gpgme
+    SUBDIR += rubygem-gpgme-gitlab
     SUBDIR += rubygem-gpgr
     SUBDIR += rubygem-gssapi
     SUBDIR += rubygem-haiti-hash
@@ -1225,14 +1231,18 @@
     SUBDIR += rubygem-metasploit_payloads-mettle
     SUBDIR += rubygem-nessus_rest
     SUBDIR += rubygem-net-scp
+    SUBDIR += rubygem-net-scp-gitlab
     SUBDIR += rubygem-net-scp1
     SUBDIR += rubygem-net-sftp
+    SUBDIR += rubygem-net-sftp-gitlab
     SUBDIR += rubygem-net-ssh
     SUBDIR += rubygem-net-ssh-gateway
+    SUBDIR += rubygem-net-ssh-gitlab
     SUBDIR += rubygem-net-ssh-krb
     SUBDIR += rubygem-net-ssh-multi
     SUBDIR += rubygem-net-ssh5
     SUBDIR += rubygem-net-ssh6
+    SUBDIR += rubygem-net-ssh7
     SUBDIR += rubygem-net-telnet
     SUBDIR += rubygem-nexpose
     SUBDIR += rubygem-nmap-parser
@@ -1363,8 +1373,6 @@
     SUBDIR += softether5
     SUBDIR += softhsm2
     SUBDIR += sops
-    SUBDIR += spass
-    SUBDIR += spass-qt5
     SUBDIR += spectre-meltdown-checker
     SUBDIR += spm
     SUBDIR += sqlmap
@@ -1405,6 +1413,7 @@
     SUBDIR += susshi
     SUBDIR += swatchdog
     SUBDIR += syft
+    SUBDIR += tailcat
     SUBDIR += tailscale
     SUBDIR += tang
     SUBDIR += tclsasl
@@ -1457,7 +1466,6 @@
     SUBDIR += vulsrepo
     SUBDIR += vuxml
     SUBDIR += vxquery
-    SUBDIR += wapiti
     SUBDIR += wazuh-agent
     SUBDIR += wazuh-dashboard
     SUBDIR += wazuh-indexer
@@ -1471,8 +1479,7 @@
     SUBDIR += wolfssl
     SUBDIR += wpa_supplicant
     SUBDIR += wpa_supplicant-devel
-    SUBDIR += wpa_supplicant210
-    SUBDIR += wpa_supplicant29
+    SUBDIR += x11appjail
     SUBDIR += xca
     SUBDIR += xhash
     SUBDIR += xinetd

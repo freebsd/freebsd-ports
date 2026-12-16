@@ -1,5 +1,6 @@
 PORTNAME=	aom
-DISTVERSION=	3.15.0
+DISTVERSION=	3.15.3
+PORTREVISION=	1
 CATEGORIES=	multimedia
 MASTER_SITES=	https://storage.googleapis.com/${PORTNAME}-releases/
 DISTNAME=	lib${PORTNAME}-${DISTVERSION}
@@ -15,9 +16,10 @@ BUILD_DEPENDS=	${BUILD_DEPENDS_${ARCH}}
 BUILD_DEPENDS_amd64=	nasm:devel/nasm
 BUILD_DEPENDS_i386=	nasm:devel/nasm
 
-USES=		cmake compiler:c++11-lib perl5
+USES=		cmake compiler:c++11-lib cpe perl5
 USE_PERL5=	build
 USE_LDCONFIG=	yes
+CPE_PRODUCT=	aomedia
 CMAKE_ON=	BUILD_SHARED_LIBS
 CMAKE_OFF=	ENABLE_DOCS ENABLE_TESTS
 PLIST_SUB=	VERSION=${PORTVERSION}

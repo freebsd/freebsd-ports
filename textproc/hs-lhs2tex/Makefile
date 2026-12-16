@@ -7,7 +7,7 @@ COMMENT=	Preprocessor for typesetting Haskell sources with LaTeX
 WWW=		https://www.andres-loeh.de/lhs2tex/ \
 		https://hackage.haskell.org/package/lhs2tex
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 
 USES=		cabal tex
 USE_TEX=	dvipsk latex

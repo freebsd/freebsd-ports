@@ -1,4 +1,4 @@
---- crates/arti/Cargo.toml.orig	2026-01-13 15:58:28 UTC
+--- crates/arti/Cargo.toml.orig	2026-12-02 19:20:00 UTC
 +++ crates/arti/Cargo.toml
 @@ -20,7 +20,6 @@ default = [
  default = [
@@ -8,11 +8,24 @@
      "compression",
      "bridge-client",
      "pt-client",
-@@ -40,7 +39,6 @@ full = [
-     "journald",
+@@ -29,7 +28,6 @@ full = [
+ ]
+ 
+ full = [
+-    "tor-bin-common/harden-process",
+     "default-runtime",
+     "onion-service-client",
+     "onion-service-service",
+@@ -42,12 +40,10 @@ full = [
      "arti-client/full",
      "dns-proxy",
+     "geoip",
 -    "harden",
      "compression",
      "bridge-client",
      "pt-client",
+     "restricted-discovery",
+-    "secmem-proc",
+     "arti-rpcserver?/full",
+     "fs-mistrust/full",
+     "keymgr",

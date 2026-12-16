@@ -1,10 +1,10 @@
 PORTNAME=	smug
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.3.11
-PORTREVISION=	13
+PORTREVISION=	17
 CATEGORIES=	sysutils
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Session manager and task runner for tmux
 WWW=		https://github.com/ivaaaan/smug
 

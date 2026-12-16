@@ -1,5 +1,5 @@
-TIMESTAMP = 1786712729
-SHA256 (go/net_go-pkgsite/go-pkgsite-v0.4.0/v0.4.0.mod) = 62f5a49ce05679b56619685bebfbb362db0ac564688af36dfc0fba0c29b2ca6b
-SIZE (go/net_go-pkgsite/go-pkgsite-v0.4.0/v0.4.0.mod) = 4565
-SHA256 (go/net_go-pkgsite/go-pkgsite-v0.4.0/v0.4.0.zip) = 79d8c1c980d4ae671866490b83b005c3369b79578d8a97dac24f2f8311a5d693
-SIZE (go/net_go-pkgsite/go-pkgsite-v0.4.0/v0.4.0.zip) = 23783553
+TIMESTAMP = 1797090698
+SHA256 (go/net_go-pkgsite/go-pkgsite-v0.8.0/v0.8.0.mod) = 99d46bb779231cb27dd88b8819e0e5624185e8170c1a6d651173b80f6cf696ae
+SIZE (go/net_go-pkgsite/go-pkgsite-v0.8.0/v0.8.0.mod) = 6106
+SHA256 (go/net_go-pkgsite/go-pkgsite-v0.8.0/v0.8.0.zip) = a7563b5cfe3934b83ad6c055a75eeb4d555d0aa7109ba6b9f164837059e6bf9a
+SIZE (go/net_go-pkgsite/go-pkgsite-v0.8.0/v0.8.0.zip) = 24248798

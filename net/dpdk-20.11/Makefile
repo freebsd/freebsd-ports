@@ -17,8 +17,10 @@ BUILD_DEPENDS=	objdump:devel/binutils
 LIB_DEPENDS=	libelf.so:devel/elfutils \
 		libjansson.so:devel/jansson
 
-USES=		kmod meson pkgconfig:both python shebangfix tar:xz
+USES=		cpe kmod meson pkgconfig:both python shebangfix tar:xz
 USE_LDCONFIG=	yes
+CPE_VENDOR=	dpdk
+CPE_PRODUCT=	data_plane_development_kit
 SHEBANG_FILES=	examples/ipsec-secgw/test/pkttest.py \
 		examples/ipsec-secgw/test/pkttest.sh \
 		examples/ipsec-secgw/test/run_test.sh \

@@ -11,6 +11,8 @@ LICENSE=	MIT
 
 NO_ARCH=	yes
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	ruby-mysql_project
+CPE_TARGET_SW=	ruby
 
 .include <bsd.port.mk>

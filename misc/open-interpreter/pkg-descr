@@ -1,0 +1,7 @@
+Open Interpreter is a terminal coding agent built on a fork of OpenAI
+Codex.  It is tuned for low-cost and open-weight models and can emulate
+the agent harnesses those models were trained against, among them Kimi
+Code, Qwen Code and Claude Code, switchable at runtime with /harness.
+
+It reads and edits code, runs commands in a sandbox, speaks MCP and
+works with any OpenAI-compatible provider, including local servers.

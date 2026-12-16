@@ -1,5 +1,5 @@
 PORTNAME=	mixlib-archive
-PORTVERSION=	1.3.3
+PORTVERSION=	1.3.6
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -13,7 +13,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	rubygem-mixlib-log>=0:devel/rubygem-mixlib-log
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	progress
 
 NO_ARCH=	yes
 

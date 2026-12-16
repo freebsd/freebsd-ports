@@ -1,5 +1,6 @@
 bin/kruler
 share/applications/org.kde.kruler.desktop
+share/config.kcfg/kruler.kcfg
 share/icons/hicolor/128x128/apps/kruler.png
 share/icons/hicolor/16x16/actions/kruler-east.png
 share/icons/hicolor/16x16/actions/kruler-north.png

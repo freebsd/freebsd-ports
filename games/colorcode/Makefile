@@ -1,5 +1,6 @@
 PORTNAME=	colorcode
 DISTVERSION=	0.8.7
+PORTREVISION=	1
 CATEGORIES=	games
 MASTER_SITES=	http://colorcode.laebisch.com/download/
 DISTNAME=	ColorCode-${PORTVERSION}
@@ -11,9 +12,9 @@ WWW=		http://colorcode.laebisch.com/
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		gl qmake qt:5
+USES=		gl qmake qt:6
 USE_GL=		gl
-USE_QT=		core gui widgets buildtools:build linguisttools:build
+USE_QT=		base tools:build
 
 QMAKE_SOURCE_PATH=	${WRKSRC}/src
 

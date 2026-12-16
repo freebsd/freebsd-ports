@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2025-06-11 13:41:39 UTC
+--- pyproject.toml.orig	2026-12-11 08:59:25 UTC
 +++ pyproject.toml
 @@ -1,6 +1,6 @@ requires = [
  [build-system]

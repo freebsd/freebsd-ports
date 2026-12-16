@@ -4,7 +4,7 @@ DISTVERSION=	0.3
 PORTREVISION=	1
 CATEGORIES=	x11
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Lightweight overlay volume (or anything) bar for the X Window System
 WWW=		https://github.com/florentc/xob
 

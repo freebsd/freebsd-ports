@@ -1,0 +1,19 @@
+--- pyproject.toml.orig	2026-11-19 15:39:49 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=69.5.1", "setuptools_scm[toml]>=8.1.0"]
++requires = ["setuptools>=61", "setuptools_scm[toml]>=8.1.0"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -8,8 +8,7 @@ requires-python = ">=3.10"
+ description = "Routines for extracting information from fontTools glyphs"
+ readme = "README.rst"
+ requires-python = ">=3.10"
+-license = "Apache-2.0"
+-license-files = ["LICENSE"]
++license = { text = "Apache-2.0" }
+ authors = [{ name = "Simon Cozens", email = "simon@simon-cozens.org" }]
+ keywords = ["glyphtools"]
+ classifiers = [

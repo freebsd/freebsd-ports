@@ -1,11 +1,11 @@
 PORTNAME=	forecast
-PORTVERSION=	9.0.2
+PORTVERSION=	9.1.0
 CATEGORIES=	math
 DISTNAME=	${PORTNAME}_${PORTVERSION}
 
 MAINTAINER=	tota@FreeBSD.org
 COMMENT=	Forecasting functions for time series and linear models
-WWW=		https://cran.r-project.org/web/packages/forecast/
+WWW=		https://cran.r-project.org/package=forecast
 
 LICENSE=	GPLv3
 
@@ -16,7 +16,7 @@ RUN_DEPENDS=	R-cran-colorspace>0:graphics/R-cran-colorspace \
 		R-cran-lmtest>0:finance/R-cran-lmtest \
 		R-cran-magrittr>0:devel/R-cran-magrittr \
 		R-cran-Rcpp>=0.12.4:devel/R-cran-Rcpp \
-		R-cran-RcppArmadillo>=0.2.35:math/R-cran-RcppArmadillo \
+		R-cran-RcppArmadillo>=0.6.700.3.0:math/R-cran-RcppArmadillo \
 		R-cran-timeDate>0:finance/R-cran-timeDate \
 		R-cran-urca>0:finance/R-cran-urca \
 		R-cran-withr>0:devel/R-cran-withr \

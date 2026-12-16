@@ -14,11 +14,12 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 LIB_DEPENDS=	libpng.so:graphics/png \
 		libtiff.so:graphics/tiff
 
-USES=		compiler:c++11-lang gmake gnome jpeg libtool localbase:ldflags \
+USES=		compiler:c++11-lang cpe gmake gnome jpeg libtool localbase:ldflags \
 		pathfix pkgconfig python:build
 USE_GNOME=	libxml2
 USE_LDCONFIG=	yes
 USE_RC_SUBR=	saned
+CPE_VENDOR=	sane-backends_project
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--disable-locking \

@@ -1,7 +1,7 @@
 PORTNAME=	qt5
 PORTVERSION=	5.15.9
-DISTVERSIONSUFFIX=	-3.el9
-PORTREVISION=	2
+DISTVERSIONSUFFIX=	-3.el9_9.1
+PORTREVISION=	3
 CATEGORIES=	x11-toolkits linux
 PKGNAMESUFFIX=	-qtdeclarative
 
@@ -11,10 +11,12 @@ WWW=		https://www.qt.io/
 
 LICENSE=	GPLv2+
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX=	cups-libs dbuslibs dri imageformats-libs libxml2 qtbase xorglibs
 USE_LINUX_RPM=	yes
+CPE_PRODUCT=	qt
+CPE_TARGET_SW=	linux
 WANT_LINUX32=	yes
 
 LIB_DISTNAMES=	${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSIONFULL}

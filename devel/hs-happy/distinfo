@@ -1,3 +1,5 @@
-TIMESTAMP = 1706611323
-SHA256 (cabal/happy-1.20.1.1/happy-1.20.1.1.tar.gz) = 8b4e7dc5a6c5fd666f8f7163232931ab28746d0d17da8fa1cbd68be9e878881b
-SIZE (cabal/happy-1.20.1.1/happy-1.20.1.1.tar.gz) = 183409
+TIMESTAMP = 1796687237
+SHA256 (cabal/happy-2.2.1/happy-2.2.1.tar.gz) = 67199e97d398403b433be8490440e1ed4c1dc3f03f9de737c512bad1ca9f9e59
+SIZE (cabal/happy-2.2.1/happy-2.2.1.tar.gz) = 62337
+SHA256 (cabal/happy-lib-2.2.1/happy-lib-2.2.1.tar.gz) = 415ae0463233b7a73027a7f7409bc12208a72946ebf22eda584ac9454f3c0b67
+SIZE (cabal/happy-lib-2.2.1/happy-lib-2.2.1.tar.gz) = 94640

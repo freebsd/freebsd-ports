@@ -1,5 +1,6 @@
 PORTNAME=	icecast
 PORTVERSION=	2.5.0
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	audio net
 MASTER_SITES=	https://downloads.xiph.org/releases/icecast/:source \
@@ -32,8 +33,6 @@ USE_GNOME=	libxml2 libxslt
 
 GNU_CONFIGURE=	yes
 USE_RC_SUBR=	icecast
-
-CONFLICTS_INSTALL=	icecast-kh
 
 SUB_FILES=	pkg-message
 

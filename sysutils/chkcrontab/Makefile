@@ -1,0 +1,21 @@
+PORTNAME=	chkcrontab
+DISTVERSION=	1.1.1
+PORTREVISION=	1
+CATEGORIES=	sysutils
+MASTER_SITES=	CRATESIO/${PORTNAME}/${DISTNAME}${CARGO_CRATE_EXT}
+DISTFILES=	${CARGO_DIST_SUBDIR}/${DISTNAME}${CARGO_CRATE_EXT}
+
+MAINTAINER=	mat@FreeBSD.org
+COMMENT=	system and user crontab linter
+WWW=		https://gitlab.com/mat813/chkcrontab
+
+LICENSE=	Apache-2.0 MIT
+LICENSE_COMB=	dual
+LICENSE_FILE_APACHE20=	${WRKSRC}/LICENSE-APACHE
+LICENSE_FILE_MIT=	${WRKSRC}/LICENSE-MIT
+
+USES=		cargo
+
+PLIST_FILES=	bin/chkcrontab
+
+.include <bsd.port.mk>

@@ -24,7 +24,7 @@ USE_XORG=	sm ice x11 xi xext xmu
 USE_GL=		gl glu glut
 USE_SDL=	sdl
 GNU_CONFIGURE=	yes
-CONFIGURE_ARGS=	--enable-unit-tests=no
+CONFIGURE_DISABLE=	unit-tests
 USE_LDCONFIG=	yes
 INSTALL_TARGET=	install-strip
 LLD_UNSAFE=	for preemption of audio/openal-soft libs
@@ -32,7 +32,11 @@ LLD_UNSAFE=	for preemption of audio/openal-soft libs
 INFO=		vamos
 PORTDOCS=	*
 
-OPTIONS_DEFINE=	DOCS
+OPTIONS_DEFINE=	DOCS TEST
+
+TEST_CONFIGURE_ENABLE=	unit-tests
+TEST_VARS=		MAKE_JOBS_UNSAFE=yes
+TEST_TEST_TARGET=	check
 
 ICON_SIZES=	32x32 48x48 64x64 72x72 96x96 128x128
 

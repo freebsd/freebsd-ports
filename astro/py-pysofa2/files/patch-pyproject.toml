@@ -1,0 +1,28 @@
+-- Relax the strict py-build-cmake pin so the project builds with the
+-- version available in the FreeBSD ports tree.
+-- Also remove the bare "-j" build argument because FreeBSD make requires a
+-- number after -j, and remove the empty [tool.py-build-cmake.stubgen] section
+-- so py-build-cmake does not pull mypy into the build environment.
+
+--- pyproject.toml.orig	2026-12-16 02:54:31 UTC
++++ pyproject.toml
+@@ -15,7 +15,7 @@ dependencies = [
+
+
+ [build-system] # How pip and other frontends should build this project
+-requires = ["py-build-cmake~=0.1.8"]
++requires = ["py-build-cmake>=0.1.8"]
+ build-backend = "py_build_cmake.build"
+
+ [tool.py-build-cmake.module] # Where to find the Python module to package
+@@ -27,11 +27,9 @@ source_path = "."
+ [tool.py-build-cmake.cmake] # How to build the CMake project
+ build_type = "RelWithDebInfo"
+ source_path = "."
+-build_args = ["-j"]
++build_args = []
+ install_components = ["python_module"]
+
+-[tool.py-build-cmake.stubgen] # Whether and how to generate typed stub files
+-
+ [project.optional-dependencies]

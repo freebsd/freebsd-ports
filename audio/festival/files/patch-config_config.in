@@ -1,0 +1,11 @@
+--- config/config.in	2026-09-29 16:51:46 UTC
++++ config/config.in
+@@ -69,7 +69,7 @@ ALSO_INCLUDE += clunits clustergen MultiSyn
+ ALSO_INCLUDE += clunits clustergen MultiSyn
+ 
+ ## NITECH and Tokyo Institute of Technologies HTS support
+-ALSO_INCLUDE += hts_engine
++ALSO_INCLUDE += hts_engine hts21_engine
+ 
+ ## Old diphone code that will be delete, left in only for some
+ ## compatibility

@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	IMAP4rev1/POP2/POP3 mail servers forked from imap-uw
 WWW=		https://github.com/jonabbey/panda-imap
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libc-client.so.2010:mail/panda-cclient

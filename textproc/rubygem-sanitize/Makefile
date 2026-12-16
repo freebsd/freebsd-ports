@@ -1,5 +1,5 @@
 PORTNAME=	sanitize
-PORTVERSION=	7.0.0
+PORTVERSION=	7.0.4
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 
@@ -10,8 +10,8 @@ WWW=		https://github.com/rgrove/sanitize
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-RUN_DEPENDS=	rubygem-crass>=1.0.2<1.1:www/rubygem-crass \
-		rubygem-nokogiri>=1.16.8:textproc/rubygem-nokogiri
+RUN_DEPENDS=	rubygem-crass>=1.0.9<1.1:www/rubygem-crass \
+		rubygem-nokogiri>=1.19.7:textproc/rubygem-nokogiri
 
 USES=		cpe gem
 

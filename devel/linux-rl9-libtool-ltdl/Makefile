@@ -10,9 +10,11 @@ WWW=		https://www.gnu.org/software/libtool/
 
 LICENSE=	LGPL21+
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	gnu
+CPE_TARGET_SW=	linux
 WANT_LINUX32=	yes
 
 SRC_DISTFILES=	${DISTNAME:S/-ltdl//}${SRC_SUFX}:SOURCE

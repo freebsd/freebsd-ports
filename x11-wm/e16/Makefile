@@ -1,5 +1,5 @@
 PORTNAME=	e16
-PORTVERSION=	1.0.31
+PORTVERSION=	1.0.32
 CATEGORIES=	x11-wm enlightenment
 MASTER_SITES=	SF/enlightenment/${PORTNAME}/${PORTVERSION}/
 
@@ -7,7 +7,7 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	Enlightenment DR16 window manager
 WWW=		https://www.enlightenment.org/p.php?p=about/e16
 
-LICENSE=	MIT
+LICENSE=	MIT-advertising
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libImlib2.so:graphics/imlib2 \

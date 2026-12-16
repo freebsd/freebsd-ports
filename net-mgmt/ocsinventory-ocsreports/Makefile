@@ -11,8 +11,9 @@ WWW=		http://www.ocsinventory-ng.org/en/
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		php:web
+USES=		cpe php:web
 USE_PHP=	curl gd mbstring mysqli session simplexml soap xml zip zlib
+CPE_VENDOR=	ocsinventory-ng
 NO_ARCH=	yes
 NO_BUILD=	yes
 GH_ACCOUNT=	OCSInventory-NG

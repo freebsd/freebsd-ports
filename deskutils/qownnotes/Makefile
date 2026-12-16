@@ -1,5 +1,5 @@
 PORTNAME=	qownnotes
-DISTVERSION=	26.8.6
+DISTVERSION=	26.12.0
 PORTREVISION=	1
 CATEGORIES=	deskutils
 MASTER_SITES=	https://github.com/pbek/QOwnNotes/releases/download/v${DISTVERSION}/

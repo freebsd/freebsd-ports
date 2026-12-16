@@ -1,5 +1,6 @@
 PORTNAME=	autogen
 DISTVERSION=	0.14.1
+PORTREVISION=	1
 CATEGORIES=	misc python # machine-learning
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -21,6 +22,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}anyio>=4.0.0:devel/py-anyio@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pydantic2>=2.6.1:devel/py-pydantic2@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}python-dotenv>0:www/py-python-dotenv@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pyyaml>=6.0.2:devel/py-pyyaml@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}sqlite3>0:databases/py-sqlite3@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}termcolor>0:devel/py-termcolor@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}tiktoken>0:textproc/py-tiktoken@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}dirty-equals>=0.11:devel/py-dirty-equals@${PY_FLAVOR} \
@@ -38,14 +40,10 @@ GH_ACCOUNT=	ag2ai
 GH_PROJECT=	ag2-classic
 GH_TAGNAME=	fb9e911a220dddc15d2ce2924d9bed2d2df3e30e
 
-NO_ARCH=	yes
-
-TEST_ENV=	${MAKE_ENV} PATH=${WRKDIR}/.bin:${PATH} \
-		PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}:${WRKSRC}
-
 # The upstream test suite requires many optional providers and network access.
 # Run only the core tests that pass without optional extras.
-TEST_ARGS=	-p no:relaxed \
+TEST_ARGS=	-p \
+		no:relaxed \
 		test/test_import_utils.py \
 		test/test_json_utils.py \
 		test/test_llm_config.py \
@@ -64,6 +62,11 @@ TEST_ARGS=	-p no:relaxed \
 		test/ag_ui \
 		test/beta \
 		test/logger
+TEST_ENV=	${MAKE_ENV} \
+		PATH=${WRKDIR}/.bin:${PATH} \
+		PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}:${WRKSRC}
+
+NO_ARCH=	yes
 
 pre-test:
 	@${MKDIR} ${WRKDIR}/.bin

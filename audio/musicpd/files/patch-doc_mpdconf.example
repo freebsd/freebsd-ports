@@ -1,4 +1,4 @@
---- doc/mpdconf.example.orig	2026-08-13 09:54:31 UTC
+--- doc/mpdconf.example.orig	2026-11-25 19:18:53 UTC
 +++ doc/mpdconf.example
 @@ -11,7 +11,7 @@
  # file:// protocol) or streaming files over an accepted protocol.
@@ -48,7 +48,7 @@
 @@ -56,13 +56,13 @@
  # state will be reset on server start up.
  #
- #state_file			"$XDG_RUNTIME_DIR/mpd/state"
+ #state_file			"$XDG_STATE_HOME/mpd/state"
 -#state_file			"~/.mpd/state"
 +state_file			"/var/mpd/.mpd/state"
  #
@@ -79,7 +79,7 @@
  #
  # This setting is the TCP port that is desired for the daemon to get assigned
  # to.
-@@ -182,8 +182,8 @@
+@@ -191,8 +191,8 @@
  #
  #database {
  #       plugin "simple"
@@ -90,7 +90,7 @@
  #}
  #
  # An example of database config for a satellite setup
-@@ -228,14 +228,14 @@ input {
+@@ -237,14 +237,14 @@ input {
  #
  # An example of an OSS output:
  #

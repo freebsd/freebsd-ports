@@ -1,0 +1,11 @@
+--- main/meson.build	2022-04-06 12:33:45 UTC
++++ main/meson.build
+@@ -112,7 +112,7 @@ foreach prog : executables
+     cpp_args: main_exec_cpp_args,
+     dependencies: main_exec_deps,
+     link_with: [estools, estbase, eststring],
+-    install: true
++    install: prog != 'siod', # conflicts with lang/siod
+   )
+   EXECUTABLES += {prog: exe}
+ endforeach

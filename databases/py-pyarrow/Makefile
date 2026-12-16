@@ -19,8 +19,10 @@ BUILD_DEPENDS=	arrow>=${PORTVERSION}<${PORTVERSION}_99:databases/arrow \
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
 LIB_DEPENDS=	libarrow.so:databases/arrow
 
-USES=		cmake:indirect python
+USES=		cmake:indirect cpe python
 USE_PYTHON=	autoplist concurrent cython pep517
+CPE_VENDOR=	apache
+CPE_PRODUCT=	arrow
 
 post-install:
 	${FIND} ${STAGEDIR}${PYTHON_SITELIBDIR} -name '*.so' -exec ${STRIP_CMD} {} +

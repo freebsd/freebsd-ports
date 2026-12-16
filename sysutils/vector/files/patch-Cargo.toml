@@ -1,0 +1,73 @@
+--- Cargo.toml.orig	2026-11-30 17:43:23 UTC
++++ Cargo.toml
+@@ -389,9 +389,6 @@ prost-types = { workspace = true, optional = true }
+ protobuf = { workspace = true, optional = true }
+ prost-types = { workspace = true, optional = true }
+ 
+-# Databricks Zerobus
+-databricks-zerobus-ingest-sdk = { version = "3.1.1", optional = true, features = ["arrow-flight"] }
+-
+ # GCP
+ goauth = { version = "0.16.0", optional = true }
+ smpl_jwt = { version = "0.8.0", default-features = false, optional = true }
+@@ -512,9 +509,6 @@ arr_macro = { version = "0.2.1" }
+ zstd.workspace = true
+ arr_macro = { version = "0.2.1" }
+ 
+-# depending on fork for bumped nix dependency
+-# https://github.com/heim-rs/heim/pull/360
+-heim = { git = "https://github.com/vectordotdev/heim.git", branch = "update-deps", default-features = false, features = ["disk"] }
+ 
+ # make sure to update the external docs when the Lua version changes
+ mlua = { workspace = true, features = ["macros"], optional = true }
+@@ -579,7 +573,7 @@ zstd = { workspace = true, features = ["zdict_builder"
+ [patch.crates-io]
+ # The `heim` crates depend on `ntapi` 0.3.7 on Windows, but that version has an
+ # unaligned access bug fixed in the following revision.
+-ntapi = { git = "https://github.com/MSxDOS/ntapi.git", rev = "24fc1e47677fc9f6e38e5f154e6011dc9b270da6" }
++# ntapi = { git = "https://github.com/MSxDOS/ntapi.git", rev = "24fc1e47677fc9f6e38e5f154e6011dc9b270da6" }
+ 
+ [features]
+ # Default features for *-unknown-linux-gnu and *-apple-darwin.
+@@ -770,7 +764,6 @@ sources-metrics = [
+   "sources-apache_metrics",
+   "sources-aws_ecs_metrics",
+   "sources-eventstoredb_metrics",
+-  "sources-host_metrics",
+   "sources-internal_metrics",
+   "sources-mongodb_metrics",
+   "sources-nginx_metrics",
+@@ -799,7 +792,7 @@ sources-heroku_logs = ["sources-utils-http", "sources-
+ sources-fluent = ["dep:base64", "sources-utils-net-tcp", "sources-utils-net-unix", "tokio-util/net", "dep:rmpv", "dep:rmp-serde", "dep:serde_bytes"]
+ sources-gcp_pubsub = ["gcp", "dep:h2", "dep:prost", "dep:prost-types", "protobuf-build", "dep:tonic", "dep:tonic-prost"]
+ sources-heroku_logs = ["sources-utils-http", "sources-utils-http-query", "sources-http_server"]
+-sources-host_metrics = ["heim/cpu", "heim/host", "heim/memory", "heim/net"]
++sources-host_metrics = []
+ sources-http_client = ["sources-utils-http-client"]
+ sources-http_server = ["sources-utils-http", "sources-utils-http-headers", "sources-utils-http-query"]
+ sources-internal_logs = []
+@@ -930,7 +923,6 @@ sinks-logs = [
+   "sinks-clickhouse",
+   "sinks-console",
+   "sinks-databend",
+-  "sinks-databricks_zerobus",
+   "sinks-datadog_events",
+   "sinks-datadog_logs",
+   "sinks-datadog_traces",
+@@ -999,7 +991,7 @@ sinks-databend = ["dep:databend-client"]
+ sinks-clickhouse = ["dep:nom", "codecs-arrow"]
+ sinks-console = []
+ sinks-databend = ["dep:databend-client"]
+-sinks-databricks_zerobus = ["dep:databricks-zerobus-ingest-sdk", "codecs-arrow", "arrow/ipc_compression"]
++sinks-databricks_zerobus = []
+ sinks-datadog_events = []
+ sinks-datadog_logs = []
+ sinks-datadog_metrics = ["dep:datadog-proto", "dep:prost", "dep:prost-reflect", "dep:datadog-agent-metrics-v3", "dep:protobuf"]
+@@ -1286,3 +1278,7 @@ required-features = ["transform-benches"]
+ harness = false
+ test = false
+ required-features = ["transform-benches"]
++
++# heim 沒有 FreeBSD 的實作（disk/net 皆無），僅在其他平台依賴
++[target.'cfg(not(target_os = "freebsd"))'.dependencies]
++# heim = { git = "https://github.com/vectordotdev/heim.git", branch = "update-deps", default-features = false, features = ["disk"] }

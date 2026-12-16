@@ -1,10 +1,43 @@
 anope/bin/anope
+%%MKPASSWD%%anope/bin/anope-mkpasswd
 anope/bin/anoperc
 anope/conf/anope.example.conf
 anope/conf/botserv.example.conf
 anope/conf/chanserv.example.conf
 anope/conf/chanstats.example.conf
 anope/conf/cron.example.sh
+anope/conf/email/email_change.example.html
+anope/conf/email/email_change.example.txt
+anope/conf/email/es_ES/email_change.example.html
+anope/conf/email/es_ES/email_change.example.txt
+anope/conf/email/es_ES/memo.example.html
+anope/conf/email/es_ES/memo.example.txt
+anope/conf/email/es_ES/password_reset.example.html
+anope/conf/email/es_ES/password_reset.example.txt
+anope/conf/email/es_ES/registration.example.html
+anope/conf/email/es_ES/registration.example.txt
+anope/conf/email/memo.example.html
+anope/conf/email/memo.example.txt
+anope/conf/email/password_reset.example.html
+anope/conf/email/password_reset.example.txt
+anope/conf/email/pt_PT/email_change.example.html
+anope/conf/email/pt_PT/email_change.example.txt
+anope/conf/email/pt_PT/memo.example.html
+anope/conf/email/pt_PT/memo.example.txt
+anope/conf/email/pt_PT/password_reset.example.html
+anope/conf/email/pt_PT/password_reset.example.txt
+anope/conf/email/pt_PT/registration.example.html
+anope/conf/email/pt_PT/registration.example.txt
+anope/conf/email/registration.example.html
+anope/conf/email/registration.example.txt
+anope/conf/email/ro_RO/email_change.example.html
+anope/conf/email/ro_RO/email_change.example.txt
+anope/conf/email/ro_RO/memo.example.html
+anope/conf/email/ro_RO/memo.example.txt
+anope/conf/email/ro_RO/password_reset.example.html
+anope/conf/email/ro_RO/password_reset.example.txt
+anope/conf/email/ro_RO/registration.example.html
+anope/conf/email/ro_RO/registration.example.txt
 anope/conf/global.example.conf
 anope/conf/hostserv.example.conf
 anope/conf/memoserv.example.conf
@@ -19,6 +52,7 @@ anope/data/webcpanel/templates/default/chanserv/main.html
 anope/data/webcpanel/templates/default/chanserv/modes.html
 anope/data/webcpanel/templates/default/chanserv/set.html
 anope/data/webcpanel/templates/default/confirm.html
+anope/data/webcpanel/templates/default/confirm_email.html
 anope/data/webcpanel/templates/default/cubes.png
 anope/data/webcpanel/templates/default/favicon.ico
 anope/data/webcpanel/templates/default/hostserv/request.html
@@ -31,7 +65,6 @@ anope/data/webcpanel/templates/default/logo.png
 anope/data/webcpanel/templates/default/memoserv/memos.html
 anope/data/webcpanel/templates/default/nickserv/alist.html
 anope/data/webcpanel/templates/default/nickserv/cert.html
-anope/data/webcpanel/templates/default/nickserv/confirm.html
 anope/data/webcpanel/templates/default/nickserv/info.html
 anope/data/webcpanel/templates/default/operserv/akill.html
 anope/data/webcpanel/templates/default/register.html
@@ -45,6 +78,8 @@ anope/data/webcpanel/templates/default/style.css
 %%NLS%%anope/locale/nl_NL/LC_MESSAGES/anope.mo
 %%NLS%%anope/locale/pl_PL/LC_MESSAGES/anope.mo
 %%NLS%%anope/locale/pt_PT/LC_MESSAGES/anope.mo
+%%NLS%%anope/locale/ro_RO/LC_MESSAGES/anope.mo
+%%NLS%%anope/locale/ru_RU/LC_MESSAGES/anope.mo
 %%NLS%%anope/locale/tr_TR/LC_MESSAGES/anope.mo
 anope/modules/botserv.so
 anope/modules/bs_assign.so
@@ -90,8 +125,6 @@ anope/modules/cs_xop.so
 anope/modules/db_atheme.so
 anope/modules/db_flatfile.so
 anope/modules/db_json.so
-anope/modules/db_old.so
-anope/modules/db_redis.so
 anope/modules/db_sql.so
 anope/modules/db_sql_live.so
 anope/modules/dns.so
@@ -101,7 +134,6 @@ anope/modules/dnsbl.so
 anope/modules/enc_bcrypt.so
 anope/modules/enc_md5.so
 anope/modules/enc_none.so
-anope/modules/enc_old.so
 anope/modules/enc_sha1.so
 anope/modules/enc_sha2.so
 anope/modules/enc_sha256.so
@@ -118,6 +150,7 @@ anope/modules/hs_del.so
 anope/modules/hs_group.so
 anope/modules/hs_list.so
 anope/modules/hs_off.so
+anope/modules/hs_offer.so
 anope/modules/hs_on.so
 anope/modules/hs_request.so
 anope/modules/hs_set.so
@@ -126,8 +159,8 @@ anope/modules/hybrid.so
 anope/modules/inspircd.so
 anope/modules/jsonrpc.so
 %%LDAP%%anope/modules/ldap.so
-%%LDAP%%anope/modules/ldap_authentication.so
-%%LDAP%%anope/modules/ldap_oper.so
+anope/modules/ldap_authentication.so
+anope/modules/ldap_oper.so
 anope/modules/memoserv.so
 anope/modules/ms_cancel.so
 anope/modules/ms_check.so
@@ -159,12 +192,18 @@ anope/modules/ns_recover.so
 anope/modules/ns_register.so
 anope/modules/ns_resetpass.so
 anope/modules/ns_sasl.so
+anope/modules/ns_sasl_anonymous.so
+anope/modules/ns_sasl_external.so
+anope/modules/ns_sasl_plain.so
 anope/modules/ns_set.so
 anope/modules/ns_set_keepmodes.so
 anope/modules/ns_set_language.so
+anope/modules/ns_set_layout.so
 anope/modules/ns_set_message.so
 anope/modules/ns_set_misc.so
+anope/modules/ns_set_op.so
 anope/modules/ns_set_protect.so
+anope/modules/ns_set_timezone.so
 anope/modules/ns_suspend.so
 anope/modules/ns_update.so
 anope/modules/operserv.so
@@ -199,16 +238,15 @@ anope/modules/os_update.so
 anope/modules/plexus.so
 anope/modules/proxyscan.so
 anope/modules/ratbox.so
-%%REDIS%%anope/modules/redis.so
 %%PCRE2%%anope/modules/regex_pcre2.so
 %%POSIX%%anope/modules/regex_posix.so
 anope/modules/regex_stdlib.so
 %%TRE%%anope/modules/regex_tre.so
 anope/modules/rewrite.so
 anope/modules/rpc_data.so
-anope/modules/rpc_user.so
 anope/modules/rpc_message.so
 anope/modules/rpc_system.so
+anope/modules/rpc_user.so
 anope/modules/solanum.so
 anope/modules/sql_authentication.so
 anope/modules/sql_log.so
@@ -219,6 +257,8 @@ anope/modules/sql_oper.so
 anope/modules/unrealircd.so
 anope/modules/webcpanel.so
 %%XMLRPC%%anope/modules/xmlrpc.so
-@dir(nobody,,) anope/data/backups
-@dir(nobody,,) anope/data
-@dir(nobody,,) anope/logs
+@dir anope/doc
+@dir anope/locale
+@dir(ircservices,ircservices,750) anope/data/backups
+@dir(ircservices,ircservices,750) anope/data
+@dir(ircservices,ircservices,750) anope/logs

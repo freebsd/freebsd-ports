@@ -1,5 +1,6 @@
 PORTNAME=	zeroconf
 PORTVERSION=	0.132.2
+PORTREVISION=	1
 CATEGORIES=	net python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -27,6 +28,7 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	python-zeroconf
 GH_PROJECT=	python-zeroconf
 
+NO_ARCH=	yes
 TEST_TARGET=	test
 
 .include <bsd.port.mk>

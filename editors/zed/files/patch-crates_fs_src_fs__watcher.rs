@@ -1,6 +1,6 @@
---- crates/fs/src/fs_watcher.rs.orig	2026-07-22 23:04:41 UTC
+--- crates/fs/src/fs_watcher.rs.orig	2026-11-25 15:48:16 UTC
 +++ crates/fs/src/fs_watcher.rs
-@@ -203,8 +203,13 @@ pub fn requires_poll_watcher(path: &Path) -> bool {
+@@ -307,8 +307,13 @@ pub fn requires_poll_watcher(path: &Path) -> bool {
          return detect_requires_poll_watcher_linux(path);
      }
  
@@ -15,7 +15,7 @@
          let _ = path;
          false
      }
-@@ -360,6 +365,52 @@ fn is_wsl_drvfs_path(path: &Path) -> bool {
+@@ -463,6 +468,52 @@ fn is_wsl_drvfs_path(path: &Path) -> bool {
      let after_mnt = &path[5..];
      after_mnt.starts_with(|c: char| c.is_ascii_alphabetic())
          && (after_mnt.len() == 1 || after_mnt.as_bytes()[1] == b'/')

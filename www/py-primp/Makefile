@@ -1,6 +1,6 @@
 PORTNAME=	primp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.0.0
+DISTVERSION=	2.0.2
 PORTREVISION=	1
 CATEGORIES=	www
 #MASTER_SITES=	PYPI # conflicts with USES=cargo
@@ -39,6 +39,6 @@ TEST_ENV=	${MAKE_ENV} \
 TEST_ARGS=	--disable-plugin-autoload -p asyncio
 TEST_WRKSRC=	${WRKSRC}/tests
 
-# tests as of 2.0.0: 483 passed in 21.04s
+# tests as of 2.0.2: 493 passed in 18.18s
 
 .include <bsd.port.mk>

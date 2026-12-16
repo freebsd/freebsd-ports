@@ -31,7 +31,6 @@
 %%QT_INCDIR%%/QtRemoteObjects/QRemoteObjectRegistryHost
 %%QT_INCDIR%%/QtRemoteObjects/QRemoteObjectReplica
 %%QT_INCDIR%%/QtRemoteObjects/QRemoteObjectSettingsStore
-%%QT_INCDIR%%/QtRemoteObjects/QRemoteObjectSourceLocation
 %%QT_INCDIR%%/QtRemoteObjects/QRemoteObjectSourceLocationInfo
 %%QT_INCDIR%%/QtRemoteObjects/QRemoteObjectSourceLocations
 %%QT_INCDIR%%/QtRemoteObjects/QtROClientFactory
@@ -61,9 +60,12 @@
 %%QT_INCDIR%%/QtRemoteObjectsQml/QtRemoteObjectsQmlDepends
 %%QT_INCDIR%%/QtRemoteObjectsQml/QtRemoteObjectsQmlVersion
 %%QT_INCDIR%%/QtRemoteObjectsQml/qtremoteobjectsqmlversion.h
+%%QT_INCDIR%%/QtRepParser/QtRepParser
 %%QT_INCDIR%%/QtRepParser/QtRepParserDepends
+%%QT_INCDIR%%/QtRepParser/QtRepParserVersion
 %%QT_INCDIR%%/QtRepParser/parser.g
 %%QT_INCDIR%%/QtRepParser/qregexparser.h
+%%QT_INCDIR%%/QtRepParser/qtrepparserversion.h
 lib/cmake/Qt6BuildInternals/StandaloneTests/QtRemoteObjectsTestsConfig.cmake
 lib/cmake/Qt6Qml/QmlPlugins/Qt6declarative_remoteobjectsAdditionalTargetInfo.cmake
 lib/cmake/Qt6Qml/QmlPlugins/Qt6declarative_remoteobjectsConfig.cmake

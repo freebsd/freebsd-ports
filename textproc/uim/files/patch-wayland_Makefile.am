@@ -1,0 +1,13 @@
+--- wayland/Makefile.am.orig	2026-12-06 10:50:05 UTC
++++ wayland/Makefile.am
+@@ -34,8 +34,8 @@ uim_wayland_CFLAGS = @WAYLAND_CFLAGS@ -Wall
+ nodist_uim_wayland_SOURCES = $(PROTOCOL_SOURCES)
+ uim_wayland_CPPFLAGS = $(AM_CPPFLAGS)
+ uim_wayland_CFLAGS = @WAYLAND_CFLAGS@ -Wall
+-uim_wayland_LDADD = $(top_builddir)/uim/libuim-scm.la \
+-		    $(top_builddir)/uim/libuim.la \
++uim_wayland_LDADD = -luim-scm \
++		    -luim \
+ 		    @WAYLAND_LIBS@
+ 
+ # Client code generated from the protocol descriptions.

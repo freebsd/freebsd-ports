@@ -154,6 +154,7 @@ int serialize_ConnectRequest(struct oarchive *out, const char *tag, struct Conne
     rc = rc ? rc : out->serialize_Int(out, "timeOut", &v->timeOut);
     rc = rc ? rc : out->serialize_Long(out, "sessionId", &v->sessionId);
     rc = rc ? rc : out->serialize_Buffer(out, "passwd", &v->passwd);
+    rc = rc ? rc : out->serialize_Bool(out, "readOnly", &v->readOnly);
     rc = rc ? rc : out->end_record(out, tag);
     return rc;
 }
@@ -165,6 +166,7 @@ int deserialize_ConnectRequest(struct iarchive *in, const char *tag, struct Conn
     rc = rc ? rc : in->deserialize_Int(in, "timeOut", &v->timeOut);
     rc = rc ? rc : in->deserialize_Long(in, "sessionId", &v->sessionId);
     rc = rc ? rc : in->deserialize_Buffer(in, "passwd", &v->passwd);
+    rc = rc ? rc : in->deserialize_Bool(in, "readOnly", &v->readOnly);
     rc = rc ? rc : in->end_record(in, tag);
     return rc;
 }
@@ -178,6 +180,7 @@ int serialize_ConnectResponse(struct oarchive *out, const char *tag, struct Conn
     rc = rc ? rc : out->serialize_Int(out, "timeOut", &v->timeOut);
     rc = rc ? rc : out->serialize_Long(out, "sessionId", &v->sessionId);
     rc = rc ? rc : out->serialize_Buffer(out, "passwd", &v->passwd);
+    rc = rc ? rc : out->serialize_Bool(out, "readOnly", &v->readOnly);
     rc = rc ? rc : out->end_record(out, tag);
     return rc;
 }
@@ -188,6 +191,7 @@ int deserialize_ConnectResponse(struct iarchive *in, const char *tag, struct Con
     rc = rc ? rc : in->deserialize_Int(in, "timeOut", &v->timeOut);
     rc = rc ? rc : in->deserialize_Long(in, "sessionId", &v->sessionId);
     rc = rc ? rc : in->deserialize_Buffer(in, "passwd", &v->passwd);
+    rc = rc ? rc : in->deserialize_Bool(in, "readOnly", &v->readOnly);
     rc = rc ? rc : in->end_record(in, tag);
     return rc;
 }

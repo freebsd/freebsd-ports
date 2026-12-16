@@ -377,11 +377,10 @@ share/pixmaps/application-x-tulip.png
 share/pixmaps/tulip.png
 %%DATADIR%%/AUTHORS
 %%DATADIR%%/COPYING.LESSER
-%%DATADIR%%/apiFiles/Python-3.10.api
 %%DATADIR%%/apiFiles/Python-3.11.api
 %%DATADIR%%/apiFiles/Python-3.12.api
 %%DATADIR%%/apiFiles/Python-3.13.api
-%%DATADIR%%/apiFiles/Python-3.9.api
+%%DATADIR%%/apiFiles/Python-3.14.api
 %%DATADIR%%/apiFiles/tulip.api
 %%DATADIR%%/apiFiles/tulipgui.api
 %%DATADIR%%/bitmaps/arrowSprite.png

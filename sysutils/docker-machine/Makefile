@@ -1,7 +1,7 @@
 PORTNAME=		docker-machine
 PORTVERSION=		0.16.2
 DISTVERSIONPREFIX=	v
-PORTREVISION=	45
+PORTREVISION=	49
 CATEGORIES=		sysutils
 
 MAINTAINER=		ports@FreeBSD.org
@@ -15,7 +15,10 @@ PLIST_FILES=		bin/docker-machine
 
 USE_GITHUB=		yes
 
-USES=	go
+USES=	cpe go
+
+CPE_VENDOR=	docker
+CPE_PRODUCT=	machine
 
 GH_ACCOUNT=	docker
 GH_PROJECT=	machine

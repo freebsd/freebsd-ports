@@ -1,7 +1,7 @@
 PORTNAME=	gitlab-shell
-PORTVERSION=	14.56.1
+PORTVERSION=	14.61.0
 DISTVERSIONPREFIX=	v
-PORTREVISION=	3
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	mfechner@FreeBSD.org
@@ -13,8 +13,10 @@ LICENSE=	MIT
 # GSSAPI support can maybe be removed by disable CGO:
 # https://gitlab.com/gitlab-org/gitlab-shell/-/merge_requests/720
 #BUILD_DEPENDS=	heimdal>=0:security/heimdal
+BUILD_DEPENDS=	bash:shells/bash
 
-USES=		gmake go:modules,no_targets pkgconfig
+USES=		cpe gmake go:modules,no_targets pkgconfig
+CPE_VENDOR=	gitlab
 
 USE_GITLAB=	yes
 GL_ACCOUNT=	gitlab-org

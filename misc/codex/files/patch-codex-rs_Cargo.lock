@@ -1,6 +1,6 @@
---- codex-rs/Cargo.lock.orig	2026-09-04 22:41:04 UTC
+--- codex-rs/Cargo.lock.orig	2026-12-11 09:25:08 UTC
 +++ codex-rs/Cargo.lock
-@@ -6765,15 +6765,6 @@ checksum = "42703706b716c37f96a77aea830392ad231f44c9e9
+@@ -8115,15 +8115,6 @@ checksum = "42703706b716c37f96a77aea830392ad231f44c9e9
  checksum = "42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c"
  
  [[package]]
@@ -16,7 +16,7 @@
  name = "fslock"
  version = "0.2.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
-@@ -8779,9 +8770,9 @@ name = "inotify"
+@@ -10139,9 +10130,9 @@ name = "inotify"
  
  [[package]]
  name = "inotify"
@@ -28,7 +28,7 @@
  dependencies = [
   "bitflags 2.13.1",
   "inotify-sys",
-@@ -8790,9 +8781,9 @@ name = "inotify-sys"
+@@ -10150,9 +10141,9 @@ name = "inotify-sys"
  
  [[package]]
  name = "inotify-sys"
@@ -40,7 +40,7 @@
  dependencies = [
   "libc",
  ]
-@@ -9138,9 +9129,9 @@ name = "kqueue"
+@@ -10546,9 +10537,9 @@ name = "kqueue"
  
  [[package]]
  name = "kqueue"
@@ -52,7 +52,7 @@
  dependencies = [
   "kqueue-sys",
   "libc",
-@@ -9148,11 +9139,11 @@ name = "kqueue-sys"
+@@ -10556,11 +10547,11 @@ name = "kqueue-sys"
  
  [[package]]
  name = "kqueue-sys"
@@ -67,15 +67,15 @@
   "libc",
  ]
  
-@@ -9797,27 +9788,27 @@ name = "notify"
+@@ -11259,27 +11250,29 @@ name = "notify"
  
  [[package]]
  name = "notify"
 -version = "8.2.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
++version = "9.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
 -checksum = "4d3d07927151ff8575b7087f245456e549fea62edf0ec4e565a5ee50c8402bc3"
-+version = "9.0.0-rc.4"
-+source = "git+https://github.com/notify-rs/notify.git?rev=48415246732dc426577684bf03c558579cf0b081#48415246732dc426577684bf03c558579cf0b081"
++checksum = "5482d5bd11b91a337521980e5d52fe115bdccfb4c217099daaf0abd69159dc4e"
  dependencies = [
   "bitflags 2.13.1",
 - "fsevent-sys",
@@ -95,14 +95,15 @@
  
  [[package]]
  name = "notify-types"
- version = "2.1.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
+-version = "2.1.0"
++version = "2.3.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
 -checksum = "42b8cfee0e339a0337359f3c88165702ac6e600dc01c0cc9579a92d62b08477a"
-+source = "git+https://github.com/notify-rs/notify.git?rev=48415246732dc426577684bf03c558579cf0b081#48415246732dc426577684bf03c558579cf0b081"
++checksum = "cbd044e85df3d939d8e32a1c35a3b737c7d0a4eeb7acd737bd207644e00f4e5f"
  dependencies = [
   "bitflags 2.13.1",
  ]
-@@ -10073,6 +10064,16 @@ dependencies = [
+@@ -11629,6 +11622,16 @@ dependencies = [
  ]
  
  [[package]]
@@ -119,16 +120,16 @@
  name = "objc2-core-text"
  version = "0.3.2"
  source = "registry+https://github.com/rust-lang/crates.io-index"
-@@ -16403,6 +16404,12 @@ checksum = "66fee0b777b0f5ac1c69bb06d361268faafa61cd46
+@@ -18646,6 +18649,12 @@ checksum = "66fee0b777b0f5ac1c69bb06d361268faafa61cd46
  version = "0.13.6"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "66fee0b777b0f5ac1c69bb06d361268faafa61cd4682ae064a171c16c433e9e4"
 +
 +[[package]]
 +name = "xxhash-rust"
-+version = "0.8.18"
++version = "0.8.21"
 +source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "aee1b19627c7c60102ab80d3a9cbe18de90bfe03bfa6c3715447681f0e8c8af6"
++checksum = "40de123dbb523ebcc00d61ec01840ad192578afc378d859f3429caa38308fad5"
  
  [[package]]
- name = "xz2"
+ name = "yansi"

@@ -10,9 +10,11 @@ WWW=		https://www.alsa-project.org/
 
 LICENSE=	LGPL21+
 
-USES=		linux:c7
+USES=		cpe linux:c7
 USE_LINUX=	alsalib
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	alsa-project
+CPE_TARGET_SW=	linux
 
 LIB_DISTNAMES=	${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSIONFULL}
 

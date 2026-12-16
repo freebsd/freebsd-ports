@@ -1,6 +1,5 @@
 PORTNAME=	stirling-pdf
-PORTVERSION=	2.2.1
-PORTREVISION=	2
+PORTVERSION=	3.6.1
 CATEGORIES=	deskutils java
 MASTER_SITES=	https://files.stirlingpdf.com/v${PORTVERSION}/
 DISTNAME=	Stirling-PDF-with-login
@@ -15,7 +14,9 @@ WWW=		https://github.com/Stirling-Tools/Stirling-PDF \
 
 LICENSE=	MIT
 
-USES=		java
+USES=		cpe java
+CPE_VENDOR=	stirlingpdf
+CPE_PRODUCT=	stirling_pdf
 JAVA_VERSION=	21+
 USE_RC_SUBR=	stirlingpdf
 
@@ -26,7 +27,8 @@ STIRLINGPDF_HOME?=	${PREFIX}/stirlingpdf
 STIRLINGPDF_USER?=	stirlingpdf
 STIRLINGPDF_GROUP?=	stirlingpdf
 
-SUB_LIST+=	STIRLINGPDF_HOME=${STIRLINGPDF_HOME} \
+SUB_LIST+=	LOCALBASE=${LOCALBASE} \
+		STIRLINGPDF_HOME=${STIRLINGPDF_HOME} \
 		STIRLINGPDF_USER=${STIRLINGPDF_USER} \
 		STIRLINGPDF_GROUP=${STIRLINGPDF_GROUP} \
 		PREFIX=${PREFIX} \

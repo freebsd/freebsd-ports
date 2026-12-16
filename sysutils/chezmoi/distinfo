@@ -1,5 +1,5 @@
-TIMESTAMP = 1780949699
-SHA256 (go/sysutils_chezmoi/twpayne-chezmoi-v2.70.5_GH0/go.mod) = 25397e9562735489a673b3250f860ae648f516e650eebe246e2fe036cf8fcb44
-SIZE (go/sysutils_chezmoi/twpayne-chezmoi-v2.70.5_GH0/go.mod) = 11876
-SHA256 (go/sysutils_chezmoi/twpayne-chezmoi-v2.70.5_GH0/twpayne-chezmoi-v2.70.5_GH0.tar.gz) = 653b6585db407c92ab902304136fa4516263c4e7e6e84163a3c1a186b3ddf55f
-SIZE (go/sysutils_chezmoi/twpayne-chezmoi-v2.70.5_GH0/twpayne-chezmoi-v2.70.5_GH0.tar.gz) = 2596537
+TIMESTAMP = 1795717393
+SHA256 (go/sysutils_chezmoi/twpayne-chezmoi-v2.74.2_GH0/go.mod) = cb5902a188ca3b59dbf95574788146e472c5e72a17e6aa231be762418ede9c38
+SIZE (go/sysutils_chezmoi/twpayne-chezmoi-v2.74.2_GH0/go.mod) = 11531
+SHA256 (go/sysutils_chezmoi/twpayne-chezmoi-v2.74.2_GH0/twpayne-chezmoi-v2.74.2_GH0.tar.gz) = 2e300922c65411f90b1749bb59c70814a5d8b376818a2e8ad727ddd75816ddbb
+SIZE (go/sysutils_chezmoi/twpayne-chezmoi-v2.74.2_GH0/twpayne-chezmoi-v2.74.2_GH0.tar.gz) = 2611746

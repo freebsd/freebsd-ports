@@ -34,7 +34,6 @@
     SUBDIR += chez-scheme
     SUBDIR += chibi-scheme
     SUBDIR += chicken
-    SUBDIR += cim
     SUBDIR += cjs
     SUBDIR += cling
     SUBDIR += clips
@@ -49,7 +48,7 @@
     SUBDIR += crumb
     SUBDIR += crystal
     SUBDIR += cython
-    SUBDIR += cython0
+    SUBDIR += dart
     SUBDIR += dhall
     SUBDIR += dlang-tools
     SUBDIR += dotnet
@@ -86,6 +85,8 @@
     SUBDIR += fpc-devel-source
     SUBDIR += fpc-docs
     SUBDIR += fpc-source
+    SUBDIR += fpc-wasip1-devel
+    SUBDIR += fpc-wasip1threads-devel
     SUBDIR += fsharp
     SUBDIR += fth
     SUBDIR += gambit-c
@@ -127,7 +128,6 @@
     SUBDIR += gnu-cobol
     SUBDIR += gnustep-base
     SUBDIR += go
-    SUBDIR += go125
     SUBDIR += go126
     SUBDIR += go127
     SUBDIR += gomacro
@@ -151,11 +151,10 @@
     SUBDIR += hs-koka
     SUBDIR += hs-unlambda
     SUBDIR += huc
+    SUBDIR += idris2
     SUBDIR += inko
     SUBDIR += intel-compute-runtime
     SUBDIR += intercal
-    SUBDIR += io
-    SUBDIR += io-devel
     SUBDIR += itcl
     SUBDIR += itcl4
     SUBDIR += janet
@@ -168,7 +167,6 @@
     SUBDIR += kefir
     SUBDIR += kf5-kross
     SUBDIR += kotlin
-    SUBDIR += kotlin22
     SUBDIR += kturtle
     SUBDIR += lafontaine
     SUBDIR += lci
@@ -203,7 +201,6 @@
     SUBDIR += mmix
     SUBDIR += mono
     SUBDIR += mono-basic
-    SUBDIR += mono5.10
     SUBDIR += mono5.20
     SUBDIR += mono6.8
     SUBDIR += mosh
@@ -296,6 +293,7 @@
     SUBDIR += pomsky
     SUBDIR += prql
     SUBDIR += ptoc
+    SUBDIR += puffin
     SUBDIR += purescript
     SUBDIR += py-dhall
     SUBDIR += py-gherkin-official
@@ -311,7 +309,6 @@
     SUBDIR += python2
     SUBDIR += python27
     SUBDIR += python3
-    SUBDIR += python310
     SUBDIR += python311
     SUBDIR += python312
     SUBDIR += python313
@@ -344,7 +341,7 @@
     SUBDIR += rust
     SUBDIR += rust-bootstrap
     SUBDIR += rust-nightly
-    SUBDIR += rust188
+    SUBDIR += rust-nightly-bun
     SUBDIR += rustpython
     SUBDIR += s7
     SUBDIR += s7-nrepl
@@ -384,15 +381,16 @@
     SUBDIR += tauthon
     SUBDIR += tcbasic
     SUBDIR += tcc
+    SUBDIR += tcl
     SUBDIR += tcl-manual
     SUBDIR += tcl-wrapper
     SUBDIR += tcl86
-    SUBDIR += tcl90
     SUBDIR += tclX
     SUBDIR += tolua
     SUBDIR += tolua++
     SUBDIR += trealla-prolog
     SUBDIR += tuareg-mode.el
+    SUBDIR += typescript-devel
     SUBDIR += typescript-go
     SUBDIR += typstyle
     SUBDIR += ucc
@@ -408,7 +406,7 @@
     SUBDIR += ypsilon
     SUBDIR += zephir
     SUBDIR += zig
-    SUBDIR += zig014
     SUBDIR += zig015
+    SUBDIR += zig016
 
 .include <bsd.port.subdir.mk>

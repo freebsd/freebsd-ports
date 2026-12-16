@@ -58,9 +58,6 @@ lib/libKirigamiLayoutsPrivate.so.%%KDE_FRAMEWORKS_VERSION%%
 lib/libKirigamiPlatform.so
 lib/libKirigamiPlatform.so.6
 lib/libKirigamiPlatform.so.%%KDE_FRAMEWORKS_VERSION%%
-lib/libKirigamiPolyfill.so
-lib/libKirigamiPolyfill.so.6
-lib/libKirigamiPolyfill.so.%%KDE_FRAMEWORKS_VERSION%%
 lib/libKirigamiPrimitives.so
 lib/libKirigamiPrimitives.so.6
 lib/libKirigamiPrimitives.so.%%KDE_FRAMEWORKS_VERSION%%
@@ -85,6 +82,7 @@ lib/libKirigamiTemplates.so.%%KDE_FRAMEWORKS_VERSION%%
 %%QT_QMLDIR%%/org/kde/kirigami/controls/ActionToolBar.qml
 %%QT_QMLDIR%%/org/kde/kirigami/controls/ApplicationItem.qml
 %%QT_QMLDIR%%/org/kde/kirigami/controls/ApplicationWindow.qml
+%%QT_QMLDIR%%/org/kde/kirigami/controls/Avatar.qml
 %%QT_QMLDIR%%/org/kde/kirigami/controls/Badge.qml
 %%QT_QMLDIR%%/org/kde/kirigami/controls/Card.qml
 %%QT_QMLDIR%%/org/kde/kirigami/controls/CardsLayout.qml
@@ -142,6 +140,7 @@ lib/libKirigamiTemplates.so.%%KDE_FRAMEWORKS_VERSION%%
 %%QT_QMLDIR%%/org/kde/kirigami/controls/qmldir
 %%QT_QMLDIR%%/org/kde/kirigami/delegates/CheckSubtitleDelegate.qml
 %%QT_QMLDIR%%/org/kde/kirigami/delegates/IconTitleSubtitle.qml
+%%QT_QMLDIR%%/org/kde/kirigami/delegates/IconTitleSubtitleWithActions.qml
 %%QT_QMLDIR%%/org/kde/kirigami/delegates/KirigamiDelegates.qmltypes
 %%QT_QMLDIR%%/org/kde/kirigami/delegates/RadioSubtitleDelegate.qml
 %%QT_QMLDIR%%/org/kde/kirigami/delegates/SubtitleDelegate.qml
@@ -169,6 +168,7 @@ lib/libKirigamiTemplates.so.%%KDE_FRAMEWORKS_VERSION%%
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/cards/FormEntry.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/cards/FormGroup.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/cards/FormSeparator.qml
+%%QT_QMLDIR%%/org/kde/kirigami/forms/private/cards/GridFormGroup.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/cards/KirigamiFormsPrivateCards.qmltypes
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/cards/kde-qmlmodule.version
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/cards/libKirigamiFormsPrivateCardsplugin.so
@@ -178,6 +178,7 @@ lib/libKirigamiTemplates.so.%%KDE_FRAMEWORKS_VERSION%%
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/flat/FormEntry.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/flat/FormGroup.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/flat/FormSeparator.qml
+%%QT_QMLDIR%%/org/kde/kirigami/forms/private/flat/GridFormGroup.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/flat/KirigamiFormsPrivateFlat.qmltypes
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/flat/kde-qmlmodule.version
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/flat/libKirigamiFormsPrivateFlatplugin.so
@@ -187,6 +188,7 @@ lib/libKirigamiTemplates.so.%%KDE_FRAMEWORKS_VERSION%%
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/templates/FormEntry.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/templates/FormGroup.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/templates/FormSeparator.qml
+%%QT_QMLDIR%%/org/kde/kirigami/forms/private/templates/GridFormGroup.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/templates/KirigamiFormsPrivateTemplates.qmltypes
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/templates/kde-qmlmodule.version
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/templates/libKirigamiFormsPrivateTemplatesplugin.so
@@ -218,19 +220,21 @@ lib/libKirigamiTemplates.so.%%KDE_FRAMEWORKS_VERSION%%
 %%QT_QMLDIR%%/org/kde/kirigami/private/KirigamiPrivate.qmltypes
 %%QT_QMLDIR%%/org/kde/kirigami/private/kde-qmlmodule.version
 %%QT_QMLDIR%%/org/kde/kirigami/private/libKirigamiPrivateplugin.so
-%%QT_QMLDIR%%/org/kde/kirigami/private/polyfill/KirigamiPolyfill.qmltypes
-%%QT_QMLDIR%%/org/kde/kirigami/private/polyfill/kde-qmlmodule.version
-%%QT_QMLDIR%%/org/kde/kirigami/private/polyfill/libKirigamiPolyfillplugin.so
-%%QT_QMLDIR%%/org/kde/kirigami/private/polyfill/qmldir
 %%QT_QMLDIR%%/org/kde/kirigami/private/qmldir
 %%QT_QMLDIR%%/org/kde/kirigami/qmldir
+%%QT_QMLDIR%%/org/kde/kirigami/styles/Material/AbstractApplicationHeader.qml
+%%QT_QMLDIR%%/org/kde/kirigami/styles/Material/Badge.qml
 %%QT_QMLDIR%%/org/kde/kirigami/styles/Material/InlineMessage.qml
+%%QT_QMLDIR%%/org/kde/kirigami/styles/Material/NavigationTabBar.qml
+%%QT_QMLDIR%%/org/kde/kirigami/styles/Material/NavigationTabButton.qml
+%%QT_QMLDIR%%/org/kde/kirigami/styles/Material/OverlayDrawer.qml
 %%QT_QMLDIR%%/org/kde/kirigami/styles/Material/Theme.qml
 %%QT_QMLDIR%%/org/kde/kirigami/styles/org.kde.desktop/AbstractApplicationHeader.qml
 %%QT_QMLDIR%%/org/kde/kirigami/styles/org.kde.desktop/Theme.qml
 %%QT_QMLDIR%%/org/kde/kirigami/templates/AbstractApplicationHeader.qml
 %%QT_QMLDIR%%/org/kde/kirigami/templates/AbstractCard.qml
 %%QT_QMLDIR%%/org/kde/kirigami/templates/AppHeaderSizeGroup.qml
+%%QT_QMLDIR%%/org/kde/kirigami/templates/Avatar.qml
 %%QT_QMLDIR%%/org/kde/kirigami/templates/Badge.qml
 %%QT_QMLDIR%%/org/kde/kirigami/templates/Chip.qml
 %%QT_QMLDIR%%/org/kde/kirigami/templates/Heading.qml

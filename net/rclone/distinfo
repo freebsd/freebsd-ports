@@ -1,5 +1,5 @@
-TIMESTAMP = 1788774815
-SHA256 (go/net_rclone/rclone-v1.75.1/v1.75.1.mod) = 3bc26d0be116da2c4edac7bb37599b14f6c41de51ea147fd3c281ec588441837
-SIZE (go/net_rclone/rclone-v1.75.1/v1.75.1.mod) = 13874
-SHA256 (go/net_rclone/rclone-v1.75.1/v1.75.1.zip) = 320d44899277ef0d3b0fc02aa8cce9371cf5217dec83aba9023196fa7ad2d1dc
-SIZE (go/net_rclone/rclone-v1.75.1/v1.75.1.zip) = 18333480
+TIMESTAMP = 1794391604
+SHA256 (go/net_rclone/rclone-v1.76.0/v1.76.0.mod) = 73739a66b34e926d21a092cf8af96895087ecbbedfda32502cdc466c512bccaa
+SIZE (go/net_rclone/rclone-v1.76.0/v1.76.0.mod) = 13711
+SHA256 (go/net_rclone/rclone-v1.76.0/v1.76.0.zip) = a816befe2ce61320053bc88207ed2cdc1f12c668df3d037f2f08b5942113d5e9
+SIZE (go/net_rclone/rclone-v1.76.0/v1.76.0.zip) = 18897789

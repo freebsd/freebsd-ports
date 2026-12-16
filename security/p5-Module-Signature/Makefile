@@ -13,8 +13,11 @@ LICENSE=	CC0-1.0
 
 TEST_DEPENDS=	p5-IPC-Run>=0:devel/p5-IPC-Run
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	perlmonks
+CPE_PRODUCT=	module\:\:signature
+CPE_TARGET_SW=	perl
 
 CONFIGURE_ENV=	PERL_MM_USE_DEFAULT="yes"
 NO_ARCH=	yes

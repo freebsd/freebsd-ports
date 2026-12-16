@@ -1,3 +1,3 @@
-TIMESTAMP = 1780265652
-SHA256 (langchain_text_splitters-1.1.2.tar.gz) = 782a723db0a4746ac91e251c7c1d57fd23636e4f38ed733074e28d7a86f41627
-SIZE (langchain_text_splitters-1.1.2.tar.gz) = 293580
+TIMESTAMP = 1796904133
+SHA256 (langchain_text_splitters-1.2.0.tar.gz) = b1910bc42bc4b708411f0df009b7f1b6fdcc96e52f0847f6a5a5c70deec4b91f
+SIZE (langchain_text_splitters-1.2.0.tar.gz) = 270318

@@ -1,11 +1,11 @@
---- pyproject.toml.orig	2026-09-06 00:05:06 UTC
+--- pyproject.toml.orig	2006-07-24 01:21:28 UTC
 +++ pyproject.toml
-@@ -262,7 +262,7 @@ healthcheck = [
+@@ -343,7 +343,7 @@ benchmarks = [
  ]
  
  [build-system]
--requires = ["maturin==1.9.4"]
-+requires = ["maturin>=1.9.4"]
- build-backend = "maturin"
+-requires = ["maturin==1.15.0"]
++requires = ["maturin>=1.15.0"]
+ build-backend = "build_backend"
+ backend-path = [".github/packaging"]
  
- [tool.maturin]

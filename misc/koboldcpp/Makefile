@@ -1,6 +1,6 @@
 PORTNAME=	koboldcpp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.118.1
+DISTVERSION=	1.124.2
 CATEGORIES=	misc # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -12,6 +12,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
 #BROKEN_armv7=	compilation fails, see https://github.com/LostRuins/koboldcpp/issues/1129
 #BROKEN_i386=	compilation fails, see https://github.com/LostRuins/koboldcpp/issues/1129
+
+ONLY_FOR_ARCHS=	amd64 powerpc64le
+ONLY_FOR_ARCHS_REASON=	ggml only reads little-endian GGUF files
 
 FLAVORS=	default portable
 FLAVOR?=	${FLAVORS:[1]}
@@ -36,8 +39,7 @@ MAKE_ARGS=	PRESET_CFLAGS="${CFLAGS}" PRESET_CXXFLAGS="${CXXFLAGS}"
 .endif
 .if ${FLAVOR} == portable
 MAKE_ARGS=	LLAMA_PORTABLE=1
-LIBS=	koboldcpp_default.so koboldcpp_failsafe.so koboldcpp_noavx2.so \
-	koboldcpp_vulkan_noavx2.so
+LIBS=	koboldcpp_default.so koboldcpp_failsafe.so koboldcpp_noavx2.so
 .endif
 
 MAKE_ARGS+=	LLAMA_OPENBLAS=1 LDFLAGS="${LDFLAGS}"
@@ -79,9 +81,9 @@ do-install:
 	# embd files
 	@${MKDIR} ${STAGEDIR}${DATADIR}/embd_res
 .for embd in kcpp_docs.embd kcpp_sdui.embd klite.embd kokoro_ipa.embd lcpp.gz.embd \
-	     merges_utf8_c_str.embd qwen2_merges_utf8_c_str.embd rwkv_vocab.embd \
-	     rwkv_world_vocab.embd t5_tokenizer_json.embd taesd.embd taesd_3.embd \
-	     taesd_f.embd taesd_xl.embd umt5_tokenizer_json.embd
+	     merges_utf8_c_str.embd mistral2_merges_utf8_c_str.embd qwen2_merges_utf8_c_str.embd qwen3tts_voices_json.embd rwkv_vocab.embd \
+	     rwkv_world_vocab.embd t5_tokenizer_json.embd taesd.embd taesd_3.embd taesd_f.embd \
+	     taesd_f2.embd taesd_qi21.embd taesd_w21.embd taesd_xl.embd yue2_qwen_tiktoken.embd
 	${INSTALL_DATA} ${WRKSRC}/embd_res/${embd} ${STAGEDIR}${DATADIR}/embd_res/${embd}
 .endfor
 
@@ -90,7 +92,7 @@ do-install-VULKAN-on:
 
 .include <bsd.port.pre.mk>
 
-.if ${ARCH} != amd64
+.if ${FLAVOR} == portable && ${ARCH} != amd64
 IGNORE=	portable flavor isn't defined on ${ARCH} because it is based on AVX2, etc. (?)
 .endif
 

@@ -1,5 +1,5 @@
 PORTNAME=	bullet_train
-PORTVERSION=	1.45.1
+PORTVERSION=	1.46.0
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 
@@ -14,6 +14,7 @@ LICENSE_FILE=	${WRKSRC}/MIT-LICENSE
 RUN_DEPENDS=	rubygem-bullet_train-has_uuid>=0:www/rubygem-bullet_train-has_uuid \
 		rubygem-bullet_train-roles>=0:www/rubygem-bullet_train-roles \
 		rubygem-bullet_train-fields>=0:www/rubygem-bullet_train-fields \
+		rubygem-bullet_train-routes>=1.45.1:www/rubygem-bullet_train-routes \
 		rubygem-bullet_train-scope_validator>=0:www/rubygem-bullet_train-scope_validator \
 		rubygem-bullet_train-super_load_and_authorize_resource>=0:www/rubygem-bullet_train-super_load_and_authorize_resource \
 		rubygem-bullet_train-themes>=0:www/rubygem-bullet_train-themes \

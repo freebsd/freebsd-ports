@@ -1,0 +1,11 @@
+--- src/osgPlugins/tiff/CMakeLists.txt.orig	2026-12-12 20:08:31 UTC
++++ src/osgPlugins/tiff/CMakeLists.txt
+@@ -2,7 +2,7 @@ SET(TARGET_SRC ReaderWriterTIFF.cpp )
+ 
+ SET(TARGET_SRC ReaderWriterTIFF.cpp )
+ 
+-SET(TARGET_LIBRARIES_VARS TIFF_LIBRARY)
++SET(TARGET_LIBRARIES_VARS TIFF_LIBRARIES)
+ 
+ #### end var setup  ###
+ SETUP_PLUGIN(tiff)

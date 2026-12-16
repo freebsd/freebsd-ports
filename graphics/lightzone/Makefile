@@ -1,7 +1,7 @@
 PORTNAME=	lightzone
 DISTVERSION=	4.1.8-3
 DISTVERSIONSUFFIX=	-g36e87773
-PORTREVISION=	17
+PORTREVISION=	18
 CATEGORIES=	graphics java
 DIST_SUBDIR=	${PORTNAME}
 
@@ -10,7 +10,7 @@ PATCHFILES=	376ec67ddfb1.patch:-p1
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Professional-level digital darkroom and photo editor
-WWW=		http://lightzoneproject.org/
+WWW=		https://en.wikipedia.org/wiki/LightZone
 
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/../COPYING
@@ -24,6 +24,8 @@ LIB_DEPENDS=	liblcms2.so:graphics/lcms2 \
 		libtiff.so:graphics/tiff
 RUN_DEPENDS=	jhindexer:java/javahelp
 
+DEPRECATED=	multiple versions/years behind on upstream, upgrade issue is stalled, JDK8 only, upstream supports modern Java
+EXPIRATION_DATE=	2027-02-01
 BROKEN_aarch64=		fails to link: /usr/local/bin/ld: LC_JNIUtils.o: relocation R_AARCH64_ADR_PREL_PG_HI21 against symbol
 BROKEN_armv6=		fails to compile: build.xml: exec returned: 1
 BROKEN_armv7=		fails to compile: build.xml: exec returned: 1

@@ -1,26 +1,22 @@
 PORTNAME=	tiatracker
-PORTVERSION=	1.3
-DISTVERSIONSUFFIX=	.orig
-PORTREVISION=	2
+DISTVERSIONPREFIX=v
+DISTVERSION=	1.3.1
 CATEGORIES=	audio
-MASTER_SITES=	DEBIAN
-DISTNAME=	${PORTNAME}_${PORTVERSION}${DISTVERSIONSUFFIX}
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Music tracker for making Atari VCS 2600
-WWW=		https://bitbucket.org/kylearan/tiatracker/src/master/
+WWW=		https://github.com/dionoid/tiatracker
 
-LICENSE=	GPLv2
-LICENSE_FILE=	${WRKSRC}/license.txt
+LICENSE=	APACHE20 GPLv2
+LICENSE_COMB=	multi
+LICENSE_FILE_GPLv2=	${WRKSRC}/license.txt
 
-USES=		compiler:c++11-lang dos2unix gl qmake qt:5 sdl tar:xz
-DOS2UNIX_GLOB=	*.c *.cpp *.h *.k65 *.pro
+USES=		compiler:c++17-lang gl pkgconfig qmake qt:6 sdl
+USE_GITHUB=	yes
+GH_ACCOUNT=	dionoid
 USE_GL=		gl
-USE_QT=		core gui widgets buildtools:build
+USE_QT=		base
 USE_SDL=	sdl2
-
-CFLAGS+=	`sdl2-config --cflags`
-LDFLAGS+=	`sdl2-config --libs`
 
 DESKTOP_ENTRIES=	"TIATracker" \
 			"${COMMENT}" \
@@ -29,29 +25,32 @@ DESKTOP_ENTRIES=	"TIATracker" \
 			"AudioVideo;AudioVideoEditing;" \
 			false
 
-WRKSRC=		${WRKDIR}/${PORTNAME}-${PORTVERSION}
+PORTDOCS=	TIATracker_Revision.odp TIATracker_manual.odt
 
 OPTIONS_DEFINE=	DOCS EXAMPLES
 
+# Default resources are copied from here to the user's Documents folder
 post-patch:
-	@${REINPLACE_CMD} \
-		-e "s|\(TIATracker_manual.pdf\)|${DOCSDIR}/\1|" \
-		-e "s|\(keymap.cfg\)|${ETCDIR}/\1|" \
-		${WRKSRC}/mainwindow.cpp
+	@${REINPLACE_CMD} -e 's|"../../share/tiatracker"|"${DATADIR}"|' \
+		${WRKSRC}/applicationdata.cpp
 
 do-install:
-	${MKDIR} ${STAGEDIR}${EXAMPLESDIR} ${STAGEDIR}${DOCSDIR} \
-		${STAGEDIR}${ETCDIR}
 	${INSTALL_PROGRAM} ${WRKSRC}/TIATracker ${STAGEDIR}${PREFIX}/bin
-	${INSTALL_DATA} ${WRKSRC}/data/keymap.cfg ${STAGEDIR}${ETCDIR}/keymap.cfg.sample
-	${INSTALL_DATA} ${WRKSRC}/songs/*.ttt ${STAGEDIR}${EXAMPLESDIR}
 	${INSTALL_DATA} ${WRKSRC}/graphics/tt_icon.png \
 		${STAGEDIR}${PREFIX}/share/pixmaps
-	${INSTALL_DATA} ${WRKSRC}/data/TIATracker_manual.pdf \
-		${STAGEDIR}${DOCSDIR}
+	@${MKDIR} ${STAGEDIR}${DATADIR}
+	${INSTALL_DATA} ${WRKSRC}/data/keymap.cfg \
+		${WRKSRC}/data/TIATracker_manual.pdf ${STAGEDIR}${DATADIR}
+	(cd ${WRKSRC} && ${COPYTREE_SHARE} "guides instruments player" \
+		${STAGEDIR}${DATADIR} "! -name *\.orig")
+
+do-install-DOCS-on:
+	@${MKDIR} ${STAGEDIR}${DOCSDIR}
 	${INSTALL_DATA} ${WRKSRC}/manual/TIATracker_manual.odt \
+		${WRKSRC}/manual/Talk_Revision/TIATracker_Revision.odp \
 		${STAGEDIR}${DOCSDIR}
-	${INSTALL_DATA} ${WRKSRC}/manual/Talk_Revision/TIATracker_Revision.odp \
-		${STAGEDIR}${DOCSDIR}
+
+do-install-EXAMPLES-on:
+	(cd ${WRKSRC} && ${COPYTREE_SHARE} songs ${STAGEDIR}${DATADIR})
 
 .include <bsd.port.mk>

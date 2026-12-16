@@ -25,4 +25,16 @@ post-configure:
 	cd ${WRKSRC}/${d} && ${SETENV} ${QMAKE_ENV} ${_QMAKE} ${QMAKE_ARGS} ${WRKSRC}/${d}
 .endfor
 
+.if ${.CURDIR:H:T}/${.CURDIR:T} == databases/qt5-sqldrivers-mysql || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == databases/qt5-sqldrivers-odbc || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == databases/qt5-sqldrivers-pgsql || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == databases/qt5-sqldrivers-sqlite2 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == databases/qt5-sqldrivers-sqlite3 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == databases/qt5-sqldrivers-tds
+USES+=		cpe
+CPE_VENDOR=	qt
+CPE_PRODUCT=	qtbase
+CPE_VERSION=	${PORTVERSION:C/p[0-9]+$//}
+.endif
+
 .include <bsd.port.mk>

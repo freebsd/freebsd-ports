@@ -12,7 +12,9 @@ WWW=		https://commons.apache.org/proper/commons-net/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-USES=		java
+USES=		cpe java
+CPE_VENDOR=	apache
+CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
 
 NO_BUILD=	yes
 NO_ARCH=	yes

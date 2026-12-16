@@ -31,8 +31,9 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}eventlet>0:net/py-eventlet@${PY_FLAVOR} \
 
 NO_ARCH=	yes
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	autoplist distutils
+CPE_VENDOR=	faucet
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	osrg

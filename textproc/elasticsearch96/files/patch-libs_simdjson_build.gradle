@@ -1,0 +1,18 @@
+--- libs/simdjson/build.gradle.orig	2026-12-01 21:11:56 UTC
++++ libs/simdjson/build.gradle
+@@ -88,7 +88,7 @@ nativeLibraryBuild {
+   forwardedEnvironment = ['CLANG_CXX']
+   // The platforms libsimdjson is built for. Other hosts (Intel Mac) still consume the artifact but
+   // fall back to the Java implementation when they don't have a platform-specific one.
+-  supportedPlatforms = ['darwin-aarch64', 'linux-aarch64', 'linux-x64', 'windows-x64']
++  supportedPlatforms = ['darwin-aarch64', 'freebsd-x64', 'linux-aarch64', 'linux-x64', 'windows-x64']
+ 
+   // Reuse the published artifact whenever these sources already have one, addressed by their hash.
+   artifactRepositoryUrl = 'https://artifactory.elastic.dev/artifactory/elasticsearch-native'
+@@ -109,5 +109,5 @@ nativeLibraryBuild {
+     'build/libs/simdjson/shared/windows-x64/simdjson.pdb'       : 'windows-x64/simdjson.pdb',
+   ]
+ 
+-  hostCommand { outputDir -> ['make', 'local-install', "DEST=${outputDir.asFile}"] }
++  hostCommand { outputDir -> ['gmake', 'local-install', "DEST=${outputDir.asFile}"] }
+ }

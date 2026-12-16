@@ -1,6 +1,6 @@
---- chrome/browser/themes/theme_service_aura_linux.cc.orig	2024-08-26 14:40:28 UTC
+--- chrome/browser/themes/theme_service_aura_linux.cc.orig	2026-11-30 23:13:45 UTC
 +++ chrome/browser/themes/theme_service_aura_linux.cc
-@@ -23,7 +23,7 @@ namespace {
+@@ -24,7 +24,7 @@ ui::SystemTheme ValidateSystemTheme(ui::SystemTheme sy
  ui::SystemTheme ValidateSystemTheme(ui::SystemTheme system_theme) {
    switch (system_theme) {
      case ui::SystemTheme::kDefault:

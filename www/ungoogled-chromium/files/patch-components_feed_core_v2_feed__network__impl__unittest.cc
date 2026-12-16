@@ -1,6 +1,6 @@
---- components/feed/core/v2/feed_network_impl_unittest.cc.orig	2026-08-13 07:41:05 UTC
+--- components/feed/core/v2/feed_network_impl_unittest.cc.orig	2026-12-02 00:03:03 UTC
 +++ components/feed/core/v2/feed_network_impl_unittest.cc
-@@ -748,8 +748,8 @@ TEST_F(FeedNetworkTest, SendApiRequest_DecodesClientIn
+@@ -746,8 +746,8 @@ TEST_F(FeedNetworkTest, SendApiRequest_DecodesClientIn
  
    EXPECT_EQ(feedwire::ClientInfo::CHROME_ANDROID, client_info.app_type());
    EXPECT_EQ(feedwire::Version::RELEASE, client_info.app_version().build_type());

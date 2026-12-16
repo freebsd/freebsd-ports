@@ -11,10 +11,13 @@ LIB_DEPENDS=	libdouble-conversion.so:devel/double-conversion \
 		libpcre2-posix.so:devel/pcre2 \
 		libzstd.so:archivers/zstd
 
-USES=		compiler:c++11-lang gnome perl5 qmake:no_env qt-dist:5,base
+USES=		compiler:c++11-lang cpe gnome perl5 qmake:no_env qt-dist:5,base
 USE_GNOME=	glib20
 USE_PERL5=	extract
 USE_QT=		qmake:build buildtools:build
+CPE_VENDOR=	qt
+CPE_PRODUCT=	qtbase
+CPE_VERSION=	${PORTVERSION:C/p[0-9]+$//}
 HAS_CONFIGURE=	yes
 # Disable (almost) everything to install minimal qconfig.h.
 # -no-feature-* adds QT_NO_* (for features which have no switch or

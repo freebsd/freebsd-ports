@@ -1,7 +1,7 @@
 PORTNAME=	hashcat
 PORTVERSION=	7.1.2
 DISTVERSIONPREFIX=	v
-PORTREVISION=	13
+PORTREVISION=	16
 PORTEPOCH=	1
 CATEGORIES=	security
 
@@ -19,7 +19,7 @@ BUILD_DEPENDS=	minizip:archivers/minizip \
 		rustc:lang/${RUST_DEFAULT}
 LIB_DEPENDS=	libiconv.so:converters/libiconv
 
-USES=		cargo compiler:c++11-lang gmake iconv localbase \
+USES=		cargo compiler:c++11-lang cpe gmake iconv localbase \
 		python:3.12+,build shebangfix
 
 USE_GITHUB=	yes
@@ -35,7 +35,7 @@ CARGO_CARGOLOCK=	${WRKSRC}/Rust/generic_hash/Cargo.lock
 CARGO_CARGOTOML=	${WRKSRC}/Rust/generic_hash/Cargo.toml
 CARGO_INSTALL=		no
 
-MAKE_ARGS=	SHARED=1
+MAKE_ARGS=	MAINTAINER_MODE=1 SHARED=1
 
 ALL_TARGET=		default
 MAKE_ARGS+=		CFLAGS_PYTHON=-I${LOCALBASE}/include/${PYTHON_VERSION}

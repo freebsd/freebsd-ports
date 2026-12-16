@@ -1,9 +1,9 @@
---- third_party/blink/renderer/core/page/context_menu_controller.cc.orig	2026-08-13 07:41:05 UTC
+--- third_party/blink/renderer/core/page/context_menu_controller.cc.orig	2026-12-02 00:03:02 UTC
 +++ third_party/blink/renderer/core/page/context_menu_controller.cc
-@@ -692,7 +692,7 @@ bool ContextMenuController::ShowContextMenu(
-     if (potential_image_node != nullptr &&
-         IsA<HTMLCanvasElement>(potential_image_node)) {
+@@ -741,7 +741,7 @@ bool ContextMenuController::ShowContextMenu(
        data.media_type = mojom::blink::ContextMenuDataMediaType::kCanvas;
+       const auto* canvas = To<HTMLCanvasElement>(potential_image_node);
+       data.has_image_contents = canvas->OriginClean();
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
        // TODO(crbug.com/40902474): Support reading from the WebGPU front buffer

@@ -1,17 +1,17 @@
---- v8/src/flags/flags.cc.orig	2026-08-13 07:41:05 UTC
+--- v8/src/flags/flags.cc.orig	2026-12-02 00:03:02 UTC
 +++ v8/src/flags/flags.cc
-@@ -17,6 +17,10 @@
- #include <sstream>
+@@ -19,6 +19,10 @@
  #include <unordered_map>
+ #include <vector>
  
 +#if V8_OS_OPENBSD
 +#include <sys/mman.h>
 +#endif
 +
- #include "src/base/fpu.h"
  #include "src/base/hashing.h"
  #include "src/base/lazy-instance.h"
-@@ -890,6 +894,10 @@ void FlagList::FreezeFlags() {
+ #include "src/base/logging.h"
+@@ -1032,6 +1036,10 @@ void FlagList::FreezeFlags() {
    // Note that for string flags we only protect the pointer itself, but not the
    // string storage. TODO(12887): Fix this.
    base::OS::SetDataReadOnly(&v8_flags, sizeof(v8_flags));

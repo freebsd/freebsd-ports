@@ -1,10 +1,10 @@
 PORTNAME=	vfront
 DISTVERSION=	0.96c
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	databases www
 MASTER_SITES=	SF/vfront/vfront/vfront-${DISTVERSION}
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Simple frontend for database data entry
 WWW=		http://www.vfront.org/
 

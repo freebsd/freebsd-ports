@@ -12,8 +12,10 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	cpan
+CPE_PRODUCT=	file\:\:temp
 
 NO_ARCH=	yes
 

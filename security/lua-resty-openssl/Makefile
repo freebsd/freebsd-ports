@@ -1,5 +1,5 @@
 PORTNAME=	lua-resty-openssl
-DISTVERSION=	1.9.0
+DISTVERSION=	1.10.0
 CATEGORIES=	security
 
 MAINTAINER=	bofh@FreeBSD.org
@@ -14,14 +14,13 @@ USES=		ssl
 USE_GITHUB=	yes
 GH_ACCOUNT=	fffonion
 
+DOCSDIR=	${PREFIX}/share/doc/lua${LUA_VER_STR}/${PORTNAME}
 NO_ARCH=	yes
 NO_BUILD=	yes
 
 LUA_MODSHAREDIR=${LOCALBASE}/share/lua/5.1
 
 PORTDOCS=	README.md
-
-DOCSDIR=	${PREFIX}/share/doc/lua${LUA_VER_STR}/${PORTNAME}
 
 OPTIONS_DEFINE=	DOCS
 

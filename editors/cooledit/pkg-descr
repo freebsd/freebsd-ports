@@ -1,5 +1,9 @@
 Cooledit is a suite of programs consisting of the following:
-   - cooledit - a GUI based editor which allows you to call external programs
-	(for instance LaTeX on a LaTeX file)
-   - smalledit - a stripped down version of cooledit
-   - coolman - a man page browser
+
+ - cooledit - a graphical programmer's editor with syntax highlighting and
+              unicode support
+ - smalledit - single-window light-weight general purpose text editor
+ - coolman - a man page browser
+ - coolterm - a terminal emulator with Unicode support
+ - remotefs - a remote access tool for editing files from other machines,
+              terminal login, and running a debugger remotely

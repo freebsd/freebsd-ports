@@ -19,7 +19,10 @@ RUN_DEPENDS=	rubygem-auth-sanitizer-gitlab>=0.2.1<1:security/rubygem-auth-saniti
 		rubygem-snaky_hash-gitlab>=2.0.5<3:devel/rubygem-snaky_hash-gitlab \
 		rubygem-version_gem>=1.1.12<2:devel/rubygem-version_gem
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	oauth-ruby_project
+CPE_PRODUCT=	oauth-ruby
+CPE_TARGET_SW=	ruby
 
 NO_ARCH=	yes
 

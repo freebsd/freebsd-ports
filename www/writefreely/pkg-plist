@@ -2,7 +2,6 @@ bin/writefreely
 %%PORTDOCS%%%%DOCSDIR%%/admin/chorus.md
 %%PORTDOCS%%%%DOCSDIR%%/admin/commands.md
 %%PORTDOCS%%%%DOCSDIR%%/admin/config.md
-%%PORTDOCS%%%%DOCSDIR%%/admin/design.md
 %%PORTDOCS%%%%DOCSDIR%%/admin/docker.md
 %%PORTDOCS%%%%DOCSDIR%%/admin/moderation.md
 %%PORTDOCS%%%%DOCSDIR%%/developer/database.md

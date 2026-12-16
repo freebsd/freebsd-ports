@@ -1,5 +1,5 @@
 PORTNAME=	ffmpeg
-PORTVERSION=	5.1.10
+PORTVERSION=	7.1.6
 DISTVERSIONSUFFIX=	-1.el9
 MASTER_SITES=	RPMFUSION9
 PKGNAMESUFFIX=	-libs
@@ -12,13 +12,16 @@ WWW=		https://ffmpeg.org/
 LICENSE=	GPLv2+ LGPL21+
 LICENSE_COMB=	multi
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX=	aom cairo fontconfig freetype fribidi gsm gnutls imageformats-libs \
 		libdrm libgcrypt librsvg2 libssh libtheora \
 		libva libvdpau libvorbis libvpx libxml2 ocl-icd \
 		opus shaderc spirv-tools vulkan xorglibs
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	ffmpeg
+CPE_PRODUCT=	ffmpeg
+CPE_TARGET_SW=	linux
 
 LIB_DISTNAMES=	${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSIONFULL}
 SRC_DISTFILES=	${PORTNAME}-${DISTVERSIONFULL}${SRC_SUFX}:SOURCE

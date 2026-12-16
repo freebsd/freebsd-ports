@@ -1,0 +1,40 @@
+--- CMakeLists.txt.orig	2024-05-10 19:33:14 UTC
++++ CMakeLists.txt
+@@ -15,31 +15,31 @@ find_package(X11 REQUIRED COMPONENTS Xrandr)
+ # Dependencies
+ 
+ find_package(X11 REQUIRED COMPONENTS Xrandr)
+-find_library(XNVCtrl_LIB XNVCtrl)
+ find_library(m_LIB m)
+ 
+ # Create lib
+ 
+ add_library(vibrant SHARED)
+-target_sources(vibrant PRIVATE src/vibrant.c src/ctm.c src/util.c src/nvidia.c)
++target_sources(vibrant PRIVATE src/vibrant.c src/ctm.c src/util.c)
+ target_sources(vibrant PUBLIC
+     FILE_SET HEADERS
+     BASE_DIRS include
+-    FILES include/vibrant/ctm.h include/vibrant/nvidia.h include/vibrant/vibrant.h
++    FILES include/vibrant/ctm.h include/vibrant/vibrant.h
+ )
+ 
+ set_target_properties(vibrant PROPERTIES VERSION ${CMAKE_PROJECT_VERSION})
+ set_target_properties(vibrant PROPERTIES SOVERSION ${CMAKE_PROJECT_VERSION_MAJOR})
++target_include_directories(vibrant PUBLIC ${X11_INCLUDE_DIR} ${X11_Xrandr_INCLUDE_PATH})
+ target_compile_definitions(vibrant PUBLIC VIBRANT_VERSION="${CMAKE_PROJECT_VERSION}")
+ 
+-target_link_libraries(vibrant PUBLIC ${X11_LIBRARIES} ${X11_Xrandr_LIB} PRIVATE ${XNVCtrl_LIB} ${m_LIB})
++target_link_libraries(vibrant PUBLIC ${X11_LIBRARIES} ${X11_Xrandr_LIB} PRIVATE ${m_LIB})
+ 
+ # Install
+ 
+ install(TARGETS vibrant DESTINATION ${CMAKE_INSTALL_LIBDIR} COMPONENT lib)
+-install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} COMPONENT lib)
++install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} COMPONENT lib PATTERN "nvidia.h" EXCLUDE)
+ configure_file(src/vibrant.pc.in src/vibrant.pc @ONLY)
+-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/src/vibrant.pc DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig COMPONENT lib)
++install(FILES ${CMAKE_CURRENT_BINARY_DIR}/src/vibrant.pc DESTINATION libdata/pkgconfig COMPONENT lib)
+ 
+ # Tests
+ 

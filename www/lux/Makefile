@@ -1,10 +1,10 @@
 PORTNAME=	lux
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.23.0
-PORTREVISION=	18
+PORTREVISION=	22
 CATEGORIES=	www
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Fast, simple and clean video downloader
 WWW=		https://github.com/iawia002/lux
 

@@ -1,6 +1,6 @@
---- chrome/browser/extensions/api/passwords_private/passwords_private_delegate_impl.cc.orig	2026-08-13 07:41:05 UTC
+--- chrome/browser/extensions/api/passwords_private/passwords_private_delegate_impl.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/extensions/api/passwords_private/passwords_private_delegate_impl.cc
-@@ -638,7 +638,7 @@ void PasswordsPrivateDelegateImpl::OnFetchingFamilyMem
+@@ -618,7 +618,7 @@ void PasswordsPrivateDelegateImpl::OsReauthTimeoutCall
  }
  
  void PasswordsPrivateDelegateImpl::OsReauthTimeoutCall() {

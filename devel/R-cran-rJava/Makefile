@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	R to Java interface
 WWW=		https://cran.r-project.org/package=rJava
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
 
 LIB_DEPENDS=	libicuuc.so:devel/icu	\
 		libpcre2-8.so:devel/pcre2	\
@@ -31,10 +31,10 @@ MAKE_ENV+=	JAVA_HOME=${JAVA_HOME}	\
 		LD_LIBRARY_PATH="${JRE_LIBS}"	\
 		JAVA_LD_LIBRARY_PATH="${JRE_LIBS}"	\
 		JAVA_LIBS="-Wl,-rpath=${JRE_LIBS} -L${JRE_LIBS} -ljvm -lpthread"	\
-		JAVA_CPPFLAGS="-I${JAVA_HOME}/include -I${JAVA_HOME}/include/${OPSYS:tl}" \
-		${TEST_ENV}
-# Mk/Uses/cran.mk does not use TEST_ENV for test but MAKE_ENV
-TEST_ENV=	DISPLAY=${DISPLAY} XAUTHORITY=${XAUTHORITY}
+		JAVA_CPPFLAGS="-I${JAVA_HOME}/include -I${JAVA_HOME}/include/${OPSYS:tl}"
+TEST_ENV=	${MAKE_ENV} \
+		DISPLAY=${DISPLAY} \
+		XAUTHORITY=${XAUTHORITY}
 NO_SHLIB_REQUIRES_GLOB=	libjvm.so
 
 #pre-configure:

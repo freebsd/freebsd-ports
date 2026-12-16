@@ -7,7 +7,7 @@ COMMENT=	Library and tool for parsing .eventlog files from GHC
 WWW=		https://hackage.haskell.org/package/ghc-events/ \
 		https://github.com/haskell/ghc-events/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		cabal

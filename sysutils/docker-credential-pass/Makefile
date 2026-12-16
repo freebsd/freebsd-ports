@@ -1,7 +1,7 @@
 PORTNAME=	docker-credential-pass
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.6.4
-PORTREVISION=	44
+PORTREVISION=	48
 CATEGORIES=	sysutils
 
 MAINTAINER=	ports@FreeBSD.org
@@ -13,7 +13,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	${LOCALBASE}/bin/pass:sysutils/password-store
 
-USES=		go
+USES=		cpe go
+CPE_VENDOR=	docker
+CPE_PRODUCT=	credential_helpers
 
 GO_PKGNAME=	github.com/docker/docker-credential-helpers
 GO_TARGET=	./pass/cmd:${PORTNAME}

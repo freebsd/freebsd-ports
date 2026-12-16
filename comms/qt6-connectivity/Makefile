@@ -11,8 +11,9 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cyclonedx-python-lib>0:textproc/py-cyclone
 		vulkan-headers>=1.4:graphics/vulkan-headers
 LIB_DEPENDS=	libpcsclite.so:devel/pcsc-lite
 
-USES=		cmake compiler:c++11-lang pkgconfig python:build qt-dist:6,connectivity
+USES=		cmake compiler:c++11-lang cpe pkgconfig python:build qt-dist:6,connectivity
 USE_LDCONFIG=	${PREFIX}/${QT_LIBDIR_REL}
 USE_QT=		base
+CPE_PRODUCT=	qt
 
 .include <bsd.port.mk>

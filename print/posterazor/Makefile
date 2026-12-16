@@ -1,7 +1,7 @@
 PORTNAME=	posterazor
-PORTVERSION=	1.9.7
+DISTVERSION=	1.9.7
+PORTREVISION=	2
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
 CATEGORIES=	print graphics
 
 MAINTAINER=	ehaupt@FreeBSD.org
@@ -11,28 +11,29 @@ WWW=		https://github.com/aportale/posterazor
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		compiler:c++11-lang dos2unix gl localbase:ldflags qmake qt:5
+USES=		compiler:c++17-lang dos2unix gl localbase:ldflags qmake qt:6
 USE_GITHUB=	yes
-GH_ACCOUNT=	ehaupt
-USE_GL=		gl
-USE_QT=		core gui printsupport widgets buildtools:build
+GH_ACCOUNT=	aportale
+GH_TAGNAME=	e300115
+USE_GL=		gl opengl
+USE_QT=		base
 
 QMAKE_SOURCE_PATH=	${WRKSRC}/src/posterazor.pro
 
 DESKTOP_ENTRIES=	"PosteRazor" \
 			"Make your own poster!" \
-			"${PREFIX}/share/pixmaps/posterazor.xpm" \
+			"${PREFIX}/share/pixmaps/posterazor.png" \
 			"posterazor" \
 			"Application;Graphics;" \
 			""
 
 PLIST_FILES=	bin/posterazor \
-		share/pixmaps/posterazor.xpm
+		share/pixmaps/posterazor.png
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/src/PosteRazor \
+	${INSTALL_PROGRAM} ${WRKSRC}/PosteRazor \
 		${STAGEDIR}${PREFIX}/bin/${PORTNAME}
-	${INSTALL_DATA} ${WRKSRC}/icons/${PORTNAME}.xpm \
+	${INSTALL_DATA} ${WRKSRC}/src/${PORTNAME}.png \
 		${STAGEDIR}${PREFIX}/share/pixmaps/
 
 .include <bsd.port.mk>

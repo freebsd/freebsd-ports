@@ -1,4 +1,4 @@
-PORTREVISION=	1
+PORTREVISION=	0
 CATEGORIES=	devel python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -12,8 +12,9 @@ USE_PYTHON=	cython flavors
 
 CONFIGURE_ENV=	PYTHON_LDFLAGS="`pkg-config --libs python-${PYTHON_VER}`"
 
-BINARY_ALIAS=	cython=cython-${PYTHON_VER}
 MASTERDIR=	${.CURDIR:H:H}/devel/libplist
+BINARY_ALIAS=	cython=cython-${PYTHON_VER}
+
 PORTSCOUT=	ignore:1
 
 BUILD_WRKSRC=	${WRKSRC}/cython
@@ -23,7 +24,7 @@ PLIST=		${.CURDIR}/pkg-plist
 PLIST_FILES=	include/plist/cython/plist.pxd \
 		${PYTHONPREFIX_SITELIBDIR:S|^${PREFIX}/||}/plist.so
 
-SLAVE_PORT=	yes
+_LIBPLIST_BINDING=	py
 
 pre-configure:
 	@${REINPLACE_CMD} -e 's|$$(top_builddir)/src/libplist-2.0.la|-lplist-2.0|' \

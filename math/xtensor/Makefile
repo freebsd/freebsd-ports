@@ -1,5 +1,5 @@
 PORTNAME=	xtensor
-DISTVERSION=	0.27.1
+DISTVERSION=	0.27.2
 CATEGORIES=	math
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -27,6 +27,6 @@ CMAKE_TESTING_ON=	BUILD_TESTS
 NO_BUILD=	yes
 NO_ARCH=	yes
 
-# tests as of 0.27.1: 100% tests passed, 0 tests failed out of 81
+# tests as of 0.27.2: 100% tests passed, 0 tests failed out of 81
 
 .include <bsd.port.mk>

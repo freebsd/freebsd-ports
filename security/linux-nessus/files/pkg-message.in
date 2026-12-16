@@ -1,0 +1,31 @@
+[
+{ type: install
+  message: <<EOM
+Nessus runs under the Linux binary compatibility layer. Enable it
+together with the service:
+
+  sysrc linux_enable=YES
+  service linux start
+  sysrc nessusd_enable=YES
+  service nessusd start
+
+The first start installs the bundled core plugins. Then open
+https://<host>:8834/ and register the scanner with an activation code
+from Tenable.
+
+Software updates are handled by pkg. Under Settings > Software Update
+choose "Update plugins" only, otherwise Nessus replaces its own
+program files.
+
+Scan data, users and downloaded plugins live below
+%%NESSUSDIR%% and are kept when the package is removed.
+EOM
+}
+{ type: upgrade
+  message: <<EOM
+Restart Nessus to run the new version:
+
+  service nessusd restart
+EOM
+}
+]

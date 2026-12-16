@@ -1,0 +1,29 @@
+#!/bin/sh
+
+# PROVIDE: kanidm-mail-sender
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+#
+# Add these lines to /etc/rc.conf.local or /etc/rc.conf
+# to enable this service:
+#
+# kanidm_mail_sender_enable (bool):        Enable kanidm_mail_sender. (default=NO)
+# kanidm_mail_sender_config (str):         Configuration file.
+#                               (default=%%ETCDIR%%/config.toml)
+
+. /etc/rc.subr
+
+name=kanidm_mail_sender
+rcvar=kanidm_mail_sender_enable
+
+load_rc_config $name
+
+: ${kanidm_mail_sender_enable:="NO"}
+: ${kanidm_mail_sender_config:="%%ETCDIR%%/mail-sender.toml"}
+
+pidfile="/var/run/kanidm-mail-sender.pid"
+command=/usr/sbin/daemon
+command_args="-u %%USER%% -P /var/run/kanidm-mail-sender.supervisor.pid -p /var/run/kanidm-mail-sender.pid -T kanidm-mail-sender -H -o /var/log/kanidm-mail-sender %%PREFIX%%/libexec/kanidm-mail-sender --mail-sender-config ${kanidm_mail_sender_config}"
+procname=%%PREFIX%%/libexec/${name}
+
+run_rc_command "$1"

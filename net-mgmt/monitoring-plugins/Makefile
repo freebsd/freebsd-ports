@@ -1,9 +1,14 @@
 PORTNAME=	monitoring-plugins
 PORTVERSION=	3.0.3
-PORTREVISION=	1
+PORTREVISION=	4
 CATEGORIES=	net-mgmt
 MASTER_SITES=	https://www.monitoring-plugins.org/download/ \
 		LOCAL/mat/${PORTNAME}
+
+# Fix wrong swap: https://github.com/monitoring-plugins/monitoring-plugins/pull/2342
+PATCH_SITES+=	https://github.com/monitoring-plugins/monitoring-plugins/pull/
+PATCHFILES+=	2342.patch:-p1 \
+		2325.patch:-p1
 
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Monitoring Plugins for Nagios
@@ -12,7 +17,7 @@ WWW=		https://www.monitoring-plugins.org/
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		charsetfix gmake libtool perl5 ssl
+USES=		autoreconf charsetfix gmake libtool perl5 ssl
 USE_SUBMAKE=	yes
 
 GNU_CONFIGURE=	yes
@@ -113,7 +118,7 @@ QSTAT_RUN_DEPENDS=	qstat:games/qstat
 QSTAT_CONFIGURE_OFF=	ac_cv_path_PATH_TO_QSTAT= \
 			ac_cv_path_PATH_TO_QUAKESTAT=
 
-RADIUS_LIB_DEPENDS=	libradiusclient-ng.so:net/radiusclient
+RADIUS_LIB_DEPENDS=	libradcli.so:net/radcli
 RADIUS_CONFIGURE_WITH=	radius
 
 SSH_PORTABLE_BUILD_DEPENDS=	${LOCALBASE}/bin/ssh:security/openssh-portable

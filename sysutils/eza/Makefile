@@ -1,7 +1,7 @@
 PORTNAME=	eza
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.23.5
-PORTREVISION=	2
+PORTREVISION=	4
 CATEGORIES=	sysutils
 MASTER_SITES=	https://github.com/eza-community/${PORTNAME}/releases/download/v${DISTVERSION}/man-${DISTVERSION}.tar.gz?dummy=/:man
 DISTFILES=	${PORTNAME}-man-${DISTVERSION}.tar.gz:man
@@ -13,7 +13,9 @@ WWW=		https://eza.rocks/
 LICENSE=	EUPL12
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-USES=		cargo
+USES=		cargo cpe
+
+CPE_VENDOR=	eza.rocks
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	eza-community

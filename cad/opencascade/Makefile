@@ -1,6 +1,6 @@
 PORTNAME=	opencascade
 DISTVERSIONPREFIX=	V
-DISTVERSION=	8_0_1
+DISTVERSION=	8_0_2
 PORTREVISION=	1
 CATEGORIES=	cad science
 DIST_SUBDIR=	${PORTNAME}-${DISTVERSION}
@@ -14,8 +14,7 @@ LICENSE_NAME=	LGPL21 with exception
 LICENSE_FILE=	${WRKSRC}/OCCT_LGPL_EXCEPTION.txt
 LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
-BUILD_DEPENDS=	rapidjson>0:devel/rapidjson			\
-		${LOCALBASE}/lib/qt5/bin/moc:devel/qt5-buildtools
+BUILD_DEPENDS=	rapidjson>0:devel/rapidjson
 LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig	\
 		libfreetype.so:print/freetype2		\
 		libtbbmalloc.so:devel/onetbb		\
@@ -26,14 +25,14 @@ LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig	\
 RUN_DEPENDS=	bash:shells/bash
 
 # Check ${WRKSRC}/dox/build/build_occt/building_occt.md
-USES=		cmake compiler:c++17-lang eigen:3 gettext-runtime	\
-		gl gnome localbase python qmake:no_configure,no_env qt:5\
-		shebangfix tk xorg
+USES=		cmake compiler:c++17-lang cpe eigen:3 gettext-runtime \
+		gl gnome localbase python shebangfix tk xorg
 USE_XORG=	ice sm x11 xau xcb xdmcp xext xft xi xmu xrender xscrnsaver xt
 USE_GL=		egl gl glesv2 glu
 USE_GNOME=	libxml2
-USE_QT=		buildtools:build core declarative gui network quick3d	\
-		linguisttools widgets xml
+
+CPE_VENDOR=	${PORTNAME:tl}
+CPE_PRODUCT=	open_cascade_technology
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	Open-Cascade-SAS
@@ -54,12 +53,11 @@ REINPLACE_ARGS=	-i ""
 LDFLAGS+=	-Wl,--allow-shlib-undefined -lexecinfo
 CMAKE_ARGS=	-DINSTALL_DIR:PATH=${OCCROOT}				\
 		-DINSTALL_DIR_INCLUDE:PATH=${PREFIX}/include/OpenCASCADE	\
-		-DINSTALL_DIR_LIB:PATH=${PREFIX}/lib				\
-		-DINSTALL_DIR_CMAKE:PATH=${PREFIX}/lib/cmake			\
+		-DINSTALL_DIR_LIB:PATH=${PREFIX}/lib			\
+		-DINSTALL_DIR_CMAKE:PATH=${PREFIX}/lib/cmake		\
 		-DINSTALL_DIR_DATA:PATH=${OCCROOT}/data			\
-		-DINSTALL_DIR_RESOURCE:PATH=${OCCROOT}/resources		\
-		-DINSTALL_DIR_TESTS:PATH=${OCCROOT}/tests			\
-		-D3RDPARTY_QT_DIR:PATH=${LOCALBASE}/lib/cmake/Qt5	\
+		-DINSTALL_DIR_RESOURCE:PATH=${OCCROOT}/resources	\
+		-DINSTALL_DIR_TESTS:PATH=${OCCROOT}/tests		\
 		-D3RDPARTY_DRACO_DIR:PATH=${LOCALBASE}			\
 		-D3RDPARTY_DRACO_LIBRARY=libdraco.so			\
 		-D3RDPARTY_DRACO_LIBRARY_DIR:PATH=${LOCALBASE}/lib	\
@@ -85,32 +83,10 @@ PLIST_SUB=	OCCROOT="${LOCCROOT}" BITS=${BITS} CC=${CHOSEN_COMPILER_TYPE}	\
 		VE=${PORTVERSION:R} VER=${PORTVERSION}
 
 FFMPEG_CMAKE_ON=	-DCAN_USE_FFMPEG:BOOL=ON -DUSE_FFMPEG:BOOL=ON \
-			-D3RDPARTY_FFMPEG_INCLUDE_DIR=${LOCALBASE}/ffmpeg6/include \
-			-D3RDPARTY_FFMPEG_DIR=${LOCALBASE}/ffmpeg6
+			-D3RDPARTY_FFMPEG_INCLUDE_DIR=${LOCALBASE}/include \
+			-D3RDPARTY_FFMPEG_DIR=${LOCALBASE}
 FFMPEG_CMAKE_OFF=	-DUSE_FFMPEG:BOOL=OFF
-FFMPEG_LIB_DEPENDS=	libavcodec.so.60:multimedia/ffmpeg6	\
-			libtheoraenc.so:multimedia/libtheora	\
-			libunistring.so:devel/libunistring	\
-			libvdpau.so:multimedia/libvdpau		\
-			libxvidcore.so:multimedia/xvid		\
-			libp11-kit.so:security/p11-kit		\
-			libx264.so:multimedia/libx264		\
-			libtasn1.so:security/libtasn1		\
-			libvorbis.so:audio/libvorbis		\
-			libdav1d.so:multimedia/dav1d		\
-			libnettle.so:security/nettle		\
-			libgnutls.so:security/gnutls		\
-			libvpx.so:multimedia/libvpx		\
-			libx265.so:multimedia/x265		\
-			libdrm.so:graphics/libdrm		\
-			libva.so:multimedia/libva		\
-			libaom.so:multimedia/aom		\
-			libmp3lame.so:audio/lame		\
-			libffi.so:devel/libffi			\
-			libidn2.so:dns/libidn2			\
-			libogg.so:audio/libogg			\
-			libopus.so:audio/opus			\
-			libgmp.so:math/gmp
+FFMPEG_LIB_DEPENDS=	libavcodec.so:multimedia/ffmpeg
 
 VIS_CMAKE_ON=		-DCAN_USE_FREEIMAGE:BOOL=ON -DUSE_FREEIMAGE:BOOL=ON	\
 			-DCAN_USE_OPENGL:BOOL=ON -DUSE_OPENGL:BOOL=ON	\

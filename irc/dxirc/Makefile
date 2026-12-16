@@ -1,5 +1,5 @@
 PORTNAME=	dxirc
-PORTVERSION=	1.40.1
+PORTVERSION=	1.50.0
 CATEGORIES=	irc
 MASTER_SITES=	SF/${PORTNAME}/${PORTVERSION}
 
@@ -10,36 +10,42 @@ WWW=		https://www.dxirc.org/
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		cmake compiler:c++11-lang gnome pkgconfig xorg
-USE_XORG=	ice sm x11 xext
+USES=		cmake compiler:c++17-lang localbase:ldflags pkgconfig
 
-OPTIONS_DEFINE=		NLS LUA ENCHANT NOTIFY
-OPTIONS_SINGLE=		GUI
-OPTIONS_SINGLE_GUI=	FOX16 QT5
-OPTIONS_DEFAULT=	LUA QT5
+CMAKE_OFF=	DXIRC_BUILD_TESTS
+
+OPTIONS_DEFINE=		ENCHANT LUA NLS NOTIFY
+OPTIONS_MULTI=		GUI
+OPTIONS_MULTI_GUI=	FOX16 QT6
+OPTIONS_DEFAULT=	LUA NOTIFY QT6
 OPTIONS_SUB=		yes
 
 ENCHANT_DESC=		Spell checking support via Enchant
-ENCHANT_LIB_DEPENDS=	libenchant.so:textproc/enchant
-ENCHANT_CMAKE_BOOL=	HAVE_ENCHANT
+ENCHANT_LIB_DEPENDS=	libenchant-2.so:textproc/enchant2
+ENCHANT_CMAKE_BOOL=	USE_ENCHANT
 
-FOX16_DESC=		FOX 1.6 toolkit support
-FOX16_LIB_DEPENDS=	libFOX-1.6.so:x11-toolkits/fox16
-FOX16_USES=		ssl
-FOX16_CMAKE_ON=		-DFOX_ENABLE_IPV6:BOOL=ON \
-			-DBUILD_FOX:BOOL=ON -DBUILD_QT:BOOL=OFF
-FOX16_CMAKE_OFF=	-DBUILD_FOX:BOOL=OFF -DBUILD_QT:BOOL=ON
+FOX16_DESC=		FOX 1.6 toolkit GUI
+FOX16_LIB_DEPENDS=	libdbus-1.so:devel/dbus \
+			libfontconfig.so:x11-fonts/fontconfig \
+			libFOX-1.6.so:x11-toolkits/fox16
+FOX16_USES=		ssl xorg
+FOX16_USE=		XORG=x11,xft
+FOX16_CMAKE_BOOL=	BUILD_FOX
+FOX16_CMAKE_ON=		-DFOX_ENABLE_IPV6:BOOL=ON
 
 LUA_USES=		lua
-LUA_CMAKE_BOOL=		WITH_LUA
+LUA_CMAKE_BOOL_OFF=	CMAKE_DISABLE_FIND_PACKAGE_Lua
 
 NLS_USES=		gettext
-NLS_CMAKE_BOOL=		WITH_NLS
+NLS_CMAKE_BOOL_OFF=	CMAKE_DISABLE_FIND_PACKAGE_Gettext \
+			CMAKE_DISABLE_FIND_PACKAGE_Libintl
 
+NOTIFY_DESC=		Desktop notifications via notify-send
 NOTIFY_RUN_DEPENDS=	notify-send:devel/libnotify
 
-QT5_USES=	qt:5
-QT5_USE=		QT=core,gui,multimedia,network,widgets \
-			QT=buildtools:build,qmake:build
+QT6_DESC=		Qt 6 toolkit GUI
+QT6_USES=		gl qt:6
+QT6_USE=		GL=opengl QT=base,multimedia
+QT6_CMAKE_BOOL=		BUILD_QT QT6
 
 .include <bsd.port.mk>

@@ -1,5 +1,5 @@
 PORTNAME=	qiskit
-DISTVERSION=	2.5.1
+DISTVERSION=	2.6.1
 PORTREVISION=	1
 CATEGORIES=	science python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -24,8 +24,10 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}dill>=0.3:devel/py-dill@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}stevedore>=0:devel/py-stevedore@${PY_FLAVOR}
 
-USES=		cargo python
+USES=		cargo cpe python
 USE_PYTHON=	autoplist pep517 pytest
+
+CPE_VENDOR=	ibm
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	Qiskit

@@ -21,8 +21,9 @@ RUN_DEPENDS=	p5-Email-Address-XS>=0:mail/p5-Email-Address-XS \
 		p5-MIME-Types>=1.13:mail/p5-MIME-Types \
 		p5-Module-Runtime>=0:devel/p5-Module-Runtime
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	rjbs
 
 NO_ARCH=	yes
 

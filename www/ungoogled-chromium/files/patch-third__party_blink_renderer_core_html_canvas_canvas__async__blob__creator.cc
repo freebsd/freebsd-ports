@@ -1,4 +1,4 @@
---- third_party/blink/renderer/core/html/canvas/canvas_async_blob_creator.cc.orig	2026-01-16 13:40:34 UTC
+--- third_party/blink/renderer/core/html/canvas/canvas_async_blob_creator.cc.orig	2026-12-02 00:03:02 UTC
 +++ third_party/blink/renderer/core/html/canvas/canvas_async_blob_creator.cc
 @@ -47,7 +47,7 @@ constexpr base::TimeDelta kEncodeRowSlackBeforeDeadlin
  

@@ -1,5 +1,5 @@
 PORTNAME=	net-ldap
-PORTVERSION=	0.20.0
+PORTVERSION=	0.21.0
 CATEGORIES=	net rubygems
 MASTER_SITES=	RG
 
@@ -13,7 +13,9 @@ LICENSE_FILE=	${WRKSRC}/License.rdoc
 RUN_DEPENDS=	rubygem-base64>=0:converters/rubygem-base64 \
 		rubygem-ostruct>=0:devel/rubygem-ostruct
 
-USES=		gem
+USES=		cpe gem
+
+CPE_VENDOR=	net-ldap_project
 
 NO_ARCH=	yes
 

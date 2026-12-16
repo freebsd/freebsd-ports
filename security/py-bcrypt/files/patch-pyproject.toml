@@ -1,0 +1,10 @@
+--- pyproject.toml.orig	2026-12-01 23:00:51 UTC
++++ pyproject.toml
+@@ -1,6 +1,6 @@ requires = [
+ [build-system]
+ requires = [
+-    "setuptools>=70.1.0",
++    "setuptools>=61",
+     "setuptools-rust>=1.7.0",
+ ]
+ # Point to the setuptools' PEP517 build backend explicitly to

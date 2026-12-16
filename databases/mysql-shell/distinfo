@@ -1,5 +1,5 @@
-TIMESTAMP = 1786647102
-SHA256 (mysql-shell-9.7.1-src.tar.gz) = edb4606f7081bb7a108999b9c5ee94e83bd7e7177d896aaa78d3c3c08f816114
-SIZE (mysql-shell-9.7.1-src.tar.gz) = 185793904
-SHA256 (mysql-9.7.1.tar.gz) = dabff263022be6a09151c21812322873437e0d77aec8c4cc7381882c3ea1aeae
-SIZE (mysql-9.7.1.tar.gz) = 428890334
+TIMESTAMP = 1795634239
+SHA256 (mysql-shell-26.10.0.1-src.tar.gz) = eb9807b1877ea57cfddf1a90fb86318d7a7f0b647cd2dc67d9264460fa02eec3
+SIZE (mysql-shell-26.10.0.1-src.tar.gz) = 194131545
+SHA256 (mysql-26.10.0.1.tar.gz) = 3d91f6b127ffd2fbd04794c1a11a364a4c73f89c8c44d1e2a07f5661a1b7a46a
+SIZE (mysql-26.10.0.1.tar.gz) = 462667957

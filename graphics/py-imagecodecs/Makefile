@@ -1,5 +1,6 @@
 PORTNAME=	imagecodecs
-PORTVERSION=	2026.6.26
+PORTVERSION=	2026.11.11
+PORTREVISION=	2
 CATEGORIES=	graphics python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -20,6 +21,7 @@ LIB_DEPENDS=	libaec.so:science/libaec \
 		libblosc2.so:archivers/c-blosc2 \
 		libbrotlicommon.so:archivers/brotli \
 		libbrunslidec-c.so:graphics/brunsli \
+		libcfitsio.so:astro/cfitsio \
 		libcharls.so:graphics/charls \
 		libdeflate.so:archivers/libdeflate \
 		libgif.so:graphics/giflib \
@@ -33,7 +35,6 @@ LIB_DEPENDS=	libaec.so:science/libaec \
 		liblz4.so:archivers/liblz4 \
 		liblzfse.so:archivers/lzfse \
 		libOpenEXRCore-3_4.so:graphics/openexr \
-		libopenjp2.so:graphics/openjpeg \
 		libopenjph.so:graphics/openjph \
 		libopenzl.so:archivers/openzl \
 		libpng16.so:graphics/png \
@@ -49,11 +50,10 @@ LIB_DEPENDS=	libaec.so:science/libaec \
 		libzstd.so:archivers/zstd
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=2.1,1:math/py-numpy@${PY_FLAVOR}
 
-USES=		jpeg localbase python:3.12+
+USES=		dos2unix jpeg localbase python:3.12+
 USE_PYTHON=	autoplist concurrent cython pep517
 
-CPPFLAGS+=	-I${LOCALBASE}/include/jxrlib \
-		-I${LOCALBASE}/include/openjpeg-2.5
+CPPFLAGS+=	-I${LOCALBASE}/include/jxrlib
 MAKE_ENV=	CG_LIMITED_API=0
 
 OPTIONS_DEFINE=	ALL

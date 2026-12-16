@@ -1,6 +1,7 @@
 PORTNAME=	gstreamer1-plugins-sndio
 DISTVERSIONPREFIX=	v
 DISTVERSION=	${gst-sndio_VERSION}
+PORTREVISION=	1
 CATEGORIES=	audio
 
 MAINTAINER=	multimedia@FreeBSD.org

@@ -10,7 +10,9 @@ LICENSE_FILE=	${PANDORA_LICENSE_FILE}
 
 RUN_DEPENDS=	${LOCALBASE}/bin/twopi:graphics/graphviz
 
-USES=		apache:run php:web shebangfix
+USES=		apache:run cpe php:web shebangfix
+CPE_VENDOR=	pandorafms
+CPE_PRODUCT=	pandora_fms
 SHEBANG_FILES=	include/languages/extract_newlines.sh \
 		include/languages/util-all \
 		include/languages/util-bzr-update \

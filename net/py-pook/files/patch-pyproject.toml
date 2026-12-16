@@ -1,0 +1,21 @@
+-- The sdist ships the package in pook/, not src/pook/
+
+--- pyproject.toml.orig
++++ pyproject.toml
+@@ -44,13 +44,13 @@
+ pook = "pook.pytest_fixture"
+ 
+ [tool.hatch.version]
+-path = "src/pook/__init__.py"
++path = "pook/__init__.py"
+ 
+ [tool.hatch.build.targets.sdist]
+-packages = ["src/pook"]
++packages = ["pook"]
+ 
+ [tool.hatch.build.targets.wheel]
+-packages = ["src/pook"]
++packages = ["pook"]
+ 
+ [tool.hatch.envs.default]
+ python = "3.14"

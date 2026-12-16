@@ -1,6 +1,8 @@
---- src/CMakeLists.txt.orig	2026-09-03 07:08:53 UTC
-+++ src/CMakeLists.txt	2026-09-03 07:08:53 UTC
-@@ -509,9 +509,11 @@
+Do not build the little-endian-only VSX hash kernel on big-endian.
+
+--- src/CMakeLists.txt.orig	2026-09-14 17:24:06 UTC
++++ src/CMakeLists.txt
+@@ -473,9 +473,11 @@
      target_sources(zeek_hhash_obj PRIVATE ${hhash_dir}/hh_neon.cc)
      list(APPEND hhash_sources ${hhash_dir}/hh_neon.cc)
  elseif (${COMPILER_ARCHITECTURE} STREQUAL "power")

@@ -1,11 +1,7 @@
 PORTNAME=	wolfssh
-PORTVERSION=	1.5.0
-PORTREVISION=	1
+PORTVERSION=	1.6.0
 CATEGORIES=	security
 MASTER_SITES=	https://www.wolfssl.com/
-
-PATCH_SITES=	https://github.com/wolfSSL/wolfssh/commit/
-PATCHFILES=	73b10ad26d51309852e87e74cb4e6d27f2faf33b.patch:-p1
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Lightweight SSH Library
@@ -17,7 +13,7 @@ LICENSE=	GPLv3
 LIB_DEPENDS=	libwolfssl.so:security/wolfssl
 TEST_DEPENDS=	bash:shells/bash
 
-USES=		libtool localbase shebangfix
+USES=		cpe libtool localbase shebangfix
 
 CONFIGURE_ARGS=	--disable-smallstack \
 		--enable-agent \

@@ -81,6 +81,7 @@ share/locale/uk/LC_MESSAGES/kmousetool.mo
 share/locale/vi/LC_MESSAGES/kmousetool.mo
 share/locale/zh_CN/LC_MESSAGES/kmousetool.mo
 share/locale/zh_TW/LC_MESSAGES/kmousetool.mo
+share/man/ar/man1/kmousetool.1.gz
 share/man/ca/man1/kmousetool.1.gz
 share/man/de/man1/kmousetool.1.gz
 share/man/es/man1/kmousetool.1.gz
@@ -91,6 +92,7 @@ share/man/man1/kmousetool.1.gz
 share/man/nl/man1/kmousetool.1.gz
 share/man/pt/man1/kmousetool.1.gz
 share/man/pt_BR/man1/kmousetool.1.gz
+share/man/ru/man1/kmousetool.1.gz
 share/man/sl/man1/kmousetool.1.gz
 share/man/sv/man1/kmousetool.1.gz
 share/man/uk/man1/kmousetool.1.gz

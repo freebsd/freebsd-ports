@@ -1,5 +1,5 @@
-TIMESTAMP = 1777803739
-SHA256 (opensearch-dashboards-2.19.5-linux-arm64.tar.gz) = 79c75408b1f1a52a164c4ca2c7f240260f25493100ae4d6456dc045a1177853d
-SIZE (opensearch-dashboards-2.19.5-linux-arm64.tar.gz) = 354269373
-SHA256 (opensearch-dashboards-2.19.5-linux-x64.tar.gz) = a0fabfd457f54c9e31aeca3c2b5bb3e2ea9094d52a5e1764d1a7f514b26d59f6
-SIZE (opensearch-dashboards-2.19.5-linux-x64.tar.gz) = 354410460
+TIMESTAMP = 1796069268
+SHA256 (opensearch-dashboards-2.19.7-linux-arm64.tar.gz) = 91cfa52c06f8b4168111ee883413d88b7af22e40e759156aa8138711498a5c76
+SIZE (opensearch-dashboards-2.19.7-linux-arm64.tar.gz) = 362278781
+SHA256 (opensearch-dashboards-2.19.7-linux-x64.tar.gz) = 774b1b196a248c31c9edf6ed0100ce8fd8cb99f6c0b9463eff87be2f88d56212
+SIZE (opensearch-dashboards-2.19.7-linux-x64.tar.gz) = 362102913

@@ -29,7 +29,10 @@ BUILD_DEPENDS=	p5-Test-Class>=0.4:devel/p5-Test-Class \
 		p5-Math-ProvablePrime>=0.043:math/p5-Math-ProvablePrime \
 		p5-Symbol-Get>=0.02:devel/p5-Symbol-Get
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	p5-crypt-perl_project
+CPE_PRODUCT=	p5-crypt-perl
+CPE_TARGET_SW=	perl
 
 .include <bsd.port.mk>

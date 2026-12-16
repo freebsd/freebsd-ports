@@ -1,11 +1,12 @@
 PORTNAME=	nasm
-PORTVERSION=	2.16.03
+PORTVERSION=	3.02
+PORTREVISION=	1
 PORTEPOCH=	2
 CATEGORIES=	devel lang
 MASTER_SITES=	https://www.nasm.us/pub/nasm/releasebuilds/${PORTVERSION}/ \
 		https://mirror.sobukus.de/files/src/nasm/
 
-MAINTAINER=	salvadore@FreeBSD.org
+MAINTAINER=	fuz@FreeBSD.org
 COMMENT=	General-purpose multi-platform x86 and amd64 assembler
 WWW=		https://www.nasm.us/
 
@@ -20,6 +21,7 @@ USE_PERL5=	build
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 CONFIGURE_ENV=	ac_cv_func_strspn=yes
+CFLAGS+=       -Wno-ignored-attributes # PR 299061
 
 MAKE_ARGS+=	INSTALLROOT=${STAGEDIR}
 

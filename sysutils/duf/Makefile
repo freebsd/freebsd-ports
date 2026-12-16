@@ -1,10 +1,10 @@
 PORTNAME=	duf
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.9.1
-PORTREVISION=	13
+PORTREVISION=	17
 CATEGORIES=	sysutils
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Disk Usage/Free Utility
 WWW=		https://github.com/muesli/duf
 

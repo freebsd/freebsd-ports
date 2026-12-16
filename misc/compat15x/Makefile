@@ -8,7 +8,7 @@ DISTNAME=	${PORTNAME}-${ARCH}-${PORTVERSION}
 MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Convenience package to install the compat15x libraries
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 
 USES=		tar:xz
 NO_BUILD=	yes

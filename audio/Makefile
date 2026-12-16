@@ -31,7 +31,6 @@
     SUBDIR += aqualung
     SUBDIR += ardour
     SUBDIR += ario
-    SUBDIR += arss
     SUBDIR += artyfx-lv2
     SUBDIR += asmix
     SUBDIR += asmixer
@@ -59,6 +58,7 @@
     SUBDIR += beets
     SUBDIR += bespokesynth
     SUBDIR += bharvestr-lv2
+    SUBDIR += birdnet-go
     SUBDIR += bjumblr-lv2
     SUBDIR += bliss
     SUBDIR += blop
@@ -86,7 +86,7 @@
     SUBDIR += chordpack
     SUBDIR += chromaprint
     SUBDIR += cli-visualizer
-    SUBDIR += clunk
+    SUBDIR += cliamp
     SUBDIR += cmt
     SUBDIR += cmus
     SUBDIR += codec2
@@ -100,6 +100,7 @@
     SUBDIR += darkice
     SUBDIR += dcd
     SUBDIR += deadbeef
+    SUBDIR += deadbeef-gui-plugins
     SUBDIR += deadbeef-jack-plugin
     SUBDIR += deadbeef-mpris2-plugin
     SUBDIR += deadbeef-musical-spectrum-plugin
@@ -124,6 +125,7 @@
     SUBDIR += dtmfdial
     SUBDIR += dumb
     SUBDIR += dumb-allegro
+    SUBDIR += easyeffects
     SUBDIR += easytag
     SUBDIR += eawpats
     SUBDIR += eawplus
@@ -134,6 +136,7 @@
     SUBDIR += elisa
     SUBDIR += emms
     SUBDIR += enscribe
+    SUBDIR += entropypianotuner
     SUBDIR += eq10q-lv2
     SUBDIR += espeak-ng
     SUBDIR += espressivo-lv2
@@ -216,7 +219,6 @@
     SUBDIR += gnome-music
     SUBDIR += gnome-podcasts
     SUBDIR += gnupod
-    SUBDIR += gnuspeechsa
     SUBDIR += gnustep-cdplayer
     SUBDIR += go-librespot
     SUBDIR += goattracker
@@ -276,7 +278,6 @@
     SUBDIR += guspat
     SUBDIR += gvolwheel
     SUBDIR += gxplugins-lv2
-    SUBDIR += harp
     SUBDIR += headsetcontrol
     SUBDIR += hexter
     SUBDIR += hpsjam
@@ -429,6 +430,7 @@
     SUBDIR += liquidsfz
     SUBDIR += listener
     SUBDIR += littlefly-lv2
+    SUBDIR += lmms
     SUBDIR += lollypop
     SUBDIR += lpcnet
     SUBDIR += lsp-plugins-lv2
@@ -447,6 +449,8 @@
     SUBDIR += malint
     SUBDIR += mamba
     SUBDIR += maolan
+    SUBDIR += maolan-generate
+    SUBDIR += maolan-plugins
     SUBDIR += mate-media
     SUBDIR += mclk-lv2
     SUBDIR += mda-lv2
@@ -502,7 +506,6 @@
     SUBDIR += muse-sequencer
     SUBDIR += musepack
     SUBDIR += musescore
-    SUBDIR += musescore3
     SUBDIR += musiccontrol
     SUBDIR += musicpc
     SUBDIR += musicpd
@@ -523,7 +526,6 @@
     SUBDIR += noson
     SUBDIR += noson-app
     SUBDIR += nyquist
-    SUBDIR += oaml
     SUBDIR += ocp
     SUBDIR += odin2-synthesizer
     SUBDIR += ogg2mp3
@@ -605,6 +607,9 @@
     SUBDIR += plasma6-ocean-sound-theme
     SUBDIR += plasma6-oxygen-sounds
     SUBDIR += plasma6-plasma-pa
+    SUBDIR += plasma6lts-kpipewire
+    SUBDIR += plasma6lts-ocean-sound-theme
+    SUBDIR += plasma6lts-plasma-pa
     SUBDIR += playgsf
     SUBDIR += playmidi
     SUBDIR += playumidi
@@ -629,6 +634,7 @@
     SUBDIR += py-al
     SUBDIR += py-apetag
     SUBDIR += py-aubio
+    SUBDIR += py-audioop-lts
     SUBDIR += py-audioread
     SUBDIR += py-auditok
     SUBDIR += py-discid
@@ -647,7 +653,6 @@
     SUBDIR += py-mutagen
     SUBDIR += py-opuslib
     SUBDIR += py-playsound
-    SUBDIR += py-pocketsphinx
     SUBDIR += py-pulsectl
     SUBDIR += py-pyacoustid
     SUBDIR += py-pyaudio
@@ -670,6 +675,7 @@
     SUBDIR += py-soxr
     SUBDIR += py-speechrecognition
     SUBDIR += py-spotipy
+    SUBDIR += py-standard-aifc
     SUBDIR += py-supysonic
     SUBDIR += py-tinytag
     SUBDIR += py-torchaudio
@@ -755,6 +761,7 @@
     SUBDIR += sonivox
     SUBDIR += sonivox-eas
     SUBDIR += sorcer-lv2
+    SUBDIR += sound-firmware-cirrus
     SUBDIR += sound-juicer
     SUBDIR += soundgrab
     SUBDIR += soundtouch
@@ -766,6 +773,7 @@
     SUBDIR += spectmorph
     SUBDIR += spectrogram
     SUBDIR += speech-denoiser-lv2
+    SUBDIR += speech_tools
     SUBDIR += speex
     SUBDIR += speexdsp
     SUBDIR += spek
@@ -778,7 +786,6 @@
     SUBDIR += squeezelite
     SUBDIR += sratom
     SUBDIR += ssr-lv2
-    SUBDIR += stegosaurus-lv2
     SUBDIR += stk
     SUBDIR += stone-phaser-lv2
     SUBDIR += strawberry

@@ -1,20 +1,20 @@
---- chrome/browser/enterprise/reporting/cloud_profile_reporting_service.cc.orig	2026-08-31 10:59:09 UTC
+--- chrome/browser/enterprise/reporting/cloud_profile_reporting_service.cc.orig	2026-11-19 12:25:27 UTC
 +++ chrome/browser/enterprise/reporting/cloud_profile_reporting_service.cc
-@@ -36,7 +36,7 @@
+@@ -42,7 +42,7 @@
  #include "chrome/browser/enterprise/reporting/reporting_delegate_factory_desktop.h"
  #endif
  
 -#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  #include "chrome/browser/enterprise/reporting/browser_launch/browser_launch_event_controller_factory_desktop.h"
- #include "chrome/browser/enterprise/reporting/saas_usage/saas_usage_reporting_delegate_factory_desktop.h"
- #include "components/enterprise/browser/reporting/reporting_features.h"
-@@ -119,7 +119,7 @@ void CloudProfileReportingService::CreateReportSchedul
- #endif
-   report_scheduler_ = std::make_unique<ReportScheduler>(std::move(params));
+ #endif  // BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX)
+ 
+@@ -136,7 +136,7 @@ void CloudProfileReportingService::CreateReportSchedul
+         "profile", saas_usage_reporting_delegate_factory.get());
+   }
  
 -#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
-   if (base::FeatureList::IsEnabled(kSaasUsageReporting)) {
-     auto saas_usage_reporting_delegate_factory =
-         SaasUsageReportingDelegateFactoryDesktop::CreateForProfile(profile_);
+   // Launch metadata should only be collected and uploaded once per browser
+   // session, so do not recreate `browser_launch_controller_` if policy
+   // reconnects mid-session.

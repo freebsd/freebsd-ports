@@ -11,8 +11,10 @@ WWW=		https://metacpan.org/release/Archive-Zip
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	perl-archive-zip_project
+CPE_PRODUCT=	perl-archive-zip
 
 NO_ARCH=	yes
 

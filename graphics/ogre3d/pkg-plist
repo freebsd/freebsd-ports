@@ -10,6 +10,7 @@ include/OGRE/Bites/OgreBites.i
 include/OGRE/Bites/OgreBitesConfigDialog.h
 include/OGRE/Bites/OgreBitesPrerequisites.h
 include/OGRE/Bites/OgreCameraMan.h
+include/OGRE/Bites/OgreGizmos.h
 include/OGRE/Bites/OgreImGuiInputListener.h
 include/OGRE/Bites/OgreInput.h
 include/OGRE/Bites/OgreSGTechniqueResolverListener.h
@@ -627,6 +628,7 @@ lib/libOgreVolume.so.%%LIBVERSION%%
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/Ogre/_RTShader.so
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/Ogre/_Terrain.so
 %%PYTHON%%%%PYTHON_SITELIBDIR%%/Ogre/__init__.py
+%%PYTHON%%%%PYTHON_SITELIBDIR%%/Ogre/py.typed
 libdata/pkgconfig/OGRE-Bites.pc
 libdata/pkgconfig/OGRE-MeshLodGenerator.pc
 libdata/pkgconfig/OGRE-Overlay.pc
@@ -679,6 +681,7 @@ share/OGRE-%%LIBVERSION%%/Media/DeferredShadingMedia/ssao_vs.glsl
 share/OGRE-%%LIBVERSION%%/Media/Main/DefaultShaders.metal
 share/OGRE-%%LIBVERSION%%/Media/Main/GLSL_GL3Support.glsl
 share/OGRE-%%LIBVERSION%%/Media/Main/HLSL_SM4Support.hlsl
+share/OGRE-%%LIBVERSION%%/Media/Main/OgreGizmos.material
 share/OGRE-%%LIBVERSION%%/Media/Main/OgreUnifiedShader.h
 share/OGRE-%%LIBVERSION%%/Media/Main/Shadow.material
 share/OGRE-%%LIBVERSION%%/Media/Main/ShadowBlend.frag
@@ -750,6 +753,7 @@ share/OGRE-%%LIBVERSION%%/Media/RTShaderLib/FFPLib_Fog.glsl
 share/OGRE-%%LIBVERSION%%/Media/RTShaderLib/FFPLib_Texturing.glsl
 share/OGRE-%%LIBVERSION%%/Media/RTShaderLib/FFPLib_Transform.glsl
 share/OGRE-%%LIBVERSION%%/Media/RTShaderLib/RTSLib_Colour.glsl
+share/OGRE-%%LIBVERSION%%/Media/RTShaderLib/RTSLib_Froxels.glsl
 share/OGRE-%%LIBVERSION%%/Media/RTShaderLib/RTSLib_IBL.glsl
 share/OGRE-%%LIBVERSION%%/Media/RTShaderLib/RTSLib_LTC.glsl
 share/OGRE-%%LIBVERSION%%/Media/RTShaderLib/RTSLib_Lighting.glsl
@@ -821,7 +825,6 @@ share/OGRE-%%LIBVERSION%%/Media/materials/programs/GLSL/PosterizeFP.glsl
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/GLSL/Radial_Blur_FP.glsl
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/GLSL/SGXLib_TextureAtlas.glsl
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/GLSL/SampleLib_InstancedViewports.glsl
-share/OGRE-%%LIBVERSION%%/Media/materials/programs/GLSL/SegmentedPerPixelLighting.glsl
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/GLSL/SharpenEdgesFP.glsl
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/GLSL/ShowTangents.glsl
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/GLSL/ShowUV.glsl
@@ -940,7 +943,6 @@ share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL_Cg/OldTV.cg
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL_Cg/PosterizeFP.cg
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL_Cg/Radial_Blur_FP.cg
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL_Cg/SGXLib_TextureAtlas.cg
-share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL_Cg/SegmentedPerPixelLighting.cg
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL_Cg/SharpenEdgesFP.cg
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL_Cg/StdQuad_vp.cg
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL_Cg/TilingFP.cg
@@ -1038,6 +1040,7 @@ share/OGRE-%%LIBVERSION%%/Media/materials/scripts/SSAO/VolumetricFP.glsl
 share/OGRE-%%LIBVERSION%%/Media/materials/scripts/ShaderInstancing.material
 share/OGRE-%%LIBVERSION%%/Media/materials/scripts/SharpenEdges.material
 share/OGRE-%%LIBVERSION%%/Media/materials/scripts/ShowVertexAttributes.material
+share/OGRE-%%LIBVERSION%%/Media/materials/scripts/SinbadPBR.material
 share/OGRE-%%LIBVERSION%%/Media/materials/scripts/StdQuad_vp.program
 share/OGRE-%%LIBVERSION%%/Media/materials/scripts/TerrainTessellation.material
 share/OGRE-%%LIBVERSION%%/Media/materials/scripts/Tessellation.material
@@ -1276,6 +1279,7 @@ share/OGRE-%%LIBVERSION%%/Media/thumbnails/thumb_dyntex.png
 share/OGRE-%%LIBVERSION%%/Media/thumbnails/thumb_error.png
 share/OGRE-%%LIBVERSION%%/Media/thumbnails/thumb_facial.png
 share/OGRE-%%LIBVERSION%%/Media/thumbnails/thumb_fresnel.png
+share/OGRE-%%LIBVERSION%%/Media/thumbnails/thumb_gizmos.png
 share/OGRE-%%LIBVERSION%%/Media/thumbnails/thumb_grass.png
 share/OGRE-%%LIBVERSION%%/Media/thumbnails/thumb_gsplatting.png
 share/OGRE-%%LIBVERSION%%/Media/thumbnails/thumb_hlms.png

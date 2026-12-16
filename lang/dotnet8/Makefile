@@ -1,17 +1,24 @@
-DISTVERSION=	${DOTNETVERSION}.27
+DISTVERSION=	${DOTNETVERSION}.34
 PKGNAMESUFFIX=	8
 
-SHEBANG_FILES=	src/source-build-externals/src/azure-activedirectory-identitymodel-extensions-for-dotnet/updateAssemblyInfo.sh
+ONLY_FOR_ARCHS=	aarch64 amd64
+
+LIB_DEPENDS=	libbrotlienc.so:archivers/brotli \
+		libicuuc.so:devel/icu \
+		libinotify.so:devel/libinotify \
+		libunwind.so.8:devel/libunwind
 
 DOTNET_ENV=	PATH=${PATH}:${LLVM_PREFIX}/bin
 
 BOOTSTRAP_DOTNETVERSION=	8.0
-BOOTSTRAP_SDKVERSION=		${BOOTSTRAP_DOTNETVERSION}.120
-BOOTSTRAP_SDKVERSIONSUFFIX=	-servicing.25421.1
+BOOTSTRAP_SDKVERSION=		${BOOTSTRAP_DOTNETVERSION}.127
+BOOTSTRAP_SDKVERSIONSUFFIX=	-servicing.26230.1
+BOOTSTRAP_SOURCEBUILT_ARTIFACTS_DISTNAME=	Private.SourceBuilt.Artifacts.${BOOTSTRAP_SDKVERSION}${BOOTSTRAP_SDKVERSIONSUFFIX}.freebsd-${DOTNET_ARCH}
 
 DOTNETVERSION=			8.0
-SDKVERSION=			${DOTNETVERSION}.127
+SDKVERSION=			${DOTNETVERSION}.134
 SDKVERSIONSUFFIX=		-servicing.25323.1
+SDKSERVICESUFFIX=		-servicing.26230.1
 SDK_RID=			freebsd-${DOTNET_ARCH}
 
 DOTNET_BUILD_SH_EXTRA_FLAGS=
@@ -21,10 +28,5 @@ MASTERDIR=	${.CURDIR}/../dotnet
 PATCHDIR=	${.CURDIR}/files
 DISTINFO_FILE=	${.CURDIR}/distinfo
 PLIST=		${.CURDIR}/pkg-plist
-
-# https://github.com/dotnet/dotnet/issues/4037
-post-patch:
-	${CP} ${PATCHDIR}/0003-Fix-assembly-version-calculation-in-2026.patch \
-		${WRKSRC}/src/source-build-externals/patches/azure-activedirectory-identitymodel-extensions-for-dotnet/
 
 .include	"${MASTERDIR}/Makefile"

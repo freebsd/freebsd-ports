@@ -1,6 +1,6 @@
---- build-aux/cs_compile_build.py.orig	2023-12-14 20:49:47 UTC
+--- build-aux/cs_compile_build.py.orig	2026-12-13 19:19:23 UTC
 +++ build-aux/cs_compile_build.py
-@@ -394,8 +394,9 @@ def get_dynamic_lib_dep_flags(pkg, top_builddir=None, 
+@@ -378,8 +378,9 @@ def get_dynamic_lib_dep_flags(pkg, top_builddir=None, 
          if libs:
              cmd_line += libs + " "
  

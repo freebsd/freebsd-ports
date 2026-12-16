@@ -1,5 +1,5 @@
 PORTNAME=	actioncable
-PORTVERSION=	7.2.3.2
+PORTVERSION=	7.2.4
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	72
@@ -18,7 +18,9 @@ RUN_DEPENDS=	rubygem-actionpack72>=${PORTVERSION}<${PORTVERSION}_99:www/rubygem-
 		rubygem-websocket-driver>=0.6.1:www/rubygem-websocket-driver \
 		rubygem-zeitwerk>=2.6<3:devel/rubygem-zeitwerk
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	rubyonrails
+CPE_PRODUCT=	rails
 
 NO_ARCH=	yes
 

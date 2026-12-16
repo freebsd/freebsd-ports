@@ -1,5 +1,7 @@
 bin/certificates
 bin/crashcollect
+bin/jobq
+bin/jobqtool
 bin/metric-receiver
 bin/multinode
 bin/satellite
@@ -10,3 +12,4 @@ bin/storj-identity
 bin/storj-sim
 bin/uplink
 bin/versioncontrol
+bin/write-hashtbl

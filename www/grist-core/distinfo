@@ -1,5 +1,5 @@
-TIMESTAMP = 1788947096
-SHA256 (grist-core-yarn-offline-cache-1.7.19.tar.gz) = 69f754240e69fc8476d328c0fbd9f5eccaa8f3a54e0ac3cb4dc558953cc157d0
-SIZE (grist-core-yarn-offline-cache-1.7.19.tar.gz) = 248191865
-SHA256 (gristlabs-grist-core-v1.7.19_GH0.tar.gz) = f2842a37bd1fefd7563480a4ac9655f1d456e8589f977ccbd3591d6703c0409c
-SIZE (gristlabs-grist-core-v1.7.19_GH0.tar.gz) = 21974053
+TIMESTAMP = 1795938903
+SHA256 (grist-core-yarn-offline-cache-1.7.23.tar.gz) = e606f39139d79b82c158a05e24e2834eaa2bcc54215dde83e109f29dd159fd60
+SIZE (grist-core-yarn-offline-cache-1.7.23.tar.gz) = 258465988
+SHA256 (gristlabs-grist-core-v1.7.23_GH0.tar.gz) = 67203c438e1a36a140ec0409d1a9c6bfe62227e3756d4f72083dd6126ae6b7b4
+SIZE (gristlabs-grist-core-v1.7.23_GH0.tar.gz) = 22368398

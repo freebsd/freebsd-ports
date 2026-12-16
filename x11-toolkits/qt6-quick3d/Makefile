@@ -12,10 +12,11 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cyclonedx-python-lib>0:textproc/py-cyclone
 LIB_DEPENDS=	libassimp.so:multimedia/assimp \
 		libxkbcommon.so:x11/libxkbcommon
 
-USES=		cmake compiler:c++17-lang gl python:build \
+USES=		cmake compiler:c++17-lang cpe gl python:build \
 		qt-dist:6
 USE_GL=		opengl
 USE_LDCONFIG=	${PREFIX}/${QT_LIBDIR_REL}
 USE_QT=		base declarative quicktimeline shadertools
+CPE_PRODUCT=	qt
 
 .include <bsd.port.mk>

@@ -1,0 +1,4 @@
+DASPRiD/Enum provides strongly typed enum classes for PHP, written before
+PHP had native enums. Each enum constant is a singleton object, so values
+can be compared with ===, used as type declarations, and stored in an
+EnumMap. It is needed by the BaconQrCode QR code generator.

@@ -7,7 +7,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Performant hash table implementation
 WWW=		https://github.com/efficient/libcuckoo
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		cmake:testing

@@ -1,6 +1,6 @@
---- components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc.orig	2026-08-31 10:59:09 UTC
+--- components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc.orig	2026-11-16 10:30:55 UTC
 +++ components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc
-@@ -207,7 +207,7 @@ std::ostream& operator<<(std::ostream& os, const ListI
+@@ -228,7 +228,7 @@ std::ostream& operator<<(std::ostream& os, const ListI
  PlatformType GetCurrentPlatformType() {
  #if BUILDFLAG(IS_WIN)
    return WINDOWS_PLATFORM;

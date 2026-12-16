@@ -1,6 +1,6 @@
---- content/browser/gpu/gpu_process_host.cc.orig	2026-08-13 07:41:05 UTC
+--- content/browser/gpu/gpu_process_host.cc.orig	2026-12-02 00:03:02 UTC
 +++ content/browser/gpu/gpu_process_host.cc
-@@ -289,6 +289,7 @@ static const char* const kSwitchNames[] = {
+@@ -290,6 +290,7 @@ static const char* const kSwitchNames[] = {
      switches::kDisableSkiaGraphite,
      switches::kDisableSkiaGraphitePrecompilation,
      switches::kDisableLowEndDeviceMode,
@@ -8,7 +8,7 @@
      switches::kProfilingAtStart,
      switches::kProfilingFile,
      switches::kProfilingFlush,
-@@ -313,7 +314,7 @@ static const char* const kSwitchNames[] = {
+@@ -314,7 +315,7 @@ static const char* const kSwitchNames[] = {
      switches::kEnableNativeGpuMemoryBuffers,
      switches::kRenderNodeOverride,
  #endif

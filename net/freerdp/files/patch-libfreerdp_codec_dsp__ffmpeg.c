@@ -1,4 +1,4 @@
---- libfreerdp/codec/dsp_ffmpeg.c.orig	2024-04-22 09:26:59 UTC
+--- libfreerdp/codec/dsp_ffmpeg.c.orig	2026-02-24 11:16:05 UTC
 +++ libfreerdp/codec/dsp_ffmpeg.c
 @@ -225,7 +225,6 @@ static BOOL ffmpeg_open_context(FREERDP_DSP_CONTEXT* c
  static BOOL ffmpeg_open_context(FREERDP_DSP_CONTEXT* context)
@@ -92,7 +92,7 @@
 +#endif
 +		for (int y = 0; y < nr_channels; y++)
  		{
- 			float* data = pp[y];
+ 			float* data = (float*)pp[y];
  			for (int x = 0; x < in->nb_samples; x++)
 @@ -477,14 +505,21 @@ static BOOL ffmpeg_fill_frame(AVFrame* frame, const AU
                                size_t size)

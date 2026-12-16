@@ -1,12 +1,12 @@
 PORTNAME=	clang-uml
-DISTVERSION=	0.6.3
+DISTVERSION=	0.7.0
 CATEGORIES=	graphics lang textproc
 
 MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	C++ UML diagram generator based on Clang
 WWW=		https://github.com/bkryza/clang-uml
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
 LIB_DEPENDS=	libyaml-cpp.so:devel/yaml-cpp

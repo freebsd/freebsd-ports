@@ -19,9 +19,12 @@
     SUBDIR += bvi
     SUBDIR += calligra
     SUBDIR += calligraplan
+    SUBDIR += cape
     SUBDIR += chexedit
     SUBDIR += consult.el
     SUBDIR += cooledit
+    SUBDIR += corfu
+    SUBDIR += corfu-prescient.el
     SUBDIR += cpeditor
     SUBDIR += cream
     SUBDIR += croft
@@ -31,6 +34,7 @@
     SUBDIR += diakonos
     SUBDIR += diamond
     SUBDIR += dkns
+    SUBDIR += doom-modeline
     SUBDIR += drjava
     SUBDIR += dte
     SUBDIR += dz6
@@ -42,6 +46,7 @@
     SUBDIR += elementary-code
     SUBDIR += emacs
     SUBDIR += emacs-devel
+    SUBDIR += embark
     SUBDIR += encryptpad
     SUBDIR += enter-tex
     SUBDIR += featherpad
@@ -225,10 +230,13 @@
     SUBDIR += neovim
     SUBDIR += neovim-gtk
     SUBDIR += neovim-qt
+    SUBDIR += nerd-icons.el
     SUBDIR += notepadnext
     SUBDIR += novelwriter
     SUBDIR += nvi-m17n
     SUBDIR += nvi2
+    SUBDIR += omarchy-nvim
+    SUBDIR += omawrite
     SUBDIR += omegaT
     SUBDIR += openoffice-4
     SUBDIR += openoffice-devel
@@ -247,6 +255,7 @@
     SUBDIR += poedit
     SUBDIR += poke
     SUBDIR += pragtical
+    SUBDIR += prescient.el
     SUBDIR += psgml
     SUBDIR += puff
     SUBDIR += py-babi
@@ -266,6 +275,7 @@
     SUBDIR += semi
     SUBDIR += setzer
     SUBDIR += shed
+    SUBDIR += shrink-path.el
     SUBDIR += slime
     SUBDIR += sly
     SUBDIR += sly-asdf
@@ -284,12 +294,15 @@
     SUBDIR += texworks
     SUBDIR += the
     SUBDIR += treeform
+    SUBDIR += ttt
     SUBDIR += turbo
     SUBDIR += tweak
     SUBDIR += uemacs
     SUBDIR += uhex
+    SUBDIR += undo-tree
     SUBDIR += uzap
     SUBDIR += ved
+    SUBDIR += vertico-prescient.el
     SUBDIR += vertico.el
     SUBDIR += vigor
     SUBDIR += vile
@@ -305,6 +318,7 @@
     SUBDIR += xcoral
     SUBDIR += xed
     SUBDIR += xmlcopyeditor
+    SUBDIR += xnedit
     SUBDIR += xvile
     SUBDIR += yudit
     SUBDIR += zed

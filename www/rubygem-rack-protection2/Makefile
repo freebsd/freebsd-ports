@@ -14,7 +14,8 @@ LICENSE_FILE=	${WRKSRC}/License
 
 RUN_DEPENDS=	rubygem-rack22>=0,3:www/rubygem-rack22
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	sinatrarb
 
 NO_ARCH=	yes
 

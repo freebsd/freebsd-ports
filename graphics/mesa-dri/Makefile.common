@@ -50,6 +50,13 @@ PKGDEINSTALL=	${.CURDIR}/pkg-deinstall
 
 LTO_UNSAFE=	Upstream recommends against LTO https://gitlab.freedesktop.org/mesa/mesa/-/commit/cb571550cc63f6bb22e0212dc681d8a2cd90926c
 
+.if ${.CURDIR:H:T}/${.CURDIR:T} == graphics/mesa-dri || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == graphics/mesa-libs
+USES+=		cpe
+CPE_VENDOR=	mesa3d
+CPE_PRODUCT=	mesa
+.endif
+
 .include <bsd.port.pre.mk>
 
 BINARY_ALIAS+=	python3=${PYTHON_VERSION}

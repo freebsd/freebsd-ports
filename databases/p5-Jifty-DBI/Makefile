@@ -39,7 +39,10 @@ RUN_DEPENDS=	p5-Cache-Memcached>=0:databases/p5-Cache-Memcached \
 TEST_DEPENDS=	p5-Test-Warn>=0.1:devel/p5-Test-Warn
 
 NO_ARCH=	yes
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	jifty\:\:dbi_project
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 .include <bsd.port.mk>

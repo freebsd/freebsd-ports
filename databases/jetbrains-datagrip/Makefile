@@ -1,5 +1,6 @@
 PORTNAME=	datagrip
 DISTVERSION=	2026.1.3
+PORTREVISION=	1
 CATEGORIES=	databases java
 MASTER_SITES=	https://download-cdn.jetbrains.com/datagrip/
 PKGNAMEPREFIX=	jetbrains-
@@ -14,7 +15,7 @@ LICENSE_NAME=	Subscription license agreement for business and organizations
 LICENSE_TEXT=	See: https://www.jetbrains.com/store/license.html
 LICENSE_PERMS=	dist-mirror pkg-mirror auto-accept
 
-ONLY_FOR_ARCHS=	amd64
+ONLY_FOR_ARCHS=	amd64 powerpc64le
 
 BUILD_DEPENDS=	jna>0:devel/jna
 RUN_DEPENDS=	intellij-fsnotifier>0:java/intellij-fsnotifier \

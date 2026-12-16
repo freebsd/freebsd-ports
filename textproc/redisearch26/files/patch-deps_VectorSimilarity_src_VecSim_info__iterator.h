@@ -1,14 +1,6 @@
---- deps/VectorSimilarity/src/VecSim/info_iterator.h.orig	2022-11-15 11:19:11 UTC
+--- deps/VectorSimilarity/src/VecSim/info_iterator.h.orig	2026-12-12 16:07:40 UTC
 +++ deps/VectorSimilarity/src/VecSim/info_iterator.h
-@@ -6,6 +6,7 @@
- 
- #pragma once
- #include <stdlib.h>
-+#include <stdint.h>
- #ifdef __cplusplus
- extern "C" {
- #endif
-@@ -27,7 +28,7 @@ typedef union {
+@@ -28,7 +28,7 @@ typedef union {
  typedef union {
      double floatingPointValue; // Floating point value. 64 bits float.
      int64_t integerValue;      // Integer value. Signed 64 bits integer.

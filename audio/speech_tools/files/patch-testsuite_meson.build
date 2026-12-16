@@ -1,0 +1,12 @@
+--- testsuite/meson.build	2022-04-06 12:33:45 UTC
++++ testsuite/meson.build
+@@ -4,6 +4,9 @@ testsuite_tests = ['string', 'hash', 'pathname', 'trac
+ testsuite_tests = ['string', 'hash', 'pathname', 'track', 'token', 'complex',
+     'list', 'kvl', 'handle', 'named_enum', 'deq', 'ling', 'feature']
+ # disabled: sigpr
++if get_option('rxp')
++  testsuite_tests += 'xml'
++endif
+ 
+ extra_args = {'hash_regression': [join_paths(meson.source_root(),'lib/example_data/alice')]}
+ 

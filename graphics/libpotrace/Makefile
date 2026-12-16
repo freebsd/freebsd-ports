@@ -10,8 +10,10 @@ WWW=		https://potrace.sourceforge.net
 
 LICENSE=	GPLv2
 
-USES=		libtool
+USES=		cpe libtool
 USE_LDCONFIG=	yes
+CPE_VENDOR=	potrace_project
+CPE_PRODUCT=	potrace
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--with-libpotrace
 INSTALL_TARGET=	install-strip

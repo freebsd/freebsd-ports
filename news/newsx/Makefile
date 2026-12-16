@@ -1,6 +1,6 @@
 PORTNAME=	newsx
 PORTVERSION=	1.6
-PORTREVISION=	6
+PORTREVISION=	7
 CATEGORIES=	news
 MASTER_SITES=	LOCAL/thierry
 
@@ -11,7 +11,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Program to fetch news from and post news to a remote NNTP server
 WWW=		https://web.archive.org/web/20220208213916/http://www.kvaleberg.no/newsx.html
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 .if defined(WITH_CNEWS)
 BUILD_DEPENDS=	${LOCALBASE}/news/lib/libcnews.a:news/cnews

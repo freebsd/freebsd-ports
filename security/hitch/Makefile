@@ -1,8 +1,7 @@
 PORTNAME=		hitch
-PORTVERSION=		1.8.0
-PORTREVISION=		1
+PORTVERSION=		1.8.1
 CATEGORIES=		security
-MASTER_SITES=		http://hitch-tls.org/source/ \
+MASTER_SITES=		https://www.hitch-tls.org/source/ \
 			ZI
 
 MAINTAINER=		zi@FreeBSD.org
@@ -11,15 +10,16 @@ WWW=			https://github.com/varnish/hitch/
 
 LICENSE=		BSD2CLAUSE
 
-BUILD_DEPENDS=		rst2man:textproc/py-docutils
+BUILD_DEPENDS=		rst2man:textproc/py-docutils@${PY_FLAVOR}
 LIB_DEPENDS=		libev.so:devel/libev
+
+USES=			pkgconfig python:build ssl
 
 USERS=			hitch
 GROUPS=			hitch
 
-USES=			pkgconfig ssl
 GNU_CONFIGURE=		yes
-GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
+GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 CONFIGURE_ARGS=		--localstatedir=/var/run
 CONFIGURE_ENV=		CRYPTO_CFLAGS="-I${OPENSSLINC}" CRYPTO_LIBS="-L${OPENSSLLIB}" \
 			SSL_CFLAGS="-I${OPENSSLINC}" SSL_LIBS="-L${OPENSSLLIB}"

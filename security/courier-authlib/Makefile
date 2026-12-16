@@ -159,6 +159,19 @@ CONFIGURE_ARGS+=--without-authvchkpw
 
 .endif	# !defined(PKGNAMESUFFIX)
 
+.if ${.CURDIR:H:T}/${.CURDIR:T} == databases/courier-authlib-mysql || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == databases/courier-authlib-pgsql || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == databases/courier-authlib-sqlite || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == databases/courier-authlib-userdb || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == databases/courier-authlib-usergdbm || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == mail/courier-authlib-vchkpw || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net/courier-authlib-ldap || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == security/courier-authlib-base
+USES+=		cpe
+CPE_VENDOR=	courier-mta
+CPE_PRODUCT=	courtier-authlib
+.endif
+
 .include <bsd.port.pre.mk>
 
 .if !defined(PKGNAMESUFFIX)

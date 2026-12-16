@@ -1,6 +1,6 @@
 PORTNAME=	neatvnc
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.1
+DISTVERSION=	1.0.4
 CATEGORIES=	net
 
 MAINTAINER=	jbeich@FreeBSD.org
@@ -13,11 +13,13 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 BUILD_DEPENDS=	${LOCALBASE}/include/libdrm/drm_fourcc.h:graphics/libdrm
 LIB_DEPENDS=	libaml.so:devel/aml
 
-USES=		compiler:c11 meson pkgconfig xorg
+USES=		compiler:c11 cpe meson pkgconfig xorg
 USE_GITHUB=	yes
 USE_XORG=	pixman
 USE_LDCONFIG=	yes
+CPE_VENDOR=	any1
 GH_ACCOUNT=	any1
+PLIST_SUB=	VERSION=${PORTVERSION}
 
 OPTIONS_DEFINE=	FFMPEG GNUTLS JPEG NETTLE OPENGL
 OPTIONS_DEFAULT=FFMPEG GNUTLS JPEG NETTLE OPENGL

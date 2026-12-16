@@ -1,5 +1,5 @@
 PORTNAME=	activerecord-session_store
-PORTVERSION=	2.3.0
+PORTVERSION=	2.3.1
 CATEGORIES=	databases rubygems
 MASTER_SITES=	RG
 

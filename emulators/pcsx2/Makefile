@@ -1,7 +1,7 @@
 PORTNAME=	pcsx2
-PORTVERSION=	2.6.3
+PORTVERSION=	2.8.2
 DISTVERSIONPREFIX=	v
-PORTREVISION=	3
+PORTREVISION=	5
 CATEGORIES=	emulators
 
 MAINTAINER=	martymac@FreeBSD.org
@@ -13,17 +13,20 @@ LICENSE_COMB=	multi
 
 ONLY_FOR_ARCHS=	amd64
 
-BUILD_DEPENDS=	vulkan-headers>0:graphics/vulkan-headers
+BUILD_DEPENDS=	vulkan-headers>0:graphics/vulkan-headers \
+		zip:archivers/zip
 # Notes on dependencies (see cmake/SearchForStuff.cmake):
 # - glad comes from 3rdparty/ (conflicts with libglvnd)
-# - fmt, rapidyaml, soundtouch, zydis, libzip
+# - fmt, soundtouch, zydis, libzip
 #   are always included from 3rdparty/
 LIB_DEPENDS=	libavcodec.so:multimedia/ffmpeg \
 		libavformat.so:multimedia/ffmpeg \
 		libavutil.so:multimedia/ffmpeg \
 		libbacktrace.so:devel/libbacktrace \
+		libc4core.so:devel/c4core \
 		libcurl.so:ftp/curl \
 		libdbus-1.so:devel/dbus \
+		libfontconfig.so:x11-fonts/fontconfig \
 		libfreetype.so:print/freetype2 \
 		libjack.so:audio/jack \
 		libkddockwidgets-qt6.so:x11-toolkits/kddockwidgets \
@@ -32,6 +35,7 @@ LIB_DEPENDS=	libavcodec.so:multimedia/ffmpeg \
 		libplutovg.so:graphics/plutovg \
 		libpng.so:graphics/png \
 		libpulse.so:audio/pulseaudio \
+		libryml.so:devel/rapidyaml \
 		libshaderc_shared.so:graphics/shaderc \
 		libsndio.so:audio/sndio \
 		libswresample.so:multimedia/ffmpeg \
@@ -46,6 +50,9 @@ USES=		cmake compiler:c++20-lang desktop-file-utils elfctl gl jpeg \
 
 USE_GITHUB=	yes
 GH_PROJECT=	pcsx2
+# Regenerate patches.zip from a specific commit
+# See: https://github.com/PCSX2/pcsx2_patches/
+GH_TUPLE=	PCSX2:pcsx2_patches:b919d7fb5849feeb30b2da07d02f6dc662f28ba5:PCSX2/Patches
 
 USE_GL=		egl
 USE_SDL=	sdl3 ttf3
@@ -91,6 +98,8 @@ do-install:
 		${STAGEDIR}${PREFIX}/share/pixmaps/PCSX2.png
 	${INSTALL_DATA} ${WRKSRC}/.github/workflows/scripts/linux/pcsx2-qt.desktop \
 		${STAGEDIR}${PREFIX}/share/applications/PCSX2.desktop
+	${LOCALBASE}/bin/zip -r -j ${STAGEDIR}${DATADIR}/resources/patches.zip \
+		${WRKSRC}/Patches/patches
 
 post-install-DOCS-on:
 	${MKDIR} ${STAGEDIR}${DOCSDIR} && \

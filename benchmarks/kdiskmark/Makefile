@@ -1,5 +1,6 @@
 PORTNAME=	${GH_PROJECT:[1]:tl}
 PORTVERSION=	3.1.2
+PORTREVISION=	1
 CATEGORIES=	benchmarks
 
 MAINTAINER=	danfe@FreeBSD.org
@@ -17,10 +18,9 @@ GH_PROJECT=	KDiskMark SingleApplication:sa
 GH_TAGNAME=	f1e1508:sa
 GH_SUBDIR=	src/singleapplication:sa
 
-USES=		cmake compiler:c++11-lang cpe kde:5 qt:5
+USES=		cmake compiler:c++11-lang cpe qt:5
 USE_QT=		buildtools:build linguisttools:build qmake:build \
 		dbus core gui network widgets
-USE_KDE=	ecm:build auth coreaddons
 
 CPE_VENDOR=	${PORTNAME}_project
 

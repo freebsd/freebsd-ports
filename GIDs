@@ -259,7 +259,7 @@ promscale:*:314:
 lavinmq:*:315:
 nut:*:316:
 hedgedoc:*:317:
-# free: 318, UID used by icingadirector
+rayfish:*:318:
 rustdesk:*:319:
 teleirc:*:320:
 caldera:*:321:
@@ -337,24 +337,24 @@ _turnserver:*:392:
 immich:*:393:
 mysqlrouter:*:394:
 comentario:*:395:
-# free: 396
+littlefedi:*:396:
 rtorrent:*:397:
 tiarra:*:398:
-# free: 399
+linkwarden:*:399:
 evcc:*:400:
 spectrumknx:*:401:
-# free: 402
-# free: 403
-# free: 404
-# free: 405
-# free: 406
-# free: 407
-# free: 408
-# free: 409
-# free: 410
+lid_switchd:*:402:
+airplane_radiosd:*:403:
+svn:*:404:
+rustfs:*:405:
+tuwunel:*:406:
+continuwuity:*:407:
+woodpecker:*:408:
+emfor:*:409:
+cwagent:*:410:
 uhub:*:411:
-# free: 412
-# free: 413
+paseo-relay:*:412:
+paseo-hub:*:413:
 # free: 414
 # free: 415
 # free: 416
@@ -363,8 +363,8 @@ uhub:*:411:
 # free: 419
 oxidized:*:420:
 # free: 421
-# free: 422
-# free: 423
+igmpproxy:*:422:
+surrealdb:*:423:
 # free: 424
 # free: 425
 drweb:*:426:
@@ -426,7 +426,7 @@ promxy:*:481:
 openbao:*:482:
 garage:*:483:
 stalwart:*:484:
-# free: 485
+stalwart-proxy:*:485:
 # free: 486
 # free: 487
 # free: 488
@@ -444,7 +444,7 @@ microbin:*:499:
 qw:*:500:
 qwfwd:*:501:
 birdvty:*:502:
-# free: 503
+gerrit:*:503:
 # free: 504
 _bbstored:*:505:
 radmind:*:506:
@@ -465,7 +465,7 @@ libvirtdbus:*:520:
 davmail:*:521:
 nullmail:*:522:
 freevo:*:523:
-# free: 524
+semaphore:*:524:
 dkimproxy:*:525:
 # free: 526
 # free: 527
@@ -584,7 +584,7 @@ xapsd:*:625:
 caldavd:*:639:
 # free: 640
 monkeysphere:*:641:
-# free: 642
+beszel:*:642:
 # free: 643
 # free: 644
 # free: 645
@@ -662,7 +662,7 @@ _sndio:*:702:
 bopm:*:717:
 # free: 718
 # free: 719
-# free: 720
+pgdog:*:720:
 # free: 721
 # free: 722
 # free: 723
@@ -709,7 +709,7 @@ sopel:*:757:
 # free: 764
 # free: 765
 # free: 766
-# free: 767
+kanidmd_tool:*:767:
 # free: 768
 # free: 769
 postgres:*:770:
@@ -743,9 +743,9 @@ healthchecks:*:790:
 # free: 798
 # free: 799
 clickhouse:*:800:
-# free: 801
+yarilo:*:801:
 languagetool:*:802:
-# free: 803
+nginxpm:*:803:
 # free: 804
 # free: 805
 act_runner:*:806:
@@ -772,7 +772,7 @@ statsd:*:826:
 _tuptime:*:827:
 cirrus:*:828:
 # free: 829
-# free: 830
+opencloud:*:830:
 telemt:*:831:
 beehive:*:832:
 bhyvemgrd:*:833:
@@ -787,7 +787,7 @@ tcpcryptd:*:841:
 munin:*:842:
 dahdi:*:843:asterisk
 subsonic:*:844:
-# free: 845
+rauthy:*:845:
 sogod:*:846:
 domoticz:*:847:
 graylog:*:848:

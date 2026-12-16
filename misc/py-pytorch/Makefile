@@ -1,6 +1,6 @@
 PORTNAME=	pytorch
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.14.0
+DISTVERSION=	2.15.0
 CATEGORIES=	misc # machine-learning
 MASTER_SITES=	https://github.com/pytorch/pytorch/releases/download/v${DISTVERSION}/
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -15,7 +15,6 @@ WWW=		https://pytorch.org/ \
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BROKEN_aarch64=	build fails: CMake Error at third_party/QNNPACK/CMakeLists.txt:47 (MESSAGE): Unrecognized CMAKE_SYSTEM_NAME = FreeBSD, see https://github.com/pytorch/pytorch/issues/144608
 BROKEN_armv7=	build fails: CMake Error at third_party/QNNPACK/CMakeLists.txt:47 (MESSAGE): Unrecognized CMAKE_SYSTEM_NAME = FreeBSD, see https://github.com/pytorch/pytorch/issues/144608
 BROKEN_i386=	build fails: DispatchStub.cpp:162:29: [0m[0;1;31merror: [0m[1muse of undeclared identifier 'AVX2'[0m
 
@@ -58,8 +57,10 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}expecttest>0:devel/py-expecttest@${PY_FLAVO
 		${PYTHON_PKGNAMEPREFIX}pytest-rerunfailures>0:devel/py-pytest-rerunfailures@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pytest-xdist>0:devel/py-pytest-xdist@${PY_FLAVOR}
 
-USES=		compiler:c++17-lang localbase:ldflags mpi:openmpi python shebangfix
+USES=		compiler:c++17-lang cpe localbase:ldflags mpi:openmpi python shebangfix
 USE_PYTHON=	pep517 autoplist
+
+CPE_VENDOR=	linuxfoundation
 
 SHEBANG_FILES=	torch/utils/hipify/hipify_python.py # installed executable, unlike with the pre-2.14 setuptools build
 USE_LDCONFIG=	${PYTHON_SITELIBDIR}/torch/lib
@@ -84,6 +85,7 @@ MAKE_ENV+=	USE_DISTRIBUTED=1
 MAKE_ENV+=	CMAKE_ARGS="-DMPI_C_COMPILER=${MPI_HOME}/bin/mpicc -DMPI_CXX_COMPILER=${MPI_HOME}/bin/mpicxx" \
 		MAX_JOBS=${MAKE_JOBS_NUMBER}
 LDFLAGS+=	-lexecinfo
+LDFLAGS_powerpc64=	-pthread
 LDFLAGS_powerpc64le=	-pthread
 
 BINARY_ALIAS=	make=${GMAKE}
@@ -103,6 +105,12 @@ VULKAN_LIB_DEPENDS=	libvulkan.so:graphics/vulkan-loader
 CONFLICTS_BUILD=	mpich # binaries are still linked with mpich when it is present
 
 .include <bsd.port.options.mk>
+
+.if ${ARCH} == aarch64
+# torch's many dlopen'd shared libraries (OpenMP, mimalloc, cpuinfo, etc.) require
+# more initial-exec TLS than rtld's small default dlopen reserve, see rtld(1)
+TEST_ENV+=	LD_STATIC_TLS_EXTRA=4096
+.endif
 
 post-extract:
 	# upstream ships a stray *.orig file that 'make makepatch' would otherwise
@@ -141,7 +149,7 @@ do-install: # port should be moved to 'torch', but keep this for now with the ha
 do-test:
 	@cd ${TEST_WRKSRC} && ${SETENV} ${TEST_ENV} ${PYTHON_CMD} run_test.py
 
-test-quick:
+test-quick: # tests basic training+inference functionality
 	@cd ${TEST_WRKSRC} && ${SETENV} ${TEST_ENV} ${PYTHON_CMD} ${FILESDIR}/example.py
 
 # tests as of 2.14.0: 231 passed 6 skipped

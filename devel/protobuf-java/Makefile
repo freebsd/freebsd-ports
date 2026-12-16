@@ -12,7 +12,9 @@ WWW=		https://protobuf.dev/ \
 
 LICENSE=	BSD3CLAUSE
 
-USES=		java
+USES=		cpe java
+CPE_UPDATE=	-
+CPE_VENDOR=	google
 
 EXTRACT_CMD=	${CP}
 EXTRACT_BEFORE_ARGS=

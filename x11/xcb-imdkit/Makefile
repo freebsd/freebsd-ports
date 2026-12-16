@@ -1,6 +1,5 @@
 PORTNAME=	xcb-imdkit
-DISTVERSION=	1.0.9
-PORTREVISION=	1
+DISTVERSION=	1.0.10
 CATEGORIES=	x11 textproc
 MASTER_SITES=	https://download.fcitx-im.org/fcitx5/${PORTNAME}/
 

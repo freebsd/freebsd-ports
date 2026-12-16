@@ -1,7 +1,8 @@
 PORTNAME=	7-zip
-DISTVERSION=	26.03
+DISTVERSION=	26.06
+PORTREVISION=	1
 CATEGORIES=	archivers
-MASTER_SITES=	https://www.7-zip.org/a/
+MASTER_SITES=	https://github.com/ip7z/7zip/releases/download/${DISTVERSION}/
 DISTNAME=	7z${DISTVERSION:S/.//}-src
 
 MAINTAINER=	makc@FreeBSD.org

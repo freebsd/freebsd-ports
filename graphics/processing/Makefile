@@ -14,8 +14,9 @@ LICENSE=	GPLv2
 
 ONLY_FOR_ARCHS=	amd64
 
-USES=		desktop-file-utils linux:rl9 zip
+USES=		cpe desktop-file-utils linux:rl9 zip
 USE_LINUX=	dri fontconfig xorglibs
+CPE_TARGET_SW=	linux
 
 WRKSRC=		${WRKDIR}/Processing
 NO_BUILD=	yes

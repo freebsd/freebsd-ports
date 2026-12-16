@@ -1,6 +1,6 @@
 --- server/uptime-kuma-server.js.orig
 +++ server/uptime-kuma-server.js
-@@ -342,12 +342,13 @@ class UptimeKumaServer {
+@@ -346,12 +346,13 @@ class UptimeKumaServer {
       * @returns {void}
       */
      static errorLog(error, outputToConsole = true) {

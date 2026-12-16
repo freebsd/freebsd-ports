@@ -1,7 +1,7 @@
---- src/uct/ib/base/ib_device.h.orig	2026-02-05 12:41:56 UTC
+--- src/uct/ib/base/ib_device.h.orig	2026-12-07 02:54:17 UTC
 +++ src/uct/ib/base/ib_device.h
-@@ -20,8 +20,13 @@
- #include <ucs/sys/sock.h>
+@@ -23,8 +23,13 @@
+ #include <ucs/time/time.h>
  
  #include <endian.h>
 -#include <linux/ip.h>

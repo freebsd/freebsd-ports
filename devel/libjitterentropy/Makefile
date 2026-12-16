@@ -10,8 +10,9 @@ WWW=		https://www.chronox.de/jent/
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE.bsd
 
-USES=		gmake
+USES=		cpe gmake
 USE_GITHUB=	yes
+CPE_VENDOR=	elektrobit
 GH_ACCOUNT=	smuellerDD
 GH_PROJECT=	jitterentropy-library
 USE_LDCONFIG=	yes

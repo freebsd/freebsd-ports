@@ -1,8 +1,8 @@
 PORTNAME=	pfetch
-DISTVERSION=	1.9.4
+DISTVERSION=	1.11.0
 CATEGORIES=	sysutils
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Pretty system information tool written in POSIX sh
 WWW=		https://github.com/Un1q32/pfetch
 

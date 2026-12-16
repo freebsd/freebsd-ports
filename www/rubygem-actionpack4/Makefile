@@ -19,7 +19,9 @@ RUN_DEPENDS=	rubygem-actionview4>=${PORTVERSION}:devel/rubygem-actionview4 \
 		rubygem-rails-dom-testing1>=1.0.5<2:textproc/rubygem-rails-dom-testing1 \
 		rubygem-rails-html-sanitizer>=1.0.2<2:textproc/rubygem-rails-html-sanitizer
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	actionpack_project
+CPE_TARGET_SW=	ruby
 
 NO_ARCH=	yes
 

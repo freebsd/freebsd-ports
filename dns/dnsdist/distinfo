@@ -1,6 +1,6 @@
-TIMESTAMP = 1788855736
-SHA256 (dnsdist-2.1.2.tar.xz) = 9fcb469d7a1b5116606f2563761343d1c595523c1fd67808835fa4edc03c24ce
-SIZE (dnsdist-2.1.2.tar.xz) = 2371820
+TIMESTAMP = 1795732843
+SHA256 (dnsdist-2.1.4.tar.xz) = 9a9d3088716468a885bcf255ee5daf17673cf01ad67d6fa4be1bbab14b4da201
+SIZE (dnsdist-2.1.4.tar.xz) = 2376012
 SHA256 (rust/crates/anstyle-1.0.14.crate) = 940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000
 SIZE (rust/crates/anstyle-1.0.14.crate) = 17787
 SHA256 (rust/crates/cc-1.2.66.crate) = f5d6cac793997bd970000024b2934968efe83b382de4fdcf4fcb46b6ee4ad996

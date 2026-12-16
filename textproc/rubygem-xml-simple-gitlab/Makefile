@@ -9,8 +9,7 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Ruby take off of p5-XML-Simple
 WWW=		https://github.com/maik/xml-simple
 
-LICENSE=	BSD2CLAUSE RUBY
-LICENSE_COMB=	dual
+LICENSE=	MIT
 
 RUN_DEPENDS=	rubygem-rexml>=0:textproc/rubygem-rexml
 

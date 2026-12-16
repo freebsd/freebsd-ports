@@ -6,7 +6,7 @@ CATEGORIES=	sysutils
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 PKGNAMESUFFIX=	-${_LIBRARY}
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT?=	Ansible module to load kernel modules or update /boot/loader.conf
 WWW=		https://github.com/dlundgren/ansible-freebsd-modules/
 

@@ -1,5 +1,5 @@
 PORTNAME=	apache24
-PORTVERSION=	2.4.68
+PORTVERSION=	2.4.72
 CATEGORIES=	www
 MASTER_SITES=	APACHE_HTTPD
 DISTNAME=	httpd-${PORTVERSION}
@@ -44,12 +44,12 @@ OPTIONS_SUB=	yes
 AUTHN_DBD_IMPLIES=		DBD
 HEARTBEAT_IMPLIES=		WATCHDOG STATUS
 HEARTMONITOR_IMPLIES=		WATCHDOG STATUS
-LBMETHOD_HEARTBEAT_IMPLIES=	WATCHDOG STATUS HEARTMONITOR
+LBMETHOD_BYBUSYNESS_IMPLIES=	PROXY_BALANCER
+LBMETHOD_BYREQUESTS_IMPLIES=	PROXY_BALANCER
+LBMETHOD_BYTRAFFIC_IMPLIES=	PROXY_BALANCER
+LBMETHOD_HEARTBEAT_IMPLIES=	PROXY_BALANCER WATCHDOG STATUS HEARTMONITOR
 PROXY_HCHECK_IMPLIES=		WATCHDOG
 PROXY_HTTP2_IMPLIES=		PROXY_BALANCER
-.for module in ${PROXY_ENABLED_MODULES:NPROXY} ${PROXY_DISABLED_MODULES}
-${module}_IMPLIES=		PROXY
-.endfor
 .for module in ${SESSION_ENABLED_MODULES:NSESSION} ${SESSION_DISABLED_MODULES}
 ${module}_IMPLIES=		SESSION
 .endfor
@@ -131,6 +131,14 @@ CONFIGURE_ARGS+=	--enable-${module:S/_/-/g:tl}=shared
 CONFIGURE_ARGS+=	--disable-${module:S/_/-/g:tl}
 .endif
 .endfor
+
+.if ${PORT_OPTIONS:MPROXY_*}
+CONFIGURE_ARGS+=	--enable-proxy=shared
+PLIST_SUB+=		PROXY=""
+.else
+CONFIGURE_ARGS+=	--disable-proxy
+PLIST_SUB+=		PROXY="@comment "
+.endif
 
 #=====================================================
 # here we do only OPTIONS fixups
@@ -220,7 +228,7 @@ post-configure:
 	@FTPUSERS=`${EGREP} -v '^#' /etc/ftpusers| ${TR} -s "\n" " "` ;\
 		${REINPLACE_CMD} -e "s,%%FTPUSERS%%,$${FTPUSERS}," \
 			${WRKSRC}/docs/conf/extra/httpd-userdir.conf
-	${REINPLACE_CMD} -e "/EXTRA_LDFLAGS/s|-L/usr/lib||g" ${WRKSRC}/build/config_vars.mk
+	${REINPLACE_CMD} -e "/EXTRA_LDFLAGS/s|-L/usr/lib||" ${WRKSRC}/build/config_vars.mk
 	${REINPLACE_CMD} -e "s,%%WWWOWN%%,${WWWOWN}," -e "s,%%WWWGRP%%,${WWWGRP}," \
 		${WRKSRC}/docs/conf/httpd.conf
 	${REINPLACE_CMD} -e "s,%%PREFIX%%,${PREFIX}," ${WRKSRC}/support/envvars-std

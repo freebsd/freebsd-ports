@@ -1,0 +1,91 @@
+--- libs/simdjson/native/Makefile.orig	2026-12-01 21:11:56 UTC
++++ libs/simdjson/native/Makefile
+@@ -71,6 +71,7 @@ CXX_X64     = $(CLANG_CXX) --target=x86_64-linux-gnu $
+ 
+ CXX_ARM     = $(CLANG_CXX) --target=aarch64-linux-gnu $(LINUX_CXXFLAGS_ARM)
+ CXX_X64     = $(CLANG_CXX) --target=x86_64-linux-gnu $(LINUX_CXXFLAGS_X64)
++CXX_FBSD_X64 = $(CLANG_CXX) --target=x86_64-unknown-freebsd -Winline -I/usr/include/c++/v1
+ CXX_WIN     = x86_64-w64-mingw32-clang++
+ 
+ # Strip and debug-info commands per target platform
+@@ -79,6 +80,8 @@ LLVM_PDBUTIL    = llvm-pdbutil$(LLVM_SUFFIX)
+ LINUX_OBJCOPY   = llvm-objcopy$(LLVM_SUFFIX)
+ DARWIN_DSYMUTIL = $(shell llvm-config$(LLVM_SUFFIX) --bindir)/dsymutil
+ LLVM_PDBUTIL    = llvm-pdbutil$(LLVM_SUFFIX)
++FREEBSD_STRIP   = llvm-strip$(LLVM_SUFFIX) --strip-unneeded
++FREEBSD_OBJCOPY = llvm-objcopy$(LLVM_SUFFIX)
+ 
+ # Source files
+ SRC = src/es_simdjson.cpp src/simdjson.cpp
+@@ -87,15 +90,18 @@ OBJ_LIN_X64 = build/obj/linux-x64
+ OBJ_DARWIN  = build/obj/darwin-aarch64
+ OBJ_LIN_ARM = build/obj/linux-aarch64
+ OBJ_LIN_X64 = build/obj/linux-x64
++OBJ_FBSD_X64 = build/obj/freebsd-x64
+ OBJ_WIN_X64 = build/obj/windows-x64
+ 
+ # Output files
+ OUT_DIR_AARCH64 = build/libs/simdjson/shared/aarch64
+ OUT_DIR_AMD64   = build/libs/simdjson/shared/amd64
++OUT_DIR_FBSD_AMD64 = build/libs/simdjson/shared/freebsd-amd64
+ OUT_DIR_WIN_X64 = build/libs/simdjson/shared/windows-x64
+ DYLIB   = $(OUT_DIR_AARCH64)/libsimdjson.dylib
+ SO_ARM  = $(OUT_DIR_AARCH64)/libsimdjson.so
+ SO_X64  = $(OUT_DIR_AMD64)/libsimdjson.so
++SO_FBSD_X64 = $(OUT_DIR_FBSD_AMD64)/libsimdjson-es.so
+ DLL_WIN = $(OUT_DIR_WIN_X64)/simdjson.dll
+ PDB_WIN = $(OUT_DIR_WIN_X64)/simdjson.pdb
+ 
+@@ -126,6 +132,13 @@ else ifeq ($(shell uname -m),aarch64)
+   local: LINUX_STRIP = strip --strip-unneeded
+   local: LINUX_OBJCOPY = objcopy
+   local: $(SO_ARM)
++else ifeq ($(shell uname -s),FreeBSD)
++  LOCAL_PLATFORM = freebsd-x64
++  LOCAL_OUTPUT   = $(SO_FBSD_X64)
++  local: CXX_FBSD_X64 = $(CLANG_CXX) -Winline -I/usr/include/c++/v1
++  local: FREEBSD_STRIP = strip --strip-unneeded
++  local: FREEBSD_OBJCOPY = objcopy
++  local: $(SO_FBSD_X64)
+ else
+   LOCAL_PLATFORM = linux-x64
+   LOCAL_OUTPUT   = $(SO_X64)
+@@ -151,7 +164,7 @@ install: local
+ 
+ # --- all: cross-compile all four targets (inside Docker) ---
+ 
+-all: $(DYLIB) $(SO_ARM) $(SO_X64) $(DLL_WIN)
++all: $(DYLIB) $(SO_ARM) $(SO_X64) $(SO_FBSD_X64) $(DLL_WIN)
+ 
+ # --- darwin-aarch64 ---
+ 
+@@ -194,6 +207,20 @@ $(SO_X64): $(OBJ_LIN_X64)/es_simdjson.o $(OBJ_LIN_X64)
+ 	$(LINUX_STRIP) $@
+ 	$(LINUX_OBJCOPY) --add-gnu-debuglink=$@.debug $@
+ 
++# --- freebsd-x64 ---
++
++$(OBJ_FBSD_X64)/es_simdjson.o: src/es_simdjson.cpp src/simdjson.h | $(OBJ_FBSD_X64)
++	$(CXX_FBSD_X64) $(CXXFLAGS) -c $< -o $@
++
++$(OBJ_FBSD_X64)/simdjson.o: src/simdjson.cpp src/simdjson.h | $(OBJ_FBSD_X64)
++	$(CXX_FBSD_X64) $(CXXFLAGS) -c $< -o $@
++
++$(SO_FBSD_X64): $(OBJ_FBSD_X64)/es_simdjson.o $(OBJ_FBSD_X64)/simdjson.o | $(OUT_DIR_FBSD_AMD64)
++	$(CXX_FBSD_X64) -fuse-ld=lld -shared -stdlib=libc++ $^ -o $@
++	$(FREEBSD_OBJCOPY) --only-keep-debug $@ $@.debug
++	$(FREEBSD_STRIP) $@
++	$(FREEBSD_OBJCOPY) --add-gnu-debuglink=$@.debug $@
++
+ # --- windows-x64 ---
+ # -gcodeview emits CodeView debug info; -Wl,--pdb= writes the corresponding
+ # PDB next to the DLL; -Wl,-S strips the residual DWARF sections but keeps
+@@ -215,7 +242,7 @@ $(DLL_WIN): $(OBJ_WIN_X64)/es_simdjson.o $(OBJ_WIN_X64
+ 
+ # --- directories ---
+ 
+-$(OBJ_DARWIN) $(OBJ_LIN_ARM) $(OBJ_LIN_X64) $(OBJ_WIN_X64) $(OUT_DIR_AARCH64) $(OUT_DIR_AMD64) $(OUT_DIR_WIN_X64):
++$(OBJ_DARWIN) $(OBJ_LIN_ARM) $(OBJ_LIN_X64) $(OBJ_FBSD_X64) $(OBJ_WIN_X64) $(OUT_DIR_AARCH64) $(OUT_DIR_AMD64) $(OUT_DIR_FBSD_AMD64) $(OUT_DIR_WIN_X64):
+ 	mkdir -p $@
+ 
+ # Fail the build if Linux .so files require GLIBCXX > 3.4.25 or GLIBC > 2.28

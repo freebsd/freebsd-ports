@@ -18,8 +18,9 @@ LIB_DEPENDS=	libexttextcat-2.0.so:textproc/libexttextcat \
 		libuu.so:converters/uulib
 RUN_DEPENDS=	${LOCALBASE}/etc/mime.types:misc/mime-support
 
-USES=		gmake iconv localbase:ldflags ncurses pkgconfig shebangfix \
+USES=		cpe gmake iconv localbase:ldflags ncurses pkgconfig shebangfix \
 		tar:xz
+CPE_VENDOR=	debian
 SHEBANG_FILES=	tools/*.pl
 
 GNU_CONFIGURE=	yes

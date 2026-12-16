@@ -1,5 +1,5 @@
 PORTNAME=	simplejpeg
-DISTVERSION=	1.9.0
+DISTVERSION=	1.10.1
 CATEGORIES=	graphics python
 JPEG_VERSION=	3.1.2
 MASTER_SITES=	PYPI:simplejpeg \
@@ -28,6 +28,7 @@ TEST_ENV=	${MAKE_ENV} \
 		PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR} \
 		PYTEST_ADDOPTS="-p no:black -p no:ruff -p no:mypy -p no:flake8 -p no:cov"
 TEST_WRKSRC=	${WRKSRC}/test
+TEST_ARGS=	--ignore=test_leaks.py # needs rssize, which isn't ported
 
 post-extract: # force cythonization because pre-cythonized _jpeg.c fails to compile
 	@${MKDIR} ${WRKSRC}/lib
@@ -37,6 +38,6 @@ post-extract: # force cythonization because pre-cythonized _jpeg.c fails to comp
 post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PYTHON_SITELIBDIR}/simplejpeg/_jpeg${PYTHON_TAG}.so
 
-# tests as of 1.9.0: 70 passed in 5.98s
+# tests as of 1.10.1: 109 passed, 20 skipped
 
 .include <bsd.port.mk>

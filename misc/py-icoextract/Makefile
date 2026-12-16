@@ -5,7 +5,7 @@ CATEGORIES=	misc
 MASTER_SITES=	GH
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Extract icons from Windows EXE and DLL files
 
 LICENSE=	MIT

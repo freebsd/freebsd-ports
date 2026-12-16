@@ -1,5 +1,5 @@
 PORTNAME=	yt-dlp
-DISTVERSION=	2026.08.19
+DISTVERSION=	2026.11.23
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}/releases/download/${DISTVERSION}/
 DISTNAME=	${PORTNAME}
@@ -25,7 +25,9 @@ BUILD_DEPENDS=	zip:archivers/zip \
 		${PY_DEPENDS}
 RUN_DEPENDS=	${PY_DEPENDS}
 
-USES=		gmake python shebangfix
+USES=		cpe gmake python shebangfix
+
+CPE_VENDOR=	yt-dlp_project
 
 SHEBANG_GLOB=	devscripts/*.py
 

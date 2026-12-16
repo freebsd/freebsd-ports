@@ -1,3 +1,12 @@
-stalwart-cli is the command line interface tool for managing a
-Stalwart Mail Server installation. It interacts with the server's
-JMAP-based administration API.
+stalwart-cli is a command line tool and interactive console for
+administering Stalwart Mail and Collaboration Server over its JMAP
+API.
+
+It fetches the server's schema on first use and derives every
+command, validation rule, form and view from it, so the same binary
+works with any compatible Stalwart release. Besides querying and
+changing settings, accounts and domains, it can export the live
+server state as a declarative plan and apply such plans again, which
+is useful for backups and for moving configuration between
+environments. The interactive console (stalwart-cli tui) also shows
+the dashboard, live tracing and delivery tests.

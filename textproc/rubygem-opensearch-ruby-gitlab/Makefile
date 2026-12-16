@@ -9,13 +9,16 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Ruby client for OpenSearch
 WWW=		https://github.com/opensearch-project/opensearch-ruby
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 RUN_DEPENDS=	rubygem-faraday-gitlab>=1.0<3:www/rubygem-faraday-gitlab \
 		rubygem-multi_json-gitlab>=1.0:devel/rubygem-multi_json-gitlab
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	amazon
+CPE_PRODUCT=	opensearch
+CPE_TARGET_SW=	ruby
 
 NO_ARCH=	yes
 

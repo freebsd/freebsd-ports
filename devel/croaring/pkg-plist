@@ -11,7 +11,6 @@ include/roaring/memory.h
 include/roaring/roaring_types.h
 include/roaring/misc/configreport.h
 include/roaring/roaring_version.h
-include/roaring/portability.h.orig
 include/roaring/containers/run.h
 include/roaring/containers/mixed_andnot.h
 include/roaring/containers/mixed_xor.h
@@ -32,7 +31,7 @@ include/roaring/isadetection.h
 include/roaring/array_util.h
 include/roaring/utilasm.h
 lib/libroaring.so.%%DISTVERSION%%
-lib/libroaring.so.28
+lib/libroaring.so.32
 lib/libroaring.so
 lib/cmake/roaring/roaring-config-version.cmake
 lib/cmake/roaring/roaring-config.cmake

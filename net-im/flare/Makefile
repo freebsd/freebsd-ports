@@ -1,5 +1,5 @@
 PORTNAME=	flare
-DISTVERSION=	0.22.2
+DISTVERSION=	0.22.8
 PORTREVISION=	1
 CATEGORIES=	net-im
 
@@ -27,6 +27,8 @@ GLIB_SCHEMAS=	de.schmidhuberj.Flare.gschema.xml
 CARGO_BUILD=	no
 CARGO_INSTALL=	no
 CARGO_TEST=	no
+
+PORTSCOUT=	limit:^0\.
 
 OPTIONS_DEFINE=		FEEDBACK SPELLCHECK
 FEEDBACK_DESC=		for vibrating notifications

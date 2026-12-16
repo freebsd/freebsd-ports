@@ -1,8 +1,7 @@
 PORTNAME=	libceed
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.12.0-763
-DISTVERSIONSUFFIX=	-ge3ae47f6
-CATEGORIES=	math # machine-learning
+DISTVERSION=	1.1.2
+CATEGORIES=	math
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	CEED Library: Code for Efficient Extensible Discretizations
@@ -18,13 +17,17 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	CEED
 GH_PROJECT=	libCEED
 
-CFLAGS+=	-fPIC # https://github.com/CEED/libCEED/issues/1706
+CFLAGS+=	-fPIC # the project expects this
+CXXFLAGS+=	-fPIC # the project expects this
+FFLAGS+=	-cpp # needed for the Fortran tests that use the SOURCE_DIR macro
 
-TEST_TARGET=	test # tests fail, see https://github.com/CEED/libCEED/issues/1705
+TEST_TARGET=	test
 
 BINARY_ALIAS=	python3=${PYTHON_CMD}
 
 post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libceed.so
+
+# tests as of 1.1.0: ok
 
 .include <bsd.port.mk>

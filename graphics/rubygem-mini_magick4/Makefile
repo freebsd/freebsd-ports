@@ -1,6 +1,6 @@
 PORTNAME=	mini_magick
 PORTVERSION=	4.13.2
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	graphics rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	4
@@ -12,9 +12,12 @@ WWW=		https://github.com/minimagick/minimagick
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/MIT-LICENSE
 
-USES=		gem magick
+USES=		cpe gem magick
 
 NO_ARCH=	yes
+
+CPE_VENDOR=	minimagick_project
+CPE_PRODUCT=	minimagick
 
 PORTSCOUT=	limit:^4\.
 

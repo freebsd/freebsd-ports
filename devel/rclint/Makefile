@@ -4,7 +4,7 @@ CATEGORIES=	devel textproc python
 MASTER_SITES=	http://www.bayofrum.net/dist/rclint/	\
 		LOCAL/crees/
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Checks rc scripts for style and common errors
 WWW=		https://github.com/crees/rclint
 

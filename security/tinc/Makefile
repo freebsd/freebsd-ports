@@ -1,6 +1,6 @@
 PORTNAME=	tinc
 PORTVERSION=	1.0.37
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	security net-vpn
 MASTER_SITES=	https://www.tinc-vpn.org/packages/ \
 		http://www.tinc-vpn.org/packages/
@@ -9,7 +9,7 @@ MAINTAINER=	dinoex@FreeBSD.org
 COMMENT=	Virtual Private Network (VPN) daemon
 WWW=		https://www.tinc-vpn.org/
 
-LICENSE=	GPLv3
+LICENSE=	GPLv3+
 
 LIB_DEPENDS=	liblzo2.so:archivers/lzo2
 

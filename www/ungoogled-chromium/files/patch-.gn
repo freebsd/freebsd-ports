@@ -1,0 +1,11 @@
+--- .gn.orig	2026-11-30 23:13:45 UTC
++++ .gn
+@@ -12,7 +12,7 @@ buildconfig = "//build/config/BUILDCONFIG.gn"
+ buildconfig = "//build/config/BUILDCONFIG.gn"
+ 
+ # The hermetic Python interpreter to use by default.
+-script_executable = "//third_party/cpython3/host/bin/python3"
++script_executable = "python3"
+ 
+ # These arguments override the default values for items in a declare_args
+ # block. "gn args" in turn can override these.

@@ -1,5 +1,5 @@
 PORTNAME=	bullet_train-themes
-PORTVERSION=	1.45.1
+PORTVERSION=	1.46.0
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 

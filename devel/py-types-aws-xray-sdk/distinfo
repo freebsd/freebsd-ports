@@ -1,3 +1,3 @@
-TIMESTAMP = 1789015856
-SHA256 (types_aws_xray_sdk-2.15.0.20260518.tar.gz) = cab6bb8cf1169bd0cb4fb80e6ab4f04a4335268f087d3284e521cc0085209022
-SIZE (types_aws_xray_sdk-2.15.0.20260518.tar.gz) = 24652
+TIMESTAMP = 1796904067
+SHA256 (types_aws_xray_sdk-2.16.0.20261204.tar.gz) = 517f788ee0da8943e23c94b804812f62dbc2c416b2ad66ee96a1140d7d2e70e9
+SIZE (types_aws_xray_sdk-2.16.0.20261204.tar.gz) = 25099

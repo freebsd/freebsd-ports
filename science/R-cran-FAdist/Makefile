@@ -6,9 +6,9 @@ DISTNAME=	${PORTNAME}_${PORTVERSION}
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Probability distributions that are sometimes useful in hydrology
-WWW=		https://cran.r-project.org/web/packages/FAdist/index.html
+WWW=		https://cran.r-project.org/package=FAdist
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 USES=		cran:auto-plist
 

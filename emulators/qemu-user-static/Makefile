@@ -1,9 +1,12 @@
 PORTNAME=	qemu
 PORTVERSION=	3.1.0
-PORTREVISION=	16
+PORTREVISION=	18
 CATEGORIES=	emulators
 PKGNAMESUFFIX=	-user-static
 DIST_SUBDIR=	qemu/${PORTVERSION}
+
+PATCH_SITES=	https://github.com/qemu/qemu/commit/
+PATCHFILES=	5ca156cfde0f3821f15988619e51cf3cda99aaa6.patch:-p1
 
 MAINTAINER=	emulation@FreeBSD.org
 COMMENT=	QEMU CPU Emulator (github bsd-user branch)
@@ -12,7 +15,7 @@ WWW=		https://www.qemu.org/
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-ONLY_FOR_ARCHS=		amd64 powerpc powerpc64
+ONLY_FOR_ARCHS=		amd64 powerpc powerpc64 powerpc64le
 CONFLICTS_INSTALL=	qemu-user-static-devel
 
 USES=		bison compiler:c11 cpe elfctl gmake perl5 pkgconfig python:build
@@ -41,7 +44,7 @@ CONFIGURE_ARGS+=	--extra-cflags=-I${LOCALBASE}/include
 CONFIGURE_ARGS+=	--disable-libssh2
 
 QEMU_TARGETS=		i386-bsd-user sparc-bsd-user arm-bsd-user mips-bsd-user mipsel-bsd-user ppc-bsd-user
-.if ${ARCH} == "amd64" || ${ARCH} == "powerpc64"
+.if ${ARCH} == "amd64" || ${ARCH:Mpowerpc64*}
 QEMU_TARGETS+=		x86_64-bsd-user riscv64-bsd-user sparc64-bsd-user mips64-bsd-user mips64el-bsd-user ppc64-bsd-user aarch64-bsd-user
 PLIST_SUB+=	64BIT=""
 .else
@@ -68,7 +71,7 @@ CONFIGURE_ARGS+=	--prefix=${PREFIX} --cc=${CC} --enable-docs \
 	--disable-capstone \
 	--extra-cflags=-I${WRKSRC}\ -I${LOCALBASE}/include\ -DPREFIX=\\\"\"${PREFIX}\\\"\"
 
-QEMU_ARCH=	${ARCH:C/amd64/x86_64/:C/powerpc/ppc/}
+QEMU_ARCH=	${ARCH:C/amd64/x86_64/:C/powerpc64.*/ppc64/:C/powerpc/ppc/}
 MAKE_ARGS+=	ARCH=${QEMU_ARCH}
 
 post-install:

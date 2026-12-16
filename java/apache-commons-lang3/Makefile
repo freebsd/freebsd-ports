@@ -12,7 +12,9 @@ WWW=		https://commons.apache.org/proper/commons-lang/
 
 LICENSE=	APACHE20
 
-USES=		java
+USES=		cpe java
+CPE_VENDOR=	apache
+CPE_PRODUCT=	commons_lang
 
 WRKSRC=		${WRKDIR}/${PORTNAME}-${PORTVERSION}
 

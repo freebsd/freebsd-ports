@@ -1,0 +1,12 @@
+--- bin/data-prepper.orig	2026-12-10 21:44:46 UTC
++++ bin/data-prepper
+@@ -31,9 +31,6 @@ DATA_PREPPER_CLASSPATH="$DATA_PREPPER_HOME/lib/*"
+ DATA_PREPPER_BIN=$(dirname "$(readlink -f "$0")")
+ DATA_PREPPER_HOME=`readlink -f "$DATA_PREPPER_BIN/.."`
+ DATA_PREPPER_CLASSPATH="$DATA_PREPPER_HOME/lib/*"
+-OPENJDK=$(ls -1 $DATA_PREPPER_HOME/openjdk/ 2>/dev/null)
+-
+-export JAVA_HOME=$DATA_PREPPER_HOME/openjdk/$OPENJDK
+ echo "JAVA_HOME is set to $JAVA_HOME"
+ export PATH=$JAVA_HOME/bin:$PATH
+ 

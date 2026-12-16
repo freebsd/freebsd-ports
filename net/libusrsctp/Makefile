@@ -9,14 +9,18 @@ WWW=		https://github.com/sctplab/usrsctp
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
-USES=		cmake
+USES=		cmake cpe
 USE_LDCONFIG=	yes
+
+CPE_VENDOR=	usrsctp_project
+CPE_PRODUCT=	usrsctp
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	sctplab
 GH_PROJECT=	usrsctp
 
 CMAKE_ON=	BUILD_SHARED_LIBS
+CMAKE_ARGS=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5 # CMake 4.5 compatibility, see https://github.com/sctplab/usrsctp/issues/752
 
 PLIST_FILES=	include/usrsctp.h \
 		lib/libusrsctp.so \

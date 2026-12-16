@@ -25,12 +25,13 @@ _COMMON_DISTS=		3d base charts connectivity datavis3d declarative \
 			imageformats location multimedia networkauth quick3d \
 			quicktimeline remoteobjects scxml sensors serialbus \
 			serialport speech svg tools translations virtualkeyboard \
-			wayland webchannel webengine websockets webview
+			wayland webchannel websockets webview
 _QT5_DISTS=		gamepad graphicaleffects quickcontrols quickcontrols2 \
 			script webglplugin x11extras xmlpatterns
 _QT6_DISTS=		5compat canvaspainter coap doc graphs grpc httpserver \
 			languageserver lottie mqtt openapi positioning \
-			quick3dphysics quickeffectmaker shadertools tasktree
+			quick3dphysics quickeffectmaker shadertools tasktree \
+			webengine
 _QT_DISTS=		${_COMMON_DISTS} \
 			${_QT${_QT_VER}_DISTS}
 
@@ -83,19 +84,25 @@ _QT5_MASTER_SITES=		${MASTER_SITE_QT}
 _QT5_MASTER_SITE_SUBDIR=	official_releases/qt/${_QT_VERSION:R}/${_QT_VERSION}/submodules/
 # Qt6 specific master sites
 _QT6_MASTER_SITES=		${MASTER_SITE_QT}
-_QT6_MASTER_SITE_SUBDIR=	${_QT6_RELEASE_TYPE}_releases/qt/${_QT_VERSION:R}/${_QT_VERSION}/submodules
 # devel/qt6-openapi needs an offline archive of the maven deps
 # which we supply locally.
 .  if ${_QT_DIST} == openapi && !defined(QTOPENAPI_MAINTAINER_MODE)
 _QT6_MASTER_SITES+=		LOCAL/kde/KDE/Qt/${_QT_VERSION}:maven
 .  endif
+# www/qt6-webengine (and print/qt6-pdf) may ship a mid-cycle Chromium
+# security rollup tarball hosted locally.
+.  if ${_QT_DIST} == webengine && defined(SECURITY_ROLLUP_REV)
+_QT6_MASTER_SITES+=		LOCAL/kde/KDE/Qt/qtwebengine/${QT6_WEBENGINE_VERSION}:rollup
+.  endif
+# As of Qt 6.12.0, QtWebEngine is a separate project
+.  if ${_QT_DIST} == webengine
+_QT6_MASTER_SITE_SUBDIR=        ${_QT6_WEBENGINE_RELEASE_TYPE}_releases/qtwebengine/${QT6_WEBENGINE_VERSION:R}/${QT6_WEBENGINE_VERSION}/src
+.  else
+_QT6_MASTER_SITE_SUBDIR=	${_QT6_RELEASE_TYPE}_releases/qt/${_QT_VERSION:R}/${_QT_VERSION}/submodules
+.  endif
 
 # Qt5 specific distnames
-.  if ${_QT_DIST} == webengine
-_QT5_DISTNAME=			${_QT_DIST:S,^,qt,:S,$,-everywhere-opensource-src-${DISTVERSION},}
-.  else
 _QT5_DISTNAME=			${_QT_DIST:S,^,qt,:S,$,-everywhere-src-${DISTVERSION},}
-.  endif
 _QT5_DISTNAME_kde=		${_QT_DIST:S,^,kde-qt,:S,$,-${DISTVERSION},}
 # Qt6 specific distnames
 _QT6_DISTNAME=			${_QT_DIST:S,^,qt,:S,$,-everywhere-src-${DISTVERSION},}
@@ -115,7 +122,16 @@ DISTFILES=			${DISTNAME:S,$,${EXTRACT_SUFX},}
 DISTFILES+=			${DISTNAME:S|everywhere-src|maven-deps|:S|$|${EXTRACT_SUFX}|}:maven
 .    endif
 .  endif
+.  if ${_QT_DIST} == webengine
+DIST_SUBDIR=			KDE/Qt/qtwebengine
+.    if defined(SECURITY_ROLLUP_REV)
+SECURITY_ROLLUP_DISTFILE=	${DISTNAME:S|everywhere-src|security-rollup|:S|$|-${SECURITY_ROLLUP_REV}${EXTRACT_SUFX}|}
+DISTFILES+=			${SECURITY_ROLLUP_DISTFILE}:rollup
+EXTRACT_ONLY=			${DISTNAME:S,$,${EXTRACT_SUFX},}
+.    endif
+.  else
 DIST_SUBDIR=			KDE/Qt/${_QT_VERSION}
+.  endif
 
 .  if ${_QT_VER:M5}
 # KDE maintains a repository with a patched Qt5 distribution.
@@ -150,12 +166,6 @@ _KDE_translations=	0
 _KDE_virtualkeyboard=	0
 _KDE_wayland=		55
 _KDE_webchannel=	3
-# We track the 5.15 branch for www/qt5-webengine to make it easier to
-# stay on top of Chromium security patches.
-_KDE_webengine=			0
-_KDE_webengine_BRANCH=		5.15
-_KDE_webengine_ORIGIN_TAG=	v5.15.19-lts
-_KDE_webengine_VERSION=		5.15.19
 _KDE_webglplugin=	0
 _KDE_websockets=	2
 _KDE_webview=		0
@@ -317,8 +327,13 @@ QMAKE_ARGS+=		QT_CONFIG+="${QT_CONFIG:N-*:O:u}"
 QMAKE_ARGS+=		QT_CONFIG-="${QT_CONFIG:M-*:O:u:C/^-//}"
 .  endif
 
+.  if ${_QT_DIST} == webengine
+PLIST_SUB+=		SHORTVER=${QT6_WEBENGINE_VERSION:R} \
+			FULLVER=${QT6_WEBENGINE_VERSION:C/-.*//}
+.  else
 PLIST_SUB+=		SHORTVER=${_QT_VERSION:R} \
 			FULLVER=${_QT_VERSION:C/-.*//}
+.  endif
 .  if defined(WITH_DEBUG)
 PLIST_SUB+=		DEBUG="" \
 			NO_DEBUG="@comment "
@@ -326,7 +341,6 @@ PLIST_SUB+=		DEBUG="" \
 PLIST_SUB+=		DEBUG="@comment " \
 			NO_DEBUG=""
 .  endif
-
 # Handle additional PLIST directories, which should only be used for Qt-dist ports.
 .  for dir in ETC
 # Export QT_ETCDIR.

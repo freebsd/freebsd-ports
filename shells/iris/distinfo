@@ -1,5 +1,5 @@
-TIMESTAMP = 1788567225
-SHA256 (go/shells_iris/iris-v0.7.0/v0.7.0.mod) = 8b9289f8e910d83de0ede000c09898781e1356616803811cb3f53e2e143ced24
-SIZE (go/shells_iris/iris-v0.7.0/v0.7.0.mod) = 2705
-SHA256 (go/shells_iris/iris-v0.7.0/v0.7.0.zip) = 5e813c16c65dc05ca81c6bed509c06a5d4ce1d4eb972e7832b21440b9975db78
-SIZE (go/shells_iris/iris-v0.7.0/v0.7.0.zip) = 858103
+TIMESTAMP = 1797051550
+SHA256 (go/shells_iris/iris-v0.8.3/v0.8.3.mod) = 35c24f97c1445c18d736c38b53c71c53cddffa0290e949f325d2d5769ebe2e5e
+SIZE (go/shells_iris/iris-v0.8.3/v0.8.3.mod) = 2741
+SHA256 (go/shells_iris/iris-v0.8.3/v0.8.3.zip) = 228ef3089c276106c9a557e3c9a176bbd1ffe3cfffe909d6d124a64d03fd87f1
+SIZE (go/shells_iris/iris-v0.8.3/v0.8.3.zip) = 970152

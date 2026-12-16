@@ -1,6 +1,6 @@
---- crates/zed/src/main.rs.orig	2026-09-09 15:43:20 UTC
+--- crates/zed/src/main.rs.orig	2026-11-25 15:48:16 UTC
 +++ crates/zed/src/main.rs
-@@ -21,6 +21,7 @@ use collections::HashMap;
+@@ -22,6 +22,7 @@ use collections::HashMap;
  use client::{Client, ProxySettings, RefreshLlmTokenListener, UserStore, parse_zed_link};
  use collab_ui::channel_view::ChannelView;
  use collections::HashMap;
@@ -8,8 +8,8 @@
  use crashes::InitCrashHandler;
  use db::kvp::{GlobalKeyValueStore, KeyValueStore};
  use editor::Editor;
-@@ -77,7 +78,10 @@ use zed::{
-     handle_keymap_file_changes, initialize_workspace, open_paths_with_positions,
+@@ -87,7 +88,10 @@ use zed::{
+     open_paths_with_positions,
  };
  
 +#[cfg(not(target_os = "freebsd"))]
@@ -19,7 +19,7 @@
  
  #[cfg(feature = "mimalloc")]
  #[global_allocator]
-@@ -219,6 +223,7 @@ fn main() {
+@@ -231,6 +235,7 @@ fn main() {
      }
  
      // `zed --crash-handler` Makes zed operate in minidump crash handler mode
@@ -27,7 +27,7 @@
      if let Some(socket) = &args.crash_handler {
          crashes::crash_server(socket.as_path(), paths::logs_dir().clone());
          return;
-@@ -382,6 +387,7 @@ fn main() {
+@@ -398,6 +403,7 @@ fn main() {
      let should_install_crash_handler =
          client::telemetry::should_install_crash_handler(*release_channel::RELEASE_CHANNEL);
  
@@ -35,7 +35,7 @@
      let crash_handler = if should_install_crash_handler {
          Some(
              app.background_executor().spawn(crashes::init(
-@@ -604,6 +610,7 @@ fn main() {
+@@ -620,6 +626,7 @@ fn main() {
              let telemetry = telemetry.clone();
              move |_, evt: &client::user::Event, cx| match evt {
                  client::user::Event::PrivateUserInfoUpdated => {
@@ -43,7 +43,7 @@
                      if let Some(crash_client) = cx.try_global::<CrashHandler>() {
                          crashes::set_user_info(
                              &crash_client.0,
-@@ -653,6 +660,7 @@ fn main() {
+@@ -670,6 +677,7 @@ fn main() {
          auto_update::init(client.clone(), cx);
          dap_adapters::init(cx);
          auto_update_ui::init(cx);
@@ -51,7 +51,7 @@
          reliability::init(client.clone(), app_state.workspace_store.clone(), cx);
          extension_host::init(
              extension_host_proxy.clone(),
-@@ -722,7 +730,7 @@ fn main() {
+@@ -737,7 +745,7 @@ fn main() {
          dev_container::init(cx);
  
          load_embedded_fonts(cx);
@@ -60,7 +60,7 @@
          prewarm_fonts(cx);
  
          editor::init(cx);
-@@ -850,6 +858,7 @@ fn main() {
+@@ -867,6 +875,7 @@ fn main() {
          let menus = app_menus(cx);
          cx.set_menus(menus);
  
@@ -68,7 +68,7 @@
          if let Some(mut crash_handler) = crash_handler {
              let crash_handler2 = block_on(poll_once(&mut crash_handler));
              match crash_handler2 {
-@@ -1843,7 +1852,7 @@ fn load_embedded_fonts(cx: &App) {
+@@ -2322,7 +2331,7 @@ fn load_embedded_fonts(cx: &App) {
          .unwrap();
  }
  

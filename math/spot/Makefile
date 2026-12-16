@@ -1,5 +1,5 @@
 PORTNAME=	spot
-DISTVERSION=	2.16
+DISTVERSION=	2.17.2
 CATEGORIES=	math
 MASTER_SITES=	http://www.lrde.epita.fr/dload/${PORTNAME}/
 
@@ -38,13 +38,13 @@ post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/*.so
 
 # ============================================================================
-# Testsuite summary for spot 2.15.1
+# Testsuite summary for spot 2.17.2
 # ============================================================================
-# TOTAL: 213
-# PASS:  192
-# SKIP:  21
+# TOTAL: 220
+# PASS:  199
+# SKIP:  20
 # XFAIL: 0
-# FAIL:  0
+# FAIL:  1
 # XPASS: 0
 # ERROR: 0
 

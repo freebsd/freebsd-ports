@@ -12,8 +12,10 @@ WWW=		https://ckeditor.com
 
 LICENSE=	MIT
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	autoplist distutils
+CPE_PRODUCT=	ckeditor
+CPE_VERSION=	${PORTVERSION:R}
 
 NO_ARCH=	yes
 

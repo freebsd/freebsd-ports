@@ -1,5 +1,5 @@
 PORTNAME=	snort
-DISTVERSION=	3.12.2.0
+DISTVERSION=	3.13.3.0
 PORTEPOCH=	1
 CATEGORIES=	security
 PKGNAMESUFFIX=	3
@@ -9,13 +9,13 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Lightweight network intrusion detection system
 WWW=		https://www.snort.org/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libdaq.so:net/libdaq \
 		libdnet.so:net/libdnet \
 		libhwloc.so:devel/hwloc2 \
-		libpcap.so:net/libpcap \
+		libpcap.so.1:net/libpcap \
 		libpcre2-8.so:devel/pcre2 \
 		libuuid.so:misc/libuuid
 
@@ -53,8 +53,6 @@ DEBUG_CMAKE_BOOL=		ENABLE_COREFILES ENABLE_GDB
 DOCS_CMAKE_BOOL=		MAKE_HTML_DOC MAKE_PDF_DOC MAKE_TEXT_DOC
 FLATBUFFERS_LIB_DEPENDS=	libflatbuffers.so:devel/flatbuffers
 HYPERSCAN_LIB_DEPENDS=		libhs.so:devel/hyperscan
-HYPERSCAN_PLIST_SUB=		HYPERSCAN=""
-HYPERSCAN_PLIST_SUB_OFF=	HYPERSCAN="@comment "
 LARGEPCAP_CMAKE_BOOL=		ENABLE_LARGE_PCAP
 LIBUNWIND_LIB_DEPENDS=		libunwind.so:devel/libunwind
 LIBUNWIND_CMAKE_BOOL=		ENABLE_LIBUNWIND

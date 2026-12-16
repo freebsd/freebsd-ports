@@ -1,0 +1,4 @@
+bin/dps8
+bin/prt2pdf
+bin/punutil
+%%PORTDOCS%%%%DOCSDIR%%/dps8m-omnibus.pdf

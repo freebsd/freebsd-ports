@@ -1,5 +1,5 @@
 PORTNAME=	minder
-DISTVERSION=	2.0.9
+DISTVERSION=	3.0.0
 CATEGORIES=	graphics
 # avoid PKGBASE collision with net-p2p/minder
 PKGNAMESUFFIX=	-app
@@ -16,6 +16,8 @@ LIB_DEPENDS=	libgee-0.8.so:devel/libgee \
 		libgranite-7.so:x11-toolkits/granite7 \
 		libgraphene-1.0.so:graphics/graphene \
 		libjson-glib-1.0.so:devel/json-glib \
+		liblasem-0.6.so:textproc/lasem \
+		libwebkitgtk-6.0.so:www/webkit2-gtk@60 \
 		libwebp.so:graphics/webp
 
 USES=		desktop-file-utils gettext-tools:build gnome libarchive \
@@ -24,8 +26,9 @@ USES=		desktop-file-utils gettext-tools:build gnome libarchive \
 USE_GITHUB=	yes
 GH_ACCOUNT=	phase1geo
 GH_PROJECT=	Minder
-USE_GNOME=	cairo gdkpixbuf glib20 gtk40 gtksourceview5 libxml2 pango
-GLIB_SCHEMAS=	com.github.phase1geo.minder.gschema.xml
+USE_GNOME=	cairo gdkpixbuf glib20 gtk40 gtksourceview5 librsvg2 libxml2 \
+		pango
+GLIB_SCHEMAS=	io.github.phase1geo.minder.gschema.xml
 SHEBANG_FILES=	meson/post_install.py
 
 PORTDOCS=	README.md
@@ -33,7 +36,7 @@ PORTDOCS=	README.md
 OPTIONS_DEFINE=	DOCS
 
 post-install:
-	@${RLN} ${STAGEDIR}${PREFIX}/bin/com.github.phase1geo.minder ${STAGEDIR}${PREFIX}/bin/${PORTNAME}
+	@${RLN} ${STAGEDIR}${PREFIX}/bin/io.github.phase1geo.minder ${STAGEDIR}${PREFIX}/bin/${PORTNAME}
 
 post-install-DOCS-on:
 	${MKDIR} ${STAGEDIR}${DOCSDIR}

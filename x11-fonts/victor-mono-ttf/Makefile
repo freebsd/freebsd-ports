@@ -6,7 +6,7 @@ MASTER_SITES=	https://github.com/rubjo/victor-mono/raw/${DISTVERSIONFULL}/public
 PKGNAMESUFFIX=	-ttf
 DISTNAME=	VictorMonoAll
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Programming font with cursive italics and ligatures
 WWW=		https://rubjo.github.io/victor-mono/
 

@@ -1,6 +1,6 @@
---- v8/src/sandbox/sandbox.cc.orig	2026-08-31 10:59:09 UTC
+--- v8/src/sandbox/sandbox.cc.orig	2026-11-19 12:25:27 UTC
 +++ v8/src/sandbox/sandbox.cc
-@@ -273,7 +273,7 @@ static Address DetermineAddressSpaceLimit() {
+@@ -279,7 +279,7 @@ static Address DetermineAddressSpaceLimit() {
    }
  #endif  // V8_TARGET_ARCH_X64
  

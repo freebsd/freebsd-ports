@@ -1,6 +1,7 @@
 PORTNAME=	please
 DISTVERSIONPREFIX=	v
-DISTVERSION=	17.33.0
+DISTVERSION=	17.37.0
+PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	https://raw.githubusercontent.com/thought-machine/please/${DISTVERSIONFULL}/
 DISTFILES=	go.mod
@@ -10,7 +11,7 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	High-performance extensible build system for reproducible builds
 WWW=		https://please.build/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 NOT_FOR_ARCHS=	armv7 i386

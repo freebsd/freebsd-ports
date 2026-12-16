@@ -1,5 +1,5 @@
 PORTNAME=	bsdadminscripts2
-PORTVERSION=	0.5.2
+PORTVERSION=	0.5.3
 CATEGORIES=	ports-mgmt
 
 MAINTAINER=	sunpoet@FreeBSD.org

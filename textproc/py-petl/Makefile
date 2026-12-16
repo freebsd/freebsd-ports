@@ -1,11 +1,11 @@
 PORTNAME=	petl
-PORTVERSION=	1.7.25
+PORTVERSION=	1.8.2
 CATEGORIES=	textproc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	sunpoet@FreeBSD.org
-COMMENT=	Extract, transform and load tables of data
+COMMENT=	Python package for extracting, transforming and loading tables of data
 WWW=		https://github.com/petl-developers/petl
 
 LICENSE=	MIT
@@ -38,7 +38,7 @@ XPATH_DESC=	XPath support
 WHOOSH_DESC=	Whoosh support
 
 AVRO_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}fastavro>=0.24.0:textproc/py-fastavro@${PY_FLAVOR}
-DB_RUN_DEPENDS=		${PYTHON_PKGNAMEPREFIX}sqlalchemy14>=1.3.6<2.0:databases/py-sqlalchemy14@${PY_FLAVOR}
+DB_RUN_DEPENDS=		${PYTHON_PKGNAMEPREFIX}sqlalchemy20>=1.3.6:databases/py-sqlalchemy20@${PY_FLAVOR}
 HDF5_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numexpr>=2.6.9:math/py-numexpr@${PY_FLAVOR} \
 			${PYTHON_PKGNAMEPREFIX}numpy>=1.16.4,1:math/py-numpy@${PY_FLAVOR} \
 			${PYTHON_PKGNAMEPREFIX}tables>=3.5.2:devel/py-tables@${PY_FLAVOR}

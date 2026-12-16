@@ -1,13 +1,13 @@
 PORTNAME=	xpra-html5
 DISTVERSIONPREFIX=	v
-DISTVERSION=	20
+DISTVERSION=	22.1
 CATEGORIES=	x11
 
 MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Browser-based client for x11/xpra
 WWW=		https://xpra.org/
 
-LICENSE=	MPL20
+LICENSE=	MPL-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	brotli:archivers/brotli

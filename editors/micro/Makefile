@@ -1,10 +1,10 @@
 PORTNAME=	micro
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2.0.15
-PORTREVISION=	10
+PORTREVISION=	14
 CATEGORIES=	editors
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Modern and intuitive terminal-based text editor
 WWW=		https://micro-editor.github.io/
 

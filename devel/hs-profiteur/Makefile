@@ -6,7 +6,7 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Treemap visualiser for GHC .prof files
 WWW=		https://github.com/jaspervdj/profiteur/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	ghc-9.8.4:lang/ghc98

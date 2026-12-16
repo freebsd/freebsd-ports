@@ -1,5 +1,6 @@
 PORTNAME=	zerotier
 DISTVERSION=	1.16.2
+PORTREVISION=	1
 CATEGORIES=	net
 
 PATCH_SITES+=	https://github.com/zerotier/zerotierone/commit/
@@ -17,9 +18,13 @@ LICENSE_FILE_MIT=	${WRKSRC}/ext/http-parser/LICENSE-MIT
 LICENSE_PERMS_BUSINESS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 BUILD_DEPENDS=	as:devel/binutils
+RUN_DEPENDS=	jq:textproc/jq
 
-USES=		gmake compiler:c++14-lang
+USES=		cpe gmake compiler:c++14-lang
 USE_RC_SUBR=	zerotier
+
+CPE_VENDOR=	${PORTNAME:tl}
+CPE_PRODUCT=	zerotierone
 
 USE_GITHUB=	yes
 GH_PROJECT=	ZeroTierOne

@@ -7,6 +7,7 @@ include/KF6/KCoreAddons/KBackup
 include/KF6/KCoreAddons/KCompositeJob
 include/KF6/KCoreAddons/KCoreAddons
 include/KF6/KCoreAddons/KDirWatch
+include/KF6/KCoreAddons/KFileDescriptor
 include/KF6/KCoreAddons/KFileSystemType
 include/KF6/KCoreAddons/KFileUtils
 include/KF6/KCoreAddons/KFormat
@@ -19,6 +20,7 @@ include/KF6/KCoreAddons/KLibexec
 include/KF6/KCoreAddons/KListOpenFilesJob
 include/KF6/KCoreAddons/KMacroExpander
 include/KF6/KCoreAddons/KMemoryInfo
+include/KF6/KCoreAddons/KNarrow
 include/KF6/KCoreAddons/KNetworkMounts
 include/KF6/KCoreAddons/KOSRelease
 include/KF6/KCoreAddons/KPluginFactory
@@ -27,6 +29,7 @@ include/KF6/KCoreAddons/KProcess
 include/KF6/KCoreAddons/KProcessList
 include/KF6/KCoreAddons/KRandom
 include/KF6/KCoreAddons/KRuntimePlatform
+include/KF6/KCoreAddons/KSafeStringError
 include/KF6/KCoreAddons/KSandbox
 include/KF6/KCoreAddons/KSharedDataCache
 include/KF6/KCoreAddons/KShell
@@ -44,6 +47,7 @@ include/KF6/KCoreAddons/kcoreaddons.h
 include/KF6/KCoreAddons/kcoreaddons_export.h
 include/KF6/KCoreAddons/kcoreaddons_version.h
 include/KF6/KCoreAddons/kdirwatch.h
+include/KF6/KCoreAddons/kfiledescriptor.h
 include/KF6/KCoreAddons/kfilesystemtype.h
 include/KF6/KCoreAddons/kfileutils.h
 include/KF6/KCoreAddons/kformat.h
@@ -56,6 +60,7 @@ include/KF6/KCoreAddons/klibexec.h
 include/KF6/KCoreAddons/klistopenfilesjob.h
 include/KF6/KCoreAddons/kmacroexpander.h
 include/KF6/KCoreAddons/kmemoryinfo.h
+include/KF6/KCoreAddons/knarrow.h
 include/KF6/KCoreAddons/knetworkmounts.h
 include/KF6/KCoreAddons/kosrelease.h
 include/KF6/KCoreAddons/kpluginfactory.h
@@ -64,6 +69,7 @@ include/KF6/KCoreAddons/kprocess.h
 include/KF6/KCoreAddons/kprocesslist.h
 include/KF6/KCoreAddons/krandom.h
 include/KF6/KCoreAddons/kruntimeplatform.h
+include/KF6/KCoreAddons/ksafestringerror.h
 include/KF6/KCoreAddons/ksandbox.h
 include/KF6/KCoreAddons/kshareddatacache.h
 include/KF6/KCoreAddons/kshell.h

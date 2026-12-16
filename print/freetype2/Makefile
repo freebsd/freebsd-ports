@@ -1,5 +1,6 @@
 PORTNAME=	freetype2
 DISTVERSION=	2.14.3
+PORTREVISION=	1
 CATEGORIES=	print
 MASTER_SITES=	SAVANNAH/${PORTNAME:S/2//} \
 		SF/freetype/${PORTNAME}/${DISTVERSION:C/^([0-9]+\.[0-9]+\.[0-9]+).*/\1/}/
@@ -7,7 +8,7 @@ DISTNAME=	${PORTNAME:S/2//}-${DISTVERSION}
 
 MAINTAINER=	desktop@FreeBSD.org
 COMMENT=	Free and portable TrueType font rendering engine
-WWW=		https://www.freetype.org/
+WWW=		https://freetype.org/
 
 LICENSE=	FTL GPLv2+
 LICENSE_COMB=	dual

@@ -1,6 +1,5 @@
 PORTNAME=	scikit-learn
-DISTVERSION=	1.9.0
-PORTREVISION=	1
+DISTVERSION=	1.9.1
 CATEGORIES=	science python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -21,7 +20,7 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}joblib>=1.3.0:devel/py-joblib@${PY_FLAVOR}
 RUN_DEPENDS:=	${BUILD_DEPENDS}
 BUILD_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}meson-python>=0.17.1:devel/meson-python@${PY_FLAVOR}
 
-USES=		fortran python localbase shebangfix
+USES=		cpe fortran python localbase shebangfix
 USE_PYTHON=	autoplist cython pep517 pytest
 
 TEST_ARGS=	sklearn

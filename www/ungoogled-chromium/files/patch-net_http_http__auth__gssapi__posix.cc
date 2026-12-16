@@ -1,6 +1,6 @@
---- net/http/http_auth_gssapi_posix.cc.orig	2026-04-15 11:25:12 UTC
+--- net/http/http_auth_gssapi_posix.cc.orig	2026-11-30 23:13:45 UTC
 +++ net/http/http_auth_gssapi_posix.cc
-@@ -364,7 +364,9 @@ base::NativeLibrary GSSAPISharedLibrary::LoadSharedLib
+@@ -383,7 +383,9 @@ base::NativeLibrary GSSAPISharedLibrary::LoadSharedLib
    } else {
  #if BUILDFLAG(IS_APPLE)
      library_names.emplace_back("/System/Library/Frameworks/GSS.framework/GSS");

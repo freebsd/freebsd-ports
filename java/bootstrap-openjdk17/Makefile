@@ -15,7 +15,10 @@ LICENSE=	GPLv2
 
 ONLY_FOR_ARCHS=	aarch64 amd64 i386 powerpc powerpc64 powerpc64le
 
-USES=		tar:xz
+USES=		cpe tar:xz
+CPE_VENDOR=	oracle
+CPE_PRODUCT=	openjdk
+CPE_VERSION=	${PORTVERSION:R:R}
 
 NO_BUILD=	yes
 PLIST_SUB=	JDK_ROOT=${JDK_ROOT}

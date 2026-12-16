@@ -1,6 +1,6 @@
 PORTNAME=	shaderc
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2026.4
+DISTVERSION=	2026.5
 CATEGORIES=	graphics devel
 
 MAINTAINER=	tagattie@FreeBSD.org
@@ -10,8 +10,8 @@ WWW=		https://github.com/google/shaderc
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	glslang>0:graphics/glslang \
-		spirv-tools>0:graphics/spirv-tools
+BUILD_DEPENDS=	spirv-tools>0:graphics/spirv-tools
+LIB_DEPENDS=	libglslang.so:graphics/glslang
 TEST_DEPENDS=	googletest>0:devel/googletest
 
 USES=		cmake:testing compiler:c++11-lib localbase:ldflags \
@@ -22,7 +22,7 @@ GH_ACCOUNT=	google
 # for GH_TAGNAME in GH_TUPLE
 # git clone --filter=blob:none --no-checkout --quiet https://github.com/KhronosGroup/SPIRV-Headers.git && git -C SPIRV-Headers describe <COMMIT_HASH>
 # for COMMIT_HASH see ${WRKSRC}/DEPS
-GH_TUPLE=	KhronosGroup:SPIRV-Headers:v1.202609.0:headers/third_party/spirv-headers
+GH_TUPLE=	KhronosGroup:SPIRV-Headers:v1.202609.0-16-gfb13794:headers/third_party/spirv-headers
 
 USE_LDCONFIG=	yes
 

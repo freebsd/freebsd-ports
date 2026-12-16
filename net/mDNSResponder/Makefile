@@ -1,5 +1,6 @@
 PORTNAME=	mDNSResponder
 PORTVERSION=	2881.120.11
+PORTREVISION=	1
 CATEGORIES?=	net dns
 MASTER_SITES=	https://opensource.apple.com/tarballs/mDNSResponder/ \
 		https://github.com/apple-oss-distributions/mDNSResponder/archive/
@@ -17,7 +18,11 @@ USES=		compiler:c11 cpe gmake
 ALL_TARGET=	all dnsextd
 BUILD_WRKSRC=	${WRKSRC}/mDNSPosix
 INSTALL_WRKSRC=	${WRKSRC}/mDNSPosix
-MAKE_ARGS=	LDCONFIG=${TRUE} LOCALBASE=${PREFIX} MAN_PATH=${PREFIX}/share/man STRIP=${STRIP_CMD} os=freebsd
+MAKE_ARGS=	LDCONFIG=${TRUE} \
+		LOCALBASE=${PREFIX} \
+		MAN_PATH=${PREFIX}/share/man \
+		STRIP=${STRIP_CMD} \
+		os=freebsd
 MAKE_JOBS_UNSAFE=	yes
 USE_LDCONFIG=	yes
 USE_RC_SUBR=	mdnsd mdnsresponderposix

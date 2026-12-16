@@ -15,7 +15,8 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 FLAVORS=	tiny x11
 FLAVOR?=	${FLAVORS:[1]}
 
-USES=		gmake iconv ncurses
+USES=		cpe gmake iconv ncurses
+CPE_VENDOR=	joseph_allen
 GNU_CONFIGURE=	yes
 CONFIGURE_ENV=	SPELL=aspell
 

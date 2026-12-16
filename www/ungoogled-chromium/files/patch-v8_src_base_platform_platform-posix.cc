@@ -1,6 +1,6 @@
---- v8/src/base/platform/platform-posix.cc.orig	2026-08-13 07:41:05 UTC
+--- v8/src/base/platform/platform-posix.cc.orig	2026-12-02 00:03:03 UTC
 +++ v8/src/base/platform/platform-posix.cc
-@@ -78,7 +78,7 @@
+@@ -77,7 +77,7 @@
  #include <sys/syscall.h>
  #endif
  
@@ -9,7 +9,7 @@
  #define MAP_ANONYMOUS MAP_ANON
  #endif
  
-@@ -359,8 +359,15 @@ void OS::SetRandomMmapSeed(int64_t seed) {
+@@ -370,8 +370,15 @@ void OS::SetRandomMmapSeed(int64_t seed) {
    }
  }
  
@@ -25,7 +25,7 @@
    uintptr_t raw_addr;
    {
      MutexGuard guard(rng_mutex.Pointer());
-@@ -457,6 +464,7 @@ void* OS::GetRandomMmapAddr() {
+@@ -469,6 +476,7 @@ void* OS::GetRandomMmapAddr() {
  #endif
    return reinterpret_cast<void*>(raw_addr);
  }
@@ -33,7 +33,7 @@
  
  // TODO(bbudge) Move Cygwin and Fuchsia stuff into platform-specific files.
  #if !V8_OS_CYGWIN && !V8_OS_FUCHSIA
-@@ -772,7 +780,7 @@ void OS::DestroySharedMemoryHandle(SharedMemoryHandle 
+@@ -784,7 +792,7 @@ bool OS::HasLazyCommits() {
  #if !V8_OS_ZOS
  // static
  bool OS::HasLazyCommits() {
@@ -42,7 +42,7 @@
    return true;
  #else
    // TODO(bbudge) Return true for all POSIX platforms.
-@@ -1423,7 +1431,7 @@ void Thread::SetThreadLocal(LocalStorageKey key, void*
+@@ -1427,7 +1435,7 @@ void Thread::SetThreadLocal(LocalStorageKey key, void*
  // keep this version in POSIX as most Linux-compatible derivatives will
  // support it. MacOS and FreeBSD are different here.
  #if !defined(V8_OS_FREEBSD) && !defined(V8_OS_DARWIN) && !defined(_AIX) && \
@@ -51,3 +51,48 @@
  
  namespace {
  #if DEBUG
+@@ -1489,19 +1497,13 @@ Stack::StackSlot Stack::ObtainCurrentThreadStackStart(
+   return stack_start;
+ #endif  // V8_OS_ZOS
+ }
++#endif  // !defined(V8_OS_FREEBSD) && !defined(V8_OS_DARWIN) &&
++        // !defined(_AIX) && !defined(V8_OS_SOLARIS)
+ 
+ // static
+ Stack::StackSlot Stack::ObtainCurrentThreadStackReservedLimit() {
+ #if V8_OS_ZOS
+   return nullptr;
+-#elif V8_OS_OPENBSD
+-  stack_t stack;
+-  int error = pthread_stackseg_np(pthread_self(), &stack);
+-  if (error) {
+-    DCHECK(MainThreadIsCurrentThread());
+-    return nullptr;
+-  }
+-  return stack.ss_sp;
+ #else
+ // For most libcs, pthread_getattr_np() returns the the stack reserved
+ // limit on the main thread, but musl only returns the current high-water
+@@ -1512,7 +1514,11 @@ Stack::StackSlot Stack::ObtainCurrentThreadStackReserv
+   if (syscall(__NR_gettid) == getpid()) return nullptr;
+ #endif
+   pthread_attr_t attr;
++#if V8_OS_BSD
++  int error = pthread_attr_init(&attr);
++#else
+   int error = pthread_getattr_np(pthread_self(), &attr);
++#endif
+   if (error) {
+     DCHECK(MainThreadIsCurrentThread());
+     return nullptr;
+@@ -1525,10 +1531,6 @@ Stack::StackSlot Stack::ObtainCurrentThreadStackReserv
+   return base;
+ #endif  // V8_OS_ZOS
+ }
+-
+-#endif  // !defined(V8_OS_FREEBSD) && !defined(V8_OS_DARWIN) &&
+-        // !defined(_AIX) && !defined(V8_OS_SOLARIS)
+-
+ 
+ 
+ // static

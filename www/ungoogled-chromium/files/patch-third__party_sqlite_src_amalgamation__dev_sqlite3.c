@@ -1,6 +1,6 @@
---- third_party/sqlite/src/amalgamation_dev/sqlite3.c.orig	2026-08-13 07:41:05 UTC
+--- third_party/sqlite/src/amalgamation_dev/sqlite3.c.orig	2026-11-30 23:13:46 UTC
 +++ third_party/sqlite/src/amalgamation_dev/sqlite3.c
-@@ -15161,7 +15161,7 @@ struct fts5_api {
+@@ -15335,7 +15335,7 @@ struct fts5_api {
  ** But _XOPEN_SOURCE define causes problems for Mac OS X, so omit
  ** it.
  */

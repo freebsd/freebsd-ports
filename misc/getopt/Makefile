@@ -1,5 +1,5 @@
 PORTNAME=	getopt
-PORTVERSION=	2.42.3
+PORTVERSION=	2.42.4
 CATEGORIES=	misc
 MASTER_SITES=	KERNEL_ORG/linux/utils/util-linux/v${PORTVERSION:R}/
 DISTNAME=	util-linux-${PORTVERSION}
@@ -11,7 +11,9 @@ WWW=		https://github.com/util-linux/util-linux
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		pkgconfig shebangfix tar:xz
+USES=		cpe pkgconfig shebangfix tar:xz
+CPE_VENDOR=	kernel
+CPE_PRODUCT=	util-linux
 
 CONFIGURE_ARGS=	--disable-asciidoc \
 		--disable-all-programs \

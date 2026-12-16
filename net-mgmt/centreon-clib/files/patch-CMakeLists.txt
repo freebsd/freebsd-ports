@@ -1,13 +1,31 @@
---- CMakeLists.txt.orig	2026-08-30 15:23:13 UTC
+--- CMakeLists.txt.orig	2024-10-30 15:32:39 UTC
 +++ CMakeLists.txt
-@@ -40,7 +40,9 @@ include(CheckLibraryExists)
+@@ -27,7 +27,7 @@ set(SCRIPT_DIR "${PROJECT_SOURCE_DIR}/script")
+ set(SCRIPT_DIR "${PROJECT_SOURCE_DIR}/script")
+ 
+ # Version.
+-set(CLIB_VERSION "${COLLECT_MAJOR}.${COLLECT_MINOR}.${COLLECT_PATCH}")
++set(CLIB_VERSION "24.10.0")
  
  # Include module to check existing libraries.
  include(CheckLibraryExists)
--include(${CMAKE_BINARY_DIR}/conan_paths.cmake)
-+if(EXISTS "${CMAKE_BINARY_DIR}/conan_paths.cmake")
-+  include(${CMAKE_BINARY_DIR}/conan_paths.cmake)
+@@ -110,6 +110,10 @@ endif()
+                   "be disabled.")
+ endif()
+ 
++if(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
++  find_package(fmt CONFIG REQUIRED)
 +endif()
- # Include module CTest if necessary.
- if (WITH_TESTING)
-   include(CTest)
++
+ # Set sources.
+ set(SOURCES
+     "${SRC_DIR}/library.cc"
+@@ -165,7 +169,7 @@ install(
+ # Install header files for devel.
+ install(
+   DIRECTORY "${INCLUDE_DIR}/"
+-  DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/centreon-clib"
++  DESTINATION "${CMAKE_INSTALL_PREFIX}/include/centreon-clib"
+   COMPONENT "development"
+   FILES_MATCHING
+   PATTERN "*.hh")

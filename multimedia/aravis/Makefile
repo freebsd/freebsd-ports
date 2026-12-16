@@ -1,5 +1,5 @@
 PORTNAME=	aravis
-DISTVERSION=	0.8.36
+DISTVERSION=	0.8.37
 CATEGORIES=	multimedia
 
 MAINTAINER=	ports@FreeBSD.org

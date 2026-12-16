@@ -7,8 +7,8 @@ not publish or support it as an Intel NVM Update Package.
 Sources
 -------
 
-* The FreeBSD nvmupdate64e 1.43.37.1a executable and Intel license files are
-  fetched unmodified from Intel's E610 v1.61 FreeBSD NVM Update Package.
+* The FreeBSD nvmupdate64e 1.44.38.3 executable and Intel license files are
+  fetched unmodified from Intel's E610 v1.70 FreeBSD NVM Update Package.
   Although that archive also contains E610 firmware, this port does not install
   any of it.
 * The I225 device 15F2 NVM 1.94 images and required EEPROM map are fetched
@@ -16,10 +16,10 @@ Sources
   that package inside its complete driver pack rather than as a standalone
   download, so an unchanged copy of the nested archive is hosted in the
   maintainer's FreeBSD distfile directory for use by the ports framework.
-* The I225-V device 15F3 NVM 1.89 images and I226-V, I226-LM, and I226-IT NVM
-  2.32 images are fetched unmodified from
-  BillyCurtis/Intel-I226-V-NVM-Firmware at commit
-  5fb02f3128f894fdeb47bea6450af872fb85ff45.  This is an unofficial,
+* The I225-V device 15F3 NVM 1.89 images, I226-V and I226-LM NVM 2.36
+  (1 MB) and 2.37 (2 MB) images, and I226-IT NVM 2.32 images are fetched
+  unmodified from BillyCurtis/Intel-I226-V-NVM-Firmware at commit
+  18098bb9a3f071ef27014b0db7313df83f9931f1.  This is an unofficial,
   unsupported GitHub mirror.  Intel's corresponding I226 NVM package is
   access-controlled in RDC.  FreeBSD does not vouch for the mirror's provenance
   or assert that it is authorized by Intel.

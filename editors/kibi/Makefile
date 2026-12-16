@@ -1,10 +1,10 @@
 PORTNAME=	kibi
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.3.1
-PORTREVISION=	8
+PORTREVISION=	10
 CATEGORIES=	editors
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Tiny text editor written in Rust
 WWW=		https://github.com/ilai-deutel/kibi
 

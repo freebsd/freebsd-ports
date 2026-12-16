@@ -1,5 +1,5 @@
 PORTNAME=	libmediainfo
-PORTVERSION=	26.05
+PORTVERSION=	26.10
 CATEGORIES=	multimedia
 MASTER_SITES=	https://mediaarea.net/download/binary/mediainfo/${PORTVERSION}/ \
 		LOCAL/sunpoet
@@ -17,7 +17,9 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libtinyxml2.so:textproc/tinyxml2 \
 		libzen.so:multimedia/libzen
 
-USES=		compiler:c++11-lang dos2unix libtool localbase pathfix pkgconfig tar:xz
+USES=		compiler:c++11-lang cpe dos2unix libtool localbase pathfix pkgconfig tar:xz
+CPE_VENDOR=	mediaarea
+CPE_PRODUCT=	mediainfo
 
 CONFIGURE_ARGS=	--enable-shared --enable-static --with-libcurl=${LOCALBASE}
 GNU_CONFIGURE=	yes

@@ -1,8 +1,8 @@
 PORTNAME=	sequoia-sq
-DISTVERSION=	1.4.0
+DISTVERSION=	1.5.1
 PORTREVISION=	1
 CATEGORIES=	security
-MASTER_SITES=	CRATESIO
+MASTER_SITES=	CRATESIO/${PORTNAME}/${DISTNAME}${CARGO_CRATE_EXT}
 # XXX Teach USES=cargo to have proper default
 DISTFILES=	${CARGO_DIST_SUBDIR}/${DISTNAME}${CARGO_CRATE_EXT}
 
@@ -16,7 +16,11 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 BUILD_DEPENDS=	capnp:devel/capnproto
 LIB_DEPENDS=	libnettle.so:security/nettle
 
-USES=	cargo llvm sqlite ssl
+USES=		cargo cpe llvm sqlite ssl
+CPE_VENDOR=	sequoia-pgp
+CPE_PRODUCT=	sequoia-openpgp
+CPE_TARGET_SW=	rust
+CPE_VERSION=	${CARGO_CRATES:Msequoia-openpgp-[0-9]*:C/^sequoia-openpgp-//}
 
 CARGO_ENV+=	ASSET_OUT_DIR=${CARGO_TARGET_DIR}
 

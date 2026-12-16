@@ -1,29 +1,29 @@
---- chrome/browser/ui/ui_features.cc.orig	2026-08-13 07:41:05 UTC
+--- chrome/browser/ui/ui_features.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/ui_features.cc
-@@ -102,7 +102,7 @@ bool IsWebuiRefresh2026Enabled() {
-          base::FeatureList::IsEnabled(kWebuiRefresh2026);
+@@ -90,7 +90,7 @@ BASE_FEATURE(kKeyboardLockHeldEscExitsTabFullscreen,
+ BASE_FEATURE(kKeyboardLockHeldEscExitsTabFullscreen,
+              base::FEATURE_ENABLED_BY_DEFAULT);
+ 
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+ // Gives browser windows of non-default profiles their own identity for the
+ // desktop environment: the X11 WM_CLASS res_name and the Wayland app_id are set
+ // to a per-profile desktop entry ID (e.g. "google-chrome-Profile_1"), so the
+@@ -214,7 +214,7 @@ bool ShouldUseActionsForBrowserCommands() {
+          base::FeatureList::IsEnabled(kAppMenuGlowUp);
  }
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  BASE_FEATURE(kDseIntegrity, base::FEATURE_ENABLED_BY_DEFAULT);
- // Enables the feature to remove the last confirmation dialog when relaunching
- // to update Chrome.
-@@ -325,7 +325,7 @@ BASE_FEATURE(kManagedProfileRequiredInterstitial,
- BASE_FEATURE(kViewsJSAppModalDialog, base::FEATURE_DISABLED_BY_DEFAULT);
- #endif
  
--#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
- BASE_FEATURE(kUsePortalAccentColor, base::FEATURE_ENABLED_BY_DEFAULT);
- #endif
+ // Enables the dialog shown when user feedback is disabled.
+@@ -429,7 +429,7 @@ BASE_FEATURE(kNonMilestoneUpdateToast, base::FEATURE_E
  
-@@ -433,7 +433,7 @@ bool IsBookmarkTabGroupConversionEnabled() {
-   return base::FeatureList::IsEnabled(kBookmarkTabGroupConversion);
- }
+ BASE_FEATURE(kNonMilestoneUpdateToast, base::FEATURE_ENABLED_BY_DEFAULT);
  
 -#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- BASE_FEATURE(kSessionRestoreInfobar, base::FEATURE_DISABLED_BY_DEFAULT);
+ BASE_FEATURE(kRespectShouldTriggerSessionRestoreOnDesktop,
+              base::FEATURE_ENABLED_BY_DEFAULT);
  
- BASE_FEATURE_PARAM(bool,

@@ -1,7 +1,7 @@
-TIMESTAMP = 1783398635
-SHA256 (xrdp/neutrinolabs-xrdp-v0.10.80.b20260702-3af31df3_GH0.tar.gz) = 8487d7f8b901a2ce64d8414981e866893ba2e890d45bd179f158e62d740e8b25
-SIZE (xrdp/neutrinolabs-xrdp-v0.10.80.b20260702-3af31df3_GH0.tar.gz) = 1286744
+TIMESTAMP = 1796803676
+SHA256 (xrdp/neutrinolabs-xrdp-v0.10.80.b20261209-2ffb909_GH0.tar.gz) = e1a9b5e017095f685e4a770f90b577dfb5927ee411b068b1085c4d4cf322ac65
+SIZE (xrdp/neutrinolabs-xrdp-v0.10.80.b20261209-2ffb909_GH0.tar.gz) = 2311591
 SHA256 (xrdp/neutrinolabs-librfxcodec-0badc06_GH0.tar.gz) = 7cd00304e17617fce7f531d47c671ed1b90837aa50dedc9d34a641f55b5135d4
 SIZE (xrdp/neutrinolabs-librfxcodec-0badc06_GH0.tar.gz) = 66446
-SHA256 (xrdp/neutrinolabs-libpainter-379b8fb_GH0.tar.gz) = 7a9e22e78d08afdc24c6591cacd0e66f434e5016901800bcdd1a43f3355f1e1d
-SIZE (xrdp/neutrinolabs-libpainter-379b8fb_GH0.tar.gz) = 13956
+SHA256 (xrdp/neutrinolabs-libpainter-19e7099_GH0.tar.gz) = 3c268f27cbd836baa717c5e3783312f2516fcedd0a267c0287691055828052a1
+SIZE (xrdp/neutrinolabs-libpainter-19e7099_GH0.tar.gz) = 14053

@@ -16,8 +16,10 @@ LIB_DEPENDS=	libossp-uuid.so:misc/ossp-uuid \
 
 CONFLICTS_BUILD=pulseaudio-*+jack_* ffmpeg-*+jack_*
 
-USES=		autoreconf compiler:c11 gnome jpeg libtool localbase pkgconfig \
+USES=		autoreconf compiler:c11 cpe gnome jpeg libtool localbase pkgconfig \
 		shebangfix
+CPE_VENDOR=	apache
+CPE_PRODUCT=	guacamole
 
 USE_GNOME=	cairo
 USE_LDCONFIG=	yes

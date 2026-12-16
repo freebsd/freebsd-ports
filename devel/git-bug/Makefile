@@ -1,10 +1,10 @@
 PORTNAME=	git-bug
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.8.0
-PORTREVISION=	33
+PORTREVISION=	38
 CATEGORIES=	devel
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Distributed, offline-first bug tracker embedded in git, with bridges
 WWW=		https://github.com/MichaelMure/git-bug
 

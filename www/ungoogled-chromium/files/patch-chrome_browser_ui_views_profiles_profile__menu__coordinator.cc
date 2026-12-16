@@ -1,6 +1,6 @@
---- chrome/browser/ui/views/profiles/profile_menu_coordinator.cc.orig	2026-06-05 13:45:06 UTC
+--- chrome/browser/ui/views/profiles/profile_menu_coordinator.cc.orig	2026-11-30 23:13:45 UTC
 +++ chrome/browser/ui/views/profiles/profile_menu_coordinator.cc
-@@ -82,7 +82,7 @@ void ProfileMenuCoordinator::ShowWithPromoResults(
+@@ -95,7 +95,7 @@ void ProfileMenuCoordinator::ShowWithPromoResults(
        ->NotifyFeaturePromoFeatureUsed(
            feature_engagement::kIPHProfileSwitchFeature,
            FeaturePromoFeatureUsedAction::kClosePromoIfPresent);

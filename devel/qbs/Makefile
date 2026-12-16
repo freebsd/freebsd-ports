@@ -1,7 +1,7 @@
 PORTNAME=	qbs
 DISTVERSIONPREFIX=	src-
-DISTVERSION=	3.1.2
-PORTREVISION=	5
+DISTVERSION=	3.3.1
+PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	QT/official_releases/${PORTNAME}/${PORTVERSION}
 DIST_SUBDIR=	KDE/Qt/qbs
@@ -13,10 +13,12 @@ WWW=		https://doc.qt.io/qbs/
 LICENSE=	GPLv3 LGPL21
 LICENSE_COMB=	dual
 
-USES=		cmake compiler:c++20-lang gl python:run qt:6
+USES=		cmake compiler:c++20-lang cpe gl python:run qt:6
 USE_GL=		opengl
 USE_LDCONFIG=	yes
 USE_QT=		5compat base
+CPE_VENDOR=	qbs_project
+CPE_TARGET_SW=	node.js
 
 CMAKE_ON=	QBS_INSTALL_MAN_PAGE
 

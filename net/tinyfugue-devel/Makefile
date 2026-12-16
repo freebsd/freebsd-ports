@@ -1,5 +1,5 @@
 PORTNAME=	tinyfugue
-PORTVERSION=	5.2.2
+PORTVERSION=	5.2.4
 PORTREVISION=	0
 CATEGORIES=	net games
 PKGNAMESUFFIX=	-devel${PKGNAMESUFFIX2}
@@ -8,7 +8,7 @@ MAINTAINER=	dinoex@FreeBSD.org
 COMMENT=	Popular programmable MUD client, with macro support and more
 WWW=		https://github.com/ingwarsw/tinyfugue
 
-LICENSE=	GPLv2
+LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libpcre2-8.so:devel/pcre2
@@ -18,7 +18,7 @@ GH_ACCOUNT=	ingwarsw
 
 USES=		ssl
 GNU_CONFIGURE=	yes
-CONFIGURE_ARGS=	--enable-manpage --enable-version --enable-symlink=no \
+CONFIGURE_ARGS=	--enable-version --enable-symlink=no \
 		--exec-prefix=${PREFIX} \
 		--bindir=${PREFIX}/bin \
 		--mandir=${PREFIX}/share/man \

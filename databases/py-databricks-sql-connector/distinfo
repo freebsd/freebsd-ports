@@ -1,3 +1,3 @@
-TIMESTAMP = 1788500020
-SHA256 (databricks_sql_connector-4.5.0.tar.gz) = 69f7ac2cc35f77f78c62ffb1aa09dda3aeec3c5037b9d7eddca78ee2e81f046e
-SIZE (databricks_sql_connector-4.5.0.tar.gz) = 239485
+TIMESTAMP = 1796886130
+SHA256 (databricks_sql_connector-4.11.0.tar.gz) = f5200ece6cf4132f97c2c93d6778aae44e4392ed5e6167f806ef7b95c4801ac9
+SIZE (databricks_sql_connector-4.11.0.tar.gz) = 253983

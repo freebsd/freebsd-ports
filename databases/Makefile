@@ -101,14 +101,12 @@
     SUBDIR += hiredis
     SUBDIR += hsqldb
     SUBDIR += iceberg-rust
-    SUBDIR += immudb
     SUBDIR += imposm3
     SUBDIR += influxdb
     SUBDIR += influxdb2-cli
     SUBDIR += innotop
     SUBDIR += iowow
     SUBDIR += ip4r
-    SUBDIR += ipa_sdb
     SUBDIR += iplike
     SUBDIR += jdb
     SUBDIR += jetbrains-datagrip
@@ -118,6 +116,7 @@
     SUBDIR += kdb
     SUBDIR += kexi
     SUBDIR += keydb
+    SUBDIR += kividb
     SUBDIR += kyotocabinet
     SUBDIR += kyototycoon
     SUBDIR += ladybug
@@ -194,15 +193,19 @@
     SUBDIR += mongodb-tools
     SUBDIR += mongodb70
     SUBDIR += mongodb80
+    SUBDIR += mongodb90
     SUBDIR += mongosh
     SUBDIR += mroonga
     SUBDIR += mtop
     SUBDIR += mydumper
     SUBDIR += mysql++
+    SUBDIR += mysql-config-coder
     SUBDIR += mysql-connector-c++
     SUBDIR += mysql-connector-j
     SUBDIR += mysql-connector-odbc
     SUBDIR += mysql-shell
+    SUBDIR += mysql2610-client
+    SUBDIR += mysql2610-server
     SUBDIR += mysql2pgsql
     SUBDIR += mysql80-client
     SUBDIR += mysql80-server
@@ -232,10 +235,16 @@
     SUBDIR += ods2sql
     SUBDIR += opendbviewer
     SUBDIR += opendbx
+    SUBDIR += openldap25-client
+    SUBDIR += openldap25-server
+    SUBDIR += openldap26-client
+    SUBDIR += openldap26-server
     SUBDIR += openldap27-client
     SUBDIR += openldap27-server
     SUBDIR += openvoxdb-terminus8
+    SUBDIR += openvoxdb-terminus9
     SUBDIR += openvoxdb8
+    SUBDIR += openvoxdb9
     SUBDIR += ora2pg
     SUBDIR += oracle8-client
     SUBDIR += p5-Amazon-SimpleDB
@@ -447,6 +456,7 @@
     SUBDIR += p5-Metadata
     SUBDIR += p5-Mojo-Pg
     SUBDIR += p5-Mojo-SQL
+    SUBDIR += p5-Mojo-SQLite
     SUBDIR += p5-MongoDB
     SUBDIR += p5-Mongoose
     SUBDIR += p5-MySQL-Diff
@@ -545,10 +555,8 @@
     SUBDIR += pear-XML_Query2XML
     SUBDIR += pecl-couchbase
     SUBDIR += pecl-leveldb
-    SUBDIR += pecl-memcache
     SUBDIR += pecl-memcached
     SUBDIR += pecl-mongodb
-    SUBDIR += pecl-redis
     SUBDIR += pecl-rrd
     SUBDIR += percona-orchestrator
     SUBDIR += percona-toolkit
@@ -563,6 +571,7 @@
     SUBDIR += pg_cron
     SUBDIR += pg_dirtyread
     SUBDIR += pg_ed25519
+    SUBDIR += pg_failover_slots
     SUBDIR += pg_filedump
     SUBDIR += pg_hashids
     SUBDIR += pg_incremental
@@ -586,6 +595,7 @@
     SUBDIR += pgbot
     SUBDIR += pgbouncer
     SUBDIR += pgdbf
+    SUBDIR += pgdog
     SUBDIR += pgjwt
     SUBDIR += pgloader3
     SUBDIR += pglogical
@@ -608,7 +618,9 @@
     SUBDIR += pgtui
     SUBDIR += pguri
     SUBDIR += pgvector
+    SUBDIR += php-memcache
     SUBDIR += php-memvector
+    SUBDIR += php-redis
     SUBDIR += php-tarantool
     SUBDIR += php-xapian
     SUBDIR += php82-dba
@@ -680,10 +692,12 @@
     SUBDIR += plpgsql_check
     SUBDIR += pointcloud
     SUBDIR += postgis-jdbc
+    SUBDIR += postgis-tiger_geocoder
     SUBDIR += postgis33
     SUBDIR += postgis34
     SUBDIR += postgis35
     SUBDIR += postgis36
+    SUBDIR += postgis37
     SUBDIR += postgresql-idn
     SUBDIR += postgresql-jdbc
     SUBDIR += postgresql-libpgeasy
@@ -788,7 +802,7 @@
     SUBDIR += py-asyncmy
     SUBDIR += py-asyncpg
     SUBDIR += py-berkeleydb
-    SUBDIR += py-cassandra-driver
+    SUBDIR += py-burner-redis
     SUBDIR += py-chroma-hnswlib
     SUBDIR += py-chromadb
     SUBDIR += py-couchdb
@@ -831,6 +845,7 @@
     SUBDIR += py-marshmallow-sqlalchemy
     SUBDIR += py-minidb
     SUBDIR += py-mongoengine
+    SUBDIR += py-mongomock
     SUBDIR += py-motor
     SUBDIR += py-mycli
     SUBDIR += py-mysql-connector-python
@@ -864,6 +879,7 @@
     SUBDIR += py-pum
     SUBDIR += py-pyarrow
     SUBDIR += py-pyarrow-stubs
+    SUBDIR += py-pydocket
     SUBDIR += py-pyiceberg
     SUBDIR += py-pylance
     SUBDIR += py-pylibmc
@@ -898,6 +914,7 @@
     SUBDIR += py-sqlalchemy-utils
     SUBDIR += py-sqlalchemy14
     SUBDIR += py-sqlalchemy20
+    SUBDIR += py-sqlalchemy21
     SUBDIR += py-sqlcipher3
     SUBDIR += py-sqlframe
     SUBDIR += py-sqlglot
@@ -915,6 +932,7 @@
     SUBDIR += py-sqlparse
     SUBDIR += py-sqlrelay
     SUBDIR += py-squall-sql
+    SUBDIR += py-surrealdb
     SUBDIR += py-tableschema
     SUBDIR += py-tarantool
     SUBDIR += py-tiledb
@@ -947,7 +965,7 @@
     SUBDIR += redis62
     SUBDIR += redis72
     SUBDIR += redis74
-    SUBDIR += redis80
+    SUBDIR += redis810
     SUBDIR += redis82
     SUBDIR += redis84
     SUBDIR += redis86
@@ -1110,6 +1128,7 @@
     SUBDIR += rubygem-redis-actionpack-rails61
     SUBDIR += rubygem-redis-actionpack-rails70
     SUBDIR += rubygem-redis-client
+    SUBDIR += rubygem-redis-cloud-auth
     SUBDIR += rubygem-redis-cluster-client
     SUBDIR += rubygem-redis-clustering
     SUBDIR += rubygem-redis-clustering-gitlab
@@ -1217,7 +1236,6 @@
     SUBDIR += xapian-core14
     SUBDIR += xls2txt
     SUBDIR += xrootd
-    SUBDIR += xtrabackup80
     SUBDIR += xtrabackup84
     SUBDIR += zodb
 

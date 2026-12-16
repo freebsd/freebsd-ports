@@ -1,6 +1,6 @@
---- chrome/browser/file_system_access/chrome_file_system_access_permission_context.h.orig	2026-09-01 23:50:56 UTC
+--- chrome/browser/file_system_access/chrome_file_system_access_permission_context.h.orig	2026-11-14 03:16:01 UTC
 +++ chrome/browser/file_system_access/chrome_file_system_access_permission_context.h
-@@ -602,7 +602,7 @@ class ChromeFileSystemAccessPermissionContext
+@@ -692,7 +692,7 @@ class ChromeFileSystemAccessPermissionContext
              FILE_PATH_LITERAL("Library/Mobile Documents/com~apple~CloudDocs"),
              BlockType::kDontBlockChildren),
    #endif

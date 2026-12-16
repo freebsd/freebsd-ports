@@ -1,7 +1,7 @@
 PORTNAME=	shiori
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.8.0
-PORTREVISION=	11
+PORTREVISION=	15
 CATEGORIES=	www
 
 MAINTAINER=	nivit@FreeBSD.org
@@ -11,8 +11,10 @@ WWW=		https://github.com/go-shiori/shiori
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		cpe go:modules
 USE_RC_SUBR=	${PORTNAME}
+
+CPE_VENDOR=	go-shiori
 
 GO_MODULE=	github.com/go-shiori/shiori
 

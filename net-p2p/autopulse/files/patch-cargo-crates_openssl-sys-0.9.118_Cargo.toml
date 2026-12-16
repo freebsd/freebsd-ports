@@ -1,0 +1,22 @@
+--- cargo-crates/openssl-sys-0.9.118/Cargo.toml.orig	2026-12-01 12:00:00 UTC
++++ cargo-crates/openssl-sys-0.9.118/Cargo.toml	2026-12-01 12:00:00 UTC
+@@ -41,7 +41,6 @@
+ aws-lc = ["dep:aws-lc-sys"]
+ aws-lc-fips = ["dep:aws-lc-fips-sys"]
+ unstable_boringssl = ["bssl-sys"]
+-vendored = ["openssl-src"]
+ 
+ [lib]
+ name = "openssl_sys"
+@@ -75,11 +74,6 @@
+ [build-dependencies.cc]
+ version = "1.0.61"
+ 
+-[build-dependencies.openssl-src]
+-version = "300.2.0"
+-features = ["legacy"]
+-optional = true
+-
+ [build-dependencies.pkg-config]
+ version = "0.3.9"
+ 

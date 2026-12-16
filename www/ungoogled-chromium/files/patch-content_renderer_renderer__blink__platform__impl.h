@@ -1,6 +1,6 @@
---- content/renderer/renderer_blink_platform_impl.h.orig	2026-08-13 07:41:05 UTC
+--- content/renderer/renderer_blink_platform_impl.h.orig	2026-11-30 23:13:46 UTC
 +++ content/renderer/renderer_blink_platform_impl.h
-@@ -289,7 +289,7 @@ class CONTENT_EXPORT RendererBlinkPlatformImpl : publi
+@@ -290,7 +290,7 @@ class CONTENT_EXPORT RendererBlinkPlatformImpl : publi
                                 const gpu::GPUInfo& gpu_info) const;
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_MAC) || \

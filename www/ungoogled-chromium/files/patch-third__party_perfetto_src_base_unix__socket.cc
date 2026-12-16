@@ -1,6 +1,6 @@
---- third_party/perfetto/src/base/unix_socket.cc.orig	2026-05-09 18:09:27 UTC
+--- third_party/perfetto/src/base/unix_socket.cc.orig	2026-11-30 23:13:45 UTC
 +++ third_party/perfetto/src/base/unix_socket.cc
-@@ -1073,9 +1073,15 @@ void UnixSocket::ReadPeerCredentialsPosix() {
+@@ -1072,9 +1072,15 @@ void UnixSocket::ReadPeerCredentialsPosix() {
    ignore_result(peer_gid);
    PERFETTO_CHECK(res == 0);
    // There is no pid when obtaining peer credentials for QNX

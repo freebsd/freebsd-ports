@@ -1,5 +1,5 @@
 PORTNAME=	mlflow-tracing
-DISTVERSION=	3.16.0
+DISTVERSION=	3.18.0
 CATEGORIES=	misc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -24,8 +24,10 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cachetools>=5.0.0:devel/py-cachetools@${PY_F
 		${PYTHON_PKGNAMEPREFIX}protobuf>=3.12.0:devel/py-protobuf@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pydantic2>=2.0.0:devel/py-pydantic2@${PY_FLAVOR}
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	pep517 autoplist concurrent
+CPE_VENDOR=	lfprojects
+CPE_PRODUCT=	mlflow
 
 NO_ARCH=	yes
 

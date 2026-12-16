@@ -1,5 +1,7 @@
-TIMESTAMP = 1789068334
-SHA256 (llama-cpp-10900/llama-ui-npm-10900.tar.gz) = f20b184e4d62b607c96a8823a5571caa3f088e3f2d17b485d660e80a891ff2c0
-SIZE (llama-cpp-10900/llama-ui-npm-10900.tar.gz) = 113045705
-SHA256 (llama-cpp-10900/ggml-org-llama.cpp-b10900_GH0.tar.gz) = bd801e78ce037c6544aacefa261f383690030b0c80aebde39e2595b504e38016
-SIZE (llama-cpp-10900/ggml-org-llama.cpp-b10900_GH0.tar.gz) = 37356012
+TIMESTAMP = 1794016738
+SHA256 (llama-cpp-12181/dist.tar.gz) = 81d35456d45e17b5650fd8cc64d10f920e033e31cbbbc959eceeb0e47b6a3d4b
+SIZE (llama-cpp-12181/dist.tar.gz) = 3136013
+SHA256 (llama-cpp-12181/dist.tar.gz.sha256) = 7e22b6ed91fe0d97c59a1e12d46bf986f909138d335b3caffde871679a06d682
+SIZE (llama-cpp-12181/dist.tar.gz.sha256) = 78
+SHA256 (llama-cpp-12181/ggml-org-llama.cpp-b12181_GH0.tar.gz) = d776f0e93d9a7ee4f2c092e7d5ab4bc0b971a890dc0606c1f6d25f272b4bc25f
+SIZE (llama-cpp-12181/ggml-org-llama.cpp-b12181_GH0.tar.gz) = 39084948

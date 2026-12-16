@@ -1,9 +1,147 @@
 bin/TIATracker
-@sample %%ETCDIR%%/keymap.cfg.sample
-%%PORTEXAMPLES%%%%EXAMPLESDIR%%/Dok Sae - Speedtest.ttt
-%%PORTEXAMPLES%%%%EXAMPLESDIR%%/glafouk - Beside.ttt
-%%PORTEXAMPLES%%%%EXAMPLESDIR%%/glafouk - Miniblast.ttt
-%%PORTDOCS%%%%DOCSDIR%%/TIATracker_Revision.odp
-%%PORTDOCS%%%%DOCSDIR%%/TIATracker_manual.odt
-%%PORTDOCS%%%%DOCSDIR%%/TIATracker_manual.pdf
+%%DATADIR%%/TIATracker_manual.pdf
+%%DATADIR%%/guides/Pure combined C-Major C3-C6 NTSC.ttg
+%%DATADIR%%/guides/Pure combined C-Major C3-C6 PAL.ttg
+%%DATADIR%%/instruments/---32.ttp
+%%DATADIR%%/instruments/---33.ttp
+%%DATADIR%%/instruments/---332.ttp
+%%DATADIR%%/instruments/---34.ttp
+%%DATADIR%%/instruments/Break SD.ttp
+%%DATADIR%%/instruments/Chords.tti
+%%DATADIR%%/instruments/Electronic Guitar.tti
+%%DATADIR%%/instruments/Kick.ttp
+%%DATADIR%%/instruments/Overlay hat.ttp
+%%DATADIR%%/instruments/Pizzicato bass.tti
+%%DATADIR%%/instruments/Sine.tti
+%%DATADIR%%/instruments/Snare 2.ttp
+%%DATADIR%%/instruments/Snare.ttp
+%%DATADIR%%/instruments/VolRamp.tti
+%%DATADIR%%/instruments/aaa.ttp
+%%DATADIR%%/instruments/ar1.ttp
+%%DATADIR%%/instruments/ar1x.ttp
+%%DATADIR%%/instruments/ar2.tti
+%%DATADIR%%/instruments/arp1.ttp
+%%DATADIR%%/instruments/bas1.tti
+%%DATADIR%%/instruments/basfade.tti
+%%DATADIR%%/instruments/bass2.tti
+%%DATADIR%%/instruments/basvc.tti
+%%DATADIR%%/instruments/baz.tti
+%%DATADIR%%/instruments/buzzy_arper.tti
+%%DATADIR%%/instruments/bzz.tti
+%%DATADIR%%/instruments/crev.tti
+%%DATADIR%%/instruments/crgh2.ttp
+%%DATADIR%%/instruments/d.ttp
+%%DATADIR%%/instruments/e3.tti
+%%DATADIR%%/instruments/ffef.tti
+%%DATADIR%%/instruments/k fq.ttp
+%%DATADIR%%/instruments/k.ttp
+%%DATADIR%%/instruments/kick_a.ttp
+%%DATADIR%%/instruments/kick_ab.ttp
+%%DATADIR%%/instruments/kick_abass1.ttp
+%%DATADIR%%/instruments/kick_f.ttp
+%%DATADIR%%/instruments/kick_mod.ttp
+%%DATADIR%%/instruments/ks.ttp
+%%DATADIR%%/instruments/rdd.ttp
+%%DATADIR%%/instruments/short bip.tti
+%%DATADIR%%/instruments/sn e.ttp
+%%DATADIR%%/instruments/snn.ttp
+%%DATADIR%%/instruments/snrd.ttp
+%%DATADIR%%/instruments/sqa.tti
+%%DATADIR%%/instruments/sqbar.ttp
+%%DATADIR%%/instruments/sqbarr2.ttp
+%%DATADIR%%/instruments/sqex.tti
+%%DATADIR%%/instruments/sqs1.ttp
+%%DATADIR%%/instruments/ssq.tti
+%%DATADIR%%/instruments/tds.ttp
+%%DATADIR%%/instruments/tf.ttp
+%%DATADIR%%/instruments/tk2.ttp
+%%DATADIR%%/instruments/triplet1.ttp
+%%DATADIR%%/instruments/triplet2.ttp
+%%DATADIR%%/instruments/triplet4.ttp
+%%DATADIR%%/instruments/trl1.ttp
+%%DATADIR%%/instruments/trp1.ttp
+%%DATADIR%%/instruments/tssssss.ttp
+%%DATADIR%%/instruments/u.ttp
+%%DATADIR%%/instruments/vvv.ttp
+%%DATADIR%%/instruments/x.ttp
+%%DATADIR%%/instruments/xsnare.ttp
+%%DATADIR%%/keymap.cfg
+%%DATADIR%%/player/dasm/tt_init.asm
+%%DATADIR%%/player/dasm/tt_player.asm
+%%DATADIR%%/player/dasm/tt_player_framework.asm
+%%DATADIR%%/player/dasm/tt_trackdata.asm
+%%DATADIR%%/player/dasm/tt_variables.asm
+%%DATADIR%%/player/k65/tt_player.k65
+%%DATADIR%%/player/k65/tt_player_framework.lst
+%%DATADIR%%/player/k65/tt_player_main.k65
+%%DATADIR%%/player/k65/tt_trackdata.k65
+%%DATADIR%%/player/mads/tt_init.asm
+%%DATADIR%%/player/mads/tt_player.asm
+%%DATADIR%%/player/mads/tt_player_framework.asm
+%%DATADIR%%/player/mads/tt_trackdata.asm
+%%DATADIR%%/player/mads/tt_variables.asm
+%%PORTEXAMPLES%%%%DATADIR%%/songs/25pct.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/5bt.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/Crossfire theme.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/Dok Sae - Speedtest.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/Rikki & Vikki TIA/boss1p.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/Rikki & Vikki TIA/bubble.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/Rikki & Vikki TIA/bubble2.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/Rikki & Vikki TIA/discomfort.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/Rikki & Vikki TIA/dut.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/Rikki & Vikki TIA/flame.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/Rikki & Vikki TIA/metal.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/Rikki & Vikki TIA/misery.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/Rikki & Vikki TIA/rock1.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/Rikki & Vikki TIA/rock2.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/Rikki & Vikki TIA/sand.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/Rikki & Vikki TIA/sandx.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/Rikki & Vikki TIA/story.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/arps.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/asdf.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/atari.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/aur.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/bad.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/badapl.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/ballblazer.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/baroque.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/barty.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/bomber.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/bomber2.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/bse.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/chorder.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/corrupt-data.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/dbasz.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/doom.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/example.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/fe.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/float.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/float2.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/float_ingame.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/gauntlet.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/glafouk - Beside.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/glafouk - Miniblast.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/jenopa.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/kraid.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/m2t.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/m2t2.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/mariobros.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/mkx.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/moon.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/mortalkombat.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/new trackt.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/nt.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/nt2.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/ntnew.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/ntolder.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/packl.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/popcorn.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/qix.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/smrpgboss.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/sng.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/sonicspecialstage.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/spook.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/tiatune.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/ttwt.ttt
+%%PORTEXAMPLES%%%%DATADIR%%/songs/w.ttt
 share/pixmaps/tt_icon.png

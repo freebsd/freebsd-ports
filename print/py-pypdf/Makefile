@@ -1,5 +1,5 @@
 PORTNAME=	pypdf
-PORTVERSION=	6.9.2
+PORTVERSION=	6.21.4
 CATEGORIES=	print python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -14,8 +14,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}flit-core>2:devel/py-flit-core@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}typing-extensions>=0:devel/py-typing-extensions@${PY_FLAVOR}
 
-USES=		dos2unix python
+USES=		cpe dos2unix python
 USE_PYTHON=	autoplist concurrent pep517
+CPE_VENDOR=	py-pdf
+CPE_TARGET_SW=	python
 
 NO_ARCH=	yes
 

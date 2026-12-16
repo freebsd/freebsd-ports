@@ -13,7 +13,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	rubygem-thread_safe>=0.1<1:devel/rubygem-thread_safe
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	tzinfo_project
 
 NO_ARCH=	yes
 

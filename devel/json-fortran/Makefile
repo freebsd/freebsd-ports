@@ -1,5 +1,5 @@
 PORTNAME=	json-fortran
-DISTVERSION=	9.3.1
+DISTVERSION=	10.2.0
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -8,8 +8,6 @@ WWW=		https://github.com/jacobwilliams/json-fortran/
 
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
-
-BROKEN_aarch64=	compilation fails: Cannot find an intrinsic module named 'ieee_arithmetic'
 
 USES=		cmake:testing fortran
 
@@ -30,6 +28,6 @@ TESTING_UNSAFE=	https://github.com/llvm/llvm-project/issues/161568
 PLIST_SUB+=	LIBSUFFIX=gnu
 .endif
 
-# tests as of 9.3.1: 100% tests passed, 0 tests failed out of 55
+# tests as of 10.2.0: 100% tests passed, 0 tests failed out of 61
 
 .include <bsd.port.post.mk>

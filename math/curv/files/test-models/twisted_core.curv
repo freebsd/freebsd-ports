@@ -1,0 +1,14 @@
+// An animated, smoothly blended twisted torus and pulsing core
+let
+    ring = torus {major: 4.5, minor: 1.4}
+        >> rotate {angle: 90*deg, axis: X_axis}
+        >> twist (45*deg * sin time)
+        >> lipschitz 2
+        >> colour (sRGB.HSV [0.58, 0.85, 0.95]);
+
+    core = sphere (2.4 + 0.4 * cos time)
+        >> colour (sRGB.HSV [0.08, 0.9, 0.95]);
+in
+smooth 0.8 .union [ring, core]
+    >> rotate {angle: time * 30*deg, axis: Y_axis}
+    >> set_bbox [[-4, -4, -4], [4, 4, 4]]

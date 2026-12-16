@@ -1,6 +1,6 @@
 PORTNAME=	qimageblitz
 PORTVERSION=	0.1.0.${SVN_REVISION} # a made-up version also used in some linux distros, otherwise we need to add PORTEPOCH
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	x11
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -9,6 +9,9 @@ WWW=		https://sourceforge.net/projects/qimageblitz/
 
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/COPYING
+
+DEPRECATED=	Depends on unsupported Qt5, no consumers left
+EXPIRATION_DATE=	2026-12-31
 
 .if ${WITH_SUBVERSION_VER:U} == LTS
 FETCH_DEPENDS=	svn:devel/subversion-lts
@@ -23,6 +26,8 @@ USE_CXXSTD=	gnu++98
 
 SVN_URL=	svn://anonsvn.kde.org/home/kde/trunk/kdesupport/qimageblitz
 SVN_REVISION=	1548172
+
+CMAKE_ARGS=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5 # CMake 4,5 compatibility
 
 do-fetch:
 	@if [ "${FORCE_FETCH_ALL}" = "true" ] || ! [ -f "${DISTDIR}/${DIST_SUBDIR}/${DISTNAME}${EXTRACT_SUFX}" ]; then \

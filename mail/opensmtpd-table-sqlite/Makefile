@@ -10,7 +10,7 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	SQLite table for OpenSMTPD
 WWW=		https://github.com/opensmtpd/table-sqlite
 
-LICENSE=	ISCL
+LICENSE=	ISC
 
 USES=		autoreconf localbase sqlite
 GNU_CONFIGURE=	yes

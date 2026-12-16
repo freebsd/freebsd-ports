@@ -1,5 +1,5 @@
 PORTNAME=	XML-Sig
-PORTVERSION=	0.73
+PORTVERSION=	0.74
 CATEGORIES=	textproc perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:TIMLEGGE
@@ -28,8 +28,11 @@ TEST_DEPENDS=	p5-Crypt-OpenSSL-Guess>=0:security/p5-Crypt-OpenSSL-Guess \
 		p5-Test-Exception>=0:devel/p5-Test-Exception \
 		p5-Test-Lib>=0:devel/p5-Test-Lib
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	xml\:\:sig_project
+CPE_PRODUCT=	xml\:\:sig
+CPE_TARGET_SW=	perl
 
 NO_ARCH=	yes
 

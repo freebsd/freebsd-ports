@@ -1,8 +1,8 @@
 PORTNAME=	rpcs3
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.0.42 # git rev-list --count HEAD
-DISTVERSIONSUFFIX=	-19675-gcd814f8c92
-PORTREVISION=	1
+DISTVERSION=	0.0.44 # git rev-list --count HEAD
+DISTVERSIONSUFFIX=	-20681-g999876cf23
+PORTREVISION=	2
 CATEGORIES=	emulators wayland
 
 MAINTAINER=	jbeich@FreeBSD.org
@@ -34,13 +34,13 @@ GH_TUPLE=	RPCS3:soundtouch:2.3.1-87-ga0fba77:soundtouch/3rdparty/SoundTouch/soun
 		jbeder:yaml-cpp:yaml-cpp-0.9.0-1-g51a5d62:yamlcpp/3rdparty/yaml-cpp/yaml-cpp \
 		kcat:openal-soft:1.23.1:openal_soft/3rdparty/OpenAL/openal-soft \
 		kinetiknz:cubeb:cubeb-0.2-1628-g4848575:cubeb/3rdparty/cubeb/cubeb \
-		Megamouse:VulkanMemoryAllocator:1d8f600:vkalloc/3rdparty/GPUOpen/VulkanMemoryAllocator \
+		Megamouse:VulkanMemoryAllocator:0f1a757:vkalloc/3rdparty/GPUOpen/VulkanMemoryAllocator \
 		nothings:stb:013ac3b:stb/3rdparty/stblib/stb \
 		protocolbuffers:protobuf:edaa823d8b36:protobuf/3rdparty/protobuf/protobuf \
-		wolfSSL:wolfssl:v5.9.2-stable:wolfssl/3rdparty/wolfssl/wolfssl \
-		xioTechnologies:Fusion:v1.3.2:fusion/3rdparty/fusion/fusion
+		wolfSSL:wolfssl:v5.9.4-stable:wolfssl/3rdparty/wolfssl/wolfssl \
+		xioTechnologies:Fusion:v1.3.3:fusion/3rdparty/fusion/fusion
 
-USES=		cmake gl iconv:wchar_t llvm:min=20,${LLVM_DEP} localbase:ldflags \
+USES=		cmake gl iconv:wchar_t llvm:min=21,${LLVM_DEP} localbase:ldflags \
 		openal:soft pkgconfig python:build qt:6 xorg
 USE_GL=		gl glew
 USE_QT=		base multimedia svg
@@ -52,8 +52,8 @@ CMAKE_OFF=	USE_NATIVE_INSTRUCTIONS USE_PRECOMPILED_HEADERS
 CMAKE_ARGS+=	-DLLVM_DIR:PATH="${LOCALBASE}/${LIB_DEPENDS:M*llvm*:T}/lib/cmake/llvm"
 LDFLAGS+=	-Wl,--as-needed # GLU
 
-OPTIONS_DEFINE=	ALSA EVDEV FAUDIO JACK LLVM22 LTO OPENCV PULSEAUDIO SDL SNDIO VULKAN
-OPTIONS_DEFAULT=EVDEV FAUDIO JACK LLVM22 LTO OPENCV PULSEAUDIO SDL SNDIO VULKAN
+OPTIONS_DEFINE=	ALSA EVDEV FAUDIO JACK LLVM23 LTO PULSEAUDIO SDL SNDIO VULKAN
+OPTIONS_DEFAULT=EVDEV FAUDIO JACK LLVM23 LTO PULSEAUDIO SDL SNDIO VULKAN
 
 ALSA_BUILD_DEPENDS=	alsa-lib>0:audio/alsa-lib
 ALSA_CMAKE_BOOL=	USE_ALSA
@@ -72,15 +72,12 @@ JACK_BUILD_DEPENDS=	jackit>0:audio/jack
 JACK_CMAKE_BOOL=	USE_JACK
 
 # https://github.com/RPCS3/rpcs3/commits/master/3rdparty/llvm/llvm
-LLVM22_DESC=		LLVM version recommended by upstream
-LLVM22_LIB_DEPENDS=	libLLVM-22.so:devel/llvm22
-LLVM22_VARS=		LLVM_DEP=build
-LLVM22_VARS_OFF=	LLVM_DEP=lib
+LLVM23_DESC=		LLVM version recommended by upstream
+LLVM23_LIB_DEPENDS=	libLLVM-23.so:devel/llvm23
+LLVM23_VARS=		LLVM_DEP=build
+LLVM23_VARS_OFF=	LLVM_DEP=lib
 
 LTO_CMAKE_BOOL=		USE_LTO
-
-OPENCV_LIB_DEPENDS=	libopencv_imgproc.so:graphics/opencv
-OPENCV_CMAKE_BOOL=	USE_SYSTEM_OPENCV
 
 PULSEAUDIO_BUILD_DEPENDS=pulseaudio>0:audio/pulseaudio
 PULSEAUDIO_CMAKE_BOOL=	USE_PULSE

@@ -1,7 +1,7 @@
 PORTNAME=	gokey
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.2.1
-PORTREVISION=	7
+PORTREVISION=	11
 CATEGORIES=	security
 
 MAINTAINER=	eduardo@FreeBSD.org
@@ -13,7 +13,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${LOCALBASE}/bin/go-md2man:textproc/go-md2man
 
-USES=		go:modules
+USES=		cpe go:modules
+
+CPE_VENDOR=	cloudflare
 
 GO_MODULE=	github.com/cloudflare/gokey
 GO_TARGET=	./cmd/gokey

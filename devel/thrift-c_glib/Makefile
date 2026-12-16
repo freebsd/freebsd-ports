@@ -6,7 +6,7 @@ MASTER_SITES=	APACHE/thrift/${PORTVERSION}
 DISTNAME=	thrift-${PORTVERSION}
 PKGNAMESUFFIX=	-c_glib
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	olivier@FreeBSD.org
 COMMENT=	C glib interface to Thrift
 WWW=		https://thrift.apache.org/
 

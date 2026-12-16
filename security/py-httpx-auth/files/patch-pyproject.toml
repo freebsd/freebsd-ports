@@ -1,0 +1,11 @@
+--- pyproject.toml.orig	2025-01-07 18:46:58 UTC
++++ pyproject.toml
+@@ -31,7 +31,7 @@ dependencies = [
+     "Topic :: Software Development :: Build Tools",
+ ]
+ dependencies = [
+-    "httpx==0.28.*",
++    "httpx>=0.28.0,<0.30",
+ ]
+ dynamic = ["version"]
+ 

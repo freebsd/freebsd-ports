@@ -1,7 +1,7 @@
 PORTNAME=	buildkite-cli
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.40.0
-PORTREVISION=	6
+DISTVERSION=	3.68.0
+PORTREVISION=	1
 CATEGORIES=	devel sysutils
 
 MAINTAINER=	dch@FreeBSD.org
@@ -12,13 +12,10 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
 USES=		go:modules
-USE_GITHUB=	yes
-GH_ACCOUNT=	buildkite
-GH_PROJECT=	cli
 
 GO_MODULE=	github.com/buildkite/cli/v3
-GO_BUILDFLAGS+=	-ldflags="-X github.com/buildkite/cli/v3/internal/version.Version=${PORTVERSION}"
 GO_ENV+=	GOTOOLCHAIN=local+path
+GO_BUILDFLAGS+=	-ldflags="-X github.com/buildkite/cli/v3/cmd/version.Version=${PORTVERSION}"
 
 PLIST_FILES=	bin/bk
 

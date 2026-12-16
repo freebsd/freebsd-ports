@@ -216,6 +216,7 @@ include/armadillo_bits/fn_schur.hpp
 include/armadillo_bits/fn_shuffle.hpp
 include/armadillo_bits/fn_size.hpp
 include/armadillo_bits/fn_solve.hpp
+include/armadillo_bits/fn_solve_lse.hpp
 include/armadillo_bits/fn_sort.hpp
 include/armadillo_bits/fn_sort_index.hpp
 include/armadillo_bits/fn_speye.hpp
@@ -552,6 +553,8 @@ include/armadillo_bits/running_stat_bones.hpp
 include/armadillo_bits/running_stat_meat.hpp
 include/armadillo_bits/running_stat_vec_bones.hpp
 include/armadillo_bits/running_stat_vec_meat.hpp
+include/armadillo_bits/solve_factoriser_bones.hpp
+include/armadillo_bits/solve_factoriser_meat.hpp
 include/armadillo_bits/sp_auxlib_bones.hpp
 include/armadillo_bits/sp_auxlib_meat.hpp
 include/armadillo_bits/span.hpp
@@ -599,6 +602,8 @@ include/armadillo_bits/spop_repmat_bones.hpp
 include/armadillo_bits/spop_repmat_meat.hpp
 include/armadillo_bits/spop_reverse_bones.hpp
 include/armadillo_bits/spop_reverse_meat.hpp
+include/armadillo_bits/spop_spones_bones.hpp
+include/armadillo_bits/spop_spones_meat.hpp
 include/armadillo_bits/spop_strans_bones.hpp
 include/armadillo_bits/spop_strans_meat.hpp
 include/armadillo_bits/spop_symmat_bones.hpp

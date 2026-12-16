@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Full-featured Xt widget to display 2D data in a graph
 WWW=		http://src.gnu-darwin.org/ports/graphics/SciPlot/work/SciPlot-1.36/SciPlot.html
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.0-only
 
 USES=		imake motif xorg
 USE_XORG=	xt x11

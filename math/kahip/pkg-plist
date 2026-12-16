@@ -19,8 +19,10 @@ bin/partition_to_vertex_separator
 bin/readbgf
 bin/toolbox
 include/kaHIP_interface.h
+include/kaHIP_interface_mpi.h
 include/parhip_interface.h
 lib/libkahip.so
+lib/libkahip_parallel_static.a
 lib/libkahip_static.a
 lib/libparhip_interface.so
 lib/libparhip_interface_static.a

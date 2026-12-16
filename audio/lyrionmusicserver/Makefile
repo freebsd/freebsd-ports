@@ -1,5 +1,6 @@
 PORTNAME=	lyrionmusicserver
-DISTVERSION=	9.1.0
+DISTVERSION=	9.1.1
+PORTREVISION=	1
 CATEGORIES=	audio
 
 MAINTAINER=	trueos@norwegianrockcat.com
@@ -17,13 +18,14 @@ BUILD_DEPENDS=	nasm:devel/nasm \
 		bash:shells/bash \
 		rsync:net/rsync
 RUN_DEPENDS=	p5-EV>0:devel/p5-EV \
-		p5-IO-Socket-SSL>=0:security/p5-IO-Socket-SSL
+		p5-IO-Socket-SSL>=0:security/p5-IO-Socket-SSL \
+		p5-Image-Scale>0:graphics/p5-Image-Scale
 
 USES=		gmake perl5 shebangfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	LMS-Community
 GH_PROJECT=	slimserver
-GH_TUPLE=	LMS-Community:slimserver-vendor:b62107b:vendor
+GH_TUPLE=	LMS-Community:slimserver-vendor:4786e19:vendor
 USE_RC_SUBR=	lyrionmusicserver
 SHEBANG_FILES=	Bin/darwin/check-update.pl \
 		CPAN/Log/Log4perl/Layout/PatternLayout/Multiline.pm \
@@ -39,6 +41,8 @@ SHEBANG_FILES=	Bin/darwin/check-update.pl \
 EXTRACT_AFTER_ARGS=	--exclude .devcontainer \
 			--exclude DEVCONTAINERS.md \
 			--exclude CPAN/EV.pm \
+			--exclude CPAN/Image \
+			--exclude CPAN/arch/${PERL_VER}/Image \
 			--no-same-owner --no-same-permissions
 
 PORTSCOUT=	skipv:10.0.3,10.0.4,release-10.0.0.0
@@ -80,7 +84,7 @@ OPTIONS_DEFINE=	APE FAAD FLAC LAME SOX TEST DOCS
 OPTIONS_DEFAULT=APE FAAD FLAC SOX TEST
 SOX_DESC=	Support OGG Vorbis input via SoX (SliMP3 and SB1)
 APE_RUN_DEPENDS=	mac:audio/mac
-FAAD_RUN_DEPENDS=	faad:audio/faad
+FAAD_RUN_DEPENDS=	faad:audio/faac
 FLAC_RUN_DEPENDS=	flac:audio/flac
 LAME_RUN_DEPENDS=	lame:audio/lame
 SOX_RUN_DEPENDS=	sox:audio/sox
@@ -90,6 +94,10 @@ DOCFILES=	Changelog*.html License*.txt
 CONFFILES=	convert.conf types.conf
 
 .include <bsd.port.pre.mk>
+
+.if ${PERL_LEVEL} >= 504400
+BROKEN=	some bundled perl modules missing
+.endif
 
 # ARCHNAME=$(shell ${PERL} -V:archname | ${awk} -F\' '{print $2}')
 .if ${ARCH} == "i386"

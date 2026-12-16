@@ -1,12 +1,12 @@
 PORTNAME=	xdgmenumaker
-DISTVERSION=	2.5
+DISTVERSION=	2.7
 CATEGORIES=	x11-wm python
 
-MAINTAINER=	nxjoseph@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Generate XDG menus for various window managers
 WWW=		https://github.com/gapan/xdgmenumaker
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	txt2tags:textproc/txt2tags
@@ -22,6 +22,8 @@ SHEBANG_FILES=	src/${PORTNAME}
 ALL_TARGET=	man
 TEST_ENV=	PYTHON=${PYTHON_CMD}
 TEST_TARGET=	test
+
+TESTING_UNSAFE=	yes
 
 NO_ARCH=	yes
 

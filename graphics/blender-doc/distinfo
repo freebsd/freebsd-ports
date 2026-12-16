@@ -1,5 +1,5 @@
-TIMESTAMP = 1783535353
-SHA256 (blender-doc-5.1/blender_manual_html.zip) = c7e60c6a9cb746a46255ec2d989f9e12e158cdd034c59919651fb65d28aea5c8
-SIZE (blender-doc-5.1/blender_manual_html.zip) = 343788741
-SHA256 (blender-doc-5.1/blender_manual_epub.zip) = 43fb9725179c33567a7cd0ad7e2169400d282f93a983987f97cc83b9b9985a1f
-SIZE (blender-doc-5.1/blender_manual_epub.zip) = 508558927
+TIMESTAMP = 1796222222
+SHA256 (blender-doc-5.2/blender_manual_html.zip) = 99ea10558bd969af31973321a001a816ff6e88f7b15df3426df0cc111adca55b
+SIZE (blender-doc-5.2/blender_manual_html.zip) = 360076402
+SHA256 (blender-doc-5.2/blender_manual_epub.zip) = 7cfdbab2a4686219243a8ef58d350ec1a9e364d417129341e21d45a1fbe967d5
+SIZE (blender-doc-5.2/blender_manual_epub.zip) = 518771537

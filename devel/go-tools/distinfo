@@ -1,5 +1,5 @@
-TIMESTAMP = 1788953616
-SHA256 (go/devel_go-tools/tools-v0.50.0/v0.50.0.mod) = 3af7ad5226f7a05b4b340e29692c9262fdd4852337ce94ca4a9c8e5de32f1cb1
-SIZE (go/devel_go-tools/tools-v0.50.0/v0.50.0.mod) = 301
-SHA256 (go/devel_go-tools/tools-v0.50.0/v0.50.0.zip) = 74da5c066c6e4e1a44eff7938cb180341a39c5136852c41660c070fd5b850a03
-SIZE (go/devel_go-tools/tools-v0.50.0/v0.50.0.zip) = 2849218
+TIMESTAMP = 1797091463
+SHA256 (go/devel_go-tools/tools-v0.54.0/v0.54.0.mod) = 52d555965a80f65282c8975e831a042ed705809b192704d3fcd2416572828592
+SIZE (go/devel_go-tools/tools-v0.54.0/v0.54.0.mod) = 301
+SHA256 (go/devel_go-tools/tools-v0.54.0/v0.54.0.zip) = 680c70247c50efc35d01fe9d7e696c0585aad218c18afd6a5beab642ddebd38d
+SIZE (go/devel_go-tools/tools-v0.54.0/v0.54.0.zip) = 2973341

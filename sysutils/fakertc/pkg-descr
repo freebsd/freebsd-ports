@@ -1,7 +1,7 @@
 Save real-time clock on reboot
 
-For computers without a real-time clock, this utility enables to store
-the wall-clock on shutdown and restore it on boot, in order to minimize
+For computers without a real-time clock, this utility stores
+the wall-clock on shutdown and restores it on boot, in order to minimize
 the drift as far as possible until e.g. NTP is used to set the correct
 date/time again.
 
@@ -10,3 +10,9 @@ clock is already restored from info in the UFS superblock.
 Since __FreeBSD_version 1600020 ZFS also restores the wall-clock time
 from the rootfs.
 https://cgit.freebsd.org/src/commit/?id=d0b3ecdc274930e190ea233b6b69ff03782eaf8d
+The ZFS time restoration is also in FreeBSD 15.2.
+https://cgit.freebsd.org/src/commit/?id=fff9a0fea2cc02581235803b0a6a016314ddcceb
+
+In these cases when the RTC time is already later than the time fakertc
+tries to restore a warning is logged and the time is not changed. So
+running fakertc is harmless on systems that do not need it.

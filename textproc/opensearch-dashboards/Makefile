@@ -1,5 +1,5 @@
 PORTNAME=	opensearch-dashboards
-DISTVERSION=	3.8.0
+DISTVERSION=	3.10.0
 DISTVERSIONSUFFIX=	-linux-${OPENSEARCH_ARCH}
 CATEGORIES=	textproc www
 MASTER_SITES=	https://artifacts.opensearch.org/releases/bundle/${PORTNAME}/${DISTVERSION}/
@@ -11,7 +11,7 @@ WWW=		https://opensearch.org
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-ONLY_FOR_ARCHS=	aarch64 amd64
+ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64 powerpc64le
 
 BUILD_DEPENDS=	npm-node22>0:www/npm-node22
 
@@ -23,8 +23,8 @@ CONFLICTS_INSTALL=	opensearch-dashboards219
 NO_ARCH=	yes
 NO_BUILD=	yes
 SUB_FILES=	pkg-deinstall
-SUB_LIST=	PORTNAME="${PORTNAME}" \
-		PKGNAMESUFFIX="${PKGNAMESUFFIX}" \
+SUB_LIST=	PKGNAMESUFFIX="${PKGNAMESUFFIX}" \
+		PORTNAME="${PORTNAME}" \
 		WWWDIR=${WWWDIR}
 
 WRKSRC=		${WRKDIR}/${PORTNAME}-${DISTVERSION}
@@ -33,7 +33,7 @@ _DEVDIR=	${WRKDIR}/.devdir
 
 .include <bsd.port.pre.mk>
 
-OPENSEARCH_ARCH=	${ARCH:S|aarch64|arm64|:S|amd64|x64|}
+OPENSEARCH_ARCH=	${ARCH:S|aarch64|arm64|:S|amd64|x64|:S|powerpc64le|x64|:S|powerpc64|x64|}
 
 post-patch:
 	${RM} ${WRKSRC}/bin/*.orig ${WRKSRC}/bin/*.bak

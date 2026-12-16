@@ -8,6 +8,7 @@ lib/libkrfbprivate.so.5.0
 %%QT_PLUGINDIR%%/krfb/framebuffer/xcb.so
 share/applications/org.kde.krfb.desktop
 share/applications/org.kde.krfb.virtualmonitor.desktop
+share/config.kcfg/krfb.kcfg
 share/icons/hicolor/48x48/apps/krfb.png
 share/icons/hicolor/scalable/apps/krfb.svgz
 %%DATADIR%%/krfb.notifyrc

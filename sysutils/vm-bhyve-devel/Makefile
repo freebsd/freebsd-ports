@@ -1,8 +1,8 @@
 PORTNAME=	vm-bhyve
 # Generate with 'git describe --tags' and break them up
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.7.99-87
-DISTVERSIONSUFFIX= -g8655428
+DISTVERSION=	1.7.99-135
+DISTVERSIONSUFFIX= -gb1ec166
 CATEGORIES=		sysutils
 PKGNAMESUFFIX=		-devel
 

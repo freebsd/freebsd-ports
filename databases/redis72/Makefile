@@ -1,5 +1,6 @@
 PORTNAME=	redis
-DISTVERSION=	7.2.16
+DISTVERSION=	7.2.17
+PORTREVISION=	1
 CATEGORIES=	databases
 MASTER_SITES=	https://download.redis.io/releases/
 PKGNAMESUFFIX=	72
@@ -11,7 +12,7 @@ WWW=		https://redis.io/
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		compiler:c11 cpe gmake pkgconfig tcl:test
+USES=		compiler:c11 cpe gmake pkgconfig tcl:test,86
 CPE_VENDOR=	redislabs
 USE_RC_SUBR=	redis sentinel
 

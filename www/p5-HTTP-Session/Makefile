@@ -27,7 +27,10 @@ TEST_DEPENDS=	\
 	p5-Test-Requires>0:devel/p5-Test-Requires \
 	p5-Test-Memory-Cycle>0:devel/p5-Test-Memory-Cycle
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	ktat
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	modbuildtiny
 NO_ARCH=	YES
 

@@ -1,6 +1,6 @@
---- services/network/public/cpp/BUILD.gn.orig	2026-08-31 10:59:09 UTC
+--- services/network/public/cpp/BUILD.gn.orig	2026-11-19 12:25:27 UTC
 +++ services/network/public/cpp/BUILD.gn
-@@ -736,7 +736,7 @@ component("cpp_base") {
+@@ -720,7 +720,7 @@ component("cpp_base") {
      sources += [ "transferable_directory_fuchsia.cc" ]
    }
  

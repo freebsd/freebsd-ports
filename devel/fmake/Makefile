@@ -5,7 +5,7 @@ CATEGORIES=	devel
 MASTER_SITES=	LOCAL/crees/${PORTNAME}/ \
 		http://www.bayofrum.net/dist/${PORTNAME}/
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Legacy FreeBSD pmake
 
 LICENSE=	BSD3CLAUSE # UCB third clause nullified

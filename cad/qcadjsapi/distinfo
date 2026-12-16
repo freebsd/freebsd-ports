@@ -1,3 +1,7 @@
-TIMESTAMP = 1788945666
-SHA256 (qcad-qcadjsapi-v3.33.1.0_GH0.tar.gz) = be280d868611c9c3f2d09573a4bf3bfddd83a32978eda60a3b2c4e81384223c1
-SIZE (qcad-qcadjsapi-v3.33.1.0_GH0.tar.gz) = 3499947
+TIMESTAMP = 1797161445
+SHA256 (qcad-qcadjsapi-v27.1.0.0_GH0.tar.gz) = 420f6e02e9356584548a8d1fda513a0cfc394714ae91f1c5e8f40f1bc1a19aad
+SIZE (qcad-qcadjsapi-v27.1.0.0_GH0.tar.gz) = 3797679
+SHA256 (qcad-qcad-v27.1.0.0_GH0.tar.gz) = a90af23f15abfd77f23a4ccaa313acb222af9cffd9de66de8ec4f5b54f6ae3f0
+SIZE (qcad-qcad-v27.1.0.0_GH0.tar.gz) = 74457457
+SHA256 (qcad-qtjsapi-v27.1.0.0_GH0.tar.gz) = d2b211bcfcbece9c186e991127e85ac4c7e700b5a7bb65f0dbd6340508f00a68
+SIZE (qcad-qtjsapi-v27.1.0.0_GH0.tar.gz) = 4208277

@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Primecount Cython interface
 WWW=		https://pypi.org/project/primecountpy/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-2.0-only
 
 BUILD_DEPENDS=	${PYDEPS}
 LIB_DEPENDS=	libprimecount.so:math/primecount

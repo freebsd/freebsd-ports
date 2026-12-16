@@ -1,0 +1,9 @@
+Nginx Proxy Manager is a web interface for running nginx as a reverse
+proxy.  Proxy hosts, redirections, TCP and UDP streams and access lists
+are set up in the browser instead of in nginx configuration files.
+Certificates come from Let's Encrypt and are renewed automatically, either
+through the HTTP challenge or through the DNS challenge of a supported
+provider.
+
+The port runs its own nginx next to the backend.  It owns ports 80 and 443
+and cannot share them with another web server on the same host.

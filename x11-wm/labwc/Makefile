@@ -1,5 +1,5 @@
 PORTNAME=	labwc
-DISTVERSION=	0.20.2
+DISTVERSION=	0.20.3
 CATEGORIES=	x11-wm wayland
 
 MAINTAINER=	jbeich@FreeBSD.org
@@ -51,7 +51,8 @@ MANPAGES_PLIST_FILES=	share/man/man1/${PORTNAME}.1.gz \
 			share/man/man5/${PORTNAME}-actions.5.gz \
 			share/man/man5/${PORTNAME}-config.5.gz \
 			share/man/man5/${PORTNAME}-menu.5.gz \
-			share/man/man5/${PORTNAME}-theme.5.gz
+			share/man/man5/${PORTNAME}-theme.5.gz \
+			share/man/man7/${PORTNAME}-philosophy.7.gz
 
 NLS_USES=		gettext
 NLS_MESON_ENABLED=	nls
@@ -69,6 +70,7 @@ NLS_PLIST_FILES=	share/locale/ar/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/fr/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/gl/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/he/LC_MESSAGES/${PORTNAME}.mo \
+			share/locale/hi/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/hr/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/hu/LC_MESSAGES/${PORTNAME}.mo \
 			share/locale/id/LC_MESSAGES/${PORTNAME}.mo \

@@ -1,0 +1,7 @@
+TIMESTAMP = 1796856993
+SHA256 (go/audio_birdnet-go/tphakala-birdnet-go-20261122_GH0/birdnet-go-20261122.frontend.tar.xz) = 0dd3ebb5f27c87f66726b23cc81b48ae838d6143a7c9aaf62c4203a6dec03db3
+SIZE (go/audio_birdnet-go/tphakala-birdnet-go-20261122_GH0/birdnet-go-20261122.frontend.tar.xz) = 6088220
+SHA256 (go/audio_birdnet-go/tphakala-birdnet-go-20261122_GH0/go.mod) = 0a442db421efd5f498e24e077d133e960260b433075592b8467e8ad858b5a51a
+SIZE (go/audio_birdnet-go/tphakala-birdnet-go-20261122_GH0/go.mod) = 7859
+SHA256 (go/audio_birdnet-go/tphakala-birdnet-go-20261122_GH0/tphakala-birdnet-go-20261122_GH0.tar.gz) = b491f090bb7154ef5b085763aa29a3e310218cce8b96cb07090fd29a75f18acd
+SIZE (go/audio_birdnet-go/tphakala-birdnet-go-20261122_GH0/tphakala-birdnet-go-20261122_GH0.tar.gz) = 163579065

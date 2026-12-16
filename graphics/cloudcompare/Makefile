@@ -1,7 +1,7 @@
 PORTNAME=	cloudcompare
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2.13.2
-PORTREVISION=	4
+PORTREVISION=	9
 CATEGORIES=	graphics
 MASTER_SITES=	https://raw.githubusercontent.com/${GH_ACCOUNT}/${GH_PROJECT}/refs/tags/v2.12.4/snap/gui/:icons
 DISTFILES=	ccViewer.png:icons cloudcompare.png:icons
@@ -11,13 +11,16 @@ EXTRACT_ONLY=	${_DISTFILES:N*.png}
 PATCH_SITES=	https://github.com/CloudCompare/CloudCompare/commit/
 PATCHFILES=	449a8e5106d119d4bce71b6d0a84e3d663a3bbf9.patch:-p1
 
-MAINTAINER=	alven@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	3D point cloud (and triangular mesh) editing and processing software
 WWW=		https://www.cloudcompare.org/ \
 		https://github.com/CloudCompare/CloudCompare/
 
 LICENSE=	GPLv2+ LGPL20+
 LICENSE_COMB=	multi
+
+DEPRECATED=	Depends on unsupported Qt5
+EXPIRATION_DATE=	2027-01-01
 
 USES=		cmake gl qt:5
 

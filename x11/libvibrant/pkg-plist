@@ -1,0 +1,7 @@
+bin/vibrant-cli
+include/vibrant/ctm.h
+include/vibrant/vibrant.h
+lib/libvibrant.so
+lib/libvibrant.so.1
+lib/libvibrant.so.1.1.1
+libdata/pkgconfig/vibrant.pc

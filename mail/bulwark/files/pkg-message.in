@@ -1,0 +1,49 @@
+[
+{ type: install
+  message: <<EOM
+Bulwark Webmail has been installed to %%WWWDIR%%.
+
+To start it, enable and start the service:
+
+  # sysrc bulwark_enable=YES
+  # service bulwark start
+
+By default it listens on 127.0.0.1:3000 (bulwark_listen, bulwark_port in
+rc.conf). It must be reached through a TLS-terminating reverse proxy
+such as nginx, as its cookies are only sent over HTTPS.
+
+Set it up in one of two ways:
+
+A) Setup wizard: after starting the service, open the URL with the setup
+   token from the log through the proxy,
+   https://<host>/setup#token=<token>. The token is valid for one hour;
+   restarting the service issues a new one. The wizard asks for the
+   JMAP server and an admin password.
+
+     # grep -A3 "SETUP REQUIRED" /var/log/bulwark/bulwark.log
+
+B) Configuration file: set JMAP_SERVER_URL, which turns the wizard off,
+   and optionally ADMIN_PASSWORD in %%ETCDIR%%/bulwark.env and restart
+   the service. %%ETCDIR%%/bulwark.env.sample describes all settings.
+
+Keep bulwark.env readable for root and the %%GROUP%% group only, as it
+may hold secrets.
+
+Users sign in with their mail account on the JMAP server. Administrators
+of that Stalwart server reach the admin dashboard after signing in; the
+admin password (from the wizard or ADMIN_PASSWORD) is used at
+/admin/login.
+
+Data (admin configuration, settings sync, plugin secrets) is kept in
+%%DBDIR%%, the Next.js cache in %%CACHEDIR%%. On first
+start, Bulwark generates the key that signs the login sessions and keeps
+it in %%DBDIR%%/admin-state/.session-secret, so that users stay
+signed in across restarts. Keep this file secret and include it in
+backups, or set SESSION_SECRET in bulwark.env instead.
+
+Bulwark checks for new releases and shows a notice. Updates come with
+the package; to turn the check off, set BULWARK_UPDATE_CHECK=off in
+%%ETCDIR%%/bulwark.env.
+EOM
+}
+]

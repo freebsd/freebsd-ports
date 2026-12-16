@@ -1,0 +1,12 @@
+--- crates/goose/Cargo.toml.orig	2026-12-09 04:56:52 UTC
++++ crates/goose/Cargo.toml
+@@ -262,6 +262,9 @@
+ [target.'cfg(target_os = "linux")'.dependencies]
+ keyring = { workspace = true, features = ["sync-secret-service"], optional = true }
+ 
++[target.'cfg(target_os = "freebsd")'.dependencies]
++keyring = { workspace = true, features = ["sync-secret-service"], optional = true }
++
+ [target."cfg(unix)".dependencies]
+ libc = { version = "0.2.182", default-features = false, features = ["std"] }
+ 

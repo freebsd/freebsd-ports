@@ -1,6 +1,6 @@
 PORTNAME=	CGI-Application-Dispatch-Server
-PORTVERSION=	0.53
-PORTREVISION=	1
+DISTVERSION=	0.53
+PORTREVISION=	2
 CATEGORIES=	www perl5
 MASTER_SITES=	CPAN
 PKGNAMEPREFIX=	p5-
@@ -11,6 +11,9 @@ WWW=		https://metacpan.org/release/CGI-Application-Dispatch-Server
 
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
+
+DEPRECATED=	Upstream says no longer maintained; use www/p5-CGI-Application-Server instead
+EXPIRATION_DATE=	2027-01-05
 
 BUILD_DEPENDS=	${RUN_DEPENDS}
 RUN_DEPENDS=	p5-libwww>=0:www/p5-libwww \

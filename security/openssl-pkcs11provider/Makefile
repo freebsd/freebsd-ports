@@ -1,5 +1,5 @@
 PORTNAME=	pkcs11provider
-PORTVERSION=	1.2.0
+PORTVERSION=	1.3.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	security
 PKGNAMEPREFIX=	openssl-
@@ -11,8 +11,11 @@ WWW=		https://github.com/latchset/pkcs11-provider
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSES/Apache-2.0.txt
 
-USES=		meson ssl
+USES=		cpe meson ssl
 USE_LDCONFIG=	yes
+
+CPE_VENDOR=	latchset
+CPE_PRODUCT=	pkcs11-provider
 
 TEST_ENVIRONMENT=	OPENSSL_INSTALL=${LOCALBASE}/bin/openssl
 
@@ -23,7 +26,7 @@ MESON_ARGS=	--libdir ${PREFIX} \
 		-Dmodulesdir="${PREFIX}/lib/ossl-modules"
 
 USE_GITHUB=	yes
-GH_ACCOUNT=	latchset
+GH_ACCOUNT=	${PKGNAMEPREFIX}projects
 GH_PROJECT=	pkcs11-provider
 
 SUB_FILES=	pkcs11provider.cnf

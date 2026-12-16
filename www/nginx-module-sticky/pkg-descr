@@ -1,0 +1,12 @@
+The sticky module gives an upstream session affinity: the response carries
+a cookie naming the peer that served it, and every request bringing the
+cookie back goes to the same peer.  The name identifies the peer as a
+digest, as a keyed digest, as its address in clear or as its index in the
+upstream block, and the cookie takes the usual attributes.
+
+nginx carries a sticky directive of its own since 1.29.6, and it wins over
+this module's directive of the same name, so this module serves
+www/freenginx, which has no built-in one.
+
+This port only installs the module sources.  The module itself is built by
+the nginx ports when their HTTP_UPSTREAM_STICKY option is enabled.

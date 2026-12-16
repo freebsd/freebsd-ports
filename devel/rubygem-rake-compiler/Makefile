@@ -1,5 +1,5 @@
 PORTNAME=	rake-compiler
-PORTVERSION=	1.3.1
+PORTVERSION=	1.3.4
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 

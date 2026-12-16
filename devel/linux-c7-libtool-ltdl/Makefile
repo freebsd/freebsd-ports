@@ -10,9 +10,11 @@ WWW=		https://www.gnu.org/software/libtool/
 
 LICENSE=	LGPL21+
 
-USES=		linux:c7
+USES=		cpe linux:c7
 USE_LDCONFIG=	yes
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	gnu
+CPE_TARGET_SW=	linux
 
 DESCR=		${.CURDIR}/../libltdl/pkg-descr
 

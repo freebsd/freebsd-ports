@@ -1,6 +1,6 @@
---- media/BUILD.gn.orig	2026-08-13 07:41:05 UTC
+--- media/BUILD.gn.orig	2026-12-02 00:03:02 UTC
 +++ media/BUILD.gn
-@@ -105,6 +105,9 @@ config("media_config") {
+@@ -109,6 +109,9 @@ config("media_config") {
        defines += [ "DLOPEN_PULSEAUDIO" ]
      }
    }

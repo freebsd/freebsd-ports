@@ -16,7 +16,8 @@ LICENSE_NAME=	Minecraft End User License Agreement
 LICENSE_TEXT=	The license can be viewed at: https://account.mojang.com/documents/minecraft_eula
 LICENSE_PERMS=	no-dist-mirror no-dist-sell no-pkg-mirror no-pkg-sell
 
-USES=		java
+USES=		cpe java
+CPE_PRODUCT=	minecraft
 JAVA_VERSION=	25+
 
 NO_ARCH=	yes

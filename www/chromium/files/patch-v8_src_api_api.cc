@@ -1,6 +1,6 @@
---- v8/src/api/api.cc.orig	2026-08-31 10:59:09 UTC
+--- v8/src/api/api.cc.orig	2026-11-30 23:13:45 UTC
 +++ v8/src/api/api.cc
-@@ -175,7 +175,7 @@
+@@ -176,7 +176,7 @@
  
  #include "src/strings/string-hasher-inl.h"
  
@@ -9,7 +9,7 @@
  #include <signal.h>
  #include <unistd.h>
  
-@@ -6468,7 +6468,7 @@ bool v8::V8::Initialize(const int build_config) {
+@@ -6578,7 +6578,7 @@ bool v8::V8::Initialize(const int build_config) {
    return true;
  }
  

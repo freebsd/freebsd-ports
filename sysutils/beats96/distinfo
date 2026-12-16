@@ -1,0 +1,15 @@
+TIMESTAMP = 1796666575
+SHA256 (go/sysutils_beats96/elastic-beats-v9.6.0_GH0/go.mod) = 2c308ec9c2a8d49c3021b86d164c70bbda33fd26c53ae361cfb1f268392c0764
+SIZE (go/sysutils_beats96/elastic-beats-v9.6.0_GH0/go.mod) = 31828
+SHA256 (go/sysutils_beats96/elastic-beats-v9.6.0_GH0/filebeat-9.6.0-darwin-x86_64.tar.gz) = aa8475c483e0b628a134531d54d192b2749e0ceb737c0c4b71beef69b571ca72
+SIZE (go/sysutils_beats96/elastic-beats-v9.6.0_GH0/filebeat-9.6.0-darwin-x86_64.tar.gz) = 52274795
+SHA256 (go/sysutils_beats96/elastic-beats-v9.6.0_GH0/heartbeat-9.6.0-darwin-x86_64.tar.gz) = e680999c8fb46f26f87802113afa67923b88e27d813e289d29a3335215ca92f9
+SIZE (go/sysutils_beats96/elastic-beats-v9.6.0_GH0/heartbeat-9.6.0-darwin-x86_64.tar.gz) = 33032587
+SHA256 (go/sysutils_beats96/elastic-beats-v9.6.0_GH0/metricbeat-9.6.0-darwin-x86_64.tar.gz) = 08a95d950e263f334c0ac16a67b9232d7a6dd3def70e21f26b865d471c567774
+SIZE (go/sysutils_beats96/elastic-beats-v9.6.0_GH0/metricbeat-9.6.0-darwin-x86_64.tar.gz) = 50245046
+SHA256 (go/sysutils_beats96/elastic-beats-v9.6.0_GH0/auditbeat-9.6.0-darwin-x86_64.tar.gz) = 0764da57063e1f04c07c5f1abf49432ae9cfb4afc391e0005b37c5ae99420459
+SIZE (go/sysutils_beats96/elastic-beats-v9.6.0_GH0/auditbeat-9.6.0-darwin-x86_64.tar.gz) = 32866519
+SHA256 (go/sysutils_beats96/elastic-beats-v9.6.0_GH0/packetbeat-9.6.0-darwin-x86_64.tar.gz) = 45832eef0fe28e730d8dd82ce0163af5f8ea74107084fd6903da249cf5b4db92
+SIZE (go/sysutils_beats96/elastic-beats-v9.6.0_GH0/packetbeat-9.6.0-darwin-x86_64.tar.gz) = 33804708
+SHA256 (go/sysutils_beats96/elastic-beats-v9.6.0_GH0/elastic-beats-v9.6.0_GH0.tar.gz) = db55a826a624e73e902a56a12d88ab5c6559297d8b1fd29bac1ab9bc53ab471e
+SIZE (go/sysutils_beats96/elastic-beats-v9.6.0_GH0/elastic-beats-v9.6.0_GH0.tar.gz) = 108408453

@@ -1,0 +1,5 @@
+prescient.el is an Emacs Lisp library which sorts and filters lists of
+candidates.  Vertico is a minimalistic vertical completion UI for the Emacs
+minibuffer.  vertico-prescient.el is an extension which uses prescient.el to
+sort and filter Vertico's candidates.  To enable it, turn on
+vertico-prescient-mode in your init file or interactively.

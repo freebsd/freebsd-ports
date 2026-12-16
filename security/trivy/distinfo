@@ -1,5 +1,5 @@
-TIMESTAMP = 1786942397
-SHA256 (go/security_trivy/aquasecurity-trivy-v0.74.0_GH0/go.mod) = 85697654fc5fea7d0a0082920bed1116af5d06dbd2be0fcc0c281b68a35c8e33
-SIZE (go/security_trivy/aquasecurity-trivy-v0.74.0_GH0/go.mod) = 25547
-SHA256 (go/security_trivy/aquasecurity-trivy-v0.74.0_GH0/aquasecurity-trivy-v0.74.0_GH0.tar.gz) = 04268af574690b84bc3474a5f19e002cd6da3e16899fac9fd39c6e84e7843940
-SIZE (go/security_trivy/aquasecurity-trivy-v0.74.0_GH0/aquasecurity-trivy-v0.74.0_GH0.tar.gz) = 56668389
+TIMESTAMP = 1796191271
+SHA256 (go/security_trivy/aquasecurity-trivy-v0.77.0_GH0/go.mod) = 530e378bcaf0b598f107d39c5b0bbf76f4316617b45964d7f6f9bdab8c1b9d52
+SIZE (go/security_trivy/aquasecurity-trivy-v0.77.0_GH0/go.mod) = 25574
+SHA256 (go/security_trivy/aquasecurity-trivy-v0.77.0_GH0/aquasecurity-trivy-v0.77.0_GH0.tar.gz) = 88eea432e845c9737c1954e2169c28bf70a3d30743d3c99e4d7b13677b37612f
+SIZE (go/security_trivy/aquasecurity-trivy-v0.77.0_GH0/aquasecurity-trivy-v0.77.0_GH0.tar.gz) = 55371171

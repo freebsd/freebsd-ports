@@ -1,17 +1,15 @@
 #!/bin/sh
 
-zookeeper_log4jpropfile="file:%%ETCDIR%%/log4j.properties"
-zookeeper_rootlogger="WARN,CONSOLE"
-zookeeper_logdir="%%ZOOKEEPER_LOGDIR%%"
-
 JAVA=%%JAVA%%
 
 CLASSPATH=":%%DATADIR%%/*"
 
-zookeeper_main="org.apache.zookeeper.ZooKeeperMain"
-log4j_params="-Dzookeeper.log.dir=${zookeeper_logdir} \
-		-Dzookeeper.root.logger=${zookeeper_rootlogger} \
-		-Dlog4j.configuration=${zookeeper_log4jpropfile}"
+zookeeper_logdir="%%ZOOKEEPER_LOGDIR%%"
+zookeeper_logfile="zookeeper-${USER:-$(id -un)}-cli.log"
+%%NO_LOG4J2%%zookeeper_logconf="-Dlogback.configurationFile=file:%%ETCDIR%%/logback.xml"
+%%LOG4J2%%zookeeper_logconf="-Dlog4j2.configurationFile=file:%%ETCDIR%%/log4j2.properties"
 
-${JAVA} -cp "$CLASSPATH" $CLIENT_JVMFLAGS $JVMFLAGS \
-	${log4j_params} ${zookeeper_main} $@
+exec ${JAVA} -cp "${CLASSPATH}" ${CLIENT_JVMFLAGS} ${JVMFLAGS} \
+	-Dzookeeper.log.dir=${zookeeper_logdir} \
+	-Dzookeeper.log.file=${zookeeper_logfile} \
+	${zookeeper_logconf} org.apache.zookeeper.ZooKeeperMain "$@"

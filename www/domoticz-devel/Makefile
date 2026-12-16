@@ -1,5 +1,5 @@
 PORTNAME=	domoticz
-DISTVERSION=	2025.2.${DOMOTICZ_REL}
+DISTVERSION=	2026.4.${DOMOTICZ_REL}
 PORTREVISION=	1
 CATEGORIES=	www
 PKGNAMESUFFIX=	-devel
@@ -11,8 +11,6 @@ WWW=		https://www.domoticz.com
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/License.txt
 
-BROKEN=		Fails to build with boost 1.91.0
-
 BUILD_DEPENDS=	${LOCALBASE}/include/jwt-cpp/jwt.h:devel/jwt-cpp
 
 LIB_DEPENDS=	libcurl.so:ftp/curl \
@@ -20,11 +18,13 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libjsoncpp.so:devel/jsoncpp \
 		libmosquitto.so:net/mosquitto
 
-USES=		cmake compiler:c++11-lang cpe lua:53 minizip pkgconfig sqlite \
+USES=		cmake compiler:c++11-lang cpe lua minizip pkgconfig sqlite \
 		ssl
 
 USE_GITHUB=	yes
-GH_TAGNAME=	cb3b96b72
+GH_TAGNAME=	333e0e7aa
+GH_TUPLE=	domoticz:libwebem:001fb13:libwebem
+GH_SUBDIR=	extern/libwebem:libwebem
 USE_RC_SUBR=	domoticz
 
 CMAKE_OFF=	GIT_SUBMODULE \
@@ -41,12 +41,14 @@ CMAKE_INSTALL_PREFIX=   ${PREFIX}/domoticz
 CONFLICTS_INSTALL=	domoticz-[234]*
 
 EXTRACT_AFTER_ARGS=	--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/hardware/plugins/Include \
+			--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/scripts/build_server \
+			--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/scripts/support \
 			--no-same-owner --no-same-permissions
 
 # This hack is to get rid of dependency of git while building
 # the package.
-DOMOTICZ_REL=	16997
-DOMOTICZ_TS=	1765761535
+DOMOTICZ_REL=	18650
+DOMOTICZ_TS=	1794990946
 
 USERS=		domoticz
 GROUPS=		domoticz

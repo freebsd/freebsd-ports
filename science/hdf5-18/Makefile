@@ -1,5 +1,6 @@
 PORTNAME=	hdf5
 PORTVERSION=	1.8.23
+PORTREVISION=	1
 CATEGORIES=	science archivers graphics
 MASTER_SITES=	https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8/${PORTNAME}-${PORTVERSION}/src/	\
 		http://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8/${PORTNAME}-${PORTVERSION}/src/	\
@@ -10,7 +11,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Hierarchical Data Format library (from NCSA) 1.8
 WWW=		https://www.hdfgroup.org/HDF5/
 
-LICENSE=	BSD4CLAUSE
+LICENSE=	HDF5
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 OPTIONS_DEFINE=	EXAMPLES FORTRAN SZIP

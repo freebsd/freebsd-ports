@@ -1,3 +1,5 @@
-TIMESTAMP = 1748948393
-SHA256 (dps8m-R3.1.0.tar.bz2) = ec9dd499eb5a32be717d7ad3f8a8e34f12ff5a66a44aa1ebb4bf6cf17ad3b88c
-SIZE (dps8m-R3.1.0.tar.bz2) = 15635134
+TIMESTAMP = 1796726175
+SHA256 (dps8m-r3.2.0/dps8m-r3.2.0-src.tar.lz) = 124c1f48533bd12ee302361095070e9f5d4e00cc7db91afb58acaba27159868a
+SIZE (dps8m-r3.2.0/dps8m-r3.2.0-src.tar.lz) = 3113269
+SHA256 (dps8m-r3.2.0/dps8m-omnibus.pdf) = 1ec4e334702453451be98d6279a1ec42a119eff516469767b5fe6488777a8abf
+SIZE (dps8m-r3.2.0/dps8m-omnibus.pdf) = 815945

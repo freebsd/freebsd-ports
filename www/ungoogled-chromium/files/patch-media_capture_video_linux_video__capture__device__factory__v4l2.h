@@ -1,6 +1,6 @@
---- media/capture/video/linux/video_capture_device_factory_v4l2.h.orig	2026-05-09 18:09:27 UTC
+--- media/capture/video/linux/video_capture_device_factory_v4l2.h.orig	2026-12-02 00:03:02 UTC
 +++ media/capture/video/linux/video_capture_device_factory_v4l2.h
-@@ -52,7 +52,7 @@ class CAPTURE_EXPORT VideoCaptureDeviceFactoryV4L2
+@@ -54,7 +54,7 @@ class CAPTURE_EXPORT VideoCaptureDeviceFactoryV4L2
  
   private:
    // Simple wrapper to do HANDLE_EINTR(v4l2_->ioctl(fd, ...)).

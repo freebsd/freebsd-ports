@@ -1,6 +1,6 @@
 PORTNAME=	chromadb
 DISTVERSION=	1.5.9
-PORTREVISION=	2
+PORTREVISION=	4
 CATEGORIES=	databases python # machine-learning
 MASTER_SITES=	PYPI
 MASTER_SITES+=	https://github.com/swagger-api/swagger-ui/archive/refs/tags/v5.17.14/:swagger
@@ -46,8 +46,10 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}bcrypt>=4.0.1:security/py-bcrypt@${PY_FLAVOR
 		${PYTHON_PKGNAMEPREFIX}typing-extensions>=4.5.0:devel/py-typing-extensions@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}uvicorn>=0.18.3:www/py-uvicorn@${PY_FLAVOR}
 
-USES=		gmake python cargo ssl
+USES=		cpe gmake python cargo ssl
 USE_PYTHON=	autoplist concurrent pep517 pytest
+
+CPE_VENDOR=	trychroma
 
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX} \
 		swagger-ui-5.17.14.zip:swagger

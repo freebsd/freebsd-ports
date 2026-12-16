@@ -122,7 +122,6 @@ share/cups/drv/hpcups.drv
 %%DATADIR%%/base/os_utils.py
 %%DATADIR%%/base/password.py
 %%DATADIR%%/base/pexpect/__init__.py
-%%DATADIR%%/base/pkit.py
 %%DATADIR%%/base/pml.py
 %%DATADIR%%/base/queues.py
 %%DATADIR%%/base/services.py
@@ -717,6 +716,7 @@ share/ppd/HP/hp-color_laserjet_4650-pcl3.ppd.gz
 share/ppd/HP/hp-color_laserjet_4650-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_4700-pcl3.ppd.gz
 share/ppd/HP/hp-color_laserjet_4700-ps.ppd.gz
+share/ppd/HP/hp-color_laserjet_4701-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_4730mfp-pcl3.ppd.gz
 share/ppd/HP/hp-color_laserjet_4730mfp-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_5.ppd.gz
@@ -844,6 +844,7 @@ share/ppd/HP/hp-color_laserjet_m750-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_m751-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_m855-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_m856-ps.ppd.gz
+share/ppd/HP/hp-color_laserjet_mfp_4801-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_mfp_5800-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_mfp_6800-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_mfp_6801-ps.ppd.gz
@@ -876,6 +877,7 @@ share/ppd/HP/hp-color_laserjet_mfp_m578-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_mfp_m680-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_mfp_m681_m682-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_mfp_m776-ps.ppd.gz
+share/ppd/HP/hp-color_laserjet_mfp_x476-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_mfp_x677-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_mfp_x67755-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_mfp_x67765-ps.ppd.gz
@@ -893,6 +895,7 @@ share/ppd/HP/hp-color_laserjet_pro_mfp_m377-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_pro_mfp_m476-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_pro_mfp_m477-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_pro_mfp_m477d-ps.ppd.gz
+share/ppd/HP/hp-color_laserjet_x451-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_x654-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_x65455-ps.ppd.gz
 share/ppd/HP/hp-color_laserjet_x65465-ps.ppd.gz
@@ -1546,6 +1549,9 @@ share/ppd/HP/hp-laserjet_pro_4001-ps.ppd.gz
 share/ppd/HP/hp-laserjet_pro_4002-ps.ppd.gz
 share/ppd/HP/hp-laserjet_pro_4003-ps.ppd.gz
 share/ppd/HP/hp-laserjet_pro_4004-ps.ppd.gz
+share/ppd/HP/hp-laserjet_pro_4006-ps.ppd.gz
+share/ppd/HP/hp-laserjet_pro_4007-ps.ppd.gz
+share/ppd/HP/hp-laserjet_pro_4008-ps.ppd.gz
 share/ppd/HP/hp-laserjet_pro_m118-m119-ps.ppd.gz
 share/ppd/HP/hp-laserjet_pro_m148-m149-ps.ppd.gz
 share/ppd/HP/hp-laserjet_pro_m148f-m149f-ps.ppd.gz
@@ -1567,6 +1573,9 @@ share/ppd/HP/hp-laserjet_pro_mfp_4101-ps.ppd.gz
 share/ppd/HP/hp-laserjet_pro_mfp_4102-ps.ppd.gz
 share/ppd/HP/hp-laserjet_pro_mfp_4103-ps.ppd.gz
 share/ppd/HP/hp-laserjet_pro_mfp_4104-ps.ppd.gz
+share/ppd/HP/hp-laserjet_pro_mfp_4112-ps.ppd.gz
+share/ppd/HP/hp-laserjet_pro_mfp_4113-ps.ppd.gz
+share/ppd/HP/hp-laserjet_pro_mfp_4114-ps.ppd.gz
 share/ppd/HP/hp-laserjet_pro_mfp_m125a.ppd.gz
 share/ppd/HP/hp-laserjet_pro_mfp_m125nr.ppd.gz
 share/ppd/HP/hp-laserjet_pro_mfp_m125nw.ppd.gz

@@ -1,5 +1,5 @@
 PORTNAME=	tomcat-native
-DISTVERSION=	1.3.9
+DISTVERSION=	1.3.10
 CATEGORIES=	www java
 MASTER_SITES=	https://archive.apache.org/dist/tomcat/tomcat-connectors/native/${PORTVERSION}/source/
 DISTNAME=	${PORTNAME}-${PORTVERSION}-src
@@ -14,8 +14,10 @@ PORTSCOUT=	limit:^1\.
 
 LIB_DEPENDS=	libapr-1.so:devel/apr1
 
-USES=		java:build libtool ssl
+USES=		cpe java:build libtool ssl
 USE_LDCONFIG=	yes
+CPE_VENDOR=	apache
+CPE_PRODUCT=	tomcat_native
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--with-apr=${LOCALBASE} \

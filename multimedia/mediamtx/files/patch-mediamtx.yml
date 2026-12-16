@@ -1,6 +1,6 @@
---- mediamtx.yml.orig	2026-08-08 12:05:49 UTC
+--- mediamtx.yml.orig	1979-11-29 23:00:00 UTC
 +++ mediamtx.yml
-@@ -492,7 +492,6 @@ pathDefaults:
+@@ -491,7 +491,6 @@ pathDefaults:
    # * whep://host:port/path -> the stream is pulled from another WebRTC server / camera with HTTP+WHEP
    # * wheps://host:port/path -> the stream is pulled from another WebRTC server / camera with HTTPS+WHEP
    # * redirect -> the stream is provided by another path or server
@@ -8,7 +8,7 @@
    # The following variables can be used:
    # * $MTX_QUERY: query parameters (passed by first reader)
    # * $G1, $G2, ...: regular expression groups, if path name is a regular expression.
-@@ -641,101 +640,6 @@ pathDefaults:
+@@ -662,101 +661,6 @@ pathDefaults:
    # Path to which clients will be redirected.
    # It can be a relative path (i.e. /otherstream) or an absolute RTSP URL.
    sourceRedirect:

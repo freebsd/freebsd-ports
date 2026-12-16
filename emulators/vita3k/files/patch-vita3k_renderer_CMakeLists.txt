@@ -1,0 +1,12 @@
+--- vita3k/renderer/CMakeLists.txt.orig	2026-11-30 22:57:59 UTC
++++ vita3k/renderer/CMakeLists.txt
+@@ -72,7 +72,8 @@ if(WAYLAND_FOUND)
+ endif()
+ 
+ if(WAYLAND_FOUND)
+-	target_link_libraries(renderer PRIVATE ${WAYLAND_LIBRARIES})
++	find_library(WAYLAND_CLIENT_LIBRARY wayland-client PATHS ${WAYLAND_LIBRARY_DIRS})
++	target_link_libraries(renderer PRIVATE ${WAYLAND_CLIENT_LIBRARY})
+ 	target_include_directories(renderer PRIVATE ${WAYLAND_INCLUDE_DIRS})
+ endif()
+ 

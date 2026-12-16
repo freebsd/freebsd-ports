@@ -6,7 +6,7 @@ DISTNAME=	Platform-${PORTVERSION}
 
 MAINTAINER=	don@na.rim.or.jp
 COMMENT=	Hopefully robust platform sensing
-WWW=		https://github.com/berk/platform
+WWW=		https://github.com/kraigstrong/platform
 
 NO_ARCH=	yes
 USES=		gem

@@ -1,6 +1,6 @@
 PORTNAME=	octave-forge-audio
 DISTVERSIONPREFIX=	release-
-DISTVERSION=	2.0.12
+DISTVERSION=	2.0.13
 CATEGORIES=	math
 
 MAINTAINER=	stephen@FreeBSD.org

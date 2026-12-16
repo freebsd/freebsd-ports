@@ -30,7 +30,7 @@ OPTIONS_DEFINE=	EXAMPLES
 .include <bsd.port.pre.mk>
 
 .if ${ARCH} == "amd64"
-CFLAGS=		-O0
+CFLAGS:=	${CFLAGS:N-O*} -O0
 .endif
 
 .if ${OPSYS} == FreeBSD

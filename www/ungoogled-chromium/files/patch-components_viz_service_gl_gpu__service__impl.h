@@ -1,6 +1,6 @@
---- components/viz/service/gl/gpu_service_impl.h.orig	2026-08-13 07:41:05 UTC
+--- components/viz/service/gl/gpu_service_impl.h.orig	2026-11-30 23:13:45 UTC
 +++ components/viz/service/gl/gpu_service_impl.h
-@@ -444,7 +444,7 @@ class VIZ_SERVICE_EXPORT GpuServiceImpl
+@@ -459,7 +459,7 @@ class VIZ_SERVICE_EXPORT GpuServiceImpl
  
    void OnBeginFrameOnIO(const BeginFrameArgs& args);
  

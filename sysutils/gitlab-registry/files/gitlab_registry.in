@@ -27,7 +27,7 @@ command="/usr/sbin/daemon"
 # -u = run as user
 # -o = log output
 command_args="-H -r -f -o ${logfile} -P ${pidfile} -t ${name} \
-	/bin/sh -c '${gitlab_registry_command} serve ${gitlab_registry_config}'"
+	/bin/sh -c 'exec ${gitlab_registry_command} serve ${gitlab_registry_config}'"
 
 start_precmd="${name}_precmd"
 start_cmd="${name}_start"

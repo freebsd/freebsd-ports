@@ -1,5 +1,5 @@
 PORTNAME=	libimobiledevice-glue
-PORTVERSION=	1.3.2
+PORTVERSION=	1.3.3
 CATEGORIES=	comms
 MASTER_SITES=	https://github.com/libimobiledevice/${PORTNAME}/releases/download/${PORTVERSION}/
 

@@ -1,5 +1,5 @@
-TIMESTAMP = 1788181954
-SHA256 (signal-cli-0.14.7.tar.gz) = 0e1eefdf4a2109edf7c899c9d1667167c54ac12c3ec824f27db7c1dac4fa7506
-SIZE (signal-cli-0.14.7.tar.gz) = 120235141
-SHA256 (AsamK-signal-cli-v0.14.7_GH0.tar.gz) = 08b56db45109e351c8f41bd73e05bcb1e29bae9c51783d51b8c3c4996ac83a7b
-SIZE (AsamK-signal-cli-v0.14.7_GH0.tar.gz) = 511685
+TIMESTAMP = 1795959033
+SHA256 (signal-cli-0.14.10.tar.gz) = 706a57d9faae7525cf732936efdabf210146e3c83f9e8ae7e4e62f5946121c33
+SIZE (signal-cli-0.14.10.tar.gz) = 126454438
+SHA256 (AsamK-signal-cli-v0.14.10_GH0.tar.gz) = 731ae50153fb628d3dee44da00267aa20ad0c8e655d90aeb6a6bc9f84109acc3
+SIZE (AsamK-signal-cli-v0.14.10_GH0.tar.gz) = 556433

@@ -8,7 +8,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Liberation fonts from Red Hat to replace MS TTF fonts
 WWW=		https://github.com/liberationfonts/liberation-fonts
 
-LICENSE=	OFL11
+LICENSE=	OFL-1.1
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		fonts
 

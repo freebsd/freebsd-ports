@@ -1,0 +1,14 @@
+Fix build with PyQt >= 6.12.0
+
+Ref: https://github.com/qgis/QGIS/pull/68119/
+
+--- python/PyQt6/core/core.sip.in.orig	2026-11-20 12:26:43 UTC
++++ python/PyQt6/core/core.sip.in
+@@ -100,6 +100,7 @@ done:
+ %Feature PYQT6
+ %Feature HAVE_SFCGAL_SIP
+ %Feature MOVABLE_MAPPED_TYPE
++%Feature SIP_NEEDS_CONVERSION_QMAP_INT_INT
+ 
+ %Import QtXml/QtXmlmod.sip
+ %Import QtNetwork/QtNetworkmod.sip

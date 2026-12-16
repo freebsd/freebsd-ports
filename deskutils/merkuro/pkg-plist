@@ -20,6 +20,7 @@ lib/libmerkuro_contact.so.6
 %%QT_QMLDIR%%/org/kde/merkuro/components/NativeHelpMenu.qml
 %%QT_QMLDIR%%/org/kde/merkuro/components/NativeSettingsMenu.qml
 %%QT_QMLDIR%%/org/kde/merkuro/components/NativeWindowMenu.qml
+%%QT_QMLDIR%%/org/kde/merkuro/components/RecipientField.qml
 %%QT_QMLDIR%%/org/kde/merkuro/components/SettingsMenu.qml
 %%QT_QMLDIR%%/org/kde/merkuro/components/SystemAccountsForm.qml
 %%QT_QMLDIR%%/org/kde/merkuro/components/WindowMenu.qml
@@ -38,14 +39,19 @@ lib/libmerkuro_contact.so.6
 %%QT_QMLDIR%%/org/kde/merkuro/contact/libmerkuro_contactplugin.so
 %%QT_QMLDIR%%/org/kde/merkuro/contact/merkuro_contact.qmltypes
 %%QT_QMLDIR%%/org/kde/merkuro/contact/private/AddressBookMenu.qml
+%%QT_QMLDIR%%/org/kde/merkuro/contact/private/ContactActivityDelegate.qml
 %%QT_QMLDIR%%/org/kde/merkuro/contact/private/ContactGroupPage.qml
 %%QT_QMLDIR%%/org/kde/merkuro/contact/private/ContactPage.qml
+%%QT_QMLDIR%%/org/kde/merkuro/contact/private/ContactShareDialog.qml
 %%QT_QMLDIR%%/org/kde/merkuro/contact/private/ContactsPage.qml
 %%QT_QMLDIR%%/org/kde/merkuro/contact/private/DeleteContactDialog.qml
 %%QT_QMLDIR%%/org/kde/merkuro/contact/private/Header.qml
 %%QT_QMLDIR%%/org/kde/merkuro/contact/private/PhoneNumberDialog.qml
 %%QT_QMLDIR%%/org/kde/merkuro/contact/private/QrCodePage.qml
+%%QT_QMLDIR%%/org/kde/merkuro/contact/private/ShareAction.qml
 %%QT_QMLDIR%%/org/kde/merkuro/contact/private/contact_editor/AddressBookEditorCard.qml
+%%QT_QMLDIR%%/org/kde/merkuro/contact/private/contact_editor/AddressEditorCard.qml
+%%QT_QMLDIR%%/org/kde/merkuro/contact/private/contact_editor/AddressEditorPage.qml
 %%QT_QMLDIR%%/org/kde/merkuro/contact/private/contact_editor/BusinessEditorCard.qml
 %%QT_QMLDIR%%/org/kde/merkuro/contact/private/contact_editor/ContactEditorPage.qml
 %%QT_QMLDIR%%/org/kde/merkuro/contact/private/contact_editor/ContactGroupEditorPage.qml
@@ -60,6 +66,9 @@ share/applications/org.kde.merkuro.calendar.desktop
 share/applications/org.kde.merkuro.contact.desktop
 share/applications/org.kde.merkuro.desktop
 share/applications/org.kde.merkuro.mail.desktop
+share/config.kcfg/merkuro-calendar.kcfg
+share/config.kcfg/merkuro-contact.kcfg
+share/config.kcfg/merkuro-mail.kcfg
 share/icons/hicolor/128x128/apps/org.kde.merkuro.calendar.png
 share/icons/hicolor/128x128/apps/org.kde.merkuro.contact.png
 share/icons/hicolor/128x128/apps/org.kde.merkuro.mail.png

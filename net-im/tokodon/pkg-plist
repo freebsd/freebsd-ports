@@ -1,6 +1,7 @@
 bin/tokodon
 %%QT_PLUGINDIR%%/kf6/purpose/tokodonplugin.so
 share/applications/org.kde.tokodon.desktop
+share/dbus-1/services/org.kde.tokodon.service
 share/icons/hicolor/scalable/apps/org.kde.tokodon.svg
 share/icons/hicolor/scalable/apps/org.kde.tokodon.tray.svg
 share/knotifications6/tokodon.notifyrc

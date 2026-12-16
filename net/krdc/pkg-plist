@@ -1,13 +1,16 @@
 bin/krdc
+include/krdc/connectionerror.h
 include/krdc/hostpreferences.h
 include/krdc/remoteview.h
 include/krdc/remoteviewfactory.h
 include/krdccore_export.h
 lib/libkrdccore.so
 lib/libkrdccore.so.%%KDE_APPLICATIONS_VERSION%%
-lib/libkrdccore.so.5
+lib/libkrdccore.so.6
 %%FREERDP%%%%QT_PLUGINDIR%%/krdc/kcms/libkcm_krdc_rdpplugin.so
+%%SPICE%%%%QT_PLUGINDIR%%/krdc/kcms/libkcm_krdc_spiceplugin.so
 %%QT_PLUGINDIR%%/krdc/kcms/libkcm_krdc_vncplugin.so
+%%SPICE%%%%QT_PLUGINDIR%%/krdc/krdc_spiceplugin.so
 %%QT_PLUGINDIR%%/krdc/krdc_testplugin.so
 %%QT_PLUGINDIR%%/krdc/krdc_vncplugin.so
 %%FREERDP%%%%QT_PLUGINDIR%%/krdc/krdc_rdpplugin.so
@@ -93,4 +96,5 @@ share/locale/zh_HK/LC_MESSAGES/krdc.mo
 share/locale/zh_TW/LC_MESSAGES/krdc.mo
 share/metainfo/org.kde.krdc.appdata.xml
 share/mime/packages/org.kde.krdc-mime.xml
+%%SPICE%%share/mime/packages/org.kde.krdc-spice-mime.xml
 share/qlogging-categories6/krdc.categories

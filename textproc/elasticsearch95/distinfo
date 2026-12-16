@@ -1,0 +1,5 @@
+TIMESTAMP = 1797353535
+SHA256 (elasticsearch-9.5.8-deps.tar.gz) = 1154c2917f4bdccb632e62e2fd58defbd495801e7cc0799e12f25ca67c411968
+SIZE (elasticsearch-9.5.8-deps.tar.gz) = 707178750
+SHA256 (elastic-elasticsearch-v9.5.8_GH0.tar.gz) = b916a9d18ada942bb57b30bb054cbd0370a7ff61c49a5b3e8096b1c8d6f827bf
+SIZE (elastic-elasticsearch-v9.5.8_GH0.tar.gz) = 123684663

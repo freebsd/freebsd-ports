@@ -1,5 +1,5 @@
 PORTNAME=	libspectrum
-PORTVERSION=	1.6.4
+PORTVERSION=	1.9.0
 CATEGORIES=	emulators devel
 MASTER_SITES=	SF/fuse-emulator/${PORTNAME}/${PORTVERSION}
 
@@ -7,10 +7,10 @@ MAINTAINER=	rene@FreeBSD.org
 COMMENT=	Handling of ZX-Spectrum emulator files formats
 WWW=		https://fuse-emulator.sourceforge.net/libspectrum.php
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
+LICENSE_FILE=	${WRKSRC}/COPYING
 
-LIB_DEPENDS=	libaudiofile.so:audio/libaudiofile \
-		libgcrypt.so:security/libgcrypt
+LIB_DEPENDS=	libgcrypt.so:security/libgcrypt
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share

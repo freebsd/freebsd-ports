@@ -1,0 +1,66 @@
+.Dd December 13, 2026
+.Dt REGISTER-DNSCLIENT.CONF 5
+.Os
+.Sh NAME
+.Nm register-dnsclient.conf
+.Nd configuration file for
+.Xr register-dnsclient 8
+.Sh DESCRIPTION
+.Pa %%LOCALBASE%%/etc/register-dnsclient.conf ,
+if it exists, is sourced as a
+.Xr sh 1
+script by
+.Xr register-dnsclient 8
+before it runs
+.Xr nsupdate 1 .
+It does not exist by default; the defaults listed below apply when it
+is absent.
+.Pp
+The following variables may be set:
+.Bl -tag -width "RETRY_BASE_DELAY"
+.It Va NSUPDATE_FLAGS
+Additional flags passed to
+.Xr nsupdate 1 ;
+see
+.Xr nsupdate 1
+for available options.
+The mandatory
+.Fl g
+flag is always passed by
+.Xr register-dnsclient 8
+regardless of this setting and cannot be removed through
+.Va NSUPDATE_FLAGS .
+Defaults to the empty string.
+.It Va RETRY_MAX
+Maximum number of attempts to run
+.Xr nsupdate 1 .
+A value of
+.Li 1
+disables retrying.
+Defaults to
+.Li 1 .
+.It Va RETRY_BASE_DELAY
+Number of seconds to wait before the first retry.
+Defaults to
+.Li 5 .
+.It Va RETRY_MAX_DELAY
+Upper bound, in seconds, on the retry delay.
+Defaults to
+.Li 60 .
+.El
+.Pp
+On failure, the delay before each successive retry doubles, starting
+from
+.Va RETRY_BASE_DELAY ,
+up to the
+.Va RETRY_MAX_DELAY
+cap, until
+.Va RETRY_MAX
+attempts have been made in total.
+.Sh FILES
+.Bl -tag -width indent
+.It Pa %%LOCALBASE%%/etc/register-dnsclient.conf
+.El
+.Sh SEE ALSO
+.Xr nsupdate 1 ,
+.Xr register-dnsclient 8

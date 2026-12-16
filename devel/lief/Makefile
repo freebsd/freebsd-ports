@@ -1,5 +1,6 @@
 PORTNAME=	lief
 PORTVERSION=	0.17.6
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -15,7 +16,7 @@ BUILD_DEPENDS=	${LOCALBASE}/include/tcb/span.hpp:devel/span \
 		nanobind>=0:devel/nanobind \
 		nlohmann-json>=0:devel/nlohmann-json \
 		tl-expected>=0:devel/tl-expected \
-		utf8cpp>=0:devel/utf8cpp
+		utf8cpp>=4.2.0:devel/utf8cpp
 LIB_DEPENDS=	libfmt.so:devel/libfmt \
 		libmbedtls.so:security/mbedtls3 \
 		libspdlog.so:devel/spdlog

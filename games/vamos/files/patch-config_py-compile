@@ -1,0 +1,50 @@
+Description: Replace the imp module, removed in Python 3.12, with
+  importlib.util when byte-compiling. The cache paths match what
+  imp.cache_from_source() produced: .pyc for the normal pass and
+  .opt-1.pyc for the -O pass.
+Issue ID: none
+Changeset: none (bundled automake 1.11-era helper; current automake's
+  py-compile uses importlib as well)
+TODO: Drop when upstream regenerates with a current automake.
+
+--- config/py-compile.orig	2014-02-02 14:01:46 UTC
++++ config/py-compile
+@@ -116,7 +116,7 @@ else
+ fi
+ 
+ $PYTHON -c "
+-import sys, os, py_compile, imp
++import sys, os, py_compile, importlib.util
+ 
+ files = '''$files'''
+ 
+@@ -129,15 +129,12 @@ for file in files.split():
+ 	    continue
+     sys.stdout.write(file)
+     sys.stdout.flush()
+-    if hasattr(imp, 'get_tag'):
+-        py_compile.compile(filepath, imp.cache_from_source(filepath), path)
+-    else:
+-        py_compile.compile(filepath, filepath + 'c', path)
++    py_compile.compile(filepath, importlib.util.cache_from_source(filepath), path)
+ sys.stdout.write('\n')" || exit $?
+ 
+ # this will fail for python < 1.5, but that doesn't matter ...
+ $PYTHON -O -c "
+-import sys, os, py_compile, imp
++import sys, os, py_compile, importlib.util
+ 
+ # pypy does not use .pyo optimization
+ if hasattr(sys, 'pypy_translation_info'):
+@@ -153,10 +150,7 @@ for file in files.split():
+ 	    continue
+     sys.stdout.write(file)
+     sys.stdout.flush()
+-    if hasattr(imp, 'get_tag'):
+-        py_compile.compile(filepath, imp.cache_from_source(filepath, False), path)
+-    else:
+-        py_compile.compile(filepath, filepath + 'o', path)
++    py_compile.compile(filepath, importlib.util.cache_from_source(filepath), path)
+ sys.stdout.write('\n')" 2>/dev/null || :
+ 
+ # Local Variables:

@@ -1,5 +1,5 @@
 PORTNAME=	sdl3_mixer
-DISTVERSION=	3.2.4
+DISTVERSION=	3.2.6
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/libsdl-org/SDL_mixer/releases/download/release-${DISTVERSION}/
 DISTNAME=	SDL3_mixer-${DISTVERSION}
@@ -8,12 +8,8 @@ MAINTAINER=	multimedia@FreeBSD.org
 COMMENT=	Library providing decoding of audio formats, mixing, various DSP processing effects and positional audio
 WWW=		https://github.com/libsdl-org/SDL_mixer
 
-LICENSE=	ZLIB
+LICENSE=	Zlib
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
-
-USES=		cmake pathfix pkgconfig sdl
-USE_SDL=	sdl3
-USE_LDCONFIG=	yes
 
 LIB_DEPENDS=	libFLAC.so:audio/flac \
 		libfluidsynth.so:audio/fluidsynth \
@@ -24,6 +20,10 @@ LIB_DEPENDS=	libFLAC.so:audio/flac \
 		libvorbisfile.so:audio/libvorbis \
 		libxmp.so:audio/libxmp
 
+USES=		cmake pkgconfig sdl
+USE_LDCONFIG=	yes
+USE_SDL=	sdl3
+
 CMAKE_OFF=	SDLMIXER_DEPS_SHARED \
 		SDLMIXER_EXAMPLES \
 		SDLMIXER_FLAC_DRFLAC \
@@ -32,5 +32,7 @@ CMAKE_OFF=	SDLMIXER_DEPS_SHARED \
 		SDLMIXER_MP3_DRMP3 \
 		SDLMIXER_TESTS \
 		SDLMIXER_VORBIS_STB
+
+PLIST_SUB=	SHLIB_VERSION=0.${DISTVERSION:R:E}.${DISTVERSION:E}
 
 .include <bsd.port.mk>

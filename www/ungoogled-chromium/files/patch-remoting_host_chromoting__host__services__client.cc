@@ -1,6 +1,6 @@
---- remoting/host/chromoting_host_services_client.cc.orig	2026-08-13 07:41:05 UTC
+--- remoting/host/chromoting_host_services_client.cc.orig	2026-11-30 23:13:45 UTC
 +++ remoting/host/chromoting_host_services_client.cc
-@@ -78,7 +78,7 @@ mojo::PendingRemote<mojom::ChromotingHostServices> Con
+@@ -148,7 +148,7 @@ ChromotingHostServicesClient::ChromotingHostServicesCl
  
  ChromotingHostServicesClient::ChromotingHostServicesClient()
      : ChromotingHostServicesClient(
@@ -9,7 +9,7 @@
            std::vector{GetChromotingHostServicesServerName(),
                        GetLegacyChromotingHostServicesServerName()}
  #else
-@@ -147,7 +147,7 @@ bool ChromotingHostServicesClient::EnsureSessionServic
+@@ -217,7 +217,7 @@ bool ChromotingHostServicesClient::EnsureSessionServic
    if (session_services_remote_.is_bound()) {
      return true;
    }

@@ -1,9 +1,10 @@
 PORTNAME=	vcftools
 PORTVERSION=	0.1.17
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	biology
 
-MAINTAINER=	jwb@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Tools for working with VCF genomics files
 WWW=		https://github.com/vcftools/vcftools
 

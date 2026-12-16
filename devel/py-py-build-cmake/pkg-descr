@@ -1,0 +1,14 @@
+py-build-cmake is a modern, PEP 517 compliant build backend for creating
+Python packages with extensions built using CMake.
+
+Features:
+- Building and packaging C, C++ or Fortran extension modules for Python using
+  CMake
+- Declarative configuration using pyproject.toml (PEP 621)
+- Editable/development installations for Python modules (PEP 660)
+- Easy integration with pybind11, nanobind and SWIG, with stable ABI support
+- Stub generation for type checking and autocompletion
+- Customizable CMake configuration, build, and installation options
+- First-class cross-compilation support
+- Reproducible Wheels and source distributions
+- No dependency on setuptools

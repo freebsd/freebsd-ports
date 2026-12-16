@@ -23,7 +23,9 @@ RUN_DEPENDS=	rubygem-actionview71>=${PORTVERSION}<${PORTVERSION}_99:devel/rubyge
 		rubygem-rails-dom-testing-rails71>=2.2<3:textproc/rubygem-rails-dom-testing-rails71 \
 		rubygem-rails-html-sanitizer>=1.6<2:textproc/rubygem-rails-html-sanitizer
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	actionpack_project
+CPE_TARGET_SW=	ruby
 
 NO_ARCH=	yes
 

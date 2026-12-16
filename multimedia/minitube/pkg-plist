@@ -26,6 +26,7 @@ share/metainfo/org.tordini.flavio.minitube.metainfo.xml
 %%NLS%%%%DATADIR%%/locale/es_AR.qm
 %%NLS%%%%DATADIR%%/locale/es_ES.qm
 %%NLS%%%%DATADIR%%/locale/es_MX.qm
+%%NLS%%%%DATADIR%%/locale/et.qm
 %%NLS%%%%DATADIR%%/locale/fi.qm
 %%NLS%%%%DATADIR%%/locale/fi_FI.qm
 %%NLS%%%%DATADIR%%/locale/fr.qm

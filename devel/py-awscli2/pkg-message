@@ -1,0 +1,27 @@
+[
+{
+type: install
+message: <<EOM
+To add completions for the aws command,
+add the line(s) below to the appropriate shell rc file
+
+For zsh:
+
+  autoload -Uz compinit && compinit
+  autoload -Uz bashcompinit && bashcompinit
+  complete -C ${PREFIX}/bin/aws_completer aws
+
+For tcsh:
+
+  complete aws 'p/*/`aws_completer`/'
+
+For bash:
+
+  complete -C ${PREFIX}/bin/aws_completer aws
+
+SEE ALSO:
+
+  https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-completion.html
+EOM
+}
+]

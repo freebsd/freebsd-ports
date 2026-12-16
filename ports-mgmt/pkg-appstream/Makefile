@@ -7,7 +7,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Pkg plugin for downloading AppStream metadata
 WWW=		https://github.com/freebsd/pkg-appstream
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${LOCALBASE}/include/pkg.h:${PKG_ORIGIN}

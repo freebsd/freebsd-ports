@@ -18,5 +18,5 @@ lib/cmake/SDL3_mixer/SDL3_mixerConfig.cmake
 lib/cmake/SDL3_mixer/SDL3_mixerConfigVersion.cmake
 lib/libSDL3_mixer.so
 lib/libSDL3_mixer.so.0
-lib/libSDL3_mixer.so.0.2.4
+lib/libSDL3_mixer.so.%%SHLIB_VERSION%%
 libdata/pkgconfig/sdl3-mixer.pc

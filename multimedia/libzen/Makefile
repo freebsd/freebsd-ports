@@ -14,7 +14,10 @@ WWW=		https://mediaarea.net/en/MediaInfo \
 LICENSE=	ZLIB
 LICENSE_FILE=	${WRKSRC}/../../../License.txt
 
-USES=		compiler:c++11-lang dos2unix libtool tar:xz
+USES=		compiler:c++11-lang cpe dos2unix libtool tar:xz
+CPE_VENDOR=	mediaarea
+CPE_PRODUCT=	zenlib
+CPE_VERSION=	${PORTVERSION:R:R}
 
 CONFIGURE_ARGS=	--enable-shared --enable-static
 GNU_CONFIGURE=	yes
@@ -23,6 +26,6 @@ USE_LDCONFIG=	yes
 
 WRKSRC=		${WRKDIR}/MediaInfo_CLI_GNU_FromSource/ZenLib/Project/GNU/Library
 
-MEDIAINFO_VERSION=	26.05
+MEDIAINFO_VERSION=	26.10
 
 .include <bsd.port.mk>

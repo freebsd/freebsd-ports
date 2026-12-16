@@ -14,8 +14,9 @@ LIB_DEPENDS=	libstatgrab.so:devel/libstatgrab
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
-USES=		autoreconf ncurses pkgconfig
+USES=		autoreconf cpe ncurses pkgconfig
 USE_CSTD=	gnu89
+CPE_VENDOR=	bwm-ng_project
 PLIST_FILES=	bin/bwm-ng share/man/man1/bwm-ng.1.gz
 
 CONFIGURE_ARGS=	--with-libstatgrab

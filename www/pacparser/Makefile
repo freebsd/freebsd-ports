@@ -1,6 +1,6 @@
 PORTNAME=	pacparser
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.5.2
+DISTVERSION=	1.5.4
 CATEGORIES=	www
 
 MAINTAINER=	ehaupt@FreeBSD.org
@@ -12,10 +12,12 @@ LICENSE_FILE=	${WRKSRC}/../COPYING
 
 BUILD_DEPENDS=	bash:shells/bash
 
-USES=		gmake
+USES=		cpe gmake
 USE_GITHUB=	yes
 GH_ACCOUNT=	manugarg
 USE_LDCONFIG=	yes
+
+CPE_VENDOR=	pacparser_project
 
 MAKE_ENV+=	NO_INTERNET=1
 MAKE_JOBS_UNSAFE=	yes

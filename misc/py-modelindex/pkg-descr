@@ -1,0 +1,3 @@
+modelindex is a compatibility alias package for the model-index library.
+It ensures that installing modelindex also installs model-index, which
+provides the modelindex Python module.

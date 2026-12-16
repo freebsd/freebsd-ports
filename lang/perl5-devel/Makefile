@@ -1,14 +1,16 @@
 PORTNAME=	perl
 DISTVERSION=	${PERL_VERSION}
+PORTREVISION=	1
 CATEGORIES=	lang devel perl5
-MASTER_SITES=	CPAN/../../src/5.0 CPAN/../by-authors/id/P/PE/PEVANS
+MASTER_SITES=	CPAN/../../src/5.0 \
+		CPAN/../by-authors/id/E/EH/EHERMAN
 DIST_SUBDIR=	perl
 
 MAINTAINER=	mat@FreeBSD.org
 COMMENT=	Practical Extraction and Report Language
 WWW=		https://www.perl.org/
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-dist GPL-1.0-only
 LICENSE_COMB=	dual
 LICENSE_FILE_ART10=	${WRKSRC}/Artistic
 LICENSE_FILE_GPLv1+ =	${WRKSRC}/Copying
@@ -32,11 +34,13 @@ PORTSCOUT=	limit:^${PERL_VER}.
 HAS_CONFIGURE=		yes
 CONFIGURE_SCRIPT=	Configure
 CONFIGURE_ARGS=		-Darchlib=${PREFIX}/${_ARCH_LIB} \
+			-Accflags="${CFLAGS}" \
 			-Dcc="${CC}" \
 			-Dcf_by=${MAINTAINER:C,@.*,,} \
 			-Dcf_email=${MAINTAINER} \
 			-Dcf_time="`${STAT} -t \"%a %b %d %T %Z %Y\" -f %Sm ${_DISTDIR}/${DISTNAME}${EXTRACT_SUFX}`" \
 			-Dinc_version_list=none \
+			-Dldflags="${_PERL_LDFLAGS}" \
 			-Dlibperl=libperl.so.${LIBPERL_VER} \
 			-Dman1dir=${PREFIX}/${PERLMANPREFIX_REL}/man/man1 \
 			-Dman3dir=${PREFIX}/${PERLMANPREFIX_REL}/man/man3 \
@@ -54,11 +58,18 @@ CONFIGURE_ARGS=		-Darchlib=${PREFIX}/${_ARCH_LIB} \
 			-Ui_iconv \
 			-Ui_malloc \
 			-Uinstallusrbinperl
+# LDFLAGS build perl and its bundled modules, but are stripped from the
+# installed Config so they do not leak into consumers.  Configure links its
+# probes with ldflags alone, so ccflags needs CFLAGS (e.g. -fPIE for -pie);
+# those already leak through optimize, keep them.
+_PERL_LDFLAGS=		${LDFLAGS:M*}
+_PERL_LDFLAGS_RE=	${_PERL_LDFLAGS:S/./\./g:S/*/\*/g:S/[/\[/g:S/|/\|/g}
+
 # Keep the following two in sync.
 # lddlflags is used for all .so linking
 # shrpldflags is used for libperl.so, so remove all the extra bits inherited from lddlflags.
 # XXX change the soname to $$(LIBPERL:R)
-CONFIGURE_ARGS+=	-Alddlflags='-L${WRKSRC} -L${PREFIX}/${_ARCH_LIB}/CORE -lperl' \
+CONFIGURE_ARGS+=	-Alddlflags='${_PERL_LDFLAGS} -L${WRKSRC} -L${PREFIX}/${_ARCH_LIB}/CORE -lperl' \
 			-Dshrpldflags='$$(LDDLFLAGS:N-L${WRKSRC}:N-L${PREFIX}/${_ARCH_LIB}/CORE:N-lperl) -Wl,-soname,$$(LIBPERL)'
 
 # XXX Remove
@@ -142,8 +153,7 @@ OPTIONS_DEFAULT=	DTRACE MULTIPLICITY PERL_64BITINT
 .if !exists(/usr/sbin/dtrace)
 OPTIONS_EXCLUDE=	DTRACE
 .endif
-.for a in aarch64 armv6 armv7 \
-	riscv64
+.for a in aarch64 armv6 armv7 riscv64
 OPTIONS_EXCLUDE_${a}=	DTRACE
 .endfor
 OPTIONS_SUB=		yes
@@ -241,7 +251,8 @@ pre-everything::
 	@${ECHO_MSG} ""
 	@${ECHO_MSG} "########################################"
 # No need to make me, or the package builders, wait
-.if !(defined(PACKAGE_BUILDING) || defined(PERL_DEV_SHUT_UP) || defined(BATCH))
+.if !(defined(PACKAGE_BUILDING) || defined(PERL_DEV_SHUT_UP) || \
+	defined(BATCH))
 	@sleep 30
 .endif
 
@@ -276,7 +287,8 @@ post-patch:
 	done
 
 post-install:
-	@${REINPLACE_CMD} -e '/^lddlflags/s|-L${WRKSRC} ||' \
+	@re='${_PERL_LDFLAGS_RE}'; ${REINPLACE_CMD} -e '/^lddlflags/s|-L${WRKSRC} ||' \
+		$${re:+-e "/^ldflags=/s| $$re||" -e "/^lddlflags=/s| $$re||"} \
 		${STAGEDIR}${PREFIX}/${_ARCH_LIB}/Config_heavy.pl
 	@${TOUCH} -r ${STAGEDIR}${PREFIX}/${_ARCH_LIB}/Config_heavy.pl.bak ${STAGEDIR}${PREFIX}/${_ARCH_LIB}/Config_heavy.pl
 	@${RM} ${STAGEDIR}${PREFIX}/${_ARCH_LIB}/Config_heavy.pl.bak

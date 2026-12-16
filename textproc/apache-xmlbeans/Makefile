@@ -1,6 +1,6 @@
 PORTNAME=	xmlbeans
 DISTVERSION=	5.3.0 # Do not upgrade without checking compatibility with math/R-cran-XLConnect
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	textproc java
 MASTER_SITES=	https://archive.apache.org/dist/poi/xmlbeans/release/bin/
 PKGNAMEPREFIX=	apache-
@@ -10,7 +10,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Java classes for XML
 WWW=		https://xmlbeans.apache.org/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
+LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 RUN_DEPENDS=	apache-log4j2>0:devel/apache-log4j2	\
 		slf4j>0:devel/slf4j

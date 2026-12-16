@@ -9,7 +9,7 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	CalDAV web client implementation
 WWW=		https://www.inf-it.com/open-source/clients/caldavzap/
 
-LICENSE=	AGPLv3
+LICENSE=	AGPL-3.0-only
 
 WRKSRC=		${WRKDIR}/${PORTNAME}
 USES=		php zip

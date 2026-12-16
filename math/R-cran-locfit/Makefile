@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Local Regression, Likelihood and Density Estimation
 WWW=		https://cran.r-project.org/package=locfit
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 
 USES=		compiler:c++17-lang cran:compiles
 

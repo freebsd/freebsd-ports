@@ -1,7 +1,7 @@
 PORTNAME=	fabio
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.6.11
-PORTREVISION=	7
+PORTREVISION=	11
 CATEGORIES=	www
 
 MAINTAINER=	stl@ossuary.net
@@ -11,7 +11,9 @@ WWW=		https://github.com/fabiolb/fabio
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		cpe go:modules
+
+CPE_VENDOR=	fabiolb
 
 USE_RC_SUBR=	fabio
 

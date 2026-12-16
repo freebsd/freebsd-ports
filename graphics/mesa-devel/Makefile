@@ -1,6 +1,7 @@
 PORTNAME=	mesa
-DISTVERSION=	26.2-branchpoint-3053
-DISTVERSIONSUFFIX=	-g0ba4b08edc6
+DISTVERSION=	26.3-branchpoint-4145
+DISTVERSIONSUFFIX=	-gfea348548dc
+PORTREVISION=	1
 CATEGORIES=	graphics
 PKGNAMESUFFIX=	-devel
 
@@ -34,6 +35,7 @@ BINARY_ALIAS=	python=${PYTHON_CMD}
 SHEBANG_FILES=	src/vulkan/*/*control.py
 MESON_DISABLED=	android-libbacktrace gallium-mediafoundation \
 		libunwind lmsensors microsoft-clc valgrind
+MESON_FALSE=	panfrost-rust # no Valhall in kernel
 MESON_TRUE=	unversion-libgallium
 MESON_ARGS=	-Dplatforms=${PLATFORMS:O:[-1..1]:ts,} -Dvideo-codecs=all
 LDFLAGS+=	-Wl,--undefined-version # https://gitlab.freedesktop.org/mesa/mesa/-/issues/8003
@@ -97,7 +99,7 @@ LLVM_DESC=		Build with LLVM support (see implies)
 LLVM_USES=		llvm:min=18,lib,noexport
 LLVM_CONFIGURE_ENV=	LLVM_CONFIG=${LLVM_CONFIG}
 LLVM_MESON_ENABLED=	llvm
-LLVM_MESON_TRUE=	amd-use-llvm
+LLVM_MESON_OFF=		-Damd-options=
 
 LTO_MESON_TRUE=		b_lto allow-broken-lto
 
@@ -108,8 +110,14 @@ OPENCL_BUILD_DEPENDS=	bindgen:devel/rust-bindgen-cli \
 			rustc:lang/${RUST_DEFAULT}
 OPENCL_LIB_DEPENDS=	libLLVMSPIRVLib.so.${OPENCL_SOVERSION}:devel/spirv-llvm-translator@${LLVM_PORT:T}
 OPENCL_RUN_DEPENDS=	libclc-${LLVM_PORT:T}>0:devel/libclc@${LLVM_PORT:T}
+OPENCL_USE=		GITHUB=nodefault
+OPENCL_GH_TUPLE=	dtolnay:proc-macro2:1.0.86:proc_macro2_rs \
+			dtolnay:quote:1.0.35:quote_rs \
+			dtolnay:syn:2.0.87:syn_rs \
+			dtolnay:unicode-ident:1.0.12:unicode_ident_rs
 OPENCL_SOVERSION=	${LLVM_VERSION}${${LLVM_VERSION}>=18:?.1:}
-OPENCL_CONFIGURE_ENV=	PKG_CONFIG_PATH="${LLVM_PREFIX}/libdata/pkgconfig"
+OPENCL_CONFIGURE_ENV=	PKG_CONFIG_PATH="${LLVM_PREFIX}/libdata/pkgconfig" \
+			MESON_PACKAGE_CACHE_DIR="${WRKDIR}"
 OPENCL_MESON_FALSE=	b_lundef # environ
 OPENCL_MESON_TRUE=	gallium-rusticl
 OPENCL_IMPLIES=		LLVM ${"${PORT_OPTIONS:Miris}":?iris:radeonsi} # any from OPTIONS_GROUP_GALLIUM
@@ -121,7 +129,7 @@ VAAPI_MESON_ENABLED=	gallium-va
 VKLAYERS_DESC=		Vulkan layers: ${VKLAYERS_MESON_ON:C/.*=//} (implies ${VKLAYERS_IMPLIES})
 VKLAYERS_BUILD_DEPENDS=	glslangValidator:graphics/glslang
 VKLAYERS_LIB_DEPENDS=	libpng.so:graphics/png
-VKLAYERS_MESON_ON=	-Dvulkan-layers=anti-lag,device-select,overlay,screenshot,vram-report-limit
+VKLAYERS_MESON_ON=	-Dvulkan-layers=device-select,overlay,screenshot,vram-report-limit
 VKLAYERS_IMPLIES=	${"${PORT_OPTIONS:Manv}":?anv:radv} # any from OPTIONS_GROUP_VULKAN
 
 WAYLAND_BUILD_DEPENDS=	wayland-protocols>0:graphics/wayland-protocols

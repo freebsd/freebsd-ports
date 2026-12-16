@@ -1,5 +1,5 @@
 PORTNAME=	haven
-DISTVERSION=	2.5.5
+DISTVERSION=	2.6.0
 CATEGORIES=	math
 DISTNAME=	${PORTNAME}_${DISTVERSION}
 
@@ -10,7 +10,8 @@ WWW=		https://haven.tidyverse.org/
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	R-cran-knitr>0:print/R-cran-knitr
+BUILD_DEPENDS=	R-cran-knitr>0:print/R-cran-knitr \
+		R-cran-S7>=0:devel/R-cran-S7
 RUN_DEPENDS=	R-cran-Rcpp>=0.11.4:devel/R-cran-Rcpp \
 		R-cran-hms>0:devel/R-cran-hms \
 		R-cran-tibble>0:devel/R-cran-tibble \

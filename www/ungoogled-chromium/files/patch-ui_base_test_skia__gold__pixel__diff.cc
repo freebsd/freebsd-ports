@@ -1,6 +1,6 @@
---- ui/base/test/skia_gold_pixel_diff.cc.orig	2025-10-21 16:57:35 UTC
+--- ui/base/test/skia_gold_pixel_diff.cc.orig	2026-12-02 00:03:03 UTC
 +++ ui/base/test/skia_gold_pixel_diff.cc
-@@ -116,7 +116,7 @@ const char* GetPlatformName() {
+@@ -132,7 +132,7 @@ const char* GetPlatformName() {
    return "windows";
  #elif BUILDFLAG(IS_APPLE)
    return "macOS";

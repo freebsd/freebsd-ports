@@ -23,8 +23,9 @@ _QT_MK_INCLUDED=	qt.mk
 # Qt versions currently supported by the framework.
 _QT_SUPPORTED?=		5 6
 QT5_VERSION?=		5.15.19
-QT6_VERSION?=		6.11.2
-PYSIDE6_VERSION?=	6.11.2
+QT6_VERSION?=		6.12.1
+QT6_WEBENGINE_VERSION?=	6.140.0
+PYSIDE6_VERSION?=	6.12.1
 
 # Support for intermediate Qt6 releases. This partially defines
 # _QT6_MASTER_SITE_SUBDIR and would probably be better in qt-dist.mk,
@@ -33,6 +34,11 @@ PYSIDE6_VERSION?=	6.11.2
 _QT6_RELEASE_TYPE=		development
 .  else
 _QT6_RELEASE_TYPE=		official
+.  endif
+.  if ${QT6_WEBENGINE_VERSION:M*beta*} || ${QT6_WEBENGINE_VERSION:M*rc*}
+_QT6_WEBENGINE_RELEASE_TYPE=	development
+.  else
+_QT6_WEBENGINE_RELEASE_TYPE=	official
 .  endif
 
 # We accept the Qt version to be passed by either or all of the three mk files.
@@ -151,7 +157,7 @@ _USE_QT_COMMON=		3d charts connectivity datavis3d declarative doc \
 			examples imageformats location multimedia networkauth \
 			quick3d quicktimeline remoteobjects scxml sensors \
 			serialbus serialport speech svg virtualkeyboard wayland \
-			webchannel webengine websockets webview
+			webchannel websockets webview
 
 _USE_QT5_ONLY=		assistant buildtools concurrent core dbus \
 			declarative-test designer diag gamepad \
@@ -166,8 +172,8 @@ _USE_QT5_ONLY=		assistant buildtools concurrent core dbus \
 _USE_QT6_ONLY=		5compat base canvaspainter coap graphs grpc httpserver \
 			languageserver lottie mqtt openapi pdf positioning \
 			quick3dphysics quickeffectmaker shadertools tasktree \
-			tools translations sqldriver-sqlite sqldriver-mysql \
-			sqldriver-psql sqldriver-odbc
+			tools translations webengine sqldriver-sqlite \
+			sqldriver-mysql sqldriver-psql sqldriver-odbc
 
 # Dependency tuples: _LIB should be preferred if possible.
 qt-3d_PORT=		graphics/${_QT_RELNAME}-3d

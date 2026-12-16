@@ -1,5 +1,5 @@
-TIMESTAMP = 1787496495
-SHA256 (go/devel_lazyworktree/lazyworktree-v1.49.0/v1.49.0.mod) = 9c90d4bf9d5878b5a1710dd81363634f153a0af287ac18f163517cb86f140e1a
-SIZE (go/devel_lazyworktree/lazyworktree-v1.49.0/v1.49.0.mod) = 1610
-SHA256 (go/devel_lazyworktree/lazyworktree-v1.49.0/v1.49.0.zip) = 2387a08b25269fa8b194e9f7bd377f86adbb84e4c437b49000911035e4d7b0b8
-SIZE (go/devel_lazyworktree/lazyworktree-v1.49.0/v1.49.0.zip) = 3588605
+TIMESTAMP = 1797068223
+SHA256 (go/devel_lazyworktree/lazyworktree-v1.53.0/v1.53.0.mod) = 5f3130958d48dfc7ba418b974c4c410c422d0705e1b35085f79cb9e82c63ef8f
+SIZE (go/devel_lazyworktree/lazyworktree-v1.53.0/v1.53.0.mod) = 1609
+SHA256 (go/devel_lazyworktree/lazyworktree-v1.53.0/v1.53.0.zip) = ebe28ab8b98d19e743896fe86fe5c390cabd6638004570f599ded04f0ab9f673
+SIZE (go/devel_lazyworktree/lazyworktree-v1.53.0/v1.53.0.zip) = 3857004

@@ -28,6 +28,7 @@
     SUBDIR += hpl
     SUBDIR += httperf
     SUBDIR += hyperfine
+    SUBDIR += imaptest
     SUBDIR += imb
     SUBDIR += inferno
     SUBDIR += interbench
@@ -57,7 +58,6 @@
     SUBDIR += netio
     SUBDIR += netperf
     SUBDIR += netperfmeter
-    SUBDIR += nosqlbench
     SUBDIR += nqueens
     SUBDIR += nttcp
     SUBDIR += nuttcp
@@ -97,7 +97,6 @@
     SUBDIR += siege
     SUBDIR += sipp
     SUBDIR += slowloris
-    SUBDIR += smhasher
     SUBDIR += spp
     SUBDIR += stream
     SUBDIR += stress-ng

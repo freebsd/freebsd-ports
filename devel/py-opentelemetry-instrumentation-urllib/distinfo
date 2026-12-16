@@ -1,3 +1,3 @@
-TIMESTAMP = 1787268134
-SHA256 (opentelemetry_instrumentation_urllib-0.65b0.tar.gz) = 8e7d1ada475296136815763bdabe683460969d09d93752c4f11ef0175598151c
-SIZE (opentelemetry_instrumentation_urllib-0.65b0.tar.gz) = 16666
+TIMESTAMP = 1796505772
+SHA256 (opentelemetry_instrumentation_urllib-0.67b1.tar.gz) = f13a9e32d5bdbd8ff1812f160873fe4add7ba9f6099c373760fe2489b78dd65e
+SIZE (opentelemetry_instrumentation_urllib-0.67b1.tar.gz) = 17602

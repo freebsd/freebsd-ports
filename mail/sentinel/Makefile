@@ -8,9 +8,9 @@ MAINTAINER=	dinoex@FreeBSD.org
 COMMENT=	Sendmail milter API implementation
 WWW=		https://smfilter.sourceforge.net/
 
-LIB_DEPENDS=	libpcre.so:devel/pcre
+LIB_DEPENDS=	libpcre2-8.so:devel/pcre2
 
-CFLAGS+=	-I${LOCALBASE}/include
+CFLAGS+=	-I${LOCALBASE}/include -Wno-pointer-sign
 LDFLAGS+=	-L${LOCALBASE}/lib
 
 OPTIONS_DEFINE=	NOSUBJECT DOCS
@@ -25,7 +25,7 @@ NOSUBJECT_CFLAGS=	-DDO_NOT_DECODE_SUBJECT
 do-build:
 	(cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} \
 		${CC} ${CFLAGS} -o ${PORTNAME} sentinel.c ${LDFLAGS} \
-		-lmilter -lpcre -lpcreposix -lpthread)
+		-lmilter -lpcre2-8 -lpcre2-posix -lpthread)
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/sentinel ${STAGEDIR}${PREFIX}/sbin/

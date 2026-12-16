@@ -6,28 +6,19 @@ MAINTAINER=	kde@FreeBSD.org
 COMMENT=	KDE mail account wizard
 WWW=		https://www.kde.org/
 
-LIB_DEPENDS=	libassuan.so:security/libassuan \
-		libgpg-error.so:security/libgpg-error \
-		libgpgme.so:security/gpgme \
-		libgpgmepp.so:security/gpgmepp \
-		libqgpgmeqt6.so:security/qgpgme@qt6
+LIB_DEPENDS=	libqt6keychain.so:security/qtkeychain
 
-USES=		cmake compiler:c++11-lib desktop-file-utils gettext gl kde:6 \
-		qt:6 shared-mime-info tar:xz
+USES=		cmake gettext-tools gl kde:6 \
+		qt:6 tar:xz
 USE_GL=		gl
-USE_KDE=	attica auth codecs config configwidgets coreaddons crash \
-		dbusaddons i18n itemmodels itemviews kcmutils kio newstuff \
-		notifications notifyconfig service texteditor wallet \
-		widgetsaddons xmlgui \
+# KDE Frameworks
+USE_KDE=	codecs crash dbusaddons i18n kio mime \
 		ecm:build
-# pim components
-USE_KDE+=	akonadi akonadimime identitymanagement ldap libkdepim libkleo \
-		mailtransport mime pimcommon pimtextedit
-USE_QT=		base
+# KDE PIM
+USE_KDE+=	akonadi identitymanagement mailtransport
+USE_QT=		base declarative
 USE_LDCONFIG=	yes
 
 DESCR=		${.CURDIR:H:H}/deskutils/kdepim/pkg-descr
-
-OPTIONS_DEFINE=	DOCS
 
 .include <bsd.port.mk>

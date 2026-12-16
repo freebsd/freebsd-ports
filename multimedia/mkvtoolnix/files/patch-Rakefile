@@ -1,0 +1,11 @@
+--- Rakefile.orig	2026-11-22 13:28:25 UTC
++++ Rakefile
+@@ -348,7 +348,7 @@ def define_icon_tasks
+ end
+ 
+ def define_icon_tasks
+-  if c(:INKSCAPE).empty? || $magick.empty?
++  if c(:INKSCAPE).empty? || $magick&.empty?
+     namespace :icons do
+       task :all do
+         # intentional no-op

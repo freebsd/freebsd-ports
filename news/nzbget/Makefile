@@ -1,6 +1,7 @@
 PORTNAME=	nzbget
 DISTVERSIONPREFIX=	v
 DISTVERSION=	26.3
+PORTREVISION=	1
 CATEGORIES=	news
 
 MAINTAINER=	a13xlevy@pm.me
@@ -19,7 +20,7 @@ RUN_DEPENDS=	7-zip>0:archivers/7-zip \
 PAR2CMDLINE_TURBO_VERSION=	1.4.0-20260803
 RAPIDYENC_VERSION=	1.1.1-20260821
 
-USES=		cmake:testing,noninja gnome ssl
+USES=		cmake:testing,noninja cpe gnome ssl
 USE_GITHUB=	yes
 GH_ACCOUNT=	nzbgetcom
 GH_PROJECT=	nzbget par2cmdline-turbo:par2 rapidyenc:enc

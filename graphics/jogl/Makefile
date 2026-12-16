@@ -1,6 +1,6 @@
 PORTNAME=	jogl
 PORTVERSION=	1.1.1
-PORTREVISION=	13
+PORTREVISION=	14
 CATEGORIES=	graphics devel java
 MASTER_SITES=	http://download.java.net/media/jogl/builds/archive/jsr-231-1.1.1/
 EXTRACT_SUFX=	-src.zip
@@ -8,6 +8,9 @@ EXTRACT_SUFX=	-src.zip
 MAINTAINER=	peterj@FreeBSD.org
 COMMENT=	Java bindings for OpenGL
 WWW=		https://jogl.dev.java.net/
+
+DEPRECATED=	old (released 2008) and can't be easily updated to a current version of Java, superseded by graphics/jogamp-jogl
+EXPIRATION_DATE=	2027-02-01
 
 LIB_DEPENDS=	libdrm.so:graphics/libdrm
 BUILD_DEPENDS=	${JAVALIBDIR}/antlr.jar:devel/antlr

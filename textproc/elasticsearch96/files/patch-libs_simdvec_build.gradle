@@ -1,0 +1,18 @@
+--- libs/simdvec/build.gradle.orig	2026-12-01 21:11:56 UTC
++++ libs/simdvec/build.gradle
+@@ -121,7 +121,7 @@ nativeLibraryBuild {
+   forwardedEnvironment = ['CLANG_CXX']
+   // The platforms libvec is built for. Other hosts (Intel Mac) still consume the artifact but
+   // fall back to the Panama implementation when they don't have a platform-specific implementation.
+-  supportedPlatforms = ['darwin-aarch64', 'linux-aarch64', 'linux-x64', 'windows-x64']
++  supportedPlatforms = ['darwin-aarch64', 'freebsd-x64', 'linux-aarch64', 'linux-x64', 'windows-x64']
+ 
+   // Reuse the published artifact whenever these sources already have one, addressed by their hash.
+   artifactRepositoryUrl = 'https://artifactory.elastic.dev/artifactory/elasticsearch-native'
+@@ -142,5 +142,5 @@ nativeLibraryBuild {
+     'build/libs/vec/shared/windows-x64/vec.pdb'       : 'windows-x64/vec.pdb',
+   ]
+ 
+-  hostCommand { outputDir -> ['make', 'local-install', "DEST=${outputDir.asFile}"] }
++  hostCommand { outputDir -> ['gmake', 'local-install', "DEST=${outputDir.asFile}"] }
+ }

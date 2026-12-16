@@ -1,7 +1,7 @@
-TIMESTAMP = 1788847382
-SHA256 (go/www_vikunja/go-vikunja-vikunja-v2.6.0_GH0/vikunja-frontend-2.6.0.tar.gz) = 34059eeb020eca1034d92fe928c29643baaf47747645d0775d5cc2bd00852ab9
-SIZE (go/www_vikunja/go-vikunja-vikunja-v2.6.0_GH0/vikunja-frontend-2.6.0.tar.gz) = 2583243
-SHA256 (go/www_vikunja/go-vikunja-vikunja-v2.6.0_GH0/go.mod) = 90a472ac1ab8715e70ef6c78d97a4865860b2b9ac2fd55b8f02f8066bd732a6c
-SIZE (go/www_vikunja/go-vikunja-vikunja-v2.6.0_GH0/go.mod) = 9914
-SHA256 (go/www_vikunja/go-vikunja-vikunja-v2.6.0_GH0/go-vikunja-vikunja-v2.6.0_GH0.tar.gz) = 03c22467d0d41f96414b50c4d74f769e3034b45e5e9e88e27c87b8c0670c209e
-SIZE (go/www_vikunja/go-vikunja-vikunja-v2.6.0_GH0/go-vikunja-vikunja-v2.6.0_GH0.tar.gz) = 10892946
+TIMESTAMP = 1794076254
+SHA256 (go/www_vikunja/go-vikunja-vikunja-v2.8.0_GH0/vikunja-frontend-2.8.0.tar.gz) = f40abc52cbfb7362b0f5b39b8a3b2736010fc72e09509d93a0635a16e7d42a25
+SIZE (go/www_vikunja/go-vikunja-vikunja-v2.8.0_GH0/vikunja-frontend-2.8.0.tar.gz) = 2665927
+SHA256 (go/www_vikunja/go-vikunja-vikunja-v2.8.0_GH0/go.mod) = ecd74da99ac0fd40743ef7c528fef79b961ce18052557628860c8e95ac36b8ae
+SIZE (go/www_vikunja/go-vikunja-vikunja-v2.8.0_GH0/go.mod) = 10398
+SHA256 (go/www_vikunja/go-vikunja-vikunja-v2.8.0_GH0/go-vikunja-vikunja-v2.8.0_GH0.tar.gz) = c7bfb1c4d4f577b3cbad62e2e77abb85802709fdeff7f1d366b90badc5fc7f94
+SIZE (go/www_vikunja/go-vikunja-vikunja-v2.8.0_GH0/go-vikunja-vikunja-v2.8.0_GH0.tar.gz) = 11674244

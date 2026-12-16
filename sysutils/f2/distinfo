@@ -1,5 +1,5 @@
-TIMESTAMP = 1763356935
-SHA256 (go/sysutils_f2/f2-v2.2.2/v2.2.2.mod) = 7526af9e472a5af79cc4fc75edb4c8c5b6f8f0cc90e747853e595a1e570cd830
-SIZE (go/sysutils_f2/f2-v2.2.2/v2.2.2.mod) = 2530
-SHA256 (go/sysutils_f2/f2-v2.2.2/v2.2.2.zip) = 871a62d6278f7b61780d26ec595d3d65f0e5eb143e5d427a43e9adfbdf7ffe2d
-SIZE (go/sysutils_f2/f2-v2.2.2/v2.2.2.zip) = 725076
+TIMESTAMP = 1797346630
+SHA256 (go/sysutils_f2/f2-v2.3.1/v2.3.1.mod) = 77df4704871a291ba8342c018f9c6b74eb576914b6921bdf41d8cb9d8117d045
+SIZE (go/sysutils_f2/f2-v2.3.1/v2.3.1.mod) = 1945
+SHA256 (go/sysutils_f2/f2-v2.3.1/v2.3.1.zip) = c9d75ae680b63a2883f347f92ebdcb65d4dab94a70c382809c03e6ee50114a94
+SIZE (go/sysutils_f2/f2-v2.3.1/v2.3.1.zip) = 2262136

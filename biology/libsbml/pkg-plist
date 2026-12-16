@@ -113,6 +113,7 @@ include/sbml/maddy/blockparser.h
 include/sbml/maddy/breaklineparser.h
 include/sbml/maddy/checklistparser.h
 include/sbml/maddy/codeblockparser.h
+include/sbml/maddy/codespanutils.h
 include/sbml/maddy/emphasizedparser.h
 include/sbml/maddy/headlineparser.h
 include/sbml/maddy/horizontallineparser.h

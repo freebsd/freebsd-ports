@@ -1,6 +1,6 @@
 PORTNAME=	amazon-efs-utils
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.3.1
+DISTVERSION=	4.0.1
 PORTREVISION=	1
 CATEGORIES=	filesystems python
 
@@ -16,9 +16,11 @@ ONLY_FOR_ARCHS_REASON=	aws-lc-fips-sys (FIPS static build via s2n-tls) supports 
 
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}botocore>0:devel/py-botocore@${PY_FLAVOR}
 
-USES=		cargo gmake go:no_targets llvm python:run shebangfix
+USES=		cargo cpe gmake go:no_targets llvm python:run shebangfix
 USE_PYTHON=	noflavors
 USE_RC_SUBR=	amazon-efs-mount-watchdog
+CPE_VENDOR=	amazon
+CPE_PRODUCT=	efs-utils
 
 SHEBANG_FILES=	src/mount_efs/__init__.py \
 		src/watchdog/__init__.py
@@ -84,4 +86,14 @@ post-install:
 	${MKDIR} ${STAGEDIR}/var/log/amazon/efs
 	${MKDIR} ${STAGEDIR}/var/run/efs
 
-.include <bsd.port.mk>
+.include <bsd.port.pre.mk>
+
+# The FIPS module exceeds the 1MiB adr reach on aarch64: delocate rewrites
+# adrp into adr, and the assembler rejects the out-of-range fixups.
+# OPENSSL_SMALL drops the precomputed curve25519 and P-256 tables, which
+# brings the module back into reach at the cost of slower ECC.
+.if ${ARCH} == aarch64
+MAKE_ENV+=	AWS_LC_FIPS_SYS_SMALL=1
+.endif
+
+.include <bsd.port.post.mk>

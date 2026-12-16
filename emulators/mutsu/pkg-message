@@ -1,0 +1,32 @@
+[
+{ type: install
+  message: <<EOM
+Mutsu needs ROM images dumped from a real FM-7, FM77AV or FM77AV40.
+Put them in one folder with the upper-case file names used by XM7
+(FBASIC30.ROM, BOOT_BAS.ROM, INITIATE.ROM, SUBSYS_C.ROM, ...).
+If your set has KANJI.ROM, also make a link to it named KANJI1.ROM.
+
+Command line: give the ROM folder first, then the media, e.g.
+
+  Mutsu_CUI ~/fm7rom -FD0 game.d77
+  Mutsu_CUI ~/fm7rom -TAPE game.t77
+
+A wrong image path is not reported: Mutsu just starts F-BASIC.
+
+Floppy images: .d77/.d88, .rdd and raw. Tape images: .t77 only; for
+WAV recordings of tapes, use MAME (emulators/mame).
+
+Multi-disk .d77 files always load their first disk. Split a two-disk
+file first (the first disk's size is stored at offset 28):
+
+  size=$(od -An -tu4 -j28 -N4 game.d77 | tr -d ' ')
+  head -c $size game.d77 > game_disk1.d77
+  tail -c +$((size + 1)) game.d77 > game_disk2.d77
+
+The GUI (Mutsu_GUI) can take 20 to 30 seconds to open. It saves its
+settings under ~/Documents/Mutsu_FM77AV/.
+
+Sound goes through alsa-lib to OSS.
+EOM
+}
+]

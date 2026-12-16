@@ -1,5 +1,5 @@
 PORTNAME=	blender
-DISTVERSION=	5.1
+DISTVERSION=	5.2
 CATEGORIES=	graphics
 MASTER_SITES=	https://docs.blender.org/manual/en/${DISTVERSION}/
 PKGNAMESUFFIX=	-doc

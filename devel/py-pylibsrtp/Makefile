@@ -1,5 +1,5 @@
 PORTNAME=	pylibsrtp
-DISTVERSION=	1.0.0
+DISTVERSION=	1.1.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -22,7 +22,7 @@ USES=		localbase python ssl
 USE_PYTHON=	autoplist concurrent pep517
 
 post-patch:
-	@${REINPLACE_CMD} -e 's|^license = "BSD-3-Clause"|license = { text = "BSD-3-Clause" }|' \
+	@${REINPLACE_CMD} -e 's|^license = "BSD-3-Clause"|license = { text = "BSD-3-Clause" }|; s|70.1|63|' \
 		${WRKSRC}/pyproject.toml
 
 post-stage:

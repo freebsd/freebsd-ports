@@ -1,0 +1,39 @@
+#!/bin/sh
+
+# PROVIDE: amazon-cloudwatch-agent
+# REQUIRE: LOGIN NETWORKING
+# KEYWORD: shutdown
+#
+# Add the following lines to /etc/rc.conf.local or /etc/rc.conf
+# to enable this service:
+#
+# amazon_cloudwatch_agent_enable:	Set to YES to enable the Amazon CloudWatch Agent
+
+. /etc/rc.subr
+
+name="amazon_cloudwatch_agent"
+rcvar=amazon_cloudwatch_agent_enable
+
+load_rc_config $name
+
+: ${amazon_cloudwatch_agent_enable:="NO"}
+
+confdir="%%ETCDIR%%"
+rundir="%%CWA_RUNDIR%%"
+pidfile="${rundir}/daemon.pid"
+command="/usr/sbin/daemon"
+command_args="-f -r -R 60 -t ${name} -P ${pidfile} \
+	-o %%CWA_LOGDIR%%/daemon.log \
+	%%CWA_LIBEXECDIR%%/start-amazon-cloudwatch-agent"
+start_precmd="${name}_precmd"
+
+amazon_cloudwatch_agent_precmd()
+{
+	if [ ! -f "${confdir}/amazon-cloudwatch-agent.json" ] && \
+	    [ -z "$(ls -A "${confdir}/amazon-cloudwatch-agent.d" 2>/dev/null)" ]; then
+		err 1 "no JSON configuration in ${confdir}; run amazon-cloudwatch-agent-config-wizard"
+	fi
+	install -d -m 755 "${rundir}"
+}
+
+run_rc_command "$1"

@@ -1,6 +1,9 @@
 bin/hts_engine
 include/HTS_engine.h
 lib/libHTSEngine.a
+lib/libHTSEngine.so
+lib/libHTSEngine.so.1
+%%MANPAGES%%share/man/man1/hts_engine.1.gz
 %%DOCSDIR%%/AUTHORS
 %%DOCSDIR%%/COPYING
 %%DOCSDIR%%/ChangeLog

@@ -14,8 +14,10 @@ LICENSE_FILE=	${WRKSRC}/COPYING3
 BUILD_DEPENDS=	gprbuild>=25:devel/gprbuild
 LIB_DEPENDS=	libxmlada_dom.so:textproc/xmlada
 
-USES=		ada:12,run gmake
+USES=		ada:12,run cpe gmake
 USE_BINUTILS=	yes
+CPE_VENDOR=	adacore
+CPE_PRODUCT=	gpr_build
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	AdaCore

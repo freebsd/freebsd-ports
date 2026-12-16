@@ -1,6 +1,7 @@
 PORTNAME=	frr
 DISTVERSIONPREFIX=	frr-
 DISTVERSION=	10.7.1
+PORTREVISION=	3
 CATEGORIES=	net
 .if defined(PYTHONTOOLS)
 PKGNAMESUFFIX=	10-pythontools
@@ -45,7 +46,7 @@ USES=		autoreconf bison compiler:c++11-lang cpe gmake libtool makeinfo \
 
 BINARY_ALIAS=	python=${PYTHON_VERSION}
 
-CONFLICTS=	frr8 frr9 openbgpd openospfd quagga zebra
+CONFLICTS=	frr9
 
 CPE_PRODUCT=	frrouting
 
@@ -91,18 +92,18 @@ TCMALLOC_DESC=		Use tcmalloc
 USERS=	frr
 GROUPS=	frr frrvty
 
-# PIMD and PBRD compile but doesn't work on FreeBSD
+# PBRD compile but doesn't work on FreeBSD
 CONFIGURE_ARGS=	--enable-user=frr \
 		--enable-group=frr \
 		--enable-vty-group=frrvty \
 		--enable-vtysh \
 		--disable-doc-html \
 		--sysconfdir=${ETCDIR} \
+		--sbindir=${PREFIX}/lib/frr \
 		--localstatedir=/var/run/frr \
 		--disable-nhrpd \
 		--disable-pathd \
 		--disable-ospfclient \
-		--disable-pimd \
 		--disable-pbrd \
 		--with-vtysh-pager=cat
 
@@ -143,6 +144,11 @@ post-patch:
 post-install:
 	${MKDIR} ${STAGEDIR}/var/run/frr
 	${INSTALL_SCRIPT} ${WRKSRC}/tools/frr-reload ${STAGEDIR}${PREFIX}/sbin
+.endif
+
+.if ${.CURDIR:H:T}/${.CURDIR:T} == net/frr10-pythontools
+USES+=		cpe
+CPE_PRODUCT=	frrouting
 .endif
 
 .include <bsd.port.mk>

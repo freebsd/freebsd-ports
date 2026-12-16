@@ -14,7 +14,9 @@ USE_HORDE_RUN=	Horde_Exception \
 OPTIONS_DEFINE=	FTP
 FTP_DESC=	Depend on FTP PHP extension
 
-USES=	horde
+USES=		cpe horde
+CPE_VENDOR=	horde
+CPE_PRODUCT=	horde_virtual_file_system
 
 FTP_USES=	php
 FTP_USE=	PHP=ftp

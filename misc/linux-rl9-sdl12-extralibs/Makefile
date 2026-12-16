@@ -10,9 +10,13 @@ WWW=		https://www.libsdl.org/
 
 LICENSE=	LGPL20+
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LINUX=	imageformats-libs sdl12
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	libsdl
+CPE_PRODUCT=	sdl_ttf
+CPE_TARGET_SW=	linux
+CPE_VERSION=	${DISTFILES:M*SDL*_ttf-*:C/.*SDL[0-9]*_ttf-([0-9.]+)-.*/\1/:O:u}
 
 BIN_DISTNAMES=	SDL_image-1.2.12-31.el9
 

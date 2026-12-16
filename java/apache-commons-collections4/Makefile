@@ -10,10 +10,13 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Classes that extend/augment the Java Collections Framework
 WWW=		https://commons.apache.org/proper/commons-collections/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-USES=		java:run
+USES=		cpe java:run
+
+CPE_VENDOR=	apache
+CPE_PRODUCT=	commons_collections
 
 WRKSRC=		${WRKDIR}/${PORTNAME}-${DISTVERSION}
 NO_BUILD=	yes

@@ -8,7 +8,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Powerful and Lightweight Python Tree Data Structure
 WWW=		https://github.com/c0fec0de/anytree/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pdm-backend>0:devel/py-pdm-backend@${PY_FLAVOR} \

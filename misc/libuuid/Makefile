@@ -1,16 +1,18 @@
 PORTNAME=	libuuid
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.42.3
+DISTVERSION=	2.42.4
 CATEGORIES=	misc
 
 MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Library to generate or parse 128-bit Universally Unique IDs (UUIDs)
 WWW=		https://github.com/util-linux/util-linux
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause-Tso
 LICENSE_FILE=	${WRKSRC}/Documentation/licenses/COPYING.BSD-3-Clause
 
-USES=		bison meson pkgconfig tar:xz
+USES=		bison cpe meson pkgconfig tar:xz
+CPE_VENDOR=	kernel
+CPE_PRODUCT=	util-linux
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	util-linux

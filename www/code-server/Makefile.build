@@ -5,23 +5,20 @@ post-extract:
 	${TAR} -xzf ${DISTDIR}/code-server-node-modules-${DISTVERSION}${EXTRACT_SUFX} \
 		-C ${WRKSRC}
 .endif
+	${TAR} -xzf ${DISTDIR}/vscode-node-modules-${VSCODE_VERSION}${EXTRACT_SUFX} \
+		-C ${WRKSRC}/lib/vscode
 	${TAR} -xzf ${DISTDIR}/vscode-reh-web-linux-x64-${DISTVERSION}${EXTRACT_SUFX} \
 		-C ${WRKSRC}
-# Provide Copilot CLI SDK so the copilot extension postinstall passes.
+	@${MKDIR} ${WRKDIR}/pnpm ${WRKDIR}/bin
+	${TAR} -xzf ${DISTDIR}/exe.freebsd-x64-${PNPM_VERSION}.tgz -C ${WRKDIR}/pnpm
+	${LN} -s ${WRKDIR}/pnpm/package/pnpm ${WRKDIR}/bin/pnpm
+# Provide the Copilot SDK platform package so the VS Code build passes.
 # GitHub Copilot is closed-source and not usable on FreeBSD.
-	${MKDIR} ${WRKSRC}/lib/vscode/extensions/copilot/node_modules/@github/copilot-freebsd-x64
-	${CP} -R ${WRKDIR}/package/ ${WRKSRC}/lib/vscode/extensions/copilot/node_modules/@github/copilot-freebsd-x64
-.for dir in ${VSCODE_NODE_MODULES}
-	${MKDIR} ${WRKSRC}/lib/vscode/${dir}
-	${TAR} -xzf ${WRKDIR}/vscode-${dir:S|/|_|g}-node-modules${EXTRACT_SUFX} \
-		-C ${WRKSRC}/lib/vscode/${dir}
-.endfor
-# Provide @github/copilot-linux-x64 in remote/node_modules so the reh-web build's
-# ensureCopilotPlatformPackage() finds it locally instead of running "npm pack"
-# (which needs network and fails in poudriere). GitHub Copilot is closed-source
-# and not usable on FreeBSD; this only lets the build pass.
-	${MKDIR} ${WRKSRC}/lib/vscode/remote/node_modules/@github/copilot-linux-x64
-	${CP} -R ${WRKDIR}/package/ ${WRKSRC}/lib/vscode/remote/node_modules/@github/copilot-linux-x64
+	${MKDIR} ${WRKDIR}/copilot-sdk
+	${TAR} -xzf ${DISTDIR}/copilot-sdk-linux-x64-${COPILOT_SDK_VERSION}.tgz \
+		-C ${WRKDIR}/copilot-sdk
+	${MKDIR} ${WRKSRC}/lib/vscode/remote/node_modules/@microsoft/copilot-sdk-linux-x64
+	${CP} -R ${WRKDIR}/copilot-sdk/package/ ${WRKSRC}/lib/vscode/remote/node_modules/@microsoft/copilot-sdk-linux-x64
 
 post-patch:
 	cd ${WRKSRC} && while read patchfile; do \
@@ -29,8 +26,6 @@ post-patch:
 	done < ${WRKSRC}/patches/series
 	${CP} ${WRKSRC}/lib/vscode/build/.moduleignore.linux \
 		${WRKSRC}/lib/vscode/build/.moduleignore.freebsd
-	${REINPLACE_CMD} -e '/"typeRoots": \[/,+2d' \
-		${WRKSRC}/lib/vscode/extensions/configuration-editing/tsconfig.json
 	${LOCALBASE}/bin/jq \
 		'.version = "${DISTVERSION}" | .commit = "${DISTVERSION}"' \
 		${WRKSRC}/package.json > ${WRKSRC}/package.json.tmp
@@ -42,7 +37,7 @@ post-patch:
 
 do-build:
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} \
-		npm run build
+		pnpm run build
 	cd ${WRKSRC}/lib/vscode/node_modules/node-pty && \
 		${SETENV} ${MAKE_ENV} PYTHON=${PYTHON_CMD} \
 		node ${LOCALBASE}/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js \
@@ -59,6 +54,11 @@ do-build:
 		CXXFLAGS="${CXXFLAGS} -I${LOCALBASE}/include" \
 		node ${LOCALBASE}/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js \
 		rebuild --nodedir=${LOCALBASE}
+	cd ${WRKSRC}/lib/vscode/node_modules/@vscode/sqlite3 && \
+		${SETENV} ${MAKE_ENV} PYTHON=${PYTHON_CMD} \
+		CXXFLAGS="${CXXFLAGS} -I${LOCALBASE}/include" \
+		node ${LOCALBASE}/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js \
+		rebuild --nodedir=${LOCALBASE}
 	cd ${WRKSRC}/lib/vscode && \
 		VSCODE_NODE_VERSION=$$(${AWK} \
 			'/node-v[0-9.]+-linux-x64\.tar\.gz/ { \
@@ -71,23 +71,19 @@ do-build:
 		${CP} ${LOCALBASE}/bin/node \
 			.build/node/v$${VSCODE_NODE_VERSION}/linux-x64/node
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} VERSION=${DISTVERSION} \
-		npm run build:vscode
+		pnpm run build:vscode
 # Replace bundled Copilot Linux rg/tgrep binaries with native FreeBSD
 # versions from textproc/ripgrep and textproc/tgrep. The linux-x64 path
 # names are kept as-is (Copilot resolves them by that label); only the
 # binary contents are swapped so no Linux ELF binaries ship in the package.
-.for _rg in extensions/copilot/node_modules/@github/copilot/sdk/ripgrep/bin/linux-x64/rg \
-		node_modules/@github/copilot-linux-x64/ripgrep/bin/linux-x64/rg \
-		node_modules/@vscode/ripgrep-universal/bin/linux-x64/rg
 	${CP} ${LOCALBASE}/bin/rg \
-		${WRKSRC}/lib/vscode-reh-web-linux-x64/${_rg}
-.endfor
-.for _tgrep in extensions/copilot/node_modules/@github/copilot/tgrep/bin/linux-x64/tgrep \
-		extensions/copilot/node_modules/@github/copilot/sdk/tgrep/bin/linux-x64/tgrep \
-		node_modules/@github/copilot-linux-x64/tgrep/bin/linux-x64/tgrep
+		${WRKSRC}/lib/vscode-reh-web-linux-x64/node_modules/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/rg
+	${MKDIR} ${WRKSRC}/lib/vscode-reh-web-linux-x64/node_modules/@vscode/ripgrep-universal/bin/freebsd-x64
+	${CP} ${LOCALBASE}/bin/rg \
+		${WRKSRC}/lib/vscode-reh-web-linux-x64/node_modules/@vscode/ripgrep-universal/bin/freebsd-x64/rg
+	${RM} ${WRKSRC}/lib/vscode-reh-web-linux-x64/node_modules/@vscode/ripgrep-universal/bin/linux-x64/rg
 	${CP} ${LOCALBASE}/bin/tgrep \
-		${WRKSRC}/lib/vscode-reh-web-linux-x64/${_tgrep}
-.endfor
+		${WRKSRC}/lib/vscode-reh-web-linux-x64/node_modules/@microsoft/copilot-sdk-linux-x64/tgrep/bin/linux-x64/tgrep
 	${PERL} -0pi \
 		-e 's#process\.platform !== "linux"\) \{#process.platform !== "linux" \&\&\n    process.platform !== "freebsd") {#' \
 		${WRKSRC}/lib/vscode-reh-web-linux-x64/node_modules/@vscode/deviceid/dist/index.js
@@ -103,13 +99,15 @@ do-build:
 	${MKDIR} ${WRKSRC}/lib/vscode-reh-web-linux-x64/node_modules/@vscode/native-watchdog/build/Release
 	${CP} ${WRKSRC}/lib/vscode/node_modules/@vscode/native-watchdog/build/Release/watchdog.node \
 		${WRKSRC}/lib/vscode-reh-web-linux-x64/node_modules/@vscode/native-watchdog/build/Release/watchdog.node
+	${MKDIR} ${WRKSRC}/lib/vscode-reh-web-linux-x64/node_modules/@vscode/sqlite3/build/Release
+	${CP} ${WRKSRC}/lib/vscode/node_modules/@vscode/sqlite3/build/Release/vscode-sqlite3.node \
+		${WRKSRC}/lib/vscode-reh-web-linux-x64/node_modules/@vscode/sqlite3/build/Release/vscode-sqlite3.node
 	${RM} ${WRKSRC}/lib/vscode-reh-web-linux-x64/node
 
 make-node-modules-archive:
 	${MAKE} BOOTSTRAP_NODE_MODULES=yes clean extract
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} \
-		npm ci --ignore-scripts --no-progress --no-audit \
-		--no-fund --no-update-notifier
+		pnpm install --ignore-scripts --frozen-lockfile
 	cd ${WRKSRC} && ${TAR} -czf \
 		${WRKDIR}/code-server-node-modules-${DISTVERSION}${EXTRACT_SUFX} \
 		node_modules

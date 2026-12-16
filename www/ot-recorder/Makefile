@@ -1,5 +1,5 @@
 PORTNAME=	ot-recorder
-PORTVERSION=	1.0.3
+PORTVERSION=	1.0.7
 CATEGORIES=	www
 
 MAINTAINER=	dvl@FreeBSD.org
@@ -11,17 +11,17 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	curl>0:ftp/curl \
 		libconfig>0:devel/libconfig \
-		lmdb0>0:databases/lmdb0 \
 		mosquitto>0:net/mosquitto \
 		pkgconf>0:devel/pkgconf
-
 LIB_DEPENDS=	libconfig.so:devel/libconfig \
 		libcurl.so:ftp/curl \
-		liblmdb.so:databases/lmdb0 \
 		libmosquitto.so:net/mosquitto \
 		libuuid.so:misc/libuuid
 
 USES=		gmake
+
+OPTIONS_DEFINE=	LMDB0
+LMDB0_DESC=	Use LMDB 0.9 library
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	owntracks
@@ -32,10 +32,19 @@ GROUPS=		ot-recorder
 
 SUB_FILES=	ot-recorder
 
+.include <bsd.port.pre.mk>
+
+.if ${PORT_OPTIONS:MLMDB0}
+LIB_DEPENDS+=	liblmdb.so.0:databases/lmdb0
+.else
+LIB_DEPENDS+=	liblmdb.so.1:databases/lmdb
+.endif
+
 post-patch:
 	${CP} ${WRKSRC}/config.mk.in ${WRKSRC}/config.mk
-
-.include <bsd.port.pre.mk>
+.if ${PORT_OPTIONS:MLMDB0}
+	${REINPLACE_CMD} -e 's|lmdb`|lmdb0`|' ${WRKSRC}/config.mk
+.endif
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/ocat        ${STAGEDIR}${PREFIX}/bin

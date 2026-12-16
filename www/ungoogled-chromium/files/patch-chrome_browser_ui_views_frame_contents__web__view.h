@@ -1,6 +1,6 @@
---- chrome/browser/ui/views/frame/contents_web_view.h.orig	2026-08-13 07:41:05 UTC
+--- chrome/browser/ui/views/frame/contents_web_view.h.orig	2026-11-30 23:13:45 UTC
 +++ chrome/browser/ui/views/frame/contents_web_view.h
-@@ -68,7 +68,7 @@ class ContentsWebView : public views::WebView,
+@@ -63,7 +63,7 @@ class ContentsWebView : public views::WebView,
    // This allows the browser to force focus synchronization in split view even
    // when native OS focus gets stuck on a different window (like a permission
    // prompt).

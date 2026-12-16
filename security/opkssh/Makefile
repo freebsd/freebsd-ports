@@ -1,12 +1,12 @@
 PORTNAME=	opkssh
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.10.0
-PORTREVISION=	11
+DISTVERSION=	0.20.0
+PORTREVISION=	1
 CATEGORIES=	security
-MASTER_SITES=	LOCAL/dtxdf/${PORTNAME}/
+MASTER_SITES=	LOCAL/dtxdf/${PORTNAME}/:assets
 # For instructions on how to create assets:
 #   https://github.com/DtxdF/port-assets-makejails/tree/main/opkssh
-DISTFILES=	${PORTNAME}-${DISTVERSIONPREFIX}${DISTVERSION}.vendor${EXTRACT_SUFX}
+DISTFILES=	${PORTNAME}-${DISTVERSIONPREFIX}${DISTVERSION}.vendor${EXTRACT_SUFX}:assets
 
 MAINTAINER=	dtxdf@FreeBSD.org
 COMMENT=	Tool which enables SSH to be used with OpenID Connect
@@ -14,10 +14,12 @@ COMMENT=	Tool which enables SSH to be used with OpenID Connect
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		cpe go:modules
 USE_GITHUB=	yes
 GH_ACCOUNT=	openpubkey
 GO_BUILDFLAGS=	-ldflags "-X main.Version=${DISTVERSIONPREFIX}${DISTVERSION}"
+
+CPE_VENDOR=	openpubkey
 
 SUB_FILES=	pkg-message
 SUB_LIST=	GROUP=${OPKSSH_GROUP} \
@@ -47,7 +49,8 @@ post-extract:
 #     but I'll remove them anyway to avoid unnecessary patches, so check each
 #     file in FILESDIR.
 post-patch:
-	@${GREP} -Flr %%PREFIX%% ${WRKSRC} | ${XARGS} ${REINPLACE_CMD} \
-		's,%%PREFIX%%,${PREFIX},g'
+	@${GREP} -Flr -e %%PREFIX%% -e %%LOCALBASE%% ${WRKSRC} | \
+	    ${XARGS} ${REINPLACE_CMD} -e 's,%%PREFIX%%,${PREFIX},g' \
+	    -e 's,%%LOCALBASE%%,${LOCALBASE},g'
 
 .include <bsd.port.mk>

@@ -1,5 +1,6 @@
 PORTNAME=	e-antic
 DISTVERSION=	2.1.1
+PORTREVISION=	1
 #MASTER_SITES=	https://www.labri.fr/perso/vdelecro/e-antic/
 CATEGORIES=	math
 
@@ -7,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Real Embedded Algebraic Number Theory In C
 WWW=		https://flatsurf.github.io/e-antic/
 
-LICENSE=	GPLv3 LGPL3
+LICENSE=	GPL-3.0-only LGPL-3.0-only
 LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS}

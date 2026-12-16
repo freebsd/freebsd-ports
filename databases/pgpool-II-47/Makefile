@@ -1,5 +1,5 @@
 PORTNAME=	pgpool-II
-DISTVERSION=	4.7.2
+DISTVERSION=	4.7.4
 CATEGORIES=	databases
 MASTER_SITES=	https://www.pgpool.net/source/
 PKGNAMESUFFIX=	-47
@@ -8,12 +8,13 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Connection pool server for PostgreSQL (4.7.X branch)
 WWW=		https://pgpool.net/
 
-LICENSE=	MIT
+LICENSE=	HPND
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		gmake libtool pgsql
+USES=		cpe gmake libtool pgsql:14+
 USE_LDCONFIG=	yes
 USE_RC_SUBR=	pgpool
+CPE_VENDOR=	pgpool
 
 GNU_CONFIGURE=	yes
 

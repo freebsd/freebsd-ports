@@ -1,6 +1,7 @@
 PORTNAME=	pgvector
-PORTVERSION=	0.8.2
+PORTVERSION=	0.8.7
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	databases
 PKGNAMEPREFIX=	postgresql${PGSQL_VER:S/.//}-
 
@@ -11,8 +12,10 @@ LICENSE=	PostgreSQL
 
 NOT_FOR_ARCHS=		i386
 
-USES=		gmake pgsql
+USES=		cpe gmake pgsql
 WANT_PGSQL=	server
+
+CPE_VENDOR=	pgvector_project
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	pgvector

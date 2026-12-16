@@ -1,0 +1,11 @@
+--- extras/pkgconfig/slang-compiler.pc.in.orig	2026-10-28 21:18:40 UTC
++++ extras/pkgconfig/slang-compiler.pc.in
+@@ -1,7 +1,7 @@ libdir=${prefix}/lib
+ prefix=${pcfiledir}/../..
+ exec_prefix=${prefix}
+ libdir=${prefix}/lib
+-includedir=${prefix}/include
++includedir=${prefix}/include/slang
+ 
+ Name: slang-compiler
+ Description: Slang shading language compiler library

@@ -1,3 +1,3 @@
-TIMESTAMP = 1783682254
-SHA256 (samtools-bcftools-1.24_GH0.tar.gz) = 386ac0d2fa51da312d01aada488ec98cf44ea4bac00d2a6c6d4993291b2f8e8c
-SIZE (samtools-bcftools-1.24_GH0.tar.gz) = 3800098
+TIMESTAMP = 1795961520
+SHA256 (bcftools-1.25.tar.bz2) = f96e583d2315998645bb56756f1c8f230c489512db2655b0f623198ebc8a2d99
+SIZE (bcftools-1.25.tar.bz2) = 8386781

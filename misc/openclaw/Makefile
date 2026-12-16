@@ -21,8 +21,10 @@ BUILD_DEPENDS=	node24>=24.16.0:www/node24 \
 		npm-node24>=0:www/npm-node24
 RUN_DEPENDS=	node24>=24.16.0:www/node24
 
-USES=		cmake:indirect gmake python:build
+USES=		cmake:indirect cpe gmake python:build
 USE_RC_SUBR=	${PORTNAME}
+CPE_UPDATE=	-
+CPE_TARGET_SW=	node.js
 
 OPTIONS_DEFINE=		SKILL_DEPENDENCIES
 OPTIONS_DEFAULT=	SKILL_DEPENDENCIES

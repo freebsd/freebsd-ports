@@ -1,6 +1,6 @@
 PORTNAME=	CGI-Application-Plugin-DebugScreen
-PORTVERSION=	1.00
-PORTREVISION=	1
+DISTVERSION=	1.00
+PORTREVISION=	2
 CATEGORIES=	www perl5
 MASTER_SITES=	CPAN
 PKGNAMEPREFIX=	p5-
@@ -11,6 +11,9 @@ WWW=		https://metacpan.org/release/CGI-Application-Plugin-DebugScreen
 
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
+
+DEPRECATED=	Non-functional as required www/p5-CGI-Application-Plugin-ViewCode no longer compiles
+EXPIRATION_DATE=	2027-01-02
 
 BUILD_DEPENDS=	${RUN_DEPENDS}
 RUN_DEPENDS=	p5-CGI-Application>=0:www/p5-CGI-Application \

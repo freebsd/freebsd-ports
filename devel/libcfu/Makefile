@@ -3,7 +3,7 @@ DISTVERSION=	0.04a
 PORTREVISION=	3
 CATEGORIES=	devel
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Simple library of tools for developing multithreaded software
 WWW=		https://libcfu.sourceforge.net/
 

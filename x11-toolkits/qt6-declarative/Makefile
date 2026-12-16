@@ -11,12 +11,13 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cyclonedx-python-lib>0:textproc/py-cyclone
 		vulkan-headers>=1.4:graphics/vulkan-headers
 LIB_DEPENDS=	libxkbcommon.so:x11/libxkbcommon
 
-USES=		cmake compiler:c++17-lang gl pkgconfig python \
+USES=		cmake compiler:c++17-lang cpe gl pkgconfig python \
 		qt-dist:6
 USE_GL=		opengl
 USE_LDCONFIG=	${PREFIX}/${QT_LIBDIR_REL}
 USE_QT=		base svg \
 		languageserver:build shadertools:build
+CPE_PRODUCT=	qt
 
 CMAKE_ON=	CMAKE_DISABLE_FIND_PACKAGE_LTTngUST
 

@@ -1,6 +1,6 @@
---- chrome/browser/signin/signin_util.h.orig	2026-06-05 13:45:06 UTC
+--- chrome/browser/signin/signin_util.h.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/signin/signin_util.h
-@@ -206,7 +206,7 @@ bool IsSyncingUserSelectableTypesAllowedByPolicy(
+@@ -171,7 +171,7 @@ bool IsSyncingUserSelectableTypesAllowedByPolicy(
      const syncer::SyncService* sync_service,
      const syncer::UserSelectableTypeSet& types);
  

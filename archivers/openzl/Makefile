@@ -1,13 +1,14 @@
 PORTNAME=	openzl
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.2.0
+DISTVERSION=	0.3.0
 CATEGORIES=	archivers
 
 MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Novel data compression framework
-WWW=		https://openzl.org/
+WWW=		https://openzl.org/ \
+		https://github.com/meta/openzl
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 NOT_FOR_ARCHS=	armv7 i386 powerpc

@@ -71,6 +71,15 @@ PLIST_FILES+=	lib/sasl2/lib${CYRUS_BUILD_TARGET}.a \
 
 .endif
 
+.if ${.CURDIR:H:T}/${.CURDIR:T} == security/cyrus-sasl2-gssapi || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == security/cyrus-sasl2-ldapdb || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == security/cyrus-sasl2-saslauthd || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == security/cyrus-sasl2-sql || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == security/cyrus-sasl2-srp
+USES+=		cpe
+CPE_VENDOR=	cmu
+.endif
+
 .include <bsd.port.pre.mk>
 
 .if ${OPENSSLBASE} == /usr
@@ -81,6 +90,20 @@ CONFIGURE_ARGS+=--with-openssl=${OPENSSLBASE}
 
 .if ${ARCH} == "amd64"
 CPPFLAGS+=	-fPIC
+.endif
+
+.if ${PORT_OPTIONS:MLMDB}
+.if ${PORT_OPTIONS:MLMDB0}
+LIB_DEPENDS+=	liblmdb0.so:databases/lmdb0
+CFLAGS+=	-I${LOCALBASE}/lmdb0/include
+LDFLAGS+=	-L${LOCALBASE}/lmdb0/lib
+CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
+.else
+LIB_DEPENDS+=	liblmdb.so:databases/lmdb
+CFLAGS+=	-I${LOCALBASE}/include
+LDFLAGS+=	-L${LOCALBASE}/lib
+CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/libdata/pkgconfig
+.endif
 .endif
 
 .if ${PORT_OPTIONS:MSASLDB_IN_VAR}

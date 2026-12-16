@@ -1,6 +1,6 @@
---- chrome/browser/global_features.h.orig	2026-08-13 07:41:05 UTC
+--- chrome/browser/global_features.h.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/global_features.h
-@@ -25,7 +25,7 @@ class GlobalBrowserCollection;
+@@ -32,7 +32,7 @@ class PlatformHandle;
  namespace system_permission_settings {
  class PlatformHandle;
  }  // namespace system_permission_settings
@@ -9,7 +9,16 @@
  namespace whats_new {
  class WhatsNewRegistry;
  }  // namespace whats_new
-@@ -143,7 +143,7 @@ class GlobalFeatures {
+@@ -96,7 +96,7 @@ class OnDeviceTranslationInstaller;
+ class OnDeviceTranslationInstaller;
+ }
+ 
+-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+ namespace scheduled_restart {
+ class ScheduledRestartBubbleController;
+ class ScheduledRestartManager;
+@@ -176,7 +176,7 @@ class GlobalFeatures {
    system_permissions_platform_handle() {
      return system_permissions_platform_handle_.get();
    }
@@ -18,7 +27,16 @@
    whats_new::WhatsNewRegistry* whats_new_registry() {
      return whats_new_registry_.get();
    }
-@@ -219,7 +219,7 @@ class GlobalFeatures {
+@@ -258,7 +258,7 @@ class GlobalFeatures {
+   }
+ #endif  // !BUILDFLAG(IS_ANDROID)
+ 
+-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+   scheduled_restart::ScheduledRestartBubbleController*
+   scheduled_restart_bubble_controller() {
+     return scheduled_restart_bubble_controller_.get();
+@@ -294,12 +294,12 @@ class GlobalFeatures {
  
    virtual std::unique_ptr<system_permission_settings::PlatformHandle>
    CreateSystemPermissionsPlatformHandle();
@@ -27,7 +45,13 @@
    virtual std::unique_ptr<whats_new::WhatsNewRegistry> CreateWhatsNewRegistry();
  #endif
    virtual std::unique_ptr<GlobalBrowserCollection>
-@@ -235,7 +235,7 @@ class GlobalFeatures {
+   CreateGlobalBrowserCollection();
+-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+   virtual std::unique_ptr<scheduled_restart::ScheduledRestartManager>
+   CreateScheduledRestartManager();
+ #endif
+@@ -327,7 +327,7 @@ class GlobalFeatures {
  
    std::unique_ptr<system_permission_settings::PlatformHandle>
        system_permissions_platform_handle_;
@@ -36,3 +60,12 @@
    std::unique_ptr<whats_new::WhatsNewRegistry> whats_new_registry_;
  
    std::unique_ptr<default_browser::DefaultBrowserManager>
+@@ -392,7 +392,7 @@ class GlobalFeatures {
+   std::unique_ptr<smart_restart::SmartRestartManager> smart_restart_manager_;
+ #endif  // !BUILDFLAG(IS_ANDROID)
+ 
+-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+   std::unique_ptr<scheduled_restart::ScheduledRestartBubbleController>
+       scheduled_restart_bubble_controller_;
+   std::unique_ptr<scheduled_restart::ScheduledRestartManager>

@@ -37,4 +37,10 @@ post-patch:
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/${SITE_ARCH_REL}/auto/Gtk2/Gtk2.so
 
-.include <bsd.port.mk>
+.include <bsd.port.pre.mk>
+
+.if ${PERL_LEVEL} >= 504400
+BROKEN=        does not build with perl 5.44 or newer
+.endif
+
+.include <bsd.port.post.mk>

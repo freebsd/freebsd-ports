@@ -1,7 +1,7 @@
 PORTNAME=	sd
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.1.0
-PORTREVISION=	5
+PORTREVISION=	7
 CATEGORIES=	textproc
 
 MAINTAINER=	bofh@FreeBSD.org
@@ -11,10 +11,12 @@ WWW=		https://github.com/chmln/sd
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		cargo
+USES=		cargo cpe
 CARGO_INSTALL_PATH=	sd-cli
 USE_GITHUB=	yes
 GH_ACCOUNT=	chmln
+
+CPE_VENDOR=	chmln
 
 PLIST_FILES=	bin/sd \
 		etc/bash_completion.d/sd.bash \

@@ -1,5 +1,5 @@
-TIMESTAMP = 1787831153
-SHA256 (libreoffice/i18n/LibreOffice_26.8.0_Linux_x86-64_deb_langpack_el.tar.gz) = 71a706bccaeafd3d5162b1c5be45db42a97ad7c83632703be0f6492427db8396
-SIZE (libreoffice/i18n/LibreOffice_26.8.0_Linux_x86-64_deb_langpack_el.tar.gz) = 2425455
-SHA256 (libreoffice/i18n/LibreOffice_26.8.0_Linux_x86-64_deb_helppack_el.tar.gz) = 91b95db5026c5fa387debd241fc3657b45a0b1a3d402eea72ca547d232673b8f
-SIZE (libreoffice/i18n/LibreOffice_26.8.0_Linux_x86-64_deb_helppack_el.tar.gz) = 2839175
+TIMESTAMP = 1794045398
+SHA256 (libreoffice/i18n/LibreOffice_26.8.2_Linux_x86-64_deb_langpack_el.tar.gz) = b9758f30a5ca4487170b86ca21dd61ac519894209bb5bc17ef7c5300199f27df
+SIZE (libreoffice/i18n/LibreOffice_26.8.2_Linux_x86-64_deb_langpack_el.tar.gz) = 2428000
+SHA256 (libreoffice/i18n/LibreOffice_26.8.2_Linux_x86-64_deb_helppack_el.tar.gz) = 1d473cfb2ef4e66e49715c9410fc5eaa7bb49d0ec1606e4b43701f54d09da96b
+SIZE (libreoffice/i18n/LibreOffice_26.8.2_Linux_x86-64_deb_helppack_el.tar.gz) = 2839314

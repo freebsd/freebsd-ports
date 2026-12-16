@@ -1,0 +1,4 @@
+etc/libmap.d/sdl2-compat.conf
+lib/libSDL2-2.0-compat.so
+lib/libSDL2-2.0-compat.so.0
+lib/libSDL2-2.0-compat.so.%%LIBVERSION%%

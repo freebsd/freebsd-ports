@@ -1,8 +1,8 @@
---- chrome/browser/media/webrtc/desktop_media_picker_controller.cc.orig	2026-08-12 09:02:10 UTC
+--- chrome/browser/media/webrtc/desktop_media_picker_controller.cc.orig	2026-11-19 12:25:27 UTC
 +++ chrome/browser/media/webrtc/desktop_media_picker_controller.cc
-@@ -99,7 +99,7 @@ bool DesktopMediaPickerController::IsSystemAudioCaptur
-             base::FeatureList::IsEnabled(
-                 media::kMacCatapLoopbackAudioForScreenShare));
+@@ -115,7 +115,7 @@ bool DesktopMediaPickerController::IsSystemAudioCaptur
+   } else {
+     return media::IsMacCatapSystemLoopbackCaptureSupported();
    }
 -#elif BUILDFLAG(IS_LINUX)
 +#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)

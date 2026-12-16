@@ -1,10 +1,10 @@
 PORTNAME=	3mux
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.1.0
-PORTREVISION=	45
+PORTREVISION=	49
 CATEGORIES=	sysutils
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Terminal multiplexer inspired by i3
 WWW=		https://github.com/aaronjanse/3mux
 

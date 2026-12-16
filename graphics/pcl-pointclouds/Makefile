@@ -1,7 +1,7 @@
 PORTNAME=	pcl
 DISTVERSIONPREFIX=	pcl-
 DISTVERSION=	1.15.1
-PORTREVISION=	2
+PORTREVISION=	4
 CATEGORIES=	graphics math
 #MASTER_SITES=	https://github.com/PointCloudLibrary/${PORTNAME}/releases/download/${PORTNAME}-${DISTVERSION}/
 PKGNAMESUFFIX=	-pointclouds
@@ -27,9 +27,12 @@ LIB_DEPENDS=	libboost_thread.so:devel/boost-libs \
 		liblz4.so:archivers/liblz4 \
 		libpcap.so:net/libpcap
 
-USES=		cmake:testing compiler:c++14-lang eigen:3 localbase:ldflags python xorg
+USES=		cmake:testing compiler:c++14-lang cpe eigen:3 localbase:ldflags python xorg
 USE_XORG=	x11 xext xt ice sm
 USE_LDCONFIG=	yes
+
+CPE_VENDOR=	pointclouds
+CPE_PRODUCT=	point_cloud_library
 
 #USE_GITHUB=	nodefault
 USE_GITHUB=	yes
@@ -80,9 +83,8 @@ VTK_LIB_DEPENDS=	libvtkCommonCore-${VTK_VER}.so:math/vtk${VTK_VER:R} \
 
 # tests as of 1.15.1: 98% tests passed, 2 tests failed out of 133, see https://github.com/PointCloudLibrary/pcl/issues/6373
 
-.include <../../math/vtk9/Makefile.version>
-
 post-patch:
 	@${REINPLACE_CMD} -e '/MODULES/s| system||' ${WRKSRC}/cmake/pcl_find_boost.cmake
 
+.include <../../math/vtk9/Makefile.version>
 .include <bsd.port.mk>

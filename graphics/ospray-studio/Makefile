@@ -1,7 +1,6 @@
 PORTNAME=	ospray-studio
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.11.1
-PORTREVISION=	8
+DISTVERSION=	1.1.0
 CATEGORIES=	graphics
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -17,13 +16,14 @@ LIB_DEPENDS=	libbenchmark.so:devel/benchmark \
 		librkcommon.so:devel/rkcommon \
 		libtbb.so:devel/onetbb
 
-USES=		cmake gl pkgconfig
+USES=		cmake cpe gl pkgconfig
 USE_GL=		gl glu
 USE_LDCONFIG=	yes
+CPE_VENDOR=	intel
+CPE_PRODUCT=	ospray_studio
 
 USE_GITHUB=	yes
-GH_ACCOUNT=	ospray
-GH_PROJECT=	${PORTNAME:S/-/_/}
+GH_ACCOUNT=	RenderKit
 
 CMAKE_OFF=	USE_PYSG
 CMAKE_OFF+=	OSPRAY_INSTALL # otherwise it installs all dependencies, see https://github.com/ospray/ospray_studio/issues/8

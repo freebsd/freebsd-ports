@@ -1,5 +1,5 @@
 PORTNAME=	drupal11
-PORTVERSION=	11.4.5
+PORTVERSION=	11.4.14
 CATEGORIES=	www
 MASTER_SITES=	http://ftp.drupal.org/files/projects/
 DISTNAME=	drupal-${PORTVERSION}
@@ -11,9 +11,10 @@ WWW=		https://www.drupal.org/
 
 LICENSE=	GPLv2+
 
-USES=		php:web shebangfix
+USES=		cpe php:web shebangfix
 USE_PHP=	dom filter gd mbstring opcache pdo session \
 		simplexml tokenizer xml zlib
+CPE_PRODUCT=	drupal
 SHEBANG_FILES=	core/scripts/password-hash.sh
 
 NO_ARCH=	yes

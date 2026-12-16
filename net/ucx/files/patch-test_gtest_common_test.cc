@@ -1,6 +1,6 @@
---- test/gtest/common/test.cc.orig	2026-05-07 20:53:46 UTC
+--- test/gtest/common/test.cc.orig	2026-12-07 03:08:55 UTC
 +++ test/gtest/common/test.cc
-@@ -481,14 +481,15 @@ static void clear_dontcopy_regions_vma_cb(ucs_sys_vma_
+@@ -562,14 +562,15 @@ static void clear_dontcopy_regions_vma_cb(ucs_sys_vma_
  
  static void clear_dontcopy_regions_vma_cb(ucs_sys_vma_info_t *info, void *ctx) {
      int ret;

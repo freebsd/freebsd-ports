@@ -81,6 +81,7 @@ struct ConnectRequest {
     int32_t timeOut;
     int64_t sessionId;
     struct buffer passwd;
+    int32_t readOnly;
 };
 int serialize_ConnectRequest(struct oarchive *out, const char *tag, struct ConnectRequest *v);
 int deserialize_ConnectRequest(struct iarchive *in, const char *tag, struct ConnectRequest*v);
@@ -90,6 +91,7 @@ struct ConnectResponse {
     int32_t timeOut;
     int64_t sessionId;
     struct buffer passwd;
+    int32_t readOnly;
 };
 int serialize_ConnectResponse(struct oarchive *out, const char *tag, struct ConnectResponse *v);
 int deserialize_ConnectResponse(struct iarchive *in, const char *tag, struct ConnectResponse*v);

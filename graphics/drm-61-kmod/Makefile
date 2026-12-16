@@ -1,6 +1,6 @@
 PORTNAME=	drm-61-kmod
 PORTVERSION=	${DRM_KMOD_DISTVERSION}
-PORTREVISION=	11
+PORTREVISION=	12
 CATEGORIES=	graphics kld
 
 .include "Makefile.version"
@@ -12,7 +12,7 @@ WWW=		https://github.com/freebsd/drm-kmod/
 LICENSE=	BSD2CLAUSE MIT GPLv2
 LICENSE_COMB=	multi
 
-ONLY_FOR_ARCHS=	amd64 powerpc64 powerpc64le
+ONLY_FOR_ARCHS=	amd64
 ONLY_FOR_ARCHS_REASON=	the new KMS components are only supported on amd64 and powerpc64
 
 CONFLICTS_INSTALL=	drm-latest-kmod \
@@ -34,6 +34,8 @@ SUB_LIST=	OPSYS=${OPSYS} OSREL=${OSREL}
 
 .if ${OPSYS} != FreeBSD
 IGNORE=		not supported on anything but FreeBSD (missing linuxkpi functionality)
+.elif ${OSVERSION} >= 1500000
+IGNORE=		only for FreeBSD 14, use drm-66-kmod or drm-612-kmod on FreeBSD 15 and later
 .endif
 
 .if ${ARCH} == "amd64"

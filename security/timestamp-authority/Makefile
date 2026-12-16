@@ -1,7 +1,7 @@
 PORTNAME=	timestamp-authority
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.2.9
-PORTREVISION=	15
+PORTREVISION=	19
 CATEGORIES=	security
 
 MAINTAINER=	bofh@FreeBSD.org
@@ -11,8 +11,10 @@ WWW=		https://sigstore.dev/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		cpe go:modules
 USE_RC_SUBR=	${PORTNAME}
+CPE_VENDOR=	linuxfoundation
+CPE_PRODUCT=	sigstore_timestamp_authority
 
 GO_MODULE=	github.com/sigstore/timestamp-authority
 GO_TARGET=	./cmd/fetch-tsa-certs \

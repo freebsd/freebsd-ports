@@ -1,0 +1,11 @@
+--- Makefile.orig	2026-12-15 04:59:35 UTC
++++ Makefile
+@@ -31,7 +31,7 @@ ifndef LUA
+ BIN=bin
+ 
+ ifndef LUA
+-	LUA=lua5.4
++	LUA=lua-5.4
+ endif
+ 
+ # Some hardening by default.

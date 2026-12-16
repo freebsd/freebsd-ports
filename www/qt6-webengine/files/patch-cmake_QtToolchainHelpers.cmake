@@ -1,15 +1,24 @@
---- cmake/QtToolchainHelpers.cmake.orig	2026-08-11 12:42:19 UTC
+--- cmake/QtToolchainHelpers.cmake.orig	2026-09-27 10:44:57 UTC
 +++ cmake/QtToolchainHelpers.cmake
-@@ -95,6 +95,8 @@ function(get_gn_os result)
-         set(${result} "mac" PARENT_SCOPE)
-     elseif(IOS)
+@@ -55,6 +55,8 @@ function(get_gn_arch result arch)
+         set(${result} "mips64el" PARENT_SCOPE)
+     elseif(arch STREQUAL "riscv64")
+         set(${result} "riscv64" PARENT_SCOPE)
++    elseif(arch STREQUAL "power64")
++        set(${result} "ppc64" PARENT_SCOPE)
+     else()
+         message(FATAL_ERROR "Unknown architecture: ${arch}")
+     endif()
+@@ -97,6 +99,8 @@ function(get_gn_os result)
          set(${result} "ios" PARENT_SCOPE)
+     elseif(OHOS)
+         set(${result} "ohos" PARENT_SCOPE)
 +    elseif(FREEBSD)
 +        set(${result} "freebsd" PARENT_SCOPE)
      else()
          message(DEBUG "Unrecognized OS")
      endif()
-@@ -492,7 +494,7 @@ macro(append_compiler_linker_sdk_setup)
+@@ -502,7 +506,7 @@ macro(append_compiler_linker_sdk_setup)
          )
      endif()
      get_gn_arch(cpu ${TEST_architecture_arch})
@@ -18,7 +27,7 @@
  
          extend_gn_list_cflag(gnArgArg
              ARG arm_tune
-@@ -601,7 +603,7 @@ macro(append_toolchain_setup)
+@@ -611,7 +615,7 @@ macro(append_toolchain_setup)
          endif()
          unset(host_cpu)
          unset(target_cpu)

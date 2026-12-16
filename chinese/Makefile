@@ -23,7 +23,6 @@
     SUBDIR += dictd-database
     SUBDIR += elffont
     SUBDIR += enscript
-    SUBDIR += fandol
     SUBDIR += fcitx
     SUBDIR += fcitx-chewing
     SUBDIR += fcitx-cloudpinyin
@@ -33,6 +32,7 @@
     SUBDIR += fcitx-ui-light
     SUBDIR += fcitx5-chewing
     SUBDIR += fcitx5-chinese-addons
+    SUBDIR += fcitx5-keykey
     SUBDIR += fcitx5-mcbopomofo
     SUBDIR += fcitx5-rime
     SUBDIR += fcitx5-table-extra
@@ -43,8 +43,15 @@
     SUBDIR += gb2jis
     SUBDIR += gb2ps
     SUBDIR += gcin
+    SUBDIR += gcin-anthy
+    SUBDIR += gcin-chewing
+    SUBDIR += gcin-gtk2
     SUBDIR += gcin-gtk3
+    SUBDIR += gcin-gtk4
+    SUBDIR += gcin-guanyinma
+    SUBDIR += gcin-mcbopomofo
     SUBDIR += gcin-qt5
+    SUBDIR += gcin-qt6
     SUBDIR += gydict
     SUBDIR += hc
     SUBDIR += ibus-array

@@ -1,0 +1,10 @@
+--- configure.orig	2026-12-07 15:51:45 UTC
++++ configure
+@@ -6526,6 +6526,7 @@ fi
+ 		LIBS=`echo $LIBS | sed s/-pthread//`
+ 		CFLAGS="$CFLAGS $PTHREAD_CFLAGS"
+ 		LDFLAGS="$LDFLAGS $PTHREAD_LIBS"
++		SHLIB_LD_LIBS="${SHLIB_LD_LIBS} -Wl,-soname,\$@"
+ 	    ;;
+ 	    esac
+ 

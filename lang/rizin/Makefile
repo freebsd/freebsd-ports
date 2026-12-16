@@ -7,10 +7,10 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	UNIX-like reverse engineering framework and command-line toolset
 WWW=		https://rizin.re/
 
-LICENSE=	GPLv3 LGPL3
+LICENSE=	GPL-3.0-only LGPL-3.0-only
 LICENSE_COMB=	multi
-LICENSE_FILE_GPLv3 =	${WRKSRC}/COPYING
-LICENSE_FILE_LGPL3 =	${WRKSRC}/COPYING.LESSER
+LICENSE_FILE_GPL-3.0-only=	${WRKSRC}/COPYING
+LICENSE_FILE_LGPL-3.0-only=	${WRKSRC}/COPYING.LESSER
 
 NOT_FOR_ARCHS=	armv6 armv7
 
@@ -26,7 +26,7 @@ LIB_DEPENDS=	libcapstone.so:devel/capstone \
 		libzstd.so:archivers/zstd \
 		libZydis.so:devel/zydis
 
-USES=		cmake:indirect localbase meson pkgconfig python:build
+USES=		cmake:indirect cpe localbase meson pkgconfig python:build
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	rizinorg

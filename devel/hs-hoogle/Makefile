@@ -7,7 +7,7 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Haskell API Search
 WWW=		https://www.haskell.org/hoogle/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 RUN_DEPENDS=	ca_root_nss>=0:security/ca_root_nss
 

@@ -1,6 +1,5 @@
 PORTNAME=	sndio
-DISTVERSION=	1.10.0
-PORTREVISION=	1
+DISTVERSION=	1.11.0
 CATEGORIES=	audio
 MASTER_SITES=	https://sndio.org/
 
@@ -25,6 +24,9 @@ MAKE_JOBS_UNSAFE=	yes
 USERS=		_sndio
 GROUPS=		_sndio
 
+_SHLIB_VER=	9.0
+PLIST_SUB=	SHLIB_VER=${_SHLIB_VER}
+
 post-patch:
 # Make sure sndiod can be started inside jails as root
 	@${REINPLACE_CMD} 's|err(1, "setpriority")|warn("setpriority")|' \
@@ -32,6 +34,6 @@ post-patch:
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/*
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libsndio.so.7.3
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libsndio.so.${_SHLIB_VER}
 
 .include <bsd.port.mk>

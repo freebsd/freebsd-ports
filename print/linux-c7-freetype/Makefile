@@ -1,12 +1,12 @@
 PORTNAME=	freetype
 PORTVERSION=	2.8
 DISTVERSIONSUFFIX=	-14.el7_9.1
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	print linux
 
 MAINTAINER=	emulation@FreeBSD.org
 COMMENT=	Font rendering engine (Linux CentOS ${LINUX_DIST_VER})
-WWW=		https://www.freetype.org/
+WWW=		https://freetype.org/
 
 USES=		cpe linux:c7
 USE_LDCONFIG=	yes

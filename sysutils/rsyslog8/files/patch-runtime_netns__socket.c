@@ -1,6 +1,6 @@
---- runtime/netns_socket.c.orig	2025-10-15 19:14:52 UTC
+--- runtime/netns_socket.c.orig	2026-12-08 14:20:39 UTC
 +++ runtime/netns_socket.c
-@@ -24,6 +24,7 @@
+@@ -26,6 +26,7 @@
  #include <string.h>
  #include <sys/socket.h>
  #include <sys/types.h>

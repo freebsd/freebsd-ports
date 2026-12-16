@@ -1,0 +1,26 @@
+[
+{ type: upgrade
+  maximum_version: "1.19.0"
+  message: <<EOM
+remark42 1.19.0 changes several defaults and behaviours.  Before
+restarting the service, read the upgrade notes at:
+
+  https://github.com/umputun/remark42/releases/tag/v1.19.0
+
+In particular:
+
+- Comments with links are now held for admin approval.  Set
+  remark_premoderation="none" in /etc/rc.conf to keep the old behaviour
+  (required for sites without an admin).
+- Email sign-in and email notifications need remark_auth_email_from and
+  remark_notify_email_from respectively, or they are disabled.
+- With remark_trusted_proxy set, make sure the reverse proxy passes the
+  visitor's address in X-Real-IP or X-Forwarded-For.
+- Some users get new IDs; an admin in remark_admin_shared_id may need to
+  be added again under the new ID.
+
+If remark_secret is not set, the rc script now keeps a generated secret
+in %%REMARK_DATADIR%%/secret instead of making a new one on every start.
+EOM
+}
+]

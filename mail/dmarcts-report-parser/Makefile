@@ -3,7 +3,7 @@ PORTVERSION=	2.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	mail
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Perl based tool to parse DMARC reports
 
 LICENSE=	GPLv3

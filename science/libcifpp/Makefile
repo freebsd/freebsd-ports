@@ -1,6 +1,7 @@
 PORTNAME=	libcifpp
 DISTVERSIONPREFIX=	v
 DISTVERSION=	10.0.4
+PORTREVISION=	1
 CATEGORIES=	science
 MASTER_SITES=	https://files.wwpdb.org/pub/pdb/data/monomers/:components
 DISTFILES=	components.cif.gz:components
@@ -20,7 +21,7 @@ LIB_DEPENDS=	libboost_iostreams.so:devel/boost-libs \
 		libpcre2-8.so:devel/pcre2
 RUN_DEPENDS=	bash:shells/bash
 
-USES=		cmake:testing compiler:c++20-lang eigen:3 pkgconfig shebangfix sqlite
+USES=		cmake:testing compiler:c++23-lang eigen:3 pkgconfig shebangfix sqlite
 USE_LDCONFIG=	yes
 
 USE_GITHUB=	yes

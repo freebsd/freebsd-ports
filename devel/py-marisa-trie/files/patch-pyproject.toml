@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2026-04-08 07:04:32 UTC
+--- pyproject.toml.orig	2026-12-01 10:26:56 UTC
 +++ pyproject.toml
 @@ -1,17 +1,11 @@ build-backend = "setuptools.build_meta"
  [build-system]
@@ -8,7 +8,7 @@
  
  [project]
  name = "marisa-trie"
- version = "1.4.1"
+ version = "1.4.2"
 -license = "MIT AND (BSD-2-Clause OR LGPL-2.1-or-later)"
 -license-files = [
 -  "AUTHORS.rst",
@@ -19,4 +19,4 @@
 +license = { text = "MIT AND (BSD-2-Clause OR LGPL-2.1-or-later)" }
  description = "Static memory-efficient and fast Trie-like structures for Python."
  authors = [{ name = "Mikhail Korobov", email = "kmike84@gmail.com" }]
- requires-python = ">=3.9"
+ requires-python = ">=3.10"

@@ -1,7 +1,7 @@
 PORTNAME=	gnudatalanguage
 PORTVERSION=	1.1.3
 DISTVERSIONPREFIX=	v
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	science lang
 MASTER_SITES=	https://github.com/${PORTNAME}/gdl/releases/download/v${PORTVERSION}/
 .if defined(BUILD_PYTHON_MODULE)
@@ -13,7 +13,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT?=	Free IDL-compatible incremental compiler
 WWW=		https://github.com/gnudatalanguage/gdl
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 LIB_DEPENDS+=	libGraphicsMagick.so:graphics/GraphicsMagick	\
 		libgeotiff.so:graphics/libgeotiff	\

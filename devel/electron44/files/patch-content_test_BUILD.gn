@@ -1,0 +1,11 @@
+--- content/test/BUILD.gn.orig	2026-12-05 04:53:59 UTC
++++ content/test/BUILD.gn
+@@ -2204,7 +2204,7 @@ test("content_browsertests") {
+     ]
+   }
+ 
+-  if (is_linux || is_chromeos) {
++  if ((is_linux && !is_bsd) || is_chromeos) {
+     sources += [
+       "../browser/service_host/utility_process_sandbox_browsertest.cc",
+       "../browser/zygote_host/zygote_browsertest.cc",

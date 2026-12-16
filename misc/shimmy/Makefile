@@ -1,11 +1,11 @@
 PORTNAME=	shimmy
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.6.4
+DISTVERSION=	2.6.7
 PORTREVISION=	1
 CATEGORIES=	misc
 
 MAINTAINER=	tagattie@FreeBSD.org
-COMMENT=	Privacy-first alternative to Ollama
+COMMENT=	Pure-Rust WebGPU inference engine
 WWW=		https://github.com/Michael-A-Kuykendall/shimmy
 
 LICENSE=	APACHE20
@@ -16,10 +16,7 @@ USES=		cargo
 USE_GITHUB=	yes
 GH_ACCOUNT=	Michael-A-Kuykendall
 
-PLIST_FILES=	bin/create_realistic_safetensors \
-		bin/create_test_safetensors \
-		bin/${PORTNAME} \
-		bin/test_real_safetensors
+PLIST_FILES=	bin/${PORTNAME}
 PORTDOCS=	CHANGELOG.md CONTRIBUTING.md DEVELOPERS.md README.md \
 		ROADMAP.md SECURITY.md
 

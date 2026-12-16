@@ -1,6 +1,6 @@
 PORTNAME=	nvidia-drm-kmod
 DISTVERSION?=	${NVIDIA_DISTVERSION}
-PORTREVISION?=	0
+PORTREVISION?=	1
 CATEGORIES=	graphics kld
 
 MAINTAINER=	x11@FreeBSD.org
@@ -17,10 +17,8 @@ IGNORE=         not supported on anything but FreeBSD (missing linuxkpi function
 .else
 .  if ${OSVERSION} >= 1500509 && ${ARCH} == amd64
 RUN_DEPENDS+=	${KMODDIR}/nvidia-drm.ko:graphics/nvidia-drm-612-kmod${PKGNAMESUFFIX}
-.  elif ${OSVERSION} >= 1500031 && ${ARCH} == amd64
-RUN_DEPENDS+=	${KMODDIR}/nvidia-drm.ko:graphics/nvidia-drm-66-kmod${PKGNAMESUFFIX}
-.  else
-RUN_DEPENDS+=  ${KMODDIR}/nvidia-drm.ko:graphics/nvidia-drm-61-kmod${PKGNAMESUFFIX}
+.  elif ${ARCH} == amd64
+RUN_DEPENDS+=	${KMODDIR}/nvidia-drm.ko:graphics/nvidia-drm-515-kmod${PKGNAMESUFFIX}
 .  endif
 .endif
 

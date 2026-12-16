@@ -1,3 +1,3 @@
-TIMESTAMP = 1789128514
-SHA256 (google_cloud_compute-1.52.0.tar.gz) = 3d264373555db7117b8f58ab290ba64d13f812233e152ea5366f208c736fae5c
-SIZE (google_cloud_compute-1.52.0.tar.gz) = 5275121
+TIMESTAMP = 1796886494
+SHA256 (google_cloud_compute-1.59.0.tar.gz) = c104060d09ed42e43d7e6a89314d433e2d7ac863280324337b7362181e959a75
+SIZE (google_cloud_compute-1.59.0.tar.gz) = 5501741

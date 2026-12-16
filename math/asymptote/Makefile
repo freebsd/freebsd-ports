@@ -1,7 +1,10 @@
 PORTNAME=	asymptote
 PORTVERSION=	3.12
+PORTREVISION=	1
 CATEGORIES=	math
 MASTER_SITES=	SF/${PORTNAME}/${PORTVERSION}
+PATCH_SITES=	https://github.com/vectorgraphics/asymptote/commit/
+PATCHFILES=	904bc6a85f3d5874aca688b30fea1f2ae7ed436a.patch:-p1
 DISTNAME=	${PORTNAME}-${PORTVERSION}.src
 
 MAINTAINER=	nivit@FreeBSD.org
@@ -11,7 +14,7 @@ WWW=		https://asymptote.sourceforge.io/
 LICENSE=	GPLv3 LGPL3
 LICENSE_COMB=	dual
 
-ONLY_FOR_ARCHS=	amd64 i386
+ONLY_FOR_ARCHS=	amd64 i386 powerpc64 powerpc64le
 
 BUILD_DEPENDS=	glm>0:math/glm \
 		glslang>0:graphics/glslang \
@@ -20,7 +23,7 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libglfw.so:graphics/glfw \
 		libsigsegv.so:devel/libsigsegv \
 		libvulkan.so:graphics/vulkan-loader \
-		libglslang.so:graphics/glslang@shared
+		libglslang.so:graphics/glslang
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cson>=0.8:devel/py-cson@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pyside6>0:devel/pyside6 \
 		${PY_PILLOW} \

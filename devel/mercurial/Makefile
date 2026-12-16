@@ -1,5 +1,5 @@
 PORTNAME=	mercurial
-PORTVERSION=	7.2.4
+DISTVERSION=	7.2.6
 CATEGORIES=	devel python
 MASTER_SITES=	https://www.mercurial-scm.org/release/
 

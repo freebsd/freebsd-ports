@@ -3,7 +3,7 @@ DISTVERSION=	g20200216
 PORTREVISION=	2
 CATEGORIES=	textproc graphics
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Generate textual QR codes using terminal
 WWW=		https://github.com/Y2Z/qr
 

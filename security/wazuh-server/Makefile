@@ -1,5 +1,5 @@
 PORTNAME=	wazuh
-PORTVERSION=	4.14.7
+PORTVERSION=	4.14.11
 CATEGORIES=	security
 MASTER_SITES=	LOCAL/acm/${PORTNAME}/:config_samples \
 		https://packages.wazuh.com/4.x/filebeat/:wazuh_module \
@@ -13,7 +13,7 @@ WWW=		https://wazuh.com/
 
 LICENSE=	GPLv2
 
-USES=		dos2unix	
+USES=		cpe dos2unix
 NO_BUILD=	yes
 
 DOS2UNIX_FILES=	${WRKDIR}/wazuh-template.json

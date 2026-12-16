@@ -16,12 +16,14 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libpng.so:graphics/png \
 		libZThread.so:devel/zthread
 
-USES=		autoreconf desktop-file-utils gl gmake gnome pkgconfig sdl \
+USES=		autoreconf cpe desktop-file-utils gl gmake gnome pkgconfig sdl \
 		tar:tbz
 USE_CXXSTD=	c++14
 USE_GL=		gl glu
 USE_GNOME=	libxml2
 USE_SDL=	image mixer sdl
+CPE_VENDOR=	armagetronad
+CPE_PRODUCT=	armagetron_advanced
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--disable-etc --disable-games --disable-uninstall --enable-music

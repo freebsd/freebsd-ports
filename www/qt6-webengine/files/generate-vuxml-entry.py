@@ -31,7 +31,10 @@ def generate_vuxml_entry(cve_dict: Dict[str, str], discovery_date: str, non_vuln
     if not cve_dict:
         return ""
 
-    sorted_cves = sorted(cve_dict.keys())
+    sorted_cves = sorted(
+        cve_dict.keys(),
+        key=lambda c: tuple(int(part) for part in c.split('-')[1:])
+    )
     vid = str(uuid.uuid1())
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     final_discovery = discovery_date if discovery_date else today
@@ -41,11 +44,11 @@ def generate_vuxml_entry(cve_dict: Dict[str, str], discovery_date: str, non_vuln
         f'  <vuln vid="{vid}">',
         '    <topic>qt6-webengine -- multiple vulnerabilities</topic>',
         '    <affects>',
-        '<package>',
-        '<name>qt6-pdf</name>',
-        '<name>qt6-webengine</name>',
-        f'<range><lt>{non_vulnerable_version}</lt></range>',
-        '</package>',
+        '      <package>',
+        '\t<name>qt6-pdf</name>',
+        '\t<name>qt6-webengine</name>',
+        f'\t<range><lt>{non_vulnerable_version}</lt></range>',
+        '      </package>',
         '    </affects>',
         '    <description>',
         '\t<body xmlns="http://www.w3.org/1999/xhtml">',

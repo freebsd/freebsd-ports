@@ -1,12 +1,12 @@
 PORTNAME=	ampache
 PORTVERSION=	5.6.0
-PORTREVISION=	1
+PORTREVISION=	2
 DISTVERSIONSUFFIX=	_all
 CATEGORIES=	audio www
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}/releases/download/${PORTVERSION}/
 PKGNAMESUFFIX=	${PHP_PKGNAMESUFFIX}
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Web-based Audio file manager
 WWW=		https://ampache.org/
 

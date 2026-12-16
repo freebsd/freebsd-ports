@@ -15,6 +15,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 RUN_DEPENDS=	rubygem-rack>=0,3:www/rubygem-rack
 
 NO_ARCH=	yes
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	joshua_peek
+CPE_TARGET_SW=	ruby
 
 .include <bsd.port.mk>

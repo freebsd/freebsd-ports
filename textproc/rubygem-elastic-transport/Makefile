@@ -1,5 +1,5 @@
 PORTNAME=	elastic-transport
-PORTVERSION=	8.5.3
+PORTVERSION=	8.6.2
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 

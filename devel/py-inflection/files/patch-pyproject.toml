@@ -1,0 +1,22 @@
+Relax version requirements of py-setuptools and enable build for older
+versions of it.
+
+--- pyproject.toml.orig	2026-12-06 11:36:54 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=77"]
++requires = ["setuptools"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -8,8 +8,7 @@ authors = [{ name = "Janne Vanhala", email = "janne.va
+ description = "A port of Ruby on Rails inflector to Python"
+ readme = "README.rst"
+ authors = [{ name = "Janne Vanhala", email = "janne.vanhala@gmail.com" }]
+-license = "MIT"
+-license-files = ["LICENSE"]
++license = {text="MIT"}
+ requires-python = ">=3.11"
+ classifiers = [
+     "Development Status :: 4 - Beta",

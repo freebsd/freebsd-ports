@@ -1,10 +1,10 @@
 PORTNAME=	evans
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.10.11
-PORTREVISION=	33
+PORTREVISION=	37
 CATEGORIES=	net
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	More expressive universal gRPC client
 WWW=		https://github.com/ktr0731/evans
 

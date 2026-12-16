@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Miscellaneous 3D Plots
 WWW=		https://cran.r-project.org/package=misc3d
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 
 USES=		cran
 

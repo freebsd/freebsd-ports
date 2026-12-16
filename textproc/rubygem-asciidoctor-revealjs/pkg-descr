@@ -1,0 +1,4 @@
+Asciidoctor reveal.js is a converter for Asciidoctor and
+Asciidoctor.js that transforms an AsciiDoc document into
+an HTML5 presentation designed to be executed by the reveal.js
+presentation framework.

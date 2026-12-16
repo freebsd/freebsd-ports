@@ -264,7 +264,7 @@ lavinmq:*:315:315::0:0:LavinMQ user:/nonexistent:/usr/sbin/nologin
 nut:*:316:316::0:0:Network UPS Tools user:/nonexistent:/usr/sbin/nologin
 hedgedoc:*:317:317::0:0:HedgeDoc user:/nonexistent:/usr/sbin/nologin
 icingadirector:*:318:183::0:0:icingadirector user:/nonexistent:/usr/sbin/nologin
-rustdesk:*:319:319::0:0:rustdesk-server user:/nonexistent:/usr/sbin/nologin
+rustdesk:*:319:319::0:0:rustdesk-server user:/var/db/rustdesk-server:/usr/sbin/nologin
 teleirc:*:320:320::0:0:Telegram and IRC bridge:/nonexistent:/usr/sbin/nologin
 caldera:*:321:321::0:0:Caldera Mitre user:/nonexistent:/usr/sbin/nologin
 tlsc:*:322:322::0:0:TLS connect daemon:/nonexistent:/usr/sbin/nologin
@@ -342,24 +342,24 @@ _turnserver:*:392:392::0:0:Coturn Turnserver Daemon:/nonexistent:/usr/sbin/nolog
 immich:*:393:393::0:0:Immich Daemon:/nonexistent:/usr/sbin/nologin
 mysqlrouter:*:394:394::0:0:MySQL Router Daemon:/nonexistent:/usr/sbin/nologin
 comentario:*:395:395::0:0:Comentario Daemon:/var/db/comentario:/usr/sbin/nologin
-# free: 396
+littlefedi:*:396:396::0:0:littleFedi Daemon:/var/db/littlefedi:/usr/sbin/nologin
 rtorrent:*:397:397::0:0:rtorrent Daemon User:/nonexistent:/usr/sbin/nologin
 tiarra:*:398:398::0:0:Tiarra IRC Proxy:/nonexistent:/usr/sbin/nologin
-# free: 399
+linkwarden:*:399:399::0:0:Linkwarden Daemon:/var/db/linkwarden:/usr/sbin/nologin
 evcc:*:400:400::0:0:evcc Daemon:/nonexistent:/usr/sbin/nologin
 spectrumknx:*:401:401::0:0:SpectrumKNX Daemon:/var/db/spectrumknx:/usr/sbin/nologin
 # free: 402
 # free: 403
-# free: 404
-# free: 405
-# free: 406
-# free: 407
-# free: 408
-# free: 409
-# free: 410
+svn:*:404:404::0:0:Subversion daemon:/var/db/svn:/usr/sbin/nologin
+rustfs:*:405:405::0:0:RustFS Daemon:/var/db/rustfs:/usr/sbin/nologin
+tuwunel:*:406:406::0:0:Tuwunel Matrix Homeserver:/var/db/tuwunel:/usr/sbin/nologin
+continuwuity:*:407:407::0:0:Continuwuity Matrix Homeserver:/nonexistent:/usr/sbin/nologin
+woodpecker:*:408:408::0:0:Woodpecker CI:/var/db/woodpecker:/usr/sbin/nologin
+emfor:*:409:409::0:0:Emfor Daemon:/var/db/emfor:/usr/sbin/nologin
+cwagent:*:410:410::0:0:Amazon CloudWatch Agent:/nonexistent:/usr/sbin/nologin
 uhub:*:411:411::0:0:uHub ADC Daemon:/nonexistent:/usr/sbin/nologin
-# free: 412
-# free: 413
+paseo-relay:*:412:412::0:0:Paseo relay:/nonexistent:/usr/sbin/nologin
+paseo-hub:*:413:413::0:0:Paseo Hub:/nonexistent:/usr/sbin/nologin
 # free: 414
 # free: 415
 # free: 416
@@ -368,8 +368,8 @@ uhub:*:411:411::0:0:uHub ADC Daemon:/nonexistent:/usr/sbin/nologin
 # free: 419
 oxidized:*:420:420::0:0:Oxidized Owner:/var/db/oxidized:/usr/sbin/nologin
 # free: 421
-# free: 422
-# free: 423
+igmpproxy:*:422:422::0:0:igmpproxy daemon:/nonexistent:/usr/sbin/nologin
+surrealdb:*:423:423::0:0:surrealdb daemon:/var/db/surrealdb:/usr/sbin/nologin
 # free: 424
 # free: 425
 drweb:*:426:426::0:0:Dr.Web Mail Scanner:/nonexistent:/usr/sbin/nologin
@@ -431,7 +431,7 @@ promxy:*:481:481::0:0:Promxy Daemon:/nonexistent:/usr/sbin/nologin
 openbao:*:482:482:daemon:0:0:OpenBao Daemon:/nonexistent:/usr/sbin/nologin
 garage:*:483:483::0:0:Garage Daemon:/var/db/garage:/usr/sbin/nologin
 stalwart:*:484:484::0:0:stalwart Mail Server Daemon:/nonexistent:/usr/sbin/nologin
-# free: 485
+stalwart-proxy:*:485:485::0:0:Stalwart Proxy Daemon:/nonexistent:/usr/sbin/nologin
 # free: 486
 # free: 487
 # free: 488
@@ -449,7 +449,7 @@ microbin:*:499:499::0:0:Tiny, self-contained, configurable paste bin and URL sho
 qw:*:500:500::0:0:QuakeWorld Server:/nonexistent:/usr/sbin/nologin
 qwfwd:*:501:501::0:0:QuakeWorld Proxy:/nonexistent:/usr/sbin/nologin
 # free: 502
-# free: 503
+gerrit:*:503:503::0:0:Gerrit Code Review:/var/db/gerrit:/usr/sbin/nologin
 # free: 504
 _bbstored:*:505:505::0:0:Box Backup Store Daemon:/nonexistent:/usr/sbin/nologin
 radmind:*:506:506::0:0:radmind User:/var/radmind:/usr/sbin/nologin
@@ -470,7 +470,7 @@ libvirtdbus:*:520:520::0:0:Libvirt D-Bus bridge:/nonexistent:/usr/sbin/nologin
 davmail:*:521:521::0:0:Davmail Exchange Gateway:/nonexistent:/usr/sbin/nologin
 nullmail:*:522:522::0:0:Nullmailer Mail System:/var/spool/nullmailer:/bin/sh
 freevo:*:523:523::0:0:Freevo User:/var/db/freevo:/bin/sh
-# free: 524
+semaphore:*:524:524::0:0:Semaphore Daemon:/var/db/semaphore:/usr/sbin/nologin
 dkimproxy:*:525:525::0:0:DKIM Proxy Owner:/nonexistent:/usr/sbin/nologin
 # free: 526
 # free: 527
@@ -589,7 +589,7 @@ _pla:*:636:80::0:0:phpLDAPAdmin Owner:/nonexistent:/usr/sbin/nologin
 caldavd:*:639:639::0:0:Caldavd user:/var/db/caldavd:/usr/sbin/nologin
 # free: 640
 monkeysphere:*:641:641::0:0:Monkeysphere User:/var/monkeysphere:/usr/local/bin/bash
-# free: 642
+beszel:*:642:642::0:0:Beszel monitoring hub:/nonexistent:/usr/sbin/nologin
 # free: 643
 # free: 644
 # free: 645
@@ -667,7 +667,7 @@ _sndio:*:702:702::0:0:sndio privsep:/var/empty:/usr/sbin/nologin
 bopm:*:717:717::0:0:Blitzed Open Proxy Monitor:/nonexistent:/bin/sh
 _dnscrypt-wrapper:*:718:65534::0:0:dnscrypt-wrapper user:/var/empty:/usr/sbin/nologin
 # free: 719
-# free: 720
+pgdog:*:720:720::0:0:PgDog PostgreSQL pooler:/nonexistent:/usr/sbin/nologin
 # free: 721
 # free: 722
 # free: 723
@@ -714,7 +714,7 @@ sopel:*:757:757::0:0:Sopel IRC Bot:/var/db/sopel:/usr/sbin/nologin
 # free: 764
 # free: 765
 # free: 766
-# free: 767
+kanidmd_tool:*:767:767::0:0:Kanidmd server tools:/nonexistent:/usr/sbin/nologin
 # free: 768
 # free: 769
 postgres:*:770:770::0:0:PostgreSQL Daemon:/var/db/postgres:/bin/sh
@@ -748,9 +748,9 @@ healthchecks:*:790:790::0:0:Open-source cron and background task monitoring serv
 # free: 798
 # free: 799
 clickhouse:*:800:800::0:0:ClickHouse Daemon:/var/db/clickhouse:/usr/sbin/nologin
-# free: 801
+yarilo:*:801:801::0:0:yarilo mail server:/nonexistent:/usr/sbin/nologin
 languagetool:*:802:802::0:0:LanguageTool HTTP server:/nonexistent:/usr/sbin/nologin
-# free: 803
+nginxpm:*:803:803::0:0:Nginx Proxy Manager:/nonexistent:/usr/sbin/nologin
 # free: 804
 # free: 805
 act_runner:*:806:806::0:0:Act Runner User:/var/db/act_runner:/usr/sbin/nologin
@@ -777,7 +777,7 @@ statsd:*:826:826::0:0:Statsd Daemon:/nonexistent:/sbin/nologin
 _tuptime:*:827:827::0:0:Tuptime:/var/lib/tuptime:/usr/sbin/nologin
 cirrus:*:828:828::0:0:Cirrus CI:/usr/local/cirrus:/bin/sh
 # free: 829
-# free: 830
+opencloud:*:830:830::0:0:OpenCloud server:/nonexistent:/usr/sbin/nologin
 telemt:*:831:831::0:0:Telemt daemon:/var/db/telemt:/usr/sbin/nologin
 beehive:*:832:832::0:0:beehive user:/nonexistent:/usr/sbin/nologin
 bhyvemgrd:*:833:833::0:0:bhyvemgrd daemon user:/nonexistent:/usr/sbin/nologin
@@ -792,7 +792,7 @@ tcpcryptd:*:841:841::0:0:tcpcrypt daemon:/nonexistent:/usr/sbin/nologin
 munin:*:842:842::0:0:Munin:/var/munin:/usr/sbin/nologin
 # free: 843
 subsonic:*:844:844::0:0:Subsonic standalone-server:/nonexistent:/usr/sbin/nologin
-# free: 845
+rauthy:*:845:845::0:0:Rauthy IdP Daemon:/var/db/rauthy:/usr/sbin/nologin
 sogod:*:846:846::0:0:SOGo groupware:/nonexistent:/usr/sbin/nologin
 domoticz:*:847:847::0:0:domoticz user:/nonexistent:/usr/sbin/nologin
 graylog:*:848:848::0:0:Graylog user:/nonexistent:/usr/sbin/nologin

@@ -1,5 +1,5 @@
 PORTNAME=	reposilite
-DISTVERSION=	3.6.3
+DISTVERSION=	3.6.9
 DISTVERSIONSUFFIX=	-all
 CATEGORIES=	devel www java
 MASTER_SITES=	https://maven.reposilite.com/releases/com/reposilite/reposilite/${DISTVERSION}/
@@ -18,13 +18,13 @@ LIB_DEPENDS=	libsqlitejdbc.so:databases/sqlite-jdbc
 USES=		cpe java
 CPE_VENDOR=	dzikoysk
 JAVA_VERSION=	17+
+USE_RC_SUBR=	${PORTNAME}
 
 ZIP_CMD?=	${LOCALBASE}/bin/zip
 
-NO_BUILD=	yes
 NO_ARCH=	yes
+NO_BUILD=	yes
 NO_TEST=	yes
-USE_RC_SUBR=	${PORTNAME}
 
 REPOSILITE_WORKDIR=	/var/${PORTNAME}
 REPOSILITE_LOGDIR=	/var/log/${PORTNAME}

@@ -72,4 +72,8 @@ post-test:
 	${ECHO_CMD} "package require Tk" | tclsh${TK_VER}
 	${ECHO_CMD} "load libtk${SHORT_TK_VER}.so" | tclsh${TK_VER}
 
+USES+=		cpe
+CPE_VENDOR=	tcl
+CPE_PRODUCT=	tcl\/tk
+
 .include <bsd.port.mk>

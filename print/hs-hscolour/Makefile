@@ -7,7 +7,8 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Colourise Haskell code
 WWW=		http://code.haskell.org/~malcolm/hscolour/
 
-LICENSE=	GPLv2
+LICENSE=	LGPL-2.1-only
+LICENSE_FILE=	${WRKSRC}/LICENCE-LGPL
 
 USES=		cabal
 

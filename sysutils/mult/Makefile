@@ -1,6 +1,7 @@
 PORTNAME=	mult
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.3.1
+PORTREVISION=	4
 CATEGORIES=	sysutils
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -10,7 +11,7 @@ WWW=		https://github.com/dhth/mult
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.27,modules
+USES=		go:modules
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	dhth

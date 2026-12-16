@@ -52,13 +52,6 @@
 +        const struct sockaddr_in6 *sin6 = (const struct sockaddr_in6*)sa;
          ip = &sin6->sin6_addr;
          iplen = 16;
-@@ -1844,5 +1844,5 @@
- 
- int
--dht_uninit()
-+dht_uninit(void)
- {
-     if(dht_socket < 0 && dht_socket6 < 0) {
 @@ -2051,5 +2051,5 @@
          }
  

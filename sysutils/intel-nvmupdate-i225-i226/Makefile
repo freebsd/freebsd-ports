@@ -1,11 +1,11 @@
 PORTNAME=	nvmupdate
-DISTVERSION=	20260904
+DISTVERSION=	20261125
 CATEGORIES=	sysutils
-MASTER_SITES=	https://downloadmirror.intel.com/923640/:intel \
+MASTER_SITES=	https://downloadmirror.intel.com/930896/:intel \
 		https://people.freebsd.org/~kbowling/distfiles/:i225
 PKGNAMEPREFIX=	intel-
 PKGNAMESUFFIX=	-i225-i226
-DISTFILES=	E610_NVMUpdatePackage_v1_61_FreeBSD.tar.gz:intel \
+DISTFILES=	E610_NVMUpdatePackage_v1_70_FreeBSD.tar.gz:intel \
 		I225_NVMUpdatePackage_v1_00_Linux.tar.gz:i225
 
 MAINTAINER=	kbowling@FreeBSD.org
@@ -30,7 +30,7 @@ ONLY_FOR_ARCHS_REASON=	not supported on anything other than amd64
 USE_GITHUB=	yes
 GH_ACCOUNT=	BillyCurtis
 GH_PROJECT=	Intel-I226-V-NVM-Firmware
-GH_TAGNAME=	5fb02f3128f894fdeb47bea6450af872fb85ff45
+GH_TAGNAME=	18098bb9a3f071ef27014b0db7313df83f9931f1
 
 NO_ARCH=	yes
 NO_ARCH_IGNORE=	nvmupdate64e
@@ -53,12 +53,12 @@ I225_FILES=	FoxPond1_I225_15F2_2MB_1p94_800003BB.bin \
 		Foxpond_Map_File_v01.txt
 NVM_FILES=	I225-V/1.89/FXVL_15F3_V_1MB_1.89.bin \
 		I225-V/1.89/FXVL_15F3_V_2MB_1.89.bin \
-		I226-V/2.32/FXVL_125B_LM_1MB_2.32.bin \
-		I226-V/2.32/FXVL_125B_LM_2MB_2.32.bin \
-		I226-V/2.32/FXVL_125C_V_1MB_2.32.bin \
-		I226-V/2.32/FXVL_125C_V_2MB_2.32.bin \
-		I226-V/2.32/FXVL_125D_IT_1MB_2.32.bin \
-		I226-V/2.32/FXVL_125D_IT_2MB_2.32.bin
+		I226-LM/2.36/FXVL_125B_LM_1MB_2.36.bin \
+		I226-LM/2.37/FXVL_125B_LM_2MB_2.37.bin \
+		I226-V/2.36/FXVL_125C_V_1MB_2.36.bin \
+		I226-V/2.37/FXVL_125C_V_2MB_2.37.bin \
+		I226-IT/2.32/FXVL_125D_IT_1MB_2.32.bin \
+		I226-IT/2.32/FXVL_125D_IT_2MB_2.32.bin
 PORT_FILES=	README.FreeBSD source_manifest.txt version.txt
 
 do-install:

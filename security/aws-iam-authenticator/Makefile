@@ -1,5 +1,5 @@
 PORTNAME=	aws-iam-authenticator
-PORTVERSION=	0.7.19
+PORTVERSION=	0.7.24
 DISTVERSIONPREFIX=	v
 PORTREVISION=	1
 CATEGORIES=	security
@@ -10,7 +10,9 @@ WWW=		https://github.com/kubernetes-sigs/aws-iam-authenticator
 
 LICENSE=	APACHE20
 
-USES=		go:1.26+,modules
+USES=		cpe go:modules
+
+CPE_VENDOR=	kubernetes
 
 # Exit "workspace mode" so "go mod vendor" can be used
 MAKE_ENV=	GOWORK=off

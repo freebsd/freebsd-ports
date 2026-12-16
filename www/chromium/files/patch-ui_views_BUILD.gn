@@ -1,7 +1,7 @@
---- ui/views/BUILD.gn.orig	2026-08-31 10:59:09 UTC
+--- ui/views/BUILD.gn.orig	2026-11-19 12:25:27 UTC
 +++ ui/views/BUILD.gn
-@@ -903,7 +903,6 @@ component("views") {
-       "windows_stationarity_monitor_aura.cc",
+@@ -908,7 +908,6 @@ component("views") {
+       "widget/window_reorderer.cc",
      ]
      deps += [
 -      "//components/crash/core/common:crash_key",

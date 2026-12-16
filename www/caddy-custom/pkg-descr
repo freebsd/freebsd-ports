@@ -20,7 +20,7 @@ To make this work:
    You can skip this step if you're not building in poudriere.
 
 2) Put your plugin list into make.conf (or
-   /usr/local/etc/poudriere.conf/make.conf):
+   /usr/local/etc/poudriere.d/make.conf):
 
      .if ${.CURDIR:M*/www/caddy-custom*}
        CADDY_CUSTOM_PLUGINS= github.com/caddy-dns/rfc2136 github.com/greenpau/caddy-security

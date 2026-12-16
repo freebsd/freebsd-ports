@@ -1,5 +1,5 @@
 PORTNAME=	xml-bind-api
-DISTVERSION=	4.0.5
+DISTVERSION=	4.0.6
 CATEGORIES=	devel java
 MASTER_SITES=	https://repo1.maven.org/maven2/jakarta/xml/bind/jakarta.xml.bind-api/${DISTVERSION}/
 PKGNAMEPREFIX=	jakarta-

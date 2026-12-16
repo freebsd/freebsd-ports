@@ -1,1 +1,7 @@
-Provides a BitField like class (using a BigIntegerField) for your Django models.
+Provides a BitField like class (using a BigIntegerField) for your Django
+models.
+
+Each BitField stores a set of named flags in a single integer column.
+Flags can be tested and set on model instances, and used in querysets
+with bitwise operations to filter and update rows.  A form field and an
+admin list filter are included.

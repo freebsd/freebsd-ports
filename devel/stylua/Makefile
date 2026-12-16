@@ -1,10 +1,10 @@
 PORTNAME=	stylua
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2.3.1
-PORTREVISION=	8
+PORTREVISION=	11
 CATEGORIES=	devel
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Opinionated Lua code formatter
 WWW=		https://github.com/JohnnyMorganz/StyLua
 

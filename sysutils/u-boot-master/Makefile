@@ -6,8 +6,6 @@ PORTNAME=	u-boot
 PORTVERSION=	${UBOOT_VERSION}
 CATEGORIES=	sysutils
 PKGNAMESUFFIX?=	-${MODEL}
-MASTER_SITES=	https://ftp.denx.de/pub/u-boot/ \
-		ftp://ftp.denx.de/pub/u-boot/
 DIST_SUBDIR=	u-boot
 
 MAINTAINER?=	uboot@FreeBSD.org
@@ -29,8 +27,7 @@ BUILD_DEPENDS+=	${COMPILER}:devel/${COMPILER}
 BUILD_DEPENDS+=	gnutls>=0:security/gnutls
 LIB_DEPENDS+=	libuuid.so:misc/libuuid
 
-USES=		bison compiler:c11 gmake python:build perl5 pkgconfig shebangfix ssl \
-		tar:bz2
+USES=		bison compiler:c11 gmake python:build perl5 pkgconfig shebangfix ssl
 USE_PERL5=	build
 BINARY_ALIAS=	bison=${LOCALBASE}/bin/bison \
 		date=${LOCALBASE}/bin/gdate \
@@ -132,11 +129,31 @@ UBOOT_METADATA_ARMADA38X_RAW_BS=	512
 # Override for QEMU family
 UBOOT_PLIST_QEMU=	u-boot.bin
 
+# Override for MT7986 family
+UBOOT_PLIST_MT7986=	bl2.img u-boot.fip
+UBOOT_ARCH_MT7986=	aarch64
+UBOOT_MOVE_MT7986=	${MT7986_ATF}/bl2.img
+
 # Uboot variables
 .if !defined(UBOOT_VERSION) && defined(UBOOT_VERSION_${FAMILY:tu})
 UBOOT_VERSION=${UBOOT_VERSION_${FAMILY:tu}}
 .endif
-UBOOT_VERSION?=	2026.07
+UBOOT_VERSION?=	2026.10
+
+# Releases up to 2026.07 are tarballs on ftp.denx.de.  The project does not
+# publish tarballs there anymore, fetch the tags of newer releases from its
+# GitLab instance.  Slave ports can still pin an older version.
+.if ${UBOOT_VERSION:C/[^0-9]//g} >= 202610
+USE_GITLAB=	yes
+GL_SITE=	https://git.u-boot-project.org
+GL_ACCOUNT=	u-boot
+GL_PROJECT=	u-boot
+GL_TAGNAME=	v${UBOOT_VERSION}
+.else
+MASTER_SITES=	https://ftp.denx.de/pub/u-boot/ \
+		ftp://ftp.denx.de/pub/u-boot/
+USES+=		tar:bz2
+.endif
 
 # If a slave port defines a PORTREVISION use it
 .if defined(U_BOOT_SLAVE_PORTREVISION_${UBOOT_VERSION})
@@ -200,17 +217,24 @@ MAKE_ENV+=	BL31=${LOCALBASE}/share/atf-rk3399/bl31.elf
 .endif
 
 .if defined(FAMILY) && ${FAMILY} == rk356X
-BUILD_DEPENDS+=	${LOCALBASE}/share/rkbin/rk35/rk3566_ddr_1056MHz_v1.23.bin:sysutils/rkbin \
+BUILD_DEPENDS+=	${LOCALBASE}/share/rkbin/rk35/rk3566_ddr_1056MHz_v1.26.bin:sysutils/rkbin \
 		${PYTHON_PKGNAMEPREFIX}pyelftools>0:devel/py-pyelftools@${PY_FLAVOR}
-MAKE_ENV+=	BL31=${LOCALBASE}/share/rkbin/rk35/rk3568_bl31_v1.45.elf \
-		ROCKCHIP_TPL=${LOCALBASE}/share/rkbin/rk35/rk3566_ddr_1056MHz_v1.23.bin
+MAKE_ENV+=	BL31=${LOCALBASE}/share/rkbin/rk35/rk3568_bl31_v1.46.elf \
+		ROCKCHIP_TPL=${LOCALBASE}/share/rkbin/rk35/rk3566_ddr_1056MHz_v1.26.bin
 .endif
 
 .if defined(FAMILY) && ${FAMILY} == rk3588
-BUILD_DEPENDS+=	${LOCALBASE}/share/rkbin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.18.bin:sysutils/rkbin \
+BUILD_DEPENDS+=	${LOCALBASE}/share/rkbin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.24.bin:sysutils/rkbin \
 		${PYTHON_PKGNAMEPREFIX}pyelftools>0:devel/py-pyelftools@${PY_FLAVOR}
-MAKE_ENV+=	BL31=${LOCALBASE}/share/rkbin/rk35/rk3588_bl31_v1.47.elf \
-		ROCKCHIP_TPL=${LOCALBASE}/share/rkbin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.18.bin
+MAKE_ENV+=	BL31=${LOCALBASE}/share/rkbin/rk35/rk3588_bl31_v1.56.elf \
+		ROCKCHIP_TPL=${LOCALBASE}/share/rkbin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.24.bin
+.endif
+
+.if defined(FAMILY) && ${FAMILY} == mt7986
+MT7986_BOOT_DEVICE?=	sdmmc
+MT7986_ATF=	${LOCALBASE}/share/atf-mt7986/${MT7986_BOOT_DEVICE}-ddr4
+BUILD_DEPENDS+=	${MT7986_ATF}/bl31.bin:sysutils/atf-mt7986 \
+		fiptool:sysutils/fiptool
 .endif
 
 # Each u-boot family has different files to include, bring them in.
@@ -275,6 +299,10 @@ post-build:
 	(cd ${WRKSRC}; ${SETENV} ${CONFIGURE_ENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} ${i})
 .endfor
 .endif
+.if defined(FAMILY) && ${FAMILY} == mt7986
+	${LOCALBASE}/bin/fiptool create --soc-fw ${MT7986_ATF}/bl31.bin \
+		--nt-fw ${WRKSRC}/u-boot.bin ${WRKSRC}/u-boot.fip
+.endif
 # If we need to put anything into WRKSRC, do so now so we can build the PLIST
 # in do-install
 .if defined(UBOOT_MOVE)
@@ -288,5 +316,78 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/${i} ${STAGEDIR}/${INST}
 .endfor
 	${INSTALL_DATA} ${DESCR} ${STAGEDIR}/${INST}/README
+
+.if ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-a13-olinuxino || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-a64-olinuxino || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-bananapi || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-bananapi-r2-pro || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-bananapi-r3 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-bananapi-r3-emmc || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-bananapim2 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-beaglebone || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-bhyve-arm64 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-bhyve-riscv || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-chip || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-clearfog || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-cm3588-nas || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-cubieboard || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-cubieboard2 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-cubox-hummingboard || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-firefly-rk3399 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-nanopi-a64 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-nanopi-m1plus || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-nanopi-neo || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-nanopi-neo-air || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-nanopi-neo2 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-nanopi-r2s || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-nanopi-r4s || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-nanopi-r5s || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-nanopi-r6s || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-olimex-a20-som-evb || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-olinuxino-lime || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-olinuxino-lime2 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-olinuxino-lime2-emmc || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-orangepi-one || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-orangepi-pc || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-orangepi-pc-plus || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-orangepi-pc2 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-orangepi-plus-2e || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-orangepi-r1 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-orangepi-zero || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-orangepi-zero-plus || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-pcduino3 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-pine-h64 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-pine64 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-pine64-lts || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-pinebook || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-pinebookpro || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-pinetab || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-qemu-arm || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-qemu-arm64 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-qemu-riscv64 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-quartz64-a || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-quartz64-b || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-radxa-zero3 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-riotboard || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-rock-pi-4 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-rock64 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-rockpro64 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-rpi || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-rpi-0-w || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-rpi-arm64 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-rpi2 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-rpi3 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-rpi3-32 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-rpi4 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-sifive-fu540 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-sifive-fu740 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-sinovoip-bpi-m3 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-sopine || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-sopine-spi || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-starfive-visionfive2 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == sysutils/u-boot-wandboard
+USES+=		cpe
+CPE_VENDOR=	denx
+.endif
 
 .include <bsd.port.mk>

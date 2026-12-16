@@ -1,3 +1,6 @@
+-- Add libc as a FreeBSD target dependency so the crash-context crate can build on FreeBSD.
+-- upstreamed: https://github.com/EmbarkStudios/crash-handling/pull/129
+
 --- cargo-crates/crash-context-0.6.3/Cargo.toml.orig	1970-01-01 00:00:01 UTC
 +++ cargo-crates/crash-context-0.6.3/Cargo.toml
 @@ -37,5 +37,8 @@ version = "0.2"

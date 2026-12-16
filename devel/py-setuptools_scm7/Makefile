@@ -10,6 +10,9 @@ COMMENT=	Setuptools plugin to manage your versions by scm tags
 WWW=		https://pypi.org/project/setuptools-scm/ \
 		https://github.com/pypa/setuptools_scm
 
+DEPRECATED=	Outdated, no more consumers.  Use devel/setuptools_scm8 instead
+EXPIRATION_DATE=	2026-12-31
+
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 

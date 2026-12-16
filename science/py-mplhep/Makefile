@@ -1,5 +1,5 @@
 PORTNAME=	mplhep
-DISTVERSION=	1.3.3
+DISTVERSION=	1.4.0
 CATEGORIES=	science python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -32,9 +32,11 @@ USES=		python
 USE_PYTHON=	pep517 autoplist pytest
 
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
+TEST_ARGS=	-W 'ignore:divide by zero:RuntimeWarning' \
+		--deselect=tests/test_inputs.py::test_inputs_uproot # needs network
 
 NO_ARCH=	yes
 
-# tests as of 1.3.3: 310 passed, 69 skipped in 18.85s
+# tests as of 1.4.0: 309 passed, 69 skipped, 1 deselected
 
 .include <bsd.port.mk>

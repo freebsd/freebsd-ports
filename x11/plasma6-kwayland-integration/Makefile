@@ -6,6 +6,9 @@ PKGNAMESUFFIX=	-qt5
 MAINTAINER=	kde@FreeBSD.org
 COMMENT=	KDE Wayland integration plugins for Qt 5 applications
 
+DEPRECATED=		Depends on unsupported Qt 5 and KF5
+EXPIRATION_DATE=	2026-12-31
+
 BUILD_DEPENDS=	wayland-protocols>=1.21:graphics/wayland-protocols
 LIB_DEPENDS=	libwayland-cursor.so:graphics/wayland \
 		libxkbcommon.so:x11/libxkbcommon
@@ -17,9 +20,5 @@ USE_KDE=	wayland windowsystem \
 USE_QT=		core gui wayland widgets \
 		buildtools:build qmake:build
 USE_XORG=	x11
-
-KDE_PLASMA_VERSION=	${KDE_PLASMA6_VERSION}
-PKGNAMEPREFIX?=		plasma6-
-DESCR=			${.CURDIR:H:H}/x11/plasma6-plasma/pkg-descr
 
 .include <bsd.port.mk>

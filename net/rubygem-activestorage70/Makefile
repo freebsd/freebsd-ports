@@ -20,7 +20,9 @@ RUN_DEPENDS=	rubygem-actionpack70>=${PORTVERSION}<${PORTVERSION}_99:www/rubygem-
 		rubygem-marcel>=2.0<3:devel/rubygem-marcel \
 		rubygem-mini_mime>=1.1.0:mail/rubygem-mini_mime
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	rubyonrails
+CPE_PRODUCT=	rails
 
 NO_ARCH=	yes
 

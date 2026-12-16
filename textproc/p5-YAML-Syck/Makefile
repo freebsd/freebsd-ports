@@ -1,7 +1,8 @@
 PORTNAME=	YAML-Syck
-PORTVERSION=	1.36
+DISTVERSION=	1.47
 CATEGORIES=	textproc perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:TODDR
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	perl@FreeBSD.org
@@ -11,7 +12,10 @@ WWW=		https://metacpan.org/release/YAML-Syck
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	toddr
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 post-install:

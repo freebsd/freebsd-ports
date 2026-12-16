@@ -20,7 +20,9 @@ RUN_DEPENDS=	rubygem-actionview50>=${PORTVERSION}:devel/rubygem-actionview50 \
 		rubygem-rails-dom-testing-rails50>=2.0<3:textproc/rubygem-rails-dom-testing-rails50 \
 		rubygem-rails-html-sanitizer>=1.0.2<2:textproc/rubygem-rails-html-sanitizer
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	actionpack_project
+CPE_TARGET_SW=	ruby
 
 NO_ARCH=	yes
 

@@ -1,6 +1,7 @@
 PORTNAME=	forgejo
 DISTVERSIONPREFIX=	v
-DISTVERSION=	16.0.4
+DISTVERSION=	16.0.7
+PORTREVISION=	4
 CATEGORIES=	www
 MASTER_SITES=	https://codeberg.org/forgejo/forgejo/releases/download/${DISTVERSIONFULL}/
 PKGNAMESUFFIX=	${PORTVERSION:C/([0-9]+).*/\1/}
@@ -13,9 +14,12 @@ WWW=		https://forgejo.org/
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+DEPRECATED=    Unsupported, please switch to www/forgejo17
+EXPIRATION_DATE=       2026-12-31
+
 RUN_DEPENDS=	git:devel/git
 
-USES=		cpe gmake go:1.26+,no_targets
+USES=		cpe gmake go:no_targets
 USE_RC_SUBR=	forgejo
 
 PIE_UNSAFE=	yes

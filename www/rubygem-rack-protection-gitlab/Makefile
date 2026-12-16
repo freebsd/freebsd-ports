@@ -15,7 +15,8 @@ LICENSE_FILE=	${WRKSRC}/License
 RUN_DEPENDS=	rubygem-base64>=0.1.0:converters/rubygem-base64 \
 		rubygem-rack-gitlab>=2.2.4<3:www/rubygem-rack-gitlab
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	sinatrarb
 
 NO_ARCH=	yes
 

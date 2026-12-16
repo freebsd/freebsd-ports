@@ -1,0 +1,26 @@
+[
+{ type: install
+  message: <<EOM
+The Beszel hub is installed but not enabled.
+
+1. For the first start, set USER_EMAIL and USER_PASSWORD in
+   %%PREFIX%%/etc/beszel/hub.env (or create the first user in the web UI).
+2. sysrc beszel_enable=YES
+   service beszel start
+3. Open http://127.0.0.1:8090/ .  Set beszel_listen to expose it elsewhere,
+   preferably behind a TLS reverse proxy.
+
+To create or reset the database administrator from the command line, always
+name the data directory and run as the beszel user:
+
+   su -m beszel -c '%%PREFIX%%/bin/beszel superuser upsert EMAIL PASSWORD --dir /var/db/beszel'
+
+Without --dir a new, unused database is created in the current directory.  A
+superuser signs in at /_/ only; accounts for the main sign-in page are in the
+"users" collection there.
+
+Data (database, SSH identity key, history) lives in /var/db/beszel and is
+kept when the package is removed.
+EOM
+}
+]

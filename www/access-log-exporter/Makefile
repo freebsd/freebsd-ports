@@ -1,19 +1,19 @@
 PORTNAME=	access-log-exporter
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.3.9
-PORTREVISION=	7
+DISTVERSION=	1.0.4
 CATEGORIES=	www
 
 MAINTAINER=	otis@FreeBSD.org
 COMMENT=	Prometheus exporter to convert webserver logs into metrics
 WWW=		https://github.com/jkroepke/access-log-exporter
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0 BSD-3-Clause
+LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 EXTRACT_DEPENDS=	${BUILD_DEPENDS}
 
-USES=		go:1.26+,modules
+USES=		go:modules
 USE_RC_SUBR=	access_log_exporter
 
 GO_MODULE=	github.com/jkroepke/access-log-exporter

@@ -1,0 +1,13 @@
+--- Makefile.orig	2026-12-06 11:31:27 UTC
++++ Makefile
+@@ -107,8 +107,10 @@ install:
+ 	$(CARGO) run $(CARGO_FLAGS) --quiet -p xtask -- man-and-completions $(GENERATED)
+ 
+ install:
++ifndef FREEBSD_PORT
+ 	@$(call check_built,$(PROGRAMS),make)
+ 	$(call install_programs,$(PROGRAMS))
++endif
+ 	$(MKDIR) "$(DESTDIR)$(DATADIR)/applications" "$(DESTDIR)$(DATADIR)/metainfo"
+ 	$(INSTALL_DATA) packaging/linux/$(APP_ID).desktop "$(DESTDIR)$(DATADIR)/applications/$(APP_ID).desktop"
+ 	$(INSTALL_DATA) packaging/linux/$(APP_ID).metainfo.xml "$(DESTDIR)$(DATADIR)/metainfo/$(APP_ID).metainfo.xml"

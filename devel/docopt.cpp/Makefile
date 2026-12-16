@@ -11,13 +11,15 @@ WWW=		https://github.com/docopt/docopt.cpp
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE-MIT
 
-USES=		cmake:testing compiler:c++11-lang python:test
+USES=		cmake:testing compiler:c++11-lang cpe python:test
 USE_LDCONFIG=	yes
+CPE_VENDOR=	docopt
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	docopt
 
 CMAKE_ON=	BUILD_SHARED_LIBS
+CMAKE_ARGS=	-DCMAKE_POLICY_VERSION_MINIMUM:STRING=3.5 # https://github.com/docopt/docopt.cpp/issues/169
 CMAKE_TESTING_ON=	WITH_TESTS
 CMAKE_TESTING_TARGET=	${ALL_TARGET}
 

@@ -1,15 +1,15 @@
 PORTNAME=	libmikmod
-DISTVERSION=	3.3.13
+DISTVERSION=	3.3.17
 CATEGORIES=	audio
 MASTER_SITES=	SF/mikmod/${PORTNAME}/${DISTVERSION}/
 
-MAINTAINER=	neuroworker@gmail.com
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	MikMod Sound Library
 WWW=		https://mikmod.sourceforge.net/
 
 LICENSE=	LGPL21
 
-USES=		cmake cpe
+USES=		cmake cpe pathfix
 CPE_VENDOR=	raphael_assenat
 USE_LDCONFIG=	yes
 

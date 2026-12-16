@@ -1,32 +1,25 @@
 PORTNAME=	ANARI
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.16.0
+DISTVERSION=	0.17.1
 CATEGORIES=	science devel graphics
-MASTER_SITES=	https://github.com/KhronosGroup/ANARI-SDK/archive/refs/tags/:anari \
-		https://github.com/RenderKit/embree/archive/refs/tags/:embree
 PKGNAMESUFFIX=	-SDK
-DISTFILES=	${DISTVERSIONPREFIX}${PORTVERSION}${EXTRACT_SUFX}:anari \
-		${DISTVERSIONPREFIX}${EMBREE_VER}${EXTRACT_SUFX}:embree
-DIST_SUBDIR=	${PORTNAME}
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	ANARI Cross-Platform 3D Rendering Engine API
 WWW=		https://www.khronos.org/anari/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
-#USE_GITHUB=	yes
-#GH_ACCOUNT=	KhronosGroup
-#GH_PROJECT=	${PORTNAME}${PKGNAMESUFFIX}
+USES=		cmake:testing python
 
-USES=		cmake python
+USE_GITHUB=	yes
+GH_ACCOUNT=	KhronosGroup
+GH_PROJECT=	${PORTNAME}${PKGNAMESUFFIX}
 
-EMBREE_VER=	4.3.3
-WRKSRC=		${WRKDIR}/${PORTNAME}${PKGNAMESUFFIX}-${PORTVERSION}
 DATADIR=	${PREFIX}/share/${PORTNAME:tl}
+PLIST_SUB=	VER=${PORTVERSION}
 USE_LDCONFIG=	yes
 
-TMPDIR?=	/tmp
 TEST_ENV=	ANARI_LIBRARY=helide
 
 OPTIONS_DEFINE=	DOCS EXAMPLES
@@ -39,16 +32,17 @@ PORTEXAMPLES=	*
 .include <bsd.port.pre.mk>
 
 .if ${ARCH} == i386 && ${OSREL:R} == 14
-# Unknown ISA
-CMAKE_ARGS+=	-DEMBREE_ISA_AVX512:BOOL=OFF
+BROKEN=		unsupported (Unknown ISA)
 .endif
 
-pre-configure:
-	${MKDIR} ${CONFIGURE_WRKSRC}/deps/source
-	${MV} ${WRKDIR}/embree-${EMBREE_VER}	\
-		${CONFIGURE_WRKSRC}/deps/source/anari_helide_embree
-
-do-test:
-	cd ${TMPDIR} && ${TEST_ENV} ${TEST_WRKSRC}/anariRenderTests
+.if ${ARCH:Mpowerpc64*}
+# embree, used by the helide example device, has no PowerPC support
+CMAKE_ARGS+=	-DBUILD_HELIDE_DEVICE=OFF
+PLIST_SUB+=	HELIDE="@comment "
+.else
+LIB_DEPENDS+=	libembree4.so:graphics/embree \
+		libtbb.so:devel/onetbb
+PLIST_SUB+=	HELIDE=""
+.endif
 
 .include <bsd.port.post.mk>

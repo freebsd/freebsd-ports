@@ -1,3 +1,4 @@
+bin/plist2json
 bin/plistutil
 include/plist/Array.h
 include/plist/Boolean.h
@@ -15,12 +16,12 @@ include/plist/plist++.h
 include/plist/plist.h
 lib/libplist++-2.0.a
 lib/libplist++-2.0.so
-lib/libplist++-2.0.so.4
-lib/libplist++-2.0.so.4.7.0
+lib/libplist++-2.0.so.12
+lib/libplist++-2.0.so.12.0.1
 lib/libplist-2.0.a
 lib/libplist-2.0.so
-lib/libplist-2.0.so.4
-lib/libplist-2.0.so.4.7.0
+lib/libplist-2.0.so.12
+lib/libplist-2.0.so.12.0.1
 libdata/pkgconfig/libplist++-2.0.pc
 libdata/pkgconfig/libplist-2.0.pc
 share/man/man1/plistutil.1.gz

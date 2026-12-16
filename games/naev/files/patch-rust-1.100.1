@@ -1,0 +1,48 @@
+--- meson.build.orig	2026-12-13 20:25:02 UTC
++++ meson.build
+@@ -510,12 +510,44 @@ naevcrs = rust.bindgen(
+       naev_bin_link_args += ['-Wl,--subsystem,console']
+    endif
+ 
++fs = import('fs')
++
++# find .rlib and .so files
++# and add them to rust_flags
++result = run_command(
++    'find',
++    meson.project_source_root(),
++    '-type', 'f',
++    '(',
++    '-name', '*.rlib',
++    '-o',
++    '-name', '*.so',
++    ')',
++    check: true
++)
++
++rlib_files = result.stdout().strip().split('\n')
++
++rust_args = [
++    '--extern', 'naev=libnaev.rlib',
++    '-L', 'src' / target_triplet / rust_target / 'deps',
++]
++
++foreach file : rlib_files
++    dir = fs.parent(file)
++
++    arg = '-L' + dir
++    if not rust_args.contains(arg)
++        rust_args += ['-L', dir]
++    endif
++endforeach
++
+    # Finally, build the executable with Rust again, but using meson to link it all together
+    naev_bin = executable(
+       'naev', # needed so the binary is named 'naev'
+       sources: naev_rs,
+       # Have to make sure Rust uses the dependencies from Cargo
+-      rust_args: ['--extern', 'naev=libnaev.rlib', '-L', 'src' / target_triplet / rust_target / 'deps', '-L', 'src' / rust_target / 'deps'],
++      rust_args: rust_args,
+       # Also have to pull in the C dependencies
+       dependencies: naev_deps,
+       link_with: [naev_rlib_lib],

@@ -10,8 +10,9 @@ LICENSE=	GPLv2
 
 GNU_CONFIGURE=	yes
 
-USES=		autoreconf
+USES=		autoreconf cpe
 USE_GITHUB=	yes
+CPE_VENDOR=	6tunnel_project
 GH_ACCOUNT=	wojtekka
 
 PLIST_FILES=	bin/6tunnel \

@@ -1,0 +1,10 @@
+--- subprojects/sigscheme/subprojects/libgcroots/Makefile.am.orig	2026-12-06 11:18:41 UTC
++++ subprojects/sigscheme/subprojects/libgcroots/Makefile.am
+@@ -70,7 +70,6 @@ DISTCLEANFILES += gcroots.pc
+ # Documents
+ # ---------
+ 
+-dist_doc_DATA = COPYING README.md
+ 
+ # C Library
+ # ---------

@@ -1,5 +1,6 @@
 PORTNAME=	knot-resolver
 DISTVERSION=	6.4.2
+PORTREVISION=	1
 CATEGORIES=	dns
 MASTER_SITES=	https://knot-resolver.nic.cz/release/ \
 		https://dns.company/downloads/knot-resolver/
@@ -16,10 +17,9 @@ BUILD_DEPENDS=	bash:shells/bash \
 		flake8:devel/py-flake8@${PY_FLAVOR} \
 		${LUA_FLAVOR}-cqueues>=20200726_1:devel/lua-cqueues@${LUA_FLAVOR} \
 		luacheck:devel/lua-luacheck
-LIB_DEPENDS=	libdnssec.so:dns/knot3 \
-		libgnutls.so:security/gnutls \
+LIB_DEPENDS=	libgnutls.so:security/gnutls \
 		libknot.so:dns/knot3 \
-		liblmdb.so:databases/lmdb0 \
+		liblmdb.so:databases/lmdb \
 		libnghttp2.so:www/libnghttp2 \
 		libngtcp2.so:net/libngtcp2 \
 		libngtcp2_crypto_gnutls.so:net/libngtcp2-gnutls \
@@ -27,10 +27,13 @@ LIB_DEPENDS=	libdnssec.so:dns/knot3 \
 		libzscanner.so:dns/knot3
 RUN_DEPENDS=	${LUA_FLAVOR}-cqueues>=20200726_1:devel/lua-cqueues@${LUA_FLAVOR}
 
-USES=		cmake:indirect compiler:c11 lua:build,run luajit meson ncurses \
+USES=		cmake:indirect compiler:c11 cpe lua:build,run luajit meson ncurses \
 		ninja pkgconfig python:build tar:xz
 USE_CXXSTD=	c++11
 USE_RC_SUBR=	krescachegc kresd
+
+CPE_VENDOR=	nic
+CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
 
 CMAKE_ARGS+=	-DCLANG_TIDY=${LOCALBASE}/bin/clang-tidy${COMPILER_VERSION:C/.$//} \
 		-DRUN_CLANG_TIDY=${LOCALBASE}/llvm${COMPILER_VERSION:C/.$//}/bin/run-clang-tidy

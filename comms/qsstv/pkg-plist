@@ -1,0 +1,11 @@
+bin/qsstv
+bin/qsstv-experimental
+share/applications/qsstv-experimental.desktop
+share/icons/hicolor/128x128/apps/qsstv-experimental.png
+share/icons/hicolor/16x16/apps/qsstv-experimental.png
+share/icons/hicolor/256x256/apps/qsstv-experimental.png
+share/icons/hicolor/32x32/apps/qsstv-experimental.png
+share/icons/hicolor/48x48/apps/qsstv-experimental.png
+share/icons/hicolor/512x512/apps/qsstv-experimental.png
+share/icons/hicolor/64x64/apps/qsstv-experimental.png
+share/metainfo/io.github.jbdubbs.qsstv-experimental.metainfo.xml

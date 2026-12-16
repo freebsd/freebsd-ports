@@ -1,6 +1,6 @@
---- pass-cli/Cargo.toml.orig	2026-08-25 14:16:40 UTC
+--- pass-cli/Cargo.toml.orig	2026-11-16 07:26:38 UTC
 +++ pass-cli/Cargo.toml
-@@ -66,6 +66,9 @@ zbus-secret-service-keyring-store = { version = "1.0.0
+@@ -60,6 +60,9 @@ zbus-secret-service-keyring-store = { version = "1.0.0
  linux-keyutils-keyring-store = "1.0.0"
  zbus-secret-service-keyring-store = { version = "1.0.0", features = ["crypto-rust"] }
  
@@ -8,5 +8,5 @@
 +zbus-secret-service-keyring-store = { version = "1.0.0", features = ["crypto-rust"] }
 +
  [target.'cfg(target_os = "windows")'.dependencies]
- zip = "8"
+ zip = "9.1.2"
  windows-native-keyring-store = "1.0.0"

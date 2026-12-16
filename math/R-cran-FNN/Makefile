@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Fast Nearest Neighbor Search Algorithms and Applications
 WWW=		https://cran.r-project.org/package=FNN
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 
 USES=		cran:compiles
 

@@ -1,5 +1,5 @@
 PORTNAME=	drm-kmod
-PORTVERSION=	20260508
+PORTVERSION=	20261208
 CATEGORIES=	graphics
 
 MAINTAINER=	x11@FreeBSD.org
@@ -16,16 +16,13 @@ RUN_DEPENDS=	gpu-firmware-kmod>=20220511:graphics/gpu-firmware-kmod
 IGNORE=		not supported on anything but FreeBSD (missing linuxkpi functionality)
 .else
 .  if ${OSVERSION} >= 1500509 && ${ARCH} == amd64
-RUN_DEPENDS+=	${KMODDIR}/drm.ko:graphics/drm-612-kmod
+RUN_DEPENDS+=	drm-612-kmod>=0:graphics/drm-612-kmod
 _DRM_ARCHS=	amd64
-.  elif ${OSVERSION} >= 1500031 && ${ARCH} == amd64
-RUN_DEPENDS+=	${KMODDIR}/drm.ko:graphics/drm-66-kmod
+.  elif ${ARCH} == amd64
+RUN_DEPENDS+=	drm-515-kmod>=0:graphics/drm-515-kmod
 _DRM_ARCHS=	amd64
-.  else
-RUN_DEPENDS+=	${KMODDIR}/drm.ko:graphics/drm-61-kmod
-_DRM_ARCHS=	amd64 powerpc64 powerpc64le
 .  endif
-.  if ! ${_DRM_ARCHS:M${ARCH}}
+.  if !defined(_DRM_ARCHS) || ! ${_DRM_ARCHS:M${ARCH}}
 IGNORE=		not supported for this configuration
 .  endif
 .endif

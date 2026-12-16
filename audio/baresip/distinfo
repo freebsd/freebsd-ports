@@ -1,5 +1,5 @@
-TIMESTAMP = 1787675304
-SHA256 (baresip-baresip-v4.11.0_GH0.tar.gz) = e170ad5857994dfed0c84c4c04eb904fa410f3ec2d5a6c789b50b3fda47ba98c
-SIZE (baresip-baresip-v4.11.0_GH0.tar.gz) = 1207226
-SHA256 (baresip-baresip-apps-v4.9.0_GH0.tar.gz) = 376012b8dd01c14c89d867a7f78e0e5d4ab4655ea2fea6e8aa6fbdf3ff28da84
-SIZE (baresip-baresip-apps-v4.9.0_GH0.tar.gz) = 62677
+TIMESTAMP = 1796836307
+SHA256 (baresip-baresip-v4.14.0_GH0.tar.gz) = 1aa4d65fdd86eb9e58a710b919884d26a89e5bc6e765a6115f547ab9379451de
+SIZE (baresip-baresip-v4.14.0_GH0.tar.gz) = 1216692
+SHA256 (baresip-baresip-apps-v4.13.0_GH0.tar.gz) = 70d533a2d31622dcda4fe78b2c0e064ff5d9a0d8d89100075f01c47c821ca100
+SIZE (baresip-baresip-apps-v4.13.0_GH0.tar.gz) = 62738

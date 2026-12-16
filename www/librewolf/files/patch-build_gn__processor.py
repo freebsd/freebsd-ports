@@ -1,29 +1,37 @@
-commit fd751cfbeaf9e78c2b525c3f5226eb73aa90f0cd
+commit 31d12ac8ef344f0ffe2942787a9884fb2ad7c19e
 Author: Christoph Moench-Tegeder <cmt@FreeBSD.org>
 
     FreeBSD workings for webrtc configure (gn_processor.py)
 
 diff --git build/gn_processor.py build/gn_processor.py
-index 9f7f51c9f93f..ab7b60ee725f 100644
+index c2d98c299082..64b286f5425e 100644
 --- build/gn_processor.py
 +++ build/gn_processor.py
-@@ -215,6 +215,7 @@ def filter_gn_config(path, gn_result, sandbox_vars, input_vars, gn_target):
+@@ -227,6 +227,7 @@ def filter_gn_config(path, gn_result, sandbox_vars, input_vars, gn_target):
      }
-     oses = {
+     os_targets = {
          "android": "Android",
 +        "freebsd": "FreeBSD",
          "linux": "Linux",
          "mac": "Darwin",
-         "openbsd": "OpenBSD",
-@@ -1035,17 +1036,17 @@ def generate_gn_configs(topsrcdir, config):
+         "ios": "Darwin",
+@@ -237,6 +238,7 @@ def filter_gn_config(path, gn_result, sandbox_vars, input_vars, gn_target):
+     # macOS and iOS (which both have OS_TARGET == "Darwin").
+     target_oses = {
+         "android": "Android",
++        "freebsd": "FreeBSD",
+         "linux": "GNU",
+         "mac": "OSX",
+         "ios": "iOS",
+@@ -1154,17 +1156,17 @@ def generate_gn_configs(topsrcdir, config):
  
      vars_set = []
      for is_debug in (True, False):
--        for target_os in ("android", "linux", "mac", "openbsd", "win"):
-+        for target_os in ("freebsd", ):
+-        for target_os in ("android", "ios", "linux", "mac", "openbsd", "win"):
++        for target_os in ("freebsd",):
              target_cpus = ["x64"]
--            if target_os in ("android", "linux", "mac", "win", "openbsd"):
-+            if target_os in ("android", "freebsd", "linux", "mac", "win", "openbsd"):
+-            if target_os in ("android", "ios", "linux", "mac", "win", "openbsd"):
++            if target_os in ("android", "freebsd", "ios", "linux", "mac", "win", "openbsd"):
                  target_cpus.append("arm64")
              if target_os in ("android", "linux"):
                  target_cpus.append("arm")
@@ -38,7 +46,7 @@ index 9f7f51c9f93f..ab7b60ee725f 100644
                  target_cpus.extend(["loong64", "ppc64", "mipsel", "mips64el"])
              for target_cpu in target_cpus:
                  vars = {
-@@ -1059,7 +1060,7 @@ def generate_gn_configs(topsrcdir, config):
+@@ -1178,7 +1180,7 @@ def generate_gn_configs(topsrcdir, config):
                  vars.update(config_args.get("*", {}))
                  vars.update(config_args.get(target_os, {}))
  

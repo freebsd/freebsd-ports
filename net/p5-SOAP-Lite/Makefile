@@ -31,8 +31,11 @@ CONFLICTS_INSTALL=	p5-SOAP-Lite-0.60* p5-SOAP
 
 CONFIGURE_ARGS=	--noprompt
 INSTALL_TARGET=	pure_install
-USES=		perl5 shebangfix
+USES=		cpe perl5 shebangfix
 USE_PERL5=	configure
+CPE_VENDOR=	soap\:\:lite_project
+CPE_PRODUCT=	soap\:\:lite
+CPE_TARGET_SW=	perl
 NO_ARCH=	yes
 
 SHEBANG_FILES=	bin/SOAPsh.pl

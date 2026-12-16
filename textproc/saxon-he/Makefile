@@ -1,15 +1,14 @@
 PORTNAME=	saxon-he
-DISTVERSION=	12-8
-PORTREVISION=	4
+DISTVERSION=	12-10
 CATEGORIES=	textproc java
-MASTER_SITES=	https://github.com/${GH_ACCOUNT}/${GH_PROJECT}/releases/download/SaxonHE-${DISTVERSION}/
+MASTER_SITES=	https://github.com/${GH_ACCOUNT}/${GH_PROJECT}/releases/download/SaxonHE${DISTVERSION}/
 DISTNAME=	SaxonHE${DISTVERSION}J
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	XSLT 3.0 / XPath 3.1 / XQuery 3.1 processor for Java
 WWW=		https://www.saxonica.com/
 
-LICENSE=	MPL20
+LICENSE=	MPL-2.0
 LICENSE_FILE=	${WRKSRC}/notices/LICENSE.txt
 
 #USE_GITHUB=	yes

@@ -1,5 +1,5 @@
 PORTNAME=	alsa-lib
-PORTVERSION=	1.2.15.3
+PORTVERSION=	1.2.16.1
 DISTVERSIONSUFFIX=	-1.el9
 CATEGORIES=	audio linux
 PKGNAMESUFFIX=	-devel
@@ -10,9 +10,11 @@ WWW=		https://www.alsa-project.org/
 
 LICENSE=	LGPL21+
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LINUX=	alsalib
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	alsa-project
+CPE_TARGET_SW=	linux
 WANT_LINUX32=	yes
 
 LIB_DISTNAMES=	${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSIONFULL}

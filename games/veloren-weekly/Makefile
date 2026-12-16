@@ -1,5 +1,6 @@
 PORTNAME=	veloren
-PORTVERSION=	s20260909
+PORTVERSION=	s20261210
+PORTREVISION=	1
 CATEGORIES=	games wayland
 PKGNAMESUFFIX=	-weekly
 
@@ -11,8 +12,8 @@ LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BROKEN_aarch64=	https://github.com/bytecodealliance/wasmtime/issues/5499
-ONLY_FOR_ARCHS=	aarch64 amd64
-ONLY_FOR_ARCHS_REASON=	unsupported platform by https://github.com/wasmerio/wasmer
+ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64 powerpc64le
+ONLY_FOR_ARCHS_REASON=	not tested on other architectures
 
 LIB_DEPENDS=	libzstd.so:archivers/zstd \
 		libasound.so:audio/alsa-lib \
@@ -25,7 +26,7 @@ RUN_DEPENDS=	${LOCALBASE}/lib/alsa-lib/libasound_module_pcm_oss.so:audio/alsa-pl
 USES=		cargo xorg
 USE_XORG=	xcb
 USE_GITLAB=	yes
-GL_TAGNAME=	v0.18.0-628-gb2bf67917f # git describe --long --match='v[0-9]*' weekly
+GL_TAGNAME=	v0.18.0-759-g4ec2a10779 # git describe --long --match='v[0-9]*' weekly
 GL_DATE=	$$(${AWK} '/TIMESTAMP/ { print $$3 }' ${DISTINFO_FILE})
 CARGO_ENV=	VELOREN_GIT_VERSION=${GL_TAGNAME:C,(.*)-.*-g(.{8}).*,\1/\2,}/${GL_DATE} \
 		VELOREN_USERDATA_STRATEGY=system \

@@ -1,9 +1,10 @@
 PORTNAME=	fossology
 PORTVERSION=	4.2.1
+PORTREVISION=	1
 CATEGORIES=	devel
 PKGNAMESUFFIX=	-nomos-standalone
 
-MAINTAINER=	amdmi3@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Standalone Nomos license scanner from fossology project
 WWW=		https://www.fossology.org/
 

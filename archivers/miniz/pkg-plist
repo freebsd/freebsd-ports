@@ -1,0 +1,10 @@
+include/miniz/miniz.h
+include/miniz/miniz_common.h
+include/miniz/miniz_export.h
+include/miniz/miniz_tdef.h
+include/miniz/miniz_tinfl.h
+include/miniz/miniz_zip.h
+lib/libminiz.so
+lib/libminiz.so.3
+lib/libminiz.so.3.1.2
+libdata/pkgconfig/miniz.pc

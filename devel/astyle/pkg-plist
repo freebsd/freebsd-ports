@@ -1,5 +1,6 @@
 bin/astyle
 %%PORTDOCS%%%%DOCSDIR%%/astyle.html
+%%PORTDOCS%%%%DOCSDIR%%/astyle512.png
 %%PORTDOCS%%%%DOCSDIR%%/development.html
 %%PORTDOCS%%%%DOCSDIR%%/favicon.ico
 %%PORTDOCS%%%%DOCSDIR%%/index.html
@@ -12,6 +13,7 @@ bin/astyle
 %%PORTDOCS%%%%DOCSDIR%%/scripts.html
 %%PORTDOCS%%%%DOCSDIR%%/styles.css
 %%PORTDOCS%%%%DOCSDIR%%/subversion.html
+%%PORTDOCS%%%%DOCSDIR%%/theme.js
 %%PORTDOCS%%%%DOCSDIR%%/vsinstall.html
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/README.md
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/allman.ini

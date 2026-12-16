@@ -1,0 +1,4 @@
+The Amazon CloudWatch Agent collects system metrics, log files and
+traces from a host and sends them to Amazon CloudWatch, CloudWatch Logs
+and AWS X-Ray. It also accepts custom metrics over StatsD and collectd.
+It runs on Amazon EC2 instances and on on-premises servers.

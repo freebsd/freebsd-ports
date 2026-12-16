@@ -73,4 +73,15 @@ CMAKE_INSTALL_PREFIX=	${LLVM_PREFIX}/lib/clang/${LLVM_VERSION}
 
 PLIST_FILES=	${LLVM_PREFIX}/lib/clang/${LLVM_VERSION}/lib/${TRIPLE}/libclang_rt.builtins.a
 
+.if ${.CURDIR:H:T}/${.CURDIR:T} == devel/wasi-compiler-rt17 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == devel/wasi-compiler-rt18 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == devel/wasi-compiler-rt19 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == devel/wasi-compiler-rt20 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == devel/wasi-compiler-rt21 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == devel/wasi-compiler-rt22 || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == devel/wasi-compiler-rt23
+USES+=		cpe
+CPE_VENDOR=	llvm
+.endif
+
 .include <bsd.port.mk>

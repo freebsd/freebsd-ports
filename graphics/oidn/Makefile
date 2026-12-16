@@ -1,6 +1,7 @@
 PORTNAME=	oidn
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2.5.1
+PORTREVISION=	1
 CATEGORIES=	graphics
 MASTER_SITES=	http://freebsd.org/:weights # bogus URL to make the framework happy, the fetch uses Git URL below
 DISTFILES=	${PORTNAME}-weights-${WEIGHTS_GIT_HASH}${EXTRACT_SUFX}:weights
@@ -22,8 +23,11 @@ FETCH_DEPENDS=	ca_root_nss>0:security/ca_root_nss \
 BUILD_DEPENDS=	ispc>=1.14.1:devel/ispc
 LIB_DEPENDS=	libtbb.so:devel/onetbb
 
-USES=		cmake:noninja compiler:c++14-lang python:build
+USES=		cmake:noninja compiler:c++14-lang cpe python:build
 USE_LDCONFIG=	yes
+
+CPE_VENDOR=	intel
+CPE_PRODUCT=	open_image_denoise
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	RenderKit

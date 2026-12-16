@@ -1028,7 +1028,6 @@ textproc/adabrowse||2022-02-28|Removed, depends on expired lang/gcc6-aux
 textproc/templates_parser||2022-02-28|Removed, depends on expired lang/gcc6-aux
 textproc/words||2022-02-28|Removed, depends on expired lang/gcc6-aux
 x11-toolkits/gtkada||2022-02-28|Removed, depends on expired lang/gcc6-aux
-x11-toolkits/gtkada3||2022-02-28|Removed, depends on expired lang/gcc6-aux
 devel/py-zsm-lib|sysutils/zsm|2022-03-07|Remove obsoleted port. Use sysutils/zsm instead
 databases/postgresql96-client||2022-03-11|Has expired: PostgreSQL-9.6 has reached end-of-life
 databases/postgresql96-contrib||2022-03-11|Has expired: PostgreSQL-9.6 has reached end-of-life
@@ -2243,7 +2242,6 @@ multimedia/vdr-plugin-xvdr||2023-06-30|Has expired: Depends on abandoned fork of
 multimedia/vdr-plugins||2023-06-30|Has expired: Depends on abandoned fork of VDR
 multimedia/vdr-plugin-eepg||2023-06-30|Has expired: Depends on abandoned fork of VDR
 multimedia/vdr-plugin-xineliboutput||2023-06-30|Has expired: Depends on abandoned fork of VDR
-multimedia/vdr||2023-06-30|Has expired: Abandoned "work in progress" fork in 2015
 multimedia/vdr-plugin-osdpip||2023-06-30|Has expired: Depends on abandoned fork of VDR
 multimedia/vdr-plugin-epgsearch||2023-06-30|Has expired: Depends on abandoned fork of VDR
 multimedia/vdr-plugin-streamdev||2023-06-30|Has expired: Depends on abandoned fork of VDR
@@ -2473,7 +2471,6 @@ devel/rubygem-google-protobuf323|devel/rubygem-google-protobuf|2023-10-11|Remove
 audio/rem||2023-10-12|Has expired: Deprecated, replaced by libre
 net/openmpi3|net/openmpi|2023-10-12|Has expired: OpenMPI 3 is not maintained by the upstream project anymore and will be removed
 graphics/tiffgt||2023-10-14|Has expired: Upstream support stopped
-security/openssl30|security/openssl|2023-10-14|Upgrade security/openssl to 3.0
 x11-fonts/gnu-unifont-ttf|x11-fonts/gnu-unifont-otf|2023-10-16|Remove obsoleted port. Use x11-fonts/gnu-unifont-otf instead
 mail/slapd-cyrus||2023-10-20|Has expired: Last upstream release was in 2013
 net/pacemaker1|net/pacemaker2|2023-10-22|Hasn't built in a long time, last upstream release was a while ago, use pacemaker2
@@ -2489,7 +2486,6 @@ net/ceph14||2023-11-02|Has expired: End of life upstream since 2021-06-30
 www/sfnt2woff||2023-11-02|Has expired: Superseded by WOFF 2.0, please consider using devel/woff2
 textproc/kibana7||2023-11-02|Has expired: Depends on EOL NodeJS 16
 devel/electron22|devel/electron24|2023-11-02|Has expired: Depends on EOL NodeJS 16
-www/hedgedoc||2023-11-02|Has expired: Depends on EOL NodeJS 16
 games/libretro-beetle_bsnes|games/libretro-mednafen_bsnes|2023-11-06|Follow naming of libretro-super build script
 games/libretro-beetle_gba|games/libretro-mednafen_gba|2023-11-06|Follow naming of libretro-super build script
 games/libretro-beetle_lynx|games/libretro-mednafen_lynx|2023-11-06|Follow naming of libretro-super build script
@@ -3232,7 +3228,6 @@ x11-fonts/noto-sans-symbols-basic|x11-fonts/noto-sans-symbols|2024-05-13|Remove 
 x11-fonts/noto-sans-symbols-extra|x11-fonts/noto-sans-symbols|2024-05-13|Remove obsoleted port. Use x11-fonts/noto-sans-symbols instead
 x11-fonts/noto-serif-basic|x11-fonts/noto-serif|2024-05-13|Remove obsoleted port. Use x11-fonts/noto-serif instead
 x11-fonts/noto-serif-extra|x11-fonts/noto-serif|2024-05-13|Remove obsoleted port. Use x11-fonts/noto-serif instead
-sysutils/vector||2024-05-15|Has expired: Unmaintained in tree and broken for months
 irc/sic||2024-05-15|Has expired: Last upstream release was in 2001 and no upstream WWW
 x11/wmctrl|x11/wmctrl-fork|2024-05-18|Forked due to the upstream being no longer available; the port had no maintainer
 devel/tarpaulin|devel/cargo-tarpaulin|2024-05-19|Rename port and package to reflect that this is a Cargo plugin
@@ -4262,7 +4257,6 @@ www/py-django-hijack||2025-03-31|Has expired: Depends on expired devel/py-pytest
 security/heimdal-devel||2025-03-31|Has expired: Upstream commits are incompatible
 lang/ruby31||2025-03-31|Has expired: Please migrate to newer version. Ruby 3.1 is expected to reach its EoL on March 31, 2025
 multimedia/gnome-mplayer||2025-03-31|Has expired: Abandonware, last activity from upstream 11 years ago and multiple unresolved issue reports
-devel/py-opengrok-tools||2025-03-31|Has expired: Depends on expired devel/py-pytest-runner
 multimedia/gmtk||2025-03-31|Has expired: Support library for deprecated port multimedia/gnome-mplayer
 lang/neko||2025-03-31|Has expired: Depends on expired security/mbedtls2
 devel/radian||2025-03-31|Has expired: Depends on expired devel/py-pytest-runner
@@ -4541,7 +4535,6 @@ security/gpgme-cpp|security/gpgmepp|2025-06-24|Gpgme C++ bindings have been spli
 security/gpgme-qt@qt5|security/qgpgme@qt5|2025-06-24|Gpgme Qt5 bindings have been split into a separate project
 security/gpgme-qt@qt6|security/qgpgme@qt6|2025-06-24|Gpgme Qt6 bindings have been split into a separate project
 textproc/py-libxml2|textproc/libxml2-python|2025-06-28|Use correct Python package name
-audio/lmms||2025-06-29|Remove expired port. Depends on expiring audio/carla
 audio/py-pyliblo||2025-06-29|Remove expired port. Upstream is inactive for over 9 years
 japanese/anthy|japanese/anthy-unicode|2025-06-29|Has expired: Use japanese/anthy-unicode instead
 japanese/kasumi|japanese/kasumi-unicode|2025-06-29|Has expired: Use japanese/kasumi-unicode instead
@@ -4753,7 +4746,6 @@ www/node18||2025-09-03|Has expired: Node.js 18.* has reached its EoL on 2025-04-
 devel/rubygem-hashie4|devel/rubygem-hashie|2025-09-07|Remove obsoleted port. Use devel/rubygem-hashie instead
 print/rubygem-afm0|print/rubygem-afm|2025-09-07|Remove obsoleted port. Use print/rubygem-afm instead
 www/rubygem-jwt29|www/rubygem-jwt|2025-09-07|Remove obsoleted port. Use www/rubygem-jwt instead
-www/mod_wsgi4|www/mod_wsgi|2025-09-08|Was tied to only major version 4, now upgraded to 5
 net-mgmt/netdata-go|net-mgmt/netdata|2025-09-08|The netdata-go plugin is included in the main netdata port
 finance/myphpmoney||2025-09-08|Has expired: Unmaintained upstream and most probably does not work with modern PHP versions
 databases/adminerevo||2025-09-09|Has expired: Abandoned upstream, repo archived Jan 24, 2025
@@ -4835,9 +4827,7 @@ devel/electron35||2025-11-01|Has expired: EOLed upstream, switch to newer versio
 lang/python39||2025-11-01|Has expired: Upgrade to a newer Python version. 3.9 is in maintenance status and gets security fixes only. End-of-Life: 2025-10. See https://devguide.python.org/versions/
 devel/py-pyjq|textproc/py-jq|2025-11-01|Removed: Depended on expired Python version 3.9 and does not build with newer Python
 devel/py-ctags||2025-11-01|Removed: Depended on expired Python version 3.9 and does not build with newer Python
-net-im/tdlib-purple||2025-11-01|Remove broken port
 databases/erlfdb||2025-11-01|Depends on removed port databases/foundationdb71-client
-www/mitmproxy||2025-11-02|Remove broken port
 net-im/signald|net-im/signal-cli|2025-11-02|Has expired: this project is no longer actively maintained. Use signal-cli instead
 net-im/libsignal-client|net-im/libsignal|2025-11-05|Renamed to match upstream name
 games/openlierox||2025-11-06|Remove broken port
@@ -4875,7 +4865,6 @@ devel/libbfd||2025-12-07|Obsolete port, use devel/binutils instead
 graphics/kdegraphics-mobipocket@qt5|graphics/kdegraphics-mobipocket|2025-12-12|Unflavorize port. Qt5 support has been dropped upstream
 graphics/kdegraphics-mobipocket@qt6|graphics/kdegraphics-mobipocket|2025-12-12|Unflavorize port. Qt5 support has been dropped upstream
 cad/meshlab||2025-12-12|Remove broken port
-math/octave-forge-onsas||2025-12-15|Incompatible with octave packaging structure
 devel/equinix-metal-cli||2025-12-15|Has expired: Equinix Platform EOL upstream
 lang/typstfmt||2025-12-15|Discontinued, upstream repository archived on June 8, 2024
 www/py-requests-kerberos|security/py-requests-kerberos|2025-12-17|Remove duplicate port. Use security/py-requests-kerberos instead
@@ -4953,7 +4942,6 @@ games/keeperrl||2025-12-31|Has expired: Very outdated, fails to build and unmain
 misc/openhab2-addons|misc/openhab-addons|2025-12-31|Has expired: superseeded by misc/openhab-addons
 misc/openhab2|misc/openhab|2025-12-31|Has expired: superseeded by misc/openhab
 www/unit-java||2025-12-31|Has expired: Upstream repo archived on Oct 8 2025
-deskutils/znotes||2025-12-31|Has expired: Abandonware, depends on legacy QT 5 and last release in 2011
 devel/arachne-pnr|devel/nextpnr|2025-12-31|Has expired: Superseded by devel/nextpnr
 graphics/jpgtn||2025-12-31|Has expired: obsolete historical tool, use imagemagick instead
 security/rkhunter||2025-12-31|Has expired: Project abandoned in 2009
@@ -5343,7 +5331,6 @@ graphics/mesa-gallium-xa||2026-06-15|EOLed upstream
 lang/clover||2026-06-15|EOLed upstream
 java/aparapi||2026-06-15|Has expired: no maintainer, no users in the ports tree, java 8 only, last upstream commit was 10 years ago
 sysutils/docker|sysutils/docker-cli|2026-06-18|Reflect its actual content
-multimedia/dvbcut||2026-06-19|Broken for more than 6 months and upstream is dead
 games/cgoban||2026-06-19|Broken for more than a year and upstream is dead
 games/valyriatear||2026-06-19|Broken for more than a year and upstream is dead
 multimedia/nymphcast||2026-06-19|Broken for more than 6 months
@@ -5486,7 +5473,6 @@ graphics/gimp-jxl-plugin||2026-07-03|Integrated into graphics/gimp-app
 textproc/pecl-pspell|textproc/php-pspell|2026-07-05|Converted to standard extension from pecl extension
 print/qpdfview@qt5||2026-07-10|Unflavorize, remove Qt5 flavor
 print/qpdfview@qt6|print/qpdfview|2026-07-10|Unflavorize
-devel/pecl-raphf2|devel/php-raphf|2026-07-12|Converted to standard extension from pecl extension
 devel/pecl-grpc|devel/php-grpc|2026-07-12|Converted to standard extension from pecl extension
 devel/pecl-swoole|devel/php-swoole|2026-07-12|Converted to standard extension from pecl extension
 graphics/pecl-qrencode|graphics/php-qrencode|2026-07-12|Converted to standard extension from pecl extension
@@ -5601,3 +5587,353 @@ devel/libheinz|devel/heinz|2026-09-12|Project was renamed upstream from libheinz
 devel/pecl-mustache|devel/php-mustache|2026-09-12|PECL is deprecated. Migrate devel/pecl-mustache to devel/php-mustache
 devel/py-pytest-httpserver|devel/py-pytest_httpserver|2026-09-12|Rename to match upstream naming
 math/libformfactor|math/formfactor|2026-09-12|Project was renamed upstream from libformfactor to formfactor
+math/py-pygslodeiv2||2026-09-15|Has expired: Depends on expired lang/cython0
+devel/py-python-dtrace||2026-09-15|Has expired: Depends on expired lang/cython0
+graphics/py-djvulibre||2026-09-15|Has expired: Depends on expired lang/cython0
+misc/py-torch-geometric||2026-09-15|Has expired: Depends on expiring math/py-dgl
+math/py-dgl||2026-09-15|Has expired: Depends on expired lang/cython0
+cad/cura||2026-09-15|Has expired: Depends on expiring devel/py-trimesh
+net/py-libdnet||2026-09-15|Has expired: Depends on expired lang/cython0
+devel/py-trimesh||2026-09-15|Has expired: Depends on expiring math/py-python-fcl
+net/py-pytradfri||2026-09-15|Has expired: Depends on expirign net/py-DTLSSocket
+net/py-DTLSSocket||2026-09-15|Has expired: Depends on expired lang/cython0
+net/py-pyenet||2026-09-15|Has expired: Depends on expired lang/cython0
+science/py-openEMS||2026-09-15|Has expired: Depends on expired lang/cython0
+science/py-molmod||2026-09-15|Has expired: Depends on expired lang/cython0
+devel/py-game_sdl2||2026-09-15|Has expired: Depends on expired lang/cython0
+databases/py-cassandra-driver||2026-09-15|Has expired: Depends on expired lang/cython0
+misc/py-python-pygtrie|misc/py-pygtrie|2026-09-16|Project was renamed on PyPI
+sysutils/py-py-cpuinfo|sysutils/py-py-cpuinfo2|2026-09-16|Remove obsolete sysutils/py-py-cpuinfo in favor of sysutils/py-py-cpuinfo2
+textproc/uim-gtk2||2026-09-20|Has expired: Uses deprecated gtk2 libraries
+misc/github-copilot-cli-legacy|misc/github-copilot-cli|2026-09-22|Remove in favor of misc/github-copilot-cli which is a Linux binary which works well on FreeBSD
+graphics/glad|graphics/py-glad2|2026-09-22|glad is now a Python package, use graphics/py-glad2 instead
+net/openldap25-client|databases/openldap25-client|2026-09-24|Move all OpenLDAP ports to databases/
+net/openldap25-server|databases/openldap25-server|2026-09-24|Move all OpenLDAP ports to databases/
+net/openldap26-client|databases/openldap26-client|2026-09-24|Move all OpenLDAP ports to databases/
+net/openldap26-server|databases/openldap26-server|2026-09-24|Move all OpenLDAP ports to databases/
+graphics/hiptext||2026-09-25|Remove abandonware
+devel/py-schematics-patched|devel/py-cattrs|2026-09-27|Has expired: Upstream inactive since +8 years.  Please use devel/py-cattrs instead
+x11-toolkits/color-widgets-qt5|x11-toolkits/qt-color-widgets|2026-09-27|move to qt-color-widgets to match upstream naming
+security/cvechecker||2026-09-29|Has expired: The project has been declared EOL by its author
+net/py-pyroute2.minimal|net/py-pyroute2-minimal|2026-09-29|Rename to match upstream naming
+devel/py-cattrs23|devel/py-cattrs|2026-09-29|Remove obsoleted port. Use devel/py-cattrs instead
+devel/py-cel-python02|devel/py-cel-python|2026-09-29|Remove obsoleted port. Use devel/py-cel-python instead
+devel/py-pep621|devel/py-pyproject-metadata|2026-09-29|Remove obsoleted port. Use devel/py-pyproject-metadata instead
+devel/py-rx|devel/py-reactivex|2026-09-29|Remove obsoleted port. Use devel/py-reactivex instead
+graphics/py-lerc|graphics/py-pylerc|2026-09-29|Remove obsoleted port. Use graphics/py-pylerc instead
+sysutils/py-azure-cli-acr|sysutils/py-azure-cli|2026-09-29|Remove obsoleted port. Use sysutils/py-azure-cli instead
+devel/rubygem-google-api-client|devel/rubygem-google-apis-core|2026-09-29|Remove obsoleted port. Use devel/rubygem-google-api-core instead
+devel/rubygem-redlock1|devel/rubygem-redlock|2026-09-29|Remove obsoleted port. Use devel/rubygem-redlock instead
+security/openssl35|security/openssl|2026-09-30|Upgrade security/openssl to 3.5
+lang/python310||2026-09-30|Python 3.10 is an old version in the last year of security support, see to it that your favorite ports get updated for newer Python releases in due time
+sysutils/ganglia-monitor-core||2026-09-30|Has expired: No upstream development since 2016
+devel/es-eric6||2026-09-30|Has expired: Depends on deprecated Qt5 WebEngine
+net/qoauth-qt5||2026-09-30|Has expired: Discontinued, not needed for modern Qt based projects
+audio/musescore3|audio/musescore|2026-09-30|Has expired: Depends on deprecated Qt5 WebEngine, consider to use audio/musescore
+emulators/qmc2||2026-09-30|Has expired: Depends on deprecated Qt5 WebEngine
+www/sogo2|www/sogo|2026-09-30|Has expired: No longer actively developed since 2022
+www/sogo2-activesync||2026-09-30|Has expired: No longer actively developed since 2022
+devel/sope2|devel/sope|2026-09-30|Has expired: No longer actively developed since 2022
+x11/compton-conf||2026-09-30|Has expired: Project was archived and deprecated upstream
+sysutils/cfengine-masterfiles325||2026-09-30|Has expired: FreeBSD will only support N and N-1
+sysutils/cfengine325||2026-09-30|Has expired: FreeBSD will only support N and N-1
+sysutils/cfengine-masterfiles324||2026-09-30|Has expired: FreeBSD will only support N and N-1
+sysutils/cfengine324||2026-09-30|Has expired: FreeBSD will only support N and N-1
+textproc/redisearch22|textproc/redisearch24|2026-09-30|Has expired: Redisearch 2.2 is no longer maintained use textproc/redisearch24 instead
+sysutils/cfengine-masterfiles326||2026-09-30|Has expired: FreeBSD will only support N and N-1
+sysutils/cfengine326||2026-09-30|Has expired: FreeBSD will only support N and N-1
+security/wapiti||2026-09-30|Has expired: Outdated, pip install wapiti3 in a venv if needed
+sysutils/py-ansible-core218||2026-09-30|Has expired: FreeBSD will only support N and N-1
+x11-fonts/py-fontmake||2026-09-30|Has expired: Depends on expired x11-fonts/py-cu2qu
+security/openssl34||2026-09-30|Has expired: Please use security/openssl (LTS)
+textproc/apache-commons-digester||2026-09-30|Has expired: Port only copies a jar. Version 3 was released in 2011. Not used in the ports tree. No maintainer. If you use this, please tell me
+x11-toolkits/py-guietta||2026-09-30|Has expired: Abandoned, depends on deprecated PySide2
+ftp/oftpd||2026-09-30|Has expired: Abandoned and has known vulnerability (CVE-2005-2239)
+multimedia/py-periscope||2026-09-30|Has expired: Unmaintained upstream, last release 2011
+devel/pyside2-tools||2026-09-30|Has expired: Depends on deprecated Qt5 WebEngine
+russian/eric6||2026-09-30|Has expired: Depends on deprecated Qt5 WebEngine
+devel/rubygem-pdk||2026-09-30|Has expired: Depends on expired sysutils/rubygem-facter
+audio/py-pocketsphinx||2026-09-30|Has expired: Depends on expired devel/swig40
+dns/denominator|dns/py-dns-lexicon|2026-09-30|Has expired: Project has been archived use dns/py-dns-lexicon
+security/wpa_supplicant29||2026-09-30|Has expired: Unsupported by upstream
+security/py-pyaff4||2026-09-30|Has expired: No longer depended upon
+archivers/py-python-snappy||2026-09-30|Has expired: No longer depended upon
+deskutils/mindforger||2026-09-30|Has expired: Depends on deprecated Qt5 WebEngine
+devel/eql5||2026-09-30|Has expired: Abandoned, depends on deprecated Qt5 WebEngine
+x11-fonts/py-cu2qu|print/py-fonttools|2026-09-30|Has expired: This library is now maintained as part of fonttools. Use print/py-fonttools instead
+sysutils/py-ansible-core219||2026-09-30|Has expired: FreeBSD will only support N and N-1
+net-im/vesktop||2026-09-30|Has expired: Depends on expired devel/electron40
+devel/electron40||2026-09-30|Has expired: EOLed upstream, switch to newer version
+devel/lnphost||2026-09-30|Has expired: Deprecated upstream: Consider porting brickOS-bibo as a replacement
+german/eric6||2026-09-30|Has expired: Depends on deprecated Qt5 WebEngine
+biology/ddocent||2026-09-30|Has expired: No apparent interest, unable to maintain
+multimedia/onevpl||2026-09-30|Has expired: Upstream has been renamed to libvpl and libvpl-tools. Use multimedia/libvpl and multimedia/libvpl-tools instead
+math/lambda||2026-09-30|Has expired: Upstream unmaintained since 2004
+devel/py-hgtools||2026-09-30|Has expired: Deprecated by upstream
+lang/go125||2026-09-30|Has expired: No longer supported
+textproc/goldendict|textproc/goldendict-ng|2026-09-30|Has expired: Depends on deprecated Qt5 WebEngine, consider to use textproc/goldendict-ng
+devel/eric6||2026-09-30|Has expired: Depends on deprecated Qt5 WebEngine
+www/otter-browser||2026-09-30|Has expired: Not ported to Qt6, depends on deprecated Qt5 WebEngine
+deskutils/latte-dock||2026-09-30|Has expired: Abandoned, not ported to Qt6
+sysutils/plasma5-libksysguard||2026-09-30|Has expired: The only consumer deskutils/latte-dock is abandoned
+graphics/peruse||2026-09-30|Has expired: Abandoned, does not work with Qt6
+deskutils/semantik||2026-09-30|Has expired: Not ported to Qt6, depends on deprecated Qt5 WebEngine
+devel/py-mime||2026-09-30|Has expired: Upstream last activity was in 2016
+security/barnyard2||2026-09-30|Has expired: Upstream has been abandoned, and the project is no longer maintained
+security/barnyard2-sguil||2026-09-30|Has expired: Upstream has been abandoned, and the project is no longer maintained
+lang/kotlin22|lang/kotlin|2026-09-30|Has expired: The only port that needed Kotlin 2.2 now requires 2.4, use lang/kotlin instead
+comms/zigbee2mqtt||2026-09-30|Has expired: Depends on expired www/node20
+net/hostapd210||2026-09-30|Has expired: Unsupported by upstream
+net/hostapd29||2026-09-30|Has expired: Unsupported by upstream
+devel/kassert||2026-09-30|Has expired: no longer required
+net-im/cutegram||2026-09-30|Has expired: Abandoned, depends on deprecated Qt5 WebEngine
+security/wpa_supplicant210||2026-09-30|Has expired: Unsupported by upstream
+devel/p5-PkgConfig-LibPkgConf||2026-09-30|Has expired: Upstream is inactive for 5 years
+devel/php-geshi||2026-09-30|Has expired: Unmaintained upstream
+finance/pear_Payment_DTA||2026-09-30|Has expired: Abandoned upstream (last release 2012), DTAUS superseded by SEPA
+databases/xtrabackup80|databases/xtrabackup84|2026-09-30|Has expired: Upstream has reached EOL favor of databases/xtrabackup84
+graphics/natron||2026-09-30|Has expired: Depends on deprecated Qt5 WebEngine, not ported to Qt6
+deskutils/kchmviewer|deskutils/uchmviewer|2026-09-30|Has expired: Development stalled; use deskutils/uchmviewer
+devel/pyside2||2026-09-30|Has expired: Depends on deprecated Qt5 WebEngine
+devel/swig40|devel/swig|2026-09-30|Has expired: Outdated. Use devel/swig instead
+sysutils/rubygem-facter|sysutils/rubygem-openfact|2026-09-30|Has expired: Discontinued, use sysutils/rubygem-openfact
+textproc/libtextcat|textproc/libexttextcat|2026-09-30|Has expired: It has been superseded by textproc/libexttextcat
+www/py-qt5-webengine||2026-10-01|Has expired: Depends on deprecated Qt5 WebEngine
+www/qt5-webengine||2026-10-01|Has expired: Based on outdated Chromium
+devel/py-importlib-metadata6|devel/py-importlib-metadata7|2026-10-01|Has expired: No consumers left use devel/py-importlib-metadata7
+sysutils/py-appjail-gui||2026-10-02|Has expired: Upstream repo archived on Sep 02, 2026
+multimedia/ffmpeg6||2026-10-04|Removed: no consumers left
+science/serac|science/smith|2026-10-04|Project renamed upstream
+www/py-dj60-django-stubs-ext|www/py-dj61-django-stubs-ext|2026-10-04|Has expired: 6.0.9 is supposed to be the last 6.0.x release, migrate to www/py-dj61-django-stubs-ext
+devel/cpp-netlib||2026-10-04|Broken for more than a year and upstream is inactive
+devel/eclipse-titan||2026-10-04|Broken for more than a year in tree
+dns/dog||2026-10-04|Broken for years in tree and upstream is inactive
+games/frogatto||2026-10-04|Broken for than a year in tree
+math/xlapack||2026-10-04|Broken for than a year in tree
+net-p2p/libtorrent-rasterbar||2026-10-04|Broken for than a year in tree and no consumers left
+sysutils/twmn||2026-10-04|Broken for more than a year in tree
+devel/cppurses|devel/termox|2026-10-04|Project renamed upstream
+devel/fatal||2026-10-05|Project archived on GitHub, no users
+sysutils/lava||2026-10-06|Removed, only applies to unsupported CouchDB 1.x versions
+audio/stegosaurus-lv2||2026-10-06|Removed, no longer maintained upstream
+#math/mumps|math/mumps-edf|2026-10-07|Repomove to math/mumps-edf
+math/mumps4|math/mumps|2026-10-07|Repomove to math/mumps
+textproc/py-hieroglyph||2026-10-09|Has expired: Broken with textproc/py-sphinx 7 and newer, last upstream release in 2020
+graphics/kamerka||2026-10-11|Remove abandonware
+www/node20||2026-10-13|Has expired: Node.js 20.* has reached its EoL on 2026-04-30. Use Node.js 24.* (www/node24) instead
+www/yarn-node20||2026-10-13|Removed, part of expired www/node20
+www/npm-node20||2026-10-13|Removed, part of expired www/node20
+devel/compiler-rt||2026-10-15|Now ships with the base system
+textproc/py-pypa-docs-theme||2026-10-15|Has expired: Upstream archived the repo on Mar 16, 2024
+www/py-wikitools||2026-10-18|Has expired: Not compatible with Python 3
+japanese/fcitx-mozc|japanese/fcitx5-mozc|2026-10-18|Deprecated: Use fcitx5 instead
+graphics/py-agx-emulsion|graphics/py-spektrafilm|2026-10-18|Renamed upstream to spektrafilm
+cad/yosys-systemverilog||2026-10-19|Broken for years in tree
+deskutils/gnome-todo||2026-10-19|Broken for several months in tree
+devel/rubygem-mmap2||2026-10-19|Broken for over a year in tree
+games/wyrmsun||2026-10-19|Depends on games/wyrmgus which has been broken for more than 5 months
+games/wyrmgus||2026-10-19|Broken for several months in tree
+multimedia/wl-screenrec||2026-10-19|Broken for more than 5 months
+net-im/debugtox||2026-10-19|Broken for almost a year in tree
+textproc/regex2dfa||2026-10-19|Broken for 6+ months in tree
+databases/pecl-redis|databases/php-redis|2026-10-21|PECL is deprecated. Migrated to databases/php-redis
+net-im/tde2e|net-im/tdlib|2026-10-22|No longer necessary; migrate to net-im/tdlib
+deskutils/p5-Goo||2026-10-22|Has expired: Upstream dists no longer available
+devel/shiboken2||2026-10-23|Removed: not needed anymore
+net-im/py-unmessage||2026-10-24|Remove abandonware, upstream has been inactive for 9 years with code still being for Python-2.x
+dns/p5-Net-DNS-ZoneFile-Fast||2026-10-25|Has expired: Upstream module marked obsolete by its author
+finance/p5-Business-OnlinePayment-Network1Financial||2026-10-25|Has expired: Backend for the defunct Network1Financial payment gateway
+finance/p5-Business-OnlinePayment-SurePay||2026-10-25|Has expired: Backend for the defunct Pure Payments SurePay gateway
+finance/p5-Business-WorldPay-Junior||2026-10-25|Has expired: Upstream module withdrawn by its author on CPAN
+net/p5-Net-Delicious||2026-10-25|Has expired: Defunct service
+net/p5-Net-Mosso-CloudFiles||2026-10-25|Has expired: Defunct service
+devel/p5-Test-YAML-Meta||2026-10-25|Has expired: Upstream deprecated
+net/p5-JavaScript-RPC||2026-10-25|Has expired: Deprecated by upstream
+devel/p5-DateTime-Format-IBeat||2026-10-25|Has expired: Upstream distribution has never had an authorized release on CPAN
+www/p5-CGI-Response||2026-10-25|Has expired: Legacy functionality
+www/p5-WebService-Linode||2026-10-25|Has expired: Defunct service
+misc/py-kartograph||2026-10-25|Removed: Contains python2 code, no users and no upstream activity for 12+ years
+www/mod_tls||2026-10-27|Removed: No longer maintained, removed from Apache httpd 2025-01-23
+net-im/convey||2026-10-27|Has expired: Obsolete and no longer developed since 2003
+databases/immudb||2026-10-27|Has expired: Not actively maintained. Multiple versions behind on upstream. Please take maintainership if you use this
+devel/umlgraph||2026-10-29|Has expired: 10 years old, not activaly maintained, does not run with jdk11+
+devel/luajava||2026-10-29|Has expired: No new version since 2008, upstream website is gone, JDK8 only, old Lua version
+devel/libreadline-java||2026-10-29|Has expired: 20 years old, does not build with jdk11+, not actively maintained, no users in the tree, forked(?) to https://github.com/aclemons/java-readline
+java/java-subversion|devel/java-subversion|2026-10-30|Use consistent category: all other Subversion language bindings (py-/ruby-/p5-subversion) live under devel/
+www/mod_dav_svn|www/mod_subversion|2026-10-30|Renamed: the port has always built and installed three Apache modules (mod_dav_svn, mod_authz_svn, mod_dontdothat), not just DAV support
+www/gnome-user-share||2026-10-31|Has expired: Depends on expired www/mod_dnssd
+www/mod_dnssd||2026-10-31|Has expired: Abandoned upstream, last release 0.6 in 2008
+www/moodle50||2026-10-31|Has expired: Upstream EOL
+java/apache-commons-httpclient|www/httpclient|2026-10-31|Has expired: The Commons HttpClient project is end of life. Replaced by the Apache HttpComponents project in port www/httpclient
+x11-themes/qgnomeplatform||2026-10-31|Has expired: Depends on deprecated Qt5, abandoned upstream
+x11-toolkits/kirigami-addons-qt5||2026-10-31|Has expired: Depends on deprecated Qt5, has no consumers
+japanese/skkinput3||2026-10-31|Has expired: Abandoned, cannot be executed on amd64 due to an error
+misc/kde-thumbnailer-chm||2026-10-31|Has expired: Depends on deprecated Qt5, superseded by KDE Frameworks 6
+misc/kde-thumbnailer-epub||2026-10-31|Has expired: Depends on deprecated Qt5, superseded by KDE Frameworks 6
+misc/kde-thumbnailer-fb2||2026-10-31|Has expired: Depends on deprecated Qt5, superseded by KDE Frameworks 6
+textproc/xom||2026-10-31|Has expired: Unmaintained, unused in the ports tree, only copies a jar, 8 years behind on upstream
+net/java-beepcore||2026-10-31|Has expired: Unmaintained, unused, upstream is dormant for 10+ years. The repo is still in CVS format
+devel/grantlee5||2026-10-31|Has expired: Depends on deprecated Qt5, has no consumers
+devel/qconf||2026-10-31|Has expired: Not ported to Qt6, has no consumers
+devel/tabby||2026-11-01|Has expired: Depends on expiring lang/rust188
+lang/rust188||2026-11-01|Has expired: Old version with several vulnerabilities
+devel/py-importlib-metadata7|devel/py-importlib-metadata8|2026-11-01|Has expired: No consumers left use devel/py-importlib-metadata8
+mail/mailman-exim4||2026-11-01|Has expired: Uses expired lang/python27
+mail/mailman-postfix||2026-11-01|Has expired: Uses expired lang/python27
+mail/mailman||2026-11-01|Has expired: Uses expired lang/python27
+dns/py-dnspython1||2026-11-01|Has expired: Depends on expired lang/cython0
+lang/cython0|lang/cython|2026-11-01|Has expired: Legacy version. Does not work with newer Python versions. Use lang/cython instead
+lang/tcl90|lang/tcl|2026-11-02|Tcl 9.x will be provided as a single port
+x11-toolkits/tk90|x11-toolkits/tk|2026-11-02|Tk 9.x will be provided as single port
+deskutils/owncloudclient||2026-11-02|Has expired: Outdated, depends on deprecated Qt5 qtkeychain
+sysutils/dekit||2026-11-03|Has expired: Cannot upgrade due to linuxisms
+textproc/lucene|textproc/lucene9|2026-11-03|Has expired: Release from 2013. Unsupported upstream. Lucene is now at version 10.X. Superseded in ports by textproc/lucene9
+java/apache-commons-lang|java/apache-commons-lang3|2026-11-03|Has expired: Unpatched CVE, last release in 2011, does not compile with Java 11+, not actively maintained. Superseded by port java/apache-commons-lang3
+mail/php80-mailparse||2026-11-04|No longer required in the cluster
+x11/plasma6-kgamma||2026-11-05|Removed: no longer shipped with KDE Plasma
+x11-wm/plasma6-kwin-x11||2026-11-05|Removed: no longer shipped with KDE Plasma
+cad/astk-client||2026-11-06|Superseded by science/codeaster-frontend
+cad/astk-serveur||2026-11-06|Superseded by science/codeaster-frontend
+databases/mysql267-client|databases/mysql2610-client|2026-11-06|Has expired: EOLed upstream with unfixed vulnerabilities, use databases/mysql2610-server
+databases/mysql267-server|databases/mysql2610-server|2026-11-06|Has expired: EOLed upstream with unfixed vulnerabilities, use databases/mysql2610-server
+devel/php80-APCu||2026-11-06|No longer required in the cluster
+devel/php80-arcanist||2026-11-07|No longer required in the cluster
+www/filebrowser||2026-11-08|Has expired: Upstream repo archived on Aug 31, 2026
+www/github-release-monitor||2026-11-10|Has expired: Cannot upgrade due to linuxisms
+mail/masqmail||2026-11-10|Has expired: Unmaintained with known parser and memory-safety issues use dma from base or mail/msmtp
+deskutils/tasksh||2026-11-10|Has expired: No upstream activity over the last 4 years
+games/polyglot||2026-11-10|Has expired: Obsolete software, original master site is no longer available
+devel/p5-Device-USB||2026-11-10|Has expired: Upstream advises it as deprecated and noo longer suitable for use
+sysutils/mapchan||2026-11-10|Has expired: Incomplete implementation and does not work as intended anymore
+lang/php80-legacy||2026-11-15|No longer required in the cluster
+devel/rubygem-io-wait01|devel/rubygem-io-wait|2026-11-16|Use devel/rubygem-io-wait instead
+sysutils/kvmclock-kmod||2026-11-19|Removed, not required on any supported FreeBSD version
+net-im/spectral||2026-11-19|Depends on removed qtkeychain-qt5
+databases/ipa_sdb||2026-11-19|Requested by upstream
+misc/ipa_conv||2026-11-19|Requested by upstream
+sysutils/ipa||2026-11-19|Requested by upstream
+lang/cim||2026-11-20|Has expired: Upstream website is no longer available
+math/convertall||2026-11-20|Has expired: Newer versions use Dart/Flutter not ported to FreeBSD and Qt5 is no longer supported
+devel/ros-wstool||2026-11-23|Has expired: Upstream repo archived on June 25, 2020
+devel/ros-vcstools||2026-11-23|Has expired: Upstream repo archived on June 26, 2020
+chinese/fandol||2026-11-23|Declared obsolete by upstream
+security/openssl36||2026-11-24|Has expired: Please use security/openssl (LTS)
+security/pecl-mcrypt|security/php-mcrypt|2026-11-27|Converted to standard extension from pecl extension
+devel/pyotherside-qt5|devel/pyotherside@qt5|2026-11-28|Flavorized to add Qt6 support
+security/py-python-openid|security/py-python3-openid|2026-11-29|Has expired: Python 2 code; use security/py-python3-openid
+sysutils/zbackup||2026-11-30|Has expired: Last release 11 years ago, does not build with CMake 4
+print/simple-fb2-reader||2026-11-30|Has expired: Last release 7 years ago, does not build with CMake 4
+benchmarks/smhasher||2026-11-30|Has expired: Upstream is gone, does not build with CMake 4
+devel/stxxl||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+textproc/opensearch213|textproc/opensearch219|2026-11-30|Has expired: Not consumers exists for this port. Wazuh uses textproc/opensearch219
+textproc/libkolabxml||2026-11-30|Has expired: Has no consumers in Ports, does not build with CMake 4
+games/OpenTomb||2026-11-30|Has expired: Archived upstream, does not build with CMake 4
+games/blinkensisters||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+games/bomns||2026-11-30|Has expired: Ancient software, unmaintained upstream, does not build with CMake 4
+games/frobtads||2026-11-30|Has expired: No release in years, does not build with CMake 4
+multimedia/kmplayer||2026-11-30|Has expired: Abandoned, not ported to Qt6
+games/odamex||2026-11-30|Has expired: Unmaintained, does not build with CMake 4
+net/rclone-browser||2026-11-30|Has expired: Upstream is gone, does not build with CMake 4
+graphics/glosm||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+security/kickpass||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+sysutils/exa|sysutils/eza|2026-11-30|Has expired: Abandoned upstream, use sysutils/eza instead
+audio/clunk||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+security/spass||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+www/phpgroupware||2026-11-30|Has expired: Abandoned upstream, decommissioned by the GNU Project, last release in 2010
+mail/rmilter||2026-11-30|Has expired: Deprecated upstream, does not build with CMake 4
+japanese/Wnn6-lib||2026-11-30|Has expired: Abandoned, MASTER_SITES is not available
+audio/arss||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+audio/gnuspeechsa||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+audio/harp||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+lang/io||2026-11-30|Has expired: Umaintained downstream, does not build with CMake 4
+net/libmaia||2026-11-30|Has expired: Depends on unsupported Qt 5, no consumers left
+benchmarks/nosqlbench||2026-11-30|Has expired: Unmaintained, does not build with CMake 4
+x11-toolkits/qtermwidget-qt5|x11-toolkits/qtermwidget|2026-11-30|Has expired: Uses qt5 switch to qt6 variant x11-toolkits/qtermwidget
+textproc/kiss-templates||2026-11-30|Has expired: Abandoned upstream, has no uses in tree, does not build with CMake 4
+biology/avida||2026-11-30|Has expired: Does not build with CMake 4
+math/clfft||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+games/openclaw||2026-11-30|Has expired: Last release 9 years ago, does not build with CMake 4
+sysutils/frand||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+lang/zig014||2026-11-30|Has expired: Old pinned release. Use lang/zig if possible for new Zig ports
+math/clblas||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+sysutils/libsysstat|sysutils/libsysstat-qt6|2026-11-30|Has expired: Uses qt5 switch to qt6 variant sysutils/libsysstat-qt6
+games/dreamchess||2026-11-30|Has expired: Last release 7 years ago, does not build with CMake 4
+net-p2p/eiskaltdcpp-cli||2026-11-30|Has expired: Last release 5 years ago, uses Qt 5, does not build with CMake 4
+net-p2p/eiskaltdcpp-daemon||2026-11-30|Has expired: Last release 5 years ago, uses Qt 5, does not build with CMake 4
+net-p2p/eiskaltdcpp-data||2026-11-30|Has expired: Last release 5 years ago, uses Qt 5, does not build with CMake 4
+net-p2p/eiskaltdcpp-gtk||2026-11-30|Has expired: Last release 5 years ago, uses Qt 5, does not build with CMake 4
+net-p2p/eiskaltdcpp-lib||2026-11-30|Has expired: Last release 5 years ago, uses Qt 5, does not build with CMake 4
+security/pam_howdy||2026-11-30|Has expired: Upstream is comatose, no consumers in Ports
+textproc/opensearch210||2026-11-30|Has expired: Not consumers exists for this port. Wazuh uses textproc/opensearch219
+security/hpenc||2026-11-30|Has expired: Ancient software, does not build with CMake 4
+multimedia/oggvideotools||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+lang/io-devel||2026-11-30|Has expired: Umaintained downstream, does not build with CMake 4
+math/clrng||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+x11-wm/theseus-ship||2026-11-30|Has expired: Depends on broken x11-toolkits/como
+x11-toolkits/como||2026-11-30|Has expired: Does not support KDE Plasma 6.8
+textproc/py-mkdocs-simple-hooks||2026-11-30|Has expired: Deprecated upstream, mkdocs 1.4+ has hooks built in
+www/py-flask-oauthlib|security/py-authlib|2026-11-30|Has expired: Incompatible with current oauthlib and Werkzeug; upstream recommends security/py-authlib
+www/py-djangorestframework-filters||2026-11-30|Has expired: Incompatible with Django 3.0+, inactive upstream
+x11-themes/adwaita-qt5||2026-11-30|Has expired: Abandoned, upstream repo was archived
+x11-themes/adwaita-qt6||2026-11-30|Has expired: Abandoned, upstream repo was archived
+net/libcapn||2026-11-30|Has expired: Archived upstream, does not build with CMake 4
+net/rubygem-t|net/x-cli|2026-11-30|Has expired: Upstream moved to rust implementation. Use net/x-cli instead
+textproc/opensearch216|textproc/opensearch219|2026-11-30|Has expired: Not consumers exists for this port. Wazuh uses textproc/opensearch219
+security/howdy||2026-11-30|Has expired: Upstream is comatose, no consumers in Ports
+devel/cltune||2026-11-30|Has expired: Last release 9 years ago, does not build with CMake 4
+devel/cpprestsdk||2026-11-30|Has expired: Deprecated upstream, does not build with CMake 4
+misc/libsweep-lidar||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+security/spass-qt5||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+net-mgmt/py-ciscoconfparse|net-mgmt/py-ciscoconfparse2|2026-11-30|Has expired: Upstream repo archived on 5th March 2025. Please use net-mgmt/py-ciscoconfparse2 instead
+devel/libarea||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+devel/kdbg||2026-11-30|Has expired: Unmaintained, does not build with CMake 4
+lang/mono5.10||2026-11-30|Has expired: Ports default to a newer version, no consumers left
+science/aircraft-datcom||2026-11-30|Has expired: Ancient software, does not build with CMake 4
+mail/rspamd-devel||2026-11-30|Has expired: Behind the main port, does not build with CMake 4
+devel/luabind||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+devel/libdbusmenu-qt||2026-11-30|Has expired: Not needed for Qt6 apps, does not build with CMake 4
+devel/libevdevplus||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+dns/hesiod||2026-11-30|Has expired: This version has multiple vulnerabilities
+games/traingame||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+graphics/vapoursynth-waifu2x-ncnn-vulkan||2026-11-30|Has expired: Archived upstream, does not build with CMake 4
+multimedia/libvdpau-va-gl||2026-11-30|Has expired: Fails to build with newer cmake, superceded by VAAPI
+devel/libuinputplus||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+sysutils/lxqt-qtplugin||2026-11-30|Has expired: Depends on deprecated libdbusmenu-qt
+devel/libqtxdg|devel/libqt6xdg|2026-11-30|Has expired: Uses qt5 switch to qt6 variant devel/libqt6xdg
+x11/libfm-qt|x11/libfm-qt6|2026-11-30|Has expired: Uses qt5 switch to qt6 variant x11/libfm-qt6
+devel/lxqt-build-tools|devel/lxqt2-build-tools|2026-11-30|Has expired: Uses qt5 switch to qt6 variant devel/lxqt2-build-tools
+audio/oaml||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+security/gonepass||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+cad/libopencad||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+math/ogdf||2026-11-30|Has expired: Unmaintained, does not build with CMake 4
+devel/qt-maybe||2026-11-30|Has expired: Depends on unsupported Qt 5, no consumers left
+games/vavoom-extras||2026-11-30|Removed, part of expired games/vavoom
+games/vavoom||2026-11-30|Has expired: Last release 15 years ago, does not build with CMake 4
+science/minc-tools||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+sysutils/barrier||2026-11-30|Has expired: Deprecated upstream, does not build with CMake 4
+math/qhull7|math/qhull|2026-12-01|Has expired: Conflicts with qhull, and will not with cmake version 4
+www/py-recaptcha||2026-12-01|Has expired: Python 2 code for the reCAPTCHA v1 API, which was shut down
+java/openjdk26||2026-12-01|Has expired: No longer maintained by upstream, use latest or LTS versions instead
+databases/redis80|databases/redis82|2026-12-01|Has expired: Upstream reaches EOL use databases/redis82
+graphics/glslang@shared|graphics/glslang|2026-12-03|Unflavorize, the port now installs both static and shared libraries
+misc/opencyc||2026-12-04|Has expired: Upstream abandoned in 2017
+x11-toolkits/p5-Gtk2-Ex-Utils||2026-12-06|Has expired: Unmaintained upstream
+print/ql570|print/brother-ql570|2026-12-07|Rename to clarify the purpose of the port better
+x11-toolkits/gstreamer1-plugins-qt5||2026-12-07|Has expired: Qt5 is EOL and this port has no known consumers
+x11-fonts/p5-Font-TTFMetrics||2026-12-07|Has expired: Upstream unmaintained and no consumers in the tree
+multimedia/phonon-vlc@qt5||2026-12-09|Unflavorize, Qt5 flavor is not needed anymore
+multimedia/phonon-vlc@qt6|multimedia/phonon-vlc|2026-12-09|Unflavorize
+databases/pecl-memcache|databases/php-memcache|2026-12-09|PECL is deprecated. Migrate databases/pecl-memcache to databases/php-memcache
+graphics/openjpeg15|graphics/openjpeg|2026-12-09|Remove obsoleted port. Use graphics/openjpeg instead
+graphics/urho3d||2026-12-10|Has expired: Project was archived upstream on 2023-01-25
+devel/rubygem-cms_scanner||2026-12-11|Removed, indirectly depends on vulnerable and expired www/rubygem-addressable28
+devel/rubygem-opt_parse_validator||2026-12-11|Removed, depends on vulnerable and expired www/rubygem-addressable28
+www/rubygem-addressable28|www/rubygem-addressable|2026-12-11|Has expired: This version has a vulnerability (CVE-2026-35611)
+print/pdfmixtool@qt5||2026-12-12|Unflavorize, Qt5 support was removed with the 1.2.0 release
+print/pdfmixtool@qt6|print/pdfmixtool|2026-12-12|Unflavorize
+www/ljdeps||2026-12-13|Has expired: No consumers with nothing to install and no upstream
+math/octave-forge-onsas||2026-12-13|Incompatible with octave packaging structure
+net/kcalutils||2026-12-14|Removed, no longer shipped with KDE PIM
+www/py-woob-qt||2026-12-14|Has expired: Depends on EOL Qt5 and has not been updated in 3 years
+devel/pecl-xdebug|devel/php-xdebug|2026-12-15|Converted to standard extension from pecl extension
+astro/py-pysofa|astro/py-pysofa2|2026-12-15|Remove astro/py-pysofa and create astro/py-pysofa2 which does the same and isn't as outdated

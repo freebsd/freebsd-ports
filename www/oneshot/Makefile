@@ -1,10 +1,10 @@
 PORTNAME=	oneshot
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.5.1
-PORTREVISION=	46
+PORTREVISION=	50
 CATEGORIES=	www
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	First-come-first-serve single-fire HTTP server
 WWW=		https://github.com/raphaelreyna/oneshot
 

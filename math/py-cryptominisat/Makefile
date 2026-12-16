@@ -8,10 +8,10 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Bindings to CryptoMiniSat (a SAT solver)
 WWW=		https://github.com/msoos/cryptominisat
 
-LICENSE=	MIT LGPL21
+LICENSE=	MIT LGPL-2.1-only
 LICENSE_COMB=	multi
-LICENSE_FILE_LGPL21=	${WRKSRC}/LICENSE.txt
-LICENSE_FILE_MIT=	${WRKSRC}/LICENSE.txt
+LICENSE_FILE_MIT=		${WRKSRC}/LICENSE.txt
+LICENSE_FILE_LGPL-2.1-only=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}toml>0:textproc/py-toml@${PY_FLAVOR}
 LIB_DEPENDS=	libcryptominisat5.so:math/cryptominisat

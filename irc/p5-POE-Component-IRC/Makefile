@@ -21,8 +21,10 @@ RUN_DEPENDS=	p5-IRC-Utils>=0.12:irc/p5-IRC-Utils \
 		p5-POE>=1.311:devel/p5-POE
 TEST_DEPENDS=	p5-Test-Differences>=0.610:devel/p5-Test-Differences
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	libpoe-component-irc-perl_project
+CPE_PRODUCT=	libpoe-component-irc-perl
 
 NO_ARCH=	yes
 

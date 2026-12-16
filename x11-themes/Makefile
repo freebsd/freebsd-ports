@@ -5,8 +5,6 @@
     SUBDIR += adapta-gtk-theme
     SUBDIR += adwaita-icon-theme
     SUBDIR += adwaita-icon-theme-legacy
-    SUBDIR += adwaita-qt5
-    SUBDIR += adwaita-qt6
     SUBDIR += ant-dracula-theme
     SUBDIR += arc-gruvbox-theme
     SUBDIR += audacious-skins
@@ -24,6 +22,7 @@
     SUBDIR += clearlooks-phenix-theme
     SUBDIR += clearlooks-themes
     SUBDIR += clearlooks-themes-extras
+    SUBDIR += cosmic-icons
     SUBDIR += cursor-ardoise-theme
     SUBDIR += cursor-chameleon-anthracite
     SUBDIR += cursor-chameleon-darkskyblue
@@ -144,11 +143,18 @@
     SUBDIR += plasma6-oxygen
     SUBDIR += plasma6-plasma-workspace-wallpapers
     SUBDIR += plasma6-qqc2-breeze-style
+    SUBDIR += plasma6-union
+    SUBDIR += plasma6lts-aurorae
+    SUBDIR += plasma6lts-breeze
+    SUBDIR += plasma6lts-breeze-gtk
+    SUBDIR += plasma6lts-kde-gtk-config
+    SUBDIR += plasma6lts-oxygen
+    SUBDIR += plasma6lts-plasma-workspace-wallpapers
+    SUBDIR += plasma6lts-qqc2-breeze-style
     SUBDIR += plata-theme
     SUBDIR += pocillo-gtk-themes
     SUBDIR += pop-gtk-themes
     SUBDIR += pop-icon-theme
-    SUBDIR += qgnomeplatform
     SUBDIR += qogir-gtk-themes
     SUBDIR += qogir-icon-themes
     SUBDIR += qt5-style-plugins
@@ -156,7 +162,9 @@
     SUBDIR += qtcurve
     SUBDIR += qtcurve-gtk2
     SUBDIR += qtcurve-kf5
+    SUBDIR += qtcurve-kf6
     SUBDIR += qtcurve-qt5
+    SUBDIR += qtcurve-qt6
     SUBDIR += qtcurve-utils
     SUBDIR += sawfish-themes
     SUBDIR += sddm-freebsd-black-theme
@@ -168,6 +176,7 @@
     SUBDIR += slim-themes
     SUBDIR += tela-icon-theme
     SUBDIR += thewidgetfactory
+    SUBDIR += ventanas-10
     SUBDIR += wallpapers-freebsd-kde
     SUBDIR += win98se-icon-theme
     SUBDIR += wpgtk

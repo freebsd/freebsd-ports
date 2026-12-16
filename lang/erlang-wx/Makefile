@@ -1,6 +1,6 @@
 PORTNAME=	erlang
 DISTVERSIONPREFIX=	OTP-
-DISTVERSION=	28.5.0.6
+DISTVERSION=	28.5.0.10
 PORTEPOCH=	1
 CATEGORIES=	lang parallel
 PKGNAMESUFFIX=	-wx
@@ -15,7 +15,9 @@ LICENSE=	APACHE20
 BUILD_DEPENDS=	erlang>=25.0:lang/erlang
 RUN_DEPENDS=	erlang>=25.0:lang/erlang
 
-USES=		autoreconf:build gl gmake perl5 xorg
+USES=		autoreconf:build cpe gl gmake perl5 xorg
+CPE_VENDOR=	erlang
+CPE_PRODUCT=	erlang\/otp
 USE_GITHUB=	yes
 GH_PROJECT=	otp
 USE_GL=		gl glu
@@ -37,7 +39,7 @@ PLIST_SUB=	DEBUGGER_VERSION=${DEBUGGER_VERSION} \
 DEBUGGER_VERSION=	6.0.3
 ET_VERSION=		1.7.3
 OBSERVER_VERSION=	2.18.2
-WX_VERSION=		2.5.4.1
+WX_VERSION=		2.5.4.2
 WX_APPS=		wx debugger et observer
 
 pre-configure:

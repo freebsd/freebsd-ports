@@ -1,5 +1,5 @@
 PORTNAME=	zabbix74
-DISTVERSION=	7.4.14
+DISTVERSION=	7.4.16
 PORTREVISION?=	0
 CATEGORIES=	net-mgmt
 MASTER_SITES=	https://cdn.zabbix.com/zabbix/sources/stable/${DISTVERSION:R}/
@@ -173,6 +173,15 @@ USES+=		java
 JAVA_VERSION=	11+
 .endif
 
+.if ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix74-agent || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix74-frontend || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix74-java || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix74-proxy || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix74-server
+USES+=		cpe
+CPE_PRODUCT=	zabbix
+.endif
+
 .include <bsd.port.pre.mk>
 
 post-patch:
@@ -256,6 +265,15 @@ post-install:
 .endif
 
 .else # frontend
+.if ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix74-agent || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix74-frontend || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix74-java || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix74-proxy || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix74-server
+USES+=		cpe
+CPE_PRODUCT=	zabbix
+.endif
+
 .include <bsd.port.pre.mk>
 .endif
 

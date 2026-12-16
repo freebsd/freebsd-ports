@@ -10,6 +10,11 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Shareware demo Unicode TrueType font
 WWW=		https://en.wikipedia.org/wiki/Code2000
 
+LICENSE=	Shareware
+LICENSE_NAME=	Demo-Shareware
+LICENSE_FILE=	${WRKSRC}/code2000.html
+LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
+
 USES=		fonts zip
 
 SUB_FILES=	pkg-message

@@ -1,9 +1,8 @@
 PORTNAME=	cyberchef
-DISTVERSION=	11.4.0
-PORTREVISION=	1
+DISTVERSION=	11.7.0
 CATEGORIES=	security
 MASTER_SITES=	https://github.com/gchq/CyberChef/releases/download/v${DISTVERSION}/
-DISTNAME=	CyberChef_49d1a5634a67a3b806c6db0fdca7dcecb41a776c
+DISTNAME=	CyberChef_2380912b8dc8bff57db7bee5826f03ce1ea9cbba
 
 MAINTAINER=	dvl@FreeBSD.org
 COMMENT=	Cyber operations within a web browser

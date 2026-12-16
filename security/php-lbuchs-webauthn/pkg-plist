@@ -1,0 +1,14 @@
+share/pear/lbuchs/WebAuthn/Attestation/AttestationObject.php
+share/pear/lbuchs/WebAuthn/Attestation/AuthenticatorData.php
+share/pear/lbuchs/WebAuthn/Attestation/Format/AndroidKey.php
+share/pear/lbuchs/WebAuthn/Attestation/Format/AndroidSafetyNet.php
+share/pear/lbuchs/WebAuthn/Attestation/Format/Apple.php
+share/pear/lbuchs/WebAuthn/Attestation/Format/FormatBase.php
+share/pear/lbuchs/WebAuthn/Attestation/Format/None.php
+share/pear/lbuchs/WebAuthn/Attestation/Format/Packed.php
+share/pear/lbuchs/WebAuthn/Attestation/Format/Tpm.php
+share/pear/lbuchs/WebAuthn/Attestation/Format/U2f.php
+share/pear/lbuchs/WebAuthn/Binary/ByteBuffer.php
+share/pear/lbuchs/WebAuthn/CBOR/CborDecoder.php
+share/pear/lbuchs/WebAuthn/WebAuthn.php
+share/pear/lbuchs/WebAuthn/WebAuthnException.php

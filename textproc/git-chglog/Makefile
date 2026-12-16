@@ -1,10 +1,10 @@
 PORTNAME=	git-chglog
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.15.4
-PORTREVISION=	33
+PORTREVISION=	37
 CATEGORIES=	textproc
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	CHANGELOG generator implemented in Go
 WWW=		https://github.com/git-chglog/git-chglog
 

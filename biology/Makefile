@@ -10,7 +10,6 @@
     SUBDIR += artemis
     SUBDIR += atac-seq
     SUBDIR += augustus
-    SUBDIR += avida
     SUBDIR += babel
     SUBDIR += bamtools
     SUBDIR += bamutil
@@ -44,7 +43,6 @@
     SUBDIR += coverm
     SUBDIR += cufflinks
     SUBDIR += cytoscape
-    SUBDIR += ddocent
     SUBDIR += diamond
     SUBDIR += dsr-pdb
     SUBDIR += edlib

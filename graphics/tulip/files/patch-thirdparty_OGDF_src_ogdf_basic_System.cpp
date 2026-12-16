@@ -1,9 +1,9 @@
---- thirdparty/OGDF/src/ogdf/basic/System.cpp.orig	2025-03-31 21:30:23 UTC
+--- thirdparty/OGDF/src/ogdf/basic/System.cpp.orig	2026-11-27 08:41:03 UTC
 +++ thirdparty/OGDF/src/ogdf/basic/System.cpp
-@@ -56,6 +56,13 @@
- #    include <mach/vm_statistics.h>
- #    include <mach/mach.h>
- #    include <mach/machine.h>
+@@ -65,6 +65,13 @@
+ #    include <sys/sysctl.h>
+ #    include <sys/types.h>
+ #    include <sys/utsname.h>
 +#elif defined(__FreeBSD__)
 +#    include <stdlib.h>
 +#    include <unistd.h>
@@ -14,7 +14,7 @@
  #elif defined(OGDF_SYSTEM_UNIX)
  #    include <malloc.h>
  #endif
-@@ -293,6 +300,39 @@ size_t System::memoryUsedByProcess() {
+@@ -301,6 +308,39 @@ size_t System::memoryUsedByProcess() {
  	return 0;
  }
  
@@ -54,7 +54,7 @@
  #else
  // LINUX, NOT MAC OS
  long long System::physicalMemory() {
-@@ -365,6 +405,19 @@ size_t System::memoryInFreelistOfMalloc() { return mst
+@@ -373,6 +413,19 @@ size_t System::memoryInFreelistOfMalloc() { return mst
  size_t System::memoryAllocatedByMalloc() { return mstats().bytes_used; }
  
  size_t System::memoryInFreelistOfMalloc() { return mstats().bytes_free; }

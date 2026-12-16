@@ -33,4 +33,7 @@ post-install:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}
 	(cd ${WRKSRC} && ${INSTALL_DATA} OREADME.MB README.MB ${STAGEDIR}${DOCSDIR})
 
+USES+=		cpe
+CPE_VENDOR=	fossies
+
 .include <bsd.port.mk>

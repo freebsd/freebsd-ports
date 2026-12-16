@@ -1,14 +1,15 @@
---- CMakeLists.txt.orig	2018-03-09 12:39:11 UTC
+--- CMakeLists.txt.orig	2026-12-02 20:25:52 UTC
 +++ CMakeLists.txt
-@@ -104,8 +104,8 @@ add_custom_target( tests
+@@ -133,9 +133,8 @@ add_custom_target( run-tests
  
  # compiling and linking it all together
  add_executable( lsyncd ${LSYNCD_SRC} )
 -target_link_libraries( lsyncd ${LUA_LIBRARIES} )
-+target_link_libraries( lsyncd ${LUA_LIBRARIES} /usr/local/lib/libinotify.so )
++target_link_libraries( lsyncd ${LUA_LIBRARIES} inotify )
  
 -install( TARGETS lsyncd RUNTIME DESTINATION bin )
--install( FILES doc/manpage/lsyncd.1 DESTINATION man )
+-install( FILES docs/manpage/lsyncd.1 DESTINATION ${CMAKE_INSTALL_MANDIR}/man1 COMPONENT man )
+-install( DIRECTORY examples DESTINATION doc )
 +install( TARGETS lsyncd RUNTIME DESTINATION sbin )
-+install( FILES doc/manpage/lsyncd.1 DESTINATION share/man/man1 )
- 
++install( FILES docs/manpage/lsyncd.1 DESTINATION share/man/man1 COMPONENT man )
+ install( DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/html DESTINATION doc OPTIONAL)

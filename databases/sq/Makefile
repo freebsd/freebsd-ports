@@ -1,6 +1,6 @@
 PORTNAME=	sq
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.55.0
+DISTVERSION=	0.56.1
 CATEGORIES=	databases
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -19,7 +19,7 @@ GH_ACCOUNT=	neilotoole
 
 GO_MODULE=	github.com/neilotoole/sq
 GO_LDFLAGS=	-X ${GO_MODULE}/cli/buildinfo.Version=${DISTVERSIONFULL}
-GO_BUILDFLAGS+=	-tags duckdb_use_lib
+GO_BUILDFLAGS+=	-tags duckdb_use_lib,sqlite_vtable,sqlite_stat4,sqlite_fts5,sqlite_introspect,sqlite_json,sqlite_math_functions
 
 PLIST_FILES=	bin/sq
 

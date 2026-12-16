@@ -1,0 +1,140 @@
+--- api/openapi.yaml.orig	2026-12-02 18:01:12 UTC
++++ api/openapi.yaml
+@@ -175,7 +175,6 @@ components:
+       enum:
+         - hlsSource
+         - redirect
+-        - rpiCameraSource
+         - rtmpConn
+         - rtmpsConn
+         - rtmpSource
+@@ -1182,129 +1181,6 @@ components:
+           type: string
+         recordSegmentDuration:
+           type: string
+-        rpiCameraAWB:
+-          type: string
+-        rpiCameraAWBGains:
+-          type: array
+-          items:
+-            type: number
+-            format: double
+-        rpiCameraAfMode:
+-          type: string
+-        rpiCameraAfRange:
+-          type: string
+-        rpiCameraAfSpeed:
+-          type: string
+-        rpiCameraAfWindow:
+-          type: string
+-        rpiCameraBitrate:
+-          type: integer
+-          format: uint64
+-        rpiCameraBrightness:
+-          type: number
+-          format: double
+-        rpiCameraCamID:
+-          type: integer
+-          format: uint64
+-          description: Raspberry Pi Camera source
+-        rpiCameraCodec:
+-          type: string
+-        rpiCameraContrast:
+-          type: number
+-          format: double
+-        rpiCameraDenoise:
+-          type: string
+-        rpiCameraEV:
+-          type: number
+-          format: double
+-        rpiCameraExposure:
+-          type: string
+-        rpiCameraFPS:
+-          type: number
+-          format: double
+-        rpiCameraFlickerPeriod:
+-          type: integer
+-          format: uint64
+-        rpiCameraGain:
+-          type: number
+-          format: double
+-        rpiCameraH264Level:
+-          type: string
+-        rpiCameraH264Profile:
+-          type: string
+-        rpiCameraHDR:
+-          type: boolean
+-        rpiCameraHFlip:
+-          type: boolean
+-        rpiCameraHardwareH264Level:
+-          type: string
+-          nullable: true
+-          deprecated: true
+-        rpiCameraHardwareH264Profile:
+-          type: string
+-          nullable: true
+-          deprecated: true
+-        rpiCameraHeight:
+-          type: integer
+-          format: uint64
+-        rpiCameraIDRPeriod:
+-          type: integer
+-          format: uint64
+-        rpiCameraJPEGQuality:
+-          type: integer
+-          format: uint64
+-          nullable: true
+-          deprecated: true
+-        rpiCameraLensPosition:
+-          type: number
+-          format: double
+-        rpiCameraLevel:
+-          type: string
+-          nullable: true
+-          deprecated: true
+-        rpiCameraMJPEGQuality:
+-          type: integer
+-          format: uint64
+-        rpiCameraMetering:
+-          type: string
+-        rpiCameraMode:
+-          type: string
+-        rpiCameraProfile:
+-          type: string
+-          nullable: true
+-          deprecated: true
+-        rpiCameraROI:
+-          type: string
+-        rpiCameraSaturation:
+-          type: number
+-          format: double
+-        rpiCameraSecondary:
+-          type: boolean
+-        rpiCameraSharpness:
+-          type: number
+-          format: double
+-        rpiCameraShutter:
+-          type: integer
+-          format: uint64
+-        rpiCameraSoftwareH264Level:
+-          type: string
+-          nullable: true
+-          deprecated: true
+-        rpiCameraSoftwareH264Profile:
+-          type: string
+-          nullable: true
+-          deprecated: true
+-        rpiCameraTextOverlay:
+-          type: string
+-        rpiCameraTextOverlayEnable:
+-          type: boolean
+-        rpiCameraTuningFile:
+-          type: string
+-        rpiCameraVFlip:
+-          type: boolean
+-        rpiCameraWidth:
+-          type: integer
+-          format: uint64
+         rtpSDP:
+           type: string
+           description: RTP source

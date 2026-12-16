@@ -1,0 +1,9 @@
+{
+  "name": "emscripten",
+  "private": true,
+  "dependencies": {
+    "acorn": "^8.19.0",
+    "acorn-import-phases": "^1.0.4",
+    "terser": "^5.51.2"
+  }
+}

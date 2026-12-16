@@ -1,10 +1,10 @@
 PORTNAME=	csvq
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.18.1
-PORTREVISION=	32
+PORTREVISION=	36
 CATEGORIES=	textproc
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	SQL-like query language for csv
 WWW=		https://mithrandie.github.io/csvq/
 

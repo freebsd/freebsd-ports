@@ -1,7 +1,7 @@
 PORTNAME=	libsignal
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.99.1
-PORTREVISION=	1
+DISTVERSION=	0.106.1
+PORTREVISION=	2
 CATEGORIES=	net-im java
 
 MAINTAINER=	jaap.aarts1@gmail.com
@@ -11,8 +11,8 @@ WWW=		https://github.com/signalapp/libsignal
 LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	llvm-config${LLVM_DEFAULT}:devel/llvm${LLVM_DEFAULT} \
-		protoc:devel/protobuf
+BUILD_DEPENDS=	protoc:devel/protobuf
+LIB_DEPENDS=	libclang.so:devel/llvm${LLVM_DEFAULT}
 
 USES=		cargo
 
@@ -33,7 +33,7 @@ USE_LDCONFIG=	yes
 # git submodule update --init --recursive
 # the hash for boringssl and fips should be printed on screen
 # or browse https://github.com/signalapp/boring/tree/signal-v4.15.0/boring-sys/deps (with the correct tag)
-GH_TUPLE=	google:boringssl:91a66a59b6c1435120ff83e245d7719411294386:boringssl \
+GH_TUPLE=	google:boringssl:427ec40cc8edc545253289232e885708c409e5ea:boringssl
 
 CARGO_BUILD_ARGS=	--package libsignal-jni --package libsignal-ffi
 MAKE_ENV=		CARGO_PROFILE_RELEASE_LTO=thin \
@@ -44,7 +44,7 @@ MAKE_ENV=		CARGO_PROFILE_RELEASE_LTO=thin \
 .include <bsd.port.options.mk>
 
 post-extract:
-	${MV} ${WRKDIR}/boringssl-91a66a59b6c1435120ff83e245d7719411294386/* ${WRKDIR}/boring-signal-v5.0.2/boring-sys/deps/boringssl
+	${MV} ${WRKDIR}/boringssl-427ec40cc8edc545253289232e885708c409e5ea/* ${WRKDIR}/boring-signal-v5.3.0/boring-sys/deps/boringssl
 
 do-install:
 	${INSTALL_DATA} ${CARGO_TARGET_DIR}/*/libsignal_ffi.a \

@@ -1,5 +1,5 @@
 PORTNAME=	nextpnr
-PORTVERSION=	g20260906
+PORTVERSION=	g20261104
 CATEGORIES=	devel
 PKGNAMESUFFIX=	-devel
 
@@ -15,7 +15,7 @@ NOT_FOR_ARCHS_REASON=	clang segfault
 
 BUILD_DEPENDS=	${LOCALBASE}/share/trellis/database:devel/trellis \
 		${LOCALBASE}/share/icebox:devel/icestorm \
-		${LOCALBASE}/share/prjpeppercorn:devel/prjpeppercorn113
+		${LOCALBASE}/share/prjpeppercorn:devel/prjpeppercorn114
 LIB_DEPENDS=	libboost_thread.so:devel/boost-libs \
 		libboost_program_options.so:devel/boost-libs
 
@@ -24,7 +24,7 @@ USE_QT=		base
 USE_GITHUB=	yes
 GH_ACCOUNT=	YosysHQ
 GH_TUPLE=	YosysHQ:nextpnr-tests:ce15412:tests/tests
-GH_TAGNAME=	3cfc28d02e05bef56a30517745d57d8d1118c97e
+GH_TAGNAME=	937c770c2a619ebc842755436b566095e7500b8f
 
 CONFLICTS_INSTALL=	nextpnr
 

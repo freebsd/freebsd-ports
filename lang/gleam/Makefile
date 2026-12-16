@@ -1,6 +1,6 @@
 PORTNAME=	gleam
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.18.1
+DISTVERSION=	1.19.2
 PORTREVISION=	1
 CATEGORIES=	lang
 
@@ -15,9 +15,11 @@ BROKEN_i386=	needs SSE or SSE2 type extensions to compile
 
 TEST_DEPENDS=	erlang:lang/erlang
 
-USES=		cargo
+USES=		cargo cpe
 USE_GITHUB=	yes
 GH_ACCOUNT=	gleam-lang
+
+CPE_VENDOR=	lpil
 
 CARGO_UPDATE_ARGS=	--offline
 RUSTFLAGS+=		--cap-lints=warn

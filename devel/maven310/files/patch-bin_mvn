@@ -1,0 +1,42 @@
+--- bin/mvn.orig	2026-12-13 12:23:34 UTC
++++ bin/mvn
+@@ -35,10 +35,6 @@ if [ -z "$MAVEN_SKIP_RC" ] ; then
+     . /usr/local/etc/mavenrc
+   fi
+ 
+-  if [ -f /etc/mavenrc ] ; then
+-    . /etc/mavenrc
+-  fi
+-
+   if [ -f "$HOME/.mavenrc" ] ; then
+     . "$HOME/.mavenrc"
+   fi
+@@ -96,28 +92,7 @@ fi
+   fi
+ fi
+ 
+-## resolve links - $0 may be a link to Maven's home
+-PRG="$0"
+-
+-# need this for relative symlinks
+-while [ -h "$PRG" ] ; do
+-  ls=`ls -ld "$PRG"`
+-  link=`expr "$ls" : '.*-> \(.*\)$'`
+-  if expr "$link" : '/.*' > /dev/null; then
+-    PRG="$link"
+-  else
+-    PRG="`dirname "$PRG"`/$link"
+-  fi
+-done
+-
+-saveddir=`pwd`
+-
+-MAVEN_HOME=`dirname "$PRG"`/..
+-
+-# make it fully qualified
+ MAVEN_HOME=`cd "$MAVEN_HOME" && pwd`
+-
+-cd "$saveddir"
+ 
+ # For Cygwin, ensure paths are in Unix format before anything is touched
+ if $cygwin ; then

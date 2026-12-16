@@ -1,5 +1,5 @@
 PORTNAME=	logswan
-DISTVERSION=	2.1.17
+DISTVERSION=	2.1.18
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/fcambus/logswan/releases/download/${DISTVERSION}/
 
@@ -7,7 +7,7 @@ MAINTAINER=	otis@FreeBSD.org
 COMMENT=	Fast Web log analyzer
 WWW=		https://www.logswan.org
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 
 LIB_DEPENDS=	libjansson.so:devel/jansson \
 		libmaxminddb.so:net/libmaxminddb

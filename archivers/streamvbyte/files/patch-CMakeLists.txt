@@ -1,11 +1,21 @@
---- CMakeLists.txt.orig	2026-05-09 21:04:29 UTC
+--- CMakeLists.txt.orig	2026-11-14 20:52:54 UTC
 +++ CMakeLists.txt
-@@ -7,7 +7,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
+@@ -7,8 +7,6 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
  set(CMAKE_C_STANDARD 99)
  set(CMAKE_C_STANDARD_REQUIRED ON)
  
 -include(cmake/CPM.cmake)
-+# include(cmake/CPM.cmake)
- 
+-
  include(CheckCCompilerFlag)
  include(GNUInstallDirs)
+ 
+@@ -174,7 +172,8 @@ if(STREAMVBYTE_ENABLE_TESTS)
+ 
+ option(STREAMVBYTE_ENABLE_TESTS "Enable unit tests for streamvbyte" OFF)
+ if(STREAMVBYTE_ENABLE_TESTS)
+-    if(NOT MSVC)
++    if(NOT MSVC AND NOT CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
++	include(cmake/CPM.cmake)
+         CPMAddPackage(
+             NAME sea_counters
+             GITHUB_REPOSITORY lemire/sea_counters

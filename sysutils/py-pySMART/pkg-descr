@@ -1,0 +1,6 @@
+pySMART is a simple Python wrapper for the smartctl component of
+smartmontools.  It is officially compatible with Linux, Windows and
+FreeBSD, as long as smartctl is on the system path.  Running with
+administrative rights is strongly recommended, as smartctl cannot
+accurately detect all device types or parse all SMART information
+without these permissions.

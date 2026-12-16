@@ -1,4 +1,4 @@
---- src/ucm/util/sys.c.orig	2026-02-04 09:52:46 UTC
+--- src/ucm/util/sys.c.orig	2026-12-07 02:54:17 UTC
 +++ src/ucm/util/sys.c
 @@ -14,6 +14,13 @@
  #  include "config.h"
@@ -32,9 +32,9 @@
  #include <string.h>
  #include <unistd.h>
  #include <fcntl.h>
-@@ -34,6 +48,24 @@
- 
- #define UCM_PROC_SELF_MAPS "/proc/self/maps"
+@@ -41,6 +55,24 @@
+ #  define UCM_DEFAULT_GPU_HOOK_MODES UCS_BIT(UCM_MMAP_HOOK_RELOC)
+ #endif
  
 +#if !defined(__linux__)
 +#include <errno.h>
@@ -57,7 +57,7 @@
  ucm_global_config_t ucm_global_opts = {
      .log_level                  = UCS_LOG_LEVEL_WARN,
      .enable_events              = 1,
-@@ -136,7 +168,22 @@ void *ucm_sys_realloc(void *ptr, size_t size)
+@@ -140,7 +172,22 @@ void *ucm_sys_realloc(void *ptr, size_t size)
          return ptr;
      }
  
@@ -80,7 +80,7 @@
      if (newptr == MAP_FAILED) {
          ucm_error("mremap(oldptr=%p oldsize=%zu, newsize=%zu) failed: %m",
                    oldptr, oldsize, sys_size);
-@@ -148,6 +195,35 @@ void ucm_parse_proc_self_maps(ucm_proc_maps_cb_t cb, v
+@@ -152,6 +199,35 @@ void ucm_parse_proc_self_maps(ucm_proc_maps_cb_t cb, v
  
  void ucm_parse_proc_self_maps(ucm_proc_maps_cb_t cb, void *arg)
  {
@@ -116,7 +116,7 @@
      static char  *buffer         = MAP_FAILED;
      static size_t buffer_size    = 32768;
      static pthread_mutex_t lock  = PTHREAD_MUTEX_INITIALIZER;
-@@ -263,6 +339,7 @@ out:
+@@ -267,6 +343,7 @@ out:
  
  out:
      pthread_mutex_unlock(&lock);
@@ -124,20 +124,8 @@
  }
  
  typedef struct {
-@@ -377,15 +454,31 @@ void *ucm_brk_syscall(void *addr)
- 
- void *ucm_brk_syscall(void *addr)
- {
-+#if defined(__linux__)
-     /* Return type is equivalent to full pointer size */
-     UCS_STATIC_ASSERT(sizeof(syscall(0)) == sizeof(void*));
--
-     return (void*)syscall(SYS_brk, addr);
-+#else
-+    (void)addr;
-+    errno = ENOSYS;
-+    return NULL;
-+#endif
+@@ -393,9 +470,21 @@ void *ucm_brk_syscall(void *addr)
+ #endif
  }
  
 -pid_t ucm_get_tid()
@@ -148,10 +136,11 @@
 +    return (pid_t)syscall(SYS_gettid);
 +#elif defined(__FreeBSD__)
 +    long tid;
++
 +    if (thr_self(&tid) == 0) {
 +        return (pid_t)tid;
 +    }
-+    /* fallback */
++
 +    return (pid_t)getpid();
 +#else
 +    return (pid_t)getpid();

@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Spellchecking library for Python based on the Enchant library
 WWW=		https://pyenchant.github.io/pyenchant/
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 LIB_DEPENDS=	libenchant.so:textproc/enchant

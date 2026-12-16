@@ -1,4 +1,4 @@
---- build/config/compiler/BUILD.gn.orig	2026-08-31 10:59:09 UTC
+--- build/config/compiler/BUILD.gn.orig	2026-11-19 12:25:27 UTC
 +++ build/config/compiler/BUILD.gn
 @@ -203,7 +203,7 @@ declare_args() {
    # This greatly reduces the size of debug builds, at the cost of
@@ -9,7 +9,7 @@
  
    # This switch is used to enable -Wexit-time-destructors by default. This
    # warning serves as a flip switch to allow a gradual migration of targets
-@@ -284,7 +284,7 @@ assert(is_bot ||
+@@ -290,7 +290,7 @@ assert(is_bot ||
  #
  # Since this is referenced both when passing the file and when deciding which
  # warnings to enable, store it in a separate variable here.
@@ -18,25 +18,16 @@
      is_clang && clang_warning_suppression_file != ""
  
  # default_include_dirs ---------------------------------------------------------
-@@ -302,13 +302,16 @@ config("default_include_dirs") {
- # Compiler instrumentation can introduce dependencies in DSOs to symbols in
- # the executable they are loaded into, so they are unresolved at link-time.
+@@ -314,7 +314,7 @@ config("default_include_dirs") {
+ # libclang_rt.asan-*-android.so), so all sanitizer symbols are resolved at link
+ # time and -Wl,-z,defs can safely remain enabled to catch missing symbols.
  config("no_unresolved_symbols") {
--  if (!using_sanitizer &&
-+  if (!using_sanitizer && !is_bsd &&
+-  if ((!using_sanitizer || is_android) &&
++  if (!is_bsd && (!using_sanitizer || is_android) &&
        (is_linux || is_chromeos || is_android || is_fuchsia)) {
      ldflags = [
        "-Wl,-z,defs",
-       "-Wl,--as-needed",
-     ]
-   }
-+  if (current_cpu == "x86" && is_openbsd) {
-+    ldflags = [ "-Wl,-z,notext", "-Wl,--strip-all" ]
-+  }
- }
- 
- # compiler ---------------------------------------------------------------------
-@@ -541,6 +544,10 @@ config("compiler") {
+@@ -557,6 +557,10 @@ config("compiler") {
      }
    }
  
@@ -47,7 +38,7 @@
    # Linux-specific compiler flags setup.
    # ------------------------------------
    if (is_linux || is_chromeos) {
-@@ -579,9 +586,9 @@ config("compiler") {
+@@ -595,9 +599,9 @@ config("compiler") {
      # Flags for diagnostics.
      cflags += [ "-fcolor-diagnostics" ]
      if (!is_wasm) {
@@ -59,7 +50,7 @@
          # Combine after https://github.com/llvm/llvm-project/pull/192241
          cflags += [ "/clang:-fdiagnostics-show-inlining-chain" ]
        }
-@@ -607,7 +614,7 @@ config("compiler") {
+@@ -623,7 +627,7 @@ config("compiler") {
      }
    }
  
@@ -68,7 +59,7 @@
      cflags += [ "-fcrash-diagnostics-dir=" + clang_diagnostic_dir ]
      if (save_reproducers_on_lld_crash && use_lld) {
        ldflags += [
-@@ -1466,7 +1473,7 @@ config("compiler_deterministic") {
+@@ -1484,7 +1488,7 @@ config("compiler_deterministic") {
  }
  
  config("clang_revision") {
@@ -77,25 +68,42 @@
        current_os != "zos") {
      _perform_consistency_checks = current_toolchain == default_toolchain
      if (llvm_force_head_revision) {
-@@ -1580,7 +1587,7 @@ config("clang_warning_suppression") {
+@@ -1631,7 +1635,7 @@ config("clang_warning_suppression") {
  # See also: https://crbug.com/40891132#comment10
  ubsan_hardening("c_array_bounds") {
    sanitizer = "array-bounds"
--  condition = !(is_asan && target_cpu == "x86") && !is_wasm
-+  condition = !(is_asan && target_cpu == "x86") && !is_wasm && !is_bsd
+-  condition = !(is_asan && target_cpu == "x86")
++  condition = !(is_asan && target_cpu == "x86") && !is_bsd
  
    # Because we've enabled array-bounds sanitizing we also want to suppress
    # the related warning about "unsafe-buffer-usage-in-static-sized-array",
-@@ -1594,7 +1601,7 @@ ubsan_hardening("c_array_bounds") {
+@@ -1645,6 +1649,7 @@ ubsan_hardening("c_array_bounds") {
  # `NOTREACHED()` at the end of such functions.
  ubsan_hardening("return") {
    sanitizer = "return"
--  condition = !is_wasm
-+  condition = !is_wasm && !is_bsd
++  condition = !is_bsd
+ }
+ 
+ # Enable `-fsanitize=unreachable` to crash deterministically if control
+@@ -1656,7 +1661,7 @@ ubsan_hardening("unreachable") {
+   # 1.  `fuchsia-binary-size` tells us that web_engine and
+   #     chrome_fuchsia both grow 32768 bytes (10x that, uncompressed).
+   # 2.  `headless_shell_wpt_tests` fail on `mac-rel`.
+-  condition = is_debug || !(is_mac || is_fuchsia)
++  condition = is_debug || !(is_mac || is_fuchsia || is_bsd)
  }
  
  config("rustc_revision") {
-@@ -1931,7 +1938,7 @@ config("default_warnings") {
+@@ -1973,7 +1978,7 @@ config("default_warnings") {
+       "-Wno-psabi",
+     ]
+ 
+-    if (!is_wasm) {
++    if (!is_wasm && !is_bsd) {
+       cflags += [
+         # TODO(crbug.com/526996813): Figure out what to do about this.
+         "-Wno-stringop-overread",
+@@ -2006,7 +2011,7 @@ config("default_warnings") {
        "-Wno-nontrivial-memcall",
      ]
  
@@ -104,7 +112,7 @@
        cflags += [
          # TODO(crbug.com/432275627): Fix and re-enable.
          "-Wno-uninitialized-const-pointer",
-@@ -2762,7 +2769,7 @@ config("afdo_optimize_size") {
+@@ -2850,7 +2855,7 @@ config("afdo_optimize_size") {
  # There are some targeted places that AFDO regresses, so we provide a separate
  # config to allow AFDO to be disabled per-target.
  config("afdo") {
@@ -113,7 +121,7 @@
      cflags = []
      if (clang_emit_debug_info_for_profiling) {
        # Add the following flags to generate debug info for profiling.
-@@ -2789,7 +2796,7 @@ config("afdo") {
+@@ -2877,7 +2882,7 @@ config("afdo") {
        cflags += [ "-Wno-backend-plugin" ]
        inputs = [ _clang_sample_profile ]
      }

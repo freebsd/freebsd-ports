@@ -11,7 +11,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Database of Galois polynomials for PARI/GP
 WWW=		https://pari.math.u-bordeaux.fr/packages.html
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 LIB_DEPENDS=	libpari.so:math/pari
 

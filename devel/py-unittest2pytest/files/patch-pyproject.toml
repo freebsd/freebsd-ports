@@ -1,0 +1,17 @@
+--- pyproject.toml.orig	2026-11-22 13:45:47 UTC
++++ pyproject.toml
+@@ -1,12 +1,11 @@
+ [build-system]
+-requires = ["setuptools>=77"]
++requires = ["setuptools>=61"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+ name = "unittest2pytest"
+ authors = [{name = "Hartmut Goebel", email = "h.goebel@crazy-compilers.com"}]
+-license = "GPL-3.0-or-later"
+-license-files = ["COPYING-GPLv3.txt", "AUTHORS.txt"]
++license = {text = "GPL-3.0-or-later"}
+ description = "Convert unittest test-cases to pytest"
+ classifiers = [
+     "Development Status :: 4 - Beta",

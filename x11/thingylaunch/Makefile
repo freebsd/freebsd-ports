@@ -7,7 +7,7 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	Lightweight launcher for X
 WWW=		https://code.ptrcrt.ch/${PORTNAME}
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause-Views
 LICENSE_FILE=	${WRKSRC}/COPYRIGHT
 
 USES=		compiler:c++11-lib pkgconfig xorg

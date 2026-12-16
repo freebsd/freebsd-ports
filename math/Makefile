@@ -9,6 +9,7 @@
     SUBDIR += R-cran-BsMD
     SUBDIR += R-cran-CVST
     SUBDIR += R-cran-ChangeAnomalyDetection
+    SUBDIR += R-cran-CompQuadForm
     SUBDIR += R-cran-DEoptimR
     SUBDIR += R-cran-DRR
     SUBDIR += R-cran-Deriv
@@ -51,6 +52,7 @@
     SUBDIR += R-cran-combinat
     SUBDIR += R-cran-conf.design
     SUBDIR += R-cran-conquer
+    SUBDIR += R-cran-corpcor
     SUBDIR += R-cran-cvar
     SUBDIR += R-cran-date
     SUBDIR += R-cran-ddalpha
@@ -61,6 +63,7 @@
     SUBDIR += R-cran-dplyr
     SUBDIR += R-cran-eRm
     SUBDIR += R-cran-energy
+    SUBDIR += R-cran-epitools
     SUBDIR += R-cran-exactRankTests
     SUBDIR += R-cran-expm
     SUBDIR += R-cran-forcats
@@ -97,10 +100,15 @@
     SUBDIR += R-cran-maps
     SUBDIR += R-cran-mathjaxr
     SUBDIR += R-cran-matrixStats
+    SUBDIR += R-cran-matrixcalc
     SUBDIR += R-cran-maxLik
     SUBDIR += R-cran-mclust
     SUBDIR += R-cran-mcmc
     SUBDIR += R-cran-memisc
+    SUBDIR += R-cran-meta
+    SUBDIR += R-cran-metabook
+    SUBDIR += R-cran-metadat
+    SUBDIR += R-cran-metafor
     SUBDIR += R-cran-minqa
     SUBDIR += R-cran-misc3d
     SUBDIR += R-cran-miscTools
@@ -133,6 +141,7 @@
     SUBDIR += R-cran-quadprog
     SUBDIR += R-cran-qualityTools
     SUBDIR += R-cran-quantreg
+    SUBDIR += R-cran-ranger
     SUBDIR += R-cran-raster
     SUBDIR += R-cran-recipes
     SUBDIR += R-cran-reformulas
@@ -158,6 +167,7 @@
     SUBDIR += R-cran-uroot
     SUBDIR += R-cran-wk
     SUBDIR += R-cran-xts
+    SUBDIR += R-cran-yardstick
     SUBDIR += R-cran-zoo
     SUBDIR += SCIP
     SUBDIR += SoPlex
@@ -240,16 +250,13 @@
     SUBDIR += cimod
     SUBDIR += clad
     SUBDIR += clasp
-    SUBDIR += clblas
     SUBDIR += clblast
-    SUBDIR += clfft
     SUBDIR += clingcon
     SUBDIR += clingo
     SUBDIR += cliquer
     SUBDIR += cln
     SUBDIR += cloog
     SUBDIR += clp
-    SUBDIR += clrng
     SUBDIR += cm
     SUBDIR += cmh
     SUBDIR += cminpack
@@ -266,7 +273,6 @@
     SUBDIR += combblas
     SUBDIR += conauto
     SUBDIR += concorde
-    SUBDIR += convertall
     SUBDIR += coq
     SUBDIR += cosma
     SUBDIR += costa
@@ -290,6 +296,7 @@
     SUBDIR += dionysus
     SUBDIR += disco
     SUBDIR += dqfun
+    SUBDIR += dragonbox
     SUBDIR += drgeo
     SUBDIR += dsdp
     SUBDIR += dsfmt
@@ -440,10 +447,10 @@
     SUBDIR += kfr
     SUBDIR += kig
     SUBDIR += kissat
+    SUBDIR += kissfft
     SUBDIR += kktdirect
     SUBDIR += kmplot
     SUBDIR += labplot
-    SUBDIR += lambda
     SUBDIR += lapack
     SUBDIR += lapack++
     SUBDIR += lapack95
@@ -537,7 +544,7 @@
     SUBDIR += mtrxmath
     SUBDIR += multichoose
     SUBDIR += mumps
-    SUBDIR += mumps4
+    SUBDIR += mumps-edf
     SUBDIR += munkres-cpp
     SUBDIR += muparser
     SUBDIR += muparserx
@@ -588,6 +595,7 @@
     SUBDIR += octave-forge-doctest
     SUBDIR += octave-forge-drafting
     SUBDIR += octave-forge-dsppack
+    SUBDIR += octave-forge-dynamicprops
     SUBDIR += octave-forge-econometrics
     SUBDIR += octave-forge-fda
     SUBDIR += octave-forge-femoctave
@@ -607,6 +615,7 @@
     SUBDIR += octave-forge-gnuplot
     SUBDIR += octave-forge-gsl
     SUBDIR += octave-forge-hdf5oct
+    SUBDIR += octave-forge-hgsetget
     SUBDIR += octave-forge-ident
     SUBDIR += octave-forge-image
     SUBDIR += octave-forge-informationtheory
@@ -647,6 +656,7 @@
     SUBDIR += octave-forge-oct2mat
     SUBDIR += octave-forge-octave-pool
     SUBDIR += octave-forge-octave_boost
+    SUBDIR += octave-forge-octave_data_encryption_standard
     SUBDIR += octave-forge-octave_ffmpeg_free
     SUBDIR += octave-forge-octave_mermaid_js
     SUBDIR += octave-forge-octave_php_wrapper
@@ -661,16 +671,20 @@
     SUBDIR += octave-forge-optiminterp
     SUBDIR += octave-forge-outliers
     SUBDIR += octave-forge-parallel
+    SUBDIR += octave-forge-parts
     SUBDIR += octave-forge-pde1dm
+    SUBDIR += octave-forge-peico
     SUBDIR += octave-forge-piqp
     SUBDIR += octave-forge-pkg-octave-doc
     SUBDIR += octave-forge-plot
     SUBDIR += octave-forge-ponchon-savarit
+    SUBDIR += octave-forge-praxo-core
     SUBDIR += octave-forge-prompt
     SUBDIR += octave-forge-psychrometrics
     SUBDIR += octave-forge-pythonic
     SUBDIR += octave-forge-quaternion
     SUBDIR += octave-forge-queueing
+    SUBDIR += octave-forge-raspi
     SUBDIR += octave-forge-rf
     SUBDIR += octave-forge-rtree
     SUBDIR += octave-forge-secs1d
@@ -698,13 +712,14 @@
     SUBDIR += octave-forge-tsa
     SUBDIR += octave-forge-velas
     SUBDIR += octave-forge-video
+    SUBDIR += octave-forge-vrml
     SUBDIR += octave-forge-websockets
     SUBDIR += octave-forge-zenity
     SUBDIR += octave-forge-zeromq
     SUBDIR += octomap
-    SUBDIR += ogdf
     SUBDIR += oink
     SUBDIR += oleo
+    SUBDIR += omacalc
     SUBDIR += onednn
     SUBDIR += onednn252
     SUBDIR += openblas
@@ -964,6 +979,7 @@
     SUBDIR += py-arviz-stats
     SUBDIR += py-arybo
     SUBDIR += py-autograd
+    SUBDIR += py-autograd-gamma
     SUBDIR += py-awkward
     SUBDIR += py-awkward-cpp
     SUBDIR += py-baycomp
@@ -974,6 +990,7 @@
     SUBDIR += py-blis
     SUBDIR += py-bottleneck
     SUBDIR += py-brial
+    SUBDIR += py-cbcbox
     SUBDIR += py-chaospy
     SUBDIR += py-clarabel
     SUBDIR += py-claripy
@@ -983,6 +1000,7 @@
     SUBDIR += py-cmaes
     SUBDIR += py-cmyt
     SUBDIR += py-colormath
+    SUBDIR += py-colormath2
     SUBDIR += py-contourpy
     SUBDIR += py-conway-polynomials
     SUBDIR += py-cryptominisat
@@ -993,7 +1011,6 @@
     SUBDIR += py-daqp
     SUBDIR += py-dcor
     SUBDIR += py-deap
-    SUBDIR += py-dgl
     SUBDIR += py-diffcp
     SUBDIR += py-dionysus
     SUBDIR += py-disjoint-set
@@ -1006,6 +1023,7 @@
     SUBDIR += py-evalidate
     SUBDIR += py-fairlearn
     SUBDIR += py-faiss
+    SUBDIR += py-fast-simplification
     SUBDIR += py-fastcluster
     SUBDIR += py-fdasrsf
     SUBDIR += py-fenics-basix
@@ -1043,6 +1061,7 @@
     SUBDIR += py-isosurfaces
     SUBDIR += py-jacobi
     SUBDIR += py-jax
+    SUBDIR += py-jaxlib
     SUBDIR += py-jij-cimod
     SUBDIR += py-kahip
     SUBDIR += py-keras
@@ -1068,13 +1087,16 @@
     SUBDIR += py-mip
     SUBDIR += py-mixsimulator
     SUBDIR += py-ml-dtypes
+    SUBDIR += py-mlc-z3-static
     SUBDIR += py-mnnpy
     SUBDIR += py-moarchiving
     SUBDIR += py-modin
     SUBDIR += py-moocore
+    SUBDIR += py-mplcursors
     SUBDIR += py-mpmath
     SUBDIR += py-munkres
     SUBDIR += py-narwhals
+    SUBDIR += py-narwhals-dask
     SUBDIR += py-ndindex
     SUBDIR += py-ndonnx
     SUBDIR += py-networkx
@@ -1114,9 +1136,9 @@
     SUBDIR += py-pyclipper
     SUBDIR += py-pycosat
     SUBDIR += py-pygsl
-    SUBDIR += py-pygslodeiv2
     SUBDIR += py-pyhdfe
     SUBDIR += py-pyhull
+    SUBDIR += py-pylinalg
     SUBDIR += py-pymc3
     SUBDIR += py-pynauty
     SUBDIR += py-pyneqsys
@@ -1148,6 +1170,8 @@
     SUBDIR += py-resample
     SUBDIR += py-roman
     SUBDIR += py-rpy2
+    SUBDIR += py-rpy2-rinterface
+    SUBDIR += py-rpy2-robjects
     SUBDIR += py-rustworkx
     SUBDIR += py-rvlib
     SUBDIR += py-scikit-datasets
@@ -1186,6 +1210,7 @@
     SUBDIR += py-uncertainties
     SUBDIR += py-unyt
     SUBDIR += py-vector
+    SUBDIR += py-vhacdx
     SUBDIR += py-vincenty
     SUBDIR += py-yt
     SUBDIR += py-z3-solver
@@ -1193,7 +1218,6 @@
     SUBDIR += qalculate-qt
     SUBDIR += qd
     SUBDIR += qhull
-    SUBDIR += qhull7
     SUBDIR += qposases
     SUBDIR += qrupdate
     SUBDIR += qtiplot-doc
@@ -1339,7 +1363,6 @@
     SUBDIR += xblas
     SUBDIR += xfce4-calculator-plugin
     SUBDIR += xgap
-    SUBDIR += xlapack
     SUBDIR += xldlas
     SUBDIR += xlife++
     SUBDIR += xplot

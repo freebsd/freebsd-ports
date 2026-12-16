@@ -1,5 +1,5 @@
 PORTNAME=	cucumber-rails
-PORTVERSION=	4.1.0
+PORTVERSION=	4.2.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -12,7 +12,7 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	rubygem-capybara>=3.25<4:devel/rubygem-capybara \
-		rubygem-cucumber>=7<12:devel/rubygem-cucumber \
+		rubygem-cucumber>=7<13:devel/rubygem-cucumber \
 		rubygem-railties81>=6.1<9:www/rubygem-railties81
 
 USES=		gem

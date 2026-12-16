@@ -6,8 +6,6 @@ bin/qucs-spowercombining
 bin/qucs-sspar-viewer
 bin/qucs-strans
 bin/qucs_mkdigilib
-bin/qucs_run_hdl
-bin/qucs_run_verilog
 bin/qucsator_rf
 bin/qucsconv_rf
 bin/rxcalc
@@ -343,6 +341,7 @@ share/metainfo/io.github.ra3xdh.qucs_s.metainfo.xml
 %%DATADIR%%/lang/qucs_zh_CN.qm
 %%DATADIR%%/library/555_timer.lib
 %%DATADIR%%/library/Analog.lib
+%%DATADIR%%/library/AnalogSwitches.lib
 %%DATADIR%%/library/AudioIC.lib
 %%DATADIR%%/library/BF998.lib
 %%DATADIR%%/library/BJT_Darlington.lib
@@ -379,6 +378,7 @@ share/metainfo/io.github.ra3xdh.qucs_s.metainfo.xml
 %%DATADIR%%/library/OpAmps.lib
 %%DATADIR%%/library/Optocoupler.lib
 %%DATADIR%%/library/Optocoupler/moc3052_3062.cir
+%%DATADIR%%/library/OutputDevices.lib
 %%DATADIR%%/library/PIN_Diodes.lib
 %%DATADIR%%/library/PMOSFETs.lib
 %%DATADIR%%/library/PWM_Controller.lib
@@ -470,6 +470,27 @@ share/metainfo/io.github.ra3xdh.qucs_s.metainfo.xml
 %%DATADIR%%/spicelibrary/spdt.cir
 %%DATADIR%%/spicelibrary/winding.cir
 %%DATADIR%%/spicelibrary/xfmr.cir
+%%DATADIR%%/symbols/SVG/Amplifiers/Amplifier_2DC_GND.svg
+%%DATADIR%%/symbols/SVG/Amplifiers/Amplifier_DC_GND.svg
+%%DATADIR%%/symbols/SVG/Amplifiers/Amplifier_DC_wo_GND.svg
+%%DATADIR%%/symbols/SVG/Amplifiers/Amplifier_wo_DC.svg
+%%DATADIR%%/symbols/SVG/Attenuators/FixedAttenuator.svg
+%%DATADIR%%/symbols/SVG/Attenuators/VariableAttenuator.svg
+%%DATADIR%%/symbols/SVG/Couplers/Coupler.svg
+%%DATADIR%%/symbols/SVG/Filters/BPF.svg
+%%DATADIR%%/symbols/SVG/Filters/BSF.svg
+%%DATADIR%%/symbols/SVG/Filters/HPF.svg
+%%DATADIR%%/symbols/SVG/Filters/LPF.svg
+%%DATADIR%%/symbols/SVG/Mixers/Downconverting mixer.svg
+%%DATADIR%%/symbols/SVG/Mixers/Simple mixer.svg
+%%DATADIR%%/symbols/SVG/Mixers/Upconverting mixer.svg
+%%DATADIR%%/symbols/SVG/Power Splitters/2way.svg
+%%DATADIR%%/symbols/SVG/Power Splitters/3way.svg
+%%DATADIR%%/symbols/SVG/Power Splitters/4way.svg
+%%DATADIR%%/symbols/SVG/Switches/SP3T.svg
+%%DATADIR%%/symbols/SVG/Switches/SP4T.svg
+%%DATADIR%%/symbols/SVG/Switches/SPDT.svg
+%%DATADIR%%/symbols/SVG/Switches/SPST.svg
 %%DATADIR%%/symbols/and2.sym
 %%DATADIR%%/symbols/buf.sym
 %%DATADIR%%/symbols/darlington_npn.sym

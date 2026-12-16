@@ -1,3 +1,3 @@
-TIMESTAMP = 1788953424
-SHA256 (mattermost-11.7.10-linux-amd64.tar.gz) = bb66b6f7ddd310e4cede39b256a2f35b825347045a05bb14eaea90081381e270
-SIZE (mattermost-11.7.10-linux-amd64.tar.gz) = 766967200
+TIMESTAMP = 1796477586
+SHA256 (mattermost-11.7.16-linux-amd64.tar.gz) = 4ce22d58716ab9d220824e2a886e7dbebd274de23619f8fe710777bcb9bbe670
+SIZE (mattermost-11.7.16-linux-amd64.tar.gz) = 885199171

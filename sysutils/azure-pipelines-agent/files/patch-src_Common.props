@@ -1,0 +1,11 @@
+--- src/Common.props.orig	2026-11-30 16:21:49 UTC
++++ src/Common.props
+@@ -3,7 +3,7 @@
+     <LangVersion>10.0</LangVersion>
+     <TargetFramework Condition="'$(NetTargetFramework)' != ''">$(NetTargetFramework)</TargetFramework>
+     <TargetFramework Condition="'$(NetTargetFramework)' == ''">net10.0</TargetFramework>
+-    <RuntimeIdentifier Condition="'$(BuildingInsideVisualStudio)' != 'true'">$(PackageRuntime)</RuntimeIdentifier>
++    <RuntimeIdentifier Condition="'$(BuildingInsideVisualStudio)' != 'true'">$(NETCoreSdkRuntimeIdentifier)</RuntimeIdentifier>
+     <SelfContained>true</SelfContained>
+     <TargetLatestRuntimePatch>true</TargetLatestRuntimePatch>
+     <AssetTargetFallback>portable-net45+win8</AssetTargetFallback>

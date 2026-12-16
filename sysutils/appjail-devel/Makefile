@@ -1,12 +1,11 @@
 PORTNAME=	appjail
-DISTVERSION=	5.5.0.20260902
+DISTVERSION=	5.11.0.20261214
 PORTEPOCH=	1
 CATEGORIES=	sysutils
 PKGNAMESUFFIX=	-devel
 
 MAINTAINER=	dtxdf@FreeBSD.org
 COMMENT=	Simple and easy-to-use tool for creating portable jails (devel)
-WWW=		https://github.com/DtxdF/AppJail
 
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
@@ -14,7 +13,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 USE_GITHUB=	yes
 GH_ACCOUNT=	DtxdF
 GH_PROJECT=	AppJail
-GH_TAGNAME=	1e089d92329417050828be9c7c7aa965c720e113
+GH_TAGNAME=	31cf9c06e863745b8c8dbb0ea45624e8952d3bfb
 
 MAKE_ARGS=	APPJAIL_VERSION=${DISTVERSION}+${GH_TAGNAME}
 ALL_TARGET=	utils-strip
@@ -24,8 +23,9 @@ CONFLICTS=	appjail
 SUB_FILES=	pkg-message
 
 PORTDOCS=	README.md
+PORTEXAMPLES=	*
 
-OPTIONS_DEFINE=		DEBOOTSTRAP DOAS DOCS GIT OCI PKGBASE X11
+OPTIONS_DEFINE=		DEBOOTSTRAP DOAS DOCS EXAMPLES GIT OCI PKGBASE X11
 OPTIONS_DEFAULT=	OCI PKGBASE
 OPTIONS_RADIO=		SECRETS
 OPTIONS_RADIO_SECRETS=	AGE RAGE
@@ -46,8 +46,7 @@ OCI_RUN_DEPENDS=		buildah>0:sysutils/buildah \
 				jq>0:textproc/jq
 PKGBASE_RUN_DEPENDS=		${LOCALBASE}/sbin/pkg:${PKG_ORIGIN}
 RAGE_RUN_DEPENDS=		rage:security/rage-encryption
-X11_RUN_DEPENDS=		su-exec:security/su-exec \
-				xauth:x11/xauth \
+X11_RUN_DEPENDS=		xauth:x11/xauth \
 				xdotool:x11/xdotool \
 				Xephyr:x11-servers/xorg-server@xephyr \
 				xev:x11/xev \
@@ -60,5 +59,10 @@ post-install:
 post-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}/${DOCSDIR}
 	${INSTALL_DATA} ${WRKSRC}/README.md ${STAGEDIR}/${DOCSDIR}
+
+post-install-EXAMPLES-on:
+	@${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
+	@cd ${WRKSRC}/share/examples/appjail && ${COPYTREE_SHARE} . ${STAGEDIR}${EXAMPLESDIR}
+	@cd ${WRKSRC}/share/examples/appjail && ${CHMOD} +x hooks/pre.d/*.sh
 
 .include <bsd.port.mk>

@@ -1,55 +1,38 @@
-Try unsynchronized userptr if regular one fails.
-https://github.com/FreeBSDDesktop/kms-drm/issues/197
+--- shared/source/os_interface/linux/drm_memory_manager.cpp	2026-11-12 06:33:09.000000000 -0500
++++ shared/source/os_interface/linux/drm_memory_manager.cpp	2026-12-09 21:09:11.945062000 -0500
+@@ -83,8 +83,20 @@
+                                    bool forcePinAllowed,
+                                    bool validateHostPtrMemory,
+                                    ExecutionEnvironment &executionEnvironment) : MemoryManager(executionEnvironment),
+-                                                                                 forcePinEnabled(forcePinAllowed),
+-                                                                                 validateHostPtrMemory(validateHostPtrMemory) {
++                                                                                 forcePinEnabled(
++#if defined(__FreeBSD__)
++                                                                                     false
++#else
++                                                                                     forcePinAllowed
++#endif
++                                                                                 ),
++                                                                                 validateHostPtrMemory(
++#if defined(__FreeBSD__)
++                                                                                     false
++#else
++                                                                                     validateHostPtrMemory
++#endif
++                                                                                 ) {
 
-Process 51117 stopped
-* thread #1, name = 'clinfo', stop reason = signal SIGABRT
-    frame #0: 0x000000080044fe7a libc.so.7`__sys_thr_kill at thr_kill.S:4
-(lldb) bt
-* thread #1, name = 'clinfo', stop reason = signal SIGABRT
-  * frame #0: 0x000000080044fe7a libc.so.7`__sys_thr_kill at thr_kill.S:4
-    frame #1: 0x000000080044f7e4 libc.so.7`__raise(s=6) at raise.c:52:10
-    frame #2: 0x00000008003b3a89 libc.so.7`abort at abort.c:67:8
-    frame #3: 0x000000080043a711 libc.so.7`__assert(func=<unavailable>, file=<unavailable>, line=<unavailable>, failedexpr=<unavailable>) at assert.c:51:2
-    frame #4: 0x0000000800e255ad libigdrcl.so`NEO::debugBreak(line=58, file="compute-runtime-19.48.14977/runtime/os_interface/linux/drm_memory_manager.cpp") at debug_helpers.cpp:19:9
-    frame #5: 0x000000080104b4e5 libigdrcl.so`NEO::DrmMemoryManager::DrmMemoryManager(this=0x00000008018e7300, mode=gemCloseWorkerActive, forcePinAllowed=true, validateHostPtrMemory=true, executionEnvironment=0x00000008018f6180) at drm_memory_manager.cpp:58:9
-    frame #6: 0x0000000800f07bb1 libigdrcl.so`std::__1::__unique_if<NEO::DrmMemoryManager>::__unique_single std::__1::make_unique<NEO::DrmMemoryManager, NEO::gemCloseWorkerMode, bool, bool, NEO::ExecutionEnvironment&>(__args=0x00007fffffffda4c, __args=0x00007fffffffda4b, __args=0x00007fffffffda4a, __args=0x00000008018f6180) at memory:3003:32
-    frame #7: 0x0000000800f07ad4 libigdrcl.so`NEO::MemoryManager::createMemoryManager(executionEnvironment=0x00000008018f6180) at create_drm_memory_manager.cpp:16:12
-    frame #8: 0x0000000800fbce8b libigdrcl.so`NEO::ExecutionEnvironment::initializeMemoryManager(this=0x00000008018f6180) at execution_environment.cpp:63:25
-    frame #9: 0x0000000801058c9d libigdrcl.so`NEO::Platform::initialize(this=0x00000008025ea0a0) at platform.cpp:144:27
-    frame #10: 0x0000000800e259f2 libigdrcl.so`::clGetPlatformIDs(numEntries=1, platforms=0x0000000800251500, numPlatforms=0x0000000000000000) at api.cpp:82:35
-    frame #11: 0x0000000800e25c54 libigdrcl.so`::clIcdGetPlatformIDsKHR(numEntries=1, platforms=0x0000000800251500, numPlatforms=0x0000000000000000) at api.cpp:112:14
-    frame #12: 0x000000080025d0e0 libOpenCL.so.1`__initClIcd + 3392
-    frame #13: 0x00000008006a61a8 libthr.so.3`_thr_once(once_control=0x000000080026e038, init_routine=(libOpenCL.so.1`__initClIcd)) at thr_once.c:98:2
-    frame #14: 0x000000080025b670 libOpenCL.so.1`clGetPlatformIDs_hid + 320
-    frame #15: 0x000000000020f9cd clinfo`main(argc=<unavailable>, argv=0x00007fffffffe188) at clinfo.c:2656:10
-    frame #16: 0x000000000020713d clinfo`_start(ap=<unavailable>, cleanup=<unavailable>) at crt1.c:76:7
-(lldb) f 5
-frame #5: 0x000000080104b4e5 libigdrcl.so`NEO::DrmMemoryManager::DrmMemoryManager(this=0x00000008018e7300, mode=gemCloseWorkerActive, forcePinAllowed=true, validateHostPtrMemory=true, executionEnvironment=0x00000008018f6180) at drm_memory_manager.cpp:58:9
-   50
-   51       if (forcePinEnabled || validateHostPtrMemory) {
-   52           pinBB = allocUserptr(reinterpret_cast<uintptr_t>(memoryForPinBB), MemoryConstants::pageSize, 0, 0);
-   53       }
-   54
-   55       if (!pinBB) {
-   56           alignedFreeWrapper(memoryForPinBB);
-   57           memoryForPinBB = nullptr;
--> 58           DEBUG_BREAK_IF(true);
-   59           UNRECOVERABLE_IF(validateHostPtrMemory);
-   60       }
-   61   }
+     if (debugManager.flags.PrintMmapAndMunMapCalls.get() == 1) {
+         this->munmapFunction = debugMunmap;
+@@ -430,7 +442,17 @@
+     auto ioctlHelper = drm.getIoctlHelper();
 
---- shared/source/os_interface/linux/drm_memory_manager.cpp.orig	2022-06-01 18:10:32 UTC
-+++ shared/source/os_interface/linux/drm_memory_manager.cpp
-@@ -248,7 +248,17 @@ NEO::BufferObject *DrmMemoryManager::allocUserptr(uint
-     auto &drm = this->getDrm(rootDeviceIndex);
- 
-     if (drm.ioctl(DrmIoctl::GemUserptr, &userptr) != 0) {
+     if (ioctlHelper->ioctl(DrmIoctl::gemUserptr, &userptr) != 0) {
 -        return nullptr;
 +        if (errno == ENODEV && userptr.flags == 0) {
-+            userptr.flags = I915_USERPTR_UNSYNCHRONIZED;
-+            if (drm.ioctl(DrmIoctl::GemUserptr, &userptr) != 0) {
++            userptr.flags = 1u << 31; // I915_USERPTR_UNSYNCHRONIZED
++            if (ioctlHelper->ioctl(DrmIoctl::gemUserptr, &userptr) != 0) {
 +                if (geteuid() != 0) {
-+                    printDebugString(true, stderr, "%s", "ioctl(I915_GEM_USERPTR) failed. Try running as root but expect poor stability.\n");
++                    PRINT_STRING(true, stderr, "%s", "ioctl(I915_GEM_USERPTR) failed. Try running as root but expect poor stability.\n");
 +                }
 +                return nullptr;
 +            }
@@ -57,5 +40,61 @@ frame #5: 0x000000080104b4e5 libigdrcl.so`NEO::DrmMemoryManager::DrmMemoryManage
 +            return nullptr;
 +        }
      }
- 
-     PRINT_DEBUG_STRING(DebugManager.flags.PrintBOCreateDestroyResult.get(), stdout, "Created new BO with GEM_USERPTR, handle: BO-%d\n", userptr.handle);
+
+     PRINT_STRING(debugManager.flags.PrintBOCreateDestroyResult.get(), stdout, "Created new BO with GEM_USERPTR, handle: BO-%d\n", userptr.handle);
+@@ -691,6 +713,18 @@
+     const size_t minAlignment = getUserptrAlignment();
+     size_t alignedSize = alignUp(allocationData.size, minAlignment);
+
++#if defined(__FreeBSD__)
++    {
++        UNRECOVERABLE_IF(allocationData.gpuAddress == 0);
++        auto bsdAlloc = createAllocWithAlignment(allocationData, alignedSize, minAlignment, alignedSize, allocationData.gpuAddress);
++        if (bsdAlloc != nullptr) {
++            bsdAlloc->storageInfo = allocationData.storageInfo;
++            bsdAlloc->setOsContext(osContextLinux);
++        }
++        return bsdAlloc;
++    }
++#endif
++
+     auto res = alignedMallocWrapper(alignedSize, minAlignment);
+     if (!res) {
+         return nullptr;
+@@ -886,7 +920,11 @@
+     if (!keepReservationPlaceholder) {
+         return this->munmapFunction(address, size) == 0;
+     }
++#ifdef MAP_NORESERVE
+     return this->mmapFunction(address, size, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED | MAP_NORESERVE, -1, 0) == address;
++#else
++    return this->mmapFunction(address, size, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0) == address;
++#endif
+ }
+
+ bool DrmMemoryManager::isPhysicalHostMemoryOffsetFoldRequired(uint32_t rootDeviceIndex) {
+@@ -1379,6 +1417,12 @@
+         return allocation;
+     }
+
++#if defined(__FreeBSD__)
++    if (auto allocation = allocateKmdMappedIsaIn32BitHeap(allocationData, allocatorToUse)) {
++        return allocation;
++    }
++#endif
++
+     if (GraphicsAllocation::isKernelIsaAllocationType(allocationData.type)) {
+         auto useKmdAllocationForIsa = getDrm(allocationData.rootDeviceIndex).getIoctlHelper()->useKmdAllocationForIsa();
+         if (debugManager.flags.UseKmdAllocationForIsa.get() != -1) {
+@@ -3433,7 +3477,11 @@
+
+ DrmAllocation *DrmMemoryManager::createAllocWithAlignment(const AllocationData &allocationData, size_t size, size_t alignment, size_t alignedSize, uint64_t gpuAddress) {
+     auto &drm = this->getDrm(allocationData.rootDeviceIndex);
++#if defined(__FreeBSD__)
++    bool useBooMmap = true;
++#else
+     bool useBooMmap = drm.getMemoryInfo() && allocationData.useMmapObject;
++#endif
+
+     if (debugManager.flags.EnableBOMmapCreate.get() != -1) {
+         useBooMmap = debugManager.flags.EnableBOMmapCreate.get();

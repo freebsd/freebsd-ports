@@ -1,7 +1,7 @@
 PORTNAME=	acmetool
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.2.2
-PORTREVISION=	35
+PORTREVISION=	39
 CATEGORIES=	security
 
 MAINTAINER=	samm@FreeBSD.org
@@ -10,7 +10,11 @@ WWW=		https://github.com/hlandau/acme/
 
 LICENSE=	MIT
 
-USES=		go
+USES=		cpe go
+CPE_VENDOR=	go-jose_project
+CPE_PRODUCT=	go-jose
+# Bundled go-jose v1: pinned commit 5606281 is exactly tag v1.1.2.
+CPE_VERSION=	1.1.2
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	hlandau

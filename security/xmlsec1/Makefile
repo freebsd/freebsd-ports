@@ -14,9 +14,11 @@ LICENSE_FILE=	${WRKSRC}/Copyright
 
 LIB_DEPENDS=	libltdl.so:devel/libltdl
 
-USES=		gmake gnome libtool localbase pathfix pkgconfig
+USES=		cpe gmake gnome libtool localbase pathfix pkgconfig
 USE_GNOME=	libxml2 libxslt
 USE_LDCONFIG=	yes
+CPE_VENDOR=	xmlsec_project
+CPE_PRODUCT=	xmlsec
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--disable-static

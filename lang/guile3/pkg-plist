@@ -66,6 +66,7 @@ include/guile/%%GUILE_VER%%/libguile/ioext.h
 include/guile/%%GUILE_VER%%/libguile/iselect.h
 include/guile/%%GUILE_VER%%/libguile/jit.h
 include/guile/%%GUILE_VER%%/libguile/keywords.h
+include/guile/%%GUILE_VER%%/libguile/linux.h
 include/guile/%%GUILE_VER%%/libguile/list.h
 include/guile/%%GUILE_VER%%/libguile/load.h
 include/guile/%%GUILE_VER%%/libguile/loader.h
@@ -99,6 +100,7 @@ include/guile/%%GUILE_VER%%/libguile/scmconfig.h
 include/guile/%%GUILE_VER%%/libguile/scmsigs.h
 include/guile/%%GUILE_VER%%/libguile/script.h
 include/guile/%%GUILE_VER%%/libguile/setjump-win.h
+include/guile/%%GUILE_VER%%/libguile/setjump.h
 include/guile/%%GUILE_VER%%/libguile/simpos.h
 include/guile/%%GUILE_VER%%/libguile/smob.h
 include/guile/%%GUILE_VER%%/libguile/snarf.h
@@ -142,6 +144,7 @@ lib/guile/%%GUILE_VER%%/ccache/ice-9/binary-ports.go
 lib/guile/%%GUILE_VER%%/ccache/ice-9/boot-9.go
 lib/guile/%%GUILE_VER%%/ccache/ice-9/buffered-input.go
 lib/guile/%%GUILE_VER%%/ccache/ice-9/calling.go
+lib/guile/%%GUILE_VER%%/ccache/ice-9/colors.go
 lib/guile/%%GUILE_VER%%/ccache/ice-9/command-line.go
 lib/guile/%%GUILE_VER%%/ccache/ice-9/common-list.go
 lib/guile/%%GUILE_VER%%/ccache/ice-9/control.go
@@ -389,7 +392,11 @@ lib/guile/%%GUILE_VER%%/ccache/srfi/srfi-19.go
 lib/guile/%%GUILE_VER%%/ccache/srfi/srfi-197.go
 lib/guile/%%GUILE_VER%%/ccache/srfi/srfi-2.go
 lib/guile/%%GUILE_VER%%/ccache/srfi/srfi-207.go
+lib/guile/%%GUILE_VER%%/ccache/srfi/srfi-207/internal.go
+lib/guile/%%GUILE_VER%%/ccache/srfi/srfi-235.go
 lib/guile/%%GUILE_VER%%/ccache/srfi/srfi-244.go
+lib/guile/%%GUILE_VER%%/ccache/srfi/srfi-253.go
+lib/guile/%%GUILE_VER%%/ccache/srfi/srfi-273.go
 lib/guile/%%GUILE_VER%%/ccache/srfi/srfi-26.go
 lib/guile/%%GUILE_VER%%/ccache/srfi/srfi-27.go
 lib/guile/%%GUILE_VER%%/ccache/srfi/srfi-28.go
@@ -440,6 +447,7 @@ lib/guile/%%GUILE_VER%%/ccache/system/base/types/internal.go
 lib/guile/%%GUILE_VER%%/ccache/system/foreign-library.go
 lib/guile/%%GUILE_VER%%/ccache/system/foreign-object.go
 lib/guile/%%GUILE_VER%%/ccache/system/foreign.go
+lib/guile/%%GUILE_VER%%/ccache/system/linux.go
 lib/guile/%%GUILE_VER%%/ccache/system/repl/command.go
 lib/guile/%%GUILE_VER%%/ccache/system/repl/common.go
 lib/guile/%%GUILE_VER%%/ccache/system/repl/coop-server.go
@@ -481,13 +489,11 @@ lib/guile/%%GUILE_VER%%/ccache/web/server/http.go
 lib/guile/%%GUILE_VER%%/ccache/web/uri.go
 lib/guile/%%GUILE_VER%%/extensions/guile-readline.a
 lib/guile/%%GUILE_VER%%/extensions/guile-readline.so
-lib/guile/%%GUILE_VER%%/extensions/guile-readline.so.0
-lib/guile/%%GUILE_VER%%/extensions/guile-readline.so.0.0.0
 lib/libguile-%%GUILE_VER%%.a
 lib/libguile-%%GUILE_VER%%.so
 lib/libguile-%%GUILE_VER%%.so.1
-lib/libguile-%%GUILE_VER%%.so.1.7.1
-lib/libguile-%%GUILE_VER%%.so.1.7.1-gdb.scm
+lib/libguile-%%GUILE_VER%%.so.1.8.0
+lib/libguile-%%GUILE_VER%%.so.1.8.0-gdb.scm
 libdata/pkgconfig/guile-%%GUILE_VER%%.pc
 @comment share/aclocal/guile.m4
 %%DATADIR%%/%%GUILE_VER%%/guile-procedures.txt
@@ -498,6 +504,7 @@ libdata/pkgconfig/guile-%%GUILE_VER%%.pc
 %%DATADIR%%/%%GUILE_VER%%/ice-9/boot-9.scm
 %%DATADIR%%/%%GUILE_VER%%/ice-9/buffered-input.scm
 %%DATADIR%%/%%GUILE_VER%%/ice-9/calling.scm
+%%DATADIR%%/%%GUILE_VER%%/ice-9/colors.scm
 %%DATADIR%%/%%GUILE_VER%%/ice-9/command-line.scm
 %%DATADIR%%/%%GUILE_VER%%/ice-9/common-list.scm
 %%DATADIR%%/%%GUILE_VER%%/ice-9/control.scm
@@ -753,7 +760,11 @@ libdata/pkgconfig/guile-%%GUILE_VER%%.pc
 %%DATADIR%%/%%GUILE_VER%%/srfi/srfi-207.scm
 %%DATADIR%%/%%GUILE_VER%%/srfi/srfi-207/upstream/base64.scm
 %%DATADIR%%/%%GUILE_VER%%/srfi/srfi-207/upstream/bytestrings-impl.scm
+%%DATADIR%%/%%GUILE_VER%%/srfi/srfi-207/internal.scm
+%%DATADIR%%/%%GUILE_VER%%/srfi/srfi-235.scm
 %%DATADIR%%/%%GUILE_VER%%/srfi/srfi-244.scm
+%%DATADIR%%/%%GUILE_VER%%/srfi/srfi-253.scm
+%%DATADIR%%/%%GUILE_VER%%/srfi/srfi-273.scm
 %%DATADIR%%/%%GUILE_VER%%/srfi/srfi-26.scm
 %%DATADIR%%/%%GUILE_VER%%/srfi/srfi-27.scm
 %%DATADIR%%/%%GUILE_VER%%/srfi/srfi-28.scm
@@ -813,6 +824,7 @@ libdata/pkgconfig/guile-%%GUILE_VER%%.pc
 %%DATADIR%%/%%GUILE_VER%%/system/foreign-library.scm
 %%DATADIR%%/%%GUILE_VER%%/system/foreign-object.scm
 %%DATADIR%%/%%GUILE_VER%%/system/foreign.scm
+%%DATADIR%%/%%GUILE_VER%%/system/linux.scm
 %%DATADIR%%/%%GUILE_VER%%/system/repl/command.scm
 %%DATADIR%%/%%GUILE_VER%%/system/repl/common.scm
 %%DATADIR%%/%%GUILE_VER%%/system/repl/coop-server.scm
@@ -854,3 +866,7 @@ libdata/pkgconfig/guile-%%GUILE_VER%%.pc
 %%DATADIR%%/%%GUILE_VER%%/web/server/http.scm
 %%DATADIR%%/%%GUILE_VER%%/web/uri.scm
 share/man/man1/guile%%GUILE_SFX%%.1.gz
+share/man/man1/guild-%%GUILE_VER%%.1.gz
+share/man/man1/guile-config-%%GUILE_VER%%.1.gz
+share/man/man1/guile-snarf-%%GUILE_VER%%.1.gz
+share/man/man1/guile-tools-%%GUILE_VER%%.1.gz

@@ -1,6 +1,6 @@
---- chrome/browser/glic/public/features.cc.orig	2026-08-13 07:41:05 UTC
+--- chrome/browser/glic/public/features.cc.orig	2026-12-02 00:03:03 UTC
 +++ chrome/browser/glic/public/features.cc
-@@ -65,7 +65,7 @@ BASE_FEATURE(kGlicCreateTabAdjacent, base::FEATURE_ENA
+@@ -68,7 +68,7 @@ BASE_FEATURE(kGlicLiveMode,
  
  // When off, disables both live mode and the glic floating panel.
  BASE_FEATURE(kGlicLiveMode,

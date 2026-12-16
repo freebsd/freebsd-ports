@@ -1,0 +1,11 @@
+--- fep/Makefile.am.orig	2026-12-13 13:12:38 UTC
++++ fep/Makefile.am
+@@ -4,7 +4,7 @@ fepdocdir = $(docdir)/fep
+ if UIM_FEP
+ 
+ fepdocdir = $(docdir)/fep
+-fepdoc_DATA = README README.ja README.key
++fepdoc_DATA = README README.key
+ 
+ AM_CPPFLAGS =					\
+ 	-I$(top_builddir)/uim			\

@@ -1,0 +1,11 @@
+--- src/gpu/config/gpu_finch_features.h.orig	2026-11-02 23:22:33 UTC
++++ src/gpu/config/gpu_finch_features.h
+@@ -205,7 +205,7 @@ GPU_CONFIG_EXPORT BASE_DECLARE_FEATURE(k
+ 
+ GPU_CONFIG_EXPORT BASE_DECLARE_FEATURE(kRemoveGPULegacyIPC);
+ 
+-#if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+ GPU_CONFIG_EXPORT BASE_DECLARE_FEATURE(kSharedImageStubHighPriority);
+ #endif
+ 

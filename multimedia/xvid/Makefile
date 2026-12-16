@@ -1,5 +1,6 @@
 PORTNAME=	xvid
 PORTVERSION=	1.3.7
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	multimedia
 MASTER_SITES=	https://downloads.xvid.com/downloads/
@@ -34,10 +35,6 @@ WRKSRC=		${WRKDIR}/xvidcore/build/generic
 OPTIONS_DEFINE=	OPTIMIZED_CFLAGS
 
 .include <bsd.port.pre.mk>
-
-.if ${ARCH} == "amd64"
-CONFIGURE_TARGET=	x86_64-portbld-freebsd${OSREL}
-.endif
 
 .if ${ARCH}=="i386"
 # relocation against symbol in readonly segment

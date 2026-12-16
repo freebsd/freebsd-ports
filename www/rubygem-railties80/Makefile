@@ -1,5 +1,5 @@
 PORTNAME=	railties
-PORTVERSION=	8.0.5.1
+PORTVERSION=	8.0.5.2
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	80
@@ -21,7 +21,9 @@ RUN_DEPENDS=	rubygem-actionpack80>=${PORTVERSION}<${PORTVERSION}_99:www/rubygem-
 		rubygem-tsort>=0.2:devel/rubygem-tsort \
 		rubygem-zeitwerk>=2.6<3:devel/rubygem-zeitwerk
 
-USES=		gem shebangfix
+USES=		cpe gem shebangfix
+CPE_VENDOR=	rubyonrails
+CPE_PRODUCT=	rails
 
 NO_ARCH=	yes
 

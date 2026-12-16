@@ -37,11 +37,11 @@
  
  # Automatically run lupdate when building
 -updateqm.commands = lupdate $$PWD/$$TARGET.pro && lrelease $$PWD/i18n/*.ts
-+updateqm.commands = lupdate-qt5 $$PWD/$$TARGET.pro && lrelease $$PWD/i18n/*.ts
++updateqm.commands = $$[QT_INSTALL_BINS]/lupdate $$PWD/$$TARGET.pro && $$[QT_INSTALL_BINS]/lrelease $$PWD/i18n/*.ts
  QMAKE_EXTRA_TARGETS += updateqm
  
 -update_translations.commands = lupdate $$PWD -ts $$TRANSLATIONS
-+update_translations.commands = lupdate-qt5 $$PWD -ts $$TRANSLATIONS
++update_translations.commands = $$[QT_INSTALL_BINS]/lupdate $$PWD -ts $$TRANSLATIONS
  QMAKE_EXTRA_TARGETS += update_translations
  PRE_TARGETDEPS += update_translations  # Optional: Run before build
  

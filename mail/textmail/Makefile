@@ -1,12 +1,15 @@
 PORTNAME=	textmail
 PORTVERSION=	20070803
-PORTREVISION=	46
+PORTREVISION=	47
 CATEGORIES=	mail
 MASTER_SITES=	http://raf.org/textmail/
 
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Converts e-mail attachments to plain-text
 WWW=		https://raf.org/textmail/
+
+DEPRECATED=	Depends on expired and vulnerable textproc/antiword
+EXPIRATION_DATE=2026-12-31
 
 RUN_DEPENDS=	antiword:textproc/antiword \
 		catdoc:textproc/catdoc \

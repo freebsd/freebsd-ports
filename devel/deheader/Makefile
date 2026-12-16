@@ -7,7 +7,7 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	Tool to find unnecessary includes in C/C++ files
 WWW=		http://www.catb.org/esr/deheader/
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	asciidoctor:textproc/rubygem-asciidoctor

@@ -26,4 +26,7 @@ do-install:
 	${MKDIR} ${STAGEDIR}${DOCSDIR}
 	${INSTALL_DATA} ${PORTDOCS:S,^,${WRKSRC}/,} ${STAGEDIR}${DOCSDIR}
 
+USES+=		cpe
+CPE_VENDOR=	dhrystone_project
+
 .include <bsd.port.mk>

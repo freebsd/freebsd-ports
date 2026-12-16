@@ -1,7 +1,7 @@
 PORTNAME=	openldap
 PORTVERSION=	2.4.44
 DISTVERSIONSUFFIX=	-25.el7_9
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	net linux
 
 MAINTAINER=	emulation@FreeBSD.org
@@ -14,7 +14,7 @@ USE_LINUX=	cyrus-sasl2 nspr nss
 USE_LINUX_RPM=	yes
 
 CONFLICTS=	linux-c6-${PORTNAME}
-DESCR=		${.CURDIR}/../${PORTNAME}25-server/pkg-descr
+DESCR=		${.CURDIR}/../../databases/${PORTNAME}25-server/pkg-descr
 
 OPTIONS_DEFINE=	DOCS
 

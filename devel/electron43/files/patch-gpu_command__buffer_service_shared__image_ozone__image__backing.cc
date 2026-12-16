@@ -1,6 +1,6 @@
---- gpu/command_buffer/service/shared_image/ozone_image_backing.cc.orig	2026-06-23 23:37:18 UTC
+--- gpu/command_buffer/service/shared_image/ozone_image_backing.cc.orig	2026-12-04 06:15:07 UTC
 +++ gpu/command_buffer/service/shared_image/ozone_image_backing.cc
-@@ -497,7 +497,7 @@ std::unique_ptr<VulkanImageRepresentation> OzoneImageB
+@@ -499,7 +499,7 @@ std::unique_ptr<VulkanImageRepresentation> OzoneImageB
      native_pixmap_handle.planes[1].offset = image_size.GetArea();
      native_pixmap_handle.planes[1].size = image_size.GetArea() / 2;
  

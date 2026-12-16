@@ -155,6 +155,7 @@
     SUBDIR += hack-font
     SUBDIR += hanazono-fonts-ttf
     SUBDIR += hermit
+    SUBDIR += ia-writer-fonts
     SUBDIR += iansui
     SUBDIR += ibmfonts
     SUBDIR += inconsolata-lgc-ttf
@@ -281,6 +282,7 @@
     SUBDIR += nerd-fonts-victormono
     SUBDIR += nerd-fonts-zedmono
     SUBDIR += nexfontsel
+    SUBDIR += nordwand-mono-ttf
     SUBDIR += noto
     SUBDIR += noto-basic
     SUBDIR += noto-emoji
@@ -357,7 +359,6 @@
     SUBDIR += oxygen-fonts
     SUBDIR += p5-Font-AFM
     SUBDIR += p5-Font-TTF
-    SUBDIR += p5-Font-TTFMetrics
     SUBDIR += p5-type1inst
     SUBDIR += padauk
     SUBDIR += paratype
@@ -377,12 +378,10 @@
     SUBDIR += py-booleanOperations
     SUBDIR += py-cffsubr
     SUBDIR += py-compreffor
-    SUBDIR += py-cu2qu
     SUBDIR += py-defcon
     SUBDIR += py-fclist-cffi
     SUBDIR += py-fontMath
     SUBDIR += py-fontfeatures
-    SUBDIR += py-fontmake
     SUBDIR += py-gflanguages
     SUBDIR += py-gfmetadata
     SUBDIR += py-gfsubsets
@@ -399,6 +398,8 @@
     SUBDIR += py-vfblib
     SUBDIR += raleway
     SUBDIR += roboto-fonts-ttf
+    SUBDIR += rubik
+    SUBDIR += selawik
     SUBDIR += sgifonts
     SUBDIR += sharefonts
     SUBDIR += showfont
@@ -442,5 +443,6 @@
     SUBDIR += xorg-fonts-miscbitmaps
     SUBDIR += xorg-fonts-truetype
     SUBDIR += xorg-fonts-type1
+    SUBDIR += young-serif
 
 .include <bsd.port.subdir.mk>

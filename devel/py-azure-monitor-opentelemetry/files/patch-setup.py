@@ -1,0 +1,27 @@
+--- setup.py.orig	2026-11-05 23:15:58 UTC
++++ setup.py
+@@ -85,15 +85,15 @@ setup(
+         "azure-core-tracing-opentelemetry~=1.0.0b11",
+         "azure-monitor-opentelemetry-exporter~=1.0.0b59",
+         "opentelemetry-sdk~=1.45.1",
+-        "opentelemetry-instrumentation-django>=0.66b1,<0.67b0",
+-        "opentelemetry-instrumentation-fastapi>=0.66b1,<0.67b0",
+-        "opentelemetry-instrumentation-flask>=0.66b1,<0.67b0",
+-        "opentelemetry-instrumentation-psycopg2>=0.66b1,<0.67b0",
+-        "opentelemetry-instrumentation-requests>=0.66b1,<0.67b0",
+-        "opentelemetry-instrumentation-urllib>=0.66b1,<0.67b0",
+-        "opentelemetry-instrumentation-urllib3>=0.66b1,<0.67b0",
+-        "opentelemetry-instrumentation-logging>=0.66b1,<0.67b0",
+-        "opentelemetry-instrumentation-httpx>=0.66b1,<0.67b0",
++        "opentelemetry-instrumentation-django>=0.66b1,<0.68b0",
++        "opentelemetry-instrumentation-fastapi>=0.66b1,<0.68b0",
++        "opentelemetry-instrumentation-flask>=0.66b1,<0.68b0",
++        "opentelemetry-instrumentation-psycopg2>=0.66b1,<0.68b0",
++        "opentelemetry-instrumentation-requests>=0.66b1,<0.68b0",
++        "opentelemetry-instrumentation-urllib>=0.66b1,<0.68b0",
++        "opentelemetry-instrumentation-urllib3>=0.66b1,<0.68b0",
++        "opentelemetry-instrumentation-logging>=0.66b1,<0.68b0",
++        "opentelemetry-instrumentation-httpx>=0.66b1,<0.68b0",
+         "opentelemetry-resource-detector-azure<1.0.0,>=0.3.0",
+     ],
+     entry_points={

@@ -1,5 +1,5 @@
 PORTNAME=	baikal
-PORTVERSION=	0.11.1
+PORTVERSION=	0.13.0
 PORTREVISION=	0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/fruux/Baikal/releases/download/${PORTVERSION}/
@@ -9,7 +9,7 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	Lightweight CalDAV/CardDAV server
 WWW=		https://sabre.io/baikal/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		php:web,flavors zip

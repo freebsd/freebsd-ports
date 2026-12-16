@@ -1,6 +1,6 @@
 PORTNAME=	cimg
 DISTVERSIONPREFIX=	v.
-DISTVERSION=	4.0.5
+DISTVERSION=	4.1.1
 PORTEPOCH=	3
 CATEGORIES=	graphics devel
 
@@ -8,20 +8,18 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	C++ Template Image Processing Library
 WWW=		https://cimg.eu/
 
-LICENSE=	CeCILL_C CeCILL
+LICENSE=	CECILL-C CECILL-2.0
 LICENSE_COMB=	dual
-LICENSE_NAME_CeCILL_C=	CeCILL-C
-LICENSE_NAME_CeCILL=	CeCILL
-LICENSE_FILE_CeCILL_C=	${WRKSRC}/Licence_CeCILL-C_V1-en.txt
-LICENSE_FILE_CeCILL=	${WRKSRC}/Licence_CeCILL_V2-en.txt
-LICENSE_PERMS_CeCILL_C=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
-LICENSE_PERMS_CeCILL=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
+LICENSE_FILE_CECILL-C=	${WRKSRC}/Licence_CeCILL-C_V1-en.txt
+LICENSE_FILE_CECILL-2.0=${WRKSRC}/Licence_CeCILL_V2-en.txt
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	GreycLab
 GH_PROJECT=	CImg
 
 BUILD_WRKSRC=	${WRKSRC}/examples
+
+USES=		cpe
 
 OPTIONS_DEFINE=	DOCS EXAMPLES
 

@@ -183,7 +183,7 @@ PHP_VER=	${FLAVOR:S/^php//}
 # When adding a version, please keep the comment in
 # Mk/bsd.default-versions.mk in sync.
 .    if ${PHP_VER} == 86
-PHP_EXT_DIR=   20250926
+PHP_EXT_DIR=   20261112
 PHP_EXT_INC=    hash json opcache openssl pcre random spl
 .    elif ${PHP_VER} == 85
 PHP_EXT_DIR=   20250925
@@ -199,8 +199,8 @@ PHP_EXT_DIR=   20220829
 PHP_EXT_INC=    hash json openssl pcre random spl
 .    else
 # (rene) default to DEFAULT_VERSIONS
-PHP_EXT_DIR=   20240924
-PHP_EXT_INC=    hash json openssl pcre random spl
+PHP_EXT_DIR=   20250925
+PHP_EXT_INC=    hash json opcache openssl pcre random spl
 .    endif
 
 # Try to figure out what the PHP_EXT_DIR should be WRT the
@@ -423,8 +423,10 @@ imap_DEPENDS=	mail/pecl-imap@${PHP_FLAVOR}
 intl_DEPENDS=	devel/php${PHP_VER}-intl
 ldap_DEPENDS=	net/php${PHP_VER}-ldap
 mbstring_DEPENDS=	converters/php${PHP_VER}-mbstring
-mcrypt_DEPENDS=	security/pecl-mcrypt@${PHP_FLAVOR}
-memcache_DEPENDS=	databases/pecl-memcache@${PHP_FLAVOR}
+.    if ${PHP_VER} <= 85
+mcrypt_DEPENDS=	security/php-mcrypt@${PHP_FLAVOR}
+.    endif
+memcache_DEPENDS=	databases/php-memcache@${PHP_FLAVOR}
 memcached_DEPENDS=	databases/pecl-memcached@${PHP_FLAVOR}
 mysqli_DEPENDS=	databases/php${PHP_VER}-mysqli
 odbc_DEPENDS=	databases/php${PHP_VER}-odbc
@@ -449,7 +451,7 @@ pspell_DEPENDS=	textproc/php-pspell@${PHP_FLAVOR}
 .    endif
 radius_DEPENDS=	net/pecl-radius@${PHP_FLAVOR}
 readline_DEPENDS=	devel/php${PHP_VER}-readline
-redis_DEPENDS=	databases/pecl-redis@${PHP_FLAVOR}
+redis_DEPENDS=	databases/php-redis@${PHP_FLAVOR}
 session_DEPENDS=www/php${PHP_VER}-session
 shmop_DEPENDS=	devel/php${PHP_VER}-shmop
 simplexml_DEPENDS=	textproc/php${PHP_VER}-simplexml

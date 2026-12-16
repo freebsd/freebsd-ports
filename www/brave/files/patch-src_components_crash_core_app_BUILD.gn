@@ -1,0 +1,43 @@
+--- src/components/crash/core/app/BUILD.gn.orig	2026-11-02 23:22:33 UTC
++++ src/components/crash/core/app/BUILD.gn
+@@ -115,6 +115,10 @@ static_library("app") {
+     ]
+   }
+ 
++  if (is_bsd) {
++    sources -= [ "crashpad.cc" ]
++  }
++
+   defines = [ "CRASH_IMPLEMENTATION" ]
+ 
+   public_deps = [ ":lib" ]
+@@ -131,7 +135,7 @@ static_library("app") {
+     "//third_party/crashpad/crashpad/util",
+   ]
+ 
+-  if (is_linux || is_chromeos) {
++  if ((is_linux || is_chromeos) && !is_bsd) {
+     sources += [ "crashpad_linux.cc" ]
+     data_deps = [ ":chrome_crashpad_handler" ]
+   }
+@@ -156,7 +160,7 @@ static_library("app") {
+     deps += [ ":shared_memory_user_stream_args" ]
+   }
+ 
+-  if (is_android || is_linux || is_chromeos) {
++  if ((is_android || is_linux || is_chromeos) && !is_bsd) {
+     deps += [
+       "//base:base_static",
+       "//components/crash/core/common",
+@@ -291,11 +295,6 @@ if (is_mac || is_android || is_linux ||
+   executable("chrome_crashpad_handler") {
+     sources = [ "chrome_crashpad_handler.cc" ]
+ 
+-    deps = [
+-      ":crashpad_handler_main",
+-      "//third_party/crashpad/crashpad/handler",
+-    ]
+-
+     if (is_mac && (is_component_build || is_asan || is_ubsan_any)) {
+       ldflags = [
+         # The handler is in Chromium.app/Contents/Frameworks/Chromium

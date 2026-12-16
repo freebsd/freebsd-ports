@@ -1,16 +1,17 @@
 # pkg-help formatted with fmt 59 63
 
 PORTNAME=	bind
-DISTVERSION=	9.21.25
+DISTVERSION=	9.21.28
 .if defined(BIND_TOOLS_SLAVE)
 # dns/bind-tools here
-PORTREVISION=	0
+PORTREVISION=	1
 .else
 # XXX: correct version
 # dns/bind9xx here
-PORTREVISION=	0
+PORTREVISION=	1
 .endif
 CATEGORIES=	dns net
+CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
 MASTER_SITES=	ISC/bind9/${DISTVERSION}
 .if defined(BIND_TOOLS_SLAVE)
 PKGNAMESUFFIX=	-tools
@@ -32,20 +33,19 @@ WWW=		https://www.isc.org/bind/
 # DEPRECATED=	End of life, please migrate to a newer version of BIND9
 # EXPIRATION_DATE=	XXX-12-31
 
-LICENSE=	MPL20
+LICENSE=	MPL-2.0
 LICENSE_FILE=	${WRKSRC}/COPYRIGHT
 
-LIB_DEPENDS=	libnghttp2.so:www/libnghttp2 \
+LIB_DEPENDS=	liblmdb0.so:databases/lmdb0 \
+		libnghttp2.so:www/libnghttp2 \
 		liburcu.so:sysutils/liburcu \
-		libuv.so:devel/libuv \
-		liblmdb.so:databases/lmdb0
+		libuv.so:devel/libuv
 
 .if !defined(BIND_TOOLS_SLAVE)
 RUN_DEPENDS=	bind-tools>0:dns/bind-tools
 .endif
 
-USES=		compiler:c11 cpe gnome libedit meson perl5 pkgconfig \
-		ssl tar:xz
+USES=		compiler:c11 cpe gnome libedit meson perl5 pkgconfig ssl tar:xz
 
 CPE_VENDOR=	isc
 CPE_VERSION=	${DISTVERSION:C/-.*//}
@@ -87,7 +87,7 @@ SUB_FILES=	named.conf pkg-message
 PORTDOCS=	*
 .endif # BIND_TOOLS_SLAVE
 
-OPTIONS_DEFINE=		DNSTAP DOCS GEOIP IDN OVERRIDECACHE QUERYTRACE \
+OPTIONS_DEFINE=		DNSTAP DOCS GEOIP IDN QUERYTRACE \
 			START_LATE
 OPTIONS_DEFAULT=	DNSTAP ${${OSREL:R} < 15:?GSSAPI_NONE:GSSAPI_BASE} IDN \
 			STATS_JSON STATS_XML
@@ -99,7 +99,7 @@ OPTIONS_SINGLE=		GSSAPI
 OPTIONS_SINGLE_GSSAPI=	GSSAPI_BASE GSSAPI_HEIMDAL GSSAPI_MIT GSSAPI_NONE
 
 .if defined(BIND_TOOLS_SLAVE)
-OPTIONS_EXCLUDE=	DOCS GEOIP OVERRIDECACHE QUERYTRACE START_LATE \
+OPTIONS_EXCLUDE=	DOCS GEOIP QUERYTRACE START_LATE \
 			STATS_JSON STATS_XML
 .endif # BIND_TOOLS_SLAVE
 
@@ -110,7 +110,6 @@ GSSAPI_BASE_DESC=	Using ${${OSREL:R} < 15:?Heimdal in base (nsupdate is broken):
 GSSAPI_HEIMDAL_DESC=	Using security/heimdal (nsupdate is broken)
 GSSAPI_MIT_DESC=	Using security/krb5
 GSSAPI_NONE_DESC=	Disable
-OVERRIDECACHE_DESC=	Use the override-cache patch
 QUERYTRACE_DESC=	Enable the very verbose query tracelogging
 START_LATE_DESC=	Start BIND late in the boot process (see help)
 STATS_DESC=		Statistics channels
@@ -151,8 +150,6 @@ IDN_LIB_DEPENDS=	libidn2.so:dns/libidn2
 IDN_USES=		iconv
 IDN_MESON_ENABLED=	idn
 
-OVERRIDECACHE_EXTRA_PATCHES=	${FILESDIR}/extrapatch-bind-min-override-ttl
-
 QUERYTRACE_MESON_ON=	-Dtrace-logging=query
 
 START_LATE_SUB_LIST=		NAMED_BEFORE="LOGIN" \
@@ -178,7 +175,7 @@ MESON_ARGS+=	-Dcmocka=disabled \
 .endif
 
 .if ${OSREL:R} >= 15 && ${PORT_OPTIONS:MGSSAPI_HEIMDAL}
-BROKEN=	Does not build
+BROKEN=		Does not build
 .endif
 
 .include <bsd.port.pre.mk>
@@ -193,9 +190,7 @@ SUB_LIST+=	ENGINES=${LOCALBASE}/lib/engines
 regen-patches:
 	cd ${.CURDIR} ; \
 		make clean ; \
-		mv files/extrapatch-bind-min-override-ttl files/patch-bind-min-override-ttl ; \
-		make extract do-patch makepatch BATCH= NO_IGNORE= PATCH_DEBUG=yes EXTRA_PATCHES= || : ; \
-		mv files/patch-bind-min-override-ttl files/extrapatch-bind-min-override-ttl
+		make extract do-patch makepatch BATCH= NO_IGNORE= PATCH_DEBUG=yes EXTRA_PATCHES= || : ;
 
 post-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/etc/mtree

@@ -1,5 +1,5 @@
 PORTNAME=	grisbi
-PORTVERSION=	3.90.1
+PORTVERSION=	3.92.1
 CATEGORIES=	finance
 MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}%20stable/3.0.x/${PORTVERSION}
 
@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Personal accounting application
 WWW=		https://www.grisbi.org/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 BUILD_DEPENDS=	p5-XML-Parser>0:textproc/p5-XML-Parser
 LIB_DEPENDS=	libofx.so:finance/libofx		\

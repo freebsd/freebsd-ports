@@ -1,0 +1,17 @@
+https://github.com/dotnet/runtime/pull/138440
+
+--- src/runtime/src/libraries/Microsoft.NETCore.Platforms/src/PortableRuntimeIdentifierGraph.json.orig	2026-10-22 19:21:32 UTC
++++ src/runtime/src/libraries/Microsoft.NETCore.Platforms/src/PortableRuntimeIdentifierGraph.json
+@@ -58,6 +58,12 @@
+           "unix-arm64"
+         ]
+       },
++      "freebsd-ppc64le": {
++        "#import": [
++          "freebsd",
++          "unix-ppc64le"
++        ]
++      },
+       "freebsd-x64": {
+         "#import": [
+           "freebsd",

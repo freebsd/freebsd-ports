@@ -1,5 +1,6 @@
 PORTNAME=	gogglesmm
 DISTVERSION=	1.3.1
+PORTREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/gogglesmm/gogglesmm/releases/download/${DISTVERSION}/
 DISTNAME=	${PORTNAME}-full-${DISTVERSION}

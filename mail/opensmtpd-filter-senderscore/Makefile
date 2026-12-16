@@ -1,6 +1,6 @@
 PORTNAME=	opensmtpd-filter-senderscore
 PORTVERSION=	0.1.2
-PORTREVISION=	44
+PORTREVISION=	48
 CATEGORIES=	mail
 
 MAINTAINER=	manu@FreeBSD.Org

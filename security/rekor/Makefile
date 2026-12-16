@@ -1,6 +1,6 @@
 PORTNAME=	rekor
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.5.4
+DISTVERSION=	1.6.5
 PORTREVISION=	1
 CATEGORIES=	security
 
@@ -8,7 +8,7 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Software Supply Chain Transparency Log ${${FLAVOR}_COMMENT}
 WWW=		https://www.sigstore.dev/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 FLAVORS=	client server
@@ -46,7 +46,7 @@ USERS=		${PORTNAME}
 GROUPS=		${PORTNAME}
 .endif
 
-GIT_HASH=	a36bd716fd0d81c314092718f37b53dc26b2af38
+GIT_HASH=	b8a16476cfba19a2838f237ab4f7be0637bb6175
 
 .include <bsd.port.pre.mk>
 

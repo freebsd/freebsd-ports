@@ -295,6 +295,7 @@ share/man/man1/xfw.1.gz
 %%DATADIR%%/icons/default-theme/minirename.png
 %%DATADIR%%/icons/default-theme/minireplace.png
 %%DATADIR%%/icons/default-theme/minirestore.png
+%%DATADIR%%/icons/default-theme/minireverse.png
 %%DATADIR%%/icons/default-theme/minirevert.png
 %%DATADIR%%/icons/default-theme/minirotateleft.png
 %%DATADIR%%/icons/default-theme/minirotateright.png
@@ -679,6 +680,7 @@ share/man/man1/xfw.1.gz
 %%DATADIR%%/icons/gnome-theme/minirename.png
 %%DATADIR%%/icons/gnome-theme/minireplace.png
 %%DATADIR%%/icons/gnome-theme/minirestore.png
+%%DATADIR%%/icons/gnome-theme/minireverse.png
 %%DATADIR%%/icons/gnome-theme/minirevert.png
 %%DATADIR%%/icons/gnome-theme/minirotateleft.png
 %%DATADIR%%/icons/gnome-theme/minirotateright.png
@@ -1063,6 +1065,7 @@ share/man/man1/xfw.1.gz
 %%DATADIR%%/icons/kde-theme/minirename.png
 %%DATADIR%%/icons/kde-theme/minireplace.png
 %%DATADIR%%/icons/kde-theme/minirestore.png
+%%DATADIR%%/icons/kde-theme/minireverse.png
 %%DATADIR%%/icons/kde-theme/minirevert.png
 %%DATADIR%%/icons/kde-theme/minirotateleft.png
 %%DATADIR%%/icons/kde-theme/minirotateright.png
@@ -1451,6 +1454,7 @@ share/man/man1/xfw.1.gz
 %%DATADIR%%/icons/xfce-theme/minirename.png
 %%DATADIR%%/icons/xfce-theme/minireplace.png
 %%DATADIR%%/icons/xfce-theme/minirestore.png
+%%DATADIR%%/icons/xfce-theme/minireverse.png
 %%DATADIR%%/icons/xfce-theme/minirevert.png
 %%DATADIR%%/icons/xfce-theme/minirotateleft.png
 %%DATADIR%%/icons/xfce-theme/minirotateright.png

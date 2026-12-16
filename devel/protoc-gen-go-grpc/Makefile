@@ -1,7 +1,7 @@
 PORTNAME=	protoc-gen-go-grpc
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.78.0
-PORTREVISION=	13
+PORTREVISION=	17
 CATEGORIES=	devel
 
 MAINTAINER=	bofh@FreeBSD.org
@@ -11,10 +11,13 @@ WWW=		https://github.com/grpc/grpc-go/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go
+USES=		cpe go
 #USES=		go:modules
 #GO_MODULE=	google.golang.org/grpc/cmd/protoc-gen-go-grpc
 USE_GITHUB=	yes
+CPE_PRODUCT=	protobuf
+CPE_TARGET_SW=	go
+CPE_VERSION=	${GH_TUPLE:Mprotocolbuffers\:protobuf-go\:*:C/^[^:]+\:[^:]+\:v([^:]+)\:.*/\1/}
 GH_ACCOUNT=	grpc
 GH_PROJECT=	grpc-go
 GH_TAGNAME=	3d0dd1e

@@ -1,0 +1,9 @@
+The Edinburgh Speech Tools Library is a collection of C++ classes,
+functions and related programs for manipulating the sorts of objects
+used in speech processing: waveforms, parameter files (LPC, cepstra,
+F0), linguistic structures (utterances, relations, items) and
+grammars.  It also includes a Scheme interpreter (CSTR's fork of
+SIOD), a CART tree builder (wagon), n-gram and WFST tools, and
+audio output support.
+
+The library is the foundation of the Festival Speech Synthesis System.

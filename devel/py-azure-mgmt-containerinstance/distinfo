@@ -1,3 +1,3 @@
-TIMESTAMP = 1782966278
-SHA256 (azure_mgmt_containerinstance-10.2.0b2.tar.gz) = 230eebb93575ffc672d8b108836ec8b1c2cc31b0ef51140f3893d1118bf0f6d2
-SIZE (azure_mgmt_containerinstance-10.2.0b2.tar.gz) = 111096
+TIMESTAMP = 1797168216
+SHA256 (azure_mgmt_containerinstance-12.0.0.tar.gz) = 95d2bc2de6919b23d4fbc33fa5665759b010ea0bb550eb95d08b1eeb80d9591e
+SIZE (azure_mgmt_containerinstance-12.0.0.tar.gz) = 142917

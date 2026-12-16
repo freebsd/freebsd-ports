@@ -1,5 +1,5 @@
 bin/crqt
-share/applications/crqt.desktop
+share/applications/io.gitlab.coolreader_ng.crqt-ng.desktop
 share/crqt/backgrounds/bg_paper1.jpg
 share/crqt/backgrounds/bg_paper1_dark.jpg
 %%NLS%%share/crqt/i18n/crqt_bg.qm
@@ -12,8 +12,13 @@ share/crqt/textures/tx_fabric.jpg
 share/crqt/textures/tx_fabric_dark.jpg
 share/crqt/textures/tx_sand.jpg
 share/crqt/textures/tx_sand_dark.jpg
+share/icons/hicolor/128x128/apps/crqt.png
+share/icons/hicolor/16x16/apps/crqt.png
+share/icons/hicolor/22x22/apps/crqt.png
+share/icons/hicolor/24x24/apps/crqt.png
+share/icons/hicolor/256x256/apps/crqt.png
+share/icons/hicolor/32x32/apps/crqt.png
 share/icons/hicolor/48x48/apps/crqt.png
+share/icons/hicolor/64x64/apps/crqt.png
 share/icons/hicolor/scalable/apps/crqt.svg
-share/metainfo/crqt.appdata.xml
-share/pixmaps/crqt.png
-share/pixmaps/crqt.xpm
+share/metainfo/io.gitlab.coolreader_ng.crqt-ng.metainfo.xml

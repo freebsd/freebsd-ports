@@ -1,0 +1,4 @@
+asyncio-atexit registers callbacks, plain functions or coroutines, that
+run when the current asyncio event loop closes rather than when the
+interpreter exits, so async resources such as connections can be closed
+while their loop still runs.

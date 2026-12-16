@@ -1,8 +1,9 @@
 PORTNAME=	vkquake
-DISTVERSION=	1.35.0
+DISTVERSION=	1.37.0
+PORTREVISION=	1
 CATEGORIES=	games
 
-MAINTAINER=	seafork@disroot.org
+MAINTAINER=	ziaee@FreeBSD.org
 COMMENT=	Vulkan Quake port based on QuakeSpasm
 WWW=		https://github.com/Novum/vkQuake
 

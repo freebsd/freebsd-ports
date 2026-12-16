@@ -1,15 +1,15 @@
---- chrome/browser/ui/views/profiles/first_run_flow_controller.cc.orig	2026-08-13 07:41:05 UTC
+--- chrome/browser/ui/views/profiles/first_run_flow_controller.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/views/profiles/first_run_flow_controller.cc
-@@ -87,7 +87,7 @@
+@@ -88,7 +88,7 @@
  #include "chrome/installer/util/shell_util.h"
  #endif
  
 -#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  #include "base/check_deref.h"
+ #include "base/i18n/language_tag.h"
  #include "chrome/browser/browser_process.h"
- #include "chrome/browser/global_features.h"
-@@ -1164,7 +1164,7 @@ bool FirstRunFlowController::AreEffectsEnabled() const
+@@ -1194,7 +1194,7 @@ void FirstRunFlowController::MaybeTriggerHatsSurvey() 
  }
  
  void FirstRunFlowController::MaybeTriggerHatsSurvey() {

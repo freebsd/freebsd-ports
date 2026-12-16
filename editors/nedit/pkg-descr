@@ -9,4 +9,5 @@ mouse-based editing!
 
 This port requires a Motif library to build and run.  It is
 recommended that you use OpenMotif as Nedit has font aliasing
-issues when using LessTif.
+issues when using LessTif or Thentenaar Motif. When using LessTif or
+Thentenaar Motif the -font command line argument must be specified.

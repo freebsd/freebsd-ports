@@ -7,7 +7,7 @@ COMMENT=	Tools based on KDE Frameworks to better interact with the system
 
 LIB_DEPENDS=	libxkbcommon.so:x11/libxkbcommon
 
-USES=		cmake desktop-file-utils gettext gl kde:6 qt:6 tar:xz xorg
+USES=		cmake cpe desktop-file-utils gettext gl kde:6 qt:6 tar:xz xorg
 USE_GL=		gl opengl
 USE_XORG=	x11
 USE_KDE=	colorscheme completion config configwidgets coreaddons \
@@ -15,5 +15,6 @@ USE_KDE=	colorscheme completion config configwidgets coreaddons \
 		pty service solid widgetsaddons windowsystem xmlgui \
 		ecm:build
 USE_QT=		base declarative svg
+CPE_VENDOR=	kde
 
 .include <bsd.port.mk>

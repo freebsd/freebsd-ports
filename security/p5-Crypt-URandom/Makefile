@@ -1,7 +1,8 @@
 PORTNAME=	Crypt-URandom
-PORTVERSION=	0.54
+DISTVERSION=	0.55
 CATEGORIES=	security perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:DDICK
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	perl@FreeBSD.org
@@ -14,7 +15,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 TEST_DEPENDS=	p5-Test-Pod>=1.14:devel/p5-Test-Pod
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	ddick
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 post-install:

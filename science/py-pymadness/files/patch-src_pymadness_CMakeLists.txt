@@ -1,0 +1,20 @@
+--- src/pymadness/CMakeLists.txt.orig	2026-12-14 21:51:25 UTC
++++ src/pymadness/CMakeLists.txt
+@@ -18,10 +18,13 @@ target_include_directories(_pymadness PRIVATE
+     ${PROJECT_BINARY_DIR}/src
+ )
+ 
+-# Install the compiled extension next to the Python package
+-install(TARGETS _pymadness
+-    LIBRARY DESTINATION "${MADNESS_INSTALL_LIBDIR}/pymadness"
+-    COMPONENT python)
++# Copy the compiled extension next to the pure-Python package source so
++# scikit-build-core includes it in the wheel.
++add_custom_command(TARGET _pymadness POST_BUILD
++    COMMAND ${CMAKE_COMMAND} -E copy
++            "$<TARGET_FILE:_pymadness>"
++            "${CMAKE_CURRENT_SOURCE_DIR}/src/pymadness/$<TARGET_FILE_NAME:_pymadness>"
++    COMMENT "Copying _pymadness extension into the Python package")
+ 
+ # Install the pure-Python package
+ install(DIRECTORY src/pymadness/

@@ -1,0 +1,15 @@
+--- external/dynarmic/externals/xbyak/CMakeLists.txt.orig	2026-11-26 12:00:00 UTC
++++ external/dynarmic/externals/xbyak/CMakeLists.txt
+@@ -14,6 +14,7 @@ target_include_directories(
+ 	"$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
+ )
+ 
++if(${CMAKE_PROJECT_NAME} STREQUAL ${PROJECT_NAME})
+ install(
+ 	TARGETS ${PROJECT_NAME}
+ 	EXPORT ${PROJECT_NAME}-targets
+@@ -49,3 +50,4 @@ install(
+ 	FILES ${headers}
+ 	DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/xbyak
+ )
++endif()

@@ -1,3 +1,3 @@
-TIMESTAMP = 1787834306
-SHA256 (google_cloud_pubsub-2.39.2.tar.gz) = 934a3ab7496a6da09cd97d866bef3e47092e904688a66f60750895a7484bd585
-SIZE (google_cloud_pubsub-2.39.2.tar.gz) = 403181
+TIMESTAMP = 1796565445
+SHA256 (google_cloud_pubsub-2.44.0.tar.gz) = cc59c9a33188cbd97572c7e3b0a095217dd42756b7739cc18f9fa1f14ad79f2c
+SIZE (google_cloud_pubsub-2.44.0.tar.gz) = 398822

@@ -1,3 +1,9 @@
-TIMESTAMP = 1488977359
+TIMESTAMP = 1796342618
 SHA256 (hts_engine_API-1.10.tar.gz) = e2132be5860d8fb4a460be766454cfd7c3e21cf67b509c48e1804feab14968f7
 SIZE (hts_engine_API-1.10.tar.gz) = 169852
+SHA256 (htsengine-1.10-7-hts_engine.1) = 8e6e83ea8b728bee4790a6d3ce94d2938509441efdc54f4133d54a73e017748b
+SIZE (htsengine-1.10-7-hts_engine.1) = 2898
+SHA256 (msd-self-comparison.diff) = 6ac5b88e0658d168d8bfa5d751c3761502f94a06e376c9c554e0dd5f9f8ee3de
+SIZE (msd-self-comparison.diff) = 599
+SHA256 (hts_engine-1.10-musl.patch) = f769864f0aeaa60173f7602a81c0ace623fc7b8a42155e276c80cff1b1ddb5a2
+SIZE (hts_engine-1.10-musl.patch) = 835

@@ -1,7 +1,7 @@
 PORTNAME=	yubioath-desktop
 DISTVERSIONPREFIX=	yubioath-desktop-
 DISTVERSION=	5.0.4
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	security
 
 MAINTAINER=	daniel@shafer.cc
@@ -11,8 +11,11 @@ WWW=		https://developers.yubico.com/yubioath-desktop/
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/COPYING
 
+DEPRECATED=		Depends on unsupported Qt 5, upstream rewrote it in Flutter
+EXPIRATION_DATE=	2027-04-01
+
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}yubikey-manager>=0.7.0:security/py-yubikey-manager@${PY_FLAVOR} \
-		pyotherside-qt5>0:devel/pyotherside-qt5 \
+		pyotherside-qt5>0:devel/pyotherside@qt5 \
 		RSA_SecurID_getpasswd:devel/libccid \
 		libffi>0:devel/libffi \
 		pcscd:devel/pcsc-lite \

@@ -12,7 +12,10 @@ WWW=		https://metacpan.org/release/Net-CIDR-Set
 LICENSE=	GPLv2 ART20
 LICENSE_COMB=	dual
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	rrwo
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	modbuild
 
 .include <bsd.port.mk>

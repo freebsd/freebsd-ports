@@ -1,6 +1,7 @@
 PORTNAME=	fossil
 DISTVERSIONPREFIX=	src-
 DISTVERSION=	2.28
+PORTREVISION=	1
 PORTEPOCH=	2
 CATEGORIES=	devel www
 MASTER_SITES=	https://fossil-scm.org/home/tarball/version-${DISTVERSION}/
@@ -9,7 +10,7 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	DSCM with built-in wiki, http interface and server, tickets database
 WWW=		https://fossil-scm.org/
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause-Views
 LICENSE_FILE=	${WRKSRC}/COPYRIGHT-BSD2.txt
 
 USES=		cpe ssl

@@ -1,6 +1,6 @@
 PORTNAME=	UCD
 PORTVERSION=	18.0.0 # must sync with deskutils/gucharmap
-PORTREVISION=	1
+PORTREVISION=	2
 PORTEPOCH=	2
 CATEGORIES=	textproc
 MASTER_SITES=	https://www.unicode.org/Public/${PORTVERSION}/${PORTNAME:tl}/:src	\
@@ -14,10 +14,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Unicode Character Database
 WWW=		https://unicode.org/ucd/
 
-LICENSE=	Unicode_License_Agreement
-LICENSE_NAME=	Unicode License Agreement
+LICENSE=	Unicode-3.0
 LICENSE_FILE=	${_DISTDIR}/LICENSE
-LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 OPTIONS_DEFINE=	HAN
 OPTIONS_DEFAULT=HAN

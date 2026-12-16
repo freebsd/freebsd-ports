@@ -1,5 +1,5 @@
 PORTNAME=	anvil
-PORTVERSION=	0.0.20
+PORTVERSION=	0.0.21
 CATEGORIES=	sysutils
 
 MAINTAINER=	dvl@FreeBSD.org
@@ -18,9 +18,11 @@ SUB_FILES+=	cert-shifter.conf.sample cert-puller.conf.sample pkg-install pkg-mes
 
 NO_BUILD=	yes
 
+OPTIONS_DEFINE=	EXAMPLES
+OPTIONS_DEFAULT=	EXAMPLES FETCH
+
 OPTIONS_SINGLE=	SG1
 OPTIONS_SINGLE_SG1=	FETCH CURL WGET
-OPTIONS_DEFAULT=	FETCH
 FETCH_DESC=	Use fetch
 CURL_DESC=	Use curl, not fetch
 WGET_DESC=	Use wget, not fetch
@@ -39,5 +41,9 @@ do-install:
 	${INSTALL_DATA}   ${WRKDIR}/cert-puller.conf.sample  ${STAGEDIR}${ETCDIR}
 	${INSTALL_SCRIPT} ${WRKSRC}/cert-shifter ${STAGEDIR}${PREFIX}/bin
 	${INSTALL_SCRIPT} ${WRKSRC}/cert-puller  ${STAGEDIR}${PREFIX}/bin
+
+do-install-EXAMPLES-on:
+	${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
+	${INSTALL_DATA} ${WRKSRC}/anvil.cron ${STAGEDIR}${EXAMPLESDIR}
 
 .include <bsd.port.mk>

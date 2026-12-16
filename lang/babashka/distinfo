@@ -1,5 +1,5 @@
-TIMESTAMP = 1788297372
-SHA256 (babashka-1.13.220-linux-aarch64-static.tar.gz) = 0efd6ef36b93ea2f0ae6ebf9d1bcd1a66167c2f41c17e990659aa067654437e8
-SIZE (babashka-1.13.220-linux-aarch64-static.tar.gz) = 28271754
-SHA256 (babashka-1.13.220-linux-amd64.tar.gz) = 5211ebf6267be2dbbf4857611cb01331b865bf6b0a8c9bc500c83a816df1a769
-SIZE (babashka-1.13.220-linux-amd64.tar.gz) = 28422008
+TIMESTAMP = 1797249646
+SHA256 (babashka-1.13.231-linux-aarch64-static.tar.gz) = e8aec8434509c49bc9b608f674a859cbb479ba62e92e70d73016068bfce377a2
+SIZE (babashka-1.13.231-linux-aarch64-static.tar.gz) = 28839788
+SHA256 (babashka-1.13.231-linux-amd64.tar.gz) = 3d9e36a6154491ee47d49c57a7e30e23c21e75475c407fbef091ae96ed40a4c7
+SIZE (babashka-1.13.231-linux-amd64.tar.gz) = 28893519

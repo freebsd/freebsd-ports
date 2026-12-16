@@ -1,0 +1,3 @@
+Mautrix-signal is a Matrix-Signal puppeting bridge, which means it runs
+along a Matrix server and relays messages between a Signal account and a
+Matrix account.

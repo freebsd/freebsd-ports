@@ -1,5 +1,5 @@
 PORTNAME=	cbor
-PORTVERSION=	0.5.9.8
+PORTVERSION=	0.6.2.2
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -7,7 +7,7 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Library for CBOR binary object representation
 WWW=		https://cbor.io/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 USES=		gem
 

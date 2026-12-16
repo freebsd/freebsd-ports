@@ -1,5 +1,5 @@
 PORTNAME=	google-cloud-bigtable
-PORTVERSION=	2.44.0
+PORTVERSION=	2.52.0
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -7,7 +7,7 @@ DISTNAME=	google_cloud_bigtable-${PORTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Google Cloud Bigtable API client library
-WWW=		https://cloud.google.com/python/docs/reference/bigtable/latest \
+WWW=		https://docs.cloud.google.com/python/docs/reference/bigtable/latest \
 		https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-bigtable \
 		https://github.com/googleapis/google-cloud-python
 

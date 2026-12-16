@@ -1,0 +1,9 @@
+TIMESTAMP = 1796735508
+SHA256 (worldmonitor-buildkit-2.11.11.tar.xz) = 2def48708460c5a97de8a6de82844ca4708853c876ca62e2e2b4602b7041c9d8
+SIZE (worldmonitor-buildkit-2.11.11.tar.xz) = 246299744
+SHA256 (worldmonitor-redis-rest-2.11.11.tar.xz) = 92127a64f3b97b56060863aabdd95f102ed1eb06c6311c354941e254b8cfce12
+SIZE (worldmonitor-redis-rest-2.11.11.tar.xz) = 139300
+SHA256 (worldmonitor-seed-2.11.11.tar.xz) = 7b10f103981f4909f83bec47e9b56ec38e6ade95c9164066ad227dea45f40785
+SIZE (worldmonitor-seed-2.11.11.tar.xz) = 14153232
+SHA256 (koala73-worldmonitor-v2.11.11_GH0.tar.gz) = 7838c4b5ed4e4275ab3892697b41560836b3674a456f8ae126ff32f045cc02d4
+SIZE (koala73-worldmonitor-v2.11.11_GH0.tar.gz) = 77957243

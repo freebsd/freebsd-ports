@@ -1,0 +1,14 @@
+[
+{ type: install
+  message: <<EOM
+This package contains the sources of the uploadprogress module only.  It does
+not install a loadable module.
+
+The module itself is built by the nginx ports.  To use uploadprogress, build
+www/nginx, www/nginx-devel or www/freenginx with the HTTP_UPLOAD_PROGRESS
+option enabled.  Those ports pick the sources up from
+%%PREFIX%%/share/nginx/modules/nginx-module-upload-progress and produce
+ngx_http_uploadprogress_module.so.
+EOM
+}
+]

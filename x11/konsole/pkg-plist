@@ -6,6 +6,7 @@ lib/libkonsoleprivate.so.%%KDE_APPLICATIONS_VERSION%%
 %%QT_PLUGINDIR%%/konsoleplugins/konsole_quickcommandsplugin.so
 %%QT_PLUGINDIR%%/konsoleplugins/konsole_sshmanagerplugin.so
 share/applications/org.kde.konsole.desktop
+share/config.kcfg/konsole.kcfg
 share/kglobalaccel/org.kde.konsole.desktop
 share/kio/servicemenus/konsolerun.desktop
 share/knotifications6/konsole.notifyrc

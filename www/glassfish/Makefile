@@ -1,5 +1,5 @@
 PORTNAME=	glassfish
-DISTVERSION=	8.0.3
+DISTVERSION=	8.0.5
 CATEGORIES=	www java
 MASTER_SITES=	ECLIPSE/ee4j/${PORTNAME}
 PKGNAMEPREFIX=	eclipse-
@@ -10,7 +10,8 @@ WWW=		https://projects.eclipse.org/projects/ee4j.glassfish
 
 LICENSE=	EPL
 
-USES=		java zip
+USES=		cpe java zip
+CPE_VENDOR=	eclipse
 JAVA_VERSION=	21+
 USE_RC_SUBR=	${PORTNAME}
 

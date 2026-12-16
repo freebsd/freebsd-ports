@@ -1,0 +1,29 @@
+error[E0308]: `match` arms have incompatible types
+   --> cargo-crates/wasmtime-wasi-51.0.0/src/filesystem/primitives/unix/mod.rs:237:34
+    |
+235 | /         match self {
+236 | |             Metadata::Std(m) => m.ino(),
+    | |                                 ------- this is found to be of type `u64`
+237 | |             Metadata::Stat(m) => m.st_ino,
+    | |                                  ^^^^^^^^ expected `u64`, found `u32`
+238 | |             #[cfg(target_os = "linux")]
+239 | |             Metadata::Statx(m) => m.stx_ino,
+240 | |         }
+    | |_________- `match` arms have incompatible types
+    |
+help: you can convert a `u32` to a `u64`
+    |
+237 |             Metadata::Stat(m) => m.st_ino.into(),
+    |                                          +++++++
+
+--- cargo-crates/wasmtime-wasi-51.0.0/src/filesystem/primitives/unix/mod.rs.orig	2006-07-24 01:21:28 UTC
++++ cargo-crates/wasmtime-wasi-51.0.0/src/filesystem/primitives/unix/mod.rs
+@@ -234,7 +234,7 @@ impl Metadata {
+     pub fn ino(&self) -> u64 {
+         match self {
+             Metadata::Std(m) => m.ino(),
+-            Metadata::Stat(m) => m.st_ino,
++            Metadata::Stat(m) => m.st_ino.into(),
+             #[cfg(target_os = "linux")]
+             Metadata::Statx(m) => m.stx_ino,
+         }

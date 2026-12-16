@@ -11,7 +11,8 @@ WWW=		https://github.com/bareos/bareos
 
 LICENSE=	AGPLv3
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	autoplist distutils
+CPE_PRODUCT=	bareos
 
 .include <bsd.port.mk>

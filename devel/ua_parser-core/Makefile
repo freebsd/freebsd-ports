@@ -22,4 +22,9 @@ do-install:
 	${MKDIR} ${STAGEDIR}${DATADIR}
 	${INSTALL_DATA} ${WRKSRC}/regexes.yaml ${STAGEDIR}${DATADIR}
 
+USES+=		cpe
+CPE_VENDOR=	uap-core_project
+CPE_PRODUCT=	uap-core
+CPE_TARGET_SW=	node.js
+
 .include <bsd.port.mk>

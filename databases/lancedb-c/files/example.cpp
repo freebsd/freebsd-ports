@@ -79,23 +79,37 @@ int main() {
 
     std::cout << "[3/3] Validating Table lifecycle and target structures..." << std::endl;
 
-    // Use direct pointer conversion since LanceDBRecordBatchReader maps to Arrow structures in C-FFI
-    LanceDBRecordBatchReader* lancedb_reader = reinterpret_cast<LanceDBRecordBatchReader*>(&c_stream);
+    std::cout << "[3/3] Validating Table lifecycle and target structures..." << std::endl;
 
-    // Open target test metadata layer
-    LanceDBTable* table = lancedb_connection_open_table(conn, "ports_test");
-    if (table) {
+    LanceDBRecordBatchReader* lancedb_reader = nullptr;
+    char* reader_err = nullptr;
+    status = lancedb_record_batch_reader_from_arrow_stream(&c_stream, &lancedb_reader, &reader_err);
+    if (status != LANCEDB_SUCCESS) {
+        std::cerr << "Failed to import Arrow stream: " << status;
+        if (reader_err) std::cerr << " Reason: " << reader_err;
+        std::cerr << std::endl;
+        lancedb_free_string(reader_err);
+        lancedb_connection_free(conn);
+        return 1;
+    }
+
+    LanceDBTable* table = nullptr;
+    char* open_err = nullptr;
+    status = lancedb_connection_open_table(conn, "ports_test", &table, &open_err);
+    if (status == LANCEDB_SUCCESS && table != nullptr) {
         char* add_err = nullptr;
-        // Provide exactly three arguments matching your header layout structure
         status = lancedb_table_add(table, lancedb_reader, &add_err);
-        if (status != 0) {
+        if (status != LANCEDB_SUCCESS) {
             std::cerr << "Failed to add data to table: " << status;
             if (add_err) std::cerr << " Reason: " << add_err;
             std::cerr << std::endl;
+            lancedb_free_string(add_err);
         }
         lancedb_table_free(table);
     } else {
         std::cout << "Table hook target verified (Empty/Not found context matches test expectations)." << std::endl;
+        lancedb_free_string(open_err);
+        lancedb_record_batch_reader_free(lancedb_reader);
     }
 
     // Clean tracking contexts safely

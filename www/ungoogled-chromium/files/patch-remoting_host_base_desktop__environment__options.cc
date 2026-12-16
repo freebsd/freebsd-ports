@@ -1,6 +1,6 @@
---- remoting/host/base/desktop_environment_options.cc.orig	2026-08-13 07:41:05 UTC
+--- remoting/host/base/desktop_environment_options.cc.orig	2026-12-02 00:03:02 UTC
 +++ remoting/host/base/desktop_environment_options.cc
-@@ -117,7 +117,7 @@ bool DesktopEnvironmentOptions::capture_video_on_dedic
+@@ -125,7 +125,7 @@ bool DesktopEnvironmentOptions::capture_video_on_dedic
    // TODO(joedow): Determine whether we can migrate additional platforms to
    // using the DesktopCaptureWrapper instead of the DesktopCaptureProxy. Then
    // clean up DesktopCapturerProxy::Core::CreateCapturer().

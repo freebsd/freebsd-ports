@@ -1,0 +1,16 @@
+hax is a minimalist, terminal-native coding agent written in C. It is a single
+native binary with a small dependency set: it starts instantly and uses only a
+few megabytes of memory.
+
+Local models are first-class: hax auto-discovers the model and runtime
+capabilities, with no provider configuration needed. Hosted providers are also
+supported: OpenAI, Anthropic, Codex via a ChatGPT subscription, OpenRouter,
+OpenCode Zen/Go, DeepSeek, and custom endpoints.
+
+The interactive REPL streams Markdown and live tool output reflowed for the
+terminal without taking it over, records resumable sessions, and offers an
+inspectable transcript view. One-shot mode (-p) keeps stdout clean for
+scripting. hax composes with other Unix tools through subprocesses instead of
+plugins, and follows XDG paths for its configuration and session files.
+
+Optionally install textproc/fzf to enable interactive @file completion.

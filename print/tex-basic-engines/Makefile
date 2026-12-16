@@ -12,8 +12,11 @@ WWW=		https://tug.org/texlive/
 
 LIB_DEPENDS=	libpng.so:graphics/png
 
-USES=		libtool localbase pkgconfig tar:xz tex
+USES=		cpe libtool localbase pkgconfig tar:xz tex
 USE_TEX=	kpathsea web2c
+CPE_VENDOR=	tug
+CPE_PRODUCT=	texlive
+CPE_VERSION=	${TEXLIVE_YEAR}
 
 GNU_CONFIGURE=		yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
@@ -36,9 +39,9 @@ EXTRACT_FILES=	build-aux libs/xpdf texk/web2c
 
 WRKSRC=		${WRKDIR}/${DISTNAME}/texk/web2c
 
-EXCLUDE_ENGINES=	aleph eptex euptex hitex latex luahbtex luajithbtex  \
+EXCLUDE_ENGINES=	aleph euptex hitex latex luahbtex luajithbtex  \
 			luajittex luatex mf-nowin mf mflua mfluajit mp \
-			otangle pmp ptex synctex texprof upmp uptex \
+			otangle pmp synctex texprof upmp uptex \
 			web2c web-progs web2c xetex
 
 post-extract:

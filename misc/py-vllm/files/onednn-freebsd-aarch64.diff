@@ -1,0 +1,180 @@
+--- oneDNN-3.13/third_party/xbyak_aarch64/src/util_impl.cpp
++++ oneDNN-3.13/third_party/xbyak_aarch64/src/util_impl.cpp
+@@ -27,6 +27,8 @@
+ 
+ #if defined(__linux__)
+ #include "util_impl_linux.h"
++#elif defined(__FreeBSD__)
++#include "util_impl_freebsd.h"
+ #elif defined(__APPLE__)
+ #include "util_impl_mac.h"
+ #elif defined(_M_ARM64)
+@@ -155,6 +157,8 @@
+ Cpu::Cpu() {
+ #if defined(__linux__)
+   info.reset(new CpuInfoLinux());
++#elif defined(__FreeBSD__)
++  info.reset(new CpuInfoFreeBSD());
+ #elif defined(__APPLE__)
+   info.reset(new CpuInfoMac());
+ #elif defined(_M_ARM64)
+--- oneDNN-3.13/third_party/xbyak_aarch64/src/util_impl_freebsd.h
++++ oneDNN-3.13/third_party/xbyak_aarch64/src/util_impl_freebsd.h
+@@ -0,0 +1,146 @@
++/*******************************************************************************
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ *******************************************************************************/
++#ifndef __FreeBSD__
++#error "Something wrong"
++#endif
++
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include <sys/types.h>
++#include <sys/auxv.h>
++#include <unistd.h>
++
++#include "xbyak_aarch64_err.h"
++#include "xbyak_aarch64_util.h"
++
++#ifndef HWCAP_FP
++#define HWCAP_FP (1UL << 0)
++#endif
++#ifndef HWCAP_ASIMD
++#define HWCAP_ASIMD (1UL << 1)
++#endif
++#ifndef HWCAP_ATOMICS
++#define HWCAP_ATOMICS (1UL << 8)
++#endif
++#ifndef HWCAP_FPHP
++#define HWCAP_FPHP (1UL << 9)
++#endif
++#ifndef HWCAP_CRC32
++#define HWCAP_CRC32 (1UL << 7)
++#endif
++#ifndef HWCAP_JSCVT
++#define HWCAP_JSCVT (1UL << 13)
++#endif
++#ifndef HWCAP_SVE
++#define HWCAP_SVE (1UL << 22)
++#endif
++#ifndef HWCAP2_BF16
++#define HWCAP2_BF16 (1UL << 14)
++#endif
++#ifndef HWCAP2_SME
++#define HWCAP2_SME (1UL << 23)
++#endif
++#ifndef HWCAP2_SME_I16I64
++#define HWCAP2_SME_I16I64 (1UL << 24)
++#endif
++#ifndef HWCAP2_SME_F64F64
++#define HWCAP2_SME_F64F64 (1UL << 25)
++#endif
++#ifndef HWCAP2_SME_F16F16
++#define HWCAP2_SME_F16F16 (1UL << 42)
++#endif
++
++namespace Xbyak_aarch64 {
++namespace util {
++
++class CpuInfoFreeBSD : public CpuInfo {
++public:
++  CpuInfoFreeBSD() {
++    init();
++    // MIDR_EL1 is not readable from user space
++    cacheInfo_.midr_el1 = 0xFF << 24;
++    setNumCores();
++    setHwCap();
++    setCacheHierarchy();
++    setImplementer();
++    setSmeLen();
++  }
++
++private:
++  void setCacheHierarchy() {
++    // FreeBSD does not export cache topology to user space; assume a common
++    // layout (32KB L1I/L1D per core, 1MB L2 per core) used only for blocking
++    // heuristics.
++    cacheInfo_.levelCache[0].type = SeparateCache;
++    cacheInfo_.levelCache[0].size[0] = 32 * 1024;
++    cacheInfo_.levelCache[0].size[1] = 32 * 1024;
++    cacheInfo_.levelCache[0].sharingCores[0] = 1;
++    cacheInfo_.levelCache[0].sharingCores[1] = 1;
++
++    cacheInfo_.levelCache[1].type = UnifiedCache;
++    cacheInfo_.levelCache[1].size[2] = 1024 * 1024;
++    cacheInfo_.levelCache[1].sharingCores[2] = 1;
++
++    lastDataCacheLevel_ = 2;
++  }
++
++  void setHwCap() {
++    unsigned long hwcap = 0;
++    if (elf_aux_info(AT_HWCAP, &hwcap, sizeof(hwcap)) != 0)
++      hwcap = 0;
++
++    if (hwcap & HWCAP_ATOMICS)
++      type_ |= (Type)XBYAK_AARCH64_HWCAP_ATOMIC;
++    if (hwcap & HWCAP_FP)
++      type_ |= (Type)XBYAK_AARCH64_HWCAP_FP;
++    if (hwcap & HWCAP_FPHP)
++      type_ |= (Type)XBYAK_AARCH64_HWCAP_FPHP;
++    if (hwcap & HWCAP_ASIMD)
++      type_ |= (Type)XBYAK_AARCH64_HWCAP_ADVSIMD;
++    if (hwcap & HWCAP_CRC32)
++      type_ |= (Type)XBYAK_AARCH64_HWCAP_CRC;
++    if (hwcap & HWCAP_JSCVT)
++      type_ |= (Type)XBYAK_AARCH64_HWCAP_JSCVT;
++
++    unsigned long hwcap2 = 0;
++    if (elf_aux_info(AT_HWCAP2, &hwcap2, sizeof(hwcap2)) != 0)
++      hwcap2 = 0;
++
++    if (hwcap2 & HWCAP2_BF16)
++      type_ |= (Type)XBYAK_AARCH64_HWCAP_BF16;
++    if (hwcap2 & HWCAP2_SME)
++      type_ |= (Type)XBYAK_AARCH64_HWCAP_SME;
++    if (hwcap2 & HWCAP2_SME_I16I64)
++      type_ |= (Type)XBYAK_AARCH64_HWCAP_SME_I16I64;
++    if (hwcap2 & HWCAP2_SME_F16F16)
++      type_ |= (Type)XBYAK_AARCH64_HWCAP_SME_F16F16;
++    if (hwcap2 & HWCAP2_SME_F64F64)
++      type_ |= (Type)XBYAK_AARCH64_HWCAP_SME_F64F64;
++
++    if (hwcap & HWCAP_SVE) {
++      type_ |= (Type)XBYAK_AARCH64_HWCAP_SVE;
++      uint64_t len;
++      asm volatile(".arch_extension sve\n\trdvl %0, #1" : "=r"(len));
++      sveLen_ = len;
++    }
++  }
++
++  void setNumCores() { numCores_[0] = numCores_[1] = sysconf(_SC_NPROCESSORS_ONLN); }
++};
++
++} // namespace util
++} // namespace Xbyak_aarch64
+--- oneDNN-3.13/third_party/xbyak_aarch64/xbyak_aarch64/xbyak_aarch64_util.h
++++ oneDNN-3.13/third_party/xbyak_aarch64/xbyak_aarch64/xbyak_aarch64_util.h
+@@ -18,7 +18,7 @@
+ #ifndef XBYAK_AARCH64_UTIL_H_
+ #define XBYAK_AARCH64_UTIL_H_
+ 
+-#if !(defined(__linux__) || defined(__APPLE__) || defined(_M_ARM64))
++#if !(defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__) || defined(_M_ARM64))
+ #error "Unsupported OS"
+ #endif
+ 

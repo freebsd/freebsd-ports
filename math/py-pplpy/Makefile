@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Python wrapper to the C++ Parma Polyhedra Library (PPL)
 WWW=		https://www.labri.fr/perso/vdelecro/pplpy/latest/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 BROKEN_aarch64=	runaway build, 7200 seconds with no output
 

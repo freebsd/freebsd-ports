@@ -1,6 +1,6 @@
---- configure.orig	2022-02-23 07:41:20 UTC
+--- configure.orig	2026-11-12 09:33:18 UTC
 +++ configure
-@@ -16074,11 +16074,9 @@ $as_echo "yes" >&6; }
+@@ -16836,11 +16836,9 @@ $as_echo "yes" >&6; }
     epm_scan=\#
     epm_class_driver=
     epm_class_install=yes
@@ -12,7 +12,7 @@
  fi
   if test x$class_driver = xyes; then
    HPLIP_CLASS_DRIVER_TRUE=
-@@ -17178,13 +17176,13 @@ fi
+@@ -17905,13 +17903,13 @@ done
  done
  
     else
@@ -29,7 +29,7 @@
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -17220,9 +17218,9 @@ else
+@@ -17947,9 +17945,9 @@ fi
    as_fn_error 2 "cannot find libusb 1.0 support" "$LINENO" 5
  fi
  
@@ -41,11 +41,12 @@
  if test "x$ac_cv_header_libusb_1_0_libusb_h" = xyes; then :
    cat >>confdefs.h <<_ACEOF
  #define HAVE_LIBUSB_1_0_LIBUSB_H 1
-@@ -17237,18 +17235,6 @@ done
+@@ -17964,19 +17962,6 @@ fi
     fi
  fi
  
 -SAVE_CPPFLAGS="$CPPFLAGS"
+-save_CFLAGS="$CFLAGS"
 -CFLAGS=`python-config --includes`
 -if  $? -eq 0
 -then
@@ -60,7 +61,7 @@
  
  #CFLAGS=`(python-config --includes)`
  if test "$class_driver" = "no" && test "$hpijs_only_build" = "no" && test "$lite_build" = "no" && test "$hpcups_only_build" = "no"; then
-@@ -17565,7 +17551,6 @@ done
+@@ -18313,7 +18298,6 @@ fi
    as_fn_error 6 "cannot find python-devel support" "$LINENO" 5
  fi
  fi

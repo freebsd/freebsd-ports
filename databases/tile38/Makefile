@@ -1,6 +1,6 @@
 PORTNAME=	tile38
 DISTVERSION=	1.12.0
-PORTREVISION=	43
+PORTREVISION=	47
 CATEGORIES=	databases
 
 MAINTAINER=	a.andersson.thn@gmail.com

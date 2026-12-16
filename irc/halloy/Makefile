@@ -1,5 +1,5 @@
 PORTNAME=	halloy
-DISTVERSION=	2026.8
+DISTVERSION=	2026.10.1
 PORTREVISION=	1
 CATEGORIES=	irc
 
@@ -13,10 +13,15 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 LIB_DEPENDS=	libasound.so:audio/alsa-lib \
 		libzstd.so:archivers/zstd
 
-USES=		cargo desktop-file-utils xorg
+USES=		cargo cpe desktop-file-utils xorg
 USE_GITHUB=	yes
 GH_ACCOUNT=	squidowl
 USE_XORG=	xcb
+
+post-patch:
+	@${REINPLACE_CMD} -E \
+		-e 's|git = "https://github.com/squidowl/cosmic-text", rev = "[[:xdigit:]]+"|path = "${WRKSRC_crate_cosmic-text}"|' \
+			${WRKSRC}/Cargo.toml
 
 post-install:
 	${INSTALL_DATA} ${FILESDIR}/halloy.desktop ${STAGEDIR}${DESKTOPDIR}

@@ -1,5 +1,6 @@
 PORTNAME=	drm-latest-kmod
 DISTVERSION=	${DRM_KMOD_DISTVERSION}
+PORTREVISION=	1
 CATEGORIES=	graphics kld
 
 .include "Makefile.version"
@@ -33,10 +34,8 @@ SUB_LIST=	PORTNAME=${PORTNAME} OPSYS=${OPSYS} OSREL=${OSREL}
 
 .if ${OPSYS} != FreeBSD
 IGNORE=         not supported on anything but FreeBSD (missing linuxkpi functionality)
-.elif ${OSVERSION} < 1500509
-IGNORE=         not supported on FreeBSD < 1500509, no kernel support
-.elif 1600000 <= ${OSVERSION} && ${OSVERSION} < 1600018
-IGNORE=         not supported on FreeBSD 16 before 1600018, no kernel support
+.elif ${OSVERSION} < 1600018
+IGNORE=         only for FreeBSD 16-CURRENT 1600018 and above, use drm-612-kmod on FreeBSD 15
 .endif
 
 MAKE_ENV+=	MAKEOBJDIRPREFIX=${WRKSRC}/obj

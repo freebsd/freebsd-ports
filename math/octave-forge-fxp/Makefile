@@ -1,6 +1,5 @@
 PORTNAME=	octave-forge-fxp
-DISTVERSION=	3.0.1
-PORTREVISION=	2
+DISTVERSION=	4.0.0
 CATEGORIES=	math
 
 MAINTAINER=	stephen@FreeBSD.org

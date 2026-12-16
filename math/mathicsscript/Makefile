@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Terminal CLI to Mathics
 WWW=		https://mathics.org/
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS} \
 		${PYTHON_PKGNAMEPREFIX}Mathics3>0:math/py-mathics \

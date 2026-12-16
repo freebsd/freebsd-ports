@@ -1,5 +1,5 @@
 PORTNAME=	nqptp
-DISTVERSION=	1.2.8
+DISTVERSION=	1.2.9
 CATEGORIES=	net
 
 MAINTAINER=	ehaupt@FreeBSD.org
@@ -9,9 +9,12 @@ WWW=		https://github.com/mikebrady/nqptp
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		autoreconf
+USES=		autoreconf cpe
 USE_GITHUB=	yes
 GH_ACCOUNT=	mikebrady
+
+CPE_VENDOR=	mikebrady
+CPE_PRODUCT=	not_quite_ptp
 
 GNU_CONFIGURE=	yes
 

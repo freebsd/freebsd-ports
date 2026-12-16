@@ -1,6 +1,6 @@
---- v8/src/libsampler/sampler.cc.orig	2026-06-05 13:45:06 UTC
+--- v8/src/libsampler/sampler.cc.orig	2026-12-02 00:03:03 UTC
 +++ v8/src/libsampler/sampler.cc
-@@ -529,6 +529,16 @@ void SignalHandler::FillRegisterState(void* context, R
+@@ -604,6 +604,16 @@ void SignalHandler::FillRegisterState(void* context, R
    state->pc = reinterpret_cast<void*>(mcontext.__gregs[_REG_PC]);
    state->sp = reinterpret_cast<void*>(mcontext.__gregs[_REG_SP]);
    state->fp = reinterpret_cast<void*>(mcontext.__gregs[_REG_FP]);

@@ -12,7 +12,10 @@ WWW=		https://oauth.galtzo.com/ \
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	oauth-ruby_project
+CPE_PRODUCT=	oauth-ruby
+CPE_TARGET_SW=	ruby
 
 NO_ARCH=	yes
 

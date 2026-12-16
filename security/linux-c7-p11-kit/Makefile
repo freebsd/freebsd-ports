@@ -8,10 +8,12 @@ MAINTAINER=	emulation@FreeBSD.org
 COMMENT=	Library for loading and enumerating of PKCS\#11 modules (Linux CentOS ${LINUX_DIST_VER})
 WWW=		https://p11-glue.freedesktop.org/p11-kit.html
 
-USES=		linux:c7
+USES=		cpe linux:c7
 USE_LDCONFIG=	yes
 USE_LINUX=	libtasn1
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	p11-kit_project
+CPE_TARGET_SW=	linux
 
 LIB_DISTNAMES=	${DISTNAME} \
 		p11-kit-trust-${DISTVERSION}${DISTVERSIONSUFFIX}

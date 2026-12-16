@@ -11,7 +11,9 @@ COMMENT=	Adobe Flex SDK
 WWW=		http://opensource.adobe.com/wiki/display/flexsdk/Flex+3
 
 CONFLICTS=	flex-sdk
-USES=		java zip
+USES=		cpe java zip
+CPE_VENDOR=	adobe
+CPE_PRODUCT=	flex_sdk
 SUB_FILES=	${SCRIPTS:C/\$/.sh/g}
 PLIST_SUB=	PORTNAME=${PORTNAME}
 SUB_LIST=	PORTNAME=${PORTNAME}

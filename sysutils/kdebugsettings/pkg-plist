@@ -3,7 +3,13 @@ lib/libkdebugsettings.so.%%KDE_APPLICATIONS_VERSION%%
 lib/libkdebugsettings.so.6
 lib/libkdebugsettingscore.so.%%KDE_APPLICATIONS_VERSION%%
 lib/libkdebugsettingscore.so.6
+%%QT_PLUGINDIR%%/plasma/kcms/systemsettings/kcm_debugsettings.so
+share/applications/kcm_debugsettings.desktop
 share/applications/org.kde.kdebugsettings.desktop
+share/icons/hicolor/16x16/apps/kdebugsettings.png
+share/icons/hicolor/22x22/apps/kdebugsettings.png
+share/icons/hicolor/32x32/apps/kdebugsettings.png
+share/icons/hicolor/48x48/apps/kdebugsettings.png
 %%DATADIR%%/groups/Full Debug Ruqola
 share/locale/ar/LC_MESSAGES/kdebugsettings.mo
 share/locale/ast/LC_MESSAGES/kdebugsettings.mo

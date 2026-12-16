@@ -1,5 +1,5 @@
 PORTNAME=	sqlite
-PORTVERSION=	3.53.4
+PORTVERSION=	3.55.0
 PORTEPOCH=	1
 CATEGORIES=	databases
 MASTER_SITES=	https://sqlite.org/2026/ \
@@ -215,7 +215,8 @@ STMT_CONFIGURE_ON=	--scanstatus
 TCL_USES=		tcl
 TCL_USES_OFF=		tcl:build
 TCL_CONFIGURE_OFF=	--disable-tcl
-TCL_CONFIGURE_ENV=	ac_cv_prog_TCLSH_CMD=${TCLSH}
+TCL_CONFIGURE_ON=	--with-tclsh=${TCLSH}
+TCL_CONFIGURE_ENV=	TCLLIBDIR=${PREFIX}/lib/tcl${TCL_VER}/${PORTNAME}${DISTVERSION}
 TCL_LIB_DEPENDS=	libtommath.so:math/libtommath
 TCL_ALL_TARGET+=	sqlite3_analyzer
 THREADS_CONFIGURE_OFF=	--disable-threadsafe
@@ -253,14 +254,14 @@ post-install:
 	${RM} ${STAGEDIR}${PREFIX}/include/msvc.h
 	${SETENV} LD_LIBMAP_DISABLE=1 ldd -a ${STAGEDIR}${PREFIX}/bin/sqlite3 ${STAGEDIR}${PREFIX}/lib/libsqlite3.so
 	${INSTALL_PROGRAM} ${WRKSRC}/sqldiff ${STAGEDIR}${PREFIX}/bin
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/sqlite3 ${STAGEDIR}${PREFIX}/lib/libsqlite3.so
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/sqlite3 ${STAGEDIR}${PREFIX}/lib/libsqlite3.so.${PORTVERSION}
 .else
 	${RM} ${STAGEDIR}${PREFIX}/lib/libsqlite3.a ${STAGEDIR}${PREFIX}/lib/libsqlite3.so.${PORTVERSION}
 .endif
 
 post-install-TCL-on:
 	${INSTALL_PROGRAM} ${WRKSRC}/sqlite3_analyzer ${STAGEDIR}${PREFIX}/bin
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/tcl${TCL_VER}/sqlite${PORTVERSION}/libsqlite${PORTVERSION}.so
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/tcl${TCL_VER}/sqlite${PORTVERSION}/lib${TCL_PKG_LIB_PREFIX}sqlite${PORTVERSION}.so
 	${MKDIR} ${STAGEDIR}${PREFIX}/share/man/mann
 .if ${PORT_OPTIONS:MEXAMPLES}
 	${MKDIR} ${STAGEDIR}${EXAMPLESDIR}

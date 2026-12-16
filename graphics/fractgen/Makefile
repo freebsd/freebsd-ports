@@ -1,6 +1,5 @@
 PORTNAME=	fractgen
-DISTVERSION=	3.0.11
-PORTREVISION=	1
+DISTVERSION=	3.0.14
 CATEGORIES=	graphics
 MASTER_SITES=	https://www.nntb.no/~dreibh/fractalgenerator/download/
 

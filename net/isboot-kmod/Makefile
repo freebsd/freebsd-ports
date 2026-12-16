@@ -1,5 +1,6 @@
 PORTNAME=	isboot-kmod
 DISTVERSION=	0.2.15
+PORTREVISION=	1
 CATEGORIES=	net
 
 MAINTAINER=	john@jnielsen.net

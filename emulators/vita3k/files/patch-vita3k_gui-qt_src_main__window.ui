@@ -1,0 +1,23 @@
+--- vita3k/gui-qt/src/main_window.ui.orig	2026-11-30 22:57:59 UTC
++++ vita3k/gui-qt/src/main_window.ui
+@@ -97,8 +97,6 @@
+     </property>
+     <addaction name="welcome_dialog_action"/>
+     <addaction name="separator"/>
+-    <addaction name="check_for_updates_action"/>
+-    <addaction name="separator"/>
+     <addaction name="about_qt_action"/>
+     <addaction name="about_action"/>
+    </widget>
+@@ -189,11 +187,6 @@
+   <action name="toolbar_controls">
+    <property name="text">
+     <string>Controls</string>
+-   </property>
+-  </action>
+-  <action name="check_for_updates_action">
+-   <property name="text">
+-    <string>Check for updates</string>
+    </property>
+   </action>
+   <action name="about_action">

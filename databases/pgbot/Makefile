@@ -1,6 +1,7 @@
 PORTNAME=	pgbot
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.8.1
+DISTVERSION=	0.11.1
+PORTREVISION=	1
 CATEGORIES=	databases
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -11,7 +12,7 @@ WWW=		https://pgbot.dev/ \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.27,modules
+USES=		go:modules
 
 GO_MODULE=	github.com/pgrundev/pgbot
 GO_TARGET=	./cmd/pgbot

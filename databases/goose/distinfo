@@ -1,5 +1,5 @@
-TIMESTAMP = 1788987689
-SHA256 (go/databases_goose/goose-v3.28.0/v3.28.0.mod) = 21ed580ab4e1b5a44246d0e73a5b78d8a79e464bd3186b08af347f7cde7a2899
-SIZE (go/databases_goose/goose-v3.28.0/v3.28.0.mod) = 4405
-SHA256 (go/databases_goose/goose-v3.28.0/v3.28.0.zip) = 0a3449f50109b9b85aa4bf4e191d5fe701b6e250997213184971a35b31a204d5
-SIZE (go/databases_goose/goose-v3.28.0/v3.28.0.zip) = 386721
+TIMESTAMP = 1795755940
+SHA256 (go/databases_goose/goose-v3.30.2/v3.30.2.mod) = 491640819a1bd291a249fcd96d5ef348e4e7cd69c547d7b70aa0516827de954c
+SIZE (go/databases_goose/goose-v3.30.2/v3.30.2.mod) = 4740
+SHA256 (go/databases_goose/goose-v3.30.2/v3.30.2.zip) = be2ff69b83031a44d841cf2765a2fdf4b4e21ee3988710dd6c2d1843f857bb93
+SIZE (go/databases_goose/goose-v3.30.2/v3.30.2.zip) = 405923

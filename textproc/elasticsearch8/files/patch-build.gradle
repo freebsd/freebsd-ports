@@ -1,0 +1,22 @@
+--- build.gradle.orig	2026-11-19 04:02:07 UTC
++++ build.gradle
+@@ -502,6 +502,10 @@ tasks.named("updateDaemonJvm") {
+       org.gradle.platform.Architecture.AARCH64,
+       org.gradle.platform.OperatingSystem.WINDOWS
+     ),
++    BuildPlatformFactory.of(
++      org.gradle.platform.Architecture.X86_64,
++      org.gradle.platform.OperatingSystem.FREE_BSD
++    ),
+     // anyone still using x86 osx?
+     BuildPlatformFactory.of(
+       org.gradle.platform.Architecture.X86_64,
+@@ -510,7 +514,7 @@ tasks.named("updateDaemonJvm") {
+   ]
+   toolchainPlatforms.set(myPlatforms)
+   languageVersion = JavaLanguageVersion.of(21)
+-  vendor = JvmVendorSpec.ADOPTIUM
++  // vendor = JvmVendorSpec.ADOPTIUM
+ }
+ 
+ tasks.register("verifyBwcTestsEnabled") {

@@ -1,5 +1,5 @@
 PORTNAME=	Net-DNS
-PORTVERSION=	1.57
+PORTVERSION=	1.58
 PORTEPOCH=	1
 CATEGORIES=	dns net perl5
 MASTER_SITES=	CPAN
@@ -15,7 +15,9 @@ LICENSE=	MIT
 TEST_DEPENDS=	p5-Digest-BubbleBabble>=0:security/p5-Digest-BubbleBabble \
 		p5-Test-Pod>=0:devel/p5-Test-Pod
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	net-dns
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
 USE_PERL5=	configure
 
 CONFIGURE_ARGS=	--no-IPv6-tests --no-online-tests

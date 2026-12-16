@@ -1,11 +1,11 @@
---- chrome/browser/ui/hats/survey_config.cc.orig	2026-08-13 07:41:05 UTC
+--- chrome/browser/ui/hats/survey_config.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/hats/survey_config.cc
-@@ -586,7 +586,7 @@ std::vector<hats::SurveyConfig> GetAllSurveyConfigs() 
+@@ -355,7 +355,7 @@ std::vector<hats::SurveyConfig> GetAllSurveyConfigs() 
        &features::kHappinessTrackingSurveysForWallpaperSearch,
        kHatsSurveyTriggerWallpaperSearch);
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
-   std::vector<std::string> identity_string_psd_fields{
-       "Channel", "Chrome Version", "Number of Chrome Profiles",
-       "Number of Google Accounts", "Sign-in Status"};
+   // Scheduled Restart survey.
+   // LINT.IfChange(ScheduledRestartHatsPsdFields)
+   survey_configs.emplace_back(

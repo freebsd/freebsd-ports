@@ -1,6 +1,6 @@
 PORTNAME=	eternalterminal
 DISTVERSIONPREFIX=	et-v
-DISTVERSION=	7.0.0
+DISTVERSION=	7.1.1
 CATEGORIES=	net
 
 MAINTAINER=	eduardo@FreeBSD.org
@@ -15,14 +15,16 @@ LIB_DEPENDS=	libabsl_log_internal_check_op.so:devel/abseil \
 		libsodium.so:security/libsodium \
 		libunwind.so:devel/libunwind
 
-USES=		cmake:testing ssl
+USES=		cmake:testing cpe ssl
 USE_GITHUB=	yes
 GH_ACCOUNT=	MisterTea
 GH_PROJECT=	EternalTerminal
 
+CPE_VENDOR=	eternal_terminal_project
+CPE_PRODUCT=	eternal_terminal
+
 CMAKE_ON=	DISABLE_VCPKG
 CMAKE_OFF=	BUILD_TESTING
-CMAKE_TESTING_ON=	BUILD_TESTING
 
 CONFLICTS_INSTALL=	linux-enemyterritory # bin/et
 
@@ -35,5 +37,7 @@ post-install:
 		${STAGEDIR}${PREFIX}/etc/etserver/et.cfg.sample
 	${INSTALL_SCRIPT} ${WRKSRC}/rc.d/etserver \
 		${STAGEDIR}${PREFIX}/etc/rc.d
+	# et1.cmd is the Windows batch version of the et1 wrapper, installed unconditionally
+	${RM} ${STAGEDIR}${PREFIX}/bin/et1.cmd
 
 .include <bsd.port.mk>

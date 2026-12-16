@@ -4,7 +4,7 @@ PORTREVISION=	1
 CATEGORIES=	comms
 MASTER_SITES=	https://www.kraxel.org/releases/${PORTNAME}/
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Serial-over-lan client for Intel AMT
 WWW=		https://www.kraxel.org/blog/linux/amtterm/
 

@@ -1,5 +1,5 @@
 PORTNAME=	gpaw
-DISTVERSION=	25.7.0
+DISTVERSION=	26.11.0
 CATEGORIES=	science python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -9,36 +9,35 @@ COMMENT=	DFT and beyond within the projector-augmented wave method in chemistry
 WWW=		https://wiki.fysik.dtu.dk/gpaw/ \
 		https://gitlab.com/gpaw/gpaw
 
-BROKEN=		fails to build with NumPy 2.x
-
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR}
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.20:math/py-numpy@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}pybind11>=2.6.2:devel/py-pybind11@${PY_FLAVOR}
 LIB_DEPENDS=	libblas.so:math/blas \
 		libmpich.so:net/mpich \
 		libopenblas.so:math/openblas \
 		libxc.so:science/libxc
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}ase>0:science/py-ase@${PY_FLAVOR} \
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}ase>=3.29.0:science/py-ase@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}matplotlib>0:math/py-matplotlib@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}scipy>0:science/py-scipy@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}numpy>=1.20:math/py-numpy@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}scipy>=1.6.0:science/py-scipy@${PY_FLAVOR} \
 		gpaw-setups>0:science/gpaw-setups
 
-USES=		gettext-runtime localbase python shebangfix
+USES=		gettext-runtime localbase python
 USE_PYTHON=	distutils concurrent autoplist
 
-SHEBANG_FILES=	tools/*
+LDFLAGS+=	-lmpi # otherwise: ImportError: /usr/local/lib/python3.8/site-packages/_gpaw.cpython-38.so: Undefined symbol "MPI_Comm_rank"
 
-LDFLAGS=	-lmpi # otherwise: ImportError: /usr/local/lib/python3.8/site-packages/_gpaw.cpython-38.so: Undefined symbol "MPI_Comm_rank"
+post-patch:
+	@${RM} -rf ${WRKSRC}/doc
 
 post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/_gpaw*.so
 
-do-test: install # tests fail to run, see https://gitlab.com/gpaw/gpaw/-/issues/1273
-	@${ECHO} "== Performing a test calculation on one CPU =="
-	@gpaw test
-	@${ECHO} "== Performing a test calculation on 8 CPUs =="
-	@gpaw -P 8 test
+do-test: install
+	@cd ${WRKDIR} && ${SETENV} GPAW_SETUP_PATH=${LOCALBASE}/share/gpaw-setups gpaw test # also runs the 2-CPU MPI test
+
+# tests as of 26.11.0: `gpaw test` passed (1-CPU and 2-CPU MPI test calculations)
 
 .include <bsd.port.mk>

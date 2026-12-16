@@ -1,9 +1,8 @@
 PORTNAME=	sgb
-PORTVERSION=	20090810
-PORTREVISION=	1
+PORTVERSION=	20210202
 CATEGORIES=	devel
-MASTER_SITES=	ftp://ftp.cs.stanford.edu/pub/sgb/
-DISTNAME=	sgb-2009-08-10
+MASTER_SITES=	https://ftp.cs.stanford.edu/pub/sgb/
+DISTNAME=	sgb-2021-02-02
 
 MAINTAINER=	gerald@FreeBSD.org
 COMMENT=	The Stanford GraphBase: A Platform for Combinatorial Computing

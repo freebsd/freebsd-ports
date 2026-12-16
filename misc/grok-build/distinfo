@@ -1,5 +1,5 @@
-TIMESTAMP = 1789057604
-SHA256 (grok-build-1.0.25/grok-1.0.25-linux-x86_64) = a46d17bcd602c46135b5be2da69a081447f8c514c5ea733c5be1265bcfb62b80
-SIZE (grok-build-1.0.25/grok-1.0.25-linux-x86_64) = 157695840
-SHA256 (grok-build-1.0.25/grok-1.0.25-linux-aarch64) = ec047ab8a52f297b2959c4a747f80d42f611b1e3608352b784acd54f6d1bee66
-SIZE (grok-build-1.0.25/grok-1.0.25-linux-aarch64) = 131656024
+TIMESTAMP = 1797375914
+SHA256 (grok-build-1.0.112/grok-1.0.112-linux-x86_64) = ceafd11e39f97a608b7ff467bc7830a4f2102ae5ca2465445f032c12e2233145
+SIZE (grok-build-1.0.112/grok-1.0.112-linux-x86_64) = 213046504
+SHA256 (grok-build-1.0.112/grok-1.0.112-linux-aarch64) = 9c6df4f65f27989298260b52bc206404472b2b878b803cf094115fbac07b9d27
+SIZE (grok-build-1.0.112/grok-1.0.112-linux-aarch64) = 181980320

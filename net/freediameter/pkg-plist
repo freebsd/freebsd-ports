@@ -1,5 +1,7 @@
 bin/freeDiameterd
-bin/freeDiameterd-1.6.0
+bin/freeDiameterd-2.0.0
+@sample etc/freeDiameter/freeDiameter.conf.sample
+include/freeDiameter/discovery.h
 include/freeDiameter/extension.h
 include/freeDiameter/freeDiameter-host.h
 include/freeDiameter/libfdcore.h
@@ -20,6 +22,7 @@ lib/freeDiameter/dict_mip6i.fdx
 lib/freeDiameter/dict_nas_mipv6.fdx
 lib/freeDiameter/dict_nasreq.fdx
 lib/freeDiameter/dict_rfc5777.fdx
+lib/freeDiameter/dict_rfc7944.fdx
 lib/freeDiameter/dict_sip.fdx
 lib/freeDiameter/rt_busypeers.fdx
 lib/freeDiameter/rt_default.fdx
@@ -32,8 +35,8 @@ lib/freeDiameter/rt_rewrite.fdx
 lib/freeDiameter/test_cc.fdx
 lib/freeDiameter/test_ccload.fdx
 lib/libfdcore.so
-lib/libfdcore.so.1.6.0
-lib/libfdcore.so.7
+lib/libfdcore.so.2.0.0
+lib/libfdcore.so.13
 lib/libfdproto.so
-lib/libfdproto.so.1.6.0
-lib/libfdproto.so.7
+lib/libfdproto.so.2.0.0
+lib/libfdproto.so.13

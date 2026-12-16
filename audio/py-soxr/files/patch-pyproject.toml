@@ -1,15 +1,16 @@
---- pyproject.toml.orig	2022-11-09 12:37:21 UTC
+--- pyproject.toml.orig
 +++ pyproject.toml
-@@ -1,7 +1,7 @@ requires = [
+@@ -1,7 +1,7 @@
  [build-system]
  requires = [
-     "scikit-build-core >=0.11",
--    "nanobind >=2, <3",
+-    "scikit-build-core >=0.11, <2",
+-    "nanobind >=2, <4",
++    "scikit-build-core >=0.11",
 +    "nanobind >=2",
  
      "setuptools >=45",
      "setuptools_scm[toml] >=6.2",
-@@ -56,6 +56,7 @@ Source = "https://github.com/dofuuz/python-soxr"
+@@ -56,6 +56,7 @@
  "Bug Tracker" = "https://github.com/dofuuz/python-soxr/issues"
  
  [tool.scikit-build]

@@ -11,12 +11,15 @@ MAINTAINER=	antonfb@hesiod.org
 COMMENT=	Perforce API (static libraries and header files)
 WWW=		https://www.perforce.com/products/helix-core
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${JAM}:devel/jam
 
-USES=		tar:tgz
+USES=		cpe tar:tgz
+CPE_VENDOR=	perforce
+CPE_PRODUCT=	helix_core
+CPE_VERSION=	${PORTVERSION:R}
 
 PATCHDIR=	${.CURDIR}/../p4/files
 

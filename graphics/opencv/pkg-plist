@@ -158,6 +158,14 @@ include/opencv4/opencv2/core/version.hpp
 include/opencv4/opencv2/core/vsx_utils.hpp
 %%PROTOBUF%%include/opencv4/opencv2/core_detect.hpp
 include/opencv4/opencv2/cvconfig.h
+%%QT6%%include/opencv4/opencv2/cvv.hpp
+%%QT6%%include/opencv4/opencv2/cvv/call_meta_data.hpp
+%%QT6%%include/opencv4/opencv2/cvv/cvv.hpp
+%%QT6%%include/opencv4/opencv2/cvv/debug_mode.hpp
+%%QT6%%include/opencv4/opencv2/cvv/dmatch.hpp
+%%QT6%%include/opencv4/opencv2/cvv/filter.hpp
+%%QT6%%include/opencv4/opencv2/cvv/final_show.hpp
+%%QT6%%include/opencv4/opencv2/cvv/show_image.hpp
 include/opencv4/opencv2/datasets/ar_hmdb.hpp
 include/opencv4/opencv2/datasets/ar_sports.hpp
 include/opencv4/opencv2/datasets/dataset.hpp
@@ -615,6 +623,9 @@ lib/libopencv_ccalib.so.%%SHORTVERSION%%
 lib/libopencv_core.so
 lib/libopencv_core.so.%%SHLIB_VER%%
 lib/libopencv_core.so.%%SHORTVERSION%%
+%%QT6%%lib/libopencv_cvv.so
+%%QT6%%lib/libopencv_cvv.so.%%SHLIB_VER%%
+%%QT6%%lib/libopencv_cvv.so.%%SHORTVERSION%%
 lib/libopencv_datasets.so
 lib/libopencv_datasets.so.%%SHLIB_VER%%
 lib/libopencv_datasets.so.%%SHORTVERSION%%

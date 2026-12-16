@@ -1,6 +1,7 @@
 PORTNAME=	zed
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.19.2
+DISTVERSION=	1.30.2
+PORTREVISION=	1
 CATEGORIES=	editors
 PKGNAMESUFFIX=	-editor
 
@@ -13,7 +14,7 @@ LICENSE_COMB=	multi
 LICENSE_FILE_APACHE20=	${WRKSRC}/LICENSE-APACHE
 LICENSE_FILE_GPLv3+ =	${WRKSRC}/LICENSE-GPL
 
-ONLY_FOR_ARCHS=	aarch64 amd64
+ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64le
 ONLY_FOR_ARCHS_REASON=	some of dependency crates only support these architectures
 
 BUILD_DEPENDS=	protoc:devel/protobuf
@@ -29,8 +30,8 @@ RUN_DEPENDS=	vulkaninfo:graphics/vulkan-tools \
 		npm${NODEJS_SUFFIX}>0:www/npm${NODEJS_SUFFIX} \
 		xdg-desktop-portal-gtk>0:x11/xdg-desktop-portal-gtk
 
-USES=		cargo cmake:indirect desktop-file-utils gettext-runtime:build \
-		llvm nodejs:lts,run ssl xorg
+USES=		cargo cmake:indirect cpe desktop-file-utils \
+		gettext-runtime:build llvm nodejs:lts,run ssl xorg
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	zed-industries
@@ -76,7 +77,7 @@ post-build:
 do-install:
 	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/cli \
 		${STAGEDIR}${PREFIX}/bin/zedit
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/remote_server \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/remote-server \
 		${STAGEDIR}${PREFIX}/bin/zed-remote-server-stable-${DISTVERSION}+stable
 	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/zed \
 		${STAGEDIR}${PREFIX}/libexec/zed-editor

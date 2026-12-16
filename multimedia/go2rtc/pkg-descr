@@ -1,0 +1,3 @@
+go2rtc is a camera streaming application with support for RTSP, WebRTC,
+HomeKit, FFmpeg, RTMP, HLS, MSE, MJPEG, and ONVIF. It acts as a lightweight
+media relay and transcoder with a built-in web UI and REST/WebSocket API.

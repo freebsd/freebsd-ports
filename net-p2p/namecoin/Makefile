@@ -1,7 +1,7 @@
 PORTNAME=	namecoin
 DISTVERSIONPREFIX=	nc
 DISTVERSION=	24.0
-PORTREVISION=	21
+PORTREVISION=	22
 PORTEPOCH=	1
 CATEGORIES=	net-p2p dns
 MASTER_SITES+=	https://same.name/static/:icon
@@ -112,5 +112,13 @@ regression-test: build
 	# from CONFIGURE_ARGS above.
 
 	@cd ${WRKSRC} && ${GMAKE} check
+
+.if ${.CURDIR:H:T}/${.CURDIR:T} == net-p2p/namecoin || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-p2p/namecoin-daemon || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-p2p/namecoin-utils
+USES+=		cpe
+CPE_VENDOR=	namecoin
+CPE_PRODUCT=	namecoin_core
+.endif
 
 .include <bsd.port.mk>

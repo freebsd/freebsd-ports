@@ -1,5 +1,5 @@
 PORTNAME=	sqlite-jdbc
-DISTVERSION=	3.53.4.0
+DISTVERSION=	3.55.0.0
 CATEGORIES=	databases java
 MASTER_SITES+=	https://github.com/${GH_ACCOUNT}/${PORTNAME}/releases/download/${DISTVERSION}/:jar
 DISTFILES+=	${DISTJAR}:jar
@@ -13,10 +13,11 @@ LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${JAVAJARDIR}/slf4j-api.jar:devel/slf4j
-LIB_DEPENDS=	libsqlite3.so:databases/sqlite3
 
-USES=		gmake java:build
+USES=		cpe gmake java:build sqlite
 USE_GITHUB=	yes
+CPE_VENDOR=	sqlite_jdbc_project
+CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
 GH_ACCOUNT=	xerial
 
 MAKE_ARGS+=	SQLITE_OBJ="${LOCALBASE}/lib/libsqlite3.so" \

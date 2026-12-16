@@ -1,6 +1,6 @@
---- electron/shell/browser/api/electron_api_web_contents.h.orig	2026-09-10 01:17:27 UTC
+--- electron/shell/browser/api/electron_api_web_contents.h.orig	2026-10-21 01:38:10 UTC
 +++ electron/shell/browser/api/electron_api_web_contents.h
-@@ -782,7 +782,7 @@ class WebContents final : public ExclusiveAccessContex
+@@ -801,7 +801,7 @@ class WebContents final : public ExclusiveAccessContex
  #if defined(TOOLKIT_VIEWS) && !BUILDFLAG(IS_MAC)
    ui::ImageModel GetDevToolsWindowIcon() override;
  #endif

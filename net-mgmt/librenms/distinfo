@@ -1,5 +1,5 @@
-TIMESTAMP = 1788261169
-SHA256 (librenms-vendor-26.8.2.tar.gz) = a2a6f125406f8defed142ff7e4d77dab8e34d0b3b691f469b0395b7246131acf
-SIZE (librenms-vendor-26.8.2.tar.gz) = 38348851
-SHA256 (librenms-librenms-26.8.2_GH0.tar.gz) = d7f9a893b3b550e1fed1fa03041cade38f38356d87b1c76dcba6a488a386049d
-SIZE (librenms-librenms-26.8.2_GH0.tar.gz) = 82560957
+TIMESTAMP = 1797264043
+SHA256 (librenms-vendor-26.12.0.tar.gz) = 21bbef0dc87f0a3340435c9a4d8596fd3b61bf0b668ff53b86ffe990bb0e49aa
+SIZE (librenms-vendor-26.12.0.tar.gz) = 12136187
+SHA256 (librenms-librenms-26.12.0_GH0.tar.gz) = 34278a36aa28f55efe6a4cb7976a2b26616bf97213857b18000e57f022da88e0
+SIZE (librenms-librenms-26.12.0_GH0.tar.gz) = 88636338

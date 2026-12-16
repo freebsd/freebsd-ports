@@ -13,10 +13,11 @@ LIB_DEPENDS=	libdrm.so:graphics/libdrm \
 		libwayland-client.so:graphics/wayland \
 		libxkbcommon.so:x11/libxkbcommon
 
-USES=		cmake compiler:c++17-lang gl pkgconfig python:build qt-dist:6
+USES=		cmake compiler:c++17-lang cpe gl pkgconfig python:build qt-dist:6
 USE_GL=		opengl egl
 USE_LDCONFIG=	${PREFIX}/${QT_LIBDIR_REL}
 USE_QT=		base declarative svg
+CPE_PRODUCT=	qt
 
 pre-configure:
 	@(if [ ! -e ${QT_LIBDIR}/libQt6WaylandClient.so ] ; then \

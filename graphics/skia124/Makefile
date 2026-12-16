@@ -12,6 +12,8 @@ WWW=		https://github.com/aseprite/skia
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+BROKEN_FreeBSD_14=	compilation fails: .rsp files are not supprted by ar on 14: ar there is from Elftoolchain project which was later replaced by LLVM ar, which supports .rsp files
+
 BUILD_DEPENDS=	gn:devel/gn
 LIB_DEPENDS=	libexpat.so:textproc/expat2 \
 		libfreetype.so:print/freetype2 \
@@ -21,7 +23,8 @@ LIB_DEPENDS=	libexpat.so:textproc/expat2 \
 		libpng16.so:graphics/png \
 		libwebp.so:graphics/webp
 
-USES=		compiler:c++17-lang jpeg ninja python:build
+USES=		compiler:c++17-lang cpe jpeg ninja python:build
+CPE_VENDOR=	google
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	aseprite

@@ -1,5 +1,5 @@
-TIMESTAMP = 1788762320
-SHA256 (go/net_seaweedfs/seaweedfs-4.45/v0.0.0-20260831232101-79b87202136c.mod) = d324e3382f048f161f49604716bc54f4364b74db33a600da7210cb98efbaa68a
-SIZE (go/net_seaweedfs/seaweedfs-4.45/v0.0.0-20260831232101-79b87202136c.mod) = 27253
-SHA256 (go/net_seaweedfs/seaweedfs-4.45/v0.0.0-20260831232101-79b87202136c.zip) = 5f0becd453a99c9ee366178013f0dce84c9f3fb3e820b5b0e91df71a5d359883
-SIZE (go/net_seaweedfs/seaweedfs-4.45/v0.0.0-20260831232101-79b87202136c.zip) = 61321370
+TIMESTAMP = 1795551756
+SHA256 (go/net_seaweedfs/seaweedfs-4.55/v0.0.0-20261123030105-a98c9e27185c.mod) = c7fcf2eb8f08afa31bee61e23eff4576ce543b5ca4be7a83a315252abe5bcb13
+SIZE (go/net_seaweedfs/seaweedfs-4.55/v0.0.0-20261123030105-a98c9e27185c.mod) = 26524
+SHA256 (go/net_seaweedfs/seaweedfs-4.55/v0.0.0-20261123030105-a98c9e27185c.zip) = 173201eacd10178fa8e7d33de068bf333b2e4f72331bea638203b6e0f8586ff6
+SIZE (go/net_seaweedfs/seaweedfs-4.55/v0.0.0-20261123030105-a98c9e27185c.zip) = 64629665

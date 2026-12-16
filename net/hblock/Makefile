@@ -3,7 +3,7 @@ DISTVERSIONPREFIX=	v
 DISTVERSION=	3.5.1
 CATEGORIES=	net
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Adblocker using automatically generated hosts file
 WWW=		https://github.com/hectorm/hblock
 

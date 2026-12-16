@@ -1,6 +1,6 @@
---- chrome/browser/ui/webui/settings/appearance_handler.cc.orig	2026-08-31 10:59:09 UTC
+--- chrome/browser/ui/webui/settings/appearance_handler.cc.orig	2026-11-11 14:44:17 UTC
 +++ chrome/browser/ui/webui/settings/appearance_handler.cc
-@@ -38,7 +38,7 @@ void AppearanceHandler::RegisterMessages() {
+@@ -39,7 +39,7 @@ void AppearanceHandler::RegisterMessages() {
        "useDefaultTheme",
        base::BindRepeating(&AppearanceHandler::HandleUseTheme,
                            base::Unretained(this), ui::SystemTheme::kDefault));

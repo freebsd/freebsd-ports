@@ -1,6 +1,6 @@
 PORTNAME=	XML-DBMS
-PORTVERSION=	1.03
-PORTREVISION=	1
+DISTVERSION=	1.03
+PORTREVISION=	2
 CATEGORIES=	textproc databases perl5
 MASTER_SITES=	http://www.rpbourret.com/xmldbms/
 PKGNAMEPREFIX=	p5-
@@ -9,6 +9,9 @@ DISTNAME=	perl-${PORTNAME:tl}-${PORTVERSION}
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Perl port of Java package XML-DBMS v1.0
 WWW=		http://www.rpbourret.com/xmldbms/index.htm
+
+DEPRECATED=	Broken (undefined MapFactory) and withdrawn from CPAN
+EXPIRATION_DATE=	2027-01-13
 
 BUILD_DEPENDS=	${RUN_DEPENDS}
 RUN_DEPENDS=	p5-libxml>=0:textproc/p5-libxml \

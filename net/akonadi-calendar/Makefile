@@ -8,18 +8,15 @@ WWW=		https://www.kde.org/
 
 LICENSE=	LGPL21
 
-USES=		cmake compiler:c++11-lib gettext kde:6 qt:6 tar:xz xorg
-USE_KDE=	auth codecs completion config configwidgets coreaddons \
-		dbusaddons i18n iconthemes itemmodels jobwidgets kio \
-		notifications service solid wallet widgetsaddons windowsystem \
-		xmlgui \
+USES=		cmake gettext-tools kde:6 qt:6 tar:xz
+# KDE Frameworks
+USE_KDE=	calendarcore codecs crash dbusaddons i18n kio mime \
+		notifications widgetsaddons xmlgui \
 		ecm:build
-# pim components
-USE_KDE+=	akonadi akonadicontacts akonadimime calendarcore calendarutils \
-		contacts grantleetheme identitymanagement mailtransport \
-		messagelib mime pimtextedit
+# KDE PIM
+USE_KDE+=	akonadi akonadicontacts akonadimime \
+		identitymanagement libkleo mailtransport messagelib
 USE_QT=		base
-USE_XORG=	x11
 USE_LDCONFIG=	yes
 
 CMAKE_OFF=	BUILD_PYTHON_BINDINGS

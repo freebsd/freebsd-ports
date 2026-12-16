@@ -15,6 +15,8 @@
     SUBDIR += bibcursed
     SUBDIR += bibview
     SUBDIR += brlaser
+    SUBDIR += brother-ptouch-print
+    SUBDIR += brother-ql570
     SUBDIR += c2ps
     SUBDIR += catdvi
     SUBDIR += cdlabelgen
@@ -103,6 +105,7 @@
     SUBDIR += linux-rl9-cups-libs
     SUBDIR += linux-rl9-freetype
     SUBDIR += linux-rl9-harfbuzz
+    SUBDIR += linux-rl9-harfbuzz-icu
     SUBDIR += lout
     SUBDIR += lprps
     SUBDIR += lyx
@@ -159,6 +162,7 @@
     SUBDIR += pkfonts400
     SUBDIR += pkfonts600
     SUBDIR += plasma6-print-manager
+    SUBDIR += plasma6lts-print-manager
     SUBDIR += plutobook
     SUBDIR += pnm2ppa
     SUBDIR += posterazor
@@ -191,8 +195,10 @@
     SUBDIR += py-psautohint
     SUBDIR += py-pycups
     SUBDIR += py-pydyf
+    SUBDIR += py-pyipp
     SUBDIR += py-pypdf
     SUBDIR += py-python-ly
+    SUBDIR += py-qt6-pdf
     SUBDIR += py-relatorio
     SUBDIR += py-reportlab
     SUBDIR += py-rtf
@@ -228,6 +234,7 @@
     SUBDIR += rubygem-prawn-rails
     SUBDIR += rubygem-prawn-security
     SUBDIR += rubygem-prawn-svg
+    SUBDIR += rubygem-prawn-svg-gitlab
     SUBDIR += rubygem-prawn-svg036
     SUBDIR += rubygem-prawn-table
     SUBDIR += rubygem-prawn-templates
@@ -241,7 +248,6 @@
     SUBDIR += scribus-devel
     SUBDIR += sgf2tex
     SUBDIR += shrinkpdf
-    SUBDIR += simple-fb2-reader
     SUBDIR += sioyek
     SUBDIR += splix
     SUBDIR += system-config-printer

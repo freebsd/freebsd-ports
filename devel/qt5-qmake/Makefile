@@ -6,8 +6,11 @@ PKGNAMEPREFIX=	qt5-
 MAINTAINER=	kde@FreeBSD.org
 COMMENT=	Qt Makefile generator
 
-USES=		compiler:c++11-lib gmake perl5 pkgconfig \
+USES=		compiler:c++11-lib cpe gmake perl5 pkgconfig \
 		python:build qmake:no_env qt-dist:5,base shebangfix
+CPE_VENDOR=	qt
+CPE_PRODUCT=	qtbase
+CPE_VERSION=	${PORTVERSION:C/p[0-9]+$//}
 SHEBANG_FILES=	util/harfbuzz/update-harfbuzz \
 		util/unicode/x11/makeencodings \
 		src/3rdparty/freetype/src/tools/afblue.pl \

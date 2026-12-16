@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Integer Matrix Library
 WWW=		https://cs.uwaterloo.ca/~astorjoh/iml.html
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 LIB_DEPENDS=	libgmp.so:math/gmp
 

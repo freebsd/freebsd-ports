@@ -8,7 +8,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	3-axis CNC GCode simulator
 WWW=		https://camotics.org/
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	boost-libs>0:devel/boost-libs	\
 		${LOCALBASE}/lib/libdxflib.a:cad/qcad	\
@@ -60,7 +61,7 @@ PORTEXAMPLES=	*
 
 MAKE_ARGS+=	cc="${CC}"	\
 		cxx="${CXX}"	\
-		cxxstd="c++17"	\
+		cxxstd="c++20"	\
 		ccflags="${CCFLAGS}"	\
 		cxxflags="${CXXFLAGS} ${QT5_INC}"	\
 		linkflags="${LDFLAGS} ${QT5_LIBS}"	\
@@ -71,7 +72,8 @@ MAKE_ARGS+=	cc="${CC}"	\
 		compiler="${CHOSEN_COMPILER_TYPE:C/gcc/gnu/}"	\
 		disable_local="zlib bzip2 lz4 sqlite3 expat libevent re2 libyaml"
 MAKE_ENV+=	QT5DIR="${LOCALBASE}"	\
-		CBANG_HOME="${WRKDIR}/cbang"
+		CBANG_HOME="${WRKDIR}/cbang"	\
+		V8_INCLUDE="${LOCALBASE}/include"
 .if defined(WITH_DEBUG)
 MAKE_ARGS+=	debug=1 strict=0
 .endif

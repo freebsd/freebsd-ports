@@ -1,5 +1,5 @@
-TIMESTAMP = 1788775973
-SHA256 (sqlite-jdbc-3.53.4.0-without-natives.jar) = 1bda70707c6df2eb9ff0a08076ba44b6c3cb3a07ecdeb4a5c0087c5ee7970a7b
-SIZE (sqlite-jdbc-3.53.4.0-without-natives.jar) = 247654
-SHA256 (xerial-sqlite-jdbc-3.53.4.0_GH0.tar.gz) = 9dded7305b4f3bab596d6a40eaab0cf0d3afad60006eb80073492103b06b081c
-SIZE (xerial-sqlite-jdbc-3.53.4.0_GH0.tar.gz) = 18598025
+TIMESTAMP = 1796905507
+SHA256 (sqlite-jdbc-3.55.0.0-without-natives.jar) = e73fd9c6274f97cdc57b32cc9258b7ccc138468b038cae6877bfb34afc39f757
+SIZE (sqlite-jdbc-3.55.0.0-without-natives.jar) = 249286
+SHA256 (xerial-sqlite-jdbc-3.55.0.0_GH0.tar.gz) = b606f2013524be500c53231648c14a9c155ad674a75964d59020e7500d2f76e3
+SIZE (xerial-sqlite-jdbc-3.55.0.0_GH0.tar.gz) = 19074245

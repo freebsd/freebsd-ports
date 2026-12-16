@@ -1,10 +1,8 @@
 PORTNAME=	api-sanity-checker
-PORTVERSION=	1.98.4
-PORTREVISION=	7
+PORTVERSION=	1.98.7
 CATEGORIES=	devel perl5
-MASTER_SITES=	LOCAL/bf/${PORTNAME}
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	yudikur245@gmail.com
 COMMENT=	Quickly generate sanity tests for the API of a C/C++ shared library
 WWW=		https://ispras.linux-foundation.org/index.php/API_Sanity_Autotest
 
@@ -26,11 +24,14 @@ USE_PERL5=	run
 .endif
 USE_GCC=	yes	# same as devel/elfutils
 
+NO_ARCH=	yes
 NO_BUILD=	yes
 
 PLIST_FILES=	bin/${PORTNAME}.pl
-PORTDOCS=	Changes.html Descriptor.html Options.html Readme.html \
-		SpecType.html
+
+PORTDATA=	modules/*
+PORTDOCS=	Changelog.html index.html Specialized-Type.html \
+		Xml-Descriptor.html
 
 OPTIONS_DEFINE=	DOCS
 
@@ -46,13 +47,14 @@ post-patch:
 		-e 's/gcc([ \])/${CC}\1/' \
 		-e 's/g\+\+([ \])/${CXX}\1/' \
 		-e 's/ -shared/& ${PICFLAG}/' \
-		-e 's|abi-compliance-checker|${LOCALBASE}/bin/&.pl|' \
+		-e 's|abi-compliance-checker|${LOCALBASE}/bin/&|' \
 		${WRKSRC}/${PORTNAME}.pl \
 		${WRKSRC}/Makefile.pl \
 		${WRKSRC}/modules/Internals/RegTests.pm
 
 do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/${PORTNAME}.pl ${STAGEDIR}${PREFIX}/bin
+	@cd ${WRKSRC} && ${COPYTREE_SHARE} modules ${STAGEDIR}${DATADIR} "! -name *\.bak"
 
 do-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}

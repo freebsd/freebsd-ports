@@ -1,3 +1,3 @@
-TIMESTAMP = 1784005116
-SHA256 (azure_mgmt_sql-4.0.0.tar.gz) = b39756f9cf8acee72764f1c745211c6c635fa5f6bfc27174de2a58690917262b
-SIZE (azure_mgmt_sql-4.0.0.tar.gz) = 640741
+TIMESTAMP = 1793587308
+SHA256 (azure_mgmt_sql-5.0.0b2.tar.gz) = 89f3e8750f3dc7148c514ab03f198d9fbe2a231ba4c4b8d9fec7855198ba00ef
+SIZE (azure_mgmt_sql-5.0.0b2.tar.gz) = 672156

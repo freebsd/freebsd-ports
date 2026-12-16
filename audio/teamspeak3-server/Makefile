@@ -18,9 +18,11 @@ ONLY_FOR_ARCHS=	amd64
 
 RUN_DEPENDS=	ca_root_nss>=0:security/ca_root_nss
 
-USES=		tar:bz2
+USES=		cpe tar:bz2
 USE_LDCONFIG=	${LIBDIR}
 USE_RC_SUBR=	teamspeak
+CPE_VENDOR=	teamspeak
+CPE_PRODUCT=	teamspeak_server
 
 NO_BUILD=	yes
 SUB_FILES=	pkg-message

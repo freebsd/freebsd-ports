@@ -1,5 +1,7 @@
 bin/kmenuedit
 share/applications/org.kde.kmenuedit.desktop
+share/doc/HTML/ar/kmenuedit/index.cache.bz2
+share/doc/HTML/ar/kmenuedit/index.docbook
 share/doc/HTML/ca/kmenuedit/done.png
 share/doc/HTML/ca/kmenuedit/index.cache.bz2
 share/doc/HTML/ca/kmenuedit/index.docbook

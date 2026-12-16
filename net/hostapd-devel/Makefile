@@ -1,6 +1,5 @@
 PORTNAME=	hostapd
 PORTVERSION=	${COMMIT_DATE}
-PORTREVISION=	2
 CATEGORIES=	net
 PKGNAMESUFFIX=	-devel
 
@@ -11,8 +10,8 @@ WWW=		https://w1.fi/hostapd/
 USE_GITHUB=	yes
 GH_ACCOUNT=	cschuber
 GH_PROJECT=	hostap
-GH_TAGNAME=	7533e0a806
-COMMIT_DATE=	2026.08.09
+GH_TAGNAME=	f7f2017ef
+COMMIT_DATE=	2026.11.23
 
 LICENSE=	BSD3CLAUSE
 
@@ -21,6 +20,7 @@ CPE_VENDOR=	w1.fi
 BUILD_WRKSRC=	${WRKSRC}/hostapd
 CFLAGS+=	-Wno-incompatible-function-pointer-types
 CFLAGS+=	-Wno-int-conversion
+CFLAGS+=	-Wno-c23-extensions
 CFLAGS+=	-I${OPENSSLINC}
 LDFLAGS+=	-L${OPENSSLLIB}
 MAKE_JOBS_UNSAFE=	yes

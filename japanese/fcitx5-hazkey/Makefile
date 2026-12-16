@@ -1,9 +1,13 @@
 PORTNAME=	fcitx5-hazkey
 DISTVERSION=	0.2.1
-PORTREVISION=	1
+PORTREVISION=	3
 CATEGORIES=	japanese textproc
 MASTER_SITES=	LOCAL/tagattie/${PORTNAME}:swiftpackages
 DISTFILES=	${PORTNAME}-${DISTVERSION}-swift-packages${EXTRACT_SUFX}:swiftpackages
+
+PATCH_SITES=	https://github.com/ggml-org/llama.cpp/commit/
+PATCHFILES=	2391506ace6abb56186def40c7107fdfa694ed55.patch?full_index=1:-p1 \
+		31f7803bc4e7c0dcc279ee04c2ecfb76b2afdd3e.patch?full_index=1:-p1
 
 MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Hazkey input method for fcitx5
@@ -15,7 +19,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_DEPENDS=	git:devel/git \
 		glslc:graphics/shaderc \
 		vulkan-headers>0:graphics/vulkan-headers \
-		${LOCALBASE}/swift6/bin/swift:lang/swift6
+		${LOCALBASE}/swift6/usr/local/bin/swift:lang/swift6
 LIB_DEPENDS=	libprotobuf-lite.so:devel/protobuf \
 		libvulkan.so:graphics/vulkan-loader \
 		libFcitx5Core.so:textproc/fcitx5
@@ -32,7 +36,9 @@ GH_TUPLE=	azooKey:azooKey_dictionary_storage:e9796e052793c0d4ac304a27f9db4b7beb7
 USE_GL=		gl opengl
 USE_QT=		base tools:build
 
-BINARY_ALIAS=	swift=${LOCALBASE}/swift6/bin/swift
+BINARY_ALIAS=	swift=${LOCALBASE}/swift6/usr/local/bin/swift
+
+PATCH_DIST_ARGS=	-d ${WRKSRC}/hazkey-server/llama.cpp
 
 post-extract:
 	@${MKDIR} ${WRKDIR}/.build/hazkey-server/swift-build
@@ -57,7 +63,7 @@ post-install:
 make-swift-packages-cache: extract
 	@${MKDIR} ${WRKDIR}/swift-packages-cache
 	@cd ${WRKSRC}/hazkey-server && \
-	${SETENV} ${MAKE_ENV} ${LOCALBASE}/swift6/bin/swift package \
+	${SETENV} ${MAKE_ENV} ${LOCALBASE}/swift6/usr/local/bin/swift package \
 		--scratch-path=${WRKDIR}/swift-packages-cache \
 		resolve
 	@${TAR} -czf ${WRKDIR}/${PORTNAME}-${DISTVERSION}-swift-packages${EXTRACT_SUFX} \

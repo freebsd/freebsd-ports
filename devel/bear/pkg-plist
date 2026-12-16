@@ -9,6 +9,7 @@ share/bash-completion/completions/bear
 %%PORTDOCS%%%%DOCSDIR%%/COPYING
 %%PORTDOCS%%%%DOCSDIR%%/INSTALL.md
 %%PORTDOCS%%%%DOCSDIR%%/README.md
+%%PORTDOCS%%%%DOCSDIR%%/SECURITY.md
 share/elvish/lib/bear.elv
 share/fish/vendor_completions.d/bear.fish
 share/man/man1/bear.1.gz

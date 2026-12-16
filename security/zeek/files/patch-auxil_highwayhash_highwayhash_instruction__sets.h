@@ -1,6 +1,10 @@
---- auxil/highwayhash/highwayhash/instruction_sets.h.orig	2024-04-18 09:56:24 UTC
+The VSX hash kernel is little-endian only (wrong hashes on big-endian, see
+security/highwayhash) and the dispatcher assumes VSX on any PPC64 CPU.
+Restores the gate the 9.0.0 update dropped.
+
+--- auxil/highwayhash/highwayhash/instruction_sets.h.orig	2026-09-14 17:24:06 UTC
 +++ auxil/highwayhash/highwayhash/instruction_sets.h
-@@ -38,7 +38,11 @@ class InstructionSets {
+@@ -38,7 +38,11 @@
    static TargetBits Supported();
  #elif HH_ARCH_PPC
    static HH_INLINE TargetBits Supported() {
@@ -12,7 +16,7 @@
    }
  #elif HH_ARCH_NEON
    static HH_INLINE TargetBits Supported() {
-@@ -64,7 +68,7 @@ class InstructionSets {
+@@ -64,7 +68,7 @@
        Func<HH_TARGET_SSE41>()(std::forward<Args>(args)...);
        return HH_TARGET_SSE41;
      }
@@ -21,7 +25,7 @@
      const TargetBits supported = Supported();
      if (supported & HH_TARGET_VSX) {
        Func<HH_TARGET_VSX>()(std::forward<Args>(args)...);
-@@ -96,7 +100,7 @@ class InstructionSets {
+@@ -96,7 +100,7 @@
      if (supported & HH_TARGET_SSE41) {
        Func<HH_TARGET_SSE41>()(std::forward<Args>(args)...);
      }

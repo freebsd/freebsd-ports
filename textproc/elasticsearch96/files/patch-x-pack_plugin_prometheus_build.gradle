@@ -1,0 +1,21 @@
+--- x-pack/plugin/prometheus/build.gradle.orig	2026-12-01 21:11:56 UTC
++++ x-pack/plugin/prometheus/build.gradle
+@@ -60,7 +60,17 @@ protobuf {
+ 
+ protobuf {
+   protoc {
+-    artifact = "com.google.protobuf:protoc:${protobufVersion}"
++    if (System.getProperty("os.name", "").startsWith("FreeBSD")) {
++      // Requires devel/protobuf to be installed
++      if (Boolean.parseBoolean(System.getProperty("freebsd.build.fromPorts", "false"))) {
++        path = '%%LOCALBASE%%/bin/protoc'
++      } else {
++        path = '/usr/local/bin/protoc'
++      }
++    } else {
++      // The artifact spec for the Protobuf Compiler
++      artifact = "com.google.protobuf:protoc:${protobufVersion}"
++    }
+   }
+ }
+ 

@@ -10,7 +10,9 @@ WWW=		https://elog.psi.ch/elog/
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		gmake ssl
+USES=		cpe gmake ssl
+CPE_VENDOR=	psi
+CPE_PRODUCT=	electronic_logbook
 
 USE_RC_SUBR=	elogd
 

@@ -13,9 +13,11 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 LIB_DEPENDS=	libcryptopp.so:security/cryptopp \
 		libzstd.so:archivers/zstd
 
-USES=		autoreconf dos2unix libtool localbase pkgconfig sqlite:3 ssl
+USES=		autoreconf cpe dos2unix libtool localbase pkgconfig sqlite:3 ssl
 USE_CXXSTD=	c++14
 USE_RC_SUBR=	urbackup_client
+CPE_PRODUCT=	urbackup
+CPE_VERSION=	${PORTVERSION:R}
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--disable-clientupdate \

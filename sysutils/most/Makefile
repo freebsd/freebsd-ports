@@ -24,4 +24,7 @@ PORTDOCS=	README changes.txt lesskeys.rc most-fun.txt most.rc most.txt
 
 OPTIONS_DEFINE=	DOCS
 
+USES+=		cpe
+CPE_VENDOR=	debian
+
 .include <bsd.port.mk>

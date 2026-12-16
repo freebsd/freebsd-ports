@@ -1,5 +1,5 @@
 PORTNAME=	bullet_train-routes
-PORTVERSION=	1.0.0
+PORTVERSION=	1.46.0
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 
@@ -10,7 +10,7 @@ WWW=		https://rubygems.org/gems/bullet_train-routes
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/MIT-LICENSE
 
-RUN_DEPENDS=	rubygem-rails71>=6.0.0:www/rubygem-rails71
+RUN_DEPENDS=	rubygem-rails81>=7.0.0:www/rubygem-rails81
 
 USES=		gem
 

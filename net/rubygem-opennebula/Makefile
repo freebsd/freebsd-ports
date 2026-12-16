@@ -1,5 +1,5 @@
 PORTNAME=	opennebula
-PORTVERSION=	7.0.2
+PORTVERSION=	7.4.2
 CATEGORIES=	net rubygems
 MASTER_SITES=	RG
 
@@ -18,7 +18,7 @@ RUN_DEPENDS=	rubygem-ipaddress>=0:net/rubygem-ipaddress \
 		rubygem-treetop>=0:devel/rubygem-treetop \
 		rubygem-xmlrpc>=0:net/rubygem-xmlrpc
 
-USES=		gem
+USES=		cpe gem
 
 NO_ARCH=	yes
 

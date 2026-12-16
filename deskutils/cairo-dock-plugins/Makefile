@@ -1,6 +1,5 @@
 PORTNAME=	cairo-dock-plugins
-DISTVERSION=	3.6.2
-PORTREVISION=	1
+DISTVERSION=	3.7.0
 CATEGORIES=	deskutils
 
 MAINTAINER=	laurent@FreeBSD.org
@@ -10,22 +9,22 @@ WWW=		https://github.com/Cairo-Dock/cairo-dock-core/wiki/
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+BUILD_DEPENDS=	cairo-dock=${PKGVERSION}:deskutils/cairo-dock
 LIB_DEPENDS=	libayatana-ido3-0.4.so:devel/ayatana-ido \
 		libayatana-indicator3.so:devel/libayatana-indicator \
 		libcurl.so:ftp/curl \
-		libdbus-1.so:devel/dbus \
-		libdbus-glib-1.so:devel/dbus-glib \
 		libdbusmenu-glib.so:devel/libdbusmenu \
 		libdbusmenu-gtk3.so:devel/libdbusmenu \
 		libgio-2.0.so:devel/glib20 \
-		libgldi.so:deskutils/cairo-dock \
 		libharfbuzz.so:print/harfbuzz \
 		libjson-c.so:devel/json-c \
+		libsecret-1.so:security/libsecret \
 		libwayland-client.so:graphics/wayland
-RUN_DEPENDS=	wget:ftp/wget
+RUN_DEPENDS=	cairo-dock=${PKGVERSION}:deskutils/cairo-dock \
+		wget:ftp/wget
 
-USES=		cmake gettext-tools gl gnome localbase:ldflags pkgconfig python \
-		xorg
+USES=		cmake gettext-tools gl gnome libarchive localbase:ldflags \
+		pkgconfig python xorg
 USE_GITHUB=	yes
 GH_ACCOUNT=	Cairo-Dock
 GH_PROJECT=	cairo-dock-plug-ins

@@ -11,8 +11,9 @@ LICENSE=	APACHE20
 
 LIB_DEPENDS=	libbrotlienc.so:archivers/brotli
 
-USES=		autoreconf localbase ssl shebangfix python:test
+USES=		autoreconf cpe localbase ssl shebangfix python:test
 USE_GITHUB=	yes
+CPE_VENDOR=	dropbox
 GH_ACCOUNT=	dropbox
 GH_TAGNAME=	429fe88
 

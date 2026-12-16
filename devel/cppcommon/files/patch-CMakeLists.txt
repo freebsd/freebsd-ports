@@ -1,0 +1,227 @@
+--- CMakeLists.txt.orig	2026-02-27 14:10:30 UTC
++++ CMakeLists.txt
+@@ -1,11 +1,17 @@ cmake_minimum_required(VERSION 3.20)
+ cmake_minimum_required(VERSION 3.20)
+ 
++option(CPPCOMMON_SYSTEM_DEPENDENCIES "Build with system libraries (UNIX only)" OFF)
++
+ # Global properties
+ set_property(GLOBAL PROPERTY USE_FOLDERS ON)
+ 
+ # Project name
+-project(cppcommon)
++project(cppcommon VERSION 1.0.6.0)
+ 
++if(CPPCOMMON_SYSTEM_DEPENDENCIES AND NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
++  message(FATAL_ERROR "CPPCOMMON_SYSTEM_DEPENDENCIES is supported only on UNIX")
++endif()
++
+ # Doxygen
+ find_package(Doxygen)
+ if(DOXYGEN_FOUND)
+@@ -17,59 +23,78 @@ endif()
+   endif()
+ endif()
+ 
+-# CMake module path
+-set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
++if(CPPCOMMON_SYSTEM_DEPENDENCIES)
++  include(GNUInstallDirs)
++  find_package(Threads REQUIRED)
++  find_package(fmt REQUIRED)
++  find_library(UUID_LIBRARY uuid REQUIRED)
++  find_library(RT_LIBRARY rt REQUIRED)
++  list(APPEND LINKLIBS fmt::fmt Threads::Threads ${UUID_LIBRARY} ${RT_LIBRARY} ${CMAKE_DL_LIBS})
++else()
++  set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+ 
+-# Compiler features
+-include(SetCompilerFeatures)
+-include(SetCompilerWarnings)
+-include(SetPlatformFeatures)
+-include(SystemInformation)
++  include(CodeCoverage)
++  include(SetCompilerFeatures)
++  include(SetCompilerWarnings)
++  include(SetPlatformFeatures)
++  include(SystemInformation)
+ 
+-# External packages
+-find_package(Threads REQUIRED)
+-if(UNIX AND NOT APPLE AND NOT MSYS)
+-  find_package(LibBFD)
+-  find_package(LibDL)
+-  find_package(LibRT)
+-  find_package(LibUUID)
+-endif()
+-if(WIN32 OR MSYS)
+-  find_package(DbgHelp)
+-  find_package(RPC)
+-  find_package(Userenv)
+-endif()
++  find_package(Threads REQUIRED)
++  if(UNIX AND NOT APPLE AND NOT MSYS)
++    find_package(LibBFD)
++    find_package(LibDL)
++    find_package(LibRT)
++    find_package(LibUUID)
++  endif()
++  if(WIN32 OR MSYS)
++    find_package(DbgHelp)
++    find_package(RPC)
++    find_package(Userenv)
++  endif()
+ 
+-# Modules
+-add_subdirectory("modules")
++  add_subdirectory("modules")
+ 
+-# Link libraries
+-list(APPEND LINKLIBS Threads::Threads)
+-if(UNIX AND NOT APPLE AND NOT MSYS)
+-  list(APPEND LINKLIBS ${LIBBFD_LIBRARIES})
+-  list(APPEND LINKLIBS ${LIBDL_LIBRARIES})
+-  list(APPEND LINKLIBS ${LIBRT_LIBRARIES})
+-  list(APPEND LINKLIBS ${LIBUUID_LIBRARIES})
++  list(APPEND LINKLIBS Threads::Threads)
++  if(UNIX AND NOT APPLE AND NOT MSYS)
++    list(APPEND LINKLIBS ${LIBBFD_LIBRARIES})
++    list(APPEND LINKLIBS ${LIBDL_LIBRARIES})
++    list(APPEND LINKLIBS ${LIBRT_LIBRARIES})
++    list(APPEND LINKLIBS ${LIBUUID_LIBRARIES})
++  endif()
++  if(WIN32 OR MSYS)
++    list(APPEND LINKLIBS ${DBGHELP_LIBRARIES})
++    list(APPEND LINKLIBS ${RPC_LIBRARIES})
++    list(APPEND LINKLIBS ${USERENV_LIBRARIES})
++    list(APPEND LINKLIBS ${VLD_LIBRARY})
++  endif()
++
++  include_directories(SYSTEM "${CMAKE_CURRENT_SOURCE_DIR}/modules")
++  include_directories(SYSTEM "${CMAKE_CURRENT_SOURCE_DIR}/plugins")
+ endif()
+-if(WIN32 OR MSYS)
+-  list(APPEND LINKLIBS ${DBGHELP_LIBRARIES})
+-  list(APPEND LINKLIBS ${RPC_LIBRARIES})
+-  list(APPEND LINKLIBS ${USERENV_LIBRARIES})
+-  list(APPEND LINKLIBS ${VLD_LIBRARIES})
+-endif()
+ 
+-# System directories
+-include_directories(SYSTEM "${CMAKE_CURRENT_SOURCE_DIR}/modules")
+-include_directories(SYSTEM "${CMAKE_CURRENT_SOURCE_DIR}/plugins")
+-
+ # Library
+ file(GLOB_RECURSE LIB_HEADER_FILES "include/*.h" "source/*.h")
+ file(GLOB_RECURSE LIB_INLINE_FILES "include/*.inl" "source/*.inl")
+ file(GLOB_RECURSE LIB_SOURCE_FILES "include/*.cpp" "source/*.cpp")
+-add_library(cppcommon ${LIB_HEADER_FILES} ${LIB_INLINE_FILES} ${LIB_SOURCE_FILES})
++if(CPPCOMMON_SYSTEM_DEPENDENCIES)
++  add_library(cppcommon SHARED ${LIB_HEADER_FILES} ${LIB_INLINE_FILES} ${LIB_SOURCE_FILES})
++else()
++  add_library(cppcommon ${LIB_HEADER_FILES} ${LIB_INLINE_FILES} ${LIB_SOURCE_FILES})
++endif()
+ set_target_properties(cppcommon PROPERTIES COMPILE_FLAGS "${PEDANTIC_COMPILE_FLAGS}" FOLDER "libraries")
+-target_include_directories(cppcommon PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include" PUBLIC ${vld})
+-target_link_libraries(cppcommon ${LINKLIBS} fmt)
++
++if(NOT CPPCOMMON_MODULE AND NOT CPPCOMMON_SYSTEM_DEPENDENCIES)
++  set_target_properties(cppcommon PROPERTIES VERSION ${PROJECT_VERSION} SOVERSION 1)
++  target_compile_features(cppcommon PUBLIC cxx_std_17)
++  target_compile_definitions(cppcommon PRIVATE LIBDL_SUPPORT)
++  target_include_directories(cppcommon PUBLIC
++    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
++    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/cppcommon>)
++  target_link_libraries(cppcommon PUBLIC ${LINKLIBS})
++else()
++  target_include_directories(cppcommon PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include" PUBLIC ${vld})
++  target_link_libraries(cppcommon ${LINKLIBS} fmt)
++endif()
+ list(APPEND INSTALL_TARGETS cppcommon)
+ list(APPEND LINKLIBS cppcommon)
+ 
+@@ -107,19 +132,21 @@ if(NOT CPPCOMMON_MODULE)
+   endforeach()
+ 
+   # Benchmarks
+-  file(GLOB BENCHMARK_HEADER_FILES "performance/*.h")
+-  file(GLOB BENCHMARK_INLINE_FILES "performance/*.inl")
+-  file(GLOB BENCHMARK_SOURCE_FILES RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}/performance" "performance/*.cpp")
+-  foreach(BENCHMARK_SOURCE_FILE ${BENCHMARK_SOURCE_FILES})
+-    string(REGEX REPLACE "(.*)\\.cpp" "\\1" BENCHMARK_NAME ${BENCHMARK_SOURCE_FILE})
+-    set(BENCHMARK_TARGET "cppcommon-performance-${BENCHMARK_NAME}")
+-    add_executable(${BENCHMARK_TARGET} ${BENCHMARK_HEADER_FILES} ${BENCHMARK_INLINE_FILES} "performance/${BENCHMARK_SOURCE_FILE}")
+-    add_dependencies(${BENCHMARK_TARGET} ${PLUGINS})
+-    set_target_properties(${BENCHMARK_TARGET} PROPERTIES COMPILE_FLAGS "${PEDANTIC_COMPILE_FLAGS}" FOLDER "performance")
+-    target_link_libraries(${BENCHMARK_TARGET} ${LINKLIBS} cppbenchmark)
+-    list(APPEND INSTALL_TARGETS ${BENCHMARK_TARGET})
+-    list(APPEND INSTALL_TARGETS_PDB ${BENCHMARK_TARGET})
+-  endforeach()
++  if(NOT CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
++    file(GLOB BENCHMARK_HEADER_FILES "performance/*.h")
++    file(GLOB BENCHMARK_INLINE_FILES "performance/*.inl")
++    file(GLOB BENCHMARK_SOURCE_FILES RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}/performance" "performance/*.cpp")
++    foreach(BENCHMARK_SOURCE_FILE ${BENCHMARK_SOURCE_FILES})
++      string(REGEX REPLACE "(.*)\\.cpp" "\\1" BENCHMARK_NAME ${BENCHMARK_SOURCE_FILE})
++      set(BENCHMARK_TARGET "cppcommon-performance-${BENCHMARK_NAME}")
++      add_executable(${BENCHMARK_TARGET} ${BENCHMARK_HEADER_FILES} ${BENCHMARK_INLINE_FILES} "performance/${BENCHMARK_SOURCE_FILE}")
++      add_dependencies(${BENCHMARK_TARGET} ${PLUGINS})
++      set_target_properties(${BENCHMARK_TARGET} PROPERTIES COMPILE_FLAGS "${PEDANTIC_COMPILE_FLAGS}" FOLDER "performance")
++      target_link_libraries(${BENCHMARK_TARGET} ${LINKLIBS} cppbenchmark)
++      list(APPEND INSTALL_TARGETS ${BENCHMARK_TARGET})
++      list(APPEND INSTALL_TARGETS_PDB ${BENCHMARK_TARGET})
++    endforeach()
++  endif()
+ 
+   # Tests
+   file(GLOB TESTS_HEADER_FILES "tests/*.h")
+@@ -129,7 +156,12 @@ if(NOT CPPCOMMON_MODULE)
+   add_dependencies(cppcommon-tests ${PLUGINS})
+   set_target_properties(cppcommon-tests PROPERTIES COMPILE_FLAGS "${PEDANTIC_COMPILE_FLAGS}" FOLDER "tests")
+   target_include_directories(cppcommon-tests PRIVATE Catch2)
++if(CPPCOMMON_SYSTEM_DEPENDENCIES AND CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
++  find_package(Catch2 3 REQUIRED)
++  target_link_libraries(cppcommon-tests ${LINKLIBS} Catch2::Catch2WithMain)
++else()
+   target_link_libraries(cppcommon-tests ${LINKLIBS} Catch2)
++endif()
+   list(APPEND INSTALL_TARGETS cppcommon-tests)
+   list(APPEND INSTALL_TARGETS_PDB cppcommon-tests)
+ 
+@@ -138,16 +170,26 @@ if(NOT CPPCOMMON_MODULE)
+   add_test(cppcommon-tests cppcommon-tests --durations yes --order lex)
+ 
+   # Install
+-  install(TARGETS ${INSTALL_TARGETS}
+-    RUNTIME DESTINATION "${PROJECT_SOURCE_DIR}/bin"
+-    LIBRARY DESTINATION "${PROJECT_SOURCE_DIR}/bin"
+-    ARCHIVE DESTINATION "${PROJECT_SOURCE_DIR}/bin")
+-
+-  # Install *.pdb files
+-  if(MSVC)
+-    foreach(INSTALL_TARGET_PDB ${INSTALL_TARGETS_PDB})
+-      install(FILES $<TARGET_PDB_FILE:${INSTALL_TARGET_PDB}> DESTINATION "${PROJECT_SOURCE_DIR}/bin")
+-    endforeach()
++  if(NOT CPPCOMMON_SYSTEM_DEPENDENCIES)
++    install(TARGETS ${INSTALL_TARGETS}
++      RUNTIME DESTINATION "${PROJECT_SOURCE_DIR}/bin"
++      LIBRARY DESTINATION "${PROJECT_SOURCE_DIR}/bin"
++      ARCHIVE DESTINATION "${PROJECT_SOURCE_DIR}/bin")
++  
++    # Install *.pdb files
++    if(MSVC)
++      foreach(INSTALL_TARGET_PDB ${INSTALL_TARGETS_PDB})
++        install(FILES $<TARGET_PDB_FILE:${INSTALL_TARGET_PDB}> DESTINATION "${PROJECT_SOURCE_DIR}/bin")
++      endforeach()
++    endif()
+   endif()
+ 
++endif()
++
++if(CPPCOMMON_SYSTEM_DEPENDENCIES AND NOT CPPCOMMON_MODULE)
++  configure_file(cppcommon.pc.in cppcommon.pc @ONLY)
++  install(TARGETS cppcommon LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
++  install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/cppcommon)
++  install(FILES ${CMAKE_CURRENT_BINARY_DIR}/cppcommon.pc
++    DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig)
+ endif()

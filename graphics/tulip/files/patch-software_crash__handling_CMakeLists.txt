@@ -1,0 +1,11 @@
+--- software/crash_handling/CMakeLists.txt.orig	2026-11-27 08:41:03 UTC
++++ software/crash_handling/CMakeLists.txt
+@@ -2,7 +2,7 @@ SET(LIB_SRCS
+     CrashHandling.cpp
+     StackWalker.cpp)
+ 
+-IF(LINUX OR MINGW)
++IF(FALSE)
+ 
+   FIND_PACKAGE(Bfd)
+   IF(BFD_FOUND)

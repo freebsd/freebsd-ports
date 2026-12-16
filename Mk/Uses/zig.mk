@@ -30,7 +30,14 @@ IGNORE=	USES=zig has invalid arguments: ${zig_ARGS:N[0-9][0-9][0-9]}
 
 ZIG_CMD?=	zig
 ZIG_PORT?=	lang/zig${zig_ARGS}
-ZIG_DEPSDIR=	${WRKDIR}/zig-packages
+# zig 0.17+ roots the system package directory (--system [pkgdir]) at its
+# absolute store path, so a `.path` dependency in any build.zig.zon
+# resolves to an absolute path, which it refuses with this error:
+# "expected path relative to build root; found absolute path".
+# To fix this, we pass a relative pkgdir to --system instead
+# of an absolute path.
+_FBSDZIGDEPS=	_zig_deps
+ZIG_DEPSDIR=	${BUILD_WRKSRC}/${_FBSDZIGDEPS}
 ZIG_TMPDEPSDIR=	${WRKDIR}/zig-packages-tmp
 
 # Check alternative Zig version if requested
@@ -38,7 +45,7 @@ ZIG_TMPDEPSDIR=	${WRKDIR}/zig-packages-tmp
 IGNORE?= USES=zig has invalid version number: ${zig_ARGS}
 .  endif
 
-ZIG_CPUTYPE_DEFAULT=	${ARCH:S/amd64/x86_64/:S/aarch64/generic/:S/powerpc64le/pwr8/}
+ZIG_CPUTYPE_DEFAULT=	${ARCH:S/amd64/x86_64/:S/aarch64/generic/:S/powerpc64le/pwr8/:S/powerpc64/ppc64/}
 ZIG_CPUTYPE?=		${CPUTYPE:U${ZIG_CPUTYPE_DEFAULT}}
 
 _ZIG2TUPLE_CMD=	zig2tuple
@@ -91,21 +98,14 @@ zig-pre-extract:
 .  endfor
 	@${RMDIR} ${ZIG_TMPDEPSDIR}
 
-ZIG_ENV+=	DESTDIR=${STAGEDIR}
-ZIG_ARGS+=	--prefix ${PREFIX} --system ${ZIG_DEPSDIR} --verbose \
+ZIG_ARGS+=	--system ${_FBSDZIGDEPS} --verbose \
 		-Dcpu=${ZIG_CPUTYPE} \
 		${"${WITH_DEBUG}" != "":?:--release=fast} \
 		${"${WITH_DEBUG}" != "":?-Doptimize=Debug:-Doptimize=ReleaseSmall} \
 		${ZIG_ARGS_${FLAVOR}}
-DO_MAKE_BUILD?=	${SETENVI} ${WRK_ENV} ${ZIG_ENV} ${ZIG_CMD} build \
-				${_MAKE_JOBS} ${ZIG_ARGS}
+DO_MAKE_BUILD?=	${SETENVI} ${WRK_ENV} ${ZIG_CMD} build ${_MAKE_JOBS} ${ZIG_ARGS}
 .  if !target(do-build)
 do-build:
-	@${DO_NADA}
-.  endif
-
-.  if !target(do-install)
-do-install:
 	@(cd ${BUILD_WRKSRC}; if ! ${DO_MAKE_BUILD}; then \
 		if [ -n "${BUILD_FAIL_MESSAGE}" ] ; then \
 			${ECHO_MSG} "===> Compilation failed unexpectedly."; \
@@ -113,6 +113,12 @@ do-install:
 			fi; \
 		${FALSE}; \
 		fi)
+.  endif
+
+.  if !target(do-install) && !defined(NO_INSTALL)
+do-install:
+	@(cd ${INSTALL_WRKSRC} && ${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${FAKEROOT} DESTDIR=${STAGEDIR} \
+		${ZIG_CMD} build --prefix ${PREFIX} ${ZIG_ARGS})
 .  endif
 
 .endif

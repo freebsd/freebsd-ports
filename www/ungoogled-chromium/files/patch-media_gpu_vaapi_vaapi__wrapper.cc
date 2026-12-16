@@ -1,6 +1,6 @@
---- media/gpu/vaapi/vaapi_wrapper.cc.orig	2026-06-05 13:45:06 UTC
+--- media/gpu/vaapi/vaapi_wrapper.cc.orig	2026-12-02 00:03:02 UTC
 +++ media/gpu/vaapi/vaapi_wrapper.cc
-@@ -83,7 +83,7 @@
+@@ -85,7 +85,7 @@ using media_gpu_vaapi::kModuleVa_prot;
  using media_gpu_vaapi::kModuleVa_prot;
  #endif
  

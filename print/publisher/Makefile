@@ -1,7 +1,7 @@
 PORTNAME=	publisher
 DISTVERSIONPREFIX=	v
 DISTVERSION=	5.8.0
-PORTREVISION=	2
+PORTREVISION=	6
 CATEGORIES=	print
 
 MAINTAINER=	misterd@renderdata.pro
@@ -94,6 +94,8 @@ CONFLICTS_INSTALL=	publisher-devel
 
 EXTRACT_AFTER_ARGS=	--exclude lib \
 			--no-same-owner --no-same-permissions
+
+PORTSCOUT=		limit:^5\.8\.
 
 # Optional Java helper tools (Saxon for XSLT, Jing for RNG validation,
 # Trang for schema conversion). Default ON; turn OFF to manage JARs

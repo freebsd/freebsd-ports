@@ -1,8 +1,8 @@
 -- fix breakage caused by strict matching of the throw() attribute in FreeBSD 16.0
 
---- stage0/src/runtime/object.cpp.orig	2026-06-21 11:16:11 UTC
+--- stage0/src/runtime/object.cpp.orig	2026-12-14 17:50:07 UTC
 +++ stage0/src/runtime/object.cpp
-@@ -22,6 +22,8 @@ Author: Leonardo de Moura
+@@ -24,6 +24,8 @@ Author: Leonardo de Moura
  #include "runtime/io.h"
  #include "runtime/hash.h"
  
@@ -11,7 +11,7 @@
  #if defined(__GLIBC__) || defined(__APPLE__)
      #define LEAN_SUPPORTS_BACKTRACE 1
  #else
-@@ -61,7 +63,11 @@ __attribute__((nothrow))
+@@ -63,7 +65,11 @@ __attribute__((nothrow))
  // `__attribute__((nothrow))` to be present or `noexcept`.
  __attribute__((nothrow))
  #endif

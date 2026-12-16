@@ -8,7 +8,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Generate USE_CABAL and GH_TUPLE knobs for Haskell ports
 WWW=		https://foss.heptapod.net/bsdutils/cabal2tuple
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 USES=		cabal
 

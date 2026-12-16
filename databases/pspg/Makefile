@@ -1,12 +1,12 @@
 PORTNAME=	pspg
-DISTVERSION=	5.8.16
+DISTVERSION=	5.9.2
 CATEGORIES=	databases
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Tabular data pager designed to be used with psql
 WWW=		https://github.com/okbob/pspg
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		autoreconf compiler:c11 gmake localbase ncurses:port pkgconfig \
@@ -32,7 +32,6 @@ INOTIFY_LIB_DEPENDS=	libinotify.so:devel/libinotify
 # configure script doesn't understand --with-inotify
 INOTIFY_CONFIGURE_OFF=	--without-inotify
 INOTIFY_LDFLAGS=	-linotify
-
 PGSQL_USES=		pgsql
 PGSQL_CONFIGURE_WITH=	postgresql=yes
 PGSQL_VARS=		WANT_PGSQL=client

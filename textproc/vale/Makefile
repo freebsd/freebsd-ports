@@ -1,17 +1,20 @@
 PORTNAME=	vale
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.21.0
+DISTVERSION=	3.31.0
 CATEGORIES=	textproc
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Command-line tool that brings editorial style guide to life
 WWW=		https://vale.sh/
 
-LICENSE=	MIT
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE=	LicenseRef-SCOWL-Atkinson MIT
+LICENSE_COMB=	multi
+LICENSE_NAME_LicenseRef-SCOWL-Atkinson=	SCOWL (Spell Checker Oriented Word Lists) License
+LICENSE_FILE_MIT=	${WRKSRC}/LICENSE
+LICENSE_FILE_LicenseRef-SCOWL-Atkinson=	${FILESDIR}/LICENSE.SCOWL
+LICENSE_PERMS_LicenseRef-SCOWL-Atkinson=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 USES=		go:modules
-
 GO_MODULE=	github.com/errata-ai/${PORTNAME}/v3
 GO_TARGET=	./cmd/vale
 

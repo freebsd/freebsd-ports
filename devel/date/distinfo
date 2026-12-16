@@ -1,5 +1,3 @@
-TIMESTAMP = 1787587664
-SHA256 (HowardHinnant-date-v3.0.5_GH0.tar.gz) = ef786edc203daec76475825640b3af247bd08e31fc52217e5ce8f76107b4bb05
-SIZE (HowardHinnant-date-v3.0.5_GH0.tar.gz) = 830280
-SHA256 (c05cd34119d62f96deed28c803d2fd0b59548d8f.patch) = fcc07fb72eb57d594b6620884c3e122c1d0b5261e1dd4ad6383ba7c60c695579
-SIZE (c05cd34119d62f96deed28c803d2fd0b59548d8f.patch) = 647
+TIMESTAMP = 1796152442
+SHA256 (HowardHinnant-date-v3.0.6_GH0.tar.gz) = 19f393877190e346ecbded5df4bbbb9bbfcc5aa57008becafeaacf5ea32d210b
+SIZE (HowardHinnant-date-v3.0.6_GH0.tar.gz) = 837005

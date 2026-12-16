@@ -1,5 +1,5 @@
 PORTNAME=	xmltodict
-PORTVERSION=	1.0.4
+PORTVERSION=	1.1.1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI \
 		https://github.com/martinblech/xmltodict/releases/download/v${PORTVERSION}/

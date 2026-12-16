@@ -1,6 +1,6 @@
 PORTNAME=	bhyvemgrd
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.2.0
+DISTVERSION=	1.3.0
 CATEGORIES=	sysutils
 PKGNAMESUFFIX=	${LAZARUS_PKGNAMESUFFIX}
 
@@ -8,7 +8,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	privileged helper daemon for bhyvemgr
 WWW=		https://github.com/alonsobsd/bhyvemgrd
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 ONLY_FOR_ARCHS?=amd64
 

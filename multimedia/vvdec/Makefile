@@ -1,6 +1,6 @@
 PORTNAME=	vvdec
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.2.0
+DISTVERSION=	3.3.0
 CATEGORIES=	multimedia python
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -29,6 +29,11 @@ CXXFLAGS+=	-Wno-error=pass-failed
 
 .if ${ARCH} == riscv64
 CMAKE_ARGS+=	-DVVDEC_ENABLE_LINK_TIME_OPT:BOOL=OFF
+.endif
+
+# attempt to fix build on i386
+.if ${ARCH} == i386
+CMAKE_ARGS+=	-DVVDEC_ENABLE_X86_SIMD:BOOL=OFF
 .endif
 
 # tests as of 3.1.0: 100% tests passed, 0 tests failed out of 239

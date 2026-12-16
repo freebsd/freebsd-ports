@@ -5,10 +5,8 @@
     SUBDIR += coccinella
     SUBDIR += concord
     SUBDIR += conduit
-    SUBDIR += convey
+    SUBDIR += continuwuity
     SUBDIR += coyim
-    SUBDIR += cutegram
-    SUBDIR += debugtox
     SUBDIR += deltachat-desktop
     SUBDIR += dendrite
     SUBDIR += dino
@@ -16,6 +14,7 @@
     SUBDIR += dissent
     SUBDIR += echat
     SUBDIR += ejabberd
+    SUBDIR += faro
     SUBDIR += farstream
     SUBDIR += finch
     SUBDIR += flare
@@ -62,6 +61,7 @@
     SUBDIR += matterbridge
     SUBDIR += matterhorn
     SUBDIR += matterircd
+    SUBDIR += mautrix-signal
     SUBDIR += mautrix-whatsapp
     SUBDIR += mbpurple
     SUBDIR += mcabber
@@ -122,8 +122,8 @@
     SUBDIR += py-slack-sdk
     SUBDIR += py-slackeventsapi
     SUBDIR += py-slixmpp
+    SUBDIR += py-smpplib
     SUBDIR += py-toxcore-c
-    SUBDIR += py-unmessage
     SUBDIR += py-zapzap
     SUBDIR += qTox
     SUBDIR += quaternion
@@ -142,11 +142,10 @@
     SUBDIR += signal-desktop
     SUBDIR += slack-term
     SUBDIR += snac
-    SUBDIR += spectral
     SUBDIR += ssh-chat
     SUBDIR += sshout
-    SUBDIR += tde2e
     SUBDIR += tdlib
+    SUBDIR += tdlib-purple
     SUBDIR += teams
     SUBDIR += telegram-cli
     SUBDIR += telegram-desktop
@@ -172,9 +171,9 @@
     SUBDIR += toxic
     SUBDIR += toxins
     SUBDIR += tuba
+    SUBDIR += tuwunel
     SUBDIR += twirssi
     SUBDIR += uTox
-    SUBDIR += vesktop
     SUBDIR += vqcc-gtk
     SUBDIR += xmpp-client
     SUBDIR += yume

@@ -1,11 +1,11 @@
 PORTNAME=	bindr
-PORTVERSION=	0.1.3
+PORTVERSION=	0.2.0
 CATEGORIES=	devel
 DISTNAME=	${PORTNAME}_${PORTVERSION}
 
 MAINTAINER=	wen@FreeBSD.org
 COMMENT=	Parametrized Active Bindings
-WWW=		https://cran.r-project.org/web/packages/bindr/
+WWW=		https://cran.r-project.org/package=bindr
 
 LICENSE=	GPLv2+
 

@@ -1,6 +1,5 @@
 PORTNAME=	knot-resolver
-DISTVERSION=	5.7.6
-PORTREVISION=	4
+DISTVERSION=	5.7.8
 CATEGORIES=	dns
 MASTER_SITES=	https://knot-resolver.nic.cz/release/ \
 		https://dns.company/downloads/knot-resolver/
@@ -16,19 +15,21 @@ BUILD_DEPENDS=	bash:shells/bash \
 		flake8:devel/py-flake8@${PY_FLAVOR} \
 		lua51-cqueues>=20200726_1:devel/lua-cqueues@lua51 \
 		luacheck:devel/lua-luacheck
-LIB_DEPENDS=	libdnssec.so:dns/knot3 \
-		libgnutls.so:security/gnutls \
+LIB_DEPENDS=	libgnutls.so:security/gnutls \
 		libknot.so:dns/knot3 \
-		liblmdb.so:databases/lmdb0 \
+		liblmdb.so:databases/lmdb \
 		libnghttp2.so:www/libnghttp2 \
 		libuv.so:devel/libuv \
 		libzscanner.so:dns/knot3
 RUN_DEPENDS=	lua51-cqueues>=20200726_1:devel/lua-cqueues@lua51
 
-USES=		cmake:indirect compiler:c11 libedit luajit meson ncurses ninja \
+USES=		cmake:indirect compiler:c11 cpe libedit luajit meson ncurses ninja \
 		pkgconfig python:build shebangfix tar:xz
 USE_CXXSTD=	c++11
 USE_RC_SUBR=	krescachegc kresd
+
+CPE_VENDOR=	nic
+CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
 
 SHEBANG_FILES=	scripts/bench.sh \
 		scripts/build-in-obs.sh \

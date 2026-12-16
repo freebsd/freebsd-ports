@@ -7,7 +7,7 @@ COMMENT=	JSON pretty-printing command-line tool
 WWW=		https://hackage.haskell.org/package/aeson-pretty \
 		https://github.com/informatikr/aeson-pretty
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 USES=		cabal
 

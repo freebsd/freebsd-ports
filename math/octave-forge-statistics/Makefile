@@ -1,6 +1,6 @@
 PORTNAME=	octave-forge-statistics
 DISTVERSIONPREFIX=	release-
-DISTVERSION=	1.9.2
+DISTVERSION=	2.1.4
 CATEGORIES=	math
 
 MAINTAINER=	stephen@FreeBSD.org

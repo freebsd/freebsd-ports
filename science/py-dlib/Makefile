@@ -8,7 +8,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Machine learning framework written in C++ (python bindings)
 WWW=		http://dlib.net
 
-LICENSE=	BSL
+LICENSE=	BSL-1.0
 LICENSE_FILE=	${WRKSRC}/dlib/LICENSE.txt
 
 BUILD_DEPENDS=		${PYTHON_PKGNAMEPREFIX}packaging>0:devel/py-packaging@${PY_FLAVOR}
@@ -16,7 +16,7 @@ LIB_DEPENDS=		${PY_BOOST} \
 			libpng.so:graphics/png \
 			libgif.so:graphics/giflib
 
-USES=			cmake:indirect compiler:c++11-lang jpeg pkgconfig python \
+USES=		cmake:indirect compiler:c++11-lang cpe jpeg pkgconfig python \
 			shebangfix sqlite xorg
 USE_PYTHON=		autoplist distutils
 USE_XORG=		ice sm x11 xext

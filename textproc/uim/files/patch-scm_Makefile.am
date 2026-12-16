@@ -1,0 +1,10 @@
+--- scm/Makefile.am.orig	2026-12-13 12:33:29 UTC
++++ scm/Makefile.am
+@@ -27,7 +27,6 @@ SCM_FILES = plugin.scm im.scm im-custom.scm lazy-load.
+  japanese-act-utf8.scm japanese-kzik-utf8.scm \
+  anthy.scm anthy-custom.scm anthy-key-custom.scm \
+  anthy-utf8.scm anthy-utf8-custom.scm \
+- mozc.scm mozc-custom.scm mozc-key-custom.scm \
+  karukan.scm karukan-custom.scm karukan-key-custom.scm \
+  wineime.scm wineime-custom.scm wineime-key-custom.scm \
+  rime.scm rime-custom.scm rime-key-custom.scm \

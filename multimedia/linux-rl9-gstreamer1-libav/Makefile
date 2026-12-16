@@ -11,10 +11,12 @@ WWW=		https://gstreamer.freedesktop.org/
 
 LICENSE=	LGPL20+
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX_RPM=	yes
 USE_LINUX=	ffmpeg-libs gstreamer1
+CPE_PRODUCT=	gstreamer
+CPE_TARGET_SW=	linux
 
 CONFLICTS=	linux-c7-${PORTNAME}${PKGNAMESUFFIX}
 DESCR=		${PORTSDIR}/${PKGCATEGORY}/${PORTNAME:S/-plugin//}/pkg-descr

@@ -1,6 +1,7 @@
 PORTNAME=	vaultwarden
-DISTVERSION=	1.37.2
+DISTVERSION=	1.37.5
 PORTREVISION=	1
+#PORTREVISION=	1
 CATEGORIES=	security
 
 MAINTAINER=	mr@FreeBSD.org
@@ -17,7 +18,9 @@ LIB_DEPENDS+=	libcapnp.so:devel/capnproto \
 		libnettle.so:security/nettle \
 		libzstd.so:archivers/zstd
 
-USES=		cargo ssl
+USES=		cargo cpe ssl
+
+CPE_VENDOR=	dani-garcia
 
 # make makeplist > pkg-plist #One has to edit/review the generated plist
 # make generate-plist && make check-plist

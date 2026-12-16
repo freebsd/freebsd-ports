@@ -1,6 +1,7 @@
 PORTNAME=	srt
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.5.6
+DISTVERSION=	1.5.7
+PORTREVISION=	1
 CATEGORIES=	www
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -13,7 +14,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 TEST_DEPENDS=	googletest>=0:devel/googletest
 
-USES=		cmake:testing compiler:c++17-lang pathfix shebangfix
+USES=		cmake:testing compiler:c++17-lang cpe pathfix shebangfix
+
+CPE_VENDOR=	srtalliance
+CPE_PRODUCT=	secure_reliable_transport
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	Haivision
@@ -36,7 +40,7 @@ CMAKE_ARGS=		-DUSE_CXX_STD=c++17
 
 OPTIONS_RADIO=		CRYPTO
 OPTIONS_RADIO_CRYPTO=	GNUTLS OPENSSL
-OPTIONS_DEFINE=		OPENSSL SRTFFPLAY
+OPTIONS_DEFINE=		SRTFFPLAY
 OPTIONS_DEFAULT=	OPENSSL SRTFFPLAY
 OPTIONS_SUB=		yes
 
@@ -51,6 +55,6 @@ OPENSSL_CMAKE_ON=	-DUSE_ENCLIB=openssl
 
 SRTFFPLAY_RUN_DEPENDS=	bash:shells/bash
 
-# tests as of 1.5.6: 100% tests passed, 0 tests failed out of 263
+# tests as of 1.5.7: 100% tests passed, 0 tests failed out of 265
 
 .include <bsd.port.mk>

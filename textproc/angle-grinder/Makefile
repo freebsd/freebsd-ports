@@ -1,10 +1,10 @@
 PORTNAME=	angle-grinder
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.19.6
-PORTREVISION=	8
+PORTREVISION=	11
 CATEGORIES=	textproc
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Slice and dice logs on the command line
 WWW=		https://github.com/rcoh/angle-grinder
 

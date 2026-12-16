@@ -22,8 +22,11 @@ ONLY_FOR_ARCHS=	amd64
 
 CONFLICTS_INSTALL=	linux-wps-office
 
-USES=		desktop-file-utils gnome linux shebangfix
+USES=		cpe desktop-file-utils gnome linux shebangfix
 USE_LINUX=	imageformats-libs pulseaudio-libs xorglibs
+CPE_VENDOR=	kingsoft
+CPE_PRODUCT=	wps_office
+CPE_TARGET_SW=	linux
 
 SHEBANG_FILES=	usr/bin/et \
 		usr/bin/wpp \

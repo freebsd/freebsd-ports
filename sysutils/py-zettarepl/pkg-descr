@@ -1,0 +1,14 @@
+zettarepl is a cross-platform ZFS replication solution.  It provides:
+
+- Snapshot-based push and pull replication over SSH or a high-speed
+  unencrypted connection
+- Extensible snapshot creation and replication schedule, replication
+  of manually created snapshots
+- Consistent recursive snapshots with the possibility to exclude
+  certain datasets
+- Support for all modern ZFS features including resumable replication
+- Flexible snapshot retention on both the local and the remote side
+- Configuration via a single YAML file
+
+It is the replication engine of TrueNAS and can also be used
+standalone.

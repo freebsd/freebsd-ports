@@ -1,5 +1,5 @@
-TIMESTAMP = 1789214719
-SHA256 (go/net_cloudquery/cloudquery-v6.42.2/v6.42.2.mod) = 4d25a11a1f1facda8b95db562149dae2f6bf8a8e0e9a1ede730d64740abf07cf
-SIZE (go/net_cloudquery/cloudquery-v6.42.2/v6.42.2.mod) = 8450
-SHA256 (go/net_cloudquery/cloudquery-v6.42.2/v6.42.2.zip) = a936c422000be1876664c2d6af2c20b56746baf4e0f22d8c4dd951521ac97cf5
-SIZE (go/net_cloudquery/cloudquery-v6.42.2/v6.42.2.zip) = 904920
+TIMESTAMP = 1794990056
+SHA256 (go/net_cloudquery/cloudquery-v6.51.1/v6.51.1.mod) = 398de07438cd0ad19a8fd36897eb34ab36bf7c77962868e763bebdbb23d94d7d
+SIZE (go/net_cloudquery/cloudquery-v6.51.1/v6.51.1.mod) = 8035
+SHA256 (go/net_cloudquery/cloudquery-v6.51.1/v6.51.1.zip) = 65e942e52c90c9f89f929e3176e645e2c1c29a63575342d768edf7f4b58722cf
+SIZE (go/net_cloudquery/cloudquery-v6.51.1/v6.51.1.zip) = 910915

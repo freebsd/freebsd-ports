@@ -19,7 +19,9 @@ RUN_DEPENDS=	p5-HTTP-Date>=6:www/p5-HTTP-Date \
 		p5-LWP-MediaTypes>=6:www/p5-LWP-MediaTypes
 TEST_DEPENDS=	p5-Test-Needs>=0:devel/p5-Test-Needs
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	http\:\:daemon_project
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
 USE_PERL5=	modbuildtiny
 
 NO_ARCH=	yes

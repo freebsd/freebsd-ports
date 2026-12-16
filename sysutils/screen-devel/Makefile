@@ -1,6 +1,5 @@
 PORTNAME=	screen
-DISTVERSION=	5.0.2.${SCREEN_COMMIT_DATE}
-PORTREVISION=	1
+DISTVERSION=	5.0.3.${SCREEN_COMMIT_DATE}
 CATEGORIES=	sysutils
 PKGNAMESUFFIX=	-devel
 MASTER_SITES=	#
@@ -12,8 +11,8 @@ WWW=		https://www.gnu.org/software/screen/
 USE_GITHUB=	yes
 GH_ACCOUNT=	cschuber
 GH_PROJECT=	screen
-GH_TAGNAME=	e9206ef
-SCREEN_COMMIT_DATE=	20260711
+GH_TAGNAME=	84afbf4
+SCREEN_COMMIT_DATE=	20261206
 
 CONFLICTS=	screen-[0-9]*
 
@@ -22,7 +21,7 @@ WRKSRC_SUBDIR=	src
 LICENSE=	GPLv3
 
 OPTIONS_DEFINE=		INFO NETHACK XTERM_256 SYSTEM_SCREENRC MULTIUSER \
-			NOSOCKETDIR
+			NOSOCKETDIR UTMPX
 OPTIONS_DEFAULT=	INFO NETHACK XTERM_256 SOCKETS SYSTEM_SCREENRC \
 			NCURSES_DEFAULT
 OPTIONS_SINGLE=		IPC NCURSES
@@ -36,6 +35,8 @@ SYSTEM_SCREENRC_DESC=	Install system screenrc with helpful status line
 MULTIUSER_DESC=		Install setuid-root screen to support multiuser
 MULTIUSER_PLIST_SUB=	MULTISUID="@(,,4555) "
 MULTIUSER_PLIST_SUB_OFF=MULTISUID="@(,,0555) "
+UTMPX_DESC=		Log to utmpx (implies MULTIUSER for setuid-root)
+UTMPX_IMPLIES=		MULTIUSER
 NCURSES_DEFAULT_DESC=	Depend on ncurses (ports if installed, otherwise base)
 NCURSES_BASE_DESC=	Depend on ncurses in base
 NCURSES_PORT_DESC=	Depend on devel/ncurses in ports
@@ -64,6 +65,10 @@ LDFLAGS+=	-L${NCURSESLIB}
 INFO=		screen
 MAKE_ARGS+=	WITH_INFO=1
 USES+=		makeinfo
+.endif
+
+.if ${PORT_OPTIONS:MUTMPX}
+CONFIGURE_ARGS+=--enable-utmp
 .endif
 
 # Enables support for 256 colour xterm.  Note that you may need to

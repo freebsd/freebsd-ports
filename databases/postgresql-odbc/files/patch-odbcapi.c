@@ -1,6 +1,6 @@
---- odbcapi.c.orig	2017-02-03 13:05:10 UTC
+--- odbcapi.c.orig	2026-11-29 17:20:05 UTC
 +++ odbcapi.c
-@@ -913,11 +913,7 @@ RETCODE		SQL_API
+@@ -1148,11 +1148,7 @@ SQLExtendedFetch(HSTMT hstmt,
  SQLExtendedFetch(HSTMT hstmt,
  				 SQLUSMALLINT fFetchType,
  				 SQLLEN irow,
@@ -12,21 +12,3 @@
  				 SQLUSMALLINT *rgfRowStatus)
  {
  	RETCODE	ret;
-@@ -927,17 +923,7 @@ SQLExtendedFetch(HSTMT hstmt,
- 	ENTER_STMT_CS(stmt);
- 	SC_clear_error(stmt);
- 	StartRollbackState(stmt);
--#ifdef WITH_UNIXODBC
--	{
--		SQLULEN	retrieved;
--
--		ret = PGAPI_ExtendedFetch(hstmt, fFetchType, irow, &retrieved, rgfRowStatus, 0, SC_get_ARDF(stmt)->size_of_rowset_odbc2);
--		if (pcrow)
--			*pcrow = retrieved;
--	}
--#else
- 	ret = PGAPI_ExtendedFetch(hstmt, fFetchType, irow, pcrow, rgfRowStatus, 0, SC_get_ARDF(stmt)->size_of_rowset_odbc2);
--#endif /* WITH_UNIXODBC */
- 	stmt->transition_status = STMT_TRANSITION_EXTENDED_FETCH;
- 	ret = DiscardStatementSvp(stmt, ret, FALSE);
- 	LEAVE_STMT_CS(stmt);

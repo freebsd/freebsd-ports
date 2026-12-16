@@ -11,9 +11,10 @@ WWW=		http://www.dabeaz.com/ply/
 
 LICENSE=	BSD3CLAUSE
 
-USES=		python
+USES=		cpe python
 USES+=		shebangfix
 USE_PYTHON=	autoplist concurrent distutils
+CPE_VENDOR=	dabeaz
 NO_ARCH=	yes
 SHEBANG_FILES=	example/newclasscalc/calc.py \
 		example/classcalc/calc.py

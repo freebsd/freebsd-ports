@@ -1,5 +1,5 @@
-TIMESTAMP = 1784818590
-SHA256 (go/filesystems_zrepl-dsh2dsh/dsh2dsh-zrepl-v1.4.2_GH0/go.mod) = d03e683ae0e1bcee64a3e652e4fa44772d36dcac683251352a49ad4a716d2c4e
-SIZE (go/filesystems_zrepl-dsh2dsh/dsh2dsh-zrepl-v1.4.2_GH0/go.mod) = 3065
-SHA256 (go/filesystems_zrepl-dsh2dsh/dsh2dsh-zrepl-v1.4.2_GH0/dsh2dsh-zrepl-v1.4.2_GH0.tar.gz) = c7b1bc2c329f2b785464d9f6ff7f9e199d67476c5a3060252617378770ad8bd7
-SIZE (go/filesystems_zrepl-dsh2dsh/dsh2dsh-zrepl-v1.4.2_GH0/dsh2dsh-zrepl-v1.4.2_GH0.tar.gz) = 334843
+TIMESTAMP = 1795636211
+SHA256 (go/filesystems_zrepl-dsh2dsh/dsh2dsh-zrepl-v1.5.0_GH0/go.mod) = e2aa5729d5c7f1eeb8fa732e01b94912af2cd44d53d080a0d6ece0d776e898e6
+SIZE (go/filesystems_zrepl-dsh2dsh/dsh2dsh-zrepl-v1.5.0_GH0/go.mod) = 2793
+SHA256 (go/filesystems_zrepl-dsh2dsh/dsh2dsh-zrepl-v1.5.0_GH0/dsh2dsh-zrepl-v1.5.0_GH0.tar.gz) = ae2d93e72952aef9ff15d771adcbc12de49e589b713faab1b58d464f7325b5a3
+SIZE (go/filesystems_zrepl-dsh2dsh/dsh2dsh-zrepl-v1.5.0_GH0/dsh2dsh-zrepl-v1.5.0_GH0.tar.gz) = 336714

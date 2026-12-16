@@ -1,5 +1,5 @@
 PORTNAME=	mattermost
-DISTVERSION=	11.7.10
+DISTVERSION=	11.7.16
 CATEGORIES=	www
 MASTER_SITES=	https://releases.mattermost.com/${DISTVERSION}/
 PKGNAMESUFFIX=	-webapp
@@ -28,5 +28,9 @@ PLIST_SUB=	MATTERMOSTD_USER=${MATTERMOSTD_USER} \
 do-install:
 	cd ${WRKSRC} && ${COPYTREE_SHARE} client ${STAGEDIR}${WWWDIR}
 	${MKDIR} ${STAGEDIR}${WWWDIR}/client/plugins
+
+USES+=		cpe
+CPE_VENDOR=	mattermost
+CPE_PRODUCT=	mattermost_server
 
 .include <bsd.port.mk>

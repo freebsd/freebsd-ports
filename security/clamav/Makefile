@@ -1,11 +1,11 @@
 PORTNAME=	clamav
-DISTVERSION=	1.5.4
-PORTREVISION=	1
+DISTVERSION=	1.5.5
+PORTREVISION=	2
 PORTEPOCH=	1
 CATEGORIES=	security
 MASTER_SITES=	https://www.clamav.net/downloads/production/
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	joneum@FreeBSD.org
 COMMENT=	Open-source (GPL) anti-virus engine (Regular Feature Release)
 WWW=		https://www.clamav.net/
 

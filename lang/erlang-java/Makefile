@@ -1,6 +1,6 @@
 PORTNAME=	erlang
 DISTVERSIONPREFIX=	OTP-
-DISTVERSION=	28.5.0.6
+DISTVERSION=	28.5.0.10
 PORTEPOCH=	1
 CATEGORIES=	lang parallel java
 PKGNAMESUFFIX=	-java
@@ -14,7 +14,9 @@ LICENSE=	APACHE20
 
 RUN_DEPENDS=	erl:lang/erlang
 
-USES=		autoreconf:build gmake java perl5
+USES=		autoreconf:build cpe gmake java perl5
+CPE_VENDOR=	erlang
+CPE_PRODUCT=	erlang\/otp
 USE_GITHUB=	yes
 GH_PROJECT=	otp
 USE_PERL5=	build

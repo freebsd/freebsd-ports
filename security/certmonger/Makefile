@@ -4,7 +4,7 @@ PORTREVISION=	3
 CATEGORIES=	security
 MASTER_SITES=	https://pagure.io/certmonger/archive/${DISTVERSION}/
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Daemon to enrol with a CA and renew SSL certificates
 WWW=		https://pagure.io/certmonger
 

@@ -1,11 +1,11 @@
 PORTNAME=	viddy
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.3.4
-PORTREVISION=	44
+PORTREVISION=	48
 CATEGORIES=	sysutils
 MASTER_SITES=
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Modern watch command
 WWW=		https://github.com/sachaos/viddy
 

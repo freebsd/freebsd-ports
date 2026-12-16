@@ -4,7 +4,7 @@
 
 PORTNAME=	caddy-custom
 PORTVERSION=	${CADDY_VERSION}.${XCADDY_VERSION}
-PORTREVISION=	22
+PORTREVISION=	3
 CATEGORIES=	www
 DISTFILES=	# none
 
@@ -16,7 +16,11 @@ LICENSE=	APACHE20
 
 BUILD_DEPENDS=	xcaddy:www/xcaddy
 
-USES=		go:no_targets
+USES=		cpe go:no_targets
+
+CPE_VENDOR=	caddyserver
+CPE_PRODUCT=	caddy
+CPE_VERSION=	${CADDY_VERSION}
 
 NO_PACKAGE=	Requires network access (see pkg-descr)
 
@@ -38,7 +42,8 @@ PLUGINS+=	--with ${plugin}
 XCADDY_GO_BUILD_FLAGS?=	${GO_BUILDFLAGS}
 
 XCADDY_ENV+=	XCADDY_WHICH_GO="${GO_CMD}" \
-		XCADDY_GO_BUILD_FLAGS="${XCADDY_GO_BUILD_FLAGS}"
+		XCADDY_GO_BUILD_FLAGS="${XCADDY_GO_BUILD_FLAGS}" \
+		GOCACHE=${WRKDIR}/gocache GOPATH=${WRKDIR}
 
 do-build:
 	${MKDIR} ${WRKSRC}

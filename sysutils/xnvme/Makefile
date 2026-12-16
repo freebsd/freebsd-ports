@@ -1,5 +1,5 @@
 PORTNAME=	xnvme
-DISTVERSION=	0.7.5
+DISTVERSION=	0.8.1
 CATEGORIES=	sysutils
 MASTER_SITES=	https://github.com/xnvme/xnvme/releases/download/v${DISTVERSION}/
 
@@ -16,11 +16,15 @@ USES=		meson
 USE_LDCONFIG=	yes
 
 MESON_ARGS=	-Dforce_completions=true \
+		-Dwith-cuda=disabled \
+		-Dwith-cuse=disabled \
+		-Dwith-hip=disabled \
 		-Dwith-isal=disabled \
 		-Dwith-libaio=disabled \
 		-Dwith-liburing=disabled \
 		-Dwith-libvfn=disabled \
-		-Dwith-spdk=disabled
+		-Dwith-spdk=disabled \
+		-Dwith-spdk-rdma=disabled
 
 OPTIONS_DEFINE=		EXAMPLES TESTS TOOLS
 OPTIONS_DEFAULT=	TOOLS

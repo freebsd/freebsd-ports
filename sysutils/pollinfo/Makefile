@@ -1,13 +1,13 @@
 PORTNAME=	pollinfo
 PORTVERSION=	0.2.1
-PORTREVISION=	12
+PORTREVISION=	14
 CATEGORIES=	sysutils devel
 
 MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Poll/select dumper for FreeBSD
 WWW=		https://github.com/kostikbel/pollinfo
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 
 USES=		cargo
 

@@ -26,7 +26,9 @@ RUN_DEPENDS:=	${BUILD_DEPENDS}
 #		${PYTHON_PKGNAMEPREFIX}zope.component>=3.6.0:devel/py-zope.component@${PY_FLAVOR}
 
 NO_ARCH=	yes
-USES=		python
+USES=		cpe python
 USE_PYTHON=	autoplist distutils
+CPE_VENDOR=	agendaless
+CPE_TARGET_SW=	python
 
 .include <bsd.port.mk>

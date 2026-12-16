@@ -229,10 +229,10 @@ NPM_MODULE_CACHE?=	pnpm-store
 NPM_CMDNAME?=		pnpm
 NPM_CACHE_SETUP_CMD?=	${DO_NADA}
 NPM_FETCH_CMD?=		${NPM_CMDNAME} fetch
-NPM_FETCH_FLAGS+=	--frozen-lockfile --ignore-scripts --loglevel=error \
+NPM_FETCH_FLAGS+=	--ignore-scripts --loglevel=error \
 			--store-dir ${WRKDIR}/node-modules-cache/${NPM_MODULE_CACHE}
 NPM_EXTRACT_CMD?=	${NPM_CMDNAME} install
-NPM_EXTRACT_FLAGS+=	${NPM_FETCH_FLAGS} --offline
+NPM_EXTRACT_FLAGS+=	${NPM_FETCH_FLAGS} --frozen-lockfile --offline
 NPM_EXEC_CMD?=		${NPM_CMDNAME} exec
 NPM_REBUILD_CMD?=	${NPM_CMDNAME} rebuild
 .  endif
@@ -240,6 +240,7 @@ NPM_REBUILD_CMD?=	${NPM_CMDNAME} rebuild
 # Use utility targets?
 NPM_PREFETCH?=		${_NPM_EXISTS_PKGFILE}
 NPM_PREFETCH_ARCHS?=
+NPM_PREFETCH_REVISION?=
 NPM_EXTRACT?=		${NPM_PREFETCH}
 
 # Bootstrap node package manager for yarn >2 or pnpm
@@ -248,6 +249,10 @@ _USES_fetch+=	490:npm-fetch-node-package-manager
 
 DISTFILES+=	${NPM_CMDNAME}-${NPM_VER}.tgz:prefetch
 FETCH_DEPENDS+=	${_NODEJS_PKGNAME}>0:${_NODEJS_PORT}
+
+.    if ${_NPM_NAME} == pnpm && ${NPM_VER_MAJOR} >= 12
+DISTFILES+=	${NPM_CMDNAME}-exe.freebsd-${NPM_NODEJS_ARCH}-${NPM_VER}.tgz:prefetch
+.    endif
 
 npm-fetch-node-package-manager:
 	@${ECHO_MSG} "===>  Fetching and setting up ${NPM_CMDNAME} version ${NPM_VER}"
@@ -263,7 +268,21 @@ npm-fetch-node-package-manager:
 		${TAR} -cz --options 'gzip:!timestamp' \
 			-f ${DISTDIR}/${DIST_SUBDIR}/${NPM_CMDNAME}-${NPM_VER}.tgz @${NPM_CMDNAME}.mtree; \
 	fi
+.    if ${_NPM_NAME} == pnpm && ${NPM_VER_MAJOR} >= 12
+	@if [ ! -f ${DISTDIR}/${DIST_SUBDIR}/${NPM_CMDNAME}-exe.freebsd-${NPM_NODEJS_ARCH}-${NPM_VER}.tgz ]; then \
+		${SETENV} ${FETCH_ENV} ${FETCH_CMD} ${FETCH_BEFORE_ARGS} \
+			https://registry.npmjs.org/@pnpm/exe.freebsd-${NPM_NODEJS_ARCH}/-/exe.freebsd-${NPM_NODEJS_ARCH}-${NPM_VER}.tgz \
+			-o ${DISTDIR}/${DIST_SUBDIR}/${NPM_CMDNAME}-exe.freebsd-${NPM_NODEJS_ARCH}-${NPM_VER}.tgz; \
+	fi
+.    endif
 	@${SETENV} ${MAKE_ENV} corepack install -g ${DISTDIR}/${DIST_SUBDIR}/${NPM_CMDNAME}-${NPM_VER}.tgz
+.    if ${_NPM_NAME} == pnpm && ${NPM_VER_MAJOR} >= 12
+	@${TAR} -xf ${DISTDIR}/${DIST_SUBDIR}/${NPM_CMDNAME}-exe.freebsd-${NPM_NODEJS_ARCH}-${NPM_VER}.tgz \
+		-C ${WRKDIR}/.cache/node/corepack/v1/${_NPM_NAME}/${NPM_VER} \
+		--strip-components 1 \
+		--include package/pnpm \
+		-s /pnpm$$/pnpm-native/
+.    endif
 .  endif
 
 .  if ${NPM_PREFETCH:tl} == yes
@@ -274,16 +293,17 @@ IGNORE=	does not store ${NPM_PKGFILE} in ${PKGJSONSDIR} for prefetching node mod
 _USES_fetch+=	491:npm-fetch-node-modules \
 		492:npm-archive-node-modules
 
+_NPM_PREFETCH_REVISION= ${"${NPM_PREFETCH_REVISION:U:N0}" != "":?_${NPM_PREFETCH_REVISION}:}
 .    if empty(NPM_PREFETCH_ARCHS)
-_DISTFILE_prefetch=	${PKGNAMEPREFIX}${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSION}-node-modules${EXTRACT_SUFX}
+_DISTFILE_prefetch=	${PKGNAMEPREFIX}${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSION}${_NPM_PREFETCH_REVISION}-node-modules${EXTRACT_SUFX}
 DISTFILES+=		${_DISTFILE_prefetch}:prefetch
 .    else
-_DISTFILE_prefetch=	${PKGNAMEPREFIX}${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSION}-node-modules-${NPM_NODEJS_ARCH}${EXTRACT_SUFX}
+_DISTFILE_prefetch=	${PKGNAMEPREFIX}${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSION}${_NPM_PREFETCH_REVISION}-node-modules-${NPM_NODEJS_ARCH}${EXTRACT_SUFX}
 .      if !make(makesum)
 DISTFILES+=		${_DISTFILE_prefetch}:prefetch
 .      else
 .        for arch in ${NPM_PREFETCH_ARCHS}
-DISTFILES+=		${PKGNAMEPREFIX}${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSION}-node-modules-${arch:${_NPM_NODEJS_ARCH_CONV_STR}}${EXTRACT_SUFX}:prefetch
+DISTFILES+=		${PKGNAMEPREFIX}${PORTNAME}${PKGNAMESUFFIX}-${DISTVERSION}${_NPM_PREFETCH_REVISION}-node-modules-${arch:${_NPM_NODEJS_ARCH_CONV_STR}}${EXTRACT_SUFX}:prefetch
 .        endfor
 .      endif
 .    endif
@@ -307,7 +327,7 @@ npm-fetch-node-modules:
 		${ECHO_MSG} "===>  Prefetching node modules"; \
 		for dir in `${FIND} ${WRKDIR}/node-modules-cache -type f -name ${NPM_LOCKFILE} -exec ${DIRNAME} {} ';'`; do \
 			cd $${dir} && \
-			${SETENV} ${MAKE_ENV} ${NPM_FETCH_CMD} ${NPM_FETCH_FLAGS}; \
+			${SETENV} ${FETCH_ENV} ${MAKE_ENV} ${NPM_FETCH_CMD} ${NPM_FETCH_FLAGS}; \
 			${RM} $${dir}/${NPM_MODULE_CACHE}/.gitignore; \
 		done; \
 	fi
@@ -325,9 +345,8 @@ npm-archive-node-modules:
 		${TAR} -cz --options 'gzip:!timestamp' \
 			-f ${DISTDIR}/${DIST_SUBDIR}/${_DISTFILE_prefetch} \
 			-C ${WRKDIR} @node-modules-cache.mtree; \
-		if [ "${TMPDIR}" != "${WRKDIR}" ]; then \
-			${RM} -r ${WRKDIR}; \
-		fi; \
+		${RM} -r ${WRKDIR}/node-modules-cache \
+			${WRKDIR}/node-modules-cache.mtree; \
 	fi
 .    elif ${_NPM_NAME:Myarn*} || ${_NPM_NAME} == pnpm
 .      if ${_NPM_NAME} == pnpm
@@ -416,7 +435,7 @@ npm-archive-node-modules:
 		done; \
 		sqlite3 $${output_db} "REINDEX; VACUUM;"; \
 		sqlite3 $${output_db} ".dump" | ${SED} -e "s/x'/X'/" > $${output_db_dump}; \
-		${RM} -r $${input_db} $${storedir}/tmp; \
+		${RM} -r $${input_db} $${storedir}/projects $${storedir}/tmp; \
 	fi
 .        else
 	@if [ ! -f ${DISTDIR}/${DIST_SUBDIR}/${_DISTFILE_prefetch} ] && [ -d ${WRKDIR}/node-modules-cache ]; then \
@@ -441,9 +460,8 @@ npm-archive-node-modules:
 			node-modules-cache.mtree && \
 		${TAR} -cz --options 'gzip:!timestamp' \
 			-f ${DISTDIR}/${DIST_SUBDIR}/${_DISTFILE_prefetch} @node-modules-cache.mtree; \
-		if [ "${TMPDIR}" != "${WRKDIR}" ]; then \
-			${RM} -r ${WRKDIR}; \
-		fi; \
+		${RM} -r ${WRKDIR}/node-modules-cache \
+			${WRKDIR}/node-modules-cache.mtree; \
 	fi
 .    endif
 .  endif
@@ -472,6 +490,13 @@ npm-extract-node-package-manager:
 	@${MKDIR}  ${WRKDIR}/.bin
 	@${SETENV} ${MAKE_ENV} corepack enable --install-directory ${WRKDIR}/.bin
 	@${SETENV} ${MAKE_ENV} corepack install -g ${DISTDIR}/${DIST_SUBDIR}/${NPM_CMDNAME}-${NPM_VER}.tgz
+.      if ${_NPM_NAME} == pnpm && ${NPM_VER_MAJOR} >= 12
+	@${TAR} -xf ${DISTDIR}/${DIST_SUBDIR}/${NPM_CMDNAME}-exe.freebsd-${NPM_NODEJS_ARCH}-${NPM_VER}.tgz \
+		-C ${WRKDIR}/.cache/node/corepack/v1/${_NPM_NAME}/${NPM_VER} \
+		--strip-components 1 \
+		--include package/pnpm \
+		-s /pnpm$$/pnpm-native/
+.      endif
 .    else
 	@${DO_NADA}
 .    endif

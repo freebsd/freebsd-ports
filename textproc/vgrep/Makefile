@@ -1,10 +1,10 @@
 PORTNAME=	vgrep
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2.8.0
-PORTREVISION=	25
+PORTREVISION=	29
 CATEGORIES=	textproc
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	User-friendly pager for grep
 WWW=		https://github.com/vrothberg/vgrep
 

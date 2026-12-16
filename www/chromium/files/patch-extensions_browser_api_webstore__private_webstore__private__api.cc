@@ -1,6 +1,6 @@
---- extensions/browser/api/webstore_private/webstore_private_api.cc.orig	2026-08-31 10:59:09 UTC
+--- extensions/browser/api/webstore_private/webstore_private_api.cc.orig	2026-11-19 12:25:27 UTC
 +++ extensions/browser/api/webstore_private/webstore_private_api.cc
-@@ -1149,7 +1149,7 @@ void WebstorePrivateBeginInstallWithManifest3Function:
+@@ -1189,7 +1189,7 @@ void WebstorePrivateBeginInstallWithManifest3Function:
  #if BUILDFLAG(IS_CHROMEOS)
        RequestExtensionApproval(contents);
        return;

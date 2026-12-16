@@ -53,8 +53,8 @@ $portdir = '.';
 
 # version variables
 my $major = 2;
-my $minor = 25;
-my $micro = 0;
+my $minor = 27;
+my $micro = 2;
 
 # default setting - for FreeBSD
 my $portsdir = '/usr/ports';
@@ -352,6 +352,8 @@ if ($committer) {
 			&perror("FATAL", $fullname, -1, "empty file and should be removed. ".
 				    "If it still needs to be there, put a dummy comment ".
 					"to state that the file is intentionally left empty.");
+		} elsif (-d && /^__pycache__$/) {
+			&perror("FATAL", $fullname, -1, "Python object cache directory should be removed.");
 		} elsif (-d && scalar(my @x = <$_/{*,.?*}>) <= 1) {
 			&perror("FATAL", $fullname, -1, "empty directory should be removed.") unless ($fullname =~ /^\.git/);
 		} elsif (/^\./) {
@@ -935,10 +937,10 @@ sub checkplist {
 	}
 
 	if ($makevar{USE_LDCONFIG}) {
-		if ($makevar{USE_LDCONFIG} && $makevar{USE_LDCONFIG} ne "$makevar{PREFIX}/lib" && !$found_so) {
+		if ($makevar{USE_LDCONFIG} && $makevar{USE_LDCONFIG} !~ m|$makevar{PREFIX}/lib\b| && !$found_so) {
 			&perror("WARN", $file, -1, "You have defined USE_LDCONFIG, but this ".
 				"port does not install any shared objects.");
-		} elsif ($makevar{USE_LDCONFIG} eq "$makevar{PREFIX}/lib" && !$found_prefix_so) {
+		} elsif ($makevar{USE_LDCONFIG} =~ m|$makevar{PREFIX}/lib\n| && !$found_prefix_so) {
 			&perror("WARN", $file, -1, "You have defined USE_LDCONFIG, but this ".
 				"port does not install any shared objects into \${PREFIX}/lib.");
 		}
@@ -1115,6 +1117,127 @@ sub checkpatch {
 	close(IN);
 }
 
+my %dep_state_cache;
+my %dep_reported;
+
+# Verify that a dependency port is complete and fully committed to git.
+sub check_dep_port_state {
+	my ($path, $dir, $j, $file) = @_;
+
+	if (!defined $dep_state_cache{"$path|$j"}) {
+		my @errs;
+		my @ext;
+		if (! -f "$path/Makefile") {
+			push @errs, "dependency port $dir listed in $j has no Makefile.";
+		} else {
+			my @v = split(/\n/, `make -C '$path' BATCH=yes -V DESCR -V DISTINFO_FILE -V NO_FETCH -V DISTFILES 2>/dev/null`, -1);
+			my ($descr, $distinfo, $nofetch, $distfiles) = map { $_ // '' } @v[0..3];
+			if ($descr eq '') {
+				push @errs, "dependency port $dir listed in $j: cannot determine DESCR (broken Makefile?).";
+			} elsif (! -f $descr) {
+				push @errs, "dependency port $dir listed in $j has no pkg-descr ($descr).";
+			}
+			push @ext, ['pkg-descr', $descr] if ($descr ne '');
+			if ($nofetch eq '' && $distfiles =~ /\S/) {
+				if ($distinfo eq '') {
+					push @errs, "dependency port $dir listed in $j: cannot determine DISTINFO_FILE.";
+				} elsif (! -f $distinfo) {
+					push @errs, "dependency port $dir listed in $j has no distinfo ($distinfo).";
+				} else {
+					push @ext, ['distinfo', $distinfo];
+				}
+			}
+		}
+		if (-e "$portsdir/.git") {
+			my $rel = $dir;
+			$rel =~ s|/+$||;
+			my $g = "git -C '$portsdir'";
+			my $head = `$g ls-tree -r --name-only HEAD -- '$rel' 2>/dev/null`;
+			my $status = `$g status --porcelain --untracked-files=normal -- '$rel' 2>/dev/null`;
+			my (@untracked, @added, @changed);
+			foreach my $l (split(/\n/, $status)) {
+				my ($x, $y, $f) = $l =~ /^(.)(.) (.*)$/ or next;
+				if ($x eq '?') {
+					push @untracked, $f;
+				} elsif ($x eq 'A') {
+					push @added, $f;
+				} else {
+					push @changed, $f;
+				}
+			}
+			my $pre = "dependency port $dir listed in $j";
+			my $list = sub {
+				my @f = map { my $n = s|^\Q$rel\E/?||r; $n eq '' ? '.' : $n } @_;
+				my $more = @f > 5;
+				@f = @f[0..4] if ($more);
+				join(', ', @f).($more ? ', ...' : '');
+			};
+			if ($head eq '') {
+				if (@untracked && !@added) {
+					push @errs, "$pre is untracked in git (not added).";
+				} elsif (@added && !@untracked) {
+					push @errs, "$pre is added to git but not committed.";
+				} else {
+					push @errs, "$pre is only partially added to git and ".
+						"not committed (untracked: ".$list->(@untracked).
+						"; added but uncommitted: ".$list->(@added).").";
+				}
+			} elsif ($status ne '') {
+				my @d;
+				push @d, "untracked: ".$list->(@untracked) if (@untracked);
+				push @d, "added but uncommitted: ".$list->(@added) if (@added);
+				push @d, "modified/deleted/other: ".$list->(@changed) if (@changed);
+				push @errs, "$pre is committed but not fully: ".join('; ', @d).".";
+			}
+		}
+		# DESCR/DISTINFO_FILE may point outside the port directory
+		if (-e "$portsdir/.git") {
+			foreach my $e (@ext) {
+				my ($what, $f) = @$e;
+				next if ($f =~ m|^\Q$path\E/|);
+				my $g = "git -C '$portsdir'";
+				my $st = `$g status --porcelain --untracked-files=normal -- '$f' 2>/dev/null`;
+				my $in = `$g ls-tree --name-only HEAD -- '$f' 2>/dev/null`;
+				if ($in eq '' && $st =~ /^\?\?/) {
+					push @errs, "dependency port $dir listed in $j uses $what $f which is untracked in git.";
+				} elsif ($in eq '' && $st ne '') {
+					push @errs, "dependency port $dir listed in $j uses $what $f which is added to git but not committed.";
+				} elsif ($st ne '') {
+					push @errs, "dependency port $dir listed in $j uses $what $f which is committed but modified/changed.";
+				}
+			}
+		}
+		$dep_state_cache{"$path|$j"} = \@errs;
+	}
+	foreach my $e (@{$dep_state_cache{"$path|$j"}}) {
+		&perror("FATAL", $file, -1, $e) if (!$dep_reported{"$path|$j"}++);
+	}
+}
+
+# Check dependencies as expanded by make(1), which includes those added
+# by USES, USE_* and options and thus are not visible in the Makefile text.
+sub check_expanded_depends {
+	my $file = shift;
+	my @cats = map { $_.'DEPENDS' } ('', qw(PKG_ FETCH_ EXTRACT_ PATCH_ BUILD_ LIB_ RUN_ TEST_));
+	my @vals = split(/\n/, get_makevar(@cats), -1);
+
+	foreach my $i (0..$#cats) {
+		my $v = $vals[$i] // '';
+		$v =~ s/\0//g;
+		foreach my $dep (split(/\s+/, $v)) {
+			next if ($dep eq '');
+			my ($spec) = split(/\@/, $dep);
+			my @l = split(':', $spec);
+			next if (@l < 2);
+			my $dir = $l[1];
+			$dir =~ s|^\Q$portsdir\E/||;
+			next if ($dir =~ m|^/|);
+			next if (! -d "$portsdir/$dir");
+			&check_dep_port_state("$portsdir/$dir", $dir, $cats[$i], $file);
+		}
+	}
+}
+
 sub check_depends_syntax {
 	my $tmp = shift;
 	my $file = shift;
@@ -1122,8 +1245,8 @@ sub check_depends_syntax {
 
 	$ENV{'PORTSDIR'} //= $portsdir;
 
-	foreach my $i (grep(/^(PATCH_|EXTRACT_|LIB_|BUILD_|RUN_|TEST_|FETCH_)*DEPENDS[?+]?=/, split(/\n/, $tmp))) {
-		$i =~ s/^((PATCH_|EXTRACT_|LIB_|BUILD_|RUN_|TEST_|FETCH_)*DEPENDS)[?+]?=[ \t]*//;
+	foreach my $i (grep(/^(PATCH_|EXTRACT_|LIB_|BUILD_|RUN_|TEST_|FETCH_|PKG_)*DEPENDS[?+]?=/, split(/\n/, $tmp))) {
+		$i =~ s/^((PATCH_|EXTRACT_|LIB_|BUILD_|RUN_|TEST_|FETCH_|PKG_)*DEPENDS)[?+]?=[ \t]*//;
 		$j = $1;
 		$seen_depends{$j}++;
 		if ($j ne 'DEPENDS' &&
@@ -1158,12 +1281,17 @@ sub check_depends_syntax {
 				next;
 			}
 			my ($tmp_depends, $fl) = split(/\@/, $k);
-			$tmp_depends =~ s/\$\{[^}]+}//g;
+			while ($tmp_depends =~ /\$\{([^\}]+)\}/g) {
+				my $emb_var = $1;
+				my $emb_var_val = &get_makevar($emb_var);
+				$tmp_depends =~ s/\$\{$emb_var\}/$emb_var_val/;
+			}
+			#$tmp_depends =~ s/\$\{[^}]+}//g;
 			my @l = split(':', $tmp_depends);
 
 			print "OK: checking dependency value for $j.\n"
 				if ($verbose);
-			if ($ok =~ /\$\{((PATCH_|EXTRACT_|LIB_|BUILD_|RUN_|TEST_|FETCH_)*DEPENDS)}/) {
+			if ($ok =~ /\$\{((PATCH_|EXTRACT_|LIB_|BUILD_|RUN_|TEST_|FETCH_|PKG_)*DEPENDS)}/) {
 				&perror("WARN", $file, -1, "do not set $j to $ok. ".
 					"Instead, explicity list out required $j dependencies.");
 			}
@@ -1270,6 +1398,17 @@ sub check_depends_syntax {
 				}
 			}
 
+			# check USES=ldap
+			if ($m{'dir'} =~ m{^(net|databases)/openldap\d+-client$}) {
+				my $ldapdir = $m{'dir'};
+				(my $serverdir = $ldapdir) =~ s/-client$/-server/;
+				if ($makevar{PKGORIGIN} ne $serverdir) {
+					&perror("WARN", $file, -1, "dependency on $ldapdir ".
+						"listed in $j.  consider using ".
+						"USES[+]=ldap.");
+				}
+			}
+
 			# check USE_QT
 			if ($m{'dep'} =~ /^(qt\d)+$/) {
 				&perror("WARN", $file, -1, "dependency to $1 ".
@@ -1320,15 +1459,37 @@ sub check_depends_syntax {
 						"libFOO.so (e.g., lib$m{'dep'}.so).");
 			}
 
-			# Check port dir existence
+			# Check we have a valid package name.
+			if ($m{'dep'} =~ /[<>=]/) {
+				my $dep_pkg = $m{'dep'};
+				$dep_pkg =~ s/[<>=]+.+$//;
+				my $makeenv_save = $makeenv;
+				if ($m{'fla'} ne '') {
+					my $res_fla = $m{'fla'};
+					if ($m{'fla'} =~ /\$\{([^\}]+)\}/) {
+						$res_fla = &get_makevar($1);
+					}
+					$makeenv = $makeenv_save . " FLAVOR=$res_fla";
+				}
+				my $actual_pkg = &get_makevar_dir("$portsdir/$m{'dir'}", 'PKGBASE');
+				$makeenv = $makeenv_save;
+
+				if ($actual_pkg ne $dep_pkg) {
+					&perror("FATAL", $file, -1, "package name $dep_pkg does not match ".
+						"actual package name $actual_pkg.");
+				}
+			}
+
+			# Check port dir existence and git state
 			$k = $ENV{'PORTSDIR'}.'/'.$m{'dir'};
 			if (! -d $k) {
-				&perror("WARN", $file, -1, "no port directory $k ".
+				&perror("FATAL", $file, -1, "no port directory $k ".
 					"found, even though it is ".
 					"listed in $j.");
 			} else {
 				print "OK: port directory $k found.\n"
 					if ($verbose);
+				&check_dep_port_state($k, $m{'dir'}, $j, $file) if $committer;
 			}
 
 			# Check for relative path
@@ -1806,6 +1967,16 @@ sub checkmakefile {
 						last;
 					}
 				}
+				MOPT: foreach my $oarg ('MESON', 'CMAKE') {
+					foreach my $toggle ('OFF', 'ON') {
+						my $oarg_var = &get_makevar("${i}_${oarg}_${toggle}");
+						if ($oarg_var ne "") {
+							$found_opt_use = 1;
+							last MOPT;
+						}
+					}
+				}
+
 				if (!$found_opt_use) {
 					if (!$slaveport) {
 						&perror("WARN", $file, -1, "$i is listed in ".
@@ -3401,11 +3572,13 @@ NOT_FOR_ARCHS NOT_FOR_ARCHS_REASON(_\w+)? LEGAL_TEXT
 
 	@linestocheck = qw(
 EXTRACT_DEPENDS LIB_DEPENDS PATCH_DEPENDS BUILD_DEPENDS RUN_DEPENDS
-TEST_DEPENDS FETCH_DEPENDS DEPENDS_TARGET
+TEST_DEPENDS FETCH_DEPENDS PKG_DEPENDS DEPENDS_TARGET
 	);
 
-	if ($tmp =~ /^([\w\d]+_)?(PATCH_|EXTRACT_|LIB_|BUILD_|RUN_|TEST_|FETCH_)DEPENDS/m) {
+	if ($tmp =~ /^([\w\d]+_)?(PATCH_|EXTRACT_|LIB_|BUILD_|RUN_|TEST_|FETCH_|PKG_)DEPENDS/m) {
 		&checkearlier($file, $tmp, @varnames);
+		&checkorder('DEPENDS', $tmp, $file, qw(FETCH_DEPENDS EXTRACT_DEPENDS PATCH_DEPENDS
+			BUILD_DEPENDS LIB_DEPENDS RUN_DEPENDS TEST_DEPENDS PKG_DEPENDS));
 
 		check_depends_syntax($tmp, $file);
 
@@ -3509,6 +3682,7 @@ TEST_DEPENDS FETCH_DEPENDS DEPENDS_TARGET
 	# Check depends that might be specified based on the WITH_/WITHOUT_
 	# arguments and other external variables.
 	check_depends_syntax($tmp, $file);
+	check_expanded_depends($file) if $committer;
 
 	# check WRKSRC/NO_WRKSUBDIR
 	#
@@ -3995,6 +4169,30 @@ sub get_makevar {
 	$result =~ s/^\0$//;
 
 	return $result;
+}
+
+sub get_makevar_dir {
+	my $dir = shift;
+	my($cmd, $result);
+
+	$cmd = join(' -V ', "make -C $dir $makeenv MASTER_SITE_BACKUP=''", map { "'$_'" } @_);
+	$result = `$cmd`;
+	chomp $result;
+
+	# This bit of magic is interesting and repeated in the get_make* functions.
+    # It will ensure that all empty values for macros are replaced with a '\0' character
+    # to preserve their "place in line" for future parsing.  This is only needed when passing
+    # multiple variables to these functions.
+    no warnings 'uninitialized';
+    $result =~ s/(?:^|(?<=\n))(?=\n|$)/$1\0$3/g;
+    if (${^CHILD_ERROR_NATIVE} != 0) {
+        die "\nFATAL ERROR: make(1) died with status ${^CHILD_ERROR_NATIVE} and returned '$result'";
+    }
+
+    # If the final value is just a '\0' strip it out.
+    $result =~ s/^\0$//;
+
+    return $result;
 }
 
 sub get_makevar_shallow {

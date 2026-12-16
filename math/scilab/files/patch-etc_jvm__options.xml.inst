@@ -1,6 +1,6 @@
---- etc/jvm_options.xml.inst.orig	2026-08-08 14:07:23 UTC
+--- etc/jvm_options.xml.inst.orig	2026-12-03 17:16:09 UTC
 +++ etc/jvm_options.xml.inst
-@@ -0,0 +1,92 @@
+@@ -0,0 +1,97 @@
 +<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 +<!DOCTYPE jvm_options SYSTEM "../modules/jvm/xml/jvm-options.dtd">
 +<!-- =================== -->
@@ -20,7 +20,7 @@
 +-->
 +<jvm_options>
 +    <!-- Needed for FreeBSD because LibraryPath.addPath does not work -->
-+    <option value="-Djava.library.path=%%PREFIX%%/bin:%%PREFIX%%/lib/scilab:%%LOCALBASE%%/lib:%%JAVA_HOME%%/lib:%%JAVA_HOME%%/lib/server:"/>
++    <option value="-Djava.library.path=%%PREFIX%%/bin:%%PREFIX%%/lib/scilab:%%LOCALBASE%%/lib:%%LOCALBASE%%/lib/jcef:%%JAVA_HOME%%/lib:%%JAVA_HOME%%/lib/server:"/>
 +    <!-- <option value="-Djava.library.path=%%PREFIX%%/bin:%%PREFIX%%/lib:%%LOCALBASE%%/lib/scilab:%%JAVA_HOME%%/lib:%%JAVA_HOME%%/lib/server:"/> -->
 +    <option value="-Djava.class.path=$SCILAB/modules/jvm/jar/org.scilab.modules.jvm.jar"/>
 +    <option value="-Djava.system.class.loader=org.scilab.modules.jvm.ScilabClassLoader"/>
@@ -36,6 +36,11 @@
 +    <option value="--add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED" os="freebsd"/>
 +    <option value="-Djdk.lang.processReaperUseDefaultStackSize=true" os="freebsd"/>
 +    <option value="--enable-native-access=ALL-UNNAMED" os="freebsd"/>
++
++    <!-- Needed by JCEF on FreeBSD -->
++    <option value="--add-exports=java.desktop/sun.awt=ALL-UNNAMED" os="freebsd"/>
++    <option value="--add-exports=java.desktop/sun.java2d=ALL-UNNAMED" os="freebsd"/>
++    <option value="--add-exports=java.base/java.lang=ALL-UNNAMED" os="freebsd"/>
 +
 +    <!-- Needed by org.scilab.modules.ui_data.filebrowser.SwingScilabTreeTable to be able to invoke non-public "isLocationInExpandControl" method by reflexion -->
 +    <option value="--add-opens=java.desktop/javax.swing.plaf.basic=ALL-UNNAMED"/>

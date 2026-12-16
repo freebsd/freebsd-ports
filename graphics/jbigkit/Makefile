@@ -42,4 +42,8 @@ do-install:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}
 	${INSTALL_DATA} ${WRKSRC}/libjbig/jbig.txt ${STAGEDIR}${DOCSDIR}
 
+USES+=		cpe
+CPE_VENDOR=	cambridge_enterprise
+CPE_PRODUCT=	jbig-kit
+
 .include <bsd.port.mk>

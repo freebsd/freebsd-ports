@@ -1,33 +1,33 @@
---- chrome/browser/component_updater/wasm_tts_engine_component_installer.cc.orig	2026-03-15 18:32:51 UTC
+--- chrome/browser/component_updater/wasm_tts_engine_component_installer.cc.orig	2026-11-19 12:25:27 UTC
 +++ chrome/browser/component_updater/wasm_tts_engine_component_installer.cc
-@@ -14,7 +14,7 @@
- #include "components/prefs/pref_registry_simple.h"
+@@ -24,7 +24,7 @@
  #include "content/public/browser/browser_thread.h"
+ #include "content/public/common/content_switches.h"
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  #include "base/no_destructor.h"
  #include "chrome/browser/accessibility/embedded_a11y_extension_loader.h"
  #include "chrome/common/extensions/extension_constants.h"
-@@ -23,7 +23,7 @@
+@@ -33,7 +33,7 @@
  
  namespace {
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- const base::FilePath::CharType kBindingsMainWasmFileName[] =
+ constexpr base::FilePath::CharType kBindingsMainWasmFileName[] =
      FILE_PATH_LITERAL("bindings_main.wasm");
- const base::FilePath::CharType kBindingsMainJsFileName[] =
-@@ -51,7 +51,7 @@ constexpr std::array<uint8_t, 32> kWasmTtsEnginePublic
+ constexpr base::FilePath::CharType kBindingsMainJsFileName[] =
+@@ -61,7 +61,7 @@ constexpr std::array<uint8_t, 32> kWasmTtsEnginePublic
  
- const char kWasmTtsEngineManifestName[] = "WASM TTS Engine";
+ constexpr char kWasmTtsEngineManifestName[] = "WASM TTS Engine";
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  class WasmTTSEngineDirectory {
   public:
    static WasmTTSEngineDirectory* Get() {
-@@ -108,7 +108,7 @@ WasmTtsEngineComponentInstallerPolicy::WasmTtsEngineCo
+@@ -118,7 +118,7 @@ WasmTtsEngineComponentInstallerPolicy::WasmTtsEngineCo
  // static
  void WasmTtsEngineComponentInstallerPolicy::RegisterPrefs(
      PrefRegistrySimple* registry) {
@@ -36,16 +36,16 @@
    registry->RegisterTimePref(prefs::kAccessibilityReadAnythingDateLastOpened,
                               base::Time());
    registry->RegisterBooleanPref(
-@@ -141,7 +141,7 @@ void WasmTtsEngineComponentInstallerPolicy::ComponentR
+@@ -151,7 +151,7 @@ void WasmTtsEngineComponentInstallerPolicy::ComponentR
    VLOG(1) << "Component ready, version " << version.GetString() << " in "
            << install_dir.value();
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
-   if (!features::IsWasmTtsEngineAutoInstallDisabled()) {
-     // Instead of installing the component extension as soon as it is ready,
-     // store the install directory, so that the install can be triggered
-@@ -165,7 +165,7 @@ void WasmTtsEngineComponentInstallerPolicy::ComponentR
+   if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+           ::switches::kTestType)) {
+     return;
+@@ -179,7 +179,7 @@ void WasmTtsEngineComponentInstallerPolicy::ComponentR
  // be removed the next time Chrome is restarted.
  void WasmTtsEngineComponentInstallerPolicy::MaybeReinstallTtsEngine(
      const base::FilePath& install_dir) {
@@ -54,7 +54,7 @@
    const base::Time current_time = base::Time::Now();
    const base::Time date_last_opened =
        pref_service_->GetTime(prefs::kAccessibilityReadAnythingDateLastOpened);
-@@ -225,7 +225,7 @@ void WasmTtsEngineComponentInstallerPolicy::MaybeReins
+@@ -237,7 +237,7 @@ void WasmTtsEngineComponentInstallerPolicy::MaybeReins
  bool WasmTtsEngineComponentInstallerPolicy::VerifyInstallation(
      const base::DictValue& /* manifest */,
      const base::FilePath& install_dir) const {
@@ -63,7 +63,7 @@
    return base::PathExists(install_dir.Append(kManifestV3FileName)) &&
           base::PathExists(install_dir.Append(kBindingsMainWasmFileName)) &&
           base::PathExists(install_dir.Append(kBindingsMainJsFileName)) &&
-@@ -291,7 +291,7 @@ void RegisterWasmTtsEngineComponent(ComponentUpdateSer
+@@ -309,7 +309,7 @@ void RegisterWasmTtsEngineComponent(ComponentUpdateSer
  
  void WasmTtsEngineComponentInstallerPolicy::GetWasmTTSEngineDirectory(
      base::OnceCallback<void(const base::FilePath&)> callback) {
@@ -72,7 +72,7 @@
    WasmTTSEngineDirectory* wasm_directory = WasmTTSEngineDirectory::Get();
    wasm_directory->Get(std::move(callback));
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-@@ -299,7 +299,7 @@ void WasmTtsEngineComponentInstallerPolicy::GetWasmTTS
+@@ -317,7 +317,7 @@ void WasmTtsEngineComponentInstallerPolicy::GetWasmTTS
  
  // static
  bool WasmTtsEngineComponentInstallerPolicy::IsWasmTTSEngineDirectorySet() {

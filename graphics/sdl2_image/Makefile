@@ -1,7 +1,7 @@
 PORTNAME=	sdl2_image
 DISTVERSIONPREFIX=	release-
 DISTVERSION=	2.8.12
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	graphics
 
 MAINTAINER=	amdmi3@FreeBSD.org
@@ -11,8 +11,9 @@ WWW=		https://github.com/libsdl-org/SDL_image
 LICENSE=	ZLIB
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-USES=		cmake sdl
+USES=		cmake cpe sdl
 USE_GITHUB=	yes
+CPE_VENDOR=	libsdl
 GH_ACCOUNT=	libsdl-org
 GH_PROJECT=	SDL_image
 USE_SDL=	sdl2

@@ -18,7 +18,10 @@ MY_DEPENDS=	p5-Pod-Coverage-TrustPod>0:devel/p5-Pod-Coverage-TrustPod \
 BUILD_DEPENDS=	${MY_DEPENDS}
 RUN_DEPENDS=	${MY_DEPENDS}
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	leont
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	distbuild
 
 _PERL_LIB=	${LOCALBASE}/lib/perl5/${PERL_VER}/mach/CORE

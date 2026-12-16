@@ -3,7 +3,7 @@
 # devel/kdev-python
 # devel/kdevelop
 
-_kdevelop_PROJECT_VERSION=	6.6
+_kdevelop_PROJECT_VERSION=	6.7
 PLATFORM_VER=	${_kdevelop_PROJECT_VERSION:S/.//}
 PLIST_SUB+=	PLATFORM_VER="${PLATFORM_VER}"
 

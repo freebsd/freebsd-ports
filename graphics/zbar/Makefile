@@ -1,6 +1,6 @@
 PORTNAME=	zbar
 DISTVERSION=	0.23.90
-PORTREVISION=	7
+PORTREVISION=	8
 CATEGORIES=	graphics
 MASTER_SITES=	https://linuxtv.org/downloads/zbar/
 
@@ -10,8 +10,10 @@ WWW=		https://github.com/mchehab/zbar/
 
 LICENSE=	LGPL21
 
-USES=		autoreconf gettext-tools gmake iconv libtool localbase:ldflags pathfix pkgconfig
+USES=		autoreconf cpe gettext-tools gmake iconv libtool localbase:ldflags pathfix pkgconfig
 USE_LDCONFIG=	yes
+
+CPE_VENDOR=	zbar_project
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share

@@ -54,22 +54,22 @@ envvars="%%PREFIX%%/sbin/envvars"
 
 apache24_accf()
 {
-  if checkyesno apache24_http_accept_enable; then
-    /sbin/kldstat -qm accf_http || /sbin/kldload accf_http || return ${?}
-    /sbin/kldstat -qm accf_data || /sbin/kldload accf_data || return ${?}
-  else
-    apache24_flags="${apache24_flags} -DNOHTTPACCEPT"
-  fi
+	if checkyesno apache24_http_accept_enable; then
+		/sbin/kldstat -qm accf_http || /sbin/kldload accf_http || return ${?}
+		/sbin/kldstat -qm accf_data || /sbin/kldload accf_data || return ${?}
+	else
+		apache24_flags="${apache24_flags} -DNOHTTPACCEPT"
+	fi
 }
 
 load_rc_config $name
 
 if [ -n "$2" ]; then
 	profile="$2"
-	if [ "x${apache24_profiles}" != "x" ]; then
+	if [ -n "${apache24_profiles}" ]; then
 		pidfile="${_pidprefix}.${profile}.pid"
 		eval apache24_configfile="\${apache24_${profile}_configfile:-}"
-		if [ "x${apache24_configfile}" = "x" ]; then
+		if [ -z "${apache24_configfile}" ]; then
 			echo "You must define a configuration file (apache24_${profile}_configfile)"
 			exit 1
 		fi
@@ -92,17 +92,17 @@ if [ -n "$2" ]; then
 	fi
 else
 	eval apache24_envvars=${envvars}
-	if [ "x${apache24_profiles}" != "x" -a "x$1" != "x" ]; then
+	if [ -n "${apache24_profiles}" ] && [ -n "$1" ]; then
 		for profile in ${apache24_profiles}; do
 			eval _enable="\${apache24_${profile}_enable}"
-			case "x${_enable:-${apache24_enable}}" in
-			x|x[Nn][Oo]|x[Nn][Oo][Nn][Ee])
+			case "${_enable:-${apache24_enable}}" in
+			[Nn][Oo]|[Nn][Oo][Nn][Ee])
 				continue
 				;;
-			x[Yy][Ee][Ss])
+			[Yy][Ee][Ss])
 				;;
 			*)
-				if test -z "$_enable"; then
+				if [ -z "$_enable" ]; then
 					_var=apache24_enable
 				else
 					_var=apache24_"${profile}"_enable
@@ -115,10 +115,8 @@ else
 				;;
 			esac
 			echo "===> apache24 profile: ${profile}"
-			%%PREFIX%%/etc/rc.d/apache24 $1 ${profile}
-			retcode="$?"
-			if [ "0${retcode}" -ne 0 ]; then
-				failed="${profile} (${retcode}) ${failed:-}"
+			if ! %%PREFIX%%/etc/rc.d/apache24 $1 ${profile}; then
+				failed="${profile} ($?) ${failed:-}"
 			else
 				success="${profile} ${success:-}"
 			fi
@@ -127,14 +125,13 @@ else
 	fi
 fi
 
-if [ "${1}" != "stop" ] ; then \
+if [ "${1}" != "stop" ]; then
 	apache24_accf
 fi
 
-if checkyesno apache24_configcheck_disable
-then
-        unset restart_precmd
-        unset reload_precmd
+if checkyesno apache24_configcheck_disable; then
+	unset restart_precmd
+	unset reload_precmd
 fi
 
 apache24_requirepidfile()
@@ -147,9 +144,8 @@ apache24_requirepidfile()
 
 apache24_checkconfig()
 {
-	if test -f ${apache24_envvars}
-	then
-		. ${apache24_envvars}
+	if [ -f "${apache24_envvars}" ]; then
+		. "${apache24_envvars}"
 	fi
 
 	echo "Performing sanity check on apache24 configuration:"
@@ -159,8 +155,7 @@ apache24_checkconfig()
 apache24_graceful() {
 	apache24_requirepidfile
 
-	if ! checkyesno apache24_configcheck_disable
-	then
+	if ! checkyesno apache24_configcheck_disable; then
 		apache24_checkconfig
 	fi
 
@@ -171,8 +166,7 @@ apache24_graceful() {
 apache24_gracefulstop() {
 	apache24_requirepidfile
 
-	if ! checkyesno apache24_configcheck_disable
-	then
+	if ! checkyesno apache24_configcheck_disable; then
 		apache24_checkconfig
 	fi
 
@@ -182,23 +176,19 @@ apache24_gracefulstop() {
 
 apache24_precmd()
 {
-	if ! checkyesno apache24_configcheck_disable
-	then
+	if ! checkyesno apache24_configcheck_disable; then
 		apache24_checkconfig
 	fi
 
-	if checkyesno apache24limits_enable
-	then
+	if checkyesno apache24limits_enable; then
 		eval `/usr/bin/limits ${apache24limits_args}` 2>/dev/null
 	else
 		return 0
-        fi
-
+	fi
 }
 
 apache24_checkalsr () {
-	if checkyesno apache24_aslr_disable
-	then
+	if checkyesno apache24_aslr_disable; then
 		command="/usr/bin/proccontrol -m aslr -s disable ${command}"
 	fi
 }
@@ -211,8 +201,7 @@ apache24_checkfib () {
 	$SYSCTL net.fibs >/dev/null 2>&1 || return 0
 
 	apache24_fib=${apache24_fib:-"NONE"}
-	if [ "x$apache24_fib" != "xNONE" ]
-	then
+	if [ "$apache24_fib" != "NONE" ]; then
 		command="/usr/sbin/setfib -F ${apache24_fib} ${command}"
 	else
 		return 0

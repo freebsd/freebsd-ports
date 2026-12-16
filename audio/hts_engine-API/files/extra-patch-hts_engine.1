@@ -1,0 +1,82 @@
+Debian's manual page: title it hts_engine (not after the Debian package),
+date it as Debian's source does, drop its mention of GNU Info documentation,
+which hts_engine does not have, add the -g (volume) option of 1.10, point to
+the GPL on the web rather than to Debian's /usr/share/common-licenses, and
+remove the stray blank lines and paragraph macros mandoc warns about.
+
+--- hts_engine.1
++++ hts_engine.1
+@@ -1,25 +1,20 @@
+-.TH "htsengine" "1" 
++.TH "hts_engine" "1" "January 16, 2013" 
+ .SH "NAME" 
+ hts_engine \(em HMM-based speech synthesis engine 
+ .SH "SYNOPSIS" 
+-.PP 
+ \fBhts_engine\fR [\fBoptions\fP]  [\fBinfile\fP]  
+ .SH "DESCRIPTION" 
+-.PP 
+ This manual page documents briefly the 
+ \fBhts_engine\fR command. 
+ .PP 
+ This manual page was written for the \fBDebian\fP distribution 
+ because the original program does not have a manual page. 
+-Instead, it has documentation in the GNU       \fBInfo\fP format; see below. 
+ .PP 
+ \fBhts_engine\fR is a program that synthesize 
+ speech waveform from HMMs trained by the HMM-based speech synthesis 
+ system (HTS). 
+ .SH "OPTIONS" 
+-.PP 
+ A summary of options is included below. 
+- 
+ .IP "\fB-m  htsvoice\fP" 10 
+ HTS voice files 
+ .IP "\fB-od s\fP" 10 
+@@ -58,6 +53,8 @@
+ weight of GV for spectrum [1.0][0.0\-\-   ] 
+ .IP "\fB-jf f\fP" 10 
+ weight of GV for Log F0 [1.0][0.0\-\-   ] 
++.IP "\fB-g  f\fP" 10 
++volume (dB) [0.0][   \-\-   ] 
+ .IP "\fB-z  i\fP" 10 
+ audio buffer size (if i==0, turn off) [  0][0\-\-   ] 
+ .IP "\fBinfile\fP" 10 
+@@ -65,13 +62,10 @@
+ .PP 
+ generated spectrum, log F0, and low-pass filter coefficient 
+ sequences are saved in natural endian, binary (float) format. 
+- 
+ .SH "EXAMPLE" 
+-.PP 
+ If you installed hts-voice-nitech-jp-atr503-m001 in the current 
+ directory, the following command let you make a voice file from 
+ input.lab: 
+- 
+ .PP 
+ .RS 
+ .PP 
+@@ -80,21 +74,15 @@
+ \-m nitech_jp_atr503_m001.htsvoice \\ 
+ \-ow output.wav \\ 
+ input.lab 
+- 
+ .fi 
+-.PP 
+ .RE 
+- 
+ .SH "AUTHOR" 
+-.PP 
+ This manual page was written by Koichi Akabe vbkaisetsu@gmail.com for 
+ the \fBDebian\fP system (and may be used by others).  Permission is 
+ granted to copy, distribute and/or modify this document under 
+ the terms of the GNU General Public License, Version 2 any 
+ later version published by the Free Software Foundation. 
+- 
+ .PP 
+-On Debian systems, the complete text of the GNU General Public 
+-License can be found in /usr/share/common-licenses/GPL. 
+- 
++The complete text of the GNU General Public License can be found at 
++https://www.gnu.org/licenses/old-licenses/gpl-2.0.html. 
+ .\" created by instant / docbook-to-man 

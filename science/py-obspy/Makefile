@@ -1,6 +1,5 @@
 PORTNAME=	obspy
-PORTVERSION=	1.5.0
-PORTREVISION=	1
+PORTVERSION=	1.5.2
 CATEGORIES=	science python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -10,9 +9,6 @@ COMMENT=	Python framework for seismological observatories
 WWW=		https://www.obspy.org/
 
 LICENSE=	LGPL3
-
-DEPRECATED=	Depends on expired databases/py-sqlalchemy10
-EXPIRATION_DATE=2026-08-31
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}scipy>=1.7.0:science/py-scipy@${PY_FLAVOR} \

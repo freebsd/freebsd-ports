@@ -1,7 +1,6 @@
 PORTNAME=	sqldeveloper
-DISTVERSION=	24.3.1.347.1826
+DISTVERSION=	26.2.0.186.2220
 DISTVERSIONSUFFIX=	-no-jre
-PORTREVISION=	3
 CATEGORIES=	databases java
 # https://www.oracle.com/database/sqldeveloper/technologies/download/
 MASTER_SITES=	https://download.oracle.com/otn_software/java/sqldeveloper/
@@ -19,7 +18,9 @@ LICENSE_PERMS=	dist-mirror no-dist-sell pkg-mirror no-pkg-sell auto-accept
 RUN_DEPENDS=	openjfx14>=0:java/openjfx14 \
 		bash:shells/bash
 
-USES=		gnome java zip
+USES=		cpe gnome java zip
+CPE_VENDOR=	oracle
+CPE_PRODUCT=	sql_developer
 JAVA_VERSION=	17
 
 DATADIR=	${JAVASHAREDIR}/${PORTNAME}
@@ -37,8 +38,8 @@ do-install:
 	${INSTALL_SCRIPT} ${WRKDIR}/${PORTNAME}.sh ${STAGEDIR}/${PREFIX}/bin/${PORTNAME}
 	${ECHO_MSG} " [ DONE ]"
 
-.for d in configuration dataminer dropins equinox \
-    external ide javavm jdbc jdev jlib jviews modules \
+.for d in configuration dataminer dropins equinox external \
+    graalJs ide javavm jdbc jdev jlib jviews modules \
     netbeans rdbms sleepycat sqldeveloper sqlj svnkit
 	${ECHO_MSG} -n ">> Installing data directory '${d}'..."
 	cd ${WRKSRC} && ${FIND} ${d} -type d \

@@ -1,6 +1,6 @@
---- chrome/common/chrome_features.cc.orig	2026-08-31 10:59:09 UTC
+--- chrome/common/chrome_features.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/common/chrome_features.cc
-@@ -72,7 +72,7 @@ BASE_FEATURE(kUseKeychainKeyProvider, base::FEATURE_EN
+@@ -69,7 +69,7 @@ BASE_FEATURE(kKeychainKeyProviderUserDataDirProtection
  #endif  // BUILDFLAG(IS_MAC)
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -18,7 +18,7 @@
  // Controls whether Chrome Apps are supported. See https://crbug.com/40186761.
  // If the feature is disabled, Chrome Apps continue to work. If enabled, Chrome
  // Apps will not launch and will be marked in the UI as deprecated.
-@@ -1403,7 +1403,7 @@ BASE_FEATURE(kIsolatedWebAppManagedGuestSessionInstall
+@@ -1355,7 +1355,7 @@ BASE_FEATURE(kIsolatedWebAppBundleCache, base::FEATURE
  BASE_FEATURE(kIsolatedWebAppBundleCache, base::FEATURE_ENABLED_BY_DEFAULT);
  #endif  // BUILDFLAG(IS_CHROMEOS)
  
@@ -27,7 +27,7 @@
  BASE_FEATURE(kLinuxLowMemoryMonitor, base::FEATURE_DISABLED_BY_DEFAULT);
  // Values taken from the low-memory-monitor documentation and also apply to the
  // portal API:
-@@ -1414,7 +1414,7 @@ constexpr base::FeatureParam<int> kLinuxLowMemoryMonit
+@@ -1366,7 +1366,7 @@ constexpr base::FeatureParam<int> kLinuxLowMemoryMonit
      &kLinuxLowMemoryMonitor, "critical_level", 255};
  #endif  // BUILDFLAG(IS_LINUX) && !BUILDFLAG(IS_CHROMEOS)
  

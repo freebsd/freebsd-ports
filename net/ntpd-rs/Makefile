@@ -1,7 +1,7 @@
 PORTNAME=	ntpd-rs
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.9.0
-PORTREVISION=	2
+PORTREVISION=	4
 CATEGORIES=	net
 
 MAINTAINER=	mikael@FreeBSD.org
@@ -16,7 +16,9 @@ LICENSE_FILE_MIT=	${WRKSRC}/LICENSE-MIT
 NOT_FOR_ARCHS=	i386
 NOT_FOR_ARCHS_REASON=	the ring crate requires SSE2 instruction on intel cpu
 
-USES=		cargo
+USES=		cargo cpe
+
+CPE_VENDOR=	tweedegolf
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	pendulum-project

@@ -14,9 +14,11 @@ FLAVOR?=	sqlite
 
 WRKSRC_SUBDIR=	src/plugins/sqldrivers
 
-USES=		cmake compiler:c++17-lang pkgconfig qt-dist:6 \
+USES=		cmake compiler:c++17-lang cpe pkgconfig qt-dist:6 \
 		${${FLAVOR}_USES}
 USE_QT=		base
+CPE_VENDOR=	qt
+CPE_PRODUCT=	qtbase
 
 CMAKE_ARGS=	-DCMAKE_PROJECT_NAME=Qt6${FLAVOR}
 CMAKE_ON=	FEATURE_sql_${FLAVOR} ${${FLAVOR}_CMAKE_ON}

@@ -1,5 +1,5 @@
-TIMESTAMP = 1785531879
-SHA256 (go/ports-mgmt_caronade/caronade-v0.8.0/v0.8.0.mod) = 2594b5ae1792dd13f5ecfc28177f4acc69b0c4323e92d7450cfb9200c4738a48
-SIZE (go/ports-mgmt_caronade/caronade-v0.8.0/v0.8.0.mod) = 724
-SHA256 (go/ports-mgmt_caronade/caronade-v0.8.0/v0.8.0.zip) = 1aac605ecb89c839720515e16580e25d470e930102a31fc0834d318193415481
-SIZE (go/ports-mgmt_caronade/caronade-v0.8.0/v0.8.0.zip) = 102959
+TIMESTAMP = 1796480986
+SHA256 (go/ports-mgmt_caronade/caronade-v0.9.0/v0.9.0.mod) = d7ff2c04b030b83a3f71b9477737a3d01fbafb33005145601fc56c516470962f
+SIZE (go/ports-mgmt_caronade/caronade-v0.9.0/v0.9.0.mod) = 724
+SHA256 (go/ports-mgmt_caronade/caronade-v0.9.0/v0.9.0.zip) = 39dec61dd8bc7b79ec14ec334666a7a841104ab7f6b269a726e34c63ddab0343
+SIZE (go/ports-mgmt_caronade/caronade-v0.9.0/v0.9.0.zip) = 117932

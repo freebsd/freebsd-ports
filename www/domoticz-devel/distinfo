@@ -1,3 +1,5 @@
-TIMESTAMP = 1765776654
-SHA256 (domoticz-domoticz-2025.2.16997-cb3b96b72_GH0.tar.gz) = 079ea25b02cb4c9b6137b9e5e794302e0fbb43d0c9de81c18ba5057f701b6944
-SIZE (domoticz-domoticz-2025.2.16997-cb3b96b72_GH0.tar.gz) = 13486291
+TIMESTAMP = 1795064141
+SHA256 (domoticz-domoticz-2026.4.18650-333e0e7aa_GH0.tar.gz) = 2f5574b828ae6c87047bc67c719bf6fc29229ae745d3db1f89472f30d80b6f86
+SIZE (domoticz-domoticz-2026.4.18650-333e0e7aa_GH0.tar.gz) = 13957753
+SHA256 (domoticz-libwebem-001fb13_GH0.tar.gz) = 61856b41dd9a95fb5637dce50ff3d6ed1b32a4b6f99048fbda69d242c32999fb
+SIZE (domoticz-libwebem-001fb13_GH0.tar.gz) = 256114

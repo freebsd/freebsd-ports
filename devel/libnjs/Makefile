@@ -1,5 +1,5 @@
 PORTNAME=	libnjs
-DISTVERSION=	1.0.1
+DISTVERSION=	1.0.3
 CATEGORIES=	devel www
 
 MAINTAINER=	joneum@FreeBSD.org

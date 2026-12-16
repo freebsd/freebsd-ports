@@ -13,7 +13,8 @@ WWW=		http://www.jikos.cz/~mikulas/links/
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		ssl
+USES=		cpe ssl
+CPE_VENDOR=	twibright
 
 PLIST_FILES=	bin/links \
 		share/man/man1/links.1.gz

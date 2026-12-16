@@ -7,7 +7,7 @@ DISTNAME=	python3-msrplib-${PORTVERSION}
 
 MAINTAINER=	python@FreeBSD.org
 COMMENT=	Python MSRP client library
-WWW=		http://mediaproxy.ag-projects.com/projects/msrp/wiki
+WWW=		https://github.com/AGProjects/python3-msrplib
 
 LICENSE=	LGPL21+
 

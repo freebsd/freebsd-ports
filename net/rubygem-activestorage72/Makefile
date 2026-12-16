@@ -1,6 +1,5 @@
 PORTNAME=	activestorage
-PORTVERSION=	7.2.3.2
-PORTREVISION=	1
+PORTVERSION=	7.2.4
 CATEGORIES=	net rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	72
@@ -19,7 +18,9 @@ RUN_DEPENDS=	rubygem-actionpack72>=${PORTVERSION}<${PORTVERSION}_99:www/rubygem-
 		rubygem-activesupport72>=${PORTVERSION}<${PORTVERSION}_99:devel/rubygem-activesupport72 \
 		rubygem-marcel>=2.0<3:devel/rubygem-marcel
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	rubyonrails
+CPE_PRODUCT=	rails
 
 NO_ARCH=	yes
 

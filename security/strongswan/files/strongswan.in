@@ -15,6 +15,11 @@
 #	"stroke" for the old ipsec/startr interface
 #	"vici" for the newer swanctl intrface
 #	Default is "%%INTERFACE%%"
+# strongswan_vici_timeout (int):
+#	Number of seconds to wait for charon to finish its startup
+#	(to write its pidfile) before giving up loading the swanctl
+#	configuration.
+#	Default is "60"
 
 . /etc/rc.subr
 
@@ -27,6 +32,7 @@ load_rc_config $name
 
 : ${strongswan_enable:=NO}
 : ${strongswan_interface:="%%INTERFACE%%"}
+: ${strongswan_vici_timeout:=60}
 
 extra_commands="reload statusall"
 
@@ -54,6 +60,7 @@ case $strongswan_interface in
 	required_files=${charon_command}
 	extra_commands="reload statusall"
 
+	start_precmd=${name}_swanctl_prestart
 	start_postcmd=${name}_swanctl_poststart
 	status_cmd="${swanctl_command} --stats"
 	reload_cmd=${name}_swanctl_reload
@@ -67,15 +74,45 @@ case $strongswan_interface in
 	;;
 esac
 
+strongswan_swanctl_prestart()
+{
+	local _pid
+
+	# rc.subr only knows about the daemon(8) supervisor.  Refuse to
+	# start if a charon is running without it.
+	_pid=$(check_pidfile ${charon_pidfile} ${charon_command})
+	if [ -n "${_pid}" ]; then
+		warn "charon is already running as pid ${_pid}, but not under control of this script."
+		return 1
+	fi
+
+	# A charon that was killed leaves its pidfile behind.  Remove the
+	# stale one, else it is mistaken for the pidfile of the new charon.
+	rm -f ${charon_pidfile}
+}
+
 strongswan_swanctl_poststart()
 {
-	local _waitmax=5
+	local _waited=0
 
-	# Need to wait for charon to finish startup,
-	# else vici socket is unreadable
-	while [ ! -f ${charon_pidfile} ] && [ ${_waitmax} -gt 0 ]; do
+	# Need to wait for charon to finish startup, else the vici socket
+	# does not exist yet.  charon creates the socket while it loads its
+	# plugins and writes its pidfile right after that, which can take
+	# much longer than a few seconds on a busy system.
+	while [ ! -f ${charon_pidfile} ]; do
+		# daemon(8) creates its pidfile before it returns and removes
+		# it once charon has exited, e.g. on a configuration error.
+		if [ ! -f ${pidfile} ]; then
+			warn "charon exited during startup, swanctl configuration NOT loaded."
+			return 1
+		fi
+		if [ ${_waited} -ge ${strongswan_vici_timeout} ]; then
+			warn "charon not ready after ${strongswan_vici_timeout} seconds, swanctl configuration NOT loaded."
+			warn "Run \"service ${name} reload\" once charon is up."
+			return 1
+		fi
 		sleep 1
-		_waitmax=$((_waitmax - 1))
+		_waited=$((_waited + 1))
 	done
 
 	${swanctl_command} --load-all --noprompt

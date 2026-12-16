@@ -14,10 +14,12 @@ WWW=		https://w1.fi/wpa_supplicant/
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/../COPYING
 
-USES=		gl gmake qt:5 xorg
+USES=		cpe gl gmake qt:5 xorg
 USE_QT=		qmake:build buildtools:build linguisttools:build core gui \
 		widgets svg:run
 USE_GL=		gl
+CPE_VENDOR=	w1.fi
+CPE_PRODUCT=	wpa_supplicant
 
 ALL_TARGET=	wpa_gui-qt4
 

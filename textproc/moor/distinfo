@@ -1,5 +1,5 @@
-TIMESTAMP = 1788880377
-SHA256 (go/textproc_moor/moor-v2.19.0/v2.19.0.mod) = 74b56c928c84f894a438f0a154b42515834621161b6d37198bda8f96ef6180c9
-SIZE (go/textproc_moor/moor-v2.19.0/v2.19.0.mod) = 976
-SHA256 (go/textproc_moor/moor-v2.19.0/v2.19.0.zip) = b7fdf735b97a297cc787d7a02fe861ec6fbe7ea77fb1b6fb997cce3fe9190021
-SIZE (go/textproc_moor/moor-v2.19.0/v2.19.0.zip) = 5715424
+TIMESTAMP = 1796074489
+SHA256 (go/textproc_moor/moor-v2.19.9/v2.19.9.mod) = 1cc85764d8355e5cd23d8e3dbd703700b562b03f54c50db47b45185eb7a9d9e6
+SIZE (go/textproc_moor/moor-v2.19.9/v2.19.9.mod) = 976
+SHA256 (go/textproc_moor/moor-v2.19.9/v2.19.9.zip) = 14d16f91cb5bd4ca13e557670b6ca5e2ae14f8bb3bccd14fea0d281b8b57c2f1
+SIZE (go/textproc_moor/moor-v2.19.9/v2.19.9.zip) = 5749624

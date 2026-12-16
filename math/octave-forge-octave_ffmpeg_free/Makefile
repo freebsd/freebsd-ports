@@ -1,5 +1,5 @@
 PORTNAME=	octave-forge-octave_ffmpeg_free
-DISTVERSION=	2.0.0
+DISTVERSION=	3.0.0
 CATEGORIES=	math
 
 MAINTAINER=	stephen@FreeBSD.org

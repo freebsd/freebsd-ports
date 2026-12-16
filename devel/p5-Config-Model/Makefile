@@ -38,8 +38,9 @@ TEST_DEPENDS=	p5-Config-Model-Tester>=4.002:devel/p5-Config-Model-Tester \
 		p5-Test-Warn>=0.11:devel/p5-Test-Warn \
 		p5-boolean>=0:devel/p5-boolean
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	modbuild
+CPE_VENDOR=	config-model_project
 
 NO_ARCH=	yes
 

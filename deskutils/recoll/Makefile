@@ -1,6 +1,6 @@
 PORTNAME=	recoll
 PORTVERSION=	1.33.1
-PORTREVISION=	15
+PORTREVISION=	16
 CATEGORIES=	deskutils
 MASTER_SITES=	${WWW}
 
@@ -10,6 +10,9 @@ WWW=		https://www.recoll.org/
 
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/COPYING
+
+DEPRECATED=	Depends on expired and vulnerable textproc/antiword
+EXPIRATION_DATE=2026-12-31
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS}
 LIB_DEPENDS=	libfam.so.0:devel/gamin \

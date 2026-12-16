@@ -1,0 +1,3 @@
+MMPretrain is an open source pre-training toolbox based on PyTorch, part of
+the OpenMMLab project. It provides a comprehensive and flexible framework
+for image classification, self-supervised learning, and multimodal learning.

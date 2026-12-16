@@ -1,5 +1,5 @@
-TIMESTAMP = 1789213366
-SHA256 (teams-2.20.1-node-modules.tar.gz) = 9298668410daad6c9202e2983c876ee7e31d943fd9a13fbce72b6ee9803b9d6c
-SIZE (teams-2.20.1-node-modules.tar.gz) = 35304111
-SHA256 (IsmaelMartinez-teams-for-linux-v2.20.1_GH0.tar.gz) = c285237f3f80666b134e2787c24a53206f97033ef5e5a3f3b099c96392901898
-SIZE (IsmaelMartinez-teams-for-linux-v2.20.1_GH0.tar.gz) = 13404070
+TIMESTAMP = 1797163769
+SHA256 (teams-2.34.0-node-modules.tar.gz) = 2d11c429f6c26bfe5a616f9ba0c945fc69f738286f61290df4c996980d72474c
+SIZE (teams-2.34.0-node-modules.tar.gz) = 35917527
+SHA256 (IsmaelMartinez-teams-for-linux-v2.34.0_GH0.tar.gz) = 18975b7aaeff3d051c943fb381880606dc49d967dc76299d1348c0423d19222a
+SIZE (IsmaelMartinez-teams-for-linux-v2.34.0_GH0.tar.gz) = 13736319

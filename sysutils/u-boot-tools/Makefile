@@ -1,5 +1,6 @@
 PORTNAME=	u-boot-tools
 DISTVERSION=	2025.10 # Keep in sync with sysutils/u-boot-master
+PORTREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	ftp://ftp.denx.de/pub/u-boot/
 DISTNAME=	u-boot-${PORTVERSION}
@@ -11,7 +12,9 @@ WWW=		https://www.denx.de/wiki/U-Boot
 LICENSE=	GPLv2
 
 ALL_TARGET=	tools-only_defconfig tools-only
-USES=		bison compiler:c11 gmake pkgconfig python:build tar:bzip2
+USES=		bison compiler:c11 cpe gmake pkgconfig python:build tar:bzip2
+CPE_VENDOR=	denx
+CPE_PRODUCT=	u-boot
 
 BUILD_DEPENDS=	gdate:sysutils/coreutils
 LIB_DEPENDS=	libgnutls.so:security/gnutls

@@ -1,7 +1,7 @@
 PORTNAME=	openjpeg
 PORTVERSION=	2.5.4
 DISTVERSIONPREFIX=	v
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	graphics
 
 PATCH_SITES=	https://github.com/uclouvain/openjpeg/commit/
@@ -15,6 +15,9 @@ WWW=		https://www.openjpeg.org/ \
 
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+DEPRECATED=	Unmaintained repository, see https://github.com/uclouvain/openjpeg/commit/06bbae8b5d5e57f8c28fe862b80a9464b320e314
+EXPIRATION_DATE=2027-06-30
 
 LIB_DEPENDS=	liblcms2.so:graphics/lcms2 \
 		libpng.so:graphics/png \

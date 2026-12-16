@@ -1,10 +1,10 @@
 PORTNAME=	hostctl
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.1.4
-PORTREVISION=	32
+PORTREVISION=	36
 CATEGORIES=	sysutils
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Command-line tool to manage your hosts file
 WWW=		https://guumaster.github.io/hostctl/
 

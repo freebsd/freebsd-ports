@@ -1,0 +1,10 @@
+--- package.json.orig	2024-03-09 21:34:01 UTC
++++ package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "yarn",
+-  "installationMethod": "tar",
++  "installationMethod": "pkg",
+   "version": "1.22.22",
+   "packageManager": "yarn@1.22.17",
+   "license": "BSD-2-Clause",

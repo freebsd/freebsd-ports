@@ -1,6 +1,6 @@
-bin/grepmidi
-bin/muse4
-bin/muse_plugin_scan
+bin/grepmidi5
+bin/muse5
+bin/muse5_plugin_scan
 lib/muse-%%VER%%/converters/rubberband_converter.so
 lib/muse-%%VER%%/converters/src_converter.so
 lib/muse-%%VER%%/converters/zita_resampler_converter.so
@@ -15,6 +15,7 @@ lib/muse-%%VER%%/modules/libmuse_core.so
 lib/muse-%%VER%%/modules/libmuse_ctrl.so
 lib/muse-%%VER%%/modules/libmuse_driver.so
 lib/muse-%%VER%%/modules/libmuse_evdata_module.so
+lib/muse-%%VER%%/modules/libmuse_file_module.so
 lib/muse-%%VER%%/modules/libmuse_icons.so
 lib/muse-%%VER%%/modules/libmuse_instruments.so
 lib/muse-%%VER%%/modules/libmuse_latency_compensator_module.so
@@ -59,8 +60,8 @@ lib/muse-%%VER%%/synthi/vam.so
 share/applications/io.github.muse_sequencer.Muse.desktop
 share/icons/hicolor/128x128/apps/muse.png
 share/icons/hicolor/64x64/apps/muse.png
-share/man/man1/grepmidi.1.gz
-share/man/man1/muse4.1.gz
+share/man/man1/grepmidi5.1.gz
+share/man/man1/muse5.1.gz
 share/metainfo/io.github.muse_sequencer.Muse.appdata.xml
 share/mime/packages/muse.xml
 %%DATADIR%%/demos/rasen.med
@@ -77,11 +78,14 @@ share/mime/packages/muse.xml
 %%DATADIR%%/instruments/Access_Virus.idf
 %%DATADIR%%/instruments/Akai-SG01v.idf
 %%DATADIR%%/instruments/Alesis-QS-78R.idf
+%%DATADIR%%/instruments/Alesis-SR16.idf
 %%DATADIR%%/instruments/AlesisQS6.idf
+%%DATADIR%%/instruments/Casio_CDP-S360.idf
 %%DATADIR%%/instruments/Classic_cantabile_sp-250.idf
 %%DATADIR%%/instruments/Drumgizmo - CrocellKit.idf
 %%DATADIR%%/instruments/Edirol-SD90.idf
 %%DATADIR%%/instruments/Emu-4mbgsgmmt-sf.idf
+%%DATADIR%%/instruments/GeneralUser_GS.idf
 %%DATADIR%%/instruments/Hammond_XB-1.idf
 %%DATADIR%%/instruments/KORG microSTATION combinations.idf
 %%DATADIR%%/instruments/KORG microSTATION.idf
@@ -96,8 +100,12 @@ share/mime/packages/muse.xml
 %%DATADIR%%/instruments/Lexicon-MX200.idf
 %%DATADIR%%/instruments/MC303.idf
 %%DATADIR%%/instruments/MC505.idf
+%%DATADIR%%/instruments/Novation-MiniNova.idf
+%%DATADIR%%/instruments/Roland INTEGRA-7.idf
 %%DATADIR%%/instruments/Roland SD-50.idf
+%%DATADIR%%/instruments/Roland-D110.idf
 %%DATADIR%%/instruments/Roland-E28.idf
+%%DATADIR%%/instruments/Roland-JV-1080.idf
 %%DATADIR%%/instruments/Roland-JV90.idf
 %%DATADIR%%/instruments/Roland-MT32.idf
 %%DATADIR%%/instruments/Roland-SC55mkII.idf
@@ -108,6 +116,7 @@ share/mime/packages/muse.xml
 %%DATADIR%%/instruments/Roland_SC-88Pro.idf
 %%DATADIR%%/instruments/Roland_SRX-02.idf
 %%DATADIR%%/instruments/Roland_SRX-09.idf
+%%DATADIR%%/instruments/Virtuosity-Drums.idf
 %%DATADIR%%/instruments/Waldorf-Q.idf
 %%DATADIR%%/instruments/Waldorf-microQ-Factory2000.idf
 %%DATADIR%%/instruments/Waldorf-microQ-Factory2001.idf
@@ -151,6 +160,12 @@ share/mime/packages/muse.xml
 %%DATADIR%%/metronome/klick4.wav
 %%DATADIR%%/metronome/klick5.wav
 %%DATADIR%%/metronome/klick6.wav
+%%DATADIR%%/note_names/arabic24.mnn
+%%DATADIR%%/note_names/german.mnn
+%%DATADIR%%/note_names/persian24.mnn
+%%DATADIR%%/note_names/sargam12.mnn
+%%DATADIR%%/note_names/solfege.mnn
+%%DATADIR%%/note_names/western12.mnn
 %%DATADIR%%/plugins/2142.ui
 %%DATADIR%%/presets/deicsonze/SutulaBank.dei
 %%DATADIR%%/pybridge/musepclient.py

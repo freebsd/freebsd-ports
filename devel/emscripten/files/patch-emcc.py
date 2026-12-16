@@ -1,9 +1,9 @@
 -- default cache location to ~/.cache/emscripten
 -- see also https://github.com/emscripten-core/emscripten/issues/23284
 
---- emcc.py.orig	2026-04-22 03:51:10 UTC
+--- emcc.py.orig	2026-12-08 19:16:56 UTC
 +++ emcc.py
-@@ -343,6 +343,10 @@ def separate_linker_flags(newargs):
+@@ -406,6 +406,10 @@ def separate_linker_flags(newargs):
      linker_args.append(LinkFlag(flag, is_file))
  
    skip = False

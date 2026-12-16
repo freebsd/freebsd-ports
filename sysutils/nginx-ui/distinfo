@@ -1,7 +1,7 @@
-TIMESTAMP = 1787364632
-SHA256 (nginx-ui-v2.5.10.frontend.tar.gz) = 8e624437d8f491c3ebd25e862b25271b61c95215a881278f162562d989ae0615
-SIZE (nginx-ui-v2.5.10.frontend.tar.gz) = 2426385
-SHA256 (nginx-ui-v2.5.10.vendor.tar.gz) = 437f21caa8442314a351c24b96396109c4de2dd53ec47140ecd04cd4cb571b70
-SIZE (nginx-ui-v2.5.10.vendor.tar.gz) = 28486715
-SHA256 (0xJacky-nginx-ui-v2.5.10_GH0.tar.gz) = 5301bdd614132c1669a8883da2faa88b5894ba462b7d62a762875be9737e09bb
-SIZE (0xJacky-nginx-ui-v2.5.10_GH0.tar.gz) = 13987417
+TIMESTAMP = 1793474508
+SHA256 (nginx-ui-v2.9.3.frontend.tar.gz) = 0f5699929a3004c3f6a918fd93f62e23e78a195369ef576785218e92af4da6e4
+SIZE (nginx-ui-v2.9.3.frontend.tar.gz) = 2825982
+SHA256 (nginx-ui-v2.9.3.vendor.tar.gz) = f42a87e0b1b98684b2a434dc493d53dbeffe4eb95497c4e54485a0b981cb3831
+SIZE (nginx-ui-v2.9.3.vendor.tar.gz) = 29948420
+SHA256 (0xJacky-nginx-ui-v2.9.3_GH0.tar.gz) = 931b04f72816e4163486e49b9dc6d85f97d07ddcdc4b28b9f1c554d6a0a5c2b1
+SIZE (0xJacky-nginx-ui-v2.9.3_GH0.tar.gz) = 15429477

@@ -1,6 +1,5 @@
 PORTNAME=	uptime-kuma
-PORTREVISION=	1
-DISTVERSION=	2.4.0
+DISTVERSION=	2.5.13
 CATEGORIES=	net-mgmt www
 MASTER_SITES=	LOCAL/dch/${PORTNAME}/:npmcache \
 		https://github.com/louislam/${PORTNAME}/releases/download/${DISTVERSION}/:dist
@@ -20,10 +19,11 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_DEPENDS=	${LOCALBASE}/bin/npm:www/npm \
 		${PYTHON_PKGNAMEPREFIX}setuptools>0:devel/py-setuptools@${PY_FLAVOR} \
 		esbuild:devel/esbuild
-LIB_DEPENDS=	libsqlite3.so:databases/sqlite3
 
-USES=		gmake nodejs:lts,build,run python:build
+USES=		cpe gmake nodejs:lts,build,run python:build sqlite
 USE_GITHUB=	yes
+CPE_VENDOR=	uptime_kuma_project
+CPE_PRODUCT=	uptime_kuma
 GH_ACCOUNT=	louislam
 USE_RC_SUBR=	uptimekuma
 
@@ -84,6 +84,8 @@ do-build:
 		'/checkAndPreparePackage()\.then/,$$d' \
 		${WRKSRC}/node_modules/esbuild/install.js
 	${ECHO_CMD} 'checkAndPreparePackage();' >> ${WRKSRC}/node_modules/esbuild/install.js
+	${PATCH} -d ${WRKSRC} ${PATCH_ARGS} \
+		< ${FILESDIR}/extra-patch-node__modules_cpu-features
 # clang 16+ rejects static_cast<napi_typedarray_type>(-1) as a non-constant
 # expression because -1 is outside the valid enum range [0,15].  Adding
 # 'inline' makes it a C++17 inline static data member whose initialiser is
@@ -244,13 +246,14 @@ _fetch-src:
 _npm-populate:
 	(cd ${WRKSRC} && \
 		${SETENV} HOME=${WRKDIR} npm_config_cache=${_NPM_CACHE} \
-		npm ci --legacy-peer-deps --no-audit --no-fund)
+		npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund)
 
 _npm-cache:
 	(cd ${WRKDIR} && \
 		${TAR} czf ${_NPM_CACHE_TARBALL} .npm)
 
 _upload-npm-cache:
+	cp -av ${WRKDIR}/${_NPM_CACHE_TARBALL} ${DISTDIR}/${DIST_SUBDIR}
 	rsync -Phv --chmod=F0644 ${WRKDIR}/${_NPM_CACHE_TARBALL} freefall.freebsd.org:public_distfiles/${PORTNAME}/
 
 .include <bsd.port.mk>

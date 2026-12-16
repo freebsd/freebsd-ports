@@ -1,6 +1,6 @@
---- lychee-bin/Cargo.toml.orig	2025-02-01 14:19:56 UTC
+--- lychee-bin/Cargo.toml.orig	2025-10-23 16:38:36 UTC
 +++ lychee-bin/Cargo.toml
-@@ -72,9 +72,6 @@ wiremock = "0.6.2"
+@@ -78,9 +78,6 @@ wiremock = "0.6.5"
  
  [features]
  

@@ -1,6 +1,6 @@
---- chrome/browser/ui/web_applications/app_browser_controller.cc.orig	2026-08-13 07:41:05 UTC
+--- chrome/browser/ui/web_applications/app_browser_controller.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/web_applications/app_browser_controller.cc
-@@ -562,7 +562,7 @@ std::u16string AppBrowserController::GetLaunchFlashTex
+@@ -602,7 +602,7 @@ std::u16string AppBrowserController::GetLaunchFlashTex
    // web bundle. The flash text is not needed on platforms that already display
    // the app name in the title bar (e.g. Mac, Windows, and Linux).
    if (IsIsolatedWebApp()) {

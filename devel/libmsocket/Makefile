@@ -8,33 +8,33 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	Socket abstraction library for C programmers
 WWW=		https://sourceforge.net/projects/kageki/
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 
 LIB_DEPENDS=	libevent.so:devel/libevent
 
 OPTIONS_DEFINE=	DEBUG
 
-USES=		tar:bzip2 desthack ssl
+USES=		desthack ssl tar:bzip2
 USE_LDCONFIG=	yes
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--enable-throttling \
 		--with-libevent=${LOCALBASE}
 
-PLIST_FILES=	lib/libmsocket.so \
-		lib/libmsocket.so.0.1 \
+PLIST_FILES=	include/msocket.h \
+		include/msocketutils.h \
 		lib/libmsocket.a \
-		include/msocket.h \
-		include/msocketutils.h
+		lib/libmsocket.so \
+		lib/libmsocket.so.0.1
 
-CFLAGS_aarch64=-fPIC -DPIC
-CFLAGS_amd64=	-fPIC -DPIC
-CFLAGS_armv7=	-fPIC -DPIC
-CFLAGS_i386=	-fPIC -DPIC
-CFLAGS_powerpc=	-fPIC -DPIC
+CFLAGS_aarch64=		-fPIC -DPIC
+CFLAGS_amd64=		-fPIC -DPIC
+CFLAGS_armv7=		-fPIC -DPIC
+CFLAGS_i386=		-fPIC -DPIC
+CFLAGS_powerpc=		-fPIC -DPIC
 CFLAGS_powerpc64=	-fPIC -DPIC
 CFLAGS_powerpc64le=	-fPIC -DPIC
 CFLAGS_powerpcspe=	-fPIC -DPIC
-CFLAGS_riscv64=	-fPIC -DPIC
+CFLAGS_riscv64=		-fPIC -DPIC
 
 DEBUG_CONFIGURE_ON=	--enable-debug
 

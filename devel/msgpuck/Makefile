@@ -1,6 +1,6 @@
 PORTNAME=	msgpuck
 PORTVERSION=	2.0
-PORTREVISION=	6
+PORTREVISION=	7
 CATEGORIES=	devel
 
 MAINTAINER=	balaev@tarantool.org
@@ -19,5 +19,7 @@ CPE_VENDOR=	tarantool
 USE_GITHUB=	yes
 GH_ACCOUNT=	tarantool
 GH_TAGNAME=	e3af562
+
+CMAKE_ARGS=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 .include <bsd.port.mk>

@@ -1,6 +1,6 @@
---- chrome/browser/component_updater/registration.cc.orig	2026-08-13 07:41:05 UTC
+--- chrome/browser/component_updater/registration.cc.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/component_updater/registration.cc
-@@ -81,7 +81,7 @@
+@@ -87,7 +87,7 @@
  #endif  // BUILDFLAG(ENABLE_WIDEVINE_CDM_COMPONENT)
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -9,7 +9,7 @@
  #include "components/component_updater/installer_policies/amount_extraction_heuristic_regexes_component_installer.h"
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) ||
          // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
-@@ -90,7 +90,7 @@
+@@ -96,7 +96,7 @@
  #include "ui/aura/env.h"
  #endif
  

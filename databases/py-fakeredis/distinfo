@@ -1,3 +1,3 @@
-TIMESTAMP = 1789128334
-SHA256 (fakeredis-2.38.0.tar.gz) = d2abfd24652f86501044499bf08c9d639db050f695eefc06b8b8b6f0bb24dbd6
-SIZE (fakeredis-2.38.0.tar.gz) = 271116
+TIMESTAMP = 1796886132
+SHA256 (fakeredis-2.41.0.tar.gz) = a10d97197e6c6e9e98affc10abba9fb0efa9bc5671bbc425dca7f47063c2c577
+SIZE (fakeredis-2.41.0.tar.gz) = 351444

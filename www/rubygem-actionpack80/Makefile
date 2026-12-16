@@ -1,5 +1,5 @@
 PORTNAME=	actionpack
-PORTVERSION=	8.0.5.1
+PORTVERSION=	8.0.5.2
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	80
@@ -22,7 +22,9 @@ RUN_DEPENDS=	rubygem-actionview80>=${PORTVERSION}<${PORTVERSION}_99:devel/rubyge
 		rubygem-rails-html-sanitizer>=1.6<2:textproc/rubygem-rails-html-sanitizer \
 		rubygem-useragent>=0.16<1:devel/rubygem-useragent
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	actionpack_project
+CPE_TARGET_SW=	ruby
 
 NO_ARCH=	yes
 

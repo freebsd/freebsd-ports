@@ -1,6 +1,6 @@
 PORTNAME=	fracplanet
 PORTVERSION=	0.5.1
-PORTREVISION=	25
+PORTREVISION=	28
 CATEGORIES=	graphics
 MASTER_SITES=	SF \
 		SF/nemysisfreebsdp/:icons
@@ -9,10 +9,13 @@ DISTFILES=	${PORTNAME}-${DISTVERSION}${EXTRACT_SUFX} \
 
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Interactive tool for creating random fractal planets and terrain
-WWW=		http://www.bottlenose.demon.co.uk/share/fracplanet/
+WWW=		https://sourceforge.net/projects/fracplanet/
 
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+DEPRECATED=	Depends on unsupported Qt5
+EXPIRATION_DATE=	2027-01-01
 
 LIB_DEPENDS=	libboost_program_options.so:devel/boost-libs
 
@@ -33,8 +36,6 @@ WRKSRC=		${WRKDIR}/${PORTNAME}-${PORTVERSION}
 OPTIONS_DEFINE=		DOXYGEN DOCS
 DOXYGEN_BUILD_DEPENDS=	doxygen:devel/doxygen
 DOXYGEN_IMPLIES=	DOCS
-
-CONFLICTS_INSTALL=	fracplanet-qt5
 
 DOCFILES=	BUGS NEWS README THANKS fracplanet.css fracplanet.htm
 ICON_SIZES=	32x32 48x48 64x64 72x72 96x96

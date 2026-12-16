@@ -1,0 +1,7 @@
+The ip2proxy module looks up the client address in an IP2Proxy BIN
+database and exposes the result -- whether the address belongs to a proxy
+or VPN, its type, country and more -- as nginx variables for use in
+configuration, logging and proxying.
+
+This port only installs the module sources.  The module itself is built
+by the nginx ports when their HTTP_IP2PROXY option is enabled.

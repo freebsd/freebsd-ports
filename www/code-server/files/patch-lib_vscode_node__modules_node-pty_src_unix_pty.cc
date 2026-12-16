@@ -7,5 +7,21 @@
 -#if defined(__linux__)
 +#if defined(__linux__) || defined(__FreeBSD__)
  
- static int
- SetCloseOnExec(int fd) {
+ struct linux_dirent64 {
+   uint64_t d_ino;
+@@ -145,6 +145,7 @@
+   }
+   #endif
+ 
++#if defined(__linux__)
+   int dir = open("/proc/self/fd", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+   if (dir != -1) {
+     alignas(linux_dirent64) char buf[4096];
+@@ -162,6 +163,7 @@
+     if (n == 0)
+       return;
+   }
++#endif
+ 
+   int fd;
+   // Set the CLOEXEC flag on all open descriptors. Unconditionally try the first

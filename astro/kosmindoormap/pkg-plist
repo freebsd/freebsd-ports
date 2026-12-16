@@ -96,6 +96,7 @@ lib/libKOSMIndoorRouting.so.%%KDE_APPLICATIONS_VERSION%%
 %%QT_QMLDIR%%/org/kde/kosmindoormap/FloorLevelSelector.qml
 %%QT_QMLDIR%%/org/kde/kosmindoormap/IndoorMap.qml
 %%QT_QMLDIR%%/org/kde/kosmindoormap/IndoorMapAttributionLabel.qml
+%%QT_QMLDIR%%/org/kde/kosmindoormap/IndoorMapInfoSheet.qml
 %%QT_QMLDIR%%/org/kde/kosmindoormap/IndoorMapScale.qml
 %%QT_QMLDIR%%/org/kde/kosmindoormap/IndoorMapView.qml
 %%QT_QMLDIR%%/org/kde/kosmindoormap/OSMElementInformationDialog.qml

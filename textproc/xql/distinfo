@@ -1,5 +1,5 @@
-TIMESTAMP = 1788498872
-SHA256 (go/textproc_xql/xql-v1.12.0/v1.12.0.mod) = a743b61d6531b573e9de64cd6c550001730cf7235f5fd540637b9d6f5ea61843
-SIZE (go/textproc_xql/xql-v1.12.0/v1.12.0.mod) = 688
-SHA256 (go/textproc_xql/xql-v1.12.0/v1.12.0.zip) = b32d99cfb9005213bddf5bf2fe05eab573e834e0467687b665a853d44fecfbd0
-SIZE (go/textproc_xql/xql-v1.12.0/v1.12.0.zip) = 217077
+TIMESTAMP = 1792882240
+SHA256 (go/textproc_xql/xql-v1.13.2/v1.13.2.mod) = af0d3004e4bb9be09ffc5cfd76d5aa70c1d3a06a9575cb91f541a96a2c1d5655
+SIZE (go/textproc_xql/xql-v1.13.2/v1.13.2.mod) = 785
+SHA256 (go/textproc_xql/xql-v1.13.2/v1.13.2.zip) = 82baa66aa6ab5734a71b8056467d3318a333399648abc01d33433d4423e2d571
+SIZE (go/textproc_xql/xql-v1.13.2/v1.13.2.zip) = 218541

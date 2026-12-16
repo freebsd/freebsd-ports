@@ -1,5 +1,5 @@
 PORTNAME?=	angie
-ANGIE_VERSION=	1.12.1
+ANGIE_VERSION=	1.12.6
 ANGIE_PORTREVISION=	0
 CATEGORIES+=	www
 MASTER_SITES+=	https://download.angie.software/files/:angie
@@ -210,5 +210,24 @@ do-install-DEBUG-on:
 	${INSTALL} ${COPY} -m ${BINMODE} ${WRKSRC_DEBUG}/objs/angie \
 	    ${STAGEDIR}${PREFIX}/sbin/angie-debug
 .endif # ${PORTNAME} == angie
+
+.if ${.CURDIR:H:T}/${.CURDIR:T} == www/angie-module-auth-spnego
+USES+=		cpe
+CPE_VENDOR=	spnego_http_authentication_module_project
+CPE_PRODUCT=	spnego_http_authentication_module
+CPE_TARGET_SW=	nginx
+.endif
+
+.if ${.CURDIR:H:T}/${.CURDIR:T} == www/angie-module-lua
+USES+=		cpe
+CPE_VENDOR=	openresty
+CPE_PRODUCT=	lua-nginx-module
+.endif
+
+.if ${.CURDIR:H:T}/${.CURDIR:T} == www/angie-module-njs
+USES+=		cpe
+CPE_VENDOR=	nginx
+CPE_PRODUCT=	njs
+.endif
 
 .include <bsd.port.mk>

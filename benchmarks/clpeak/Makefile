@@ -1,5 +1,5 @@
 PORTNAME=	clpeak
-DISTVERSION=	2.1.4
+DISTVERSION=	3.1.1
 CATEGORIES=	benchmarks
 
 MAINTAINER=	jbeich@FreeBSD.org

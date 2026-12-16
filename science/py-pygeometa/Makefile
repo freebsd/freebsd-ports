@@ -1,12 +1,11 @@
 PORTNAME=	pygeometa
-PORTVERSION=	0.15.3
-PORTREVISION=	5
+PORTVERSION=	0.22.0
 CATEGORIES=	science python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	sunpoet@FreeBSD.org
-COMMENT=	Generate metadata for geospatial datasets
+COMMENT=	Python package to manage metadata for geospatial datasets
 WWW=		https://geopython.github.io/pygeometa/ \
 		https://github.com/geopython/pygeometa
 

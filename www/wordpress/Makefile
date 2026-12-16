@@ -1,9 +1,8 @@
 PORTNAME=	wordpress
-DISTVERSION=	7.1
+DISTVERSION=	7.2
 .ifdef WORDPRESS_LANG
 DISTVERSIONSUFFIX=	-${WORDPRESS_LANG}
 .endif
-PORTREVISION?=	0
 .ifndef WORDPRESS_LANG
 PORTEPOCH=	1
 .endif
@@ -23,6 +22,11 @@ WWW=		${MASTER_SITES}
 
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/license.txt
+
+.ifdef WORDPRESS_LANG
+DEPRECATED=	Localized tarballs are re-rolled upstream in place; use www/wordpress and let it download language packs
+EXPIRATION_DATE=	2026-12-31
+.endif
 
 RUN_DEPENDS=	${PECL_PKGNAMEPREFIX}imagick>=2.2.2:graphics/pecl-imagick@${PHP_FLAVOR}
 

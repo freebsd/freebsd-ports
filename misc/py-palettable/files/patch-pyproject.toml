@@ -1,0 +1,15 @@
+Description: Restrict package discovery to palettable, so test, docs and
+  scripts are not installed into site-packages.
+Issue ID: https://github.com/jiffyclub/palettable/pull/52
+Changeset: https://github.com/jiffyclub/palettable/commit/d4831c5d88cc773a5bc907565cb40b290f6e2667
+  https://github.com/jiffyclub/palettable/commit/ca6cabac27020015666a3042731e487bfc4dafaf
+TODO: Drop when updating to a release after 3.3.3.
+
+--- pyproject.toml.orig	2023-04-17 00:20:22 UTC
++++ pyproject.toml
+@@ -33,4 +33,5 @@ changelog = "https://github.com/jiffyclu
+ version = {attr = "palettable.VERSION"}
+ 
+ [tool.setuptools.packages.find]
++include = ["palettable*"]
+ exclude = ["*.test"]

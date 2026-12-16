@@ -1,7 +1,7 @@
 PORTNAME=	nginx-ui
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.5.10
-PORTREVISION=	1
+DISTVERSION=	2.9.3
+PORTREVISION=	2
 CATEGORIES=	sysutils
 MASTER_SITES=	LOCAL/dtxdf/${PORTNAME}/:assets
 # For instructions on how to create assets:
@@ -18,9 +18,12 @@ BROKEN_i386=	mapping output file failed: cannot allocate memory
 LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.26+,modules
+USES=		cpe go:1.27+,modules
 USE_GITHUB=	yes
 GH_ACCOUNT=	0xJacky
+
+CPE_VENDOR=	nginxui
+CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
 
 USE_RC_SUBR=	${PORTNAME}
 
@@ -41,7 +44,7 @@ BUILD_DATE=	$$(date -u +%s)
 
 # Run 'git checkout ${DISTVERSIONPREFIX}${DISTVERSION} && git rev-parse HEAD'
 # in the NGINX UI repository to get the value of GITID.
-GITID=		ff2253c59cdbfc0741866cd66a1f147ad8292791
+GITID=		79785c5f312b0ae4c9056d6128aec76032201379
 
 post-extract:
 	@${MKDIR} ${WRKSRC}/vendor

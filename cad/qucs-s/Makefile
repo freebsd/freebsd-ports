@@ -1,5 +1,5 @@
 PORTNAME=	qucs-s
-DISTVERSION=	26.1.1
+DISTVERSION=	26.2.0
 CATEGORIES=	cad
 MASTER_SITES=	https://github.com/ra3xdh/qucs_s/releases/download/${DISTVERSION}/
 

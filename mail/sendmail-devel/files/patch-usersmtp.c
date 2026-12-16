@@ -1,6 +1,6 @@
---- sendmail/usersmtp.c.orig	2026-04-20 17:18:50 UTC
+--- sendmail/usersmtp.c.orig	2026-12-02 13:25:02 UTC
 +++ sendmail/usersmtp.c
-@@ -1881,6 +1881,9 @@ attemptauth(MAILER *m, MCI *mci, ENVELOPE *e, SASL_AI_
+@@ -1882,6 +1882,9 @@ attemptauth(MAILER *m, MCI *mci, ENVELOPE *e, SASL_AI_
  
  		if (saslresult != SASL_OK && saslresult != SASL_CONTINUE)
  		{
@@ -10,7 +10,7 @@
  			if (tTd(95, 5))
  				sm_dprintf("AUTH FAIL=%s (%d)\n",
  					sasl_errstring(saslresult, NULL, NULL),
-@@ -2023,9 +2026,11 @@ smtpauth(MAILER *m, MCI *mci, ENVELOPE *e)
+@@ -2024,9 +2027,11 @@ smtpauth(MAILER *m, MCI *mci, ENVELOPE *e)
  	do
  	{
  		result = attemptauth(m, mci, e, &(mci->mci_sai));

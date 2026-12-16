@@ -1,10 +1,10 @@
 PORTNAME=	stuffbin
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.3.0
-PORTREVISION=	29
+PORTREVISION=	33
 CATEGORIES=	devel
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Compress and embed static files and assets into Go binaries
 WWW=		https://github.com/knadh/stuffbin
 

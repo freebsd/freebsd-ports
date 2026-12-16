@@ -1,5 +1,6 @@
 PORTNAME=	chicken
-DISTVERSION=	6.0.0
+DISTVERSION=	6.1.0
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	lang scheme
 MASTER_SITES=	https://code.call-cc.org/releases/${DISTVERSION}/
@@ -8,7 +9,7 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	Scheme-to-C compiler
 WWW=		https://www.call-cc.org/
 
-LICENSE=	BSD3CLAUSE PD
+LICENSE=	BSD-3-Clause PD
 LICENSE_COMB=	multi
 LICENSE_FILE=	${WRKSRC}/LICENSE
 

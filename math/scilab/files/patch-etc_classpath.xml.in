@@ -1,6 +1,6 @@
---- etc/classpath.xml.in.orig	2026-05-19 09:32:07 UTC
+--- etc/classpath.xml.in.orig	2026-10-15 12:10:57 UTC
 +++ etc/classpath.xml.in
-@@ -102,13 +102,13 @@ -->
+@@ -101,13 +101,13 @@ -->
  
  <!-- java.lang.NoClassDefFoundError: jakarta/activation/MimetypesFileTypeMap -->
  <!-- java.lang.RuntimeException: Provider for jakarta.activation.spi.MimeTypeRegistryProvider cannot be found -->

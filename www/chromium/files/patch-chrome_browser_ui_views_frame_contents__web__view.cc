@@ -1,7 +1,16 @@
---- chrome/browser/ui/views/frame/contents_web_view.cc.orig	2026-08-31 10:59:09 UTC
+--- chrome/browser/ui/views/frame/contents_web_view.cc.orig	2026-11-19 12:25:27 UTC
 +++ chrome/browser/ui/views/frame/contents_web_view.cc
-@@ -169,7 +169,7 @@ void ContentsWebView::SetWebContents(content::WebConte
-   }
+@@ -29,7 +29,7 @@
+ #include "ui/wm/core/window_util.h"
+ #endif
+ 
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
+ #include "chrome/browser/actor/actor_util.h"  // nogncheck
+ #endif
+ 
+@@ -181,7 +181,7 @@ void ContentsWebView::SetWebContents(content::WebConte
+       .Then(&web_modal::WebContentsModalDialogManager::UpdateDialogHost);
  }
  
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)

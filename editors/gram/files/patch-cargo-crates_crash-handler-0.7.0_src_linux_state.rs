@@ -1,3 +1,6 @@
+-- Use FreeBSD-compatible signal retriggering (pthread_kill), siginfo access, thread-id lookup, and skip Linux-only prctl/yama handling.
+-- upstreamed: https://github.com/EmbarkStudios/crash-handling/pull/129
+
 --- cargo-crates/crash-handler-0.7.0/src/linux/state.rs.orig	2006-07-24 01:21:28 UTC
 +++ cargo-crates/crash-handler-0.7.0/src/linux/state.rs
 @@ -385,14 +385,22 @@ unsafe extern "C" fn signal_handler(

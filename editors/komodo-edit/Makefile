@@ -19,8 +19,11 @@ LICENSE_PERMS_KEL11=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 ONLY_FOR_ARCHS=	amd64 i386
 
-USES=		linux
+USES=		cpe linux
 USE_LINUX=	alsalib dbuslibs gtk2 imageformats-libs xorglibs
+CPE_VENDOR=	activestate
+CPE_PRODUCT=	komodo_edit
+CPE_TARGET_SW=	linux
 
 DESKTOP_ENTRIES="Komodo Edit" \
 		"Free multi-platform editor that makes it easy to write quality code." \

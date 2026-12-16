@@ -1,0 +1,28 @@
+;;; %%PREFIX%%/etc/festivalvars.scm -- early, system-wide settings for festival
+;;;
+;;; Festival loads this file at startup, right after the basic Scheme
+;;; library and before its own definitions -- see festival.scm (or
+;;; festival.scm.sample) next to this file for the complete startup
+;;; order.  Use it to point festival at files and programs, which it
+;;; needs to find while loading its subsystems.  Users can override
+;;; anything set here in their ~/.festivalvarsrc.
+;;;
+;;; Only plain Scheme (set!, define) is available this early: settings
+;;; like Audio_Method and the default voice belong in festival.scm.
+;;;
+;;; Lines starting with ";" are comments.  Uncomment and edit the
+;;; examples to use them.
+
+;;; Additional directories with voices.  Voices installed by the
+;;; ports (in %%DATADIR%%/lib/voices) are always found.
+;; (set! system-voice-path '("/usr/home/shared/festival/voices"))
+
+;;; The directory with the lexicons, if not %%DATADIR%%/lib/dicts
+;; (set! lexdir "/usr/home/shared/festival/dicts/")
+
+;;; The SGML parser used by the (old) SOLE markup mode -- nsgmls is
+;;; provided by textproc/jade, OpenSP's (textproc/opensp) is onsgmls
+;; (set! sgml_parse_progname "onsgmls")
+
+;;; The external MBROLA synthesizer, for MBROLA voices
+;; (set! mbrola_progname "%%PREFIX%%/bin/mbrola")

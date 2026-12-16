@@ -7,7 +7,7 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	General Stream I/O framework
 WWW=		https://github.com/cminyard/gensio
 
-LICENSE=	GPLv2 LGPL21
+LICENSE=	GPL-2.0-only LGPL-2.1-only
 LICENSE_COMB=	dual
 LICENSE_FILE_GPLv2=	${WRKSRC}/COPYING
 LICENSE_FILE_LGPL21=	${WRKSRC}/COPYING.LIB

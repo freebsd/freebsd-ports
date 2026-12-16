@@ -1,5 +1,6 @@
 PORTNAME=	opus
 DISTVERSION=	1.6.1
+PORTREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	https://downloads.xiph.org/releases/opus/
 
@@ -20,7 +21,6 @@ CONFIGURE_ARGS=	--enable-custom-modes \
 		--enable-osce \
 		--enable-qext \
 		--disable-doc   # requires doxygen
-CONFIGURE_TARGET=${ARCH:S/amd64/x86_64/}-portbld-${OPSYS:tl}${OSREL}
 INSTALL_TARGET=	install-strip
 TEST_TARGET=	check
 

@@ -1,5 +1,5 @@
 PORTNAME=	representable
-PORTVERSION=	3.2.0
+PORTVERSION=	3.4.0
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 

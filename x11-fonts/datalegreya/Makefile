@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Typeface that melts text and data visualisation
 WWW=		https://figs-lab.com/en/datalegreya
 
-LICENSE=	OFL11
+LICENSE=	OFL-1.1
 LICENSE_FILE=	${WRKSRC}/SIL\ Open\ Font\ License.txt
 
 USE_GITHUB=	yes

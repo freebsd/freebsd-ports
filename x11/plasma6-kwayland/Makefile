@@ -1,5 +1,6 @@
 PORTNAME=	kwayland
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11 kde kde-plasma
 
 COMMENT=	Qt-style Client and Server library wrapper for the Wayland libraries

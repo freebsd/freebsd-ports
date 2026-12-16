@@ -1,10 +1,10 @@
 PORTNAME=	pywatchman
 DISTVERSIONPREFIX=v
-DISTVERSION=	2026.08.17.00
+DISTVERSION=	2026.10.05.00
 CATEGORIES=	sysutils python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	rottlogg@proton.me
 COMMENT=	Watchman client for Python
 WWW=		https://pypi.org/project/pywatchman/
 

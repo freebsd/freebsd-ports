@@ -1,7 +1,7 @@
 PORTNAME=	krill
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.16.0
-PORTREVISION=	5
+DISTVERSION=	0.16.2
+PORTREVISION=	1
 CATEGORIES=	net
 
 MAINTAINER=	jaap@NLnetLabs.nl
@@ -14,9 +14,11 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 ONLY_FOR_ARCHS=	amd64 powerpc64 powerpc64le
 ONLY_FOR_ARCHS_REASON=	ring crate not ported to other architectures
 
-USES=		cargo ssl
+USES=		cargo cpe ssl
 USE_GITHUB=	yes
 GH_ACCOUNT=	NLnetLabs
+
+CPE_VENDOR=	nlnetlabs
 
 USE_RC_SUBR=	${PORTNAME}
 

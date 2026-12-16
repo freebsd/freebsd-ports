@@ -1,8 +1,8 @@
---- supysonic/config.py.orig	2023-04-08 00:33:44 UTC
+--- supysonic/config.py.orig	2026-11-30 05:40:20 UTC
 +++ supysonic/config.py
-@@ -61,7 +61,7 @@ class DefaultConfig:
+@@ -236,7 +236,7 @@ class Config:
+     """
  
- class IniConfig(DefaultConfig):
      common_paths = [
 -        "/etc/supysonic",
 +        os.path.join(sys.prefix, "etc/supysonic/supysonic.conf"),

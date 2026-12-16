@@ -11,7 +11,8 @@ WWW=		https://github.com/ttdoda/lv
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/../GPL.txt
 
-USES=		ncurses
+USES=		cpe ncurses
+CPE_VENDOR=	redhat
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	ttdoda

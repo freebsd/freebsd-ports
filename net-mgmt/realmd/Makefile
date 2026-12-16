@@ -12,9 +12,10 @@ LICENSE=	LGPL21
 BUILD_DEPENDS=	gsed:textproc/gsed
 LIB_DEPENDS=	libpolkit-gobject-1.so:sysutils/polkit
 
-USES=		autoreconf gettext gmake gnome gssapi:mit,flags iconv ldap \
+USES=		autoreconf cpe gettext gmake gnome gssapi:mit,flags iconv ldap \
 		libtool localbase pathfix pkgconfig ssl tar:bz2
 USE_GNOME=	glib20
+CPE_VENDOR=	realmd_project
 
 USE_GITLAB=	yes
 GL_SITE=	https://gitlab.freedesktop.org

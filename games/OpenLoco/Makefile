@@ -1,6 +1,6 @@
 PORTNAME=	OpenLoco
 DISTVERSIONPREFIX=	v
-DISTVERSION=	26.08
+DISTVERSION=	26.12
 CATEGORIES=	games
 
 MAINTAINER=	fuz@FreeBSD.org
@@ -15,18 +15,17 @@ BUILD_DEPENDS=	${LOCALBASE}/include/sfl:devel/sfl-library \
 LIB_DEPENDS=	libfmt.so:devel/libfmt \
 		libpng16.so:graphics/png \
 		libSDL3.so:devel/sdl3 \
-		libtbb.so:devel/onetbb \
 		libyaml-cpp.so:devel/yaml-cpp
 
 USES=		cmake localbase:ldflags openal pkgconfig
 USE_GITHUB=	yes
-GH_TUPLE=	OpenLoco:OpenGraphics:v0.1.10:graphics
+GH_TUPLE=	OpenLoco:OpenGraphics:v0.1.13:graphics
+
+CMAKE_ARGS+=	-DPROJECT_VERSION=${DISTVERSIONFULL}
 
 # for std::execution::par
 CXXFLAGS+=	-fexperimental-library
-
-CMAKE_ARGS+=	-DPROJECT_VERSION=${DISTVERSIONFULL} \
-		-DCMAKE_INSTALL_BINDIR=${DATADIR}
+DATADIR=	${PREFIX}/share/openloco
 
 .include <bsd.port.pre.mk>
 
@@ -44,8 +43,5 @@ post-extract:
 	(cd ${WRKSRC_graphics} && ${RM} -r .github .gitignore LICENSE README.md)
 	${FIND} ${WRKSRC_graphics} -name .gitkeep -delete
 	${MV} ${WRKSRC_graphics} ${CONFIGURE_WRKSRC}/_deps/openloco_objects-src
-
-post-stage:
-	${RLN} ${STAGEDIR}${DATADIR}/OpenLoco ${STAGEDIR}${PREFIX}/bin/
 
 .include <bsd.port.post.mk>

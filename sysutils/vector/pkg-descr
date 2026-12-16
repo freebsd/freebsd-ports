@@ -1,0 +1,8 @@
+Vector is a high-performance observability data pipeline. It collects,
+transforms and routes logs and metrics from many sources to many
+destinations, using a single small binary. Pipelines are described in a
+configuration file and data can be reshaped with the Vector Remap Language
+(VRL).
+
+This port is built without the host_metrics source and the
+databricks_zerobus sink, which do not support FreeBSD.

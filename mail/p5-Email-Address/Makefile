@@ -12,8 +12,11 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	email\:\:address_module_project
+CPE_PRODUCT=	email\:\:address
+CPE_TARGET_SW=	perl
 
 NO_ARCH=	yes
 

@@ -14,7 +14,9 @@ LICENSE=	BSD3CLAUSE
 
 BUILD_DEPENDS=	rubygem-rake>=0:devel/rubygem-rake
 
-USES=		gem shebangfix
+USES=		cpe gem shebangfix
+CPE_VENDOR=	google
+CPE_TARGET_SW=	ruby
 
 PORTSCOUT=	limit:^3\.
 

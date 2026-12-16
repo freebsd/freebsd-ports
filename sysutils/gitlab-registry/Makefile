@@ -2,14 +2,14 @@ PORTNAME=	gitlab-registry
 PORTVERSION=	4.41.0
 DISTVERSIONPREFIX=	v
 DISTVERSIONSUFFIX=	-gitlab
-PORTREVISION=	3
+PORTREVISION=	8
 CATEGORIES=	sysutils
 
 MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	GitLab Container Registry fork with optimized metadata handling
 WWW=		https://gitlab.com/gitlab-org/container-registry
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		gmake go:modules,no_targets

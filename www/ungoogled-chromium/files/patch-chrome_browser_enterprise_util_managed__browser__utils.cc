@@ -1,6 +1,6 @@
---- chrome/browser/enterprise/util/managed_browser_utils.cc.orig	2025-12-06 13:30:52 UTC
+--- chrome/browser/enterprise/util/managed_browser_utils.cc.orig	2026-11-30 23:13:46 UTC
 +++ chrome/browser/enterprise/util/managed_browser_utils.cc
-@@ -302,7 +302,7 @@ void SetUserAcceptedAccountManagement(Profile* profile
+@@ -301,7 +301,7 @@ void SetUserAcceptedAccountManagement(Profile* profile
    // The updated consent screen also ask the user for consent to share device
    // signals.
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -9,7 +9,7 @@
    profile->GetPrefs()->SetBoolean(
        device_signals::prefs::kDeviceSignalsPermanentConsentReceived, accepted);
  #endif
-@@ -311,7 +311,7 @@ void SetUserAcceptedAccountManagement(Profile* profile
+@@ -310,7 +310,7 @@ void SetUserAcceptedAccountManagement(Profile* profile
        profile_manager->GetProfileAttributesStorage()
            .GetProfileAttributesWithPath(profile->GetPath());
    if (entry) {
@@ -18,7 +18,7 @@
      SetEnterpriseProfileLabel(profile);
  #endif
      entry->SetUserAcceptedAccountManagement(accepted);
-@@ -410,7 +410,7 @@ bool CanShowEnterpriseProfileUI(Profile* profile) {
+@@ -396,7 +396,7 @@ bool CanShowEnterpriseBadgingForNTPFooter(Profile* pro
  }
  
  bool CanShowEnterpriseBadgingForNTPFooter(Profile* profile) {
@@ -27,7 +27,7 @@
    BrowserManagementNoticeState management_notice_state =
        GetManagementNoticeStateForNTPFooter(profile);
    switch (management_notice_state) {
-@@ -428,7 +428,7 @@ bool CanShowEnterpriseBadgingForNTPFooter(Profile* pro
+@@ -414,7 +414,7 @@ BrowserManagementNoticeState GetManagementNoticeStateF
  
  BrowserManagementNoticeState GetManagementNoticeStateForNTPFooter(
      Profile* profile) {

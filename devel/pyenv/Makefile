@@ -1,6 +1,6 @@
 PORTNAME=	pyenv
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.8.5
+DISTVERSION=	2.9.0
 CATEGORIES=	devel python
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -17,7 +17,9 @@ USE_GITHUB=	yes
 
 SHEBANG_FILES=	plugins/python-build/scripts/add_cpython.py \
 		plugins/python-build/scripts/add_miniconda.py \
-		plugins/python-build/scripts/add_miniforge.py
+		plugins/python-build/scripts/add_miniforge.py \
+		plugins/python-build/scripts/add_pypy.py \
+		plugins/python-build/scripts/add_rustpython.py
 
 REINPLACE_ARGS=	-i ''
 NO_BUILD=	yes

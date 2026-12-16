@@ -1,6 +1,7 @@
 PORTNAME=	protobuf
 PORTVERSION=	3.21.12
 DISTVERSIONPREFIX=	cpp-
+PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/protocolbuffers/protobuf/releases/download/v${PORTVERSION:R:E}.${PORTVERSION:E}/
 PKGNAMESUFFIX=	3
@@ -12,6 +13,9 @@ WWW=		https://protobuf.dev/ \
 
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+DEPRECATED=	Outdated. Use devel/protobuf instead
+EXPIRATION_DATE=2026-10-31
 
 TEST_DEPENDS=	googletest>=0:devel/googletest
 

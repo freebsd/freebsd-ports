@@ -1,18 +1,18 @@
 PORTNAME=	nginx-module-form-input
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.12
+DISTVERSION=	0.13.1
 CATEGORIES=	www
 
 MAINTAINER=	joneum@FreeBSD.org
 COMMENT=	Sources of the form_input module for the NGINX ports
-WWW=		https://github.com/calio/form-input-nginx-module
+WWW=		https://github.com/sysadmin-labs/nginx-form-input-module
 
 LICENSE=	BSD2CLAUSE
-LICENSE_FILE=	${WRKSRC}/README.md
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USE_GITHUB=	yes
-GH_ACCOUNT=	calio
-GH_PROJECT=	form-input-nginx-module
+GH_ACCOUNT=	sysadmin-labs
+GH_PROJECT=	nginx-form-input-module
 
 NO_ARCH=	yes
 NO_BUILD=	yes

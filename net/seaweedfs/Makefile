@@ -1,5 +1,6 @@
 PORTNAME=	seaweedfs
-DISTVERSION=	4.45
+DISTVERSION=	4.55
+PORTREVISION=	1
 CATEGORIES=	net sysutils
 
 MAINTAINER=	drtr0jan@yandex.ru
@@ -9,11 +10,11 @@ WWW=		https://seaweedfs.com/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		cpe go:modules
 
 USE_RC_SUBR=	seaweedfs
 
-GO_MODULE=	github.com/seaweedfs/seaweedfs@v0.0.0-20260831232101-79b87202136c
+GO_MODULE=	github.com/seaweedfs/seaweedfs@v0.0.0-20261123030105-a98c9e27185c
 GO_TARGET=	./weed
 GO_BUILDFLAGS=	-ldflags "-s -w -X github.com/seaweedfs/seaweedfs/weed/util/version.COMMIT=${GO_MODULE:C/.*-//}"
 CGO_CFLAGS=	-I.

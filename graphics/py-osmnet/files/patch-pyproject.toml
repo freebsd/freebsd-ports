@@ -1,0 +1,19 @@
+--- pyproject.toml.orig	2026-11-19 22:28:17 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=77"]
++requires = ["setuptools>=61"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -8,8 +8,7 @@ requires-python = ">=3.10"
+ description = "Tools for the extraction of OpenStreetMap street network data for use in Pandana accessibility analyses"
+ readme = "README.rst"
+ requires-python = ">=3.10"
+-license = "AGPL-3.0-only"
+-license-files = ["LICENSE.txt"]
++license = {text = "AGPL-3.0-only"}
+ authors = [
+     {name = "UrbanSim Inc.", email = "info@urbansim.com"},
+ ]

@@ -11,6 +11,9 @@ WWW=		https://github.com/siemens/embb
 LICENSE=	BSD2CLAUSE BSD3CLAUSE
 LICENSE_COMB=	multi
 
+DEPRECATED=	No active upstream development
+EXPIRATION_DATE=	2026-12-31
+
 USE_GITHUB=	yes
 GH_ACCOUNT=	siemens
 

@@ -1,6 +1,6 @@
 PORTNAME=	gomuks
-DISTVERSION=	26.08
-PORTREVISION=	1
+DISTVERSION=	26.11.1
+PORTREVISION=	3
 CATEGORIES=	net-im
 
 MAINTAINER=	dereks@lifeofadishwasher.com
@@ -15,9 +15,9 @@ ONLY_FOR_ARCHS=	amd64
 LIB_DEPENDS=	libolm.so:security/olm
 RUN_DEPENDS=	ffmpeg:multimedia/ffmpeg
 
-USES=		go:1.26+,modules nodejs:build npm:npm
+USES=		go:modules nodejs:build npm:npm
 
-GO_MODULE_VER=	0.${DISTVERSION:C/\.//}.0
+GO_MODULE_VER=	0.${DISTVERSION:S/.//}
 GO_MODULE=	go.mau.fi/gomuks@v${GO_MODULE_VER}
 
 MAKE_ENV+=	CGO_CFLAGS="-I${LOCALBASE}/include" \
@@ -29,6 +29,8 @@ PLIST_FILES=	bin/gomuks \
 		bin/gomuks-terminal
 
 NPM_EXTRACT_WRKSRC=	${WRKSRC}/web
+NPM_PREFETCH_ARCHS=	amd64
+NPM_PREFETCH_REVISION=	1
 
 do-build:
 	cd ${WRKSRC}/web \
@@ -46,7 +48,7 @@ do-build:
 	CGO_ENABLED=0 \
 	${GO_CMD} build \
 	-o src/api/wasm/_gomuks.wasm \
-	-tags "goolm sqlite_fts5" \
+	-tags "sqlite_fts5" \
 	../cmd/wasmuks \
 		&& \
 	${SETENV} ${MAKE_ENV} \

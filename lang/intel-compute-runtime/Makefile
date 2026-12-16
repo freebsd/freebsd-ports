@@ -1,34 +1,36 @@
 PORTNAME=	compute-runtime
-DISTVERSION=	22.24.23453
+DISTVERSION=	26.44.40734.8
 CATEGORIES=	lang
 PKGNAMEPREFIX=	intel-
 PKGNAMESUFFIX=	-${FLAVOR}
 
-MAINTAINER=	ports@FreeBSD.org
-COMMENT=	OpenCL implementation for Intel HD 5000 (Gen8) or newer
-WWW=		https://01.org/compute-runtime
+MAINTAINER=	ahze@FreeBSD.org
+COMMENT=	OpenCL and Level Zero implementation for Intel GPUs (Gen12+)
+WWW=		https://github.com/intel/compute-runtime
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
-BROKEN=		Does not build with latest level-zero
 ONLY_FOR_ARCHS=	amd64
 ONLY_FOR_ARCHS_REASON=	only Intel GPUs on x86 are supported
 
 LIB_DEPENDS=	libigc.so:devel/intel-graphics-compiler@${FLAVOR} \
 		libigdgmm.so:multimedia/gmmlib
 
-FLAVORS=	${14 13 12 11:L:S/^/llvm/}
+FLAVORS=	llvm22
 
 CONFLICTS_INSTALL=	${PORTNAME}-*
 
-USES=		cmake compiler:c++17-lang localbase:ldflags pkgconfig
+USES=		cmake compiler:c++20-lang localbase:ldflags pkgconfig
 USE_GITHUB=	yes
 USE_LDCONFIG=	yes
 GH_ACCOUNT=	intel
-CMAKE_ON=	RELEASE_WITH_REGKEYS SKIP_UNIT_TESTS SUPPORT_DG1
+CXXFLAGS+=	-fexperimental-library
+CMAKE_ON=	NEO_DISABLE_LTO RELEASE_WITH_REGKEYS SKIP_UNIT_TESTS SUPPORT_DG1
+CMAKE_OFF=	CCACHE_ALLOWED
 CMAKE_ARGS=	-DNEO_OCL_DRIVER_VERSION:STRING="${DISTVERSIONFULL}"
 PLIST_FILES=	bin/ocloc \
+		bin/ocloc-${DISTVERSION:R:R}.1 \
 		etc/OpenCL/vendors/intel.icd \
 		include/ocloc_api.h \
 		lib/intel-opencl/libigdrcl.so \
@@ -36,7 +38,7 @@ PLIST_FILES=	bin/ocloc \
 		${NULL}
 
 OPTIONS_DEFINE=	L0 VAAPI
-OPTIONS_DEFAULT=L0 VAAPI
+OPTIONS_DEFAULT=VAAPI
 
 L0_DESC=		oneAPI Level Zero support
 L0_BUILD_DEPENDS=	level-zero>=1.0:devel/level-zero
@@ -57,7 +59,10 @@ post-patch:
 
 post-install:
 # install/strip has no effect on install(FILES), so strip manually
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/*
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/intel-opencl/*.so
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/* \
+		${STAGEDIR}${PREFIX}/lib/libocloc.so \
+		${STAGEDIR}${PREFIX}/lib/intel-opencl/*.so
+	${RLN} ${STAGEDIR}${PREFIX}/bin/ocloc-${DISTVERSION:R:R}.1 \
+		${STAGEDIR}${PREFIX}/bin/ocloc
 
 .include <bsd.port.mk>

@@ -1,0 +1,9 @@
+--- pyproject.toml.orig	2026-11-17 17:37:38 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [project]
+-name = "IMAPClient"
++name = "imapclient"
+ description = "Easy-to-use, Pythonic and complete IMAP client library"
+ version = "4.3.0"
+ license = {text = "BSD-3-Clause"}

@@ -1,0 +1,17 @@
+--- pyproject.toml.orig	2026-12-13 18:23:16 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=78.0.2"]
++requires = ["setuptools"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -7,7 +7,6 @@ readme = "README.rst"
+ version = "1.5.5"
+ description = "Python reimplementation of NIXIO (http://g-node.github.io/nix/)"
+ readme = "README.rst"
+-license-files = ["LICENSE"]
+ authors = [
+     { name = "Christian Kellner" },
+     { name = "Adrian Stoewer" },

@@ -1,17 +1,18 @@
 PORTNAME=	carapace
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.7.3
-PORTREVISION=	4
+DISTVERSION=	1.8.6
+PORTREVISION=	1
 CATEGORIES=	shells
 
 MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Multi-shell multi-command argument completer
-WWW=		https://carapace.sh/
+WWW=		https://carapace.sh/ \
+		https://github.com/carapace-sh/carapace-bin
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.26+,modules
+USES=		go:modules
 
 GO_MODULE=	github.com/carapace-sh/carapace-bin
 GO_TARGET=	./cmd/carapace

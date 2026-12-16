@@ -1,6 +1,6 @@
 PORTNAME=	libtap
 PORTVERSION=	1.12.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	devel
 MASTER_SITES=	https://web-cpan.shlomifish.org/downloads/
 
@@ -8,7 +8,7 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	Library implementing the Test Anything Protocol
 WWW=		https://www.shlomifish.org/open-source/projects/libtap/
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		cmake perl5 tar:bz2

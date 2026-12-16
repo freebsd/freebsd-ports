@@ -12,7 +12,6 @@ The sample configuration can be found at
 If you are upgrading FreeRADIUS, you are advised to use this as a reference
 for updating your configuration.
 
-
 FreeRADIUS will look for its configuration directory at
 %%PREFIX%%/etc/raddb by default.
 
@@ -49,6 +48,10 @@ well break things!
 %%PORTDOCS%%
 Useful configuration advice can be found in the FreeRADIUS Wiki at
 http://wiki.freeradius.org
+
+FreeRADIUS 3.2.11 has removed support for the SoH (Statement of Health) module.
+If you have enabled it, remove %%PREFIX%%/etc/raddb/mods-enabled/soh
+from your configuration.
 
 EOM
 }

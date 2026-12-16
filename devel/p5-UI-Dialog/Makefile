@@ -20,7 +20,9 @@ RUN_DEPENDS+=	cdialog:devel/cdialog
 OPTIONS_DEFINE=	NEWT ZENITY
 
 NO_ARCH=	yes
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	cpan
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
 USE_PERL5=	configure
 
 NEWT_RUN_DEPENDS=	whiptail:devel/newt

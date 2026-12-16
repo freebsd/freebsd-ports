@@ -1,3 +1,3 @@
-TIMESTAMP = 1787268152
-SHA256 (oslo_service-4.8.0.tar.gz) = 5f82357f4c8b20bf40b530262c87b829da4ab1631dfe6e5801ecf6e5d86c60a9
-SIZE (oslo_service-4.8.0.tar.gz) = 130092
+TIMESTAMP = 1795453740
+SHA256 (oslo_service-4.9.0.tar.gz) = c607768195ba2c8a9d3250be2b66ecb3e0e458fc2695ed914ec4f779aa0af7b1
+SIZE (oslo_service-4.9.0.tar.gz) = 141596

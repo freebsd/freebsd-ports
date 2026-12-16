@@ -11,7 +11,9 @@ WWW=		https://synflood.at/akpop3d.html
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		tar:bzip2
+USES=		cpe tar:bzip2
+CPE_VENDOR=	askpop3d_project
+CPE_PRODUCT=	askpop3d
 GNU_CONFIGURE=	yes
 
 PLIST_FILES=	bin/akpop3d share/man/man8/akpop3d.8.gz

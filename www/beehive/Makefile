@@ -1,10 +1,10 @@
 PORTNAME=	beehive
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.4.0
-PORTREVISION=	46
+PORTREVISION=	50
 CATEGORIES=	www
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Flexible event/agent & automation system with lots of bees
 WWW=		https://github.com/muesli/beehive
 

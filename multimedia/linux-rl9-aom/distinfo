@@ -1,7 +1,7 @@
-TIMESTAMP = 1762106721
-SHA256 (rocky/l/libaom-3.13.1-1.el9.aarch64.rpm) = c9a8c6b5e0bf94b045bb13ff60691c1ec7bab8a4686440f6c0a50c487064a98b
-SIZE (rocky/l/libaom-3.13.1-1.el9.aarch64.rpm) = 1687174
-SHA256 (rocky/l/libaom-3.13.1-1.el9.x86_64.rpm) = d93d949523578998223eb0349e18417d2d0d598556270025b8006e4589060c9f
-SIZE (rocky/l/libaom-3.13.1-1.el9.x86_64.rpm) = 1879745
-SHA256 (rocky/a/aom-3.13.1-1.el9.src.rpm) = 9aa46c7282cd1761cec8f694088f3c4a3bba86d0457f013b0a9c3f3e9d61d946
-SIZE (rocky/a/aom-3.13.1-1.el9.src.rpm) = 6323504
+TIMESTAMP = 1794957804
+SHA256 (rocky/l/libaom-3.15.3-1.el9.aarch64.rpm) = 89c6d66e6e9900998b45316773f2c8e52e94ca2c049d5fbe02c51280b1c4a0f1
+SIZE (rocky/l/libaom-3.15.3-1.el9.aarch64.rpm) = 1732460
+SHA256 (rocky/l/libaom-3.15.3-1.el9.x86_64.rpm) = de68a01600e93cffd095dd81f166f033490aeeaaaed99686d62d553678fd4e0e
+SIZE (rocky/l/libaom-3.15.3-1.el9.x86_64.rpm) = 1911890
+SHA256 (rocky/a/aom-3.15.3-1.el9.src.rpm) = 2dbb30601658ea5e46b6f21c31f295f67bfcd399adb32b0e9c8e6023c6bc0316
+SIZE (rocky/a/aom-3.15.3-1.el9.src.rpm) = 6697684

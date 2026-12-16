@@ -1,0 +1,22 @@
+--- libs/native/libraries/build.gradle.orig	2026-12-01 21:11:56 UTC
++++ libs/native/libraries/build.gradle
+@@ -92,6 +92,19 @@ def extractLibs = tasks.register('extractLibs', Copy) 
+   filesMatching("win32*/*") {
+     it.path = it.path.replace("win32", "windows")
+   }
++  if (System.getProperty("os.name", "").startsWith("FreeBSD")) {
++    if (Boolean.parseBoolean(System.getProperty("freebsd.build.fromPorts", "false"))) {
++      from('%%LOCALBASE%%/lib') {
++        include 'libzstd.so'
++        into 'freebsd-x64'
++      }
++    } else {
++      from('/usr/local/lib') {
++        include 'libzstd.so'
++        into 'freebsd-x64'
++      }
++    }
++  }
+   includeEmptyDirs = false
+   filePermissions {
+     unix("644")

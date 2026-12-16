@@ -1,0 +1,20 @@
+--- include/rxp/meson.build	2022-04-06 12:33:45 UTC
++++ include/rxp/meson.build
+@@ -1,17 +1,7 @@ install_headers([
+ install_headers([
+-    'charset.h',
+-    'ctype16.h',
+-    'dtd.h',
+-    'input.h',
+     'rxp.h',
+-    'stdio16.h',
+-    'string16.h',
+-    'system.h',
+-    'url.h',
+     'XML_Parser.h',
+-    'xmlparser.h'
+   ],
+   subdir : meson.project_name() / 'include' / 'rxp')
+ 
+ pkg_config_h_subdirs += meson.project_name() / 'include' / 'rxp'
+-

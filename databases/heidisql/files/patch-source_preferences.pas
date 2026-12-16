@@ -1,4 +1,4 @@
---- source/preferences.pas.orig	2026-03-10 16:34:29 UTC
+--- source/preferences.pas.orig	2026-12-05 11:56:47 UTC
 +++ source/preferences.pas
 @@ -15,7 +15,11 @@ uses
    SynEdit, laz.VirtualTrees, SynEditKeyCmds, ActnList, Menus,
@@ -13,7 +13,7 @@
  
  type
    TShortcutItemData = record
-@@ -554,7 +558,11 @@ begin
+@@ -604,7 +608,11 @@ begin
      ')';
    SynSQLSynSQLSample.TableNames.CommaText := 'tableA,tableB';
    for i:=0 to SynSQLSynSQLSample.AttrCount - 1 do begin
@@ -25,7 +25,7 @@
      comboSQLColElement.Items.Add(SynSQLSynSQLSample.Attribute[i].Name);
    end;
    comboSQLColElement.Items.Add(_('Active line background'));
-@@ -748,7 +756,11 @@ var
+@@ -814,7 +822,11 @@ var
  procedure TfrmPreferences.SQLFontChange(Sender: TObject);
  var
    AttriIdx: Integer;
@@ -37,7 +37,7 @@
    Foreground, Background: TColor;
    FontStyle: Integer;
  begin
-@@ -894,8 +906,13 @@ begin
+@@ -960,8 +972,13 @@ begin
    // Color preset selected
    ColorScheme := AppColorSchemes[comboEditorColorsPreset.ItemIndex];
    for j:=0 to SynSQLSynSQLSample.AttrCount - 1 do begin
@@ -51,7 +51,7 @@
    end;
    SynMemoSQLSample.LineHighlightColor.Background := ColorScheme.ActiveLineBackground;
    SynMemoSQLSample.BracketMatchColor.Foreground := ColorScheme.MatchingBraceForeground;
-@@ -956,7 +973,11 @@ var
+@@ -1024,7 +1041,11 @@ var
  procedure TfrmPreferences.comboSQLColElementChange(Sender: TObject);
  var
    AttriIdx: Integer;
@@ -63,7 +63,7 @@
    Foreground, Background: TColor;
  begin
    AttriIdx := comboSQLColElement.ItemIndex;
-@@ -1001,7 +1022,11 @@ var
+@@ -1069,7 +1090,11 @@ var
  procedure TfrmPreferences.SynMemoSQLSampleClick(Sender: TObject);
  var
    Token: String;

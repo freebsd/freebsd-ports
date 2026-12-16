@@ -1,6 +1,6 @@
---- chrome/browser/notifications/notification_display_service_impl.cc.orig	2026-05-09 18:09:27 UTC
+--- chrome/browser/notifications/notification_display_service_impl.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/notifications/notification_display_service_impl.cc
-@@ -31,7 +31,7 @@
+@@ -34,7 +34,7 @@
  #endif
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_MAC) || \
@@ -9,7 +9,7 @@
  #include "chrome/browser/sharing/sharing_notification_handler.h"
  #endif
  
-@@ -63,7 +63,7 @@ NotificationDisplayServiceImpl* NotificationDisplaySer
+@@ -62,7 +62,7 @@ void NotificationDisplayServiceImpl::RegisterProfilePr
  // static
  void NotificationDisplayServiceImpl::RegisterProfilePrefs(
      user_prefs::PrefRegistrySyncable* registry) {
@@ -18,7 +18,7 @@
    registry->RegisterBooleanPref(prefs::kAllowSystemNotifications, true);
  #endif
  }
-@@ -79,7 +79,7 @@ NotificationDisplayServiceImpl::NotificationDisplaySer
+@@ -78,7 +78,7 @@ NotificationDisplayServiceImpl::NotificationDisplaySer
                             std::make_unique<PersistentNotificationHandler>());
  
  #if (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_MAC) || \

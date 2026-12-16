@@ -1,0 +1,72 @@
+[
+{ type: install
+  message: <<EOM
+This package installs only the OpenSSL 3.5.9 FIPS provider, which is
+FIPS 140-3 validated under CMVP certificate #5586:
+
+  %%FIPS_MODULESDIR%%/fips.so
+  %%FIPS_CONFDIR%%/fipsmodule.cnf
+
+It was built and installed as described in Section 11 of the module's
+Security Policy (./Configure enable-fips; make; make install_fips).
+It does not install OpenSSL itself.  Load it from OpenSSL 3.0 or later,
+either the base system's or one from ports.
+
+fipsmodule.cnf holds the module's integrity value (module-mac) and the
+settings Approved mode requires:
+
+  security-checks = 1, conditional-errors = 1,
+  drbg-no-trunc-md = 1, tls1-prf-ems-check = 1
+
+along with the other strict checks that "fipsinstall -pedantic" sets.
+
+Do not edit fipsmodule.cnf by hand.  To write it somewhere else, use the
+fipsinstall command from OpenSSL 3.5 or later:
+
+  openssl fipsinstall -pedantic \
+      -module %%FIPS_MODULESDIR%%/fips.so -out /path/to/fipsmodule.cnf
+
+The module checks its own integrity and runs its self-tests every time
+it is loaded.  These run-time checks must not be disabled.
+
+To use the module, add this to the openssl.cnf of the OpenSSL you load
+it from, then point openssl_conf at openssl_init:
+
+  .include %%FIPS_CONFDIR%%/fipsmodule.cnf
+
+  [openssl_init]
+  providers = provider_sect
+  alg_section = algorithm_sect
+
+  [provider_sect]
+  fips = fips_sect
+  base = base_sect
+
+  [fips_sect]
+  module = %%FIPS_MODULESDIR%%/fips.so
+
+  [base_sect]
+  activate = 1
+
+  [algorithm_sect]
+  default_properties = fips=yes
+
+The Cryptographic Officer then checks that the module is active and is
+version 3.5.9:
+
+  openssl list -providers
+
+The Security Policy's tested configurations for FreeBSD are amd64
+only: FreeBSD 13.1 on Intel Core i7 and FreeBSD 14.3 on AMD EPYC.
+Other versions and architectures are not tested configurations.
+EOM
+}
+{ type: remove
+  message: <<EOM
+The OpenSSL FIPS provider has been removed.  The module keeps no
+persistent keys or user data, so removing its files sanitizes it
+(Security Policy Section 11.6).  Remove any references to it from your
+openssl.cnf.
+EOM
+}
+]

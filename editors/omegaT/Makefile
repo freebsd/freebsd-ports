@@ -9,7 +9,7 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	Powerful translation memory application written in Java
 WWW=		https://omegat.org/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 RUN_DEPENDS=	${LOCALBASE}/bin/bash:shells/bash
 

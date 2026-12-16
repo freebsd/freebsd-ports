@@ -1,0 +1,10 @@
+// Combine a colored cube and sphere, then subtract a cylinder through the center
+let
+    body = union [
+        cube 2 >> colour (sRGB.HSV [0.6, 0.8, 0.9]),
+        sphere 2.5 >> colour (sRGB.HSV [0.05, 0.8, 0.9])
+    ];
+    hole = cylinder {d: 1.4, h: 4};
+in
+difference [body, hole]
+    >> rotate {angle: 45*deg, axis: [1, 1, 0]}

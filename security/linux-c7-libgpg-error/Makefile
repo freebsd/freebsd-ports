@@ -10,9 +10,11 @@ WWW=		https://www.gnupg.org/software/libgpg-error/
 
 LICENSE=	LGPL21+
 
-USES=		linux:c7
+USES=		cpe linux:c7
 USE_LDCONFIG=	yes
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	gnupg
+CPE_TARGET_SW=	linux
 
 CONFLICTS=	linux-c6-${PORTNAME}
 DESCR=		${.CURDIR}/../${PORTNAME}/pkg-descr

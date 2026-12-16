@@ -1,0 +1,108 @@
+--- shared/source/os_interface/linux/sys_calls.h	2026-11-12 06:33:09.000000000 -0500
++++ shared/source/os_interface/linux/sys_calls.h	2026-12-09 20:37:47.833202000 -0500
+@@ -13,7 +13,9 @@
+ #include <fcntl.h>
+ #include <poll.h>
+ #include <sys/mman.h>
++#if defined(__linux__)
+ #include <sys/prctl.h>
++#endif
+ #include <sys/resource.h>
+ #include <sys/socket.h>
+ #include <sys/stat.h>
+--- shared/source/os_interface/linux/sys_calls_linux.cpp	2026-11-12 06:33:09.000000000 -0500
++++ shared/source/os_interface/linux/sys_calls_linux.cpp	2026-12-09 20:38:33.774240000 -0500
+@@ -20,11 +20,17 @@
+ #include <sys/socket.h>
+ #include <sys/stat.h>
+ #include <sys/syscall.h>
++#if defined(__linux__)
+ #include <sys/sysmacros.h>
++#elif defined(__DragonFly__) || defined(__FreeBSD__)
++#include <cstdlib>
++#endif
+ #include <sys/types.h>
+ #include <sys/un.h>
+ #include <unistd.h>
+ 
++extern char **environ;
++
+ #ifndef SYS_pidfd_open
+ #define SYS_pidfd_open 434
+ #endif
+@@ -127,6 +133,7 @@
+ }
+ 
+ int getDevicePath(int deviceFd, char *buf, size_t &bufSize) {
++#if defined(__linux__)
+     struct stat st;
+     if (::fstat(deviceFd, &st)) {
+         return -1;
+@@ -136,6 +143,11 @@
+              major(st.st_rdev), minor(st.st_rdev));
+ 
+     return 0;
++#elif defined(__DragonFly__) || defined(__FreeBSD__)
++    return fdevname_r(deviceFd, buf, (int)bufSize) ? 0 : -1;
++#else
++    return -1;
++#endif
+ }
+ 
+ int poll(struct pollfd *pollFd, unsigned long int numberOfFds, int timeout) {
+@@ -163,11 +175,22 @@
+ }
+ 
+ void *mremapFixed(void *oldAddress, size_t size, void *newAddress) noexcept {
++#if defined(__linux__)
+     return ::mremap(oldAddress, size, size, MREMAP_MAYMOVE | MREMAP_FIXED, newAddress);
++#else
++    errno = ENOSYS;
++    return MAP_FAILED;
++#endif
+ }
+ 
+ void *mmapFixedNoReplace(void *address, size_t size) noexcept {
++#if defined(MAP_FIXED_NOREPLACE) && defined(MAP_NORESERVE)
+     return ::mmap(address, size, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE | MAP_NORESERVE, -1, 0);
++#elif defined(MAP_EXCL)
++    return ::mmap(address, size, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED | MAP_EXCL, -1, 0);
++#else
++    return ::mmap(address, size, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0);
++#endif
+ }
+ 
+ ssize_t read(int fd, void *buf, size_t count) {
+@@ -250,17 +273,32 @@
+ }
+ 
+ int pidfdopen(pid_t pid, unsigned int flags) {
++#if defined(__linux__)
+     long retval = ::syscall(SYS_pidfd_open, pid, flags);
+     return static_cast<int>(retval);
++#else
++    errno = ENOSYS;
++    return -1;
++#endif
+ }
+ 
+ int pidfdgetfd(int pidfd, int targetfd, unsigned int flags) {
++#if defined(__linux__)
+     long retval = ::syscall(SYS_pidfd_getfd, pidfd, targetfd, flags);
+     return static_cast<int>(retval);
++#else
++    errno = ENOSYS;
++    return -1;
++#endif
+ }
+ 
+ int prctl(int option, unsigned long arg) {
++#if defined(__linux__)
+     return ::prctl(option, arg);
++#else
++    errno = ENOSYS;
++    return -1;
++#endif
+ }
+ 
+ off_t lseek(int fd, off_t offset, int whence) noexcept {

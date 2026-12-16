@@ -6,13 +6,13 @@ MAINTAINER=	kde@FreeBSD.org
 COMMENT=	Library to deal with Apple Wallet pass files
 WWW=		https://www.kde.org/
 
-USES=		cmake compiler:c++11-lang gettext kde:6 qt:6 shared-mime-info \
+USES=		cmake gettext-tools kde:6 qt:6 shared-mime-info \
 		tar:xz
+# KDE Frameworks
 USE_KDE=	archive \
 		ecm:build
-USE_QT=		base
-DESCR=		${.CURDIR:H:H}/deskutils/kdepim/pkg-descr
+USE_QT=		base declarative
 
-OPTIONS_DEFINE=	DOCS
+DESCR=		${.CURDIR:H:H}/deskutils/kdepim/pkg-descr
 
 .include <bsd.port.mk>

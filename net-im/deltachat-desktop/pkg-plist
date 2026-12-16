@@ -6,6 +6,8 @@ share/applications/deltachat.desktop
 %%DATADIR%%/_locales/ar.xml
 %%DATADIR%%/_locales/az.json
 %%DATADIR%%/_locales/az.xml
+%%DATADIR%%/_locales/be.json
+%%DATADIR%%/_locales/be.xml
 %%DATADIR%%/_locales/bg.json
 %%DATADIR%%/_locales/bg.xml
 %%DATADIR%%/_locales/bqi.json
@@ -40,6 +42,8 @@ share/applications/deltachat.desktop
 %%DATADIR%%/_locales/fr.xml
 %%DATADIR%%/_locales/gl.json
 %%DATADIR%%/_locales/gl.xml
+%%DATADIR%%/_locales/he.json
+%%DATADIR%%/_locales/he.xml
 %%DATADIR%%/_locales/hr.json
 %%DATADIR%%/_locales/hr.xml
 %%DATADIR%%/_locales/hu.json
@@ -56,6 +60,8 @@ share/applications/deltachat.desktop
 %%DATADIR%%/_locales/ko.xml
 %%DATADIR%%/_locales/lt.json
 %%DATADIR%%/_locales/lt.xml
+%%DATADIR%%/_locales/mt.json
+%%DATADIR%%/_locales/mt.xml
 %%DATADIR%%/_locales/my.json
 %%DATADIR%%/_locales/my.xml
 %%DATADIR%%/_locales/nb.json
@@ -137,47 +143,49 @@ share/applications/deltachat.desktop
 %%DATADIR%%/html-dist/help/en/help.html
 %%DATADIR%%/html-dist/help/es/help.html
 %%DATADIR%%/html-dist/help/eu/help.html
+%%DATADIR%%/html-dist/help/fa/help.html
 %%DATADIR%%/html-dist/help/fr/help.html
 %%DATADIR%%/html-dist/help/go-to-original.png
-%%DATADIR%%/html-dist/help/green-checkmark.png
 %%DATADIR%%/html-dist/help/green-dot.png
 %%DATADIR%%/html-dist/help/help.css
 %%DATADIR%%/html-dist/help/id/help.html
 %%DATADIR%%/html-dist/help/it/help.html
 %%DATADIR%%/html-dist/help/mic.png
 %%DATADIR%%/html-dist/help/nl/help.html
-%%DATADIR%%/html-dist/help/pagefind/fragment/cs_32945ec.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/fragment/de_d423bcd.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/fragment/en_e8d080f.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/fragment/es_d2e2e78.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/fragment/eu_7ad86a8.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/fragment/fr_70aa3ba.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/fragment/id_ba257c9.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/fragment/it_432338d.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/fragment/nl_21475fa.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/fragment/pl_b255fa2.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/fragment/pt_58a7d58.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/fragment/ru_4b92a29.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/fragment/sk_40151bb.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/fragment/sq_baf17ae.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/fragment/uk_fe77b1e.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/fragment/zh_cn_554da0f.pf_fragment
-%%DATADIR%%/html-dist/help/pagefind/index/cs_301144d.pf_index
-%%DATADIR%%/html-dist/help/pagefind/index/de_3fffa6f.pf_index
-%%DATADIR%%/html-dist/help/pagefind/index/en_ebc03e3.pf_index
-%%DATADIR%%/html-dist/help/pagefind/index/es_9a8eedd.pf_index
-%%DATADIR%%/html-dist/help/pagefind/index/eu_9b5c75a.pf_index
-%%DATADIR%%/html-dist/help/pagefind/index/fr_89c6f33.pf_index
-%%DATADIR%%/html-dist/help/pagefind/index/id_1e41be7.pf_index
-%%DATADIR%%/html-dist/help/pagefind/index/it_1b87f50.pf_index
-%%DATADIR%%/html-dist/help/pagefind/index/nl_18cc3ea.pf_index
-%%DATADIR%%/html-dist/help/pagefind/index/pl_3df66c6.pf_index
-%%DATADIR%%/html-dist/help/pagefind/index/pt_b96d905.pf_index
-%%DATADIR%%/html-dist/help/pagefind/index/ru_4375212.pf_index
-%%DATADIR%%/html-dist/help/pagefind/index/sk_9d8a377.pf_index
-%%DATADIR%%/html-dist/help/pagefind/index/sq_1730247.pf_index
-%%DATADIR%%/html-dist/help/pagefind/index/uk_9c3c279.pf_index
-%%DATADIR%%/html-dist/help/pagefind/index/zh_cn_b81fffe.pf_index
+%%DATADIR%%/html-dist/help/pagefind/fragment/cs_b2e0cbc.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/de_b35fdf6.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/en_8b9d10e.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/es_6a142d4.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/eu_5a341c9.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/fa_24b842e.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/fr_3c77fad.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/id_1360654.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/it_6e5c677.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/nl_147f25d.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/pl_58bb404.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/pt_29fd7e4.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/ru_eeaf897.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/sk_34fbe69.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/sq_a3ad14a.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/uk_604965c.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/fragment/zh_cn_1db0424.pf_fragment
+%%DATADIR%%/html-dist/help/pagefind/index/cs_3598421.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/de_f1e3e1e.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/en_d7f26c3.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/es_4b8af2e.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/eu_bea87d8.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/fa_2e64647.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/fr_d31cf04.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/id_a78e326.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/it_ac9418a.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/nl_37fc324.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/pl_956f7c4.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/pt_6fa52f4.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/ru_7f834b7.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/sk_7cb3ff8.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/sq_3914636.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/uk_69935eb.pf_index
+%%DATADIR%%/html-dist/help/pagefind/index/zh_cn_42d5e45.pf_index
 %%DATADIR%%/html-dist/help/pagefind/locales.json
 %%DATADIR%%/html-dist/help/pagefind/pagefind-component-ui.css
 %%DATADIR%%/html-dist/help/pagefind/pagefind-component-ui.js
@@ -188,23 +196,24 @@ share/applications/deltachat.desktop
 %%DATADIR%%/html-dist/help/pagefind/pagefind-ui.css
 %%DATADIR%%/html-dist/help/pagefind/pagefind-ui.js
 %%DATADIR%%/html-dist/help/pagefind/pagefind-worker.js
-%%DATADIR%%/html-dist/help/pagefind/pagefind.cs_a245e8f5b4.pf_meta
-%%DATADIR%%/html-dist/help/pagefind/pagefind.de_f0c6620b3b.pf_meta
-%%DATADIR%%/html-dist/help/pagefind/pagefind.en_882235789d.pf_meta
-%%DATADIR%%/html-dist/help/pagefind/pagefind.es_95bfd426cb.pf_meta
-%%DATADIR%%/html-dist/help/pagefind/pagefind.eu_78636fdc6e.pf_meta
-%%DATADIR%%/html-dist/help/pagefind/pagefind.fr_ce288a612f.pf_meta
-%%DATADIR%%/html-dist/help/pagefind/pagefind.id_9c220167eb.pf_meta
-%%DATADIR%%/html-dist/help/pagefind/pagefind.it_543695b247.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.cs_429e2c4c32.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.de_2cf519f169.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.en_393881d9e0.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.es_eaa38d2d81.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.eu_6afea2b350.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.fa_319b7adbbe.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.fr_4775ceb4da.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.id_fbd681f456.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.it_630384cb29.pf_meta
 %%DATADIR%%/html-dist/help/pagefind/pagefind.js
-%%DATADIR%%/html-dist/help/pagefind/pagefind.nl_727952984e.pf_meta
-%%DATADIR%%/html-dist/help/pagefind/pagefind.pl_e7976e9d9c.pf_meta
-%%DATADIR%%/html-dist/help/pagefind/pagefind.pt_d37b1a28df.pf_meta
-%%DATADIR%%/html-dist/help/pagefind/pagefind.ru_9a840a5b16.pf_meta
-%%DATADIR%%/html-dist/help/pagefind/pagefind.sk_a963f5adc8.pf_meta
-%%DATADIR%%/html-dist/help/pagefind/pagefind.sq_c32857e2ea.pf_meta
-%%DATADIR%%/html-dist/help/pagefind/pagefind.uk_84ab668ef5.pf_meta
-%%DATADIR%%/html-dist/help/pagefind/pagefind.zh_cn_9aef864b5074e.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.nl_19dd767714.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.pl_d8af6e7934.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.pt_69f233c5e2.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.ru_cf33bce7bd.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.sk_85fa4d9ea0.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.sq_3c11ac1dca.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.uk_94beca307c.pf_meta
+%%DATADIR%%/html-dist/help/pagefind/pagefind.zh_cn_fc80289d3f43a.pf_meta
 %%DATADIR%%/html-dist/help/pagefind/wasm.de.pagefind
 %%DATADIR%%/html-dist/help/pagefind/wasm.en.pagefind
 %%DATADIR%%/html-dist/help/pagefind/wasm.es.pagefind
@@ -218,6 +227,7 @@ share/applications/deltachat.desktop
 %%DATADIR%%/html-dist/help/pagefind/wasm.ru.pagefind
 %%DATADIR%%/html-dist/help/pagefind/wasm.unknown.pagefind
 %%DATADIR%%/html-dist/help/paperclip.png
+%%DATADIR%%/html-dist/help/pin-icon.png
 %%DATADIR%%/html-dist/help/pl/help.html
 %%DATADIR%%/html-dist/help/pt/help.html
 %%DATADIR%%/html-dist/help/qr-icon.png
@@ -229,6 +239,7 @@ share/applications/deltachat.desktop
 %%DATADIR%%/html-dist/help/tick1.png
 %%DATADIR%%/html-dist/help/tick2.png
 %%DATADIR%%/html-dist/help/uk/help.html
+%%DATADIR%%/html-dist/help/unpin-icon.png
 %%DATADIR%%/html-dist/help/zh_CN/help.html
 %%DATADIR%%/html-dist/images/account_deletion_background.jpg
 %%DATADIR%%/html-dist/images/avatar/online-avatar-circle-mask.svg
@@ -286,6 +297,8 @@ share/applications/deltachat.desktop
 %%DATADIR%%/html-dist/images/icons/download.svg
 %%DATADIR%%/html-dist/images/icons/edit.svg
 %%DATADIR%%/html-dist/images/icons/email.svg
+%%DATADIR%%/html-dist/images/icons/eye-off.svg
+%%DATADIR%%/html-dist/images/icons/eye-open.svg
 %%DATADIR%%/html-dist/images/icons/favorite.svg
 %%DATADIR%%/html-dist/images/icons/forum.svg
 %%DATADIR%%/html-dist/images/icons/image.svg
@@ -308,6 +321,7 @@ share/applications/deltachat.desktop
 %%DATADIR%%/html-dist/images/icons/proxy-connected.svg
 %%DATADIR%%/html-dist/images/icons/proxy-disabled.svg
 %%DATADIR%%/html-dist/images/icons/proxy-not-connected.svg
+%%DATADIR%%/html-dist/images/icons/push-pin.svg
 %%DATADIR%%/html-dist/images/icons/qr.svg
 %%DATADIR%%/html-dist/images/icons/question_mark.svg
 %%DATADIR%%/html-dist/images/icons/reaction.svg
@@ -335,7 +349,6 @@ share/applications/deltachat.desktop
 %%DATADIR%%/html-dist/images/send-button.png
 %%DATADIR%%/html-dist/images/sending.svg
 %%DATADIR%%/html-dist/images/sent.svg
-%%DATADIR%%/html-dist/images/smile.svg
 %%DATADIR%%/html-dist/images/tool.svg
 %%DATADIR%%/html-dist/images/tray/deltachat-unread.ico
 %%DATADIR%%/html-dist/images/tray/deltachat-unread.png
@@ -348,7 +361,6 @@ share/applications/deltachat.desktop
 %%DATADIR%%/html-dist/images/tray/unread-badge.png
 %%DATADIR%%/html-dist/images/tray/unread-badge.svg
 %%DATADIR%%/html-dist/images/verified-check.svg
-%%DATADIR%%/html-dist/images/verified.svg
 %%DATADIR%%/html-dist/main.css
 %%DATADIR%%/html-dist/main.html
 %%DATADIR%%/html-dist/preload.js
@@ -844,13 +856,3 @@ share/applications/deltachat.desktop
 %%DATADIR%%/node_modules/yerpc/util/emitter.ts
 %%DATADIR%%/node_modules/yerpc/websocket.ts
 %%DATADIR%%/package.json
-@dir %%DATADIR%%/node_modules/@deltachat/stdio-rpc-server-android-arm
-@dir %%DATADIR%%/node_modules/@deltachat/stdio-rpc-server-android-arm64
-@dir %%DATADIR%%/node_modules/@deltachat/stdio-rpc-server-darwin-arm64
-@dir %%DATADIR%%/node_modules/@deltachat/stdio-rpc-server-darwin-x64
-@dir %%DATADIR%%/node_modules/@deltachat/stdio-rpc-server-linux-arm
-@dir %%DATADIR%%/node_modules/@deltachat/stdio-rpc-server-linux-arm64
-@dir %%DATADIR%%/node_modules/@deltachat/stdio-rpc-server-linux-ia32
-@dir %%DATADIR%%/node_modules/@deltachat/stdio-rpc-server-linux-x64
-@dir %%DATADIR%%/node_modules/@deltachat/stdio-rpc-server-win32-ia32
-@dir %%DATADIR%%/node_modules/@deltachat/stdio-rpc-server-win32-x64

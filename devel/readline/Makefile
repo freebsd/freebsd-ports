@@ -1,5 +1,6 @@
 PORTNAME=	readline
 PORTVERSION=	8.3.${PATCHLEVEL}
+PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	GNU
 DISTNAME=	readline-${PORTVERSION:R}
@@ -25,7 +26,7 @@ CPE_VENDOR=	gnu
 CPE_VERSION=	${PORTVERSION:R}
 
 # https://ftp.gnu.org/gnu/readline/readline-8.3-patches/
-PATCHES=	1 2 3
+PATCHES=	1 2 3 4 5 6
 .if defined(PATCHES)
 CPE_UPDATE=	${PATCHLEVEL}
 PATCHLEVEL=	${PATCHES:On:[-1]}

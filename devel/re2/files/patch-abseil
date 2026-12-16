@@ -1,0 +1,115 @@
+Revert changes for newer abseil
+
+Reference:	https://github.com/google/re2/commit/972a15cedd008d846f1a39b2e88ce48d7f166cbd
+		https://github.com/google/re2/commit/2da0056814cf180480a19f5cf811e7e1c054bf6d
+
+--- re2/dfa.cc.orig	2026-12-08 03:57:59 UTC
++++ re2/dfa.cc
+@@ -1015,7 +1015,7 @@ DFA::State* DFA::RunStateOnByteUnlocked(State* state, 
+ DFA::State* DFA::RunStateOnByteUnlocked(State* state, int c) {
+   // Keep only one RunStateOnByte going
+   // even if the DFA is being run by multiple threads.
+-  absl::MutexLock l(mutex_);
++  absl::MutexLock l(&mutex_);
+   return RunStateOnByte(state, c);
+ }
+ 
+@@ -1152,24 +1152,24 @@ DFA::RWLocker::RWLocker(CacheMutex* mu) : mu_(mu), wri
+ };
+ 
+ DFA::RWLocker::RWLocker(CacheMutex* mu) : mu_(mu), writing_(false) {
+-  mu_->lock_shared();
++  mu_->ReaderLock();
+ }
+ 
+ // This function is marked as ABSL_NO_THREAD_SAFETY_ANALYSIS because
+ // the annotations don't support lock upgrade.
+ void DFA::RWLocker::LockForWriting() ABSL_NO_THREAD_SAFETY_ANALYSIS {
+   if (!writing_) {
+-    mu_->unlock_shared();
+-    mu_->lock();
++    mu_->ReaderUnlock();
++    mu_->WriterLock();
+     writing_ = true;
+   }
+ }
+ 
+ DFA::RWLocker::~RWLocker() {
+   if (!writing_)
+-    mu_->unlock_shared();
++    mu_->ReaderUnlock();
+   else
+-    mu_->unlock();
++    mu_->WriterUnlock();
+ }
+ 
+ 
+@@ -1267,7 +1267,7 @@ DFA::State* DFA::StateSaver::Restore() {
+ DFA::State* DFA::StateSaver::Restore() {
+   if (is_special_)
+     return special_;
+-  absl::MutexLock l(dfa_->mutex_);
++  absl::MutexLock l(&dfa_->mutex_);
+   State* s = dfa_->CachedState(inst_, ninst_, flag_);
+   if (s == NULL)
+     ABSL_LOG(DFATAL) << "StateSaver failed to restore state.";
+@@ -1730,7 +1730,7 @@ bool DFA::AnalyzeSearchHelper(SearchParams* params, St
+   if (start != NULL)
+     return true;
+ 
+-  absl::MutexLock l(mutex_);
++  absl::MutexLock l(&mutex_);
+   start = info->start.load(std::memory_order_relaxed);
+   if (start != NULL)
+     return true;
+@@ -2050,7 +2050,7 @@ bool DFA::PossibleMatchRange(std::string* min, std::st
+   // Build minimum prefix.
+   State* s = params.start;
+   min->clear();
+-  absl::MutexLock lock(mutex_);
++  absl::MutexLock lock(&mutex_);
+   for (int i = 0; i < maxlen; i++) {
+     if (previously_visited_states[s] > kMaxEltRepetitions)
+       break;
+--- re2/regexp.cc.orig	2026-12-08 03:57:59 UTC
++++ re2/regexp.cc
+@@ -83,8 +83,8 @@ alignas(RefStorage) static char ref_storage[sizeof(Ref
+ };
+ alignas(RefStorage) static char ref_storage[sizeof(RefStorage)];
+ 
+-static inline absl::Mutex& ref_mutex() {
+-  return reinterpret_cast<RefStorage*>(ref_storage)->ref_mutex;
++static inline absl::Mutex* ref_mutex() {
++  return &reinterpret_cast<RefStorage*>(ref_storage)->ref_mutex;
+ }
+ 
+ static inline absl::flat_hash_map<Regexp*, int>* ref_map() {
+--- re2/testing/regexp_benchmark.cc.orig	2026-12-08 03:57:59 UTC
++++ re2/testing/regexp_benchmark.cc
+@@ -964,7 +964,7 @@ Prog* GetCachedProg(const char* regexp) {
+ 
+ Prog* GetCachedProg(const char* regexp) {
+   static auto& mutex = *new absl::Mutex;
+-  absl::MutexLock lock(mutex);
++  absl::MutexLock lock(&mutex);
+   static auto& cache = *new absl::flat_hash_map<std::string, Prog*>;
+   Prog* prog = cache[regexp];
+   if (prog == NULL) {
+@@ -982,7 +982,7 @@ PCRE* GetCachedPCRE(const char* regexp) {
+ 
+ PCRE* GetCachedPCRE(const char* regexp) {
+   static auto& mutex = *new absl::Mutex;
+-  absl::MutexLock lock(mutex);
++  absl::MutexLock lock(&mutex);
+   static auto& cache = *new absl::flat_hash_map<std::string, PCRE*>;
+   PCRE* re = cache[regexp];
+   if (re == NULL) {
+@@ -995,7 +995,7 @@ RE2* GetCachedRE2(const char* regexp) {
+ 
+ RE2* GetCachedRE2(const char* regexp) {
+   static auto& mutex = *new absl::Mutex;
+-  absl::MutexLock lock(mutex);
++  absl::MutexLock lock(&mutex);
+   static auto& cache = *new absl::flat_hash_map<std::string, RE2*>;
+   RE2* re = cache[regexp];
+   if (re == NULL) {

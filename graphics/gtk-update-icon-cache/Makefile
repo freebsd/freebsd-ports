@@ -10,9 +10,11 @@ WWW=		https://www.gtk.org/
 LICENSE=	LGPL20
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		gettext gnome meson pkgconfig trigger
+USES=		cpe gettext gnome meson pkgconfig trigger
 USE_GNOME=	gdkpixbuf
 USE_GITLAB=	yes
+CPE_VENDOR=	gnome
+CPE_PRODUCT=	gtk
 GL_SITE=	https://gitlab.gnome.org
 GL_ACCOUNT=	Community/gentoo
 

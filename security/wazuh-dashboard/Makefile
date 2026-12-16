@@ -1,6 +1,6 @@
 PORTNAME=	wazuh
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.14.7
+DISTVERSION=	4.14.11
 CATEGORIES=	security
 MASTER_SITES=	LOCAL/acm/${PORTNAME}/
 PKGNAMESUFFIX=  -dashboard
@@ -20,7 +20,7 @@ NO_BUILD=	yes
 
 SUB_FILES=	pkg-message
 
-OPENSEARCH_VERSION=	2.19.5
+OPENSEARCH_VERSION=	2.19.7
 ETCDIR=		${PREFIX}/etc/wazuh-dashboard
 WRKSRC=		${WRKDIR}/${PORTNAME}${PKGNAMESUFFIX}-plugins
 
@@ -36,5 +36,7 @@ do-install:
 	@${INSTALL_DATA} ${WRKDIR}/opensearch_dashboards.yml ${STAGEDIR}${PREFIX}/etc/wazuh-dashboard
 	(cd ${WRKSRC} && ${COPYTREE_SHARE} . \
 		${STAGEDIR}/${PREFIX}/www/opensearch-dashboards/plugins/)
+
+USES+=		cpe
 
 .include <bsd.port.mk>

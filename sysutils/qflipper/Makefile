@@ -1,5 +1,6 @@
 PORTNAME=	qFlipper
 PORTVERSION=	1.3.3
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	kbowling@FreeBSD.org
@@ -11,19 +12,20 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libprotobuf-nanopb.so:devel/nanopb
 
-USES=		compiler:c++11-lang desktop-file-utils gl qmake qt:5
+USES=		compiler:c++17-lang desktop-file-utils gl qmake qt:6
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	flipperdevices
-USE_GL=		gl
-USE_QT=		concurrent core declarative gui linguisttools network \
-		quickcontrols2 serialport svg widgets buildtools:build
+USE_GL=		opengl
+USE_QT=		5compat base declarative serialport svg tools:build
+
+QMAKE_ARGS=	QT_PLUGINDIR="${QT_PLUGINDIR}"
 
 CFLAGS+=	-I${LOCALBASE}/include/nanopb
 
 PLIST_FILES=	bin/qFlipper \
 		bin/qFlipper-cli \
-		lib/qt5/plugins/libflipperproto0.so \
+		${QT_PLUGINDIR_REL}/libflipperproto0.so \
 		share/applications/qFlipper.desktop \
 		share/icons/hicolor/512x512/apps/qFlipper.png
 

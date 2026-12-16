@@ -1,5 +1,5 @@
 PORTNAME=	brotlicffi
-PORTVERSION=	1.2.0.2
+PORTVERSION=	1.2.1.0
 CATEGORIES=	archivers python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -18,8 +18,10 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cffi>=1.17.0:devel/py-cffi@${PY_FLAVOR} \
 LIB_DEPENDS=	libbrotlienc.so:archivers/brotli
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cffi>=1.17.0:devel/py-cffi@${PY_FLAVOR}
 
-USES=		localbase python
+USES=		cpe localbase python
 USE_PYTHON=	autoplist concurrent pep517
+
+CPE_VENDOR=	python-hyper
 
 MAKE_ENV=	USE_SHARED_BROTLI=1
 

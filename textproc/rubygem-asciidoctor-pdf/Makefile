@@ -1,5 +1,5 @@
 PORTNAME=	asciidoctor-pdf
-PORTVERSION=	2.3.27
+PORTVERSION=	2.3.28
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 

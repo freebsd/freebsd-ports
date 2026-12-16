@@ -10,8 +10,10 @@ WWW=		http://web.archive.org/web/20070220213232/http://www25.big.or.jp/~jam/less
 
 LICENSE=	GPLv2
 
-USES=		desthack ncurses
+USES=		cpe desthack ncurses
 USE_GITHUB=	yes
+CPE_VENDOR=	greenwoodsoftware
+CPE_VERSION=	${PORTVERSION:C/\..*//}
 GH_ACCOUNT=	hrs-allbsd
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--with-cs-regex

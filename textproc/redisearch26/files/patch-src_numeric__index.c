@@ -1,6 +1,6 @@
---- src/numeric_index.c.orig	2023-01-30 16:15:52 UTC
+--- src/numeric_index.c.orig	2025-04-21 14:51:34 UTC
 +++ src/numeric_index.c
-@@ -670,7 +670,7 @@ int NumericIndexType_Register(RedisModuleCtx *ctx) {
+@@ -615,7 +615,7 @@ int NumericIndexType_Register(RedisModuleCtx *ctx) {
                                 .rdb_save = NumericIndexType_RdbSave,
                                 .aof_rewrite = GenericAofRewrite_DisabledHandler,
                                 .free = NumericIndexType_Free,

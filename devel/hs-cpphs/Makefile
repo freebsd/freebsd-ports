@@ -6,7 +6,10 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Liberalised re-implementation of cpp, the C pre-processor
 WWW=		https://projects.haskell.org/cpphs/
 
-LICENSE=	LGPL21
+LICENSE=	GPL-2.0-only LGPL-2.1-only
+LICENSE_COMB=	multi
+LICENSE_FILE_GPL-2.0-only=	${WRKSRC}/LICENCE-GPL
+LICENSE_FILE_LGPL-2.1-only=	${WRKSRC}/LICENCE-LGPL
 
 USES=		cabal
 

@@ -54,6 +54,9 @@
 %%QT_INCDIR%%/QtPdfWidgets/qpdfview.h
 %%QT_INCDIR%%/QtPdfWidgets/qtpdfwidgetsglobal.h
 %%QT_INCDIR%%/QtPdfWidgets/qtpdfwidgetsversion.h
+lib/cmake/Qt6/ConfigVersionOverrides/Pdf/Override_1000_qtproject.cmake
+lib/cmake/Qt6/ConfigVersionOverrides/PdfQuick/Override_1000_qtproject.cmake
+lib/cmake/Qt6/ConfigVersionOverrides/PdfWidgets/Override_1000_qtproject.cmake
 @comment lib/cmake/Qt6/FindGPerf.cmake
 @comment lib/cmake/Qt6/FindGn.cmake
 @comment lib/cmake/Qt6/FindNinja.cmake
@@ -170,6 +173,7 @@ lib/cmake/Qt6Qml/QmlPlugins/Qt6PdfQuickpluginTargetsPrecheck.cmake
 %%QT_SBOMDIR%%/qtpdf-%%FULLVER%%.cdx.json
 %%QT_SBOMDIR%%/qtpdf-%%FULLVER%%.spdx
 %%QT_SBOMDIR%%/qtpdf-%%FULLVER%%.spdx.json
+%%QT_SBOMDIR%%/qtwebengine-chromium-pdf-%%FULLVER%%.cdx.json
 %%QT_SBOMDIR%%/qtwebengine-chromium-pdf-%%FULLVER%%.spdx
 %%QT_SBOMDIR%%/qtwebengine-chromium-pdf-%%FULLVER%%.spdx.json
 libdata/pkgconfig/Qt6Pdf.pc

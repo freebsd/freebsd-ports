@@ -8,11 +8,11 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	Logging for C Library
 WWW=		https://log4c.sourceforge.net/
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
 
-USES=				libtool pathfix
-USE_LDCONFIG=			yes
-GNU_CONFIGURE=			yes
+USES=		libtool pathfix
+USE_LDCONFIG=	yes
+GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
 
 CPPFLAGS+=	-I${LOCALBASE}/include

@@ -1,5 +1,5 @@
-TIMESTAMP = 1785763753
-SHA256 (go/security_vuls/vuls-v0.40.1/v0.40.1.mod) = 020c846952e04f1983312b5d27e4dcbdd9cca270f4d988dc9c9e8df00eb39d51
-SIZE (go/security_vuls/vuls-v0.40.1/v0.40.1.mod) = 19577
-SHA256 (go/security_vuls/vuls-v0.40.1/v0.40.1.zip) = d01253d377ce6c18807302fefb616d02a47bb06fbf2a8eb8249b3c9fc3c53db6
-SIZE (go/security_vuls/vuls-v0.40.1/v0.40.1.zip) = 1444073
+TIMESTAMP = 1794910487
+SHA256 (go/security_vuls/vuls-v0.43.0/v0.43.0.mod) = a1b249a591e9806425226d3aa350559539b3a469d28b912b2265af89ef02d7e2
+SIZE (go/security_vuls/vuls-v0.43.0/v0.43.0.mod) = 20265
+SHA256 (go/security_vuls/vuls-v0.43.0/v0.43.0.zip) = 45d549e0b0b970b9af615beefa4a3063692508e4a1375b27765091b4d3167171
+SIZE (go/security_vuls/vuls-v0.43.0/v0.43.0.zip) = 1479362

@@ -1,5 +1,5 @@
-TIMESTAMP = 1789274277
-SHA256 (go/net-p2p_mkbrr/mkbrr-v1.25.1/v1.25.1.mod) = 3ecb56c20cfa6fea6c7d457ca7ec897533215f5ff423de2ee4b82ebd0a87ee35
-SIZE (go/net-p2p_mkbrr/mkbrr-v1.25.1/v1.25.1.mod) = 1809
-SHA256 (go/net-p2p_mkbrr/mkbrr-v1.25.1/v1.25.1.zip) = 532a93b4a3233bbf52c291a38453b67f54e4739aba9b9731d79834fcf1a24946
-SIZE (go/net-p2p_mkbrr/mkbrr-v1.25.1/v1.25.1.zip) = 511920
+TIMESTAMP = 1796579685
+SHA256 (go/net-p2p_mkbrr/mkbrr-v1.30.0/v1.30.0.mod) = 264cabbb362f4f8d74ebff1062ddbb84548411a09bb8a96106f1bc33c9c19e18
+SIZE (go/net-p2p_mkbrr/mkbrr-v1.30.0/v1.30.0.mod) = 1886
+SHA256 (go/net-p2p_mkbrr/mkbrr-v1.30.0/v1.30.0.zip) = 58a8e92b24edec005d85e6bdfd863c543159b6d54f81b03c449e9574dd04ad0a
+SIZE (go/net-p2p_mkbrr/mkbrr-v1.30.0/v1.30.0.zip) = 1337210

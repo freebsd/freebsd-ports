@@ -1,6 +1,6 @@
 PORTNAME=	lexbor
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.0.0
+DISTVERSION=	3.0.1
 CATEGORIES=	www
 
 MAINTAINER=	alven@FreeBSD.org
@@ -11,7 +11,7 @@ WWW=		https://lexbor.com/ \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		cmake:testing
+USES=		cmake:testing cpe
 USE_GITHUB=	yes
 USE_LDCONFIG=	yes
 

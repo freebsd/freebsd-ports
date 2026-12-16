@@ -1,5 +1,5 @@
 PORTNAME=	knxd
-PORTVERSION=	0.14.75
+PORTVERSION=	0.14.78
 CATEGORIES=	net
 
 # make is compatible with fmt >= 10, https://github.com/knxd/knxd/pull/549
@@ -10,7 +10,7 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Advanced router/gateway for KNX
 WWW=		https://github.com/knxd/knxd
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libargp.so:devel/argp-standalone \

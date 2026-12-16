@@ -1,5 +1,5 @@
 PORTNAME=	actionmailbox
-PORTVERSION=	8.1.3.1
+PORTVERSION=	8.1.4.1
 CATEGORIES=	mail rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	81
@@ -19,7 +19,9 @@ RUN_DEPENDS=	rubygem-actionpack81>=${PORTVERSION}<${PORTVERSION}_99:www/rubygem-
 		rubygem-activesupport81>=${PORTVERSION}<${PORTVERSION}_99:devel/rubygem-activesupport81 \
 		rubygem-mail>=2.8.0,2:mail/rubygem-mail
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	rubyonrails
+CPE_PRODUCT=	rails
 
 NO_ARCH=	yes
 

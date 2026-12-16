@@ -13,8 +13,11 @@ MAINTAINER=	danfe@FreeBSD.org
 COMMENT=	C compiler for the TI89, 92, and 92+ calculators
 WWW=		http://tigcc.ticalc.org/
 
-USES=		bison compiler:nestedfct gmake tar:bzip2
+USES=		bison compiler:nestedfct cpe gmake tar:bzip2
 USE_CSTD=	gnu89
+CPE_VENDOR=	gnu
+CPE_PRODUCT=	binutils
+CPE_VERSION=	${DISTFILES:Mbinutils-*:C/^binutils-//:C/\.tar.*//}
 CFLAGS+=	-fcommon
 NO_WRKSUBDIR=	yes
 SUB_FILES=	pkg-message

@@ -8,7 +8,8 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Convert CVS module to darcs repository
 WWW=		http://ab-initio.mit.edu/cvs2darcs/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
+LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	cvs:devel/cvs \
 		darcs:devel/hs-darcs \

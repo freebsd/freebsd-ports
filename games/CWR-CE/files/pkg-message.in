@@ -6,14 +6,31 @@ PoseidonStudio, PoseidonTools, PoseidonTetris, PoseidonGameDemo) but
 no game data. The original "Arma: Cold War Assault" assets are required
 to run anything beyond Tetris and are NOT redistributable.
 
-If you own the game (e.g. via GOG), install the data with:
+The free Steam "Arma: Cold War Assault Remastered Demo" is the REQUIRED
+base. It supplies the remaster-only fonts and sky the engine will not
+start without, so you need it even if you own the retail game. The
+retail 2001 game (GOG) is an OPTIONAL overlay that adds the full
+islands, vehicles, and campaigns on top.
 
-    pkg install innoextract
-    install-cwr-data /path/to/setup_arma_cold_war_assault_*.exe
+1. Base (required): install the free demo, zip its install folder on a
+   Windows/Steam machine, and copy the .zip here ('install-cwr-data
+   --help' has the step-by-step). Build the data root from it:
 
-This unpacks DTA/, AddOns/, BIN/, Campaigns/, Worlds/, ... into
-~/.local/share/CWR/base/ in the layout the engine expects. Pass
---dest <dir> to install elsewhere, or --help for the full usage.
+       install-cwr-data ~/Arma_Cold_War_Assault_Demo.zip
+
+2. Overlay (optional): if you own the retail game on GOG, add it on top.
+   The installer .exe is passed via --gog, NOT as a positional argument:
+
+       pkg install innoextract
+       install-cwr-data ~/demo.zip --gog /path/to/setup_arma_cold_war_assault_*.exe
+
+   To overlay onto an existing demo install, omit the demo zip:
+
+       install-cwr-data --gog /path/to/setup_arma_cold_war_assault_*.exe
+
+This populates dta/, addons/, bin/, Campaigns/, Worlds/, ... under
+~/.local/share/CWR/base/. Pass --dest <dir> to install elsewhere, or
+--help for the full usage.
 
 Then launch the game with:
 

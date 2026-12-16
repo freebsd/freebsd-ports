@@ -1,6 +1,6 @@
---- electron/shell/browser/api/electron_api_web_contents.cc.orig	2026-09-08 02:42:44 UTC
+--- electron/shell/browser/api/electron_api_web_contents.cc.orig	2026-12-01 23:41:12 UTC
 +++ electron/shell/browser/api/electron_api_web_contents.cc
-@@ -190,11 +190,11 @@
+@@ -195,11 +195,11 @@
  #include "ui/base/cocoa/defaults_utils.h"
  #endif
  
@@ -11,10 +11,10 @@
  
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_BSD)
+ #include "ui/aura/client/focus_client.h"
  #include "ui/aura/window.h"
  #include "ui/gfx/font_render_params.h"
- #endif
-@@ -224,7 +224,7 @@
+@@ -230,7 +230,7 @@
  #include "content/public/browser/plugin_service.h"
  #endif
  
@@ -23,7 +23,7 @@
  #include "chrome/browser/hang_monitor/hang_crash_dump.h"  // nogncheck
  #endif
  
-@@ -659,7 +659,7 @@ std::optional<base::TimeDelta> GetCursorBlinkInterval(
+@@ -665,7 +665,7 @@ std::optional<base::TimeDelta> GetCursorBlinkInterval(
        ui::TextInsertionCaretBlinkPeriodFromDefaults());
    if (system_value)
      return *system_value;
@@ -32,7 +32,7 @@
    if (auto* native_theme = ui::NativeTheme::GetInstanceForNativeUi())
      return native_theme->caret_blink_interval();
  #elif BUILDFLAG(IS_WIN)
-@@ -1101,7 +1101,7 @@ void WebContents::InitWithSessionAndOptions(
+@@ -1097,7 +1097,7 @@ void WebContents::InitWithSessionAndOptions(
    accept_languages.pop_back();
    prefs->accept_languages = accept_languages;
  
@@ -41,7 +41,7 @@
    // Update font settings.
    static const gfx::FontRenderParams params(
        gfx::GetFontRenderParams(gfx::FontRenderParamsQuery(), nullptr));
-@@ -3285,13 +3285,13 @@ void WebContents::ForcefullyCrashRenderer() {
+@@ -3493,13 +3493,13 @@ void WebContents::ForcefullyCrashRenderer() {
  
    content::RenderProcessHost* rph = rwh->GetProcess();
    if (rph) {
@@ -57,7 +57,7 @@
      CrashDumpHungChildProcess(rph->GetProcess().Handle());
  #endif
      rph->Shutdown(content::RESULT_CODE_HUNG);
-@@ -3928,7 +3928,7 @@ void WebContents::Focus() {
+@@ -4140,7 +4140,7 @@ void WebContents::Focus() {
  void WebContents::Focus() {
    // Focusing on WebContents does not automatically focus the window on macOS
    // and Linux, do it manually to match the behavior on Windows.
@@ -66,7 +66,7 @@
    if (owner_window())
      owner_window()->Focus(true);
  #endif
-@@ -4870,7 +4870,7 @@ ui::ImageModel WebContents::GetDevToolsWindowIcon() {
+@@ -5155,7 +5155,7 @@ ui::ImageModel WebContents::GetDevToolsWindowIcon() {
  }
  #endif
  

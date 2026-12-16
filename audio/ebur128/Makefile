@@ -1,9 +1,9 @@
 PORTNAME=	ebur128
-DISTVERSION=	0.1.10
-PORTREVISION=	16
+DISTVERSION=	0.1.11
+PORTREVISION=	1
 CATEGORIES=	audio
 
-MAINTAINER=	diizzy@FreeBSD.org
+MAINTAINER=	vishwin@FreeBSD.org
 COMMENT=	Library implementing the EBU R128 loudness standard
 WWW=		https://github.com/sdroege/ebur128
 

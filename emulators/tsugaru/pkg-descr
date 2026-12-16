@@ -1,0 +1,6 @@
+Tsugaru is an emulator of the Fujitsu FM Towns, a Japanese 32-bit
+personal computer from 1989, and of the FM Towns Marty game console.
+It runs CD-ROM and floppy disk software, with FM and PCM sound,
+CD audio, gamepad and mouse support.
+
+This port builds the command-line version, Tsugaru_CUI.

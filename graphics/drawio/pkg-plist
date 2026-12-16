@@ -1,5 +1,6 @@
 bin/drawio
 share/applications/drawio.desktop
+share/doc/draw.io/changelog.gz
 %%DATADIR%%/LICENSE.electron.txt
 %%DATADIR%%/LICENSES.chromium.html
 %%DATADIR%%/chrome_100_percent.pak

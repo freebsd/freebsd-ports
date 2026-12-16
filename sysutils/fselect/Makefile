@@ -1,9 +1,9 @@
 PORTNAME=	fselect
 DISTVERSION=	0.8.6
-PORTREVISION=	20
+PORTREVISION=	23
 CATEGORIES=	sysutils
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Find files with SQL-like queries
 WWW=		https://github.com/jhspetersson/fselect
 

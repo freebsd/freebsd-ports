@@ -1,6 +1,6 @@
---- remoting/host/desktop_session_proxy.h.orig	2026-08-13 07:41:05 UTC
+--- remoting/host/desktop_session_proxy.h.orig	2026-12-02 00:03:02 UTC
 +++ remoting/host/desktop_session_proxy.h
-@@ -108,7 +108,7 @@ class DesktopSessionProxy
+@@ -106,7 +106,7 @@ class DesktopSessionProxy
    std::unique_ptr<UrlForwarderConfigurator> CreateUrlForwarderConfigurator();
    std::unique_ptr<RemoteWebAuthnStateChangeNotifier>
    CreateRemoteWebAuthnStateChangeNotifier();

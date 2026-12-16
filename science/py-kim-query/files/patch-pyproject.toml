@@ -1,0 +1,16 @@
+--- pyproject.toml.orig	2025-01-26 23:41:36 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = [ "setuptools", "versioneer[toml]==0.29", "requests" ]
++requires = [ "setuptools", "versioneer[toml]>=0.29", "requests" ]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -45,4 +45,4 @@ tag_prefix = "v"
+ versionfile_source = "kim_query/_version.py"
+ versionfile_build = "kim_query/_version.py"
+ tag_prefix = "v"
+-parentdir_prefix = "kim_query-"
+\ No newline at end of file
++parentdir_prefix = "kim_query-"

@@ -1,5 +1,5 @@
 PORTNAME=	soxr
-DISTVERSION=	1.1.0
+DISTVERSION=	1.2.0
 CATEGORIES=	audio python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -27,6 +27,6 @@ USE_PYTHON=	pep517 autoplist pytest
 
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 
-# tests as of 1.1.0: 352 passed in 2.04s
+# tests as of 1.2.0: 390 passed
 
 .include <bsd.port.mk>

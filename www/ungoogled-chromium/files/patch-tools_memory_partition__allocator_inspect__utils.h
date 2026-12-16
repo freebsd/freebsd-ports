@@ -1,6 +1,6 @@
---- tools/memory/partition_allocator/inspect_utils.h.orig	2024-02-25 20:22:18 UTC
+--- tools/memory/partition_allocator/inspect_utils.h.orig	2026-11-30 23:13:45 UTC
 +++ tools/memory/partition_allocator/inspect_utils.h
-@@ -61,7 +61,7 @@ class RemoteProcessMemoryReader {
+@@ -55,7 +55,7 @@ class RemoteProcessMemoryReader {
    const pid_t pid_;
    bool is_valid_;
  

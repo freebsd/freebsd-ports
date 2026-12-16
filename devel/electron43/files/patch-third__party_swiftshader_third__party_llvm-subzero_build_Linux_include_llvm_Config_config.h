@@ -1,4 +1,4 @@
---- third_party/swiftshader/third_party/llvm-subzero/build/Linux/include/llvm/Config/config.h.orig	2022-02-07 13:39:41 UTC
+--- third_party/swiftshader/third_party/llvm-subzero/build/Linux/include/llvm/Config/config.h.orig	2026-08-17 18:32:36 UTC
 +++ third_party/swiftshader/third_party/llvm-subzero/build/Linux/include/llvm/Config/config.h
 @@ -5,8 +5,6 @@
  #include "llvm/Config/llvm-config.h"
@@ -18,7 +18,7 @@
  
  /* Define to 1 if you have the declaration of `FE_ALL_EXCEPT', and to 0 if you
     don't. */
-@@ -124,7 +122,7 @@
+@@ -124,16 +122,18 @@
  #define HAVE_LINK_H 1
  
  /* Define to 1 if you have the `lseek64' function. */
@@ -27,8 +27,12 @@
  
  /* Define to 1 if you have the <mach/mach.h> header file. */
  /* #undef HAVE_MACH_MACH_H */
-@@ -133,7 +131,7 @@
- /* #undef HAVE_MALLCTL */
+ 
+ /* Define to 1 if you have the `mallctl' function. */
+-/* #undef HAVE_MALLCTL */
++#if defined(__FreeBSD__)
++#define HAVE_MALLCTL 1
++#endif
  
  /* Define to 1 if you have the `mallinfo' function. */
 -#define HAVE_MALLINFO 1
@@ -36,7 +40,7 @@
  
  /* Some projects using SwiftShader bypass cmake (eg Chromium via gn) */
  /* so we need to check glibc version for the new API to be safe */
-@@ -163,7 +161,7 @@
+@@ -163,7 +163,7 @@
  /* #undef HAVE_NDIR_H */
  
  /* Define to 1 if you have the `posix_fallocate' function. */
@@ -45,3 +49,13 @@
  
  /* Define to 1 if you have the `posix_spawn' function. */
  #define HAVE_POSIX_SPAWN 1
+@@ -187,7 +187,9 @@
+ #define HAVE_REALPATH 1
+ 
+ /* Define to 1 if you have the `sbrk' function. */
++#if defined(__OpenBSD__)
+ #define HAVE_SBRK 1
++#endif
+ 
+ /* Define to 1 if you have the `setenv' function. */
+ #define HAVE_SETENV 1

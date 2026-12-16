@@ -13,7 +13,9 @@ OPTIONS_DEFINE=		DOCS TENTACLE_SERVER
 OPTIONS_DEFAULT=	TENTACLE_SERVER
 TENTACLE_SERVER_DESC=	Install tentalce_server
 
-USES=		perl5 shebangfix
+USES=		cpe perl5 shebangfix
+CPE_VENDOR=	pandorafms
+CPE_PRODUCT=	pandora_fms
 SHEBANG_FILES=	plugins/pandora_netusage
 
 SUB_FILES=	pkg-message

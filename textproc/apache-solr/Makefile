@@ -1,5 +1,5 @@
 PORTNAME=	apache-solr
-PORTVERSION=	10.0.0
+PORTVERSION=	10.1.0
 PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	textproc java
@@ -10,7 +10,7 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	High performance search server built using Lucene Java
 WWW=		https://lucene.apache.org/solr/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 RUN_DEPENDS=	bash:shells/bash
 
@@ -66,6 +66,10 @@ post-install:
 		${SED} -e 's#^${STAGEDIR}${PREFIX}/##' >> ${TMPPLIST}
 	@${ECHO_CMD} "@dir solr/server/solr-webapp/webapp/ui/composeResources/com.arkivanov.decompose.extensions_compose.generated.resources" >> ${TMPPLIST}
 	@${ECHO_CMD} "@dir solr/server/solr-webapp/webapp/ui/composeResources/components.resources.library.generated.resources" >> ${TMPPLIST}
+	@${ECHO_CMD} "@dir solr/server/solr-webapp/webapp/ui/composeResources/solr_ui.webapp.generated.resources" >> ${TMPPLIST}
+	@${ECHO_CMD} "@dir solr/server/solr-webapp/webapp/WEB-INF/classes/composeResources/com.arkivanov.decompose.extensions_compose.generated.resources" >> ${TMPPLIST}
+	@${ECHO_CMD} "@dir solr/server/solr-webapp/webapp/WEB-INF/classes/composeResources/components.resources.library.generated.resources" >> ${TMPPLIST}
+	@${ECHO_CMD} "@dir solr/server/solr-webapp/webapp/WEB-INF/classes/composeResources/solr_ui.webapp.generated.resources" >> ${TMPPLIST}
 	@${ECHO_CMD} "@dir(solr,solr) /var/db/solr" >> ${TMPPLIST}
 	@${ECHO_CMD} "@dir(solr,solr) /var/log/solr" >> ${TMPPLIST}
 	@${ECHO_CMD} "@sample etc/solr.in.sh.sample" >> ${TMPPLIST}

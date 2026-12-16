@@ -1,0 +1,11 @@
+[
+{
+  type: install
+  message: <<EOM
+KDE Connect uses TCP and UDP on ports 1714-1764. Open them in pf.conf with:
+
+pass in on wlan0 proto { tcp udp } from any to any port 1714:1764
+
+After restarting pf, client devices running KDE Connect will be visible.
+}
+]

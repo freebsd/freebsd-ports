@@ -1,3 +1,3 @@
-TIMESTAMP = 1788676945
-SHA256 (scalar_fastapi-1.9.0.tar.gz) = f9d01cd97a3e01188df61cc41c4525cf733ee67feb6e5bc0a65cd197e5062633
-SIZE (scalar_fastapi-1.9.0.tar.gz) = 10776
+TIMESTAMP = 1796903602
+SHA256 (scalar_fastapi-1.13.2.tar.gz) = 4d8c5d252496131f0d49924ec486b64367f03f2d00dc3e870d931a8f62955d8a
+SIZE (scalar_fastapi-1.13.2.tar.gz) = 12811

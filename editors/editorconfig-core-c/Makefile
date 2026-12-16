@@ -13,7 +13,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_DEPENDS=	doxygen:devel/doxygen
 LIB_DEPENDS=	libpcre2-8.so:devel/pcre2
 
-USES=		cmake
+USES=		cmake cpe
+CPE_PRODUCT=	${PORTNAME:tl:S/-core-c$//}
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	editorconfig

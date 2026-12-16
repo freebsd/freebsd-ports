@@ -1,0 +1,118 @@
+Adapt clustergen to hts_engine 1.10 (the bundled copy was 1.07): the
+excitation state and functions of the vocoder, which it uses directly, have
+changed, IPERIOD is gone, and "nlpf" now is the number of filter taps
+rather than half of it.
+
+--- src/modules/clustergen/HTS_vocoder_me.cc	2026-09-29 16:51:46 UTC
++++ src/modules/clustergen/HTS_vocoder_me.cc
+@@ -93,6 +93,9 @@
+ #include "./HTS_vocoder_me.h"
+ #include "../hts_engine/HTS_vocoder.c"
+ 
++/* hts_engine 1.10 dropped this, 1.07 had it as 1 */
++#define IPERIOD 1
++
+ /* HTS_Vocoder_initialize_me: initialize vocoder (mixed excitation) */
+ void HTS_Vocoder_initialize_me(HTS_Vocoder_ME * v_me,
+                                const int m, const int stage,
+@@ -117,7 +120,7 @@
+   v->next = SEED;
+   v->gauss = GAUSS;
+   v->rate = rate;
+-  v->p1 = -1.0;
++  v->pitch_of_curr_point = -1.0;
+   v->sw = 0;
+   v->x = 0x55555555;
+   /* init buffer */
+@@ -143,8 +146,10 @@
+     v->d1 = v->cinc + m + 1;
+   }
+   /* ABY: think this is not required */
+-  v->pulse_buff = NULL;
+-  v->pulse_size = 0;
++  v->pitch_inc_per_point = 0.0;
++  v->excite_ring_buff = NULL;
++  v->excite_buff_size = 0;
++  v->excite_buff_index = 0;
+ 
+   /* initialize mixed excitation variables */
+   /*---------------------------------------*/
+@@ -213,8 +218,8 @@
+         p = v->rate / exp(lf0);
+ 
+     /* first time */
+-    if (v->p1 < 0.0) {
+-        HTS_Vocoder_initialize_excitation(v, 0);
++    if (v->pitch_of_curr_point < 0.0) {
++        HTS_Vocoder_initialize_excitation(v, 0.0, 0);
+         if (v->stage == 0) {      /* for MCP */
+             HTS_mc2b(spectrum, v->c, m, alpha);
+         } else {                  /* for LSP */
+@@ -232,7 +237,7 @@
+         }
+     }
+ 
+-    HTS_Vocoder_start_excitation(v, p, 0);
++    HTS_Vocoder_start_excitation(v, p);
+     if (v->stage == 0) {         /* for MCP */
+         HTS_Vocoder_postfilter_mcp(v, spectrum, m, alpha, beta);
+         HTS_mc2b(spectrum, v->cc, m, alpha);
+@@ -254,7 +259,7 @@
+     for (j = 0, i = (IPERIOD + 1) / 2; (unsigned int)j < v->fprd; j++)
+     {
+         if (v->stage == 0) {      /* for MCP */
+-            if (v->p1 == 0.0)
++            if (v->pitch_of_curr_point == 0.0)
+             {
+                 x = HTS_white_noise(v);
+ 
+@@ -264,10 +269,10 @@
+             }
+             else
+             {
+-                if ((v->pc += 1.0) >= v->p1)
++                if ((v->pitch_counter += 1.0) >= v->pitch_of_curr_point)
+                 {
+-                    x = sqrt(v->p1);
+-                    v->pc = v->pc - v->p1;
++                    x = sqrt(v->pitch_of_curr_point);
++                    v->pitch_counter = v->pitch_counter - v->pitch_of_curr_point;
+                 }
+                 else
+                 {
+@@ -329,7 +334,7 @@
+         }
+     }
+ 
+-    HTS_Vocoder_end_excitation(v, nlpf);
++    HTS_Vocoder_end_excitation(v, p);
+     HTS_movem(v->cc, v->c, m + 1);
+ }
+ 
+@@ -371,10 +376,10 @@
+       HTS_free(v->c);
+       v->c = NULL;
+     }
+-    v->pulse_size = 0;
+-    if (v->pulse_buff != NULL){
+-      HTS_free(v->pulse_buff);
+-      v->pulse_buff = NULL;
++    v->excite_buff_size = 0;
++    if (v->excite_ring_buff != NULL){
++      HTS_free(v->excite_ring_buff);
++      v->excite_ring_buff = NULL;
+     }
+ 
+     v_me->num_filters = 0;
+--- src/modules/clustergen/mlsa_resynthesis.cc	2026-09-29 16:51:46 UTC
++++ src/modules/clustergen/mlsa_resynthesis.cc
+@@ -193,7 +193,8 @@
+         printf("Warning: Wrong filter passed. Ignoring LPF\n");
+         printf("Expected single row for pulse-noise-excitation voice");
+       } else {
+-        nlpf = (filter_track->num_channels() - 1)/2;
++        // hts_engine 1.10 takes the number of taps, not half of it
++        nlpf = filter_track->num_channels();
+         lpf = (double*) calloc(filter_track->num_channels(), sizeof(double));
+         for (i = 0; i < filter_track->num_channels(); i++) {
+           lpf[i] = filter_track->a(0,i);

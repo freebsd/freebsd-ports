@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	BLAS and LAPACK wrapper library with runtime exchangable backends
 WWW=		https://www.mpi-magdeburg.mpg.de/projects/flexiblas
 
-LICENSE=	LGPL3
+LICENSE=	LGPL-3.0-or-later
 
 LIB_DEPENDS=	libblas.so:math/blas	\
 		libblis.so:math/blis	\

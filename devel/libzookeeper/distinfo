@@ -1,3 +1,3 @@
-TIMESTAMP = 1702929563
-SHA256 (apache-zookeeper-3.8.3.tar.gz) = aa9ab7f832baa4a67bfac9f25828532dfe9330ba78ffeaf2ac6e2159632363f9
-SIZE (apache-zookeeper-3.8.3.tar.gz) = 3560340
+TIMESTAMP = 1796758498
+SHA256 (apache-zookeeper-3.9.7.tar.gz) = 43142998ccb71a65cb18a354d1086163da9217a71d39b7c0464be9de41a286b8
+SIZE (apache-zookeeper-3.9.7.tar.gz) = 4611870

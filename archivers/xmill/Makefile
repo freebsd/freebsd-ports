@@ -7,7 +7,8 @@ MAINTAINER=	danfe@FreeBSD.org
 COMMENT=	Efficient compressor for XML
 WWW=		https://homes.cs.washington.edu/~suciu/XMILL/
 
-USES=		dos2unix zip
+USES=		cpe dos2unix zip
+CPE_VENDOR=	att
 DOS2UNIX_FILES=	${MAKEFILE} XMill/*.cpp
 USE_CXXSTD=	c++14
 

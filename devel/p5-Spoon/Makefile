@@ -16,8 +16,10 @@ RUN_DEPENDS=	p5-Spiffy>=0:devel/p5-Spiffy \
 		p5-Template-Toolkit>=0:www/p5-Template-Toolkit \
 		p5-URI>=0:net/p5-URI
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	configure
+CPE_VENDOR=	ingy
+CPE_TARGET_SW=	perl
 
 OPTIONS_DEFINE=	DOCS
 

@@ -1,5 +1,6 @@
 PORTNAME=	libetpan
 PORTVERSION=	1.10.1
+PORTREVISION=	2
 CATEGORIES=	mail
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -39,7 +40,10 @@ GNUTLS_LIB_DEPENDS=	libgnutls.so:security/gnutls \
 			libgpg-error.so:security/libgpg-error
 IPV6_CONFIGURE_ENABLE=	ipv6
 LMDB_CONFIGURE_ENABLE=	lmdb
-LMDB_LIB_DEPENDS=	liblmdb.so:databases/lmdb0
+LMDB_CONFIGURE_ENV=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
+LMDB_CPPFLAGS=		-I${LOCALBASE}/lmdb0/include
+LMDB_LDFLAGS=		-L${LOCALBASE}/lmdb0/lib
+LMDB_LIB_DEPENDS=	liblmdb0.so:databases/lmdb0
 OPENSSL_CONFIGURE_WITH=	openssl="${OPENSSLBASE}"
 OPENSSL_USES=		ssl
 

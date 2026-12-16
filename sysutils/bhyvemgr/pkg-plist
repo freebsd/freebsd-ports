@@ -36,6 +36,7 @@ share/applications/bhyvemgr.desktop
 %%DATADIR%%/images/menu/quit.png
 %%DATADIR%%/images/menu/rdp.png
 %%DATADIR%%/images/menu/remove.png
+%%DATADIR%%/images/menu/rename.png
 %%DATADIR%%/images/menu/snapshot.png
 %%DATADIR%%/images/menu/ssh.png
 %%DATADIR%%/images/menu/vm.png
@@ -56,9 +57,11 @@ share/applications/bhyvemgr.desktop
 %%DATADIR%%/images/systems/kalilinux.png
 %%DATADIR%%/images/systems/linux.png
 %%DATADIR%%/images/systems/linuxmint.png
+%%DATADIR%%/images/systems/mabox.png
 %%DATADIR%%/images/systems/manjaro.png
 %%DATADIR%%/images/systems/netbsd.png
 %%DATADIR%%/images/systems/nomadbsd.png
+%%DATADIR%%/images/systems/omnios.png
 %%DATADIR%%/images/systems/openbsd.png
 %%DATADIR%%/images/systems/other.png
 %%DATADIR%%/images/systems/parrot.png

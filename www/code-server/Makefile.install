@@ -10,6 +10,7 @@ do-install:
 	${CHMOD} 755 ${STAGEDIR}${DATADIR}/lib/vscode/bin/code-server-oss
 	${CHMOD} 755 ${STAGEDIR}${DATADIR}/lib/vscode/bin/helpers/*.sh
 	${CHMOD} 755 ${STAGEDIR}${DATADIR}/lib/vscode/bin/remote-cli/code-server
+	${CHMOD} 755 ${STAGEDIR}${DATADIR}/lib/vscode/node_modules/@vscode/ripgrep-universal/bin/freebsd-x64/rg
 
 do-install-DOCS-on:
 	${MKDIR} ${STAGEDIR}${DOCSDIR}
@@ -17,4 +18,7 @@ do-install-DOCS-on:
 		${STAGEDIR}${DOCSDIR}
 
 post-stage:
+	@${FIND} ${STAGEDIR}${DATADIR} -name '*.map' -type f -delete
+	@${RM} -r ${STAGEDIR}${DATADIR}/lib/vscode/node_modules/@microsoft/copilot-sdk-linux-x64/prebuilds
+	@${FIND} ${STAGEDIR}${DATADIR} -type d -empty -delete
 	@${FIND} ${STAGEDIR}${DATADIR} -name '*.node' -type f | while read f; do /usr/bin/file -b "$${f}" | ${GREP} -q 'ELF.*FreeBSD' && ${STRIP_CMD} "$${f}" || ${TRUE}; done

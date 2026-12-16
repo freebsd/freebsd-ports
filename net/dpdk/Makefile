@@ -1,9 +1,9 @@
 PORTNAME=	dpdk
-DISTVERSION=	25.11
-PORTREVISION=	1
+DISTVERSION=	26.11.0
 CATEGORIES=	net
 MASTER_SITES=	http://fast.dpdk.org/rel/
-PKGNAMESUFFIX=	25.11
+#PKGNAMESUFFIX=	${PORTVERSION:R}
+DISTNAME=	${PORTNAME}-${DISTVERSION:R}
 
 MAINTAINER=	fluffy@FreeBSD.org
 COMMENT=	DPDK: Software libraries for packet processing
@@ -25,14 +25,19 @@ LIB_DEPENDS=	libelf.so.1:devel/elfutils \
 LIB_DEPENDS+=	${LIB_DEPENDS_${ARCH}}
 LIB_DEPENDS_amd64=	libIPSec_MB.so:security/intel-ipsec-mb
 
-USES=		kmod meson libarchive localbase:ldflags pkgconfig:both \
+USES=		cpe kmod meson libarchive localbase:ldflags pkgconfig:both \
 		python shebangfix ssl tar:xz
 USE_LDCONFIG=	yes
+CPE_VENDOR=	dpdk
+CPE_PRODUCT=	data_plane_development_kit
 LDFLAGS+=	-Wl,--undefined-version
 SHEBANG_GLOB=	*.py *.sh
 BINARY_ALIAS=	python3=${PYTHON_CMD}
 
 CONFLICTS_INSTALL=	dpdk2[024].11
+
+# Limit to LTS releases only
+PORTSCOUT=	limit:^${PORTVERSION:R}
 
 .if defined(CPUTYPE)
 DPDK_CPUTYPE=${CPUTYPE}
@@ -68,7 +73,7 @@ TEST_MESON_TRUE=	tests
 
 TOOLS_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyelftools>=0:devel/py-pyelftools@${PY_FLAVOR}
 
-PLIST_SUB+=	LIBMAJOR=26 LIBVER=26.0
+PLIST_SUB+=	LIBMAJOR=27 LIBVER=27.0
 
 .include <bsd.port.options.mk>
 

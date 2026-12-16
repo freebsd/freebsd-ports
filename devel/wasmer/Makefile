@@ -1,6 +1,6 @@
 PORTNAME=	wasmer
 DISTVERSIONPREFIX=	v
-DISTVERSION=	7.4.0
+DISTVERSION=	7.5.0
 PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/wasmerio/wasmer/releases/download/${DISTVERSIONFULL}/
@@ -20,7 +20,7 @@ BUILD_DEPENDS=	bash>0:shells/bash \
 LIB_DEPENDS=	libffi.so:devel/libffi \
 		libzstd.so:archivers/zstd
 
-USES=		cargo gmake llvm:22 nodejs:build pkgconfig
+USES=		cargo cpe gmake llvm:22 nodejs:build pkgconfig
 
 CARGO_BUILD=	no
 CARGO_INSTALL=	no

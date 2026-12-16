@@ -1,0 +1,35 @@
+Use getprogname(3) on FreeBSD instead of /proc/self/exe in AILConfiguration.
+
+--- shared/source/ail/linux/ail_configuration_linux.cpp.orig	2026-11-20 00:00:00 UTC
++++ shared/source/ail/linux/ail_configuration_linux.cpp
+@@ -9,11 +9,22 @@
+ #include "shared/source/helpers/debug_helpers.h"
+ #include "shared/source/os_interface/linux/sys_calls.h"
+ 
++#if defined(__FreeBSD__)
++#include <cstdlib>
++#endif
+ #include <string_view>
+ 
+ // Application detection is performed using the process name of the given application.
+ 
+ namespace NEO {
+ bool AILConfiguration::initProcessExecutableName() {
++#if defined(__FreeBSD__)
++    const char *prog = getprogname();
++    if (!prog) {
++        return false;
++    }
++    processName = prog;
++    return true;
++#else
+     char path[512] = {0};
+     int result = SysCalls::readlink("/proc/self/exe", path, sizeof(path) - 1);
+@@ -30,6 +41,7 @@ bool AILConfiguration::initProcessExecutableName() {
+     processName = pathView;
+ 
+     return true;
++#endif
+ }
+ 
+ } // namespace NEO

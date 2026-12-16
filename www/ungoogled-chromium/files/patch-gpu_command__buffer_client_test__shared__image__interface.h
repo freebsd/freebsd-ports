@@ -1,6 +1,6 @@
---- gpu/command_buffer/client/test_shared_image_interface.h.orig	2026-01-16 13:40:34 UTC
+--- gpu/command_buffer/client/test_shared_image_interface.h.orig	2026-11-30 23:13:45 UTC
 +++ gpu/command_buffer/client/test_shared_image_interface.h
-@@ -136,7 +136,7 @@ class TestSharedImageInterface : public SharedImageInt
+@@ -133,7 +133,7 @@ class TestSharedImageInterface : public SharedImageInt
        bool premapped,
        const ClientSharedImage::AsyncMapInvokedCallback& callback);
  

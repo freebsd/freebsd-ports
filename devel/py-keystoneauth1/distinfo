@@ -1,3 +1,3 @@
-TIMESTAMP = 1788500112
-SHA256 (keystoneauth1-5.17.0.tar.gz) = 82359acc20c754fcb22818e090e2fea647e4c5c1137a6addb4984e9fba708ab3
-SIZE (keystoneauth1-5.17.0.tar.gz) = 316782
+TIMESTAMP = 1796886226
+SHA256 (keystoneauth1-5.20.0.tar.gz) = c72a66b3c8546602be8fd1de86fdee71390b4983188489cffe049ed71e28375d
+SIZE (keystoneauth1-5.20.0.tar.gz) = 327578

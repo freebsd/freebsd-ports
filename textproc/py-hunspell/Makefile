@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Python module for the Hunspell spellchecker engine
 WWW=		https://pypi.org/project/hunspell/
 
-LICENSE=	LGPL3
+LICENSE=	LGPL-3.0-only
 
 LIB_DEPENDS=	libhunspell-${HSPLVER}.so:textproc/hunspell
 

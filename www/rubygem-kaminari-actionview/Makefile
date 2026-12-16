@@ -1,5 +1,5 @@
 PORTNAME=	kaminari-actionview
-PORTVERSION=	1.2.2
+PORTVERSION=	1.3.3
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 
@@ -13,7 +13,9 @@ LICENSE_FILE=	${WRKSRC}/MIT-LICENSE
 RUN_DEPENDS=	rubygem-actionview4>=0:devel/rubygem-actionview4 \
 		rubygem-kaminari-core>=${PORTVERSION}:www/rubygem-kaminari-core
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	kaminari_project
+CPE_PRODUCT=	kaminari
 
 NO_ARCH=	yes
 

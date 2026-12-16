@@ -1,62 +1,33 @@
 PORTNAME=	qsstv
-PORTVERSION=	9.5.8
-PORTREVISION=	4
+PORTVERSION=	10.2
 CATEGORIES=	comms hamradio
-MASTER_SITES=	${WWW}/${PORTNAME}/downloads/
-DISTNAME=	${PORTNAME}_${PORTVERSION}
 
 MAINTAINER=	hamradio@FreeBSD.org
 COMMENT=	Amateur Radio SSTV/FAX reception program for unix
-WWW=		https://www.qsl.net/on4qz/
+WWW=		https://hamradio.my/qsstv-experimental-sstv-hamdrm-modern-fork/
 
 LICENSE=	GPLv3
 
-LIB_DEPENDS=	libasound.so:audio/alsa-lib \
-		libfftw3.so:math/fftw3 \
+LIB_DEPENDS=	libfftw3.so:math/fftw3 \
 		libfftw3f.so:math/fftw3-float \
 		libhamlib.so:comms/hamlib \
-		libopenjp2.so:graphics/openjpeg \
-		libpulse.so:audio/pulseaudio \
-		libv4l2.so:multimedia/libv4l
-BUILD_DEPENDS=	v4l_compat>=0:multimedia/v4l_compat
+		libopenjp2.so:graphics/openjpeg
 
-USES=		compiler:c++11-lang gl pkgconfig qmake:outsource qt:5
-USE_QT=		buildtools core gui network widgets xml
-USE_GL=		gl
+USES=		cmake compiler:c++11-lang gl desktop-file-utils \
+		pkgconfig qmake:outsource qt:6
+USE_GL=		opengl
+USE_QT=		base multimedia serialport svg
+USE_GITHUB=	yes
+GH_ACCOUNT=	jbdubbs
+GH_PROJECT=	QSSTV-Experimental
+GH_TAGNAME=	10.2
 
-WRKSRC=		${WRKDIR}/${PORTNAME}
+CMAKE_SOURCE_PATH=	${WRKSRC}/src
+CMAKE_INSTALL_PREFIX=	${STAGEDIR}${PREFIX}
 
-PLIST_FILES=	bin/qsstv \
-		share/applications/qsstv.desktop \
-		share/pixmaps/qsstv.png
-
-.include <bsd.port.options.mk>
-
-.if defined(WITH_DEBUG)
-BUILD_DEPENDS+=	doxygen:devel/doxygen
-LIB_DEPENDS+=	libqwt6.so:x11-toolkits/qwt6
-PLIST_FILES+=	bin/qsstv.debug
-.endif
-
-post-patch:
-	@${REINPLACE_CMD} -e 's|%%PREFIX%%|${PREFIX}|g' \
-			-e 's|%%LOCALBASE%%|${LOCALBASE}|g' \
-			-e 's|%%DOCSDIR%%|${DOCSDIR}|g' \
-			-e 's|%%PERL%%|${PERL}|g' \
-		${WRKSRC}/qsstv.pro \
-		${WRKSRC}/config/directoriesconfig.cpp \
-		${WRKSRC}/documentation/manual/manual.doxy \
-		${WRKSRC}/documentation/manual/manual.txt \
-		${WRKSRC}/documentation/api/api.doxy
-	${RM} ${WRKSRC}/documentation/manual/manual.txt.*
-	${RM} ${WRKSRC}/documentation/manual/manual.*.orig
+OPTIONS_DEFINE=	DOCS
+PORTDOCS=	*
 
 post-install:
-	${INSTALL_DATA} ${WRKSRC}/qsstv.desktop ${STAGEDIR}/${DESKTOPDIR}
-	${INSTALL_DATA} ${WRKSRC}/icons/qsstv.png ${STAGEDIR}${PREFIX}/share/pixmaps
-	-${RM} ${STAGEDIR}/${DOCSDIR}/manual.doxy
-	-${RM} ${STAGEDIR}/${DOCSDIR}/doxygen_sqlite3.db
-	-${RM} ${STAGEDIR}/${DOCSDIR}/*.bak
-	-${RM} ${STAGEDIR}/${DOCSDIR}/*.orig
-
+	@${LN} -sf qsstv-experimental ${STAGEDIR}${PREFIX}/bin/qsstv
 .include <bsd.port.mk>

@@ -1,3 +1,3 @@
-TIMESTAMP = 1787587802
-SHA256 (check_jsonschema-0.38.0.tar.gz) = bb6899cc24ab0ced664e4646423d35b72db245cea75109c0b9e64d13087d1b8c
-SIZE (check_jsonschema-0.38.0.tar.gz) = 436740
+TIMESTAMP = 1796886180
+SHA256 (check_jsonschema-0.40.0.tar.gz) = b32fbdbd4f175d97ab0df45740744b77ec76388d8fd675ad2acd3cb3d7ff1010
+SIZE (check_jsonschema-0.40.0.tar.gz) = 531776

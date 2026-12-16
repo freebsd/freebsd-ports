@@ -1,12 +1,13 @@
 PORTNAME=	pillow
-PORTVERSION=	12.3.0
+PORTVERSION=	13.0.0
+PORTREVISION=	2
 CATEGORIES=	graphics python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Python Imaging Library (fork)
-WWW=		https://python-pillow.github.io/ \
+WWW=		https://python-pillow.org/ \
 		https://pillow.readthedocs.io/en/stable/ \
 		https://github.com/python-pillow/Pillow
 
@@ -31,7 +32,7 @@ TEST_ENV=	PYTHONPATH=${STAGEDIR}${PYTHON_SITELIBDIR}
 CPE_VENDOR=	python
 
 OPTIONS_DEFINE=	AVIF FREETYPE IMAGEQUANT JPEG2000 LCMS OLE RAQM TIFF TKINTER WEBP XCB
-OPTIONS_DEFAULT=AVIF FREETYPE IMAGEQUANT JPEG2000 LCMS OLE RAQM TIFF TKINTER WEBP XCB
+OPTIONS_DEFAULT=AVIF FREETYPE IMAGEQUANT LCMS OLE RAQM TIFF TKINTER WEBP XCB
 IMAGEQUANT_DESC=Image Quantization support
 LCMS_DESC=	Little Color Management System
 OLE_DESC=	Microsoft OLE2 file format support

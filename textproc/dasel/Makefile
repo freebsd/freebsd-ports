@@ -1,33 +1,31 @@
 PORTNAME=	dasel
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.8.1
-PORTREVISION=	14
+DISTVERSION=	3.12.1
 CATEGORIES=	textproc
 
-MAINTAINER=	lcook@FreeBSD.org
-COMMENT=	Query and update data structures from the command line
+MAINTAINER=	adamw@FreeBSD.org
+COMMENT=	Query/transform/modify JSON, TOML, YAML and more
 WWW=		https://github.com/TomWright/dasel
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		cpe go:modules
 
-GO_MODULE=	github.com/tomwright/${PORTNAME}/v2
-GO_TARGET=	./cmd/${PORTNAME}
-GO_BUILDFLAGS=	-tags noupdater \
-		-ldflags "\
-		-s -w \
-		-X ${GO_MODULE}/internal.Version=${DISTVERSION}"
+CPE_VENDOR=	tomwright
 
-PLIST_FILES=	bin/${PORTNAME}
-PORTDOCS=	CHANGELOG.md CODE_OF_CONDUCT.md README.md
+GO_MODULE=	github.com/tomwright/dasel/v3
+GO_TARGET=	./cmd/dasel
+GO_BUILDFLAGS=	-tags noupdater
+GO_LDFLAGS=	-X ${GO_MODULE}/internal.Version=${DISTVERSION}
+
+PLIST_FILES=	bin/dasel
+PORTDOCS=	CHANGELOG.md README.md
 
 OPTIONS_DEFINE=	DOCS
 
 post-install-DOCS-on:
-	@${MKDIR} ${STAGEDIR}${DOCSDIR}
-	${INSTALL_DATA} ${PORTDOCS:S|^|${WRKSRC}/|} \
-		${STAGEDIR}${DOCSDIR}
+	${MKDIR} ${STAGEDIR}${DOCSDIR}
+	cd ${WRKSRC} && ${INSTALL_DATA} ${PORTDOCS} ${STAGEDIR}${DOCSDIR}
 
 .include <bsd.port.mk>

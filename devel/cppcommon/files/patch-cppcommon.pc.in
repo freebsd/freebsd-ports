@@ -1,0 +1,15 @@
+--- cppcommon.pc.in.orig	2026-11-30 22:53:26 UTC
++++ cppcommon.pc.in
+@@ -0,0 +1,12 @@
++prefix=@CMAKE_INSTALL_PREFIX@
++exec_prefix=${prefix}
++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
++
++Name: cppcommon
++Description: C++ common reusable components
++Version: @PROJECT_VERSION@
++Requires: fmt
++Libs: -L${libdir} -lcppcommon
++Libs.private: -luuid -lrt -ldl -pthread
++Cflags: -I${includedir}/cppcommon

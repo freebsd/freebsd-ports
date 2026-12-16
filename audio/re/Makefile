@@ -1,9 +1,9 @@
 PORTNAME=	re
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.11.0
+DISTVERSION=	4.14.0
 CATEGORIES=	audio devel
 
-MAINTAINER=	zarychtam@plan-b.pwste.edu.pl
+MAINTAINER=	mzar@freebsd.org
 COMMENT=	Library for real-time comms with async IO support
 WWW=		https://github.com/baresip/re
 

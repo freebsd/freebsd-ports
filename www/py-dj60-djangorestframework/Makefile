@@ -1,5 +1,5 @@
 PORTNAME=	djangorestframework
-DISTVERSION=	3.17.2
+DISTVERSION=	3.18.3
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}dj60-
@@ -15,15 +15,14 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>0:devel/py-setuptools@${PY_FLAV
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}django60>=4.2:www/py-django60@${PY_FLAVOR}
 
-USES=		python:3.12+
+USES=		cpe python:3.12+
 USE_PYTHON=	autoplist pep517
+
+CPE_VENDOR=	django-rest-framework
+CPE_PRODUCT=	django_rest_framework
 
 CONFLICTS_INSTALL=	${PYTHON_PKGNAMEPREFIX}*${PORTNAME}
 
 NO_ARCH=		yes
-
-# Its only consumer, net-mgmt/netbox, isn't fully compatible with newer
-# versions until the upcoming 4.7.x release.
-PORTSCOUT=	limit:3\.17\.
 
 .include <bsd.port.mk>

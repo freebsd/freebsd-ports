@@ -17,8 +17,11 @@ LICENSE=	LGPL20
 ONLY_FOR_ARCHS=		aarch64 amd64
 ONLY_FOR_ARCHS_REASON=	is a Linux binary with a limited platform support
 
-USES=		linux:rl9 zip
+USES=		cpe linux:rl9 zip
 USE_LINUX=	base
+CPE_VENDOR=	anthropic
+CPE_PRODUCT=	bun
+CPE_TARGET_SW=	linux
 
 NO_BUILD=	yes
 NO_WRKSUBDIR=	yes

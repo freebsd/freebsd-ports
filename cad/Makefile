@@ -11,8 +11,6 @@
     SUBDIR += apio
     SUBDIR += appcsxcad
     SUBDIR += archimedes
-    SUBDIR += astk-client
-    SUBDIR += astk-serveur
     SUBDIR += atlc
     SUBDIR += brlcad
     SUBDIR += calculix
@@ -24,7 +22,6 @@
     SUBDIR += cascade-compiler
     SUBDIR += chipvault
     SUBDIR += csxcad
-    SUBDIR += cura
     SUBDIR += cura-engine
     SUBDIR += digital
     SUBDIR += dinotrace
@@ -78,8 +75,8 @@
     SUBDIR += lepton-eda
     SUBDIR += lib3mf
     SUBDIR += libbgcode
+    SUBDIR += libfive
     SUBDIR += libgdsii
-    SUBDIR += libopencad
     SUBDIR += librecad
     SUBDIR += libredwg
     SUBDIR += librepcb
@@ -108,6 +105,7 @@
     SUBDIR += pcb-rnd
     SUBDIR += pdnmesh
     SUBDIR += py-amaranth
+    SUBDIR += py-cascadio
     SUBDIR += py-cocotb
     SUBDIR += py-csxcad
     SUBDIR += py-edalize
@@ -141,6 +139,7 @@
     SUBDIR += rubygem-gdsii
     SUBDIR += sch-rnd
     SUBDIR += scotch
+    SUBDIR += scotch-edf
     SUBDIR += silice
     SUBDIR += solvespace
     SUBDIR += sp2sp
@@ -166,7 +165,6 @@
     SUBDIR += xyce
     SUBDIR += yosys
     SUBDIR += yosys-ghdl-plugin
-    SUBDIR += yosys-systemverilog
     SUBDIR += z88
     SUBDIR += zcad
 

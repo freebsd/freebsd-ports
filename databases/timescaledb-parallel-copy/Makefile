@@ -1,7 +1,7 @@
 PORTNAME=	timescaledb-parallel-copy
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.13.0
-PORTREVISION=	5
+DISTVERSION=	0.14.1
+PORTREVISION=	1
 CATEGORIES=	databases
 
 MAINTAINER=	kbowling@FreeBSD.org
@@ -11,7 +11,7 @@ WWW=		https://github.com/timescale/timescaledb-parallel-copy
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		go:1.27+,modules
 
 GO_MODULE=	github.com/timescale/timescaledb-parallel-copy
 GO_TARGET=	./cmd/${PORTNAME}

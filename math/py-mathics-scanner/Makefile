@@ -10,7 +10,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Tokeniser, char tables, & conversion routines for the Wolfram Language
 WWW=		https://mathics.org/
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS}	\
 		${PYTHON_PKGNAMEPREFIX}ujson>0:devel/py-ujson@${PY_FLAVOR}	\

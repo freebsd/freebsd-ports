@@ -1,0 +1,6 @@
+TypedUnits (tunits) is a units and dimensions library for Python,
+written in Cython.  Values carry physical units that are checked and
+converted in arithmetic, NumPy arrays of unit values are supported, and
+dimension types allow static dimensionality checking.  Values can be
+serialized to and from protocol buffers.  It is used by Cirq's Google
+module.

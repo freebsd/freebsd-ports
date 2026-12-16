@@ -1,6 +1,6 @@
---- ui/views/widget/widget.h.orig	2026-08-31 10:59:09 UTC
+--- ui/views/widget/widget.h.orig	2026-11-11 14:44:17 UTC
 +++ ui/views/widget/widget.h
-@@ -490,7 +490,7 @@ class VIEWS_EXPORT Widget : public internal::NativeWid
+@@ -498,7 +498,7 @@ class VIEWS_EXPORT Widget : public internal::NativeWid
      bool dont_show_in_taskbar = false;
  #endif  // BUILDFLAG(IS_WIN)
  

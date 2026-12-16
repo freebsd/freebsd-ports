@@ -1,6 +1,7 @@
 PORTNAME=	grist-core
-PORTVERSION=	1.7.19
+PORTVERSION=	1.7.23
 DISTVERSIONPREFIX=	v
+PORTREVISION=	2
 CATEGORIES=	www
 MASTER_SITES=	LOCAL/mfechner/${PORTNAME}/:yarncache
 DISTFILES=	${PORTNAME}-yarn-offline-cache-${DISTVERSION}${EXTRACT_SUFX}:yarncache
@@ -9,20 +10,18 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Modern relational spreadsheet running in browser, Community Edition
 WWW=		https://github.com/gristlabs/grist-core
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 ONLY_FOR_ARCHS=	amd64
 ONLY_FOR_ARCHS_REASON=	Yarn cache only for amd64 generated
 
-MY_DEPENDS=	yarn${NODEJS_SUFFIX}>=1.10.0:www/yarn${NODEJS_SUFFIX} \
-		bash:shells/bash
-BUILD_DEPENDS=	${MY_DEPENDS} \
-		libuv>=1.34.0:devel/libuv
-RUN_DEPENDS=	${MY_DEPENDS} \
-		${PYTHON_PKGNAMEPREFIX}pip>=22.2.2:devel/py-pip@${PY_FLAVOR}
+BUILD_RUN_DEPENDS=	bash:shells/bash
+BUILD_DEPENDS=	libuv>=1.34.0:devel/libuv
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pip>=22.2.2:devel/py-pip@${PY_FLAVOR}
+USES=		compiler:c++17-lang cpe gmake nodejs npm:yarn1,build,run python shebangfix
 
-USES=		compiler:c++17-lang gmake nodejs python shebangfix
+CPE_VENDOR=	getgrist
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	gristlabs
@@ -51,7 +50,7 @@ post-patch:
 	@${ECHO_CMD} 'yarn-offline-mirror "${WRKDIR}/yarn-offline-cache"' >> ${WRKSRC}/.yarnrc
 
 pre-build:
-	#(cd ${WORKSRC} && ${SETENV} ${MAKE_ENV} HOME=${WRKDIR} && yarn config set python /usr/local/bin/python3.11)
+	#(cd ${WORKSRC} && ${SETENV} ${MAKE_ENV} HOME=${WRKDIR} && yarn config set python /usr/local/bin/python3.12)
 	@cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} HOME=${WRKDIR} echo community > grist-edition
 	@cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} HOME=${WRKDIR} PUPPETEER_SKIP_DOWNLOAD=true npm_config_build_from_source=true yarn install --offline
 
@@ -63,6 +62,11 @@ do-install:
 	${RM} -r ${WRKSRC}/node_modules
 	@cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} HOME=${WRKDIR} PUPPETEER_SKIP_DOWNLOAD=true npm_config_build_from_source=true yarn install --offline --prod
 
+	# Node >= 24 removed buffer.SlowBuffer; buffer-equal-constant-time (via
+	# jwa/jsonwebtoken) crashes at load time without the Buffer fallback.
+	${REINPLACE_CMD} -e 's/SlowBuffer;/SlowBuffer || Buffer;/' \
+		${WRKSRC}/node_modules/buffer-equal-constant-time/index.js
+
 	# Cleanup broken sqlite3 build leftovers
 	${RM} -r ${WRKSRC}/node_modules/@gristlabs/sqlite3/build-tmp-napi-v6/Release/.deps/Release/obj.target/nothing \
 		${WRKSRC}/node_modules/@gristlabs/sqlite3/build-tmp-napi-v6/Release/obj.target/nothing \
@@ -70,7 +74,7 @@ do-install:
 		${WRKSRC}/node_modules/@gristlabs/sqlite3/build/Release/obj.target/nothing
 
 	# Install main directories
-.for d in node_modules _build bower_components plugins static
+.for d in node_modules assets _build bower_components plugins static
 	(cd ${WRKSRC} && ${COPYTREE_SHARE} ${d} ${STAGEDIR}${WWWDIR})
 .endfor
 
@@ -80,7 +84,7 @@ do-install:
 	# Skip files having executable bit
 	${CHMOD} +x ${WRKSRC}/sandbox/run.sh
 	(cd ${WRKSRC} && ${COPYTREE_SHARE} sandbox ${STAGEDIR}${WWWDIR} "-not ( -type f -perm -a=x )")
-	# now copy all files having an execution bit and preserve to x bit
+	# now copy all files having an execution bit and preserve the x bit
 	(cd ${WRKSRC} && ${COPYTREE_BIN} sandbox ${STAGEDIR}${WWWDIR} "-type f -perm -a=x")
 
 	#${MKDIR} ${STAGEDIR}/var/db/grist
@@ -102,12 +106,14 @@ post-install:
 # 4. Upload yarn cache
 # 5. Uncomment DITSFILES
 # 6. Run 'make makesum'
+# 7. Run 'make clean'
 make-yarn-cache: patch
 	${RM} -r ${WRKDIR}/yarn-offline-cache
 	#cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true yarn --frozen-lockfile --ignore-scripts
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true yarn --frozen-lockfile
 	cd ${WRKDIR} && ${TAR} -c --zstd -f ${PORTNAME}-yarn-offline-cache-${DISTVERSION}${EXTRACT_SUFX} yarn-offline-cache
 	@${ECHO_CMD} upload ${PORTNAME}-yarn-offline-cache-${DISTVERSION}${EXTRACT_SUFX}
+	@${ECHO_CMD} "Copy to generate distinfo: cp ${WRKDIR}/${PORTNAME}-yarn-offline-cache-${DISTVERSION}${EXTRACT_SUFX} ../../distfiles/"
 	@${ECHO_CMD} "Please upload the file: scp ${WRKDIR}/${PORTNAME}-yarn-offline-cache-${DISTVERSION}${EXTRACT_SUFX} mfechner@freefall.freebsd.org:public_distfiles/${PORTNAME}/"
 
 .include <bsd.port.mk>

@@ -26,7 +26,7 @@ USE_XORG=	xcb
 GH_ACCOUNT=	phkaeser
 GH_TUPLE=	phkaeser:libbase:54e6055:libbase/submodules/libbase \
 		benhoyt:inih:r62:inih/submodules/inih
-CMAKE_OFF=	${WITH_DEBUG:D:Uconfig_DEBUG}
+CMAKE_ARGS=	-Dconfig_DEBUG:BOOL=${WITH_DEBUG:?ON:OFF}
 
 post-patch:
 # Respect -O level from global CFLAGS or CMAKE_BUILD_TYPE

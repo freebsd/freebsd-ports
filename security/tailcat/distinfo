@@ -1,0 +1,5 @@
+TIMESTAMP = 1796085225
+SHA256 (go/security_tailcat/tailcat-v0.8.0/v0.8.0.mod) = b516cfe452526f37a9f8164fb1c91f1624ea1b23bbac6b33f71da931779717b2
+SIZE (go/security_tailcat/tailcat-v0.8.0/v0.8.0.mod) = 5906
+SHA256 (go/security_tailcat/tailcat-v0.8.0/v0.8.0.zip) = 8800447e00f351d0f668a9154991de5ea4eacdca6995b3589c4f5b6de320b1aa
+SIZE (go/security_tailcat/tailcat-v0.8.0/v0.8.0.zip) = 382274

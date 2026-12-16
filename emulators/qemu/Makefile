@@ -1,5 +1,5 @@
 PORTNAME=	qemu
-DISTVERSION=	11.1.1
+DISTVERSION=	11.1.4
 CATEGORIES=	emulators
 MASTER_SITES=	https://download.qemu.org/
 DIST_SUBDIR=	qemu/${PORTVERSION}
@@ -8,7 +8,10 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	QEMU CPU Emulator ${${FLAVOR}_COMMENT}
 WWW=		https://www.qemu.org/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only LGPL-3.0-only
+LICENSE_COMB=	multi
+LICENSE_FILE_GPL-2.0-only=	${WRKSRC}/COPYING
+LICENSE_FILE_LGPL-3.0-only=	${WRKSRC}/roms/seabios/COPYING.LESSER
 
 .if ${FLAVOR:U} != tools && ${FLAVOR:U} != guestagent
 ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64 powerpc64le
@@ -105,6 +108,7 @@ CONFIGURE_ARGS+=	--disable-attr \
 			--disable-netmap \
 			--disable-nettle \
 			--disable-numa \
+			--disable-plugins \
 			--disable-rbd \
 			--disable-rdma \
 			--disable-seccomp \

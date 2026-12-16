@@ -1,6 +1,6 @@
 PORTNAME=	cpp-httplib
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.56.0
+DISTVERSION=	0.71.0
 CATEGORIES=	www devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -12,7 +12,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 TEST_DEPENDS=	gmake:devel/gmake
 
-USES=		cmake localbase:ldflags python:test # localbase only for tests
+USES=		cmake cpe localbase:ldflags python:build,test # localbase only for tests, python:build only for BINARY_ALIAS
+
+CPE_VENDOR=	yhirose
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	yhirose
@@ -45,6 +47,8 @@ SSL_CMAKE_BOOL=		HTTPLIB_REQUIRE_OPENSSL HTTPLIB_USE_OPENSSL_IF_AVAILABLE
 do-test:
 	@cd ${WRKSRC}/test && ${SETENV} ${MAKE_ENV} ${GMAKE} CXXFLAGS="${CXXFLAGS} -I${WRKSRC}/test" LDFLAGS="${LDFLAGS}"
 
-# tests as of 0.56.0: PASSED 900 tests
+# tests as of 0.66.0:
+# [==========] 1127 tests from 222 test suites ran. (207998 ms total)
+# [  PASSED  ] 1127 tests.
 
 .include <bsd.port.mk>

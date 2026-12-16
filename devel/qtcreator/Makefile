@@ -1,5 +1,5 @@
 PORTNAME=	qtcreator
-DISTVERSION=	20.0.1
+DISTVERSION=	20.0.2
 CATEGORIES=	devel
 MASTER_SITES=	QT/official_releases/qtcreator/${DISTVERSION:R}/${DISTVERSION}
 DISTNAME=	qt-creator-opensource-src-${DISTVERSION}
@@ -18,7 +18,7 @@ LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 BUILD_DEPENDS=	vulkan-headers>0:graphics/vulkan-headers
 LIB_DEPENDS=	libxkbcommon.so:x11/libxkbcommon
 
-USES=		cmake compiler:c++20-lang desktop-file-utils gl \
+USES=		cmake compiler:c++20-lang cpe desktop-file-utils gl \
 		libarchive llvm:build,run,noexport,min=17 pkgconfig \
 		python qt:6 shebangfix tar:xz
 USE_GL=		opengl
@@ -26,6 +26,8 @@ USE_LDCONFIG=	${LOCALBASE}/lib/${PORTNAME}
 USE_QT=		base declarative httpserver quick3d quicktimeline serialport \
 		shadertools sqldriver-sqlite svg tasktree tools translations \
 		websockets
+CPE_VENDOR=	nokia
+CPE_PRODUCT=	qt_creator
 
 SHEBANG_GLOB=	*.pl *.py *.sh
 SHEBANG_FILES=	src/plugins/terminal/tests/* \
@@ -69,6 +71,7 @@ OPTIONS_DEFINE=		DOCS EXAMPLES LIBSECRET QTWEBENGINE
 OPTIONS_DEFAULT=	DOCS EXAMPLES LIBSECRET
 OPTIONS_DEFAULT_amd64=	QTWEBENGINE
 OPTIONS_DEFAULT_i386=	QTWEBENGINE
+OPTIONS_DEFAULT_powerpc64le=	QTWEBENGINE
 OPTIONS_SUB=		yes
 
 DOCS_DESC=		Install the Qt6 api documentation

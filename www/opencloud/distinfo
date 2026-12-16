@@ -1,0 +1,7 @@
+TIMESTAMP = 1796805196
+SHA256 (opencloud/9.3.0/web.tar.gz) = 2ebb26299739c918b643e03acf592621fe0d712405089e56f2f2a57be9ec3cc7
+SIZE (opencloud/9.3.0/web.tar.gz) = 3563019
+SHA256 (opencloud/9.3.0/opencloud-idp-assets-9.3.0.tar.gz) = f3177fc52035dae43dffefa601c8b94b832a002432e9d57c3134fb72cf94d2bd
+SIZE (opencloud/9.3.0/opencloud-idp-assets-9.3.0.tar.gz) = 843081
+SHA256 (opencloud/9.3.0/opencloud-eu-opencloud-v9.3.0_GH0.tar.gz) = c36f93446c1f3dad71d1f743296061c1a502bfecc139bf96b9dda8eeb6aa50fc
+SIZE (opencloud/9.3.0/opencloud-eu-opencloud-v9.3.0_GH0.tar.gz) = 32857121

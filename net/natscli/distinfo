@@ -1,5 +1,5 @@
-TIMESTAMP = 1777714863
-SHA256 (go/net_natscli/natscli-v0.4.0/v0.4.0.mod) = 2875e42901d4c18127a93bd3d8d7c16c28114b558f56743b43f3e0e359324d32
-SIZE (go/net_natscli/natscli-v0.4.0/v0.4.0.mod) = 3337
-SHA256 (go/net_natscli/natscli-v0.4.0/v0.4.0.zip) = 0a4c80e42a03bd14108e7904c59f6c27e7aa1005c93aeaf274d17c4bcf1ff422
-SIZE (go/net_natscli/natscli-v0.4.0/v0.4.0.zip) = 449189
+TIMESTAMP = 1795441436
+SHA256 (go/net_natscli/natscli-v0.5.2/v0.5.2.mod) = f85ce3e5941ab09fdff7e5708f09f76de9c219cb3178bd0f249890374d24b70a
+SIZE (go/net_natscli/natscli-v0.5.2/v0.5.2.mod) = 3531
+SHA256 (go/net_natscli/natscli-v0.5.2/v0.5.2.zip) = bbff6e60816dd2a7ec5010befe28ffb01988c4fff3f7664891a90302297f84e7
+SIZE (go/net_natscli/natscli-v0.5.2/v0.5.2.zip) = 512972

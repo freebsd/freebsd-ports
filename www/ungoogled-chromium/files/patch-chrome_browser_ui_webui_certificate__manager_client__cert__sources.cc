@@ -1,6 +1,6 @@
---- chrome/browser/ui/webui/certificate_manager/client_cert_sources.cc.orig	2026-03-15 18:32:51 UTC
+--- chrome/browser/ui/webui/certificate_manager/client_cert_sources.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/webui/certificate_manager/client_cert_sources.cc
-@@ -55,7 +55,7 @@
+@@ -54,7 +54,7 @@
  #include "net/ssl/client_cert_store_mac.h"
  #endif  // BUILDFLAG(IS_MAC)
  
@@ -45,7 +45,7 @@
  // ChromeOS currently can use either Kcer or NSS for listing client certs, and
  // Linux uses NSS only. This interface provides an abstraction to hide that
  // from WritableClientCertSource. Currently this class only handles reading
-@@ -1048,7 +1048,7 @@ CreatePlatformClientCertSource(
+@@ -1037,7 +1037,7 @@ CreatePlatformClientCertSource(
      mojo::Remote<certificate_manager::mojom::CertificateManagerPage>*
          remote_client,
      Profile* profile) {
@@ -54,7 +54,7 @@
    return std::make_unique<WritableClientCertSource>(remote_client, profile);
  #else
    return std::make_unique<ClientCertSource>(
-@@ -1056,7 +1056,7 @@ CreatePlatformClientCertSource(
+@@ -1045,7 +1045,7 @@ CreatePlatformClientCertSource(
  #endif
  }
  
@@ -63,7 +63,7 @@
  std::unique_ptr<CertificateManagerPageHandler::CertSource>
  CreateProvisionedClientCertSource(Profile* profile) {
    return std::make_unique<ClientCertSource>(
-@@ -1106,7 +1106,7 @@ bool ClientCertManagementAccessControls::IsChangeAllow
+@@ -1095,7 +1095,7 @@ bool ClientCertManagementAccessControls::IsChangeAllow
  
    return client_cert_policy_ == ClientCertificateManagementPermission::kAll;
  }

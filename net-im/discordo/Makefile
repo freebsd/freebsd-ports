@@ -1,9 +1,9 @@
 PORTNAME=	discordo
 DISTVERSION=	g20220909
-PORTREVISION=	39
+PORTREVISION=	43
 CATEGORIES=	net-im
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Lightweight, secure, and feature-rich Discord terminal client
 WWW=		https://github.com/ayntgl/discordo
 

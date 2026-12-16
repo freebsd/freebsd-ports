@@ -1,6 +1,6 @@
 PORTNAME=	strongswan
-DISTVERSION=	6.0.7
-PORTREVISION=	2
+DISTVERSION=	6.2.0
+PORTREVISION=	1
 CATEGORIES=	security net-vpn
 MASTER_SITES=	https://download.strongswan.org/ \
 		https://download2.strongswan.org/
@@ -105,7 +105,7 @@ EAPSIMFILE_CONFIGURE_ON=	--enable-eap-sim \
 FARP_CONFIGURE_ON=		--enable-farp
 FIPS_PRF_CONFIGURE_ON=		--enable-fips-prf
 GCM_CONFIGURE_ON=		--enable-gcm
-IKEV1_CONFIGURE_OFF=		--disable-ikev1
+IKEV1_CONFIGURE_ON=		--enable-ikev1
 IPSECKEY_CONFIGURE_ON=		--enable-ipseckey
 KDF_CONFIGURE_ON=		--enable-kdf
 KERNELLIBIPSEC_CONFIGURE_ON=	--enable-kernel-libipsec
@@ -125,7 +125,7 @@ PYTHON_RUN_DEPENDS=		${PYTHON_PKGNAMEPREFIX}vici>0:security/py-vici@${PY_FLAVOR}
 PYTHON_USES=			python
 SMP_LIB_DEPENDS=		libxml2.so:textproc/libxml2
 SMP_CONFIGURE_ON=		--enable-smp
-SQLITE_LIB_DEPENDS=		libsqlite3.so:databases/sqlite3
+SQLITE_USES=			sqlite
 SQLITE_CONFIGURE_ON=		--enable-sqlite
 STROKE_CONFIGURE_ON=		--enable-stroke
 SWANCTL_IMPLIES=		VICI

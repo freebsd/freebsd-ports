@@ -1,5 +1,5 @@
 PORTNAME=	shibboleth-sp
-PORTVERSION=	3.5.2
+PORTVERSION=	3.6.1
 CATEGORIES=	security www
 MASTER_SITES=	http://shibboleth.net/downloads/service-provider/${PORTVERSION}/
 

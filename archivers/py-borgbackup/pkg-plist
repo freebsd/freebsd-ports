@@ -1,7 +1,6 @@
 share/man/man1/borg-benchmark-crud.1.gz
 share/man/man1/borg-benchmark.1.gz
 share/man/man1/borg-break-lock.1.gz
-share/man/man1/borg-change-passphrase.1.gz
 share/man/man1/borg-check.1.gz
 share/man/man1/borg-common.1.gz
 share/man/man1/borg-compact.1.gz
@@ -16,6 +15,7 @@ share/man/man1/borg-import-tar.1.gz
 share/man/man1/borg-info.1.gz
 share/man/man1/borg-init.1.gz
 share/man/man1/borg-key-change-passphrase.1.gz
+share/man/man1/borg-key-export-related-secrets.1.gz
 share/man/man1/borg-key-export.1.gz
 share/man/man1/borg-key-import.1.gz
 share/man/man1/borg-key-migrate-to-repokey.1.gz

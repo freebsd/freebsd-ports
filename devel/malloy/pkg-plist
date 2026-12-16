@@ -5,6 +5,7 @@
 %%CLIENT%%include/malloy/client/http/request_result.hpp
 %%CLIENT%%include/malloy/client/type_traits.hpp
 %%CLIENT%%include/malloy/client/websocket/connection.hpp
+include/malloy/core/awaitable.hpp
 include/malloy/core/controller.hpp
 include/malloy/core/detail/action_queue.hpp
 include/malloy/core/detail/controller_run_result.hpp
@@ -40,9 +41,11 @@ include/malloy/core/utils.hpp
 include/malloy/core/websocket/connection.hpp
 include/malloy/core/websocket/stream.hpp
 include/malloy/core/websocket/types.hpp
+include/malloy/core/websocket/url.hpp
 include/malloy/core/websocket/websocket.hpp
 %%SERVER%%include/malloy/server/auth/basic.hpp
 %%SERVER%%include/malloy/server/http/connection.hpp
+%%SERVER%%include/malloy/server/http/connection_config.hpp
 %%SERVER%%include/malloy/server/http/connection_detector.hpp
 %%SERVER%%include/malloy/server/http/connection_plain.hpp
 %%SERVER%%include/malloy/server/http/connection_t.hpp
@@ -72,7 +75,10 @@ lib/libmalloy-core.so.%%SOVERSION%%
 %%SERVER%%lib/libmalloy-server.so.%%SOVERSION%%
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/CMakeLists.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/client/CMakeLists.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/client/client_example_main.hpp
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/client/example.cmake
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/client/http_assembled_request/CMakeLists.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/client/http_assembled_request/main.cpp
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/client/http_custom_filter/CMakeLists.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/client/http_custom_filter/main.cpp
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/client/http_file_download/CMakeLists.txt

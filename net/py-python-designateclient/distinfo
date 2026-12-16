@@ -1,3 +1,3 @@
-TIMESTAMP = 1725559865
-SHA256 (python-designateclient-6.1.0.tar.gz) = 1adc2a074b30d842cf9787f53310c37949195bf4e34da3984e5635b7b8a4689c
-SIZE (python-designateclient-6.1.0.tar.gz) = 71797
+TIMESTAMP = 1795453820
+SHA256 (python_designateclient-7.1.0.tar.gz) = e37c88c2c3e6b61bbd3651f24ef1a2f8b37ae272bc3466160702de67262ef10f
+SIZE (python_designateclient-7.1.0.tar.gz) = 76115

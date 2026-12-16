@@ -1,3 +1,5 @@
 sbin/%%PORTNAME%%
 @sample etc/%%PORTNAME%%.nsupdate.sample
 etc/cron.d/%%PORTNAME%%
+share/man/man8/%%PORTNAME%%.8.gz
+share/man/man5/%%PORTNAME%%.conf.5.gz

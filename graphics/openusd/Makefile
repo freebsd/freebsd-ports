@@ -4,7 +4,7 @@ DISTVERSION=	26.05
 PORTREVISION=	3
 CATEGORIES=	graphics
 
-MAINTAINER=	yuri@FreeBSD.org
+MAINTAINER=	freebsd@sysctl.cz
 COMMENT=	Universal Scene Description is a scene description management system
 WWW=		http://www.openusd.org/
 
@@ -17,8 +17,9 @@ BROKEN_aarch64=		fails to build: see https://bugs.freebsd.org/bugzilla/show_bug.
 
 LIB_DEPENDS=	libtbb.so:devel/onetbb
 
-USES=		cmake python:test
+USES=		cmake cpe python:test
 USE_GITHUB=	yes
+CPE_VENDOR=	pixar
 GH_ACCOUNT=	PixarAnimationStudios
 GH_PROJECT=	OpenUSD
 USE_LDCONFIG=	yes

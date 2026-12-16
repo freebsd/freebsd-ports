@@ -1,6 +1,6 @@
 PORTNAME=	fluidsynth
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.5.7
+DISTVERSION=	2.6.3
 CATEGORIES=	audio
 
 MAINTAINER=	multimedia@FreeBSD.org
@@ -12,23 +12,20 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	gcem>0:devel/gcem
 
-USES=		cmake compiler:c++17-lang cpe pathfix pkgconfig
-USE_LDCONFIG=	yes
-
+USES=		cmake:testing compiler:c++17-lang cpe pathfix pkgconfig
 USE_GITHUB=	yes
 GH_ACCOUNT=	FluidSynth
+USE_LDCONFIG=	yes
 
-CMAKE_OFF=	enable-libinstpatch
-CMAKE_ON=	CMAKE_DISABLE_FIND_PACKAGE_Doxygen \
-		CMAKE_DISABLE_FIND_PACKAGE_Git
-CMAKE_ARGS=	-Dosal=cpp11
+CMAKE_ARGS=		-Dosal=cpp11
+CMAKE_ON=		CMAKE_DISABLE_FIND_PACKAGE_Doxygen \
+			CMAKE_DISABLE_FIND_PACKAGE_Git
+CMAKE_TESTING_TARGET=	check
 
 OPTIONS_DEFINE=		ALSA DBUS JACK LADSPA PIPEWIRE PORTAUDIO \
 			PULSEAUDIO READLINE SDL SNDFILE
 OPTIONS_DEFAULT=	JACK READLINE
 
-INSTPATCH_DESC=		Digital sample-based MIDI instrument files support
-SDL3_DESC=		Simple Direct Media Layer 3 support
 SNDFILE_DESC=		Support for SF3 files via libsndfile
 
 ALSA_LIB_DEPENDS=	libasound.so:audio/alsa-lib

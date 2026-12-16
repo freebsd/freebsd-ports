@@ -24,7 +24,10 @@ LICENSE=	APACHE20
 
 BUILD_DEPENDS=	sbt:devel/sbt
 
-USES=		cmake:indirect gmake java:build
+USES=		cmake:indirect cpe gmake java:build
+
+CPE_VENDOR=	xerial
+CPE_PRODUCT=	snappy-java
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	xerial
@@ -35,7 +38,7 @@ GH_TUPLE=	google:snappy:${DISTVERSION:R}:google \
 		kiyo-masui:bitshuffle:${BITSHUFFLE_V}:masui
 
 USE_LDCONFIG=	yes
-MAKE_ARGS+=	CXX="${CXX}"
+MAKE_ARGS+=	CXX="${CXX}" SNAPPY_CMAKE_OPTS="-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 TEST_TARGET=	test
 BITSHUFFLE_V=	0.3.4
 

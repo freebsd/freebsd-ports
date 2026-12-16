@@ -1,5 +1,5 @@
 PORTNAME=	pdfplumber
-PORTVERSION=	0.11.10
+PORTVERSION=	0.11.11
 CATEGORIES=	graphics python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -21,8 +21,8 @@ USE_PYTHON=	autoplist concurrent pep517
 NO_ARCH=	yes
 
 post-extract:
-	@${REINPLACE_CMD} -e 's/Pillow>=12\.2\.0/Pillow>=0/' \
-		-e 's/pypdfium2>=5\.9\.0/pypdfium2>=0/' \
+	@${REINPLACE_CMD} -e 's/Pillow>=13\.0\.0/Pillow>=0/' \
+		-e 's/pypdfium2>=5\.15\.2/pypdfium2>=0/' \
 		${WRKSRC}/setup.cfg ${WRKSRC}/requirements.txt
 
 .include <bsd.port.mk>

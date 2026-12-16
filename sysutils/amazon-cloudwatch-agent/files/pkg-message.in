@@ -1,0 +1,32 @@
+[
+{ type: install
+  message: <<EOM
+Amazon CloudWatch Agent reads its JSON configuration from
+%%ETCDIR%%/amazon-cloudwatch-agent.json and from
+any file in %%ETCDIR%%/amazon-cloudwatch-agent.d/.
+
+Create a configuration interactively with:
+
+  amazon-cloudwatch-agent-config-wizard
+
+or fetch one from SSM Parameter Store with:
+
+  %%CWA_LIBEXECDIR%%/config-downloader \
+    --output-dir %%ETCDIR%%/amazon-cloudwatch-agent.d \
+    --download-source ssm:<parameter-name> --mode ec2 \
+    --config %%ETCDIR%%/common-config.toml
+
+Then enable and start the service:
+
+  service amazon-cloudwatch-agent enable
+  service amazon-cloudwatch-agent start
+
+The JSON configuration is translated at every start. Logs are in
+%%CWA_LOGDIR%%/.
+
+A hand-written configuration uses the Linux metric sections (cpu, mem,
+disk, ...). The upstream amazon-cloudwatch-agent-ctl script is not
+installed because it requires systemd.
+EOM
+}
+]

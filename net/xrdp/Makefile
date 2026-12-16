@@ -1,12 +1,14 @@
 PORTNAME=	xrdp
-DISTVERSION=	0.10.6.1
-PORTREVISION=	2
+DISTVERSION=	0.10.7
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	net
 MASTER_SITES=	https://github.com/neutrinolabs/${PORTNAME}/releases/download/v${DISTVERSION}/
 DIST_SUBDIR?=	${PORTNAME}
 
 PATCH_SITES=	https://github.com/neutrinolabs/${PORTNAME}/commit/
+PATCHFILES=	f196171.patch
+PATCH_DIST_STRIP= -p1
 
 MAINTAINER=	meta@FreeBSD.org
 COMMENT=	Open source Remote Desktop Protocol (RDP) server
@@ -42,7 +44,7 @@ INSTALL_TARGET=	install-strip
 
 LDFLAGS+=	-lssl
 CONFLICTS=	xrdp-devel
-SUB_FILES=	pkg-deinstall pkg-install pkg-message
+SUB_FILES=	pkg-message
 SUB_LIST=	OPENSSLBASE=${OPENSSLBASE}
 
 OPTIONS_DEFINE=			DEBUG FUSE IPV6
@@ -91,11 +93,11 @@ post-patch:
 	${REINPLACE_CMD} -e "s|^param=Xorg|param=${LOCALBASE}/libexec/Xorg|" \
 		${WRKSRC}/sesman/sesman.ini.in
 	${REINPLACE_CMD} \
-		-e "s|^#runtime_user=xrdp|#runtime_user=_xrdp|" \
-		-e "s|^#runtime_group=xrdp|#runtime_group=_xrdp|" \
+		-e "s|runtime_user=xrdp|runtime_user=_xrdp|" \
+		-e "s|runtime_group=xrdp|runtime_group=_xrdp|" \
 		${WRKSRC}/xrdp/xrdp.ini.in
 	${REINPLACE_CMD} \
-		-e "s|^#SessionSockdirGroup=xrdp|#SessionSockdirGroup=_xrdp|" \
+		-e "s|SessionSockdirGroup=xrdp|SessionSockdirGroup=_xrdp|" \
 		${WRKSRC}/sesman/sesman.ini.in
 
 post-install:

@@ -1,6 +1,7 @@
 PORTNAME=	seqwish
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.7.12
+PORTREVISION=	2
 CATEGORIES=	biology
 MASTER_SITES=	https://github.com/pangenome/seqwish/releases/download/v${DISTVERSION}/
 DISTFILES=	seqwish-v0.7.12.tar.gz
@@ -11,6 +12,8 @@ WWW=		https://github.com/pangenome/seqwish
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+BROKEN_i386=	compilaiton fails: error: `target_pointer_width` must be 64
 
 LIB_DEPENDS=	libzstd.so:archivers/zstd
 

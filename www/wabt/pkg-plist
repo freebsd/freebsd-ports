@@ -1,5 +1,4 @@
 bin/spectest-interp
-bin/wasm-decompile
 bin/wasm-interp
 bin/wasm-objdump
 bin/wasm-stats
@@ -28,10 +27,6 @@ include/wabt/cast.h
 include/wabt/color.h
 include/wabt/common.h
 include/wabt/config.h
-include/wabt/decompiler-ast.h
-include/wabt/decompiler-ls.h
-include/wabt/decompiler-naming.h
-include/wabt/decompiler.h
 include/wabt/error-formatter.h
 include/wabt/error.h
 include/wabt/expr-visitor.h
@@ -85,7 +80,6 @@ lib/cmake/wabt/wabt-targets.cmake
 lib/libwabt.so
 lib/libwasm-rt-impl.so
 share/man/man1/spectest-interp.1.gz
-share/man/man1/wasm-decompile.1.gz
 share/man/man1/wasm-interp.1.gz
 share/man/man1/wasm-objdump.1.gz
 share/man/man1/wasm-stats.1.gz

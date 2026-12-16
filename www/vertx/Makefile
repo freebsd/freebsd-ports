@@ -24,7 +24,9 @@ REINPLACE_ARGS=	-i ''
 SED_APPEND_ARGS=	${nl}JAVA_HOME=${JAVA_HOME}
 SHEBANG_FILES=	bin/vertx
 
-USES=	java shebangfix
+USES=	cpe java shebangfix
+CPE_VENDOR=	eclipse
+CPE_PRODUCT=	vert.x
 
 VERTX_CMD=	${WRKSRC}/bin/vertx
 VERTX_DIST=	client conf lib

@@ -1,9 +1,9 @@
 PORTNAME=	cargo-c
-DISTVERSION=	0.10.25
-DISTVERSIONSUFFIX=	+cargo-0.99.0
+DISTVERSION=	0.10.28
+DISTVERSIONSUFFIX=	+cargo-0.101.0
 PORTREVISION=	1
 CATEGORIES=	devel
-MASTER_SITES=	CRATESIO
+MASTER_SITES=	CRATESIO/${PORTNAME}/${DISTNAME}${CARGO_CRATE_EXT}
 # XXX Teach USES=cargo to have proper default
 DISTFILES=	${CARGO_DIST_SUBDIR}/${DISTNAME}${CARGO_CRATE_EXT}
 
@@ -18,7 +18,11 @@ LIB_DEPENDS=	libgit2.so:devel/libgit2 \
 		libcurl.so:ftp/curl \
 		libssh2.so:security/libssh2
 
-USES=		cargo ssl
+USES=		cargo cpe ssl
+CPE_VENDOR=	rust-lang
+CPE_PRODUCT=	cargo
+CPE_VERSION=	${CARGO_CRATES:Mcargo-[0-9]*:C/^cargo-//}
+CPE_TARGET_SW=	rust
 PLIST_FILES=	bin/cargo-capi \
 		bin/cargo-cbuild \
 		bin/cargo-cinstall \

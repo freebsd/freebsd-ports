@@ -21,7 +21,7 @@
  !contains(CONFIG, static) {
      unix:!macx {
 -        target.path = $$PREFIX/lib/$$NAME/plugins
-+        target.path = $$PREFIX/lib/qt5/plugins
++        target.path = $$QT_PLUGINDIR
      } else:macx {
          target.path = $$DESTDIR/../$${NAME}.app/Contents/PlugIns
      } else:win32 {

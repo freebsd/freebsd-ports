@@ -1,0 +1,7 @@
+prescient.el is an Emacs Lisp library which sorts and filters lists of
+candidates.  It also provides a completion style (prescient) for filtering
+candidates via Emacs's generic completion, such as in Vertico and Corfu.
+
+As compared to other packages which accomplish similar tasks, including IDO,
+Ivy, Helm, Smex, Flx, Historian, and Company-Statistics, prescient.el aims to be
+simpler, more predictable, and faster.

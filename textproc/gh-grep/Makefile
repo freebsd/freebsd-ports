@@ -1,10 +1,10 @@
 PORTNAME=	gh-grep
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.2.3
-PORTREVISION=	22
+PORTREVISION=	26
 CATEGORIES=	textproc
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Print lines matching a pattern in repositories using GitHub API
 WWW=		https://github.com/k1LoW/gh-grep
 

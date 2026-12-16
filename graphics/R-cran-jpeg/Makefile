@@ -1,11 +1,10 @@
 PORTNAME=	jpeg
-DISTVERSION=	0.1-11
+DISTVERSION=	0.1-12
 CATEGORIES=	graphics
 DISTNAME=	${PORTNAME}_${DISTVERSION}
 
 MAINTAINER=	uzsolt@FreeBSD.org
 COMMENT=	Read and write JPEG images
-WWW=		https://www.rforge.net/jpeg/
 
 LICENSE=	GPLv2 GPLv3
 LICENSE_COMB=	dual

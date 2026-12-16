@@ -1,0 +1,11 @@
+--- src/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc.orig	2026-11-02 23:22:33 UTC
++++ src/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc
+@@ -380,7 +380,7 @@ int BrowserViewTabbedLayoutImpl::GetHori
+ }
+ 
+ int BrowserViewTabbedLayoutImpl::GetVerticalTabStripContentOverlap() const {
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_BSD)
+   // On fractional display scaling (e.g. 1.25x, 1.5x), overlap the content area
+   // by 1 DIP over the vertical tab strip border to prevent subpixel seams.
+   if (auto* const widget = views().browser_view->GetWidget()) {

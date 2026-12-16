@@ -1,0 +1,6 @@
+Miniz is a lossless, high performance data compression library in
+a single source file that implements the zlib (RFC 1950) and Deflate
+(RFC 1951) compressed data format specification standards. It
+supports the most commonly used functions exported by the zlib
+library, but is a completely independent implementation so zlib's
+licensing requirements do not apply.

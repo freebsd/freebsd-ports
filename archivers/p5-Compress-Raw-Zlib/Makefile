@@ -1,5 +1,5 @@
 PORTNAME=	Compress-Raw-Zlib
-PORTVERSION=	2.224
+PORTVERSION=	2.226
 CATEGORIES=	archivers perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:PMQS
@@ -15,7 +15,10 @@ LICENSE_COMB=	dual
 TEST_DEPENDS=	p5-Test-CPAN-Meta>=0:devel/p5-Test-CPAN-Meta \
 		p5-Test-Pod>=1:devel/p5-Test-Pod
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	pmqs
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 TEST_ENV=	COMPRESS_ZLIB_RUN_ALL=yes
