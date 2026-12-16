@@ -10,7 +10,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Pure-Perl ECMAScript (JavaScript) Engine
 WWW=		https://metacpan.org/release/JE
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0-Perl GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	${RUN_DEPENDS}

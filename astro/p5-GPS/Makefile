@@ -10,7 +10,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Perl interface to GPS receivers
 WWW=		https://metacpan.org/release/perl-GPS
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0-Perl GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	${RUN_DEPENDS}

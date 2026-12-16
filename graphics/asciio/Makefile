@@ -12,7 +12,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Perl/GTK application that lets you draw ASCII charts using a GUI
 WWW=		https://metacpan.org/release/App-Asciio
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0-Perl GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	p5-Algorithm-Diff>=0:devel/p5-Algorithm-Diff \
