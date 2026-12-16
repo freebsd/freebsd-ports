@@ -1,5 +1,5 @@
 PORTNAME=	yell
-PORTVERSION=	1.1
+PORTVERSION=	1.2
 CATEGORIES=	audio
 MASTER_SITES=	LOCAL/ehaupt
 
@@ -7,7 +7,8 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Command-line pc speaker bell
 WWW=		https://www.critical.ch/yell/
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 ONLY_FOR_ARCHS=	i386 amd64
 
