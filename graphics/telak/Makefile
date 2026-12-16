@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Tool to draw pictures on your root window
 WWW=		https://github.com/jd/telak
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libgcrypt.so:security/libgcrypt \
