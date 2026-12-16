@@ -1,5 +1,5 @@
 PORTNAME=	cucumber-gherkin
-PORTVERSION=	43.1.0
+PORTVERSION=	43.1.1
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 
