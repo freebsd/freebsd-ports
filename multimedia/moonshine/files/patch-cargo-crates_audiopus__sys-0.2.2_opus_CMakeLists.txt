@@ -1,0 +1,8 @@
+--- cargo-crates/audiopus_sys-0.2.2/opus/CMakeLists.txt.orig	1970-01-01 00:00:00 UTC
++++ cargo-crates/audiopus_sys-0.2.2/opus/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.1)
++cmake_minimum_required(VERSION 3.5)
+ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+ 
+ include(OpusPackageVersion)
