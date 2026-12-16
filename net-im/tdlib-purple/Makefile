@@ -1,5 +1,5 @@
 PORTNAME=	tdlib-purple
-DISTVERSION=	0.9.7
+DISTVERSION=	0.9.8
 CATEGORIES=	net-im devel
 MASTER_SITES=	https://github.com/UnitedMarsupials/${PORTNAME}/releases/download/v${DISTVERSION}/
 
