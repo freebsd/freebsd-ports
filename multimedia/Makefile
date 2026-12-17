@@ -76,6 +76,7 @@
     SUBDIR += go2tv
     SUBDIR += gpac
     SUBDIR += gpodder
+    SUBDIR += gpu-screen-recorder
     SUBDIR += graft
     SUBDIR += gst123
     SUBDIR += gstreamer1
