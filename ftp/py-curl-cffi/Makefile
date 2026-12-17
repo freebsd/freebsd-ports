@@ -1,5 +1,5 @@
 PORTNAME=	curl-cffi
-PORTVERSION=	0.17.0
+PORTVERSION=	0.17.1
 CATEGORIES=	ftp python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -52,6 +52,6 @@ TEST_ARGS=	--disable-plugin-autoload -p pytest_asyncio.plugin -p pytest_trio.plu
 post-install:
 	@${FIND} ${STAGEDIR}${PYTHON_SITELIBDIR} -name '*.so' -exec ${STRIP_CMD} {} +
 
-# tests as of 0.17.0: 783 passed, 19 skipped, 10 warnings in 25.16s (presence of py312-orjson causes another 1 test to fail)
+# tests as of 0.17.1: 29 failed, 790 passed, 19 skipped, 10 warnings in 30.24s (28 tests fail because curl-impersonate 2.3.2 does not support chrome154; test_json_bytes_bom_parse fails when py312-orjson is present)
 
 .include <bsd.port.mk>
