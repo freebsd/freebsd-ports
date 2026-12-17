@@ -45,3 +45,4 @@ share/man/man3/FCGI_Accept.3.gz
 share/man/man3/FCGI_Finish.3.gz
 share/man/man3/FCGI_SetExitStatus.3.gz
 share/man/man3/FCGI_StartFilterData.3.gz
+share/man/man3/FCGI_printf.3.gz

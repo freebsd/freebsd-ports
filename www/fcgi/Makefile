@@ -1,6 +1,5 @@
 PORTNAME=	fcgi
-DISTVERSION=	2.4.7
-PORTREVISION=	1
+DISTVERSION=	2.4.11
 CATEGORIES=	www
 PKGNAMESUFFIX=	-devkit
 
@@ -10,7 +9,7 @@ WWW=		https://fastcgi-archives.github.io/
 
 LICENSE=	Open_Market_FastCGI_license
 LICENSE_NAME=	Open Market FastCGI license
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE_FILE=	${WRKSRC}/LICENSE.md
 LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 USES=		autoreconf cpe libtool pathfix
@@ -27,8 +26,6 @@ OPTIONS_DEFINE=	DOCS
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libfcgi.so \
 		${STAGEDIR}${PREFIX}/lib/libfcgi++.so
-	${INSTALL_MAN} ${WRKSRC}/doc/*.1 ${STAGEDIR}${PREFIX}/share/man/man1
-	${INSTALL_MAN} ${WRKSRC}/doc/*.3 ${STAGEDIR}${PREFIX}/share/man/man3
 
 post-install-DOCS-on:
 	(cd ${WRKSRC}/doc && \
