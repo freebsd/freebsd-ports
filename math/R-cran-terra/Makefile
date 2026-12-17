@@ -1,5 +1,5 @@
 PORTNAME=	terra
-DISTVERSION=	1.9-60
+DISTVERSION=	1.9-67
 CATEGORIES=	math
 DISTNAME=	${PORTNAME}_${DISTVERSION}
 
@@ -12,8 +12,7 @@ LICENSE=	GPLv3+
 LIB_DEPENDS=	libgdal.so:graphics/gdal \
 		libgeos_c.so:graphics/geos \
 		libproj.so:graphics/proj
-CRAN_DEPENDS=	R-cran-Rcpp>0:devel/R-cran-Rcpp
-RUN_DEPENDS=	${CRAN_DEPENDS}
+RUN_DEPENDS=	R-cran-Rcpp>0:devel/R-cran-Rcpp
 TEST_DEPENDS=	R-cran-deldir>0:math/R-cran-deldir \
 		R-cran-ncdf4>0:math/R-cran-ncdf4
 
