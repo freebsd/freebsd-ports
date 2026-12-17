@@ -12,5 +12,3 @@ terminal without taking it over, records resumable sessions, and offers an
 inspectable transcript view. One-shot mode (-p) keeps stdout clean for
 scripting. hax composes with other Unix tools through subprocesses instead of
 plugins, and follows XDG paths for its configuration and session files.
-
-Optionally install textproc/fzf to enable interactive @file completion.

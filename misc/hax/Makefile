@@ -1,6 +1,7 @@
 PORTNAME=	hax
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.7.0
+PORTREVISION=	1
 CATEGORIES=	misc devel
 
 MAINTAINER=	eac@ewencrawford.com
@@ -14,17 +15,21 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libjansson.so:devel/jansson
 TEST_DEPENDS=	tmux:sysutils/tmux
 
-USES=		meson pkgconfig python:build
+USES=		meson pkgconfig
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	OleksandrChekhovskyi
-
-BINARY_ALIAS=	python3=${PYTHON_CMD}
 
 PLIST_FILES=	bin/hax \
 		share/man/man1/hax.1.gz \
 		share/man/man5/hax-config.5.gz \
 		share/man/man5/hax-sessions.5.gz \
 		share/man/man7/hax-providers.7.gz
+
+OPTIONS_DEFINE=		FZF
+OPTIONS_DEFAULT=	FZF
+
+FZF_DESC=		Enable interactive @file completion via fzf
+FZF_RUN_DEPENDS=	fzf:textproc/fzf
 
 .include <bsd.port.mk>
