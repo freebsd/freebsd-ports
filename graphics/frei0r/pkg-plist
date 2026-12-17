@@ -5,6 +5,7 @@ include/frei0r/cairo.h
 include/frei0r/cfc.h
 include/frei0r/colorspace.h
 include/frei0r/math.h
+include/frei0r/rgba.h
 lib/frei0r-1/3dflippo.so
 lib/frei0r-1/3dperspective.so
 lib/frei0r-1/B.so
