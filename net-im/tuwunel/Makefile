@@ -1,7 +1,6 @@
 PORTNAME=	tuwunel
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.1.0
-PORTREVISION=	1
+DISTVERSION=	2.1.1
 CATEGORIES=	net-im
 
 MAINTAINER=	joneum@FreeBSD.org
@@ -24,7 +23,7 @@ GH_ACCOUNT=	matrix-construct
 GH_TUPLE=	matrix-construct:rocksdb:${ROCKSDB_HASH}:rocksdb \
 		matrix-construct:jemalloc:${JEMALLOC_HASH}:jemalloc
 
-ROCKSDB_HASH=	d8a89161c6a53e79d61694289d2b78be36e6ca12
+ROCKSDB_HASH=	f7f884feff406a7258f061a65572153bcdb8b76d
 JEMALLOC_HASH=	ee054313a33bef077b946fe744adae423b1a1b4f
 
 RUST_ROCKSDB_SRC=	${WRKDIR}/rust-rocksdb-${CARGO_CRATES:M*rust-rocksdb@git*:C/.*rev=([0-9a-f]+).*/\1/}
@@ -71,12 +70,6 @@ PLIST_FILES=	bin/tuwunel \
 		"@sample(root,${GROUPS},0640) etc/${PORTNAME}/${PORTNAME}.toml.sample" \
 		"@dir(${USERS},${GROUPS},0750) /var/db/${PORTNAME}"
 
-.include <bsd.port.pre.mk>
-
-.if ${ARCH:Mpowerpc64*}
-EXTRA_PATCHES=	${PATCHDIR}/extra-patch-rust-rocksdb_librocksdb-sys_rocksdb_utilities_fault__injection__fs.h
-.endif
-
 post-extract:
 	@${RMDIR} ${RUST_ROCKSDB_SRC}/librocksdb-sys/rocksdb
 	@${MV} ${WRKDIR}/rocksdb-${ROCKSDB_HASH} \
@@ -94,4 +87,4 @@ post-install:
 	${INSTALL_DATA} ${WRKSRC}/${PORTNAME}-example.toml \
 		${STAGEDIR}${ETCDIR}/${PORTNAME}.toml.sample
 
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>
