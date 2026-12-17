@@ -16,7 +16,11 @@ BUILD_DEPENDS=	${PY_SETUPTOOLS} \
 USES=		python
 USE_GITHUB=	yes
 GH_ACCOUNT=	jtesta
-USE_PYTHON=	autoplist pep517
+USE_PYTHON=	autoplist pep517 pytest
+
+TEST_ENV=	PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
+
+NO_ARCH=	yes
 
 PLIST_FILES=	share/man/man1/ssh-audit.1.gz
 
