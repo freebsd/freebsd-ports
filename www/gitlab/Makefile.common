@@ -1,4 +1,4 @@
-GITLAB_VERSION=		19.6.3
+GITLAB_VERSION=		19.6.4
 GITLAB_PORTREVISION=	5	# decrease this only if GITLAB_KAS_GRPC_VERSION is upgraded
 
 # Git version gitaly should use (from gitlab mirror)
