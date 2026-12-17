@@ -44,8 +44,15 @@ ERROR+=			"Invalid Linux distribution: ${linux_ARGS}"
 
 .  ifndef ONLY_FOR_ARCHS
 .    if ${linux_ARGS} == rl9
+# Rocky Linux packages exist for powerpc64le as well, but ports installing
+# other Linux binaries have to list that architecture themselves.
+.      ifdef USE_LINUX_RPM
+ONLY_FOR_ARCHS=		aarch64 amd64 powerpc64le
+ONLY_FOR_ARCHS_REASON=	Rocky Linux compatibility is only available on aarch64, amd64 and powerpc64le
+.      else
 ONLY_FOR_ARCHS=		aarch64 amd64
-ONLY_FOR_ARCHS_REASON=	Rocky Linux compatibility is only available on aarch64 and amd64
+ONLY_FOR_ARCHS_REASON=	Linux binaries are assumed to be available for aarch64 and amd64 only
+.      endif
 .    else
 ONLY_FOR_ARCHS=		aarch64 amd64 i386
 ONLY_FOR_ARCHS_REASON=	CentOS Linux compatibility is only available on aarch64, amd64 and i386
@@ -257,6 +264,9 @@ MASTER_SITE_SUBDIR+=	${LINUX_DIST_VER}/BaseOS/aarch64/os/Packages/:DEFAULT,aarch
 			${LINUX_DIST_VER}/CRB/aarch64/os/Packages/:DEFAULT,aarch64 \
 			${LINUX_DIST_VER}/AppStream/x86_64/os/Packages/:DEFAULT,amd64 \
 			${LINUX_DIST_VER}/CRB/x86_64/os/Packages/:DEFAULT,amd64 \
+			${LINUX_DIST_VER}/BaseOS/ppc64le/os/Packages/:DEFAULT,powerpc64le \
+			${LINUX_DIST_VER}/AppStream/ppc64le/os/Packages/:DEFAULT,powerpc64le \
+			${LINUX_DIST_VER}/CRB/ppc64le/os/Packages/:DEFAULT,powerpc64le \
 			${LINUX_DIST_VER}/BaseOS/source/tree/Packages/:SOURCE \
 			${LINUX_DIST_VER}/AppStream/source/tree/Packages/:SOURCE \
 			${LINUX_DIST_VER}/CRB/source/tree/Packages/:SOURCE
@@ -270,6 +280,7 @@ EXTRACT_SUFX_aarch64?=	.aarch64${EXTRACT_SUFX}
 EXTRACT_SUFX_amd64?=	.x86_64${EXTRACT_SUFX}
 EXTRACT_SUFX_i386?=	.i686${EXTRACT_SUFX}
 EXTRACT_SUFX_noarch?=	.noarch${EXTRACT_SUFX}
+EXTRACT_SUFX_powerpc64le?=	.ppc64le${EXTRACT_SUFX}
 SRC_SUFX?=		.src${EXTRACT_SUFX}
 
 NO_BUILD=		yes
@@ -336,6 +347,14 @@ DISTFILES_i386?=	${LIB_DISTNAMES:S/$/${EXTRACT_SUFX_i386}:amd64,i386/} \
 			${BIN_DISTNAMES:S/$/${EXTRACT_SUFX_i386}:i386/} \
 			${SHARE_DISTNAMES:S/$/${EXTRACT_SUFX_noarch}/}
 .    endif
+.    if ${linux_ARGS} == rl9 \
+ && !(defined(ONLY_FOR_ARCHS) && empty(ONLY_FOR_ARCHS:Mpowerpc64le)) \
+ && empty(NOT_FOR_ARCHS:Mpowerpc64le)
+DISTFILES_powerpc64le?=	${LIB_DISTNAMES:S/$/${EXTRACT_SUFX_powerpc64le}:powerpc64le/} \
+			${BIN_DISTNAMES:S/$/${EXTRACT_SUFX_powerpc64le}:powerpc64le/} \
+			${SHARE_DISTNAMES:S/$/${EXTRACT_SUFX_noarch}/} \
+			${LIB_DISTNAMES_powerpc64le:S/$/${EXTRACT_SUFX_powerpc64le}:powerpc64le/}
+.    endif
 SRC_DISTFILES?=		${DISTNAME}${SRC_SUFX}:SOURCE
 .    if ${linux_ARGS} == rl9
 SRC_DISTFILES:=		${SRC_DISTFILES:@i@${i:C/^([A-Za-z0-9]).*/\1/:tl}/${i}@}
@@ -349,7 +368,13 @@ EXTRACT_AFTER_ARGS=	| ${TAR} xf - --no-same-owner --no-same-permissions
 .    endif
 
 .    if ${USE_LINUX_RPM} != noarch
+# Like aarch64, powerpc64le has no 32-bit compatibility libraries, so the
+# two usually install the same set of files.
+.      if ${ARCH} == powerpc64le && !exists(${PKGDIR}/pkg-plist.${ARCH})
+PLIST?=			${PKGDIR}/pkg-plist.aarch64
+.      else
 PLIST?=			${PKGDIR}/pkg-plist.${ARCH}
+.      endif
 .    endif
 
 .    if !target(do-install)
@@ -380,11 +405,16 @@ DISTFILES_amd64?=	${DISTNAME_amd64}${EXTRACT_SUFX}
 .  ifdef DISTNAME_i386
 DISTFILES_i386?=	${DISTNAME_i386}${EXTRACT_SUFX}
 .  endif
+.  ifdef DISTNAME_powerpc64le
+DISTFILES_powerpc64le?=	${DISTNAME_powerpc64le}${EXTRACT_SUFX}
+.  endif
 
 .  ifndef DISTFILES
-.    ifdef DISTFILES_aarch64 || DISTFILES_amd64 || DISTFILES_i386
+.    ifdef DISTFILES_aarch64 || DISTFILES_amd64 || DISTFILES_i386 || \
+   DISTFILES_powerpc64le
 .      if make(makesum)
-_ALL_DISTFILES=		${DISTFILES_aarch64} ${DISTFILES_amd64} ${DISTFILES_i386}
+_ALL_DISTFILES=		${DISTFILES_aarch64} ${DISTFILES_amd64} ${DISTFILES_i386} \
+			${DISTFILES_powerpc64le}
 DISTFILES=		${_ALL_DISTFILES:O:u}
 .      else
 DISTFILES=		${DISTFILES_${ARCH}}

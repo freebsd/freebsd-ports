@@ -1,10 +1,14 @@
-TIMESTAMP = 1783867447
+TIMESTAMP = 1796070395
 SHA256 (rocky/g/gnupg2-2.3.3-5.el9_7.aarch64.rpm) = 5604b27f0041c3680f3438819a411911eaf39da2e1a02c6bd0b8afb55990df89
 SIZE (rocky/g/gnupg2-2.3.3-5.el9_7.aarch64.rpm) = 2566579
+SHA256 (rocky/g/gnupg2-2.3.3-5.el9_7.ppc64le.rpm) = da14fb5dfc5fdce0fc130e560aa81ac21ff3271e8163cc42bcbedaf02d1b0836
+SIZE (rocky/g/gnupg2-2.3.3-5.el9_7.ppc64le.rpm) = 2755964
 SHA256 (rocky/g/gnupg2-2.3.3-5.el9_7.x86_64.rpm) = 47ecef51db73418e387d06247eb44e440f62d65e193673f3d2712d73bc569fa4
 SIZE (rocky/g/gnupg2-2.3.3-5.el9_7.x86_64.rpm) = 2595599
 SHA256 (rocky/g/gnupg2-smime-2.3.3-5.el9_7.aarch64.rpm) = 44a0ced0ac810a21e1642c0e9cf61e1bcc23146d78a03c49390223a7a31cef9a
 SIZE (rocky/g/gnupg2-smime-2.3.3-5.el9_7.aarch64.rpm) = 238791
+SHA256 (rocky/g/gnupg2-smime-2.3.3-5.el9_7.ppc64le.rpm) = 0a845dcc1c31f2ea40611125dfc5b16c968799e262e77cd71f790230406972d6
+SIZE (rocky/g/gnupg2-smime-2.3.3-5.el9_7.ppc64le.rpm) = 270031
 SHA256 (rocky/g/gnupg2-smime-2.3.3-5.el9_7.x86_64.rpm) = 9d5c90deab7c6e96a8bcdea93610bc4c1128e6de40b405f728e425ccee40f6d1
 SIZE (rocky/g/gnupg2-smime-2.3.3-5.el9_7.x86_64.rpm) = 245843
 SHA256 (rocky/g/gnupg2-2.3.3-5.el9_7.src.rpm) = 39e5712ecccc7c6c6e716f47ddbbfdf1e59b75dc091f0e80d5087d67d87622ab

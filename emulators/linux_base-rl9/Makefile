@@ -203,7 +203,7 @@ REMOVE_FILES=	bin/chfn bin/chsh bin/findmnt bin/login bin/lsblk bin/lscpu \
 
 PLIST_SUB+=	NEWGLIBC=""
 
-.if ${ARCH} == aarch64 || ${ARCH} == amd64
+.if ${ARCH} == aarch64 || ${ARCH} == amd64 || ${ARCH} == powerpc64le
 SYSCTLMIB=	kern.features.linux64
 .else
 SYSCTLMIB=	compat.linux.osrelease
@@ -222,7 +222,7 @@ post-extract:
 		${EXTRACT_AFTER_ARGS})
 .if ${ARCH} == i386
 	@${CHMOD} u+w ${WRKSRC}/usr/lib/pm-utils
-.elif ${ARCH} == aarch64 || ${ARCH} == amd64
+.elif ${ARCH} == aarch64 || ${ARCH} == amd64 || ${ARCH} == powerpc64le
 	@${CHMOD} u+w ${WRKSRC}/usr/lib64/pm-utils
 .endif
 
@@ -232,6 +232,8 @@ post-patch:
 	@${FIND} ${WRKSRC}/usr -type d -empty -not -path '*/lib*/gio/*' -delete
 .if ${ARCH} == aarch64
 	${BRANDELF} -t Linux ${WRKSRC}/usr/lib/ld-linux-*
+.elif ${ARCH} == powerpc64le
+	${BRANDELF} -t Linux ${WRKSRC}/usr/lib64/ld64.so.2
 .else
 	${BRANDELF} -t Linux ${WRKSRC}/usr/lib64/ld-linux-*.so.2
 .endif

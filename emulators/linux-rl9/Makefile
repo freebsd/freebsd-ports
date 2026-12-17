@@ -8,6 +8,8 @@ WWW=		https://rockylinux.org
 
 LICENSE=	BSD2CLAUSE
 
+ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64le
+
 USES=		linux:rl9 metaport
 USE_LINUX=	alsalib alsa-lib-devel alsa-plugins-oss alsa-plugins-pulseaudio \
 		at-spi2-atk at-spi2-core atk avahi-libs \

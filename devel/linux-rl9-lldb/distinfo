@@ -1,11 +1,15 @@
-TIMESTAMP = 1795005689
+TIMESTAMP = 1796070395
 SHA256 (rocky/l/lldb-22.1.8-1.el9.aarch64.rpm) = 35f33938a508bd513a749bb62ce15ce21bae0e99f77ee8c75c895316d6b99a15
 SIZE (rocky/l/lldb-22.1.8-1.el9.aarch64.rpm) = 7169366
+SHA256 (rocky/l/lldb-22.1.8-1.el9.ppc64le.rpm) = cfda31b4711489228e1a31c4e5ff86ee732905ad6af6934fc4380f51e571be71
+SIZE (rocky/l/lldb-22.1.8-1.el9.ppc64le.rpm) = 7525721
 SHA256 (rocky/l/lldb-22.1.8-1.el9.x86_64.rpm) = 07a83f938805f40fd7fa87815731faca97939889851094561f59ca981d34dce3
 SIZE (rocky/l/lldb-22.1.8-1.el9.x86_64.rpm) = 7294756
 SHA256 (rocky/l/lldb-devel-22.1.8-1.el9.aarch64.rpm) = 239d8c24b0fa1ce23d823e98275a7dc576cf98aee79211f29293a1ee862dc056
 SIZE (rocky/l/lldb-devel-22.1.8-1.el9.aarch64.rpm) = 1125818
 SHA256 (rocky/l/lldb-devel-22.1.8-1.el9.i686.rpm) = f172f567ad6184f140346d8d1a9c89cac80ab62c14022e3d392d8344421fcde2
 SIZE (rocky/l/lldb-devel-22.1.8-1.el9.i686.rpm) = 1154774
+SHA256 (rocky/l/lldb-devel-22.1.8-1.el9.ppc64le.rpm) = 866bd4470197fbb0ef137bd51ba18279a5d4ea8423033a8d48686ef8f186b04e
+SIZE (rocky/l/lldb-devel-22.1.8-1.el9.ppc64le.rpm) = 1158752
 SHA256 (rocky/l/lldb-devel-22.1.8-1.el9.x86_64.rpm) = 4addae6f488507ffe976a37b6e70dfcec3a6b986dd30ef9e9c4af52182927b4b
 SIZE (rocky/l/lldb-devel-22.1.8-1.el9.x86_64.rpm) = 1129834

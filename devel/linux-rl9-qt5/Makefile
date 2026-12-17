@@ -9,6 +9,8 @@ WWW=		https://www.qt.io/
 
 LICENSE=	BSD2CLAUSE
 
+ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64le
+
 USES=		linux:rl9 metaport
 USE_LINUX=	qt3d qtbase qtconnectivity qtdeclarative qtgraphicaleffects \
 		qtimageformats qtmultimedia qtquickcontrols qtscript qtsensors \

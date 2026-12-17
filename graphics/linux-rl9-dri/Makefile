@@ -42,7 +42,7 @@ post-install:
 	${LN} -sf libGLX_mesa.so.0 \
 		${STAGEDIR}${PREFIX}/usr/lib/libGLX_system.so.0
 .endif
-.if ${ARCH} == aarch64 || ${ARCH} == amd64
+.if ${ARCH} == aarch64 || ${ARCH} == amd64 || ${ARCH} == powerpc64le
 	${LN} -sf libGLX_mesa.so.0 \
 		${STAGEDIR}${PREFIX}/usr/lib64/libGLX_system.so.0
 .endif

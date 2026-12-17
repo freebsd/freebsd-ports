@@ -1,6 +1,8 @@
-TIMESTAMP = 1797357843
+TIMESTAMP = 1797528122
 SHA256 (rocky/f/ffmpeg-libs-7.1.6-1.el9.aarch64.rpm) = c0235e77c88110535831171d7968a0a285e8774fe76a3cf321158ffdaa5310d5
 SIZE (rocky/f/ffmpeg-libs-7.1.6-1.el9.aarch64.rpm) = 8513507
+SHA256 (rocky/f/ffmpeg-libs-7.1.6-1.el9.ppc64le.rpm) = e96543f574796d9d1ac69fd036568a1e22377e71eb6097a40e44c16d498c99b9
+SIZE (rocky/f/ffmpeg-libs-7.1.6-1.el9.ppc64le.rpm) = 9186246
 SHA256 (rocky/f/ffmpeg-libs-7.1.6-1.el9.x86_64.rpm) = 4a1f8c4e9e5a61028fd780b1ba16a4f25828797bbeac324abcc80eb9fda81dfc
 SIZE (rocky/f/ffmpeg-libs-7.1.6-1.el9.x86_64.rpm) = 8867693
 SHA256 (rocky/f/ffmpeg-7.1.6-1.el9.src.rpm) = fce9657fed846669042e1b5c2cf8693331d84c312c69f4fe896416d6d1a13da3

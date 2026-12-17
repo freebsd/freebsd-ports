@@ -43,6 +43,7 @@ LIB_DISTNAMES=	binutils-devel-${BUVERSION} \
 LIB_DISTNAMES_aarch64=	k/kernel-headers-${KERNELVERSION}
 LIB_DISTNAMES_amd64=	g/glibc-headers-${GLIBCVERSION} \
 			k/kernel-headers-${KERNELVERSION}
+LIB_DISTNAMES_powerpc64le=	k/kernel-headers-${KERNELVERSION}
 
 SRC_DISTFILES=	binutils-${BUVERSION}${SRC_SUFX}:SOURCE \
 		glibc-${GLIBCVERSION}${SRC_SUFX}:SOURCE \
@@ -70,6 +71,9 @@ post-install:
 .if ${ARCH} == aarch64
 	${LN} -sfh ../../../../lib64/libgcc_s.so.1 \
 	${STAGEDIR}${PREFIX}/usr/lib/gcc/aarch64-redhat-linux/11/libgcc_s.so
+.elif ${ARCH} == powerpc64le
+	${LN} -sfh ../../../../lib64/libgcc_s.so.1 \
+	${STAGEDIR}${PREFIX}/usr/lib/gcc/ppc64le-redhat-linux/11/libgcc_s.so
 .elif ${ARCH} == amd64
 	${LN} -sfh ../../../../lib64/libgcc_s.so.1 \
 	${STAGEDIR}${PREFIX}/usr/lib/gcc/x86_64-redhat-linux/11/libgcc_s.so

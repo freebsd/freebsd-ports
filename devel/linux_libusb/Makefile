@@ -10,7 +10,7 @@ WWW=		https://github.com/hselasky/linux_libusb
 
 LICENSE=	BSD2CLAUSE
 
-ONLY_FOR_ARCHS=	aarch64 amd64
+ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64le
 
 FLAVORS=		c7 rl9
 FLAVOR?=		c7
@@ -29,6 +29,7 @@ GH_ACCOUNT=	hselasky
 LIBDIR_aarch64=	lib64
 LIBDIR_amd64=	lib64
 LIBDIR_i386=	lib
+LIBDIR_powerpc64le=	lib64
 PLIST_FILES=	usr/${LIBDIR_${ARCH}}/libusb.so.3 \
 		usr/${LIBDIR_${ARCH}}/libusb-0.1.so.4 \
 		usr/${LIBDIR_${ARCH}}/libusb-1.0.so.0
@@ -48,7 +49,7 @@ MAKE_ENV+=	LDADD="-lrt"
 MAKE_ARGS+=	NO_WDATE_TIME=yes
 
 .if ${FLAVOR} == c7
-ONLY_FOR_ARCHS+=	i386
+ONLY_FOR_ARCHS:=	${ONLY_FOR_ARCHS:Npowerpc64le} i386
 .  if ${ARCH} == amd64
 PLIST_FILES+=	usr/lib/libusb.so.3 \
 		usr/lib/libusb-0.1.so.4 \

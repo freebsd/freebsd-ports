@@ -1,8 +1,10 @@
-TIMESTAMP = 1795004543
+TIMESTAMP = 1796070395
 SHA256 (rocky/s/systemd-libs-252-79.el9_9.rocky.0.1.aarch64.rpm) = 47770f4fa6c60a57b4529c01195146f3e801df3990925d422806b4166684b917
 SIZE (rocky/s/systemd-libs-252-79.el9_9.rocky.0.1.aarch64.rpm) = 621458
 SHA256 (rocky/s/systemd-libs-252-79.el9_9.rocky.0.1.i686.rpm) = 751d9bbaab4ca5eab39b6b1f58507842a7334643e36feda563effbb97d1b98aa
 SIZE (rocky/s/systemd-libs-252-79.el9_9.rocky.0.1.i686.rpm) = 683804
+SHA256 (rocky/s/systemd-libs-252-79.el9_9.rocky.0.1.ppc64le.rpm) = e5af0db4f2424028a9bc473dced4e47588960126c7735d5e162f1f4719481133
+SIZE (rocky/s/systemd-libs-252-79.el9_9.rocky.0.1.ppc64le.rpm) = 686890
 SHA256 (rocky/s/systemd-libs-252-79.el9_9.rocky.0.1.x86_64.rpm) = fe62c8528f37719e1abb2caf7c1440019d0137444b8183f096ea1ea66ebe1142
 SIZE (rocky/s/systemd-libs-252-79.el9_9.rocky.0.1.x86_64.rpm) = 654784
 SHA256 (rocky/s/systemd-252-79.el9_9.rocky.0.1.src.rpm) = fd83e23b5a39c0cbd7ef9f96ae2aec4b555672922ea352fd9dc26546b5505448
