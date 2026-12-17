@@ -18,7 +18,7 @@ BUILD_DEPENDS=	p5-GD>=0:graphics/p5-GD \
 
 RUN_DEPENDS:=	${BUILD_DEPENDS}
 
-USES=		cpe gmake libtool perl5 uidfix
+USES=		cpe libtool perl5 uidfix
 CPE_VENDOR=	isc
 USE_RC_SUBR=	innd nnrpd
 
@@ -65,6 +65,7 @@ CONFIG_FILES+=	actsync.cfg actsync.ign buffindexed.conf control.ctl \
 SITE_RULES=	rules.mk.in
 PLIST_SUB+=	SNAPSHOT=""
 .else
+USES+=		gmake
 SITE_RULES=	Makefile
 PLIST_SUB+=	SNAPSHOT="@comment "
 .endif
@@ -94,7 +95,7 @@ KEYWORDS_DESC=		Automatic keyword generation support
 LARGE_FILES_DESC=	Support for files larger than 2GB
 OPENSSL_DESC=		Enable OpenSSL (for NNTP over TLS/SSL support)
 PYTHON_DESC=		Enable support for embedded Python
-SASL_DESC=		Enable SASL (for imapfeed authentication)
+SASL_DESC?=		Enable SASL authentication in nnrpd and imapfeed
 SETGID_INEWS_DESC=	Enable posting articles locally for all users
 SQLITE_DESC=		Enable SQLite (for ovsqlite overview method)
 TAGGED_HASH_DESC=	Use tagged hash table for history
