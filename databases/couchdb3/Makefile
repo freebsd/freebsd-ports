@@ -1,6 +1,5 @@
 PORTNAME=	couchdb3
-DISTVERSION=	3.5.3
-PORTREVISION=	3
+DISTVERSION=	3.5.4
 CATEGORIES=	databases
 MASTER_SITES=	APACHE/couchdb/source/${DISTVERSION}
 DISTNAME=	apache-couchdb-${DISTVERSION}
@@ -44,23 +43,15 @@ SUB_LIST=	APPDIR=${_APPDIR} \
 		RELDIR=${_RELDIR} \
 		WWWDIR=${WWWDIR}
 
-_ERL_LIBDIR=	${LOCALBASE}/lib/erlang${_ERLVER}
-_OTP_APPS=	asn1 compiler crypto inets kernel os_mon public_key \
-		runtime_tools sasl ssl stdlib syntax_tools xmerl
-
 USERS=		couchdb
 GROUPS=		couchdb
 
-PLIST_SUB=	VERSION=${DISTVERSION} \
-		ERTS_VER=${:!cd ${_ERL_LIBDIR} 2>/dev/null && \
-			${ECHO_CMD} erts-* || ${TRUE}!:S/erts-//}
-# erts and the OTP applications below are copied into the release from
-# lang/erlang-runtime${_ERLVER}; resolve their versions at plist time so
-# an OTP update does not require touching pkg-plist.
-.for _app in ${_OTP_APPS}
-PLIST_SUB+=	${_app:tu}_VER=${:!cd ${_ERL_LIBDIR}/lib 2>/dev/null && \
-			${ECHO_CMD} ${_app}-* || ${TRUE}!:S/${_app}-//}
-.endfor
+PLIST_FILES=	share/man/man1/apachecouchdb.1.gz \
+		"@dir(couchdb,couchdb,750) /var/db/${PORTNAME}" \
+		"@dir(couchdb,couchdb,750) /var/log/${PORTNAME}" \
+		"@dir(couchdb,couchdb,750) /var/run/${PORTNAME}" \
+		"@sample(couchdb,couchdb,640) ${ETCDIR}/local.ini.sample" \
+		"@sample(couchdb,couchdb,640) ${ETCDIR}/vm.args.sample"
 
 OPTIONS_DEFINE=	DOCS
 OPTIONS_SUB=	yes
@@ -132,6 +123,8 @@ do-install:
 		${WRKSRC}/rel/couchdb/var
 	(cd ${WRKSRC}/rel/couchdb && \
 		${COPYTREE_SHARE} . ${STAGEDIR}${_APPDIR})
+# these empty dirs are created at runtime by couchdb; do not ship them
+	${FIND} ${STAGEDIR}${_APPDIR}/lib/couch-*/priv -type d -empty -delete
 # strip binaries, and mark as executable, along with scripts
 # -- this was not as straightforward as it could have been
 	${FIND} ${STAGEDIR}${_APPDIR} -type f -name 'couchjs*' -exec ${STRIP_CMD} \
@@ -154,6 +147,14 @@ post-install:
 	${MKDIR} ${STAGEDIR}${_DBDIR} \
 		${STAGEDIR}${_LOGDIR} \
 		${STAGEDIR}${_RUNDIR}
+
+post-stage:
+# build the packing list from the staged tree so a version bump never
+# leaves a stale pkg-plist. runs after do-install and every option's
+# post-install-<opt>-on, so DOCS are included. paths are relative to ${PREFIX}.
+	@(cd ${STAGEDIR}${PREFIX} && \
+		${FIND} libexec/${PORTNAME} www/${PORTNAME} -type f) \
+		| ${SORT} >> ${TMPPLIST}
 
 post-install-DOCS-on:
 	(cd ${WRKSRC}/share/docs/html && \
