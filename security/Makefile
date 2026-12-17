@@ -393,6 +393,7 @@
     SUBDIR += metasploit
     SUBDIR += mhash
     SUBDIR += mindterm-binary
+    SUBDIR += minica
     SUBDIR += minisign
     SUBDIR += mkcacerts
     SUBDIR += mkcert

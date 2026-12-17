@@ -1,0 +1,7 @@
+minica is a small certificate authority for setups in which the operator of
+the CA also runs every host that uses one of its certificates, such as test
+and development machines.
+
+The first run creates a root key and certificate in the current directory.
+Every further run issues a key and a certificate for the given domain names
+or IP addresses, signed by that root.
