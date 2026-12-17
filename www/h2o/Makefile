@@ -1,5 +1,5 @@
 PORTNAME=	h2o
-DISTVERSION=	20261120
+DISTVERSION=	20261217
 CATEGORIES=	www
 
 MAINTAINER=	dch@FreeBSD.org
@@ -20,7 +20,7 @@ LIB_DEPENDS=	libbrotlidec.so:archivers/brotli \
 USES=		cmake compiler:c11 cpe pathfix perl5 pkgconfig shebangfix ssl
 CPE_VENDOR=	dena
 USE_GITHUB=	yes
-GH_TAGNAME=	99bf2c304c9ab3f8d749334b1f39708d377d1621
+GH_TAGNAME=	0272e6409b2d0fa5d1d135ae2983a1a729a92188
 USE_LDCONFIG=	YES
 USE_RC_SUBR=	${PORTNAME}
 
