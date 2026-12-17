@@ -1,3 +1,88 @@
+  <vuln vid="c40669d2-f619-11f1-b614-df1af777a5b8">
+    <topic>Dolibarr -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>dolibarr</name>
+	<name>dolibarr23</name>
+	<range><lt>23.0.3</lt></range>
+      </package>
+      <package>
+	<name>dolibarr16</name>
+	<name>dolibarr17</name>
+	<name>dolibarr18</name>
+	<name>dolibarr19</name>
+	<name>dolibarr20</name>
+	<name>dolibarr21</name>
+	<name>dolibarr22</name>
+	<range><ge>0</ge></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>GitHub Security Advisories report:</p>
+	<blockquote cite="https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-5cfw-655w-vqp8">
+	  <p>A sandbox bypass in <code>dol_eval_standard()</code> allows an
+	    authenticated administrator to achieve Remote Code Execution (RCE)
+	    by creating a malicious computed extrafield.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-w5j3-8fcr-h87w">
+	  <p>An authenticated administrator can execute arbitrary operating
+	    system commands by injecting a malicious payload into the
+	    <code>MAIN_ODT_AS_PDF</code> configuration constant.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-v5fq-cf5m-vwv7">
+	  <p>A SQL Injection vulnerability exists in the Third Party (Company)
+	    update functionality of Dolibarr ERP/CRM.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-2mfj-r695-5h9r">
+	  <p>A Local File Inclusion (LFI) vulnerability has been discovered in
+	    the core AJAX endpoint <code>/core/ajax/selectobject.php</code>.
+	    By manipulating the <code>objectdesc</code> parameter and
+	    exploiting a fail-open logic flaw in the core access control
+	    function <code>restrictedArea()</code>, an authenticated user with
+	    no specific privileges can read the contents of arbitrary non-PHP
+	    files on the server (such as <code>.env</code>,
+	    <code>.htaccess</code>, configuration backups, or logs…).</p>
+	</blockquote>
+	<blockquote cite="https://github.com/advisories/GHSA-j2g9-rprv-hrhc">
+	  <p>In the Website module of Dolibarr ERP &amp; CRM 22.0.4 and below,
+	    the application uses blacklist-based filtering to restrict
+	    dangerous PHP functions related to system command execution. An
+	    authenticated user with permission to edit PHP content can bypass
+	    this filtering, resulting in full remote code execution with the
+	    ability to execute arbitrary operating system commands on the
+	    server.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/advisories/GHSA-rvwr-q5hj-wq7g">
+	  <p>A vulnerability was identified in Dolibarr ERP CRM up to 23.0.2.
+	    This affects the function _checkValForAPI of the file
+	    htdocs/expedition/class/expedition.class.php of the component
+	    Shipments API Endpoint. The manipulation of the argument fields
+	    leads to sql injection.</p>
+	</blockquote>
+	<p>Upstream supports only the last two major versions. The 16 to 22
+	  branches receive no fixes.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-5cfw-655w-vqp8</url>
+      <cvename>CVE-2026-23500</cvename>
+      <url>https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-w5j3-8fcr-h87w</url>
+      <cvename>CVE-2026-33944</cvename>
+      <url>https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-v5fq-cf5m-vwv7</url>
+      <cvename>CVE-2026-34036</cvename>
+      <url>https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-2mfj-r695-5h9r</url>
+      <cvename>CVE-2026-31019</cvename>
+      <url>https://github.com/advisories/GHSA-j2g9-rprv-hrhc</url>
+      <cvename>CVE-2026-7688</cvename>
+      <url>https://github.com/advisories/GHSA-rvwr-q5hj-wq7g</url>
+    </references>
+    <dates>
+      <discovery>2026-03-27</discovery>
+      <entry>2026-12-16</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="0b6cd704-f9da-11f1-b1b0-ace2d30de67a">
     <topic>SOGo -- multiple vulnerabilities</topic>
     <affects>
@@ -49,7 +134,7 @@
     </references>
     <dates>
       <discovery>2026-11-12</discovery>
-      <entry>2026-12-13</entry>
+      <entry>2026-12-16</entry>
     </dates>
   </vuln>
 
