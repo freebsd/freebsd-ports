@@ -13,6 +13,7 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+BROKEN=			Fails to build with CMake 4
 DEPRECATED=		Does not work with CMake 4
 EXPIRATION_DATE=	2027-01-30
 
