@@ -1,0 +1,19 @@
+--- pyproject.toml.orig	2026-12-14 20:21:18 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=77.0.3"]
++requires = ["setuptools>=61"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -8,8 +8,7 @@ requires-python = ">=3.11"
+ description = "PyData helpers for authenticating to Google APIs"
+ readme = {file = "README.rst", content-type = "text/x-rst"}
+ requires-python = ">=3.11"
+-license = "BSD-3-Clause"
+-license-files = ["LICENSE.txt"]
++license = {text = "BSD-3-Clause"}
+ authors = [{name = "The PyData Development Team", email = "pydata@googlegroups.com"}]
+ keywords = ["data"]
+ classifiers = [
