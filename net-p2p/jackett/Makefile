@@ -26,7 +26,7 @@ USE_RC_SUBR=	jackett
 USERS=		jackett
 GROUPS=		jackett
 
-DOTNET_ARCH=	${ARCH:S/amd64/x64/:S/aarch64/arm64/}
+DOTNET_ARCH=	${ARCH:S/amd64/x64/:S/aarch64/arm64/:S/powerpc64le/ppc64le/}
 DOTNET_NOWARN=	-p:NoWarn=1701%3B1702%3BASPDEPR005%3BASPDEPR008
 DOTNET_TFM=	net10.0
 
@@ -34,6 +34,14 @@ DOTNET_CMD=	${SETENV} HOME=${WRKDIR} ${LOCALBASE}/bin/dotnet
 
 .include "Makefile.nuget"
 .include "../../shells/powershell/nuget.mk"
+
+.include <bsd.port.options.mk>
+
+.if ${ARCH} == powerpc64le
+PLIST_SUB+=	CORECLR="@comment " MONO=
+.else
+PLIST_SUB+=	CORECLR= MONO="@comment "
+.endif
 
 post-patch:
 	${REINPLACE_CMD} "s/0.0.0/${DISTVERSION}/" \
