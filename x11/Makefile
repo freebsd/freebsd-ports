@@ -571,7 +571,6 @@
     SUBDIR += xascii
     SUBDIR += xauth
     SUBDIR += xautolock
-    SUBDIR += xautomation
     SUBDIR += xbacklight
     SUBDIR += xballoon
     SUBDIR += xbanish
