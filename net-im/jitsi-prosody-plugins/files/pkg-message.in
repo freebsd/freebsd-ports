@@ -1,0 +1,18 @@
+[
+{ type: upgrade
+  maximum_version: "2.0.10741_1"
+  message: <<EOM
+The deprecated Prosody modules mod_speakerstats, mod_av_moderation and
+mod_conference_duration_component have been removed upstream. If your
+%%LOCALBASE%%/etc/prosody/prosody.cfg.lua still uses them:
+
+- remove "speakerstats" and "av_moderation" from modules_enabled of the
+  main VirtualHost, and add "features_identity" there instead
+- remove the Component "conferenceduration.<domain>" with the module
+  "conference_duration_component"
+
+The speakerstats_component and av_moderation_component Components stay.
+See %%EXAMPLESDIR%%/prosody.cfg.lua for an example.
+EOM
+}
+]

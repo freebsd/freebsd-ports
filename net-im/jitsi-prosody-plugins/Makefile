@@ -1,6 +1,5 @@
 PORTNAME=	jitsi
-PORTVERSION=	2.0.10741
-PORTREVISION=	1
+DISTVERSION=	2.0.11509
 CATEGORIES=	net-im
 PKGNAMESUFFIX=	-prosody-plugins
 
@@ -23,7 +22,9 @@ NO_BUILD=	yes
 
 USE_GITHUB=	yes
 GH_PROJECT=	${PORTNAME}-meet
-GH_TAGNAME=	stable/jitsi-meet_10741
+GH_TAGNAME=	stable/jitsi-meet_11509
+
+SUB_FILES=	pkg-message
 
 INSTALLPATH=	${PREFIX}/lib/jitsi-prosody-plugins
 

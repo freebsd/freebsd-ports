@@ -1,5 +1,5 @@
-TIMESTAMP = 1773721953
-SHA256 (jitsi-videobridge-2.3-272-deps.tar.gz) = ae9e9c47968bfd70f5ec574a684ea9f77c4b42d5648d8d15a320939116141f42
-SIZE (jitsi-videobridge-2.3-272-deps.tar.gz) = 168946732
-SHA256 (jitsi-jitsi-videobridge-2.3-272-0360d04_GH0.tar.gz) = 14d215a1dc86255c5521690b9701954c17ef62d4b70fb1942307f5dea96d7927
-SIZE (jitsi-jitsi-videobridge-2.3-272-0360d04_GH0.tar.gz) = 62501517
+TIMESTAMP = 1797491559
+SHA256 (jitsi-videobridge-2.3-358-deps.tar.gz) = 28f366ec5f1f65efb6e70428cc07d1db8c78fa4b3f7edee4210f08fcf87a2fa3
+SIZE (jitsi-videobridge-2.3-358-deps.tar.gz) = 181121010
+SHA256 (jitsi-jitsi-videobridge-2.3-358-f8efaa7_GH0.tar.gz) = a99855f2d65893bd3a98e90507e6adfd0bdc57e21946e1068be4f0312bebb835
+SIZE (jitsi-jitsi-videobridge-2.3-358-f8efaa7_GH0.tar.gz) = 62731460

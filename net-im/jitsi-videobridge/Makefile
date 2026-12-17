@@ -1,6 +1,5 @@
 PORTNAME=	jitsi
-DISTVERSION=	2.3-272
-PORTREVISION=	3
+DISTVERSION=	2.3-358
 CATEGORIES=	net-im java
 PKGNAMESUFFIX=	-videobridge
 
@@ -8,17 +7,17 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	WebRTC compatible video router or SFU
 WWW=		https://jitsi.org/jitsi-videobridge
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 ONLY_FOR_ARCHS=	i386 amd64 powerpc64 powerpc64le
 
-BUILD_DEPENDS=	maven38>0:devel/maven38
+BUILD_DEPENDS=	maven39>0:devel/maven39
 RUN_DEPENDS=	${LOCALBASE}/bin/bash:shells/bash
 
 USES=		java
 USE_GITHUB=	yes
 GH_PROJECT=	${PORTNAME}${PKGNAMESUFFIX}
-GH_TAGNAME=	0360d04
+GH_TAGNAME=	f8efaa7
 JAVA_VERSION=	17
 
 DATADIR=	${JAVASHAREDIR}/${PORTNAME}${PKGNAMESUFFIX}-${PORTVERSION}
