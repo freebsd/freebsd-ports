@@ -1,8 +1,6 @@
 PORTNAME=	faro
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.1.10-27
-DISTVERSIONSUFFIX=	-g712546edc
-PORTREVISION=	1
+DISTVERSION=	0.2.1
 CATEGORIES=	net-im
 
 MAINTAINER=	dch@FreeBSD.org
@@ -26,13 +24,13 @@ GH_ACCOUNT=	harababurel
 
 CARGO_INSTALL_PATH=	crates/faro
 
-# presage still depends on whisperfish's libsignal-service-rs, which faro
-# replaces with harababurel's fork via [patch] in the workspace Cargo.toml.
-# Cargo cannot read the original manifest without network, so rewrite the
-# dependency to the fork rev faro itself pins.
+# presage depends on whisperfish's libsignal-service-rs, which faro replaces
+# with harababurel's fork via [patch] in the workspace Cargo.toml.  The build
+# cannot fetch the fork as a git source, so point the patch entry at the
+# vendored checkout the crates framework extracts for it.
 post-patch:
-	@${REINPLACE_CMD} -e 's|https://github.com/whisperfish/libsignal-service-rs", rev = "fae0679db1659bb2decb650fd07437c5dfd72f37|https://github.com/harababurel/libsignal-service-rs", rev = "0a50348fd485a96881fbf09b3271f49f27744d1c|' \
-		${WRKSRC_crate_presage}/presage/Cargo.toml
+	@${REINPLACE_CMD} -e 's|libsignal-service = { git = "https://github.com/harababurel/libsignal-service-rs", rev = "0a50348fd485a96881fbf09b3271f49f27744d1c" }|libsignal-service = { path = "${WRKSRC_crate_libsignal-service}" }|' \
+		${WRKSRC}/Cargo.toml
 
 post-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}
