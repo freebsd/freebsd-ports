@@ -1,3 +1,32 @@
+  <vuln vid="d8b57b00-f9f7-11f1-b557-2cf05da270f3">
+    <topic>Gitlab -- Vulnerability</topic>
+    <affects>
+<package>
+	<name>gitlab-ce</name>
+	<name>gitlab-ee</name>
+	<range><ge>19.6.0</ge><lt>19.6.4</lt></range>
+	<range><ge>19.5.0</ge><lt>19.5.11</lt></range>
+	<range><ge>18.7.0</ge><lt>19.4.13</lt></range>
+</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Gitlab reports:</p>
+	<blockquote cite="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/?nav=19.6.4">
+	  <p>CVE-2026-151084 (vulnerability in exiftool)</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-151084</cvename>
+      <url>https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/?nav=19.6.4</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-17</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="c40669d2-f619-11f1-b614-df1af777a5b8">
     <topic>Dolibarr -- multiple vulnerabilities</topic>
     <affects>
