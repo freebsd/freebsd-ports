@@ -45,18 +45,24 @@ EXTRAFONTS_DESC=	Fonts licensed under MS Windows license
 NEWVERDANA_DESC=	Install y2006 version of Verdana (broken bold N, W)
 
 CLEARTYPE_DISTFILES=	PowerPointViewer.exe:group3
+CLEARTYPE_EXTRACT_DEPENDS=	cabextract:archivers/cabextract
 EXTRAFONTS_DISTFILES=	IELPKTH.CAB:group2
 
 .include <bsd.port.options.mk>
 
-# ppviewer.cab is unpacked to a file rather than piped into a second bsdtar:
-# libarchive 3.8.9 cannot skip entries of an LZX cabinet read from a stream
-# (https://github.com/libarchive/libarchive/issues/3542), while the seekable
-# path works on every version.
+# libarchive 3.8.11 and later stop looking for the cabinet of a
+# self-extracting archive after 512 KiB, and the one in
+# PowerPointViewer.exe starts at 579 KiB, so bsdtar cannot open it.
+# Earlier versions fail on its LZX-compressed ppviewer.cab when reading
+# from a stream (https://github.com/libarchive/libarchive/issues/3542).
+# Use cabextract for this distfile.
 pre-extract-CLEARTYPE-on:
 	${MKDIR} ${EXTRACT_WRKDIR}
-	${EXTRACT_CMD} ${EXTRACT_BEFORE_ARGS} ${_DISTDIR}/${_DISTFILES:MPowerPointViewer*} -C ${EXTRACT_WRKDIR} --no-same-owner --no-same-permissions --include eula.txt --include ppviewer.cab
-	${EXTRACT_CMD} ${EXTRACT_BEFORE_ARGS} ${EXTRACT_WRKDIR}/ppviewer.cab -C ${EXTRACT_WRKDIR} ${EXTRACT_AFTER_ARGS}
+	${LOCALBASE}/bin/cabextract -q -d ${EXTRACT_WRKDIR} \
+		-F eula.txt -F ppviewer.cab \
+		${_DISTDIR}/${_DISTFILES:MPowerPointViewer*}
+	${LOCALBASE}/bin/cabextract -q -d ${EXTRACT_WRKDIR} -F '*.[tT][tT][fF]' \
+		${EXTRACT_WRKDIR}/ppviewer.cab
 	${RM} ${EXTRACT_WRKDIR}/ppviewer.cab
 
 post-extract:
