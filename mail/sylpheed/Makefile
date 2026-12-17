@@ -1,6 +1,6 @@
 PORTNAME=	sylpheed
 PORTVERSION=	3.7.0
-PORTREVISION=	10
+PORTREVISION=	11
 CATEGORIES=	mail
 MASTER_SITES=	http://sylpheed.sraoss.jp/sylpheed/v${PORTVERSION:C/\.[^\.]*$//}/ \
 		LOCAL/ehaupt
@@ -9,8 +9,10 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Lightweight, featureful, and fast GTK based e-mail client
 WWW=		https://sylpheed.sraoss.jp/en/
 
-LICENSE=	GPLv2 LGPL21
-LICENSE_COMB=	dual
+LICENSE=	GPL-2.0-or-later LGPL-2.1-or-later
+LICENSE_COMB=	multi
+LICENSE_FILE_GPL-2.0-or-later=	${WRKSRC}/COPYING
+LICENSE_FILE_LGPL-2.1-or-later=	${WRKSRC}/COPYING.LIB
 
 RUN_DEPENDS=	${LOCALBASE}/etc/mime.types:misc/mime-support
 LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \
