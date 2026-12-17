@@ -1,6 +1,6 @@
 PORTNAME=	faiss
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.16.0
+DISTVERSION=	1.16.1
 CATEGORIES=	math
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -30,5 +30,7 @@ BROKEN=		requires OpenMP support that is missing on this architecture
 
 # tests as of 1.13.1: 100% tests passed, 0 tests failed out of 138
 # tests as of 1.15.1: 94% tests passed, 16 tests failed out of 283, all failures seem to be die to OpenBLAS mis-identifying the CPU architecture, see https://github.com/OpenMathLib/OpenBLAS/issues/6029
+# tests as of 1.16.1: 89% tests passed, 28 tests failed out of 248 (aarch64: fast-scan, RaBitQ and SuperKMeans cases), same cause as above (on aarch64)
+# tests as of 1.16.1: 98% tests passed, 5 tests failed out of 237 (on amd64)
 
 .include <bsd.port.mk>

@@ -1,6 +1,6 @@
 PORTNAME=	faiss
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.16.0
+DISTVERSION=	1.16.1
 CATEGORIES=	math
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -33,7 +33,9 @@ CMAKE_ARGS=	-DPython_EXECUTABLE:STRING=${PYTHON_CMD}
 CMAKE_ON=	FAISS_ENABLE_PYTHON
 
 TEST_WRKSRC=	${WRKSRC}/../../tests
-TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
+TEST_ENV=	${MAKE_ENV} \
+		PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR} \
+		OPENBLAS_CORETYPE=SKYLAKEX
 TEST_ARGS=	--disable-plugin-autoload \
 		--ignore=external_module_test.py
 
@@ -49,6 +51,6 @@ do-install: # see https://github.com/facebookresearch/faiss/issues/2194
 .endfor
 	cd ${BUILD_WRKSRC} && ${COPYTREE_SHARE} contrib ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/${PORTNAME}
 
-# tests expect the modle common_io to be available, but this module is questionable, see https://github.com/facebookresearch/faiss/issues/4865
+# tests as of 1.16.1: 1551 passed, 203 skipped, 2 warnings, 699 subtests passed in 154.34s (0:02:34)
 
 .include <bsd.port.mk>
