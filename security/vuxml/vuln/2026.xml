@@ -1,3 +1,33 @@
+  <vuln vid="2791a54c-fa5a-11f1-98a1-6c3c8c48b2d0">
+    <topic>Racktables -- RCE via init_config()</topic>
+    <affects>
+<package>
+<name>racktables-php82</name>
+<name>racktables-php83</name>
+<name>racktables-php84</name>
+<name>racktables-php85</name>
+<name>racktables-php86</name>
+<range><lt>0.22.1</lt></range>
+</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Tcpdump Group reports:</p>
+	<blockquote cite="https://nvd.nist.gov/vuln/detail/cve-2026-74910">
+	  <p>.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-74910</cvename>
+      <url>https://github.com/advisories/GHSA-x28p-fjhg-8xmh</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-17</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="d8b57b00-f9f7-11f1-b557-2cf05da270f3">
     <topic>Gitlab -- Vulnerability</topic>
     <affects>
