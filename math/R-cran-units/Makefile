@@ -1,5 +1,5 @@
 PORTNAME=	units
-DISTVERSION=	1.0-1
+DISTVERSION=	1.1-1
 CATEGORIES=	math
 DISTNAME=	${PORTNAME}_${DISTVERSION}
 
@@ -17,7 +17,5 @@ TEST_DEPENDS=	R-cran-knitr>0:print/R-cran-knitr \
 		R-cran-testthat>0:devel/R-cran-testthat
 
 USES=		cran:auto-plist,compiles
-
-TESTING_UNSAFE=	https://github.com/r-quantities/units/issues/354
 
 .include <bsd.port.mk>
