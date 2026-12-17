@@ -1,0 +1,9 @@
+certigo shows and checks certificates, which helps when debugging SSL/TLS
+problems. It reads X.509 files in PEM or DER and keystores in PKCS#7,
+PKCS#12 and JCEKS format, and it can connect to a server to fetch and
+verify its chain, also through STARTTLS for SMTP, IMAP, FTP, LDAP, MySQL
+and PostgreSQL.
+
+It points out common mistakes such as outdated signature hashes, keys that
+are too small or old X.509 versions. Every command can print JSON for use
+in scripts.

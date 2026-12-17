@@ -1,0 +1,5 @@
+TIMESTAMP = 1797512694
+SHA256 (go/security_certigo/certigo-v1.18.2/v1.18.2.mod) = 16bcec9e553683cbe807aa2538855be57b498906c1f5126051d3ac4ac4542f22
+SIZE (go/security_certigo/certigo-v1.18.2/v1.18.2.mod) = 1732
+SHA256 (go/security_certigo/certigo-v1.18.2/v1.18.2.zip) = 5d054c6086af25946333ba351bd58c3b965bf544682e05622efa42521f31b1ff
+SIZE (go/security_certigo/certigo-v1.18.2/v1.18.2.zip) = 516559
