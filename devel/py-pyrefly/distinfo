@@ -1,8 +1,8 @@
-TIMESTAMP = 1795143551
-SHA256 (pyrefly-1.5.0.tar.gz) = 46392760dfd8bf80d596d063699e4ac16a475ffc99706122f80d5edc95ec6ab1
-SIZE (pyrefly-1.5.0.tar.gz) = 7747228
-SHA256 (meta-pyrefly-1.4.1_GH0.tar.gz) = 9ee9147892727ff0a28d5cfc18f13440f8d267fa018213bf5b97beff242db3e6
-SIZE (meta-pyrefly-1.4.1_GH0.tar.gz) = 31856585
+TIMESTAMP = 1797363424
+SHA256 (pyrefly-1.5.3.tar.gz) = c4d1b56227559f45424cd6765da155556468989c040d5a49a282ac23e2f73612
+SIZE (pyrefly-1.5.3.tar.gz) = 7749494
+SHA256 (meta-pyrefly-1.5.3_GH0.tar.gz) = 57687cdca896e12a40bf0044c44b60f7d0b6459f65bb6b979dca7dc41674b2e8
+SIZE (meta-pyrefly-1.5.3_GH0.tar.gz) = 33373944
 SHA256 (rust/crates/addr2line-0.25.1.crate) = 1b5d307320b3181d6d7954e663bd7c774a838b8220fe0593c86d9fb09f498b4b
 SIZE (rust/crates/addr2line-0.25.1.crate) = 43134
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
