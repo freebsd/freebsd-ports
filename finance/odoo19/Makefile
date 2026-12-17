@@ -1,6 +1,6 @@
 PORTNAME=	odoo
 PORTVERSION=	19.0.20261123
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	finance www
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 PKGNAMESUFFIX=	19
@@ -9,7 +9,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Suite of web based open source business apps
 WWW=		https://www.odoo.com
 
-LICENSE=	LGPL3
+LICENSE=	LGPL-3.0-only
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
@@ -86,6 +86,7 @@ CONFLICTS=	odoo odoo16 odoo17 odoo18
 ETCDIR=		${PREFIX}/etc/odoo
 NO_ARCH=	yes
 SUB_FILES=	odoo.conf pkg-message
+PLIST_FILES=	"@sample etc/odoo/odoo.conf.sample"
 
 USERS=		odoo
 GROUPS=		${USERS}

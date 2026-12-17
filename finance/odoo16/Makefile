@@ -1,6 +1,6 @@
 PORTNAME=	odoo
 PORTVERSION=	16.0.20261119
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	finance www python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 PKGNAMESUFFIX=	16
@@ -9,7 +9,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Suite of web based open source business apps
 WWW=		https://www.odoo.com
 
-LICENSE=	LGPL3
+LICENSE=	LGPL-3.0-only
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
@@ -72,7 +72,7 @@ USES=		cpe gnome ldap pgsql python shebangfix
 USE_GITHUB=	yes
 GH_TAGNAME=	e75d5826d089e0bec0752766a04737c3edcdf97d
 USE_GNOME=	libxml2
-USE_PYTHON=	cryptography distutils pep517
+USE_PYTHON=	autoplist cryptography pep517
 USE_RC_SUBR=	${PORTNAME}
 
 SHEBANG_LANG=	python
@@ -81,6 +81,7 @@ SHEBANG_FILES=	${WRKSRC}/${PORTNAME}-bin \
 		${WRKSRC}/${PORTNAME}/addons/point_of_sale/tools/posbox/overwrite_before_init/etc/init.d/odoo \
 		${WRKSRC}/${PORTNAME}/addons/web/static/lib/select2/release.sh \
 		${WRKSRC}/${PORTNAME}/addons/web/tooling/*.sh \
+		${WRKSRC}/${PORTNAME}/addons/web/tooling/hooks/pre-commit \
 		${WRKSRC}/${PORTNAME}/addons/point_of_sale/tools/posbox/overwrite_before_init/etc/init.d/odoo
 
 CONFLICTS=	odoo odoo17 odoo18 odoo19
@@ -88,6 +89,7 @@ CONFLICTS=	odoo odoo17 odoo18 odoo19
 ETCDIR=		${PREFIX}/etc/odoo
 NO_ARCH=	yes
 SUB_FILES=	pkg-message
+PLIST_FILES=	"@sample etc/odoo/odoo.conf.sample"
 USERS=		odoo
 GROUPS=		${USERS}
 
