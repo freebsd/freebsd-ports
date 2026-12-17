@@ -1,4 +1,4 @@
-TIMESTAMP = 1797324631
+TIMESTAMP = 1797500261
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
 SIZE (rust/crates/adler2-2.0.1.crate) = 13366
 SHA256 (rust/crates/aho-corasick-1.1.4.crate) = ddd31a130427c27518df266943a5308ed92d4b226cc639f5a8f1002816174301
@@ -745,5 +745,5 @@ SHA256 (rust/crates/zerovec-derive-0.11.3.crate) = 625dc425cab0dca6dc3c3319506e6
 SIZE (rust/crates/zerovec-derive-0.11.3.crate) = 22115
 SHA256 (rust/crates/zmij-1.0.21.crate) = b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa
 SIZE (rust/crates/zmij-1.0.21.crate) = 26665
-SHA256 (elevenlabs-cli-v1.18.0_GH0.tar.gz) = 174a8d25d91394b34dd42407d11349ea0daa21ab9c1f260d912c86f68d6459e1
-SIZE (elevenlabs-cli-v1.18.0_GH0.tar.gz) = 3746722
+SHA256 (elevenlabs-cli-v1.19.0_GH0.tar.gz) = 9fecea67d3b185eb85ceacd8566ace3c7a74f159d8116d5c3ac3601928b2c215
+SIZE (elevenlabs-cli-v1.19.0_GH0.tar.gz) = 3749425
