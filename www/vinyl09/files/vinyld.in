@@ -87,15 +87,18 @@ fi
 
 vinyld_checkconfig()
 {
+	local _out
+
 	if [ -z "${vinyld_config}" ]; then
 		echo "${name}: nothing to check, no configuration file defined, builtin VCL used"
+		return 0
+	fi
+	echo "Performing sanity check on ${name} configuration:"
+	if _out=$(eval ${command} -s ${vinyld_storage} ${vinyld_extra_flags} -C -f "${vinyld_config}" 2>&1 >/dev/null); then
+		echo "${name}: the configuration file ${vinyld_config} syntax is ok"
 	else
-		echo "Performing sanity check on ${name} configuration:"
-		if eval ${command} -s ${vinyld_storage} ${vinyld_extra_flags} -C -f "${vinyld_config}" 2> /dev/null ; then
-			echo "${name}: the configuration file ${vinyld_config} syntax is ok"
-		else
-			err 1 "${name}: the configuration file ${vinyld_config} syntax is NOT ok"
-		fi
+		echo "${_out}" >&2
+		err 1 "${name}: the configuration file ${vinyld_config} syntax is NOT ok"
 	fi
 }
 
