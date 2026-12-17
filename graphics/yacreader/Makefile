@@ -1,6 +1,5 @@
 PORTNAME=	yacreader
-DISTVERSION=	10.5.1
-PORTREVISION=	1
+DISTVERSION=	10.6.0
 CATEGORIES=	graphics
 MASTER_SITES=	https://github.com/YACReader/${PORTNAME}/releases/download/${DISTVERSION}/
 EXTRACT_SUFX=	-src.tar.xz
