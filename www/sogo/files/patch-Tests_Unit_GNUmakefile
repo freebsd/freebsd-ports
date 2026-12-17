@@ -1,7 +1,7 @@
---- Tests/Unit/GNUmakefile.orig	2026-03-30 08:52:39 UTC
+--- Tests/Unit/GNUmakefile.orig	2026-11-23 15:19:40 UTC
 +++ Tests/Unit/GNUmakefile
-@@ -46,8 +46,11 @@ ADDITIONAL_LIB_DIRS += \
- 	-Wall -D_GNU_SOURCE -I../../SOPE/ -I../../SoObjects/ -I../../UI/ -I../../OpenChange
+@@ -48,8 +48,11 @@ ADDITIONAL_LIB_DIRS += \
+ 	-Wall -D_GNU_SOURCE -I../../SOPE/ -I../../SoObjects/ -I../../UI/ -I../../OpenChange `xml2-config --cflags`
  
  ADDITIONAL_LIB_DIRS += \
 -	-L../../SoObjects/SOGo/SOGo.framework/Versions/Current/sogo -L../../SOPE/NGCards/obj -L../../SOPE/GDLContentStore/obj -lSOGo -lNGMime -lNGCards -lGDLContentStore -lNGExtensions -lSBJson -lobjc \
