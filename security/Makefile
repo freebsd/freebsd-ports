@@ -80,6 +80,7 @@
     SUBDIR += certmgr
     SUBDIR += certmonger
     SUBDIR += certspotter
+    SUBDIR += certstrap
     SUBDIR += cfssl
     SUBDIR += cfv
     SUBDIR += chaosreader
