@@ -1,5 +1,5 @@
-TIMESTAMP = 1795183812
-SHA256 (go/devel_buildkite-cli/buildkite-cli-v3.68.0/v3.68.0.mod) = e536920b6a0b1c493f17e53fad0ca4b2f64371885a4736d254d92ecf63259aba
-SIZE (go/devel_buildkite-cli/buildkite-cli-v3.68.0/v3.68.0.mod) = 4543
-SHA256 (go/devel_buildkite-cli/buildkite-cli-v3.68.0/v3.68.0.zip) = da49f65257aef2a2c68815d51e536820aae415bb8cd481f3351aca38e445fa66
-SIZE (go/devel_buildkite-cli/buildkite-cli-v3.68.0/v3.68.0.zip) = 1602077
+TIMESTAMP = 1797470574
+SHA256 (go/devel_buildkite-cli/buildkite-cli-v3.76.0/v3.76.0.mod) = 4ebb07cbf3c2785009d424f7501ea030b44d21924eaa13ef220075ad1a5828a7
+SIZE (go/devel_buildkite-cli/buildkite-cli-v3.76.0/v3.76.0.mod) = 4344
+SHA256 (go/devel_buildkite-cli/buildkite-cli-v3.76.0/v3.76.0.zip) = 35b92fc983984fb5d30d90ad5aeaede2449d10e402a8de107bdc6e05cafa8c9e
+SIZE (go/devel_buildkite-cli/buildkite-cli-v3.76.0/v3.76.0.zip) = 1636367
