@@ -1,3 +1,3 @@
-TIMESTAMP = 1782966286
-SHA256 (azure_mgmt_loganalytics-14.0.0.tar.gz) = 200ecc8744b616c67b40a2e39d11831a0606021db8a199c79bfc246f8806ad35
-SIZE (azure_mgmt_loganalytics-14.0.0.tar.gz) = 148466
+TIMESTAMP = 1797358050
+SHA256 (azure_mgmt_loganalytics-14.1.0.tar.gz) = d1ac95eba22a0590137955aca40c25d07e59048156399bfc3804d78e190f024b
+SIZE (azure_mgmt_loganalytics-14.1.0.tar.gz) = 170567
