@@ -1,10 +1,9 @@
 PORTNAME=	viu
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.5.1
-PORTREVISION=	15
+DISTVERSION=	1.7.0
 CATEGORIES=	graphics
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	eduardo@FreeBSD.org
 COMMENT=	Simple terminal image viewer written in Rust
 WWW=		https://github.com/atanunq/viu
 
