@@ -76,6 +76,7 @@
     SUBDIR += ccsrch
     SUBDIR += cdxgen
     SUBDIR += certificate_maker
+    SUBDIR += certimate
     SUBDIR += certmgr
     SUBDIR += certmonger
     SUBDIR += certspotter

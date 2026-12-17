@@ -1,0 +1,31 @@
+[
+{ type: install
+  message: <<EOM
+Certimate listens on 127.0.0.1:8090 and keeps its data in
+/var/db/certimate.
+
+Without further setup the first start creates the administrator
+admin@certimate.fun with the password 1234567890, and every local user can
+log in with it.  Set your own account before the first start instead, in a
+file only root can read:
+
+  install -m 600 /dev/null /etc/rc.conf.d/certimate
+  echo 'certimate_env="CERTIMATE_ADMIN_USERNAME=you@example.org CERTIMATE_ADMIN_PASSWORD=secret"' >> /etc/rc.conf.d/certimate
+
+The account is created only once, so the file can be removed after the first
+start.  Then start the service with
+
+  sysrc certimate_enable=YES
+  service certimate start
+
+The web interface speaks plain HTTP.  For access from other hosts put a
+reverse proxy with TLS in front of it rather than changing certimate_listen.
+
+Certimate runs as %%USER%%.  Deployments that write certificates or reload
+services on this host need the matching permissions.
+
+The providers for China Mobile eCloud are not part of this package.  The
+web interface still lists them, but they do not work.
+EOM
+}
+]

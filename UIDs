@@ -360,7 +360,7 @@ cwagent:*:410:410::0:0:Amazon CloudWatch Agent:/nonexistent:/usr/sbin/nologin
 uhub:*:411:411::0:0:uHub ADC Daemon:/nonexistent:/usr/sbin/nologin
 paseo-relay:*:412:412::0:0:Paseo relay:/nonexistent:/usr/sbin/nologin
 paseo-hub:*:413:413::0:0:Paseo Hub:/nonexistent:/usr/sbin/nologin
-# free: 414
+certimate:*:414:414::0:0:Certimate Daemon:/var/db/certimate:/usr/sbin/nologin
 # free: 415
 # free: 416
 # free: 417
