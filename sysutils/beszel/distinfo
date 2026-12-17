@@ -1,7 +1,9 @@
-TIMESTAMP = 1796891769
+TIMESTAMP = 1797382797
 SHA256 (go/sysutils_beszel/beszel-v0.21.2/v0.21.2.mod) = e754e7c36e6d14724d4b662ae089c57b44ed4d6c4ef6a0afea5651fa80b5df96
 SIZE (go/sysutils_beszel/beszel-v0.21.2/v0.21.2.mod) = 3350
 SHA256 (go/sysutils_beszel/beszel-v0.21.2/v0.21.2.zip) = 21df3ed66639309177f1a977fe253c089190709718b269ffda7ac716dc7be8d4
 SIZE (go/sysutils_beszel/beszel-v0.21.2/v0.21.2.zip) = 2326844
-SHA256 (go/sysutils_beszel/beszel-v0.21.2/beszel-0.21.2-node-modules.tar.gz) = 86de1b3ac3580a55befb5081aaab3bb2848ae40abf8db8ccab86b0c2182d23e1
-SIZE (go/sysutils_beszel/beszel-v0.21.2/beszel-0.21.2-node-modules.tar.gz) = 44363868
+SHA256 (go/sysutils_beszel/beszel-v0.21.2/beszel-0.21.2-node-modules-arm64.tar.gz) = 6d0dce65ef78dea83079b809f9679e83f81d2c28135ea74690d6a35ba21ee6b2
+SIZE (go/sysutils_beszel/beszel-v0.21.2/beszel-0.21.2-node-modules-arm64.tar.gz) = 38794456
+SHA256 (go/sysutils_beszel/beszel-v0.21.2/beszel-0.21.2-node-modules-x64.tar.gz) = 86de1b3ac3580a55befb5081aaab3bb2848ae40abf8db8ccab86b0c2182d23e1
+SIZE (go/sysutils_beszel/beszel-v0.21.2/beszel-0.21.2-node-modules-x64.tar.gz) = 44363868

@@ -1,12 +1,12 @@
 --- internal/site/vite.config.ts.orig	1979-11-30 00:00:00 UTC
 +++ internal/site/vite.config.ts
-@@ -1,19 +1,44 @@
+@@ -1,19 +1,43 @@
 -import { defineConfig } from "vite"
 +import { defineConfig, type Plugin } from "vite"
  import path from "path"
-+import { createRequire } from "module"
- import tailwindcss from "@tailwindcss/vite"
+-import tailwindcss from "@tailwindcss/vite"
 -import react from "@vitejs/plugin-react-swc"
++import { createRequire } from "module"
  import { lingui } from "@lingui/vite-plugin"
 +// @ts-ignore -- @babel/core ships no type declarations and @types/babel__core is not a dependency
 +import { transformAsync } from "@babel/core"
@@ -48,7 +48,7 @@
 -		lingui(),
 -		tailwindcss(),
 -	],
-+	plugins: [linguiMacroBabel(), lingui(), tailwindcss()],
++	plugins: [linguiMacroBabel(), lingui()],
  	esbuild: {
 +		jsx: "automatic",
  		legalComments: "external",
