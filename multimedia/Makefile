@@ -77,6 +77,7 @@
     SUBDIR += gpac
     SUBDIR += gpodder
     SUBDIR += gpu-screen-recorder
+    SUBDIR += gpu-screen-recorder-notification
     SUBDIR += graft
     SUBDIR += gst123
     SUBDIR += gstreamer1
