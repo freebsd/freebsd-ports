@@ -1,5 +1,5 @@
 PORTNAME=	datadog-ruby_core_source
-PORTVERSION=	3.5.7
+PORTVERSION=	3.5.8
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
