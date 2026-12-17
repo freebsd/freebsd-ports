@@ -1,6 +1,7 @@
 PORTNAME=	go2rtc
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.11.0
+PORTREVISION=	1
 CATEGORIES=	multimedia
 
 MAINTAINER=	ahze@FreeBSD.org
@@ -11,13 +12,10 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		go:modules
-USE_GITHUB=	yes
-GH_ACCOUNT=	AlexxIT
 USE_RC_SUBR=	${PORTNAME}
 
-GO_MOD_DIST=	github
 GO_MODULE=	github.com/AlexxIT/${PORTNAME}
-GO_BUILDFLAGS=	-ldflags "-s -w"
+CGO_ENABLED=	0
 
 PLIST_FILES=	bin/${PORTNAME} \
 		"@sample etc/${PORTNAME}.yaml.sample"
