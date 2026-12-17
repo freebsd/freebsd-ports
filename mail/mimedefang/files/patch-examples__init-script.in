@@ -1,4 +1,4 @@
---- examples/init-script.in.orig	2017-09-07 17:52:24 UTC
+--- examples/init-script.in.orig	2026-12-17 09:40:42 UTC
 +++ examples/init-script.in
 @@ -7,6 +7,14 @@
  # BEFORE: mail
@@ -68,7 +68,24 @@
  
  start_it() {
      if test -r $PID ; then
-@@ -294,6 +311,29 @@ start_it() {
+@@ -224,6 +241,16 @@ start_it() {
+ 	fi
+     fi
+ 
++    # Create a per-host key for the IP validation header on first start
++    IP_KEY=@CONFDIR_EVAL@/mimedefang-ip-key
++    if [ ! -f "$IP_KEY" ] ; then
++	echo "Creating $IP_KEY"
++	IP_KEY_RND=`/usr/bin/openssl rand -hex 20` &&
++	    (umask 077 && echo "X-MIMEDefang-Relay-$IP_KEY_RND" > "$IP_KEY") &&
++	    { [ -z "$MX_USER" ] || chown "$MX_USER" "$IP_KEY" ; } ||
++	    echo "Could not create $IP_KEY"
++    fi
++
+     printf "%-60s" "Starting $prog-multiplexor: "
+     rm -f $MX_SOCKET > /dev/null 2>&1
+     if [ "$MX_EMBED_PERL" = "yes" ] ; then
+@@ -294,6 +321,29 @@ start_it() {
  	kill `cat $MXPID`
  	return 1
      fi
@@ -98,7 +115,7 @@
      return 0
  }
  
-@@ -329,7 +369,7 @@ stop_it() {
+@@ -329,7 +379,7 @@ stop_it() {
      rm -f $MX_SOCKET > /dev/null 2>&1
      rm -f $SOCKET > /dev/null 2>&1
  
@@ -107,16 +124,16 @@
  	printf "Waiting for daemons to exit."
  	WAITPID=""
  	test -f $PID && WAITPID=`cat $PID`
-@@ -379,6 +419,12 @@ reread_it() {
- 		echo "Could not find process-ID of $prog-multiplexor"
- 	    fi
+@@ -381,6 +431,12 @@ reread_it() {
  	fi
-+}
-+
+ }
+ 
 +restart_it() {
 +    stop_it wait
 +    start_it
 +    RETVAL=$?
- }
- 
++}
++
  if type run_rc_command > /dev/null 2>&1
+ then
+     # NetBSD/FreeBSD compatible startup script

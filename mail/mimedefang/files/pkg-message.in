@@ -17,8 +17,35 @@ Also, you can install some anti-virus software to check your mail, for example:
 
    security/clamav
       Open source AV package with automatic virus definition updates
-   security/f-prot
-      F-Prot Antivirus for BSD Workstations
+EOM
+}
+{ type: upgrade
+  maximum_version: "3.0"
+  message: <<EOM
+MIMEDefang 3.0 split mimedefang.pl into the Mail::MIMEDefang Perl
+modules. The stock mimedefang-filter is not affected, but a filter that
+calls MIMEDefang internals or utilities may need changes. In addition,
+md_spf_verify() now returns the raw SPF record on a permerror instead
+of undef.
+
+Before you restart MIMEDefang, check your filter against the entries
+marked "NOTE INCOMPATIBILITY" in the Changelog:
+https://github.com/The-McGrail-Foundation/MIMEDefang/blob/master/Changelog
+EOM
+}
+{ type: upgrade
+  maximum_version: "3.8.1"
+  message: <<EOM
+The package no longer ships %%ETCDIR%%/mimedefang-ip-key.sample.
+That key was generated when the package was built, so every installation
+of the same package had the same key. The rc script now creates a random
+key in %%ETCDIR%%/mimedefang-ip-key on the first start if the
+file does not exist. The upgrade may remove an unmodified key.
+
+If your filter uses add_ip_validation_header() or
+delete_ip_validation_header(), check the key after the upgrade: create a
+new one on one host, copy it to all of your MX hosts and restart
+MIMEDefang there. All hosts must use the same key.
 EOM
 }
 ]

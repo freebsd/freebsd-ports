@@ -1,9 +1,9 @@
 PORTNAME=	mimedefang
-PORTVERSION=	2.86
-PORTREVISION=	2
-
+DISTVERSION=	3.8.1
 CATEGORIES=	mail
-MASTER_SITES=	https://mimedefang.org/releases/
+MASTER_SITES=	https://mimedefang.org/releases/ \
+		https://github.com/The-McGrail-Foundation/MIMEDefang/releases/download/v${DISTVERSION}/
+DISTNAME=	Mail-MIMEDefang-${DISTVERSION}
 
 MAINTAINER=	m.tsatsenko@gmail.com
 COMMENT=	Milter based anti-spam and anti-virus filtering program
@@ -11,16 +11,14 @@ WWW=		https://www.mimedefang.org/
 
 LICENSE=	GPLv2
 
-BUILD_DEPENDS=	\
-	p5-IO-Stringy>=0:devel/p5-IO-Stringy \
+BUILD_RUN_DEPENDS=	\
 	p5-MIME-Tools>=5.417:mail/p5-MIME-Tools \
 	p5-Mail-Tools>=0:mail/p5-Mail-Tools \
-	p5-Digest-SHA1>=0:security/p5-Digest-SHA1 \
+	p5-Net-DNS>=0:dns/p5-Net-DNS \
 	spamassassin>=3.0:mail/spamassassin
-RUN_DEPENDS:=	${BUILD_DEPENDS}
 
 USES=		cpe perl5 shebangfix
-perl_OLD_CMD=	perl
+SHEBANG_FILES=	script/mimedefang-test-mail
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 CONFIGURE_ARGS+=	--sysconfdir=${PREFIX}/etc \
@@ -28,7 +26,6 @@ CONFIGURE_ARGS+=	--sysconfdir=${PREFIX}/etc \
 			--with-user=${MIMEDEFANG_USER} \
 			--with-spooldir=${SPOOLDIR} \
 			--with-quarantinedir=${QUARANTINEDIR} \
-			--with-ipheader \
 			--prefix=${PREFIX}
 CONFIGURE_ENV+=		PERL=${PERL}
 
@@ -43,15 +40,13 @@ MIMEDEFANG_USER?=	mailnull
 MIMEDEFANG_GROUP?=	mailnull
 SPOOLDIR?=		/var/spool/MIMEDefang
 QUARANTINEDIR?=		/var/spool/MD-Quarantine
-CONFIG_FILES=	mimedefang-filter sa-mimedefang.cf mimedefang-ip-key
 
 OPTIONS_DEFINE=	CLAMAV DOCS EXAMPLES
 OPTIONS_DEFAULT=	CLAMAV
 
 CLAMAV_DESC=	Enable Clamav
 
-CLAMAV_BUILD_DEPENDS=		clamscan:security/clamav
-CLAMAV_RUN_DEPENDS=		clamscan:security/clamav
+CLAMAV_BUILD_RUN_DEPENDS=	clamscan:security/clamav
 CLAMAV_CONFIGURE_ENABLE=	antivirus clamav clamd
 
 .include <bsd.port.options.mk>
@@ -63,8 +58,9 @@ CONFIGURE_ARGS+=	--with-milterinc=${MILTERBASE}/include --with-milterlib=${MILTE
 post-patch:
 	@${REINPLACE_CMD} -e '/fgrep -e/d' ${WRKSRC}/configure
 
+# Makefile installs the Perl modules to PERLVENDORLIB unless SITE_PERL exists
 pre-install:
-	@${REINPLACE_CMD} -e '/LOCAL_STATE_DIR/s,/var/lib,/var/db,' ${WRKSRC}/mimedefang.pl
+	@${MKDIR} ${STAGEDIR}${PREFIX}/${SITE_PERL_REL}
 
 post-install:
 	@${REINPLACE_CMD} -e 's,%%CHMOD%%,${CHMOD},g' ${WRKSRC}/examples/init-script
@@ -76,7 +72,9 @@ post-install-DOCS-on:
 
 post-install-EXAMPLES-on:
 	@${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
-	@cd ${WRKSRC}/examples/ && ${INSTALL_DATA} stream-by-domain-filter \
-		suggested-minimum-filter-for-windows-clients README ${STAGEDIR}${EXAMPLESDIR}/
+	@cd ${WRKSRC}/examples/ && ${INSTALL_DATA} README.md \
+		example-filter-with-async-checks example-filter-with-ml \
+		stream-by-domain-filter suggested-minimum-filter-for-windows-clients \
+		${STAGEDIR}${EXAMPLESDIR}/
 
 .include <bsd.port.mk>
