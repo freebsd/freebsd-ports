@@ -1,5 +1,5 @@
 PORTNAME=	omniauth
-PORTVERSION=	2.4.2
+PORTVERSION=	2.4.3
 CATEGORIES=	security rubygems
 MASTER_SITES=	RG
 
