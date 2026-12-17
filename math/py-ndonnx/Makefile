@@ -1,11 +1,11 @@
 PORTNAME=	ndonnx
-PORTVERSION=	0.23.1
+PORTVERSION=	0.24.0
 CATEGORIES=	math python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	sunpoet@FreeBSD.org
-COMMENT=	ONNX backed array library compliant with Array API standard
+COMMENT=	ONNX-backed array library compliant with the array-API standard
 WWW=		https://ndonnx.readthedocs.io/en/latest/ \
 		https://github.com/Quantco/ndonnx
 
