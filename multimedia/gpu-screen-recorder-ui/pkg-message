@@ -1,0 +1,20 @@
+Global keyboard hotkeys need a one-time setup on FreeBSD. The
+gsr-global-hotkeys helper daemon reads /dev/input and injects through
+/dev/uinput, which the kernel creates root:wheel 0600 by default. Make sure
+your user can access those device files - either be in the group that owns them
+or re-own them to yourself (e.g. via a devd snippet).
+
+Without the setup, gsr-ui prints helper warnings at startup and global hotkeys
+do nothing. Replay auto-start from game detection is also missing,
+gsr-game-tracker relies on a Linux-only process connector.
+
+Keybindings can alternatively be done without any setup using gsr-ui-cli. Its
+commands act on the running gsr-ui instance, for example:
+
+    gsr-ui-cli toggle-record    # start/stop recording
+    gsr-ui-cli toggle-show      # show/hide the overlay
+    gsr-ui-cli replay-save      # save the replay buffer
+    gsr-ui-cli take-screenshot
+
+Bind those in your WM or compositor of choice. See gsr-ui-cli(1) for the full
+command list.

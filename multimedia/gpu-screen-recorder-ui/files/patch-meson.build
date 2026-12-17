@@ -1,0 +1,29 @@
+--- meson.build.orig	2026-12-11 11:14:15 UTC
++++ meson.build
+@@ -162,7 +162,8 @@ executable(
+         'tools/gsr-global-hotkeys/main.c'
+     ],
+     c_args : '-fstack-protector-all',
+-    install : true
++    install : true,
++    dependencies : [dependency('threads')],
+ )
+ 
+ executable(
+@@ -181,6 +182,8 @@ executable(
+     install : true
+ )
+ 
++# gsr-game-tracker needs the Linux-only netlink/cn_proc connector
++if host_machine.system() != 'freebsd'
+ executable(
+     'gsr-game-tracker',
+     [
+@@ -190,6 +193,7 @@ executable(
+     ],
+     install : true
+ )
++endif
+ 
+ cc = meson.get_compiler('c')
+ 
