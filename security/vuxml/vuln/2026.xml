@@ -1,3 +1,58 @@
+  <vuln vid="0b6cd704-f9da-11f1-b1b0-ace2d30de67a">
+    <topic>SOGo -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>sogo-mysql</name>
+	<name>sogo-mysqlactivesync</name>
+	<name>sogo-pgsql</name>
+	<name>sogo-pgsqlactivesync</name>
+	<range><lt>5.12.14</lt></range>
+      </package>
+      <package>
+	<name>sope-mysql</name>
+	<name>sope-pgsql</name>
+	<range><lt>5.12.14</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The SOGo developers report:</p>
+	<blockquote cite="https://www.sogo.nu/news/2026/sogo-v51214-released.html">
+	  <p>Several vulnerabilities, some critical, have been reported and
+	    fixed in this version 5.12.14 [...]</p>
+	  <ul>
+	    <li>Add limits to TOTP attempts and password recovery</li>
+	    <li>Possible sieve injection</li>
+	    <li>Always check S/MIME certificates before storing them</li>
+	    <li>Add timeout param to IMAP and SMTP queries (new settings
+	      NGImap4ConnectionTimeout and NGSmtpConnectionTimeout)</li>
+	    <li>Prevent different scenario where a worker can crash (DDOS
+	      attack)</li>
+	    <li>Script injection via custom theme</li>
+	  </ul>
+	</blockquote>
+	<p>The CVE records state that versions before 5.12.13 are affected.
+	  Apart from CVE-2026-130066, which was fixed in 5.12.13, the fixes
+	  are in 5.12.14. The IMAP and SMTP timeouts are implemented in
+	  SOPE.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://www.sogo.nu/news/2026/sogo-v51214-released.html</url>
+      <cvename>CVE-2026-127111</cvename>
+      <cvename>CVE-2026-127121</cvename>
+      <cvename>CVE-2026-127131</cvename>
+      <cvename>CVE-2026-127135</cvename>
+      <cvename>CVE-2026-127141</cvename>
+      <cvename>CVE-2026-127145</cvename>
+      <cvename>CVE-2026-130066</cvename>
+    </references>
+    <dates>
+      <discovery>2026-11-12</discovery>
+      <entry>2026-12-13</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="a03ff7a2-f7e4-11f1-9f41-4528bf872a3a">
     <topic>Stalwart -- multiple vulnerabilities</topic>
     <affects>
