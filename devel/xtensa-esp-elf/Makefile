@@ -1,6 +1,6 @@
 PORTNAME=	xtensa-esp-elf
 DISTVERSION=	13.2.0_20240530
-PORTREVISION=	21
+PORTREVISION=	22
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/espressif/crosstool-NG/releases/download/esp-${DISTVERSION}/:source1 \
 		GNU/gmp:source2 \
@@ -38,9 +38,10 @@ BUILD_DEPENDS=	${LOCALBASE}/include/libintl.h:devel/gettext-runtime \
 		gsed:textproc/gsed \
 		help2man:misc/help2man \
 		makeinfo:print/texinfo
+LIB_DEPENDS=	libiconv.so:converters/libiconv
 
 USES=		autoreconf:build bison cargo gmake libtool python
-USE_GCC=	yes:build
+USE_GCC=	yes
 USE_GITHUB=	nodefault
 
 BROKEN_armv7=	fails to build: configure: error: C compiler cannot create executables
