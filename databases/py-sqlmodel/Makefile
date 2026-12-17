@@ -1,12 +1,13 @@
 PORTNAME=	sqlmodel
-DISTVERSION=	0.0.50
+DISTVERSION=	0.0.51
 CATEGORIES=	databases python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	SQL databases in Python, designed for simplicity, compatibility, and robustness
-WWW=		https://sqlmodel.tiangolo.com/
+WWW=		https://sqlmodel.tiangolo.com/ \
+		https://github.com/fastapi/sqlmodel
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
