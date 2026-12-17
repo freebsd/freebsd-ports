@@ -1,6 +1,6 @@
 PORTNAME=	ollama
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.40.22
+DISTVERSION=	0.40.23
 CATEGORIES=	misc # machine-learning
 
 ## Q: Why does misc/ollama use the fork yurivict/ollama ?
@@ -30,7 +30,7 @@ BUILD_DEPENDS=	bash:shells/bash \
 		${LOCALBASE}/include/stb/stb_image.h:devel/stb \
 		patchelf:sysutils/patchelf
 
-USES=		cmake:indirect cpe go:modules localbase pkgconfig
+USES=		cmake:indirect cpe go:modules localbase python:build pkgconfig
 USE_RC_SUBR=	ollama
 
 USE_GITHUB=	nodefault
@@ -40,7 +40,7 @@ GO_MODULE=	github.com/yurivict/${PORTNAME} # fork with FreeBSD patches
 GO_TARGET=	.
 GO_ENV+=	CGO_CXXFLAGS="${CXXFLAGS}"
 
-LLAMA_CPP_VERSION=	b13085	# from the LLAMA_CPP_VERSION file in the llama.cpp repo
+LLAMA_CPP_VERSION=	b13269 # from the LLAMA_CPP_VERSION file in the llama.cpp repo
 LLAMA_CPP_UI_VERSION=	b11738
 LLAMA_CPP_SO_VERSION=	1.1.1
 GGML_SO_VERSION=	1.2.0
@@ -82,9 +82,9 @@ CPU_PLIST_FILES=	lib/ollama/llama-server \
 			lib/ollama/libmtmd.so.${LLAMA_CPP_SO_VERSION}
 
 VULKAN_DESC=		Build Vulkan GPU backend shared library
-VULKAN_BUILD_DEPENDS=	glslc:graphics/shaderc \
-			${LOCALBASE}/include/vulkan/vulkan.h:graphics/vulkan-headers \
-			${LOCALBASE}/share/cmake/SPIRV-Headers/SPIRV-HeadersConfig.cmake:graphics/spirv-headers
+VULKAN_BUILD_DEPENDS=	${LOCALBASE}/include/vulkan/vulkan.h:graphics/vulkan-headers
+#VULKAN_BUILD_DEPENDS+=	glslc:graphics/shaderc # bundled as per sources.json
+#VULKAN_BUILD_DEPENDS+=	${LOCALBASE}/share/cmake/SPIRV-Headers/SPIRV-HeadersConfig.cmake:graphics/spirv-headers # bundled as per sources.json
 VULKAN_LIB_DEPENDS=	libvulkan.so:graphics/vulkan-loader
 VULKAN_PLIST_FILES=	lib/ollama/vulkan/libggml-vulkan.so
 
@@ -175,6 +175,19 @@ pre-build-VULKAN-on:
 .endif
 	@cd ${WRKSRC}/build && \
 		${MAKE_CMD} ollama-llama-server-vulkan
+
+post-patch-VULKAN-on:
+	@${REINPLACE_CMD} -E \
+		'/"[^"]+"[[:space:]]*:[[:space:]]*\{/ { \
+			h; \
+			s/.*"([^"]+)"[[:space:]]*:.*/\1/; \
+			x; \
+		}; \
+		/"url"[[:space:]]*:/ { \
+			G; \
+			s|"https://codeload\.github\.com/[^"]+/([^"/]+)"(.*)\n(.*)|"file://${DISTDIR}${DIST_SUBDIR:D/${DIST_SUBDIR}}/\3-\1.tar.gz"\2|; \
+		}' \
+		${WRKDIR}/llama.cpp-*/ggml/src/ggml-vulkan/cmake/shaderc/sources.json
 
 post-patch-MLX-on:
 	# FreeBSD compatibility fix: netinet/in.h (defines IPPROTO_TCP) is not
@@ -270,7 +283,7 @@ post-install-CPU-on:
 		${INSTALL_LIB} $$f ${STAGEDIR}${PREFIX}/lib/ollama/; \
 	done
 
-post-install-VULKAN-on:
+post-install-VULKAN-on: # adjust URLs in ggml/src/ggml-vulkan/cmake/shaderc/sources.json to point to ${DISTFILES} folder
 	@${MKDIR} ${STAGEDIR}${PREFIX}/lib/ollama/vulkan
 	${INSTALL_LIB} ${WRKSRC}/build/lib/ollama/vulkan/libggml-vulkan.so \
 		${STAGEDIR}${PREFIX}/lib/ollama/vulkan/
@@ -291,4 +304,17 @@ do-test:
 	@cd ${WRKSRC} && \
 		${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${GO_ENV} ${GO_CMD} test ./...
 
+Makefile.bundled: extract # convert ggml/src/ggml-vulkan/cmake/shaderc/sources.json into MASTER_SITES/DISTFILES
+	@jq -r ' \
+		to_entries | \
+		map( \
+			.key as $$k | \
+			(.key | gsub("-"; "_")) as $$g | \
+			(.value.url | split("/") | last) as $$rev | \
+			"MASTER_SITES+=\t" + .value.url + "?dummy=/:" + $$g + "\n" + \
+			"DISTFILES+=\t" + $$k + "-" + $$rev + ".tar.gz:" + $$g \
+		) | join("\n") \
+	' ${WRKDIR}/llama.cpp-*/ggml/src/ggml-vulkan/cmake/shaderc/sources.json > ${.TARGET}
+
+.include <Makefile.bundled>
 .include <bsd.port.mk>
