@@ -1,6 +1,6 @@
 PORTNAME=	netbird
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.85.1
+DISTVERSION=	0.85.2
 CATEGORIES=	security net net-vpn
 
 MAINTAINER=	dev@netbird.io
