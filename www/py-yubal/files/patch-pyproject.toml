@@ -1,0 +1,9 @@
+--- pyproject.toml.orig	2026-12-17 05:14:34 UTC
++++ pyproject.toml
+@@ -29,5 +29,5 @@ yubal = "yubal.cli:app"
+ yubal = "yubal.cli:app"
+ 
+ [build-system]
+-requires = ["uv_build>=0.13.13,<0.14"]
++requires = ["uv_build"]
+ build-backend = "uv_build"
