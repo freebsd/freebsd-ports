@@ -3,6 +3,8 @@
 %%MANPAGES%%share/man/man1/glab-alias-set.1.gz
 %%MANPAGES%%share/man/man1/glab-alias.1.gz
 %%MANPAGES%%share/man/man1/glab-api.1.gz
+%%MANPAGES%%share/man/man1/glab-analytics-query.1.gz
+%%MANPAGES%%share/man/man1/glab-analytics.1.gz
 %%MANPAGES%%share/man/man1/glab-artifact-central-get-token.1.gz
 %%MANPAGES%%share/man/man1/glab-artifact-central-go-auth.1.gz
 %%MANPAGES%%share/man/man1/glab-artifact-central-login.1.gz
