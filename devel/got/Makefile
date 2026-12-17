@@ -1,5 +1,5 @@
 PORTNAME=	got
-DISTVERSION=	0.132
+DISTVERSION=	0.133
 CATEGORIES=	devel
 MASTER_SITES=	https://gameoftrees.org/releases/portable/
 DISTNAME=	got-portable-${DISTVERSION}
