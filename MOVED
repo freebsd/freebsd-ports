@@ -5940,3 +5940,4 @@ astro/py-pysofa|astro/py-pysofa2|2026-12-15|Remove astro/py-pysofa and create as
 japanese/skk||2026-12-16|Has expired: The role is over, many new SKK implementations do not require a dictionary server
 java/java-cup||2026-12-16|Has expired: Upstream no longer exists including LICENSE site
 x11/xautomation|x11/xdotool|2026-12-17|Has expired: xte cannot move the pointer on current Xorg servers, upstream inactive since 2015, use x11/xdotool instead
+www/py-pyweblib||2026-12-17|Has expired: Python 2 only (implicit relative imports); fails to import on Python 3
