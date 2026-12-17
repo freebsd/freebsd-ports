@@ -83,7 +83,7 @@ CHOSEN_COMPILER_TYPE=	clang
 .elif ${ARCH:Mpowerpc64*}
 CONFIGURE_ARGS+=	--cpu="ppc64"
 .if !defined(MACHINE_CPU) || (defined(MACHINE_CPU) && !${MACHINE_CPU:Mvsx2})
-CONFIGURE_ARGS+=	--disable-modules=aes_power8,ghash_cpu
+CONFIGURE_ARGS+=	--disable-modules=ghash_cpu,simd_2x64,simd_hwaes
 .endif
 .endif
 
