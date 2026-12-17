@@ -1,3 +1,5 @@
-TIMESTAMP = 1794248568
-SHA256 (traefik-yaegi-v0.16.3_GH0.tar.gz) = 1fca3442639e2f25fffc6d6cf104dd33a9c0951d32bf8b958ed6e2e979d32d1d
-SIZE (traefik-yaegi-v0.16.3_GH0.tar.gz) = 2272355
+TIMESTAMP = 1797500632
+SHA256 (go/devel_yaegi/yaegi-v2.0.1/v2.0.1.mod) = 1188af3d09a4692a21583083937222b29c6e70f73c8350094c1d1fbae1d1065b
+SIZE (go/devel_yaegi/yaegi-v2.0.1/v2.0.1.mod) = 1113
+SHA256 (go/devel_yaegi/yaegi-v2.0.1/v2.0.1.zip) = f8aabe086f4e3b77fa772e866e3e12bc163d728c0b13d30d2d416f2a4d50e09d
+SIZE (go/devel_yaegi/yaegi-v2.0.1/v2.0.1.zip) = 42134127

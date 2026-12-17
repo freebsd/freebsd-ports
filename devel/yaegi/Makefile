@@ -1,7 +1,6 @@
 PORTNAME=	yaegi
-DISTVERSION=	0.16.3
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
+DISTVERSION=	2.0.1
 CATEGORIES=	devel
 
 MAINTAINER=	dch@FreeBSD.org
@@ -12,9 +11,8 @@ LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		go:modules
-USE_GITHUB=	yes
-GH_ACCOUNT=	traefik
 
+GO_MODULE=	github.com/traefik/yaegi/v2
 GO_TARGET=	./cmd/yaegi:yaegi
 
 PLIST_FILES=	bin/${PORTNAME}
