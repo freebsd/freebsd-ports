@@ -1,6 +1,6 @@
 PORTNAME=	xtensa-esp-elf
 DISTVERSION=	13.2.0_20240530
-PORTREVISION=	22
+PORTREVISION=	23
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/espressif/crosstool-NG/releases/download/esp-${DISTVERSION}/:source1 \
 		GNU/gmp:source2 \
@@ -38,9 +38,8 @@ BUILD_DEPENDS=	${LOCALBASE}/include/libintl.h:devel/gettext-runtime \
 		gsed:textproc/gsed \
 		help2man:misc/help2man \
 		makeinfo:print/texinfo
-LIB_DEPENDS=	libiconv.so:converters/libiconv
 
-USES=		autoreconf:build bison cargo gmake libtool python
+USES=		autoreconf:build bison cargo gmake iconv libtool python
 USE_GCC=	yes
 USE_GITHUB=	nodefault
 
@@ -74,13 +73,13 @@ CARGO_CRATES=	lazy_static-1.4.0 \
 		libc-0.2.147
 CARGO_CARGOTOML=	${WRKSRC2}/Cargo.toml
 CARGO_CARGOLOCK=	${WRKSRC2}/Cargo.lock
-WRKSRC2=	${WRKDIR}/esp-toolchain-bin-wrappers-${TAG_WRAPPERS}/gnu-xtensa-toolchian
+WRKSRC2=		${WRKDIR}/esp-toolchain-bin-wrappers-${TAG_WRAPPERS}/gnu-xtensa-toolchian
 
 ESPVER=		esp-${DISTVERSION}
 ESPDATE=	20240305
 GCCVER=		13.2.0
-PLIST_SUB=	PKGBASE=$(PKGBASE) \
-		GCCVER=$(GCCVER)
+PLIST_SUB=	GCCVER=$(GCCVER) \
+		PKGBASE=$(PKGBASE)
 TAG_WRAPPERS=	62776e9
 TARBALLS=	${BUILD_WRKSRC}/.build/tarballs
 XTENSA_CHIPS=	esp32 esp32s2 esp32s3
