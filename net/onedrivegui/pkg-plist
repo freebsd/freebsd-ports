@@ -1,4 +1,10 @@
 bin/onedrivegui
+%%PYTHON_SITELIBDIR%%/onedrivegui-2.4.0.dist-info/LICENSE
+%%PYTHON_SITELIBDIR%%/onedrivegui-2.4.0.dist-info/METADATA
+%%PYTHON_SITELIBDIR%%/onedrivegui-2.4.0.dist-info/RECORD
+%%PYTHON_SITELIBDIR%%/onedrivegui-2.4.0.dist-info/WHEEL
+%%PYTHON_SITELIBDIR%%/onedrivegui-2.4.0.dist-info/entry_points.txt
+%%PYTHON_SITELIBDIR%%/onedrivegui-2.4.0.dist-info/top_level.txt
 %%PYTHON_SITELIBDIR%%/onedrivegui/OneDriveGUI.py
 %%PYTHON_SITELIBDIR%%/onedrivegui/__init__.py
 %%PYTHON_SITELIBDIR%%/onedrivegui/__main__.py
