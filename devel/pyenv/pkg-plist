@@ -378,8 +378,8 @@ libexec/pyenv-plugins/python-build/share/python-build/3.15.3
 libexec/pyenv-plugins/python-build/share/python-build/3.15.3t
 libexec/pyenv-plugins/python-build/share/python-build/3.16t-dev
 libexec/pyenv-plugins/python-build/share/python-build/3.16-dev
-libexec/pyenv-plugins/python-build/share/python-build/3.16.0a2
-libexec/pyenv-plugins/python-build/share/python-build/3.16.0a2t
+libexec/pyenv-plugins/python-build/share/python-build/3.16.0a3
+libexec/pyenv-plugins/python-build/share/python-build/3.16.0a3t
 libexec/pyenv-plugins/python-build/share/python-build/activepython-2.7.14
 libexec/pyenv-plugins/python-build/share/python-build/activepython-3.5.4
 libexec/pyenv-plugins/python-build/share/python-build/activepython-3.6.0
@@ -538,6 +538,7 @@ libexec/pyenv-plugins/python-build/share/python-build/jython-2.7.1
 libexec/pyenv-plugins/python-build/share/python-build/jython-2.7.2
 libexec/pyenv-plugins/python-build/share/python-build/jython-2.7.3
 libexec/pyenv-plugins/python-build/share/python-build/jython-2.7.4
+libexec/pyenv-plugins/python-build/share/python-build/jython-2.7.5
 libexec/pyenv-plugins/python-build/share/python-build/jython-dev
 libexec/pyenv-plugins/python-build/share/python-build/mambaforge
 libexec/pyenv-plugins/python-build/share/python-build/mambaforge-4.10.1-4
@@ -615,6 +616,7 @@ libexec/pyenv-plugins/python-build/share/python-build/micropython-1.25.0
 libexec/pyenv-plugins/python-build/share/python-build/micropython-1.26.0
 libexec/pyenv-plugins/python-build/share/python-build/micropython-1.27.0
 libexec/pyenv-plugins/python-build/share/python-build/micropython-1.28.0
+libexec/pyenv-plugins/python-build/share/python-build/micropython-1.29.0
 libexec/pyenv-plugins/python-build/share/python-build/micropython-dev
 libexec/pyenv-plugins/python-build/share/python-build/miniconda2-2.7-4.8.3
 libexec/pyenv-plugins/python-build/share/python-build/miniconda2-3.18.3
@@ -771,6 +773,7 @@ libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.11-26.7.1-1
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.11-26.9.3-0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.11-26.9.4-0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.11-26.9.4-1
+libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.11-26.10.0-0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.12-24.1.2-0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.12-24.3.0-0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.12-24.4.0-0
@@ -797,6 +800,7 @@ libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.12-26.7.1-1
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.12-26.9.3-0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.12-26.9.4-0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.12-26.9.4-1
+libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.12-26.10.0-0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.13-25.3.1-1
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.13-25.5.1-0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.13-25.5.1-1
@@ -813,6 +817,7 @@ libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.13-26.7.1-1
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.13-26.9.3-0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.13-26.9.4-0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.13-26.9.4-1
+libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.13-26.10.0-0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.14-26.5.3-1
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.14-26.5.3-2
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.14-26.7.1-0
@@ -820,6 +825,7 @@ libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.14-26.7.1-1
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.14-26.9.3-0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.14-26.9.4-0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.14-26.9.4-1
+libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.14-26.10.0-0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.16.0
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.18.3
 libexec/pyenv-plugins/python-build/share/python-build/miniconda3-3.19.0
