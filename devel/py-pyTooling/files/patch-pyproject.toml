@@ -1,11 +1,11 @@
 -- Remove setuptools version constraint as FreeBSD ports manages build tool
 -- versions independently. This prevents conflicts with newer setuptools versions.
---- pyproject.toml.orig	2026-07-08 06:26:09 UTC
+--- pyproject.toml.orig
 +++ pyproject.toml
-@@ -1,6 +1,6 @@ requires = [
+@@ -1,6 +1,6 @@
  [build-system]
  requires = [
--  "setuptools >= 83.0",
+-  "setuptools >= 84.2.1",
 +  "setuptools",
  ]
  build-backend = "setuptools.build_meta"
