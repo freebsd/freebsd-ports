@@ -138,6 +138,82 @@
     </dates>
   </vuln>
 
+  <vuln vid="e3d318e1-b835-442d-a29d-e341e8bd5007">
+    <topic>couchdb -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>couchdb3</name>
+	<range><lt>3.5.3</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Apache CouchDB reports:</p>
+	<blockquote cite="https://docs.couchdb.org/en/latest/cve/index.html">
+	  <p>CouchDB's weatherreport module used unsanitised configuration
+	  values to construct shell commands, allowing admins to run
+	  commands as the CouchDB user. Gzip decompression of request
+	  bodies was not bounded for unauthenticated endpoints, allowing
+	  out-of-memory conditions. The replicator followed HTTP redirects
+	  indefinitely, allowing denial of service. Crafted sequence values
+	  could exhaust the Erlang atom table and abort the VM. The
+	  admin-only restriction on prefixed _users and _replicator
+	  databases was not enforced. Credentials in object-form
+	  replication URLs were not obfuscated for non-owners.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-86471</cvename>
+      <cvename>CVE-2026-90797</cvename>
+      <cvename>CVE-2026-90798</cvename>
+      <cvename>CVE-2026-90799</cvename>
+      <cvename>CVE-2026-90800</cvename>
+      <cvename>CVE-2026-107755</cvename>
+      <url>https://docs.couchdb.org/en/latest/cve/index.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-10</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="7d3dcbc4-cb54-41e6-a625-4f3608494d65">
+    <topic>couchdb -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>couchdb3</name>
+	<range><lt>3.5.4</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Apache CouchDB reports:</p>
+	<blockquote cite="https://lists.apache.org/thread/g4mrs3p3dopqomf9yvgd7cvlqb7zv0k2">
+	  <p>CouchDB 3.5.4 fixes several vulnerabilities. Details will be
+	   published once the embargo lifts.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-121605</cvename>
+      <cvename>CVE-2026-141361</cvename>
+      <cvename>CVE-2026-147182</cvename>
+      <cvename>CVE-2026-147194</cvename>
+      <cvename>CVE-2026-147195</cvename>
+      <cvename>CVE-2026-147196</cvename>
+      <cvename>CVE-2026-147197</cvename>
+      <cvename>CVE-2026-147198</cvename>
+      <cvename>CVE-2026-147205</cvename>
+      <url>https://lists.apache.org/thread/g4mrs3p3dopqomf9yvgd7cvlqb7zv0k2</url>
+      <url>https://docs.couchdb.org/en/latest/whatsnew/3.5.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-08</discovery>
+      <entry>2026-12-15</entry> <!-- publication/embargo date -->
+    </dates>
+  </vuln>
+
   <vuln vid="a03ff7a2-f7e4-11f1-9f41-4528bf872a3a">
     <topic>Stalwart -- multiple vulnerabilities</topic>
     <affects>
