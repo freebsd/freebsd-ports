@@ -2,6 +2,10 @@ bin/radiotrope
 bin/radiotrope-cli
 bin/radiotrope-probe
 share/applications/app.radiotrope.Radiotrope.desktop
+share/bash-completion/completions/radiotrope
+share/bash-completion/completions/radiotrope-cli
+share/fish/vendor_completions.d/radiotrope-cli.fish
+share/fish/vendor_completions.d/radiotrope.fish
 share/icons/hicolor/128x128/apps/app.radiotrope.Radiotrope.png
 share/icons/hicolor/16x16/apps/app.radiotrope.Radiotrope.png
 share/icons/hicolor/256x256/apps/app.radiotrope.Radiotrope.png
@@ -9,4 +13,8 @@ share/icons/hicolor/32x32/apps/app.radiotrope.Radiotrope.png
 share/icons/hicolor/48x48/apps/app.radiotrope.Radiotrope.png
 share/icons/hicolor/512x512/apps/app.radiotrope.Radiotrope.png
 share/icons/hicolor/64x64/apps/app.radiotrope.Radiotrope.png
+share/man/man1/radiotrope-cli.1.gz
+share/man/man1/radiotrope.1.gz
 share/metainfo/app.radiotrope.Radiotrope.metainfo.xml
+share/zsh/site-functions/_radiotrope
+share/zsh/site-functions/_radiotrope-cli
