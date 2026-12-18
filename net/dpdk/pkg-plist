@@ -82,7 +82,7 @@ include/rte_approx.h
 include/rte_argparse.h
 include/rte_arp.h
 include/rte_atomic.h
-%%NOTPOWERPC64LE%%include/rte_atomic_32.h
+%%AARCH64%%include/rte_atomic_32.h
 %%NOTPOWERPC64LE%%include/rte_atomic_64.h
 include/rte_bbdev.h
 include/rte_bbdev_op.h
