@@ -1,7 +1,6 @@
 PORTNAME=	evtx
-DISTVERSION=	0.15.1
+DISTVERSION=	0.17.0
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
 CATEGORIES=	textproc
 
 MAINTAINER=	acm@FreeBSD.org
@@ -30,13 +29,11 @@ CARGO_CRATES=	ahash-0.8.12 \
 		bitflags-2.13.2 \
 		bstr-1.13.1 \
 		bumpalo-3.20.3 \
-		byteorder-1.5.0 \
 		bytes-1.12.1 \
 		cast-0.3.0 \
 		cc-1.10.0 \
 		cfg-if-1.0.5 \
 		cfg_aliases-0.2.2 \
-		chrono-0.4.45 \
 		ciborium-0.2.2 \
 		ciborium-io-0.2.2 \
 		ciborium-ll-0.2.2 \
@@ -101,14 +98,13 @@ CARGO_CRATES=	ahash-0.8.12 \
 		munge_macro-0.4.7 \
 		nix-0.31.3 \
 		num-conv-0.2.2 \
-		num-derive-0.3.3 \
 		num-traits-0.2.19 \
 		num_threads-0.1.8 \
 		once_cell-1.21.4 \
 		once_cell_polyfill-1.70.2 \
 		oorandom-11.1.5 \
 		page_size-0.6.0 \
-		pin-project-lite-0.2.17 \
+		pin-project-lite-0.2.19 \
 		pkg-config-0.3.34 \
 		plain-0.2.3 \
 		plotters-0.3.7 \
@@ -147,9 +143,9 @@ CARGO_CRATES=	ahash-0.8.12 \
 		scopeguard-1.2.0 \
 		scroll-0.13.0 \
 		scroll_derive-0.13.2 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
+		serde-1.0.230 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
 		serde_json-1.0.154 \
 		shell-words-1.1.1 \
 		shlex-2.0.1 \
@@ -161,15 +157,12 @@ CARGO_CRATES=	ahash-0.8.12 \
 		sonic-rs-0.5.10 \
 		sonic-simd-0.1.4 \
 		strsim-0.11.1 \
-		syn-1.0.109 \
 		syn-2.0.119 \
 		syn-3.0.9 \
 		tempfile-3.27.0 \
 		termcolor-1.4.1 \
 		termtree-0.5.1 \
-		thiserror-1.0.69 \
 		thiserror-2.0.21 \
-		thiserror-impl-1.0.69 \
 		thiserror-impl-2.0.21 \
 		tikv-jemalloc-sys-0.6.1+5.3.0-1-ge13ca993e8ccb9ba9847cc330696e02839f328f7 \
 		tikv-jemallocator-0.6.1 \
@@ -197,7 +190,6 @@ CARGO_CRATES=	ahash-0.8.12 \
 		winapi-x86_64-pc-windows-gnu-0.4.0 \
 		windows-link-0.2.1 \
 		windows-sys-0.61.2 \
-		winstructs-0.3.2 \
 		wit-bindgen-0.57.1 \
 		zerocopy-0.8.63 \
 		zerocopy-derive-0.8.63 \
