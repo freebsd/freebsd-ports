@@ -31,6 +31,8 @@ CMAKE_OFF=	BUILD_TESTS
 CMAKE_TESTING_ON=	BUILD_TESTS
 CMAKE_TESTING_TARGET=	${ALL_TARGET}
 
+CONFLICTS_INSTALL=	wabt1041
+
 OPTIONS_DEFINE=		FUZZ_TOOLS
 OPTIONS_DEFAULT_amd64=	FUZZ_TOOLS # only enable on architectures where /usr/lib/clang/15.0.7/lib/freebsd/libclang_rt.fuzzer-{arch}.a is installed
 OPTIONS_SUB=		yes
