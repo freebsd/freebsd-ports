@@ -1,5 +1,5 @@
-TIMESTAMP = 1792610426
-SHA256 (go/net-mgmt_blackbox_exporter/blackbox_exporter-v0.29.1/v0.29.1.mod) = a66203e4b5027a92396878d83796dfcbaebc90aab28331f1425537deab125712
-SIZE (go/net-mgmt_blackbox_exporter/blackbox_exporter-v0.29.1/v0.29.1.mod) = 1943
-SHA256 (go/net-mgmt_blackbox_exporter/blackbox_exporter-v0.29.1/v0.29.1.zip) = 0c49973ef69d4ce234230b424c5cf8a1491ac2c054b77f61ce4e88190976c033
-SIZE (go/net-mgmt_blackbox_exporter/blackbox_exporter-v0.29.1/v0.29.1.zip) = 157381
+TIMESTAMP = 1797603854
+SHA256 (go/net-mgmt_blackbox_exporter/blackbox_exporter-v0.30.0/v0.30.0.mod) = 45b3ad9d11fe60bb4b1c104fb13b2aae17f5f682141b8ed218f552040ef1ddd7
+SIZE (go/net-mgmt_blackbox_exporter/blackbox_exporter-v0.30.0/v0.30.0.mod) = 2029
+SHA256 (go/net-mgmt_blackbox_exporter/blackbox_exporter-v0.30.0/v0.30.0.zip) = 7e04042b897d5a00ef6973d0a4324117dce4f2d0c769b302e3f8819a4fdf765d
+SIZE (go/net-mgmt_blackbox_exporter/blackbox_exporter-v0.30.0/v0.30.0.zip) = 170323

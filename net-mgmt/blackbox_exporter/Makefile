@@ -1,7 +1,6 @@
 PORTNAME=	blackbox_exporter
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.29.1
-PORTREVISION=	3
+DISTVERSION=	0.30.0
 CATEGORIES=	net-mgmt
 
 MAINTAINER=	eduardo@FreeBSD.org
@@ -23,13 +22,13 @@ SUB_LIST=	DISTVERSIONFULL=${DISTVERSIONFULL}
 USERS=		prometheus
 GROUPS=		prometheus
 
-PORTEXAMPLES=	${WRKSRC}/*.yml
-
 OPTIONS_DEFINE=	EXAMPLES
 
 post-install:
 	@${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
-	${INSTALL_DATA} ${WRKSRC}/*.yml ${STAGEDIR}${EXAMPLESDIR}
+	${INSTALL_DATA} ${WRKSRC}/example.yml ${STAGEDIR}${EXAMPLESDIR}
+	${INSTALL_DATA} ${WRKSRC}/blackbox.yml \
+		${STAGEDIR}${PREFIX}/etc/blackbox_exporter.yml.sample
 	${MKDIR} ${STAGEDIR}${DATADIR}/syslog.d \
 		${STAGEDIR}${DATADIR}/newsyslog.conf.d
 	${INSTALL_DATA} ${PATCHDIR}/blackbox_exporter.syslog \
