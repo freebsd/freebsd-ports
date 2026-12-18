@@ -1,6 +1,7 @@
 PORTNAME=	onnxruntime
 #DISTVERSIONPREFIX=	v
 DISTVERSION=	1.32.0
+PORTREVISION=	1
 CATEGORIES=	misc # machine-learning
 DIST_SUBDIR=	${PORTNAME}
 
@@ -51,12 +52,19 @@ CONFLICTS_BUILD=	abseil benchmark nsync googletest dlpack flatbuffers gsl mimall
 dev-update-deps-in-makefiles: extract # this should be run when the port is updated
 	@${FILESDIR}/convert-deps.sh ${DEPS_FILE}
 
+post-patch:
+	@cd ${WRKDIR}/eigen-*/Eigen/src/Core/arch/AltiVec && \
+		${REINPLACE_CMD} 's/\([ (]\)_BIG_ENDIAN/\1__BIG_ENDIAN__/' \
+		Complex.h MatrixProduct.h MatrixProductMMAbfloat16.h \
+		MatrixVectorProduct.inc PacketMath.h TypeCasting.h
+
 pre-configure:
 	@${REINPLACE_CMD} -E 's|;(https://.*)/([^/]+\.zip);|;file://${DISTDIR}/${DIST_SUBDIR}/\2;|' ${DEPS_FILE}
 	@${REINPLACE_CMD} -E 's|;(https://.*)/([^/]+\.tar\.gz);|;file://${DISTDIR}/${DIST_SUBDIR}/\2;|' ${DEPS_FILE}
 	@${REINPLACE_CMD} -E 's|;(https://.*)/([^/]+\.tar\.xz);|;file://${DISTDIR}/${DIST_SUBDIR}/\2;|' ${DEPS_FILE}
 	@${REINPLACE_CMD} -E 's|;(https://.*)/([^/]+\.tar\.bz2);|;file://${DISTDIR}/${DIST_SUBDIR}/\2;|' ${DEPS_FILE}
 	@${REINPLACE_CMD} -E 's|;https://codeload\.github\.com/([^/]+)/([^/]+)/tar\.gz/refs/tags/([^/]+);|;file://${DISTDIR}/${DIST_SUBDIR}/\3;|' ${DEPS_FILE}
+	@${REINPLACE_CMD} -E 's|;file://.*/(eigen-[^/;]+)\.zip;|;${WRKDIR}/\1;|' ${DEPS_FILE}
 	# correct one mismatching hash
 	#@${REINPLACE_CMD} -E 's|1094e3bb7a8af763dcb136ccd676e6e75e614eec|5d2b21b10478556c5e209dd7229e298a5c9f0b02|' ${DEPS_FILE}
 
