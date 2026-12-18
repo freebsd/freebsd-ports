@@ -22,7 +22,7 @@ BUILD_DEPENDS=	zip:archivers/zip \
 		rg:textproc/ripgrep \
 		tgrep:textproc/tgrep \
 		npm${NODEJS_SUFFIX}>0:www/npm${NODEJS_SUFFIX} \
-		wasm2c:www/wabt
+		wabt1041==1.0.41:www/wabt1041
 LIB_DEPENDS=	libatk-bridge-2.0.so:accessibility/at-spi2-core \
 		libatspi.so:accessibility/at-spi2-core \
 		libasound.so:audio/alsa-lib \
