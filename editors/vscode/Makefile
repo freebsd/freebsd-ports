@@ -1,6 +1,5 @@
 PORTNAME=	vscode
 DISTVERSION=	${VSCODE_VERSION}
-PORTREVISION=	1
 CATEGORIES=	editors
 MASTER_SITES=	https://github.com/tagattie/FreeBSD-VSCode/releases/download/${DISTVERSION}/:marketplace_exts
 DISTFILES=	vscode-marketplace-exts-${DISTVERSION}${EXTRACT_SUFX}:marketplace_exts
@@ -108,7 +107,8 @@ EXTRA_PATCHES=	${PATCHDIR}/os-proxy-resolver
 NPM_FETCH_CMD=		${NPM_CMDNAME} install
 NPM_FETCH_FLAGS+=	--os freebsd \
 			--os linux
-MAKE_ENV+=		pnpm_config_store_dir=${WRKDIR}/node-modules-cache/${NPM_MODULE_CACHE} \
+MAKE_ENV+=		CI=true \
+			pnpm_config_store_dir=${WRKDIR}/node-modules-cache/${NPM_MODULE_CACHE} \
 			pnpm_config_supported_architectures='{"os":["linux","freebsd"]}' \
 			pnpm_config_trust_lockfile=true
 UPSTREAM_ELECTRON_VER=	${ELECTRON_VER}
@@ -327,7 +327,7 @@ copy-package-jsons:
 	@${RM} -r ${PKGJSONSDIR}
 	@${MKDIR} ${PKGJSONSDIR}
 	cd ${WRKSRC} && \
-	${TAR} -cf - `${FIND} . -type f \( -name package.json -o -name pnpm-lock.yaml -o -name pnpm-workspace.yaml -o -name .pnpmfile.mjs \) -print` ./build/npm/patches ./build/npm/pnpm | \
+	${TAR} -cf - `${FIND} . -type f \( -name package.json -o -name pnpm-lock.yaml -o -name pnpm-workspace.yaml -o -name .pnpmfile.mjs \) -print` ./build/npm/headers ./build/npm/patches ./build/npm/pnpm | \
 		${TAR} -xf - -C ${PKGJSONSDIR}
 
 make-marketplace-exts-archive: extract
