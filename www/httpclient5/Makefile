@@ -1,5 +1,5 @@
 PORTNAME=	httpclient5
-DISTVERSION=	5.6.2	# Check the compatibility with math/scilab
+DISTVERSION=	5.6.6	# Check the compatibility with math/scilab
 CATEGORIES=	www java
 MASTER_SITES=	https://repo1.maven.org/maven2/org/apache/httpcomponents/client5/httpclient5/${DISTVERSION}/
 EXTRACT_SUFX=	.jar
