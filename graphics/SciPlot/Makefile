@@ -1,8 +1,7 @@
 PORTNAME=	SciPlot
-PORTVERSION=	1.36
-PORTREVISION=	6
+PORTVERSION=	1.37
+DISTVERSIONPREFIX=	v
 CATEGORIES=	graphics math
-MASTER_SITES=	XCONTRIB/widgets
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Full-featured Xt widget to display 2D data in a graph
@@ -10,35 +9,25 @@ WWW=		http://src.gnu-darwin.org/ports/graphics/SciPlot/work/SciPlot-1.36/SciPlot
 
 LICENSE=	LGPL-2.0-only
 
-USES=		imake motif xorg
+BUILD_DEPENDS=	help2man:misc/help2man
+LIB_DEPENDS=	libgraphene-1.0.so:graphics/graphene \
+		libvulkan.so:graphics/vulkan-loader
+
+USES=		autoreconf gmake gnome libtool pkgconfig xorg
+USE_GNOME=	cairo gdkpixbuf gtk40
 USE_XORG=	xt x11
-MAKE_ENV=	EXTRA_DEFINES="-fPIC" LIBNAME=${LIBNAME}
 USE_LDCONFIG=	yes
 
-INCLUDES=	SciPlot.h SciPlotP.h SciPlotUtil.h
-LIBNAME=	lib${PORTNAME:tl}	# Remove :tl for libSciPlot
-PLIST_SUB=	LIBNAME=${LIBNAME}
+USE_GITHUB=	yes
+GH_ACCOUNT=	barak
+GH_PROJECT=	${PORTNAME:tl}
 
-PORTDOCS=	README SciPlot.html SciPlotDemo.html SciPlotProg.html
-EXDATA=		data.txt
-EXBINS=		realtime sciplot
+GNU_CONFIGURE=	yes
 
-OPTIONS_DEFINE=	DOCS EXAMPLES
+OPTIONS_DEFINE=	DOCS
+DOCSDIR=	${PREFIX}/share/doc/${PORTNAME:tl}
 
-do-install:
-	${MKDIR} ${STAGEDIR}${PREFIX}/include/${PORTNAME}
-	${INSTALL_DATA} ${INCLUDES:S|^|${WRKSRC}/|} ${STAGEDIR}${PREFIX}/include/${PORTNAME}
-	${INSTALL_DATA} ${WRKSRC}/${LIBNAME}.a ${STAGEDIR}${PREFIX}/lib
-	${INSTALL_PROGRAM} ${WRKSRC}/${LIBNAME}.so.0 ${STAGEDIR}${PREFIX}/lib
-	${LN} -sf ${LIBNAME}.so.0 ${STAGEDIR}${PREFIX}/lib/${LIBNAME}.so
-
-post-install-DOCS-on:
-	${MKDIR} ${STAGEDIR}${DOCSDIR}
-	${INSTALL_DATA} ${PORTDOCS:S|^|${WRKSRC}/|} ${STAGEDIR}${DOCSDIR}
-
-post-install-EXAMPLES-on:
-	${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
-	${INSTALL_DATA} ${EXDATA:S|^|${WRKSRC}/|} ${STAGEDIR}${EXAMPLESDIR}
-	${INSTALL_PROGRAM} ${EXBINS:S|^|${WRKSRC}/|} ${STAGEDIR}${EXAMPLESDIR}
+pre-configure-DOCS-off:
+	${REINPLACE_CMD} -e 's|^dist_doc_DATA|#dist_doc_DATA|' ${WRKSRC}/Makefile.am
 
 .include <bsd.port.mk>
