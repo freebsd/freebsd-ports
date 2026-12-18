@@ -43,6 +43,7 @@ load_rc_config $name
 : ${blackbox_exporter_syslog_output_priority=notice}
 : ${blackbox_exporter_syslog_output_facility=daemon}
 
+required_files="${blackbox_exporter_config}"
 pidfile=/var/run/blackbox_exporter.pid
 command=/usr/sbin/daemon
 procname="%%PREFIX%%/bin/blackbox_exporter"

@@ -1,9 +1,9 @@
 [
 { type: install
   message: <<EOM
-To start blackbox_exporter, create a configuration file at
-%%PREFIX%%/etc/blackbox_exporter.yml and run
-"sysrc blackbox_exporter_enable=yes".
+A default configuration file is installed at
+%%PREFIX%%/etc/blackbox_exporter.yml. Edit it as needed and
+run "sysrc blackbox_exporter_enable=yes" to enable the service.
 
 For details about the configuration file format, visit
 https://github.com/prometheus/blackbox_exporter/blob/%%DISTVERSIONFULL%%/CONFIGURATION.md
