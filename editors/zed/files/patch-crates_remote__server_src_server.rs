@@ -1,6 +1,6 @@
---- crates/remote_server/src/server.rs.orig	2026-12-02 15:06:54 UTC
+--- crates/remote_server/src/server.rs.orig	2026-12-16 15:10:32 UTC
 +++ crates/remote_server/src/server.rs
-@@ -680,6 +680,7 @@ pub fn execute_run(
+@@ -697,6 +697,7 @@ pub fn execute_run(
      let should_install_crash_handler =
          client::telemetry::should_install_crash_handler(*RELEASE_CHANNEL);
  
@@ -8,7 +8,7 @@
      let crash_handler = if should_install_crash_handler {
          Some(app.background_executor().spawn(crashes::init(
              crashes::InitCrashHandler {
-@@ -743,6 +744,7 @@ pub fn execute_run(
+@@ -755,6 +756,7 @@ pub fn execute_run(
  
      let git_hosting_provider_registry = Arc::new(GitHostingProviderRegistry::new());
      let run = move |cx: &mut App| {
@@ -16,7 +16,7 @@
          if let Some(crash_handler) = crash_handler {
              cx.spawn(async move |_cx| {
                  let _crash_handler = crash_handler.await;
-@@ -959,6 +961,7 @@ pub(crate) fn execute_proxy(
+@@ -974,6 +976,7 @@ pub(crate) fn execute_proxy(
          client::telemetry::should_install_crash_handler(*RELEASE_CHANNEL);
  
      if should_install_crash_handler {

@@ -8,10 +8,10 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		addr2line-0.26.1 \
 		adler2-2.0.1 \
 		adler32-1.2.0 \
-		aes-0.8.4 \
-		agent-client-protocol-5.5.1 \
-		agent-client-protocol-derive-5.5.1 \
-		agent-client-protocol-schema-1.21.2 \
+		aes-0.9.4 \
+		agent-client-protocol-5.7.0 \
+		agent-client-protocol-derive-5.7.0 \
+		agent-client-protocol-schema-1.23.1 \
 		ahash-0.8.12 \
 		aho-corasick-1.1.3 \
 		aliasable-0.1.3 \
@@ -46,6 +46,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		ascii-1.1.0 \
 		ash-0.38.0+1.3.281 \
 		ashpd-0.13.5 \
+		ashpd-0.14.3 \
 		async-broadcast-0.7.2 \
 		async-channel-1.9.0 \
 		async-channel-2.5.0 \
@@ -63,6 +64,8 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		async-std-1.13.2 \
 		async-stream-0.3.6 \
 		async-stream-impl-0.3.6 \
+		async-tar-0.7.0 \
+		async-task-4.8.0 \
 		async-trait-0.1.89 \
 		async-tungstenite-0.33.0 \
 		async_zip-0.0.18 \
@@ -126,11 +129,11 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		bit-vec-0.10.1 \
 		bit_field-0.10.3 \
 		bitflags-1.3.2 \
-		bitflags-2.13.1 \
+		bitflags-2.13.2 \
 		bitstream-io-4.9.0 \
 		block-buffer-0.10.4 \
 		block-buffer-0.12.1 \
-		block-padding-0.3.3 \
+		block-padding-0.4.2 \
 		block2-0.5.1 \
 		block2-0.6.2 \
 		blocking-1.6.2 \
@@ -166,7 +169,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		cargo_metadata-0.23.1 \
 		cargo_toml-0.21.0 \
 		cast-0.3.0 \
-		cbc-0.1.2 \
+		cbc-0.2.1 \
 		cbindgen-0.28.0 \
 		cc-1.4.3 \
 		cesu8-1.1.0 \
@@ -181,7 +184,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		ciborium-0.2.2 \
 		ciborium-io-0.2.2 \
 		ciborium-ll-0.2.2 \
-		cipher-0.4.4 \
+		cipher-0.5.2 \
 		clang-sys-1.8.1 \
 		clap-4.5.49 \
 		clap_builder-4.5.49 \
@@ -192,7 +195,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		cmake-0.1.56 \
 		cmov-0.5.4 \
 		cobs-0.3.0 \
-		codespan-reporting-0.13.0 \
+		codespan-reporting-0.13.1 \
 		color_quant-1.1.0 \
 		colorchoice-1.0.4 \
 		combine-4.6.7 \
@@ -224,24 +227,25 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		coreaudio-rs-0.14.2 \
 		coreaudio-sys-0.2.18 \
 		cosmic-text-0.19.0 \
+		cpal-0.18.2 \
 		cpp_demangle-0.5.1 \
 		cpubits-0.1.1 \
 		cpufeatures-0.2.17 \
 		cpufeatures-0.3.0 \
-		cranelift-assembler-x64-0.135.9 \
-		cranelift-assembler-x64-meta-0.135.9 \
-		cranelift-bforest-0.135.9 \
-		cranelift-bitset-0.135.9 \
-		cranelift-codegen-0.135.9 \
-		cranelift-codegen-meta-0.135.9 \
-		cranelift-codegen-shared-0.135.9 \
-		cranelift-control-0.135.9 \
-		cranelift-entity-0.135.9 \
-		cranelift-frontend-0.135.9 \
-		cranelift-isle-0.135.9 \
-		cranelift-native-0.135.9 \
-		cranelift-srcgen-0.135.9 \
-		crash-handler-0.8.0 \
+		cranelift-assembler-x64-0.135.11 \
+		cranelift-assembler-x64-meta-0.135.11 \
+		cranelift-bforest-0.135.10 \
+		cranelift-bitset-0.135.10 \
+		cranelift-codegen-0.135.10 \
+		cranelift-codegen-meta-0.135.10 \
+		cranelift-codegen-shared-0.135.11 \
+		cranelift-control-0.135.11 \
+		cranelift-entity-0.135.10 \
+		cranelift-frontend-0.135.10 \
+		cranelift-isle-0.135.10 \
+		cranelift-native-0.135.10 \
+		cranelift-srcgen-0.135.11 \
+		crash-handler-0.8.1 \
 		crc-3.3.0 \
 		crc-catalog-2.4.0 \
 		crc-fast-1.9.0 \
@@ -257,6 +261,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		crypto-bigint-0.7.11 \
 		crypto-common-0.1.6 \
 		crypto-common-0.2.2 \
+		crypto-primes-0.7.2 \
 		cssparser-0.37.0 \
 		cssparser-0.38.0 \
 		cssparser-macros-0.7.1 \
@@ -264,11 +269,11 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		ctrlc-3.5.0 \
 		ctutils-0.4.8 \
 		cursor-icon-1.2.0 \
-		cxx-1.0.187 \
-		cxx-build-1.0.187 \
-		cxxbridge-cmd-1.0.187 \
-		cxxbridge-flags-1.0.187 \
-		cxxbridge-macro-1.0.187 \
+		cxx-1.0.202 \
+		cxx-build-1.0.202 \
+		cxxbridge-cmd-1.0.202 \
+		cxxbridge-flags-1.0.202 \
+		cxxbridge-macro-1.0.202 \
 		darling-0.20.11 \
 		darling-0.21.3 \
 		darling-0.23.0 \
@@ -298,10 +303,6 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		diffy-0.4.2 \
 		digest-0.10.7 \
 		digest-0.11.3 \
-		dioxus-cli-config-0.7.10 \
-		dioxus-core-0.7.10 \
-		dioxus-core-types-0.7.10 \
-		dioxus-devtools-types-0.7.10 \
 		dirs-6.0.0 \
 		dirs-sys-0.5.0 \
 		dispatch-0.2.0 \
@@ -316,8 +317,8 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		doxygen-rs-0.4.2 \
 		dtoa-1.0.10 \
 		dtoa-short-0.3.5 \
-		dugong-0.9.3 \
-		dugong-graphlib-0.9.3 \
+		dugong-0.12.2 \
+		dugong-graphlib-0.12.2 \
 		dunce-1.0.5 \
 		dwrote-0.11.5 \
 		dyn-clone-1.0.20 \
@@ -369,7 +370,6 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		fearless_simd-0.4.1 \
 		ff-0.14.0 \
 		filedescriptor-0.8.3 \
-		filetime-0.2.29 \
 		find-msvc-tools-0.1.11 \
 		fixedbitset-0.5.7 \
 		flatbuffers-25.12.19 \
@@ -393,7 +393,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		foreign-types-shared-0.1.1 \
 		foreign-types-shared-0.3.1 \
 		fork-0.4.0 \
-		form_urlencoded-1.2.2 \
+		form_urlencoded-1.2.3 \
 		fraction-0.16.0 \
 		freetype-sys-0.20.1 \
 		fs-set-times-0.20.3 \
@@ -415,7 +415,6 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		futures-task-0.3.34 \
 		futures-util-0.3.34 \
 		gaoya-0.2.0 \
-		generational-box-0.7.10 \
 		generator-0.8.9 \
 		generic-array-0.14.7 \
 		gethostname-1.1.0 \
@@ -469,6 +468,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		hermit-abi-0.5.2 \
 		hex-0.4.3 \
 		hkdf-0.12.4 \
+		hkdf-0.13.0 \
 		hmac-0.12.1 \
 		hmac-0.13.0 \
 		home-0.5.11 \
@@ -513,6 +513,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		ignore-0.4.24 \
 		image-0.25.10 \
 		image-webp-0.2.4 \
+		imagesize-0.14.0 \
 		imagesize-0.15.0 \
 		imara-diff-0.2.0 \
 		imgref-1.12.0 \
@@ -526,7 +527,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		inherent-1.0.13 \
 		inotify-0.11.0 \
 		inotify-sys-0.1.5 \
-		inout-0.1.4 \
+		inout-0.2.6 \
 		instant-0.1.13 \
 		interpolate_name-0.2.4 \
 		inventory-0.3.21 \
@@ -571,7 +572,6 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		kqueue-sys-1.1.2 \
 		kurbo-0.13.1 \
 		kv-log-macro-1.0.7 \
-		lalrpop-util-0.23.2 \
 		lazy_static-1.5.0 \
 		leb128-0.2.5 \
 		leb128fmt-0.1.0 \
@@ -604,20 +604,18 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		logos-codegen-0.16.1 \
 		logos-derive-0.15.1 \
 		logos-derive-0.16.1 \
-		longest-increasing-subsequence-0.1.0 \
 		loom-0.7.2 \
 		loop9-0.1.5 \
 		lru-0.16.4 \
 		lru-0.18.5 \
 		lru-slab-0.1.2 \
-		lyon_extra-1.1.0 \
 		lyon_geom-1.0.19 \
 		lyon_path-1.0.19 \
 		mac-notification-sys-0.6.15 \
 		mach2-0.6.0 \
 		macro_rules_attribute-0.2.3 \
 		macro_rules_attribute-proc_macro-0.2.3 \
-		manatee-0.9.3 \
+		manatee-0.12.2 \
 		maplit-1.0.2 \
 		markup5ever-0.39.0 \
 		markup5ever-0.40.0 \
@@ -635,13 +633,31 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		memoffset-0.9.1 \
 		merge-0.1.0 \
 		merge_derive-0.1.0 \
-		merman-0.9.3 \
-		merman-analysis-0.9.3 \
-		merman-ascii-0.9.3 \
-		merman-core-0.9.3 \
-		merman-editor-core-0.9.3 \
-		merman-render-0.9.3 \
-		merman-unicode-linebreak-0.9.3 \
+		merman-0.12.2 \
+		merman-analysis-0.12.2 \
+		merman-ascii-0.12.2 \
+		merman-ascii-core-0.12.2 \
+		merman-ascii-graph-0.12.2 \
+		merman-ascii-sequence-0.12.2 \
+		merman-ascii-structured-0.12.2 \
+		merman-core-0.12.2 \
+		merman-core-flow-0.12.2 \
+		merman-core-graph-0.12.2 \
+		merman-core-preprocess-0.12.2 \
+		merman-core-sequence-0.12.2 \
+		merman-core-structured-0.12.2 \
+		merman-editor-core-0.12.2 \
+		merman-markup-0.12.2 \
+		merman-model-0.12.2 \
+		merman-render-0.12.2 \
+		merman-render-charts-0.12.2 \
+		merman-render-core-0.12.2 \
+		merman-render-flow-0.12.2 \
+		merman-render-graph-0.12.2 \
+		merman-render-sequence-0.12.2 \
+		merman-render-structured-0.12.2 \
+		merman-theme-contract-0.12.2 \
+		merman-unicode-linebreak-0.12.2 \
 		micromap-0.3.0 \
 		miette-7.6.0 \
 		miette-derive-7.6.0 \
@@ -659,6 +675,8 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		moxcms-0.8.1 \
 		msvc_spectre_libs-0.1.3 \
 		multimap-0.8.3 \
+		naga-31.0.1 \
+		naga-types-31.0.1 \
 		nanoid-0.4.0 \
 		native-tls-0.2.18 \
 		nbformat-3.0.0 \
@@ -670,7 +688,6 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		nix-0.30.1 \
 		nix-0.31.3 \
 		no_std_io2-0.9.4 \
-		nohash-hasher-0.2.0 \
 		nom-7.1.3 \
 		nom-8.0.0 \
 		noop_proc_macro-0.3.0 \
@@ -695,6 +712,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		num_enum-0.7.4 \
 		num_enum_derive-0.7.4 \
 		num_threads-0.1.7 \
+		nvim-rs-0.9.2 \
 		objc-sys-0.3.5 \
 		objc2-0.5.2 \
 		objc2-0.6.3 \
@@ -731,6 +749,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		octocrab-0.49.7 \
 		once_cell-1.21.4 \
 		once_cell_polyfill-1.70.1 \
+		oo7-0.7.3 \
 		oorandom-11.1.5 \
 		open-5.3.2 \
 		opener-0.7.2 \
@@ -764,7 +783,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		pbjson-0.9.0 \
 		pbjson-build-0.9.0 \
 		pbjson-types-0.9.0 \
-		pbkdf2-0.12.2 \
+		pbkdf2-0.13.0 \
 		pciid-parser-0.8.0 \
 		peg-0.8.5 \
 		peg-macros-0.8.5 \
@@ -803,6 +822,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		pin-utils-0.1.0 \
 		piper-0.2.5 \
 		pkcs1-0.7.5 \
+		pkcs1-0.8.0 \
 		pkcs8-0.10.2 \
 		pkcs8-0.11.0 \
 		pkg-config-0.3.32 \
@@ -860,8 +880,8 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		pulldown-cmark-0.10.3 \
 		pulldown-cmark-0.13.6 \
 		pulldown-cmark-escape-0.10.1 \
-		pulley-interpreter-48.0.9 \
-		pulley-macros-48.0.9 \
+		pulley-interpreter-48.0.10 \
+		pulley-macros-48.0.10 \
 		pxfm-0.1.25 \
 		qoi-0.4.1 \
 		quick-error-1.2.3 \
@@ -905,7 +925,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		read-fonts-0.37.0 \
 		read-fonts-0.41.0 \
 		redox_syscall-0.5.18 \
-		redox_syscall-0.7.5 \
+		redox_syscall-0.9.5 \
 		redox_users-0.5.2 \
 		ref-cast-1.0.25 \
 		ref-cast-impl-1.0.25 \
@@ -925,11 +945,12 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		rle-decode-fast-1.0.3 \
 		rmp-0.8.14 \
 		rmpv-1.3.0 \
-		roughr-merman-0.12.6 \
+		roughr-merman-0.12.8 \
 		roxmltree-0.20.0 \
 		roxmltree-0.21.2 \
 		rpassword-7.5.2 \
 		rsa-0.9.10 \
+		rsa-0.10.0 \
 		rtoolbox-0.0.3 \
 		rtrb-0.3.5 \
 		rust-embed-8.11.0 \
@@ -940,7 +961,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		rustc-hash-1.1.0 \
 		rustc-hash-2.1.3 \
 		rustc_version-0.4.1 \
-		rustix-1.1.4 \
+		rustix-1.1.6 \
 		rustix-linux-procfs-0.1.1 \
 		rustix-openpty-0.2.0 \
 		rustls-0.23.46 \
@@ -954,7 +975,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		rustversion-1.0.22 \
 		rusty-fork-0.3.1 \
 		ryu-1.0.23 \
-		ryu-js-1.0.3 \
+		ryu-js-1.0.4 \
 		saa-5.6.2 \
 		same-file-1.0.6 \
 		scc-3.8.8 \
@@ -964,6 +985,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		schemars_derive-1.0.4 \
 		scoped-tls-1.0.1 \
 		scopeguard-1.2.0 \
+		scratch-1.0.9 \
 		scroll-0.12.0 \
 		scroll_derive-0.12.1 \
 		sdd-4.8.11 \
@@ -982,7 +1004,6 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		semver-1.0.28 \
 		send_wrapper-0.6.0 \
 		serde-1.0.229 \
-		serde-saphyr-2.1.1 \
 		serde_bytes-0.11.19 \
 		serde_core-1.0.229 \
 		serde_derive-1.0.229 \
@@ -1069,8 +1090,6 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		strum-0.28.0 \
 		strum_macros-0.27.2 \
 		strum_macros-0.28.0 \
-		subsecond-0.7.10 \
-		subsecond-types-0.7.10 \
 		subtle-2.6.1 \
 		sval-2.15.0 \
 		sval_buffer-2.15.0 \
@@ -1081,7 +1100,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		sval_ref-2.15.0 \
 		sval_serde-2.15.0 \
 		svg_fmt-0.4.5 \
-		svgtypes-0.16.1 \
+		svgtypes-0.16.2 \
 		swash-0.2.10 \
 		symphonia-0.5.5 \
 		symphonia-codec-pcm-0.5.5 \
@@ -1103,7 +1122,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		system-configuration-sys-0.5.0 \
 		system-configuration-sys-0.6.0 \
 		system-deps-7.0.7 \
-		taffy-0.15.0 \
+		taffy-0.16.1 \
 		tagptr-0.2.0 \
 		target-lexicon-0.13.5 \
 		target-spec-3.7.0 \
@@ -1171,6 +1190,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		tree-sitter-diff-0.1.0 \
 		tree-sitter-elixir-0.3.4 \
 		tree-sitter-embedded-template-0.23.2 \
+		tree-sitter-heex-0.8.1 \
 		tree-sitter-html-0.23.2 \
 		tree-sitter-jsdoc-0.23.2 \
 		tree-sitter-json-0.24.8 \
@@ -1178,6 +1198,7 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		tree-sitter-regex-0.24.3 \
 		tree-sitter-ruby-0.23.1 \
 		tree-sitter-rust-0.24.2 \
+		tree-sitter-yaml-0.7.2 \
 		triomphe-0.1.15 \
 		try-lock-0.2.5 \
 		ttf-parser-0.25.1 \
@@ -1201,14 +1222,14 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		unicode-segmentation-1.13.3 \
 		unicode-vo-0.1.0 \
 		unicode-width-0.1.14 \
-		unicode-width-0.2.2 \
+		unicode-width-0.2.3 \
 		unicode-xid-0.2.6 \
 		unicode_categories-0.1.1 \
 		unindent-0.2.4 \
 		unsafe-libyaml-0.2.11 \
 		untrusted-0.7.1 \
 		untrusted-0.9.0 \
-		url-2.5.8 \
+		url-2.5.9 \
 		urlencoding-2.1.3 \
 		usvg-0.49.0 \
 		utf-8-0.7.6 \
@@ -1257,20 +1278,20 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		wasmparser-0.244.0 \
 		wasmparser-0.254.2 \
 		wasmprinter-0.254.2 \
-		wasmtime-48.0.9 \
-		wasmtime-c-api-impl-48.0.9 \
-		wasmtime-environ-48.0.9 \
-		wasmtime-internal-c-api-macros-48.0.9 \
-		wasmtime-internal-component-macro-48.0.9 \
-		wasmtime-internal-component-util-48.0.9 \
-		wasmtime-internal-core-48.0.9 \
-		wasmtime-internal-cranelift-48.0.9 \
-		wasmtime-internal-fiber-48.0.9 \
-		wasmtime-internal-jit-debug-48.0.9 \
-		wasmtime-internal-jit-icache-coherence-48.0.9 \
-		wasmtime-internal-unwinder-48.0.9 \
-		wasmtime-internal-versioned-export-macros-48.0.9 \
-		wasmtime-internal-wit-bindgen-48.0.9 \
+		wasmtime-48.0.10 \
+		wasmtime-c-api-impl-48.0.10 \
+		wasmtime-environ-48.0.10 \
+		wasmtime-internal-c-api-macros-48.0.10 \
+		wasmtime-internal-component-macro-48.0.10 \
+		wasmtime-internal-component-util-48.0.10 \
+		wasmtime-internal-core-48.0.10 \
+		wasmtime-internal-cranelift-48.0.10 \
+		wasmtime-internal-fiber-48.0.10 \
+		wasmtime-internal-jit-debug-48.0.10 \
+		wasmtime-internal-jit-icache-coherence-48.0.10 \
+		wasmtime-internal-unwinder-48.0.10 \
+		wasmtime-internal-versioned-export-macros-48.0.10 \
+		wasmtime-internal-wit-bindgen-48.0.10 \
 		wasmtime-wasi-48.0.7 \
 		wasmtime-wasi-io-48.0.7 \
 		wax-0.7.0 \
@@ -1290,6 +1311,17 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		webpki-roots-0.26.11 \
 		webpki-roots-1.0.10 \
 		weezl-0.1.10 \
+		wgpu-31.0.1 \
+		wgpu-core-31.0.1 \
+		wgpu-core-deps-apple-31.0.1 \
+		wgpu-core-deps-emscripten-31.0.1 \
+		wgpu-core-deps-linux-android-bsd-31.0.1 \
+		wgpu-core-deps-wasm-31.0.1 \
+		wgpu-core-deps-windows-31.0.1 \
+		wgpu-hal-31.0.1 \
+		wgpu-naga-bridge-31.0.1 \
+		wgpu-sync-31.0.1 \
+		wgpu-types-31.0.1 \
 		which-8.0.5 \
 		whoami-1.6.1 \
 		winapi-0.3.9 \
@@ -1424,11 +1456,15 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		yoke-0.8.3 \
 		yoke-derive-0.8.2 \
 		zbus-5.13.2 \
+		zbus-6.6.0 \
 		zbus-lockstep-0.5.2 \
 		zbus-lockstep-macros-0.5.2 \
 		zbus_macros-5.13.2 \
+		zbus_macros-6.6.0 \
 		zbus_names-4.3.2 \
+		zbus_utils-6.2.0 \
 		zbus_xml-5.1.1 \
+		zcheapstr-1.4.0 \
 		zed_extension_api-0.1.0 \
 		zed_extension_api-0.7.0 \
 		zeno-0.3.3 \
@@ -1436,15 +1472,18 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		zerocopy-derive-0.8.27 \
 		zerofrom-0.1.6 \
 		zerofrom-derive-0.1.6 \
-		zeroize-1.8.2 \
-		zeroize_derive-1.4.2 \
+		zeroize-1.9.2 \
+		zeroize_derive-1.5.0 \
 		zeromq-0.7.0 \
 		zerotrie-0.2.5 \
 		zerovec-0.11.8 \
 		zerovec-derive-0.11.5 \
+		zgvariant-2.0.0 \
+		zgvariant_derive-2.0.0 \
 		zip-9.1.3 \
 		zlib-rs-0.5.5 \
 		zmij-1.0.23 \
+		zruntime-0.2.4 \
 		zstd-0.13.3 \
 		zstd-safe-7.3.0 \
 		zstd-sys-2.0.16+zstd.1.5.7 \
@@ -1458,30 +1497,22 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		windows-capture@git+https://github.com/zed-industries/windows-capture.git?rev=f0d6c1b6691db75461b732f6d5ff56eed002eeb9\#f0d6c1b6691db75461b732f6d5ff56eed002eeb9 \
 		libwebrtc,livekit,livekit-api,livekit-protocol,livekit-runtime,webrtc-sys,webrtc-sys-build@git+https://github.com/zed-industries/livekit-rust-sdks?rev=fbda05eb278b4a7c5be8fc9b2a92e9b62e732236\#fbda05eb278b4a7c5be8fc9b2a92e9b62e732236 \
 		khronos-egl@git+https://github.com/zed-industries/khronos-egl?rev=42214b36347b108fd9630ca6254b96dde59e04fe\#42214b36347b108fd9630ca6254b96dde59e04fe \
-		oo7@git+https://github.com/zed-industries/oo7?rev=731c1215edb6905876c6137ab300428c7b8d7c13\#731c1215edb6905876c6137ab300428c7b8d7c13 \
+		bench_metrics,derive_refineable,gpui,gpui_apple,gpui_d3d11,gpui_ios,gpui_linux,gpui_macos,gpui_macros,gpui_platform,gpui_shared_string,gpui_util,gpui_web,gpui_wgpu,gpui_windows,http_client,refineable,scheduler,sum_tree@git+https://github.com/zed-industries/gpui?rev=72729192efec27c9f1072f5fba3c272dc38ee2fa\#72729192efec27c9f1072f5fba3c272dc38ee2fa \
 		notify,notify-types@git+https://github.com/zed-industries/notify?rev=d842f16b2716bd60f09caf3ae3a894237ab38f54\#d842f16b2716bd60f09caf3ae3a894237ab38f54 \
 		tree-sitter-gomod@git+https://github.com/camdencheek/tree-sitter-go-mod?rev=2e886870578eeba1927a2dc4bd2e2b3f598c5f9a\#2e886870578eeba1927a2dc4bd2e2b3f598c5f9a \
-		tree-sitter,tree-sitter-language@git+https://github.com/tree-sitter/tree-sitter?rev=cf5d3a63f9fa069fc32b9a73dc28830e427d5ee0\#cf5d3a63f9fa069fc32b9a73dc28830e427d5ee0 \
-		async-tar@git+https://github.com/zed-industries/async-tar?rev=bd3ad6f89df9a9da7a8535958756d6bf465936a0\#bd3ad6f89df9a9da7a8535958756d6bf465936a0 \
 		crash-context@git+https://github.com/rust-minidump/minidump-writer?rev=911b04e09b79b736cc15cbe712e83e2d3f348bb9\#911b04e09b79b736cc15cbe712e83e2d3f348bb9 \
-		cpal@git+https://github.com/RustAudio/cpal?rev=e1612d5d98152f8dc2a62e1b51ef7cbf4f7f26b7\#e1612d5d98152f8dc2a62e1b51ef7cbf4f7f26b7 \
 		zed-reqwest@git+https://github.com/zed-industries/reqwest.git?rev=33bc764aa15ff7b200bf7c93bd96e24878d53e14\#33bc764aa15ff7b200bf7c93bd96e24878d53e14 \
+		pet,pet-conda,pet-core,pet-env-var-path,pet-fs,pet-global-virtualenvs,pet-hatch,pet-homebrew,pet-jsonrpc,pet-linux-global-python,pet-mac-commandlinetools,pet-mac-python-org,pet-mac-xcode,pet-pipenv,pet-pixi,pet-poetry,pet-pyenv,pet-python-utils,pet-reporter,pet-telemetry,pet-uv,pet-venv,pet-virtualenv,pet-virtualenvwrapper,pet-windows-registry,pet-windows-store,pet-winpython@git+https://github.com/microsoft/python-environment-tools.git?rev=ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f\#ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f \
 		zed-scap@git+https://github.com/zed-industries/scap?rev=b5c86ec58dd4b6b7732bf6ac8be03d6b1f190a82\#b5c86ec58dd4b6b7732bf6ac8be03d6b1f190a82 \
 		tree-sitter-gitcommit@git+https://github.com/zed-industries/tree-sitter-git-commit?rev=88309716a69dd13ab83443721ba6e0b491d37ee9\#88309716a69dd13ab83443721ba6e0b491d37ee9 \
-		async-task@git+https://github.com/smol-rs/async-task?rev=41fd3359c75e221bd8b187a8ee361aa309c1714c\#41fd3359c75e221bd8b187a8ee361aa309c1714c \
 		trash@git+https://github.com/zed-industries/trash-rs?rev=41c6c800d884a89351f3b8856d12894cccee261d\#41c6c800d884a89351f3b8856d12894cccee261d \
 		tree-sitter-md@git+https://github.com/zed-industries/tree-sitter-markdown?rev=b596e737286780d7bfa9fcddceaeeb754574b352\#b596e737286780d7bfa9fcddceaeeb754574b352 \
 		tree-sitter-gowork@git+https://github.com/zed-industries/tree-sitter-go-work?rev=acb0617bf7f4fda02c6217676cc64acb89536dc7\#acb0617bf7f4fda02c6217676cc64acb89536dc7 \
 		xim-ctext,xim-parser,zed-xim@git+https://github.com/zed-industries/xim-rs.git?rev=16f35a2c881b815a2b6cdfd6687988e84f8447d8\#16f35a2c881b815a2b6cdfd6687988e84f8447d8 \
 		tree-sitter-cpp@git+https://github.com/tree-sitter/tree-sitter-cpp?rev=5cb9b693cfd7bfacab1d9ff4acac1a4150700609\#5cb9b693cfd7bfacab1d9ff4acac1a4150700609 \
-		tree-sitter-heex@git+https://github.com/zed-industries/tree-sitter-heex?rev=1dd45142fbb05562e35b2040c6129c9bca346592\#1dd45142fbb05562e35b2040c6129c9bca346592 \
-		wasm_thread@git+https://github.com/zed-industries/wasm_thread?rev=0cf96c7708dfb97ccf3da50347e25edcf75d6937\#0cf96c7708dfb97ccf3da50347e25edcf75d6937 \
 		dap-types@git+https://github.com/zed-industries/dap-types?rev=1b461b310481d01e02b2603c16d7144b926339f8\#1b461b310481d01e02b2603c16d7144b926339f8 \
-		pet,pet-conda,pet-core,pet-env-var-path,pet-fs,pet-global-virtualenvs,pet-hatch,pet-homebrew,pet-jsonrpc,pet-linux-global-python,pet-mac-commandlinetools,pet-mac-python-org,pet-mac-xcode,pet-pipenv,pet-pixi,pet-poetry,pet-pyenv,pet-python-utils,pet-reporter,pet-telemetry,pet-uv,pet-venv,pet-virtualenv,pet-virtualenvwrapper,pet-windows-registry,pet-windows-store,pet-winpython@git+https://github.com/zed-industries/python-environment-tools.git?rev=5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f\#5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f \
-		naga,naga-types,wgpu,wgpu-core,wgpu-core-deps-apple,wgpu-core-deps-emscripten,wgpu-core-deps-linux-android-bsd,wgpu-core-deps-wasm,wgpu-core-deps-windows,wgpu-hal,wgpu-naga-bridge,wgpu-sync,wgpu-types@git+https://github.com/gfx-rs/wgpu?rev=cddb2f5d80dc0009b2ef6767635140cacf90a007\#cddb2f5d80dc0009b2ef6767635140cacf90a007 \
 		async-pipe@git+https://github.com/zed-industries/async-pipe-rs?rev=82d00a04211cf4e1236029aa03e6b6ce2a74c553\#82d00a04211cf4e1236029aa03e6b6ce2a74c553 \
 		wprcontrol@git+https://github.com/zed-industries/wprcontrol?rev=cd811f7\#cd811f7d744f65291e13131b1d907fda63ed91a1 \
-		nvim-rs@git+https://github.com/KillTheMule/nvim-rs?rev=764dd270c642f77f10f3e19d05cc178a6cbe69f3\#764dd270c642f77f10f3e19d05cc178a6cbe69f3 \
 		tree-sitter-go@git+https://github.com/zed-industries/tree-sitter-go?rev=6862a49e3c5a7567a6c576420e9a8f944e198a85\#6862a49e3c5a7567a6c576420e9a8f944e198a85 \
 		gh-workflow,gh-workflow-macros@git+https://github.com/zed-industries/gh-workflow?rev=37f3c0575d379c218a9c455ee67585184e40d43f\#37f3c0575d379c218a9c455ee67585184e40d43f \
 		alacritty_terminal@git+https://github.com/zed-industries/alacritty?rev=4c129667ce56611becdc82de6e28218c80e2e88f\#4c129667ce56611becdc82de6e28218c80e2e88f \
@@ -1490,4 +1521,4 @@ CARGO_CRATES=	accesskit-0.24.1 \
 		async-process@git+https://github.com/zed-industries/async-process.git?rev=0b6d6713570af61806e1e5cb40e0f757cb93fd9d\#0b6d6713570af61806e1e5cb40e0f757cb93fd9d \
 		lsp-types@git+https://github.com/zed-industries/lsp-types?rev=82d7fc66ebdfabcfeb26ba16bbed9f3d26211fc3\#82d7fc66ebdfabcfeb26ba16bbed9f3d26211fc3 \
 		zed-font-kit@git+https://github.com/zed-industries/font-kit?rev=94b0f28166665e8fd2f53ff6d268a14955c82269\#94b0f28166665e8fd2f53ff6d268a14955c82269 \
-		tree-sitter-yaml@git+https://github.com/zed-industries/tree-sitter-yaml?rev=baff0b51c64ef6a1fb1f8390f3ad6015b83ec13a\#baff0b51c64ef6a1fb1f8390f3ad6015b83ec13a
+		tree-sitter,tree-sitter-language@git+https://github.com/tree-sitter/tree-sitter?rev=80e2aa24464f4388d5436f9f13cd02bb46f0ff9c\#80e2aa24464f4388d5436f9f13cd02bb46f0ff9c

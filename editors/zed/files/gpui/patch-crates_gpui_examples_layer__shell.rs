@@ -1,4 +1,4 @@
---- crates/gpui/examples/layer_shell.rs.orig	2026-03-11 14:31:09 UTC
+--- crates/gpui/examples/layer_shell.rs.orig	2026-12-09 10:46:12 UTC
 +++ crates/gpui/examples/layer_shell.rs
 @@ -1,10 +1,10 @@ fn run_example() {
  #![cfg_attr(target_family = "wasm", no_main)]

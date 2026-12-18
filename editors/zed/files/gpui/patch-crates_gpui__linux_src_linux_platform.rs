@@ -1,6 +1,6 @@
---- crates/gpui_linux/src/linux/platform.rs.orig	2026-12-02 15:06:54 UTC
+--- crates/gpui_linux/src/linux/platform.rs.orig	2026-12-09 10:46:12 UTC
 +++ crates/gpui_linux/src/linux/platform.rs
-@@ -102,7 +102,7 @@ pub(crate) struct LinuxCommon {
+@@ -98,7 +98,7 @@ pub(crate) struct LinuxCommon {
      app_name: Option<String>,
      system_notifications: crate::linux::system_notifications::SystemNotificationState,
      #[cfg_attr(

@@ -1,6 +1,6 @@
---- crates/languages/src/python.rs.orig	2026-12-02 15:06:54 UTC
+--- crates/languages/src/python.rs.orig	2026-12-16 15:10:32 UTC
 +++ crates/languages/src/python.rs
-@@ -2736,6 +2736,12 @@ impl PyreflyLspAdapter {
+@@ -2756,6 +2756,12 @@ impl PyreflyLspAdapter {
      const ARCH_SERVER_NAME: &str = "linux";
  }
  

@@ -1,6 +1,6 @@
---- crates/gpui/src/window.rs.orig	2026-12-02 15:06:54 UTC
+--- crates/gpui/src/window.rs.orig	2026-12-09 10:46:12 UTC
 +++ crates/gpui/src/window.rs
-@@ -2864,7 +2864,7 @@ impl Window {
+@@ -3155,7 +3155,7 @@ impl Window {
      /// This is only needed to disambiguate a corner-anchored surface; otherwise the
      /// edge is deduced from the anchor. The edge must be a single edge the surface
      /// is anchored to, or it is ignored. (Wayland layer-shell windows only)

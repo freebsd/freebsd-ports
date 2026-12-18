@@ -1,4 +1,4 @@
---- crates/gpui_platform/benches/randomized_element_tree.rs.orig	2026-12-02 15:06:54 UTC
+--- crates/gpui_platform/benches/randomized_element_tree.rs.orig	2026-12-09 10:46:12 UTC
 +++ crates/gpui_platform/benches/randomized_element_tree.rs
 @@ -1025,7 +1025,7 @@ fn text_shaping_available() -> bool {
  /// Without it, text workloads paint no glyphs, so they are skipped rather than measured.

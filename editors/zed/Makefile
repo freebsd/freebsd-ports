@@ -1,6 +1,6 @@
 PORTNAME=	zed
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.31.0
+DISTVERSION=	1.33.0
 CATEGORIES=	editors
 PKGNAMESUFFIX=	-editor
 
@@ -64,6 +64,8 @@ PORTDOCS=	CONTRIBUTING.md README.md
 OPTIONS_DEFINE=	DOCS
 
 post-patch:
+	@${BSDMAKE} PATCHDIR=${PATCHDIR}/gpui \
+		WRKSRC=${WRKSRC_crate_gpui} do-patch
 # https://github.com/RazrFalcon/fontdb/issues/61
 	@${REINPLACE_CMD} -e 's|/etc|${LOCALBASE}&|g' \
 		${WRKSRC_crate_fontdb}/src/lib.rs

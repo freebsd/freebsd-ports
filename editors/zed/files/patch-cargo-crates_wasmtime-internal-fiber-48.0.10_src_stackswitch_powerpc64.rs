@@ -1,5 +1,5 @@
---- cargo-crates/wasmtime-internal-fiber-48.0.9/src/stackswitch/powerpc64.rs.orig	2026-12-08 09:06:28 UTC
-+++ cargo-crates/wasmtime-internal-fiber-48.0.9/src/stackswitch/powerpc64.rs
+--- cargo-crates/wasmtime-internal-fiber-48.0.10/src/stackswitch/powerpc64.rs.orig	2026-12-18 13:25:49 UTC
++++ cargo-crates/wasmtime-internal-fiber-48.0.10/src/stackswitch/powerpc64.rs
 @@ -0,0 +1,309 @@
 +// A WORD OF CAUTION
 +//

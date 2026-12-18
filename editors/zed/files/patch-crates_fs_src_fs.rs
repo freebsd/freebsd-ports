@@ -1,6 +1,6 @@
---- crates/fs/src/fs.rs.orig	2026-12-02 15:06:54 UTC
+--- crates/fs/src/fs.rs.orig	2026-12-16 15:10:32 UTC
 +++ crates/fs/src/fs.rs
-@@ -555,7 +555,7 @@ impl FileHandle for std::fs::File {
+@@ -559,7 +559,7 @@ impl FileHandle for std::fs::File {
          Ok(new_path)
      }
  
@@ -9,7 +9,7 @@
      fn current_path(&self, _: &Arc<dyn Fs>) -> Result<PathBuf> {
          use std::{
              ffi::{CStr, OsStr},
-@@ -564,7 +564,10 @@ impl FileHandle for std::fs::File {
+@@ -568,7 +568,10 @@ impl FileHandle for std::fs::File {
  
          let fd = self.as_fd();
          let mut kif = MaybeUninit::<libc::kinfo_file>::uninit();
@@ -21,7 +21,7 @@
  
          let result = unsafe { libc::fcntl(fd.as_raw_fd(), libc::F_KINFO, kif.as_mut_ptr()) };
          anyhow::ensure!(result != -1, "fcntl returned -1");
-@@ -576,6 +579,11 @@ impl FileHandle for std::fs::File {
+@@ -580,6 +583,11 @@ impl FileHandle for std::fs::File {
          Ok(path)
      }
  
@@ -33,7 +33,7 @@
      #[cfg(target_os = "windows")]
      fn current_path(&self, _: &Arc<dyn Fs>) -> Result<PathBuf> {
          use std::ffi::OsString;
-@@ -721,7 +729,7 @@ impl RealFs {
+@@ -723,7 +731,7 @@ impl RealFs {
      }
  }
  
@@ -42,7 +42,7 @@
  fn rename_without_replace(source: &Path, target: &Path) -> io::Result<()> {
      let source = path_to_c_string(source)?;
      let target = path_to_c_string(target)?;
-@@ -741,6 +749,27 @@ fn rename_without_replace(source: &Path, target: &Path
+@@ -743,6 +751,27 @@ fn rename_without_replace(source: &Path, target: &Path
          )
      };
  
@@ -70,7 +70,7 @@
      if result == 0 {
          Ok(())
      } else {
-@@ -768,7 +797,7 @@ fn rename_without_replace(source: &Path, target: &Path
+@@ -770,7 +799,7 @@ fn rename_without_replace(source: &Path, target: &Path
      .map_err(|_| io::Error::last_os_error())
  }
  
@@ -79,7 +79,7 @@
  fn path_to_c_string(path: &Path) -> io::Result<CString> {
      CString::new(path.as_os_str().as_bytes()).map_err(|_| {
          io::Error::new(
-@@ -925,7 +954,12 @@ impl Fs for RealFs {
+@@ -927,7 +956,12 @@ impl Fs for RealFs {
          }
  
          let use_metadata_fallback = {
@@ -93,7 +93,7 @@
              {
                  let source = source.to_path_buf();
                  let target = target.to_path_buf();
-@@ -958,7 +992,12 @@ impl Fs for RealFs {
+@@ -960,7 +994,12 @@ impl Fs for RealFs {
                  }
              }
  

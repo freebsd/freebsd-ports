@@ -1,4 +1,4 @@
---- crates/gpui/src/gpui.rs.orig	2026-11-25 15:48:16 UTC
+--- crates/gpui/src/gpui.rs.orig	2026-12-09 10:46:12 UTC
 +++ crates/gpui/src/gpui.rs
 @@ -72,6 +72,7 @@ mod hot_reload;
      test,
