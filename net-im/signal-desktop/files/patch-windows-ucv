@@ -14,15 +14,21 @@ is not present, this is the case on FreeBSD, just get rid of it
  
  import { createLogger } from '../../logging/log.std.ts';
  import OS from './osMain.node.ts';
-@@ -70,23 +66,7 @@ async function promptOSAuthWindows(
- async function promptOSAuthWindows(
-   text: string
- ): Promise<PromptOSAuthResultType> {
+@@ -68,31 +64,6 @@ async function promptOSAuthMacOS(
+   } catch {
+     // Electron doesn't expose the reason, and macOS handles failed attempts itself
+     return 'canceled';
+-  }
+-}
+-
+-async function promptOSAuthWindows(
+-  text: string
+-): Promise<PromptOSAuthResultType> {
 -  // For Windows a verification device is required for the UserConsentVerifier API.
 -  const availability = await checkAvailabilityWindowsUcv();
 -  log.info(`Windows UCV availability=${availability}`);
 -  if (availability !== 'available') {
-     return 'unsupported';
+-    return 'unsupported';
 -  }
 -
 -  try {
@@ -30,11 +36,13 @@ is not present, this is the case on FreeBSD, just get rid of it
 -    if (result === 'verified') {
 -      return 'success';
 -    }
+-    if (result === 'canceled') {
+-      return 'canceled';
+-    }
 -    return 'unauthorized';
 -  } catch (error) {
 -    log.error('Error requesting Windows UCV', toLogFormat(error));
 -    return 'error';
--  }
+   }
  }
  
- async function promptOSAuthLinux(

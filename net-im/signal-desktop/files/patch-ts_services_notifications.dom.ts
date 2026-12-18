@@ -1,6 +1,6 @@
---- ts/services/notifications.preload.ts.orig	2025-05-23 12:14:12 UTC
-+++ ts/services/notifications.preload.ts
-@@ -277,7 +277,7 @@ export class NotificationService extends EventEmitter 
+--- ts/services/notifications.dom.ts.orig	2026-12-15 16:13:22 UTC
++++ ts/services/notifications.dom.ts
+@@ -276,7 +276,7 @@ export class NotificationService {
        this.#lastShown = { notification: null, data };
      } else {
        const notification = new window.Notification(title, {
