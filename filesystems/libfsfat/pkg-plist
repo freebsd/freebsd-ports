@@ -12,7 +12,7 @@ lib/libfsfat.so
 lib/libfsfat.so.1
 lib/libfsfat.so.1.0.0
 %%PYTHON_SITELIBDIR%%/pyfsfat.a
-%%PYTHON_SITELIBDIR%%/pyfsfat.so
+%%PYTHON_SITELIBDIR%%/pyfsfat%%PYTHON_TAG%%.so
 libdata/pkgconfig/libfsfat.pc
 share/man/man1/fsfatinfo.1.gz
 share/man/man1/fsfatmount.1.gz
