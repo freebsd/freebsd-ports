@@ -1,0 +1,23 @@
+--- pyproject.toml.orig	2026-05-19 19:45:41 UTC
++++ pyproject.toml
+@@ -12,8 +12,7 @@ maintainers = [
+ maintainers = [
+     { name = "Joachim Metz", email = "joachim.metz@gmail.com" },
+ ]
+-license = "Apache-2.0"
+-license-files = ["LICENSE", "sleuthkit/licenses/cpl1.0.txt", "sleuthkit/licenses/IBM-LICENSE", "talloc/LICENSE"]
++license = {text = "Apache-2.0"}
+ readme = {file = "README", content-type = "text/markdown"}
+ classifiers = [
+     "Development Status :: 3 - Alpha",
+@@ -38,10 +37,6 @@ py-modules = ["_build"]
+ 
+ [tool.setuptools]
+ py-modules = ["_build"]
+-
+-[[tool.setuptools.ext-modules]]
+-name = "pytsk3"
+-sources = []
+ 
+ [tool.setuptools.cmdclass]
+ build_ext = "_build.custom_build_ext"
