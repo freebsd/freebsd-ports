@@ -1,6 +1,6 @@
 PORTNAME=	ezc3d
 DISTVERSIONPREFIX=	Release_
-DISTVERSION=	1.7.2
+DISTVERSION=	1.7.3
 CATEGORIES=	misc python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -11,16 +11,12 @@ WWW=		https://github.com/pyomeca/ezc3d
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${PY_SETUPTOOLS} \
-		${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}scikit-build>0:devel/py-scikit-build@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR} \
-		cmake:devel/cmake-core \
-		ninja:devel/ninja \
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}scikit-build-core>=0.10:devel/py-scikit-build-core@${PY_FLAVOR} \
 		swig:devel/swig
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR}
 
-USES=		python
+USES=		cmake:indirect ninja:build python
 USE_PYTHON=	pep517 autoplist pytest # autoplist is broken due to https://github.com/pyomeca/ezc3d/issues/258 ; 3 tests fail, see https://github.com/pyomeca/ezc3d/issues/291
 
 USE_GITHUB=	yes
@@ -55,6 +51,6 @@ pre-test: # download test c3d files
 	@${MKDIR} ${WRKSRC}/test/c3dTestFiles
 	@${CP} `${FIND} ${WRKSRC} -name "*.c3d" -not -path "${WRKSRC}/test/c3dTestFiles/*"` ${WRKSRC}/test/c3dTestFiles
 
-# tests as of 1.7.2: 30 passed in 8.44s
+# tests as of 1.7.3: 30 passed in 1.84s
 
 .include <bsd.port.mk>
