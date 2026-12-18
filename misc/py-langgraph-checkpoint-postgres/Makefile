@@ -1,5 +1,5 @@
 PORTNAME=	langgraph-checkpoint-postgres
-DISTVERSION=	3.2.1
+DISTVERSION=	3.3.0
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 MASTER_SITE_SUBDIR=	source/l/langgraph-checkpoint-postgres
@@ -16,7 +16,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatchling>0:devel/py-hatchling@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}langgraph-checkpoint>=4.3.0:misc/py-langgraph-checkpoint@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}orjson>=3.11.5:devel/py-orjson@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}meteorjson>=3.13.0:textproc/py-meteorjson@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}psycopg-pool>=3.2.0:databases/py-psycopg-pool@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}psycopg>=3.2.0:databases/py-psycopg@${PY_FLAVOR}
 
