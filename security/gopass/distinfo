@@ -1,7 +1,7 @@
-TIMESTAMP = 1796940568
-SHA256 (go/security_gopass/gopass-v1.17.8/v1.17.8.mod) = 642eaecd3f90ec3d04a4b936737da6f0750803288740e89dc5010ed5afbafbe0
-SIZE (go/security_gopass/gopass-v1.17.8/v1.17.8.mod) = 4917
-SHA256 (go/security_gopass/gopass-v1.17.8/v1.17.8.zip) = 424ced149325bc5dfacdd57234e57a44bd850438fc295150d98022cf024f1a72
-SIZE (go/security_gopass/gopass-v1.17.8/v1.17.8.zip) = 4904027
-SHA256 (go/security_gopass/gopass-v1.17.8/gopasspw-password-store-example-8db75ba3b69c_GH0.tar.gz) = e2866f4749e844ea9f7d31386f971dd8bbf19acab2c0a06fe7c4e99462eda1c5
-SIZE (go/security_gopass/gopass-v1.17.8/gopasspw-password-store-example-8db75ba3b69c_GH0.tar.gz) = 1392
+TIMESTAMP = 1797597302
+SHA256 (go/security_gopass/gopass-v1.18.0/v1.18.0.mod) = c19916cb1b9107318e25e19ded3f02bed6b8047f0432064baf31d782604219b5
+SIZE (go/security_gopass/gopass-v1.18.0/v1.18.0.mod) = 4690
+SHA256 (go/security_gopass/gopass-v1.18.0/v1.18.0.zip) = 70f97e539554511a41946e058b8682ea647fbdc9f00bc5c3ffdf506670f26863
+SIZE (go/security_gopass/gopass-v1.18.0/v1.18.0.zip) = 3652486
+SHA256 (go/security_gopass/gopass-v1.18.0/gopasspw-password-store-example-8db75ba3b69c_GH0.tar.gz) = e2866f4749e844ea9f7d31386f971dd8bbf19acab2c0a06fe7c4e99462eda1c5
+SIZE (go/security_gopass/gopass-v1.18.0/gopasspw-password-store-example-8db75ba3b69c_GH0.tar.gz) = 1392
