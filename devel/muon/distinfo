@@ -1,5 +1,5 @@
-TIMESTAMP = 1791160913
-SHA256 (muon/0.7.0/muon-v0.7.0.tar.gz) = 573a3137e2a478e84e71dbbaf874623f7bc9848cf3367c948016ed284e8d637c
-SIZE (muon/0.7.0/muon-v0.7.0.tar.gz) = 1391108
-SHA256 (muon/0.7.0/man.tar.gz) = d91c4e54f18a1edcb2f028918c24630b27b8a853ad6a24a984017521195e980f
-SIZE (muon/0.7.0/man.tar.gz) = 71451
+TIMESTAMP = 1795248177
+SHA256 (muon/0.7.1/muon-v0.7.1.tar.gz) = 956b5a74f7852ec4c57a11825dac79052da878da78f507bee1a0ef955053fbbb
+SIZE (muon/0.7.1/muon-v0.7.1.tar.gz) = 1394523
+SHA256 (muon/0.7.1/man.tar.gz) = 7ef259f288ae5a164dc4b925c2f36efecf23b29e3bc9bb8752539e071603c10e
+SIZE (muon/0.7.1/man.tar.gz) = 71450
