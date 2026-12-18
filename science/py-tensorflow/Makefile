@@ -1,7 +1,7 @@
 PORTNAME=	tensorflow
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2.21.0
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	science python # machine-learning
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 DIST_SUBDIR=	${PORTNAME}
@@ -123,6 +123,15 @@ post-patch:
 	@${ECHO} "Moving ${file} to ${WRKDIR}/bazel-dist"
 	@${CP} ${DISTDIR}/${DIST_SUBDIR}/${file} ${WRKDIR}/bazel-dist
 .endfor
+
+	@cd ${WRKDIR} && ${TAR} -xf bazel-dist/eigen-*.tar.gz
+	@cd ${WRKDIR}/eigen-*/Eigen/src/Core/arch/AltiVec && \
+		${REINPLACE_CMD} -i '' 's/\([ (]\)_BIG_ENDIAN/\1__BIG_ENDIAN__/' \
+		Complex.h MatrixProduct.h MatrixProductMMAbfloat16.h \
+		MatrixVectorProduct.inc PacketMath.h TypeCasting.h
+	@cd ${WRKDIR} && ${TAR} -czf bazel-dist/eigen-*.tar.gz eigen-*/
+	@${REINPLACE_CMD} "s/EIGEN_SHA256 = .*/EIGEN_SHA256 = \"$$(${SHA256} -q ${WRKDIR}/bazel-dist/eigen-*.tar.gz)\"/" \
+		${WRKSRC}/third_party/xla/third_party/eigen3/workspace.bzl
 
 	# Pre-populate repository cache for files fetched via ctx.download()
 	# (these are not served by --distdir; must be in --repository_cache)
