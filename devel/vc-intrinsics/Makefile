@@ -1,12 +1,11 @@
 PORTNAME=	vc-intrinsics
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.26.0
+DISTVERSION=	0.27.0
 CATEGORIES=	devel
 PKGNAMESUFFIX=	-${FLAVOR}
 
 MAINTAINER=	ahze@FreeBSD.org
 COMMENT=	LLVM intrinsics for SIMD on GPU
-WWW=		https://github.com/intel/vc-intrinsics
 
 LICENSE=	MIT
 
