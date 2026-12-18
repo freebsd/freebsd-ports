@@ -1,14 +1,14 @@
---- pyproject.toml.orig	2026-08-26 02:31:51 UTC
+--- pyproject.toml.orig	2026-11-19 14:38:00 UTC
 +++ pyproject.toml
 @@ -1,5 +1,5 @@
  [build-system]
--requires = ["setuptools>=77", "wheel"]
-+requires = ["setuptools>=63", "wheel"]
+-requires = ["setuptools>=84.2.1", "wheel>=0.48.0"]
++requires = ["setuptools>=63", "wheel>=0.48.0"]
  build-backend = "setuptools.build_meta"
  
  [project]
 @@ -7,8 +7,7 @@ readme = { file = "README.md", content-type = "text/ma
- version = "2.0.1"
+ version = "2.0.2"
  description = "A lightweight package that adds security headers for Python web frameworks."
  readme = { file = "README.md", content-type = "text/markdown" }
 -license = "MIT"
