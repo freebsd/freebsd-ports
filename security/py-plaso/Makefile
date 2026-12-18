@@ -1,5 +1,5 @@
 PORTNAME=	plaso
-PORTVERSION=	20260512
+PORTVERSION=	20261027
 CATEGORIES=	security python
 MASTER_SITES=	https://github.com/log2timeline/plaso/releases/download/${PORTVERSION}/ \
 		LOCAL/antoine
