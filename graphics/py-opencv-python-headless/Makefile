@@ -1,5 +1,5 @@
 PORTNAME=	opencv-python-headless
-DISTVERSION=	5.0.0.95
+DISTVERSION=	5.1.0.95
 CATEGORIES=	graphics
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -33,7 +33,7 @@ CPE_VERSION=	${PORTVERSION:R}
 USE_GITHUB=	yes
 GH_ACCOUNT=	opencv
 GH_PROJECT=	opencv-python
-GH_TAGNAME=	93
+GH_TAGNAME=	95
 GH_TUPLE=	opencv:opencv:0654a42e19215ef25b1d367d822f3c630447e7c7:opencv/opencv \
 		opencv:opencv_contrib:a8e9acd62cabd30419dba83007f2ac0d07de5e2c:opencv_contrib/opencv_contrib \
 		opencv:ade:v0.1.2e:ade \
@@ -58,6 +58,6 @@ post-patch:
 	@${PRINTF} 'opencv_version = "${DISTVERSION}"\ncontrib = False\nheadless = True\nrolling = False\nci_build = False' \
 		> ${WRKSRC}/cv2/version.py
 
-# tests as of 5.0.0.95: 129 passed, 9 skipped, 2 warnings in 2.21s
+# tests as of 5.1.0.95: 129 passed, 9 skipped, 2 warnings in 2.27s
 
 .include <bsd.port.mk>

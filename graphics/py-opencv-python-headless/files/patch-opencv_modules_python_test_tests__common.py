@@ -2,11 +2,11 @@
 -- without using the unittest bootstrap CLI.  Read the locations from
 -- environment variables set by the port Makefile.
 
---- opencv/modules/python/test/tests_common.py.orig	2025-07-04 16:37:46 UTC
+--- opencv/modules/python/test/tests_common.py.orig	2026-12-18 07:46:41 UTC
 +++ opencv/modules/python/test/tests_common.py
-@@ -22,9 +22,9 @@
+@@ -22,9 +22,9 @@ class NewOpenCVTests(unittest.TestCase):
  class NewOpenCVTests(unittest.TestCase):
-
+ 
      # path to local repository folder containing 'samples' folder
 -    repoPath = None
 -    extraTestDataPath = None
@@ -16,4 +16,4 @@
 +    extraDnnTestDataPath = os.environ.get('OPENCV_DNN_TEST_DATA_PATH')
      # github repository url
      repoUrl = 'https://raw.github.com/opencv/opencv/4.x'
-
+ 

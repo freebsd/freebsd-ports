@@ -1,6 +1,6 @@
-TIMESTAMP = 1797189227
-SHA256 (opencv-opencv-python-5.0.0.95-93_GH0.tar.gz) = 319712e131f336dd5d1e3d6131d20ec7c7e922b93038858ef015c58f634ab1ee
-SIZE (opencv-opencv-python-5.0.0.95-93_GH0.tar.gz) = 1130272
+TIMESTAMP = 1797579189
+SHA256 (opencv-opencv-python-5.1.0.95-95_GH0.tar.gz) = 46ea292eca19af3a89cfe5874fe47ff239be1a6c3bdcbd76ce0895f87f779d90
+SIZE (opencv-opencv-python-5.1.0.95-95_GH0.tar.gz) = 1129849
 SHA256 (opencv-opencv-0654a42e19215ef25b1d367d822f3c630447e7c7_GH0.tar.gz) = 7a75663094ebd50bf212928423a24394e29d751db878044ad015ba28546a59db
 SIZE (opencv-opencv-0654a42e19215ef25b1d367d822f3c630447e7c7_GH0.tar.gz) = 96313878
 SHA256 (opencv-opencv_contrib-a8e9acd62cabd30419dba83007f2ac0d07de5e2c_GH0.tar.gz) = c96663affc1e6125fc5b630539db83f5bcff19f911c2bbc40e9b7566f86508c9
