@@ -1,8 +1,7 @@
 PORTNAME=	cardano-cli
 DISTVERSIONPREFIX=	${PORTNAME}-
-DISTVERSION=	11.3.0.0
+DISTVERSION=	11.8.0.0
 CATEGORIES=	sysutils net-p2p
-PORTREVISION=	1
 MAKE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
 MASTER_SITES=	https://chap.intersectmbo.org/package/:chap
 
