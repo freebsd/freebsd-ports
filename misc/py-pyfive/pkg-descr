@@ -1,0 +1,3 @@
+pyfive is a pure Python library for reading HDF5 files.
+
+It uses NumPy and numcodecs and does not require the HDF5 C library.

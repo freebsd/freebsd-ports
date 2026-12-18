@@ -1,0 +1,23 @@
+-- Fix project.license and build-system requirements for the setuptools
+-- version available in the ports tree.
+--- pyproject.toml.orig
++++ pyproject.toml
+@@ -1,7 +1,7 @@
+ [build-system]
+ requires = [
+-    "setuptools>=80",
+-    "setuptools_scm>=8",
++    "setuptools>=42",
++    "setuptools_scm>=6",
+ ]
+ build-backend = "setuptools.build_meta"
+
+@@ -41,8 +41,7 @@
+     "typing-extensions",
+ ]
+ description = "A pure python HDF5 reader"
+-license = "BSD-3-Clause"
+-license-files = ["LICENSE.txt"]
++license = {text = "BSD-3-Clause"}
+ name = "pyfive"
+ requires-python = ">=3.11"
