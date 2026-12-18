@@ -1,6 +1,6 @@
 PORTNAME=	sdl3-imgui-filedialogs
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.0.3
+DISTVERSION=	1.0.0.5
 CATEGORIES=	devel
 
 MAINTAINER=	josephvenable@verizon.net
