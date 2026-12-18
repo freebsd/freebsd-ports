@@ -1,5 +1,5 @@
 PORTNAME=	parla
-DISTVERSION=	0.10.8
+DISTVERSION=	0.12.0
 PORTREVISION=	0
 CATEGORIES=	net-im
 
@@ -19,6 +19,9 @@ USE_GNOME=	gdkpixbuf gtk40 libadwaita
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	trufae
+
+# Disable as updates must come through pkg
+MESON_ARGS=	-Dupdate_checks=false
 
 OPTIONS_DEFINE=	WEBXDC
 OPTIONS_DEFAULT=
