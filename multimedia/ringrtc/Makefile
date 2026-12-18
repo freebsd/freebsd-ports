@@ -1,7 +1,6 @@
 PORTNAME=	ringrtc
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.74.0
-PORTREVISION=	1
+DISTVERSION=	2.76.0
 CATEGORIES=	multimedia
 MASTER_SITES=	LOCAL/mikael/ringrtc/:boringssl \
 		LOCAL/mikael/ringrtc/:build \
@@ -63,7 +62,7 @@ GH_TUPLE=	signalapp:ringrtc:${DISTVERSIONPREFIX}${DISTVERSION} \
 		signalapp:webrtc:${WEBRTC_REV}:webrtc
 
 # sh net-im/signal-desktop/get_deps.sh
-WEBRTC_REV=	8037b
+WEBRTC_REV=	8037f
 
 # modify webrtc_fetch.sh, then sh webrtc_fetch.sh
 BORINGSSL_REV=		d9cace2c916914c437a10bf987017ba7792c0d57
@@ -83,7 +82,7 @@ PROTOBUFJS_REV=		e6d763860001ba1a76a63adcff5efb12b1c96024
 RE2_REV=		972a15cedd008d846f1a39b2e88ce48d7f166cbd
 TESTING_REV=		b96dbc743d8b46742aed1bedf3e015eaeb9b2b09
 THIRD_PARTY_REV=	8f1da83155caaa0d454042bffcbcdb7f1fcae844
-TOOLS_REV=		b4235c8a2ce2b9daf74657dbd3b869d23235e87a
+TOOLS_REV=		cb56cfe8ee79eb6941be2be94b34bb222ff1b68f
 
 BINARY_ALIAS=	python3=${PYTHON_CMD} \
 		vpython3=${PYTHON_CMD} \
