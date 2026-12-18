@@ -1,6 +1,7 @@
 PORTNAME=	onnxruntime
 #DISTVERSIONPREFIX=	v
 DISTVERSION=	1.32.0
+PORTREVISION=	1
 CATEGORIES=	misc # machine-learning
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 DIST_SUBDIR=	${PORTNAME}
@@ -70,6 +71,10 @@ dev-update-deps-in-makefiles: extract # this should be run when the port is upda
 
 post-patch:
 	@${FIND} ${WRKSRC}/cmake/external -name "*.cmake" -exec ${REINPLACE_CMD} -e 's|--binary ||g' {} +
+	@cd ${WRKDIR}/eigen-*/Eigen/src/Core/arch/AltiVec && \
+		${REINPLACE_CMD} 's/\([ (]\)_BIG_ENDIAN/\1__BIG_ENDIAN__/' \
+		Complex.h MatrixProduct.h MatrixProductMMAbfloat16.h \
+		MatrixVectorProduct.inc PacketMath.h TypeCasting.h
 
 pre-configure:
 	@${REINPLACE_CMD} -E 's|;(https://.*)/([^/]+\.zip);|;file://${DISTDIR}/${DIST_SUBDIR}/\2;|' ${DEPS_FILE}
@@ -77,6 +82,7 @@ pre-configure:
 	@${REINPLACE_CMD} -E 's|;(https://.*)/([^/]+\.tar\.xz);|;file://${DISTDIR}/${DIST_SUBDIR}/\2;|' ${DEPS_FILE}
 	@${REINPLACE_CMD} -E 's|;(https://.*)/([^/]+\.tar\.bz2);|;file://${DISTDIR}/${DIST_SUBDIR}/\2;|' ${DEPS_FILE}
 	@${REINPLACE_CMD} -E 's|;https://codeload\.github\.com/([^/]+)/([^/]+)/tar\.gz/refs/tags/([^/]+);|;file://${DISTDIR}/${DIST_SUBDIR}/\3;|' ${DEPS_FILE}
+	@${REINPLACE_CMD} -E 's|;file://.*/(eigen-[^/;]+)\.zip;|;${WRKDIR}/\1;|' ${DEPS_FILE}
 
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 
