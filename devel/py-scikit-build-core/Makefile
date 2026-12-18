@@ -1,5 +1,5 @@
 PORTNAME=	scikit-build-core
-DISTVERSION=	1.1.2
+DISTVERSION=	1.2.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -42,12 +42,16 @@ USE_PYTHON=	pep517 autoplist pytest
 
 TEST_ENV=	${MAKE_ENV} \
 		PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
+# tests that create a virtualenv and 'pip install ninja' need network access
+PYTEST_IGNORED_TESTS=	test_navigate_editable test_cython_pxd test_install_dir test_rebuild_import_during_build \
+			test_editable_rebuild_dir test_inplace_loader_rebuild test_editable_with_beartype_claw \
+			test_generated_files test_hatchling_wheel test_hatchling_editable_install test_pep660_pip_isolated
 # setuptools integration tests fail with the setuptools version in the tree (pydantic deprecation warnings escalate to errors)
 TEST_ARGS=	--disable-plugin-autoload -p pytest_subprocess.fixtures \
 		--ignore=tests/test_setuptools_abi3.py --ignore=tests/test_setuptools_pep517.py
 
 NO_ARCH=	yes
 
-# tests as of 1.1.2: 1205 passed, 8 skipped in 545.72s (0:09:05)
+# tests as of 1.2.0: 1303 passed, 6 skipped, 38 deselected in 322.74s (0:05:22)
 
 .include <bsd.port.mk>
