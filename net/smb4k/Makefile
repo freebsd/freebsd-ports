@@ -1,6 +1,5 @@
 PORTNAME=	smb4k
-DISTVERSION=	4.0.8
-PORTREVISION=	1
+DISTVERSION=	4.0.9
 CATEGORIES=	net kde
 MASTER_SITES=	SF/${PORTNAME}/${DISTVERSION}
 
@@ -19,12 +18,14 @@ RUN_DEPENDS=	rsync:net/rsync
 USES=		cmake compiler:c++17-lang cpe gettext-tools gl kde:6 qt:6 \
 		samba tar:xz xorg
 CPE_VENDOR=	smb4k_project
-USE_GL=		gl opengl # GLX
-USE_KDE=	auth completion config configwidgets coreaddons crash \
-		dbusaddons dnssd i18n iconthemes jobwidgets kio kirigami2 \
-		libplasma notifications solid statusnotifieritem \
+USE_GL=		opengl
+USE_KDE=	auth colorscheme completion config configwidgets coreaddons \
+		crash dbusaddons dnssd guiaddons i18n iconthemes jobwidgets \
+		kio kirigami2 notifications service solid statusnotifieritem \
 		wallet widgetsaddons windowsystem xmlgui \
 		doctools:build ecm:build
+# KDE Plasma is required at run time, still configure checks for its presence.
+USE_KDE+=	libplasma
 USE_QT=		base declarative
 USE_XORG=	x11
 

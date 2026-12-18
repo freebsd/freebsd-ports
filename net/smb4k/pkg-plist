@@ -9,6 +9,8 @@ share/applications/org.kde.smb4k.desktop
 share/config.kcfg/smb4k.kcfg
 share/dbus-1/system-services/org.kde.smb4k.mounthelper.service
 share/dbus-1/system.d/org.kde.smb4k.mounthelper.conf
+share/doc/HTML/ar/smb4k/index.cache.bz2
+share/doc/HTML/ar/smb4k/index.docbook
 share/doc/HTML/ca/smb4k/index.cache.bz2
 share/doc/HTML/ca/smb4k/index.docbook
 share/doc/HTML/en/smb4k/bookmarks_add_bookmark_dialog.png
