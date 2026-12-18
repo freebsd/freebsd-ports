@@ -1,6 +1,5 @@
 PORTNAME=	littlefedi
-DISTVERSION=	26.10.13
-PORTREVISION=	3
+DISTVERSION=	26.12.18
 CATEGORIES=	www net-im
 MASTER_SITES=	https://littlefedi.org/downloads/
 DISTNAME=	${PORTNAME}-${DISTVERSION}-source
@@ -20,7 +19,7 @@ pgsql_PKGNAMESUFFIX=		-pgsql
 pgsql_CONFLICTS_INSTALL=	${PORTNAME}
 sqlite_CONFLICTS_INSTALL=	${PORTNAME}-pgsql
 
-USES=		go:1.26+,modules
+USES=		go:1.27+,modules
 
 USE_RC_SUBR=	${PORTNAME}
 
