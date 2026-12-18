@@ -11,7 +11,7 @@ lib/libvsapm.so
 lib/libvsapm.so.1
 lib/libvsapm.so.1.0.0
 %%PYTHON_SITELIBDIR%%/pyvsapm.a
-%%PYTHON_SITELIBDIR%%/pyvsapm.so
+%%PYTHON_SITELIBDIR%%/pyvsapm%%PYTHON_TAG%%.so
 libdata/pkgconfig/libvsapm.pc
 share/man/man1/vsapminfo.1.gz
 share/man/man3/libvsapm.3.gz
