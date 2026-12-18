@@ -1,5 +1,6 @@
 PORTNAME=	scilab
 DISTVERSION=	2027.0.0
+PORTREVISION=	1
 CATEGORIES=	math cad java
 
 MAINTAINER=	thierry@FreeBSD.org
@@ -47,7 +48,6 @@ USE_GITLAB=	yes
 NO_SHLIB_REQUIRES_GLOB=	libjava.so libjvm.so libverify.so
 
 CONFLICTS=	javamail-1*	# Difficulties getting along with jakarta-activation
-CONFLICTS_INSTALL=	sundials-7*
 
 WRKSRC_SUBDIR=	${PORTNAME}
 GNU_CONFIGURE=	yes
@@ -244,6 +244,7 @@ post-configure:
 post-stage:
 	${CP} ${WRKSRC}/etc/jvm_options.xml.inst	\
 		${STAGEDIR}${DATADIR}/etc/jvm_options.xml
+	${RM} -rf ${STAGEDIR}${PREFIX}/include/sundials
 
 pre-install:
 	${MKDIR} ${STAGEDIR}${DATADIR}/.atoms
