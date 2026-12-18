@@ -1,6 +1,5 @@
 PORTNAME=	suricata
-DISTVERSION=	8.0.8
-PORTREVISION=	2
+DISTVERSION=	8.0.9
 CATEGORIES=	security
 MASTER_SITES=	https://www.openinfosecfoundation.org/download/
 
