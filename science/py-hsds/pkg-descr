@@ -1,0 +1,3 @@
+HSDS is a web service that implements a REST-based web service for HDF5
+data stores. Data can be stored in a POSIX file system or using object-based
+storage such as AWS S3, Azure Blob Storage, or MinIO.

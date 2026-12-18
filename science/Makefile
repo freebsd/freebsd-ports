@@ -371,6 +371,7 @@
     SUBDIR += py-hdmf
     SUBDIR += py-hiPhive
     SUBDIR += py-hoomd-blue
+    SUBDIR += py-hsds
     SUBDIR += py-icet
     SUBDIR += py-igor2
     SUBDIR += py-inequality
