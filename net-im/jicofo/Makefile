@@ -1,22 +1,21 @@
 PORTNAME=	jicofo
-DISTVERSION=	1.0-1169
-PORTREVISION=	2
+DISTVERSION=	1.0-1233
 CATEGORIES=	net-im java
 
 MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Server side focus component used in Jitsi Meet conferences
 WWW=		https://github.com/jitsi/jicofo/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 ONLY_FOR_ARCHS=	i386 amd64 powerpc64 powerpc64le
 
-BUILD_DEPENDS=	maven38>0:devel/maven38
+BUILD_DEPENDS=	maven39>0:devel/maven39
 
 USES=		java
 USE_GITHUB=	yes
 GH_ACCOUNT=	jitsi
-GH_TAGNAME=	d8333e9
+GH_TAGNAME=	6336123
 JAVA_VERSION=	17
 
 USE_RC_SUBR=	${PORTNAME}
