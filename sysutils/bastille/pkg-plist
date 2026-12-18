@@ -12,6 +12,7 @@ etc/rc.d/bastille
 %%DATADIR%%/cp.sh
 %%DATADIR%%/create.sh
 %%DATADIR%%/destroy.sh
+%%DATADIR%%/down.sh
 %%DATADIR%%/edit.sh
 %%DATADIR%%/etcupdate.sh
 %%DATADIR%%/export.sh
@@ -20,11 +21,13 @@ etc/rc.d/bastille
 %%DATADIR%%/jcp.sh
 %%DATADIR%%/limits.sh
 %%DATADIR%%/list.sh
+%%DATADIR%%/logs.sh
 %%DATADIR%%/migrate.sh
 %%DATADIR%%/monitor.sh
 %%DATADIR%%/mount.sh
 %%DATADIR%%/network.sh
 %%DATADIR%%/pkg.sh
+%%DATADIR%%/plugin.sh
 %%DATADIR%%/rcp.sh
 %%DATADIR%%/rdr.sh
 %%DATADIR%%/rename.sh
@@ -38,10 +41,22 @@ etc/rc.d/bastille
 %%DATADIR%%/template.sh
 %%DATADIR%%/top.sh
 %%DATADIR%%/umount.sh
+%%DATADIR%%/up.sh
 %%DATADIR%%/update.sh
 %%DATADIR%%/upgrade.sh
 %%DATADIR%%/verify.sh
+%%DATADIR%%/vlan.sh
 %%DATADIR%%/zfs.sh
+%%DATADIR%%/lib/checks.sh
+%%DATADIR%%/lib/dns.sh
+%%DATADIR%%/lib/json.sh
+%%DATADIR%%/lib/log.sh
+%%DATADIR%%/lib/migrate.sh
+%%DATADIR%%/lib/network.sh
+%%DATADIR%%/lib/properties
+%%DATADIR%%/lib/storage.sh
+%%DATADIR%%/lib/target.sh
+%%DATADIR%%/lib/dns/bastille.conf
 %%DATADIR%%/pkgbase/FreeBSD-base.conf
 %%DATADIR%%/templates/default/base/Bastillefile
 %%DATADIR%%/templates/default/clone/Bastillefile
@@ -49,7 +64,6 @@ etc/rc.d/bastille
 %%DATADIR%%/templates/default/linux/Bastillefile
 %%DATADIR%%/templates/default/thick/Bastillefile
 %%DATADIR%%/templates/default/thin/Bastillefile
-%%DATADIR%%/templates/default/vlan/Bastillefile
 %%DATADIR%%/templates/default/vnet/Bastillefile
 share/man/man8/bastille.8.gz
 share/man/man8/bastille-bootstrap.8.gz
@@ -61,6 +75,7 @@ share/man/man8/bastille-convert.8.gz
 share/man/man8/bastille-cp.8.gz
 share/man/man8/bastille-create.8.gz
 share/man/man8/bastille-destroy.8.gz
+share/man/man8/bastille-down.8.gz
 share/man/man8/bastille-edit.8.gz
 share/man/man8/bastille-etcupdate.8.gz
 share/man/man8/bastille-export.8.gz
@@ -69,11 +84,13 @@ share/man/man8/bastille-import.8.gz
 share/man/man8/bastille-jcp.8.gz
 share/man/man8/bastille-limits.8.gz
 share/man/man8/bastille-list.8.gz
+share/man/man8/bastille-logs.8.gz
 share/man/man8/bastille-migrate.8.gz
 share/man/man8/bastille-monitor.8.gz
 share/man/man8/bastille-mount.8.gz
 share/man/man8/bastille-network.8.gz
 share/man/man8/bastille-pkg.8.gz
+share/man/man8/bastille-plugin.8.gz
 share/man/man8/bastille-rcp.8.gz
 share/man/man8/bastille-rdr.8.gz
 share/man/man8/bastille-rename.8.gz
@@ -87,9 +104,11 @@ share/man/man8/bastille-tags.8.gz
 share/man/man8/bastille-template.8.gz
 share/man/man8/bastille-top.8.gz
 share/man/man8/bastille-umount.8.gz
+share/man/man8/bastille-up.8.gz
 share/man/man8/bastille-update.8.gz
 share/man/man8/bastille-upgrade.8.gz
 share/man/man8/bastille-verify.8.gz
+share/man/man8/bastille-vlan.8.gz
 share/man/man8/bastille-zfs.8.gz
 share/man/man5/bastille.conf.5.gz
 @dir %%ETCDIR%%
