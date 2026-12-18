@@ -163,6 +163,7 @@ share/icons/hicolor/scalable/apps/org.xfce.panel.windowmenu.svg
 %%NLS%%share/locale/ka/LC_MESSAGES/xfce4-panel.mo
 %%NLS%%share/locale/kk/LC_MESSAGES/xfce4-panel.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/xfce4-panel.mo
+%%NLS%%share/locale/la/LC_MESSAGES/xfce4-panel.mo
 %%NLS%%share/locale/lo/LC_MESSAGES/xfce4-panel.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/xfce4-panel.mo
 %%NLS%%share/locale/lv/LC_MESSAGES/xfce4-panel.mo
