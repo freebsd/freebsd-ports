@@ -1,5 +1,5 @@
 PORTNAME=	liboqs-python
-DISTVERSION=	0.16.0.2
+DISTVERSION=	0.17.0
 CATEGORIES=	security
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -23,6 +23,6 @@ GH_ACCOUNT=	open-quantum-safe
 
 NO_ARCH=	yes
 
-# tests as of 0.16.0.2: Ran 1465 tests in 217.919s, OK
+# tests as of 0.17.0: Ran 1485 tests in 236.580s, OK
 
 .include <bsd.port.mk>
