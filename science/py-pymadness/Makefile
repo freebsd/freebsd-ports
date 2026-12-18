@@ -56,6 +56,10 @@ post-patch:
 	@${REINPLACE_CMD} -e 's/^version = "0\.1\.0"/version = "${DISTVERSION}"/' ${WRKSRC}/pyproject.toml
 	@${RM} -f ${WRKSRC}/src/pymadness/__init__.py.orig
 
+.for arch in armv6 armv7 i386 powerpc powerpcspe
+BROKEN_${arch}=	compilation fails: error: constexpr variable 'range_size' must be initialized by a constant expression (constexpr std::uint64_t range_size = 1ul<<32;)
+.endfor
+
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 TEST_WRKSRC=	${WRKSRC}/tests
 TEST_ARGS=	--disable-plugin-autoload
