@@ -12,7 +12,7 @@ lib/libfsxfs.so
 lib/libfsxfs.so.1
 lib/libfsxfs.so.1.0.0
 %%PYTHON_SITELIBDIR%%/pyfsxfs.a
-%%PYTHON_SITELIBDIR%%/pyfsxfs.so
+%%PYTHON_SITELIBDIR%%/pyfsxfs%%PYTHON_TAG%%.so
 libdata/pkgconfig/libfsxfs.pc
 share/man/man1/fsxfsinfo.1.gz
 share/man/man1/fsxfsmount.1.gz
