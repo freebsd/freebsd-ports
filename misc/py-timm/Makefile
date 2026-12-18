@@ -1,5 +1,5 @@
 PORTNAME=	timm
-DISTVERSION=	1.0.31
+DISTVERSION=	1.0.32
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -41,6 +41,6 @@ TEST_ARGS=	--disable-plugin-autoload -p pytest_forked -p timeout -p xdist -n 8 -
 		--ignore=tests/test_train_resume.py \
 		-k 'not test_class_weights_script and not test_distributed_metrics_exclude_padding and not test_multilabel_train_and_validate_cli and not test_multilabel_train_cli_multihot and not test_train_cli_loss_flags and not test_train_cli_rejects_metric_the_evaluator_does_not_produce and not test_train_pretrained_cfg_overlay'
 
-# tests as of 1.0.31: 3364 passed, 560 skipped, 30 warnings in 43.18s
+# tests as of 1.0.32: 3355 passed, 593 skipped, 89 warnings in 100.53s (0:01:40)
 
 .include <bsd.port.mk>
