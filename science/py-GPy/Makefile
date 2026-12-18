@@ -1,5 +1,5 @@
 PORTNAME=	GPy
-DISTVERSION=	1.15.0
+DISTVERSION=	1.16.1
 CATEGORIES=	science python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -16,10 +16,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS} \
 		${PYTHON_PKGNAMEPREFIX}cython>=0.29:lang/cython@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}numpy>=2:math/py-numpy@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}scipy>=1.3.0:science/py-scipy@${PY_FLAVOR}
+		${PYTHON_PKGNAMEPREFIX}numpy>=2.4.6:math/py-numpy@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}scipy>=1.17.1:science/py-scipy@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=2:math/py-numpy@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}paramz>0.9.6:science/py-paramz@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}paramz>=0.10.0:science/py-paramz@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}scipy>=1.3.0:science/py-scipy@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}six>0:devel/py-six@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pytest-timeout>0:devel/py-pytest-timeout@${PY_FLAVOR}
@@ -32,6 +32,9 @@ BROKEN=		requires OpenMP support that is missing on this architecture
 .endif
 
 POST_PLIST=	fix-plist
+
+post-patch:
+	@${REINPLACE_CMD} -e '/^license = /d' ${WRKSRC}/pyproject.toml
 
 post-install:
 	@${STRIP_CMD} \
@@ -58,8 +61,10 @@ PYTEST_IGNORED_TESTS=	test_brownian_kernel \
 			test_warped_gp_cubic_sine
 
 TEST_ENV=	${MAKE_ENV}
-TEST_ARGS=	--disable-plugin-autoload -p timeout
+# DEPRECATIONS.md is missing from the sdist
+TEST_ARGS=	--disable-plugin-autoload -p timeout \
+		--deselect GPy/testing/test_deprecation_helper.py::test_deprecations_md_matches_registry
 
-# tests as of 1.15.0: 348 passed, 16 skipped, 19 deselected, 21 warnings in 116.78s
+# tests as of 1.16.1: 623 passed, 22 skipped, 20 deselected, 40 warnings in 30.54s
 
 .include <bsd.port.mk>
