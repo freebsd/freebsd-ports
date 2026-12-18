@@ -1,5 +1,5 @@
 PORTNAME=	igor2
-DISTVERSION=	0.5.16
+DISTVERSION=	0.5.17
 CATEGORIES=	science python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -24,6 +24,6 @@ TEST_ARGS=	--disable-plugin-autoload
 
 NO_ARCH=	yes
 
-# tests as of 0.5.16: 28 passed in 1.75s
+# tests as of 0.5.17: 58 passed, 1 warning in 2.06s
 
 .include <bsd.port.mk>
