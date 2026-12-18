@@ -1,7 +1,7 @@
-TIMESTAMP = 1796863822
-SHA256 (intel-intel-graphics-compiler-v2.43.9_GH0.tar.gz) = 3fd7bd7f9d922637268c95ce449866f5bc6d1ae15c1853db9693da8c6e58e44d
-SIZE (intel-intel-graphics-compiler-v2.43.9_GH0.tar.gz) = 13420202
-SHA256 (KhronosGroup-SPIRV-Headers-575b651_GH0.tar.gz) = 5553d8740273d0606e1d0faa9e7dc2f6691b13dc9bcfc948548622ec29f7d821
-SIZE (KhronosGroup-SPIRV-Headers-575b651_GH0.tar.gz) = 569794
-SHA256 (KhronosGroup-SPIRV-Tools-f803515_GH0.tar.gz) = a22cff3b734efbd680977d57e15700fb024134057a2311f11960740f58c588cc
-SIZE (KhronosGroup-SPIRV-Tools-f803515_GH0.tar.gz) = 3514665
+TIMESTAMP = 1797630773
+SHA256 (intel-intel-graphics-compiler-v2.44.5_GH0.tar.gz) = 4f58cda9f0ad7ac7f2c91d4d19f063c87ec344da22ce38c4a6bc1fa8d2b1cb00
+SIZE (intel-intel-graphics-compiler-v2.44.5_GH0.tar.gz) = 13674232
+SHA256 (KhronosGroup-SPIRV-Headers-5c6004e_GH0.tar.gz) = f98e7d050a2d29b36b8474453c69920b0f4170db5f3e952655be306b42d70ae2
+SIZE (KhronosGroup-SPIRV-Headers-5c6004e_GH0.tar.gz) = 596425
+SHA256 (KhronosGroup-SPIRV-Tools-ef96ed7_GH0.tar.gz) = 92e6436ed38335ea81bc94d9c9f9b1f278f1eed09a743648715b055edf5b7ba1
+SIZE (KhronosGroup-SPIRV-Tools-ef96ed7_GH0.tar.gz) = 3554561
