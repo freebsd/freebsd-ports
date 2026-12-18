@@ -1,5 +1,5 @@
-TIMESTAMP = 1792964099
-SHA256 (brave-browser-1.98.60-1.aarch64.rpm) = 86e8f87bde5029da350dfac9cb3fd24c2d98cf57c28b59d41c73ab8acef717b3
-SIZE (brave-browser-1.98.60-1.aarch64.rpm) = 144865193
-SHA256 (brave-browser-1.98.60-1.x86_64.rpm) = 1d45411ea195ac8201df39a4f5531957ae419e56badd471de29ecf06fb511b38
-SIZE (brave-browser-1.98.60-1.x86_64.rpm) = 154813405
+TIMESTAMP = 1797588162
+SHA256 (brave-browser-1.101.67-1.aarch64.rpm) = dc0adc13060bd8b4e496b83922eff564002cc2dfeb4f41595500ae27e4ea1138
+SIZE (brave-browser-1.101.67-1.aarch64.rpm) = 150721989
+SHA256 (brave-browser-1.101.67-1.x86_64.rpm) = 401fdc6aeac18134c8a9c88a5050b57ab991f7ab995a795fe71225ed0f2ea3a5
+SIZE (brave-browser-1.101.67-1.x86_64.rpm) = 161953777
