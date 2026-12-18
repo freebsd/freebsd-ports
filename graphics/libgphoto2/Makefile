@@ -1,7 +1,12 @@
 PORTNAME=	libgphoto2
 PORTVERSION=	2.5.33
+PORTREVISION=	1
 CATEGORIES=	graphics
-MASTER_SITES=	SF/gphoto/libgphoto/${PORTVERSION}
+MASTER_SITES=	SF/gphoto/libgphoto/${PORTVERSION} \
+		https://github.com/gphoto/libgphoto2/releases/download/v${PORTVERSION}/
+
+PATCH_SITES=	https://github.com/gphoto/libgphoto2/commit/
+PATCHFILES=	58dbf1f4007e7e7e40ab1f99c7144fe6c4e92621.patch:-p1
 
 MAINTAINER=	danfe@FreeBSD.org
 COMMENT=	Universal digital camera control library
@@ -25,7 +30,7 @@ PATHFIX_MAKEFILEIN=	Makefile.in \
 
 PLIST_SUB=	VERSION=${PORTVERSION} VERSION_PORT=0.12.2
 
-OPTIONS_DEFINE=	CURL DOCS GD JPEG LIBEXIF NLS
+OPTIONS_DEFINE=	CURL DOCS GD JPEG LIBEXIF NLS OUTDATED
 OPTIONS_DEFAULT=	CURL GD JPEG LIBEXIF
 OPTIONS_SUB=	yes
 
@@ -47,11 +52,14 @@ LIBEXIF_CONFIGURE_OFF=	--with-libexif=no
 NLS_USES=		gettext
 NLS_CONFIGURE_OFF=	--disable-nls
 
+OUTDATED_DESC=	Support for very old cameras
+OUTDATED_CONFIGURE_ON=	--with-camlibs=standard,outdated
+
 post-patch:
 .for i in configure libgphoto2_port/configure
 	@${REINPLACE_CMD} -e \
-		'/FLAGS/s|-g|| ; \
-		 /grep -i linux/s|; fi ; then|; else false; fi ; then|' \
+		'/FLAGS/s|-g *|| ; \
+		 /grep -i linux/s|; fi ; then|; else false&|' \
 		${WRKSRC}/${i}
 .endfor
 	@${REINPLACE_CMD} -e \
