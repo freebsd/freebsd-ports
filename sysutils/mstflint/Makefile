@@ -1,6 +1,6 @@
 PORTNAME=	mstflint
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.38.0-1
+DISTVERSION=	4.38.1-1
 CATEGORIES=	sysutils
 
 MAINTAINER=	olivier@FreeBSD.org
@@ -11,6 +11,8 @@ LICENSE=	BSD2CLAUSE GPLv2
 LICENSE_COMB=	dual
 LICENSE_FILE_BSD2CLAUSE=	${WRKSRC}/LICENSE
 LICENSE_FILE_GPLv2=	${WRKSRC}/LICENSE
+
+LIB_DEPENDS=	libexpat.so:textproc/expat2
 
 USES=		autoreconf gmake libtool localbase:ldflags pkgconfig ssl
 USE_CXXSTD=	c++14
@@ -28,7 +30,6 @@ FWMANAGER_DESC=	Build with mstfwmanager and mstarchive
 STATIC_DESC=	Static binary (disable curl support)
 
 ADAB_CONFIGURE_ON=	--enable-adb-generic-tools
-ADAB_LIB_DEPENDS=	libexpat.so:textproc/expat2
 
 FWMANAGER_CONFIGURE_ON=	--enable-fw-mgr
 FWMANAGER_LIB_DEPENDS=	libcurl.so:ftp/curl \
