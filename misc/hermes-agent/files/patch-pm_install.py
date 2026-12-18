@@ -1,6 +1,6 @@
---- pm/install.py.orig	2026-12-02 04:20:31 UTC
+--- pm/install.py.orig	2026-12-18 21:23:35 UTC
 +++ pm/install.py
-@@ -209,7 +209,10 @@ def lazy_installs_allowed() -> bool:
+@@ -211,7 +211,10 @@ def lazy_installs_allowed() -> bool:
          # The normal loader falls back to defaults on invalid YAML. A broken
          # security policy must not grant permission to acquire dependencies.
          require_readable_config_before_write()
