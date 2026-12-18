@@ -7,11 +7,7 @@ network:
     # List of valid browser names: https://github.com/tulir/whatsmeow/blob/efc632c008604016ddde63bfcfca8de4e5304da9/binary/proto/def.proto#L43-L64
     browser_name: unknown
     
-    # Proxy to use for all WhatsApp connections.
-    proxy: null
-    # Alternative to proxy: an HTTP endpoint that returns the proxy URL to use for WhatsApp connections.
-    get_proxy_url: null
-    # Whether the proxy options should only apply to the login websocket and not to authenticated connections.
+    # Whether the top-level proxy should only apply to the login websocket and not to authenticated connections.
     proxy_only_login: false
     
     # Displayname template for WhatsApp users.
@@ -71,6 +67,17 @@ network:
     # the bridge? By default, the bridge only stores messages in memory, and therefore can't accept
     # retry receipts if the bridge is restarted after the message is sent.
     use_whatsapp_retry_store: false
+    # Maximum size of groups to sync members eagerly in. Defaults to unlimited.
+    # If set, groups with more than this number of members will not have non-admin participants synced until they talk.
+    max_member_sync: -1
+    # Lazily load avatars using direct media?
+    # Global direct media must be enabled for this.
+    lazy_avatars: false
+    # If an app state collection (mutes, pins, archives, etc) is corrupted (LTHash/MAC mismatch or snapshot
+    # download failing with 403/404/410) and the phone doesn't answer the recovery request, should the bridge
+    # ask the phone to reset the collection? This is very destructive: if the phone accepts the request,
+    # it will log out all linked devices, including the bridge.
+    reset_unrecoverable_app_state: false
     
     # Settings for converting animated stickers.
     animated_sticker:
@@ -149,6 +156,10 @@ bridge:
     split_portals: false
     # Should the bridge resend `m.bridge` events to all portals on startup?
     resend_bridge_info: false
+    # Should the bridge delete rooms the bridge bot is in that aren't portals, management rooms or spaces?
+    # This includes any other rooms users have invited the bot to.
+    # This only runs once, on the first startup after it's enabled.
+    cleanup_unknown_rooms: false
     # Should `m.bridge` events be sent without a state key?
     # By default, the bridge uses a unique key that won't conflict with other bridges.
     no_bridge_info_state_key: false
@@ -159,27 +170,37 @@ bridge:
     # How long should TRANSIENT_DISCONNECT and CONNECTING states be held back before being reported?
     # If another state update occurs while waiting, the previous state won't be reported at all.
     transient_state_debounce: 0s
+    # When an outgoing message can't be sent because the login is not connected (e.g. mid-reconnect),
+    # wait this long for it to reconnect before failing the message.
+    send_reconnect_wait: 0s
     # How long after an unknown error should the bridge attempt a full reconnect?
     # Must be at least 1 minute. The bridge will add an extra ±20% jitter to this value.
     unknown_error_auto_reconnect: null
-    # Maximum number of times to do the auto-reconnect above.
-    # The counter is per login, but is never reset except on logout and restart.
+    # Maximum number of consecutive auto-reconnects above.
+    # The counter is per login and resets when the login reaches CONNECTED.
     unknown_error_max_auto_reconnects: 10
 
     # Should leaving Matrix rooms be bridged as leaving groups on the remote network?
     bridge_matrix_leave: false
+    # Should Matrix users' own profile changes (join -> join member events) be dropped instead of passed to the network connector?
+    # Dropped events still update the member cache.
+    drop_matrix_profile_changes: false
     # Should `m.notice` messages be bridged?
     bridge_notices: false
     # Should room tags only be synced when creating the portal? Tags mean things like favorite/pin and archive/low priority.
-    # Tags currently can't be synced back to the remote network, so a continuous sync means tagging from Matrix will be undone.
+    # If false, tags are also synced when they change on the remote network. Tags set from Matrix are kept until then.
     tag_only_on_create: true
     # List of tags to allow bridging. If empty, no tags will be bridged.
     only_bridge_tags: [m.favourite, m.lowpriority]
     # Should room mute status only be synced when creating the portal?
-    # Like tags, mutes can't currently be synced back to the remote network.
+    # If false, mutes are also synced when they change on the remote network, like tags.
     mute_only_on_create: true
+    # Should mutes be bridged to Matrix at all?
+    bridge_mute: true
     # Should the bridge check the db to ensure that incoming events haven't been handled before
     deduplicate_matrix_messages: false
+    # Size of the portal event buffer. Don't touch if you don't know what it means.
+    portal_event_buffer: 64
     # Should cross-room reply metadata be bridged?
     # Most Matrix clients don't support this and servers may reject such messages too.
     cross_room_replies: false
@@ -189,10 +210,12 @@ bridge:
     # not logged into an account that's in the remote chat?
     kick_matrix_users: true
     # Should the bridge listen to com.beeper.state_request events?
-    # This is not necessary for anything outside of Beeper.
+    # This is not necessary for anything outside of Beeper and should not be enabled.
     enable_send_state_requests: false
     # Should the com.beeper.bridge.identifiers list in global ghost profiles include phone numbers?
     phone_numbers_in_profile: false
+    # Should the bridge use Beeper's view-limited media spec for handling view-once and time-limited media?
+    view_limited_media: false
 
     # What should be done to portal rooms when a user logs out or is logged out?
     # Permitted values:
@@ -317,23 +340,27 @@ database:
 homeserver:
     # The address that this appservice can use to connect to the homeserver.
     # Local addresses without HTTPS are generally recommended when the bridge is running on the same machine,
-    # but https also works if they run on different machines.
+    # but https also works if they run on different machines. Unix sockets can be used with the `unix:` scheme.
     address: http://example.localhost:8008
     # The domain of the homeserver (also known as server_name, used for MXIDs, etc).
     domain: example.com
 
     # What software is the homeserver running?
-    # Standard Matrix homeservers like Synapse, Dendrite and Conduit should just use "standard" here.
+    # Standard Matrix homeservers like Synapse and Continuwuity should just use "standard" here.
     software: standard
     # The URL to push real-time bridge status to.
     # If set, the bridge will make POST requests to this URL whenever a user's remote network connection state changes.
     # The bridge will use the appservice as_token to authorize requests.
+    # Requests are sent using the same HTTP client as requests to the homeserver, so if the homeserver
+    # address is a unix socket, requests to this URL will also go through that socket.
     status_endpoint:
     # Endpoint for reporting per-message status.
     # If set, the bridge will make POST requests to this URL when processing a message from Matrix.
     # It will make one request when receiving the message (step BRIDGE), one after decrypting if applicable
     # (step DECRYPTED) and one after sending to the remote network (step REMOTE). Errors will also be reported.
     # The bridge will use the appservice as_token to authorize requests.
+    # Requests are sent using the same HTTP client as requests to the homeserver, so if the homeserver
+    # address is a unix socket, requests to this URL will also go through that socket.
     message_send_checkpoint_endpoint:
     # Does the homeserver support https://github.com/matrix-org/matrix-spec-proposals/pull/2246?
     async_media: false
@@ -347,6 +374,8 @@ homeserver:
     # When requests to the homeserver fail with a 502/503/504/429 status or a network error,
     # how many times should the bridge retry the request before giving up?
     retry_limit: 4
+    # Maximum number of parallel connections to the homeserver. Zero means unlimited.
+    max_connections: 0
 
 # Application service host/registration related details.
 # Changing these values requires regeneration of the registration (except when noted otherwise)
@@ -363,6 +392,7 @@ appservice:
 
     # The hostname and port where this appservice should listen.
     # For Docker, you generally have to change the hostname to 0.0.0.0.
+    # If the value starts with a /, it's treated as a Unix socket path.
     hostname: 127.0.0.1
     port: 29318
 
@@ -412,6 +442,9 @@ matrix:
     # Should the bridge set additional custom profile info for ghosts?
     # This can make a lot of requests, as there's no batch profile update endpoint.
     ghost_extra_profile_info: false
+    # Maximum file download size in bytes. By default (-1), the bridge will only download 100 MiB files in-memory
+    # and 2 GiB files when streaming via disk. This can be set to a value higher than zero to change both limits.
+    max_download_size: -1
 
 # Segment-compatible analytics endpoint for tracking some events, like provisioning API login and encryption errors.
 analytics:
@@ -433,12 +466,6 @@ provisioning:
     allow_matrix_auth: true
     # Enable debug API at /debug with provisioning authentication.
     debug_endpoints: false
-    # Enable session transfers between bridges. Note that this only validates Matrix or shared secret
-    # auth before passing live network client credentials down in the response.
-    enable_session_transfers: false
-    # Should the provisioning API fail immediately if a webauthn step is returned?
-    # This is mostly useful for clients that don't yet support it and want a trackable error instead.
-    fail_on_webauthn: false
     # The header that the request ID is sent back in.
     request_id_header: Request-Id
     # Should the request ID be read from the above header of incoming requests
@@ -472,6 +499,11 @@ public_media:
 direct_media:
     # Should custom mxc:// URIs be used instead of reuploading media?
     enabled: false
+    # Should direct media be encrypted when sending to encrypted rooms?
+    # This uses non-standard encryption (FLOE) instead of the standard AES-CTR, so it won't work in most clients.
+    encrypted: false
+    # Should existing direct media URIs keep working while new media is reuploaded as if direct media was disabled?
+    serve_only: false
     # The server name to use for the custom mxc:// URIs.
     # This server name will effectively be a real Matrix server, it just won't implement anything other than media.
     # You must either set up .well-known delegation from this domain to the bridge, or proxy the domain directly to the bridge.
@@ -524,6 +556,17 @@ backfill:
         # Optional network-specific overrides for max batches.
         # Interpretation of this field depends on the network connector.
         max_batches_override: {}
+
+# Proxy for connections to the remote network. Only supported by some network connectors:
+# the bridge will refuse to start if a proxy is set and the connector doesn't support it.
+# Note that the exact connections that use the proxy depend on the network connector.
+proxy:
+    # Static proxy URL, e.g. socks5://user:pass@host:1080 or http://host:8080.
+    url: null
+    # Alternative to url: an HTTP endpoint that returns the proxy URL to use.
+    # The bridge sends a GET request with a `reason` query parameter (e.g. login or connect),
+    # and the endpoint must return a JSON object with a non-empty `proxy_url` string field.
+    lookup_url: null
 
 # Settings for enabling double puppeting
 double_puppet:
@@ -635,6 +678,11 @@ encryption:
 #
 # e.g. if the prefix is set to `BRIDGE_`, then `BRIDGE_APPSERVICE__AS_TOKEN` will set appservice.as_token.
 # `BRIDGE_appservice.as_token` would work as well, but can't be set in a shell as easily.
+#
+# Only primitive fields can be changed (strings, booleans and numbers). Array fields and maps of objects
+# can't be set using environment variables at all currently, but maps of primitives can be set by just
+# having the map key as the last item. If the map key contains dots, just replace them with __ like the
+# nesting dots, e.g. `BRIDGE_DOUBLE_PUPPET__SECRETS__EXAMPLE__COM`
 #
 # The variable names can also have a `_FILE` suffix to tell the bridge to read the value from the
 # path set in the variable rather than using the value directly.
