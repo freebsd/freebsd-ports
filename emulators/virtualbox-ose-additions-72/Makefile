@@ -1,6 +1,5 @@
 PORTNAME=	virtualbox-ose
-DISTVERSION=	7.2.22
-PORTREVISION=	1
+DISTVERSION=	7.2.24
 CATEGORIES=	emulators
 MASTER_SITES=	https://download.virtualbox.org/virtualbox/${DISTVERSION}/
 DISTNAME=	VirtualBox-${DISTVERSION}
