@@ -25,4 +25,4 @@ lib/cmake/mbd/MbdConfig-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/mbd/MbdConfig.cmake
 lib/libmbd.so
 lib/libmbd.so.0
-lib/libmbd.so.0.15.0
+lib/libmbd.so.%%PORTVERSION%%
