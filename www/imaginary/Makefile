@@ -1,6 +1,5 @@
 PORTNAME=	imaginary
-PORTVERSION=	2.5.1
-PORTREVISION=	1
+PORTVERSION=	2.6.1
 PORTEPOCH=	1
 CATEGORIES=	www
 
@@ -22,6 +21,7 @@ GL_ACCOUNT=	ideaplexus
 
 GO_MODULE=	gitlab.com/ideaplexus/imaginary
 GO_MOD_DIST=	gitlab
+GO_BUILDFLAGS+=	-ldflags="-s -w -X main.Version=${PORTVERSION}"
 
 PLIST_FILES=	bin/${PORTNAME}
 
