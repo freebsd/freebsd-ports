@@ -1,7 +1,7 @@
-TIMESTAMP = 1792555555
-SHA256 (VirtualBox-7.2.22.tar.bz2) = 440a2b3eeb46e7e992961b70ef24f43e95b3c99fa2ab30aac20b963ef9e91ad7
-SIZE (VirtualBox-7.2.22.tar.bz2) = 257289481
-SHA256 (VirtualBox-docs-7.2.22.tar.bz2) = 263812ea1a025387256f0d8915fe5b45f1b3aa607530bbf8ad01544db390d743
-SIZE (VirtualBox-docs-7.2.22.tar.bz2) = 9146622
-SHA256 (VBoxGuestAdditions_7.2.22.iso) = fc41354d8b974051fa33ca5a4f9c999a58c6e0dfc595b02a924a544392234b3d
-SIZE (VBoxGuestAdditions_7.2.22.iso) = 53207040
+TIMESTAMP = 1797424242
+SHA256 (VirtualBox-7.2.24.tar.bz2) = 5edaf2571f419052470d2884ec38896867300b6314b2acf752591854c07c82d8
+SIZE (VirtualBox-7.2.24.tar.bz2) = 256241842
+SHA256 (VirtualBox-docs-7.2.24.tar.bz2) = a1c272a93587daeae40b85e46903c6fa205e88651296ea89b6473f0a123c94dc
+SIZE (VirtualBox-docs-7.2.24.tar.bz2) = 9146573
+SHA256 (VBoxGuestAdditions_7.2.24.iso) = 6efb75ecc1faf55354bf8149a6e812c5de6f352370caf1153e110c2a03e8ae0f
+SIZE (VBoxGuestAdditions_7.2.24.iso) = 53211136
