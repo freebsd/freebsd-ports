@@ -23,7 +23,6 @@ include/heyoka/detail/eop_data/builtin_eop_data.hpp
 include/heyoka/detail/eop_sw_helpers.hpp
 include/heyoka/detail/eop_sw_impl.hpp
 include/heyoka/detail/erfa_decls.hpp
-include/heyoka/detail/event_detection.hpp
 include/heyoka/detail/ex_traversal.hpp
 include/heyoka/detail/fwd_decl.hpp
 include/heyoka/detail/get_dl_path.hpp
@@ -69,6 +68,7 @@ include/heyoka/detail/mdspan/mdspan/mdspan.hpp
 include/heyoka/detail/num_identity.hpp
 include/heyoka/detail/num_utils.hpp
 include/heyoka/detail/optional_s11n.hpp
+include/heyoka/detail/poly_ival.hpp
 include/heyoka/detail/poly_root_finding/frpr_workspace_impl.hpp
 include/heyoka/detail/poly_root_finding/vector_cache.hpp
 include/heyoka/detail/ranges_to.hpp
@@ -85,6 +85,7 @@ include/heyoka/detail/tanuki.hpp
 include/heyoka/detail/tanuki_impl.hpp
 include/heyoka/detail/taylor_adaptive_i_data.hpp
 include/heyoka/detail/taylor_common.hpp
+include/heyoka/detail/taylor_deduce_cooldown.hpp
 include/heyoka/detail/tbb_isolated.hpp
 include/heyoka/detail/type_traits.hpp
 include/heyoka/detail/udf_split.hpp
@@ -190,5 +191,5 @@ lib/cmake/heyoka/heyoka-config.cmake
 lib/cmake/heyoka/heyoka_export-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/heyoka/heyoka_export.cmake
 lib/libheyoka.so
-lib/libheyoka.so.46
-lib/libheyoka.so.46.0
+lib/libheyoka.so.47
+lib/libheyoka.so.47.0
