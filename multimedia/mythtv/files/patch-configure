@@ -1,0 +1,27 @@
+--- configure.orig
++++ configure
+@@ -1760,6 +1760,7 @@
+     ftime
+     getifaddrs
+     gettimeofday
++    is_duration_v
+     posix_fadvise
+     libudev
+     stdint_h
+@@ -5338,6 +5339,16 @@
+ }
+ EOF
+ 
++# test for std::chrono:__is_duration_v<T>
++check_ld "cxx" <<EOF && enable is_duration_v
++#include <chrono>
++
++int main(int argc, char **argv){
++    bool value = std::chrono::__is_duration_v<int>;
++    return 0;
++}
++EOF
++
+ # test for sizeof(int)
+ for sizeof in 1 2 4 8 16; do
+     check_cc <<EOF && _sizeof_int=$sizeof && break
