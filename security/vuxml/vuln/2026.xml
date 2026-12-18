@@ -1,3 +1,262 @@
+  <vuln vid="94a94cc4-fad1-11f1-abde-8447094a420f">
+    <topic>mod_php82 -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>mod_php82</name>
+	<name>php82</name>
+	<range><ge>8.2</ge><lt>8.2.37</lt></range>
+      </package>
+      <package>
+	<name>mod_php83</name>
+	<name>php83</name>
+	<range><ge>8.3.0</ge><lt>8.3.38</lt></range>
+      </package>
+      <package>
+	<name>mod_php84</name>
+	<name>php84</name>
+	<range><ge>8.4.0</ge><lt>8.4.29</lt></range>
+      </package>
+      <package>
+	<name>mod_php85</name>
+	<name>php85</name>
+	<range><ge>8.5.0</ge><lt>8.5.14</lt></range>
+      </package>
+      <package>
+	<name>mod_php86</name>
+	<name>php86</name>
+	<range><ge>8.6.0</ge><lt>8.6.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+      <p>The PHP project reports:</p>
+      <blockquote cite="https://www.php.net/ChangeLog-8.php#8.6.1">
+	<p>CVE-2024-8928: Temporary files left behind by aborted requests can
+	  fill the disk. PHP stores uploaded files and buffered request bodies
+	  in temporary files before the script starts. The CGI, FPM and
+	  LiteSpeed SAPIs skip request shutdown when request startup fails, for
+	  example when parsing a multipart request exceeds memory_limit after
+	  its file parts have been written, so these files are never removed. An
+	  unauthenticated remote attacker can repeat such a request and exhaust
+	  disk space or inodes in the upload or system temporary directory.
+	  Uploads require file_uploads, which is enabled by default. Temporary
+	  files are also left behind when the hard timeout or the hard memory
+	  limit terminates the PHP process. This issue affects PHP versions
+	  before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before
+	  8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-128988: Shell escaping bypass with legacy charsets can lead
+	  to command injection. escapeshellcmd(), escapeshellarg() and the
+	  escaping of the fifth argument of mail() copy the bytes of a multibyte
+	  character, as determined by the LC_CTYPE locale, without checking them
+	  for shell metacharacters, and assume that the shell uses the same
+	  charset. With a charset whose trail bytes include ASCII, such as GBK,
+	  GB18030, Big5 or Shift_JIS, selected with setlocale(), inherited by a
+	  locale-aware /bin/sh such as bash, or used as a double-byte Windows
+	  ANSI code page, a metacharacter or the closing quote can remain
+	  unescaped. An attacker who controls data escaped this way for a shell
+	  command can execute arbitrary commands with the privileges of the PHP
+	  process. This issue affects PHP versions before 8.2.37, 8.3.* before
+	  8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before
+	  8.6.1.</p>
+	<p>CVE-2026-150185: Stale multibyte state in shell escaping can hang
+	  requests on ZTS builds. On thread-safe (ZTS) builds, escapeshellarg()
+	  and escapeshellcmd() keep the multibyte conversion state of the worker
+	  thread between calls and requests. An argument that ends in an
+	  incomplete multibyte character, escaped after the application selected
+	  a multibyte locale such as GBK, GB18030, Big5 or Shift_JIS with
+	  setlocale(), leaves that state pending. Once the locale is restored at
+	  the end of the request, the next call to either function on the same
+	  thread can hang. An attacker who controls such an argument can hang
+	  the worker threads one by one until the server is restarted.
+	  Non-thread-safe builds with glibc are not affected. This issue affects
+	  PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29,
+	  8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-150387: PHP-FPM sample status page XSS via status values
+	  inserted as HTML. The sample status page installed with PHP-FPM
+	  (status.html) inserts the values of the JSON status response into the
+	  page as HTML. An unauthenticated remote attacker can place markup in a
+	  worker's scoreboard entry, for example through the query string of an
+	  ordinary request to any PHP script of the pool, and it runs as
+	  JavaScript in the browser of an operator who later loads status data
+	  in that page. The status endpoint has to be enabled and the operator
+	  has to serve the page, which is not done by default. The script can
+	  read the status data and, on an origin shared with an application, act
+	  with the operator's session. This issue affects PHP versions before
+	  8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14
+	  and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-150630: PHP Apache module memory corruption after an included
+	  script is aborted. PHP running as an Apache module (apache2handler)
+	  continues executing a script after a PHP script that it included
+	  through virtual() or a server-side include was aborted by a fatal
+	  error, an exceeded execution time limit or, unless ignore_user_abort
+	  is enabled, a closed client connection. The aborted include leaves
+	  shared variables and the VM stack in an invalid state, so the
+	  including script can access freed values or write out of bounds. A
+	  remote attacker who can abort such an include may crash the worker,
+	  disclose process memory or execute arbitrary code with the privileges
+	  of the Apache worker. PHP-FPM and PHP-CGI are not affected. This issue
+	  affects PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before
+	  8.4.29, 8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-150690: OPcache shared cache type confusion can crash PHP
+	  workers. OPcache lets processes or threads read its shared script
+	  cache while another one adds or changes an entry. A new entry can
+	  become visible before all its fields are set, and the data pointer of
+	  a changed entry and the flag describing it are updated separately, so
+	  a reader can treat an entry as a compiled script and access invalid
+	  memory. An unauthenticated remote attacker can increase the chance of
+	  a worker crash by sending concurrent requests while previously
+	  uncached scripts are loaded, for example during a deployment. An
+	  invalid alias chain can make further requests fail until the cache is
+	  cleared. This issue affects PHP versions before 8.2.37, 8.3.* before
+	  8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before
+	  8.6.1.</p>
+	<p>CVE-2026-150691: JIT memory corruption after a process is terminated
+	  during a compilation. While the OPcache JIT compiles a function or a
+	  trace at run time, it stores pointers to memory of the compiling
+	  process in shared memory. If that process is terminated before the
+	  compilation finishes, other PHP processes sharing the OPcache
+	  instance, as with PHP-FPM or the Apache module, use the stale pointers
+	  in their own compilations. They crash until PHP is restarted, or
+	  corrupt memory, which may allow remote code execution. The JIT has to
+	  be enabled, which is not the default, and an attacker cannot cause the
+	  termination directly. It can follow from an unrelated crash on a
+	  threaded server or from request_terminate_timeout in PHP-FPM. This
+	  issue affects PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.*
+	  before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-150728: Session files handler leaks path existence in strict
+	  mode. With session.use_strict_mode enabled, which is not the default,
+	  the files session handler checks whether a supplied session ID exists
+	  before validating its characters. A session ID that contains directory
+	  traversal sequences makes this check reach paths outside
+	  session.save_path, and the response, including whether PHP sends a new
+	  session cookie, shows whether the path exists. An unauthenticated
+	  remote attacker can thus test for the existence of files and
+	  directories accessible to PHP, provided that a known, traversable
+	  directory whose name begins with sess_ exists in the session storage
+	  location. File contents are not disclosed. This issue affects PHP
+	  versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29,
+	  8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-150739: Unbounded loop in DateTimeZone::getTransitions() can
+	  lead to denial of service. DateTimeZone::getTransitions() and
+	  timezone_transitions_get() compute the daylight saving transitions of
+	  a time zone year by year up to the requested end timestamp, without
+	  limiting the number of years. An application that passes a
+	  request-controlled timestamp to them for a time zone with a daylight
+	  saving rule allows an attacker to keep a PHP worker at full CPU load
+	  for hours or indefinitely, or to make it allocate memory until the
+	  hard memory limit terminates the process, which on thread-safe builds
+	  ends every request the process serves. Calls without arguments are not
+	  affected. Only availability is affected. This issue affects PHP
+	  versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29,
+	  8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-151055: SOAP WSDL schema attribute that refers to itself can
+	  crash PHP. The SOAP extension accepts a top-level xsd:attribute
+	  declaration with a ref instead of a name in the schema of a WSDL
+	  document and stores it under the name it refers to. Resolving the
+	  reference then finds the declaration itself and recurses until the
+	  native stack is exhausted and the PHP process is terminated. An
+	  attacker who controls a WSDL that an application loads with SoapClient
+	  or SoapServer, for example through a malicious SOAP service, a WSDL
+	  fetched over plain HTTP or a WSDL location supplied by users, can
+	  crash the process handling the request. On thread-based deployments
+	  other requests in the same process fail as well. This issue affects
+	  PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29,
+	  8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-151056: SOAP WSDL schema group references resolved without a
+	  depth limit can crash PHP. The SOAP extension follows xsd:group and
+	  xsd:attributeGroup references in the schema of a WSDL document without
+	  a depth limit. A group that refers back to itself, or a long chain of
+	  grOups that refer to one another, exhausts the native stack and
+	  terminates the PHP process. An attacker who controls a WSDL that an
+	  application loads with SoapClient or SoapServer, for example through a
+	  malicious SOAP service, a WSDL fetched over plain HTTP or a WSDL
+	  location supplied by users, can crash the process handling the
+	  request. On thread-based deployments other requests in the same
+	  process fail as well. This issue affects PHP versions before 8.2.37,
+	  8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14 and
+	  8.6.* before 8.6.1.</p>
+	<p>CVE-2026-151070: MySQL string escaping bypass with the gb18030 charset
+	  can lead to SQL injection. The MySQL native driver (mysqlnd) does not
+	  escape a gb18030 lead byte that is not followed by a valid
+	  continuation, so the MySQL server can combine it with the backslash
+	  that PHP adds in front of a following quote. On a connection that uses
+	  the gb18030 character set, an attacker who controls a string that is
+	  escaped with mysqli_real_escape_string() or PDO::quote(), or bound to
+	  a PDO_MySQL emulated prepared statement (the default), can end the
+	  string literal and inject SQL, which can expose or modify data in the
+	  database. Statements prepared on the server and other connection
+	  character sets are not affected. This issue affects PHP versions
+	  before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before
+	  8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-151083: Mysqlnd over-reads in greeting and column definition
+	  packets. The MySQL native driver (mysqlnd), used by mysqli and
+	  PDO_MySQL, reads past the end of a server greeting packet that ends
+	  inside the authentication scramble, and of a result set column
+	  definition packet that is one byte short. A malicious or compromised
+	  MySQL server, or an attacker impersonating it, can recover up to 11
+	  bytes of stale stack or heap memory per connection from the
+	  mysql_native_password response of the client if it knows the account
+	  password or its stored hash, and can learn whether one byte after a
+	  column definition has a specific value. No memory is written. This
+	  issue affects PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.*
+	  before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-151112: PDO Firebird BLOB fetch can return uninitialized
+	  memory. When fetching a BLOB column, the PDO Firebird driver allocates
+	  a string of the length announced by the server without clearing it,
+	  and returns it with that length even when fewer bytes are delivered or
+	  reading the BLOB fails. A malicious or compromised Firebird server, or
+	  an attacker impersonating it on the network path, can thereby make the
+	  column value contain a chosen amount of stale heap memory, which can
+	  hold data of earlier requests and heap addresses. The memory is
+	  disclosed only if the application sends the value somewhere the
+	  attacker can read it, for example back to the database or in a
+	  response. This issue affects PHP versions before 8.2.37, 8.3.* before
+	  8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before
+	  8.6.1.</p>
+	<p>CVE-2026-151113: PHP Apache module use-after-free during internal
+	  redirects. PHP running as an Apache module (apache2handler) can start
+	  and shut down a second PHP request when Apache internally redirects a
+	  request that PHP is still handling. The nested shutdown frees memory
+	  and request state that the first request continues to use. When a
+	  local ErrorDocument 400 is handled by PHP, an unauthenticated remote
+	  attacker can trigger this with a chunked multipart request with
+	  malformed framing sent to any PHP script, which can crash the worker
+	  and may allow arbitrary code execution. Other internal redirects, such
+	  as a PHP-backed ErrorDocument 500, need a trigger in the application.
+	  PHP-FPM and PHP-CGI are not affected. This issue affects PHP versions
+	  before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before
+	  8.5.14 and 8.6.* before 8.6.1.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2024-8928</cvename>
+      <cvename>CVE-2026-128988</cvename>
+      <cvename>CVE-2026-150185</cvename>
+      <cvename>CVE-2026-150387</cvename>
+      <cvename>CVE-2026-150630</cvename>
+      <cvename>CVE-2026-150690</cvename>
+      <cvename>CVE-2026-150691</cvename>
+      <cvename>CVE-2026-150728</cvename>
+      <cvename>CVE-2026-150739</cvename>
+      <cvename>CVE-2026-151055</cvename>
+      <cvename>CVE-2026-151056</cvename>
+      <cvename>CVE-2026-151070</cvename>
+      <cvename>CVE-2026-151083</cvename>
+      <cvename>CVE-2026-151112</cvename>
+      <cvename>CVE-2026-151113</cvename>
+      <url>https://www.php.net/ChangeLog-8.php#8.6.1</url>
+      <url>https://www.php.net/ChangeLog-8.php#8.5.14</url>
+      <url>https://www.php.net/ChangeLog-8.php#8.4.29</url>
+      <url>https://www.php.net/ChangeLog-8.php#8.3.38</url>
+      <url>https://www.php.net/ChangeLog-8.php#8.2.37</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-18</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="20be6be4-fac4-11f1-9b74-3497f65b111b">
     <topic>chromium -- security fixes</topic>
     <affects>
