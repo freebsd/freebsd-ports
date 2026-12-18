@@ -1,7 +1,6 @@
 PORTNAME=	qh3
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.1.0
-PORTREVISION=	1
+DISTVERSION=	2.1.2
 CATEGORIES=	www python
 #MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -37,18 +36,17 @@ CARGO_CRATES=	aes-0.8.4 \
 		asn1-rs-derive-0.6.0 \
 		asn1-rs-impl-0.2.0 \
 		autocfg-1.5.1 \
-		aws-lc-fips-sys-0.14.3 \
-		aws-lc-rs-1.18.2 \
-		aws-lc-sys-0.46.0 \
+		aws-lc-fips-sys-0.14.5 \
+		aws-lc-rs-1.20.0 \
+		aws-lc-sys-0.48.0 \
 		base64ct-1.8.3 \
 		bincode-1.3.3 \
-		bindgen-0.72.1 \
 		bindgen-0.73.2 \
 		bitflags-2.13.2 \
 		block-buffer-0.10.4 \
 		block-padding-0.3.3 \
 		cbc-0.1.2 \
-		cc-1.10.0 \
+		cc-1.14.0 \
 		cexpr-0.6.0 \
 		cfg-if-1.0.5 \
 		cfg_aliases-0.2.2 \
@@ -71,14 +69,12 @@ CARGO_CRATES=	aes-0.8.4 \
 		dunce-1.0.5 \
 		ed25519-2.2.3 \
 		ed25519-dalek-2.2.0 \
-		either-1.19.0 \
 		fiat-crypto-0.2.9 \
-		find-msvc-tools-0.1.15 \
+		find-msvc-tools-0.1.18 \
 		flagset-0.4.7 \
-		fs_extra-1.3.0 \
 		generic-array-0.14.7 \
 		getrandom-0.2.17 \
-		getrandom-0.4.3 \
+		getrandom-0.4.4 \
 		glob-0.3.4 \
 		heck-0.5.0 \
 		hmac-0.12.1 \
@@ -92,17 +88,16 @@ CARGO_CRATES=	aes-0.8.4 \
 		idna-1.1.0 \
 		idna_adapter-1.2.2 \
 		inout-0.1.4 \
-		itertools-0.13.0 \
 		jobserver-0.1.35 \
 		lazy_static-1.5.1 \
 		libc-0.2.191 \
 		libloading-0.8.9 \
 		libm-0.2.16 \
 		litemap-0.8.3 \
-		log-0.4.34 \
-		ls-qpack-rs-0.3.3 \
-		ls-qpack-rs-sys-0.3.3 \
-		memchr-2.8.3 \
+		log-0.4.35 \
+		ls-qpack-rs-0.3.4 \
+		ls-qpack-rs-sys-0.3.4 \
+		memchr-2.8.4 \
 		minimal-lexical-0.2.1 \
 		nom-7.1.3 \
 		num-bigint-0.4.8 \
@@ -115,7 +110,7 @@ CARGO_CRATES=	aes-0.8.4 \
 		once_cell-1.21.4 \
 		pbkdf2-0.12.2 \
 		pem-rfc7468-0.7.0 \
-		pin-project-lite-0.2.17 \
+		pin-project-lite-0.2.19 \
 		pkcs1-0.7.5 \
 		pkcs5-0.7.1 \
 		pkcs8-0.10.2 \
@@ -124,7 +119,6 @@ CARGO_CRATES=	aes-0.8.4 \
 		potential_utf-0.1.6 \
 		powerfmt-0.2.1 \
 		ppv-lite86-0.2.21 \
-		prettyplease-0.2.37 \
 		prettyplease-0.3.0 \
 		proc-macro2-1.0.107 \
 		pyo3-0.28.3 \
@@ -135,45 +129,44 @@ CARGO_CRATES=	aes-0.8.4 \
 		python3-dll-a-0.2.15 \
 		quinn-udp-0.6.3 \
 		quote-1.0.47 \
-		r-efi-6.0.0 \
+		r-efi-7.2.0 \
 		rand-0.8.5 \
 		rand_chacha-0.3.1 \
 		rand_core-0.6.4 \
-		regex-1.13.1 \
-		regex-automata-0.4.18 \
-		regex-syntax-0.8.11 \
+		regex-1.13.2 \
+		regex-automata-0.4.19 \
+		regex-syntax-0.8.12 \
 		rfc6979-0.4.0 \
 		ring-0.17.14 \
 		rsa-0.9.10 \
-		rustc-hash-2.1.3 \
+		rustc-hash-2.1.4 \
 		rustc_version-0.4.1 \
 		rusticata-macros-4.1.0 \
-		rustls-0.23.46 \
+		rustls-0.23.49 \
 		rustls-pemfile-2.2.0 \
-		rustls-pki-types-1.15.1 \
-		rustls-webpki-0.103.16 \
+		rustls-pki-types-1.16.0 \
+		rustls-webpki-0.103.17 \
 		salsa20-0.10.2 \
 		scrypt-0.11.0 \
 		semver-1.0.28 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
+		serde-1.0.230 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
 		sha1-0.10.7 \
 		sha2-0.10.9 \
-		shlex-1.3.0 \
 		shlex-2.0.1 \
 		signature-2.2.0 \
-		smallvec-1.16.4 \
-		socket2-0.6.5 \
+		smallvec-1.16.6 \
+		socket2-0.6.7 \
 		spin-0.9.9 \
 		spki-0.7.3 \
 		stable_deref_trait-1.2.1 \
 		subtle-2.6.1 \
 		syn-2.0.119 \
-		syn-3.0.9 \
+		syn-3.0.10 \
 		synstructure-0.13.2 \
 		synstructure-0.14.0 \
-		target-lexicon-0.13.5 \
+		target-lexicon-0.13.6 \
 		thiserror-2.0.21 \
 		thiserror-impl-2.0.21 \
 		time-0.3.55 \
@@ -183,11 +176,12 @@ CARGO_CRATES=	aes-0.8.4 \
 		tls_codec-0.4.2 \
 		tls_codec_derive-0.4.2 \
 		tracing-0.1.44 \
-		tracing-core-0.1.36 \
+		tracing-core-0.1.37 \
 		typenum-1.20.1 \
 		unicode-ident-1.0.27 \
 		untrusted-0.9.0 \
-		utf8_iter-1.0.4 \
+		utf8_iter-1.1.0 \
+		utf_types-1.0.0 \
 		version_check-0.9.5 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
 		windows-link-0.2.1 \
@@ -208,11 +202,11 @@ CARGO_CRATES=	aes-0.8.4 \
 		x509-parser-0.18.1 \
 		yoke-0.8.4 \
 		yoke-derive-0.8.4 \
-		zerocopy-0.8.63 \
-		zerocopy-derive-0.8.63 \
+		zerocopy-0.8.66 \
+		zerocopy-derive-0.8.66 \
 		zerofrom-0.1.8 \
 		zerofrom-derive-0.1.8 \
-		zeroize-1.9.1 \
+		zeroize-1.9.2 \
 		zeroize_derive-1.5.0 \
 		zerotrie-0.2.5 \
 		zerovec-0.11.9 \
@@ -229,6 +223,9 @@ TEST_ENV=	${MAKE_ENV} \
 		PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 TEST_WRKSRC=	${WRKSRC}/tests
 
-# tests as of 2.1.0: 861 passed, 5 skipped in 21.52s
+# these tests connect to a remote ECH server and need network access
+PYTEST_IGNORED_TESTS=	test_ech_accepted test_grease_ech_no_rejection
+
+# tests as of 2.1.2: 874 passed, 5 skipped, 2 deselected in 39.13s
 
 .include <bsd.port.mk>
