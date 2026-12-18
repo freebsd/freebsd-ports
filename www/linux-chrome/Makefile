@@ -44,7 +44,7 @@ EXTRACT_AFTER_ARGS=	| ${TAR} --no-same-owner --no-same-permissions -xf -
 
 REINPLACE_ARGS=	-i ""
 
-CHROME_VER?=	159.0.8154.58
+CHROME_VER?=	159.0.8154.112
 CHROME_BUILD?=	1
 
 DATADIR=	${PREFIX}/share/${PORTNAME}
