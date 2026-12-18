@@ -1,6 +1,6 @@
 PORTNAME=	cyipopt
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.7.0
+DISTVERSION=	1.8.0
 CATEGORIES=	math python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -34,6 +34,6 @@ do-test:
 	@cd ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/cyipopt/tests && \
 		${SETENV} ${TEST_ENV} pytest .
 
-# tests as of 1.7.0: 104 passed, 3 skipped, 1 xpassed in 3.71s
+# tests as of 1.8.0: 100 passed, 12 skipped, 1 xpassed, 19 warnings in 11.98s
 
 .include <bsd.port.mk>
