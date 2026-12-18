@@ -1,10 +1,8 @@
 CARGO_CRATES=	addr2line-0.25.1 \
 		adler2-2.0.1 \
-		aead-0.5.2 \
 		aead-0.6.1 \
-		aes-0.8.4 \
 		aes-0.9.1 \
-		aes-gcm-0.10.3 \
+		aes-gcm-0.11.1 \
 		aes-gcm-siv-0.12.0 \
 		aho-corasick-1.1.4 \
 		android_system_properties-0.1.5 \
@@ -32,6 +30,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		auto_enums-0.8.9 \
 		autocfg-1.5.1 \
 		backtrace-0.3.76 \
+		base16ct-1.0.0 \
 		base64-0.22.1 \
 		base64ct-1.8.3 \
 		bincode-1.3.3 \
@@ -43,6 +42,8 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		bitflags-2.13.0 \
 		bitstream-io-1.10.0 \
 		blake2-0.10.6 \
+		blake2-0.11.0 \
+		blake3-1.8.9 \
 		block-buffer-0.10.4 \
 		block-buffer-0.12.1 \
 		block-padding-0.4.2 \
@@ -57,15 +58,12 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		cc-1.2.66 \
 		cexpr-0.6.0 \
 		cfg-if-1.0.4 \
-		chacha20-0.9.1 \
 		chacha20-0.10.2 \
-		chacha20poly1305-0.10.1 \
 		chacha20poly1305-0.11.0 \
 		chrono-0.4.45 \
 		ciborium-0.2.2 \
 		ciborium-io-0.2.2 \
 		ciborium-ll-0.2.2 \
-		cipher-0.4.4 \
 		cipher-0.5.2 \
 		circular-0.3.0 \
 		clang-sys-1.8.1 \
@@ -82,6 +80,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		compression-core-0.4.32 \
 		const-oid-0.10.2 \
 		const-str-1.1.0 \
+		constant_time_eq-0.6.2 \
 		convert_case-0.10.0 \
 		core-foundation-0.10.1 \
 		core-foundation-sys-0.8.7 \
@@ -98,13 +97,12 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		crossbeam-epoch-0.9.20 \
 		crossbeam-utils-0.8.22 \
 		crunchy-0.2.4 \
+		crypto-bigint-0.7.11 \
 		crypto-common-0.1.7 \
 		crypto-common-0.2.2 \
-		ctr-0.9.2 \
 		ctr-0.10.1 \
-		ctutils-0.4.5 \
-		curve25519-dalek-4.1.3 \
-		curve25519-dalek-5.0.0 \
+		ctutils-0.4.8 \
+		curve25519-dalek-5.1.0 \
 		curve25519-dalek-derive-0.1.1 \
 		darling-0.20.11 \
 		darling-0.23.0 \
@@ -119,6 +117,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		defmt-1.1.1 \
 		defmt-macros-1.1.1 \
 		defmt-parser-1.0.0 \
+		der-0.8.3 \
 		der-parser-10.0.0 \
 		deranged-0.5.8 \
 		derive-where-1.6.1 \
@@ -140,16 +139,18 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		dyn-clonable-0.9.2 \
 		dyn-clonable-impl-0.9.2 \
 		dyn-clone-1.0.20 \
+		ecdsa-0.17.0 \
 		ed25519-3.0.0 \
 		ed25519-dalek-3.0.0 \
 		either-1.16.0 \
+		elliptic-curve-0.14.3 \
 		encoding_rs-0.8.35 \
 		env_filter-2.0.0 \
 		env_logger-0.11.11 \
 		equivalent-1.0.2 \
 		errno-0.3.14 \
 		fastrand-2.4.1 \
-		fiat-crypto-0.2.9 \
+		ff-0.14.0 \
 		fiat-crypto-0.3.0 \
 		find-msvc-tools-0.1.9 \
 		fixedbitset-0.5.7 \
@@ -159,7 +160,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		foreign-types-0.5.0 \
 		foreign-types-macros-0.2.3 \
 		foreign-types-shared-0.3.1 \
-		form_urlencoded-1.2.2 \
+		form_urlencoded-1.2.3 \
 		fs_extra-1.3.0 \
 		fslock-0.2.1 \
 		futures-0.3.32 \
@@ -175,24 +176,27 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		getrandom-0.2.17 \
 		getrandom-0.3.4 \
 		getrandom-0.4.3 \
-		ghash-0.5.1 \
 		ghash-0.6.0 \
 		gimli-0.32.3 \
 		glob-0.3.3 \
+		group-0.14.0 \
 		h2-0.4.16 \
 		half-2.7.1 \
 		hashbrown-0.12.3 \
 		hashbrown-0.15.5 \
 		hashbrown-0.17.1 \
 		hax-lib-0.3.7 \
+		hax-lib-0.5.0 \
 		hax-lib-macros-0.3.7 \
+		hax-lib-macros-0.5.0 \
 		hax-lib-macros-types-0.3.7 \
+		hax-lib-macros-types-0.5.0 \
 		headers-0.4.1 \
 		headers-core-0.3.0 \
 		heck-0.5.0 \
 		hermit-abi-0.5.2 \
 		hex-0.4.3 \
-		hickory-proto-0.26.1 \
+		hickory-proto-0.26.3 \
 		hkdf-0.13.0 \
 		hmac-0.13.0 \
 		home-0.5.12 \
@@ -220,7 +224,6 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		idna_adapter-1.2.2 \
 		indexmap-1.9.3 \
 		indexmap-2.14.0 \
-		inout-0.1.4 \
 		inout-0.2.2 \
 		intmap-3.1.3 \
 		ipnet-2.12.0 \
@@ -252,7 +255,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		libcrux-traits-0.0.8 \
 		libloading-0.8.9 \
 		libm-0.2.16 \
-		libz-sys-1.1.29 \
+		libz-sys-1.1.33 \
 		linkme-0.3.36 \
 		linkme-impl-0.3.36 \
 		linux-raw-sys-0.4.15 \
@@ -298,9 +301,9 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		once_cell-1.21.4 \
 		once_cell_polyfill-1.70.2 \
 		oorandom-11.1.5 \
-		opaque-debug-0.3.1 \
 		openssl-macros-0.1.1 \
 		openssl-probe-0.2.1 \
+		p256-0.14.0 \
 		partial-default-0.1.0 \
 		partial-default-derive-0.1.0 \
 		password-hash-0.5.0 \
@@ -323,13 +326,12 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		pin-project-1.1.13 \
 		pin-project-internal-1.1.13 \
 		pin-project-lite-0.2.17 \
+		pkcs8-0.11.0 \
 		pkg-config-0.3.33 \
 		plotters-0.3.7 \
 		plotters-backend-0.3.7 \
 		plotters-svg-0.3.7 \
-		poly1305-0.8.0 \
 		poly1305-0.9.1 \
-		polyval-0.6.2 \
 		polyval-0.7.3 \
 		portable-atomic-1.13.1 \
 		portable-atomic-util-0.2.7 \
@@ -341,6 +343,8 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		predicates-tree-1.0.13 \
 		pretty_assertions-1.4.1 \
 		prettyplease-0.2.37 \
+		primefield-0.14.0 \
+		primeorder-0.14.0 \
 		proc-macro-crate-3.5.0 \
 		proc-macro-error-attr2-2.0.0 \
 		proc-macro-error2-2.0.1 \
@@ -385,7 +389,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		rustc_version-0.4.1 \
 		rusticata-macros-4.1.0 \
 		rustix-0.38.44 \
-		rustix-1.1.4 \
+		rustix-1.1.6 \
 		rustls-0.23.46 \
 		rustls-native-certs-0.8.4 \
 		rustls-pki-types-1.15.0 \
@@ -403,6 +407,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		scopeguard-1.2.0 \
 		scroll-0.13.0 \
 		scroll_derive-0.13.1 \
+		sec1-0.8.1 \
 		security-framework-3.7.0 \
 		security-framework-sys-2.17.0 \
 		semver-1.0.28 \
@@ -415,10 +420,10 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		serde_urlencoded-0.7.1 \
 		serde_with-3.21.0 \
 		serde_with_macros-3.21.0 \
+		serdect-0.4.3 \
 		sha1-0.10.6 \
 		sha1-0.11.0 \
 		sha1_smol-1.0.1 \
-		sha2-0.10.9 \
 		sha2-0.11.0 \
 		sharded-slab-0.1.7 \
 		shlex-1.3.0 \
@@ -431,11 +436,12 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		slab-0.4.12 \
 		smallvec-1.15.2 \
 		smart-default-0.7.1 \
-		snow-0.10.0 \
+		snow-0.10.3 \
 		socket2-0.6.4 \
 		socks5-proto-0.4.1 \
 		socks5-server-0.10.1 \
 		sorted-vec-0.8.10 \
+		spki-0.8.1 \
 		stable_deref_trait-1.2.1 \
 		static_assertions-1.1.0 \
 		strsim-0.11.1 \
@@ -499,10 +505,9 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		unicode-ident-1.0.24 \
 		unicode-segmentation-1.13.3 \
 		unicode-xid-0.2.6 \
-		universal-hash-0.5.1 \
 		universal-hash-0.6.1 \
 		untrusted-0.9.0 \
-		url-2.5.8 \
+		url-2.5.9 \
 		utf8_iter-1.0.4 \
 		utf8parse-0.2.2 \
 		uuid-1.23.4 \
@@ -548,6 +553,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		windows_x86_64_msvc-0.52.6 \
 		winnow-1.0.3 \
 		wit-bindgen-0.57.1 \
+		wnaf-0.14.1 \
 		writeable-0.6.3 \
 		x25519-dalek-3.0.0 \
 		x509-parser-0.18.1 \
@@ -565,5 +571,5 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		zerovec-0.11.6 \
 		zerovec-derive-0.11.3 \
 		zmij-1.0.21 \
-		boring,boring-sys,tokio-boring@git+https://github.com/signalapp/boring?tag=signal-v5.2.0\#1405df0a23a0335618f88ed328c76f67646b088f \
-		spqr@git+https://github.com/signalapp/SparsePostQuantumRatchet.git?tag=v1.6.0\#06959b4708f9b7b1e94d0f8cc835f3958c077e94
+		spqr@git+https://github.com/signalapp/SparsePostQuantumRatchet.git?tag=v1.7.0\#3a69df8f01179fce970693f072b710a8ab8dc6c2 \
+		boring,boring-sys,tokio-boring@git+https://github.com/signalapp/boring?tag=signal-v5.4.0\#cf8e8093c66fc8b446a2d5bd64a485dc02053473

@@ -1,7 +1,6 @@
 PORTNAME=	libsignal
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.106.0
-PORTREVISION=	1
+DISTVERSION=	0.108.8
 CATEGORIES=	net-im
 MASTER_SITES=	LOCAL/mikael/signal-desktop/:npm
 PKGNAMESUFFIX=	-node
@@ -30,11 +29,11 @@ GH_ACCOUNT=	signalapp
 # git checkout correct_tag (grep boring Makefile.crates)
 # git submodule update --init --recursive
 # the hash for boringssl and fips should be printed on screen
-# or browse https://github.com/signalapp/boring/tree/signal-v5.2.0/boring-sys/deps (with the correct tag: grep boring Makefile.crates)
+# or browse https://github.com/signalapp/boring/tree/signal-v5.4.0/boring-sys/deps (with the correct tag: grep boring Makefile.crates)
 GH_TUPLE=	google:boringssl:${BORING_REV}:boringssl
 
-BORING_REV=	e2a57cfb4d915b4ba820585aef9fdee7bca13fe5
-BORING_VER=	v5.2.0
+BORING_REV=	d3bf4795ad5b79d646cddf2fec687da5b9b502db
+BORING_VER=	v5.4.0
 
 # RUSTFLAGS=-Clink-dead-code is required to have a functional libsignal-node binary:
 # linkme is broken with https://github.com/dtolnay/linkme/commit/64e7c63c106848481bea8f66c4885b52c26ca9ec
@@ -42,7 +41,8 @@ BORING_VER=	v5.2.0
 MAKE_ENV=	HOME=${WRKDIR} \
 		PYTHON=${PYTHON_CMD} \
 		RUSTFLAGS=-Clink-dead-code \
-		XDG_CACHE_HOME=${WRKDIR}/.cache
+		XDG_CACHE_HOME=${WRKDIR}/.cache \
+		PATH=${WRKSRC}/node_modules/.bin:${WRKSRC}/pnpmbin/node_modules/.bin:${LOCALBASE}/bin:${PATH} \
 
 MAKE_ENV+=	RUSTC_BOOTSTRAP=aes,polyval
 
@@ -52,6 +52,8 @@ USE_LDCONFIG=	yes
 
 PLIST_FILES=	lib/libsignal_node.so
 
+PNPM_VERS=	12.16.1
+
 .include <bsd.port.options.mk>
 
 post-extract:
@@ -59,15 +61,23 @@ post-extract:
 
 do-build:
 	${ECHO_CMD} offline=true >> ${WRKSRC}/.npmrc
+	${ECHO_CMD} store-dir=true >> ${WRKSRC}/.pnpm-store
+
+	# Install pnpm in its own dir otherwise all hell breaks loose
+	${MKDIR} ${WRKSRC}/pnpmbin
+	${CP} ${FILESDIR}/pnpm/package* ${WRKSRC}/pnpmbin
+	cd ${WRKSRC}/pnpmbin && \
+		${SETENV} ${MAKE_ENV} npm install --ignore-scripts pnpm@${PNPM_VERS}
+
 	cd ${WRKSRC}/node && \
-		${SETENV} ${MAKE_ENV} npm_config_nodedir=${LOCALBASE} npm install
+		${SETENV} ${MAKE_ENV} npm_config_nodedir=${LOCALBASE} pnpm install
 	cd ${WRKSRC}/node && \
-		${SETENV} ${MAKE_ENV} npm_config_nodedir=${LOCALBASE} npm run build
+		${SETENV} ${MAKE_ENV} npm_config_nodedir=${LOCALBASE} pnpm run build
 	cd ${WRKSRC}/node && \
-		${SETENV} ${MAKE_ENV} npm run tsc
+		${SETENV} ${MAKE_ENV} pnpm run tsc
 
 do-install:
-	${INSTALL_LIB} ${WRKSRC}/target/release/libsignal_node.so \
+	${INSTALL_LIB} ${WRKSRC}/target/x86_64-unknown-freebsd/release/libsignal_node.so \
 		${STAGEDIR}${PREFIX}/lib/
 
 create-caches-tarball:
