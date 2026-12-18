@@ -80,6 +80,8 @@ share/icons/hicolor/scalable/apps/xfce4-logo.svg
 %%NLS%%share/locale/ka/LC_MESSAGES/libxfce4ui.mo
 %%NLS%%share/locale/kk/LC_MESSAGES/libxfce4ui.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/libxfce4ui.mo
+%%NLS%%share/locale/la/LC_MESSAGES/libxfce4ui.mo
+%%NLS%%share/locale/lo/LC_MESSAGES/libxfce4ui.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/libxfce4ui.mo
 %%NLS%%share/locale/lv/LC_MESSAGES/libxfce4ui.mo
 %%NLS%%share/locale/ms/LC_MESSAGES/libxfce4ui.mo
