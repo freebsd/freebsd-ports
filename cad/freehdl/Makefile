@@ -10,6 +10,9 @@ WWW=		http://www.freehdl.seul.org/
 
 LICENSE=	GPLv2
 
+DEPRECATED=	Abandoned upstream, last version 2011, fails to build with C++ 11, fails to build with GCC 15
+EXPIRE_DATE=	2027-01-28
+
 RUN_DEPENDS=	guile:lang/guile
 
 USES=		gmake libtool makeinfo perl5 pkgconfig
