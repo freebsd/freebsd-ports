@@ -1,5 +1,5 @@
 PORTNAME=	indiweb
-PORTVERSION=	1.2.0
+PORTVERSION=	1.3.1
 CATEGORIES=	astro python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -8,7 +8,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Simple web application to manage INDI server
 WWW=		https://github.com/knro/indiwebmanager
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatchling>0:devel/py-hatchling@${PY_FLAVOR}
