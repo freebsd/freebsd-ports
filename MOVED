@@ -5941,3 +5941,5 @@ japanese/skk||2026-12-16|Has expired: The role is over, many new SKK implementat
 java/java-cup||2026-12-16|Has expired: Upstream no longer exists including LICENSE site
 x11/xautomation|x11/xdotool|2026-12-17|Has expired: xte cannot move the pointer on current Xorg servers, upstream inactive since 2015, use x11/xdotool instead
 www/py-pyweblib||2026-12-17|Has expired: Python 2 only (implicit relative imports); fails to import on Python 3
+devel/py-cmdtest||2026-12-18|Dead upstream
+devel/py-clipapp||2026-12-18|Dead upstream, incompatibble with python >= 3.12
