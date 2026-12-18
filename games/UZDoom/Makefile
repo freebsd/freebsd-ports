@@ -1,6 +1,5 @@
 PORTNAME=	UZDoom
-DISTVERSION=	5.0.3
-PORTREVISION=	1
+DISTVERSION=	5.0.4
 CATEGORIES=	games
 
 MAINTAINER=	pkubaj@FreeBSD.org
@@ -17,10 +16,9 @@ LIB_DEPENDS=	libdbus-1.so:devel/dbus \
 		libopenal.so:audio/openal-soft \
 		libvpx.so:multimedia/libvpx
 
-USES=		cmake desktop-file-utils gnome localbase pkgconfig python:build \
+USES=		cmake desktop-file-utils localbase pkgconfig python:build \
 		sdl shared-mime-info
 USE_GITHUB=	yes
-USE_GNOME=	glib20
 USE_SDL=	sdl2
 
 DATADIR=	${PREFIX}/share/games/uzdoom
