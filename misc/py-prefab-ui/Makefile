@@ -1,5 +1,5 @@
 PORTNAME=	prefab-ui
-DISTVERSION=	0.21.1
+DISTVERSION=	0.22.0
 CATEGORIES=	misc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -36,6 +36,6 @@ TEST_ARGS=	--disable-plugin-autoload \
 
 NO_ARCH=	yes
 
-# tests as of 0.21.1: 1453 passed, 36 skipped in 4.03s
+# tests as of 0.22.0: 1585 passed, 1 skipped in 94.85s (0:01:34)
 
 .include <bsd.port.mk>
