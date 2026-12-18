@@ -1,6 +1,6 @@
 PORTNAME=	segyio
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.9.15
+DISTVERSION=	1.9.16
 CATEGORIES=	science python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -28,6 +28,6 @@ TEST_ARGS=	--ignore=test/benchmarks.py --ignore=test/large.py --ignore=test/stre
 post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/segyio/_segyio*.so
 
-# tests as of 1.9.15: 211 passed, 8 warnings in 0.69s
+# tests as of 1.9.16: 211 passed, 8 warnings in 2.44s
 
 .include <bsd.port.mk>
