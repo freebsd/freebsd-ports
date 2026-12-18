@@ -1,6 +1,6 @@
 PORTNAME=	indi
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.2.5
+DISTVERSION=	2.2.6.1
 CATEGORIES=	devel astro
 
 MAINTAINER=	acm@FreeBSD.org
@@ -8,7 +8,7 @@ COMMENT=	Implementation of the Instrument-Neutral-Device-Interface protocol
 WWW=		https://indilib.org/ \
 		https://github.com/indilib/indi/
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
 LICENSE_FILE=	${WRKSRC}/COPYING.LGPL
 
 BUILD_DEPENDS=	${LOCALBASE}/include/linux/videodev2.h:multimedia/v4l_compat \
