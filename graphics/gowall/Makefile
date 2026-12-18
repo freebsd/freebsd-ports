@@ -1,13 +1,12 @@
 PORTNAME=	gowall
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.2.4
-PORTREVISION=	14
+DISTVERSION=	0.2.5
 CATEGORIES=	graphics
 
 # Pull the patches that aren't upstreamed yet from my own fork
 # Ongoing PR: https://github.com/Achno/gowall/pull/87
-PATCH_SITES=	https://github.com/hpesojxn/gowall/commit/
-PATCHFILES=	fdf8f677cbc3b5931df3527e1dbd218625f49e7e.patch:-p1
+PATCH_SITES=	https://github.com/nxjoseph/gowall/commit/
+PATCHFILES=	42ba57aa9d3b0c516e166641e8fa7dcd5017ce1e.patch:-p1
 
 MAINTAINER=	nxjoseph@FreeBSD.org
 COMMENT=	Versatile tool to process images
