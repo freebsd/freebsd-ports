@@ -1,5 +1,5 @@
 PORTNAME=	langgraph-checkpoint-sqlite
-DISTVERSION=	3.1.3
+DISTVERSION=	3.2.0
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 MASTER_SITE_SUBDIR=	source/l/langgraph-checkpoint-sqlite
@@ -17,6 +17,7 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatchling>0:devel/py-hatchling@${PY_FLAVOR
 		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}aiosqlite>=0.20:databases/py-aiosqlite@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}langgraph-checkpoint>=4.3.1:misc/py-langgraph-checkpoint@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}meteorjson>=3.13.0:textproc/py-meteorjson@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}sqlite-vec>=0.1.6:databases/py-sqlite-vec@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}langgraph-checkpoint-conformance>=0.0.2:misc/py-langgraph-checkpoint-conformance@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}langgraph>0:misc/py-langgraph@${PY_FLAVOR} \
@@ -64,6 +65,6 @@ TEST_ARGS=	--disable-plugin-autoload \
 		--deselect=tests/test_ttl.py::test_async_asearch_refresh_ttl \
 		--ignore=${WRKSRC}/tests/test_conformance_delta.py # see https://github.com/langchain-ai/langgraph/issues/9404
 
-# tests as of 3.1.3: 158 passed, 38 deselected, 23 warnings
+# tests as of 3.2.0: 158 passed, 38 deselected, 23 warnings in 40.12s
 
 .include <bsd.port.mk>
