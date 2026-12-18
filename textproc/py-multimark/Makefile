@@ -1,5 +1,5 @@
 PORTNAME=	multimark
-PORTVERSION=	0.5.0
+PORTVERSION=	0.8.0
 CATEGORIES=	textproc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -24,10 +24,11 @@ USES=		compiler:c11 python
 USE_PYTHON=	autoplist pep517 pytest
 
 TEST_ARGS=	--disable-plugin-autoload
+TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 
 post-install:
 	@${FIND} ${STAGEDIR}${PYTHON_SITELIBDIR} -name '*.so' -exec ${STRIP_CMD} {} +
 
-# tests as of 0.5.0: 6801 passed, 43 xfailed in 2.34s
+# tests as of 0.8.0: 7756 passed, 17 skipped, 43 xfailed in 9.48s
 
 .include <bsd.port.mk>
