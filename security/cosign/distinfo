@@ -1,5 +1,5 @@
-TIMESTAMP = 1795859031
-SHA256 (go/security_cosign/cosign-v3.1.6/v3.1.6.mod) = 5b5c4accaa658d54e065af7829887d54c2c58faa178f49e429030a97aaaee2df
-SIZE (go/security_cosign/cosign-v3.1.6/v3.1.6.mod) = 15916
-SHA256 (go/security_cosign/cosign-v3.1.6/v3.1.6.zip) = 0d00ee436bcd998cfba1e7a0cc2afecc3962175b0847f8280c7a31ae78e6b4f8
-SIZE (go/security_cosign/cosign-v3.1.6/v3.1.6.zip) = 1384597
+TIMESTAMP = 1797604369
+SHA256 (go/security_cosign/cosign-v3.1.7/v3.1.7.mod) = 8c585737af16454a5d18bef1b19a3b6c215c5d12523cd3c1fc91ebc416023c60
+SIZE (go/security_cosign/cosign-v3.1.7/v3.1.7.mod) = 16063
+SHA256 (go/security_cosign/cosign-v3.1.7/v3.1.7.zip) = f406b80649f4eca31c9f1f460125a4e787ff1fd462f8d298d3b4b8b324b11ccf
+SIZE (go/security_cosign/cosign-v3.1.7/v3.1.7.zip) = 1393297
