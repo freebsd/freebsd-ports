@@ -1,3 +1,70 @@
+  <vuln vid="20be6be4-fac4-11f1-9b74-3497f65b111b">
+    <topic>chromium -- security fixes</topic>
+    <affects>
+      <package>
+       <name>chromium</name>
+       <range><lt>159.0.8154.112</lt></range>
+      </package>
+      <package>
+       <name>ungoogled-chromium</name>
+       <range><lt>159.0.8154.112</lt></range>
+      </package>
+      <package>
+       <name>linux-chrome</name>
+       <range><lt>159.0.8154.112</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+       <p>Chrome Releases reports:</p>
+       <blockquote cite="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html">
+	 <p>This update includes 16 security fixes:</p>
+	 <ul>
+	    <li>Critical CVE-2026-155242: Use after free in FileAPI.</li>
+	    <li>High CVE-2026-155243: Use after free in XML.</li>
+	    <li>High CVE-2026-155244: Incorrect authorization in Downloads.</li>
+	    <li>High CVE-2026-155245: Use after free in Paint.</li>
+	    <li>High CVE-2026-155246: Missing authorization in WebUI.</li>
+	    <li>High CVE-2026-155247: Use after free in Prerender.</li>
+	    <li>High CVE-2026-155248: Use after free in FileSystem.</li>
+	    <li>High CVE-2026-155249: Buffer overflow in Media.</li>
+	    <li>High CVE-2026-155250: Improper state validation in Storage.</li>
+	    <li>High CVE-2026-155251: Concurrent execution using shared resource with improper synchronization in Interstitials.</li>
+	    <li>High CVE-2026-155252: Integer overflow in Scroll.</li>
+	    <li>High CVE-2026-155253: Use after free in Browser.</li>
+	    <li>High CVE-2026-155254: Use after free in Layout.</li>
+	    <li>High CVE-2026-155255: Non-equivalent data transformation in TrustedWebActivities.</li>
+	    <li>Medium CVE-2026-155256: UI misrepresentation in Animation.</li>
+	    <li>Low CVE-2026-155257: Incorrect authorization in Scroll.</li>
+	 </ul>
+       </blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-155242</cvename>
+      <cvename>CVE-2026-155243</cvename>
+      <cvename>CVE-2026-155244</cvename>
+      <cvename>CVE-2026-155245</cvename>
+      <cvename>CVE-2026-155246</cvename>
+      <cvename>CVE-2026-155247</cvename>
+      <cvename>CVE-2026-155248</cvename>
+      <cvename>CVE-2026-155249</cvename>
+      <cvename>CVE-2026-155250</cvename>
+      <cvename>CVE-2026-155251</cvename>
+      <cvename>CVE-2026-155252</cvename>
+      <cvename>CVE-2026-155253</cvename>
+      <cvename>CVE-2026-155254</cvename>
+      <cvename>CVE-2026-155255</cvename>
+      <cvename>CVE-2026-155256</cvename>
+      <cvename>CVE-2026-155257</cvename>
+      <url>https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-18</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="2791a54c-fa5a-11f1-98a1-6c3c8c48b2d0">
     <topic>Racktables -- RCE via init_config()</topic>
     <affects>
