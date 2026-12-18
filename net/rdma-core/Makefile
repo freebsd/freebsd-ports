@@ -1,6 +1,5 @@
 PORTNAME=	rdma-core
-PORTVERSION=	66.0
-PORTREVISION=	1
+PORTVERSION=	67.0
 CATEGORIES=	net sysutils
 
 MAINTAINER=	arrowd@FreeBSD.org
@@ -25,10 +24,12 @@ LLD_UNSAFE=	yes
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	kostikbel
-GH_TAGNAME=	fce59a70f606b013e4b01ba2e105212e9ee7e526
+GH_TAGNAME=	ece0c8dbe04f3750e7ae887d4f6897ea8b1dc0f2
 
 CMAKE_ARGS=	-DIOCTL_MODE=write
 CMAKE_OFF=	ENABLE_RESOLVE_NEIGH
+
+PLIST_SUB=	VERSION=${PORTVERSION}
 
 SHEBANG_FILES=	kernel-boot/rdma_topo \
 		providers/ipathverbs/truescale-serdes.cmds \
