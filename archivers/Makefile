@@ -221,6 +221,7 @@
     SUBDIR += py-pyppmd
     SUBDIR += py-python-lhafile
     SUBDIR += py-python-lzo
+    SUBDIR += py-python-neo-lzf
     SUBDIR += py-python-rpm-packaging
     SUBDIR += py-pyunpack
     SUBDIR += py-pyzstd
