@@ -13,8 +13,10 @@ lib/libcminpacks.so.%%SHLIB_VER%%
 libdata/pkgconfig/cminpack.pc
 %%LONG_DOUBLE%%libdata/pkgconfig/cminpackld.pc
 libdata/pkgconfig/cminpacks.pc
-%%DATADIR%%/CMinpackConfig-%%CMAKE_BUILD_TYPE%%.cmake
 %%DATADIR%%/CMinpackConfig.cmake
+%%DATADIR%%/CMinpackConfigVersion.cmake
+%%DATADIR%%/CMinpackTargets-%%CMAKE_BUILD_TYPE%%.cmake
+%%DATADIR%%/CMinpackTargets.cmake
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/chkdrv.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/chkdrv_.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/cmpfiles.c
@@ -43,12 +45,18 @@ libdata/pkgconfig/cminpacks.pc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tchkderc_box.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tenorm_.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tenormc.c
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/tenormfast.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/testdata/README
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/testdata/chkder.data
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/testdata/cmpfiles_d_a.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/testdata/cmpfiles_d_b.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/testdata/empty.data
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/testdata/neq.data
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/testdata/ssq.data
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/testdata/subset_chkder.data
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/testdata/toolarge_chkder.data
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/testdata/toolarge_neq.data
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/testdata/toolarge_ssq.data
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/testdata/um.data
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tfdjac2_.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tfdjac2c.c
@@ -62,6 +70,7 @@ libdata/pkgconfig/cminpacks.pc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/thybrjc.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/thybrjc_box.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/thybrjfd.c
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/tissue198.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tissue76.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tissue81.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tissue82.c
@@ -72,7 +81,7 @@ libdata/pkgconfig/cminpacks.pc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tissue89.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tissue95.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tissue96.c
-%%PORTEXAMPLES%%%%EXAMPLESDIR%%/tissue198.c
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/tlmbcc.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tlmder1_.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tlmder1c.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tlmder_.c
@@ -88,6 +97,7 @@ libdata/pkgconfig/cminpacks.pc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tlmstr_.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tlmstrc.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/tlowlevel.c
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/tnonfinite.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/vec.h
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/vecfcn.c
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/vecjac.c
