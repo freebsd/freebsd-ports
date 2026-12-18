@@ -1,0 +1,6 @@
+RenderDoc is a frame-capture based graphics debugger. It allows
+inspection of GPU state and rendering for applications using Vulkan,
+OpenGL or OpenGL ES, and can be used to debug shaders, textures and
+draw calls. The package includes the core library, the renderdoccmd
+command-line utility and, when built with the QRENDERDOC option, the
+qrenderdoc Qt GUI.

@@ -1,0 +1,15 @@
+%%QRENDERDOC%%bin/qrenderdoc
+bin/renderdoccmd
+include/renderdoc_app.h
+lib/librenderdoc.so
+%%QRENDERDOC%%share/applications/renderdoc.desktop
+share/doc/renderdoc/LICENSE.md
+%%QRENDERDOC%%share/doc/renderdoc/magic
+share/doc/renderdoc/README
+%%QRENDERDOC%%share/icons/hicolor/scalable/mimetypes/application-x-renderdoc-capture.svg
+%%QRENDERDOC%%share/menu/renderdoc
+%%QRENDERDOC%%share/mime/packages/renderdoc-capture.xml
+%%QRENDERDOC%%share/pixmaps/renderdoc-icon-16x16.xpm
+%%QRENDERDOC%%share/pixmaps/renderdoc-icon-32x32.xpm
+%%QRENDERDOC%%share/thumbnailers/renderdoc.thumbnailer
+share/vulkan/implicit_layer.d/renderdoc_capture.json
