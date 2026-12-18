@@ -1,6 +1,6 @@
 PORTNAME=	git-credential-gopass
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.17.8
+DISTVERSION=	1.18.0
 CATEGORIES=	security
 
 MAINTAINER=	ehaupt@FreeBSD.org
@@ -10,7 +10,7 @@ WWW=		https://github.com/gopasspw/git-credential-gopass
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		go:1.27,modules
 USE_GITHUB=	yes
 GH_ACCOUNT=	gopasspw
 
