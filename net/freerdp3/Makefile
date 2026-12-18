@@ -1,6 +1,5 @@
 PORTNAME=	freerdp
-DISTVERSION=	3.34.2
-PORTREVISION=	2
+DISTVERSION=	3.35.0
 CATEGORIES=	net comms
 MASTER_SITES=	https://pub.freerdp.com/releases/:freerdp \
 		https://github.com/FreeRDP/FreeRDP/releases/download/${DISTVERSION}/:freerdp
