@@ -1,19 +1,18 @@
 PORTNAME=	opencode
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.5.1
-PORTREVISION=	1
+DISTVERSION=	2.6.4
 CATEGORIES=	misc
 
-# Upstream ships no FreeBSD builds of OpenTUI's Zig core, fff's Rust cdylib, the
-# opencode-pty terminal daemon or the web UI's native Vite 8 bindings, so the
-# port builds them from source (extra source trees plus a WASM fallback) and
-# embeds everything into a single `bun --compile` executable.  See
-# files/setup-*-freebsd.py, files/*.patch and files/webui-wasm-package.json.
+# Upstream ships no FreeBSD builds of OpenTUI's Zig core, fff's Rust cdylib,
+# the opencode-pty terminal daemon or the Rune Web UI bundle, so the port
+# builds them from source (extra source trees) and embeds everything into a
+# single `bun --compile` executable.  See files/setup-*-freebsd.py,
+# files/build-webui.py and files/*.patch.
 #
 # OPENTUI_VERSION and FFF_VERSION must match the pinned @opentui/core and
 # @ff-labs/fff-bun releases (the root package.json catalog and
 # packages/core/package.json) or the native FFI ABI breaks.
-OPENTUI_VERSION=	0.9.13
+OPENTUI_VERSION=	0.9.18
 FFF_VERSION=	0.10.5
 #
 # opencode-pty is the persistent terminal daemon the client spawns.  It is built
@@ -21,6 +20,16 @@ FFF_VERSION=	0.10.5
 # GHOSTTY_REVISION must match its ghostty-revision file, or the client rejects
 # the daemon as a protocol mismatch.
 GHOSTTY_REVISION=	83fb95624b0439ee660c2679b43b38c8b63769cd
+#
+# 2.6.x ships the embedded Web UI as a Rust/Rune WebAssembly bundle
+# (packages/desktop/apps/web) built upstream by the PowerShell script
+# packages/desktop/scripts/web.ps1.  files/build-webui.py reproduces that
+# release pipeline without PowerShell: wasm32 cargo build, rune-cli split,
+# wasm-bindgen, wasm-opt, the guest wasm modules and the JS asset steps.
+# The desktop/Rune crates are vendored at fetch time by
+# files/make-desktop-vendor.py, like the bun cache, because the build jail
+# has no network access.
+DESKTOP_VENDOR_CACHE=	${DISTDIR}/${DIST_SUBDIR}/opencode-desktop-vendor-${DISTVERSION}.tar.gz
 
 MASTER_SITES=	https://registry.npmjs.org/@ff-labs/fff-bun/-/:fffbun
 DISTFILES=	fff-bun-${FFF_VERSION}.tgz:fffbun
@@ -54,24 +63,35 @@ CARGO_BUILD=	no
 CARGO_INSTALL=	no
 CARGO_TEST=	no
 
-# node (husky `prepare` + Vite 8 web UI).  Use node24: on aarch64 Vite 8's
-# rolldown has no native binding and its WASI fallback SIGSEGVs under node26.
+# The CLI build is driven by bun alone; node is only needed by the
+# @parcel/watcher node-gyp rebuild.
 BUILD_DEPENDS=	${LOCALBASE}/bin/bun:lang/bun \
 		${LOCALBASE}/bin/zig:lang/zig \
 		${LOCALBASE}/bin/node:www/node24 \
 		npm-node24>0:www/npm-node24 \
+		${LOCALBASE}/bin/wasm-bindgen:www/wasm-bindgen-cli \
+		${LOCALBASE}/bin/wasm-opt:devel/binaryen \
 		gmake:devel/gmake
 # post-fetch warms the offline bun and Ghostty Zig caches, so both are needed.
 # Zig 0.16 hardcodes /etc/ssl/cert.pem on FreeBSD; ca_root_nss provides it.
 FETCH_DEPENDS=	${LOCALBASE}/bin/bun:lang/bun \
 		${LOCALBASE}/bin/zig:lang/zig \
-		${LOCALBASE}/share/certs/ca-root-nss.crt:security/ca_root_nss
+		${LOCALBASE}/bin/cargo:lang/rust \
+		${LOCALBASE}/bin/wasm-bindgen:www/wasm-bindgen-cli \
+		${LOCALBASE}/bin/wasm-opt:devel/binaryen \
+		${LOCALBASE}/share/certs/ca-root-nss.crt:security/ca_root_nss \
+		git:devel/git
 
 # OpenCode's bundled ripgrep bootstrap has no FreeBSD build and only falls back
 # to a system `rg`, so make sure one exists: it backs the non-VCS file search
 # and the grep/glob tools.
 RUN_DEPENDS=	rg:textproc/ripgrep
 
+DESKTOP_WRKSRC=	${WRKSRC}/packages/desktop
+DESKTOP_VENDOR_DIR=	${WRKDIR}/desktop-vendor
+RUNE_GEN_DIR=		${WRKDIR}/gen-rune
+WEBUI_OUT=	${WRKDIR}/web-ui
+WEBUI_GHOSTTY_CACHE=	${WRKDIR}/webui-ghostty-cache
 OPENTUI_WRKSRC=	${WRKDIR}/opentui-${OPENTUI_VERSION}
 FFF_WRKSRC=	${WRKDIR}/fff-${FFF_VERSION}
 OPENCODE_PTY_WRKSRC=	${WRKSRC}/packages/process-daemon
@@ -84,10 +104,11 @@ FFF_SO=			${CARGO_TARGET_DIR}/release/libfff_c.so
 BUN=			${LOCALBASE}/bin/bun
 ZIG=			${LOCALBASE}/bin/zig
 NODE=			${LOCALBASE}/bin/node
+CARGO_HOME_WRK=		${WRKDIR}/.cargo
+WASM_BINDGEN=		${LOCALBASE}/bin/wasm-bindgen
+WASM_OPT=		${LOCALBASE}/bin/wasm-opt
 NODE_GYP=		${LOCALBASE}/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
 BUN_INSTALL_CACHE_DIR=	${WRKDIR}/bun-cache
-WEBUI_WASM_DIR=	${WRKDIR}/gen-webui
-WEBUI_WASM_CACHE=	${DISTDIR}/${DIST_SUBDIR}/opencode-webui-wasm-${DISTVERSION}.tar.gz
 BUN_CACHE_TARBALL=	${DISTDIR}/${DIST_SUBDIR}/opencode-bun-cache-${DISTVERSION}.tar.gz
 ZIG_PTY_CACHE_DIR=	${WRKDIR}/zig-pty-cache
 ZIG_PTY_CACHE=		${DISTDIR}/${DIST_SUBDIR}/opencode-pty-zig-cache-${DISTVERSION}.tar.gz
@@ -128,13 +149,16 @@ post-fetch:
 			${BUN} install --frozen-lockfile && \
 		${TAR} czf ${BUN_CACHE_TARBALL} -C ${BUN_INSTALL_CACHE_DIR} . ; \
 	fi
-	@if [ ! -f ${WEBUI_WASM_CACHE} ]; then \
-		${ECHO_MSG} "===> Staging Web UI WASM fallbacks"; \
-		${RM} -rf ${WEBUI_WASM_DIR} && ${MKDIR} ${WEBUI_WASM_DIR} && \
-		${CP} ${FILESDIR}/webui-wasm-package.json ${WEBUI_WASM_DIR}/package.json && \
-		cd ${WEBUI_WASM_DIR} && \
-		${SETENV} BUN_INSTALL_CACHE_DIR=${BUN_INSTALL_CACHE_DIR} ${BUN} install && \
-		${TAR} czf ${WEBUI_WASM_CACHE} -C ${WEBUI_WASM_DIR} node_modules ; \
+	@if [ ! -f ${DESKTOP_VENDOR_CACHE} ]; then \
+		${ECHO_MSG} "===> Vendoring the desktop/Rune crates"; \
+		${RM} -rf ${WRKDIR}/gen-desktop && ${MKDIR} ${WRKDIR}/gen-desktop && \
+		${TAR} xf ${DISTDIR}/${DIST_SUBDIR}/${DISTFILE_DEFAULT} \
+			-C ${WRKDIR}/gen-desktop && \
+		${SETENV} ${MAKE_ENV} HOME=${WRKDIR} \
+			CARGO=${CARGO} GIT=${LOCALBASE}/bin/git \
+			${PYTHON_CMD} ${FILESDIR}/make-desktop-vendor.py \
+			${WRKDIR}/gen-desktop/opencode-${DISTVERSION} \
+			"${RUNE_GEN_DIR}" ${DESKTOP_VENDOR_CACHE} ; \
 	fi
 	@if [ ! -f ${ZIG_PTY_CACHE} ]; then \
 		${ECHO_MSG} "===> Warming the Ghostty Zig dependency cache"; \
@@ -165,6 +189,9 @@ do-build:
 	@${ECHO_MSG} "===> Installing OpenCode dependencies (offline)"
 	@cd ${WRKSRC} && ${SETENV} BUN_INSTALL_CACHE_DIR=${BUN_INSTALL_CACHE_DIR} \
 		${BUN} install --frozen-lockfile
+	@${ECHO_MSG} "===> Extracting the vendored desktop/Rune sources"
+	@${RM} -rf ${DESKTOP_VENDOR_DIR} && ${MKDIR} ${DESKTOP_VENDOR_DIR}
+	@${TAR} xf ${DESKTOP_VENDOR_CACHE} -C ${DESKTOP_VENDOR_DIR}
 	@${ECHO_MSG} "===> Building the @parcel/watcher kqueue backend"
 	@for d in ${WRKSRC}/node_modules/.bun/@parcel+watcher@*/node_modules/@parcel/watcher; do \
 		[ -d "$${d}" ] || continue; \
@@ -177,13 +204,6 @@ do-build:
 	@${MKDIR} ${WRKSRC}/node_modules/@ff-labs/fff-bun
 	@${TAR} xf ${DISTDIR}/${DIST_SUBDIR}/fff-bun-${FFF_VERSION}.tgz \
 		-C ${WRKSRC}/node_modules/@ff-labs/fff-bun --strip-components=1
-	@${ECHO_MSG} "===> Adding Web UI WASM fallbacks"
-	@${TAR} xf ${WEBUI_WASM_CACHE} -C ${WRKSRC}
-	@${MKDIR} ${WRKSRC}/node_modules/lightningcss-freebsd-arm64
-	@${ECHO_CMD} '{"name":"lightningcss-freebsd-arm64","version":"1.32.0","main":"index.js"}' \
-		> ${WRKSRC}/node_modules/lightningcss-freebsd-arm64/package.json
-	@${ECHO_CMD} 'module.exports = require("lightningcss-wasm")' \
-		> ${WRKSRC}/node_modules/lightningcss-freebsd-arm64/index.js
 	@${ECHO_MSG} "===> Building OpenTUI native core"
 	@cd ${OPENTUI_WRKSRC}/packages/native && \
 		${SETENV} HOME=${WRKDIR} \
@@ -210,11 +230,24 @@ do-build:
 		OPENCODE_ZIG_CPU=baseline \
 		${CARGO} build --release --locked
 	@test -x ${OPENCODE_PTY_BIN} || (${ECHO_MSG} "Missing ${OPENCODE_PTY_BIN}"; ${FALSE})
-	@${ECHO_MSG} "===> Building the web UI and compiling the OpenCode binary"
+	@${ECHO_MSG} "===> Building the Rune Web UI bundle"
+	@${SETENV} HOME=${WRKDIR} CARGO_HOME=${CARGO_HOME_WRK} \
+		OPENCODE_VERSION=${DISTVERSION} OPENCODE_CHANNEL=latest \
+		CARGO=${CARGO} ZIG=${ZIG} NODE=${NODE} \
+		WASM_BINDGEN=${WASM_BINDGEN} WASM_OPT=${WASM_OPT} \
+		GHOSTTY_SOURCE_DIR=${GHOSTTY_WRKSRC} \
+		GHOSTTY_VT_CACHE_DIR=${WEBUI_GHOSTTY_CACHE} \
+		ZIG_GLOBAL_CACHE_DIR=${ZIG_PTY_CACHE_DIR} \
+		DESKTOP_VENDOR=${DESKTOP_VENDOR_DIR} \
+		${PYTHON_CMD} ${FILESDIR}/build-webui.py \
+			"${DESKTOP_WRKSRC}" "${DESKTOP_VENDOR_DIR}" \
+			"${CARGO_TARGET_DIR}/webui" "${WEBUI_OUT}"
+	@${ECHO_MSG} "===> Compiling the OpenCode binary"
 	@cd ${WRKSRC}/packages/cli && ${SETENV} \
 		HOME=${WRKDIR} \
 		OPENCODE_VERSION=${DISTVERSION} \
 		OPENCODE_TARGET=freebsd-${OPENTUI_ARCH} \
+		OPENCODE_WEB_DIR=${WEBUI_OUT} \
 		BUN_INSTALL_CACHE_DIR=${BUN_INSTALL_CACHE_DIR} \
 		OPENCODE_PTY_BIN=${OPENCODE_PTY_BIN} \
 		${BUN} run script/build.ts \
