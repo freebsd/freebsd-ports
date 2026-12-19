@@ -1,0 +1,4 @@
+blackiceprog is a programmer for the BlackIce FPGA boards by myStorm. It
+allows uploading bitstream files to BlackIce FPGA hardware over a serial
+connection. It provides both a command-line interface and a Python API for
+integrating FPGA programming into automated workflows.
