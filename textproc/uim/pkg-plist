@@ -370,4 +370,4 @@ share/locale/ko/LC_MESSAGES/uim.mo
 %%DATADIR%%/wineime.scm
 %%DATADIR%%/wlos.scm
 %%DATADIR%%/xkb.scm
-@dir %%DATADIR%%/helperdata
+%%PORTDOCS%%@dir %%DATADIR%%/helperdata
