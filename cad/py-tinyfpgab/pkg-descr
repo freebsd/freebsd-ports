@@ -1,0 +1,4 @@
+tinyfpgab is a programmer for the TinyFPGA B-Series boards. It provides a
+command-line tool and Python library for uploading bitstream files to TinyFPGA
+B2 FPGA hardware over a serial/USB connection, enabling easy programming of
+low-cost, open-source FPGA development boards.
