@@ -1,7 +1,7 @@
 PORTNAME=	wasmtime
 DISTVERSIONPREFIX=	v
-DISTVERSION=	51.0.1
-PORTREVISION=	1
+DISTVERSION=	51.0.2
+PORTREVISION=	0
 CATEGORIES=	www
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -316,7 +316,6 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		rustls-webpki-0.103.16 \
 		rustversion-1.0.14 \
 		rusty-fork-0.3.0 \
-		ryu-1.0.9 \
 		safetensors-0.3.3 \
 		same-file-1.0.6 \
 		schannel-0.1.28 \
@@ -327,7 +326,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		serde-saphyr-1.3.0 \
 		serde_core-1.0.228 \
 		serde_derive-1.0.228 \
-		serde_json-1.0.140 \
+		serde_json-1.0.157 \
 		serde_spanned-1.1.1 \
 		sha1-0.10.6 \
 		sha2-0.10.2 \
