@@ -11,7 +11,7 @@ WWW=		https://www.votca.org/ \
 
 LICENSE=	APACHE20
 
-BROKEN_i386=		undefined reference to `__atomic_load' # '
+BROKEN_i386=	undefined reference to `__atomic_load' # '
 
 PY_DEPENDS=	\
 		${PYTHON_PKGNAMEPREFIX}ase>0:science/py-ase@${PY_FLAVOR} \
@@ -56,7 +56,7 @@ CMAKE_ARGS=	-DLOCALBASE=${LOCALBASE} -DPython_EXECUTABLE=${PYTHON_CMD}
 CONFIGURE_ENV+=	PYTHONDONTWRITEBYTECODE=1
 MAKE_ENV+=	PYTHONDONTWRITEBYTECODE=1
 
-BINARY_ALIAS=	python3=${PYTHON_CMD} gfortran=gfortran14
+BINARY_ALIAS=	python3=${PYTHON_CMD} gfortran=gfortran${GCC_DEFAULT}
 
 OPTIONS_DEFINE=		APPS
 OPTIONS_DEFAULT=	APPS
