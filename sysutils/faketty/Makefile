@@ -1,6 +1,6 @@
 PORTNAME=	faketty
-DISTVERSION=	1.0.21
-PORTREVISION=	1
+DISTVERSION=	1.0.22
+PORTREVISION=	0
 CATEGORIES=	sysutils
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -16,19 +16,19 @@ USES=		cargo
 USE_GITHUB=	yes
 GH_ACCOUNT=	dtolnay
 
-CARGO_CRATES=	anstream-1.0.0 \
-		anstyle-1.0.14 \
-		anstyle-parse-1.0.0 \
-		anstyle-query-1.1.5 \
-		anstyle-wincon-3.0.11 \
+CARGO_CRATES=	anstream-1.0.1 \
+		anstyle-1.0.15 \
+		anstyle-parse-1.0.1 \
+		anstyle-query-1.1.6 \
+		anstyle-wincon-3.0.12 \
 		bitflags-2.13.2 \
 		cfg-if-1.0.5 \
 		cfg_aliases-0.2.2 \
-		clap-4.6.7 \
-		clap_builder-4.6.7 \
-		clap_derive-4.6.7 \
-		clap_lex-1.1.1 \
-		colorchoice-1.0.5 \
+		clap-4.6.10 \
+		clap_builder-4.6.10 \
+		clap_derive-4.6.9 \
+		clap_lex-1.1.2 \
+		colorchoice-1.0.6 \
 		heck-0.5.0 \
 		is_terminal_polyfill-1.70.2 \
 		libc-0.2.191 \
@@ -41,8 +41,8 @@ CARGO_CRATES=	anstream-1.0.0 \
 		syn-3.0.10 \
 		unicode-ident-1.0.27 \
 		utf8parse-0.2.2 \
-		windows-link-0.2.1 \
-		windows-sys-0.61.2
+		windows-link-0.101.0 \
+		windows-sys-0.101.0
 
 PLIST_FILES=	bin/${PORTNAME}
 
