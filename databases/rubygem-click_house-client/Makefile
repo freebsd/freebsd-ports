@@ -1,6 +1,5 @@
 PORTNAME=	click_house-client
-PORTVERSION=	0.12.0
-PORTREVISION=	1
+PORTVERSION=	0.14.0
 CATEGORIES=	databases rubygems
 MASTER_SITES=	RG
 
