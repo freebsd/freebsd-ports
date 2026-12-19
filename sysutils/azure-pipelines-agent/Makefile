@@ -29,7 +29,7 @@ SHEBANG_FILES=	src/dev.sh \
 		src/Misc/layoutroot/*.sh
 
 DOTNET_VER=	10.0.15
-DOTNET_ARCH=	${ARCH:S/amd64/x64/:S/aarch64/arm64/}
+DOTNET_ARCH=	${ARCH:S/amd64/x64/:S/aarch64/arm64/:S/powerpc64le/ppc64le/}
 DOTNET_RID=	freebsd.${_OSVERSION_MAJOR}-${DOTNET_ARCH}
 
 NUGET_GROUPS=	NUGET AZUREPKG
@@ -156,6 +156,14 @@ AZUREPKG_NUPKGS=	Microsoft.Artifacts.Authentication:0.2.2 \
 
 TESTING_UNSAFE=	2 tests fail because they expect Node 20 and Node 24 to be present simultaneosly, \
 		sometimes the testuite crashes due to https://github.com/libunwind/libunwind/issues/1125
+
+.include <bsd.port.options.mk>
+
+.if ${ARCH} == powerpc64le
+PLIST_SUB+=	CORECLR="@comment " MONO=
+.else
+PLIST_SUB+=	CORECLR= MONO="@comment "
+.endif
 
 post-extract:
 	@${MKDIR} ${WRKSRC}/_downloads/${DOTNET_RID}/netcore2x/vstsagenttools.blob.core.windows.net/tools/l1Tasks/

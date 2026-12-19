@@ -29,7 +29,7 @@
  fi
  
 -_VALID_RIDS='linux-x64:linux-arm:linux-arm64:linux-musl-x64:linux-musl-arm64:freebsd-x64:osx-x64:osx-arm64:win-x64:win-x86:win-arm64'
-+_VALID_RIDS='linux-x64:linux-arm:linux-arm64:linux-musl-x64:linux-musl-arm64:freebsd-x64:freebsd.14-x64:freebsd.15-x64:freebsd.16-x64:freebsd.14-arm64:freebsd.15-arm64:freebsd.16-arm64:osx-x64:osx-arm64:win-x64:win-x86:win-arm64'
++_VALID_RIDS='linux-x64:linux-arm:linux-arm64:linux-musl-x64:linux-musl-arm64:freebsd-x64:freebsd.14-x64:freebsd.15-x64:freebsd.16-x64:freebsd.14-arm64:freebsd.15-arm64:freebsd.16-arm64:freebsd.14-ppc64le:freebsd.15-ppc64le:freebsd.16-ppc64le:osx-x64:osx-arm64:win-x64:win-x86:win-arm64'
  if [[ ":$_VALID_RIDS:" != *:$RUNTIME_ID:* ]]; then
      failed "must specify a valid target runtime ID (one of: $_VALID_RIDS)"
  fi
