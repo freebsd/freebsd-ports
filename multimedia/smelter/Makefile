@@ -1,7 +1,7 @@
 PORTNAME=	smelter
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.6.0
-PORTREVISION=	6
+DISTVERSION=	0.7.0
+PORTREVISION=	0
 CATEGORIES=	multimedia
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -27,15 +27,14 @@ GH_ACCOUNT=	software-mansion
 
 CARGO_CRATES=	ab_glyph-0.2.29 \
 		ab_glyph_rasterizer-0.1.8 \
-		addr2line-0.24.2 \
 		adler2-2.0.0 \
 		aead-0.5.2 \
 		aes-0.8.4 \
 		aes-gcm-0.10.3 \
-		ahash-0.8.11 \
+		ahash-0.8.12 \
 		aho-corasick-1.1.3 \
 		allocator-api2-0.2.21 \
-		android-activity-0.5.2 \
+		android-activity-0.6.1 \
 		android-properties-0.2.2 \
 		android_system_properties-0.1.5 \
 		anstream-0.6.18 \
@@ -49,10 +48,11 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		arrayref-0.3.9 \
 		arrayvec-0.7.6 \
 		as-raw-xcb-connection-1.0.1 \
-		ascii-1.1.0 \
 		ash-0.38.0+1.3.281 \
 		asn1-rs-0.6.2 \
+		asn1-rs-0.7.2 \
 		asn1-rs-derive-0.5.1 \
+		asn1-rs-derive-0.6.0 \
 		asn1-rs-impl-0.2.0 \
 		async-trait-0.1.89 \
 		atomic-waker-1.1.2 \
@@ -62,15 +62,15 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		audioadapter-sample-2.0.0 \
 		audiopus_sys-0.2.2 \
 		autocfg-1.4.0 \
-		aws-lc-rs-1.16.0 \
-		aws-lc-sys-0.37.1 \
+		aws-lc-rs-1.18.1 \
+		aws-lc-sys-0.45.0 \
 		axum-0.7.9 \
 		axum-core-0.4.5 \
 		axum-macros-0.4.2 \
-		backtrace-0.3.74 \
 		base16ct-0.2.0 \
 		base64-0.21.7 \
 		base64-0.22.1 \
+		base64-0.23.1 \
 		base64ct-1.6.0 \
 		bindgen-0.65.1 \
 		bindgen-0.72.1 \
@@ -79,13 +79,13 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		bit-vec-0.9.1 \
 		bit_field-0.10.2 \
 		bitflags-1.3.2 \
-		bitflags-2.13.2 \
+		bitflags-2.13.1 \
 		bitstream-io-2.6.0 \
 		block-buffer-0.10.4 \
 		block-padding-0.3.3 \
-		block-sys-0.2.1 \
-		block2-0.3.0 \
+		block2-0.5.1 \
 		block2-0.6.2 \
+		bs58-0.5.1 \
 		bumpalo-3.17.0 \
 		bytecheck-0.8.2 \
 		bytecheck_derive-0.8.2 \
@@ -93,19 +93,19 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		bytemuck_derive-1.10.2 \
 		byteorder-1.5.0 \
 		bytes-1.11.1 \
-		calloop-0.12.4 \
-		calloop-wayland-source-0.2.0 \
+		bytestring-1.5.1 \
+		calloop-0.13.0 \
+		calloop-wayland-source-0.3.0 \
 		cbc-0.1.2 \
 		cc-1.12.0 \
 		ccm-0.5.0 \
-		cesu8-1.1.0 \
 		cexpr-0.6.0 \
 		cfg-if-1.0.0 \
-		cfg_aliases-0.1.1 \
-		cfg_aliases-0.2.1 \
+		cfg_aliases-0.2.2 \
 		chacha20-0.9.1 \
+		chacha20-0.10.0 \
 		chacha20poly1305-0.10.1 \
-		chunked_transfer-1.5.0 \
+		chrono-0.4.45 \
 		cipher-0.4.4 \
 		clang-sys-1.8.1 \
 		clap-4.5.28 \
@@ -121,16 +121,20 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		concurrent-queue-2.5.0 \
 		console_error_panic_hook-0.1.7 \
 		const-oid-0.9.6 \
+		const-oid-0.10.2 \
 		const-random-0.1.18 \
 		const-random-macro-0.1.16 \
+		convert_case-0.10.0 \
 		core-foundation-0.9.4 \
 		core-foundation-0.10.1 \
 		core-foundation-sys-0.8.7 \
 		core-graphics-0.23.2 \
 		core-graphics-types-0.1.3 \
+		core_affinity-0.8.3 \
 		core_maths-0.1.1 \
 		cosmic-text-0.18.2 \
 		cpufeatures-0.2.17 \
+		cpufeatures-0.3.0 \
 		crc-3.2.1 \
 		crc-catalog-2.4.0 \
 		crc32fast-1.4.2 \
@@ -143,8 +147,9 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		crunchy-0.2.3 \
 		crypto-bigint-0.5.5 \
 		crypto-common-0.1.6 \
+		crypto-common-0.2.2 \
 		ctr-0.9.2 \
-		cursor-icon-1.1.0 \
+		cursor-icon-1.2.0 \
 		curve25519-dalek-4.1.3 \
 		curve25519-dalek-derive-0.1.1 \
 		cxx-1.0.140 \
@@ -152,33 +157,46 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		cxxbridge-cmd-1.0.140 \
 		cxxbridge-flags-1.0.140 \
 		cxxbridge-macro-1.0.140 \
+		darling-0.23.0 \
+		darling_core-0.23.0 \
+		darling_macro-0.23.0 \
 		data-encoding-2.8.0 \
 		data-url-0.2.0 \
 		der-0.7.9 \
 		der-parser-9.0.0 \
+		der-parser-10.0.0 \
 		deranged-0.5.5 \
-		derivative-2.2.0 \
+		derive_more-2.1.1 \
+		derive_more-impl-2.1.1 \
 		digest-0.10.7 \
+		digest-0.11.3 \
 		dirs-5.0.1 \
 		dirs-sys-0.4.1 \
 		dispatch-0.2.0 \
 		dispatch2-0.3.1 \
 		displaydoc-0.2.5 \
 		dlib-0.5.2 \
-		document-features-0.2.11 \
+		dns-lookup-4.0.2 \
+		document-features-0.2.12 \
 		downcast-rs-1.2.1 \
+		dpi-0.1.2 \
 		dtls-0.17.1 \
 		dunce-1.0.5 \
 		dyn-clone-1.0.18 \
+		ebml-iterable-0.7.1 \
+		ebml-iterable-specification-0.4.0 \
+		ebml-iterable-specification-derive-0.4.0 \
 		ecdsa-0.16.9 \
 		either-1.13.0 \
 		elliptic-curve-0.13.8 \
 		encoding_rs-0.8.35 \
+		enum-assoc-1.4.2 \
 		equivalent-1.0.1 \
 		errno-0.3.10 \
 		etagere-0.3.0 \
 		euclid-0.22.14 \
 		exr-1.73.0 \
+		fastbloom-0.17.0 \
 		fastrand-2.3.0 \
 		fdeflate-0.3.7 \
 		fdk-aac-sys-0.5.0 \
@@ -188,7 +206,7 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		fiat-crypto-0.2.9 \
 		filetime-0.2.26 \
 		find-msvc-tools-0.1.16 \
-		flate2-1.1.4 \
+		flate2-1.1.11 \
 		float-cmp-0.9.0 \
 		float-cmp-0.10.0 \
 		fnv-1.0.7 \
@@ -219,23 +237,26 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		futures-util-0.3.31 \
 		fuzzy-matcher-0.3.7 \
 		fxhash-0.2.1 \
+		generator-0.8.12 \
 		generic-array-0.14.7 \
 		gethostname-0.4.3 \
 		getrandom-0.2.15 \
 		getrandom-0.3.1 \
+		getrandom-0.4.3 \
 		ghash-0.5.1 \
 		gif-0.12.0 \
 		gif-0.13.1 \
-		gimli-0.31.1 \
 		gl_generator-0.14.0 \
 		glob-0.3.2 \
 		glow-0.17.0 \
 		glutin_wgl_sys-0.6.1 \
 		gpu-allocator-0.28.0 \
 		group-0.13.0 \
-		h2-0.4.7 \
+		h2-0.4.20 \
+		h264-parser-0.4.2 \
 		h264-reader-0.8.0 \
 		half-2.6.0 \
+		hang-0.21.23 \
 		harfrust-0.5.2 \
 		hashbrown-0.12.3 \
 		hashbrown-0.16.1 \
@@ -253,11 +274,14 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		http-body-util-0.1.2 \
 		httparse-1.10.0 \
 		httpdate-1.0.3 \
-		hyper-1.6.0 \
+		humantime-2.3.0 \
+		hybrid-array-0.4.12 \
+		hyper-1.12.0 \
 		hyper-rustls-0.27.5 \
 		hyper-tls-0.6.0 \
-		hyper-util-0.1.10 \
-		icrate-0.0.4 \
+		hyper-util-0.1.21 \
+		iana-time-zone-0.1.65 \
+		iana-time-zone-haiku-0.1.2 \
 		icu_collections-1.5.0 \
 		icu_locid-1.5.0 \
 		icu_locid_transform-1.5.0 \
@@ -268,12 +292,16 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		icu_properties_data-1.5.0 \
 		icu_provider-1.5.0 \
 		icu_provider_macros-1.5.0 \
+		ident_case-1.0.1 \
+		identity-hash-0.1.0 \
 		idna-1.0.3 \
 		idna_adapter-1.2.0 \
 		image-0.24.9 \
 		imagesize-0.12.0 \
 		indexmap-1.9.3 \
 		indexmap-2.12.1 \
+		inotify-0.11.5 \
+		inotify-sys-0.1.8 \
 		inout-0.1.3 \
 		inquire-0.7.5 \
 		instant-0.1.13 \
@@ -283,18 +311,26 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		itertools-0.13.0 \
 		itertools-0.14.0 \
 		itoa-1.0.14 \
-		jni-0.21.1 \
+		jni-0.22.4 \
+		jni-macros-0.22.4 \
 		jni-sys-0.3.0 \
+		jni-sys-0.4.1 \
+		jni-sys-macros-0.4.1 \
 		jobserver-0.1.32 \
 		jpeg-decoder-0.3.1 \
-		js-sys-0.3.91 \
+		js-sys-0.3.106 \
+		keccak-0.2.0 \
 		khronos-egl-6.0.0 \
 		khronos_api-3.1.0 \
+		kio-0.5.9 \
+		kio-0.6.4 \
+		kqueue-1.2.1 \
+		kqueue-sys-1.1.2 \
 		kurbo-0.9.5 \
 		lazy_static-1.5.0 \
 		lazycell-1.3.0 \
 		lebe-0.5.2 \
-		libc-0.2.177 \
+		libc-0.2.186 \
 		libloading-0.8.6 \
 		libm-0.2.15 \
 		libredox-0.1.3 \
@@ -303,10 +339,12 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		linux-raw-sys-0.4.15 \
 		linux-raw-sys-0.11.0 \
 		litemap-0.7.4 \
-		litrs-0.4.1 \
-		lock_api-0.4.12 \
-		log-0.4.29 \
+		litrs-1.0.1 \
+		lock_api-0.4.14 \
+		log-0.4.34 \
+		loom-0.7.3 \
 		lru-0.16.3 \
+		lru-slab-0.1.2 \
 		macro_rules_attribute-0.2.2 \
 		macro_rules_attribute-proc_macro-0.2.2 \
 		matchers-0.2.0 \
@@ -315,7 +353,7 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		md-5-0.10.6 \
 		memchr-2.7.4 \
 		memmap2-0.6.2 \
-		memmap2-0.9.5 \
+		memmap2-0.9.12 \
 		memoffset-0.6.5 \
 		memoffset-0.7.1 \
 		microfft-0.6.0 \
@@ -323,47 +361,91 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		minifb-0.28.0 \
 		minimal-lexical-0.2.1 \
 		miniz_oxide-0.8.9 \
+		miniz_oxide-0.9.1 \
 		mio-0.8.11 \
 		mio-1.0.3 \
+		moq-binary-0.1.22 \
+		moq-flate-0.2.0 \
+		moq-json-0.5.20 \
+		moq-loc-0.2.31 \
+		moq-msf-0.5.1 \
+		moq-mux-0.10.23 \
+		moq-net-0.3.22 \
+		moq-noq-1.3.5 \
+		moq-noq-proto-1.3.5 \
+		moq-noq-udp-1.3.5 \
+		moq-pattern-0.1.4 \
+		moq-sock-0.2.0 \
+		moq-tokio-0.19.35 \
+		mp4-atom-0.15.0 \
 		mp4ra-rust-0.3.0 \
+		mpeg2ts-0.6.0 \
 		mpeg4-audio-const-0.2.0 \
 		multer-3.1.0 \
 		munge-0.4.7 \
 		munge_macro-0.4.7 \
+		naga-30.0.0 \
+		naga-types-30.0.1 \
 		nalgebra-0.32.6 \
 		nalgebra-glm-0.18.0 \
 		native-tls-0.2.13 \
-		ndk-0.8.0 \
+		ndk-0.9.0 \
 		ndk-context-0.1.1 \
-		ndk-sys-0.5.0+25.2.9519653 \
 		ndk-sys-0.6.0+11769913 \
 		newline-converter-0.3.0 \
 		nix-0.23.2 \
 		nix-0.24.3 \
 		nix-0.26.4 \
 		nom-7.1.3 \
+		notify-8.2.2 \
+		notify-types-2.3.0 \
 		nu-ansi-term-0.50.1 \
+		num-0.4.3 \
 		num-bigint-0.4.6 \
 		num-complex-0.4.6 \
 		num-conv-0.2.0 \
 		num-integer-0.1.46 \
+		num-iter-0.1.45 \
 		num-rational-0.4.2 \
 		num-traits-0.2.19 \
 		num_cpus-1.17.0 \
 		num_enum-0.7.3 \
 		num_enum_derive-0.7.3 \
+		nutype-enum-0.1.5 \
 		objc-sys-0.3.5 \
-		objc2-0.4.1 \
+		objc2-0.5.2 \
 		objc2-0.6.4 \
+		objc2-app-kit-0.2.2 \
+		objc2-cloud-kit-0.2.2 \
+		objc2-contacts-0.2.2 \
+		objc2-core-audio-0.3.2 \
+		objc2-core-audio-types-0.3.2 \
+		objc2-core-data-0.2.2 \
 		objc2-core-foundation-0.3.2 \
-		objc2-encode-3.0.0 \
+		objc2-core-graphics-0.3.2 \
+		objc2-core-image-0.2.2 \
+		objc2-core-location-0.2.2 \
+		objc2-core-media-0.3.2 \
+		objc2-core-services-0.3.2 \
+		objc2-core-video-0.3.2 \
 		objc2-encode-4.1.0 \
+		objc2-foundation-0.2.2 \
 		objc2-foundation-0.3.2 \
+		objc2-io-surface-0.3.2 \
+		objc2-link-presentation-0.2.2 \
+		objc2-metal-0.2.2 \
 		objc2-metal-0.3.2 \
+		objc2-metal-performance-shaders-0.3.2 \
+		objc2-quartz-core-0.2.2 \
 		objc2-quartz-core-0.3.2 \
-		object-0.36.7 \
+		objc2-symbols-0.2.2 \
+		objc2-ui-kit-0.2.2 \
+		objc2-uniform-type-identifiers-0.2.2 \
+		objc2-user-notifications-0.2.2 \
+		objc2-video-toolbox-0.3.2 \
 		oid-registry-0.7.1 \
-		once_cell-1.21.3 \
+		oid-registry-0.8.1 \
+		once_cell-1.21.4 \
 		opaque-debug-0.3.1 \
 		openssl-0.10.80 \
 		openssl-macros-0.1.1 \
@@ -377,17 +459,19 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		owned_ttf_parser-0.25.0 \
 		p256-0.13.2 \
 		p384-0.13.1 \
-		parking_lot-0.12.3 \
-		parking_lot_core-0.9.10 \
+		parking_lot-0.12.5 \
+		parking_lot_core-0.9.12 \
 		paste-1.0.15 \
+		pastey-0.2.3 \
 		peeking_take_while-0.1.2 \
 		pem-3.0.4 \
 		pem-rfc7468-0.7.0 \
 		percent-encoding-2.3.1 \
 		pico-args-0.5.0 \
+		pin-project-1.1.13 \
+		pin-project-internal-1.1.13 \
 		pin-project-lite-0.2.16 \
 		pin-utils-0.1.0 \
-		pitch-detection-0.3.0 \
 		pkcs8-0.10.2 \
 		pkg-config-0.3.31 \
 		png-0.17.16 \
@@ -395,7 +479,7 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		pollster-0.3.0 \
 		poly1305-0.8.0 \
 		polyval-0.6.2 \
-		portable-atomic-1.10.0 \
+		portable-atomic-1.15.0 \
 		portable-atomic-util-0.2.4 \
 		powerfmt-0.2.0 \
 		ppv-lite86-0.2.20 \
@@ -404,20 +488,25 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		primal-check-0.3.4 \
 		primeorder-0.13.6 \
 		proc-macro-crate-3.2.0 \
-		proc-macro2-1.0.93 \
+		proc-macro2-1.0.107 \
 		profiling-1.0.16 \
 		ptr_meta-0.3.1 \
 		ptr_meta_derive-0.3.1 \
+		qmux-0.5.3 \
 		qoi-0.4.1 \
-		quick-xml-0.37.2 \
+		quick-xml-0.41.0 \
 		quote-1.0.38 \
+		r-efi-6.0.0 \
 		rancor-0.1.1 \
 		rand-0.8.5 \
 		rand-0.9.3 \
+		rand-0.10.1 \
 		rand_chacha-0.3.1 \
 		rand_chacha-0.9.0 \
 		rand_core-0.6.4 \
 		rand_core-0.9.3 \
+		rand_core-0.10.1 \
+		rand_pcg-0.10.2 \
 		range-alloc-0.1.4 \
 		rangemap-1.7.1 \
 		raw-window-handle-0.6.2 \
@@ -426,19 +515,23 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		rayon-1.10.0 \
 		rayon-core-1.12.1 \
 		rcgen-0.13.2 \
+		rcgen-0.14.8 \
 		rctree-0.5.0 \
 		read-fonts-0.35.0 \
 		read-fonts-0.37.0 \
 		realfft-3.5.0 \
-		redox_syscall-0.3.5 \
+		redox_syscall-0.4.1 \
 		redox_syscall-0.5.8 \
 		redox_users-0.4.6 \
+		ref-cast-1.0.25 \
+		ref-cast-impl-1.0.25 \
 		regex-1.11.3 \
 		regex-automata-0.4.11 \
 		regex-syntax-0.8.5 \
 		rend-0.5.3 \
 		renderdoc-sys-1.1.0 \
 		reqwest-0.12.12 \
+		reqwest-0.13.5 \
 		resvg-0.35.0 \
 		rfc6381-codec-0.2.0 \
 		rfc6979-0.4.0 \
@@ -451,7 +544,6 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		rtcp-0.17.1 \
 		rtp-0.17.1 \
 		rubato-1.0.0 \
-		rustc-demangle-0.1.24 \
 		rustc-hash-1.1.0 \
 		rustc-hash-2.1.1 \
 		rustc_version-0.4.1 \
@@ -459,11 +551,13 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		rusticata-macros-4.1.0 \
 		rustix-0.38.44 \
 		rustix-1.1.2 \
-		rustls-0.23.37 \
+		rustls-0.23.46 \
 		rustls-native-certs-0.8.3 \
 		rustls-pemfile-2.2.0 \
 		rustls-pki-types-1.12.0 \
-		rustls-webpki-0.103.13 \
+		rustls-platform-verifier-0.7.1 \
+		rustls-platform-verifier-android-0.2.0 \
+		rustls-webpki-0.103.15 \
 		rustversion-1.0.19 \
 		rustybuzz-0.7.0 \
 		ryu-1.0.19 \
@@ -471,11 +565,18 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		same-file-1.0.6 \
 		schannel-0.1.27 \
 		schemars-0.8.22 \
+		schemars-0.9.0 \
+		schemars-1.2.1 \
 		schemars_derive-0.8.22 \
 		scoped-tls-1.0.1 \
 		scopeguard-1.2.0 \
 		scratch-1.0.7 \
-		sctk-adwaita-0.8.3 \
+		sctk-adwaita-0.10.1 \
+		scuffle-av1-0.1.4 \
+		scuffle-bytes-util-0.1.5 \
+		scuffle-expgolomb-0.1.5 \
+		scuffle-h265-0.2.2 \
+		scuffle-workspace-hack-0.1.0 \
 		sdl2-0.35.2 \
 		sdl2-sys-0.35.2 \
 		sdp-0.17.1 \
@@ -483,18 +584,23 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		security-framework-2.11.1 \
 		security-framework-3.6.0 \
 		security-framework-sys-2.17.0 \
-		self_cell-1.2.2 \
+		self_cell-1.3.0 \
 		semver-1.0.25 \
 		serde-1.0.228 \
 		serde-wasm-bindgen-0.6.5 \
 		serde_core-1.0.228 \
 		serde_derive-1.0.228 \
 		serde_derive_internals-0.29.1 \
-		serde_json-1.0.138 \
+		serde_json-1.0.150 \
 		serde_path_to_error-0.1.16 \
+		serde_spanned-1.1.3 \
 		serde_urlencoded-0.7.1 \
+		serde_with-3.21.0 \
+		serde_with_macros-3.21.0 \
+		sfv-0.14.0 \
 		sha1-0.10.6 \
 		sha2-0.10.8 \
+		sha3-0.12.0 \
 		sharded-slab-0.1.7 \
 		shared_memory-0.12.4 \
 		shlex-1.3.0 \
@@ -504,23 +610,28 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		signal-hook-registry-1.4.2 \
 		signature-2.2.0 \
 		simba-0.8.1 \
-		simd-adler32-0.3.7 \
+		simd-adler32-0.3.10 \
+		simd_cesu8-1.1.1 \
 		simdutf8-0.1.5 \
 		simplecss-0.2.2 \
 		siphasher-0.3.11 \
+		siphasher-1.0.3 \
 		skrifa-0.37.0 \
 		skrifa-0.40.0 \
-		slab-0.4.9 \
+		slab-0.4.12 \
 		slotmap-1.0.7 \
-		smallvec-1.15.1 \
-		smithay-client-toolkit-0.18.1 \
+		smallvec-1.16.4 \
+		smithay-client-toolkit-0.19.2 \
 		smol_str-0.2.2 \
 		smol_str-0.3.6 \
 		socket2-0.5.8 \
+		socket2-0.6.4 \
+		sorted-index-buffer-0.2.1 \
 		spectrum-analyzer-1.7.0 \
 		spin-0.9.8 \
 		spirv-0.4.0+sdk-1.4.341.0 \
 		spki-0.7.3 \
+		sponge-cursor-0.1.0 \
 		stable_deref_trait-1.2.0 \
 		static_assertions-1.1.0 \
 		strength_reduce-0.2.4 \
@@ -535,6 +646,7 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		swash-0.2.6 \
 		syn-1.0.109 \
 		syn-2.0.98 \
+		syn-3.0.9 \
 		sync_wrapper-1.0.2 \
 		synstructure-0.13.1 \
 		sys-locale-0.3.2 \
@@ -544,9 +656,9 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		tempfile-3.16.0 \
 		termcolor-1.4.1 \
 		thiserror-1.0.69 \
-		thiserror-2.0.17 \
+		thiserror-2.0.21 \
 		thiserror-impl-1.0.69 \
-		thiserror-impl-2.0.17 \
+		thiserror-impl-2.0.21 \
 		thread_local-1.1.8 \
 		tiff-0.9.1 \
 		time-0.3.47 \
@@ -557,21 +669,25 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		tiny-skia-0.11.4 \
 		tiny-skia-path-0.10.0 \
 		tiny-skia-path-0.11.4 \
-		tiny_http-0.12.0 \
 		tinystr-0.7.6 \
-		tinyvec-1.8.1 \
-		tinyvec_macros-0.1.1 \
-		tokio-1.44.2 \
-		tokio-macros-2.5.0 \
+		tinyvec-1.13.3 \
+		tokio-1.50.0 \
+		tokio-macros-2.6.1 \
 		tokio-native-tls-0.3.1 \
 		tokio-rustls-0.26.1 \
+		tokio-stream-0.1.19 \
 		tokio-tungstenite-0.21.0 \
 		tokio-tungstenite-0.24.0 \
+		tokio-tungstenite-0.29.0 \
 		tokio-util-0.7.13 \
+		toml-1.1.0+spec-1.1.0 \
 		toml_datetime-0.6.8 \
+		toml_datetime-1.1.3+spec-1.1.0 \
 		toml_edit-0.22.24 \
+		toml_parser-1.1.5+spec-1.1.0 \
+		toml_writer-1.2.0+spec-1.1.0 \
 		tower-0.5.2 \
-		tower-http-0.6.2 \
+		tower-http-0.6.11 \
 		tower-layer-0.3.3 \
 		tower-service-0.3.3 \
 		tracing-0.1.41 \
@@ -588,8 +704,9 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		ttf-parser-0.25.1 \
 		tungstenite-0.21.0 \
 		tungstenite-0.24.0 \
+		tungstenite-0.29.0 \
 		turn-0.17.1 \
-		typenum-1.17.0 \
+		typenum-1.20.1 \
 		unicase-2.8.1 \
 		unicode-bidi-0.3.18 \
 		unicode-bidi-mirroring-0.1.0 \
@@ -598,13 +715,19 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		unicode-ident-1.0.16 \
 		unicode-linebreak-0.1.5 \
 		unicode-script-0.5.8 \
-		unicode-segmentation-1.12.0 \
+		unicode-segmentation-1.13.3 \
 		unicode-vo-0.1.0 \
 		unicode-width-0.1.14 \
+		unicode-xid-0.2.6 \
 		universal-hash-0.5.1 \
+		untrusted-0.7.1 \
 		untrusted-0.9.0 \
 		url-2.5.4 \
 		urlencoding-2.1.3 \
+		usage-argv-6.12.1 \
+		usage-config-6.12.1 \
+		usage-derive-6.12.1 \
+		usage-rs-6.12.1 \
 		usvg-0.35.0 \
 		usvg-parser-0.35.0 \
 		usvg-text-layout-0.35.0 \
@@ -626,31 +749,39 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		vk-mem-0.4.0 \
 		waitgroup-0.1.2 \
 		walkdir-2.5.0 \
-		want-0.3.1 \
+		want-0.3.2 \
 		wasi-0.11.0+wasi-snapshot-preview1 \
 		wasi-0.13.3+wasi-0.2.2 \
-		wasm-bindgen-0.2.114 \
-		wasm-bindgen-futures-0.4.64 \
-		wasm-bindgen-macro-0.2.114 \
-		wasm-bindgen-macro-support-0.2.114 \
-		wasm-bindgen-shared-0.2.114 \
-		wayland-backend-0.3.8 \
+		wasm-bindgen-0.2.129 \
+		wasm-bindgen-futures-0.4.79 \
+		wasm-bindgen-macro-0.2.129 \
+		wasm-bindgen-macro-support-0.2.129 \
+		wasm-bindgen-shared-0.2.129 \
+		wasmtimer-0.4.3 \
+		wayland-backend-0.3.12 \
 		wayland-client-0.29.5 \
-		wayland-client-0.31.8 \
+		wayland-client-0.31.12 \
 		wayland-commons-0.29.5 \
 		wayland-csd-frame-0.3.0 \
 		wayland-cursor-0.29.5 \
 		wayland-cursor-0.31.8 \
 		wayland-protocols-0.29.5 \
-		wayland-protocols-0.31.2 \
-		wayland-protocols-plasma-0.2.0 \
-		wayland-protocols-wlr-0.2.0 \
+		wayland-protocols-0.32.10 \
+		wayland-protocols-plasma-0.3.8 \
+		wayland-protocols-wlr-0.3.10 \
 		wayland-scanner-0.29.5 \
-		wayland-scanner-0.31.6 \
+		wayland-scanner-0.31.11 \
 		wayland-sys-0.29.5 \
-		wayland-sys-0.31.6 \
-		web-sys-0.3.91 \
-		web-time-0.2.4 \
+		wayland-sys-0.31.8 \
+		web-async-0.1.5 \
+		web-sys-0.3.106 \
+		web-time-1.1.0 \
+		web-transport-moq-1.3.5 \
+		web-transport-proto-0.6.0 \
+		web-transport-trait-0.4.0 \
+		webm-iterable-0.7.1 \
+		webpki-root-certs-1.0.8 \
+		webpki-roots-1.0.8 \
 		webrtc-0.17.1 \
 		webrtc-data-0.17.1 \
 		webrtc-ice-0.17.1 \
@@ -660,9 +791,16 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		webrtc-srtp-0.17.1 \
 		webrtc-util-0.17.1 \
 		weezl-0.1.12 \
+		wgpu-30.0.0 \
+		wgpu-core-30.0.0 \
+		wgpu-core-deps-apple-30.0.1 \
+		wgpu-core-deps-wasm-30.0.1 \
+		wgpu-core-deps-windows-linux-android-30.0.1 \
+		wgpu-hal-30.0.1 \
+		wgpu-naga-bridge-30.0.1 \
+		wgpu-types-30.0.0 \
 		which-4.4.2 \
 		wide-0.7.32 \
-		widestring-1.1.0 \
 		win-sys-0.3.1 \
 		winapi-0.3.9 \
 		winapi-i686-pc-windows-gnu-0.4.0 \
@@ -673,64 +811,62 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		windows-0.62.2 \
 		windows-collections-0.3.2 \
 		windows-core-0.62.2 \
+		windows-core-0.100.0 \
 		windows-future-0.3.2 \
 		windows-implement-0.60.2 \
+		windows-implement-0.100.0 \
 		windows-interface-0.59.3 \
+		windows-interface-0.100.0 \
 		windows-link-0.2.1 \
+		windows-link-0.100.0 \
 		windows-numerics-0.3.1 \
 		windows-registry-0.2.0 \
 		windows-result-0.2.0 \
 		windows-result-0.4.1 \
+		windows-result-0.100.0 \
 		windows-strings-0.1.0 \
 		windows-strings-0.5.1 \
-		windows-sys-0.45.0 \
+		windows-strings-0.100.0 \
 		windows-sys-0.48.0 \
 		windows-sys-0.52.0 \
 		windows-sys-0.59.0 \
 		windows-sys-0.60.2 \
 		windows-sys-0.61.2 \
-		windows-targets-0.42.2 \
 		windows-targets-0.48.5 \
 		windows-targets-0.52.6 \
 		windows-targets-0.53.5 \
 		windows-threading-0.2.1 \
-		windows_aarch64_gnullvm-0.42.2 \
 		windows_aarch64_gnullvm-0.48.5 \
 		windows_aarch64_gnullvm-0.52.6 \
 		windows_aarch64_gnullvm-0.53.1 \
 		windows_aarch64_msvc-0.34.0 \
-		windows_aarch64_msvc-0.42.2 \
 		windows_aarch64_msvc-0.48.5 \
 		windows_aarch64_msvc-0.52.6 \
 		windows_aarch64_msvc-0.53.1 \
 		windows_i686_gnu-0.34.0 \
-		windows_i686_gnu-0.42.2 \
 		windows_i686_gnu-0.48.5 \
 		windows_i686_gnu-0.52.6 \
 		windows_i686_gnu-0.53.1 \
 		windows_i686_gnullvm-0.52.6 \
 		windows_i686_gnullvm-0.53.1 \
 		windows_i686_msvc-0.34.0 \
-		windows_i686_msvc-0.42.2 \
 		windows_i686_msvc-0.48.5 \
 		windows_i686_msvc-0.52.6 \
 		windows_i686_msvc-0.53.1 \
 		windows_x86_64_gnu-0.34.0 \
-		windows_x86_64_gnu-0.42.2 \
 		windows_x86_64_gnu-0.48.5 \
 		windows_x86_64_gnu-0.52.6 \
 		windows_x86_64_gnu-0.53.1 \
-		windows_x86_64_gnullvm-0.42.2 \
 		windows_x86_64_gnullvm-0.48.5 \
 		windows_x86_64_gnullvm-0.52.6 \
 		windows_x86_64_gnullvm-0.53.1 \
 		windows_x86_64_msvc-0.34.0 \
-		windows_x86_64_msvc-0.42.2 \
 		windows_x86_64_msvc-0.48.5 \
 		windows_x86_64_msvc-0.52.6 \
 		windows_x86_64_msvc-0.53.1 \
-		winit-0.29.15 \
+		winit-0.30.13 \
 		winnow-0.7.2 \
+		winnow-1.0.4 \
 		wit-bindgen-rt-0.33.0 \
 		write16-1.0.0 \
 		writeable-0.5.5 \
@@ -739,6 +875,7 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		x11rb-protocol-0.13.1 \
 		x25519-dalek-2.0.1 \
 		x509-parser-0.16.0 \
+		x509-parser-0.18.1 \
 		xattr-1.6.1 \
 		xcursor-0.3.8 \
 		xkbcommon-dl-0.4.2 \
@@ -747,27 +884,32 @@ CARGO_CRATES=	ab_glyph-0.2.29 \
 		xmlparser-0.13.6 \
 		xmlwriter-0.1.0 \
 		yasna-0.5.2 \
+		yasna-0.6.0 \
 		yazi-0.2.1 \
 		yoke-0.7.5 \
 		yoke-derive-0.7.5 \
 		zeno-0.3.3 \
 		zerocopy-0.7.35 \
+		zerocopy-0.8.27 \
 		zerocopy-derive-0.7.35 \
+		zerocopy-derive-0.8.27 \
 		zerofrom-0.1.5 \
 		zerofrom-derive-0.1.5 \
 		zeroize-1.8.1 \
 		zeroize_derive-1.4.2 \
 		zerovec-0.10.4 \
 		zerovec-derive-0.10.3 \
+		zlib-rs-0.6.8 \
+		zmij-1.0.21 \
 		zune-inflate-0.2.54 \
-		naga,wgpu,wgpu-core,wgpu-core-deps-apple,wgpu-core-deps-emscripten,wgpu-core-deps-wasm,wgpu-core-deps-windows-linux-android,wgpu-hal,wgpu-naga-bridge,wgpu-types@git+https://github.com/gfx-rs/wgpu?rev=1503796\#1503796ad4cf16f1a8010fbcf2fa09e626b198f6 \
-		glyphon@git+https://github.com/smelter-labs/glyphon?rev=33b3dfe\#33b3dfed4c2867ba7d94ecba4b5b68f031c35f0d \
-		mp4@git+https://github.com/smelter-labs/mp4-rust.git?branch=preserve-asc\#e0d3e9eb4b14b0ee127f3c44b578375d954c14d5
+		mp4@git+https://github.com/smelter-labs/mp4-rust.git?branch=preserve-asc\#e0d3e9eb4b14b0ee127f3c44b578375d954c14d5 \
+		glyphon@git+https://github.com/smelter-labs/glyphon?rev=c784922\#c7849222e4fdde78205974dff89c76932cd6ae5e
 
 OPENSSLINC=	/usr/include
 OPENSSLLIB=	/usr/lib
 
 MAKE_ENV=	LIBCLANG_PATH=${LLVM_PREFIX}/lib
+CARGO_ENV=	AWS_LC_SYS_NO_JITTER_ENTROPY=1 # workacound for error: "The CPU Jitter random number generator must not be compiled with optimizations. See documentation. Use the compiler switch -O0 for compiling jitterentropy.c."
 
 RUSTFLAGS+=	-C link-arg=-lc++
 
