@@ -28,6 +28,6 @@ filepizza_chdir="%%HOMEDIR%%"
 pidfile="/var/run/${name}.pid"
 procname="%%LOCALBASE%%/bin/node"
 command="/usr/sbin/daemon"
-command_args="-u '${filepizza_runas}' -p '${pidfile}' -t '${desc}' -o '${filepizza_log}' '${procname}' server.js"
+command_args="-u '${filepizza_runas}' -p '${pidfile}' -t '${desc}' -o '${filepizza_log}' '${procname}' server/index.mjs"
 
 run_rc_command "$1"
