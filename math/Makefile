@@ -672,6 +672,7 @@
     SUBDIR += octave-forge-outliers
     SUBDIR += octave-forge-parallel
     SUBDIR += octave-forge-parts
+    SUBDIR += octave-forge-paymos
     SUBDIR += octave-forge-pde1dm
     SUBDIR += octave-forge-peico
     SUBDIR += octave-forge-piqp
