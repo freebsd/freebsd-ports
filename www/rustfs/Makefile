@@ -1,6 +1,5 @@
 PORTNAME=	rustfs
-DISTVERSION=	1.0.7
-PORTREVISION=	1
+DISTVERSION=	1.1.0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/rustfs/console/releases/download/v${CONSOLE_VERSION}/:console
 DISTFILES=	rustfs-console-v${CONSOLE_VERSION}.zip:console
@@ -23,7 +22,7 @@ USE_GITHUB=	yes
 USE_RC_SUBR=	${PORTNAME}
 CPE_TARGET_SW=	rust
 
-CONSOLE_VERSION=	0.1.44
+CONSOLE_VERSION=	0.1.51
 
 # install the built binaries directly; cargo install would rebuild them
 CARGO_BUILD_ARGS=	--package rustfs

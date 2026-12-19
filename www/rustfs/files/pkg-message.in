@@ -26,4 +26,19 @@ in rustfs_volumes. Local erasure endpoints must use distinct physical disks.
 Open the Console: in a browser, go to http://<server-ip>:9001.
 EOM
 }
+{ type: upgrade
+  maximum_version: "1.1.0"
+  message: <<EOM
+Before you upgrade to RustFS 1.1.0:
+
+RustFS 1.1.0 refuses to start if storage pools use different erasure
+set widths, for example four drives per set in one pool and six in
+another. Check the number of drives per erasure set in each pool. If
+they differ, stay on 1.0.7.
+
+RustFS 1.1.0 also refuses to start with a root access key shorter than
+3 bytes or a root secret key shorter than 8 bytes. Check
+rustfs_access_key and rustfs_secret_key in rc.conf(5).
+EOM
+}
 ]
