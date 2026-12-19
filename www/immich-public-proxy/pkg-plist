@@ -7,6 +7,7 @@ etc/newsyslog.conf.d/immich-public-proxy.conf
 %%WWWDIR%%/dist/gallery/metadata.js
 %%WWWDIR%%/dist/gallery/order.js
 %%WWWDIR%%/dist/gallery/sizing.js
+%%WWWDIR%%/dist/config.defaults.json
 %%WWWDIR%%/dist/immich.js
 %%WWWDIR%%/dist/index.js
 %%WWWDIR%%/dist/invalidRequestHandler.js
@@ -27,6 +28,10 @@ etc/newsyslog.conf.d/immich-public-proxy.conf
 %%WWWDIR%%/node_modules/@ipp/core/dist/config/access.js
 %%WWWDIR%%/node_modules/@ipp/core/dist/config/loader.d.ts
 %%WWWDIR%%/node_modules/@ipp/core/dist/config/loader.js
+%%WWWDIR%%/node_modules/@ipp/core/dist/config/renamed.d.ts
+%%WWWDIR%%/node_modules/@ipp/core/dist/config/renamed.js
+%%WWWDIR%%/node_modules/@ipp/core/dist/config/validate.d.ts
+%%WWWDIR%%/node_modules/@ipp/core/dist/config/validate.js
 %%WWWDIR%%/node_modules/@ipp/core/dist/encrypt.d.ts
 %%WWWDIR%%/node_modules/@ipp/core/dist/encrypt.js
 %%WWWDIR%%/node_modules/@ipp/core/dist/http.d.ts
@@ -39,6 +44,8 @@ etc/newsyslog.conf.d/immich-public-proxy.conf
 %%WWWDIR%%/node_modules/@ipp/core/dist/index.js
 %%WWWDIR%%/node_modules/@ipp/core/dist/invalidRequest.d.ts
 %%WWWDIR%%/node_modules/@ipp/core/dist/invalidRequest.js
+%%WWWDIR%%/node_modules/@ipp/core/dist/proxy.d.ts
+%%WWWDIR%%/node_modules/@ipp/core/dist/proxy.js
 %%WWWDIR%%/node_modules/@ipp/core/dist/session.d.ts
 %%WWWDIR%%/node_modules/@ipp/core/dist/session.js
 %%WWWDIR%%/node_modules/@ipp/core/dist/types.d.ts
@@ -53,6 +60,8 @@ etc/newsyslog.conf.d/immich-public-proxy.conf
 %%WWWDIR%%/node_modules/@ipp/core/dist/utils/ttlLruCache.js
 %%WWWDIR%%/node_modules/@ipp/core/dist/utils/webStream.d.ts
 %%WWWDIR%%/node_modules/@ipp/core/dist/utils/webStream.js
+%%WWWDIR%%/node_modules/@ipp/core/dist/utils/windowBudget.d.ts
+%%WWWDIR%%/node_modules/@ipp/core/dist/utils/windowBudget.js
 %%WWWDIR%%/node_modules/@ipp/core/dist/version.d.ts
 %%WWWDIR%%/node_modules/@ipp/core/dist/version.js
 %%WWWDIR%%/node_modules/@ipp/core/dist/view/password.d.ts
@@ -3445,12 +3454,17 @@ etc/newsyslog.conf.d/immich-public-proxy.conf
 %%WWWDIR%%/public/js/client/lightbox-ui.js
 %%WWWDIR%%/public/js/client/lightbox.js
 %%WWWDIR%%/public/js/client/metadata.js
+%%WWWDIR%%/public/js/client/panorama.js
+%%WWWDIR%%/public/js/client/planet.js
 %%WWWDIR%%/public/js/client/selection.js
 %%WWWDIR%%/public/js/client/sidebar.js
 %%WWWDIR%%/public/js/client/state.js
 %%WWWDIR%%/public/js/client/tiles.js
 %%WWWDIR%%/public/js/client/virtualisation.js
 %%WWWDIR%%/public/js/shared/types.js
+%%WWWDIR%%/public/photo-sphere-viewer/LICENSE
+%%WWWDIR%%/public/photo-sphere-viewer/photo-sphere-viewer.css
+%%WWWDIR%%/public/photo-sphere-viewer/photo-sphere-viewer.esm.js
 %%WWWDIR%%/public/photoswipe-overrides.css
 %%WWWDIR%%/public/photoswipe/photoswipe-lightbox.esm.js
 %%WWWDIR%%/public/photoswipe/photoswipe.css

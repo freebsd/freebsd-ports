@@ -1,6 +1,6 @@
 PORTNAME=	immich-public-proxy
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.2.0
+DISTVERSION=	4.3.0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/joneum/FreeBSD-Immich/releases/download/ipp-v${DISTVERSION}/:buildkit
 DISTFILES=	${PORTNAME}-freebsd-buildkit-${DISTVERSION}${EXTRACT_SUFX}:buildkit
@@ -12,9 +12,9 @@ WWW=		https://github.com/alangrainger/immich-public-proxy
 LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${LOCALBASE}/bin/npm:www/npm-node22
+BUILD_DEPENDS=	${LOCALBASE}/bin/npm:www/npm-node26
 
-USES=		nodejs:22,build,run
+USES=		nodejs:26,build,run
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	alangrainger
