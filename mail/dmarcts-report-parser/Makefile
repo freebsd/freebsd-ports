@@ -1,10 +1,11 @@
 PORTNAME=	dmarcts-report-parser
-PORTVERSION=	2.0
+PORTVERSION=	2026.12.18
 DISTVERSIONPREFIX=	v
 CATEGORIES=	mail
 
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Perl based tool to parse DMARC reports
+WWW=		https://github.com/techsneeze/dmarcts-report-parser
 
 LICENSE=	GPLv3
 
@@ -19,11 +20,13 @@ RUN_DEPENDS=	\
 	p5-Mail-Mbox-MessageParser>=0:mail/p5-Mail-Mbox-MessageParser
 
 USES=		perl5 shebangfix
-SHEBANG_FILES=	*.pl
-SUB_FILES=	667.dmarcts-report-parser
 USE_GITHUB=	yes
 GH_ACCOUNT=	techsneeze
+
+SHEBANG_FILES=	*.pl
+
 NO_BUILD=	yes
+SUB_FILES=	667.dmarcts-report-parser
 
 post-patch:
 	${REINPLACE_CMD} \

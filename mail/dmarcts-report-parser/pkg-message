@@ -1,0 +1,24 @@
+[
+{ type: upgrade
+  maximum_version: "2026.12.18"
+  message: <<EOM
+Reports are now recognized as duplicates by domain, reporting
+organization and report ID, no longer by domain and report ID alone.
+New databases get the matching unique index, but existing ones keep
+the old one, and reports from different organizations that share a
+report ID then fail to insert. Update the index once:
+
+MySQL/MariaDB:
+  ALTER TABLE report DROP INDEX domain,
+    ADD UNIQUE KEY domain (domain, org, reportid);
+
+PostgreSQL:
+  DROP INDEX report_uidx_domain;
+  CREATE UNIQUE INDEX report_uidx_domain ON report (domain, org, reportid);
+
+With $imaptls and $tlsverify set, the certificate of the IMAP server is
+now checked against $imapserver; before, STARTTLS with verification
+always failed.
+EOM
+}
+]
