@@ -1,5 +1,5 @@
 PORTNAME=	code-server
-DISTVERSION=	4.150.0
+DISTVERSION=	4.151.0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/joneum/FreeBSD-CodeServer/releases/download/code-server-${DISTVERSION}/:code_server \
 		https://registry.npmjs.org/@microsoft/copilot-sdk-linux-x64/-/:copilot_sdk \
@@ -56,11 +56,11 @@ PORTDOCS=	README.md EXTENSIONS.md
 
 NO_CCACHE=	yes
 
-VSCODE_VERSION=		1.150.0
+VSCODE_VERSION=		1.151.0
 # Copilot SDK, only needed so the VS Code build passes.
 # GitHub Copilot is closed-source and not usable on FreeBSD.
-COPILOT_SDK_VERSION=	2.0.10-unstable.48192117278.g64d038d
-PNPM_VERSION=		12.16.0
+COPILOT_SDK_VERSION=	2.0.12-unstable.49385676310.g5d55d6d
+PNPM_VERSION=		12.26.0
 
 MAKE_ENV+=	NODE_OPTIONS=--max-old-space-size=6144 \
 		ESBUILD_WORKER_THREADS=1 \
