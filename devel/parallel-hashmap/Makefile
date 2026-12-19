@@ -1,6 +1,6 @@
 PORTNAME=	parallel-hashmap
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.0.0
+DISTVERSION=	2.1.0
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -21,6 +21,6 @@ CMAKE_TESTING_ON=	PHMAP_BUILD_TESTS
 NO_BUILD=	yes
 NO_ARCH=	yes
 
-# tests as of 2.0.0: 100% tests passed, 0 tests failed out of 17
+# tests as of 2.1.0: 100% tests passed, 0 tests failed out of 17
 
 .include <bsd.port.mk>
