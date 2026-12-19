@@ -1,3 +1,43 @@
+  <vuln vid="b1cbcbdd-fbb8-11f1-aff8-901b0edee044">
+    <topic>py-mkdocs-material -- Two security issues</topic>
+    <affects>
+    <package>
+      <name>py311-mkdocs-material</name>
+      <name>py312-mkdocs-material</name>
+      <name>py313-mkdocs-material</name>
+      <name>py313t-mkdocs-material</name>
+      <name>py314-mkdocs-material</name>
+      <name>py314t-mkdocs-material</name>
+      <name>py315-mkdocs-material</name>
+      <range><lt>9.8.3</lt></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Martin Donath reports:</p>
+	<blockquote cite="https://github.com/squidfunk/mkdocs-material/security/advisories/GHSA-pcq3-h289-56q2">
+	<p>When a build fetches attacker-controlled asset URLs, the privacy
+	plugin may send matching HTTP Basic credentials from the build user's
+	.netrc file to the remote host.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/squidfunk/mkdocs-material/security/advisories/GHSA-pfj4-xpx6-c23w">
+	<p>When a build processes attacker-controlled content, the privacy
+	plugin could fetch direct local or non-public IP destinations,
+	including through redirects, and expose the response in build
+	output.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/squidfunk/mkdocs-material/security/advisories/GHSA-pcq3-h289-56q2</url>
+      <url>https://github.com/squidfunk/mkdocs-material/security/advisories/GHSA-pfj4-xpx6-c23w</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-19</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="afb2b866-fbaa-11f1-aff8-901b0edee044">
     <topic>py-svglib -- Multiple security issues</topic>
     <affects>
