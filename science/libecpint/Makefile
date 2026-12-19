@@ -1,6 +1,6 @@
 PORTNAME=	libecpint
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.7
+DISTVERSION=	1.1.0
 CATEGORIES=	science devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -9,8 +9,6 @@ WWW=		https://github.com/robashaw/libecpint
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
-
-LIB_DEPENDS=	libpugixml.so:textproc/pugixml
 
 USES=		cmake compiler:c++11-lang python:build
 USE_LDCONFIG=	yes
