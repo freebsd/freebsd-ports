@@ -1,7 +1,7 @@
 PORTNAME=	wasm-pack
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.15.1
-PORTREVISION=	1
+DISTVERSION=	0.15.2
+PORTREVISION=	0
 CATEGORIES=	www
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -28,7 +28,7 @@ RUSTFLAGS=	${ARCH:S/i386/YES/:C/^[a-z].*//:S/YES/-C target-feature=+sse,+sse2/} 
 
 CARGO_CRATES=	addr2line-0.25.1 \
 		adler2-2.0.1 \
-		aes-0.8.4 \
+		aes-0.9.4 \
 		aho-corasick-1.1.4 \
 		android_system_properties-0.1.5 \
 		anstream-1.0.0 \
@@ -36,47 +36,48 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		anstyle-parse-1.0.0 \
 		anstyle-query-1.1.5 \
 		anstyle-wincon-3.0.11 \
-		anyhow-1.0.102 \
-		arbitrary-1.4.2 \
+		anyhow-1.0.104 \
 		assert_cmd-2.2.2 \
 		autocfg-1.5.0 \
 		backtrace-0.3.76 \
 		base64-0.22.1 \
-		binary-install-0.4.1 \
+		base64-0.23.1 \
+		binary-install-0.6.1 \
 		bitflags-2.11.1 \
-		block-buffer-0.10.4 \
+		block-buffer-0.12.1 \
 		bstr-1.12.1 \
 		bumpalo-3.20.2 \
 		byteorder-1.5.0 \
-		bzip2-0.5.2 \
-		bzip2-sys-0.1.13+1.0.8 \
+		bytes-1.12.1 \
+		bzip2-0.6.1 \
 		camino-1.2.2 \
 		cargo-platform-0.3.3 \
 		cargo_metadata-0.23.1 \
 		cc-1.2.62 \
 		cfg-if-1.0.4 \
+		cfg_aliases-0.2.2 \
 		chrono-0.4.44 \
-		cipher-0.4.4 \
+		cipher-0.5.2 \
 		clap-4.6.1 \
 		clap_builder-4.6.0 \
 		clap_derive-4.6.1 \
 		clap_lex-1.1.0 \
+		cmov-0.5.4 \
 		colorchoice-1.0.5 \
 		console-0.16.3 \
-		constant_time_eq-0.3.1 \
+		const-oid-0.10.2 \
+		constant_time_eq-0.6.1 \
 		core-foundation-sys-0.8.7 \
-		cpufeatures-0.2.17 \
-		crc-3.4.0 \
-		crc-catalog-2.5.0 \
+		cpubits-0.1.1 \
+		cpufeatures-0.3.1 \
 		crc32fast-1.5.0 \
-		crossbeam-utils-0.8.21 \
-		crypto-common-0.1.7 \
+		crypto-common-0.2.2 \
+		ctutils-0.4.8 \
 		deflate64-0.1.12 \
 		deranged-0.5.8 \
-		derive_arbitrary-1.4.2 \
 		dialoguer-0.12.0 \
 		difflib-0.4.0 \
-		digest-0.10.7 \
+		digest-0.11.3 \
 		dirs-6.0.0 \
 		dirs-next-2.0.0 \
 		dirs-sys-0.5.0 \
@@ -90,16 +91,14 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		fastrand-2.4.1 \
 		filetime-0.2.29 \
 		find-msvc-tools-0.1.9 \
-		flate2-1.1.9 \
+		flate2-1.1.11 \
 		float-cmp-0.10.0 \
 		foldhash-0.1.5 \
 		form_urlencoded-1.2.2 \
-		fs4-0.6.6 \
 		futures-core-0.3.32 \
 		futures-executor-0.3.32 \
 		futures-task-0.3.32 \
 		futures-util-0.3.32 \
-		generic-array-0.14.7 \
 		getrandom-0.2.17 \
 		getrandom-0.3.4 \
 		getrandom-0.4.2 \
@@ -109,8 +108,11 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		hashbrown-0.17.1 \
 		heck-0.5.0 \
 		hex-0.4.3 \
-		hmac-0.12.1 \
+		hmac-0.13.0 \
+		http-1.5.0 \
+		httparse-1.10.1 \
 		human-panic-2.0.8 \
+		hybrid-array-0.4.15 \
 		iana-time-zone-0.1.65 \
 		iana-time-zone-haiku-0.1.2 \
 		icu_collections-2.2.0 \
@@ -124,25 +126,26 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		idna-1.1.0 \
 		idna_adapter-1.2.2 \
 		indexmap-2.14.0 \
-		inout-0.1.4 \
-		is_executable-0.1.2 \
+		inout-0.2.6 \
+		is_executable-1.0.6 \
 		is_terminal_polyfill-1.70.2 \
 		itoa-1.0.18 \
 		jobserver-0.1.34 \
 		js-sys-0.3.98 \
 		lazy_static-1.5.0 \
 		leb128fmt-0.1.0 \
+		libbz2-rs-sys-0.2.6 \
 		libc-0.2.186 \
 		libredox-0.1.16 \
-		linux-raw-sys-0.4.15 \
 		linux-raw-sys-0.12.1 \
 		litemap-0.8.2 \
 		lock_api-0.4.14 \
 		log-0.4.29 \
-		lzma-rs-0.3.0 \
-		lzma-sys-0.1.20 \
+		lzma-rust2-0.23.0 \
 		memchr-2.8.0 \
 		miniz_oxide-0.8.9 \
+		miniz_oxide-0.9.1 \
+		nix-0.31.3 \
 		normalize-line-endings-0.3.0 \
 		ntapi-0.4.3 \
 		num-conv-0.2.1 \
@@ -156,12 +159,13 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		parking_lot-0.12.5 \
 		parking_lot_core-0.9.12 \
 		path-clean-1.0.1 \
-		pbkdf2-0.12.2 \
+		pbkdf2-0.13.0 \
 		percent-encoding-2.3.2 \
 		pin-project-lite-0.2.17 \
 		pkg-config-0.3.33 \
 		potential_utf-0.1.5 \
 		powerfmt-0.2.0 \
+		ppmd-rust-1.5.2 \
 		predicates-3.1.4 \
 		predicates-core-1.0.10 \
 		predicates-tree-1.0.13 \
@@ -178,7 +182,6 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		regex-syntax-0.8.10 \
 		ring-0.17.14 \
 		rustc-demangle-0.1.27 \
-		rustix-0.38.44 \
 		rustix-1.1.4 \
 		rustls-0.23.46 \
 		rustls-pki-types-1.14.1 \
@@ -197,12 +200,12 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		serde_spanned-1.1.1 \
 		serial_test-3.4.0 \
 		serial_test_derive-3.4.0 \
-		sha1-0.10.6 \
+		sha1-0.11.0 \
+		sha2-0.11.1 \
 		shell-words-1.1.1 \
 		shlex-1.3.0 \
 		simd-adler32-0.3.9 \
-		siphasher-0.3.11 \
-		siphasher-1.0.3 \
+		siphasher-1.0.4 \
 		slab-0.4.12 \
 		smallvec-1.15.1 \
 		socks-0.3.4 \
@@ -228,17 +231,20 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		toml_datetime-1.1.1+spec-1.1.0 \
 		toml_parser-1.1.2+spec-1.1.0 \
 		toml_writer-1.1.1+spec-1.1.0 \
+		typed-path-0.13.0 \
 		typenum-1.20.0 \
 		unicode-ident-1.0.24 \
 		unicode-width-0.2.2 \
 		unicode-xid-0.2.6 \
 		untrusted-0.9.0 \
 		ureq-2.12.1 \
+		ureq-3.5.1 \
+		ureq-proto-0.7.1 \
 		url-2.5.8 \
+		utf8-zero-0.8.1 \
 		utf8_iter-1.0.4 \
 		utf8parse-0.2.2 \
 		uuid-1.23.1 \
-		version_check-0.9.5 \
 		wait-timeout-0.2.1 \
 		walkdir-2.5.0 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
@@ -252,7 +258,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		wasm-metadata-0.244.0 \
 		wasmparser-0.244.0 \
 		webpki-roots-0.26.11 \
-		webpki-roots-1.0.7 \
+		webpki-roots-1.0.11 \
 		which-8.0.2 \
 		winapi-0.3.9 \
 		winapi-i686-pc-windows-gnu-0.4.0 \
@@ -268,27 +274,17 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		windows-numerics-0.3.1 \
 		windows-result-0.4.1 \
 		windows-strings-0.5.1 \
-		windows-sys-0.48.0 \
 		windows-sys-0.52.0 \
-		windows-sys-0.59.0 \
 		windows-sys-0.61.2 \
-		windows-targets-0.48.5 \
 		windows-targets-0.52.6 \
 		windows-threading-0.2.1 \
-		windows_aarch64_gnullvm-0.48.5 \
 		windows_aarch64_gnullvm-0.52.6 \
-		windows_aarch64_msvc-0.48.5 \
 		windows_aarch64_msvc-0.52.6 \
-		windows_i686_gnu-0.48.5 \
 		windows_i686_gnu-0.52.6 \
 		windows_i686_gnullvm-0.52.6 \
-		windows_i686_msvc-0.48.5 \
 		windows_i686_msvc-0.52.6 \
-		windows_x86_64_gnu-0.48.5 \
 		windows_x86_64_gnu-0.52.6 \
-		windows_x86_64_gnullvm-0.48.5 \
 		windows_x86_64_gnullvm-0.52.6 \
-		windows_x86_64_msvc-0.48.5 \
 		windows_x86_64_msvc-0.52.6 \
 		winnow-0.7.15 \
 		winnow-1.0.2 \
@@ -301,22 +297,21 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		wit-parser-0.244.0 \
 		writeable-0.6.3 \
 		xattr-1.6.1 \
-		xz2-0.1.7 \
 		yoke-0.8.2 \
 		yoke-derive-0.8.2 \
 		zerofrom-0.1.8 \
 		zerofrom-derive-0.1.7 \
 		zeroize-1.8.2 \
-		zeroize_derive-1.4.3 \
 		zerotrie-0.2.4 \
 		zerovec-0.11.6 \
 		zerovec-derive-0.11.3 \
-		zip-2.4.2 \
+		zip-9.1.2 \
+		zlib-rs-0.6.8 \
 		zmij-1.0.21 \
 		zopfli-0.8.3 \
-		zstd-0.13.3 \
-		zstd-safe-7.2.4 \
-		zstd-sys-2.0.16+zstd.1.5.7
+		zstd-0.14.3 \
+		zstd-safe-8.2.0 \
+		zstd-sys-2.1.2+zstd.1.5.7
 
 OPENSSLINC=	/usr/include
 OPENSSLLIB=	/usr/lib
