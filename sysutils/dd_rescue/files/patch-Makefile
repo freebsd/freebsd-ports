@@ -1,4 +1,4 @@
---- Makefile.orig	2025-12-07 17:50:24 UTC
+--- Makefile.orig	2026-11-25 15:26:56 UTC
 +++ Makefile
 @@ -7,11 +7,7 @@ SRCDIR ?= $(dir $(THISMKFILE))
  THISMKFILE := $(lastword $(MAKEFILE_LIST))
@@ -6,14 +6,14 @@
  
 -CC = gcc
 -SHELL := bash
--RPM_OPT_FLAGS ?= -Os -Wall -g -D_FORTIFY_SOURCE=2
+-RPM_OPT_FLAGS ?= -Os -Wall -g -D_FORTIFY_SOURCE=3 -fstack-protector
 -CFLAGS = $(RPM_OPT_FLAGS) $(EXTRA_CFLAGS) -DHAVE_CONFIG_H -I .
 -CFLAGS_OPT = $(CFLAGS) -O3
 +CFLAGS_OPT = $(CFLAGS) -DHAVE_CONFIG_H
  INSTALL ?= install
  INSTALLFLAGS = -s
  prefix = $(DESTDIR)/usr
-@@ -39,7 +35,7 @@ ID = $(shell git describe --tags || cat REL-ID)
+@@ -40,7 +36,7 @@ ID = $(shell git describe --tags || cat REL-ID)
  LIBDIR = /usr/$(LIB)
  COMPILER = $(shell $(CC) --version | head -n1)
  ID = $(shell git describe --tags || cat REL-ID)
@@ -22,7 +22,7 @@
  OUT = -o dd_rescue
  PIC = -fPIC
  PIE = -fPIE
-@@ -89,19 +85,13 @@ endif
+@@ -90,19 +86,13 @@ endif
  endif
  endif
  
@@ -41,9 +41,9 @@
 -ifeq ($(MACH),x86_64)
 +ifeq ($(MACH),amd64)
    ISX86 := 1
-   LIB = lib64
+   #LIB = lib64
  endif
-@@ -348,7 +338,7 @@ libddr_lzo.so: libddr_lzo.po
+@@ -345,7 +335,7 @@ libddr_lzo.so: libddr_lzo.po
  	ln -sf $< $@
  
  libddr_lzo.so: libddr_lzo.po
@@ -52,7 +52,7 @@
  
  libddr_null.so: libddr_null.po
  	$(CC) -shared -o $@ $^
-@@ -442,7 +432,7 @@ dd_rescue: $(SRCDIR)/dd_rescue.c $(DDR_HEADERS) $(OBJE
+@@ -439,7 +429,7 @@ dd_rescue: $(SRCDIR)/dd_rescue.c $(DDR_HEADERS) $(OBJE
  
  # This is the default built
  dd_rescue: $(SRCDIR)/dd_rescue.c $(DDR_HEADERS) $(OBJECTS) $(OBJECTS2)
