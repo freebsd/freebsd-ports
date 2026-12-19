@@ -3,4 +3,8 @@ includes:
 
 - the tokenizer toke,
 - the detokenizer detok,
-- and a PCI rom header utility.
+- romheaders, which prints the headers of PCI option ROMs (x86, Open
+  Firmware and EFI images).
+
+The Local Values support files for toke are installed in
+share/fcode-utils/localvalues, pass that directory to toke with -I.

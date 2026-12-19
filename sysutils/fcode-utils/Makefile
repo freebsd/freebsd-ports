@@ -1,37 +1,42 @@
 PORTNAME=	fcode-utils
-PORTVERSION=	1.0.3
+PORTVERSION=	1.1.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	sysutils
 
 MAINTAINER=	pkubaj@FreeBSD.org
 COMMENT=	Utilities to process FCODE, OpenFirmware's byte code
-WWW=		https://www.openfirmware.info/FCODE_suite
+WWW=		https://www.openfirmware.info/FCODE_suite.html
 
-LICENSE=	GPLv2
-LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE=	GPLv2 CPL-1.0
+LICENSE_COMB=	multi
+LICENSE_FILE_GPLv2=	${WRKSRC}/COPYING
+
+TEST_DEPENDS=	bash:shells/bash
 
 USES=		gmake
 USE_GITHUB=	yes
 GH_ACCOUNT=	openbios
 
-MAKE_ARGS=	CC=${CC}
+MAKE_ARGS=	prefix=${PREFIX} \
+		STRIP=${STRIP_CMD}
+TEST_TARGET=	check
+
 PLIST_FILES=	bin/detok \
 		bin/romheaders \
-		bin/toke
-PORTDOCS=	detok.html toke.html workbook.css
+		bin/toke \
+		share/man/man1/detok.1.gz \
+		share/man/man1/romheaders.1.gz \
+		share/man/man1/toke.1.gz
+PORTDATA=	localvalues
+PORTDOCS=	detok.html localvalues.html toke.html workbook.css
 
 OPTIONS_DEFINE=	DOCS
 
-do-build:
-.for f in detok romheaders toke
-	@${DO_MAKE_BUILD} -C ${WRKSRC}/${f}
-.endfor
+post-install:
+	@${MKDIR} ${STAGEDIR}${DATADIR}
+	cd ${WRKSRC} && ${COPYTREE_SHARE} localvalues ${STAGEDIR}${DATADIR}
 
-do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/detok/detok ${WRKSRC}/toke/toke \
-		${WRKSRC}/romheaders/romheaders ${STAGEDIR}${PREFIX}/bin
-
-do-install-DOCS-on:
+post-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}
 	cd ${WRKSRC}/documentation && \
 		${INSTALL_DATA} ${PORTDOCS} ${STAGEDIR}${DOCSDIR}
