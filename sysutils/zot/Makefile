@@ -9,7 +9,7 @@ MAINTAINER=	decke@FreeBSD.org
 COMMENT=	Production ready and vendor neutral OCI image registry
 WWW=		https://zotregistry.dev/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 ONLY_FOR_ARCHS=	aarch64 amd64
