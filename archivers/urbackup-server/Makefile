@@ -1,5 +1,5 @@
 PORTNAME=	urbackup-server
-DISTVERSION=	2.5.38
+DISTVERSION=	2.5.39
 CATEGORIES=	archivers
 MASTER_SITES=	https://hndl.urbackup.org/Server/${DISTVERSION}/
 
