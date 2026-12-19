@@ -1,0 +1,5 @@
+jsonmerge is a Python library for merging a series of JSON or YAML documents.
+It supports various merge strategies (overwrite, append, objectMerge, etc.) and
+allows custom merge strategies through jsonschema-based configuration. It is
+useful for configuration management, data aggregation, and building composite
+data structures from multiple JSON sources.
