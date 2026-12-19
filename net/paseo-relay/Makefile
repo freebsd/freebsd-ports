@@ -1,5 +1,5 @@
 PORTNAME=	paseo-relay
-DISTVERSION=	g20261125
+DISTVERSION=	g20261218
 CATEGORIES=	net
 MASTER_SITES=	https://repo.hex.pm/tarballs/:hexpm \
 		https://builds.hex.pm/installs/1.20.0/:hex
@@ -23,7 +23,7 @@ USES=		ssl
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	getpaseo
-GH_TAGNAME=	74de39d04985
+GH_TAGNAME=	b009342038f6
 
 USE_RC_SUBR=	paseo_relay
 
