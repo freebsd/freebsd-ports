@@ -1,10 +1,9 @@
 PORTNAME=	ipmi_exporter
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.10.1
-PORTREVISION=	21
+DISTVERSION=	1.11.1
 CATEGORIES=	sysutils
 
-MAINTAINER=	meka@tilda.center
+MAINTAINER=	meka@sys.it.com
 COMMENT=	IPMI exporter for Prometheus
 WWW=		https://github.com/prometheus-community/ipmi_exporter
 
