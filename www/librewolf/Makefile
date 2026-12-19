@@ -1,8 +1,7 @@
 PORTNAME=	librewolf
-DISTVERSION=	162.0
+DISTVERSION=	162.0.1
 LWPATCH=	-1
 DISTVERSIONSUFFIX=	${LWPATCH}.source
-PORTREVISION=	1
 CATEGORIES=	www wayland
 MASTER_SITES=	https://librewolf.dev/api/packages/librewolf/generic/librewolf-source/${DISTVERSION}${LWPATCH}/ \
 		LOCAL/vvd
@@ -78,12 +77,6 @@ BUILD_DEPENDS+=	${LOCALBASE}/share/wasi-sysroot/lib/wasm32-wasip1/libc++abi.a:de
 		${LOCALBASE}/share/wasi-sysroot/lib/wasm32-wasip1/libc.a:devel/wasi-libc@${LLVM_VERSION} \
 		wasi-compiler-rt${LLVM_VERSION}>0:devel/wasi-compiler-rt${LLVM_VERSION}
 MOZ_OPTIONS+=	--with-wasi-sysroot=${LOCALBASE}/share/wasi-sysroot
-.endif
-
-.if ${ARCH} == i386 && ${MACHINE_CPU:Msse2}
-# is not enabled on i386 by default
-# Fix for error: always_inline function '_mm_setzero_si64' requires target feature 'sse2'
-CFLAGS_i386+=	-msse2
 .endif
 
 .if ${ARCH} == amd64
