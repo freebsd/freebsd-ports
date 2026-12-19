@@ -1,6 +1,5 @@
 PORTNAME=	iperf
-DISTVERSION=	3.22.1
-PORTREVISION=	1
+DISTVERSION=	3.22.2
 CATEGORIES=	benchmarks
 MASTER_SITES=	https://github.com/esnet/${PORTNAME}/releases/download/${DISTVERSION}/ \
 		https://downloads.es.net/pub/${PORTNAME}/
