@@ -115,6 +115,7 @@
     SUBDIR += py-gdspy
     SUBDIR += py-gdstk
     SUBDIR += py-gmsh
+    SUBDIR += py-icefunprog
     SUBDIR += py-lcapy
     SUBDIR += py-phidl
     SUBDIR += py-pyfda
