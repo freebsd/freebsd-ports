@@ -1,7 +1,7 @@
 PORTNAME=	thokr
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.7.0
-PORTREVISION=	1
+DISTVERSION=	0.7.1
+PORTREVISION=	0
 CATEGORIES=	deskutils
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -31,17 +31,21 @@ CARGO_CRATES=	allocator-api2-0.2.21 \
 		castaway-0.2.4 \
 		cc-1.8.0 \
 		cfg-if-1.0.5 \
-		cgisf_lib-0.1.3 \
-		chrono-0.4.45 \
-		clap-4.6.7 \
-		clap_builder-4.6.7 \
-		clap_derive-4.6.7 \
+		cgisf_lib-0.2.1 \
+		chacha20-0.10.2 \
+		chrono-0.4.46 \
+		clap-4.6.10 \
+		clap_builder-4.6.10 \
+		clap_derive-4.6.9 \
 		clap_lex-1.1.1 \
 		colorchoice-1.0.5 \
 		compact_str-0.9.1 \
 		console-0.16.6 \
+		const_format-0.2.37 \
+		const_format_proc_macros-0.2.37 \
 		convert_case-0.10.0 \
 		core-foundation-sys-0.8.7 \
+		cpufeatures-0.3.2 \
 		critical-section-1.2.0 \
 		crossterm-0.29.0 \
 		crossterm_winapi-0.9.1 \
@@ -80,6 +84,8 @@ CARGO_CRATES=	allocator-api2-0.2.21 \
 		itoa-1.0.18 \
 		js-sys-0.3.106 \
 		kasuari-0.4.12 \
+		konst-0.2.20 \
+		konst_macro_rules-0.2.19 \
 		libc-0.2.190 \
 		libm-0.2.16 \
 		libredox-0.1.25 \
@@ -109,8 +115,10 @@ CARGO_CRATES=	allocator-api2-0.2.21 \
 		quote-1.0.47 \
 		r-efi-6.0.0 \
 		rand-0.8.8 \
+		rand-0.10.5 \
 		rand_chacha-0.3.1 \
 		rand_core-0.6.4 \
+		rand_core-0.10.1 \
 		ratatui-0.30.2 \
 		ratatui-core-0.1.2 \
 		ratatui-crossterm-0.1.2 \
@@ -138,7 +146,7 @@ CARGO_CRATES=	allocator-api2-0.2.21 \
 		strum-0.28.0 \
 		strum_macros-0.28.0 \
 		syn-2.0.119 \
-		syn-3.0.8 \
+		syn-3.0.10 \
 		tempfile-3.27.0 \
 		thiserror-2.0.21 \
 		thiserror-impl-2.0.21 \
@@ -148,6 +156,7 @@ CARGO_CRATES=	allocator-api2-0.2.21 \
 		unicode-segmentation-1.13.3 \
 		unicode-truncate-2.0.1 \
 		unicode-width-0.2.2 \
+		unicode-xid-0.2.6 \
 		utf8parse-0.2.2 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
 		wasm-bindgen-0.2.129 \
