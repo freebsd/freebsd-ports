@@ -1,5 +1,6 @@
 PORTNAME=	filepizza
 DISTVERSION=	2.0.20261130
+PORTREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	LOCAL/dtxdf/${PORTNAME}/:assets
 # For instructions on how to create assets:
