@@ -534,6 +534,7 @@
     SUBDIR += nekobox
     SUBDIR += nemesis
     SUBDIR += netatalk4
+    SUBDIR += netavark
     SUBDIR += netcat
     SUBDIR += netcode
     SUBDIR += netdiscover

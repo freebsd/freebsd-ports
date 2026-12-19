@@ -1,0 +1,78 @@
+[
+{ type: install
+  message: <<EOM
+Installing netavark does not change your active Podman setup: CNI remains
+the default in Podman 5 and continues to work as before. Podman 6 removes
+the CNI backend (rejecting network_backend = "cni") and uses netavark
+exclusively.
+
+netavark is opt-in on Podman 5. Opting in gives containers name
+resolution via aardvark-dns, isolated custom networks, and automatic pf
+anchors, and prepares existing images, containers, and custom CNI
+networks to open and run directly under Podman 6. To check readiness,
+prepare the host side alone (pf anchors, sysctls, loader, dns_bind_port),
+or migrate an existing CNI host, run:
+
+  # %%PREFIX%%/sbin/netavark-migrate check
+  # %%PREFIX%%/sbin/netavark-migrate host
+  # %%PREFIX%%/sbin/netavark-migrate
+
+Or opt in manually after configuring pf below by creating
+%%PREFIX%%/etc/containers/containers.conf.d/50-netavark.conf:
+
+  [network]
+  network_backend = "netavark"
+
+To switch back to CNI, run `%%PREFIX%%/sbin/netavark-migrate back` (or
+remove that file and restore your CNI conflists and containers).
+
+netavark keeps its pf rules in anchors under "netavark/". pf must be
+enabled, and /etc/pf.conf must include the anchors:
+
+  nat-anchor "netavark/*"
+  rdr-anchor "netavark/*"
+  anchor "netavark/*"
+
+Existing table <netavark-subnets> and table <netavark-isolated> lines
+are harmless if still present in /etc/pf.conf, though no longer needed.
+
+To reach published ports through the host's own addresses, including
+127.0.0.1, set this before pf is enabled:
+
+  # sysctl net.pf.filter_local=1
+  # echo net.pf.filter_local=1 >> /etc/sysctl.conf
+  # sysrc -f /boot/loader.conf pf_load=YES
+
+pf_load makes the setting apply at boot: sysctl.conf is read before
+the pf module would otherwise be loaded.
+
+Do not use `set skip on lo0` (or `set skip on lo`) in /etc/pf.conf:
+`set skip` bypasses pf translation (`rdr-anchor "netavark/*"`) on lo0,
+breaking 127.0.0.1:<port> connections to published container ports even
+with net.pf.filter_local=1. If your /etc/pf.conf blocks by default or
+runs local resolvers such as local_unbound on 127.0.0.1, replace
+`set skip on lo0` with `pass quick on lo0` in your filter rules.
+
+If a host resolver binds *:53 (dnsmasq, unbound), aardvark-dns cannot
+bind and podman reports "aardvark-dns failed to start". Set dns_bind_port
+under [network] in containers.conf before starting containers so pf
+redirects each gateway's port 53 (if changed while containers run, stop
+aardvark-dns and restart containers that use DNS):
+
+  [network]
+  dns_bind_port = 5300
+
+aardvark-dns 2.1.0 needs inotify (vfs.inotify.max_user_instances 0 or
+higher, default 256).
+
+Rules and isolation tables live inside "netavark/*" sub-anchors and
+survive "service pf reload" and "service pf restart". After a bare
+"pfctl -F all", reload /etc/pf.conf; if the sub-anchors themselves are
+flushed, restore the rules of running containers with:
+
+  %%PREFIX%%/libexec/podman/netavark firewall-reload
+
+See netavark-pf(7).
+EOM
+}
+]
