@@ -1,5 +1,5 @@
 PORTNAME=	librewolf
-DISTVERSION=	162.0
+DISTVERSION=	162.0.1
 LWPATCH=	-1
 DISTVERSIONSUFFIX=	${LWPATCH}.source
 CATEGORIES=	www wayland
@@ -75,12 +75,6 @@ MOZ_OPTIONS=	--enable-application=browser \
 .include "${.CURDIR}/../../www/firefox/Makefile.options"
 
 .include <bsd.port.options.mk>
-
-.if ${ARCH} == i386 && ${MACHINE_CPU:Msse2}
-# is not enabled on i386 by default
-# Fix for error: always_inline function '_mm_setzero_si64' requires target feature 'sse2'
-CFLAGS_i386+=	-msse2
-.endif
 
 .if ${ARCH} == amd64
 MOZ_OPTIONS+=	--enable-rust-simd
