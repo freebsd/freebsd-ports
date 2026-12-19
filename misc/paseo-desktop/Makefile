@@ -25,7 +25,7 @@ GH_ACCOUNT=	getpaseo
 NO_ARCH=	yes
 
 NPM_PREFETCH_ARCHS=	${ONLY_FOR_ARCHS}
-NPM_FETCH_FLAGS+=	--os=freebsd --cpu=${NPM_NODEJS_ARCH}
+NPM_FETCH_FLAGS+=	--allow-remote=root --os=freebsd --cpu=${NPM_NODEJS_ARCH}
 # Prune node_modules in pre-fetch, before it is archived.
 TARGET_ORDER_OVERRIDE=	290:npm-fetch-node-modules
 
