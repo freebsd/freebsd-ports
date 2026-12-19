@@ -1,6 +1,7 @@
 PORTNAME=	slang
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2026.20
+PORTREVISION=	1
 CATEGORIES=	graphics
 
 MAINTAINER=	hiroo.ono+freebsd@gmail.com
