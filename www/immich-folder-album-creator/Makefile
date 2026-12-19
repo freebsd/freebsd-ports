@@ -1,5 +1,5 @@
 PORTNAME=	immich-folder-album-creator
-DISTVERSION=	2.1.0
+DISTVERSION=	3.0.0
 CATEGORIES=	www
 
 MAINTAINER=	joneum@FreeBSD.org
@@ -9,11 +9,11 @@ WWW=		https://github.com/Salvoxia/immich-folder-album-creator
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}aiohttp>=3.8.4:www/py-aiohttp@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}immichpy>=9.2.6<10:www/py-immichpy@${PY_FLAVOR} \
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}immichpy>=11<12:www/py-immichpy@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pyyaml>=6.0.3:devel/py-pyyaml@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}regex>=2026.9.29:textproc/py-regex@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}tenacity>=9.2<10:devel/py-tenacity@${PY_FLAVOR}
+		${PYTHON_PKGNAMEPREFIX}tenacity>=9.2.1<10:devel/py-tenacity@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}urllib3>=2.8.0:net/py-urllib3@${PY_FLAVOR}
 
 USES=		python:run
 
