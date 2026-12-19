@@ -1,6 +1,6 @@
---- Gemfile.orig	2026-11-19 22:52:37 UTC
+--- Gemfile.orig	2026-12-16 05:29:52 UTC
 +++ Gemfile
-@@ -313,7 +313,7 @@ gem 'state_machines-activerecord', '~> 0.100.0', featu
+@@ -324,7 +324,7 @@ gem 'state_machines-activerecord', '~> 0.100.0', featu
  gem 'state_machines-activerecord', '~> 0.100.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
  
  # Background jobs
@@ -9,7 +9,7 @@
  gem 'sidekiq-cron', '~> 2.4.0', feature_category: :scalability
  gem 'gitlab-sidekiq-fetcher',
    path: 'vendor/gems/sidekiq-reliable-fetch',
-@@ -508,7 +508,7 @@ group :opentelemetry do
+@@ -520,7 +520,7 @@ group :opentelemetry do
    gem 'opentelemetry-instrumentation-faraday', feature_category: :scalability
    # Floor 0.5.1 fixes Grape 3.1 instrumentation (PR #1969); cap <0.6 avoids
    # 0.6.0's stable HTTP semantic-convention default that can break dashboards/alerts.
@@ -18,7 +18,7 @@
    gem 'opentelemetry-instrumentation-graphql', feature_category: :scalability
    gem 'opentelemetry-instrumentation-http_client', feature_category: :scalability
    gem 'opentelemetry-instrumentation-net_http', feature_category: :scalability
-@@ -522,138 +522,6 @@ gem 'warning', '~> 1.5.0', feature_category: :shared #
+@@ -534,137 +534,6 @@ gem 'warning', '~> 1.5.0', feature_category: :shared #
  
  gem 'warning', '~> 1.5.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
  
@@ -37,7 +37,7 @@
 -
 -  gem 'listen', '~> 3.7', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 -
--  gem 'ruby-lsp', "~> 0.26.4", require: false, feature_category: :tooling
+-  gem 'ruby-lsp', "~> 0.26.11", require: false, feature_category: :tooling
 -
 -  gem 'ruby-lsp-rails', "~> 0.4.8", feature_category: :tooling
 -
@@ -73,7 +73,7 @@
 -  gem 'spring', '~> 4.3.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 -  gem 'spring-commands-rspec', '~> 1.0.4', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 -
--  gem 'gitlab-styles', '~> 14.1', feature_category: :tooling, require: false
+-  gem 'gitlab-styles', '~> 15.0', feature_category: :tooling, require: false
 -  gem 'haml_lint', '~> 0.75', feature_category: :tooling, require: false
 -  gem 'keela', '~> 0.6.0', feature_category: :tooling, require: false
 -
@@ -105,14 +105,13 @@
 -  gem 'yard', '~> 0.9', require: false, feature_category: :tooling
 -
 -  # Gems required for Dangerfile
--  gem 'gitlab-dangerfiles', '~> 4.14.0', require: false, feature_category: :tooling
+-  gem 'gitlab-dangerfiles', '~> 4.16.0', require: false, feature_category: :tooling
 -  gem 'danger', '~> 9.6', require: false, feature_category: :tooling
 -  gem 'danger-gitlab', '~> 10.0', require: false, feature_category: :tooling
 -
 -  # Gems required for code coverage
 -  gem 'simplecov', '~> 1.3', require: false, feature_category: :tooling
 -  gem 'simplecov-lcov', '~> 0.8.0', require: false, feature_category: :tooling
--  gem 'simplecov-cobertura', '~> 4.0', require: false, feature_category: :tooling
 -  gem 'undercover', '~> 0.9.0', require: false, feature_category: :tooling
 -
 -  # Gems required in various pipelines
@@ -148,7 +147,7 @@
 -  # Moved in `test` because https://gitlab.com/gitlab-org/gitlab/-/issues/217527
 -  gem 'derailed_benchmarks', require: false, feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 -
--  gem 'gitlab_quality-test_tooling', '~> 3.23.1', require: false, feature_category: :tooling
+-  gem 'gitlab_quality-test_tooling', '~> 3.25.0', require: false, feature_category: :tooling
 -
 -  # Test execution result export
 -  gem 'gitlab-rspec-metrics-exporter', '~> 0.2.0', require: false, feature_category: :tooling
@@ -157,7 +156,7 @@
  gem 'octokit', '~> 9.0', feature_category: :importers
  # Needed by octokit: https://github.com/octokit/octokit.rb/pull/1688
  gem 'faraday-multipart', '~> 1.0', feature_category: :importers
-@@ -715,7 +583,7 @@ gem 'gitlab-net-dns', '~> 0.15.0', feature_category: :
+@@ -726,7 +595,7 @@ gem 'gitlab-net-dns', '~> 0.15.0', feature_category: :
  gem 'gitlab-net-dns', '~> 0.15.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
  
  # Countries list
@@ -166,16 +165,16 @@
  
  gem 'retriable', '~> 3.1.2', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
  
-@@ -808,7 +676,7 @@ gem 'paper_trail', '~> 17.0', feature_category: :works
+@@ -819,7 +688,7 @@ gem 'paper_trail', '~> 17.0', feature_category: :works
  
  gem 'paper_trail', '~> 17.0', feature_category: :workspaces
  
 -gem "i18n_data", "~> 0.13.1", feature_category: :system_access
 +gem "i18n_data", "~> 0.13", feature_category: :system_access
  
- gem "gitlab-cloud-connector", "~> 1.54", require: 'gitlab/cloud_connector', feature_category: :plan_provisioning
+ gem "gitlab-cloud-connector", "~> 1.56", require: 'gitlab/cloud_connector', feature_category: :plan_provisioning
  
-@@ -821,3 +689,10 @@ gem 'license_finder', '~> 7.0', require: false, featur
+@@ -832,3 +701,10 @@ gem 'license_finder', '~> 7.0', require: false, featur
  
  # Gems required in omnibus-gitlab pipeline
  gem 'license_finder', '~> 7.0', require: false, feature_category: :build

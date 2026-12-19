@@ -28,7 +28,8 @@ MAKE_ENV+=	${GO_ENV}
 WRKSRC_SUBDIR=	workhorse
 # found in work/gitlab-foss*/workhorse/go.mod
 
-PLIST_FILES=	bin/gitlab-resize-image \
+PLIST_FILES=	bin/gitlab-exif-strip \
+		bin/gitlab-resize-image \
 		bin/gitlab-workhorse \
 		bin/gitlab-zip-cat \
 		bin/gitlab-zip-metadata

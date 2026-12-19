@@ -30,23 +30,22 @@ GO_BUILDFLAGS= -tags="tracer_static,tracer_static_jaeger" \
 
 PLIST_FILES=	bin/kas
 
-# The go.mod has a local path replace (pkg/autoflow, pkg/tunnel). The framework's
-# go-post-fetch hook runs "go mod download all" from the distdir, where only
-# the bare go.mod has been fetched, and resolves that local path relative to
-# it. Extract the subtree from the main tarball first (this runs before
-# go-post-fetch).
+# The go.mod has local path replaces (pkg/autoflow, pkg/protokit, pkg/tunnel).
+# The framework's go-post-fetch hook runs "go mod download all" from the
+# distdir, where only the bare go.mod has been fetched, and resolves those
+# local paths relative to it. Extract each module's go.mod/go.sum from the
+# main tarball first (this runs before go-post-fetch). Guard per file so a
+# pkg/ dir left by an earlier fetch cannot skip modules added later.
 post-fetch:
-	if [ ! -d "${DISTDIR}/${DIST_SUBDIR}/pkg" ]; then \
-		${MKDIR} ${DISTDIR}/${DIST_SUBDIR} && \
-		cd ${DISTDIR}/${DIST_SUBDIR} && \
+	${MKDIR} ${DISTDIR}/${DIST_SUBDIR}
+	cd ${DISTDIR}/${DIST_SUBDIR} && \
+	for mod in autoflow protokit tunnel; do \
+		if [ ! -f pkg/$$mod/go.mod ] || [ ! -f pkg/$$mod/go.sum ]; then \
 			${TAR} -xf "${DISTDIR}/${DIST_SUBDIR}/${DISTNAME}.tar.bz2" \
-			--strip-components 1 --no-same-owner --no-same-permissions \
-			"${DISTNAME}/pkg/autoflow/go.mod" "${DISTNAME}/pkg/autoflow/go.sum" && \
-		cd ${DISTDIR}/${DIST_SUBDIR} && \
-			${TAR} -xf ${DISTDIR}/${DIST_SUBDIR}/${DISTNAME}.tar.bz2 \
-			--strip-components 1 --no-same-owner --no-same-permissions \
-			"${DISTNAME}/pkg/tunnel/go.mod" "${DISTNAME}/pkg/tunnel/go.sum"; \
-	fi
+				--strip-components 1 --no-same-owner --no-same-permissions \
+				"${DISTNAME}/pkg/$$mod/go.mod" "${DISTNAME}/pkg/$$mod/go.sum"; \
+		fi; \
+	done
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKDIR}/bin/kas ${STAGEDIR}${PREFIX}/bin/kas

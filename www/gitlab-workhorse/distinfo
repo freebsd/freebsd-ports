@@ -1,5 +1,5 @@
-TIMESTAMP = 1797490758
-SHA256 (go/www_gitlab-workhorse/gitlab-foss-v19.6.4/go.mod) = 7bbf6cd44b731f737d17a307f852dd977d49ac78e34dcee47331ede7854464f5
-SIZE (go/www_gitlab-workhorse/gitlab-foss-v19.6.4/go.mod) = 12431
-SHA256 (go/www_gitlab-workhorse/gitlab-foss-v19.6.4/gitlab-foss-v19.6.4.tar.bz2) = 3ca6c37e5b5499127fb49d984dc585d4c5578a68529f8636dacd005e414dfd23
-SIZE (go/www_gitlab-workhorse/gitlab-foss-v19.6.4/gitlab-foss-v19.6.4.tar.bz2) = 152849924
+TIMESTAMP = 1797616001
+SHA256 (go/www_gitlab-workhorse/gitlab-foss-v19.7.0/go.mod) = 924a2e19698e07afa43e9251818905fbd0f2e57d72c14d015e72b0f55d854d99
+SIZE (go/www_gitlab-workhorse/gitlab-foss-v19.7.0/go.mod) = 12218
+SHA256 (go/www_gitlab-workhorse/gitlab-foss-v19.7.0/gitlab-foss-v19.7.0.tar.bz2) = 50b8e71bb82519243ebe5da654f6d37f215a01210792edb6e017a6cc2c2969e4
+SIZE (go/www_gitlab-workhorse/gitlab-foss-v19.7.0/gitlab-foss-v19.7.0.tar.bz2) = 155994348

@@ -1,6 +1,6 @@
-TIMESTAMP = 1797490711
-SHA256 (gitlab-foss-v19.6.4.tar.bz2) = 3ca6c37e5b5499127fb49d984dc585d4c5578a68529f8636dacd005e414dfd23
-SIZE (gitlab-foss-v19.6.4.tar.bz2) = 152849924
-TIMESTAMP = 1797490729
-SHA256 (gitlab-v19.6.4-ee.tar.bz2) = d541ec72f775b5cfef5da9ddbf5caaaf4a3dca43577d1118a3b223f62c6845c1
-SIZE (gitlab-v19.6.4-ee.tar.bz2) = 180744135
+TIMESTAMP = 1797616074
+SHA256 (gitlab-foss-v19.7.0.tar.bz2) = 50b8e71bb82519243ebe5da654f6d37f215a01210792edb6e017a6cc2c2969e4
+SIZE (gitlab-foss-v19.7.0.tar.bz2) = 155994348
+TIMESTAMP = 1797616075
+SHA256 (gitlab-v19.7.0-ee.tar.bz2) = dd3973f28a0604844816a8122b357c5786aea8a7e8647f8f0cb0f7ce0ef5e060
+SIZE (gitlab-v19.7.0-ee.tar.bz2) = 186167678

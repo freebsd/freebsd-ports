@@ -1,6 +1,6 @@
---- config/initializers/1_settings.rb.orig	2025-05-14 17:45:50 UTC
+--- config/initializers/1_settings.rb.orig	2026-12-16 05:29:52 UTC
 +++ config/initializers/1_settings.rb
-@@ -216,11 +216,7 @@ Settings.gitlab['ssh_user'] ||= Settings.gitlab.user
+@@ -219,11 +219,7 @@ Settings.gitlab['ssh_user'] ||= Settings.gitlab.user
  Settings.gitlab['user'] ||= 'git'
  # External configuration may cause the ssh user to differ from the GitLab user
  Settings.gitlab['ssh_user'] ||= Settings.gitlab.user
