@@ -1,7 +1,6 @@
 PORTNAME=	woodpecker
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.20.1
-PORTREVISION=	1
+DISTVERSION=	3.21.0
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/woodpecker-ci/woodpecker/releases/download/${DISTVERSIONPREFIX}${DISTVERSION}/
 DISTNAME=	woodpecker-src
@@ -19,7 +18,7 @@ RUN_DEPENDS=	git:devel/git \
 		plugin-git:devel/woodpecker-plugin-git
 .endif
 
-USES=		cpe go:1.27+,modules
+USES=		cpe go:modules
 CPE_VENDOR=	woodpecker-ci
 
 # The release's source tarball carries vendor/ and the built web UI
