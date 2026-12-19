@@ -1,6 +1,6 @@
 PORTNAME=	onnx
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.23.2
+DISTVERSION=	1.24.0
 CATEGORIES=	misc # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -34,8 +34,9 @@ post-install:
 post-test:
 	cd ${BUILD_WRKSRC} && ./onnx_gtests
 
-# tests as of 1.22.0:
-# [==========] 152 tests from 20 test suites ran. (42 ms total)
-# [  PASSED  ] 152 tests.
+# tests as of 1.24.0:
+# [----------] Global test environment tear-down
+# [==========] 170 tests from 20 test suites ran. (152 ms total)
+# [  PASSED  ] 170 tests.
 
 .include <bsd.port.mk>
