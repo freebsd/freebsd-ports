@@ -105,6 +105,7 @@
     SUBDIR += pcb-rnd
     SUBDIR += pdnmesh
     SUBDIR += py-amaranth
+    SUBDIR += py-apollo-fpga
     SUBDIR += py-cascadio
     SUBDIR += py-cocotb
     SUBDIR += py-csxcad

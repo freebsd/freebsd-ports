@@ -1,0 +1,6 @@
+Apollo is the on-board debugger and programmer on Cynthion. It is used to
+load gateware over USB onto Cynthion's FPGA. Alternatively it may be used as
+an on-board or external debugger for certain other FPGA platforms.
+
+This package provides the Python library and host tools for Apollo FPGA debug
+controllers.
