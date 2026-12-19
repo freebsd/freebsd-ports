@@ -379,7 +379,6 @@ FreeCAD/Mod/BIM/nativeifc/ifc_layers.py
 FreeCAD/Mod/BIM/nativeifc/ifc_materials.py
 FreeCAD/Mod/BIM/nativeifc/ifc_objects.py
 FreeCAD/Mod/BIM/nativeifc/ifc_observer.py
-FreeCAD/Mod/BIM/nativeifc/ifc_openshell.py
 FreeCAD/Mod/BIM/nativeifc/ifc_performance_test.py
 FreeCAD/Mod/BIM/nativeifc/ifc_psets.py
 FreeCAD/Mod/BIM/nativeifc/ifc_status.py
@@ -1759,6 +1758,7 @@ FreeCAD/Mod/Fem/femtest/data/gmsh/Wedge_Volume.vtk
 FreeCAD/Mod/Fem/femtest/data/gmsh/Wedge_Volume_Automated.vtk
 FreeCAD/Mod/Fem/femtest/data/gmsh/Wedge_Volume_Curved_Recombined_Bumped.vtk
 FreeCAD/Mod/Fem/femtest/data/gmsh/Wedge_Volume_Mixed.vtk
+FreeCAD/Mod/Fem/femtest/data/gmsh/Wedge_Volume_Mixed_Prisms.vtu
 FreeCAD/Mod/Fem/femtest/data/gmsh/Wedge_Volume_Oriented_Automated.vtk
 FreeCAD/Mod/Fem/femtest/data/gmsh/Wedge_Volume_Oriented_Bumped_Automated.vtk
 FreeCAD/Mod/Fem/femtest/data/gmsh/Wedge_Volume_Recombined.vtk
@@ -2135,6 +2135,7 @@ FreeCAD/Mod/Sketcher/ProfileLib/__init__.py
 FreeCAD/Mod/Sketcher/Profiles.py
 FreeCAD/Mod/Sketcher/SketcherExample.py
 FreeCAD/Mod/Sketcher/SketcherTests/GuiTestCase.py
+FreeCAD/Mod/Sketcher/SketcherTests/TestAttachmentSupport.py
 FreeCAD/Mod/Sketcher/SketcherTests/TestCarbonCopyModelTreeDragging.py
 FreeCAD/Mod/Sketcher/SketcherTests/TestCoincidentCommandGui.py
 FreeCAD/Mod/Sketcher/SketcherTests/TestConstraintCommandsGui.py
