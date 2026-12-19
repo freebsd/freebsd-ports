@@ -123,6 +123,7 @@
     SUBDIR += py-pymtl
     SUBDIR += py-pyvcd
     SUBDIR += py-tinyfpgab
+    SUBDIR += py-tinyprog
     SUBDIR += py-vcdvcd
     SUBDIR += py-verilog-parser
     SUBDIR += py-vunit-hdl
