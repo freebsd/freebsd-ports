@@ -1,6 +1,5 @@
 PORTNAME=	gitlab_query_language
-PORTVERSION=	0.42.0
-PORTREVISION=	1
+PORTVERSION=	0.44.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 DISTFILES+=	${DISTNAME}.gem
@@ -12,7 +11,7 @@ WWW=		https://gitlab.com/gitlab-org/glql/-/tree/main/glql_rb
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-RUN_DEPENDS=	rubygem-rb_sys>=0.9.91<0.10:lang/rubygem-rb_sys
+RUN_DEPENDS=	rubygem-rb_sys>=0.9.130<0.10:lang/rubygem-rb_sys
 
 USES=		cargo gem gmake llvm:build
 GEM_ENV+=	MAKE=gmake \
