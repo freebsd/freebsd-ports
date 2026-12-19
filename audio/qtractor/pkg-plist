@@ -26,5 +26,6 @@ share/mime/packages/org.rncbc.qtractor.xml
 %%DATADIR%%/translations/qtractor_ja.qm
 %%DATADIR%%/translations/qtractor_pt_BR.qm
 %%DATADIR%%/translations/qtractor_ru.qm
+%%DATADIR%%/translations/qtractor_sv.qm
 %%DATADIR%%/translations/qtractor_uk.qm
 %%DATADIR%%/translations/qtractor_zh_CN.qm
