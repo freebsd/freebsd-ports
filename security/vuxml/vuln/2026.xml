@@ -1,3 +1,83 @@
+  <vuln vid="ad23deb9-fbae-11f1-b7f3-6717106fa562">
+    <topic>qt6-webengine -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>qt6-pdf</name>
+	<name>qt6-webengine</name>
+	<range><lt>6.140.1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Qt qtwebengine-chromium repo reports:</p>
+	<blockquote cite="https://code.qt.io/cgit/qt/qtwebengine-chromium.git/log/?h=140-based">
+	  <p>Backports for 26 security bugs in Chromium:</p>
+	  <ul>
+	    <li>CVE-2026-87626: Incorrect authorization in DeviceBoundSessionCredentials</li>
+	    <li>CVE-2026-121135: Security issue in Platform</li>
+	    <li>CVE-2026-121184: Out of bounds read in Media</li>
+	    <li>CVE-2026-126922: Out of bounds read in Skia</li>
+	    <li>CVE-2026-130946: Incorrect authorization in PerformanceAPIs</li>
+	    <li>CVE-2026-130977: Uninitialized resource in Dawn</li>
+	    <li>CVE-2026-131021: Use after free in Accessibility</li>
+	    <li>CVE-2026-131045: Incorrect authorization in PerformanceAPIs</li>
+	    <li>CVE-2026-131065: Use after free in Autofill</li>
+	    <li>CVE-2026-141683: Use after free in Canvas</li>
+	    <li>CVE-2026-141687: Use after free in SVG</li>
+	    <li>CVE-2026-141690: Use after free in Editing</li>
+	    <li>CVE-2026-141711: Use after free in Navigation</li>
+	    <li>CVE-2026-141722: Use after free in Preload</li>
+	    <li>CVE-2026-141728: Use after free in Animation</li>
+	    <li>CVE-2026-141729: Buffer overflow in ANGLE</li>
+	    <li>CVE-2026-141764: Out of bounds read in Blink</li>
+	    <li>CVE-2026-141809: Improper input validation in GPU</li>
+	    <li>CVE-2026-141839: Use after free in IndexedDB</li>
+	    <li>CVE-2026-141847: Use after free in Skia</li>
+	    <li>CVE-2026-141857: Use after free in Web Authentication (Passkeys &amp; Security Keys)</li>
+	    <li>CVE-2026-141877: Integer overflow in Skia</li>
+	    <li>CVE-2026-141885: Buffer overflow in ANGLE</li>
+	    <li>CVE-2026-141887: Improper state validation in ANGLE</li>
+	    <li>CVE-2026-141896: Use after free in Fonts</li>
+	    <li>CVE-2026-141903: Use after free in Layout</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-87626</cvename>
+      <cvename>CVE-2026-121135</cvename>
+      <cvename>CVE-2026-121184</cvename>
+      <cvename>CVE-2026-126922</cvename>
+      <cvename>CVE-2026-130946</cvename>
+      <cvename>CVE-2026-130977</cvename>
+      <cvename>CVE-2026-131021</cvename>
+      <cvename>CVE-2026-131045</cvename>
+      <cvename>CVE-2026-131065</cvename>
+      <cvename>CVE-2026-141683</cvename>
+      <cvename>CVE-2026-141687</cvename>
+      <cvename>CVE-2026-141690</cvename>
+      <cvename>CVE-2026-141711</cvename>
+      <cvename>CVE-2026-141722</cvename>
+      <cvename>CVE-2026-141728</cvename>
+      <cvename>CVE-2026-141729</cvename>
+      <cvename>CVE-2026-141764</cvename>
+      <cvename>CVE-2026-141809</cvename>
+      <cvename>CVE-2026-141839</cvename>
+      <cvename>CVE-2026-141847</cvename>
+      <cvename>CVE-2026-141857</cvename>
+      <cvename>CVE-2026-141877</cvename>
+      <cvename>CVE-2026-141885</cvename>
+      <cvename>CVE-2026-141887</cvename>
+      <cvename>CVE-2026-141896</cvename>
+      <cvename>CVE-2026-141903</cvename>
+      <url>https://code.qt.io/cgit/qt/qtwebengine-chromium.git/log/?h=140-based</url>
+    </references>
+    <dates>
+      <discovery>2026-12-01</discovery>
+      <entry>2026-12-19</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="b1cbcbdd-fbb8-11f1-aff8-901b0edee044">
     <topic>py-mkdocs-material -- Two security issues</topic>
     <affects>
