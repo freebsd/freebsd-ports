@@ -1,3 +1,33 @@
+  <vuln vid="a47f27a8-ee0c-45bb-84d1-b152c3ff061c">
+    <topic>Node.js -- memory corruption in JSON.parse()</topic>
+    <affects>
+      <package>
+	<name>node26</name>
+	<range><ge>26.0</ge><lt>26.15.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Node.js reports:</p>
+	<blockquote cite="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability">
+	  <p>Memory corruption in JSON.parse() on malformed input</p>
+	  <p>V8 leaves internal parser state inconsistent when rejecting
+	    certain deeply nested, malformed JSON. The SyntaxError is
+	    thrown, but the process keeps running with corrupted memory,
+	    which can lead to a crash or remote code execution.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-143945</cvename>
+      <url>https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-19</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="ad23deb9-fbae-11f1-b7f3-6717106fa562">
     <topic>qt6-webengine -- multiple vulnerabilities</topic>
     <affects>
