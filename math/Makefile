@@ -654,6 +654,7 @@
     SUBDIR += octave-forge-nnet
     SUBDIR += octave-forge-nurbs
     SUBDIR += octave-forge-oct2mat
+    SUBDIR += octave-forge-octave-blocks
     SUBDIR += octave-forge-octave-pool
     SUBDIR += octave-forge-octave_boost
     SUBDIR += octave-forge-octave_data_encryption_standard
