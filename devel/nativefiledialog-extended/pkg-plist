@@ -2,9 +2,10 @@ include/nfd.h
 include/nfd.hpp
 include/nfd_glfw3.h
 include/nfd_sdl2.h
+include/nfd_sdl3.h
 lib/cmake/nfd/nfd-config-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/nfd/nfd-config-version.cmake
 lib/cmake/nfd/nfd-config.cmake
 lib/libnfd.so
 lib/libnfd.so.1
-lib/libnfd.so.1.3.0
+lib/libnfd.so.1.4.1
