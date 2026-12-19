@@ -1,4 +1,4 @@
---- content/utility/on_device_model/on_device_model_sandbox_init.cc.orig	2026-12-02 00:03:02 UTC
+--- content/utility/on_device_model/on_device_model_sandbox_init.cc.orig	2026-12-16 21:20:33 UTC
 +++ content/utility/on_device_model/on_device_model_sandbox_init.cc
 @@ -18,22 +18,30 @@
  #include "services/on_device_model/ml/gpu_blocklist.h"  // nogncheck
@@ -33,7 +33,7 @@
  #include "base/feature_list.h"
  #include "third_party/dawn/include/dawn/dawn_proc.h"          // nogncheck
  #include "third_party/dawn/include/dawn/native/DawnNative.h"  // nogncheck
-@@ -44,7 +52,7 @@ namespace {
+@@ -44,7 +52,7 @@
  
  namespace {
  
@@ -42,7 +42,7 @@
  constexpr uint32_t kVendorIdAMD = 0x1002;
  constexpr uint32_t kVendorIdIntel = 0x8086;
  constexpr uint32_t kVendorIdNVIDIA = 0x10DE;
-@@ -107,12 +115,12 @@ void AddVulkanDriverPermissions(
+@@ -107,12 +115,12 @@
  #endif
  
  #if !BUILDFLAG(IS_FUCHSIA) && \
@@ -57,7 +57,7 @@
               base::FEATURE_ENABLED_BY_DEFAULT
  #else
               base::FEATURE_DISABLED_BY_DEFAULT
-@@ -122,7 +130,7 @@ bool ShouldWarmDrivers() {
+@@ -122,7 +130,7 @@
  
  bool ShouldWarmDrivers() {
  #if BUILDFLAG(IS_FUCHSIA) || \
@@ -66,7 +66,7 @@
    return false;
  #else
    bool is_gpu_not_blocklisted = true;
-@@ -166,7 +174,7 @@ bool PreSandboxInit() {
+@@ -166,7 +174,7 @@
      // good measure we initialize a device instance for any adapter with an
      // appropriate backend on top of any integrated or discrete GPU.
  #if !BUILDFLAG(IS_FUCHSIA) && \
@@ -75,7 +75,7 @@
      dawnProcSetProcs(&dawn::native::GetProcs());
      auto instance = std::make_unique<dawn::native::Instance>();
      const wgpu::RequestAdapterOptions adapter_options{
-@@ -212,7 +220,7 @@ bool WasPreSandboxInitCalled() {
+@@ -212,7 +220,7 @@
    return g_pre_sandbox_init_called;
  }
  
@@ -84,7 +84,7 @@
  void AddSandboxLinuxOptions(sandbox::policy::SandboxLinux::Options& options) {
    // Make sure any necessary vendor-specific options are set.
    gpu::GPUInfo info;
-@@ -227,15 +235,18 @@ void AddSandboxLinuxOptions(sandbox::policy::SandboxLi
+@@ -227,16 +235,19 @@
    // is only needed for the chroot layer.
    options.check_for_open_directories = false;
  
@@ -98,16 +98,17 @@
 +#endif
  }
  
- bool PreSandboxHook(sandbox::policy::SandboxLinux::Options options) {
+ bool PreSandboxHook(bool run_pre_sandbox_init,
+                     sandbox::policy::SandboxLinux::Options options) {
 +#if !BUILDFLAG(IS_BSD)
    std::vector<sandbox::syscall_broker::BrokerFilePermission> file_permissions =
        content::FilePermissionsForGpu(options);
    file_permissions.push_back(
-@@ -253,6 +264,7 @@ bool PreSandboxHook(sandbox::policy::SandboxLinux::Opt
+@@ -254,6 +265,7 @@
    command_set.set(sandbox::syscall_broker::COMMAND_READLINK);
    sandbox::policy::SandboxLinux::GetInstance()->StartBrokerProcess(
        command_set, file_permissions, options);
 +#endif
  
-   // Now that the broker process has been forked from a single-threaded process,
-   // warm drivers and load internal libraries. Any threads spawned here will be
+   if (run_pre_sandbox_init) {
+     // Now that the broker process has been forked from a single-threaded
