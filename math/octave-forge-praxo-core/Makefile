@@ -1,6 +1,6 @@
 PORTNAME=	octave-forge-praxo-core
 DISTVERSIONPREFIX=	octave/v
-DISTVERSION=	0.14.0
+DISTVERSION=	0.15.0
 CATEGORIES=	math
 
 MAINTAINER=	stephen@FreeBSD.org
