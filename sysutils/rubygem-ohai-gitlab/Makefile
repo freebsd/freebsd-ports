@@ -1,5 +1,5 @@
 PORTNAME=	ohai
-PORTVERSION=	19.1.40
+PORTVERSION=	19.1.53
 CATEGORIES=	sysutils rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	-gitlab
@@ -15,7 +15,7 @@ RUN_DEPENDS=	rubygem-base6402>=0:converters/rubygem-base6402 \
 		rubygem-chef-config>=14.12<20:sysutils/rubygem-chef-config \
 		rubygem-chef-utils>=16.0<20:sysutils/rubygem-chef-utils \
 		rubygem-ffi>=1.15.5:devel/rubygem-ffi \
-		rubygem-ffi-yajl>=2.2<3.0:devel/rubygem-ffi-yajl \
+		rubygem-ffi-yajl>=2.2<4.0:devel/rubygem-ffi-yajl \
 		rubygem-ipaddress>=0:net/rubygem-ipaddress \
 		rubygem-mixlib-cli>=1.7.0:devel/rubygem-mixlib-cli \
 		rubygem-mixlib-config>=2.0<4.0:devel/rubygem-mixlib-config \
