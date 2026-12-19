@@ -4,8 +4,10 @@
 -- binary so the bundled cadical is built and installed.
 -- https://github.com/leanprover/lean4/issues/5603 (bundled cadical avoids
 -- installing a duplicate system binary).
+-- Also forward the INSTALL_LEANTAR option to the stage1 ExternalProject so
+-- stage1 does not overwrite the leantar binary copied by the port.
 
---- CMakeLists.txt.orig	2026-12-14 17:50:07 UTC
+--- CMakeLists.txt.orig	2026-12-17 11:26:56 UTC
 +++ CMakeLists.txt
 @@ -44,10 +44,9 @@ if(NOT CMAKE_SYSTEM_NAME MATCHES "Emscripten")
  
@@ -42,7 +44,14 @@
      endif()
      list(APPEND EXTRA_DEPENDS cadical)
    endif()
-@@ -159,14 +158,8 @@ if(USE_MIMALLOC)
+@@ -153,20 +152,14 @@ if(NOT CMAKE_SYSTEM_NAME MATCHES "Emscripten")
+   )
+   # stage0 never runs cadical so no need to link against it there.
+   list(APPEND STAGE0_ARGS -DLEANTAR=${LEANTAR})
+-  list(APPEND CL_ARGS ${CADICAL_ARGS} -DLEANTAR=${LEANTAR})
++  list(APPEND CL_ARGS ${CADICAL_ARGS} -DLEANTAR=${LEANTAR} -DINSTALL_LEANTAR=${INSTALL_LEANTAR})
+ endif()
+ 
  if(USE_MIMALLOC)
    FetchContent_Declare(
      mimalloc

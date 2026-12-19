@@ -1,6 +1,6 @@
-TIMESTAMP = 1797284613
-SHA256 (leanprover-lean4-v4.37.0_GH0.tar.gz) = 6d5a6f42f3d58eefe280f51ce5364fcca54c2f677b10a37fd189606804302a9b
-SIZE (leanprover-lean4-v4.37.0_GH0.tar.gz) = 97549609
+TIMESTAMP = 1797632455
+SHA256 (leanprover-lean4-v4.37.1_GH0.tar.gz) = 5f5bfdb0155cd36348c7f109ddd8a8600f585de61a1843c1032dcecfbeaeefed
+SIZE (leanprover-lean4-v4.37.1_GH0.tar.gz) = 97551264
 SHA256 (microsoft-mimalloc-v3.4.5_GH0.tar.gz) = 19a43af0645c57d348e729d5b31e23e912582911bb1047f795790834d3416221
 SIZE (microsoft-mimalloc-v3.4.5_GH0.tar.gz) = 1423876
 SHA256 (Kha-lean4lean-lean4-bundle-4.35_GH0.tar.gz) = 8e0b486737e8b812753317bc504e6e3afc3716398b0a2c19516a1143177291a9
