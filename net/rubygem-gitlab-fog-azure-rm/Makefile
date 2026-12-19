@@ -1,5 +1,5 @@
 PORTNAME=	gitlab-fog-azure-rm
-PORTVERSION=	2.5.2
+PORTVERSION=	2.6.0
 CATEGORIES=	net rubygems
 MASTER_SITES=	RG
 
@@ -10,7 +10,8 @@ WWW=		https://gitlab.com/gitlab-org/gitlab-fog-azure-rm
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
-RUN_DEPENDS=	rubygem-base64>=0:converters/rubygem-base64 \
+RUN_DEPENDS=	rubygem-az-identity>=0.3<1:security/rubygem-az-identity \
+		rubygem-base64>=0:converters/rubygem-base64 \
 		rubygem-faraday-gitlab>=2.0<3:www/rubygem-faraday-gitlab \
 		rubygem-faraday-follow_redirects-gitlab>=0.5.0<0.6:www/rubygem-faraday-follow_redirects-gitlab \
 		rubygem-faraday-net_http_persistent-gitlab>=2.0<3:www/rubygem-faraday-net_http_persistent-gitlab \
