@@ -1,6 +1,6 @@
 PORTNAME=	flyctl
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.5.31
+DISTVERSION=	0.5.38
 CATEGORIES=	sysutils
 
 MAINTAINER=	owlandrews@protonmail.com
