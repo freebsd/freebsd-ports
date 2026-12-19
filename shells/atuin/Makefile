@@ -1,6 +1,6 @@
 PORTNAME=	atuin
 DISTVERSIONPREFIX=	v
-DISTVERSION=	18.28.0
+DISTVERSION=	18.29.0
 CATEGORIES=	shells
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -70,9 +70,10 @@ CARGO_CRATES=	adler2-2.0.1 \
 		bit-vec-0.6.3 \
 		bit-vec-0.10.1 \
 		bitflags-1.3.2 \
-		bitflags-2.13.0 \
+		bitflags-2.13.2 \
 		bitvec-1.1.1 \
 		blake2-0.10.6 \
+		blake3-1.8.9 \
 		block-buffer-0.10.4 \
 		block-buffer-0.12.1 \
 		block2-0.6.2 \
@@ -126,6 +127,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		const-oid-0.10.2 \
 		const_format-0.2.37 \
 		const_format_proc_macros-0.2.37 \
+		constant_time_eq-0.6.2 \
 		convert_case-0.10.0 \
 		core-foundation-0.10.1 \
 		core-foundation-sys-0.8.7 \
@@ -193,6 +195,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		either-1.16.0 \
 		encode_unicode-1.0.0 \
 		encoding_rs-0.8.35 \
+		endi-1.1.1 \
 		enum_dispatch-0.3.13 \
 		enumset-1.1.15 \
 		enumset_derive-0.15.1 \
@@ -309,7 +312,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		inout-0.1.4 \
 		inquire-0.9.4 \
 		instability-0.3.12 \
-		interim-0.2.1 \
+		interim-0.2.3 \
 		interval-heap-0.0.5 \
 		intl-memoizer-0.5.3 \
 		intl_pluralrules-7.0.2 \
@@ -438,6 +441,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		ordered-float-2.10.1 \
 		ordered-float-4.6.0 \
 		ordered-float-5.5.1 \
+		ordered-stream-0.2.0 \
 		os_pipe-1.2.3 \
 		outref-0.5.2 \
 		palette-0.7.7 \
@@ -492,7 +496,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		prost-build-0.14.3 \
 		prost-derive-0.14.6 \
 		prost-reflect-0.16.3 \
-		prost-types-0.14.3 \
+		prost-types-0.14.6 \
 		protox-0.9.1 \
 		protox-parse-0.9.0 \
 		pulldown-cmark-0.13.6 \
@@ -584,15 +588,16 @@ CARGO_CRATES=	adler2-2.0.1 \
 		self-replace-1.5.0 \
 		self_cell-1.3.0 \
 		semver-1.0.28 \
-		serde-1.0.229 \
+		serde-1.0.230 \
 		serde-value-0.7.0 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
 		serde_derive_internals-0.29.1 \
 		serde_ignored-0.1.14 \
 		serde_json-1.0.157 \
 		serde_path_to_error-0.1.20 \
 		serde_regex-1.2.0 \
+		serde_repr-0.1.21 \
 		serde_spanned-1.1.1 \
 		serde_urlencoded-0.7.1 \
 		serde_with-3.24.0 \
@@ -618,19 +623,20 @@ CARGO_CRATES=	adler2-2.0.1 \
 		skrifa-0.50.0 \
 		slab-0.4.12 \
 		smallvec-1.15.2 \
-		socket2-0.6.4 \
+		smolqlite-0.1.2 \
+		socket2-0.6.5 \
 		spin-0.9.9 \
 		spirv-0.4.0+sdk-1.4.341.0 \
 		spki-0.7.3 \
 		sql-builder-3.1.1 \
 		sqlite-wasm-rs-0.5.5 \
-		sqlx-0.9.0 \
-		sqlx-core-0.9.0 \
-		sqlx-macros-0.9.0 \
-		sqlx-macros-core-0.9.0 \
-		sqlx-mysql-0.9.0 \
-		sqlx-postgres-0.9.0 \
-		sqlx-sqlite-0.9.0 \
+		sqlx-0.9.1 \
+		sqlx-core-0.9.1 \
+		sqlx-macros-0.9.1 \
+		sqlx-macros-core-0.9.1 \
+		sqlx-mysql-0.9.1 \
+		sqlx-postgres-0.9.1 \
+		sqlx-sqlite-0.9.1 \
 		sse-stream-0.2.6 \
 		stable_deref_trait-1.2.1 \
 		static_assertions-1.1.0 \
@@ -716,6 +722,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		typeid-1.0.3 \
 		typenum-1.20.1 \
 		ucd-trie-0.1.7 \
+		uds_windows-1.2.1 \
 		unarray-0.1.4 \
 		unic-langid-0.9.6 \
 		unic-langid-impl-0.9.6 \
@@ -851,6 +858,10 @@ CARGO_CRATES=	adler2-2.0.1 \
 		yansi-1.0.1 \
 		yoke-0.8.3 \
 		yoke-derive-0.8.2 \
+		zbus-6.6.0 \
+		zbus_macros-6.6.0 \
+		zbus_utils-6.2.0 \
+		zcheapstr-1.4.0 \
 		zerocopy-0.8.52 \
 		zerocopy-derive-0.8.52 \
 		zerofrom-0.1.8 \
@@ -861,6 +872,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		zerovec-0.11.6 \
 		zerovec-derive-0.11.3 \
 		zmij-1.0.23 \
+		zruntime-0.2.4 \
 		zstd-0.14.3 \
 		zstd-safe-8.2.0 \
 		zstd-sys-2.1.2+zstd.1.5.7 \
