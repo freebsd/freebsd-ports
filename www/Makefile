@@ -1967,7 +1967,6 @@
     SUBDIR += py-inlinestyler
     SUBDIR += py-internetarchive
     SUBDIR += py-jh2
-    SUBDIR += py-jonpy
     SUBDIR += py-kiss-headers
     SUBDIR += py-klein
     SUBDIR += py-laces
