@@ -1,3 +1,91 @@
+  <vuln vid="afb2b866-fbaa-11f1-aff8-901b0edee044">
+    <topic>py-svglib -- Multiple security issues</topic>
+    <affects>
+    <package>
+      <name>py311-svglib</name>
+      <name>py312-svglib</name>
+      <name>py313-svglib</name>
+      <name>py313t-svglib</name>
+      <name>py314-svglib</name>
+      <name>py314t-svglib</name>
+      <name>py315-svglib</name>
+      <range><lt>2.6.0</lt></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Dinu Gherman reports:</p>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-vf8v-v7rp-6qj3">
+	<p>"SvgRenderer.get_clippath()" rebuilds the referenced
+	&lt;clipPath&gt; from scratch for every element that has a
+	clip-path="url(#id)". It merges the shapes with a loop whose cost is
+	quadratic in the number of shapes. Nothing caches the result, and none
+	of it is charged to the &lt;use&gt;/&lt;image&gt; budgets
+	("MAX_USE_EXPANSIONS", "MAX_USE_CLONED_ELEMENTS") that GHSA-555j,
+	GHSA-xpfm and GHSA-cmj4 introduced.  With N referencing elements and M
+	shapes in the clip path, the work grows as N × M², and "svg2rlg()" has
+	no other limit on it.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-v93r-jpv6-vqj6">
+	<p>"svglib.svg2rlg" uses O(n^2) CPU on an SVG with one path of many
+	subpaths. "convertPath" closes each unclosed subpath with
+	"list.insert", so N subpaths cost O(N^2). A ~512 KB SVG takes about
+	4.3 s.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-w5f3-g525-956m">
+	<p>svglib's "svg2rlg()" re-parses and re-samples a referenced
+	&lt;path&gt; for every &lt;textPath href="#id"&gt; element, with no
+	per-target cache and no charge against the "_UseExpansionCounter" work
+	budget. Many &lt;textPath&gt; elements pointing at one path definition
+	force O(N·M) CPU from a small SVG, an unauthenticated denial of service
+	under default configuration.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-66fq-8vj6-gw99">
+	<p>svglib 2.5.0 limits / expansion with "MAX_USE_EXPANSIONS" (10,000)
+	and "MAX_USE_CLONED_ELEMENTS" (20,000). The second limit charges each
+	clone only the number of elements ("_UseExpansionCounter.allow_clone",
+	svglib.py:1225). The size of attributes and text is never charged, so
+	one element with a large path d attribute referenced 10,000 times stays
+	inside both limits. This is a bypass of the GHSA-xpfm-fw4h-qxwv fix
+	(which counts elements, not size).</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-5xm8-gp64-c974">
+	<p>GHSA-h5r7-mh88-vjm4 restricted the decoder for images embedded as
+	"data:" URIs to PNG and JPEG ("DATA_URI_IMAGE_FORMATS"). An
+	&lt;image&gt; (or &lt;use&gt;) that refers to a raster file by a
+	relative path still reaches Pillow without a format restriction.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-3hwf-v7mg-hmhh">
+	<p>"svg2rlg()" gunzips .svgz files with no limit on decompressed size,
+	so a 41 KB attacker-supplied .svgz costs ~45 s CPU and ~1.35 GB RAM per
+	conversion (411x observed vs an equal-size uncompressed SVG); upload
+	quotas only bound the compressed bytes.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-rvww-476q-j8fq">
+	<p>The decompression-bomb guard in "svg2rlg" keys on the .svgz
+	extension and the gzip.GzipFile type, not on the actual content. A
+	gzip-compressed SVG supplied under any other name (for example
+	avatar.svg) falls through to "etree.parse", where libxml2 transparently
+	decompresses it with no size bound, so a small input exhausts
+	memory.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-vf8v-v7rp-6qj3</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-v93r-jpv6-vqj6</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-w5f3-g525-956m</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-66fq-8vj6-gw99</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-5xm8-gp64-c974</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-3hwf-v7mg-hmhh</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-rvww-476q-j8fq</url>
+    </references>
+    <dates>
+      <discovery>2026-12-16</discovery>
+      <entry>2026-12-19</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="94a94cc4-fad1-11f1-abde-8447094a420f">
     <topic>mod_php82 -- Multiple vulnerabilities</topic>
     <affects>
