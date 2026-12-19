@@ -1,6 +1,5 @@
 PORTNAME=	prometheus-client-mmap
-PORTVERSION=	1.6.1
-PORTREVISION=	3
+PORTVERSION=	1.8.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -13,7 +12,7 @@ LICENSE=	Apache-2.0
 RUN_DEPENDS=	rubygem-base6402>=0:converters/rubygem-base6402 \
 		rubygem-bigdecimal-gitlab>=0:math/rubygem-bigdecimal-gitlab \
 		rubygem-logger-gitlab>=0:devel/rubygem-logger-gitlab \
-		rubygem-rb_sys>=0.9.128<0.10:lang/rubygem-rb_sys
+		rubygem-rb_sys>=0.9.130<0.10:lang/rubygem-rb_sys
 
 USES=		cargo gem gmake llvm:build
 
@@ -28,7 +27,11 @@ CARGO_BUILD=	no
 CARGO_INSTALL=	no
 GEM_ENV+=	MAKE=gmake
 
-# update the crates file with: make cargo-crates > Makefile.crates
+# # update the crates file with:
+# make makesum
+# make clean extract
+# make cargo-crates > Makefile.crates
+# make makesum
 
 # The port installs files writeable
 # Is reported upstream: https://gitlab.com/gitlab-org/ruby/gems/prometheus-client-mmap/-/issues/60
