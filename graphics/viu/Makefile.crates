@@ -1,34 +1,20 @@
 CARGO_CRATES=	adler2-2.0.1 \
-		aligned-0.4.3 \
-		aligned-vec-0.6.4 \
 		ansi_colours-1.2.3 \
 		anstream-1.0.1 \
 		anstyle-1.0.15 \
 		anstyle-parse-1.0.1 \
 		anstyle-query-1.1.6 \
 		anstyle-wincon-3.0.12 \
-		anyhow-1.0.105 \
-		arbitrary-1.5.0 \
-		arg_enum_proc_macro-0.3.4 \
-		arrayvec-0.7.9 \
-		as-slice-0.2.1 \
 		autocfg-1.5.2 \
-		av-scenechange-0.14.1 \
-		av1-grain-0.2.5 \
-		avif-serialize-0.8.9 \
 		base64-0.23.1 \
 		bit_field-0.10.4 \
 		bitflags-2.13.2 \
-		bitstream-io-4.10.0 \
 		bitvec-1.1.1 \
 		block2-0.6.2 \
-		built-0.8.1 \
-		bumpalo-3.20.4 \
 		by_address-1.2.1 \
 		bytemuck-1.25.2 \
 		bytemuck_derive-1.12.1 \
 		byteorder-lite-0.1.0 \
-		cc-1.14.0 \
 		cfg-if-1.0.5 \
 		cfg_aliases-0.2.2 \
 		clap-4.6.10 \
@@ -38,64 +24,39 @@ CARGO_CRATES=	adler2-2.0.1 \
 		colorchoice-1.0.6 \
 		console-0.16.8 \
 		crc32fast-1.5.6 \
-		crossbeam-deque-0.8.8 \
-		crossbeam-epoch-0.9.21 \
-		crossbeam-utils-0.8.23 \
 		crossterm-0.29.0 \
 		crossterm_winapi-0.9.1 \
 		crunchy-0.2.4 \
 		ctrlc-3.5.4 \
 		dispatch2-0.3.1 \
 		document-features-0.2.12 \
-		either-1.19.0 \
 		encode_unicode-1.0.0 \
-		equator-0.4.2 \
-		equator-macro-0.4.2 \
 		errno-0.3.15 \
 		exr-1.74.3 \
 		fastrand-2.5.0 \
 		fax-0.2.7 \
 		fdeflate-0.3.7 \
-		find-msvc-tools-0.1.18 \
 		flate2-1.1.11 \
 		funty-2.0.0 \
-		getrandom-0.3.4 \
 		getrandom-0.4.4 \
 		gif-0.14.2 \
 		half-2.7.1 \
 		icy_sixel-0.7.0 \
 		image-0.25.10 \
 		image-webp-0.2.5 \
-		imgref-1.12.3 \
-		interpolate_name-0.2.4 \
 		is_terminal_polyfill-1.70.2 \
-		itertools-0.14.0 \
-		jobserver-0.1.36 \
 		lebe-0.5.3 \
 		libc-0.2.191 \
-		libfuzzer-sys-0.4.13 \
 		libm-0.2.16 \
 		linux-raw-sys-0.12.1 \
 		litrs-1.1.0 \
 		lock_api-0.4.14 \
-		log-0.4.35 \
-		loop9-0.1.5 \
-		maybe-rayon-0.1.1 \
-		memchr-2.8.4 \
 		miniz_oxide-0.8.9 \
 		miniz_oxide-0.9.1 \
 		moxcms-0.8.2 \
 		multiversion-0.8.1 \
 		multiversion-macros-0.8.1 \
-		new_debug_unreachable-1.0.6 \
 		nix-0.32.0 \
-		no_std_io2-0.9.4 \
-		nom-8.0.0 \
-		noop_proc_macro-0.3.0 \
-		num-bigint-0.4.8 \
-		num-derive-0.4.2 \
-		num-integer-0.1.47 \
-		num-rational-0.4.2 \
 		num-traits-0.2.19 \
 		objc2-0.6.5 \
 		objc2-encode-4.1.0 \
@@ -107,43 +68,26 @@ CARGO_CRATES=	adler2-2.0.1 \
 		palette_math-0.7.7 \
 		parking_lot-0.12.5 \
 		parking_lot_core-0.9.12 \
-		paste-1.0.15 \
-		pastey-0.1.1 \
 		png-0.18.1 \
-		ppv-lite86-0.2.21 \
 		proc-macro2-1.0.107 \
-		profiling-1.0.18 \
-		profiling-procmacros-1.0.18 \
 		pxfm-0.2.2 \
 		qoi-0.4.1 \
 		quantette-0.6.0 \
 		quick-error-2.0.1 \
 		quote-1.0.47 \
-		r-efi-5.3.0 \
 		r-efi-7.2.0 \
 		radium-0.7.0 \
-		rand-0.9.5 \
 		rand-0.10.5 \
-		rand_chacha-0.9.0 \
-		rand_core-0.9.5 \
 		rand_core-0.10.1 \
 		rand_xoshiro-0.8.2 \
-		rav1e-0.8.1 \
-		ravif-0.13.0 \
-		rayon-1.12.0 \
-		rayon-core-1.13.0 \
 		redox_syscall-0.5.18 \
 		ref-cast-1.0.27 \
 		ref-cast-impl-1.0.27 \
 		rgb-0.8.53 \
 		rustix-1.1.6 \
-		rustversion-1.0.23 \
 		scopeguard-1.2.0 \
-		shlex-2.0.1 \
 		simd-adler32-0.3.10 \
-		simd_helpers-0.1.1 \
 		smallvec-1.16.6 \
-		stable_deref_trait-1.2.1 \
 		strsim-0.11.1 \
 		syn-2.0.119 \
 		syn-3.0.10 \
@@ -156,13 +100,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		tiff-0.11.3 \
 		unicode-ident-1.0.27 \
 		utf8parse-0.2.2 \
-		v_frame-0.3.9 \
-		viuer-0.12.0 \
-		wasip2-1.0.4+wasi-0.2.12 \
-		wasm-bindgen-0.2.130 \
-		wasm-bindgen-macro-0.2.130 \
-		wasm-bindgen-macro-support-0.2.130 \
-		wasm-bindgen-shared-0.2.130 \
+		viuer-0.14.0 \
 		weezl-0.1.12 \
 		wide-1.8.0 \
 		winapi-0.3.9 \
@@ -173,9 +111,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		windows-link-0.101.0 \
 		windows-sys-0.61.2 \
 		windows-sys-0.101.0 \
-		wit-bindgen-0.57.1 \
 		wyz-0.5.1 \
-		y4m-0.8.0 \
 		zerocopy-0.8.66 \
 		zerocopy-derive-0.8.66 \
 		zlib-rs-0.6.10 \
