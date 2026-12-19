@@ -1,6 +1,6 @@
 PORTNAME=	immich
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.4.3
+DISTVERSION=	4.0.0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/joneum/FreeBSD-Immich/releases/download/v${BUILDKIT_VERSION}/:buildkit
 DISTFILES=	immich-freebsd-buildkit-${BUILDKIT_VERSION}${EXTRACT_SUFX}:buildkit
@@ -15,16 +15,15 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 ONLY_FOR_ARCHS=	amd64
 ONLY_FOR_ARCHS_REASON=	rolldown provides no FreeBSD/arm64 binding
 
-BUILD_DEPENDS=	${LOCALBASE}/bin/npm:www/npm-node22
-LIB_DEPENDS=	libheif.so:graphics/libheif \
-		libraw.so:graphics/libraw \
-		libvips.so:graphics/vips
+BUILD_DEPENDS=	${LOCALBASE}/bin/npm:www/npm-node26 \
+		nasm:devel/nasm
+LIB_DEPENDS=	libvips.so:graphics/vips
 RUN_DEPENDS=	${LOCALBASE}/bin/gzip:archivers/gzip \
 		exiftool:graphics/p5-Image-ExifTool \
 		${LOCALBASE}/bin/jellyfin-ffmpeg8:multimedia/jellyfin-ffmpeg
 
-USES=		cpe gettext-runtime gmake gnome nodejs:22,build,run pgsql:14+ \
-		pkgconfig python:build
+USES=		cargo cpe gettext-runtime gmake gnome nodejs:26,build,run \
+		pgsql:14+ pkgconfig python:build
 CPE_VENDOR=	futo
 WANT_PGSQL=	client
 
@@ -32,6 +31,9 @@ USE_GNOME=	glib20
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	immich-app
+GH_TUPLE=	immich-app:walkrs:walkrs-v${WALKRS_VERSION}:walkrs
+
+CARGO_SRC_SUBDIR=	native
 
 USE_RC_SUBR=	immich_server
 
@@ -46,7 +48,11 @@ USE_RC_SUBR=	immich_server
 BUILDKIT=	${WRKDIR}/immich-freebsd-buildkit-${BUILDKIT_VERSION}
 BUILDKIT_VERSION=	${DISTVERSION}
 PNPM=		${WRKDIR}/pnpm-prefix/pnpm
-PNPM_VERSION=	12.15.0
+PNPM_VERSION=	12.26.0
+NATIVE_CORE=	@immich+native-core@file+native+crates+native_core_node
+WALKRS_VERSION=	0.0.17
+WALKRS_WRKSRC=	${WRKDIR}/walkrs-walkrs-v${WALKRS_VERSION}
+WALKRS_DIST=	${WWWDIR}/server/node_modules/.pnpm/@immich+walkrs@${WALKRS_VERSION}/node_modules/@immich/walkrs/dist
 PLUGIN_SDK=	@immich+plugin-sdk@file+packages+plugin-sdk
 
 MAKE_ENV=	CI=1 \
@@ -61,7 +67,8 @@ MAKE_ENV=	CI=1 \
 
 SUB_FILES=	immich-admin pkg-message
 SUB_LIST=	NODE=${LOCALBASE}/bin/node
-PLIST_SUB=	NODE_ARCH=${ARCH:S/aarch64/arm64/:S/amd64/x64/}
+NODE_ARCH=	${ARCH:S/aarch64/arm64/:S/amd64/x64/}
+PLIST_SUB=	NODE_ARCH=${NODE_ARCH}
 
 USERS=		immich
 GROUPS=		immich
@@ -69,6 +76,8 @@ GROUPS=		immich
 post-patch:
 	@${REINPLACE_CMD} -e 's|/usr/lib/postgresql/[^/]*/bin/|${LOCALBASE}/bin/|' \
 		${WRKSRC}/server/src/services/database-backup.service.ts
+	@cd ${WALKRS_WRKSRC} && ${PATCH} -s -p0 \
+		< ${FILESDIR}/extra-patch-walkrs-src_walk__ordered.rs
 
 pre-build:
 	@${MKDIR} ${WRKDIR}/pnpm-prefix
@@ -85,6 +94,12 @@ do-build:
 	done
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} \
 		${PNPM} rebuild --offline
+	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${CARGO_ENV} \
+		${PNPM} --filter @immich/native-core build
+	@${MKDIR} ${WALKRS_WRKSRC}/.cargo
+	@${CP} ${CARGO_DOT_DIR}/config.toml ${WALKRS_WRKSRC}/.cargo/
+	cd ${WALKRS_WRKSRC} && ${SETENV} ${MAKE_ENV} ${CARGO_ENV} \
+		${CARGO} build --release --offline
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} \
 		${PNPM} --filter @immich/plugin-sdk --filter @immich/sdk \
 		--filter immich build
@@ -93,10 +108,6 @@ do-build:
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} \
 		${PNPM} --store-dir ${BUILDKIT}/pnpm-store --filter immich \
 		--prod --no-optional deploy ${WRKDIR}/server-pruned
-	@for d in ${WRKDIR}/server-pruned/node_modules/.pnpm/sharp@*/node_modules/sharp; do \
-		(cd $$d && ${SETENV} ${MAKE_ENV} ${LOCALBASE}/bin/node install/build.js) \
-		|| exit 1; \
-	done
 
 do-install:
 	${INSTALL_SCRIPT} ${WRKDIR}/immich-admin ${STAGEDIR}${PREFIX}/bin/
@@ -132,6 +143,15 @@ post-install:
 	@${PRINTF} '#!/bin/sh\nexec ${PREFIX}/bin/immich-admin "$$@"\n' \
 		> ${STAGEDIR}${WWWDIR}/server/bin/immich-admin
 	@cd ${STAGEDIR}${WWWDIR}/server/node_modules && \
+		old=$$(cd .pnpm && ${ECHO_CMD} @immich+native-core@file++++*) && \
+		${MV} .pnpm/$${old} .pnpm/${NATIVE_CORE} && \
+		${LN} -shf ../.pnpm/${NATIVE_CORE}/node_modules/@immich/native-core \
+			@immich/native-core && \
+		if ${TEST} -f .package-map.json; then \
+			${SED} -i "" -e "s,$${old},${NATIVE_CORE},g" \
+				.package-map.json; \
+		fi
+	@cd ${STAGEDIR}${WWWDIR}/server/node_modules && \
 		old=$$(cd .pnpm && ${ECHO_CMD} @immich+plugin-sdk@file++++*) && \
 		${MV} .pnpm/$${old} .pnpm/${PLUGIN_SDK} && \
 		${LN} -shf ../.pnpm/${PLUGIN_SDK}/node_modules/@immich/plugin-sdk \
@@ -142,6 +162,11 @@ post-install:
 				-e "s,${WRKDIR}/server-pruned,${WWWDIR}/server,g" \
 				$$f; \
 		done
+	@${RM} ${STAGEDIR}${WALKRS_DIST}/walkrs.darwin-arm64.node \
+		${STAGEDIR}${WALKRS_DIST}/walkrs.linux-arm64-gnu.node \
+		${STAGEDIR}${WALKRS_DIST}/walkrs.linux-x64-gnu.node
+	${INSTALL_LIB} ${CARGO_TARGET_DIR}/release/libwalkrs.so \
+		${STAGEDIR}${WALKRS_DIST}/walkrs.freebsd-${NODE_ARCH}.node
 	@cd ${STAGEDIR}${PREFIX} && ${FIND} ${WWWDIR_REL}/build-data/www/_app/immutable \
 		-type f | ${SORT} >> ${TMPPLIST}
 
