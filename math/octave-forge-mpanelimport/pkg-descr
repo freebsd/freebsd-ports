@@ -1,0 +1,14 @@
+The octave-forge package is the result of The GNU Octave Repository project,
+which is intended to be a central location for custom scripts, functions and
+extensions for GNU Octave. contains the source for all the functions plus
+build and install scripts.
+
+This is mpanelimport.
+
+ Import of time series and panel data from non-trivial files: reads an Excel
+sheet, a delimited text file or a Stata dataset whose layout the usual readers
+do not turn into a panel (titles and notes around the data, periods in the
+header or in a column, two-row headers, missing-value codes, thousands
+separators and decimal commas, IMF WEO exports, SDMX files) and returns one row
+per unit and period. Octave version of the Stata command xtimportu 2.0.2; needs
+no other package and no Java.
