@@ -11,6 +11,12 @@ CATEGORIES=	www devel
 #https://gitlab.com/gitlab-org/gitlab/-/merge_requests/153560.patch
 #PATCH_SITES=	https://gitlab.com/gitlab-org/gitlab/-/merge_requests/
 #PATCHFILES+=	153560.patch:-p1 # https://gitlab.com/gitlab-org/gitlab/-/merge_requests/153560
+# On FreeBSD the sass-embedded npm package has no platform binary: its
+# child process dies at spawn and sass-loader gets EPIPE. Force the
+# pure-JS dart-sass implementation in both rspack sass rules
+# (config/rspack/loader_rules.js + config/rspack/stylesheets.mjs,
+# identical in the foss and ee tarballs). Applied automatically from
+# files/patch-* - no distinfo entry needed.
 
 MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Web GUI for managing git repositories
@@ -347,7 +353,8 @@ MY_DEPENDS=	gitaly>=${GITLAB_VERSION}:devel/gitaly \
 	rubygem-freezolite>=0.6<1:devel/rubygem-freezolite
 
 BUILD_DEPENDS=	gem:devel/ruby-gems \
-	${MY_DEPENDS}
+	${MY_DEPENDS} \
+	rspack-binding=${RSPACK_VERSION}:www/rspack-binding
 
 RUN_DEPENDS=	gmake>=4.4.1:devel/gmake \
 	${MY_DEPENDS}
@@ -370,6 +377,11 @@ GL_PROJECT=	gitlab-foss
 # The release file ships inside the yarn-offline-cache distfile, so the build
 # needs no corepack and no network access.
 YARN_VERSION= 4.18.1
+
+# @rspack/binding version pinned by the flavor's package.json. The native
+# FreeBSD binding (www/rspack-binding) is ABI-coupled to @rspack/core, so
+# this must match it exactly - bump both when package.json moves.
+RSPACK_VERSION= 2.3.4
 
 # Yarn offline cache distfile: yarn ${YARN_VERSION} release, the project-local
 # .yarn/cache mirror and a yarn.lock/.yarnrc.yml regenerated for the patched
@@ -496,10 +508,24 @@ do-install:
 	(cd ${WRKSRC} && PATH=${WRKDIR}/yarnbin:${PATH} \
 	    YARN_ENABLE_NETWORK=0 YARN_ENABLE_GLOBAL_CACHE=0 \
 	    yarn install --immutable)
+	# @rspack/binding ships no native FreeBSD binary, so without this npm
+	# falls back to @rspack/binding-wasm32-wasi: its allocator is linked
+	# with a fixed 2 GiB pool (memory.grow disabled at link time) and the
+	# ee module graph does not fit under that cap (ce does). Drop the
+	# native binding from www/rspack-binding into the exact path that
+	# binding.js probes first.
+	${CP} ${LOCALBASE}/lib/node_modules/@rspack/binding/rspack.freebsd-x64.node \
+		${WRKSRC}/node_modules/@rspack/binding/
+	# FreeBSD's rtld gives dynamically loaded modules a small fixed static
+	# TLS pool (ld_static_tls_extra); the native rspack .node (a Rust cdylib
+	# with thread_locals) exceeds the default and fails to dlopen with
+	# "No space available for static Thread Local Storage" without it.
+	# Exported so the rake task's yarn -> node children inherit it.
 	# PATH must be assigned LAST: ${WRK_ENV} carries its own PATH which
 	# would otherwise shadow the yarn shim (global yarn 1 wins, and the
 	# packageManager field rejects it).
-	(cd ${WRKSRC} && RAILS_ENV=production NODE_ENV=production ${WRK_ENV} ${GEM_ENV} \
+	(cd ${WRKSRC} && RAILS_ENV=production NODE_ENV=production LD_STATIC_TLS_EXTRA=65536 \
+	    ${WRK_ENV} ${GEM_ENV} \
 	    PATH=${WRKDIR}/yarnbin:${PATH} \
 	    bundle exec rake gitlab:assets:compile)
 	# Ship the hash of the compiled assets: its only consumer is a MANUAL

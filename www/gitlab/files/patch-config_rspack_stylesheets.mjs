@@ -1,18 +1,22 @@
---- config/rspack/stylesheets.mjs.orig	2026-12-16 05:29:52 UTC
+--- config/rspack/stylesheets.mjs.orig	2026-12-20 17:48:40 UTC
 +++ config/rspack/stylesheets.mjs
-@@ -8,6 +8,7 @@ import { LIGHTNINGCSS_OPTIONS, STYLESHEET_QUERY, STYLE
- import tailwindConfig from '../tailwind.config.js';
- import { IS_EE, IS_JH, ROOT_PATH } from '../webpack.constants.js';
- import { LIGHTNINGCSS_OPTIONS, STYLESHEET_QUERY, STYLESHEET_QUERY_RE } from './loader_rules.js';
+@@ -1,5 +1,5 @@ import path from 'node:path';
+ import path from 'node:path';
+-import { Logger } from 'sass';
 +import * as sass from 'sass';
- 
- const ENTRY_PREFIX = 'styles/';
- 
-@@ -67,6 +68,7 @@ function buildStylesheetRules({ sourceMap }) {
-         {
+ import tailwindcss from 'tailwindcss/lib/plugin.js';
+ import {
+   resolveCompilationTargetsForVite,
+@@ -68,10 +68,11 @@ function buildStylesheetRules({ sourceMap }) {
            loader: 'sass-loader',
            options: {
-+            implementation: sass,
              api: 'modern-compiler',
++            implementation: sass,
              sourceMap,
              sassOptions: {
+               loadPaths: resolveLoadPaths(),
+-              logger: Logger.silent,
++              logger: sass.Logger.silent,
+             },
+           },
+         },
