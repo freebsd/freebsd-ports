@@ -1,3 +1,3 @@
-TIMESTAMP = 1797346737
-SHA256 (uv_build-0.13.15.tar.gz) = b847b769e79dc313110a8256a01eec134cab90bac1d96be6932a8a8077ed26d5
-SIZE (uv_build-0.13.15.tar.gz) = 481977
+TIMESTAMP = 1797730508
+SHA256 (uv_build-0.14.0.tar.gz) = 7dde1268624cdb440aee5c56b601527db31c85eb5b8fd58de68fa80d75121c61
+SIZE (uv_build-0.14.0.tar.gz) = 480714
