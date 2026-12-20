@@ -630,6 +630,7 @@
     SUBDIR += octave-forge-linear-algebra
     SUBDIR += octave-forge-llms
     SUBDIR += octave-forge-lssa
+    SUBDIR += octave-forge-ltcodes
     SUBDIR += octave-forge-ltfat
     SUBDIR += octave-forge-mapping
     SUBDIR += octave-forge-matgeom
