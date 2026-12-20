@@ -1,9 +1,8 @@
 PORTNAME=	gmsh
-DISTVERSION=	5.0.0-git
-PORTREVISION=	2
+DISTVERSION=	5.0.0
 CATEGORIES=	cad
-MASTER_SITES=	LOCAL/thierry
-DISTNAME=	${PORTNAME}-master-23c47b0e6a91f2f67afcbe3bf9ad1b5c253e96e2
+MASTER_SITES=	https://gmsh.info/src/
+DISTNAME=	${PORTNAME}-${PORTVERSION}-source
 DIST_SUBDIR=	gmsh
 
 MAINTAINER=	thierry@FreeBSD.org
@@ -15,39 +14,49 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS=	getdp:science/getdp \
 		gmm++>0:math/gmm++
-LIB_DEPENDS=	libfltk.so:x11-toolkits/fltk \
+LIB_DEPENDS=	libalglib.so:math/alglib \
+		libavformat.so:multimedia/ffmpeg \
+		libdbus-1.so:devel/dbus \
+		libdecor-0.so:x11-toolkits/libdecor \
+		libfltk.so:x11-toolkits/fltk \
 		libfontconfig.so:x11-fonts/fontconfig \
+		libfreetype.so:print/freetype2 \
 		libgmp.so:math/gmp \
-		libmmg.so:science/mmg \
-		libmetis.so:math/metis \
+		libharfbuzz.so:print/harfbuzz \
 		libhdf5.so:science/hdf5 \
+		libmetis.so:math/metis \
+		libmmg.so:science/mmg \
 		libpng.so:graphics/png \
 		libsz.so:science/libaec \
-		libmathex.so:math/mathex \
-		libalglib.so:math/alglib \
-		libvoro++.so:science/voro++ \
-		libfreetype.so:print/freetype2 \
 		libtinyxml2.so:textproc/tinyxml2 \
+		libvoro++.so:science/voro++ \
+		libwayland-client.so:graphics/wayland \
+		libwayland-cursor.so:graphics/wayland \
+		libwayland-egl.so:graphics/wayland \
+		libxkbcommon.so:x11/libxkbcommon \
 		${LIB_DEPENDS_${ARCH}}
 RUN_DEPENDS=	getdp:science/getdp
 
-USES=		bison compiler:c++17-lang cmake:testing eigen:3 fortran gl	\
-		jpeg localbase tar:tgz xorg
+USES=		bison compiler:c++17-lang cmake:testing eigen:3 fortran	\
+		gettext-runtime gl gnome jpeg localbase tar:tgz xorg
+
+USE_GL=		gl glu
+USE_GNOME=	glib20 pango
+USE_XORG=	ice sm x11 xcursor xext xinerama xfixes xft xrender
+USE_LDCONFIG=	yes
+
+# GMSH is no more compatible with math/mathex
+CONFLICTS_BUILD=	mathex-0.3.*
 
 #USE_GITLAB=	yes
 #GL_SITE=	https://gitlab.onelab.info/gmsh/gmsh
 #GL_TAGNAME=	23c47b0e6a91f2f67afcbe3bf9ad1b5c253e96e2
-WRKSRC=		${WRKDIR}/gmsh-master
 
 # Only for 64 bits ARCHs
 LIB_DEPENDS_aarch64=	libmesquite.so:math/mesquite
 LIB_DEPENDS_amd64=	libmesquite.so:math/mesquite
 LIB_DEPENDS_powerpc64=	libmesquite.so:math/mesquite
 LIB_DEPENDS_powerpc64le=libmesquite.so:math/mesquite
-
-USE_GL=		gl glu
-USE_XORG=	ice sm x11 xcursor xext xinerama xfixes xft xrender
-USE_LDCONFIG=	yes
 
 CMAKE_ON=	ENABLE_BUILD_DYNAMIC	\
 		ENABLE_BUILD_SHARED	\
