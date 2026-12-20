@@ -52,7 +52,7 @@ DOTNET_ENV=	DOTNET_CLI_HOME=/tmp
 
 #json files must be replaced every time DISTVERSION is updated
 PREFETCH_TIMESTAMP=	61171200
-DOTNET_RUNTIME=		${OPSYS:tl}.${OSREL:R}-${ARCH:S|amd64|x64|:C|aarch64|arm64|}
+DOTNET_RUNTIME=		${OPSYS:tl}.${OSREL:R}-${ARCH:S|amd64|x64|:C|aarch64|arm64|:S|powerpc64le|ppc64le|}
 
 .include "nuget.mk"
 
@@ -66,11 +66,19 @@ DISTFILES+=		${FILE_AMD64}:prefetch ${FILE_ARM64}:prefetch
 
 .include <bsd.port.options.mk>
 
-.if ${ARCH} == amd64
+# The web UI build runs no native node module, so powerpc64le can use the
+# amd64 tarball.
+.if ${ARCH} == amd64 || ${ARCH} == powerpc64le
 EXTRACT_ONLY+=		${FILE_AMD64}
 .elif ${ARCH} == aarch64
 EXTRACT_ONLY+=		${FILE_ARM64}
 MAKE_ENV+=		NODE_OPTIONS="--max-old-space-size=3072"
+.endif
+
+.if ${ARCH} == powerpc64le
+PLIST_SUB+=		CORECLR="@comment " MONO=
+.else
+PLIST_SUB+=		CORECLR= MONO="@comment "
 .endif
 
 # We need NODEJS_VERSION to be expanded before assigning it
