@@ -1,0 +1,23 @@
+--- configure.orig	2026-12-19 19:37:28 UTC
++++ configure
+@@ -25700,9 +25700,9 @@ HDF5 support is being disabled (equivalent to --with-h
+         with_hdf5="no"
+         with_hdf5_fortran="no"
+     else
+-                HDF5_SHOW=$(eval $H5CC -show)
++                HDF5_SHOW=$(pkg-config --cflags --libs hdf5)
+ 
+-                HDF5_CC=$(eval $H5CC -show | head -n 1 | $AWK '{print $1}')
++                HDF5_CC=$CC
+         if test "$HDF5_CC" = "ccache"; then
+             HDF5_CC=$(eval $H5CC -show | head -n 1 | $AWK '{print $2}')
+         fi
+@@ -25856,7 +25856,7 @@ printf "%s\n" "$H5FC" >&6; }
+             with_hdf5_fortran="yes"
+ 
+ 
+-                        for arg in `$H5FC -show`
++                        for arg in $(pkg-config --cflags --libs hdf5_fortran) 
+             do
+               case "$arg" in #(
+                 -I*) echo $HDF5_FFLAGS | $GREP -e "$arg" >/dev/null \
