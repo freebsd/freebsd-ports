@@ -1,5 +1,5 @@
 PORTNAME=	tesseract
-PORTVERSION=	5.5.5
+PORTVERSION=	5.5.6
 CATEGORIES=	graphics
 
 MAINTAINER=	pkubaj@FreeBSD.org
@@ -64,6 +64,7 @@ post-install-DOCS-on:
 	cd ${WRKSRC} && ${INSTALL_DATA} ${PORTDOCS} ${STAGEDIR}${DOCSDIR}
 
 post-install-TOOLS-on:
-	@cd ${WRKSRC} && ${MAKE} DESTDIR=${STAGEDIR} training-install
+	@cd ${WRKSRC} && ${MAKE} DESTDIR=${STAGEDIR} \
+		INSTALL_STRIP_FLAG=${STRIP} training-install
 
 .include <bsd.port.mk>
