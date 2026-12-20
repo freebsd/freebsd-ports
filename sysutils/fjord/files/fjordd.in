@@ -3,8 +3,12 @@
 # FJORD Daemon
 
 # PROVIDE: fjordd
-# REQUIRE: LOGIN podman_service appjail
+# REQUIRE: LOGIN
 # KEYWORD: shutdown
+#
+# Do not REQUIRE podman_service or appjail statically: single-engine hosts
+# (Podman-only or AppJail-only) would emit rcorder "has no providers" warnings.
+# fjordd waits for whichever engine is installed during boot settle.
 
 # Enable in /etc/rc.conf:
 #   fjordd_enable="YES"
