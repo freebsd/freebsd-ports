@@ -1,3 +1,44 @@
+  <vuln vid="17763230-fc75-11f1-8edf-91bfb7c7d8a0">
+    <topic>Forgejo Runner -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>forgejo-act_runner</name>
+	<range><lt>13.3.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Forgejo Runner pull requests report:</p>
+	<blockquote cite="https://code.forgejo.org/forgejo/runner/pulls/1793">
+	  <p>A reusable workflow (workflow_call) triggered by a pull
+	    request can write cache entries that later trusted runs
+	    restore.</p>
+	</blockquote>
+	<blockquote cite="https://code.forgejo.org/forgejo/runner/pulls/1825">
+	  <p>Currently Forgejo Runner creates scripts for a step's run:...
+	    in a filename based upon the step's id. This value isn't
+	    sanitized at all, which allows it to contain path traversal
+	    elements.</p>
+	</blockquote>
+	<blockquote cite="https://code.forgejo.org/forgejo/runner/pulls/1824">
+	  <p>Prevents a stack overflow in actionlint expression parsing
+	    which can be exploited to affect availability.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://code.forgejo.org/forgejo/runner/pulls/1793</url>
+      <url>https://code.forgejo.org/forgejo/runner/pulls/1825</url>
+      <url>https://code.forgejo.org/forgejo/runner/pulls/1824</url>
+      <url>https://code.forgejo.org/forgejo/runner/releases/tag/v13.2.2</url>
+      <url>https://code.forgejo.org/forgejo/runner/releases/tag/v13.3.0</url>
+    </references>
+    <dates>
+      <discovery>2026-11-11</discovery>
+      <entry>2026-12-21</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="349116ae-fd25-11f1-abde-8447094a420f">
     <topic>Vaultwarden -- Multiple vulnerabilities</topic>
     <affects>
