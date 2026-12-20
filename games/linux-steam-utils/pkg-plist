@@ -6,6 +6,7 @@ steam-utils/bin/.utils.rb
 steam-utils/bin/lsu-bootstrap
 steam-utils/bin/lsu-freebsd-to-linux-env
 steam-utils/bin/lsu-kill
+steam-utils/bin/lsu-launcher-service
 steam-utils/bin/lsu-mount-runtime
 steam-utils/bin/lsu-patch-steam
 steam-utils/bin/lsu-run-in-chroot
@@ -25,6 +26,8 @@ steam-utils/lib32/protonfix.so
 steam-utils/lib32/shmfix.so
 steam-utils/lib32/steam/steamfix.so
 steam-utils/lib64/dummy-uvm.so
+steam-utils/lib64/fakenm/libnm-glib.so.4
+steam-utils/lib64/fakenm/libnm.so.0
 steam-utils/lib64/fakepulse/libpulse.so.0
 steam-utils/lib64/fakeudev/libudev.so.0
 steam-utils/lib64/fakeudev/libudev.so.1
@@ -32,7 +35,10 @@ steam-utils/lib64/noepollexcl.so
 steam-utils/lib64/pathfix.so
 steam-utils/lib64/protonfix.so
 steam-utils/lib64/shmfix.so
+steam-utils/lib64/steam/steamfix.so
 steam-utils/lib64/webfix.so
+steam-utils/lxbin-chroot/lsof
+steam-utils/lxbin-chroot/steam-runtime-launch-client
 steam-utils/lxbin/curl-config
 steam-utils/lxbin/dbus-launch
 steam-utils/lxbin/file
@@ -43,6 +49,8 @@ steam-utils/lxbin/lspci
 steam-utils/lxbin/lsu-bwrap-stub
 steam-utils/lxbin/lsu-bwrap-stub.rb
 steam-utils/lxbin/lsu-linux-to-freebsd-env
+steam-utils/lxbin/lsu-steam-client-chroot
+steam-utils/lxbin/lsu-steam-client-chroot.rb
 steam-utils/lxbin/lsu-webhelper-chroot
 steam-utils/lxbin/lsu-webhelper-chroot.rb
 steam-utils/lxbin/tar
@@ -55,10 +63,18 @@ steam-utils/tools/LSU_FreeBSD_Wine/patch-dt_init.rb
 steam-utils/tools/LSU_FreeBSD_Wine/run.rb
 steam-utils/tools/LSU_FreeBSD_Wine/run.sh
 steam-utils/tools/LSU_FreeBSD_Wine/toolmanifest.vdf
+steam-utils/tools/LSU_Proton_11_chroot/compatibilitytool.vdf
+steam-utils/tools/LSU_Proton_11_chroot/run.rb
+steam-utils/tools/LSU_Proton_11_chroot/run.sh
+steam-utils/tools/LSU_Proton_11_chroot/toolmanifest.vdf
 steam-utils/tools/LSU_Proton_8_chroot/compatibilitytool.vdf
 steam-utils/tools/LSU_Proton_8_chroot/run.rb
 steam-utils/tools/LSU_Proton_8_chroot/run.sh
 steam-utils/tools/LSU_Proton_8_chroot/toolmanifest.vdf
+steam-utils/tools/LSU_SLR_4_chroot/compatibilitytool.vdf
+steam-utils/tools/LSU_SLR_4_chroot/run.rb
+steam-utils/tools/LSU_SLR_4_chroot/run.sh
+steam-utils/tools/LSU_SLR_4_chroot/toolmanifest.vdf
 steam-utils/tools/LSU_Scout_chroot/compatibilitytool.vdf
 steam-utils/tools/LSU_Scout_chroot/run.rb
 steam-utils/tools/LSU_Scout_chroot/run.sh

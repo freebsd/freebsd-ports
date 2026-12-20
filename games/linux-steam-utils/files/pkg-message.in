@@ -28,11 +28,15 @@ For the list of tested Linux games see https://github.com/shkhln/linuxulator-ste
 Native Proton setup (optional, semi-experimental):
 
 1. Run `sudo pkg install wine-proton libc6-shim python3`.
-2. Run `%%LOCALBASE%%/wine-proton/bin/pkg32.sh install wine-proton mesa-dri`.
-3. In Steam install the matching Proton version (appid 2348590 for 8.0, 2805730 for 9.0, etc).
+2. In Steam install the matching Proton version (appid 2348590 for 8.0, 2805730 for 9.0, etc).
 
 To enable it right click a game title in Steam, click Properties,
 click Compatibility, select "FreeBSD Wine (emulators/wine-proton)".
+
+Additional library folder:
+Library folder outside of the steam user must be declared before running steam, this can be done with the following variable:
+
+`STEAM_COMPAT_MOUNTS=/some/mountpoint:/some/other/mountpoint steam`
 EOM
 }
 ]

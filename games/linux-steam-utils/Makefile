@@ -1,5 +1,5 @@
 PORTNAME=	steam-utils
-DISTVERSION=	20260923
+DISTVERSION=	20261227
 CATEGORIES=	games linux
 PKGNAMEPREFIX=	linux-
 
@@ -22,7 +22,7 @@ USES=		linux ruby:run
 USE_GITHUB=	yes
 GH_ACCOUNT=	shkhln
 GH_PROJECT=	linuxulator-steam-utils
-GH_TAGNAME=	9cfe804
+GH_TAGNAME=	d5d671a
 
 USE_LINUX=	alsa-plugins-oss dbuslibs devtools:build dri gtk2 nss
 
