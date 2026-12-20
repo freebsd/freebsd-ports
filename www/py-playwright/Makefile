@@ -1,6 +1,7 @@
 PORTNAME=	playwright
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.58.0
+PORTREVISION=	2
 CATEGORIES=	www python
 #MASTER_SITES=	PYPI # no tarball
 MASTER_SITES+=	https://cdn.playwright.dev/builds/driver/:driver # zip archive with JS scripts called "driver" are bundled with the Python module
@@ -34,7 +35,7 @@ LINUX_DEPENDS=	linux-${LINUX_BASE}-alsa-lib>0:audio/linux-${LINUX_BASE}-alsa-lib
 		linux-${LINUX_BASE}-pango>0:x11-toolkits/linux-${LINUX_BASE}-pango
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}greenlet>=3.1.1:devel/py-greenlet@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pyee>=13:devel/py-pyee@${PY_FLAVOR}
-RUN_DEPENDS+=	node24>0:www/node24 \
+RUN_DEPENDS+=	node26>0:www/node26 \
 		${LINUX_DEPENDS}
 
 USES=		cpe linux:rl9 python
@@ -82,6 +83,13 @@ post-install:
 	@${REINPLACE_CMD} \
 		-i '' -e 's/process.env.PLAYWRIGHT_HOST_PLATFORM_OVERRIDE/"ubuntu24.04-${XARCH}"/' \
 		${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/playwright/driver/package/lib/server/utils/hostPlatform.js
+	# Use system unzip instead of bundled extract-zip; the bundled JS hangs during
+	# extraction under Node.js 26 on FreeBSD because of a stream/pipeline interaction
+	# in the oopDownload child process.
+	@${REINPLACE_CMD} -i '' \
+		-e 's|var import_zipBundle = require("../../zipBundle");|var import_child_process = require("child_process");|' \
+		-e 's|await (0, import_zipBundle.extract)(options.zipPath, { dir: options.browserDirectory });|(0, import_child_process.execFileSync)("unzip", ["-q", "-o", options.zipPath, "-d", options.browserDirectory]);|' \
+		${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/playwright/driver/package/lib/server/registry/oopDownloadBrowserMain.js
 
 do-test:
 	@${SETENV} ${TEST_ENV} ${STAGEDIR}${PREFIX}/bin/playwright install
