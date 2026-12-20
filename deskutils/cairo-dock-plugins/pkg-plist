@@ -18,7 +18,7 @@ lib/cairo-dock/libcd-Screenshot.so
 lib/cairo-dock/libcd-Toons.so
 %%XGAMMA%%lib/cairo-dock/libcd-Xgamma.so
 lib/cairo-dock/libcd-clock.so
-lib/cairo-dock/libcd_de-integration.so
+%%DE_INTEGRATION%%lib/cairo-dock/libcd_de-integration.so
 lib/cairo-dock/libcd-desklet-rendering.so
 lib/cairo-dock/libcd-dialog-rendering.so
 lib/cairo-dock/libcd-dnd2share.so
@@ -49,8 +49,6 @@ lib/cairo-dock/libcd-terminal.so
 lib/cairo-dock/libcd-tomboy.so
 lib/cairo-dock/libcd-weather.so
 lib/cairo-dock/libcd-wifi.so
-%%GNOME_INTEGRATION%%lib/cairo-dock/libcd_gnome-integration.so
-%%XFCE_INTEGRATION%%lib/cairo-dock/libcd_xfce-integration.so
 %%DATADIR%%/gauges/Battery-Mono/0.svg
 %%DATADIR%%/gauges/Battery-Mono/1.svg
 %%DATADIR%%/gauges/Battery-Mono/2.svg
@@ -244,8 +242,8 @@ lib/cairo-dock/libcd-wifi.so
 %%DATADIR%%/plug-ins/clock/themes/default/clock-second-hand.svg
 %%DATADIR%%/plug-ins/clock/themes/default/readme
 %%DATADIR%%/plug-ins/clock/themes/default/theme.conf
-%%DATADIR%%/plug-ins/de-integration/de_integration.conf
-%%DATADIR%%/plug-ins/de-integration/icon.png
+%%DE_INTEGRATION%%%%DATADIR%%/plug-ins/de-integration/de_integration.conf
+%%DE_INTEGRATION%%%%DATADIR%%/plug-ins/de-integration/icon.png
 %%DATADIR%%/plug-ins/desklet-rendering/board.png
 %%DATADIR%%/plug-ins/desklet-rendering/branche1.svg
 %%DATADIR%%/plug-ins/desklet-rendering/branche2.svg
@@ -278,7 +276,6 @@ lib/cairo-dock/libcd-wifi.so
 %%DATADIR%%/plug-ins/dustbin/themes/default/preview
 %%DATADIR%%/plug-ins/dustbin/themes/default/trashcan_empty.svg
 %%DATADIR%%/plug-ins/dustbin/themes/default/trashcan_full.svg
-%%GNOME_INTEGRATION%%%%DATADIR%%/plug-ins/gnome-integration/icon.png
 %%DATADIR%%/plug-ins/icon-effect/icon-effect.conf
 %%DATADIR%%/plug-ins/icon-effect/icon-fire.svg
 %%DATADIR%%/plug-ins/icon-effect/icon-firework.png
@@ -479,7 +476,6 @@ lib/cairo-dock/libcd-wifi.so
 %%DATADIR%%/plug-ins/wifi/no-signal.svg
 %%DATADIR%%/plug-ins/wifi/preview.jpg
 %%DATADIR%%/plug-ins/wifi/wifi.conf
-%%XFCE_INTEGRATION%%%%DATADIR%%/plug-ins/xfce-integration/icon.png
 share/locale/ar/LC_MESSAGES/cairo-dock-plugins.mo
 share/locale/be/LC_MESSAGES/cairo-dock-plugins.mo
 share/locale/bg/LC_MESSAGES/cairo-dock-plugins.mo

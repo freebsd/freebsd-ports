@@ -9,7 +9,7 @@ WWW=		https://github.com/Cairo-Dock/cairo-dock-core/wiki/
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	cairo-dock=${PKGVERSION}:deskutils/cairo-dock
+BUILD_DEPENDS=	cairo-dock>=${PORTVERSION}:deskutils/cairo-dock
 LIB_DEPENDS=	libayatana-ido3-0.4.so:devel/ayatana-ido \
 		libayatana-indicator3.so:devel/libayatana-indicator \
 		libcurl.so:ftp/curl \
@@ -20,7 +20,7 @@ LIB_DEPENDS=	libayatana-ido3-0.4.so:devel/ayatana-ido \
 		libjson-c.so:devel/json-c \
 		libsecret-1.so:security/libsecret \
 		libwayland-client.so:graphics/wayland
-RUN_DEPENDS=	cairo-dock=${PKGVERSION}:deskutils/cairo-dock \
+RUN_DEPENDS=	cairo-dock>=${PORTVERSION}:deskutils/cairo-dock \
 		wget:ftp/wget
 
 USES=		cmake gettext-tools gl gnome libarchive localbase:ldflags \
@@ -41,39 +41,37 @@ CMAKE_ARGS=	-Denable-mono-interface:BOOL=FALSE \
 
 DATADIR=	${PREFIX}/share/cairo-dock
 
-OPTIONS_DEFAULT=	GMENU
-OPTIONS_GROUP=		ADDON INTEGR PLUGINS
+OPTIONS_DEFINE=		DE_INTEGRATION
+OPTIONS_DEFAULT=	DE_INTEGRATION GMENU
+OPTIONS_GROUP=		ADDON PLUGINS
 OPTIONS_GROUP_ADDON=	EXIF ICAL UPOWER
-OPTIONS_GROUP_INTEGR=	GNOME_INTEGRATION XFCE_INTEGRATION
 OPTIONS_GROUP_PLUGINS=	ALSA_MIXER GMENU IMPULSE KEYBOARD_INDICATOR MAIL \
 			SOUND_EFFECTS XGAMMA ZEITGEIST
 OPTIONS_SUB=		yes
 
 ADDON_DESC=			Add On
 ALSA_MIXER_DESC=		Alsa-Mixer applet
+DE_INTEGRATION_DESC=		Desktop environment integration
 EXIF_DESC=			Read file meta-data
 GMENU_DESC=			GMenu applet
-GNOME_INTEGRATION_DESC=		GNOME integration support
 ICAL_DESC=			IETF Calendaring and Scheduling protocols
 IMPULSE_DESC=			Impulse applet
-INTEGR_DESC=			Integration plug-ins
 KEYBOARD_INDICATOR_DESC=	Keyboard-indicator applet
 MAIL_DESC=			Mail applet
 PLUGINS_DESC=			Plug-ins
 SOUND_EFFECTS_DESC=		Sound Effects applet
 UPOWER_DESC=			D-Bus daemon for power management tasks
-XFCE_INTEGRATION_DESC=		XFCE integration support
 XGAMMA_DESC=			Xgamma applet
 ZEITGEIST_DESC=			User logs activities
 
 ALSA_MIXER_LIB_DEPENDS=		libasound.so:audio/alsa-lib
 ALSA_MIXER_RUN_DEPENDS=		${LOCALBASE}/lib/alsa-lib/libasound_module_pcm_oss.so:audio/alsa-plugins
 ALSA_MIXER_CMAKE_BOOL=		enable-alsa-mixer
+DE_INTEGRATION_CMAKE_BOOL=	enable-de-integration
 EXIF_LIB_DEPENDS=		libexif.so:graphics/libexif
 EXIF_CMAKE_BOOL=		enable-exif-support
 GMENU_LIB_DEPENDS=		libgnome-menu-3.so:x11/gnome-menus
 GMENU_CMAKE_BOOL=		enable-gmenu
-GNOME_INTEGRATION_CMAKE_BOOL=	enable-gnome-integration
 ICAL_LIB_DEPENDS=		libical.so:devel/libical
 ICAL_CMAKE_BOOL=		enable-ical-support
 IMPULSE_LIB_DEPENDS=		libfftw3.so:math/fftw3 \
@@ -91,8 +89,6 @@ SOUND_EFFECTS_CMAKE_BOOL=	enable-sound-effects
 UPOWER_LIB_DEPENDS=		libpolkit-gobject-1.so:sysutils/polkit \
 				libupower-glib.so:sysutils/upower
 UPOWER_CMAKE_BOOL=		enable-upower-support
-XFCE_INTEGRATION_LIB_DEPENDS=	libexif.so:graphics/libexif
-XFCE_INTEGRATION_CMAKE_BOOL=	enable-xfce-integration
 XGAMMA_LIB_DEPENDS=		libXxf86vm.so:x11/libXxf86vm
 XGAMMA_RUN_DEPENDS=		xgamma:x11/xgamma
 XGAMMA_CMAKE_BOOL=		enable-xgamma
