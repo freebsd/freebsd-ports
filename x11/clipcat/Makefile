@@ -1,7 +1,6 @@
 PORTNAME=	clipcat
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.27.1
-PORTREVISION=	1
+DISTVERSION=	0.28.0
 CATEGORIES=	x11
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -47,6 +46,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		assert_enum_variants-0.1.2 \
 		async-trait-0.1.92 \
 		atomic-0.6.1 \
+		atomic-polyfill-1.0.3 \
 		atomic-waker-1.1.2 \
 		autocfg-1.5.0 \
 		av-scenechange-0.14.1 \
@@ -76,6 +76,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		by_address-1.2.1 \
 		bytemuck-1.25.0 \
 		bytemuck_derive-1.10.2 \
+		byteorder-1.5.1 \
 		byteorder-lite-0.1.0 \
 		bytes-1.12.2 \
 		castaway-0.2.4 \
@@ -84,14 +85,15 @@ CARGO_CRATES=	adler2-2.0.1 \
 		cfg_aliases-0.1.1 \
 		cfg_aliases-0.2.1 \
 		chrono-0.4.44 \
-		clap-4.6.9 \
-		clap_builder-4.6.7 \
+		clap-4.6.10 \
+		clap_builder-4.6.10 \
 		clap_complete-4.6.12 \
 		clap_complete_nushell-4.6.0 \
 		clap_derive-4.6.9 \
 		clap_lex-1.1.0 \
 		clap_mangen-0.3.0 \
 		clipboard-win-5.4.1 \
+		cobs-0.3.0 \
 		color_quant-1.1.0 \
 		colorchoice-1.0.5 \
 		compact_str-0.9.0 \
@@ -142,6 +144,8 @@ CARGO_CRATES=	adler2-2.0.1 \
 		downcast-rs-1.2.1 \
 		dyn-clone-1.0.20 \
 		either-1.15.0 \
+		embedded-io-0.4.0 \
+		embedded-io-0.6.1 \
 		endi-1.1.1 \
 		env_filter-1.0.1 \
 		env_logger-0.11.10 \
@@ -192,14 +196,16 @@ CARGO_CRATES=	adler2-2.0.1 \
 		gif-0.14.2 \
 		h2-0.4.20 \
 		half-2.7.1 \
+		hash32-0.2.1 \
 		hashbrown-0.9.1 \
 		hashbrown-0.12.3 \
 		hashbrown-0.15.5 \
 		hashbrown-0.16.1 \
 		hashbrown-0.17.0 \
+		heapless-0.7.17 \
 		heck-0.5.0 \
 		hex-0.4.3 \
-		http-1.5.0 \
+		http-1.6.0 \
 		http-body-1.0.1 \
 		http-body-util-0.1.3 \
 		http-serde-2.1.1 \
@@ -207,9 +213,9 @@ CARGO_CRATES=	adler2-2.0.1 \
 		httpdate-1.0.3 \
 		humansize-2.1.3 \
 		hybrid-array-0.4.10 \
-		hyper-1.12.0 \
+		hyper-1.13.1 \
 		hyper-timeout-0.5.2 \
-		hyper-util-0.1.21 \
+		hyper-util-0.1.22 \
 		iana-time-zone-0.1.65 \
 		iana-time-zone-haiku-0.1.2 \
 		icy_sixel-0.5.0 \
@@ -279,7 +285,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		mime-0.3.18 \
 		minimal-lexical-0.2.1 \
 		miniz_oxide-0.8.9 \
-		mio-1.2.5 \
+		mio-1.2.6 \
 		moxcms-0.8.1 \
 		multimap-0.10.1 \
 		new_debug_unreachable-1.0.6 \
@@ -345,14 +351,15 @@ CARGO_CRATES=	adler2-2.0.1 \
 		phf_generator-0.11.3 \
 		phf_macros-0.11.3 \
 		phf_shared-0.11.3 \
-		pin-project-1.1.11 \
-		pin-project-internal-1.1.11 \
+		pin-project-1.2.0 \
+		pin-project-internal-1.2.0 \
 		pin-project-lite-0.2.17 \
 		pkg-config-0.3.33 \
 		png-0.18.1 \
 		portable-atomic-1.13.1 \
 		portable-atomic-util-0.2.6 \
 		portable-pty-0.9.0 \
+		postcard-1.2.0 \
 		powerfmt-0.2.0 \
 		ppv-lite86-0.2.21 \
 		prettyplease-0.2.37 \
@@ -422,10 +429,10 @@ CARGO_CRATES=	adler2-2.0.1 \
 		scopeguard-1.2.0 \
 		self_cell-1.2.2 \
 		semver-1.0.28 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
-		serde_json-1.0.154 \
+		serde-1.0.230 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
+		serde_json-1.0.157 \
 		serde_path_to_error-0.1.20 \
 		serde_repr-0.1.20 \
 		serde_spanned-1.1.3 \
@@ -434,7 +441,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		serde_with_macros-3.25.0 \
 		serial2-0.2.36 \
 		sha2-0.10.9 \
-		sha2-0.11.1 \
+		sha2-0.11.3 \
 		shadow-rs-2.0.0 \
 		sharded-slab-0.1.7 \
 		shared_library-0.1.9 \
@@ -459,6 +466,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		snafu-derive-0.8.9 \
 		snafu-derive-0.9.2 \
 		socket2-0.6.5 \
+		spin-0.9.9 \
 		stable_deref_trait-1.2.1 \
 		static_assertions-1.1.0 \
 		strsim-0.11.1 \
@@ -486,27 +494,27 @@ CARGO_CRATES=	adler2-2.0.1 \
 		time-macros-0.2.32 \
 		tinyvec-1.11.0 \
 		tinyvec_macros-0.1.1 \
-		tokio-1.54.1 \
+		tokio-1.54.2 \
 		tokio-macros-2.7.0 \
 		tokio-stream-0.1.19 \
 		tokio-util-0.7.18 \
-		toml-1.2.2+spec-1.1.0 \
+		toml-1.2.3+spec-1.1.0 \
 		toml_datetime-1.1.3+spec-1.1.0 \
-		toml_parser-1.1.6+spec-1.1.0 \
+		toml_parser-1.1.7+spec-1.1.0 \
 		toml_writer-1.2.0+spec-1.1.0 \
-		tonic-0.14.9 \
-		tonic-build-0.14.9 \
-		tonic-prost-0.14.9 \
-		tonic-prost-build-0.14.9 \
+		tonic-0.14.11 \
+		tonic-build-0.14.11 \
+		tonic-prost-0.14.11 \
+		tonic-prost-build-0.14.11 \
 		tower-0.5.3 \
 		tower-layer-0.3.3 \
 		tower-service-0.3.3 \
-		tracing-0.1.44 \
-		tracing-attributes-0.1.31 \
+		tracing-0.1.45 \
+		tracing-attributes-0.1.32 \
 		tracing-core-0.1.36 \
 		tracing-journald-0.3.2 \
 		tracing-log-0.2.0 \
-		tracing-subscriber-0.3.23 \
+		tracing-subscriber-0.3.24 \
 		tree_magic_mini-3.2.2 \
 		try-lock-0.2.5 \
 		typeid-1.0.3 \
@@ -606,9 +614,9 @@ CARGO_CRATES=	adler2-2.0.1 \
 		x11rb-protocol-0.14.0 \
 		xxhash-rust-0.8.21 \
 		y4m-0.8.0 \
-		zbus-6.5.0 \
-		zbus_macros-6.5.0 \
-		zbus_utils-6.1.0 \
+		zbus-6.6.0 \
+		zbus_macros-6.6.0 \
+		zbus_utils-6.2.0 \
 		zcheapstr-1.4.0 \
 		zerocopy-0.8.48 \
 		zerocopy-derive-0.8.48 \
