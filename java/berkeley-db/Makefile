@@ -1,6 +1,6 @@
 PORTNAME=	je
 PORTVERSION=	7.5.11
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	java databases
 MASTER_SITES=	http://download.oracle.com/berkeley-db/	\
 		http://download-east.oracle.com/berkeley-db/	\
@@ -14,7 +14,7 @@ LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 DEPRECATED=	Stuck on Java 8. No upstream development. Upstream seems to have a replacement kvlocal.
-EXPIRATION_DATE=	2027-10-15
+EXPIRATION_DATE=	2027-01-15
 
 BUILD_DEPENDS=	${JAVALIBDIR}/junit.jar:java/junit
 
