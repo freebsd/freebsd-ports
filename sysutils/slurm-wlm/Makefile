@@ -1,6 +1,5 @@
 PORTNAME=	slurm
-DISTVERSION=	26.11.0
-PORTREVISION=	1
+DISTVERSION=	26.11.1
 CATEGORIES=	sysutils
 MASTER_SITES=	https://download.schedmd.com/slurm/
 PKGNAMESUFFIX=	-wlm
