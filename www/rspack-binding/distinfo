@@ -1,0 +1,5 @@
+TIMESTAMP = 1797833089
+SHA256 (rspack-v2.3.4.tar.gz) = 75e1a443d9331a52999797dc7a257aca18a6ec8681019ed491c67697fa9051ba
+SIZE (rspack-v2.3.4.tar.gz) = 15849760
+SHA256 (rspack-v2.3.4-cargo.tar.xz) = 38dd379be016adf8423ccf148c7821c6d027e0cbfe4c33789799838fc263e903
+SIZE (rspack-v2.3.4-cargo.tar.xz) = 62016912
