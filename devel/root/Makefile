@@ -228,7 +228,7 @@ XROOTD_LIB_DEPENDS=	libXrdCl.so:databases/xrootd
 .include <bsd.port.options.mk>
 
 .if ${PORT_OPTIONS:MX11}
-DEPERECATED=	X11 option depends on expired x11-fonts/libXfont
+DEPRECATED=	X11 option depends on expired x11-fonts/libXfont
 EXPIRATION_DATE=2027-01-31
 .endif
 
