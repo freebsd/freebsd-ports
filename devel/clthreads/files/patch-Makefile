@@ -1,4 +1,4 @@
---- Makefile.orig	2018-08-24 18:40:37 UTC
+--- Makefile.orig	2026-11-21 15:13:42 UTC
 +++ Makefile
 @@ -20,10 +20,10 @@
  
@@ -13,7 +13,7 @@
  
  
  MAJVERS = 2
-@@ -33,7 +33,6 @@ VERSION = $(MAJVERS).$(MINVERS)
+@@ -33,7 +33,6 @@ CXXFLAGS += -Wall -O2 -fPIC
  
  CPPFLAGS += -DVERSION=\"$(VERSION)\" -D_REENTRANT -D_POSIX_PTHREAD_SEMANTICS -I.  
  CXXFLAGS += -Wall -O2 -fPIC
@@ -21,19 +21,12 @@
  LDLFAGS += 
  LDLIBS +=
  
-@@ -45,17 +44,16 @@ CLTHREADS_DEP = -lpthread
- CLTHREADS_O = p_thread.o a_thread.o itc_mesg.o itc_ip1q.o itc_ctrl.o textmsg.o
- CLTHREADS_H = clthreads.h
- 
-+all: $(CLTHREADS_MIN)
- 
- $(CLTHREADS_MIN): $(CLTHREADS_O)
- 	$(CXX) -shared $(LDFLAGS) -Wl,-soname,$(CLTHREADS_MAJ) -o $(CLTHREADS_MIN) $(CLTHREADS_O) $(CLTHREADS_DEP)
+@@ -51,11 +50,9 @@ install:	$(CLTHREADS_MIN)
  
  
  install:	$(CLTHREADS_MIN)
--	install -d $(DESTDIR)$(PREFIX)/$(INCDIR)
--	install -d $(DESTDIR)$(PREFIX)/$(LIBDIR)
+-	install -d $(DESTDIR)$(INCDIR)
+-	install -d $(DESTDIR)$(LIBDIR)
  	install -m 644 $(CLTHREADS_H) $(DESTDIR)$(INCDIR)
  	install -m 755 $(CLTHREADS_MIN) $(DESTDIR)$(LIBDIR)
 -	ldconfig
