@@ -1,5 +1,5 @@
-TIMESTAMP = 1797488305
-SHA256 (jicofo-1.0-1233-deps.tar.gz) = 57320af6d50934edff5b5b0ac6a815459815b80be8b2a86a7b3564ef2abc179b
-SIZE (jicofo-1.0-1233-deps.tar.gz) = 197395055
+TIMESTAMP = 1797731485
+SHA256 (jicofo-1.0-1233-deps.tar.gz) = cf9afbde5cec8a80b5dbbec9586741f68b6474b88eebdc7178ef4ed1e0a1320f
+SIZE (jicofo-1.0-1233-deps.tar.gz) = 141137439
 SHA256 (jitsi-jicofo-1.0-1233-6336123_GH0.tar.gz) = 828330baaf67bf6a185675bbfb5da791648849726763bdd210954ec3a6214ab4
 SIZE (jitsi-jicofo-1.0-1233-6336123_GH0.tar.gz) = 2021834
