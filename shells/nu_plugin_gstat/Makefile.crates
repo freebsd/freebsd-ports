@@ -3,38 +3,25 @@ CARGO_CRATES=	adler2-2.0.1 \
 		alloc-no-stdlib-3.0.0 \
 		alloc-stdlib-0.3.0 \
 		android_system_properties-0.1.5 \
-		anstream-0.6.21 \
-		anstyle-1.0.13 \
-		anstyle-parse-0.2.7 \
-		anstyle-query-1.1.5 \
-		anstyle-wincon-3.0.11 \
 		anyhow-1.0.104 \
 		arrayvec-0.7.6 \
 		autocfg-1.5.0 \
-		bindgen-0.72.1 \
+		bindgen-0.73.2 \
 		bit-set-0.8.0 \
 		bit-vec-0.8.0 \
 		bitflags-2.13.1 \
 		brotli-9.1.1 \
 		brotli-decompressor-6.2.0 \
-		bstr-1.13.1 \
-		buf-trait-0.4.1 \
+		bstr-1.14.0 \
 		bumpalo-3.20.2 \
-		byteorder-1.5.0 \
 		bytes-1.12.1 \
-		byteyarn-0.5.1 \
 		castaway-0.2.4 \
 		cc-1.2.56 \
 		cexpr-0.6.0 \
 		cfg-if-1.0.4 \
-		cfg_aliases-0.2.1 \
+		cfg_aliases-0.2.2 \
 		chrono-0.4.45 \
-		chrono-humanize-0.2.3 \
 		clang-sys-1.8.1 \
-		clap-4.5.60 \
-		clap_builder-4.5.60 \
-		clap_lex-1.0.0 \
-		colorchoice-1.0.4 \
 		convert_case-0.10.0 \
 		core-foundation-sys-0.8.7 \
 		crc32fast-1.5.0 \
@@ -43,32 +30,21 @@ CARGO_CRATES=	adler2-2.0.1 \
 		crossbeam-utils-0.8.22 \
 		crossterm-0.29.0 \
 		crossterm_winapi-0.9.1 \
-		darling-0.21.3 \
-		darling_core-0.21.3 \
-		darling_macro-0.21.3 \
 		derive_more-2.1.1 \
 		derive_more-impl-2.1.1 \
-		derive_setters-0.1.9 \
 		dirs-7.0.0 \
 		dirs-sys-0.5.0 \
 		dispatch2-0.3.1 \
-		displaydoc-0.2.5 \
 		doctest-file-1.0.0 \
 		document-features-0.2.12 \
-		dunce-1.0.5 \
 		either-1.15.0 \
 		equivalent-1.0.2 \
 		erased-serde-0.4.10 \
 		errno-0.3.14 \
-		fancy-regex-0.20.0 \
+		fancy-regex-0.21.0 \
 		fastrand-2.3.0 \
 		find-msvc-tools-0.1.9 \
 		flate2-1.1.9 \
-		fluent-0.17.0 \
-		fluent-bundle-0.16.0 \
-		fluent-langneg-0.13.1 \
-		fluent-syntax-0.12.0 \
-		fnv-1.0.7 \
 		foldhash-0.1.5 \
 		foldhash-0.2.0 \
 		getrandom-0.2.17 \
@@ -84,56 +60,56 @@ CARGO_CRATES=	adler2-2.0.1 \
 		iana-time-zone-0.1.65 \
 		iana-time-zone-haiku-0.1.2 \
 		id-arena-2.3.0 \
-		ident_case-1.0.1 \
 		indexmap-2.14.1 \
 		interprocess-2.4.3 \
-		intl-memoizer-0.5.3 \
-		intl_pluralrules-7.0.2 \
 		inventory-0.3.22 \
 		is_ci-1.2.0 \
-		is_terminal_polyfill-1.70.2 \
-		itertools-0.13.0 \
 		itertools-0.15.0 \
 		itoa-1.0.18 \
+		jiff-1.1.0 \
+		jiff-core-1.1.0 \
+		jiff-static-1.1.0 \
+		jiff-tzdb-1.0.0 \
+		jiff-tzdb-platform-1.0.0 \
 		jobserver-0.1.34 \
 		js-sys-0.3.91 \
 		lean_string-0.8.0 \
 		leb128fmt-0.1.0 \
-		libc-0.2.189 \
+		libc-0.2.191 \
 		libgit2-sys-0.18.7+1.9.6 \
 		libloading-0.8.9 \
-		libproc-0.14.11 \
+		libproc-0.15.0 \
 		libredox-0.1.14 \
-		libz-sys-1.1.31 \
+		libz-sys-1.1.33 \
 		linux-raw-sys-0.12.1 \
 		litrs-1.0.0 \
 		lock_api-0.4.14 \
 		log-0.4.34 \
-		lru-0.19.0 \
+		lru-0.18.5 \
 		lscolors-0.21.0 \
-		mach2-0.7.0 \
+		mach2-0.8.1 \
 		memchr-2.8.3 \
 		miette-7.6.0 \
 		miette-derive-7.6.0 \
 		minimal-lexical-0.2.1 \
 		miniz_oxide-0.8.9 \
 		mio-1.2.0 \
-		nix-0.31.3 \
+		nix-0.32.0 \
 		nom-7.1.3 \
 		ntapi-0.4.3 \
 		nu-ansi-term-0.50.3 \
-		nu-config-0.117.0 \
-		nu-derive-value-0.117.0 \
-		nu-engine-0.117.0 \
-		nu-experimental-0.117.0 \
-		nu-glob-0.117.0 \
-		nu-path-0.117.0 \
-		nu-plugin-0.117.0 \
-		nu-plugin-core-0.117.0 \
-		nu-plugin-protocol-0.117.0 \
-		nu-protocol-0.117.0 \
-		nu-system-0.117.0 \
-		nu-utils-0.117.0 \
+		nu-config-0.118.0 \
+		nu-derive-value-0.118.0 \
+		nu-engine-0.118.0 \
+		nu-experimental-0.118.0 \
+		nu-glob-0.118.0 \
+		nu-path-0.118.0 \
+		nu-plugin-0.118.0 \
+		nu-plugin-core-0.118.0 \
+		nu-plugin-protocol-0.118.0 \
+		nu-protocol-0.118.0 \
+		nu-system-0.118.0 \
+		nu-utils-0.118.0 \
 		num-format-0.4.4 \
 		num-traits-0.2.19 \
 		objc2-0.6.4 \
@@ -144,14 +120,14 @@ CARGO_CRATES=	adler2-2.0.1 \
 		objc2-open-directory-0.3.2 \
 		omnipath-0.1.6 \
 		once_cell-1.21.3 \
-		once_cell_polyfill-1.70.2 \
 		option-ext-0.2.0 \
-		os_display-0.1.4 \
 		os_pipe-1.2.3 \
 		owo-colors-4.3.0 \
 		parking_lot-0.12.5 \
 		parking_lot_core-0.9.12 \
 		pkg-config-0.3.32 \
+		portable-atomic-1.13.1 \
+		portable-atomic-util-0.2.5 \
 		prettyplease-0.2.37 \
 		proc-macro-error-attr3-3.1.1 \
 		proc-macro-error3-3.1.1 \
@@ -171,38 +147,38 @@ CARGO_CRATES=	adler2-2.0.1 \
 		ref-cast-1.0.25 \
 		ref-cast-impl-1.0.25 \
 		regex-1.13.1 \
-		regex-automata-0.4.16 \
+		regex-automata-0.4.18 \
 		regex-syntax-0.8.11 \
 		rmp-0.8.15 \
 		rmp-serde-1.3.1 \
 		rustc-hash-2.1.2 \
 		rustc_version-0.4.1 \
-		rustix-1.1.4 \
+		rustix-1.1.6 \
 		rustversion-1.0.22 \
+		same-file-1.0.6 \
 		scopeguard-1.2.0 \
-		self_cell-1.2.2 \
 		semver-1.0.28 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
-		serde_json-1.0.151 \
+		serde-1.0.230 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
+		serde_json-1.0.157 \
 		shlex-1.3.0 \
+		shlex-2.0.1 \
 		signal-hook-0.3.18 \
 		signal-hook-mio-0.2.5 \
 		signal-hook-registry-1.4.8 \
 		simd-adler32-0.3.8 \
-		smallvec-1.15.1 \
+		smallvec-1.16.5 \
 		strip-ansi-escapes-0.2.1 \
-		strsim-0.11.1 \
 		strum-0.28.0 \
 		strum_macros-0.28.0 \
 		supports-color-3.0.2 \
 		supports-hyperlinks-3.2.0 \
 		supports-unicode-3.0.0 \
 		syn-2.0.117 \
-		syn-3.0.4 \
+		syn-3.0.10 \
 		sys-locale-0.3.2 \
-		sysinfo-0.39.6 \
+		sysinfo-0.40.4 \
 		tempfile-3.27.0 \
 		terminal_size-0.4.3 \
 		textwrap-0.16.2 \
@@ -210,13 +186,9 @@ CARGO_CRATES=	adler2-2.0.1 \
 		thiserror-2.0.20 \
 		thiserror-impl-1.0.69 \
 		thiserror-impl-2.0.20 \
-		tinystr-0.8.2 \
-		type-map-0.5.1 \
 		typeid-1.0.3 \
 		typetag-0.2.21 \
 		typetag-impl-0.2.21 \
-		unic-langid-0.9.6 \
-		unic-langid-impl-0.9.6 \
 		unicase-2.10.0 \
 		unicode-ident-1.0.24 \
 		unicode-linebreak-0.1.5 \
@@ -224,9 +196,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		unicode-width-0.1.14 \
 		unicode-width-0.2.2 \
 		unicode-xid-0.2.6 \
-		utf8parse-0.2.2 \
-		uucore-0.12.0 \
-		uucore_procs-0.12.0 \
 		vcpkg-0.2.15 \
 		vte-0.14.1 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
@@ -241,9 +210,9 @@ CARGO_CRATES=	adler2-2.0.1 \
 		wasmparser-0.244.0 \
 		web-time-1.1.0 \
 		widestring-1.2.1 \
-		wild-2.2.1 \
 		winapi-0.3.9 \
 		winapi-i686-pc-windows-gnu-0.4.0 \
+		winapi-util-0.1.11 \
 		winapi-x86_64-pc-windows-gnu-0.4.0 \
 		windows-0.62.2 \
 		windows-collections-0.3.2 \
@@ -274,8 +243,4 @@ CARGO_CRATES=	adler2-2.0.1 \
 		wit-bindgen-rust-macro-0.51.0 \
 		wit-component-0.244.0 \
 		wit-parser-0.244.0 \
-		zerocopy-0.7.35 \
-		zerocopy-derive-0.7.35 \
-		zerofrom-0.1.6 \
-		zerovec-0.11.5 \
 		zmij-1.0.21
