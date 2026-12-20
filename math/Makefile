@@ -652,6 +652,7 @@
     SUBDIR += octave-forge-msh
     SUBDIR += octave-forge-mtmpinvl2
     SUBDIR += octave-forge-multicore
+    SUBDIR += octave-forge-musort
     SUBDIR += octave-forge-mvn
     SUBDIR += octave-forge-mysql
     SUBDIR += octave-forge-nan
