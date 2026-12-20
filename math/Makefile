@@ -650,6 +650,7 @@
     SUBDIR += octave-forge-mpi
     SUBDIR += octave-forge-mqtt
     SUBDIR += octave-forge-msh
+    SUBDIR += octave-forge-mtmpinvi
     SUBDIR += octave-forge-mtmpinvl2
     SUBDIR += octave-forge-multicore
     SUBDIR += octave-forge-musort
