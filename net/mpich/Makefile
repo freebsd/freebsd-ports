@@ -1,6 +1,5 @@
 PORTNAME=	mpich
-DISTVERSION=	5.0.1
-PORTREVISION=	1
+DISTVERSION=	5.0.3
 CATEGORIES=	net parallel
 MASTER_SITES=	https://github.com/pmodels/mpich/releases/download/v${DISTVERSION}/
 
@@ -49,6 +48,8 @@ TEST_TARGET=	check
 CONFLICTS=	mpd
 
 BINARY_ALIAS=	python3=${PYTHON_CMD}
+PORTSCOUT=	site:https://codeload.github.com/pmodels/mpich/tar.gz/v${DISTVERSION}
+
 PORTDOCS=	*
 
 OPTIONS_DEFINE=			DOCS FORTRAN L0 SLURM
