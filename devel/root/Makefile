@@ -1,6 +1,6 @@
 PORTNAME=	root
 DISTVERSION=	6.38.00
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	devel science math parallel python
 MASTER_SITES=	https://root.cern/download/
 DISTFILES=	${PORTNAME}_v${DISTVERSION}.source${EXTRACT_SUFX}
@@ -233,6 +233,11 @@ XROOTD_DESC=		Enable support for XRootD file server and client
 XROOTD_LIB_DEPENDS=	libXrdCl.so:databases/xrootd
 
 .include <bsd.port.options.mk>
+
+.if ${PORT_OPTIONS:MX11}
+DEPERECATED=	X11 option depends on expired x11-fonts/libXfont
+EXPIRATION_DATE=2027-01-31
+.endif
 
 ROOT_CLANG_VER=	20
 
