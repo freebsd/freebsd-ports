@@ -2,7 +2,7 @@ PORTNAME=	literata
 DISTVERSION=	3.103
 CATEGORIES=	x11-fonts
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	dch@FreeBSD.org
 COMMENT=	Contemporary serif typeface family for long-form reading
 WWW=		https://github.com/googlefonts/literata
 
