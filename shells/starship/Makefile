@@ -1,6 +1,6 @@
 PORTNAME=	starship
-DISTVERSION=	1.28.0
-PORTREVISION=	1
+DISTVERSION=	1.28.1
+PORTREVISION=	0
 CATEGORIES=	shells
 MASTER_SITES=	CRATESIO/${PORTNAME}/${DISTNAME}${CARGO_CRATE_EXT}
 DISTFILES=	${CARGO_DIST_SUBDIR}/${DISTNAME}${CARGO_CRATE_EXT}
@@ -20,35 +20,36 @@ LIB_DEPENDS=	libgit2.so:devel/libgit2 \
 
 USES=		cargo cpe ssl
 
-CARGO_CRATES=	adler32furious-0.1.1 \
+CARGO_CRATES=	adler32furious-0.1.2 \
 		aho-corasick-1.1.5 \
-		allocator-api2-0.2.21 \
-		android_system_properties-0.1.6 \
-		anstream-1.0.0 \
-		anstyle-1.0.14 \
-		anstyle-parse-1.0.0 \
-		anstyle-query-1.1.5 \
-		anstyle-wincon-3.0.11 \
-		anyhow-1.0.104 \
-		ar_archive_writer-0.5.3 \
-		arc-swap-1.9.3 \
+		allocator-api2-0.2.22 \
+		android_system_properties-0.1.7 \
+		annotate-snippets-0.12.18 \
+		anstream-1.0.1 \
+		anstyle-1.0.15 \
+		anstyle-parse-1.0.1 \
+		anstyle-query-1.1.6 \
+		anstyle-wincon-3.0.12 \
+		anyhow-1.0.105 \
+		ar_archive_writer-0.5.5 \
+		arc-swap-1.9.5 \
 		arraydeque-0.5.1 \
-		arrayvec-0.7.8 \
+		arrayvec-0.7.9 \
 		async-trait-0.1.92 \
 		attr_alias-0.1.5 \
-		autocfg-1.5.1 \
+		autocfg-1.5.2 \
 		base64-0.13.1 \
 		base64-0.23.1 \
 		bitflags-1.3.2 \
 		bitflags-2.13.2 \
 		block-buffer-0.9.0 \
-		block-buffer-0.12.1 \
+		block-buffer-0.12.2 \
 		block2-0.6.2 \
-		bstr-1.13.1 \
-		bumpalo-3.20.3 \
-		bytes-1.12.1 \
+		bstr-1.14.0 \
+		bumpalo-3.20.4 \
+		bytes-1.12.2 \
 		bytesize-1.3.3 \
-		cc-1.11.1 \
+		cc-1.14.0 \
 		cfg-if-1.0.5 \
 		cfg_aliases-0.2.2 \
 		chacha20-0.10.2 \
@@ -57,18 +58,18 @@ CARGO_CRATES=	adler32furious-0.1.1 \
 		clap_complete-4.6.12 \
 		clap_complete_nushell-4.6.3 \
 		clap_derive-4.6.9 \
-		clap_lex-1.1.1 \
+		clap_lex-1.1.2 \
 		clru-0.6.3 \
-		colorchoice-1.0.5 \
-		const-oid-0.10.2 \
-		const-random-0.1.18 \
-		const-random-macro-0.1.16 \
+		colorchoice-1.0.6 \
+		const-oid-0.10.3 \
+		const-random-0.1.20 \
+		const-random-macro-0.1.18 \
 		const_format-0.2.37 \
 		const_format_proc_macros-0.2.37 \
 		core_detect-1.0.0 \
 		cpufeatures-0.2.17 \
-		cpufeatures-0.3.1 \
-		crc32fast-1.5.4 \
+		cpufeatures-0.3.2 \
+		crc32fast-1.5.6 \
 		crossbeam-channel-0.5.17 \
 		crossbeam-deque-0.8.8 \
 		crossbeam-epoch-0.9.21 \
@@ -94,28 +95,29 @@ CARGO_CRATES=	adler32furious-0.1.1 \
 		dunce-1.0.5 \
 		dyn-clone-1.0.20 \
 		either-1.19.0 \
-		encoding_rs-0.8.35 \
+		encoding_rs-0.8.44 \
+		encoding_rs_io-0.1.8 \
 		endi-1.1.1 \
 		equivalent-1.0.3 \
 		errno-0.2.8 \
-		errno-0.3.14 \
+		errno-0.3.15 \
 		errno-dragonfly-0.1.2 \
-		faster-hex-2.0.0 \
+		faster-hex-2.1.0 \
 		fastrand-2.5.0 \
 		filedescriptor-0.8.3 \
-		filetime-0.2.29 \
-		find-msvc-tools-0.1.15 \
+		filetime-0.2.30 \
+		find-msvc-tools-0.1.18 \
 		fnv-1.0.7 \
 		foldhash-0.2.0 \
 		fragile-2.1.0 \
 		futures-core-0.3.34 \
 		futures-io-0.3.34 \
-		futures-lite-2.6.1 \
+		futures-lite-2.7.0 \
 		futures-task-0.3.34 \
 		futures-util-0.3.34 \
 		generic-array-0.14.9 \
 		getrandom-0.2.17 \
-		getrandom-0.4.3 \
+		getrandom-0.4.4 \
 		gix-0.91.0 \
 		gix-actor-0.45.0 \
 		gix-attributes-0.38.0 \
@@ -169,34 +171,34 @@ CARGO_CRATES=	adler32furious-0.1.1 \
 		gix-worktree-0.60.0 \
 		gix-worktree-stream-0.40.0 \
 		gix-zlib-0.4.1 \
+		granit-parser-3.1.0 \
 		guess_host_triple-0.1.5 \
 		hashbrown-0.14.5 \
 		hashbrown-0.16.1 \
-		hashbrown-0.17.1 \
-		hashlink-0.12.2 \
+		hashbrown-0.17.2 \
 		heck-0.5.0 \
 		hex-0.4.3 \
 		home-0.5.12 \
-		hybrid-array-0.4.15 \
-		indexmap-2.14.2 \
+		hybrid-array-0.4.16 \
+		indexmap-2.15.0 \
 		is-docker-0.2.0 \
 		is-wsl-0.4.0 \
 		is_debug-1.1.0 \
 		is_terminal_polyfill-1.70.2 \
 		itertools-0.15.0 \
-		itoa-1.0.18 \
+		itoa-1.0.19 \
 		jiff-0.2.46 \
-		jiff-1.1.0 \
+		jiff-1.1.1 \
 		jiff-core-0.1.8 \
-		jiff-core-1.1.0 \
+		jiff-core-1.1.1 \
 		jiff-static-0.2.46 \
-		jiff-static-1.1.0 \
-		jiff-tzdb-0.1.9 \
+		jiff-static-1.1.1 \
+		jiff-tzdb-0.1.10 \
 		jiff-tzdb-1.0.0 \
 		jiff-tzdb-platform-0.1.3 \
 		jiff-tzdb-platform-1.0.0 \
 		js-sys-0.3.107 \
-		jsonc-parser-0.34.0 \
+		jsonc-parser-0.34.2 \
 		konst-0.2.20 \
 		konst_macro_rules-0.2.19 \
 		kstat-rs-0.2.5 \
@@ -208,17 +210,18 @@ CARGO_CRATES=	adler32furious-0.1.1 \
 		lock_api-0.4.14 \
 		lock_api-0.5.0 \
 		log-0.4.35 \
-		mac-notification-sys-0.6.15 \
+		mac-notification-sys-0.6.16 \
 		mach2-0.6.0 \
 		mach2-0.7.0 \
-		memchr-2.8.3 \
+		memchr-2.8.4 \
 		memmap2-0.9.12 \
 		memmem-0.1.1 \
 		memoffset-0.9.1 \
 		minimal-lexical-0.2.1 \
 		mockall-0.15.0 \
 		mockall_derive-0.15.0 \
-		nix-0.31.3 \
+		multiversion_no_op-1.0.0 \
+		nix-0.31.4 \
 		nix-0.32.0 \
 		nom-5.1.3 \
 		nom-7.1.3 \
@@ -272,8 +275,8 @@ CARGO_CRATES=	adler32furious-0.1.1 \
 		phf_codegen-0.11.3 \
 		phf_generator-0.11.3 \
 		phf_shared-0.11.3 \
-		pin-project-lite-0.2.17 \
-		plist-1.10.3 \
+		pin-project-lite-0.2.19 \
+		plist-1.10.5 \
 		portable-atomic-1.15.0 \
 		portable-atomic-util-0.2.8 \
 		powerfmt-0.2.1 \
@@ -288,9 +291,9 @@ CARGO_CRATES=	adler32furious-0.1.1 \
 		psm-0.1.32 \
 		quick-xml-0.42.0 \
 		quote-1.0.47 \
-		r-efi-6.0.0 \
+		r-efi-7.2.0 \
 		rand-0.8.8 \
-		rand-0.10.4 \
+		rand-0.10.5 \
 		rand_chacha-0.3.1 \
 		rand_core-0.6.4 \
 		rand_core-0.10.1 \
@@ -316,29 +319,31 @@ CARGO_CRATES=	adler32furious-0.1.1 \
 		semver-0.11.0 \
 		semver-1.0.28 \
 		semver-parser-0.10.3 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
+		serde-1.0.230 \
+		serde-saphyr-3.1.0 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
 		serde_derive_internals-0.30.0 \
-		serde_json-1.0.154 \
+		serde_json-1.0.157 \
 		serde_repr-0.1.21 \
 		serde_spanned-1.1.3 \
 		sha1-0.11.0 \
 		sha1dc-0.1.5 \
 		sha2-0.9.9 \
-		sha2-0.11.1 \
+		sha2-0.11.3 \
 		shadow-rs-2.0.0 \
 		shared_library-0.1.9 \
 		shell-words-1.1.1 \
 		shlex-2.0.1 \
 		signal-hook-0.1.17 \
 		signal-hook-0.3.18 \
-		signal-hook-registry-1.4.8 \
-		siphasher-1.0.4 \
+		signal-hook-registry-1.4.9 \
+		simdutf8-0.1.5 \
+		siphasher-1.0.5 \
 		sirocco-0.3.1 \
 		slab-0.4.12 \
-		smallvec-1.16.5 \
-		socket2-0.6.5 \
+		smallvec-1.16.6 \
+		socket2-0.6.7 \
 		stacker-0.1.25 \
 		starship-battery-0.12.0 \
 		strsim-0.11.1 \
@@ -368,7 +373,7 @@ CARGO_CRATES=	adler32furious-0.1.1 \
 		toml_parser-1.1.7+spec-1.1.0 \
 		toml_writer-1.2.0+spec-1.1.0 \
 		typenum-1.20.1 \
-		ucd-trie-0.1.7 \
+		ucd-trie-0.1.8 \
 		uds_windows-1.2.1 \
 		uluru-3.1.0 \
 		unarray-0.1.4 \
@@ -376,17 +381,17 @@ CARGO_CRATES=	adler32furious-0.1.1 \
 		unicode-bom-2.0.3 \
 		unicode-ident-1.0.27 \
 		unicode-normalization-0.1.26 \
-		unicode-segmentation-1.13.3 \
+		unicode-segmentation-1.14.0 \
 		unicode-width-0.2.3 \
 		unicode-xid-0.2.6 \
 		uom-0.38.0 \
 		urlencoding-2.1.3 \
 		utf8parse-0.2.2 \
-		uuid-1.29.1 \
+		uuid-1.29.3 \
 		version_check-0.9.5 \
 		versions-8.0.1 \
 		vtparse-0.6.2 \
-		walkdir-2.5.0 \
+		walkdir-2.5.1 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
 		wasi-0.14.7+wasi-0.2.4 \
 		wasip2-1.0.4+wasi-0.2.12 \
@@ -396,7 +401,7 @@ CARGO_CRATES=	adler32furious-0.1.1 \
 		wasm-bindgen-macro-support-0.2.130 \
 		wasm-bindgen-shared-0.2.130 \
 		web-sys-0.3.107 \
-		which-8.0.6 \
+		which-8.0.7 \
 		whoami-2.1.3 \
 		winapi-0.3.9 \
 		winapi-i686-pc-windows-gnu-0.4.0 \
@@ -424,6 +429,7 @@ CARGO_CRATES=	adler32furious-0.1.1 \
 		windows-strings-0.5.1 \
 		windows-strings-0.101.0 \
 		windows-sys-0.61.2 \
+		windows-sys-0.101.0 \
 		windows-threading-0.2.1 \
 		windows-threading-0.101.0 \
 		windows-time-0.101.0 \
@@ -432,16 +438,16 @@ CARGO_CRATES=	adler32furious-0.1.1 \
 		winreg-0.56.0 \
 		winresource-0.1.34 \
 		wit-bindgen-0.57.1 \
-		yaml-rust2-0.13.2 \
-		zbus-6.2.1 \
-		zbus_macros-6.2.1 \
-		zbus_utils-6.1.0 \
-		zcheapstr-1.2.0 \
-		zerocopy-0.8.63 \
-		zerocopy-derive-0.8.63 \
-		zlib-rs-0.6.8 \
+		zbus-6.6.0 \
+		zbus_macros-6.6.0 \
+		zbus_utils-6.2.0 \
+		zcheapstr-1.4.0 \
+		zerocopy-0.8.66 \
+		zerocopy-derive-0.8.66 \
+		zlib-rs-0.6.9 \
 		zmij-1.0.23 \
-		zruntime-0.2.2
+		zocket-0.2.1 \
+		zruntime-0.2.5
 #CARGO_FEATURES=	notify-rust
 PLIST_FILES=	bin/${PORTNAME}
 
