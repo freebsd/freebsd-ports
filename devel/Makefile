@@ -8837,6 +8837,7 @@
     SUBDIR += sonarqube-community
     SUBDIR += sope
     SUBDIR += sord
+    SUBDIR += spack
     SUBDIR += spago
     SUBDIR += span
     SUBDIR += spark
