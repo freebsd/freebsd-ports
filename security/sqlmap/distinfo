@@ -1,3 +1,3 @@
-TIMESTAMP = 1766217194
-SHA256 (sqlmap-1.9.12.tar.gz) = 0b3f37ccb8c6aaf0e3c15166322e001c1f0961bc601e44272875d5c32c44a757
-SIZE (sqlmap-1.9.12.tar.gz) = 7216017
+TIMESTAMP = 1797051709
+SHA256 (sqlmap-1.10.12.tar.gz) = e5acfbea29f6c35f4c2b520bfca5b6599bb0783ca5375ada40daa0713efb119f
+SIZE (sqlmap-1.10.12.tar.gz) = 8426578
