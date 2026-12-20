@@ -1,5 +1,5 @@
 PORTNAME=	qgis
-DISTVERSION=	4.4.0
+DISTVERSION=	4.4.1
 CATEGORIES=	graphics geography
 MASTER_SITES=	https://qgis.org/downloads/
 
