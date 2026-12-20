@@ -1,0 +1,10 @@
+The octave-forge package is the result of The GNU Octave Repository project,
+which is intended to be a central location for custom scripts, functions and
+extensions for GNU Octave. contains the source for all the functions plus
+build and install scripts.
+
+This is migras.
+
+ Imputation-Initialized Generalized RAS: estimate a complete signed table from
+incomplete cell priors with mtmpinvi and balance it to row and column totals
+with generalized RAS. Complete tables can be balanced directly.

@@ -642,6 +642,7 @@
     SUBDIR += octave-forge-mclspl2
     SUBDIR += octave-forge-mconvertu
     SUBDIR += octave-forge-mechanics
+    SUBDIR += octave-forge-migras
     SUBDIR += octave-forge-miscellaneous
     SUBDIR += octave-forge-missing-functions
     SUBDIR += octave-forge-mlppinvl2
