@@ -1,7 +1,6 @@
 PORTNAME=	parol-ls
-DISTVERSIONPREFIX=	parol-v
-DISTVERSION=	5.0.6
-PORTREVISION=	1
+DISTVERSIONPREFIX=	parol-ls-v
+DISTVERSION=	5.1.0
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -71,7 +70,7 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		displaydoc-0.2.5 \
 		either-1.15.0 \
 		env_filter-2.0.0 \
-		env_logger-0.11.12 \
+		env_logger-0.11.13 \
 		equivalent-1.0.2 \
 		errno-0.3.14 \
 		fastrand-2.3.0 \
@@ -90,7 +89,6 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		hashbrown-0.15.5 \
 		hashbrown-0.16.1 \
 		heck-0.5.0 \
-		hermit-abi-0.5.2 \
 		icu_collections-2.1.1 \
 		icu_locale_core-2.1.1 \
 		icu_normalizer-2.1.1 \
@@ -122,7 +120,6 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		memchr-2.7.6 \
 		normalize-line-endings-0.3.0 \
 		num-traits-0.2.19 \
-		num_cpus-1.17.0 \
 		once_cell-1.21.4 \
 		once_cell_polyfill-1.70.2 \
 		oorandom-11.1.5 \
@@ -154,7 +151,7 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		regex-1.13.2 \
 		regex-automata-0.4.19 \
 		regex-syntax-0.8.12 \
-		rustc-hash-2.1.3 \
+		rustc-hash-2.1.4 \
 		rustix-1.1.4 \
 		rustversion-1.0.22 \
 		same-file-1.0.6 \
@@ -162,10 +159,10 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		scnr2_generate-0.5.3 \
 		scnr2_macro-0.5.3 \
 		semver-1.0.27 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
-		serde_json-1.0.154 \
+		serde-1.0.230 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
+		serde_json-1.0.157 \
 		serde_repr-0.1.20 \
 		shlex-1.3.0 \
 		smallvec-1.15.1 \
