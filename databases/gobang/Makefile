@@ -1,4 +1,4 @@
-PORTNAME=	gobang
+obs-studioPORTNAME=	gobang
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.1.0-alpha.5
 PORTREVISION=	36
@@ -12,6 +12,7 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BROKEN_powerpc64le=	compilation failure: called `Option::unwrap()` on a `None` value in ring-0.16.20/build.rs: # see https://github.com/TaKO8Ki/gobang/issues/180
+BROKEN=			doesn't build with rust 1.100.1, see https://github.com/TaKO8Ki/gobang/issues/190
 DEPRECATED=		build fails with rust 1.100.1, no more development upstream
 EXPIRATION_DATE=	2027-03-31
 
