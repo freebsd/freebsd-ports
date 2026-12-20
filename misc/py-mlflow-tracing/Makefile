@@ -29,7 +29,7 @@ USE_PYTHON=	pep517 autoplist concurrent
 CPE_VENDOR=	lfprojects
 CPE_PRODUCT=	mlflow
 
-CONFLICTS_INSTALL=	${PYTHON_PKGNAMEPREFIX}mlflow-skinny # both install both install mlflow/__init__.py, see https://github.com/mlflow/mlflow/issues/29263
+CONFLICTS_INSTALL=	${PYTHON_PKGNAMEPREFIX}mlflow-skinny # both install mlflow/__init__.py, see https://github.com/mlflow/mlflow/issues/29263
 
 NO_ARCH=	yes
 
