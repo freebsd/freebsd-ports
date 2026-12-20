@@ -644,6 +644,7 @@
     SUBDIR += octave-forge-mpi
     SUBDIR += octave-forge-mqtt
     SUBDIR += octave-forge-msh
+    SUBDIR += octave-forge-mtmpinvl2
     SUBDIR += octave-forge-multicore
     SUBDIR += octave-forge-mvn
     SUBDIR += octave-forge-mysql
