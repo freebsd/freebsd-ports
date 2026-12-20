@@ -1,6 +1,6 @@
 PORTNAME=	dotnet
 DISTVERSION?=	${DOTNETVERSION}.15
-PORTREVISION?=	0
+PORTREVISION?=	1
 CATEGORIES=	lang devel
 MASTER_SITES=	${NO_RELEASE_JSON:Uhttps\://github.com/dotnet/dotnet/releases/download/${GH_TAGNAME}/release.json?dummy=/\:dotnetmanifest} \
 		LOCAL/arrowd/dotnet/:bootstrap \
