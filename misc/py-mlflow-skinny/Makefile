@@ -56,6 +56,8 @@ SHEBANG_FILES=	mlflow/assistant/skills/hooks/mlflow-suggest-hook.py \
 		mlflow/assistant/skills/tests/scripts/setup_trace_cases.py \
 		mlflow/assistant/skills/tests/test_skill.py
 
+CONFLICTS_INSTALL=	${PYTHON_PKGNAMEPREFIX}mlflow-tracing # both install mlflow/__init__.py, see https://github.com/mlflow/mlflow/issues/29263
+
 NO_ARCH=	yes
 
 .include <bsd.port.mk>
