@@ -1,6 +1,7 @@
 #!/bin/sh
 
-# Podman startup script - start all containers with restart policy set to always.
+# Podman startup script - start all containers that should start on boot
+# (restart policy "always", or "unless-stopped" and not stopped by the user).
 
 # PROVIDE: podman
 # REQUIRE: LOGIN
@@ -28,7 +29,7 @@ restart_cmd="podman_stop && podman_start"
 
 # Turn newlines into spaces to avoid line breaks in log messages
 container_list=$(
-    ${podman} container ls --all --filter restart-policy=always -q \
+    ${podman} container ls --all --filter should-start-on-boot=true -q \
         | tr '\n' ' ')
 
 podman_start()
@@ -41,9 +42,15 @@ podman_start()
 
 podman_stop()
 {
-    if [ -n "${container_list}" ]; then
-	echo "Stopping podman containers: ${container_list}"
-        ${podman} ${podman_flags} stop ${container_list}
+    local running
+
+    # Stop every running container, as podman-restart.service does on
+    # Linux. --service keeps StoppedByUser clear so unless-stopped
+    # containers come back on the next boot.
+    running=$(${podman} container ls -q | tr '\n' ' ')
+    if [ -n "${running}" ]; then
+	echo "Stopping podman containers: ${running}"
+	${podman} ${podman_flags} stop --service ${running}
     fi
 }
 
