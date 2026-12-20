@@ -1,6 +1,5 @@
 PORTNAME=	prodlim
-PORTVERSION=	1.6.1
-PORTREVISION=	5
+PORTVERSION=	2026.03.11
 CATEGORIES=	math
 DISTNAME=	${PORTNAME}_${PORTVERSION}
 
@@ -10,9 +9,13 @@ WWW=		https://cran.r-project.org/package=prodlim
 
 LICENSE=	GPLv2+
 
-CRAN_DEPENDS=	R-cran-Rcpp>=0.11.5:devel/R-cran-Rcpp \
-		R-cran-lava>0:math/R-cran-lava
-RUN_DEPENDS=	${CRAN_DEPENDS}
+RUN_DEPENDS=	R-cran-data.table>0:devel/R-cran-data.table \
+		R-cran-diagram>0:graphics/R-cran-diagram \
+		R-cran-ggplot2>0:graphics/R-cran-ggplot2 \
+		R-cran-lava>0:math/R-cran-lava \
+		R-cran-Rcpp>=0.11.5:devel/R-cran-Rcpp \
+		R-cran-rlang>0:devel/R-cran-rlang \
+		R-cran-scales>0:graphics/R-cran-scales
 
 USES=		cran:auto-plist,compiles
 
