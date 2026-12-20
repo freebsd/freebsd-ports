@@ -1,0 +1,11 @@
+The octave-forge package is the result of The GNU Octave Repository project,
+which is intended to be a central location for custom scripts, functions and
+extensions for GNU Octave. contains the source for all the functions plus
+build and install scripts.
+
+This is mconvertu.
+
+ From/to classification converter: converts text into a target classification
+with a JSON mapping of regular expressions, e.g., country names and ISO 3166-1
+codes into codes or names in other languages. Python re patterns are translated
+for PCRE2. Octave version of pyconvertu 1.2.2.
