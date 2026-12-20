@@ -1,6 +1,6 @@
---- third_party/blink/renderer/platform/graphics/canvas_resource_provider.cc.orig	2026-06-23 23:37:18 UTC
+--- third_party/blink/renderer/platform/graphics/canvas_resource_provider.cc.orig	2026-12-19 06:02:57 UTC
 +++ third_party/blink/renderer/platform/graphics/canvas_resource_provider.cc
-@@ -1285,7 +1285,7 @@ Canvas2DResourceProviderSharedImage::CreateWithClear(
+@@ -1283,7 +1283,7 @@ Canvas2DResourceProviderSharedImage::CreateWithClear(
            gpu::SHARED_IMAGE_USAGE_CONCURRENT_READ_WRITE);
  #endif
  
@@ -9,7 +9,7 @@
    // WebGpu preferred canvas on linux is RGBA and interop (vk on gl) is
    // dependent on canvas copies being RGBA (not BGRA).
    should_force_bgra8_to_rgba = true;
-@@ -1439,7 +1439,7 @@ CanvasNon2DResourceProviderSharedImage::Create(
+@@ -1437,7 +1437,7 @@ CanvasNon2DResourceProviderSharedImage::Create(
            gpu::SHARED_IMAGE_USAGE_CONCURRENT_READ_WRITE);
  #endif
  

@@ -1,6 +1,6 @@
---- third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc.orig	2026-06-23 23:37:18 UTC
+--- third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc.orig	2026-12-19 06:02:57 UTC
 +++ third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
-@@ -6684,7 +6684,7 @@ void WebGLRenderingContextBase::TexImageHelperMediaVid
+@@ -6710,7 +6710,7 @@ void WebGLRenderingContextBase::TexImageHelperMediaVid
        params.function_id == kTexImage2D ||
        (params.function_id == kTexSubImage2D &&
         base::FeatureList::IsEnabled(kAllowGpuUploadForTexSubImageOnAndroid));

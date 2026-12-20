@@ -1,4 +1,4 @@
---- ui/views/widget/widget.cc.orig	2026-10-01 10:49:30 UTC
+--- ui/views/widget/widget.cc.orig	2026-12-19 06:02:57 UTC
 +++ ui/views/widget/widget.cc
 @@ -67,7 +67,7 @@
  #include "ui/views/window/dialog_delegate.h"
@@ -9,7 +9,7 @@
  #include "ui/linux/linux_ui.h"
  #endif
  
-@@ -2664,7 +2664,7 @@ const ui::NativeTheme* Widget::GetNativeTheme() const 
+@@ -2668,7 +2668,7 @@ const ui::NativeTheme* Widget::GetNativeTheme() const 
      return parent_->GetNativeTheme();
    }
  

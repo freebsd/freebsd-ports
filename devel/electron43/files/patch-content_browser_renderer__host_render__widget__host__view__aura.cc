@@ -1,4 +1,4 @@
---- content/browser/renderer_host/render_widget_host_view_aura.cc.orig	2026-08-07 08:39:53 UTC
+--- content/browser/renderer_host/render_widget_host_view_aura.cc.orig	2026-12-19 06:02:57 UTC
 +++ content/browser/renderer_host/render_widget_host_view_aura.cc
 @@ -132,7 +132,7 @@
  #include "ui/gfx/win/gdi_util.h"
@@ -27,7 +27,7 @@
  bool RenderWidgetHostViewAura::SetCompositionFromExistingText(
      const gfx::Range& range,
      const std::vector<ui::ImeTextSpan>& ui_ime_text_spans) {
-@@ -3124,7 +3124,7 @@ bool RenderWidgetHostViewAura::NeedsMouseCapture() {
+@@ -3125,7 +3125,7 @@ bool RenderWidgetHostViewAura::NeedsMouseCapture() {
  }
  
  bool RenderWidgetHostViewAura::NeedsMouseCapture() {
@@ -36,7 +36,7 @@
    return NeedsInputGrab();
  #else
    return false;
-@@ -3350,7 +3350,7 @@ void RenderWidgetHostViewAura::ForwardKeyboardEventWit
+@@ -3353,7 +3353,7 @@ void RenderWidgetHostViewAura::ForwardKeyboardEventWit
    if (!target_host)
      return;
  
