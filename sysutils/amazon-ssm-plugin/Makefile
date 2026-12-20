@@ -1,6 +1,6 @@
 PORTNAME=	amazon-ssm-plugin
-DISTVERSION=	1.2.896.0
-PORTREVISION=	2
+DISTVERSION=	1.2.936.0
+PORTREVISION=	0
 CATEGORIES=	sysutils
 
 MAINTAINER=	nork@FreeBSD.org
@@ -51,8 +51,6 @@ LOGDIR=		${DESTDIR}/var/log/${PORTNAME}
 
 OPTIONS_DEFINE=	DOCS
 
-RECOMMEND_VERSION=	1.3.0.0
-
 post-extract:
 	@${MKDIR} ${WRKDIR}/src
 	@${LN} -s ${WRKSRC} ${GO_WRKSRC}
@@ -64,8 +62,8 @@ post-extract:
 	${LN} -s  ${WRKSRC}                             ${WRKDIR}/src/vendor/github.com/${GH_ACCOUNT}/${GH_PROJECT}
 
 post-patch:
-	${PRINTF} "${RECOMMEND_VERSION}" > ${WRKSRC}/VERSION
-	${REINPLACE_CMD} -e 's|%%VERSION%%|${RECOMMEND_VERSION}|' ${WRKSRC}/src/version/version.go
+	${PRINTF} "${DISTVERSION}" > ${WRKSRC}/VERSION
+	${REINPLACE_CMD} -e 's|%%VERSION%%|${DISTVERSION}|' ${WRKSRC}/src/version/version.go
 	${REINPLACE_CMD} -e 's|%%ETCDIR%%|${ETCDIR}|g; s|%%LOGDIR%%|${LOGDIR}|g' ${WRKSRC}/seelog_unix.xml
 	${REINPLACE_CMD} -e 's|%%ETCDIR%%|${ETCDIR}|g; s|%%LOGDIR%%|${LOGDIR}|g' ${WRKSRC}/src/log/log_unix.go
 
