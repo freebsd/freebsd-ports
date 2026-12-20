@@ -1,5 +1,5 @@
 PORTNAME=       types-jsonschema
-PORTVERSION=    4.26.0.20261006
+PORTVERSION=    4.26.0.20261220
 CATEGORIES=     devel python
 MASTER_SITES=   PYPI
 PKGNAMEPREFIX=  ${PYTHON_PKGNAMEPREFIX}
@@ -9,7 +9,7 @@ MAINTAINER=     matthew@FreeBSD.org
 COMMENT=        Typing stubs for jsonschema
 WWW=            https://pypi.org/project/types-jsonschema/
 
-LICENSE=        APACHE20
+LICENSE=        Apache-2.0
 
 USES=           python
 USE_PYTHON=     autoplist pep517
