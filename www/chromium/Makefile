@@ -284,6 +284,10 @@ PLIST_SUB+=	NOT_AARCH64=""
 FFMPEG_TARGET=	ia32
 .endif
 
+.if ${ARCH} == amd64 && !empty(CXXFLAGS:M-march=*) && empty(MACHINE_CPU:Mavx512)
+GN_ARGS+=	allow_avx512=false
+.endif
+
 FFMPEG_BDIR=	${WRKSRC}/third_party/ffmpeg/build.${FFMPEG_TARGET}.freebsd/${FFMPEG_BRAND}
 FFMPEG_CDIR=	${WRKSRC}/third_party/ffmpeg/chromium/config/${FFMPEG_BRAND}/freebsd/${FFMPEG_TARGET}
 
