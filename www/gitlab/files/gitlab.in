@@ -103,6 +103,50 @@ gitaly_pid_path="$pid_path/gitaly.pid"
 gitaly_log="$app_root/log/gitaly.log"
 sidekiq_pid_path="$pid_path/sidekiq-cluster.pid"
 
+# Removes stale precompiled assets: files under public/assets/ that no
+# installed gitlab package owns (leftovers from a previously compiled or
+# shipped version).  Such files stay addressable via the web server even
+# after an upgrade, so they must not linger.  Fail-soft: any error skips
+# the cleanup and never blocks service startup.
+cleanup_stale_assets(){
+  stale_assets_dir="$app_root/public/assets"
+  stale_owned=""
+  stale_ondisk=""
+  [ -d "$stale_assets_dir" ] || return 0
+  [ -f "$app_root/cached-assets-hash.txt" ] || return 0
+  stale_owned=$(mktemp "${TMPDIR:-/tmp}/gitlab-own.XXXXXX") || return 0
+  stale_ondisk=$(mktemp "${TMPDIR:-/tmp}/gitlab-disk.XXXXXX") || { rm -f "$stale_owned"; return 0; }
+  # %Fp = flat list of file paths; works with pkg 1.15+ and pkg 2.x (the
+  # legacy -L flag was removed in pkg 2.x); missing flavors simply don't match.
+  /usr/sbin/pkg query '%Fp' gitlab-ce gitlab-ee 2>/dev/null | grep "^$stale_assets_dir/" \
+    | sed "s|^$stale_assets_dir/||" | sort -u > "$stale_owned" \
+    || { rm -f "$stale_owned" "$stale_ondisk"; return 0; }
+  # No gitlab packages in the pkg database (e.g. source install): never touch.
+  [ -s "$stale_owned" ] || { rm -f "$stale_owned" "$stale_ondisk"; return 0; }
+  find "$stale_assets_dir" -type f | sed "s|^$stale_assets_dir/||" | sort > "$stale_ondisk" \
+    || { rm -f "$stale_owned" "$stale_ondisk"; return 0; }
+  comm -23 "$stale_ondisk" "$stale_owned" | xargs -I{} rm -f "$stale_assets_dir/{}" 2>/dev/null || true
+  # pkg removes stale FILES on upgrade but keeps the dirs that become
+  # empty (19.7 moved the page-bundle CSS under webpack/styles/, leaving
+  # page_bundles/admin/ orphaned); the file-only prune above never sees
+  # them. Only empty dirs are candidates: -mindepth 1 excludes the
+  # @dir'd top dir (the sole plist'd dir under public/assets/), and
+  # -depth + per-dir rmdir drops a parent in the same pass once its
+  # empty children are gone. Non-empty dirs are never touched; pkg
+  # recreates any dir it ships at the next install.
+  find "$stale_assets_dir" -mindepth 1 -depth -type d -empty -exec rmdir {} \; 2>/dev/null || true
+  # Remove build-only leftovers from the old runtime-compile setup or
+  # manual yarn experiments (unowned, so pkg never removes them): the
+  # precompiled package ships no node_modules/.yarn and nothing at
+  # runtime invokes yarn/node (they are no longer package dependencies).
+  for stale_build_dir in node_modules .yarn; do
+    if [ -d "$app_root/$stale_build_dir" ]; then
+      rm -rf "$app_root/$stale_build_dir" 2>/dev/null || true
+    fi
+  done
+  rm -f "$stale_owned" "$stale_ondisk"
+}
+
 ### Init Script functions
 ## Gets the pids from the files
 check_pids(){
@@ -214,6 +258,8 @@ gitlab_init(){
   if ! cd "$app_root" ; then
     echo "Failed to cd into $app_root, exiting!";  exit 1
   fi
+
+  cleanup_stale_assets
 
   # We use the pids in so many parts of the script it makes sense to always check them.
   # Only after start() is run should the pids change. Sidekiq sets its own pid.

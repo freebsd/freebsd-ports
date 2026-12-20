@@ -37,7 +37,6 @@ MY_DEPENDS=	gitaly>=${GITLAB_VERSION}:devel/gitaly \
 	gitlab-workhorse>=${GITLAB_VERSION}:www/gitlab-workhorse \
 	gitlab-zoekt-indexer>=1.21.1:textproc/gitlab-zoekt-indexer \
 	redis>=7.2:databases/redis \
-	yarn${NODEJS_SUFFIX}>=1.10.0:www/yarn${NODEJS_SUFFIX} \
 	gtar>0:archivers/gtar \
 	bash>0:shells/bash \
 	rubygem-parser-gitlab>=3.3.12.0:devel/rubygem-parser-gitlab \
@@ -356,7 +355,7 @@ RUN_DEPENDS=	gmake>=4.4.1:devel/gmake \
 FLAVORS=	ce ee
 FLAVOR?=	${FLAVORS:[1]}
 
-USES=		cpe nodejs:env python:run ruby shebangfix
+USES=		cpe nodejs:build python:run ruby shebangfix
 CPE_PRODUCT=	gitlab
 
 USE_GITLAB=	yes
@@ -366,6 +365,21 @@ GL_PROJECT=	gitlab
 .else # ce
 GL_PROJECT=	gitlab-foss
 .endif
+
+# Yarn 4 (Berry) release matching the packageManager field of package.json.
+# The release file ships inside the yarn-offline-cache distfile, so the build
+# needs no corepack and no network access.
+YARN_VERSION= 4.18.1
+
+# Yarn offline cache distfile: yarn ${YARN_VERSION} release, the project-local
+# .yarn/cache mirror and a yarn.lock/.yarnrc.yml regenerated for the patched
+# package.json. Shared by the ce and ee flavors. Not auto-extracted
+# (EXTRACT_ONLY); do-install unpacks it into ${WRKSRC}.
+# Regenerate with "make make-yarn-cache" (see below).
+DISTFILES+=	yarn-offline-cache-${GITLAB_VERSION}.tar.xz
+# EXTRACT_SUFX is .tar.gz here but the GitLab distfile is .tar.bz2, so select
+# the distfile that is actually extracted by name.
+EXTRACT_ONLY=	${DISTFILES:M*.tar.bz2}
 
 USE_RC_SUBR=	gitlab
 
@@ -413,9 +427,11 @@ post-patch:
 	# Remove symlink a create a file with content
 	${RM} ${WRKSRC}/GITLAB_WORKHORSE_VERSION
 	${ECHO} ${PORTVERSION} > ${WRKSRC}/GITLAB_WORKHORSE_VERSION
-	# Correct link for pipeline secret scanning tool
-	${REINPLACE_CMD}  -e 's|/analyzer run|/usr/local/bin/analyzer run|g' \
-		${WRKSRC}/lib/gitlab/ci/templates/Jobs/*.yml
+	# Correct link for pipeline secret scanning tool (only the files that
+	# actually contain the path; a blanket glob makes poudriere's QA warn
+	# about every other Jobs template)
+	(cd ${WRKSRC} && for f in $$(grep -rl '/analyzer run' lib/gitlab/ci/templates/); do \
+		${REINPLACE_CMD} -e 's|/analyzer run|/usr/local/bin/analyzer run|g' $$f; done)
 
 do-install:
 	${CP} ${WRKSRC}/config/database.yml.postgresql ${WRKSRC}/config/database.yml.sample
@@ -451,6 +467,57 @@ do-install:
 	${MV} ${WRKSRC}/lib/support/nginx/gitlab ${WRKSRC}/lib/support/nginx/gitlab.sample
 	${MV} ${WRKSRC}/lib/support/nginx/gitlab-ssl ${WRKSRC}/lib/support/nginx/gitlab-ssl.sample
 	${MV} ${WRKSRC}/public/robots.txt ${WRKSRC}/public/robots.txt.sample
+	# The yarn-offline-cache distfile carries the yarn ${YARN_VERSION} release,
+	# the .yarn/cache mirror and a yarn.lock/.yarnrc.yml matching the patched
+	# package.json. Unpack it into ${WRKSRC} and install from the cache only
+	# (no network in the poudriere build phase), then run the standard asset
+	# compilation.
+	${TAR} -C ${WRKSRC} -xJf ${DISTDIR}/yarn-offline-cache-${GITLAB_VERSION}.tar.xz
+	${MV} ${WRKSRC}/yarn-${YARN_VERSION}.cjs ${WRKDIR}/yarn-${YARN_VERSION}.cjs
+	# The tarball ships no yarn binary and the port has no system yarn dep
+	# (node is build-only), so put the distfile's yarn release on PATH as
+	# "yarn" for this port only: both our install and the rake task's
+	# "yarn build" then use yarn ${YARN_VERSION}.
+	${MKDIR} -p ${WRKDIR}/yarnbin
+	${ECHO} '#!/bin/sh' > ${WRKDIR}/yarnbin/yarn
+	${ECHO} 'exec ${LOCALBASE}/bin/node ${WRKDIR}/yarn-${YARN_VERSION}.cjs "$$@"' >> ${WRKDIR}/yarnbin/yarn
+	${CHMOD} 0555 ${WRKDIR}/yarnbin/yarn
+	# gitlab:assets:compile boots the Rails app, which needs live config files
+	(cd ${WRKSRC} && ${CP} config/gitlab.yml.sample config/gitlab.yml && \
+	    ${CP} config/database.yml.sample config/database.yml)
+	# Rails boot runs the gitlab_shell_secret_token initializer, which links
+	# the secret into gitlab_shell.path.  With the sample config that is the
+	# real ${PREFIX}/share/gitlab-shell inside the jail - a staging violation.
+	# Point the throwaway gitlab.yml (removed again after compilation) at a
+	# worktree dir instead; the production section only (test section keeps
+	# its tmp/tests path).
+	${MKDIR} -p ${WRKDIR}/gitlab-shell
+	${REINPLACE_CMD} -e "s|^    path: .*share/gitlab-shell.*|    path: ${WRKDIR}/gitlab-shell/|" ${WRKSRC}/config/gitlab.yml
+	(cd ${WRKSRC} && PATH=${WRKDIR}/yarnbin:${PATH} \
+	    YARN_ENABLE_NETWORK=0 YARN_ENABLE_GLOBAL_CACHE=0 \
+	    yarn install --immutable)
+	# PATH must be assigned LAST: ${WRK_ENV} carries its own PATH which
+	# would otherwise shadow the yarn shim (global yarn 1 wins, and the
+	# packageManager field rejects it).
+	(cd ${WRKSRC} && RAILS_ENV=production NODE_ENV=production ${WRK_ENV} ${GEM_ENV} \
+	    PATH=${WRKDIR}/yarnbin:${PATH} \
+	    bundle exec rake gitlab:assets:compile)
+	# Ship the hash of the compiled assets: its only consumer is a MANUAL
+	# "rake gitlab:assets:compile" (the start path never computes it).  The
+	# rc script regenerates Gemfile.lock on every start against the installed
+	# gems (same resolution as the build-time "bundle exec" above), so a
+	# matching hash makes such a run skip the wipe + "yarn build"
+	# (node_modules is not shipped).  After a gem bump the regenerated lock
+	# can change the hash; such a run then fails safely (root-owned assets,
+	# no yarn/node at runtime).
+	(cd ${WRKSRC} && ${LOCALBASE}/bin/ruby scripts/lib/assets_sha.rb > cached-assets-hash.txt)
+	# config/secrets.yml is generated by the Rails boot during the rake
+	# task (generated keys must not ship in the package)
+	${RM} ${WRKSRC}/config/gitlab.yml ${WRKSRC}/config/database.yml ${WRKSRC}/config/secrets.yml
+	# Remove build-only artifacts before staging
+	${RM} -r ${WRKSRC}/node_modules ${WRKSRC}/.yarn
+	${RM} -f ${WRKSRC}/log/*
+	${RM} -r ${WRKSRC}/tmp/cache
 	${MKDIR} ${STAGEDIR}${WWWDIR}/app/assets/builds
 	${MKDIR} ${STAGEDIR}${WWWDIR}/app/assets/javascripts/lib/utils/path_helpers
 	${MKDIR} ${STAGEDIR}${WWWDIR}/config/helpers/tailwind
@@ -471,11 +538,19 @@ do-install:
 	(cd ${WRKSRC} && ${COPYTREE_BIN} . ${STAGEDIR}${WWWDIR} "-type f -perm -a=x")
 
 post-install:
+	# precompiled assets are immutable artifacts: root-owned (files via the
+	# plist rule below, public/assets/ via the @dir) so the git runtime user
+	# can neither modify nor unlink them - note unlink only needs write on
+	# the parent dir, so the dir must be root-owned too. Unlisted subdirs
+	# are auto-created by pkg as root:<parent group> (observed on pkg 2.x),
+	# i.e. root:root under our root:root public/assets. A doomed runtime
+	# gitlab:assets:compile then fails safely instead of wiping the dir.
 	${FIND} -s ${STAGEDIR}${WWWDIR} -not -type d | ${SORT} | \
 		${SED} -e 's#^${STAGEDIR}${PREFIX}/##' | \
 		${SED} -E -e '/sample$$/ s#^#@sample #; \
 		/secrets.yml.sample$$/ s#^@sample #@sample(git,www,0600) #; \
 		/database.yml.sample$$/ s#^@sample #@sample(git,www,0600) #; \
+		/public\/assets\// s#^#@(root,) #; \
 		s#${WWWDIR_REL}/bin#@(git,,544) ${WWWDIR_REL}/bin#; \
 		/db\/schema.rb$$|gitlab.po$$|gitlab.pot$$|gitlab.po.time_stamp$$|locale\/index.js$$/ s#^#@(git,,) #;' >> ${TMPPLIST}
 	@${ECHO_CMD} "@owner git" >> ${TMPPLIST}
@@ -516,7 +591,7 @@ post-install:
 	@${ECHO_CMD} "@dir(,,744) ${WWWDIR_REL}/locale/zh_TW" >> ${TMPPLIST}
 	@${ECHO_CMD} "@dir(,,744) ${WWWDIR_REL}/log" >> ${TMPPLIST}
 	@${ECHO_CMD} "@dir ${WWWDIR_REL}/public" >> ${TMPPLIST}
-	@${ECHO_CMD} "@dir ${WWWDIR_REL}/public/assets" >> ${TMPPLIST}
+	@${ECHO_CMD} "@dir(root,root,755) ${WWWDIR_REL}/public/assets" >> ${TMPPLIST}
 	@${ECHO_CMD} "@dir(,,700) ${WWWDIR_REL}/public/uploads" >> ${TMPPLIST}
 	@${ECHO_CMD} "@dir ${WWWDIR_REL}/qa/qa/specs/features/api/2_plan" >> ${TMPPLIST}
 	@${ECHO_CMD} "@dir ${WWWDIR_REL}/qa/qa/specs/features/api/4_verify" >> ${TMPPLIST}
@@ -596,4 +671,48 @@ makesum:
 .endif
 
 .include "${.CURDIR}/Makefile.common"
+
+# (for maintainer) helper target to regenerate the yarn-offline-cache
+# distfile. It needs network access, so run it on a machine with internet
+# (not inside poudriere) and www/node26 installed.  The distfile is shared
+# by the flavors; the ce/ee dependency sets must stay identical.
+# After regenerating, update the checksums:
+#   make clean
+#   make make-yarn-cache
+#   # copy to distfiles/ and upload to freefall (see the printed lines)
+#   make makesum
+make-yarn-cache: patch
+	@cd ${WRKDIR} && ${RM} -rf yarn-cli-${YARN_VERSION}.tgz package yarn-${YARN_VERSION}.cjs
+	# Fetch the yarn release from the npm registry (@yarnpkg/cli is the same
+	# package corepack uses; repo.yarnpkg.com 404s for recent versions)
+	@${FETCH_CMD} -o ${WRKDIR}/yarn-cli-${YARN_VERSION}.tgz \
+		https://registry.npmjs.org/@yarnpkg/cli/-/cli-${YARN_VERSION}.tgz
+	@${TAR} -xzf ${WRKDIR}/yarn-cli-${YARN_VERSION}.tgz -C ${WRKDIR}
+	@${MV} ${WRKDIR}/package/bin/yarn.js ${WRKDIR}/yarn-${YARN_VERSION}.cjs
+	@cd ${WRKDIR} && ${RM} -r package
+	# Verify the release against the packageManager pin in package.json
+	@(cd ${WRKDIR} && \
+		test "$$(openssl dgst -sha512 yarn-${YARN_VERSION}.cjs | ${AWK} '{print $$NF}')" = \
+		"$$(${GREP} -o 'sha512\.[0-9a-f]*' ${WRKSRC}/package.json | ${HEAD} -n 1 | ${CUT} -d. -f2)" \
+		|| { ${ECHO_CMD} "ERROR: yarn ${YARN_VERSION} release does not match the packageManager pin in package.json"; exit 1; })
+	# Same yarn-on-PATH shim as do-install; the mutable install fills the
+	# .yarn/cache mirror and regenerates yarn.lock for the patched
+	# package.json
+	@${MKDIR} -p ${WRKDIR}/yarnbin
+	@${ECHO} '#!/bin/sh' > ${WRKDIR}/yarnbin/yarn
+	@${ECHO} 'exec ${LOCALBASE}/bin/node ${WRKDIR}/yarn-${YARN_VERSION}.cjs "$$@"' >> ${WRKDIR}/yarnbin/yarn
+	@${CHMOD} 0555 ${WRKDIR}/yarnbin/yarn
+	@cd ${WRKSRC} && PATH=${WRKDIR}/yarnbin:${PATH} yarn install
+	# Assemble the distfile in the layout do-install unpacks (yarn release,
+	# yarn.lock, .yarnrc.yml and .yarn/cache at the tar root;
+	# install-state.gz is machine-local and excluded).  xz-ing the ~530MB
+	# cache takes a few minutes.
+	@cd ${WRKDIR} \
+		&& ${CP} ${WRKDIR}/yarn-${YARN_VERSION}.cjs ${WRKSRC}/yarn-${YARN_VERSION}.cjs \
+		&& ${TAR} -c -J -f yarn-offline-cache-${GITLAB_VERSION}.tar.xz \
+			-C ${WRKSRC} --exclude install-state.gz \
+			./yarn-${YARN_VERSION}.cjs ./yarn.lock ./.yarnrc.yml ./.yarn \
+		&& ${ECHO} "Copy locally: cp ${WRKDIR}/yarn-offline-cache-${GITLAB_VERSION}.tar.xz ${.CURDIR}/../../distfiles/" \
+		&& ${ECHO} "Please upload the file: scp ${WRKDIR}/yarn-offline-cache-${GITLAB_VERSION}.tar.xz mfechner@freefall.freebsd.org:public_distfiles/gitlab/"
+
 .include <bsd.port.mk>

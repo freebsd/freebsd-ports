@@ -29,5 +29,34 @@ https://gitlab.com/mfechner/freebsd-gitlab-docu/blob/master/update/freebsd_patch
 EOM
   type: upgrade
 }
-]
 
+{
+  message: <<EOM
+The package ships precompiled frontend assets (public/assets) together with
+a matching cached-assets-hash.txt, so GitLab starts without compiling
+anything; no runtime yarn/node toolchain is required.
+
+Do NOT delete public/assets/ or cached-assets-hash.txt: that breaks asset
+serving and forces a recompile that cannot succeed without the build
+toolchain (node_modules is intentionally not part of the package).
+EOM
+  type: install
+}
+{
+  message: <<EOM
+The package ships precompiled frontend assets (public/assets) together with
+a matching cached-assets-hash.txt; GitLab starts without compiling anything.
+
+Do NOT delete public/assets/ or cached-assets-hash.txt before installing the
+new package: static assets are served from disk, so the running instance
+would return 404 for JS/CSS until the new package's files are in place.
+
+Old precompiled files from previous versions are not removed by the package
+manager; they remain addressable via the web server, so the rc script
+removes any such stale file automatically at the next service start,
+together with build-only leftovers (node_modules/, .yarn/) from a former
+runtime-compile setup (see cleanup_stale_assets in
+/usr/local/etc/rc.d/gitlab). No manual cleanup is needed.
+EOM
+  type: upgrade
+}]

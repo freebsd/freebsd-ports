@@ -1,6 +1,14 @@
---- package.json.orig	2026-12-16 05:29:52 UTC
+--- package.json.orig	2026-12-20 07:55:00 UTC
 +++ package.json
-@@ -273,6 +273,7 @@
+@@ -95,6 +95,7 @@
+     "@snowplow/browser-plugin-timezone": "^4.6.8",
+     "@snowplow/browser-tracker": "^4.6.8",
+     "@sourcegraph/code-host-integration": "0.0.98",
++    "@swc-next/parser-binding-wasm": "0.6.1",
+     "@tiptap/core": "^2.27.3",
+     "@tiptap/extension-blockquote": "^2.27.3",
+     "@tiptap/extension-bold": "^2.27.3",
+@@ -273,6 +274,7 @@
      "@gitlab/stylelint-config": "6.3.0",
      "@graphql-eslint/eslint-plugin": "5.0.0",
      "@pinia/testing": "^0.1.5",

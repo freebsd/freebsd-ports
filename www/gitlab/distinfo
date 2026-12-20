@@ -4,3 +4,6 @@ SIZE (gitlab-foss-v19.7.0.tar.bz2) = 155994348
 TIMESTAMP = 1797616075
 SHA256 (gitlab-v19.7.0-ee.tar.bz2) = dd3973f28a0604844816a8122b357c5786aea8a7e8647f8f0cb0f7ce0ef5e060
 SIZE (gitlab-v19.7.0-ee.tar.bz2) = 186167678
+TIMESTAMP = 1797752734
+SHA256 (yarn-offline-cache-19.7.0.tar.xz) = df29f510e9a4a76fd1c254c7107141bb9a33d653ca4dbb0dc85f81ac21cd4fe5
+SIZE (yarn-offline-cache-19.7.0.tar.xz) = 181337100
