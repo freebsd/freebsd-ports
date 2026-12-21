@@ -1,6 +1,5 @@
 PORTNAME=	pass-cli
-DISTVERSION=	2.8.1
-PORTREVISION=	1
+DISTVERSION=	2.8.2
 CATEGORIES=	security
 MASTER_SITES=	${MASTER_SITES_PROTON_ME}
 PKGNAMEPREFIX=	proton-
@@ -37,17 +36,17 @@ DISTFILES_PROTON_ME_TEMPLATE=	\
 		${CARGO_DIST_SUBDIR}/protom.me/%%NAME%%-%%VERSION%%${CARGO_CRATE_EXT}:%%INDEX%%
 # tomlq -r '.package[] | select(.source == "sparse+https://rust-registry.proton.me/index/") | "\(.name):\(.version)"' ${WRKSRC}/Cargo.lock
 CRATES_PROTON_ME_TUPLE=	\
-		gopenpgp-sys:0.3.10 \
-		muon:7.0.0 \
+		gopenpgp-sys:0.3.11 \
+		muon:7.1.0 \
 		muon-proc:0.6.0 \
 		muon-proc:0.7.0 \
 		muon-rest:0.1.0 \
 		muon-test:7.0.0 \
 		muon-test-server:0.1.4 \
-		proton-crypto:0.15.1 \
-		proton-crypto-account:0.20.3 \
-		proton-os-interface:0.4.2 \
-		proton-rpgp:0.11.1 \
+		proton-crypto:0.16.0 \
+		proton-crypto-account:0.21.0 \
+		proton-os-interface:0.4.3 \
+		proton-rpgp:0.11.2 \
 		proton-srp:0.8.4 \
 		proton-srp:0.9.0
 CRATES_PROTON_ME=	${CRATES_PROTON_ME_TUPLE:S/:/-/}
@@ -60,7 +59,7 @@ DISTFILES_PROTON_ME:=	\
 		${DISTFILES_PROTON_ME_TEMPLATE:S/%%NAME%%/${name}/:S/%%VERSION%%/${version}/:S/%%INDEX%%/${name:S/-/_/g}_${version:S/./_/g}/}
 .endfor
 
-GIT_HASH_SHORT=	7aacdf7
+GIT_HASH_SHORT=	45a4ae3
 
 post-extract:
 .for crate in ${CRATES_PROTON_ME}
