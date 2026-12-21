@@ -1,22 +1,37 @@
 PORTNAME=	UEFITool
-DISTVERSIONPREFIX=	A
-DISTVERSION=	78
+DISTVERSION=	0.40.0
+PORTEPOCH=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	pkubaj@FreeBSD.org
 COMMENT=	UEFI images parser
 WWW=		https://github.com/LongSoft/UEFITool
 
-LICENSE=	MIT
+LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
-BUILD_DEPENDS=	vulkan-headers>0:graphics/vulkan-headers
-
-USES=		cmake compiler:c++11-lang gl qt:6
+USES=		cmake compiler:c++11-lang
 USE_GITHUB=	yes
-USE_GL=		gl
-USE_QT=		base
 
 GH_ACCOUNT=	LongSoft
+
+TEST_WRKSRC=	${WRKDIR}/.test
+
+OPTIONS_DEFINE=		GUI
+OPTIONS_DEFAULT=	GUI
+OPTIONS_SUB=		yes
+
+GUI_USES=	gl qt:6
+GUI_USE=	GL=opengl QT=base
+
+post-patch-GUI-off:
+	${REINPLACE_CMD} -e '/ADD_SUBDIRECTORY(UEFITool)/d' ${WRKSRC}/CMakeLists.txt
+
+do-test:
+	${MKDIR} ${TEST_WRKSRC}
+	cd ${TEST_WRKSRC} && \
+		${SETENVI} ${WRK_ENV} ${CONFIGURE_ENV} ${CMAKE_BIN} ${CMAKE_ARGS} ${WRKSRC}/tests && \
+		${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${MAKE_CMD} ${_MAKE_JOBS} ${MAKE_ARGS} uefitool_unit_tests && \
+		./uefitool_unit_tests
 
 .include <bsd.port.mk>
