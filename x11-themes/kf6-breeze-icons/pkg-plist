@@ -17634,7 +17634,7 @@ share/icons/breeze-dark/preferences/32/preferences-log.svg
 share/icons/breeze-dark/preferences/32/preferences-online-accounts.svg
 share/icons/breeze-dark/preferences/32/preferences-other.svg
 share/icons/breeze-dark/preferences/32/preferences-plugin.svg
-share/icons/breeze-dark/preferences/32/preferences-%%CMAKE_BUILD_TYPE%%notes.svg
+share/icons/breeze-dark/preferences/32/preferences-releasenotes.svg
 share/icons/breeze-dark/preferences/32/preferences-scroll.svg
 share/icons/breeze-dark/preferences/32/preferences-security-apparmor.svg
 share/icons/breeze-dark/preferences/32/preferences-security-firewall.svg
@@ -17753,7 +17753,7 @@ share/icons/breeze-dark/preferences/32/yast-nis.svg
 share/icons/breeze-dark/preferences/32/yast-ntp-client.svg
 share/icons/breeze-dark/preferences/32/yast-printer.svg
 share/icons/breeze-dark/preferences/32/yast-proxy.svg
-share/icons/breeze-dark/preferences/32/yast-%%CMAKE_BUILD_TYPE%%-notes.svg
+share/icons/breeze-dark/preferences/32/yast-release-notes.svg
 share/icons/breeze-dark/preferences/32/yast-remote.svg
 share/icons/breeze-dark/preferences/32/yast-samba-client.svg
 share/icons/breeze-dark/preferences/32/yast-samba-server.svg
@@ -19973,7 +19973,7 @@ share/icons/breeze-dark/status/32/rotation-locked-portrait.svg
 share/icons/breeze-dark/status/32/software-updates-additional.svg
 share/icons/breeze-dark/status/32/software-updates-important.svg
 share/icons/breeze-dark/status/32/software-updates-inactive.svg
-share/icons/breeze-dark/status/32/software-updates-%%CMAKE_BUILD_TYPE%%.svg
+share/icons/breeze-dark/status/32/software-updates-release.svg
 share/icons/breeze-dark/status/32/software-updates-security.svg
 share/icons/breeze-dark/status/32/software-updates-updates.svg
 share/icons/breeze-dark/status/32/task-recurring-symbolic.svg
@@ -37618,7 +37618,7 @@ share/icons/breeze/preferences/32/preferences-log.svg
 share/icons/breeze/preferences/32/preferences-online-accounts.svg
 share/icons/breeze/preferences/32/preferences-other.svg
 share/icons/breeze/preferences/32/preferences-plugin.svg
-share/icons/breeze/preferences/32/preferences-%%CMAKE_BUILD_TYPE%%notes.svg
+share/icons/breeze/preferences/32/preferences-releasenotes.svg
 share/icons/breeze/preferences/32/preferences-scroll.svg
 share/icons/breeze/preferences/32/preferences-security-apparmor.svg
 share/icons/breeze/preferences/32/preferences-security-firewall.svg
@@ -37737,7 +37737,7 @@ share/icons/breeze/preferences/32/yast-nis.svg
 share/icons/breeze/preferences/32/yast-ntp-client.svg
 share/icons/breeze/preferences/32/yast-printer.svg
 share/icons/breeze/preferences/32/yast-proxy.svg
-share/icons/breeze/preferences/32/yast-%%CMAKE_BUILD_TYPE%%-notes.svg
+share/icons/breeze/preferences/32/yast-release-notes.svg
 share/icons/breeze/preferences/32/yast-remote.svg
 share/icons/breeze/preferences/32/yast-samba-client.svg
 share/icons/breeze/preferences/32/yast-samba-server.svg
@@ -39957,7 +39957,7 @@ share/icons/breeze/status/32/rotation-locked-portrait.svg
 share/icons/breeze/status/32/software-updates-additional.svg
 share/icons/breeze/status/32/software-updates-important.svg
 share/icons/breeze/status/32/software-updates-inactive.svg
-share/icons/breeze/status/32/software-updates-%%CMAKE_BUILD_TYPE%%.svg
+share/icons/breeze/status/32/software-updates-release.svg
 share/icons/breeze/status/32/software-updates-security.svg
 share/icons/breeze/status/32/software-updates-updates.svg
 share/icons/breeze/status/32/task-recurring-symbolic.svg
