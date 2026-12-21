@@ -36,12 +36,13 @@ include/qtutilities/widgets/iconbutton.h
 include/qtutilities/widgets/pathselection.h
 lib/libqtutilities.so
 lib/libqtutilities.so.6
-lib/libqtutilities.so.6.21.2
+lib/libqtutilities.so.6.24.0
 libdata/pkgconfig/qtutilities.pc
 %%DATADIR%%/cmake/modules/QtConfig.cmake
 %%DATADIR%%/cmake/modules/QtGuiConfig.cmake
 %%DATADIR%%/cmake/modules/QtJsProviderConfig.cmake
 %%DATADIR%%/cmake/modules/QtLinkage.cmake
+%%DATADIR%%/cmake/modules/QtUtilitiesIcons.cmake
 %%DATADIR%%/cmake/modules/QtWebViewProviderConfig.cmake
 %%DATADIR%%/cmake/qtutilitiesConfig.cmake
 %%DATADIR%%/cmake/qtutilitiesConfigVersion.cmake
