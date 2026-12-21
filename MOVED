@@ -5959,3 +5959,4 @@ devel/py-azure-graphrbac||2026-12-21|Remove obsoleted port. This package has bee
 devel/py-azure-loganalytics|devel/py-azure-monitor-query|2026-12-21|Remove obsoleted port. Use devel/py-azure-monitor-query instead
 devel/py-azure-mgmt-datalake-analytics||2026-12-21|Remove obsoleted port
 devel/py-azure-mgmt-deploymentmanager||2026-12-21|Remove obsoleted port. This package has been deprecated and will no longer be maintained after 07-31-2023
+devel/py-azure-multiapi-storage||2026-12-21|Remove obsoleted port. Upstream repository was archived on Feb 10, 2026

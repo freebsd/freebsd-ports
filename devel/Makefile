@@ -4705,7 +4705,6 @@
     SUBDIR += py-azure-monitor-opentelemetry
     SUBDIR += py-azure-monitor-opentelemetry-exporter
     SUBDIR += py-azure-monitor-query
-    SUBDIR += py-azure-multiapi-storage
     SUBDIR += py-azure-search
     SUBDIR += py-azure-search-documents
     SUBDIR += py-azure-storage-blob
