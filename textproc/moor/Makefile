@@ -1,6 +1,6 @@
 PORTNAME=	moor
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.19.10
+DISTVERSION=	2.20.0
 CATEGORIES=	textproc
 
 MAINTAINER=	nxjoseph@FreeBSD.org
@@ -14,7 +14,7 @@ USES=		go:modules
 
 GO_MODULE=	github.com/walles/${PORTNAME}/v2
 GO_TARGET=	./cmd/${PORTNAME}
-GO_BUILDFLAGS=	-ldflags="-s -w -X main.versionString=${DISTVERSIONFULL}"
+GO_LDFLAGS=	-w -X main.versionString=${DISTVERSIONFULL}
 
 PLIST_FILES=	bin/${PORTNAME} \
 		share/man/man1/${PORTNAME}.1.gz
