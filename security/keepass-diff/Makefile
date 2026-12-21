@@ -1,9 +1,9 @@
 PORTNAME=	keepass-diff
 PORTVERSION=	1.1.3
-PORTREVISION=	8
+PORTREVISION=	9
 CATEGORIES=	security
 
-MAINTAINER=	hiroo.ono+freebsd@gmail.com
+MAINTAINER=	hiroo@FreeBSD.org
 COMMENT=	CLI-tool to diff two Keepass (.kdbx) files
 WWW=		https://keepass-diff.narigo.dev/
 

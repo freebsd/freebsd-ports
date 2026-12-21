@@ -1,13 +1,13 @@
 PORTNAME=	libfive
 DISTVERSION=	g20251112
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	cad
 
-MAINTAINER=	hiroo.ono+freebsd@gmail.com
+MAINTAINER=	hiroo@FreeBSD.org
 COMMENT=	Infrastructure for solid modeling
 WWW=		https://libfive.com/
 
-LICENSE=	GPLv2+ MPL20
+LICENSE=	GPL-2.0-or-later MPL-2.0
 LICENSE_COMB=	multi
 LICENSE_FILE=	${WRKSRC}/README.md
 

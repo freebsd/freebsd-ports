@@ -1,16 +1,17 @@
 PORTNAME=	linphone
 DISTVERSION=	6.1.2
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	net
 # XXX: Linphone GitLab instance seems unstable
 #      and sometimes refuses connections.
 MASTER_SITES=	LOCAL/0mp
 
-MAINTAINER=	hiroo.ono+freebsd@gmail.com
+MAINTAINER=	hiroo@FreeBSD.org
 COMMENT=	Qt 6 desktop SIP client for voice, video, and messaging
 WWW=		https://www.linphone.org/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 RUN_DEPENDS=	xdg-screensaver:devel/xdg-utils
