@@ -1,7 +1,6 @@
 PORTNAME=	wasmtime
 DISTVERSIONPREFIX=	v
-DISTVERSION=	51.0.2
-PORTREVISION=	0
+DISTVERSION=	52.0.0
 CATEGORIES=	www
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -30,8 +29,10 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		anes-0.1.6 \
 		annotate-snippets-0.12.5 \
 		anstream-0.6.21 \
-		anstyle-1.0.13 \
+		anstream-1.0.0 \
+		anstyle-1.0.14 \
 		anstyle-parse-0.2.7 \
+		anstyle-parse-1.0.0 \
 		anstyle-query-1.1.5 \
 		anstyle-wincon-3.0.11 \
 		anyhow-1.0.103 \
@@ -52,7 +53,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		bitflags-2.11.1 \
 		block-buffer-0.10.2 \
 		bstr-1.6.0 \
-		bumpalo-3.20.2 \
+		bumpalo-3.20.4 \
 		byteorder-1.4.3 \
 		bytes-1.11.1 \
 		bytesize-2.0.1 \
@@ -73,11 +74,11 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		ciborium-ll-0.2.0 \
 		cipher-0.4.4 \
 		clang-sys-1.8.1 \
-		clap-4.5.48 \
-		clap_builder-4.5.48 \
-		clap_complete-4.5.58 \
-		clap_derive-4.5.47 \
-		clap_lex-0.7.5 \
+		clap-4.6.8 \
+		clap_builder-4.6.7 \
+		clap_complete-4.6.12 \
+		clap_derive-4.6.8 \
+		clap_lex-1.1.2 \
 		cobs-0.3.0 \
 		codespan-reporting-0.11.1 \
 		colorchoice-1.0.4 \
@@ -95,6 +96,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		crossbeam-utils-0.8.20 \
 		crunchy-0.2.2 \
 		crypto-common-0.1.6 \
+		cty-0.2.2 \
 		debugid-0.8.0 \
 		der-0.7.10 \
 		deranged-0.5.8 \
@@ -111,15 +113,14 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		embedded-io-0.6.1 \
 		encoding_rs-0.8.31 \
 		encoding_rs_io-0.1.8 \
-		env_filter-0.1.2 \
-		env_logger-0.10.0 \
-		env_logger-0.11.5 \
+		env_filter-2.0.0 \
+		env_logger-0.11.11 \
 		equivalent-1.0.1 \
 		errno-0.3.14 \
 		escape8259-0.5.2 \
 		fastrand-1.9.0 \
 		fastrand-2.3.0 \
-		file-per-thread-logger-0.2.0 \
+		file-per-thread-logger-0.2.1 \
 		filecheck-0.5.0 \
 		filetime-0.2.16 \
 		find-msvc-tools-0.1.4 \
@@ -131,18 +132,18 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		foldhash-0.2.0 \
 		foreign-types-0.3.2 \
 		foreign-types-shared-0.1.1 \
-		form_urlencoded-1.2.2 \
+		form_urlencoded-1.2.3 \
 		fslock-0.2.1 \
-		futures-0.3.31 \
-		futures-channel-0.3.31 \
-		futures-core-0.3.31 \
-		futures-executor-0.3.31 \
-		futures-io-0.3.31 \
+		futures-0.3.34 \
+		futures-channel-0.3.34 \
+		futures-core-0.3.34 \
+		futures-executor-0.3.34 \
+		futures-io-0.3.34 \
 		futures-lite-1.13.0 \
-		futures-macro-0.3.31 \
-		futures-sink-0.3.31 \
-		futures-task-0.3.31 \
-		futures-util-0.3.31 \
+		futures-macro-0.3.34 \
+		futures-sink-0.3.34 \
+		futures-task-0.3.34 \
+		futures-util-0.3.34 \
 		fxprof-processed-profile-0.8.1 \
 		gdbstub-0.7.10 \
 		gdbstub_arch-0.3.3 \
@@ -172,7 +173,6 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		http-body-util-0.1.3 \
 		httparse-1.10.1 \
 		httpdate-1.0.2 \
-		humantime-2.1.0 \
 		hyper-1.12.0 \
 		hyper-util-0.1.21 \
 		icu_collections-1.5.0 \
@@ -192,15 +192,17 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		indexmap-2.14.0 \
 		inout-0.1.3 \
 		instant-0.1.13 \
-		is-terminal-0.4.17 \
 		is_terminal_polyfill-1.70.1 \
 		itertools-0.13.0 \
 		itertools-0.14.0 \
 		itoa-1.0.14 \
 		ittapi-0.4.0 \
 		ittapi-sys-0.4.0 \
+		jiff-0.2.46 \
+		jiff-core-0.1.8 \
+		jiff-static-0.2.46 \
 		jobserver-0.1.32 \
-		json-from-wast-0.263.0 \
+		json-from-wast-0.264.0 \
 		lazy_static-1.4.0 \
 		leb128-0.2.5 \
 		leb128fmt-0.1.0 \
@@ -213,7 +215,7 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		linux-raw-sys-0.4.14 \
 		linux-raw-sys-0.12.1 \
 		litemap-0.7.4 \
-		log-0.4.28 \
+		log-0.4.35 \
 		logos-0.16.1 \
 		logos-codegen-0.16.1 \
 		logos-derive-0.16.1 \
@@ -271,17 +273,18 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		pest_meta-2.8.6 \
 		petgraph-0.6.5 \
 		pin-project-lite-0.2.14 \
-		pin-utils-0.1.0 \
 		pkg-config-0.3.32 \
+		portable-atomic-1.15.0 \
+		portable-atomic-util-0.2.8 \
 		postcard-1.1.3 \
 		powerfmt-0.2.0 \
 		ppv-lite86-0.2.16 \
 		prettyplease-0.2.31 \
 		prettyplease-0.3.0 \
-		proc-macro2-1.0.101 \
+		proc-macro2-1.0.107 \
 		proptest-1.11.0 \
 		quick-error-1.2.3 \
-		quote-1.0.41 \
+		quote-1.0.47 \
 		r-efi-6.0.0 \
 		rand-0.8.6 \
 		rand-0.9.4 \
@@ -298,18 +301,18 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		rayon-core-1.12.0 \
 		redox_syscall-0.2.13 \
 		redox_users-0.5.3 \
-		regalloc2-0.15.2 \
-		regex-1.9.1 \
+		regalloc2-0.15.4 \
+		regex-1.13.2 \
 		regex-automata-0.3.3 \
-		regex-automata-0.4.11 \
-		regex-syntax-0.7.4 \
-		regex-syntax-0.8.5 \
+		regex-automata-0.4.19 \
+		regex-syntax-0.8.12 \
 		region-3.0.2 \
 		ring-0.17.14 \
 		rustc-demangle-0.1.24 \
 		rustc-hash-2.1.1 \
+		rustc_version-0.4.1 \
 		rustix-0.38.43 \
-		rustix-1.1.5 \
+		rustix-1.1.6 \
 		rustix-linux-procfs-0.1.1 \
 		rustls-0.23.46 \
 		rustls-pki-types-1.13.1 \
@@ -347,10 +350,12 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		static_assertions-1.1.0 \
 		string-interner-0.19.0 \
 		strsim-0.11.1 \
+		strum-0.28.0 \
+		strum_macros-0.28.0 \
 		subtle-2.5.0 \
 		symbolic_expressions-5.0.3 \
 		syn-2.0.106 \
-		syn-3.0.5 \
+		syn-3.0.10 \
 		synstructure-0.13.1 \
 		tar-0.4.46 \
 		target-lexicon-0.12.16 \
@@ -399,13 +404,14 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		untrusted-0.9.0 \
 		ureq-3.1.4 \
 		ureq-proto-0.5.3 \
-		url-2.5.7 \
+		url-2.5.9 \
 		utf-8-0.7.6 \
 		utf16_iter-1.0.5 \
 		utf8_iter-1.0.4 \
 		utf8parse-0.2.2 \
 		uuid-1.0.0 \
 		v8-139.0.0 \
+		valgrind-requests-1.1.0 \
 		valuable-0.1.0 \
 		vcpkg-0.2.15 \
 		version_check-0.9.4 \
@@ -419,28 +425,25 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		wasip1-1.0.0 \
 		wasip2-1.0.0+wasi-0.2.4 \
 		wasip3-0.4.0+wasi-0.3.0-rc-2026-01-06 \
-		wasm-compose-0.263.0 \
+		wasm-compose-0.264.0 \
 		wasm-encoder-0.244.0 \
-		wasm-encoder-0.262.0 \
-		wasm-encoder-0.263.0 \
+		wasm-encoder-0.264.0 \
 		wasm-metadata-0.244.0 \
-		wasm-metadata-0.262.0 \
-		wasm-metadata-0.263.0 \
-		wasm-mutate-0.263.0 \
-		wasm-smith-0.263.0 \
-		wasm-wave-0.263.0 \
+		wasm-metadata-0.264.0 \
+		wasm-mutate-0.264.0 \
+		wasm-smith-0.264.0 \
+		wasm-wave-0.264.0 \
 		wasmi-1.0.8 \
 		wasmi_collections-1.0.8 \
 		wasmi_core-1.0.8 \
 		wasmi_ir-1.0.8 \
 		wasmparser-0.228.0 \
 		wasmparser-0.244.0 \
-		wasmparser-0.262.0 \
-		wasmparser-0.263.0 \
-		wasmprinter-0.263.0 \
+		wasmparser-0.264.0 \
+		wasmprinter-0.264.0 \
 		wast-35.0.2 \
-		wast-263.0.0 \
-		wat-1.263.0 \
+		wast-264.0.0 \
+		wat-1.264.0 \
 		webpki-root-certs-1.0.11 \
 		webpki-roots-1.0.11 \
 		which-6.0.3 \
@@ -468,20 +471,18 @@ CARGO_CRATES=	addr2line-0.25.1 \
 		winsafe-0.0.19 \
 		wit-bindgen-0.45.1 \
 		wit-bindgen-0.51.0 \
-		wit-bindgen-0.63.0 \
+		wit-bindgen-0.64.0 \
 		wit-bindgen-core-0.51.0 \
-		wit-bindgen-core-0.63.0 \
+		wit-bindgen-core-0.64.0 \
 		wit-bindgen-rt-0.33.0 \
 		wit-bindgen-rust-0.51.0 \
-		wit-bindgen-rust-0.63.0 \
+		wit-bindgen-rust-0.64.0 \
 		wit-bindgen-rust-macro-0.51.0 \
-		wit-bindgen-rust-macro-0.63.0 \
+		wit-bindgen-rust-macro-0.64.0 \
 		wit-component-0.244.0 \
-		wit-component-0.262.0 \
-		wit-component-0.263.0 \
+		wit-component-0.264.0 \
 		wit-parser-0.244.0 \
-		wit-parser-0.262.0 \
-		wit-parser-0.263.0 \
+		wit-parser-0.264.0 \
 		witx-0.9.1 \
 		write16-1.0.0 \
 		writeable-0.5.5 \
