@@ -1,4 +1,4 @@
-TIMESTAMP = 1795608246
+TIMESTAMP = 1797842748
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
 SIZE (rust/crates/adler2-2.0.1.crate) = 13366
 SHA256 (rust/crates/android_system_properties-0.1.5.crate) = 819e7219dbd41043ac279b19830f2efc897156490d7fd6ea916720117ee66311
@@ -415,5 +415,5 @@ SHA256 (rust/crates/zvariant_derive-5.13.1.crate) = 38a708216a18780796770bfe3f47
 SIZE (rust/crates/zvariant_derive-5.13.1.crate) = 17734
 SHA256 (rust/crates/zvariant_utils-3.5.0.crate) = 90cb9383f9b45290407a1258b202d3f8f01db719eb60b4e4055c6375af4fc7c7
 SIZE (rust/crates/zvariant_utils-3.5.0.crate) = 16990
-SHA256 (gabm-Satty-v0.23.0_GH0.tar.gz) = 33ab13767010663762165f0130df9f11edf133e28e49f13bd7bc45cb02516a79
-SIZE (gabm-Satty-v0.23.0_GH0.tar.gz) = 1105493
+SHA256 (gabm-Satty-v0.23.1_GH0.tar.gz) = 41c7b3848f7472edb10b1e81209ec2f3cba488698ceefd12e9a89fdb85f984dc
+SIZE (gabm-Satty-v0.23.1_GH0.tar.gz) = 1105572
