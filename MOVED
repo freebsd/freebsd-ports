@@ -5990,3 +5990,4 @@ www/rubygem-carrierwave1|www/rubygem-carrierwave|2026-12-21|Remove obsoleted por
 devel/rubygem-aws-sdk-cloudwatchevidently||2026-12-21|Remove obsoleted port
 devel/rubygem-aws-sdk-finspace||2026-12-21|Remove obsoleted port
 devel/rubygem-aws-sdk-finspacedata||2026-12-21|Remove obsoleted port
+devel/rubygem-aws-sdk-iotanalytics||2026-12-21|Remove obsoleted port
