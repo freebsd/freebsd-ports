@@ -1,6 +1,5 @@
 PORTNAME=	libcomps
-DISTVERSION=	0.1.24
-PORTREVISION=	1
+DISTVERSION=	0.1.25
 CATEGORIES=	misc
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -11,6 +10,7 @@ LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/../COPYING
 
 LIB_DEPENDS=	libexpat.so:textproc/expat2
+TEST_DEPENDS=	${LOCALBASE}/lib/libcheck.so:devel/check
 
 USES=		cmake:testing cpe gnome localbase:ldflags
 CPE_VENDOR=	rpm
@@ -34,7 +34,7 @@ PYTHON_USES=		python
 PYTHON_BUILD_DEPENDS=	${PY_SETUPTOOLS}
 PYTHON_CMAKE_ON=	-DPYTHON_DESIRED=${PYTHON_MAJOR_VER}
 
-# tests as of 0.1.23:
+# tests as of 0.1.25:
 # 100%: Checks: 5, Failures: 0, Errors: 0
 # 100%: Checks: 8, Failures: 0, Errors: 0
 
