@@ -1,3 +1,31 @@
+  <vuln vid="349116ae-fd25-11f1-abde-8447094a420f">
+    <topic>Vaultwarden -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>vaultwarden</name>
+	<range><lt>1.38.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Vaultwarden project reports:</p>
+	<blockquote cite="https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0">
+	  <p>Admin panel role changes [GHSA-mjm7-vhfm-hjp7] (Medium)</p>
+	  <p>Account recovery enrollment [GHSA-9f85-5g8x-mrr8] (Medium)</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/dani-garcia/vaultwarden/security/advisories/GHSA-mjm7-vhfm-hjp7</url>
+      <url>https://github.com/dani-garcia/vaultwarden/security/advisories/GHSA-9f85-5g8x-mrr8</url>
+      <url>https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0</url>
+    </references>
+    <dates>
+      <discovery>2026-12-20</discovery>
+      <entry>2026-12-21</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="0ec08b7b-fd13-11f1-98a1-6c3c8c48b2d0">
     <topic>DAViCal -- multiple vulnerabilities</topic>
     <affects>
