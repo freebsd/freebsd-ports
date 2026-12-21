@@ -1,5 +1,5 @@
 PORTNAME=	opentelemetry-exporter-credential-provider-gcp
-DISTVERSION=	0.67b1
+DISTVERSION=	0.67b2
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
