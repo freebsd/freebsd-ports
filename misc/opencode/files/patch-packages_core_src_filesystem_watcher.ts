@@ -11,10 +11,10 @@ reporting the subscription ready so config reloads cannot miss the first write.
 +++ packages/core/src/filesystem/watcher.ts
 @@ -8,7 +8,8 @@
  import { isRecord } from "@opencode/util/record"
- import { Cause, Context, Effect, FiberSet, Layer, PubSub, RcMap, Stream } from "effect"
+ import { Cause, Context, Deferred, Effect, Exit, FiberSet, Layer, PubSub, RcMap, Scope, Stream } from "effect"
  import { lazy } from "../util/lazy.js"
--import { watch } from "node:fs"
-+import { readdirSync, rmSync, statSync, watch } from "node:fs"
+-import { realpathSync, statSync, watch } from "node:fs"
++import { readdirSync, realpathSync, rmSync, statSync, watch } from "node:fs"
 +import { tmpdir } from "node:os"
  import path from "path"
  import loadBinding from "./watcher-binding.js"

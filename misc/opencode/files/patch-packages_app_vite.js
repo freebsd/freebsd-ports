@@ -6,14 +6,16 @@ intermittently gets stuck in postprocess/isInvalidMarkup and the web UI build
 spins indefinitely.  The validation only warns about malformed template HTML,
 so disable it for the release build.
 
---- packages/app/vite.js.orig
-+++ packages/app/vite.js
-@@ -131,7 +131,7 @@
-     },
-   },
-   ...tailwind,
--  solidPlugin(),
-+  solidPlugin({ solid: { validate: false } }),
- ]
+--- packages/ui/vite.config.ts.orig
++++ packages/ui/vite.config.ts
+@@ -6,7 +6,7 @@
  
- export function inlineThemePreload(html) {
+ export default defineConfig({
+   plugins: [
+-    solidPlugin(),
++    solidPlugin({ solid: { validate: false } }),
+     providerIconsPlugin(),
+     iconsSpritesheet([
+       {
+PATCH
+echo OK

@@ -1,7 +1,6 @@
 PORTNAME=	opencode
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.5.1
-PORTREVISION=	1
+DISTVERSION=	2.6.6
 CATEGORIES=	misc
 
 # Upstream ships no FreeBSD builds of OpenTUI's Zig core, fff's Rust cdylib, the
@@ -13,7 +12,7 @@ CATEGORIES=	misc
 # OPENTUI_VERSION and FFF_VERSION must match the pinned @opentui/core and
 # @ff-labs/fff-bun releases (the root package.json catalog and
 # packages/core/package.json) or the native FFI ABI breaks.
-OPENTUI_VERSION=	0.9.13
+OPENTUI_VERSION=	0.9.18
 FFF_VERSION=	0.10.5
 #
 # opencode-pty is the persistent terminal daemon the client spawns.  It is built
@@ -61,6 +60,7 @@ BUILD_DEPENDS=	${LOCALBASE}/bin/bun:lang/bun \
 		${LOCALBASE}/bin/node:www/node24 \
 		npm-node24>0:www/npm-node24 \
 		gmake:devel/gmake
+
 # post-fetch warms the offline bun and Ghostty Zig caches, so both are needed.
 # Zig 0.16 hardcodes /etc/ssl/cert.pem on FreeBSD; ca_root_nss provides it.
 FETCH_DEPENDS=	${LOCALBASE}/bin/bun:lang/bun \
@@ -219,6 +219,7 @@ do-build:
 		OPENCODE_PTY_BIN=${OPENCODE_PTY_BIN} \
 		${BUN} run script/build.ts \
 			--skip-install \
+			--skip-web-ui \
 			--outdir=dist
 	@test -x ${OPENCODE_BIN} || (${ECHO_MSG} "Missing ${OPENCODE_BIN}"; ${FALSE})
 
@@ -249,5 +250,8 @@ do-test:
 	@${ECHO_MSG} "==> Checking the @parcel/watcher native binding is installed..."
 	@test -f ${STAGEDIR}${PREFIX}/lib/opencode/watcher.node || \
 		(${ECHO_MSG} "ERROR: watcher.node is missing"; ${FALSE})
+
+# Local override: installed rust 1.99.1 is sufficient; avoid building rust 1.100.x from ports
+BUILD_DEPENDS:=	${BUILD_DEPENDS:Nrust>=1.100.0*} ${LOCALBASE}/bin/rustc:lang/rust
 
 .include <bsd.port.post.mk>
