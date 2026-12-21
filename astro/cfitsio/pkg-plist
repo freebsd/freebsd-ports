@@ -15,9 +15,9 @@ include/longnam.h
 include/region.h
 lib/libcfitsio.a
 lib/libcfitsio.so
-lib/libcfitsio.so.10
-lib/libcfitsio.so.10.0.0
-lib/libcfitsio.so.10.%%PORTVERSION%%
+lib/libcfitsio.so.11
+lib/libcfitsio.so.11.0.0
+lib/libcfitsio.so.11.%%PORTVERSION%%
 libdata/pkgconfig/cfitsio.pc
 %%PORTDOCS%%%%DOCSDIR%%/cfitsio.pdf
 %%PORTDOCS%%%%DOCSDIR%%/fitsio.pdf
