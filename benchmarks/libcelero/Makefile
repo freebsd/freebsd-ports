@@ -1,6 +1,6 @@
 PORTNAME=	libcelero
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.10.0
+DISTVERSION=	2.11.1
 CATEGORIES=	benchmarks
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -23,10 +23,17 @@ GH_PROJECT=	Celero
 
 LDFLAGS+=	-lsysinfo
 
-do-test: # Tests terminate with Signal 11, see https://github.com/DigitalInBlue/Celero/issues/157
+do-test:
 	@cd ${BUILD_WRKSRC} && \
 		${SETENV} ${CONFIGURE_ENV} ${CMAKE_BIN} ${CMAKE_ARGS} -DCELERO_ENABLE_TESTS:BOOL=ON ${CMAKE_SOURCE_PATH} && \
 		${SETENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} ${ALL_TARGET} && \
 		${BUILD_WRKSRC}/celero-test
+
+# tests as of 2.11.1:
+# [==========] 67 tests from 14 test suites ran. (667 ms total)
+# [  PASSED  ] 65 tests.
+# [  FAILED  ] 2 tests, listed below:
+# [  FAILED  ] Memory.Report
+# [  FAILED  ] Memory.ForceAllocateVirtual
 
 .include <bsd.port.mk>
