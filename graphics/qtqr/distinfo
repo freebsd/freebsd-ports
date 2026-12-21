@@ -1,3 +1,7 @@
-TIMESTAMP = 1745658159
+TIMESTAMP = 1797845759
 SHA256 (qtqr_2.1-0~47~ubuntu24.04.1.tar.gz) = bcad4aa7b677c3cce34381f2acb3fc0de33216f8380af3c0365424f4cfdf6d44
 SIZE (qtqr_2.1-0~47~ubuntu24.04.1.tar.gz) = 99156
+SHA256 (fix-961503.patch) = 0c7792b95e574e7e82ca5e8b0895d9cca41711348e89f8aa5a4b58b692de43b7
+SIZE (fix-961503.patch) = 42796
+SHA256 (Port-from-PyQt5-to-PyQt6.patch) = 6a31a318b03364806020e9dc5783c7e3105f13b2305ef2b6efe8d1f4336e03d0
+SIZE (Port-from-PyQt5-to-PyQt6.patch) = 11454
