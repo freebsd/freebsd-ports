@@ -1,7 +1,6 @@
 PORTNAME=	tauri-cli
 DISTVERSIONPREFIX=	tauri-v
-DISTVERSION=	2.13.0
-PORTREVISION=	1
+DISTVERSION=	2.13.1
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -100,14 +99,12 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		block-buffer-0.10.4 \
 		block-buffer-0.12.1 \
 		block-padding-0.3.3 \
-		block2-0.5.1 \
 		block2-0.6.2 \
 		blocking-1.7.0 \
 		blowfish-0.9.1 \
 		borrow-or-share-0.2.4 \
 		brotli-9.0.0 \
 		brotli-decompressor-6.0.0 \
-		bs58-0.5.1 \
 		bstr-1.11.3 \
 		buffer-redux-1.0.2 \
 		built-0.8.1 \
@@ -167,7 +164,6 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		core-foundation-0.9.4 \
 		core-foundation-0.10.0 \
 		core-foundation-sys-0.8.7 \
-		core-graphics-0.24.0 \
 		core-graphics-0.25.0 \
 		core-graphics-types-0.2.0 \
 		cow-utils-0.1.3 \
@@ -300,9 +296,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		foreign-types-shared-0.1.1 \
 		foreign-types-shared-0.3.1 \
 		form_urlencoded-1.2.3 \
-		fraction-0.17.0 \
 		freedesktop_entry_parser-2.0.1 \
-		fsevent-sys-4.1.0 \
 		funty-2.0.0 \
 		futf-0.1.5 \
 		futures-0.3.31 \
@@ -398,8 +392,8 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		indexmap-1.9.3 \
 		indexmap-2.11.4 \
 		infer-0.22.0 \
-		inotify-0.11.0 \
-		inotify-sys-0.1.5 \
+		inotify-0.11.5 \
+		inotify-sys-0.1.8 \
 		inout-0.1.3 \
 		inout-0.2.6 \
 		insta-1.49.0 \
@@ -428,16 +422,16 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		jsonrpsee-core-0.26.1 \
 		jsonrpsee-server-0.26.1 \
 		jsonrpsee-types-0.26.1 \
-		jsonschema-0.61.2 \
-		jsonschema-regex-0.61.2 \
-		jsonschema-value-0.61.2 \
+		jsonschema-0.64.1 \
+		jsonschema-regex-0.64.1 \
+		jsonschema-value-0.64.1 \
 		k256-0.13.4 \
 		keccak-0.1.6 \
 		kem-0.3.0-pre.0 \
 		keyboard-types-0.8.3 \
-		kqueue-1.1.1 \
-		kqueue-sys-1.0.4 \
-		ksni-0.3.7 \
+		kqueue-1.2.1 \
+		kqueue-sys-1.1.2 \
+		ksni-0.3.8 \
 		kuchikiki-0.8.8-speedreader \
 		kurbo-0.13.1 \
 		lazy_static-1.5.0 \
@@ -485,10 +479,10 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		ml-kem-0.2.3 \
 		moxcms-0.8.1 \
 		muda-0.22.0 \
-		napi-3.16.2 \
-		napi-build-2.6.0 \
-		napi-derive-3.7.1 \
-		napi-derive-backend-7.0.1 \
+		napi-3.17.0 \
+		napi-build-2.7.0 \
+		napi-derive-3.8.0 \
+		napi-derive-backend-9.0.0 \
 		napi-sys-3.4.1 \
 		native-tls-0.2.12 \
 		ndk-0.9.0 \
@@ -505,9 +499,9 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		nom-8.0.0 \
 		nonmax-0.5.5 \
 		noop_proc_macro-0.3.0 \
-		notify-8.2.0 \
-		notify-debouncer-full-0.7.0 \
-		notify-types-2.0.0 \
+		notify-9.0.0 \
+		notify-debouncer-full-0.8.0 \
+		notify-types-2.3.1 \
 		num-0.4.3 \
 		num-bigint-0.4.8 \
 		num-bigint-dig-0.8.6 \
@@ -525,8 +519,6 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		num_enum-0.7.3 \
 		num_enum_derive-0.7.3 \
 		num_threads-0.1.7 \
-		objc-sys-0.3.5 \
-		objc2-0.5.2 \
 		objc2-0.6.4 \
 		objc2-app-kit-0.3.2 \
 		objc2-cloud-kit-0.3.2 \
@@ -535,15 +527,13 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		objc2-core-graphics-0.3.2 \
 		objc2-core-image-0.3.2 \
 		objc2-core-location-0.3.2 \
+		objc2-core-services-0.3.2 \
 		objc2-core-text-0.3.2 \
 		objc2-core-video-0.3.2 \
 		objc2-encode-4.1.0 \
 		objc2-exception-helper-0.1.1 \
-		objc2-foundation-0.2.2 \
 		objc2-foundation-0.3.2 \
 		objc2-io-surface-0.3.2 \
-		objc2-metal-0.2.2 \
-		objc2-quartz-core-0.2.2 \
 		objc2-quartz-core-0.3.2 \
 		objc2-ui-kit-0.3.2 \
 		objc2-user-notifications-0.3.2 \
@@ -628,7 +618,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		pico-args-0.5.0 \
 		pin-project-1.1.8 \
 		pin-project-internal-1.1.8 \
-		pin-project-lite-0.2.16 \
+		pin-project-lite-0.2.19 \
 		piper-0.2.5 \
 		pkcs1-0.7.5 \
 		pkcs1-0.8.0 \
@@ -691,10 +681,10 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		redox_users-0.5.0 \
 		ref-cast-1.0.23 \
 		ref-cast-impl-1.0.23 \
-		referencing-0.61.2 \
-		regex-1.13.1 \
-		regex-automata-0.4.18 \
-		regex-syntax-0.8.11 \
+		referencing-0.64.1 \
+		regex-1.13.2 \
+		regex-automata-0.4.19 \
+		regex-syntax-0.8.12 \
 		replace_with-0.1.8 \
 		reqwest-0.13.3 \
 		resvg-0.50.0 \
@@ -711,7 +701,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		rsa-0.9.10 \
 		rsa-0.10.0 \
 		rtoolbox-0.0.2 \
-		rustc-hash-2.1.1 \
+		rustc-hash-2.1.3 \
 		rustc_version-0.4.1 \
 		rustix-1.1.6 \
 		rustls-0.23.46 \
@@ -727,8 +717,6 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		same-file-1.0.6 \
 		schannel-0.1.27 \
 		schemars-0.8.22 \
-		schemars-0.9.0 \
-		schemars-1.2.2 \
 		scopeguard-1.2.0 \
 		scrypt-0.11.0 \
 		sec1-0.7.3 \
@@ -747,7 +735,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		serde_derive-1.0.229 \
 		serde_derive_internals-0.29.1 \
 		serde_fmt-1.0.3 \
-		serde_json-1.0.154 \
+		serde_json-1.0.157 \
 		serde_path_to_error-0.1.16 \
 		serde_repr-0.1.19 \
 		serde_spanned-1.0.4 \
@@ -797,7 +785,6 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		snafu-derive-0.9.2 \
 		socket2-0.6.5 \
 		socks-0.3.4 \
-		softbuffer-0.4.6 \
 		soketto-0.8.1 \
 		soup3-0.9.0 \
 		soup3-sys-0.9.0 \
@@ -1032,6 +1019,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		x509-certificate-0.25.0 \
 		xattr-1.6.1 \
 		xmlwriter-0.1.0 \
+		xxhash-rust-0.8.21 \
 		y4m-0.8.0 \
 		yansi-1.0.1 \
 		yasna-0.5.2 \
