@@ -5998,3 +5998,4 @@ devel/rubygem-aws-sdk-panorama||2026-12-21|Remove obsoleted port
 devel/rubygem-aws-sdk-proton||2026-12-21|Remove obsoleted port
 devel/rubygem-aws-sdk-simspaceweaver||2026-12-21|Remove obsoleted port
 devel/rubygem-aws-sdk-tnb||2026-12-21|Remove obsoleted port
+math/py-iohexperimenter|math/py-ioh|2026-12-21|Remove obsoleted port. Use math/py-ioh instead

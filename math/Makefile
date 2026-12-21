@@ -1067,7 +1067,6 @@
     SUBDIR += py-iminuit
     SUBDIR += py-intspan
     SUBDIR += py-ioh
-    SUBDIR += py-iohexperimenter
     SUBDIR += py-ipyopt
     SUBDIR += py-islpy
     SUBDIR += py-isosurfaces
