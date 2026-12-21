@@ -1,5 +1,5 @@
 PORTNAME=	Test2-Harness-UI
-PORTVERSION=	0.001000
+PORTVERSION=	0.001001
 CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:EXODIST
@@ -19,7 +19,7 @@ RUN_DEPENDS=	p5-Clone>=0:devel/p5-Clone \
 		p5-Crypt-Eksblowfish>=0:security/p5-Crypt-Eksblowfish \
 		p5-DBI>=0:databases/p5-DBI \
 		p5-DBIx-QuickDB>=0.000067:databases/p5-DBIx-QuickDB \
-		p5-DBIx-QuickORM>=0.000038:databases/p5-DBIx-QuickORM \
+		p5-DBIx-QuickORM>=0.000039:databases/p5-DBIx-QuickORM \
 		p5-DateTime>=0:devel/p5-DateTime \
 		p5-DateTime-TimeZone>=0:devel/p5-DateTime-TimeZone \
 		p5-Email-Sender>=0:mail/p5-Email-Sender \
