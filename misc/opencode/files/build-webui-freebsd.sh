@@ -53,11 +53,18 @@ cd "$ROOT"
 RUNE_ROOT=$("$PYTHON" - "$META_JSON" <<'PY'
 import json,os,sys
 m=json.load(open(sys.argv[1]))
-# rune-cli package manifest path is inside pinned rune checkout
+# find rune checkout root from any rune crate in metadata
 for p in m['packages']:
-    if p['name']=='rune-cli':
-        print(os.path.dirname(os.path.dirname(p['manifest_path'])))
-        break
+    name=p.get('name','')
+    if name=='rune-cli' or name=='rune-core' or name.startswith('rune-'):
+        mp=p.get('manifest_path','')
+        # manifest is usually <root>/crates/<name>/Cargo.toml
+        root=os.path.dirname(os.path.dirname(mp))
+        if os.path.basename(root)=='crates':
+            root=os.path.dirname(root)
+        if os.path.exists(os.path.join(root,'crates','rune-cli','Cargo.toml')) or os.path.exists(os.path.join(root,'scripts','web-chunk-loader.mjs')):
+            print(root)
+            break
 PY
 )
 RUNE_THEME_DIR=$("$PYTHON" - "$META_JSON" <<'PY'
