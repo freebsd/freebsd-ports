@@ -33,14 +33,10 @@ CONFIGURE_ENV=	FORCE_MAKE_CMD=yes
 post-patch:
 	${REINPLACE_CMD} -e 's|"gtk+-2.0.*|"gtk+-2.0");|g' \
 		${WRKSRC}/Makefile.PL
+	${REINPLACE_CMD} -e '/^gtk_entry_buffer_new/s,=NULL,,' \
+		${WRKSRC}/xs/GtkEntryBuffer.xs
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/${SITE_ARCH_REL}/auto/Gtk2/Gtk2.so
 
-.include <bsd.port.pre.mk>
-
-.if ${PERL_LEVEL} >= 504400
-BROKEN=        does not build with perl 5.44 or newer
-.endif
-
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>
