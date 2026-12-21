@@ -1,5 +1,5 @@
 PORTNAME=	smolagents
-PORTVERSION=	1.26.0
+PORTVERSION=	1.26.1
 CATEGORIES=	misc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -45,6 +45,6 @@ TEST_ARGS=	--deselect tests/test_local_python_executor.py::TestEvaluatePythonCod
 
 NO_ARCH=	yes
 
-# tests as of 1.26.0: 556 passed, 2 skipped, 5 deselected, 3 warnings in 17.38s
+# tests as of 1.26.1: 556 passed, 2 skipped, 5 deselected, 3 warnings in 18.95s
 
 .include <bsd.port.mk>
