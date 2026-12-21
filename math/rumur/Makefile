@@ -1,6 +1,6 @@
 PORTNAME=	rumur
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2026.09.13
+DISTVERSION=	2026.12.20
 CATEGORIES=	math
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -30,6 +30,6 @@ do-test: # the test command outputs only in the end of the run
 	@cd ${BUILD_WRKSRC} && \
 		${SETENV} ${CONFIGURE_ENV} ${CMAKE_BIN} --build . --target check
 
-# tests as of 2025.01.05: 2 failed, 5381 passed, 238 skipped in 1032.03s (0:17:12), see https://github.com/Smattr/rumur/issues/289
+# tests as of 2026.12.20: 5608 passed, 244 skipped in 1116.03s (0:18:36)
 
 .include <bsd.port.mk>
