@@ -1,0 +1,13 @@
+-- https://github.com/cdcseacave/openMVS/issues/1280
+
+--- CMakeLists.txt.orig	2026-06-11 00:15:07 UTC
++++ CMakeLists.txt
+@@ -235,7 +235,7 @@ endif()
+ 	endif()
+ endif()
+ 
+-FIND_PACKAGE(Boost REQUIRED COMPONENTS iostreams program_options system serialization OPTIONAL_COMPONENTS ${Boost_EXTRA_COMPONENTS})
++FIND_PACKAGE(Boost REQUIRED COMPONENTS iostreams program_options serialization OPTIONAL_COMPONENTS ${Boost_EXTRA_COMPONENTS})
+ if(Boost_FOUND)
+ 	ADD_DEFINITIONS(${Boost_DEFINITIONS})
+ 	LIST(APPEND OpenMVS_EXTRA_LIBS ${Boost_LIBRARIES})
