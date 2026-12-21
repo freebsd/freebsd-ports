@@ -6,7 +6,7 @@ include/ghdl/synth.h
 include/ghdl/synth_gates.h
 include/ghdl/vhpi_user.h
 include/ghdl/vpi_user.h
-lib/ghdl/ansi_color.sh
+lib/ghdl/bash_toolbox.sh
 %%LLVM%%lib/ghdl/grt-exec.lst
 %%LLVM%%lib/ghdl/grt-shared.lst
 %%LLVM%%lib/ghdl/grt.lst
@@ -239,7 +239,7 @@ lib/ghdl/vendors/config.sh
 lib/ghdl/vendors/filter.analyze.sh
 lib/ghdl/vendors/shared.psm1
 lib/ghdl/vendors/shared.sh
-lib/libghdl-6_0_0.so
+lib/libghdl-6_1_0.so
 lib/libghdl.a
 lib/libghdl.link
 lib/libghdlvpi.so
