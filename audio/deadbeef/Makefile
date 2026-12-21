@@ -1,6 +1,6 @@
 PORTNAME=	deadbeef
 PORTVERSION=	0.7.2
-PORTREVISION=	34
+PORTREVISION=	35
 CATEGORIES=	audio
 MASTER_SITES=	SF/${PORTNAME}/Archive
 
@@ -15,9 +15,10 @@ GNU_CONFIGURE=	yes
 USES=		compiler:c11 desktop-file-utils gettext gmake gnome iconv \
 		libtool localbase pkgconfig shebangfix tar:bzip2
 USE_LDCONFIG=	yes
-CONFIGURE_ARGS=	--disable-alsa --disable-nullout --disable-static \
-		--disable-gtk2 --disable-gtk3 --disable-converter \
-		--disable-pltbrowser --disable-shellexecui
+CONFIGURE_ARGS=	--disable-alsa --disable-cdda --disable-nullout \
+		--disable-static --disable-gtk2 --disable-gtk3 \
+		--disable-converter --disable-pltbrowser \
+		--disable-shellexecui
 CPPFLAGS+=	-I../dumb/dumb-kode54/include -I../../plugins/libmp4ff \
 		-I../../plugins/gme/game-music-emu-0.6pre \
 		-I./sidplay-libs/libsidplay/include/sidplay
@@ -28,7 +29,7 @@ USE_GNOME=	intltool
 SHEBANG_FILES=	yasmwrapper.sh
 INSTALL_TARGET=	install-strip
 
-OPTIONS_DEFINE=	AAC ADPLUG ALAC ART CDDA DCA DSP DUMB FFAP \
+OPTIONS_DEFINE=	AAC ADPLUG ALAC ART DCA DSP DUMB FFAP \
 		FFMPEG FLAC GME HOTKEYS LASTFM M3U MMS MONO2STEREO \
 		MUSEPACK NLS NOTIFY OGG PSF PULSEAUDIO SC68 \
 		SHELLEXEC SHN SID SNDFILE SUPEREQ TTA VFS VFS_ZIP VTX \
@@ -119,10 +120,6 @@ SNDFILE_CONFIGURE_OFF=	--disable-sndfile
 WAVPACK_LIB_DEPENDS=	libwavpack.so:audio/wavpack
 WAVPACK_CONFIGURE_OFF=	--disable-wavpack
 
-CDDA_LIB_DEPENDS=	libcdio.so:sysutils/libcdio \
-			libcddb.so:audio/libcddb
-CDDA_CONFIGURE_OFF=	--disable-cdda
-
 GME_CONFIGURE_OFF=	--disable-gme
 
 DUMB_CONFIGURE_OFF=	--disable-dumb
@@ -176,10 +173,6 @@ CONFIGURE_ARGS+=	--disable-mp3
 PLIST_SUB+=		MP3="@comment "
 .else
 PLIST_SUB+=		MP3=""
-.endif
-
-.if ${PORT_OPTIONS:MCDDA}
-DEPRECATED=	CDDA depends on expired audio/libcddb
 .endif
 
 post-patch:
