@@ -1,5 +1,5 @@
 PORTNAME=	openai
-DISTVERSION=	3.66.0
+DISTVERSION=	3.74.1
 CATEGORIES=	misc # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -80,6 +80,7 @@ TEST_ARGS=	--disable-plugin-autoload \
 		-p anyio \
 		--ignore=tests/api_resources \
 		--ignore=tests/test_uv_workflows.py \
+		--ignore=tests/test_check_job_inputs.py \
 		--ignore=tests/lib/test_fine_tuning_positional_arguments.py \
 		--ignore=tests/lib/chat/test_completions_streaming.py \
 		--ignore=tests/test_tls_hostname.py \
@@ -87,7 +88,7 @@ TEST_ARGS=	--disable-plugin-autoload \
 
 NO_ARCH=	yes
 
-# tests as of 3.66.0: 9052 passed, 59 skipped
+# tests as of 3.74.1: 10913 passed, 59 skipped, 11 subtests passed in 166.10s
 # (ignored tests require a live OpenAI API endpoint, uv-specific CI fixtures, or websockets<16)
 
 .include <bsd.port.mk>
