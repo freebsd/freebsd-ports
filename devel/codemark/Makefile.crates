@@ -439,6 +439,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		tracing-subscriber-0.3.23 \
 		tree-sitter-0.25.10 \
 		tree-sitter-dart-0.1.0 \
+		tree-sitter-highlight-0.25.10 \
 		tree-sitter-language-0.1.7 \
 		tree-sitter-tsquery-0.7.0 \
 		try-lock-0.2.5 \
