@@ -1,6 +1,5 @@
 PORTNAME=	openttd
-DISTVERSION=	15.3
-PORTREVISION=	1
+DISTVERSION=	16.0
 CATEGORIES=	games
 MASTER_SITES=	https://cdn.openttd.org/openttd-releases/${DISTVERSION}/
 DISTNAME=	${PORTNAME}-${DISTVERSION}-source
@@ -9,7 +8,7 @@ MAINTAINER=	danfe@FreeBSD.org
 COMMENT=	Open-source clone of Microprose Transport Tycoon Deluxe
 WWW=		https://www.openttd.org/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 LIB_DEPENDS=	libcurl.so:ftp/curl \
 		liblzo2.so:archivers/lzo2 \
