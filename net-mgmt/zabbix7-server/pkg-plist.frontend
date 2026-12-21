@@ -1573,7 +1573,6 @@
 %%WWWDIR%%/tr_events.php
 %%WWWDIR%%/vendor/autoload.php
 %%WWWDIR%%/vendor/bin/yaml-lint
-%%WWWDIR%%/vendor/bin/yaml-lint.bat
 %%WWWDIR%%/vendor/composer/ClassLoader.php
 %%WWWDIR%%/vendor/composer/InstalledVersions.php
 %%WWWDIR%%/vendor/composer/LICENSE
@@ -1717,6 +1716,7 @@
 %%WWWDIR%%/vendor/symfony/yaml/Inline.php
 %%WWWDIR%%/vendor/symfony/yaml/LICENSE
 %%WWWDIR%%/vendor/symfony/yaml/Parser.php
+%%WWWDIR%%/vendor/symfony/yaml/ParserState.php
 %%WWWDIR%%/vendor/symfony/yaml/README.md
 %%WWWDIR%%/vendor/symfony/yaml/Resources/bin/yaml-lint
 %%WWWDIR%%/vendor/symfony/yaml/Tag/TaggedValue.php
