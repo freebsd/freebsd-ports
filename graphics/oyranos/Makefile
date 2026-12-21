@@ -1,6 +1,6 @@
 PORTNAME=	oyranos
 PORTVERSION=	0.9.6
-PORTREVISION=	22
+PORTREVISION=	23
 CATEGORIES=	graphics
 
 MAINTAINER=	ports@FreeBSD.org
@@ -8,9 +8,6 @@ COMMENT=	Colour Management System (CMS)
 WWW=		http://www.oyranos.org/
 
 LICENSE=	BSD3CLAUSE
-
-DEPRECATED=	Depends on unsupported Qt5
-EXPIRATION_DATE=	2027-01-01
 
 RUN_DEPENDS=	${LOCALBASE}/share/color/icc/OpenICC/sRGB.icc:graphics/icc-profiles-openicc \
 		${LOCALBASE}/share/color/icc/basICColor/ISOcoated_v2_300_bas.ICC:graphics/icc-profiles-basiccolor \
@@ -30,14 +27,13 @@ LIB_DEPENDS=	libraw.so:graphics/libraw \
 		libOpenICC.so:graphics/openicc-config
 
 USE_GITHUB=	yes
+# XXX: new main hosting is on GitLab: https://gitlab.com/oyranos/oyranos
 GH_ACCOUNT=	oyranos-cms
 USES=		cmake compiler:c++11-lib desktop-file-utils gettext gl gnome \
-		iconv jpeg pkgconfig qt:5 xorg
+		iconv jpeg pkgconfig xorg
 USE_GL=		gl
 USE_LDCONFIG=	yes
 USE_GNOME=	libxml2
-USE_QT=		core gui widgets x11extras \
-		buildtools:build qmake:build
 USE_XORG=	ice sm x11 xcursor xext xfixes xinerama xrandr xrender xft xxf86vm
 CMAKE_ARGS+=	-DXDG_CONFIG_DIR=${PREFIX}/etc/xdg
 LDFLAGS+=	-L${LOCALBASE}/lib ${ICONV_LIB}
@@ -64,5 +60,7 @@ USE_GCC=	yes
 post-patch:
 	@${REINPLACE_CMD} -e 's|lib|libdata|' \
 		${WRKSRC}/extras/CMakeLists.txt
+	@${REINPLACE_CMD} -e '/ADD_SUBDIRECTORY (qcmsevents)/d' \
+		${WRKSRC}/src/tools/CMakeLists.txt
 
 .include <bsd.port.mk>
