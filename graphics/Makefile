@@ -940,6 +940,7 @@
     SUBDIR += py-colour
     SUBDIR += py-colour-science
     SUBDIR += py-contextily
+    SUBDIR += py-datashader
     SUBDIR += py-descartes
     SUBDIR += py-diplib
     SUBDIR += py-dj60-sorl-thumbnail

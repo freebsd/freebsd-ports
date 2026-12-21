@@ -1,0 +1,16 @@
+Datashader is a data rasterization pipeline for automating the process of
+creating meaningful representations of large amounts of data. Datashader breaks
+the creation of images of data into 3 main steps:
+- Projection: Each record is projected into zero or more bins of a nominal
+  plotting grid shape, based on a specified glyph.
+- Aggregation: Reductions are computed for each bin, compressing the potentially
+  large dataset into a much smaller aggregate array.
+- Transformation: These aggregates are then further processed, eventually
+  creating an image.
+
+Using this very general pipeline, many interesting data visualizations can be
+created in a performant and scalable way. Datashader contains tools for easily
+creating these pipelines in a composable manner, using only a few lines of code.
+Datashader can be used on its own, but it is also designed to work as a
+pre-processing stage in a plotting library, allowing that library to work with
+much larger datasets than it would otherwise.
