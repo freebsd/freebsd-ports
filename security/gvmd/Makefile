@@ -1,5 +1,5 @@
 PORTNAME=	gvmd
-DISTVERSION=	26.36.1
+DISTVERSION=	26.47.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	security
 
@@ -7,7 +7,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Greenbone Vulnerability Manager central management service
 WWW=		https://github.com/greenbone/gvmd
 
-LICENSE=	AGPLv3+
+LICENSE=	AGPL-3.0-or-later
 
 BUILD_DEPENDS=	doxygen>0:devel/doxygen
 LIB_DEPENDS=	libgvm_base.so:security/gvm-libs \

@@ -1,5 +1,5 @@
 PORTNAME=	notus-scanner
-DISTVERSION=	23.0.0
+DISTVERSION=	23.0.1
 DISTVERSIONPREFIX=	v
 CATEGORIES=	security python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -8,7 +8,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	scanner for creating results from local security checks
 WWW=		https://github.com/greenbone/notus-scanner
 
-LICENSE=	AGPLv3
+LICENSE=	AGPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}poetry-core>0:devel/py-poetry-core@${PY_FLAVOR}

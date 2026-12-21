@@ -1,5 +1,5 @@
 PORTNAME=	ospd-openvas
-DISTVERSION=	22.10.5
+DISTVERSION=	22.10.6
 DISTVERSIONPREFIX=	v
 CATEGORIES=	security python
 #MASTER_SITES=	PYPI
@@ -9,7 +9,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Scanner wrapper for OSP (Open Scanner Protocol)
 WWW=		https://github.com/greenbone/ospd-openvas
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}poetry-core>0:devel/py-poetry-core@${PY_FLAVOR}

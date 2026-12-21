@@ -1,5 +1,5 @@
 PORTNAME=	openvas
-DISTVERSION=	23.50.23
+DISTVERSION=	23.54.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	security
 
@@ -7,7 +7,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Open vulnerability assessment scanner
 WWW=		https://github.com/greenbone/openvas
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 
 BUILD_DEPENDS=	flex:textproc/flex
 LIB_DEPENDS=	libgvm_base.so:security/gvm-libs \

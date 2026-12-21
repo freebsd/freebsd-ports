@@ -1,5 +1,5 @@
 PORTNAME=	greenbone-feed-sync
-DISTVERSION=	25.4.2
+DISTVERSION=	25.5.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	security python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -8,7 +8,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	new script for downloading the Greenbone Community Feed
 WWW=		https://github.com/greenbone/greenbone-feed-sync
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}poetry-core>0:devel/py-poetry-core@${PY_FLAVOR} \

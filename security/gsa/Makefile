@@ -1,13 +1,13 @@
 PORTNAME=	gsa
 DISTVERSIONPREFIX=	v
-DISTVERSION=	28.2.0
+DISTVERSION=	28.8.1
 CATEGORIES=	security
 
 MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Greenbone Security Assistant webpage written in React
 WWW=		https://github.com/greenbone/gsa
 
-LICENSE=	AGPLv3+
+LICENSE=	AGPL-3.0-or-later
 
 ONLY_FOR_ARCHS=	amd64
 

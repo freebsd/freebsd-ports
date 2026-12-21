@@ -1,5 +1,5 @@
 PORTNAME=	gvm-tools
-DISTVERSION=	26.1.0
+DISTVERSION=	26.1.1
 DISTVERSIONPREFIX=	v
 CATEGORIES=	security python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -8,7 +8,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	The Greenbone Vulnerability Management Tools
 WWW=		https://github.com/greenbone/gvm-tools
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}poetry-core>0:devel/py-poetry-core@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}hatchling>0:devel/py-hatchling@${PY_FLAVOR}
