@@ -59,7 +59,10 @@ BUILD_DEPENDS=	${LOCALBASE}/bin/bun:lang/bun \
 		${LOCALBASE}/bin/zig:lang/zig \
 		${LOCALBASE}/bin/node:www/node24 \
 		npm-node24>0:www/npm-node24 \
-		gmake:devel/gmake
+		gmake:devel/gmake \
+		${LOCALBASE}/bin/brotli:archivers/brotli \
+		${LOCALBASE}/bin/wasm-opt:devel/binaryen \
+		${LOCALBASE}/bin/python3:lang/python3
 
 # post-fetch warms the offline bun and Ghostty Zig caches, so both are needed.
 # Zig 0.16 hardcodes /etc/ssl/cert.pem on FreeBSD; ca_root_nss provides it.
