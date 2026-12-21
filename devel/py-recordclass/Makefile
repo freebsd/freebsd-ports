@@ -15,7 +15,7 @@ BUILD_DEPENDS=	${PY_SETUPTOOLS} \
 		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
 
 USES=		python
-USE_PYTHON=	cython pep517
+USE_PYTHON=	autoplist cython pep517
 
 PLIST_SUB=	VER=${PORTVERSION}
 
