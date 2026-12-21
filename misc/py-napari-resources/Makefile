@@ -1,5 +1,5 @@
 PORTNAME=	napari-resources
-DISTVERSION=	1.0.1
+DISTVERSION=	1.0.2
 CATEGORIES=	misc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -31,6 +31,6 @@ TEST_ARGS=	--disable-plugin-autoload
 
 NO_ARCH=	yes
 
-# tests as of 1.0.1: 5 passed in 0.04s
+# tests as of 1.0.2: 5 passed in 0.24s
 
 .include <bsd.port.mk>
