@@ -1,5 +1,5 @@
 PORTNAME=	libzen
-PORTVERSION=	0.4.41.${MEDIAINFO_VERSION}
+PORTVERSION=	0.4.42
 PORTEPOCH=	3
 CATEGORIES=	multimedia
 MASTER_SITES=	https://mediaarea.net/download/binary/mediainfo/${MEDIAINFO_VERSION}/ \
@@ -26,6 +26,6 @@ USE_LDCONFIG=	yes
 
 WRKSRC=		${WRKDIR}/MediaInfo_CLI_GNU_FromSource/ZenLib/Project/GNU/Library
 
-MEDIAINFO_VERSION=	26.10
+MEDIAINFO_VERSION=	26.12
 
 .include <bsd.port.mk>
