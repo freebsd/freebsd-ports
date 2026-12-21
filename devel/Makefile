@@ -8906,6 +8906,7 @@
     SUBDIR += talloc243
     SUBDIR += talloc244
     SUBDIR += talloc250
+    SUBDIR += talloc260
     SUBDIR += task
     SUBDIR += taskctl
     SUBDIR += taskflow
