@@ -5962,3 +5962,4 @@ devel/py-azure-mgmt-deploymentmanager||2026-12-21|Remove obsoleted port. This pa
 devel/py-azure-multiapi-storage||2026-12-21|Remove obsoleted port. Upstream repository was archived on Feb 10, 2026
 devel/py-confection0|devel/py-confection|2026-12-21|Remove obsoleted port. Use devel/py-confection instead
 devel/py-contextlib-chdir|devel/py-contextlib2|2026-12-21|Remove obsoleted port. Use devel/py-contextlib2 instead
+devel/py-grpc-stubs||2026-12-21|Remove obsoleted port. Upstream repository was archived on Apr 28, 2025
