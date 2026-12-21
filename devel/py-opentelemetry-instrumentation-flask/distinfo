@@ -1,3 +1,3 @@
-TIMESTAMP = 1796505754
-SHA256 (opentelemetry_instrumentation_flask-0.67b1.tar.gz) = 4ede2fe00595bd3dd603454b808c02e91ef6aa7950cf8912e1d177508824cf42
-SIZE (opentelemetry_instrumentation_flask-0.67b1.tar.gz) = 24767
+TIMESTAMP = 1797660536
+SHA256 (opentelemetry_instrumentation_flask-0.67b2.tar.gz) = a4557a7a67d25165f4203cb3cf44dc98fd3642c7d2dc47702b4cd81c5bbf2bc1
+SIZE (opentelemetry_instrumentation_flask-0.67b2.tar.gz) = 24771
