@@ -1,6 +1,19 @@
---- src/ui/mainwindow.cpp.orig	2020-10-25 12:05:30 UTC
+--- src/ui/mainwindow.cpp.orig	2026-12-21 10:38:39 UTC
 +++ src/ui/mainwindow.cpp
-@@ -48,6 +48,8 @@
+@@ -15,6 +15,7 @@
+  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#include <QRegExp>
+ #include "mainwindow.h"
+ #include "ui_mainwindow.h"
+ #include "convertlist.h"
+@@ -44,10 +45,13 @@
+ #include <QCloseEvent>
+ #include <QTimer>
+ #include <QSignalMapper>
++#include <QActionGroup>
+ #include <QPushButton>
  #include <QDebug>
  #include <QUrl>
  
@@ -9,7 +22,7 @@
  MainWindow::MainWindow(QWidget *parent, const QStringList& fileList) :
      QMainWindow(parent),
      ui(new Ui::MainWindow),
-@@ -673,7 +675,9 @@ int MainWindow::get_poweroff_behavior()
+@@ -673,7 +677,9 @@ int MainWindow::get_poweroff_behavior()
  bool MainWindow::load_presets()
  {
      // The default preset file is located in <datapath>/presets.xml

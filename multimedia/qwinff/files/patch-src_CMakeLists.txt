@@ -1,0 +1,11 @@
+--- src/CMakeLists.txt.orig	2026-12-21 10:38:39 UTC
++++ src/CMakeLists.txt
+@@ -75,7 +75,7 @@ add_definitions(
+   )
+ 
+ add_executable(qwinff ${qwinff_source_files} ${qwinff_ui_files} ${qwinff_rc_files})
+-target_link_libraries(qwinff qmpwidget Qt5::Widgets Qt5::Network)
++target_link_libraries(qwinff qmpwidget Qt6::Widgets Qt6::Network Qt6::Core5Compat)
+ target_include_directories(qwinff PRIVATE .)
+ 
+ install(TARGETS qwinff DESTINATION bin)
