@@ -5209,7 +5209,6 @@
     SUBDIR += py-grpc-google-iam-v1
     SUBDIR += py-grpc-interceptor
     SUBDIR += py-grpcio
-    SUBDIR += py-grpcio-gcp
     SUBDIR += py-grpcio-reflection
     SUBDIR += py-grpcio-status
     SUBDIR += py-grpcio-tools
