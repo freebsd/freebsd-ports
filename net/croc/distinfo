@@ -1,5 +1,5 @@
-TIMESTAMP = 1797324615
-SHA256 (go/net_croc/croc-v11.7.3/v11.7.3.mod) = 897dfdeca5281c7a8a3e2d76b312af90b0467bdfb87209b9dcc7271b1d0c0fbb
-SIZE (go/net_croc/croc-v11.7.3/v11.7.3.mod) = 6480
-SHA256 (go/net_croc/croc-v11.7.3/v11.7.3.zip) = 69b0e99c8ac1ebb16a8cccab20b3f0be709fb4099c3dc1ceb1eade67018d66ce
-SIZE (go/net_croc/croc-v11.7.3/v11.7.3.zip) = 4883435
+TIMESTAMP = 1797841334
+SHA256 (go/net_croc/croc-v11.7.4/v11.7.4.mod) = 897dfdeca5281c7a8a3e2d76b312af90b0467bdfb87209b9dcc7271b1d0c0fbb
+SIZE (go/net_croc/croc-v11.7.4/v11.7.4.mod) = 6480
+SHA256 (go/net_croc/croc-v11.7.4/v11.7.4.zip) = 81067810c7ba26403652be88018211d7c7934541e0f5fc5eb551164fe95ce256
+SIZE (go/net_croc/croc-v11.7.4/v11.7.4.zip) = 4909406
