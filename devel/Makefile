@@ -6679,7 +6679,6 @@
     SUBDIR += pyside6-tools
     SUBDIR += pystring
     SUBDIR += pythontidy
-    SUBDIR += pytype
     SUBDIR += qbe
     SUBDIR += qbs
     SUBDIR += qca
