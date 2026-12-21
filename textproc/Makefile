@@ -1963,7 +1963,6 @@
     SUBDIR += rubygem-cucumber-gherkin39
     SUBDIR += rubygem-cucumber-gherkin42
     SUBDIR += rubygem-cucumber-html-formatter
-    SUBDIR += rubygem-cucumber-html-formatter22
     SUBDIR += rubygem-cucumber-html-formatter23
     SUBDIR += rubygem-cucumber-html-formatter24
     SUBDIR += rubygem-dartsass

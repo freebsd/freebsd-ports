@@ -5985,3 +5985,4 @@ devel/rubygem-validates_timeliness7|devel/rubygem-validates_timeliness|2026-12-2
 devel/rubygem-xdg9|devel/rubygem-xdg|2026-12-21|Remove obsoleted port. Use devel/rubygem-xdg instead
 security/rubygem-devise-two-factor-rails70|security/rubygem-devise-two-factor|2026-12-21|Remove obsoleted port. Use security/rubygem-devise-two-factor instead
 sysutils/rubygem-sys-filesystem14|sysutils/rubygem-sys-filesystem|2026-12-21|Remove obsoleted port. Use sysutils/rubygem-sys-filesystem instead
+textproc/rubygem-cucumber-html-formatter22|textproc/rubygem-cucumber-html-formatter|2026-12-21|Remove obsoleted port. Use textproc/rubygem-cucumber-html-formatter instead
