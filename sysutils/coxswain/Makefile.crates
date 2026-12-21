@@ -1,4 +1,6 @@
-CARGO_CRATES=	addr2line-0.26.1 \
+=> SHA256 Checksum OK for mwo-dk-coxswain-v3.0.0_GH0.tar.gz.
+CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
+		addr2line-0.26.1 \
 		adler2-2.0.1 \
 		adobe-cmap-parser-0.4.1 \
 		aes-0.8.4 \
@@ -14,6 +16,7 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		anyhow-1.0.104 \
 		approx-0.5.1 \
 		arbitrary-1.5.0 \
+		arraydeque-0.5.1 \
 		arrayref-0.3.9 \
 		arrayvec-0.7.8 \
 		asn1-rs-0.7.2 \
@@ -47,6 +50,9 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		block-padding-0.3.3 \
 		block-padding-0.4.2 \
 		block2-0.6.2 \
+		bragd-boards-0.1.0 \
+		bragd-gamefiles-0.2.2 \
+		brotli-8.0.4 \
 		brotli-9.0.0 \
 		brotli-decompressor-5.0.3 \
 		brotli-decompressor-6.0.1 \
@@ -90,6 +96,7 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		clipboard-win-5.4.3 \
 		cmov-0.5.4 \
 		cobs-0.3.0 \
+		color-0.3.3 \
 		color_quant-1.1.0 \
 		combine-4.6.9 \
 		compact_str-0.9.1 \
@@ -109,25 +116,23 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		core-graphics-types-0.1.3 \
 		core-graphics-types-0.2.0 \
 		core_detect-1.0.0 \
-		cozy-chess-0.3.4 \
-		cozy-chess-types-0.2.2 \
 		cpp_demangle-0.5.1 \
 		cpubits-0.1.1 \
 		cpufeatures-0.2.17 \
 		cpufeatures-0.3.1 \
-		cranelift-assembler-x64-0.138.1 \
-		cranelift-assembler-x64-meta-0.138.1 \
-		cranelift-bforest-0.138.1 \
-		cranelift-bitset-0.138.1 \
-		cranelift-codegen-0.138.1 \
-		cranelift-codegen-meta-0.138.1 \
-		cranelift-codegen-shared-0.138.1 \
-		cranelift-control-0.138.1 \
-		cranelift-entity-0.138.1 \
-		cranelift-frontend-0.138.1 \
-		cranelift-isle-0.138.1 \
-		cranelift-native-0.138.1 \
-		cranelift-srcgen-0.138.1 \
+		cranelift-assembler-x64-0.138.2 \
+		cranelift-assembler-x64-meta-0.138.2 \
+		cranelift-bforest-0.138.2 \
+		cranelift-bitset-0.138.2 \
+		cranelift-codegen-0.138.2 \
+		cranelift-codegen-meta-0.138.2 \
+		cranelift-codegen-shared-0.138.2 \
+		cranelift-control-0.138.2 \
+		cranelift-entity-0.138.2 \
+		cranelift-frontend-0.138.2 \
+		cranelift-isle-0.138.2 \
+		cranelift-native-0.138.2 \
+		cranelift-srcgen-0.138.2 \
 		crc32fast-1.5.2 \
 		critical-section-1.2.0 \
 		crossbeam-channel-0.5.17 \
@@ -210,6 +215,8 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		fastrand-2.5.0 \
 		fax-0.2.7 \
 		fdeflate-0.3.7 \
+		fearless_simd-1.3.0 \
+		fearless_simd_macros-0.1.0 \
 		field-offset-0.3.6 \
 		filedescriptor-0.8.3 \
 		filetime-0.2.29 \
@@ -223,6 +230,7 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		fnv-1.0.7 \
 		foldhash-0.1.5 \
 		foldhash-0.2.0 \
+		font-types-0.12.7 \
 		foreign-types-0.5.0 \
 		foreign-types-macros-0.2.4 \
 		foreign-types-shared-0.3.1 \
@@ -269,11 +277,13 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		glib-0.22.11 \
 		glib-macros-0.22.11 \
 		glib-sys-0.22.11 \
+		glifo-0.5.0 \
 		glob-0.3.4 \
 		gobject-sys-0.22.9 \
 		gtk-0.19.0 \
 		gtk-sys-0.19.0 \
 		gtk3-macros-0.19.0 \
+		guillotiere-0.7.0 \
 		half-2.7.1 \
 		hashbrown-0.12.3 \
 		hashbrown-0.15.5 \
@@ -281,6 +291,15 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		hashbrown-0.17.1 \
 		hashify-0.2.9 \
 		hashlink-0.12.2 \
+		hayro-0.10.0 \
+		hayro-ccitt-0.6.0 \
+		hayro-cmap-0.1.2 \
+		hayro-font-0.6.0 \
+		hayro-interpret-0.10.0 \
+		hayro-jbig2-0.5.0 \
+		hayro-jpeg2000-0.6.0 \
+		hayro-postscript-0.2.0 \
+		hayro-syntax-0.10.0 \
 		heck-0.5.0 \
 		hermit-abi-0.5.3 \
 		hex-0.4.3 \
@@ -383,6 +402,7 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		libredox-0.1.25 \
 		libsqlite3-sys-0.40.0 \
 		line-clipping-0.3.8 \
+		linebender_resource_handle-0.1.1 \
 		linux-raw-sys-0.12.1 \
 		litemap-0.8.3 \
 		litrs-1.0.1 \
@@ -486,11 +506,11 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		parking-2.2.1 \
 		parking_lot-0.12.5 \
 		parking_lot_core-0.9.12 \
-		parquet-60.2.0 \
 		paste-1.0.15 \
 		pastey-0.2.3 \
 		pbkdf2-0.13.0 \
 		pdf-extract-0.12.1 \
+		peniko-0.6.1 \
 		percent-encoding-2.3.2 \
 		pest-2.9.4 \
 		pest_derive-2.9.4 \
@@ -498,15 +518,20 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		pest_meta-2.9.4 \
 		petgraph-0.8.3 \
 		phf-0.11.3 \
+		phf-0.13.1 \
 		phf-0.14.0 \
 		phf_codegen-0.11.3 \
 		phf_codegen-0.14.0 \
 		phf_generator-0.11.3 \
+		phf_generator-0.13.1 \
 		phf_generator-0.14.0 \
 		phf_macros-0.11.3 \
+		phf_macros-0.13.1 \
 		phf_macros-0.14.0 \
 		phf_shared-0.11.3 \
+		phf_shared-0.13.1 \
 		phf_shared-0.14.0 \
+		pic-scale-0.7.16 \
 		pico-args-0.5.0 \
 		pin-project-lite-0.2.19 \
 		pkg-config-0.3.34 \
@@ -526,12 +551,15 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		proc-macro-crate-3.5.0 \
 		proc-macro2-1.0.107 \
 		psm-0.1.24 \
-		pulley-interpreter-51.0.1 \
-		pulley-macros-51.0.1 \
+		pulldown-cmark-0.13.6 \
+		pulldown-cmark-escape-0.11.0 \
+		pulley-interpreter-51.0.2 \
+		pulley-macros-51.0.2 \
 		pulp-0.21.5 \
 		pulp-0.22.3 \
 		pulp-wasm-simd-flag-0.1.1 \
 		pxfm-0.1.30 \
+		pxfm-0.2.1 \
 		qoi-0.4.1 \
 		quick-error-2.0.1 \
 		quick-xml-0.41.0 \
@@ -559,6 +587,8 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		rayon-1.12.0 \
 		rayon-cond-0.4.0 \
 		rayon-core-1.13.0 \
+		read-fonts-0.46.0 \
+		read-fonts-0.47.0 \
 		reborrow-0.5.5 \
 		redox_syscall-0.5.18 \
 		redox_users-0.5.3 \
@@ -574,6 +604,15 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		ring-0.17.14 \
 		roxmltree-0.21.1 \
 		rsqlite-vfs-0.2.0 \
+		rules-backgammon-0.1.0 \
+		rules-chess-0.1.1 \
+		rules-draughts-0.1.2 \
+		rules-go-0.1.0 \
+		rules-senet-0.1.0 \
+		rules-shogi-0.1.0 \
+		rules-tafl-0.1.0 \
+		rules-ur-0.1.0 \
+		rules-xiangqi-0.1.0 \
 		rusqlite-0.43.0 \
 		rustc-demangle-0.1.28 \
 		rustc-hash-2.1.3 \
@@ -631,6 +670,8 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		similar-3.2.1 \
 		simplecss-0.2.2 \
 		siphasher-1.0.4 \
+		skrifa-0.49.0 \
+		skrifa-0.50.0 \
 		slab-0.4.12 \
 		smallvec-1.16.3 \
 		snap-1.1.2 \
@@ -728,6 +769,7 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		ucd-trie-0.1.7 \
 		ug-0.5.0 \
 		ug-metal-0.5.0 \
+		unicase-2.10.0 \
 		unicode-bidi-0.3.18 \
 		unicode-ident-1.0.27 \
 		unicode-normalization-0.1.26 \
@@ -750,6 +792,8 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		utf8parse-0.2.2 \
 		uuid-1.28.0 \
 		vcpkg-0.2.15 \
+		vello_common-0.4.0 \
+		vello_cpu-0.4.0 \
 		version-compare-0.2.1 \
 		version_check-0.9.5 \
 		vswhom-0.1.0 \
@@ -769,18 +813,18 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		wasm-streams-0.5.0 \
 		wasmparser-0.263.0 \
 		wasmprinter-0.263.0 \
-		wasmtime-51.0.1 \
-		wasmtime-environ-51.0.1 \
-		wasmtime-internal-component-macro-51.0.1 \
-		wasmtime-internal-component-util-51.0.1 \
-		wasmtime-internal-core-51.0.1 \
-		wasmtime-internal-cranelift-51.0.1 \
-		wasmtime-internal-fiber-51.0.1 \
-		wasmtime-internal-jit-debug-51.0.1 \
-		wasmtime-internal-jit-icache-coherence-51.0.1 \
-		wasmtime-internal-unwinder-51.0.1 \
-		wasmtime-internal-versioned-export-macros-51.0.1 \
-		wasmtime-internal-wit-bindgen-51.0.1 \
+		wasmtime-51.0.2 \
+		wasmtime-environ-51.0.2 \
+		wasmtime-internal-component-macro-51.0.2 \
+		wasmtime-internal-component-util-51.0.2 \
+		wasmtime-internal-core-51.0.2 \
+		wasmtime-internal-cranelift-51.0.2 \
+		wasmtime-internal-fiber-51.0.2 \
+		wasmtime-internal-jit-debug-51.0.2 \
+		wasmtime-internal-jit-icache-coherence-51.0.2 \
+		wasmtime-internal-unwinder-51.0.2 \
+		wasmtime-internal-versioned-export-macros-51.0.2 \
+		wasmtime-internal-wit-bindgen-51.0.2 \
 		wayland-backend-0.3.17 \
 		wayland-client-0.31.15 \
 		wayland-protocols-0.32.13 \
@@ -881,6 +925,7 @@ CARGO_CRATES=	addr2line-0.26.1 \
 		x11rb-protocol-0.13.2 \
 		x509-parser-0.18.1 \
 		xattr-1.6.1 \
+		yaml-rust2-0.13.2 \
 		yoke-0.7.5 \
 		yoke-0.8.4 \
 		yoke-derive-0.7.5 \
