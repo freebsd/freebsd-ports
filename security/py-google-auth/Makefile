@@ -22,18 +22,16 @@ USE_PYTHON=	autoplist concurrent cryptography pep517
 
 NO_ARCH=	yes
 
-OPTIONS_DEFINE=	AIOHTTP PYJWT REAUTH REQUESTS URLLIB3
+OPTIONS_DEFINE=	AIOHTTP PYJWT REQUESTS URLLIB3
 OPTIONS_DEFAULT=AIOHTTP PYJWT REQUESTS
 AIOHTTP_DESC=	Asynchronous HTTP requests via aiohttp
 AIOHTTP_IMPLIES=REQUESTS
 PYJWT_DESC=	Create/verify JWT tokens
-REAUTH_DESC=	Authentication while refreshing credentials
 REQUESTS_DESC=	Transport adapter for requests
 URLLIB3_DESC=	Transport adapter for urllib3
 
 AIOHTTP_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}aiohttp>=3.9.0<4.0.0:www/py-aiohttp@${PY_FLAVOR}
 PYJWT_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyjwt>=2.0:www/py-pyjwt@${PY_FLAVOR}
-REAUTH_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyu2f>=0.1.5:net/py-pyu2f@${PY_FLAVOR}
 REQUESTS_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}requests>=2.30.0<3.0.0:www/py-requests@${PY_FLAVOR}
 URLLIB3_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}packaging>=20.0:devel/py-packaging@${PY_FLAVOR} \
 			${PYTHON_PKGNAMEPREFIX}urllib3>=1.26.15,1<3.0.0,1:net/py-urllib3@${PY_FLAVOR}
