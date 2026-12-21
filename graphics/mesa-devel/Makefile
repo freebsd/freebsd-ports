@@ -158,4 +158,11 @@ post-install-COINST-on:
 			 00-$$infix${PKGNAMESUFFIX}-defaults.conf; \
 	done)
 
+post-install-radv-on:
+	@(cd ${STAGEDIR}${PREFIX}/share/drirc.d; for f in 01-*-performance.conf; do \
+		suffix=$${f#01-}; infix=$${suffix%-performance.conf}; \
+		${MV} 01-$$infix-performance.conf \
+			 01-$$infix${PKGNAMESUFFIX}-performance.conf; \
+	done)
+
 .include <bsd.port.mk>
