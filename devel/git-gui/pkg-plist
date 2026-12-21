@@ -2,9 +2,7 @@ bin/gitk
 libexec/git-core/git-citool
 libexec/git-core/git-gui
 libexec/git-core/git-gui--askpass
-share/man/man1/git-citool.1.gz
-share/man/man1/git-gui.1.gz
-share/man/man1/gitk.1.gz
+libexec/git-core/git-gui--askyesno
 share/git-gui/lib/about.tcl
 share/git-gui/lib/blame.tcl
 share/git-gui/lib/branch.tcl
@@ -32,6 +30,7 @@ share/git-gui/lib/line.tcl
 share/git-gui/lib/logo.tcl
 share/git-gui/lib/merge.tcl
 share/git-gui/lib/mergetool.tcl
+share/git-gui/lib/msgs/af.msg
 share/git-gui/lib/msgs/bg.msg
 share/git-gui/lib/msgs/de.msg
 share/git-gui/lib/msgs/el.msg
@@ -62,6 +61,7 @@ share/git-gui/lib/tools_dlg.tcl
 share/git-gui/lib/transport.tcl
 share/git-gui/lib/win32.tcl
 share/git-gui/lib/win32_shortcut.js
+share/gitk/lib/msgs/af.msg
 share/gitk/lib/msgs/bg.msg
 share/gitk/lib/msgs/ca.msg
 share/gitk/lib/msgs/de.msg
@@ -77,3 +77,6 @@ share/gitk/lib/msgs/sv.msg
 share/gitk/lib/msgs/ta.msg
 share/gitk/lib/msgs/vi.msg
 share/gitk/lib/msgs/zh_cn.msg
+share/man/man1/git-citool.1.gz
+share/man/man1/git-gui.1.gz
+share/man/man1/gitk.1.gz

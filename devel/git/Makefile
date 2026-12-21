@@ -1,6 +1,5 @@
 PORTNAME=	git
-DISTVERSION=	2.56.1
-PORTREVISION=	1
+DISTVERSION=	2.98.0
 CATEGORIES=	devel
 MASTER_SITES=	KERNEL_ORG/software/scm/git
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX} \
@@ -23,7 +22,7 @@ PKGNAMESUFFIX=	-${SUBPORT}
 .endif
 
 .if ${SUBPORT} == core
-FLAVORS=	default lite tiny
+FLAVORS=			default lite tiny
 default_CONFLICTS_INSTALL=	git-lite git-tiny
 lite_CONFLICTS_INSTALL=		git git-tiny
 lite_DESCR=			${.CURDIR}/pkg-descr-lite
@@ -33,7 +32,7 @@ tiny_DESCR=			${.CURDIR}/pkg-descr-tiny
 tiny_PKGNAMESUFFIX=		-tiny
 .endif
 
-USES=		autoreconf cpe gmake iconv shebangfix tar:xz
+USES=		autoreconf cpe gmake localbase:ldflags shebangfix tar:xz
 CPE_VENDOR=	git-scm
 
 .if ${SUBPORT} == core
@@ -41,135 +40,160 @@ USES+=		ssl
 COMMENT_lite=	(lite flavor)
 COMMENT_tiny=	(tiny flavor)
 
-USERS=		git_daemon
-GROUPS=		git_daemon
-.endif
-
-SUB_FILES=	pkg-message gitweb.conf
-
-GNU_CONFIGURE=	yes
-CPPFLAGS+=	-isystem${LOCALBASE}/include
-LDFLAGS+=	-L${LOCALBASE}/lib
-MAKE_ARGS=	DEVELOPER= NO_RUST=yes NO_TCLTK=yes
-MAKE_ENV+=	V=1
-.if ${SUBPORT} == core
 USE_RC_SUBR=	git_daemon
 .endif
-SHEBANG_FILES=	Documentation/*.perl \
-		contrib/*/*.perl \
-		contrib/*/*.pl \
-		contrib/*/*/*.perl \
-		contrib/*/*/*.pl \
-		contrib/contacts/git-contacts \
-		contrib/fast-import/import-zips.py \
-		git-p4.py \
-		templates/hooks/fsmonitor-watchman.sample
-TEST_TARGET=	test
 
-CONFIGURE_ARGS=	--enable-pthreads=-pthread ac_cv_header_libcharset_h=no
+SHEBANG_FILES=	contrib/*/*.perl contrib/*/*.pl contrib/*/*/*.perl \
+		contrib/*/*/*.pl contrib/contacts/git-contacts \
+		contrib/fast-import/import-zips.py \
+		templates/hooks/fsmonitor-watchman.sample
+
+GNU_CONFIGURE=	yes
+# Do not pick up libcharset.h from converters/libiconv in LOCALBASE
+CONFIGURE_ARGS=	ac_cv_header_libcharset_h=no
+
+MAKE_ENV=	V=1
+
+TEST_TARGET=	test
 
 .if ${SUBPORT} == core
 
-OPTIONS_DEFINE=	CONTRIB CURL DOCS GITWEB ICONV NLS PCRE2 PERL SEND_EMAIL \
-		SUBTREE
-OPTIONS_DEFAULT=CONTRIB CURL GITWEB ICONV PCRE2 PERL SEND_EMAIL SUBTREE
+MAKE_ARGS=	DEVELOPER= \
+		gitwebdir=${EXAMPLESDIR}/gitweb \
+		htmldir=${DOCSDIR} \
+		INSTALL_STRIP=${STRIP} \
+		NO_RUST=yes \
+		NO_TCLTK=yes \
+		OPENSSL_SHA256=YesPlease \
+		OPENSSLDIR=${OPENSSLBASE}
+
+SUB_FILES=	gitweb.conf pkg-message
+
+USERS=		git_daemon
+GROUPS=		git_daemon
+
+OPTIONS_DEFINE=		CONTRIB CURL DOCS GITWEB ICONV LIBSECRET NLS PCRE2 PERL \
+			SEND_EMAIL SUBTREE ZLIBNG
+OPTIONS_DEFAULT=	CONTRIB CURL GITWEB ICONV PCRE2 PERL SEND_EMAIL SUBTREE
 
 . if ${FLAVOR:U} == lite
-OPTIONS_EXCLUDE+=	GITWEB CONTRIB PERL
+OPTIONS_EXCLUDE+=	CONTRIB GITWEB PERL
 . elif ${FLAVOR:U} == tiny
 OPTIONS_EXCLUDE:=	${OPTIONS_DEFINE:NCURL}
 OPTIONS_SLAVE=		CURL
 . endif
 
-OPTIONS_SUB=	yes
-
 . if !empty(FLAVOR) && ${FLAVOR:U} != default
-OPTIONS_FILE=		${PORT_DBDIR}/${OPTIONS_NAME}/${FLAVOR}-options
+OPTIONS_FILE=	${PORT_DBDIR}/${OPTIONS_NAME}/${FLAVOR}-options
 . endif
 
-CONTRIB_DESC=	Install contributed scripts
-CURL_DESC=	Install curl support (provides HTTPS transport)
-GITWEB_DESC=	Install gitweb
-PCRE2_DESC=	Use Perl Compatible Regular Expressions (v2)
-SEND_EMAIL_DESC=Enable the git-send-email(1) script
-SUBTREE_DESC=	Install git-subtree
+OPTIONS_SUB=	yes
+
+CONTRIB_DESC=		Install contributed scripts
+CURL_DESC=		Install curl support (provides HTTPS transport)
+GITWEB_DESC=		Install gitweb
+LIBSECRET_DESC=		Build libsecret credential helper
+PCRE2_DESC=		Use Perl Compatible Regular Expressions (v2)
+SEND_EMAIL_DESC=	Enable the git-send-email(1) script
+SUBTREE_DESC=		Install git-subtree
+ZLIBNG_DESC=		Use zlib-ng instead of zlib
+
+CURL_LIB_DEPENDS=	libcurl.so:ftp/curl \
+			libexpat.so:textproc/expat2
+CURL_MAKE_ARGS_OFF=	NO_CURL=1 \
+			NO_EXPAT=1
+CURL_MAKE_ENV=		CURLDIR=${LOCALBASE}
+
+DOCS_DISTFILES=	${PORTNAME}-htmldocs-${DISTVERSION}${EXTRACT_SUFX}
+
+GITWEB_IMPLIES=		PERL
+GITWEB_RUN_DEPENDS=	p5-CGI>=0:www/p5-CGI
+GITWEB_MAKE_ARGS_OFF=	NO_GITWEB=1
+
+ICONV_USES=		iconv
+ICONV_MAKE_ARGS_OFF=	NO_ICONV=1
+
+LIBSECRET_LIB_DEPENDS=	libsecret-1.so:security/libsecret
+LIBSECRET_USES=		gnome pkgconfig
+LIBSECRET_USE=		GNOME=glib20
 
 NLS_USES=		gettext
 NLS_MAKE_ARGS_OFF=	NO_GETTEXT=yes
 
-PERL_USES=		perl5
-PERL_CONFIGURE_WITH=	perl=${PERL}
-PERL_BUILD_DEPENDS=	p5-Error>=0:lang/p5-Error
-PERL_RUN_DEPENDS=	p5-Error>=0:lang/p5-Error
-PERL_MAKE_ARGS_OFF=	NO_PERL=1
-
-GITWEB_IMPLIES=		PERL
-GITWEB_MAKE_ARGS_OFF=	NO_GITWEB=1
-
 PCRE2_LIB_DEPENDS=	libpcre2-8.so:devel/pcre2
 PCRE2_CONFIGURE_WITH=	libpcre
 
+PERL_BUILD_DEPENDS=	p5-Error>=0:lang/p5-Error
+PERL_RUN_DEPENDS=	p5-Error>=0:lang/p5-Error
+PERL_USES=		perl5
+PERL_CONFIGURE_WITH=	perl=${PERL}
+PERL_MAKE_ARGS=		NO_PERL_CPAN_FALLBACKS=YesPlease \
+			perllibdir=${SITE_PERL}
+PERL_MAKE_ARGS_OFF=	NO_PERL=1
+
 SEND_EMAIL_IMPLIES=	PERL
 SEND_EMAIL_RUN_DEPENDS=	p5-Authen-SASL>=0:security/p5-Authen-SASL \
-			p5-IO-Socket-SSL>=0:security/p5-IO-Socket-SSL
-
-ICONV_MAKE_ARGS_OFF=	NO_ICONV=1
-
-CURL_MAKE_ENV=		CURLDIR=${LOCALBASE}
-CURL_BUILD_DEPENDS=	curl:ftp/curl
-CURL_RUN_DEPENDS=	curl:ftp/curl
-CURL_LIB_DEPENDS=	libexpat.so:textproc/expat2
-CURL_MAKE_ARGS_OFF=	NO_CURL=1 NO_EXPAT=1
-
-DOCS_DISTFILES=	${PORTNAME}-htmldocs-${DISTVERSION}${EXTRACT_SUFX}
+			p5-IO-Socket-SSL>=0:security/p5-IO-Socket-SSL \
+			p5-Mail-Tools>=0:mail/p5-Mail-Tools
 
 SUBTREE_BUILD_DEPENDS=	asciidoctor:textproc/rubygem-asciidoctor \
 			xmlto:textproc/xmlto
 
+ZLIBNG_LIB_DEPENDS=	libz-ng.so:archivers/zlib-ng
+ZLIBNG_MAKE_ARGS=	ZLIB_NG=YesPlease \
+			ZLIB_NG_PATH=${LOCALBASE}
+
 .else
 
 NO_ARCH=	yes
-MAKE_ENV+=	V=1
-MAKE_ARGS=	NO_GETTEXT=yes NO_RUST=yes
-. if ${SUBPORT} != gui
-MAKE_ARGS+=	NO_TCLTK=yes
-. endif
+MAKE_ARGS=	NO_GETTEXT=yes \
+		NO_RUST=yes \
+		NO_TCLTK=yes
 
 RUN_DEPENDS+=	git=${PKGVERSION}:devel/git
 
 . if ${SUBPORT} == cvs
-RUN_DEPENDS+=	cvsps:devel/cvsps
+USES+=			perl5
+USE_PERL5=		run
+CONFIGURE_ARGS+=	--with-perl=${PERL}
+MAKE_ARGS+=		perllibdir=${SITE_PERL}
+ALL_TARGET=		git-cvsexportcommit git-cvsimport git-cvsserver
+RUN_DEPENDS+=		cvsps:devel/cvsps \
+			p5-DBD-SQLite>=0:databases/p5-DBD-SQLite
 . elif ${SUBPORT} == gui
-USES+=		tk
-MAKE_ARGS+=	TCL_PATH=${TCLSH} TCLTK_PATH=${WISH}
+USES+=			tk
+MAKE_ARGS+=		gitexecdir=${PREFIX}/libexec/git-core \
+			prefix=${PREFIX} \
+			TCL_PATH=${TCLSH} \
+			TCLTK_PATH=${WISH}
+. elif ${SUBPORT} == p4
+ALL_TARGET=		git-p4
 . elif ${SUBPORT} == svn
-RUN_DEPENDS+=	p5-Term-ReadKey>=0:devel/p5-Term-ReadKey
+USES+=			perl5
+USE_PERL5=		run
+CONFIGURE_ARGS+=	--with-perl=${PERL}
+MAKE_ARGS+=		perllibdir=${SITE_PERL}
+ALL_TARGET=		git-svn
+RUN_DEPENDS+=		p5-Term-ReadKey>=0:devel/p5-Term-ReadKey
 .  if ${WITH_SUBVERSION_VER:U} == LTS
-RUN_DEPENDS+=	p5-subversion-lts>=0:devel/p5-subversion
+RUN_DEPENDS+=		p5-subversion-lts>=0:devel/p5-subversion
 .  else
-RUN_DEPENDS+=	p5-subversion>=0:devel/p5-subversion
+RUN_DEPENDS+=		p5-subversion>=0:devel/p5-subversion
 .  endif
 . endif
 .endif
 
 .include <bsd.port.options.mk>
 
-# This is intentionally not exposed as an option.
-.if defined(STRIP) && ${STRIP} != ""
-ALL_TARGET=	all strip
-.endif
-
 .if ${SUBPORT} == p4 || ${PORT_OPTIONS:MCONTRIB}
-USES+=		python
+USES+=			python
 CONFIGURE_ARGS+=	--with-python=${PYTHON_CMD}
 .else
 CONFIGURE_ARGS+=	--without-python
 .endif
 
 .if ${SUBPORT} != gui
-RMMAN1+=	git-citool.1 \
-		git-gui.1 \
-		gitk.1
+RMMAN1+=	git-citool.1 git-gui.1 gitk.1
 .endif
 
 .if ${SUBPORT} != p4
@@ -181,10 +205,12 @@ RMMAN1+=	git-svn.1
 .endif
 
 .if ${SUBPORT} != cvs
-RMMAN1+=	git-cvsimport.1 \
-		git-cvsexportcommit.1 \
-		git-cvsserver.1
+RMMAN1+=	git-cvsimport.1 git-cvsexportcommit.1 git-cvsserver.1
 RMMAN7+=	gitcvs-migration.7
+.endif
+
+.if ${SUBPORT} == core && !${PORT_OPTIONS:MSEND_EMAIL}
+RMMAN1+=	git-send-email.1
 .endif
 
 post-extract-DOCS-on:
@@ -194,15 +220,12 @@ post-extract-DOCS-on:
 		${EXTRACT_AFTER_ARGS}
 
 post-patch:
-	@${REINPLACE_CMD} -e '/^mandir/s/\?=/=/' \
-		${WRKSRC}/contrib/subtree/Makefile
 .for FILE in ${RMMAN1}
 	@${RM} ${WRKDIR}/man1/${FILE}
 .endfor
 .for FILE in ${RMMAN7}
 	@${RM} ${WRKDIR}/man7/${FILE}
 .endfor
-	@${REINPLACE_CMD} -e "s,%%SITE_PERL%%,${SITE_PERL},g" ${WRKSRC}/Makefile
 .if ${SUBPORT} != cvs
 	@${REINPLACE_CMD} -e '/git-cvsexportcommit.perl/d; \
 		/git-cvsimport.perl/d; \
@@ -217,30 +240,21 @@ post-patch:
 .if ${SUBPORT} != svn
 	@${REINPLACE_CMD} -e '/git-svn.perl/d' ${WRKSRC}/Makefile
 .endif
-.if ${SUBPORT} == gui
-	@${REINPLACE_CMD} -e "/exec wish/s,wish,${WISH}," \
-		${WRKSRC}/gitk-git/gitk \
-		${WRKSRC}/git-gui/git-gui--askpass.sh
-.endif
-
-post-patch-CONTRIB-on:
-	@${REINPLACE_CMD} -e "s,/usr/bin/perl,${PERL}," \
-		${WRKSRC}/contrib/diff-highlight/Makefile
 
 post-patch-GITWEB-on:
 	@${REINPLACE_CMD} -e "s,/usr/bin/perl,${PERL}," \
 		${WRKSRC}/t/lib-gitweb.sh
 
-.if ${SUBPORT} == p4 || ${PORT_OPTIONS:MCONTRIB}
-post-build:
-	@${FIND} ${WRKSRC} -name "*.bak" -delete
-.endif
-
 .if ${SUBPORT} == core
 post-build-CONTRIB-on:
 	${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${MAKE_CMD} \
-		-C ${WRKSRC}/contrib/diff-highlight
+		-C ${WRKSRC}/contrib/diff-highlight \
+		PERL_PATH=${LOCALBASE}/bin/perl
 	${RM} ${WRKSRC}/contrib/diff-highlight/shebang.perl
+
+post-build-LIBSECRET-on:
+	${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${MAKE_CMD} \
+		-C ${WRKSRC}/contrib/credential/libsecret
 
 post-install:
 	(cd ${WRKDIR}/man1/ && \
@@ -252,18 +266,19 @@ post-install:
 	@${MKDIR} ${STAGEDIR}${PREFIX}/etc/bash_completion.d
 	${INSTALL_SCRIPT} ${WRKSRC}/contrib/completion/git-completion.bash \
 		${STAGEDIR}${PREFIX}/etc/bash_completion.d/
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/scalar \
-		${STAGEDIR}${PREFIX}/libexec/git-core/scalar
 
 post-install-DOCS-on:
-	# Manually remove the index.html symlink before installing, and then
-	# recreate it after. This is necessary because the distfile is
-	# extracted with --no-same-owner. If the distfile is extracted as a
-	# non-root user then the symlink will have the incorrect owner.
+# Manually remove the index.html symlink before installing, and then
+# recreate it after. This is necessary because the distfile is
+# extracted with --no-same-owner. If the distfile is extracted as a
+# non-root user then the symlink will have the incorrect owner.
 	${RM} ${WRKDIR}/htmldocs/index.html
 	${MKDIR} ${STAGEDIR}${DOCSDIR}
 	(cd ${WRKDIR}/htmldocs/ && ${COPYTREE_SHARE} . ${STAGEDIR}${DOCSDIR})
 	${LN} -s git.html ${STAGEDIR}${DOCSDIR}/index.html
+
+post-install-SEND_EMAIL-off:
+	${RM} ${STAGEDIR}${PREFIX}/libexec/git-core/git-send-email
 
 post-install-SUBTREE-on:
 	cd ${WRKSRC}/Documentation && ${SETENVI} ${WRK_ENV} ${MAKE_ENV} \
@@ -271,45 +286,44 @@ post-install-SUBTREE-on:
 		${MAKE_ARGS} asciidoctor-extensions.rb
 	cd ${WRKSRC}/contrib/subtree && ${SETENVI} ${WRK_ENV} ${MAKE_ENV} \
 		${MAKE_CMD} ${MAKE_FLAGS} Makefile USE_ASCIIDOCTOR=1 \
-		${MAKE_ARGS} install install-doc
+		${MAKE_ARGS} install install-man \
+		${PORT_OPTIONS:MDOCS:S/DOCS/install-html/}
 
 post-install-CONTRIB-on:
 	@${ECHO_MSG} "===> Installing contributed scripts"
 	${MKDIR} ${STAGEDIR}${PREFIX}/share/git-core/contrib
 	${RM} ${WRKSRC}/contrib/credential/netrc/test.netrc.gpg
 	${CP} -R ${WRKSRC}/contrib/* ${STAGEDIR}${PREFIX}/share/git-core/contrib
+	${RM} -r ${STAGEDIR}${PREFIX}/share/git-core/contrib/buildsystems \
+		${STAGEDIR}${PREFIX}/share/git-core/contrib/libgit-rs \
+		${STAGEDIR}${PREFIX}/share/git-core/contrib/libgit-sys \
+		${STAGEDIR}${PREFIX}/share/git-core/contrib/credential/libsecret/git-credential-libsecret
+	${FIND} ${STAGEDIR}${PREFIX}/share/git-core/contrib \
+		\( -name .gitignore -o -name meson.build -o -name '*.bak' \
+		-o -name '*.o' \) -delete
 
 post-install-GITWEB-on:
 	${MKDIR} ${STAGEDIR}${ETCDIR}
 	${INSTALL_DATA} ${WRKDIR}/gitweb.conf \
 		${STAGEDIR}${ETCDIR}/gitweb.conf.sample
 
+post-install-LIBSECRET-on:
+	${INSTALL_PROGRAM} \
+		${WRKSRC}/contrib/credential/libsecret/git-credential-libsecret \
+		${STAGEDIR}${PREFIX}/libexec/git-core/
+
 .elif ${SUBPORT} == gui
 
+do-build:
+	cd ${WRKSRC}/git-gui && ${DO_MAKE_BUILD} all
+	cd ${WRKSRC}/gitk-git && ${DO_MAKE_BUILD} all
+
 do-install:
-	${MKDIR} ${STAGEDIR}${PREFIX}/libexec/git-core \
-		 ${STAGEDIR}${PREFIX}/share/git-gui/lib/msgs \
-		 ${STAGEDIR}${PREFIX}/share/gitk/lib/msgs
-	${INSTALL_SCRIPT} ${WRKSRC}/gitk-git/gitk \
-		${STAGEDIR}${PREFIX}/bin
-	${INSTALL_SCRIPT} ${WRKSRC}/git-gui/git-gui \
-		${STAGEDIR}${PREFIX}/libexec/git-core/
-	${LN} ${STAGEDIR}${PREFIX}/libexec/git-core/git-gui \
-		${STAGEDIR}${PREFIX}/libexec/git-core/git-citool
-	${INSTALL_SCRIPT} ${WRKSRC}/git-gui/git-gui--askpass.sh \
-		${STAGEDIR}${PREFIX}/libexec/git-core/git-gui--askpass
-	${INSTALL_DATA} ${WRKSRC}/git-gui/lib/tclIndex \
-		${STAGEDIR}${PREFIX}/share/git-gui/lib/
-	${INSTALL_DATA} ${WRKSRC}/git-gui/lib/*.ico \
-		${STAGEDIR}${PREFIX}/share/git-gui/lib/
-	${INSTALL_DATA} ${WRKSRC}/git-gui/lib/*.js \
-		${STAGEDIR}${PREFIX}/share/git-gui/lib/
-	${INSTALL_DATA} ${WRKSRC}/git-gui/lib/*.tcl \
-		${STAGEDIR}${PREFIX}/share/git-gui/lib/
-	${INSTALL_DATA} ${WRKSRC}/git-gui/po/*.msg \
-		${STAGEDIR}${PREFIX}/share/git-gui/lib/msgs/
-	${INSTALL_DATA} ${WRKSRC}/gitk-git/po/*.msg \
-		${STAGEDIR}${PREFIX}/share/gitk/lib/msgs/
+.for d in git-gui gitk-git
+	cd ${WRKSRC}/${d} && ${SETENVI} ${WRK_ENV} ${MAKE_ENV} \
+		${FAKEROOT} ${MAKE_CMD} ${MAKE_FLAGS} ${MAKEFILE} \
+		${MAKE_ARGS} ${INSTALL_TARGET}
+.endfor
 	${INSTALL_DATA} ${WRKDIR}/man1/git-citool.1 \
 		${STAGEDIR}${PREFIX}/share/man/man1/
 	${INSTALL_DATA} ${WRKDIR}/man1/git-gui.1 \
@@ -341,8 +355,8 @@ do-install:
 
 do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/libexec/git-core
-	${INSTALL_SCRIPT} ${WRKSRC}/git-p4.py \
-		${STAGEDIR}${PREFIX}/libexec/git-core/git-p4
+	${INSTALL_SCRIPT} ${WRKSRC}/git-p4 \
+		${STAGEDIR}${PREFIX}/libexec/git-core/
 	${INSTALL_DATA} ${WRKDIR}/man1/git-p4.1 \
 		${STAGEDIR}${PREFIX}/share/man/man1/
 

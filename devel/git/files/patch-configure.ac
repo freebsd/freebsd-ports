@@ -1,9 +1,9 @@
 # Specify 'allow-without' to allow --without-perl to be used
 # TODO: Upstream
 
---- configure.ac.orig	2025-06-16 05:42:57 UTC
+--- configure.ac.orig	2026-12-21 14:49:04 UTC
 +++ configure.ac
-@@ -396,7 +396,7 @@ GIT_ARG_SET_PATH(shell)
+@@ -390,7 +390,7 @@ GIT_ARG_SET_PATH(shell)
  GIT_ARG_SET_PATH(shell)
  #
  # Define PERL_PATH to provide path to Perl.
