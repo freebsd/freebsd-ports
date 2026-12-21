@@ -1,6 +1,6 @@
-TIMESTAMP = 1789527396
-SHA256 (chipsalliance-Surelog-v1.87_GH0.tar.gz) = 5d3895ebaa08890db858988143264e2bc84c1dc6d36344628dc9f4a2aee2027b
-SIZE (chipsalliance-Surelog-v1.87_GH0.tar.gz) = 99059311
+TIMESTAMP = 1797791884
+SHA256 (chipsalliance-Surelog-v2.3_GH0.tar.gz) = 3db07c84a93269431fe66a385ead45ba318317046acd0d1bcc2b247934276ea6
+SIZE (chipsalliance-Surelog-v2.3_GH0.tar.gz) = 116913743
 SHA256 (antlr-antlr4-bd8f9930d0_GH0.tar.gz) = 83ed6531bbfa032ad872800367d13eaed22dd91f70f2021d53972fa222966933
 SIZE (antlr-antlr4-bd8f9930d0_GH0.tar.gz) = 4173439
 SHA256 (nlohmann-json-867127c2f4_GH0.tar.gz) = 53eee3a0b78dd24e028e10b5cfe3c90c086b975b95b3896bac1e154e7c6bd7c5
