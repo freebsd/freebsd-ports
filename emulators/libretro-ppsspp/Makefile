@@ -1,8 +1,8 @@
 PKGNAMEPREFIX=	libretro-
 
+COMMENT=	Libretro core for PPSSPP PSP emulator
 MASTERDIR=	${.CURDIR}/../ppsspp
 
-OPTIONS_EXCLUDE=	${OPTIONS_DEFINE}
-OPTIONS_SLAVE=		LIBRETRO
+PPSSPP_SLAVE=	libretro
 
 .include "${MASTERDIR}/Makefile"
