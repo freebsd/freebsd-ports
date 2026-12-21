@@ -5950,3 +5950,4 @@ lang/python2||2026-12-19|EOLed upstream
 www/mod_wsgi4||2026-12-19|Uses expired lang/python27
 www/py-django-mezzanine-grappelli||2026-12-19|Has expired: Mezzanine-specific fork and Mezzanine was removed from the tree in 2021
 www/py-jonpy||2026-12-19|Has expired: jon.cgi fails under Python 3 (missing io import) and unmaintained CGI framework
+databases/py-redis6|databases/py-redis|2026-12-21|Remove obsoleted port. Use databases/py-redis instead
