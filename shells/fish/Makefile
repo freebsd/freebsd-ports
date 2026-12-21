@@ -1,6 +1,5 @@
 PORTNAME=	fish
-DISTVERSION=	4.9.1
-PORTREVISION=	4
+DISTVERSION=	4.10.0
 CATEGORIES=	shells
 MASTER_SITES=	https://github.com/fish-shell/fish-shell/releases/download/${PORTVERSION}/
 

@@ -1,14 +1,5 @@
---- cmake/Install.cmake.orig	2026-09-04 11:36:56 UTC
+--- cmake/Install.cmake.orig	2026-12-21 17:14:33 UTC
 +++ cmake/Install.cmake
-@@ -71,7 +71,7 @@ function(FISH_TRY_CREATE_DIRS)
-         else()
-             set(abs_dir "\$ENV{DESTDIR}${dir}")
-         endif()
--        install(SCRIPT CODE "
-+        install(CODE "
-             EXECUTE_PROCESS(COMMAND mkdir -p ${abs_dir} OUTPUT_QUIET ERROR_QUIET)
-             execute_process(COMMAND chmod 755 ${abs_dir} OUTPUT_QUIET ERROR_QUIET)
-         ")
 @@ -118,7 +118,7 @@ fish_create_dirs(
      ${rel_datadir}/fish/vendor_conf.d
  )

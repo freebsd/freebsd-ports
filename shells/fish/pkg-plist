@@ -60,6 +60,7 @@ libdata/pkgconfig/fish.pc
 %%MANPAGES%%%%DATADIR%%/man/man1/fish_git_prompt.1.gz
 %%MANPAGES%%%%DATADIR%%/man/man1/fish_greeting.1.gz
 %%MANPAGES%%%%DATADIR%%/man/man1/fish_hg_prompt.1.gz
+%%MANPAGES%%%%DATADIR%%/man/man1/fish_hybrid_key_bindings.1.gz
 %%MANPAGES%%%%DATADIR%%/man/man1/fish_indent.1.gz
 %%MANPAGES%%%%DATADIR%%/man/man1/fish_is_root_user.1.gz
 %%MANPAGES%%%%DATADIR%%/man/man1/fish_key_reader.1.gz
@@ -73,6 +74,7 @@ libdata/pkgconfig/fish.pc
 %%MANPAGES%%%%DATADIR%%/man/man1/fish_tab_title.1.gz
 %%MANPAGES%%%%DATADIR%%/man/man1/fish_title.1.gz
 %%MANPAGES%%%%DATADIR%%/man/man1/fish_update_completions.1.gz
+%%MANPAGES%%%%DATADIR%%/man/man1/fish_user_key_bindings.1.gz
 %%MANPAGES%%%%DATADIR%%/man/man1/fish_vcs_prompt.1.gz
 %%MANPAGES%%%%DATADIR%%/man/man1/fish_vi_key_bindings.1.gz
 %%MANPAGES%%%%DATADIR%%/man/man1/for.1.gz
