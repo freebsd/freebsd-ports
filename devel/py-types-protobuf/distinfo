@@ -1,3 +1,3 @@
-TIMESTAMP = 1797358096
-SHA256 (types_protobuf-7.35.1.20261215.tar.gz) = 7422df45fad6c1d1a96cec5ac9bdade7fe66c3f8a568aae1aa77bd64cf0fd3fd
-SIZE (types_protobuf-7.35.1.20261215.tar.gz) = 69964
+TIMESTAMP = 1797660586
+SHA256 (types_protobuf-7.37.0.20261218.tar.gz) = 9dcb16e91504a1ba8675e98dcb6ffb1f63e0dc763fd573b662efb215f0d0b2e5
+SIZE (types_protobuf-7.37.0.20261218.tar.gz) = 72445
