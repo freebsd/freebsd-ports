@@ -83,7 +83,7 @@ REINPLACE_ARGS=	-i ''
 # Temporal is built by gyp from the Rust crates vendored in deps/crates;
 # only the cargo toolchain and environment are needed from USES=cargo.
 CARGO_BUILD=	no
-CARGO_CONFIGURE=	no
+CARGO_CONFIGURE=no
 CARGO_INSTALL=	no
 CARGO_TEST=	no
 
