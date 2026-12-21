@@ -336,7 +336,6 @@
     SUBDIR += py-ipy
     SUBDIR += py-junos-eznc
     SUBDIR += py-msrest
-    SUBDIR += py-msrestazure
     SUBDIR += py-napalm
     SUBDIR += py-napalm-logs
     SUBDIR += py-ncclient

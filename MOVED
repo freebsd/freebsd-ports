@@ -5974,3 +5974,4 @@ devel/py-pyproject-fmt-rust|devel/py-pyproject-fmt|2026-12-21|Remove obsoleted p
 devel/pytype||2026-12-21|Remove obsoleted port. Upstream repository was archived on Sep 3, 2026
 graphics/py-hiplot||2026-12-21|Remove obsoleted port. Upstream repository was archived on Mar 12, 2024
 net/py-pyu2f|security/py-fido2|2026-12-21|Remove obsoleted port. Use security/py-fido2 instead
+net-mgmt/py-msrestazure||2026-12-21|Remove obsoleted port. Upstream repository was archived on Apr 10, 2024
