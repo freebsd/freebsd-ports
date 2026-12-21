@@ -1,5 +1,5 @@
 PORTNAME=	hdmf
-DISTVERSION=	6.2.0
+DISTVERSION=	6.3.0
 CATEGORIES=	science python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -25,7 +25,8 @@ USES=		python
 USE_PYTHON=	pep517 concurrent autoplist pytest
 
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
-TEST_ARGS=	-o "testpaths=tests"
+TEST_ARGS=	--disable-plugin-autoload \
+		-o "testpaths=tests"
 PYTEST_BROKEN_TESTS=	build_const_args \
 			create_load_namespace_yaml \
 			create_test_type_map \
@@ -35,6 +36,6 @@ PYTEST_BROKEN_TESTS=	build_const_args \
 
 NO_ARCH=	yes
 
-# tests as of 6.2.0: 1890 passed, 95 skipped, 1 xfailed in 10.46s
+# tests as of 6.3.0: 1953 passed, 104 skipped, 1 xfailed, 29 warnings, 937 subtests passed in 8.66s
 
 .include <bsd.port.mk>
