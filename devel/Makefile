@@ -5962,7 +5962,6 @@
     SUBDIR += py-pyproject-api
     SUBDIR += py-pyproject-flake8
     SUBDIR += py-pyproject-fmt
-    SUBDIR += py-pyproject-fmt-rust
     SUBDIR += py-pyproject-hooks
     SUBDIR += py-pyproject-metadata
     SUBDIR += py-pypugjs
