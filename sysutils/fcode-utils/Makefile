@@ -1,5 +1,5 @@
 PORTNAME=	fcode-utils
-PORTVERSION=	1.1.0
+PORTVERSION=	1.2.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	sysutils
 
@@ -22,9 +22,15 @@ MAKE_ARGS=	prefix=${PREFIX} \
 TEST_TARGET=	check
 
 PLIST_FILES=	bin/detok \
+		bin/dump-mac-rom \
+		bin/dump-pci-rom \
+		bin/macrom \
 		bin/romheaders \
 		bin/toke \
 		share/man/man1/detok.1.gz \
+		share/man/man1/dump-mac-rom.1.gz \
+		share/man/man1/dump-pci-rom.1.gz \
+		share/man/man1/macrom.1.gz \
 		share/man/man1/romheaders.1.gz \
 		share/man/man1/toke.1.gz
 PORTDATA=	localvalues
