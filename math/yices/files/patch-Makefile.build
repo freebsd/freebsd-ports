@@ -1,6 +1,6 @@
---- Makefile.build.orig	2021-10-20 22:20:35 UTC
+--- Makefile.build.orig	2026-01-01 00:00:00 UTC
 +++ Makefile.build
-@@ -137,7 +137,7 @@ static_dll_objsubdirs := $(srcsubdirs:%=$(static_dll_o
+@@ -131,7 +131,7 @@
  # build_dir/dist: binaries + libraries with distribution not linked with GMP
  # build_dir/static_dist: includes GMP (statically linked)
  #
@@ -8,13 +8,13 @@
 +dist_dir = $(build_dir)
  static_dist_dir = $(build_dir)/static_dist
  
- 
-@@ -481,7 +481,7 @@ install-default:
- 	$(MKDIR_P) $(DESTDIR)$(bindir)
- 	$(MKDIR_P) $(DESTDIR)$(libdir)
+ # Release provenance and relink-kit output.
+@@ -1169,7 +1169,7 @@
  	$(MKDIR_P) $(DESTDIR)$(includedir)
+ 	$(MKDIR_P) $(DESTDIR)$(prefix)/share/doc/yices-$(YICES_VERSION)
+ 	$(MKDIR_P) $(DESTDIR)$(prefix)/share/licenses/yices-$(YICES_VERSION)
 -	$(INSTALL) -m 664 $(dist_dir)/include/* $(DESTDIR)$(includedir)
 +	$(INSTALL) -m 664 $(dist_dir)/../../src/include/* $(DESTDIR)$(includedir)
  	$(INSTALL) $(dist_dir)/bin/* $(DESTDIR)$(bindir)
  	$(INSTALL) $(dist_dir)/lib/* $(DESTDIR)$(libdir)
- 
+ 	$(INSTALL) -m 664 yices.pc $(DESTDIR)$(libdir)/pkgconfig/yices.pc
