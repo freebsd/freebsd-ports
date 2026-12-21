@@ -217,9 +217,9 @@ do-build:
 		OPENCODE_TARGET=freebsd-${OPENTUI_ARCH} \
 		BUN_INSTALL_CACHE_DIR=${BUN_INSTALL_CACHE_DIR} \
 		OPENCODE_PTY_BIN=${OPENCODE_PTY_BIN} \
+		OPENCODE_WEB_DIR=${WRKSRC}/packages/desktop/target/web \
 		${BUN} run script/build.ts \
 			--skip-install \
-			--skip-web-ui \
 			--outdir=dist
 	@test -x ${OPENCODE_BIN} || (${ECHO_MSG} "Missing ${OPENCODE_BIN}"; ${FALSE})
 
