@@ -103,11 +103,53 @@ if [ ! -x "$RUNE_CLI" ]; then
   (cd "$RUNE_ROOT" && "$CARGO" build -p rune-cli --release)
 fi
 
+# Ensure wasm32 target is available (Rust/Zig themselves stay external as-is).
+if ! "$CARGO" --version >/dev/null 2>&1; then echo "cargo not found" >&2; exit 1; fi
+SYSROOT=$(rustc --print sysroot 2>/dev/null || true)
+if [ -z "$SYSROOT" ] || [ ! -d "$SYSROOT/lib/rustlib/wasm32-unknown-unknown" ]; then
+  # fallback check common location
+  if [ ! -d "/usr/local/lib/rustlib/wasm32-unknown-unknown" ] && [ ! -d "$(rustc --print sysroot 2>/dev/null)/lib/rustlib/wasm32-unknown-unknown" ]; then
+    echo "==> wasm32-unknown-unknown target missing; attempting rustup target add (if rustup exists)" >&2
+    if command -v rustup >/dev/null 2>&1; then
+      rustup target add wasm32-unknown-unknown
+    else
+      echo "ERROR: wasm32-unknown-unknown target not installed and rustup not available." >&2
+      echo "Install Rust wasm32 target (rust std for wasm32-unknown-unknown) and retry." >&2
+      exit 1
+    fi
+  fi
+fi
+
+# Optional vendoring for deterministic/offline builds.
+# Set VENDOR=1 to (re)generate vendor dir, OFFLINE=1 to build with --offline.
+VENDOR_DIR="${VENDOR_DIR:-$WRKDIR/cargo-vendor-web}"
+CARGO_CONFIG_VENDOR="$WRKDIR/.cargo-config-web-vendor.toml"
+if [ "${VENDOR:-0}" = "1" ]; then
+  echo "==> vendoring cargo deps to $VENDOR_DIR"
+  rm -rf "$VENDOR_DIR"
+  mkdir -p "$VENDOR_DIR"
+  (cd "$ROOT" && "$CARGO" vendor --manifest-path Cargo.toml "$VENDOR_DIR" > "$CARGO_CONFIG_VENDOR")
+  # also vendor rune tool manifests used for sidecars/rune-cli if present
+  for mf in "$RUNE_ROOT/tools/mermaid-wasm/Cargo.toml" "$RUNE_ROOT/tools/spell-wasm/Cargo.toml" "$ROOT/tools/terminal-wasm/Cargo.toml"; do
+    if [ -f "$mf" ]; then
+      echo "==> vendoring $mf"
+      "$CARGO" vendor --manifest-path "$mf" --sync "$mf" "$VENDOR_DIR" > "$CARGO_CONFIG_VENDOR.tmp" 2>/dev/null || true
+    fi
+  done
+  # use config from main desktop vendor output
+  :
+fi
+OFFLINE_FLAG=""
+if [ "${OFFLINE:-0}" = "1" ]; then
+  OFFLINE_FLAG="--offline"
+  export CARGO_NET_OFFLINE=true
+fi
+
 # 1) Build web wasm with split metadata.
 echo "==> building opencode-web wasm (split metadata)"
 cd "$ROOT"
 RUSTFLAGS='--cfg getrandom_backend="wasm_js" -C target-feature=+simd128 --cfg rune_wasm_split -C link-arg=--emit-relocs -C link-arg=--no-merge-data-segments' \
-  "$CARGO" build -p opencode-web --lib --target wasm32-unknown-unknown --release \
+  "$CARGO" build -p opencode-web --lib --target wasm32-unknown-unknown --release $OFFLINE_FLAG \
   --config 'profile.release.opt-level="z"' \
   --config 'profile.release.lto="thin"' \
   --config 'profile.release.codegen-units=16' \
@@ -188,10 +230,83 @@ if [ -n "$RUNE_THEME_DIR" ] && [ -d "$RUNE_THEME_DIR" ]; then
 fi
 "$NODE" "$ROOT/scripts/web-page.mjs" "$NEXT"
 
-# Sidecars must already exist (built/provided); copy if present.
-for f in highlights.wasm mermaid.wasm spell.wasm terminal.wasm; do
-  if [ -f "$OUT/$f" ]; then cp "$OUT/$f" "$NEXT/$f"; fi
-done
+# 5b) Sidecar wasm (deterministic build/copy).
+echo "==> sidecar wasm"
+HIGHLIGHTS_SRC=$("$PYTHON" - "$META_JSON" <<'PY'
+import json,os,sys
+m=json.load(open(sys.argv[1]))
+for p in m['packages']:
+    if p['name']=='rune-highlights':
+        print(os.path.join(os.path.dirname(p['manifest_path']),'vendor','highlights.wasm'))
+        break
+PY
+)
+if [ -n "$HIGHLIGHTS_SRC" ] && [ -f "$HIGHLIGHTS_SRC" ]; then
+  cp "$HIGHLIGHTS_SRC" "$NEXT/highlights.wasm"
+elif [ -f "$OUT/highlights.wasm" ]; then
+  cp "$OUT/highlights.wasm" "$NEXT/highlights.wasm"
+else
+  echo "ERROR: highlights.wasm not found" >&2; exit 1
+fi
+
+build_sidecar() {
+  name="$1"; manifest="$2"; out="$3"; maxmem="$4"; built_name="$5"
+  if [ -f "$out" ]; then return 0; fi
+  if [ ! -f "$manifest" ]; then
+    if [ -f "$OUT/$(basename "$out")" ]; then cp "$OUT/$(basename "$out")" "$out"; return 0; fi
+    echo "ERROR: missing $name manifest $manifest" >&2; exit 1
+  fi
+  target_dir="$WRKDIR/cargo-target-$name"
+  echo "==> building $name"
+  (cd "$(dirname "$manifest")" && \
+    RUSTFLAGS="" CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS="" \
+    CARGO_ENCODED_RUSTFLAGS="$(printf '%s' "--remap-path-prefix=$(dirname "$(dirname "$manifest")")=/rune\x1f-C\x1flink-arg=--max-memory=$maxmem")" \
+    "$CARGO" build --locked --release --target wasm32-unknown-unknown --manifest-path "$manifest" --target-dir "$target_dir" $OFFLINE_FLAG)
+  built="$target_dir/wasm32-unknown-unknown/release/$built_name"
+  [ -f "$built" ] || { echo "ERROR: missing built $name: $built" >&2; exit 1; }
+  if [ -n "$WASM_OPT" ] && [ -x "$WASM_OPT" ]; then
+    "$WASM_OPT" -Oz --converge --enable-bulk-memory --enable-nontrapping-float-to-int --enable-sign-ext --enable-mutable-globals --enable-reference-types --enable-multivalue -o "$out" "$built"
+  else
+    cp "$built" "$out"
+  fi
+}
+
+# mermaid/spell sidecars from rune checkout tools
+MERMAID_MANIFEST="$RUNE_ROOT/tools/mermaid-wasm/Cargo.toml"
+SPELL_MANIFEST="$RUNE_ROOT/tools/spell-wasm/Cargo.toml"
+if [ -f "$RUNE_ROOT/crates/rune-mermaid/assets/mermaid.wasm" ]; then
+  cp "$RUNE_ROOT/crates/rune-mermaid/assets/mermaid.wasm" "$NEXT/mermaid.wasm"
+else
+  build_sidecar mermaid "$MERMAID_MANIFEST" "$NEXT/mermaid.wasm" 67108864 mermaid_wasm.wasm
+fi
+if [ -f "$RUNE_ROOT/crates/rune-spell/assets/spell.wasm" ]; then
+  cp "$RUNE_ROOT/crates/rune-spell/assets/spell.wasm" "$NEXT/spell.wasm"
+else
+  build_sidecar spell "$SPELL_MANIFEST" "$NEXT/spell.wasm" 268435456 spell_wasm.wasm
+fi
+
+# terminal sidecar (desktop tool; needs zig toolchain available as configured)
+TERMINAL_MANIFEST="$ROOT/tools/terminal-wasm/Cargo.toml"
+TERMINAL_TARGET="$WRKDIR/cargo-target-terminal-wasm"
+if [ ! -f "$NEXT/terminal.wasm" ]; then
+  if [ -f "$OUT/terminal.wasm" ]; then
+    cp "$OUT/terminal.wasm" "$NEXT/terminal.wasm"
+  else
+    echo "==> building terminal-wasm"
+    (cd "$ROOT" && \
+      RUSTFLAGS="" CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS="" \
+      CARGO_ENCODED_RUSTFLAGS="$(printf '%s' "--remap-path-prefix=$ROOT=/app\x1f-C\x1flink-arg=--max-memory=268435456")" \
+      ZIG="$ZIG" CC_wasm32_unknown_unknown="$ZIG cc -target wasm32-freestanding" AR_wasm32_unknown_unknown="$ZIG ar" \
+      "$CARGO" build --locked --release --target wasm32-unknown-unknown --manifest-path "$TERMINAL_MANIFEST" --target-dir "$TERMINAL_TARGET" $OFFLINE_FLAG)
+    TERM_BUILT="$TERMINAL_TARGET/wasm32-unknown-unknown/release/terminal_wasm.wasm"
+    [ -f "$TERM_BUILT" ] || { echo "ERROR: missing built terminal-wasm: $TERM_BUILT" >&2; exit 1; }
+    if [ -n "$WASM_OPT" ] && [ -x "$WASM_OPT" ]; then
+      "$WASM_OPT" -Oz --converge --enable-bulk-memory --enable-nontrapping-float-to-int --enable-sign-ext --enable-mutable-globals --enable-reference-types --enable-multivalue -o "$NEXT/terminal.wasm" "$TERM_BUILT"
+    else
+      cp "$TERM_BUILT" "$NEXT/terminal.wasm"
+    fi
+  fi
+fi
 
 # 6) Brotli precompress.
 echo "==> brotli precompress"
