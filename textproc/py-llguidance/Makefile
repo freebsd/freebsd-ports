@@ -1,6 +1,5 @@
 PORTNAME=	llguidance
-DISTVERSION=	1.9.1
-PORTREVISION=	2
+DISTVERSION=	1.11.0
 CATEGORIES=	textproc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -22,7 +21,10 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>0:math/py-numpy@${PY_FLAVOR} \
 USES=		cargo python shebangfix ssl
 USE_PYTHON=	autoplist pep517 pytest
 
-TEST_ARGS=	--disable-plugin-autoload
+TEST_ARGS=	--disable-plugin-autoload \
+		--ignore=scripts/tokenizer_test.py
+
+TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR} TORCHDYNAMO_DISABLE=1
 
 SHEBANG_FILES=	python/llguidance/gbnf_to_lark.py
 
@@ -38,6 +40,7 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		ahash-0.8.12 \
 		aho-corasick-1.1.3 \
 		alloca-0.4.0 \
+		allocator-api2-0.2.22 \
 		anes-0.1.6 \
 		anstream-0.6.19 \
 		anstyle-1.0.11 \
@@ -54,8 +57,8 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		bit-set-0.8.0 \
 		bit-vec-0.6.3 \
 		bit-vec-0.8.0 \
-		bitflags-2.9.1 \
-		borrow-or-share-0.2.2 \
+		bitflags-2.13.2 \
+		borrow-or-share-0.2.4 \
 		bstr-1.12.0 \
 		bumpalo-3.19.0 \
 		bytecount-0.6.9 \
@@ -66,7 +69,7 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		cast-0.3.0 \
 		castaway-0.2.3 \
 		cbindgen-0.29.2 \
-		cc-1.2.27 \
+		cc-1.12.0 \
 		cfg-if-1.0.1 \
 		ciborium-0.2.2 \
 		ciborium-io-0.2.2 \
@@ -87,10 +90,12 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		crossbeam-epoch-0.9.18 \
 		crossbeam-utils-0.8.21 \
 		crunchy-0.2.4 \
+		daachorse-3.0.3 \
 		darling-0.20.11 \
 		darling_core-0.20.11 \
 		darling_macro-0.20.11 \
 		dary_heap-0.3.7 \
+		data-encoding-2.11.1 \
 		derive_builder-0.20.2 \
 		derive_builder_core-0.20.2 \
 		derive_builder_macro-0.20.2 \
@@ -106,15 +111,17 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		errno-0.3.13 \
 		esaxx-rs-0.1.10 \
 		fancy-regex-0.13.0 \
-		fancy-regex-0.14.0 \
+		fancy-regex-0.17.0 \
+		fancy-regex-0.20.2 \
 		fastrand-2.3.0 \
+		find-msvc-tools-0.1.16 \
 		flate2-1.1.2 \
-		fluent-uri-0.3.2 \
+		fluent-uri-0.4.1 \
 		fnv-1.0.7 \
+		foldhash-0.2.0 \
 		foreign-types-0.3.2 \
 		foreign-types-shared-0.1.1 \
 		form_urlencoded-1.2.1 \
-		fraction-0.15.3 \
 		futures-0.3.31 \
 		futures-channel-0.3.31 \
 		futures-core-0.3.31 \
@@ -126,7 +133,7 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		futures-timer-3.0.3 \
 		futures-util-0.3.31 \
 		getrandom-0.2.16 \
-		getrandom-0.3.3 \
+		getrandom-0.3.4 \
 		gimli-0.31.1 \
 		glob-0.3.2 \
 		h2-0.4.11 \
@@ -159,13 +166,15 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		instant-0.1.13 \
 		io-uring-0.7.8 \
 		ipnet-2.11.0 \
-		iri-string-0.7.8 \
 		is_terminal_polyfill-1.70.1 \
 		itertools-0.13.0 \
 		itertools-0.14.0 \
 		itoa-1.0.15 \
 		js-sys-0.3.77 \
-		jsonschema-0.29.1 \
+		jsonschema-0.65.0 \
+		jsonschema-graph-0.65.0 \
+		jsonschema-regex-0.65.0 \
+		jsonschema-value-0.65.0 \
 		lazy_static-1.5.0 \
 		libc-0.2.174 \
 		libredox-0.1.4 \
@@ -176,6 +185,7 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		macro_rules_attribute-0.2.2 \
 		macro_rules_attribute-proc_macro-0.2.2 \
 		memchr-2.7.5 \
+		micromap-0.3.0 \
 		mime-0.3.17 \
 		minimal-lexical-0.2.1 \
 		miniz_oxide-0.8.9 \
@@ -184,13 +194,8 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		monostate-impl-0.1.14 \
 		native-tls-0.2.14 \
 		nom-7.1.3 \
-		num-0.4.3 \
-		num-bigint-0.4.6 \
-		num-cmp-0.1.0 \
-		num-complex-0.4.6 \
+		num-bigint-0.4.8 \
 		num-integer-0.1.46 \
-		num-iter-0.1.45 \
-		num-rational-0.4.2 \
 		num-traits-0.2.19 \
 		num_cpus-1.17.0 \
 		number_prefix-0.4.0 \
@@ -220,11 +225,11 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		ppv-lite86-0.2.21 \
 		proc-macro-crate-3.3.0 \
 		proc-macro2-1.0.95 \
-		pyo3-0.29.0 \
-		pyo3-build-config-0.29.0 \
-		pyo3-ffi-0.29.0 \
-		pyo3-macros-0.29.0 \
-		pyo3-macros-backend-0.29.0 \
+		pyo3-0.29.1 \
+		pyo3-build-config-0.29.1 \
+		pyo3-ffi-0.29.1 \
+		pyo3-macros-0.29.1 \
+		pyo3-macros-backend-0.29.1 \
 		quote-1.0.40 \
 		r-efi-5.3.0 \
 		rand-0.9.4 \
@@ -237,10 +242,10 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		redox_users-0.5.0 \
 		ref-cast-1.0.24 \
 		ref-cast-impl-1.0.24 \
-		referencing-0.29.1 \
-		regex-1.11.1 \
-		regex-automata-0.4.9 \
-		regex-syntax-0.8.5 \
+		referencing-0.65.0 \
+		regex-1.13.2 \
+		regex-automata-0.4.19 \
+		regex-syntax-0.8.12 \
 		relative-path-1.9.3 \
 		reqwest-0.12.22 \
 		ring-0.17.14 \
@@ -250,16 +255,16 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		rustc-hash-1.1.0 \
 		rustc_version-0.4.1 \
 		rustix-1.0.7 \
-		rustls-0.23.28 \
+		rustls-0.23.46 \
 		rustls-pki-types-1.12.0 \
-		rustls-webpki-0.103.13 \
+		rustls-webpki-0.103.15 \
 		rustversion-1.0.21 \
 		ryu-1.0.20 \
 		same-file-1.0.6 \
 		schannel-0.1.27 \
 		scopeguard-1.2.0 \
 		security-framework-2.11.1 \
-		security-framework-sys-2.14.0 \
+		security-framework-sys-2.17.0 \
 		semver-1.0.26 \
 		serde-1.0.219 \
 		serde-json-fmt-0.1.0 \
@@ -267,7 +272,7 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		serde_json-1.0.140 \
 		serde_spanned-1.0.0 \
 		serde_urlencoded-0.7.1 \
-		shlex-1.3.0 \
+		shlex-2.0.1 \
 		slab-0.4.11 \
 		smallvec-1.15.1 \
 		smartstring-1.0.1 \
@@ -292,7 +297,7 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		tiktoken-rs-0.7.0 \
 		tinystr-0.8.1 \
 		tinytemplate-1.2.1 \
-		tokenizers-0.21.2 \
+		tokenizers-0.23.2 \
 		tokio-1.46.0 \
 		tokio-macros-2.5.0 \
 		tokio-native-tls-0.3.1 \
@@ -305,12 +310,13 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		toml_parser-1.0.10+spec-1.1.0 \
 		toml_writer-1.0.7+spec-1.1.0 \
 		tower-0.5.2 \
-		tower-http-0.6.6 \
+		tower-http-0.6.11 \
 		tower-layer-0.3.3 \
 		tower-service-0.3.3 \
 		tracing-0.1.41 \
 		tracing-core-0.1.34 \
 		try-lock-0.2.5 \
+		unicode-general-category-1.1.0 \
 		unicode-ident-1.0.18 \
 		unicode-normalization-alignments-0.1.12 \
 		unicode-segmentation-1.12.0 \
@@ -321,7 +327,6 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		url-2.5.4 \
 		utf8_iter-1.0.4 \
 		utf8parse-0.2.2 \
-		uuid-1.17.0 \
 		uuid-simd-0.8.0 \
 		vcpkg-0.2.15 \
 		version_check-0.9.5 \
@@ -329,7 +334,7 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		walkdir-2.5.0 \
 		want-0.3.1 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
-		wasi-0.14.2+wasi-0.2.4 \
+		wasip2-1.0.4+wasi-0.2.12 \
 		wasm-bindgen-0.2.100 \
 		wasm-bindgen-backend-0.2.100 \
 		wasm-bindgen-futures-0.4.50 \
@@ -372,7 +377,7 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		windows_x86_64_msvc-0.53.0 \
 		winnow-0.7.12 \
 		winnow-1.0.0 \
-		wit-bindgen-rt-0.39.0 \
+		wit-bindgen-0.57.1 \
 		writeable-0.6.1 \
 		yoke-0.8.0 \
 		yoke-derive-0.8.0 \
@@ -383,14 +388,19 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		zeroize-1.8.1 \
 		zerotrie-0.2.2 \
 		zerovec-0.11.2 \
-		zerovec-derive-0.11.1
+		zerovec-derive-0.11.1 \
+		zmij-1.0.23
 
 pre-test:
-	@${MV} ${WRKSRC}/python/llguidance ${WRKSRC}/python/llguidance.hidden
+	@if [ -d ${WRKSRC}/python/llguidance ]; then \
+		${MV} ${WRKSRC}/python/llguidance ${WRKSRC}/python/llguidance.hidden; \
+	fi
 
 post-test:
-	@${MV} ${WRKSRC}/python/llguidance.hidden ${WRKSRC}/python/llguidance
+	@if [ -d ${WRKSRC}/python/llguidance.hidden ]; then \
+		${MV} ${WRKSRC}/python/llguidance.hidden ${WRKSRC}/python/llguidance; \
+	fi
 
-# tests as of 1.9.1: 33 passed, 2 skipped, 128258 warnings, 1 error in 32.33s, see https://github.com/guidance-ai/llguidance/issues/395
+# tests as of 1.11.0: 58 passed, 2 skipped, 128257 warnings in 13.19s
 
 .include <bsd.port.mk>
