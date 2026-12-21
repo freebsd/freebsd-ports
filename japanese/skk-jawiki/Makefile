@@ -1,5 +1,5 @@
 PORTNAME=	skk-jawiki
-DISTVERSION=	2026.12.02.120711
+DISTVERSION=	2026.12.21.215743
 CATEGORIES=	japanese
 MASTER_SITES=	https://github.com/tokuhirom/jawiki-kana-kanji-dict/releases/download/v${DISTVERSION}/
 DISTFILES=	SKK-JISYO.jawiki
