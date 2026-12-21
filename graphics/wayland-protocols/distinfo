@@ -1,3 +1,3 @@
-TIMESTAMP = 1783625720
-SHA256 (wayland-protocols-1.49.tar.xz) = ec4c8f74942d6dff7ace8b4ce4764f0ef9ff618a935d974ea77edee2ad240b14
-SIZE (wayland-protocols-1.49.tar.xz) = 150612
+TIMESTAMP = 1797552080
+SHA256 (wayland-protocols-1.50.tar.xz) = 4460c20cfcf68b994a5ee206ed15fc19ad312f16c96075186e83b0e3f4aa48a5
+SIZE (wayland-protocols-1.50.tar.xz) = 155776
