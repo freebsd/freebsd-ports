@@ -5262,7 +5262,6 @@
     SUBDIR += py-ijson
     SUBDIR += py-immutabledict
     SUBDIR += py-immutables
-    SUBDIR += py-importlab
     SUBDIR += py-importlib-metadata
     SUBDIR += py-importlib-metadata8
     SUBDIR += py-importlib-metadata9
