@@ -1,5 +1,5 @@
 PORTNAME=	anonymous_loader
-PORTVERSION=	0.1.5
+PORTVERSION=	0.1.7
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -10,7 +10,7 @@ WWW=		https://anonymous-loader.galtzo.com/ \
 
 LICENSE=	MIT
 
-RUN_DEPENDS=	rubygem-version_gem>=1.1.17<2:devel/rubygem-version_gem
+RUN_DEPENDS=	rubygem-version_gem>=1.1.19<2:devel/rubygem-version_gem
 
 USES=		gem
 
