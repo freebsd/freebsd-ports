@@ -185,12 +185,12 @@
     SUBDIR += liberation-fonts-ttf
     SUBDIR += libertinus
     SUBDIR += libfontenc
-    SUBDIR += literata
     SUBDIR += linden-hill
     SUBDIR += linux-c7-fontconfig
     SUBDIR += linux-rl9-fontconfig
     SUBDIR += linuxlibertine
     SUBDIR += linuxlibertine-g
+    SUBDIR += literata
     SUBDIR += lohit
     SUBDIR += manrope
     SUBDIR += manu-gothica
