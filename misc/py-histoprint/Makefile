@@ -1,5 +1,5 @@
 PORTNAME=	histoprint
-DISTVERSION=	2.7.1
+DISTVERSION=	2.7.2
 CATEGORIES=	misc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -24,6 +24,6 @@ NO_ARCH=	yes
 
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 
-# tests as of 2.7.1: 14 passed, 2 skipped in 2.03s
+# tests as of 2.7.2: 21 passed in 1.57s
 
 .include <bsd.port.mk>
