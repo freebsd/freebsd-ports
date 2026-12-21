@@ -1,5 +1,5 @@
-USE_CABAL=	Cabal-3.18.1.0 \
-		Cabal-syntax-3.18.1.0 \
+USE_CABAL=	Cabal-3.18.2.0 \
+		Cabal-syntax-3.18.2.0 \
 		Diff-1.0.2 \
 		FailT-0.1.2.0 \
 		Glob-0.10.2_3 \
@@ -31,17 +31,17 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		attoparsec-0.14.4_6 \
 		attoparsec-aeson-2.2.2.0_1 \
 		auto-update-0.2.8 \
-		autodocodec-0.6.0.0 \
+		autodocodec-0.7.0.0 \
 		autodocodec-schema-0.2.0.2 \
 		barbies-2.1.1.0 \
 		base-compat-0.15.0 \
 		base-compat-batteries-0.15.0_1 \
 		base-deriving-via-0.1.0.2:chap \
 		base-orphans-0.9.4 \
-		base16-1.0_4 \
+		base16-2.0 \
 		base16-bytestring-1.0.2.0_1 \
 		base58-bytestring-0.1.0 \
-		base64-1.0_3 \
+		base64-2.1 \
 		base64-bytestring-1.2.1.0_1 \
 		base64-bytestring-type-1.0.1_26 \
 		basement-0.0.16:chap \
@@ -68,42 +68,42 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		canonical-json-0.6.0.1_1 \
 		capability-0.5.0.1_6 \
 		cardano-addresses-4.0.8:chap \
-		cardano-api-11.13.0.0_1:chap \
+		cardano-api-11.14.0.0:chap \
 		cardano-base-0.1.8.0:chap \
 		cardano-binary-1.9.1.0:chap \
-		cardano-config-2.2.3.0_2:chap \
+		cardano-config-4.0.0.1:chap \
 		cardano-crypto-1.4.0:chap \
-		cardano-crypto-class-2.6.0.1:chap \
-		cardano-crypto-leios-0.3.0.0:chap \
+		cardano-crypto-class-2.7.0.0:chap \
+		cardano-crypto-leios-0.4.0.0:chap \
 		cardano-crypto-praos-2.2.4.0:chap \
 		cardano-crypto-wrapper-1.8.0.0:chap \
-		cardano-data-1.4.0.0:chap \
-		cardano-diffusion-1.4.1.0:chap \
+		cardano-data-1.4.1.0:chap \
+		cardano-diffusion-2.0.0.0:chap \
 		cardano-git-rev-0.2.2.1:chap \
-		cardano-keys-11.0.0.0_3:chap \
-		cardano-ledger-allegra-1.10.2.0:chap \
-		cardano-ledger-alonzo-1.18.0.0:chap \
-		cardano-ledger-api-1.15.0.0:chap \
-		cardano-ledger-babbage-1.15.0.1:chap \
-		cardano-ledger-binary-1.10.1.0:chap \
-		cardano-ledger-byron-1.3.0.0:chap \
-		cardano-ledger-conway-1.24.0.2:chap \
-		cardano-ledger-core-1.23.0.0:chap \
-		cardano-ledger-dijkstra-0.5.0.0:chap \
-		cardano-ledger-mary-1.11.1.1:chap \
-		cardano-ledger-shelley-1.20.0.1:chap \
-		cardano-ledger-shelley-test-1.10.0.0:chap \
+		cardano-keys-11.1.0.0:chap \
+		cardano-ledger-allegra-1.11.0.0:chap \
+		cardano-ledger-alonzo-1.19.0.0:chap \
+		cardano-ledger-api-1.16.0.0:chap \
+		cardano-ledger-babbage-1.16.0.0:chap \
+		cardano-ledger-binary-1.10.2.0:chap \
+		cardano-ledger-byron-1.3.0.1:chap \
+		cardano-ledger-conway-1.25.0.0:chap \
+		cardano-ledger-core-1.24.0.0:chap \
+		cardano-ledger-dijkstra-0.6.0.0:chap \
+		cardano-ledger-mary-1.12.0.0:chap \
+		cardano-ledger-shelley-1.21.0.0:chap \
+		cardano-ledger-shelley-test-1.11.0.0:chap \
 		cardano-prelude-0.2.2.0:chap \
 		cardano-prelude-test-0.1.0.5:chap \
-		cardano-protocol-0.2.0.3:chap \
-		cardano-protocol-tpraos-1.6.0.1:chap \
+		cardano-protocol-0.3.0.0:chap \
+		cardano-protocol-tpraos-1.6.0.2:chap \
 		cardano-slotting-0.2.2.0:chap \
 		cardano-strict-containers-0.1.6.0:chap \
-		case-insensitive-1.2.1.0 \
+		case-insensitive-1.2.2.0 \
 		casing-0.1.4.1_1 \
 		cassava-0.5.4.1 \
 		cborg-0.2.10.0_4 \
-		cborg-json-0.2.6.0_4 \
+		cborg-json-0.2.7.0 \
 		cereal-0.5.8.3 \
 		character-ps-0.1 \
 		charset-0.3.12 \
@@ -154,17 +154,17 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		directory-ospath-streaming-0.3_1 \
 		distributive-0.6.3 \
 		dlist-1.0_2 \
-		dns-4.2.0 \
+		dns-4.2.2 \
 		dom-lt-0.2.4 \
 		dot-0.3 \
-		easy-file-0.2.5 \
-		ech-config-0.0.1_1 \
+		easy-file-0.2.6 \
+		ech-config-0.0.2 \
 		either-5.0.3_3 \
 		ekg-core-0.1.2.0:chap \
 		erf-2.0.0.0 \
 		extensible-exceptions-0.1.1.4 \
 		extra-1.8 \
-		fast-logger-3.2.7 \
+		fast-logger-3.2.9 \
 		fgl-5.8.3.1 \
 		file-embed-0.0.16.0 \
 		filelock-0.1.1.9 \
@@ -184,11 +184,11 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		generic-optics-2.3.0.0 \
 		generic-random-1.5.0.1 \
 		generics-sop-0.5.1.4_3 \
-		genvalidity-1.1.1.0 \
+		genvalidity-1.1.2.0 \
 		githash-0.1.7.0 \
-		graphviz-2999.20.2.1 \
+		graphviz-2999.20.2.2 \
 		groups-0.5.3 \
-		half-0.3.3_3 \
+		half-0.3.4 \
 		happy-2.2 \
 		happy-lib-2.2 \
 		hashable-1.5.1.0 \
@@ -204,12 +204,11 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		heredoc-0.2.0.0 \
 		hinotify-0.4.2 \
 		hostname-1.0 \
-		hourglass-0.2.12_1 \
 		hpke-0.2.0_1 \
 		hsc2hs-0.68.10_5 \
-		hspec-2.11.17 \
-		hspec-core-2.11.17 \
-		hspec-discover-2.11.17 \
+		hspec-2.11.18 \
+		hspec-core-2.11.18 \
+		hspec-discover-2.11.18 \
 		hspec-expectations-0.8.4_2 \
 		hspec-expectations-lifted-0.10.0 \
 		hspec-golden-0.2.2.0_1 \
@@ -218,14 +217,14 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		http-client-0.7.19 \
 		http-client-tls-0.4.0 \
 		http-conduit-2.3.9.1_1 \
-		http-date-0.0.11 \
-		http-semantics-0.4.1 \
+		http-date-0.0.13 \
+		http-semantics-0.4.2 \
 		http-types-0.12.6 \
-		http2-5.4.6 \
-		indexed-profunctors-0.1.1.1 \
+		http2-5.4.14 \
+		indexed-profunctors-0.1.2.0 \
 		indexed-traversable-0.1.5 \
 		indexed-traversable-instances-0.1.2.1 \
-		infinite-list-0.1.3 \
+		infinite-list-0.1.4 \
 		integer-conversion-0.1.1_2 \
 		integer-logarithms-1.0.5 \
 		invariant-0.6.5 \
@@ -235,7 +234,7 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		js-chart-2.9.4.1 \
 		json-stream-0.4.6.1 \
 		kan-extensions-5.2.8 \
-		kes-agent-1.4.0.0_4:chap \
+		kes-agent-1.5.0.0_1:chap \
 		lazy-search-0.1.3.0 \
 		lazysmallcheck-0.6 \
 		lens-5.3.6 \
@@ -264,39 +263,39 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		monad-logger-0.3.42 \
 		monad-loops-0.4.3 \
 		mono-traversable-1.0.21.0 \
-		monoidal-containers-0.6.8.0 \
+		monoidal-containers-0.6.9.0 \
 		monoidal-synchronisation-0.1.0.8:chap \
 		mtl-compat-0.2.2 \
 		multiset-0.3.4.3_1 \
 		mutable-containers-0.3.4.1 \
 		mwc-random-0.15.3.0 \
-		network-3.2.9.0 \
-		network-byte-order-0.1.8 \
+		network-3.2.17.0 \
+		network-byte-order-0.1.10 \
 		network-control-0.1.7 \
-		network-mux-1.2.0.0:chap \
+		network-mux-2.0.0.0:chap \
 		network-uri-2.6.4.2_1 \
 		newtype-0.2.2.1 \
 		newtype-generics-0.6.3 \
 		non-integral-1.0.0.0_2:chap \
 		nonempty-containers-0.3.6.0_1 \
-		nonempty-vector-0.2.4_1 \
+		nonempty-vector-1.0 \
 		nothunks-0.3.1_2 \
 		old-locale-1.0.0.7_2 \
 		old-time-1.1.1.0 \
-		optics-core-0.4.2 \
+		optics-core-0.5 \
 		optparse-applicative-0.19.0.0:chap \
 		optparse-applicative-fork-0.19.0.0:chap \
-		ordered-containers-0.2.4_1 \
-		ouroboros-consensus-5.5.0.0_1:chap \
-		ouroboros-network-2.1.1.0:chap \
+		ordered-containers-0.2.5 \
+		ouroboros-consensus-6.0.0.0:chap \
+		ouroboros-network-3.0.0.0:chap \
 		parallel-3.3.0.0_1 \
 		parser-combinators-1.3.1 \
 		parsers-0.12.12_1 \
 		partial-order-0.2.0.0 \
 		pipes-4.3.16_6 \
-		plutus-core-1.71.0.0:chap \
-		plutus-ledger-api-1.71.0.0:chap \
-		plutus-tx-1.71.0.0:chap \
+		plutus-core-1.73.0.0:chap \
+		plutus-ledger-api-1.73.0.0:chap \
+		plutus-tx-1.73.0.0:chap \
 		polyparse-1.13.1 \
 		pretty-show-1.10 \
 		pretty-simple-4.1.4.0 \
@@ -325,11 +324,11 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		random-shuffle-0.0.4 \
 		rawlock-0.1.2.0_3 \
 		recursion-schemes-5.2.3_2 \
-		recv-0.1.2 \
+		recv-0.1.3 \
 		reducers-3.12.5_1 \
 		reflection-2.1.9_1 \
 		regex-base-0.94.0.3 \
-		regex-tdfa-1.3.2.6 \
+		regex-tdfa-1.3.2.7 \
 		resource-registry-0.4.0.0_1 \
 		resourcet-1.3.0 \
 		retry-0.9.3.1 \
@@ -337,7 +336,7 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		safe-0.3.21_1 \
 		safe-exceptions-0.1.7.4_1 \
 		safe-wild-cards-1.0.0.2_2 \
-		scientific-0.3.9.0 \
+		scientific-0.3.10.0 \
 		selective-0.7.0.1 \
 		semialign-1.4 \
 		semigroupoids-6.0.2_1 \
@@ -345,10 +344,10 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		semirings-0.7 \
 		serdoc-core-0.3.2.0 \
 		serialise-0.2.6.1_6 \
-		simple-sendfile-0.2.32 \
+		simple-sendfile-0.2.34 \
 		singletons-3.0.4_1 \
 		size-based-0.1.3.3_2 \
-		small-steps-1.2.0.0:chap \
+		small-steps-1.3.0.0:chap \
 		socket-0.8.3.0_2 \
 		some-1.0.6_3 \
 		sop-core-0.5.0.2_6 \
@@ -370,9 +369,9 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		syb-0.7.4 \
 		tagged-0.8.11 \
 		tar-0.7.2.0 \
-		tasty-1.5.4_1 \
+		tasty-1.5.5 \
 		tasty-discover-5.2.0 \
-		tasty-expected-failure-0.12.3 \
+		tasty-expected-failure-0.12.3_1 \
 		tasty-golden-2.3.6 \
 		tasty-hedgehog-1.4.0.2_9 \
 		tasty-hunit-0.10.2 \
@@ -383,7 +382,7 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		terminal-progress-bar-0.4.2 \
 		terminal-size-0.3.4_1 \
 		testing-type-modifiers-0.1.0.1 \
-		text-builder-1.0.0.5 \
+		text-builder-1.0.0.6 \
 		text-builder-core-0.1.1.3 \
 		text-conversions-0.3.1.1 \
 		text-iso8601-0.1.1.2 \
@@ -401,7 +400,7 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		time-compat-1.9.9_1 \
 		time-hourglass-0.3.0 \
 		time-locale-compat-0.1.1.5 \
-		time-manager-0.3.2 \
+		time-manager-0.5.3 \
 		tls-2.4.6 \
 		tomland-1.3.3.3_6 \
 		trace-dispatcher-2.13.4:chap \
@@ -416,15 +415,15 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		universe-base-1.1.4_3 \
 		unix-bytestring-0.4.0.4 \
 		unix-compat-0.7.4.1 \
-		unix-time-0.5.0 \
+		unix-time-0.5.1 \
 		unliftio-0.2.25.1 \
 		unliftio-core-0.2.1.0_4 \
-		unordered-containers-0.2.21_2 \
+		unordered-containers-0.2.21.1 \
 		utf8-string-1.0.2 \
 		uuid-types-1.0.6.1 \
 		validation-1.2.2 \
 		validation-selective-0.2.0.0.0.0.0.0.1_1:chap \
-		validity-0.12.1.0 \
+		validity-0.12.2.0 \
 		validity-aeson-0.2.0.5 \
 		validity-containers-0.5.0.5 \
 		validity-scientific-0.2.0.3 \
@@ -434,20 +433,20 @@ USE_CABAL=	Cabal-3.18.1.0 \
 		vary-0.1.1.3 \
 		vault-0.3.2.0 \
 		vector-0.13.2.0_5 \
-		vector-algorithms-0.9.1.0_1:chap \
+		vector-algorithms-0.9.1.2 \
 		vector-binary-instances-0.2.5.2_5 \
 		vector-map-1.2.1.0:chap \
 		vector-stream-0.1.0.1_4 \
 		vector-th-unbox-0.2.2_9 \
 		void-0.7.4_1 \
 		wai-3.2.5 \
-		warp-3.4.16_1 \
+		warp-3.4.22 \
 		wherefrom-compat-0.2.0.0_5 \
-		wide-word-0.1.9.0_1 \
+		wide-word-0.2.0.0 \
 		with-utf8-1.1.0.0_2 \
 		witherable-0.5_2 \
-		wl-pprint-annotated-0.1.0.2_1 \
+		wl-pprint-annotated-0.1.0.3_2 \
 		wl-pprint-text-1.2.0.2_4 \
-		word8-0.1.3 \
+		word8-0.1.4 \
 		yaml-0.11.11.2_2 \
 		zlib-0.7.1.1_1
