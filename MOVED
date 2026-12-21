@@ -5972,3 +5972,4 @@ devel/py-property-cached|devel/py-cached-property|2026-12-21|Remove obsoleted po
 devel/py-pycnite||2026-12-21|Remove obsoleted port. Upstream repository was archived on Apr 18, 2026
 devel/py-pyproject-fmt-rust|devel/py-pyproject-fmt|2026-12-21|Remove obsoleted port. Use devel/py-pyproject-fmt instead
 devel/pytype||2026-12-21|Remove obsoleted port. Upstream repository was archived on Sep 3, 2026
+graphics/py-hiplot||2026-12-21|Remove obsoleted port. Upstream repository was archived on Mar 12, 2024
