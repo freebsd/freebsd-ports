@@ -25,10 +25,4 @@ NO_ARCH=	yes
 
 PORTSCOUT=	limit:0\.
 
-OPTIONS_DEFINE=	SYNTAX
-SYNTAX_DESC=	Syntax support
-
-SYNTAX_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}tree-sitter>=0.20.1<0.21:devel/py-tree-sitter@${PY_FLAVOR} \
-			${PYTHON_PKGNAMEPREFIX}tree-sitter-languages>=1.10.2<1.10.2_99:devel/py-tree-sitter-languages@${PY_FLAVOR}
-
 .include <bsd.port.mk>
