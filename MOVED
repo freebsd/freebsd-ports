@@ -5969,3 +5969,4 @@ devel/py-kaptan||2026-12-21|Remove obsoleted port. Upstream disappeared
 devel/py-poetry-semver||2026-12-21|Remove obsoleted port. Upstream repository was archived on Jun 2, 2022
 devel/py-poetry2setup||2026-12-21|Remove obsoleted port. Upstream repository was archived on Jul 15, 2023
 devel/py-property-cached|devel/py-cached-property|2026-12-21|Remove obsoleted port. Use devel/py-cached-property instead
+devel/py-pycnite||2026-12-21|Remove obsoleted port. Upstream repository was archived on Apr 18, 2026
