@@ -5987,3 +5987,4 @@ security/rubygem-devise-two-factor-rails70|security/rubygem-devise-two-factor|20
 sysutils/rubygem-sys-filesystem14|sysutils/rubygem-sys-filesystem|2026-12-21|Remove obsoleted port. Use sysutils/rubygem-sys-filesystem instead
 textproc/rubygem-cucumber-html-formatter22|textproc/rubygem-cucumber-html-formatter|2026-12-21|Remove obsoleted port. Use textproc/rubygem-cucumber-html-formatter instead
 www/rubygem-carrierwave1|www/rubygem-carrierwave|2026-12-21|Remove obsoleted port. Use www/rubygem-carrierwave instead
+devel/rubygem-aws-sdk-cloudwatchevidently||2026-12-21|Remove obsoleted port
