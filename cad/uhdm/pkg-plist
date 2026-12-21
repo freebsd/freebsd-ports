@@ -16,6 +16,7 @@ include/uhdm/UhdmLint.h
 include/uhdm/UhdmListener.h
 include/uhdm/VpiListener.h
 include/uhdm/VpiListenerTracer.h
+include/uhdm/access_typespec.h
 include/uhdm/actual_group.h
 include/uhdm/alias_stmt.h
 include/uhdm/always.h
@@ -31,6 +32,7 @@ include/uhdm/assignment.h
 include/uhdm/assume.h
 include/uhdm/atomic_stmt.h
 include/uhdm/attribute.h
+include/uhdm/attribute_name.h
 include/uhdm/begin.h
 include/uhdm/bit_select.h
 include/uhdm/bit_typespec.h
@@ -58,6 +60,7 @@ include/uhdm/clocked_seq.h
 include/uhdm/clocking_block.h
 include/uhdm/clocking_io_decl.h
 include/uhdm/clone_tree.h
+include/uhdm/comp_decl.h
 include/uhdm/concurrent_assertions.h
 include/uhdm/config.h
 include/uhdm/constant.h
@@ -106,6 +109,7 @@ include/uhdm/expr_sequence_inst_named_event_group.h
 include/uhdm/expr_tchk_term_group.h
 include/uhdm/expr_typespec_group.h
 include/uhdm/extends.h
+include/uhdm/file_typespec.h
 include/uhdm/final_stmt.h
 include/uhdm/for_stmt.h
 include/uhdm/force.h
@@ -162,6 +166,7 @@ include/uhdm/method_func_call.h
 include/uhdm/method_func_task_call_group.h
 include/uhdm/method_task_call.h
 include/uhdm/mod_path.h
+include/uhdm/mode_view.h
 include/uhdm/modport.h
 include/uhdm/module_array.h
 include/uhdm/module_inst.h
@@ -193,6 +198,7 @@ include/uhdm/part_select.h
 include/uhdm/path_term.h
 include/uhdm/pattern.h
 include/uhdm/pattern_expr_group.h
+include/uhdm/physical_typespec.h
 include/uhdm/port.h
 include/uhdm/port_bit.h
 include/uhdm/ports.h
@@ -299,6 +305,7 @@ include/uhdm/vpi_visitor.h
 include/uhdm/wait_fork.h
 include/uhdm/wait_stmt.h
 include/uhdm/waits.h
+include/uhdm/waveform_elem.h
 include/uhdm/while_stmt.h
 lib/cmake/UHDM/UHDMConfig.cmake
 lib/cmake/UHDM/UHDMConfigVersion.cmake

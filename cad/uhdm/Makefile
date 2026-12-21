@@ -1,6 +1,6 @@
 PORTNAME=	uhdm
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.87
+DISTVERSION=	2.3
 CATEGORIES=	cad
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -32,6 +32,6 @@ BINARY_ALIAS=	tclsh=${TCLSH}
 
 PLIST_SUB=	SOVERSION=${DISTVERSION}
 
-# tests as of : 100% tests passed, 0 tests failed out of 43
+# tests as of 2.3: 100% tests passed, 0 tests failed out of 69
 
 .include <bsd.port.mk>
