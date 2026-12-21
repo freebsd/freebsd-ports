@@ -1,7 +1,3 @@
-TIMESTAMP = 1792314915
-SHA256 (onnx/onnx-1.23.2.tar.gz) = 008cb0467b2bbee41448acc7da8b6f4e704624cb0d327a2d5adafc7ce19bc5b8
-SIZE (onnx/onnx-1.23.2.tar.gz) = 6023090
-SHA256 (onnx/20230125.3.tar.gz) = 5366d7e7fa7ba0d915014d387b66d0d002c03236448e1ba9ef98122c13b35c36
-SIZE (onnx/20230125.3.tar.gz) = 2119655
-SHA256 (onnx/protobuf-22.3.tar.gz) = 4101e11ef41afa91cac1bd95483cb781626781ae1a331501ed8379f2d82ca9bc
-SIZE (onnx/protobuf-22.3.tar.gz) = 4919899
+TIMESTAMP = 1797777031
+SHA256 (onnx-1.24.0.tar.gz) = 71c1e22aaca5228f64475bdc6b0ae95b71156967fcc0a0792df23ec186d46350
+SIZE (onnx-1.24.0.tar.gz) = 1516659
