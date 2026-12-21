@@ -1,5 +1,5 @@
 PORTNAME=	AnyQt
-DISTVERSION=	0.2.2
+DISTVERSION=	0.2.3
 CATEGORIES=	x11-toolkits devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -23,6 +23,6 @@ NO_ARCH=	yes
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR} QT_API=pyqt6 QT_QPA_PLATFORM=offscreen
 TEST_ARGS=	--disable-plugin-autoload
 
-# tests as of 0.2.2: 13 passed, 1 skipped in 1.27s
+# tests as of 0.2.3: 17 passed, 1 skipped in 1.61s
 
 .include <bsd.port.mk>
