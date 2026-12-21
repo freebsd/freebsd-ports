@@ -1,4 +1,4 @@
---- base/files/file_path_watcher_inotify.cc.orig	2026-11-10 20:19:00 UTC
+--- base/files/file_path_watcher_inotify.cc.orig	2026-12-16 20:37:32 UTC
 +++ base/files/file_path_watcher_inotify.cc
 @@ -45,6 +45,11 @@
  #include "base/trace_event/trace_event.h"
@@ -122,7 +122,7 @@
    // In racing conditions, RemoveWatch() could grab `lock_` first and remove
    // the entry for `event->wd`.
    auto watchers_it = watchers_.find(static_cast<Watch>(event->wd));
-@@ -916,6 +995,28 @@ size_t GetMaxNumberOfInotifyWatches() {
+@@ -922,6 +1001,28 @@ size_t GetMaxNumberOfInotifyWatches() {
  #if BUILDFLAG(IS_FUCHSIA)
    // Fuchsia has no limit on the number of watches.
    return std::numeric_limits<int>::max();
@@ -151,7 +151,7 @@
  #else
    static const size_t max = [] {
      size_t max_number_of_inotify_watches = 0u;
-@@ -946,7 +1047,7 @@ FilePathWatcher::FilePathWatcher()
+@@ -952,7 +1053,7 @@ FilePathWatcher::FilePathWatcher()
  FilePathWatcher::FilePathWatcher()
      : FilePathWatcher(std::make_unique<FilePathWatcherImpl>()) {}
  
@@ -160,7 +160,7 @@
  // Put inside "BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)" because Android
  // includes file_path_watcher_linux.cc.
  
-@@ -954,6 +1055,6 @@ bool FilePathWatcher::HasWatchesForTest() {
+@@ -960,6 +1061,6 @@ bool FilePathWatcher::HasWatchesForTest() {
  bool FilePathWatcher::HasWatchesForTest() {
    return GetInotifyReader().HasWatches();
  }

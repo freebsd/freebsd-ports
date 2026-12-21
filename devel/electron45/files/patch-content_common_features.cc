@@ -1,4 +1,4 @@
---- content/common/features.cc.orig	2026-11-05 12:23:53 UTC
+--- content/common/features.cc.orig	2026-12-21 06:27:09 UTC
 +++ content/common/features.cc
 @@ -246,7 +246,7 @@ BASE_FEATURE(kEmbeddingRequiresOptIn, base::FEATURE_DI
  BASE_FEATURE(kEmbeddingRequiresOptIn, base::FEATURE_DISABLED_BY_DEFAULT);
@@ -38,7 +38,7 @@
    return base::FeatureList::IsEnabled(features::kFontDataServiceLinux);
  #elif BUILDFLAG(IS_CHROMEOS)
    return base::FeatureList::IsEnabled(features::kFontDataServiceChromeOS);
-@@ -856,7 +856,7 @@ BASE_FEATURE(kTouchpadOverscrollHistoryNavigation,
+@@ -864,7 +864,7 @@ BASE_FEATURE(kTouchpadOverscrollHistoryNavigation,
  // is handled at a different level and not through the interpretation of scroll
  // events.
  BASE_FEATURE(kTouchpadOverscrollHistoryNavigation,

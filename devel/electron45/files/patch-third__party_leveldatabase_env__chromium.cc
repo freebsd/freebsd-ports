@@ -1,6 +1,6 @@
---- third_party/leveldatabase/env_chromium.cc.orig	2026-03-13 16:54:03 UTC
+--- third_party/leveldatabase/env_chromium.cc.orig	2026-12-16 20:37:32 UTC
 +++ third_party/leveldatabase/env_chromium.cc
-@@ -334,7 +334,8 @@ Status ChromiumWritableFile::SyncParent() {
+@@ -338,7 +338,8 @@ Status ChromiumWritableFile::SyncParent() {
  
  Status ChromiumWritableFile::SyncParent() {
    TRACE_EVENT0("leveldb", "SyncParent");

@@ -1,6 +1,6 @@
---- chrome/browser/ui/views/frame/browser_view.cc.orig	2026-10-19 21:50:55 UTC
+--- chrome/browser/ui/views/frame/browser_view.cc.orig	2026-12-16 20:37:32 UTC
 +++ chrome/browser/ui/views/frame/browser_view.cc
-@@ -2475,7 +2475,7 @@ void BrowserView::TabDraggingStatusChanged(bool is_dra
+@@ -2481,7 +2481,7 @@ void BrowserView::TabDraggingStatusChanged(bool is_dra
  }
  
  void BrowserView::TabDraggingStatusChanged(bool is_dragging) {
@@ -9,7 +9,7 @@
    UpdateFastResizeForContentViews(is_dragging);
  
    if (!is_dragging) {
-@@ -5868,7 +5868,7 @@ void BrowserView::MaybeShowSupervisedUserProfileSignIn
+@@ -5881,7 +5881,7 @@ void BrowserView::MaybeShowSupervisedUserProfileSignIn
  }
  
  void BrowserView::MaybeShowSupervisedUserProfileSignInIPH() {
@@ -18,7 +18,7 @@
    if (!ShouldShowAvatarToolbarIPH()) {
      return;
    }
-@@ -5879,7 +5879,7 @@ void BrowserView::MaybeShowSignInBenefitsIPH() {
+@@ -5892,7 +5892,7 @@ void BrowserView::MaybeShowSignInBenefitsIPH() {
  }
  
  void BrowserView::MaybeShowSignInBenefitsIPH() {

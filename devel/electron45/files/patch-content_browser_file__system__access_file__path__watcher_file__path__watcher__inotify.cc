@@ -1,4 +1,4 @@
---- content/browser/file_system_access/file_path_watcher/file_path_watcher_inotify.cc.orig	2026-11-10 20:19:00 UTC
+--- content/browser/file_system_access/file_path_watcher/file_path_watcher_inotify.cc.orig	2026-12-16 20:37:32 UTC
 +++ content/browser/file_system_access/file_path_watcher/file_path_watcher_inotify.cc
 @@ -50,6 +50,11 @@
  #include "content/browser/file_system_access/file_path_watcher/file_path_watcher.h"
@@ -12,7 +12,7 @@
  namespace content {
  
  namespace {
-@@ -1415,6 +1420,27 @@ size_t GetMaxNumberOfInotifyWatches() {
+@@ -1421,6 +1426,27 @@ size_t GetMaxNumberOfInotifyWatches() {
  #if BUILDFLAG(IS_FUCHSIA)
    // Fuchsia has no limit on the number of watches.
    return std::numeric_limits<int>::max();
@@ -40,7 +40,7 @@
  #else
    static const size_t max = []() {
      size_t max_number_of_inotify_watches = 0u;
-@@ -1450,7 +1476,7 @@ size_t FilePathWatcher::GetQuotaLimitImpl() {
+@@ -1456,7 +1482,7 @@ size_t FilePathWatcher::GetQuotaLimitImpl() {
    return GetQuotaLimitFromSystemLimit(GetMaxNumberOfInotifyWatches());
  }
  
@@ -49,7 +49,7 @@
  // Put inside "BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)" because Android
  // includes file_path_watcher_linux.cc.
  
-@@ -1458,6 +1484,6 @@ bool FilePathWatcher::HasWatchesForTest() {
+@@ -1464,6 +1490,6 @@ bool FilePathWatcher::HasWatchesForTest() {
  bool FilePathWatcher::HasWatchesForTest() {
    return GetInotifyReader().HasWatches();
  }
