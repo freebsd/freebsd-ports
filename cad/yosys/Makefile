@@ -1,7 +1,6 @@
 PORTNAME=	yosys
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.69
-PORTREVISION=	1
+DISTVERSION=	0.72
 CATEGORIES=	cad
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -70,6 +69,6 @@ post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/$f
 .endfor
 
-# tests as of 0.69: 100% tests passed, 0 tests failed out of 121
+# tests as of 0.72: 100% tests passed, 0 tests failed out of 181
 
 .include <bsd.port.mk>

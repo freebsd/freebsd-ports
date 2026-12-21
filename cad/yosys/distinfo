@@ -1,6 +1,6 @@
-TIMESTAMP = 1789528033
-SHA256 (YosysHQ-yosys-v0.69_GH0.tar.gz) = 2a0831468cb1fe08ce5fff111d4cb8763dd6d744c9d981f6c7c6b2a6ce37bcd2
-SIZE (YosysHQ-yosys-v0.69_GH0.tar.gz) = 3686126
+TIMESTAMP = 1797795876
+SHA256 (YosysHQ-yosys-v0.72_GH0.tar.gz) = 326b0767ff9391076acd4ad58cabc9c0e3e65f4373ff4014070c49cc8d101aa3
+SIZE (YosysHQ-yosys-v0.72_GH0.tar.gz) = 3858071
 SHA256 (fmtlib-fmt-a00f82c6b6_GH0.tar.gz) = 28ebc2a49002c87f2326fb01ef61807c3b625b07533bdf1549ffadc7ce07b89d
 SIZE (fmtlib-fmt-a00f82c6b6_GH0.tar.gz) = 741884
 SHA256 (jarro2783-cxxopts-4bf61f0869_GH0.tar.gz) = 54f2fd414aa402150bcf2a61cea3d26d5833ac4f31a847d4dbad9c58d33e2967
