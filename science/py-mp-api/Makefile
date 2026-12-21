@@ -1,5 +1,5 @@
 PORTNAME=	mp-api
-DISTVERSION=	0.47.2
+DISTVERSION=	0.47.3
 CATEGORIES=	science python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -60,6 +60,6 @@ PYTEST_BROKEN_TESTS=	test_concurrent_refreshes_of_same_table_reload_once \
 			test_quiet_silences_everything \
 			test_regression_batching
 
-# tests as of 0.47.2: 215 passed, 115 skipped, 8 deselected, 30 warnings in 66.46s (0:01:06)
+# tests as of 0.47.3: 215 passed, 115 skipped, 8 deselected, 30 warnings in 54.00s
 
 .include <bsd.port.mk>
