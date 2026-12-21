@@ -1,11 +1,11 @@
 PORTNAME=	wsdd
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.9
-PORTREVISION=	2
+PORTREVISION=	1
 CATEGORIES=	net python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	hiroo@FreeBSD.org
+MAINTAINER=	hiroo.ono+freebsd@gmail.com
 COMMENT=	Web Service Discovery (WSD) host daemon for Samba
 WWW=		https://github.com/christgau/wsdd
 

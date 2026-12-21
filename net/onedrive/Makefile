@@ -1,14 +1,13 @@
 PORTNAME=	onedrive
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2.5.12
-PORTREVISION=	1
 CATEGORIES=	net
 
-MAINTAINER=	hiroo@FreeBSD.org
+MAINTAINER=	hiroo.ono+freebsd@gmail.com
 COMMENT=	OneDrive Free client
 WWW=		https://github.com/abraunegg/onedrive
 
-LICENSE=	GPL-3.0-only
+LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	ldc2:lang/ldc
