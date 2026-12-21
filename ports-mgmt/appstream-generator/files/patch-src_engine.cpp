@@ -1,6 +1,6 @@
---- src/engine.cpp.orig	2026-02-10 19:57:51 UTC
+--- src/engine.cpp.orig	2026-12-20 17:51:37 UTC
 +++ src/engine.cpp
-@@ -69,7 +69,7 @@ Engine::Engine()
+@@ -71,7 +71,7 @@ Engine::Engine()
      // Configure a TBB task arena to limit parallelism a little (use half the available CPU cores, or at least 6
      // threads) This avoids having too many parallel downloads on high-core-count machines, and also leaves some room
      // for additional parallelism of the used libraries, e.g. for image processing.
