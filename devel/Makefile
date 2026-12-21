@@ -8699,7 +8699,6 @@
     SUBDIR += rubygem-wmi-lite
     SUBDIR += rubygem-worldmonitor
     SUBDIR += rubygem-xdg
-    SUBDIR += rubygem-xdg9
     SUBDIR += rubygem-xorcist
     SUBDIR += rubygem-xpath
     SUBDIR += rubygem-xxhash

@@ -5982,3 +5982,4 @@ devel/rubygem-cucumber-core15|devel/rubygem-cucumber-core|2026-12-21|Remove obso
 devel/rubygem-oj313|devel/rubygem-oj|2026-12-21|Remove obsoleted port. Use devel/rubygem-oj instead
 devel/rubygem-retriable4|devel/rubygem-retriable|2026-12-21|Remove obsoleted port. Use devel/rubygem-retriable instead
 devel/rubygem-validates_timeliness7|devel/rubygem-validates_timeliness|2026-12-21|Remove obsoleted port. Use devel/rubygem-validates_timeliness instead
+devel/rubygem-xdg9|devel/rubygem-xdg|2026-12-21|Remove obsoleted port. Use devel/rubygem-xdg instead
