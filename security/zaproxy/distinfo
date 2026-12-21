@@ -1,7 +1,7 @@
-TIMESTAMP = 1765853115
-SHA256 (zaproxy-2.17.0-deps.tar.gz) = 0a3d19eaedbe1c7039b73ca25fc88f2968ab183b8a063eca769e5957bfd6e510
-SIZE (zaproxy-2.17.0-deps.tar.gz) = 329070522
-SHA256 (zaproxy-2.17.0-plugins.tar.gz) = c129b86200b162737ff7385dc72613ae2b478571b3512d5eb2c06e8c242c7dea
-SIZE (zaproxy-2.17.0-plugins.tar.gz) = 264413152
-SHA256 (zaproxy-zaproxy-v2.17.0_GH0.tar.gz) = 66a45f6de04f594cb50672be00293c365255f8d238795bf9a3d69f6d0da592b2
-SIZE (zaproxy-zaproxy-v2.17.0_GH0.tar.gz) = 5642000
+TIMESTAMP = 1797837922
+SHA256 (zaproxy-2.17.1-deps.tar.gz) = ccb47738737e7fd8c18e28dc1bdc5b5c260f38f5bcec452bcf7eaf9c59837f5a
+SIZE (zaproxy-2.17.1-deps.tar.gz) = 333722661
+SHA256 (zaproxy-2.17.1-plugins.tar.gz) = 7ac7e3f677519835a5e476362237be6f644a503e3ad3cafbe12777dc952b9373
+SIZE (zaproxy-2.17.1-plugins.tar.gz) = 281965377
+SHA256 (zaproxy-zaproxy-v2.17.1_GH0.tar.gz) = 2304055cc4b6e3a4ab519f340a0dedd693650c778e6699b4cd2be96da8fab600
+SIZE (zaproxy-zaproxy-v2.17.1_GH0.tar.gz) = 5643029
