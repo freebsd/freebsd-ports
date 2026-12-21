@@ -1,0 +1,13 @@
+bin/ZeGrapher
+share/applications/ZeGrapher.desktop
+share/icons/hicolor/128x128/apps/ZeGrapher.png
+share/icons/hicolor/16x16/apps/ZeGrapher.png
+share/icons/hicolor/24x24/apps/ZeGrapher.png
+share/icons/hicolor/256x256/apps/ZeGrapher.png
+share/icons/hicolor/32x32/apps/ZeGrapher.png
+share/icons/hicolor/48x48/apps/ZeGrapher.png
+share/icons/hicolor/512x512/apps/ZeGrapher.png
+share/icons/hicolor/64x64/apps/ZeGrapher.png
+share/icons/hicolor/scalable/apps/ZeGrapher.svg
+share/metainfo/com.zegrapher.ZeGrapher.metainfo.xml
+share/mime/packages/ZeGrapher.xml
