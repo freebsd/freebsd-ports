@@ -85,6 +85,6 @@ include/torrent/utils/resume.h
 include/torrent/utils/string_manip.h
 include/torrent/utils/uri_parser.h
 lib/libtorrent.so
-lib/libtorrent.so.58
-lib/libtorrent.so.58.1.0
+lib/libtorrent.so.61
+lib/libtorrent.so.61.0.0
 libdata/pkgconfig/libtorrent.pc
