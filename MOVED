@@ -5993,3 +5993,4 @@ devel/rubygem-aws-sdk-finspacedata||2026-12-21|Remove obsoleted port
 devel/rubygem-aws-sdk-iotanalytics||2026-12-21|Remove obsoleted port
 devel/rubygem-aws-sdk-iotevents||2026-12-21|Remove obsoleted port
 devel/rubygem-aws-sdk-ioteventsdata||2026-12-21|Remove obsoleted port
+devel/rubygem-aws-sdk-lookoutequipment||2026-12-21|Remove obsoleted port
