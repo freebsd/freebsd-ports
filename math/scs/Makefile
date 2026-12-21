@@ -1,5 +1,5 @@
 PORTNAME=	scs
-DISTVERSION=	3.3.2
+DISTVERSION=	3.4.0
 CATEGORIES=	math
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -26,8 +26,9 @@ post-install:
 
 do-test:
 	cd ${WRKSRC} && \
-		${SETENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} out/demo_socp_indirect && \
-		out/demo_socp_indirect 50 0.3 0.3 50 && \
-		${ECHO} "Test succeeded"
+		${SETENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} out/run_tests_direct && \
+		out/run_tests_direct
+
+# tests as of 3.4.0: ALL TESTS PASSED (127 run, 21 skipped)
 
 .include <bsd.port.mk>
