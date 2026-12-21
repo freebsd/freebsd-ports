@@ -1,5 +1,5 @@
 PORTNAME=	meilisearch
-DISTVERSION=	0.43.0
+DISTVERSION=	0.43.2
 CATEGORIES=	textproc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -23,6 +23,6 @@ USE_PYTHON=	pep517 autoplist pytest
 
 NO_ARCH=	yes
 
-# tests as of 0.43.0: 7 passed in 0.31s
+# tests as of 0.43.2: 20 passed
 
 .include <bsd.port.mk>
