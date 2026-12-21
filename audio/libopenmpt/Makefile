@@ -1,7 +1,6 @@
 PORTNAME=	libopenmpt
-DISTVERSION=	0.8.10
+DISTVERSION=	0.8.11
 DISTVERSIONSUFFIX=	+release.autotools
-PORTREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	https://lib.openmpt.org/files/libopenmpt/src/ \
 		LOCAL/ehaupt
