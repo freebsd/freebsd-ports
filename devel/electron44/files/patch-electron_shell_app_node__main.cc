@@ -1,6 +1,6 @@
---- electron/shell/app/node_main.cc.orig	2026-10-17 02:46:46 UTC
+--- electron/shell/app/node_main.cc.orig	2026-12-18 01:47:43 UTC
 +++ electron/shell/app/node_main.cc
-@@ -54,7 +54,7 @@
+@@ -55,7 +55,7 @@
  #include "shell/common/mac/codesign_util.h"
  #endif
  
@@ -9,7 +9,7 @@
  #include "components/crash/core/app/crashpad.h"  // nogncheck
  #include "shell/app/electron_crash_reporter_client.h"
  #include "shell/common/crash_keys.h"
-@@ -106,14 +106,14 @@ bool UnsetHijackableEnvs(base::Environment* env) {
+@@ -107,14 +107,14 @@ bool UnsetHijackableEnvs(base::Environment* env) {
  }
  #endif
  
@@ -26,7 +26,7 @@
    electron::crash_keys::GetCrashKeys(&keys);
  #endif
    return gin::ConvertToV8(isolate, keys);
-@@ -323,7 +323,7 @@ int NodeMain() {
+@@ -351,7 +351,7 @@ int NodeMain() {
        // Setup process.crashReporter in child node processes
        auto reporter = gin_helper::Dictionary::CreateEmpty(isolate);
        reporter.SetMethod("getParameters", &GetParameters);

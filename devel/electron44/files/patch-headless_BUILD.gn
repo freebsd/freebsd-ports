@@ -1,6 +1,6 @@
---- headless/BUILD.gn.orig	2026-08-24 20:59:34 UTC
+--- headless/BUILD.gn.orig	2026-12-20 06:46:34 UTC
 +++ headless/BUILD.gn
-@@ -812,7 +812,7 @@ component("headless_shell_lib") {
+@@ -813,7 +813,7 @@ component("headless_shell_lib") {
      "//v8",
    ]
  

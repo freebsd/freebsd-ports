@@ -1,4 +1,4 @@
---- net/BUILD.gn.orig	2026-10-08 11:14:31 UTC
+--- net/BUILD.gn.orig	2026-12-20 06:46:35 UTC
 +++ net/BUILD.gn
 @@ -115,7 +115,7 @@ net_configs = [
    "//build/config/compiler:wexit_time_destructors",
@@ -47,7 +47,7 @@
      sources += [
        "base/address_tracker_linux_test_util.cc",
        "base/address_tracker_linux_test_util.h",
-@@ -3235,14 +3248,14 @@ target(_test_target_type, "net_unittests") {
+@@ -3236,14 +3249,14 @@ target(_test_target_type, "net_unittests") {
      ]
    }
  
@@ -64,7 +64,7 @@
      sources += [
        "base/address_tracker_linux_unittest.cc",
        "base/network_interfaces_linux_unittest.cc",
-@@ -3371,6 +3384,10 @@ target(_test_target_type, "net_unittests") {
+@@ -3372,6 +3385,10 @@ target(_test_target_type, "net_unittests") {
      ]
    }
  
@@ -75,7 +75,7 @@
    if (enable_websockets) {
      sources += [
        "server/http_connection_unittest.cc",
-@@ -3429,7 +3446,7 @@ target(_test_target_type, "net_unittests") {
+@@ -3430,7 +3447,7 @@ target(_test_target_type, "net_unittests") {
    ]
    data_deps = [ "//testing/buildbot/filters:net_unittests_filters" ]
  
@@ -84,7 +84,7 @@
      sources += [ "tools/quic/quic_simple_server_test.cc" ]
    }
  
-@@ -3562,7 +3579,7 @@ target(_test_target_type, "net_unittests") {
+@@ -3563,7 +3580,7 @@ target(_test_target_type, "net_unittests") {
    }
  
    # Use getifaddrs() on POSIX platforms, except Linux.
