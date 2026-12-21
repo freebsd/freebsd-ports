@@ -1,7 +1,6 @@
 PORTNAME=	whisper.cpp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.8.4
-PORTREVISION=	4
+DISTVERSION=	1.9.6
 CATEGORIES=	audio # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -39,6 +38,6 @@ post-install:
 		${WRKSRC}/models/download-ggml-model.sh \
 		${STAGEDIR}${PREFIX}/bin/${PORTNAME}-download-ggml-model.sh
 
-# tests as of 1.7.6: 73% tests passed, 3 tests failed out of 11, see https://github.com/ggml-org/whisper.cpp/issues/3404
+# tests as of 1.9.6: 94% tests passed, 1 tests failed out of 18 (test-vad-full needs the ggml-base.en.bin model, which upstream does not download)
 
 .include <bsd.port.mk>
