@@ -1,6 +1,6 @@
---- lrzip_private.h.orig	2016-06-09 05:01:44 UTC
+--- lrzip_private.h.orig	2026-12-09 05:32:27 UTC
 +++ lrzip_private.h
-@@ -47,7 +47,7 @@
+@@ -58,7 +58,7 @@ _Static_assert(sizeof(long) >= 8, "lrzip requires a 64
  #ifdef HAVE_ALLOCA_H
  # include <alloca.h>
  #elif defined __GNUC__
