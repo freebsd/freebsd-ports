@@ -1,6 +1,6 @@
 --- hatch_build.py.orig	2020-02-02 00:00:00 UTC
 +++ hatch_build.py
-@@ -11,6 +11,17 @@ class CustomBuildHook(BuildHookInterface):
+@@ -136,6 +136,17 @@
  
  class CustomBuildHook(BuildHookInterface):
      def initialize(self, version, build_data):
@@ -15,6 +15,6 @@
 +            )
 +            return
 +
-         name, cmds, env = build_bundle_cmds()
-         if cmds is None:
-             raise RuntimeError(
+         run()
+         build_data["force_include"].update(
+             {
