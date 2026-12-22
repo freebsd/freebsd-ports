@@ -147,6 +147,7 @@
     SUBDIR += tdlib
     SUBDIR += tdlib-purple
     SUBDIR += teams
+    SUBDIR += tele
     SUBDIR += telegram-cli
     SUBDIR += telegram-desktop
     SUBDIR += telegramqml

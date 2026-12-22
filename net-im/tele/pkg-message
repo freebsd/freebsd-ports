@@ -1,0 +1,22 @@
+[
+{ type: install
+  message: <<EOM
+Notes about tele on FreeBSD:
+
+- "tele daemon install" only supports launchd and systemd.  To keep the
+  account connected in the background, start "tele daemon" from your
+  session startup instead.
+
+- Desktop notifications are sent through the terminal and only work
+  on terminals that support them.
+
+- Voice and audio playback requires a running PulseAudio or PipeWire
+  server (audio/pulseaudio or multimedia/pipewire).
+
+- Copying to and pasting from the clipboard requires x11/xclip on X11
+  or x11/wl-clipboard on Wayland.
+
+Features whose requirements are missing are disabled silently.
+EOM
+}
+]
