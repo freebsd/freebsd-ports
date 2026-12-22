@@ -1,6 +1,6 @@
 PORTNAME=	wacli
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.28.0
+DISTVERSION=	0.29.0
 CATEGORIES=	misc
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -14,6 +14,8 @@ USES=		go:modules
 
 GO_MODULE=	github.com/steipete/wacli
 GO_TARGET=	./cmd/wacli
+
+CGO_LDFLAGS+=	-lm
 
 PLIST_FILES=	bin/${PORTNAME}
 
