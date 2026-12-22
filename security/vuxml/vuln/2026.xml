@@ -1,3 +1,40 @@
+  <vuln vid="eb6b7237-fe1f-11f1-9523-a0369f7f7be0">
+    <topic>jackson-databind -- denial of service</topic>
+    <affects>
+    <package>
+	<name>jackson-databind</name>
+	<range><lt>2.23.1</lt></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>HeroDevs reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-142546">
+	  <p>When a polymorphic value uses a type id property
+	    (JsonTypeInfo.As.PROPERTY) and that property is not the first one
+	    in the JSON object, AsPropertyTypeDeserializer copies every
+	    property that precedes the type id into a TokenBuffer and replays
+	    it. When polymorphic values are nested, each nesting level copies
+	    its whole subtree again from its parent's replayed buffer, and all
+	    of these buffers stay reachable at the same time.</p>
+	  <p>An attacker who controls the JSON and puts the type id last in
+	    every object makes deserialization cost O(document size x nesting
+	    depth) in both CPU and memory: a request of a few megabytes can
+	    take seconds to process or cause an OutOfMemoryError, causing
+	    denial of service.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-142546</cvename>
+      <url>https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-wvjw-39xc-4jxc</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-22</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="1c24740b-fe16-11f1-abde-8447094a420f">
     <topic>OpenSSL -- Multiple vulnerabilities</topic>
     <affects>
