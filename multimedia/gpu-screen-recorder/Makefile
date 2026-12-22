@@ -1,5 +1,5 @@
 PORTNAME=	gpu-screen-recorder
-DISTVERSION=	6.2.3
+DISTVERSION=	6.2.4
 CATEGORIES=	multimedia
 MASTER_SITES=	https://dec05eba.com/snapshot/
 DISTFILES=	${PORTNAME}.git.${DISTVERSION}.tar.gz
