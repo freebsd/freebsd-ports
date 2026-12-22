@@ -2255,6 +2255,7 @@
 %%WWWDIR%%/tests_functional/FeedsTest.php
 %%WWWDIR%%/tests_functional/FunctionsTest.php
 %%WWWDIR%%/tests_functional/LabelsTest.php
+%%WWWDIR%%/tests_functional/OpmlTest.php
 %%WWWDIR%%/tests_functional/RSSUtilsTest.php
 %%WWWDIR%%/tests_functional/SanitizerTest.php
 %%WWWDIR%%/tests_functional/TemplatorTest.php
@@ -2458,6 +2459,7 @@
 %%WWWDIR%%/vendor/guzzlehttp/guzzle/src/Handler/CurlShareHandleState.php
 %%WWWDIR%%/vendor/guzzlehttp/guzzle/src/Handler/CurlVersion.php
 %%WWWDIR%%/vendor/guzzlehttp/guzzle/src/Handler/DeadlineSourceStream.php
+%%WWWDIR%%/vendor/guzzlehttp/guzzle/src/Handler/DebugResource.php
 %%WWWDIR%%/vendor/guzzlehttp/guzzle/src/Handler/DeclaredLengthStream.php
 %%WWWDIR%%/vendor/guzzlehttp/guzzle/src/Handler/EasyHandle.php
 %%WWWDIR%%/vendor/guzzlehttp/guzzle/src/Handler/EncodedBodyStream.php
@@ -2465,6 +2467,7 @@
 %%WWWDIR%%/vendor/guzzlehttp/guzzle/src/Handler/HostValidator.php
 %%WWWDIR%%/vendor/guzzlehttp/guzzle/src/Handler/InflateBodyStream.php
 %%WWWDIR%%/vendor/guzzlehttp/guzzle/src/Handler/MockHandler.php
+%%WWWDIR%%/vendor/guzzlehttp/guzzle/src/Handler/Protocols.php
 %%WWWDIR%%/vendor/guzzlehttp/guzzle/src/Handler/Proxy.php
 %%WWWDIR%%/vendor/guzzlehttp/guzzle/src/Handler/ProxyEnv.php
 %%WWWDIR%%/vendor/guzzlehttp/guzzle/src/Handler/RequestFraming.php
@@ -2528,6 +2531,7 @@
 %%WWWDIR%%/vendor/guzzlehttp/psr7/UPGRADING.md
 %%WWWDIR%%/vendor/guzzlehttp/psr7/composer.json
 %%WWWDIR%%/vendor/guzzlehttp/psr7/docs/diagnostic-values.md
+%%WWWDIR%%/vendor/guzzlehttp/psr7/docs/error-scopes.md
 %%WWWDIR%%/vendor/guzzlehttp/psr7/docs/header-and-query-helpers.md
 %%WWWDIR%%/vendor/guzzlehttp/psr7/docs/message-helpers.md
 %%WWWDIR%%/vendor/guzzlehttp/psr7/docs/psr-17-factories.md
@@ -2541,11 +2545,13 @@
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/CachingStream.php
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/DiagnosticValue.php
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/DroppingStream.php
+%%WWWDIR%%/vendor/guzzlehttp/psr7/src/ErrorScope.php
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/Exception/MalformedUriException.php
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/Exception/TimeoutException.php
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/FnStream.php
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/Header.php
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/HttpFactory.php
+%%WWWDIR%%/vendor/guzzlehttp/psr7/src/Idna.php
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/InflateStream.php
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/Integers.php
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/LazyOpenStream.php
@@ -2577,6 +2583,7 @@
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/UriComparator.php
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/UriNormalizer.php
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/UriParser.php
+%%WWWDIR%%/vendor/guzzlehttp/psr7/src/UriRedactor.php
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/UriResolver.php
 %%WWWDIR%%/vendor/guzzlehttp/psr7/src/Utils.php
 %%WWWDIR%%/vendor/j4mie/idiorm/CONTRIBUTING.md

@@ -1,5 +1,5 @@
 PORTNAME=	tt-rss
-DISTVERSION=	g20261111
+DISTVERSION=	g20261220
 PORTEPOCH=	2
 CATEGORIES=	www
 PKGNAMESUFFIX=	${PHP_PKGNAMESUFFIX}
@@ -17,7 +17,7 @@ TEST_DEPENDS=	${PHP_PKGNAMEPREFIX}zlib>=0:archivers/${PHP_PKGNAMEPREFIX}zlib \
 USES=		gettext-tools php:cli,web,flavors shebangfix
 
 USE_GITHUB=	yes
-GH_TAGNAME=	5b1a6b16b0db1ced3b6980fa064d8747464c2992
+GH_TAGNAME=	db8f395e07f3c90c607efd9fde1bdc2e798c4e07
 # phe json/openssl extension is required but it's statically linked in default php
 USE_PHP=	ctype dom exif fileinfo filter iconv intl mbstring pcntl pdo \
 		pdo_pgsql phar posix session simplexml sockets sodium tokenizer \
