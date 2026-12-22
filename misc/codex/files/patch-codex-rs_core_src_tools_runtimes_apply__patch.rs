@@ -1,14 +1,14 @@
---- codex-rs/core/src/tools/runtimes/apply_patch.rs.orig	2026-12-11 02:33:27 UTC
+--- codex-rs/core/src/tools/runtimes/apply_patch.rs.orig	2026-12-17 21:04:26 UTC
 +++ codex-rs/core/src/tools/runtimes/apply_patch.rs
-@@ -5,6 +5,7 @@ use crate::session::turn_context::TurnEnvironment;
+@@ -4,6 +4,7 @@ use crate::session::turn_context::TurnEnvironment;
+ //! selected turn environment filesystem for both local and remote turns, with
  //! sandboxing enforced by the explicit filesystem sandbox context.
- use crate::exec::is_likely_sandbox_denied;
  use crate::session::turn_context::TurnEnvironment;
 +use crate::tools::handlers::apply_patch::apply_patch_file_system_sandbox;
  use crate::tools::sandboxing::Approvable;
  use crate::tools::sandboxing::ApprovalAction;
  use crate::tools::sandboxing::ExecApprovalRequirement;
-@@ -193,6 +194,7 @@ impl ToolRuntime<ApplyPatchRequest, ApplyPatchRuntimeO
+@@ -192,6 +193,7 @@ impl ToolRuntime<ApplyPatchRequest, ApplyPatchRuntimeO
          }
          let fs = req.turn_environment.environment().get_filesystem();
          let sandbox = Self::file_system_sandbox_context_for_attempt(req, attempt);
@@ -16,7 +16,7 @@
          let mut stdout = Vec::new();
          let mut stderr = Vec::new();
          let result = codex_apply_patch::apply_patch_with_options(
-@@ -211,7 +213,7 @@ impl ToolRuntime<ApplyPatchRequest, ApplyPatchRuntimeO
+@@ -210,7 +212,7 @@ impl ToolRuntime<ApplyPatchRequest, ApplyPatchRuntimeO
              &mut stdout,
              &mut stderr,
              fs.as_ref(),

@@ -1,6 +1,6 @@
---- codex-rs/Cargo.lock.orig	2026-12-11 09:25:08 UTC
+--- codex-rs/Cargo.lock.orig	2026-12-17 21:04:26 UTC
 +++ codex-rs/Cargo.lock
-@@ -8115,15 +8115,6 @@ checksum = "42703706b716c37f96a77aea830392ad231f44c9e9
+@@ -8210,15 +8210,6 @@ checksum = "42703706b716c37f96a77aea830392ad231f44c9e9
  checksum = "42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c"
  
  [[package]]
@@ -16,7 +16,7 @@
  name = "fslock"
  version = "0.2.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
-@@ -10139,9 +10130,9 @@ name = "inotify"
+@@ -10235,9 +10226,9 @@ name = "inotify"
  
  [[package]]
  name = "inotify"
@@ -28,7 +28,7 @@
  dependencies = [
   "bitflags 2.13.1",
   "inotify-sys",
-@@ -10150,9 +10141,9 @@ name = "inotify-sys"
+@@ -10246,9 +10237,9 @@ name = "inotify-sys"
  
  [[package]]
  name = "inotify-sys"
@@ -40,7 +40,7 @@
  dependencies = [
   "libc",
  ]
-@@ -10546,9 +10537,9 @@ name = "kqueue"
+@@ -10677,9 +10668,9 @@ name = "kqueue"
  
  [[package]]
  name = "kqueue"
@@ -52,7 +52,7 @@
  dependencies = [
   "kqueue-sys",
   "libc",
-@@ -10556,11 +10547,11 @@ name = "kqueue-sys"
+@@ -10687,11 +10678,11 @@ name = "kqueue-sys"
  
  [[package]]
  name = "kqueue-sys"
@@ -67,7 +67,7 @@
   "libc",
  ]
  
-@@ -11259,27 +11250,29 @@ name = "notify"
+@@ -11391,27 +11382,29 @@ name = "notify"
  
  [[package]]
  name = "notify"
@@ -103,7 +103,7 @@
  dependencies = [
   "bitflags 2.13.1",
  ]
-@@ -11629,6 +11622,16 @@ dependencies = [
+@@ -11761,6 +11754,16 @@ dependencies = [
  ]
  
  [[package]]
@@ -120,7 +120,7 @@
  name = "objc2-core-text"
  version = "0.3.2"
  source = "registry+https://github.com/rust-lang/crates.io-index"
-@@ -18646,6 +18649,12 @@ checksum = "66fee0b777b0f5ac1c69bb06d361268faafa61cd46
+@@ -18791,6 +18794,12 @@ checksum = "66fee0b777b0f5ac1c69bb06d361268faafa61cd46
  version = "0.13.6"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "66fee0b777b0f5ac1c69bb06d361268faafa61cd4682ae064a171c16c433e9e4"
