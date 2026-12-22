@@ -18,5 +18,5 @@ lib/cmake/Silo/SiloConfigVersion.cmake
 lib/cmake/Silo/SiloTargets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/Silo/SiloTargets.cmake
 lib/libsilo%%SUFX_HDF5%%.so
-lib/libsilo%%SUFX_HDF5%%.so.4.12.1
+lib/libsilo%%SUFX_HDF5%%.so.4.12.2
 lib/libsilo%%SUFX_HDF5%%.so.412
