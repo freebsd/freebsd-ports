@@ -1,5 +1,5 @@
 PORTNAME=	yoda
-DISTVERSION=	2.1.4
+DISTVERSION=	2.1.5
 CATEGORIES=	science
 MASTER_SITES=	https://yoda.hepforge.org/downloads/
 DISTNAME=	${PORTNAME:tu}-${DISTVERSION}
@@ -55,7 +55,7 @@ post-install-PYTHON-off:
 	@${RM} -r ${STAGEDIR}${PREFIX}/share/${PORTNAME:tu}
 
 # ============================================================================
-# Testsuite summary for YODA 2.1.4
+# Testsuite summary for YODA 2.1.5
 # ============================================================================
 # TOTAL: 77
 # PASS:  77
