@@ -5,6 +5,9 @@ MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 DISTNAME=	Kivy-${PORTVERSION}
 
+PATCH_SITES=	https://github.com/kivy/kivy/commit/
+PATCHFILES=	dcd8fb2a6ae3f96789d51e00e1ff2f3c2fc339ef.patch:-p1
+
 MAINTAINER=	danfe@FreeBSD.org
 COMMENT=	Python NUI library for rapid application development
 WWW=		https://kivy.org/
@@ -24,11 +27,11 @@ MAKE_ENV=	KIVY_NO_CONFIG=yes KIVY_NO_FILELOG=yes USE_OPENGL_ES2=1 \
 USES=		display:test gl pytest python shebangfix uniquefiles:dirs
 USE_GL=		egl gl glesv2
 USE_PYTHON=	autoplist concurrent cython distutils
+SHEBANG_FILES=	kivy/tools/pep8checker/pre-commit.githook
 
 PYDISTUTILS_BUILD_TARGET=	build_ext
 PYDISTUTILS_BUILDARGS=		--inplace
 PYDISTUTILS_EGGINFO=		Kivy-${PORTVERSION}-py${PYTHON_VER}.egg-info
-SHEBANG_FILES=	kivy/tools/pep8checker/pre-commit.githook
 
 OPTIONS_DEFINE=	DOCS
 OPTIONS_DEFAULT=	ENCHANT OPENCV PYGAME
@@ -65,7 +68,7 @@ GSTREAMER_USE=		GNOME=glib20
 OPENCV_RUN_DEPENDS=	opencv>0:graphics/opencv
 PIL_DESC=		Text and window rendering support via Pillow
 PIL_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pillow>0:graphics/py-pillow@${PY_FLAVOR}
-PYGAME_DESC=		Window, text and image rendering support via PyGame
+PYGAME_DESC=		Window, text, and image rendering support via PyGame
 PYGAME_RUN_DEPENDS=	${PYGAME}
 PYGLET_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyglet>0:graphics/py-pyglet@${PY_FLAVOR}
 SDL2_DESC=		Simple Direct Media Layer v2.0 support
@@ -97,3 +100,4 @@ post-install-DOCS-on:
 .include <bsd.port.mk>
 
 PATCH_ARGS+=	-l
+PATCH_DIST_ARGS+=	-l

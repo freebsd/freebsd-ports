@@ -171,7 +171,6 @@
 %%PORTDOCS%%%%DOCSDIR%%/_modules/kivy/base.html
 %%PORTDOCS%%%%DOCSDIR%%/_modules/kivy/cache.html
 %%PORTDOCS%%%%DOCSDIR%%/_modules/kivy/clock.html
-%%PYTHON2%%%%PORTDOCS%%%%DOCSDIR%%/_modules/kivy/compat.html
 %%PORTDOCS%%%%DOCSDIR%%/_modules/kivy/config.html
 %%PORTDOCS%%%%DOCSDIR%%/_modules/kivy/context.html
 %%PORTDOCS%%%%DOCSDIR%%/_modules/kivy/core.html
@@ -305,7 +304,6 @@
 %%PORTDOCS%%%%DOCSDIR%%/_sources/api-kivy.base.rst.txt
 %%PORTDOCS%%%%DOCSDIR%%/_sources/api-kivy.cache.rst.txt
 %%PORTDOCS%%%%DOCSDIR%%/_sources/api-kivy.clock.rst.txt
-%%PORTDOCS%%%%DOCSDIR%%/_sources/api-kivy.compat.rst.txt
 %%PORTDOCS%%%%DOCSDIR%%/_sources/api-kivy.config.rst.txt
 %%PORTDOCS%%%%DOCSDIR%%/_sources/api-kivy.context.rst.txt
 %%PORTDOCS%%%%DOCSDIR%%/_sources/api-kivy.core.audio.rst.txt
@@ -635,7 +633,6 @@
 %%PORTDOCS%%%%DOCSDIR%%/api-kivy.base.html
 %%PORTDOCS%%%%DOCSDIR%%/api-kivy.cache.html
 %%PORTDOCS%%%%DOCSDIR%%/api-kivy.clock.html
-%%PORTDOCS%%%%DOCSDIR%%/api-kivy.compat.html
 %%PORTDOCS%%%%DOCSDIR%%/api-kivy.config.html
 %%PORTDOCS%%%%DOCSDIR%%/api-kivy.context.html
 %%PORTDOCS%%%%DOCSDIR%%/api-kivy.core.audio.html
