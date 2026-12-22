@@ -1,4 +1,4 @@
---- CMakeLists.txt.orig	2026-11-14 20:52:54 UTC
+--- CMakeLists.txt.orig	2026-12-22 04:52:26 UTC
 +++ CMakeLists.txt
 @@ -7,8 +7,6 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
  set(CMAKE_C_STANDARD 99)
@@ -9,7 +9,51 @@
  include(CheckCCompilerFlag)
  include(GNUInstallDirs)
  
-@@ -174,7 +172,8 @@ if(STREAMVBYTE_ENABLE_TESTS)
+@@ -119,10 +117,20 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+ 
+ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+ 
+-add_library(streamvbyte "${STREAMVBYTE_SRCS}")
++# Build both static and shared libraries.
++add_library(streamvbyte_static STATIC "${STREAMVBYTE_SRCS}")
++add_library(streamvbyte SHARED "${STREAMVBYTE_SRCS}")
++
++target_link_libraries(streamvbyte_static ${BASE_FLAGS})
+ target_link_libraries(streamvbyte ${BASE_FLAGS})
+ 
+ set_target_properties(
++    streamvbyte_static
++    PROPERTIES
++        OUTPUT_NAME streamvbyte
++)
++
++set_target_properties(
+     streamvbyte
+     PROPERTIES
+         VERSION "${STREAMVBYTE_LIB_VERSION}"
+@@ -131,6 +139,12 @@ target_include_directories(
+ )
+ 
+ target_include_directories(
++    streamvbyte_static
++    PUBLIC
++        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
++        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/include>
++)
++target_include_directories(
+     streamvbyte
+     PUBLIC
+         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+@@ -145,7 +159,7 @@ install(
+     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+ )
+ install(
+-    TARGETS streamvbyte
++    TARGETS streamvbyte_static streamvbyte
+     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+@@ -174,7 +188,8 @@ if(STREAMVBYTE_ENABLE_TESTS)
  
  option(STREAMVBYTE_ENABLE_TESTS "Enable unit tests for streamvbyte" OFF)
  if(STREAMVBYTE_ENABLE_TESTS)

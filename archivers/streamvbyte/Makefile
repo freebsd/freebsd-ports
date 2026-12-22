@@ -1,6 +1,6 @@
 PORTNAME=	streamvbyte
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.2.1
+DISTVERSION=	3.2.3
 CATEGORIES=	archivers
 
 MAINTAINER=	mzar@FreeBSD.org
@@ -10,13 +10,12 @@ WWW=		https://github.com/fast-pack/streamvbyte
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+USES=		cmake:testing
+
 USE_GITHUB=	yes
 GH_ACCOUNT=	fast-pack
 
-USES=		cmake:testing
-
-# For vbz-compression using static lib
-CMAKE_ARGS+=	-DCMAKE_POSITION_INDEPENDENT_CODE=ON
+USE_LDCONFIG=	yes
 
 CMAKE_TESTING_ON=	STREAMVBYTE_ENABLE_TESTS
 
@@ -26,6 +25,9 @@ TESTING_UNSAFE=	yes
 PLIST_FILES=	include/streamvbyte.h \
 		include/streamvbyte_zigzag.h \
 		include/streamvbytedelta.h \
-		lib/libstreamvbyte.a
+		lib/libstreamvbyte.a \
+		lib/libstreamvbyte.so \
+		lib/libstreamvbyte.so.3 \
+		lib/libstreamvbyte.so.3.2.3
 
 .include <bsd.port.mk>
