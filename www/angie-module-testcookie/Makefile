@@ -1,5 +1,5 @@
 PORTNAME=	angie-module-testcookie
-GH_TUPLE=	kyprizel:testcookie-nginx-module:7d263d4322b7de6b99b486e5e10ecaf0295890ad:module
+GH_TUPLE=	kyprizel:testcookie-nginx-module:de7ca883344ff154f6c9cebc7289a54039e238d3:module
 
 COMMENT=	Angie testcookie dynamic module
 WWW=		https://github.com/kyprizel/testcookie-nginx-module/
