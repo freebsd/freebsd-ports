@@ -1,7 +1,6 @@
 PORTNAME=	mdq
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.10.0
-PORTREVISION=	6
+DISTVERSION=	0.11.0
 CATEGORIES=	textproc
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -43,7 +42,7 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		derive_builder_macro-0.20.2 \
 		digest-0.10.7 \
 		equivalent-1.0.2 \
-		fancy-regex-0.17.0 \
+		fancy-regex-0.21.0 \
 		fnv-1.0.7 \
 		generic-array-0.14.7 \
 		hashbrown-0.16.1 \
@@ -65,8 +64,8 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		pest_meta-2.8.6 \
 		proc-macro2-1.0.106 \
 		quote-1.0.45 \
-		regex-automata-0.4.14 \
-		regex-syntax-0.8.10 \
+		regex-automata-0.4.19 \
+		regex-syntax-0.8.12 \
 		rustversion-1.0.22 \
 		serde-1.0.228 \
 		serde_core-1.0.228 \
