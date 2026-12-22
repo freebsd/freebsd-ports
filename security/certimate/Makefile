@@ -1,6 +1,6 @@
 PORTNAME=	certimate
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.4.41
+DISTVERSION=	0.4.42
 CATEGORIES=	security www
 MASTER_SITES+=	https://github.com/joneum/FreeBSD-Certimate/releases/download/${DISTVERSION}/:buildkit
 DISTFILES+=	${PORTNAME}-buildkit-${DISTVERSION}.tar.xz:buildkit
