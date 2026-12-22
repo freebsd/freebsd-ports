@@ -1,6 +1,6 @@
 PORTNAME=	git-credential-gopass
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.18.0
+DISTVERSION=	1.18.2
 CATEGORIES=	security
 
 MAINTAINER=	ehaupt@FreeBSD.org
