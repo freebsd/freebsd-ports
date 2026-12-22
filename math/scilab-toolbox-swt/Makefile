@@ -11,6 +11,7 @@ WWW=		https://atoms.scilab.org/toolboxes/swt
 
 DEPRECATED=	Not actively maintained, no users complained when the port was broken. Mail the maintainer if you use this.
 EXPIRATION_DATE=	2027-01-09
+BROKEN=		stage: find: jar: No such file or directory
 
 BUILD_DEPENDS=	${SCILAB_CMD}:math/scilab
 RUN_DEPENDS:=	${BUILD_DEPENDS}
