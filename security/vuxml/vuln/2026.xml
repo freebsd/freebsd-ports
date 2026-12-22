@@ -1,3 +1,48 @@
+  <vuln vid="1c24740b-fe16-11f1-abde-8447094a420f">
+    <topic>OpenSSL -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>openssl</name>
+	<range><lt>3.5.11,1</lt></range>
+      </package>
+      <package>
+	<name>openssl30</name>
+	<range><lt>3.0.25</lt></range>
+      </package>
+      <package>
+	<name>openss40</name>
+	<range><lt>4.0.5</lt></range>
+      </package>
+      <package>
+	<name>openss41</name>
+	<range><lt>4.1.2</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenSSL project reports:</p>
+	<blockquote cite="https://openssl-library.org/news/secadv/20261222.txt">
+	  <p>Excessive Memory Allocation in DTLS Handshake Message Reassembly (CVE-2026-95690) (Low).
+	    Receiving crafted out-of-sequence DTLS handshake fragments may cause OpenSSL to allocate a full messAge-length reassembly buffer for each buffered message, so a small amount of wire data consumes a large amount of memory.</p>
+	  <p>Integer Overflow in EVP_EncodeBlock() with Very Large Input Lengths (CVE-2026-121481) (Low).
+	    Calling EVP_EncodeBlock() with an input length close to INT_MAX may overflow the calculation of the encoded output size and write past the end of the caller-supplied output buffer.</p>
+	  <p>Quadratic RFC 3779 Path Validation Cost on Non-Canonical IPAddrBlocks Extensions (CVE-2026-120664) (Low).
+	    Verifying a certificate chain whose leaf carries an invalid RFC 3779 IPAddrBlocks extension, one that lists the same address family many times, may cause X.509 path validation to perform a disproportionately large amount of work if the application's verify callback accepts verification errors.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-95690</cvename>
+      <cvename>CVE-2026-121481</cvename>
+      <cvename>CVE-2026-120664</cvename>
+      <url>https://openssl-library.org/news/secadv/20261222.txt</url>
+    </references>
+    <dates>
+      <discovery>2026-12-22</discovery>
+      <entry>2026-12-22</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="97472c72-fdf8-11f1-9b74-3497f65b111b">
     <topic>chromium -- security fixes</topic>
     <affects>
