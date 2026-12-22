@@ -1,7 +1,6 @@
 PORTNAME=	kibana
-DISTVERSION=	8.19.26
+DISTVERSION=	8.19.27
 DISTVERSIONSUFFIX=	-linux-x86_64
-PORTREVISION=	1
 CATEGORIES=	textproc www
 MASTER_SITES=	https://artifacts.elastic.co/downloads/kibana/ \
 		LOCAL/vvd/elastic
@@ -18,7 +17,7 @@ BUILD_DEPENDS=	npm-node${NODEJS_VERSION}>=11.10.0:www/npm-node${NODEJS_VERSION}
 LIB_DEPENDS=	libre2.so:devel/re2 \
 		libuv.so:devel/libuv
 
-USES=		compiler:c++17-lang cpe nodejs:24,build,run python:build
+USES=		compiler:c++17-lang cpe nodejs:build,run python:build
 CPE_VENDOR=	elastic
 USE_CXXSTD=	c++17
 USE_GITHUB=	nodefault
@@ -57,7 +56,7 @@ BINS=	kibana-encryption-keys kibana-health-gateway kibana-keystore \
 # Set node-nan version here
 _NODE_NAN_VER=	2.30.0
 # Set node-re version here
-_NODE_RE2_VER=	1.27.2
+_NODE_RE2_VER=	1.27.3
 #######################################################################
 
 _NODECMD=	${LOCALBASE}/bin/node --version
