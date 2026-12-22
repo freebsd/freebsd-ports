@@ -1,3 +1,140 @@
+  <vuln vid="af733675-f40c-11f1-a9c4-ff61768b1d59">
+    <topic>mantis -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>mantis-php81</name>
+	<name>mantis-php82</name>
+	<name>mantis-php83</name>
+	<name>mantis-php84</name>
+	<name>mantis-php85</name>
+	<name>mantis-php86</name>
+	<range><lt>2.29.0,1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The MantisBT project reports:</p>
+	<blockquote cite="https://github.com/mantisbt/mantisbt/security/advisories">
+	<p>Fixed in 2.26.1:</p>
+	<ul>
+	  <li>CVE-2024-23830: MantisBT Host Header Injection vulnerability</li>
+	</ul>
+	<p>Fixed in 2.26.2:</p>
+	<ul>
+	  <li>CVE-2024-34077: User account takeover in the signup/reset password process</li>
+	  <li>CVE-2024-34080: Exposure of Sensitive Information to an Unauthorized Actor in MantisBT</li>
+	  <li>CVE-2024-34081: Cross-site scripting in Custom Field name</li>
+	</ul>
+	<p>Fixed in 2.26.4:</p>
+	<ul>
+	  <li>CVE-2024-45792: Information disclosure with user profiles</li>
+	</ul>
+	<p>Fixed in 2.27.2:</p>
+	<ul>
+	  <li>CVE-2025-46556: Denial-of-Service (DoS) via Excessive Note Length in MantisBT</li>
+	  <li>CVE-2025-47776: Authentication bypass for some passwords due to PHP type juggling</li>
+	  <li>CVE-2025-55155: Lack of verification when changing a user's email address</li>
+	  <li>CVE-2025-62520: Ability to copy private project configurations</li>
+	</ul>
+	<p>Fixed in 2.28.1:</p>
+	<ul>
+	  <li>CVE-2026-30849: Authentication bypass vulnerability in the MantisBT SOAP API on MySQL</li>
+	  <li>CVE-2026-33517: Stored HTML Injection / XSS in Tag Delete Confirmation</li>
+	</ul>
+	<p>Fixed in 2.28.2:</p>
+	<ul>
+	  <li>CVE-2026-33052: Authorization Bypass in Global Profile Creation</li>
+	  <li>CVE-2026-33548: Stored HTML Injection / XSS when displaying Tags in Timeline</li>
+	  <li>CVE-2026-34390: Privilege Escalation from Manager to Project-level Administrator</li>
+	  <li>CVE-2026-34463: Stored HTML Injection/XSS in Clone Issue Form</li>
+	  <li>CVE-2026-34579: Authorization bypass in private issue monitoring</li>
+	  <li>CVE-2026-34744: Authorization bypass allows reading attachments after losing access to a private issue</li>
+	  <li>CVE-2026-34754: Authorization Bypass Allows Uploading Attachments to Private Issues via REST API</li>
+	  <li>CVE-2026-34970: Bugnote Revision Page Leaks Private Issue Metadata After Issue Access Is Revoked</li>
+	  <li>CVE-2026-39960: Stored XSS in Custom Field Textarea Values</li>
+	  <li>CVE-2026-40596: XSS leading to account takeover via updating a user's font family preference</li>
+	  <li>CVE-2026-40597: Content Security Policy bypass via attachments</li>
+	  <li>CVE-2026-40598: Potential Referer-Based Reflected HTML Injection / XSS in Tag Update Page</li>
+	  <li>CVE-2026-40607: Stored XSS in Saved-Filter Owner Column</li>
+	  <li>CVE-2026-41897: Reflected XSS in Rendering Dynamic Custom Textarea Field</li>
+	  <li>CVE-2026-42070: Authorization Bypass in Bugnote Editing via Issue Update API</li>
+	  <li>CVE-2026-42071: Private Bugnote Attachment Content Leak via REST API</li>
+	  <li>CVE-2026-44655: Stored XSS on Move Attachments Admin Page</li>
+	  <li>CVE-2026-44657: Stored XSS in File Download</li>
+	</ul>
+	<p>Fixed in 2.28.4:</p>
+	<ul>
+	  <li>CVE-2026-47142: SQL Injection via history_order Configuration Value</li>
+	  <li>CVE-2026-49273: Remote Code Execution via eval() Class Hoisting in adm_config_set.php</li>
+	  <li>CVE-2026-49280: REST &amp; SOAP API unauthorized Issue status change</li>
+	  <li>CVE-2026-52847: Reflected XSS in admin/install.php via print_test_result()</li>
+	  <li>CVE-2026-52881: Reflected XSS in admin/install.php via unescaped printf</li>
+	  <li>CVE-2026-52882: Issue update via REST and SOAP API accepts unreleased Product Version from Updaters</li>
+	  <li>CVE-2026-52883: Injection of TIME_TRACKING and REMINDER Notes via REST and SOAP APIs</li>
+	  <li>CVE-2026-62944: Stored XSS in print_all_bug_page_word.php</li>
+	</ul>
+	<p>Fixed in 2.29.0:</p>
+	<ul>
+	  <li>CVE-2026-47156: SOAP API Authentication Bypass with Privilege Escalation to Administrator</li>
+	  <li>GHSA-5xh9-366r-7965: Custom-field write-access control bypass via group actions</li>
+	  <li>GHSA-6x7h-hm8p-xch9: Authorization bypass in mc_issue_note_update due to boolean coercion of Integer threshold</li>
+	  <li>GHSA-9p8q-vwgp-hx32: Unauthorized attachments deletion by owner without access to the Issue</li>
+	  <li>GHSA-jpf2-wjmq-x6cf: Private Bugnote Files Disclosure via Issue Cloning or Bulk Copying</li>
+	</ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2024-23830</cvename>
+      <cvename>CVE-2024-34077</cvename>
+      <cvename>CVE-2024-34080</cvename>
+      <cvename>CVE-2024-34081</cvename>
+      <cvename>CVE-2024-45792</cvename>
+      <cvename>CVE-2025-46556</cvename>
+      <cvename>CVE-2025-47776</cvename>
+      <cvename>CVE-2025-55155</cvename>
+      <cvename>CVE-2025-62520</cvename>
+      <cvename>CVE-2026-30849</cvename>
+      <cvename>CVE-2026-33052</cvename>
+      <cvename>CVE-2026-33517</cvename>
+      <cvename>CVE-2026-33548</cvename>
+      <cvename>CVE-2026-34390</cvename>
+      <cvename>CVE-2026-34463</cvename>
+      <cvename>CVE-2026-34579</cvename>
+      <cvename>CVE-2026-34744</cvename>
+      <cvename>CVE-2026-34754</cvename>
+      <cvename>CVE-2026-34970</cvename>
+      <cvename>CVE-2026-39960</cvename>
+      <cvename>CVE-2026-40596</cvename>
+      <cvename>CVE-2026-40597</cvename>
+      <cvename>CVE-2026-40598</cvename>
+      <cvename>CVE-2026-40607</cvename>
+      <cvename>CVE-2026-41897</cvename>
+      <cvename>CVE-2026-42070</cvename>
+      <cvename>CVE-2026-42071</cvename>
+      <cvename>CVE-2026-44655</cvename>
+      <cvename>CVE-2026-44657</cvename>
+      <cvename>CVE-2026-47142</cvename>
+      <cvename>CVE-2026-47156</cvename>
+      <cvename>CVE-2026-49273</cvename>
+      <cvename>CVE-2026-49280</cvename>
+      <cvename>CVE-2026-52847</cvename>
+      <cvename>CVE-2026-52881</cvename>
+      <cvename>CVE-2026-52882</cvename>
+      <cvename>CVE-2026-52883</cvename>
+      <cvename>CVE-2026-62944</cvename>
+      <url>https://github.com/mantisbt/mantisbt/security/advisories/GHSA-5xh9-366r-7965</url>
+      <url>https://github.com/mantisbt/mantisbt/security/advisories/GHSA-6x7h-hm8p-xch9</url>
+      <url>https://github.com/mantisbt/mantisbt/security/advisories/GHSA-9p8q-vwgp-hx32</url>
+      <url>https://github.com/mantisbt/mantisbt/security/advisories/GHSA-jpf2-wjmq-x6cf</url>
+      <url>https://github.com/mantisbt/mantisbt/security/advisories</url>
+    </references>
+    <dates>
+      <discovery>2024-02-20</discovery>
+      <entry>2026-12-22</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="3706a3f8-fe2a-11f1-80fc-002590fa20c8">
     <topic>Angie -- Multiple vulnerabilities</topic>
     <affects>
