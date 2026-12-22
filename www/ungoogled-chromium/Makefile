@@ -46,9 +46,7 @@ BUILD_DEPENDS=	bash:shells/bash \
 		${LOCALBASE}/share/usbids/usb.ids:misc/usbids \
 		${PYTHON_PKGNAMEPREFIX}html5lib>0:www/py-html5lib@${PY_FLAVOR} \
 		${LOCALBASE}/include/va/va.h:multimedia/libva \
-		${LOCALBASE}/libdata/pkgconfig/dri.pc:graphics/mesa-libs \
-		${LOCALBASE}/libdata/pkgconfig/Qt5Core.pc:devel/qt5-core \
-		${LOCALBASE}/libdata/pkgconfig/Qt5Widgets.pc:x11-toolkits/qt5-widgets
+		${LOCALBASE}/libdata/pkgconfig/dri.pc:graphics/mesa-libs
 
 LIB_DEPENDS=	libatk-bridge-2.0.so:accessibility/at-spi2-core \
 		libatspi.so:accessibility/at-spi2-core \
@@ -90,7 +88,7 @@ RUN_DEPENDS=	xdg-open:devel/xdg-utils \
 
 USES=		bison cargo compiler:c++17-lang cpe desktop-file-utils gl go:no_targets \
 		gmake gnome iconv:wchar_t jpeg localbase:ldflags ninja perl5 \
-		pkgconfig python:build qt:5 shebangfix tar:xz xorg
+		pkgconfig python:build shebangfix tar:xz xorg
 
 LTO_UNSAFE=		Yes
 CARGO_CARGOTOML=	${WRKSRC}/third_party/rust-toolchain/lib/third_party/crubit/Cargo.toml
@@ -111,7 +109,6 @@ USE_LDCONFIG=	${DATADIR}
 USE_PERL5=	build
 USE_XORG=	x11 xcb xcomposite xcursor xext xdamage xfixes xi \
 		xorgproto xrandr xrender xscrnsaver xtst
-USE_QT=		buildtools:build
 SHEBANG_FILES=	chrome/tools/build/linux/chrome-wrapper
 
 MAKE_ARGS=	-C out/${BUILDTYPE}
@@ -129,7 +126,6 @@ GN_ARGS+=	enable_widevine=true \
 		fatal_linker_warnings=false \
 		icu_use_data_file=false \
 		is_clang=true \
-		moc_qt5_path="${QT_TOOLDIR}/moc" \
 		optimize_webui=true \
 		toolkit_views=true \
 		use_alloc_token=false \
@@ -140,7 +136,6 @@ GN_ARGS+=	enable_widevine=true \
 		use_lld=true \
 		use_partition_alloc=true \
 		use_partition_alloc_as_malloc=false \
-		use_qt5=true \
 		use_sysroot=false \
 		use_system_freetype=false \
 		use_system_harfbuzz=true \
