@@ -1,3 +1,3 @@
-TIMESTAMP = 1725241484
-SHA256 (siesta-project/libraries-libpsml-508cffb93bcb2137a64472f4d9623ba42748aaa9_GL0.tar.gz) = 100b1cd45cb573bfaf35c6c1561f7686e4856d65b5d1545b9d71aa8ffd170bc7
-SIZE (siesta-project/libraries-libpsml-508cffb93bcb2137a64472f4d9623ba42748aaa9_GL0.tar.gz) = 866992
+TIMESTAMP = 1797960508
+SHA256 (libpsml-2.1.1.tar.bz2) = 5914c89c9f8b357d80faa96aada4f8c933fe8c863a33517e2c7eb6ddbdce24a4
+SIZE (libpsml-2.1.1.tar.bz2) = 701108
