@@ -1,5 +1,5 @@
-TIMESTAMP = 1797506696
-SHA256 (certimate-buildkit-0.4.40.tar.xz) = d44fe4e146c0f1a84e5275935ec5e8df977492674d64783abe00f74a5f9c6dff
-SIZE (certimate-buildkit-0.4.40.tar.xz) = 57517408
-SHA256 (certimate-go-certimate-v0.4.40_GH0.tar.gz) = c6a8e3937c9a6b0db94b65962a996058b89e7efbfe1a1dcce0a5550dedb19da4
-SIZE (certimate-go-certimate-v0.4.40_GH0.tar.gz) = 1373938
+TIMESTAMP = 1797851209
+SHA256 (certimate-buildkit-0.4.41.tar.xz) = 9eeb90fa8fc41239bdbbfc81ece024c21746b7de6d4a2067d3eeda2a60e9afa6
+SIZE (certimate-buildkit-0.4.41.tar.xz) = 61106732
+SHA256 (certimate-go-certimate-v0.4.41_GH0.tar.gz) = c73c6fa44acc07e7e1bf3f78907ada9a98b70bd1588678eb66f35fbefd0e9b2b
+SIZE (certimate-go-certimate-v0.4.41_GH0.tar.gz) = 1387453
