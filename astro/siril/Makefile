@@ -1,6 +1,5 @@
 PORTNAME=	siril
-DISTVERSION=	1.4.5
-PORTREVISION=	2
+DISTVERSION=	1.4.6
 CATEGORIES=	astro graphics
 MASTER_SITES=	https://free-astro.org/download/
 
