@@ -62,4 +62,10 @@ post-install:
 post-install-DOCS-on:
 	cd ${WRKSRC}/../ && ${COPYTREE_SHARE} "README.md docs" ${STAGEDIR}${DOCSDIR}
 
+.include <bsd.port.options.mk>
+
+.if ${ARCH} == i386
+EXTRA_PATCHES+=	${FILESDIR}/i386-patches
+.endif
+
 .include <bsd.port.mk>
