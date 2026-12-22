@@ -1,5 +1,5 @@
 PORTNAME=	ppsspp
-DISTVERSION=	2.0.1
+DISTVERSION=	2.0.2
 CATEGORIES=	emulators
 MASTER_SITES=	https://github.com/hrydgard/${PORTNAME}/releases/download/v${DISTVERSION}/
 
