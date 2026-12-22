@@ -182,7 +182,6 @@ include/highs/parallel/HighsTaskExecutor.h
 include/highs/pdlp/CupdlpWrapper.h
 include/highs/pdlp/HiPdlpTimer.h
 include/highs/pdlp/HiPdlpWrapper.h
-include/highs/pdlp/cupdlp/cupdlp_cs.h
 include/highs/pdlp/cupdlp/cupdlp_defs.h
 include/highs/pdlp/cupdlp/cupdlp_linalg.h
 include/highs/pdlp/cupdlp/cupdlp_proj.h
@@ -256,6 +255,7 @@ include/highs/util/HFactorDebug.h
 include/highs/util/HSet.h
 include/highs/util/HVector.h
 include/highs/util/HVectorBase.h
+include/highs/util/HighsAvailableMemory.h
 include/highs/util/HighsCDouble.h
 include/highs/util/HighsComponent.h
 include/highs/util/HighsDataStack.h
@@ -272,12 +272,14 @@ include/highs/util/HighsMatrixUtils.h
 include/highs/util/HighsMemoryAllocation.h
 include/highs/util/HighsRandom.h
 include/highs/util/HighsRbTree.h
+include/highs/util/HighsSolverSelect.h
 include/highs/util/HighsSort.h
 include/highs/util/HighsSparseMatrix.h
 include/highs/util/HighsSparseVectorSum.h
 include/highs/util/HighsSplay.h
 include/highs/util/HighsTimer.h
 include/highs/util/HighsType.h
+include/highs/util/HighsUndoStack.h
 include/highs/util/HighsUtils.h
 include/highs/util/stringutil.h
 include/highs/zstr/strict_fstream.hpp
@@ -290,6 +292,6 @@ lib/cmake/highs/highs-targets.cmake
 lib/cmake/highs/highs-targets.cmake.bak
 lib/libhighs.so
 lib/libhighs.so.1
-lib/libhighs.so.1.16.0
+lib/libhighs.so.1.16.1
 lib/libhighs_extras.so
 libdata/pkgconfig/highs.pc
