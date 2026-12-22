@@ -28,9 +28,11 @@ load_rc_config $name
 : ${continuwuity_group:="%%GROUP%%"}
 
 pidfile="/var/run/${name}/${name}.pid"
+daemon_pidfile="/var/run/${name}/daemon.pid"
+logfile="/var/log/${name}/${name}.log"
 procname="%%PREFIX%%/bin/continuwuity"
 command="/usr/sbin/daemon"
-command_args="-f -S -T ${name} -p ${pidfile} \
+command_args="-f -H -o ${logfile} -P ${daemon_pidfile} -p ${pidfile} \
 	${procname} -c ${continuwuity_config}"
 
 start_precmd=continuwuity_precmd
@@ -39,6 +41,8 @@ continuwuity_precmd()
 {
 	install -d -o "${continuwuity_user}" -g "${continuwuity_group}" -m 755 \
 		"/var/run/${name}"
+	install -d -o "${continuwuity_user}" -g "${continuwuity_group}" -m 750 \
+		"/var/log/${name}"
 }
 
 run_rc_command "$1"

@@ -1,6 +1,6 @@
 PORTNAME=	continuwuity
 DISTVERSION=	26.11.1
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	net-im
 
 MAINTAINER=	joneum@FreeBSD.org
@@ -53,11 +53,12 @@ USE_RC_SUBR=	${PORTNAME}
 USERS=		continuwuity
 GROUPS=		${USERS}
 
-SUB_FILES=	pkg-message
+SUB_FILES=	pkg-message ${PORTNAME}.newsyslog.conf
 SUB_LIST=	USER=${USERS} GROUP=${GROUPS}
 
 PLIST_FILES=	bin/${PORTNAME} \
 		"@sample(root,${GROUPS},0640) etc/${PORTNAME}/${PORTNAME}.toml.sample" \
+		"@sample etc/newsyslog.conf.d/${PORTNAME}.conf.sample" \
 		"@dir(${USERS},${GROUPS},0750) /var/db/${PORTNAME}"
 
 post-extract:
@@ -69,7 +70,10 @@ post-patch:
 		${WRKSRC}/conduwuit-example.toml
 
 post-install:
-	@${MKDIR} ${STAGEDIR}${ETCDIR} ${STAGEDIR}/var/db/${PORTNAME}
+	@${MKDIR} ${STAGEDIR}${ETCDIR} ${STAGEDIR}/var/db/${PORTNAME} \
+		${STAGEDIR}${PREFIX}/etc/newsyslog.conf.d
+	${INSTALL_DATA} ${WRKDIR}/${PORTNAME}.newsyslog.conf \
+		${STAGEDIR}${PREFIX}/etc/newsyslog.conf.d/${PORTNAME}.conf.sample
 	@${MV} ${STAGEDIR}${PREFIX}/bin/conduwuit ${STAGEDIR}${PREFIX}/bin/${PORTNAME}
 	${INSTALL_DATA} ${WRKSRC}/conduwuit-example.toml \
 		${STAGEDIR}${ETCDIR}/${PORTNAME}.toml.sample
