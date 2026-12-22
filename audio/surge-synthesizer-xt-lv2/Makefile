@@ -1,12 +1,13 @@
 PORTNAME=	surge-synthesizer-xt
-DISTVERSIONPREFIX=	release_xt_
-DISTVERSION=	1.3.4
+DISTVERSIONPREFIX=	v
+DISTVERSION=	1.4.0
 CATEGORIES=	audio
 PKGNAMESUFFIX=	-lv2
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Surge Synthesizer (XT) LV2 and VST plug-in
-WWW=		https://surge-synthesizer.github.io/
+WWW=		https://surge-synthesizer.github.io/ \
+		https://github.com/surge-synthesizer/surge
 
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
@@ -15,19 +16,21 @@ NOT_FOR_ARCHS=	armv7 i386 powerpc riscv64 # see https://github.com/surge-synthes
 NOT_FOR_ARCHS_REASON=	32 Bit Builds are only available on Windows; simde doesn't support riscv64
 
 BUILD_DEPENDS=	lv2>0:audio/lv2 \
-		${LOCALBASE}/include/nanosvg.h:graphics/nanosvg \
+		gmake>0:devel/gmake \
 		${LOCALBASE}/include/simde/simde-common.h:devel/simde \
-		xcb-util-keysyms>0:x11/xcb-util-keysyms \
+		${LOCALBASE}/include/nanosvg.h:graphics/nanosvg \
 		bash:shells/bash
-LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \
-		libfreetype.so:print/freetype2 \
+LIB_DEPENDS=	libasound.so:audio/alsa-lib \
 		libjack.so:audio/jack \
 		libsamplerate.so:audio/libsamplerate \
+		libfreetype.so:print/freetype2 \
+		libfontconfig.so:x11-fonts/fontconfig \
 		libxkbcommon.so:x11/libxkbcommon \
+		libxcb-util.so:x11/xcb-util \
 		libxcb-cursor.so:x11/xcb-util-cursor \
-		libxcb-keysyms.so:x11/xcb-util-keysyms \
-		libxcb-util.so:x11/xcb-util
-LIB_DEPENDS+=	libasound.so:audio/alsa-lib # pending https://github.com/surge-synthesizer/surge/issues/5997 resolution
+		libxcb-keysyms.so:x11/xcb-util-keysyms
+# alsa-lib is pulled in for JUCE/CMake ALSA detection even though the LV2 plugin
+# does not use it directly; see https://github.com/surge-synthesizer/surge/issues/5997
 
 USES=		cmake compiler:c++17-lang gnome localbase:ldflags pkgconfig python:build shebangfix xorg # older llvm compiler fails because of -Werror -Wno-nan-infinity-disabled
 USE_GNOME=	cairo
@@ -42,7 +45,10 @@ DATADIR=	${PREFIX}/share/surge-xt
 CMAKE_ON=	SURGE_BUILD_LV2 \
 		SURGE_SKIP_VST3
 CMAKE_ON+=	SURGE_SKIP_WERROR # fix breakage, see https://github.com/surge-synthesizer/surge/issues/8410
-CMAKE_OFF=	JUCE_PLUGINHOST_VST3 JUCE_PLUGINHOST_VST
+CMAKE_OFF=	JUCE_PLUGINHOST_VST3 JUCE_PLUGINHOST_VST \
+		SURGE_BUILD_CLAP \
+		SURGE_BUILD_TESTRUNNER \
+		ENABLE_LTO
 
 CFLAGS+=	-Wno-nan-infinity-disabled -Wno-unknown-warning-option # workaround for https://github.com/surge-synthesizer/surge/issues/7730
 CXXFLAGS+=	-DPLUGIN_API="" -Dstricmp=strcasecmp -Dstrnicmp=strncasecmp -Dstrnicmp16=strncasecmp # for Juce
@@ -52,32 +58,34 @@ CFLAGS+=	-O3 -ffast-math
 CXXFLAGS+=	-O3 -ffast-math
 .endif
 
-GH_TUPLE=	surge-synthesizer:eurorack:f7614460cd3e295f6f6132f9052984c7bca9a69d:surge_synthesizer_eurorack/libs/eurorack/eurorack \
-		fmtlib:fmt:67c0c0c09cf74d407d71a29c194761981614df3e:fmtlib_fmt/libs/fmt \
-		surge-synthesizer:JUCE:cf5754b:surge_synthesizer_JUCE/libs/JUCE \
-		libsndfile:libsamplerate:d0ea53db94a329bce56e9382852e0931d7744651:libsndfile_libsamplerate/libs/libsamplerate \
-		LuaJIT:LuaJIT:ec6edc5c39c25e4eb3fca51b753f9995e97215da:LuaJIT_LuaJIT/libs/LuaJitLib/LuaJIT \
+GH_TUPLE=	surge-synthesizer:eurorack:888298b0e3ec5daabf96c5ab912ffc42825a2b4c:surge_synthesizer_eurorack/libs/eurorack/eurorack \
+		fmtlib:fmt:e424e3f2e607da02742f73db84873b8084fc714c:fmtlib_fmt/libs/fmt \
+		surge-synthesizer:JUCE:70968302854962bd989aac3fa1765d0b0e88ea1c:surge_synthesizer_JUCE/libs/JUCE \
+		LuaJIT:LuaJIT:18b087cd2cd4ddc4a79782bf155383a689d5093d:LuaJIT_LuaJIT/libs/luajitlib/LuaJIT \
+		scikit-build:cmake-FindVcvars:b859bf0ffd1ca447b09a6384c99846fcfe3e27b7:scikit_build_cmake_find_vcvars/libs/luajitlib/cmake \
 		simd-everywhere:simde:71fd833d9666141edcd1d3c109a80e228303d8d7:simd_everywhere_simde/libs/simde \
-		surge-synthesizer:tuning-library:4cbe55f2da86c0302368a681406553a1dd7074dd:surge_synthesizer_tuning_library/libs/tuning-library \
-		ODDSound:MTS-ESP:3eb56f2452244b343ce738efd067d1082b67f9b4:ODDSound_MTS_ESP/libs/oddsound-mts/MTS-ESP \
+		surge-synthesizer:tuning-library:5a18353a0444caa068b648383cae37d156b97e1c:surge_synthesizer_tuning_library/libs/tuning-library \
+		ODDSound:MTS-ESP:ec13f5749ea8c4ad45158477ce284082f3ce4e0d:ODDSound_MTS_ESP/libs/oddsound-mts/MTS-ESP \
 		taocpp:PEGTL:64af78c6a7959cd5753ad165ec9f65591aa96f2d:taocpp_PEGTL/libs/PEGTL \
-		surge-synthesizer:pffft:96292e6965f74d5e08108f5f717df0bf8aa06b57:surge_synthesizer_pffft/libs/pffft \
-		pybind:pybind11:0bd8896a4010f2d91b2340570c24fa08606ec406:pybind_pybind11/libs/pybind11 \
-		surge-synthesizer:sst-basic-blocks:42675840a0dd18bfd997f6394b874e0ec984b651:surge_synthesizer_sst_basic_blocks/libs/sst/sst-basic-blocks \
-		surge-synthesizer:sst-cpputils:9418be4d6e059e236db43f99925f46492203ec55:surge_synthesizer_sst_cpputils/libs/sst/sst-cpputils \
-		surge-synthesizer:sst-effects:e63fe46e38166ca0658639b66e706f740b468c44:surge_synthesizer_sst_effects/libs/sst/sst-effects \
-		surge-synthesizer:sst-filters:1733117d051b2b1d09296547af28dec0bcb3dc69:surge_synthesizer_sst_filters/libs/sst/sst-filters \
-		surge-synthesizer:sst-plugininfra:49ee7eb761bc06d0c0a012659f975d59b868e3e8:surge_synthesizer_sst_plugininfra/libs/sst/sst-plugininfra \
-		surge-synthesizer:sst-waveshapers:42bfa678e4f2447d0f4c9a51b7ba7ea68f6da108:surge_synthesizer_sst_waveshapers/libs/sst/sst-waveshapers \
-		sudara:melatonin_inspector:b7a0f2de07ed8692963605561fe1a3793885994b:sudara_melatonin_inspector/libs/melatonin_inspector \
-		free-audio:clap:df8f16c69ba1c1a15fb105f0c5a2e5b9ac6be742:free_audio_clap/libs/clap-juce-extensions/clap-libs/clap \
-		free-audio:clap-helpers:7b53a685e11465154b4ccba3065224dbcbf8a893:free_audio_clap_helpers/libs/clap-juce-extensions/clap-libs/clap-helpers \
-		free-audio:clap-juce-extensions:087dd16e2d17e6b3f1c9a92817a8a7348ea08168:free_audio_clap_juce_extensions/libs/clap-juce-extensions \
-		nemequ:munit:da8f73412998e4f1adf1100dc187533a51af77fd:nemequ_munit/libs/simde/test/munit \
+		surge-synthesizer:pffft:d027f2a290ca0047d95513c2a20570d13557e381:surge_synthesizer_pffft/libs/pffft \
+		pybind:pybind11:7c33cdc2d39c7b99a122579f53bc94c8eb3332ff:pybind_pybind11/libs/pybind11 \
+		avaneev:r8brain-free-src:b3f0753d90b3325b8ea8a08fd699e8e6db26e5b5:avaneev_r8brain_free_src/libs/r8brain-free-src \
+		facebook:zstd:92505deb29bc17fe014ed918e67f15a84d70b230:facebook_zstd/libs/zstd \
+		surge-synthesizer:sst-basic-blocks:3680738364876bf5bbd2bfd70b873562eb660916:surge_synthesizer_sst_basic_blocks/libs/sst/sst-basic-blocks \
+		surge-synthesizer:sst-cmake:49008aacfe82507be59b08f25809cc271cdc0bf6:surge_synthesizer_sst_cmake/libs/sst/sst-cmake \
+		surge-synthesizer:sst-cpputils:52c4b749c0e155077ee1df79fee5d237bef7a1a8:surge_synthesizer_sst_cpputils/libs/sst/sst-cpputils \
+		surge-synthesizer:sst-effects:987b39dcb2e2e61e6225c3bc390fd00da824d226:surge_synthesizer_sst_effects/libs/sst/sst-effects \
+		surge-synthesizer:sst-filters:36cd4d23bc6ce5267477f25f6224f10361d7b654:surge_synthesizer_sst_filters/libs/sst/sst-filters \
+		surge-synthesizer:sst-plugininfra:76299044b444c414e05c9aeb084d9792813be6dc:surge_synthesizer_sst_plugininfra/libs/sst/sst-plugininfra \
+		surge-synthesizer:sst-waveshapers:dd12f31a5a9016c9895e52d1a00eee0e1eebe6ce:surge_synthesizer_sst_waveshapers/libs/sst/sst-waveshapers \
+		sudara:melatonin_inspector:9e91e4e3d6cc41688c8d2108ef7ed33c1a90dcc9:sudara_melatonin_inspector/libs/melatonin_inspector \
+		free-audio:clap:195b42a004144fab0b3cf95e9c067187d15365b7:free_audio_clap/libs/clap-juce-extensions/clap-libs/clap \
+		free-audio:clap-helpers:a380c978f429103e08afc1d17e9efbf3e3c96ee2:free_audio_clap_helpers/libs/clap-juce-extensions/clap-libs/clap-helpers \
+		free-audio:clap-juce-extensions:3837f4a6ed2ab0ba46aba69ae5b7041c7c64ce74:free_audio_clap_juce_extensions/libs/clap-juce-extensions \
 		gulrak:filesystem:614bbe87b80435d87ab8791564370e0c1d13627d:gulrak_filesystem/libs/sst/sst-plugininfra/libs/filesystem/ghc-filesystem \
 		richgel999:miniz:16413c213de38e703d883006193734e8b1178d5d:richgel999_miniz/libs/sst/sst-plugininfra/libs/miniz
 
-BINARY_ALIAS=	python=${PYTHON_CMD}
+BINARY_ALIAS=	make=${LOCALBASE}/bin/gmake python=${PYTHON_CMD}
 
 PORTSCOUT=	ignore:1 # conflicts with old-gen audio/surge-synthesizer-lv2
 

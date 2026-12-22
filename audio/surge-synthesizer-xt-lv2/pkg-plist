@@ -1,8 +1,6 @@
 bin/Surge XT
 bin/Surge XT Effects
 bin/surge-xt-cli
-lib/clap/Surge XT Effects.clap
-lib/clap/Surge XT.clap
 lib/lv2/Surge XT Effects.lv2/dsp.ttl
 lib/lv2/Surge XT Effects.lv2/libSurge XT Effects.so
 lib/lv2/Surge XT Effects.lv2/manifest.ttl
@@ -194,6 +192,10 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/fx_presets/Flanger/Slow Move.srgfx
 %%DATADIR%%/fx_presets/Flanger/Warm.srgfx
 %%DATADIR%%/fx_presets/Flanger/Wide.srgfx
+%%DATADIR%%/fx_presets/Floaty Delay/Lower Octave Chaser.srgfx
+%%DATADIR%%/fx_presets/Floaty Delay/Slowly Descending.srgfx
+%%DATADIR%%/fx_presets/Floaty Delay/Upwards!.srgfx
+%%DATADIR%%/fx_presets/Floaty Delay/Whole Note Going Down.srgfx
 %%DATADIR%%/fx_presets/Freq Shift/Building Robot Monkeys.srgfx
 %%DATADIR%%/fx_presets/Freq Shift/Chorusy.srgfx
 %%DATADIR%%/fx_presets/Freq Shift/Falling Down.srgfx
@@ -303,18 +305,539 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/fx_presets/Tape/Muffled Warmth 2.srgfx
 %%DATADIR%%/fx_presets/Treemonster/Creepypasta.srgfx
 %%DATADIR%%/fx_presets/Treemonster/In The Back.srgfx
+%%DATADIR%%/impulses_3rdparty/Airwindows/Airport Terminal.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Castle Thunder.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Giant Cave.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Hangar.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Outdoor Blastoff.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Outdoor Stadium.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Plate Large.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Plate Medium.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Plate Small.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Plate Super Dry.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Prime Long.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Prime Medium.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Prime Short.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Prime Xtra Long.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Room Concert Hall.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Room Huge.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Room Large.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Room Medium.flac
+%%DATADIR%%/impulses_3rdparty/Airwindows/Room Pool.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/1on-pres5.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/1on-pres8.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/1on-preshigh.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/2off-pres5.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/2off-pres8.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/2off-preshigh.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/7-dc.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/8-dc.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/Awesome 1.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/Awesome 2.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/Awesome 3.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/Awesome 4.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/Catharsis 1.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/Catharsis 2.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/Solo 1.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/Solo 2.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/Solo 3.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/s-pres5.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/s-pres8.flac
+%%DATADIR%%/impulses_3rdparty/Catharsis/s-preshigh.flac
+%%DATADIR%%/impulses_3rdparty/Studio Nord Bremen/Gold Foil/SNB Gold Foil 1.0s.flac
+%%DATADIR%%/impulses_3rdparty/Studio Nord Bremen/Gold Foil/SNB Gold Foil 1.5s.flac
+%%DATADIR%%/impulses_3rdparty/Studio Nord Bremen/Gold Foil/SNB Gold Foil 2.0s.flac
+%%DATADIR%%/impulses_3rdparty/Studio Nord Bremen/Gold Foil/SNB Gold Foil 3.0s.flac
+%%DATADIR%%/impulses_3rdparty/Studio Nord Bremen/Plate/SNB Plate 1.0s.flac
+%%DATADIR%%/impulses_3rdparty/Studio Nord Bremen/Plate/SNB Plate 2.0s.flac
+%%DATADIR%%/impulses_3rdparty/Studio Nord Bremen/Plate/SNB Plate 3.0s.flac
+%%DATADIR%%/impulses_3rdparty/Studio Nord Bremen/Spring/SNB Spring 1.5s.flac
+%%DATADIR%%/impulses_3rdparty/Studio Nord Bremen/Spring/SNB Spring 2.0s.flac
+%%DATADIR%%/impulses_3rdparty/Studio Nord Bremen/Spring/SNB Spring 2.5s.flac
+%%DATADIR%%/impulses_3rdparty/Studio Nord Bremen/Spring/SNB Spring 3.0s.flac
+%%DATADIR%%/impulses_3rdparty/Studio Nord Bremen/Spring/SNB Spring 3.5s.flac
+%%DATADIR%%/impulses_3rdparty/Telos/#4.flac
+%%DATADIR%%/impulses_3rdparty/Telos/DesIRe.flac
+%%DATADIR%%/impulses_3rdparty/Telos/Julep.flac
+%%DATADIR%%/impulses_3rdparty/Telos/Off-Axis.flac
+%%DATADIR%%/impulses_3rdparty/Telos/RV SaphIR.flac
+%%DATADIR%%/impulses_3rdparty/Telos/Tropicana.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Block Inside.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Bottle Hall.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Cement Blocks 1.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Cement Blocks 2.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Chateau de Logne Outside.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Conic Long Echo Hall.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Deep Space.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Derlon Sanctuary.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Direct Cabinet N1.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Direct Cabinet N2.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Direct Cabinet N3.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Direct Cabinet N4.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Five Columns Long.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Five Columns.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/French 18th Century Salon.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Going Home.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Greek 7 Echo Hall.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Highly Damped Large Room.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/In The Silo Revised.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/In The Silo.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Large Bottle Hall.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Large Long Echo Hall.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Large Wide Echo Hall.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Masonic Lodge.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Musikvereinsaal.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Narrow Bumpy Space.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Nice Drum Room.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/On A Star.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Parking Garage.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Rays.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Right Glass Triangle.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Ruby Room.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Scala Milan Opera Hall.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Small Drum Room.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Small Prehistoric Cave.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/St. Nicolaes Church.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Trig Room.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/Vocal Duo.flac
+%%DATADIR%%/impulses_3rdparty/Voxengo/license.txt
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Bodies/Cello 1.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Bodies/Cello 2.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Bodies/Cello 3.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Bodies/Cello 4.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Bodies/Faux 1.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Bodies/Faux 2.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Bodies/Faux 3.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Bodies/Faux 4.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Bodies/Faux 5.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Bodies/Faux 6.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Bodies/LinnStrument.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Bodies/Matrix 6 Noise.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Bodies/Scaled Cello.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Bear Claw 1.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Bear Claw 2.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Bear Claw 3.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Bear Claw 4.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Bear Claw 5.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Bear Claw 6.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Bear Claw 7.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Bear Claw 8.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Jenny's Canyon.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Johnson Canyon 1.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Johnson Canyon 10.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Johnson Canyon 11.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Johnson Canyon 12.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Johnson Canyon 2.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Johnson Canyon 3.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Johnson Canyon 4.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Johnson Canyon 5.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Johnson Canyon 6.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Johnson Canyon 7.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Johnson Canyon 8.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Johnson Canyon 9.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Padre Canyon.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Snow Canyon 1.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Canyons/Snow Canyon 2.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Fractals/1000 Echoes.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Fractals/Fractal 150 ft.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Fractals/Fractal 50 ft A.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Fractals/Fractal 50 ft B.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Fractals/Fractal 50 ft C.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Fractals/Fractal 500 ft A.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Fractals/Fractal 500 ft B.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Fractals/Fractal XL A.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Fractals/Fractal XL B.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Fractals/Fractal XL C.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Fractals/Fractal XL D.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/House/3rd Floor Bathroom.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/House/3rd Floor Kitchen.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/House/3rd Floor Stairs Distant.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/House/3rd Floor Stairs.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/House/Basement Stairs.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/House/Kitchen Stairs.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Strings/Autoharp 1.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Strings/Autoharp 2.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Strings/Autoharp 3.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Strings/Harp Equal.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Strings/Tetanus Machine 1.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Strings/Tetanus Machine 2.flac
+%%DATADIR%%/impulses_3rdparty/thoughtForm/Strings/Tetanus Machine 3.flac
+%%DATADIR%%/impulses_factory/Cabinets/2x12/Selmer Selectortone Alnico.flac
+%%DATADIR%%/impulses_factory/Cabinets/Deacy/Deacy 1.flac
+%%DATADIR%%/impulses_factory/Cabinets/Deacy/Deacy 2.flac
+%%DATADIR%%/impulses_factory/Cabinets/Deacy/Deacy 3.flac
+%%DATADIR%%/impulses_factory/Cabinets/Deacy/Deacy 4.flac
+%%DATADIR%%/impulses_factory/Cabinets/Deacy/Deacy 5.flac
+%%DATADIR%%/impulses_factory/Cabinets/Deacy/Deacy 6.flac
+%%DATADIR%%/impulses_factory/Delays/RE-501 Hi Speed .flac
+%%DATADIR%%/impulses_factory/Delays/RE-501 Lo Speed.flac
+%%DATADIR%%/impulses_factory/Delays/RE-501 Multi-Head.flac
+%%DATADIR%%/impulses_factory/Instruments/Optical Organ.flac
+%%DATADIR%%/impulses_factory/Instruments/Random Piano In Skurup.flac
+%%DATADIR%%/impulses_factory/Instruments/Sound Tape Cartridge.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 1.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 10.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 11.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 12.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 13.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 14.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 15.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 16.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 2.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 3.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 4.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 5.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 6.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 7.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 8.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Medium 9.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 1.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 10.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 11.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 12.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 13.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 14.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 15.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 16.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 2.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 3.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 4.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 5.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 6.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 7.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 8.flac
+%%DATADIR%%/impulses_factory/Resonators/Black Noise/Black Noise Reso Small 9.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 1.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 10.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 11.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 12.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 13.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 14.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 15.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 16.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 2.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 3.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 4.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 5.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 6.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 7.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 8.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Medium 9.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 1.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 10.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 11.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 12.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 13.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 14.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 15.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 16.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 2.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 3.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 4.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 5.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 6.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 7.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 8.flac
+%%DATADIR%%/impulses_factory/Resonators/Blue Noise/Blue Noise Reso Small 9.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 1.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 10.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 11.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 12.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 13.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 14.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 15.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 16.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 2.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 3.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 4.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 5.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 6.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 7.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 8.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Medium 9.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 1.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 10.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 11.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 12.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 13.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 14.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 15.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 16.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 2.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 3.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 4.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 5.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 6.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 7.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 8.flac
+%%DATADIR%%/impulses_factory/Resonators/Grey Noise/Gray Noise Reso Small 9.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 1.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 10.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 11.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 12.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 13.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 14.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 15.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 16.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 2.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 3.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 4.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 5.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 6.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 7.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 8.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Medium 9.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 1.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 10.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 11.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 12.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 13.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 14.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 15.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 16.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 2.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 3.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 4.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 5.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 6.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 7.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 8.flac
+%%DATADIR%%/impulses_factory/Resonators/Pink Noise/Pink Noise Reso Small 9.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 1.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 10.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 11.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 12.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 13.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 14.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 15.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 16.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 2.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 3.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 4.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 5.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 6.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 7.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 8.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Medium 9.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 1.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 10.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 11.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 12.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 13.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 14.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 15.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 16.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 2.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 3.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 4.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 5.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 6.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 7.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 8.flac
+%%DATADIR%%/impulses_factory/Resonators/Red Noise/Red Noise Reso Small 9.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 1.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 10.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 11.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 12.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 13.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 14.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 15.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 16.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 2.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 3.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 4.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 5.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 6.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 7.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 8.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Medium 9.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 1.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 10.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 11.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 12.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 13.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 14.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 15.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 16.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 2.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 3.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 4.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 5.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 6.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 7.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 8.flac
+%%DATADIR%%/impulses_factory/Resonators/Violet Noise/Violet Noise Reso Small 9.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 1.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 10.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 11.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 12.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 13.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 14.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 15.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 16.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 2.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 3.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 4.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 5.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 6.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 7.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 8.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Medium 9.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 1.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 10.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 11.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 12.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 13.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 14.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 15.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 16.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 2.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 3.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 4.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 5.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 6.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 7.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 8.flac
+%%DATADIR%%/impulses_factory/Resonators/White Noise/White Noise Reso Small 9.flac
+%%DATADIR%%/impulses_factory/Reverbs/BX15 Long Bouncy.flac
+%%DATADIR%%/impulses_factory/Reverbs/BX15 Long.flac
+%%DATADIR%%/impulses_factory/Reverbs/BX15 Medium Bouncy.flac
+%%DATADIR%%/impulses_factory/Reverbs/BX15 Medium.flac
+%%DATADIR%%/impulses_factory/Reverbs/BX15 Short Bouncy.flac
+%%DATADIR%%/impulses_factory/Reverbs/BX15 Short.flac
+%%DATADIR%%/impulses_factory/Reverbs/Dropped Spring Verb.flac
+%%DATADIR%%/impulses_factory/Reverbs/EMS AKG 1.flac
+%%DATADIR%%/impulses_factory/Reverbs/EMS AKG 2.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/100 Reverb.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/101 Large Hall.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/102 Small Hall.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/103 Strings.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/104 Piano Hall.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/105 Orchestra Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/106 Vocal Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/107 Medium Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/108 Large Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/109 Cool Plate.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/110 Short Plate.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/111 Vocal Plate.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/112 Soft Ambience.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/113 Room Ambience.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/114 Cathedral.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/115 Long Cave.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/116 Garage Drums.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/117 Rock Kick.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/118 Rock Snare.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/200 R1 Reverb 1.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/201 R1 Large Hall.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/202 R1 Small Hall.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/203 R1 Strings.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/204 R1 Piano Hall.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/205 R1 Orchestra Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/206 R1 Vocal Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/207 R1 Medium Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/208 R1 Large Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/209 R1 Cool Plate.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/210 R1 Short Plate.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/211 R1 Vocal Plate.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/212 R1 Soft Ambience.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/213 R1 Room Ambience.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/214 R1 Cathedral.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/215 R1 Long Cave.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/216 R1 Garage Drums.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/217 R1 Rock Kick.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/218 R1 Rock Snare.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/220 R2 Reverb 2.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/221 R2 Large Hall.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/222 R2 Small Hall.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/223 R2 Strings.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/224 R2 Piano Hall.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/225 R2 Orchestra Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/226 R2 Vocal Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/227 R2 Medium Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/228 R2 Large Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/229 R2 Cool Plate.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/230 R2 Short Plate.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/231 R2 Vocal Plate.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/232 R2 Soft Ambience.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/233 R2 Room Ambience.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/234 R2 Cathedral.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/235 R2 Long Cave.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/236 R2 Garage Drums.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/237 R2 Rock Kick.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/238 R2 Rock Snare.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/301 Large Hall.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/302 Small Hall.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/303 Strings.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/304 Piano Hall.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/305 Orchestra Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/306 Vocal Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/307 Medium Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/308 Large Room.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/309 Cool Plate.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/310 Short Plate.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/311 Vocal Plate.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/%%PYTHON_SUFFIX%% Soft Ambience.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/313 Room Ambience.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/314 Cathedral.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/315 Long Cave.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/316 Garage Drums.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/317 Rock Kick.flac
+%%DATADIR%%/impulses_factory/Reverbs/VS8F/318 Rock Snare.flac
+%%DATADIR%%/impulses_factory/Spaces/Mimer/Mimer 1.flac
+%%DATADIR%%/impulses_factory/Spaces/Mimer/Mimer 2.flac
+%%DATADIR%%/impulses_factory/Spaces/Mimer/Mimer 3.flac
+%%DATADIR%%/impulses_factory/Spaces/Mimer/Mimer 4.flac
+%%DATADIR%%/impulses_factory/Spaces/Promenadi/Promenadi Cardioid Far.flac
+%%DATADIR%%/impulses_factory/Spaces/Promenadi/Promenadi Cardioid Near.flac
+%%DATADIR%%/impulses_factory/Spaces/Promenadi/Promenadi Omni Far.flac
+%%DATADIR%%/impulses_factory/Spaces/Promenadi/Promenadi Omni Near.flac
+%%DATADIR%%/impulses_factory/Spaces/Promenadi/Promenadi Stage.flac
+%%DATADIR%%/impulses_factory/Spaces/Teufelsberg/Teufelsberg 1.flac
+%%DATADIR%%/impulses_factory/Spaces/Teufelsberg/Teufelsberg 2.flac
+%%DATADIR%%/impulses_factory/Spaces/Teufelsberg/Teufelsberg 3.flac
+%%DATADIR%%/impulses_factory/Spaces/Teufelsberg/Teufelsberg 4.flac
+%%DATADIR%%/impulses_factory/Spaces/Teufelsberg/Teufelsberg 5.flac
+%%DATADIR%%/impulses_factory/Spaces/Teufelsberg/Teufelsberg 6.flac
 %%DATADIR%%/modulator_presets/Envelope/1 Bar Fade In.modpreset
 %%DATADIR%%/modulator_presets/Envelope/16th Note Delay.modpreset
 %%DATADIR%%/modulator_presets/Envelope/4th Note Delay.modpreset
 %%DATADIR%%/modulator_presets/Envelope/8th Note Delay.modpreset
 %%DATADIR%%/modulator_presets/Envelope/Basic ADSR.modpreset
-%%DATADIR%%/modulator_presets/Formula/8x Noise.modpreset
-%%DATADIR%%/modulator_presets/Formula/8x S&H.modpreset
-%%DATADIR%%/modulator_presets/Formula/8x Saw.modpreset
-%%DATADIR%%/modulator_presets/Formula/8x Sine.modpreset
-%%DATADIR%%/modulator_presets/Formula/8x Square.modpreset
-%%DATADIR%%/modulator_presets/Formula/8x Triangle.modpreset
-%%DATADIR%%/modulator_presets/Formula/Lorenz Attractor.modpreset
+%%DATADIR%%/modulator_presets/Formula/Generator/Bitwise XOR Phasor.modpreset
+%%DATADIR%%/modulator_presets/Formula/Generator/Bitwise XOR Sine.modpreset
+%%DATADIR%%/modulator_presets/Formula/Generator/DAHDSR Envelope.modpreset
+%%DATADIR%%/modulator_presets/Formula/Generator/Double Pendulum.modpreset
+%%DATADIR%%/modulator_presets/Formula/Generator/Logistic Map.modpreset
+%%DATADIR%%/modulator_presets/Formula/Generator/Lorenz Attractor A.modpreset
+%%DATADIR%%/modulator_presets/Formula/Generator/Lorenz Attractor B.modpreset
+%%DATADIR%%/modulator_presets/Formula/Generator/Mandelbrot Orbit.modpreset
+%%DATADIR%%/modulator_presets/Formula/Random/Burst Retrigger.modpreset
+%%DATADIR%%/modulator_presets/Formula/Random/Random Spread.modpreset
+%%DATADIR%%/modulator_presets/Formula/Random/Random Value.modpreset
+%%DATADIR%%/modulator_presets/Formula/Random/Random Walk.modpreset
+%%DATADIR%%/modulator_presets/Formula/Sequencer/Euclidean Rhythm.modpreset
+%%DATADIR%%/modulator_presets/Formula/Sequencer/Modulo.modpreset
+%%DATADIR%%/modulator_presets/Formula/Sequencer/Turing Sequencer.modpreset
+%%DATADIR%%/modulator_presets/Formula/Utility/Delay.modpreset
+%%DATADIR%%/modulator_presets/Formula/Utility/Key Range.modpreset
+%%DATADIR%%/modulator_presets/Formula/Utility/Lag Processor.modpreset
+%%DATADIR%%/modulator_presets/Formula/Utility/Quantizer.modpreset
+%%DATADIR%%/modulator_presets/Formula/Utility/Sample&Hold.modpreset
+%%DATADIR%%/modulator_presets/Formula/Utility/Slew Limiter.modpreset
+%%DATADIR%%/modulator_presets/Formula/Utility/Velocity Curve.modpreset
+%%DATADIR%%/modulator_presets/Formula/Utility/Voice Panner.modpreset
+%%DATADIR%%/modulator_presets/Formula/Utility/Voice Spread.modpreset
+%%DATADIR%%/modulator_presets/Formula/Waveforms/16x Noise.modpreset
+%%DATADIR%%/modulator_presets/Formula/Waveforms/16x S&H.modpreset
+%%DATADIR%%/modulator_presets/Formula/Waveforms/16x Saw.modpreset
+%%DATADIR%%/modulator_presets/Formula/Waveforms/16x Sine.modpreset
+%%DATADIR%%/modulator_presets/Formula/Waveforms/16x Square.modpreset
+%%DATADIR%%/modulator_presets/Formula/Waveforms/16x Triangle.modpreset
+%%DATADIR%%/modulator_presets/Formula/Waveforms/2-Op FM.modpreset
+%%DATADIR%%/modulator_presets/Formula/Waveforms/Stepped Saw.modpreset
+%%DATADIR%%/modulator_presets/Formula/Waveforms/Stepped Sine.modpreset
+%%DATADIR%%/modulator_presets/Formula/Waveforms/Stepped Triangle.modpreset
+%%DATADIR%%/modulator_presets/Formula/Waveforms/Tri-state PWM.modpreset
 %%DATADIR%%/modulator_presets/LFO/8th Note S&H.modpreset
 %%DATADIR%%/modulator_presets/LFO/Delayed Vibrato.modpreset
 %%DATADIR%%/modulator_presets/LFO/Noise.modpreset
@@ -412,7 +935,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/A.Liv/Basses/Seek And Ye Shall Find.fxp
 %%DATADIR%%/patches_3rdparty/A.Liv/Basses/Sqweird.fxp
 %%DATADIR%%/patches_3rdparty/A.Liv/Basses/Sub Wrap Example.fxp
-%%DATADIR%%/patches_3rdparty/A.Liv/Keys/ Grant Me....fxp
+%%DATADIR%%/patches_3rdparty/A.Liv/Keys/Grant Me....fxp
 %%DATADIR%%/patches_3rdparty/A.Liv/Keys/I See I Saw.fxp
 %%DATADIR%%/patches_3rdparty/A.Liv/Keys/July.fxp
 %%DATADIR%%/patches_3rdparty/A.Liv/Keys/March.fxp
@@ -424,6 +947,52 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/A.Liv/Plucks/Cute 2.fxp
 %%DATADIR%%/patches_3rdparty/A.Liv/Plucks/Cute 3.fxp
 %%DATADIR%%/patches_3rdparty/A.Liv/Plucks/Taped Plucks.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Basses/Double Bass.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Basses/Electric Bass.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Bells/Chime Bell.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Brass/Euphonium Ensemble.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Brass/Euphonium.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Brass/Flugelhorn Ensemble.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Brass/Flugelhorn.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Brass/French Horn Ensemble.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Brass/French Horn.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Brass/Trombone Ensemble.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Brass/Trombone.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Brass/Trumpet Ensemble.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Brass/Trumpet.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Brass/Tuba Ensemble.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Brass/Tuba.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Drums/Brush Snare.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Drums/Crash.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Drums/Hi-Hat.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Drums/Kick Drum.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Drums/Reverse Cymbal.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Drums/Ride.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Drums/Snare Drum.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Drums/Tom.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Drums/Wood Percussion.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Guitars/Acoustic Guitar.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Guitars/Bright Steel String.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Guitars/Distortion Velo.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Guitars/Electric Guitar.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Guitars/Muted Electric Guitar.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Guitars/Steel String Guitar.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Keys/Accordion Lead.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Keys/Acoordion Basses.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Keys/Grand Piano.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Keys/Soft Piano.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Keys/Upright Piano.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Pads/Winter Breath.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Strings/Harp.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Strings/Lo-Fi Strings.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Strings/Pizzicato Strings.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Strings/String Section.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Vox/Otamatone.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Winds/Alto Sax MW+AT.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Winds/Alto Sax.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Winds/Lyrical Flute.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Winds/Soprano Sax.fxp
+%%DATADIR%%/patches_3rdparty/Aleksey Zhehanov/Winds/Subtractive Flute.fxp
 %%DATADIR%%/patches_3rdparty/Altenberg/Basses/Aggressive.fxp
 %%DATADIR%%/patches_3rdparty/Altenberg/Basses/Ancient FM.fxp
 %%DATADIR%%/patches_3rdparty/Altenberg/Basses/Ayay.fxp
@@ -502,6 +1071,53 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/Argitoth/Winds/Asian Flute.fxp
 %%DATADIR%%/patches_3rdparty/Argitoth/Winds/Block.fxp
 %%DATADIR%%/patches_3rdparty/Argitoth/Winds/Recorder.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Bells/Bad Bell.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Bells/Belle Bell.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/FX/Damnation.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/FX/Der Todesklang.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/FX/Harsh.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/FX/Metal Drops.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/FX/Nice, Are We.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/FX/Slammers.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/FX/Unsettler.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Keys/Grown-Up 1.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Keys/Grown-Up 2.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Leads/Complex Drone.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Leads/Simple Drone.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Pads/Almost Hoover.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Pads/Cerebral Implant.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Pads/Clouds Glow.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Pads/Dark Envelope.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Pads/Early Electronic 1.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Pads/Empty Spaces.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Percussion/Metal Wires 1.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Percussion/Metal Wires 2.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Polysynths/Distortia.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Polysynths/Early Electronic 3.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Polysynths/Evilved Evol.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Polysynths/V. K. 5.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Big 'Un 1.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Big 'Un 2.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Binaural 1.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Binaural 2.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Chunk.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Clarity On MW.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Early Electronic 2.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Intermittent.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Iron Towers.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Metal Flutter.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Metal Staircase 1.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Metal Staircase 2.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/R3dvc3D.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Revilbed.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/S. L. Udge.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Slo 'Un 1.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Slo 'Un 2.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Slo Mo.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Stumblah.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Too Broken.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Textures/Wasp Box.fxp
+%%DATADIR%%/patches_3rdparty/Black-Sided Sun/Vocals/Robo Tenor.fxp
 %%DATADIR%%/patches_3rdparty/Bluelight/Basses/Bass 1.fxp
 %%DATADIR%%/patches_3rdparty/Bluelight/Basses/Bass 10.fxp
 %%DATADIR%%/patches_3rdparty/Bluelight/Basses/Bass 11.fxp
@@ -599,7 +1215,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/Bluelight/Winds/Bamboo.fxp
 %%DATADIR%%/patches_3rdparty/Bluelight/Winds/Basson.fxp
 %%DATADIR%%/patches_3rdparty/Bluelight/Winds/Recorder.fxp
-%%DATADIR%%/patches_3rdparty/Cybersoda/Basses/Acid Bassline 1 .fxp
+%%DATADIR%%/patches_3rdparty/Cybersoda/Basses/Acid Bassline 1.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/Basses/Acid Bassline 2.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/Basses/Badass.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/Basses/Emulation.fxp
@@ -653,7 +1269,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/Cybersoda/FX/Evening On Pluto.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/FX/Ominus Drown.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/FX/Plasma Gun.fxp
-%%DATADIR%%/patches_3rdparty/Cybersoda/FX/Prowler, The Little Friendly Elephant .fxp
+%%DATADIR%%/patches_3rdparty/Cybersoda/FX/Prowler, The Little Friendly Elephant.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/FX/Siren.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/FX/Stormy Weather.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/FX/Sub Drop.fxp
@@ -661,7 +1277,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/Cybersoda/FX/Top Ten Voices In My Head.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/FX/Vinyl Noise 1.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/FX/Vinyl Noise 2.fxp
-%%DATADIR%%/patches_3rdparty/Cybersoda/FX/Vinyl Noise 3 .fxp
+%%DATADIR%%/patches_3rdparty/Cybersoda/FX/Vinyl Noise 3.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/Keys/Daisy.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/Keys/Dizzy.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/Keys/Fake Bell.fxp
@@ -687,7 +1303,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/Cybersoda/Pads/Sparkle Mountain.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/Pads/Strings.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/Pads/Sussy Baka Pad.fxp
-%%DATADIR%%/patches_3rdparty/Cybersoda/Pads/Utopia .fxp
+%%DATADIR%%/patches_3rdparty/Cybersoda/Pads/Utopia.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/Winds/Bubbly Flute.fxp
 %%DATADIR%%/patches_3rdparty/Cybersoda/Winds/Saxophone Emulation.fxp
 %%DATADIR%%/patches_3rdparty/Damon Armani/Arps/Cinematic Arp.fxp
@@ -708,7 +1324,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/Damon Armani/Basses/Disto Bass.fxp
 %%DATADIR%%/patches_3rdparty/Damon Armani/Basses/Dubstep.fxp
 %%DATADIR%%/patches_3rdparty/Damon Armani/Basses/FX Bass.fxp
-%%DATADIR%%/patches_3rdparty/Damon Armani/Basses/Fast & Furious .fxp
+%%DATADIR%%/patches_3rdparty/Damon Armani/Basses/Fast & Furious.fxp
 %%DATADIR%%/patches_3rdparty/Damon Armani/Basses/Ho Ho.fxp
 %%DATADIR%%/patches_3rdparty/Damon Armani/Basses/House Fly.fxp
 %%DATADIR%%/patches_3rdparty/Damon Armani/Basses/Little Finger.fxp
@@ -867,7 +1483,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/Dan Maurer/Rhythms/Tinker Toys.fxp
 %%DATADIR%%/patches_3rdparty/Dan Maurer/Rhythms/Twelve Step Layer.fxp
 %%DATADIR%%/patches_3rdparty/Dan Maurer/Rhythms/Two Bit.fxp
-%%DATADIR%%/patches_3rdparty/Dan Maurer/Rhythms/What's Your Vector, Victor .fxp
+%%DATADIR%%/patches_3rdparty/Dan Maurer/Rhythms/What's Your Vector, Victor.fxp
 %%DATADIR%%/patches_3rdparty/Dan Maurer/Sequences/Bass & Rhythm 1.fxp
 %%DATADIR%%/patches_3rdparty/Dan Maurer/Sequences/Bass & Rhythm 2.fxp
 %%DATADIR%%/patches_3rdparty/Dan Maurer/Sequences/Carolina Reaper.fxp
@@ -1044,6 +1660,141 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/Emu/Synths/Piercing Trumpet Morph.fxp
 %%DATADIR%%/patches_3rdparty/Emu/Synths/Strange Declarations.fxp
 %%DATADIR%%/patches_3rdparty/Emu/Synths/Wonky Game Pad.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Ambiance/Blade.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Ambiance/Brutus.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Ambiance/Dad.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Ambiance/Isolation.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/3x101.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Big Car.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Big Saw.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Fat Growl.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Hook FM.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Infra Threat.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Jigsaw.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Low Key Funky.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Mawg.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Moogy Reese.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Never Settle.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Precision Bass.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Resurrection.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Risible.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Sharmall.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Slapalog.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Sub.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Trance.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Basses/Voco.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Brass/Abyss.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Brass/Barbrass.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Brass/Batbrass.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Brass/Brass Yourself.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Brass/Brasscore.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Brass/Morphing.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Brass/Swumpet.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/FX/Carton.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/FX/Dystopia.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Artificial.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Awaken.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Chimes.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Churchy.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Democe.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Dirty House.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Dub.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Family Piano.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Glass Of Speech.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Ham World.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Hammorgan.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Harpsi Tech.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Life.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Magic Whistle.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Neuro Beat.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Phobos.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Pixel.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Prof Horm.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Quirkey.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Sand Storm.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Surgitzer.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Trident.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Underworld.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Keys/Woaaaa.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Aerodynamics.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Augmented.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Basic Acid.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Basic Saw.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Basic Square.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Basic Triangle.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Daft.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/F-Lead.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Fortune Chip.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Grizz Lead.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Multi Scraw.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Naoua.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Sand.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Single Space Turtle.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Stupid Voice.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Surgical Love.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Leads/Uneasynth.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Atlan.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Atom.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Carbon.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Cold Arrival.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Deep Abyss.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Dreaming Blades.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Dreamy.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Elements.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Eyes Of The Tiger.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Lazy.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Long Story Long.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Man Research.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Ophicle.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Orion.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Smoonk.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Whales.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Winter Woody.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Pads/Zeus.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Plucks/Alone In The Jungle.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Plucks/Beauty.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Plucks/Belleditary.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Plucks/Bongo Rub.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Plucks/Bright.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Plucks/Dirty Case.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Plucks/Game Off.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Plucks/Glockarama.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Plucks/Hard Tropic.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Plucks/Reindeer.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Plucks/Ring A Bell.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Plucks/Weird Church.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Plucks/XyloFoM.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Sequences/Arpinsky.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Sequences/Kicks 'n' Hats.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Sequences/Laser Hats.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Sequences/Lo-Fi.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Sequences/My Big Jersey.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Sequences/Outer Space.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Sequences/Starlane.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Sequences/Supernova.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Sequences/Temple Of Synths.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/Akoustik.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/Ari Acoustic.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/Cello From Beyond.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/County.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/Ficelle.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/Gib's Solid Guitar.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/Huge Epic.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/Lost Cello.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/Mr Cloche.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/Physy Cello.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/Physy Contrabass.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/Physy Viola.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/Physy Violin.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/Rock.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/Strynth.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Strings/Synfinite Strings.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Winds/Endemik.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Winds/Fil Flute Recorder.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Winds/Pulp.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Winds/Saxophonk.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Winds/Scottish.fxp
+%%DATADIR%%/patches_3rdparty/Exquis MPE/Winds/Shakuhachi.fxp
 %%DATADIR%%/patches_3rdparty/Giana Brotherz/Basses/Black Swarm.fxp
 %%DATADIR%%/patches_3rdparty/Giana Brotherz/Basses/Dark Notch.fxp
 %%DATADIR%%/patches_3rdparty/Giana Brotherz/Basses/Dark Trancer.fxp
@@ -1490,7 +2241,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/Jacky Ligon/Mallets/Cymbell 2.fxp
 %%DATADIR%%/patches_3rdparty/Jacky Ligon/Mallets/Golden Mallets.fxp
 %%DATADIR%%/patches_3rdparty/Jacky Ligon/Mallets/Lithovibes.fxp
-%%DATADIR%%/patches_3rdparty/Jacky Ligon/Mallets/Square Metallophone .fxp
+%%DATADIR%%/patches_3rdparty/Jacky Ligon/Mallets/Square Metallophone.fxp
 %%DATADIR%%/patches_3rdparty/Jacky Ligon/Mallets/Toy Piano.fxp
 %%DATADIR%%/patches_3rdparty/Jacky Ligon/Modelled/Bowed Psaltery.fxp
 %%DATADIR%%/patches_3rdparty/Jacky Ligon/Modelled/Clavichord.fxp
@@ -1607,10 +2358,12 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/John Valentine/Basses/Distorted Power Bass Guitar.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Basses/Guitarp Slap Bass.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Basses/Power Buzz.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Basses/Slap Bass Guitar.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Basses/Speaking Synth Bass.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Basses/Sweet Bass Guitar.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Brass/French Horn.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Brass/Orchestral Brass.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Brass/Trombone.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Brass/Trumpet.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/FX/Cavern Water Drips.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/FX/Cicada Forest.fxp
@@ -1623,36 +2376,54 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/John Valentine/FX/Low-Passing Jet Airplane Flyby.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/FX/Mission Control Space Radio.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/FX/Pebble Beach Breaking Ocean Waves And Cave.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/FX/Piezo Pips.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/FX/Windy Trees Environment.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Guitars/Distorted Electric Guitar.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Guitars/Distorted Power Bass Guitar.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Guitars/Muted Electric Guitar Licks.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Guitars/Nylon Acoustic Guitar.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Guitars/Nylon Acoustic Rhythm Guitar.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Guitars/Steel Acoustic Guitar.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Keys/Amethyst Empathy.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Keys/Axel's Sharp Atmosphere.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Keys/Dexie Swirly E-Piano.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Keys/Dreams Are Made Of.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Keys/FM E-Piano Four High.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Keys/FM Square Glassy Boops.fxp
-%%DATADIR%%/patches_3rdparty/John Valentine/Keys/Grand Piano.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Keys/Grand Piano 1.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Keys/Grand Piano 2.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Keys/Grand Piano 3.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Keys/Harpsichord.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Keys/Pipe Organ Flutes & Reeds.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Keys/Pipe Organ Trumpet Pedal.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Keys/Rhythm Synth.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Keys/Valen Tines E-Piano.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Leads/Axel's Brassy Lead.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Leads/Crockett's Plucked Lead.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Leads/Laser Harp.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Leads/Synced Synth Solo Lead.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Pads/70s Fizzy String.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Pads/Axel's Brassy Pad.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Pads/Resonant String Ensemble.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Pads/Sweeping Distorted Pad.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Axel's Synth Claps.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Bongo.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Claves (Sticks).fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Cowbell.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Cymbal Tap.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Handbells.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Hi Hats Brushed.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Hi Hats Hard.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Noisy Synth Kick.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Orchestral Bass Drum.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Pop Clap.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Punchy Clappy Snare.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Rainmaker.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Reverse Cymbal Rush.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Snare Tom 1.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Snare Tom 2.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Taiko Drum.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Tambourine.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Timpani.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Percussion/Tongue Drum.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Plucks/Guitarp.fxp
@@ -1660,9 +2431,14 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/John Valentine/Sequences/Crockett's Seq Filter Bass.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Strings/Dexie String Mix Pad.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Strings/Light Hammered Dulcimer.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Strings/Orchestral Harp For Runs.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Strings/Pizzicato.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Strings/Solo Violin.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Strings/String Cello.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Strings/String Contrabass.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Strings/Violin Section.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Voices/Breath Not Taken Away.fxp
+%%DATADIR%%/patches_3rdparty/John Valentine/Voices/Breathy Ooh.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Voices/Voice Bass.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Voices/Voice Breath Huh.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Voices/Voice Soprano 1.fxp
@@ -1675,26 +2451,26 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/John Valentine/Winds/Oboe.fxp
 %%DATADIR%%/patches_3rdparty/John Valentine/Winds/Recorder.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Audio In/Favorite Sidechainer.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Bass/Acid Funk Bass.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Bass/Asym Bass.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Bass/Big Fat Combinator Bass.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Bass/Character Bass.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Bass/Fresh FM Bass.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Bass/From Subs To Reeses & Back Again.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Bass/Indie Dance Saw Bass.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Bass/Modern, Dirty & Fat.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Bass/OJD Bass.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Bass/Peachfuzz Bass.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Bass/The Flat Eric Fan Club Has Its Perks.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Bass/This Resonates With Me Deeply.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Bass/Very Versitile Bass.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Bass/Wet Donk Scribbles.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/Acid Funk Bass.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/Asym Bass.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/Big Fat Combinator Bass.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/Character Bass.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/Classic Organ Bass + Bonus Organ.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/Everybody Needs A 303, Really.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/Fresh FM Bass.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/From Subs To Reeses & Back Again.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/Indie Dance Saw Bass.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/Modern, Dirty & Fat.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/Moogaroo.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/OJD Bass.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/Organ Hits Bass.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/Peachfuzz Bass.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/The Beaches Of Bass Island 5.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/The Flat Eric Fan Club Has Its Perks.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/This Resonates With Me Deeply.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/Very Versatile Bass.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/Wavetable FM Slapper.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Basses/Wet Donk Scribbles.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Bells/Bell Labs.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/FX/8 Measure Noise & Comb Sweep.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/FX/Dissociating In An Abandoned Mall.fxp
@@ -1707,9 +2483,9 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Keys/Cracks In The Sky.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Keys/Electro Steel Drum.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Keys/Fascinated With SK Brass.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Keys/Its $25 But You Gotta Haul It.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Keys/It's $25 But You Gotta Haul It.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Keys/Japanese Suitcase.fxp
-%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Keys/Let's Start With An Accordian.fxp
+%%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Keys/Let's Start With An Accordion.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Keys/New Wave Wordy.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Keys/So Wavey.fxp
 %%DATADIR%%/patches_3rdparty/Kinsey Dulcet/Keys/Solo String DX Stack.fxp
@@ -1866,7 +2642,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/LinnStrument MPE/Brass/French Horn Blip.fxp
 %%DATADIR%%/patches_3rdparty/LinnStrument MPE/Brass/Miles Trumpet.fxp
 %%DATADIR%%/patches_3rdparty/LinnStrument MPE/Brass/Sad Subway Horn.fxp
-%%DATADIR%%/patches_3rdparty/LinnStrument MPE/Brass/Soft FM horn.fxp
+%%DATADIR%%/patches_3rdparty/LinnStrument MPE/Brass/Soft FM Horn.fxp
 %%DATADIR%%/patches_3rdparty/LinnStrument MPE/Brass/Vintage Demonic Brass Ensemble.fxp
 %%DATADIR%%/patches_3rdparty/LinnStrument MPE/Guitars/Feedback Guitar.fxp
 %%DATADIR%%/patches_3rdparty/LinnStrument MPE/Guitars/LP Bridge + Chorus.fxp
@@ -1922,6 +2698,201 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/LinnStrument MPE/Winds/Hollow Wind Tube.fxp
 %%DATADIR%%/patches_3rdparty/LinnStrument MPE/Winds/Moon Flute.fxp
 %%DATADIR%%/patches_3rdparty/LinnStrument MPE/Winds/Ocarina.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/303.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/808 Bass A.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/808 Bass B.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/808 Bass C.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Angry Wub.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Another Dubstep Thingy.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Bass Sequence.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Colossal Squid.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Dirty Bass.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Dub Wub.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Dubstep 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Dubstep 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Dubstep Thingy.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/FM Bass A.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/FM Bass B.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Funky Analog Bass.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Ghoul.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Growl.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Heavy Bass 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Heavy Bass 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Honey Bass.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Moogy Bass.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Neurobass 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Neurobass 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Noisy 808.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Phonk Bass.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Pluck Bass.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Real Bass.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Reese 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Reese 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Roller.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Sand Bass.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Sexy FM.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Sine Reese.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Siney Bass.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Sub 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Sub 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Triangle Sub.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Upright Bass.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Weird Bass.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Weird Reese.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Wide Short Bass 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Wide Short Bass 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bass/Wub.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bells/8-Bit Bell.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bells/Distorted Ethereal Bell.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bells/Glock Bells.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bells/Ice Bells.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bells/Synthy Bell 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Bells/Synthy Bell 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Brass/8-Bit Trumpet.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Brass/Analog Synth Brass 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Brass/Analog Synth Brass 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Brass/Brass Ensemble.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Brass/Brass Synth.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Brass/Brassy Pad.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Brass/French Horn.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Brass/Horn Section.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Brass/Synth Trumpet.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Brass/Synthy Brass.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Brass/Trombone Section.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Brass/Trumpet.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/8-Bit Drums.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/808 Closed Hat.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/808 Open Hat.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/808 Ride.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Acoustic Kick.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Big Drum.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/China Cymbal 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/China Cymbal 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Closed Hat.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Dubstep Kick.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Hard Hip Hop Kick 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Hard Hip Hop Kick 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Hard Kick.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Heavy Snare 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Heavy Snare 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Hip-Hop Clap.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Kick 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Kick 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Metal Kick.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Open Hat Trashy.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Open Hat.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Phonk Cowbell.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Realistic Closed Hat.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Ride Bell.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Snare.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Synthy Ride Cymbal.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Drums/Trashy Crash Cymbal.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/FX/Bottle Hit.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/FX/Eww Gross.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/FX/Laser 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/FX/Laser 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/FX/Metal Clangy.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/FX/Motorcycle.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/FX/Riddim Siren.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/FX/Riser.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/FX/Sounds Like B B B B.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/FX/Weird Dubstep.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/FX/Whub.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/FX/Wind.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/FX/Wuwuwuwuw.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/FX/Yuh.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Guitars/8-Bit Guitar.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Guitars/Shitar.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Guitars/Synth Koto Thing.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Keys/8-bit Harpsichord.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Keys/Funky Keys.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Keys/Mark I.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Keys/Mark II A.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Keys/Mark II B.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Keys/Mark II C.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Keys/Music Box.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Keys/Old Upright.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Keys/Studio Grand 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Keys/Studio Grand 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Keys/Synth Clavinet.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Keys/Tines 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Keys/Tines 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Keys/Totally Not Piano 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Keys/Totally Not Piano 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Annoying Lead.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Cardboard Box.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Distorted Lead.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Distorted Sine Lead.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Doorstop.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Hardstyle Lead 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Hardstyle Lead 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/If 808 Was A Lead.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Leady.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Noise Saw.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Ooooo.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Robotic Cry.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Rock Lead.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/San Holo Lead.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Saw Lead 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Saw Lead 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Simple Noise&Square.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Sync Lead.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Vintage Lead.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Leads/Whistler.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Mallets/Fake Reverb.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Mallets/Hand Pan.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Mallets/Ice Marimba.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Mallets/Marimba 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Mallets/Marimba 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Mallets/Telephone Xylophone.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Mallets/Xylo Thing.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Mallets/Xylo.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Organs/8-Bit Organ.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Organs/Church Organ.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Organs/Nighttime Air.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Organs/Organ 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Organs/Organ 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Organs/Organ Lead.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Organs/Steamy.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Pads/Choir Pad.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Pads/Pad Thing.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Pads/Pink Pad.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Pads/Talking Pad.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Pads/Vocal Pad.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Pads/Warm Pad.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Plucks/Another Pluck.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Plucks/Lo-Fi Pluck.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Plucks/Supersaw Pluck.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Plucks/Tiny Pluck.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Polysynths/70s Rock Synth.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Polysynths/Granular Supersaw.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Polysynths/Lo-Fi Saw Thing.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Polysynths/Noise Saw.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Polysynths/Supersaw.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Polysynths/Synth Keys.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Rhythms/8th Note Hits.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Rhythms/Bass Sequence.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Rhythms/Wee Menu Beat.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Soundscapes/Analog Alien Desert.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Soundscapes/Tentacles.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Strings/8-Bit Strings.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Strings/Cello Long.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Strings/Cello Section.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Strings/Mellotron Violins.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Strings/Synth Strings.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Strings/Violin Section.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Voices/8-Bit Choir.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Voices/Bad Choir 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Voices/Bad Choir 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Voices/Lo-Fi Synth Voice.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Voices/Vocal-like Thing.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Woodwinds/8-Bit Flutes.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Woodwinds/Recorder.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Woodwinds/Sax Solo.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Woodwinds/Sine Saxophone.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Woodwinds/Synth Sax 1.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Woodwinds/Synth Sax 2.fxp
+%%DATADIR%%/patches_3rdparty/Lopyt/Woodwinds/Woody.fxp
 %%DATADIR%%/patches_3rdparty/Luna/Atmospheres/Alias Digital Atmosphere.fxp
 %%DATADIR%%/patches_3rdparty/Luna/Atmospheres/Alias Glass Voice 1.fxp
 %%DATADIR%%/patches_3rdparty/Luna/Atmospheres/Alias Glass Voice 2.fxp
@@ -2357,7 +3328,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/Rozzer/Leads/Fast Fingers.fxp
 %%DATADIR%%/patches_3rdparty/Rozzer/Leads/He Never Lost His Hardcore.fxp
 %%DATADIR%%/patches_3rdparty/Rozzer/Leads/Prog Rock Octave Lead.fxp
-%%DATADIR%%/patches_3rdparty/Rozzer/Leads/Tuff Enough .fxp
+%%DATADIR%%/patches_3rdparty/Rozzer/Leads/Tuff Enough.fxp
 %%DATADIR%%/patches_3rdparty/Rozzer/Leads/Unisono MW AT.fxp
 %%DATADIR%%/patches_3rdparty/Rozzer/Pads/Super Thick Strings.fxp
 %%DATADIR%%/patches_3rdparty/Rozzer/Pads/Symphonic Strings.fxp
@@ -2413,7 +3384,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/Slowboat/Drums/Kick Analog 2.fxp
 %%DATADIR%%/patches_3rdparty/Slowboat/Drums/Kick Analog 3.fxp
 %%DATADIR%%/patches_3rdparty/Slowboat/Drums/Kick Thumper.fxp
-%%DATADIR%%/patches_3rdparty/Slowboat/Drums/Kick Variety .fxp
+%%DATADIR%%/patches_3rdparty/Slowboat/Drums/Kick Variety.fxp
 %%DATADIR%%/patches_3rdparty/Slowboat/Drums/Shakers.fxp
 %%DATADIR%%/patches_3rdparty/Slowboat/Drums/Snare 1.fxp
 %%DATADIR%%/patches_3rdparty/Slowboat/Drums/Snare 2.fxp
@@ -2451,7 +3422,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/Slowboat/Keys/Holiday Chords.fxp
 %%DATADIR%%/patches_3rdparty/Slowboat/Keys/Quick Steel Drum.fxp
 %%DATADIR%%/patches_3rdparty/Slowboat/Keys/Understated.fxp
-%%DATADIR%%/patches_3rdparty/Slowboat/Leads/Clouds Ana Lead .fxp
+%%DATADIR%%/patches_3rdparty/Slowboat/Leads/Clouds Ana Lead.fxp
 %%DATADIR%%/patches_3rdparty/Slowboat/Leads/Grindy.fxp
 %%DATADIR%%/patches_3rdparty/Slowboat/Leads/Lost Lead.fxp
 %%DATADIR%%/patches_3rdparty/Slowboat/Leads/Machining.fxp
@@ -2461,7 +3432,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/Slowboat/Mallets/Kalimba.fxp
 %%DATADIR%%/patches_3rdparty/Slowboat/Mallets/Mallet Finally! 1.fxp
 %%DATADIR%%/patches_3rdparty/Slowboat/Mallets/Mallet Finally! 2.fxp
-%%DATADIR%%/patches_3rdparty/Slowboat/Pads/Choir Space .fxp
+%%DATADIR%%/patches_3rdparty/Slowboat/Pads/Choir Space.fxp
 %%DATADIR%%/patches_3rdparty/Slowboat/Pads/Deep Space.fxp
 %%DATADIR%%/patches_3rdparty/Slowboat/Pads/Retro Smooth.fxp
 %%DATADIR%%/patches_3rdparty/Slowboat/Pads/Super Swell.fxp
@@ -2774,6 +3745,109 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_3rdparty/Zoozither/Vox/Munchkin 3.fxp
 %%DATADIR%%/patches_3rdparty/Zoozither/Vox/Release Me.fxp
 %%DATADIR%%/patches_3rdparty/Zoozither/Vox/Whisper.fxp
+%%DATADIR%%/patches_3rdparty/qb/Ambiances/Rushing Wind.fxp
+%%DATADIR%%/patches_3rdparty/qb/Ambiances/Seashore.fxp
+%%DATADIR%%/patches_3rdparty/qb/Ambiances/Summer Rain 1.fxp
+%%DATADIR%%/patches_3rdparty/qb/Ambiances/Summer Rain 2.fxp
+%%DATADIR%%/patches_3rdparty/qb/Ambiances/Wind Tuned.fxp
+%%DATADIR%%/patches_3rdparty/qb/Atmospheres/Bubbles & Organ 1.fxp
+%%DATADIR%%/patches_3rdparty/qb/Atmospheres/Bubbles & Organ 2.fxp
+%%DATADIR%%/patches_3rdparty/qb/Atmospheres/Shimmering & Space Choir 1.fxp
+%%DATADIR%%/patches_3rdparty/qb/Atmospheres/Shimmering & Space Choir 2.fxp
+%%DATADIR%%/patches_3rdparty/qb/Atmospheres/Space Organ Buzz.fxp
+%%DATADIR%%/patches_3rdparty/qb/Atmospheres/Sweep Noisy Glitter.fxp
+%%DATADIR%%/patches_3rdparty/qb/Atmospheres/Tuned Resonance Harmonics.fxp
+%%DATADIR%%/patches_3rdparty/qb/Atmospheres/Very High Shimmer.fxp
+%%DATADIR%%/patches_3rdparty/qb/Atmospheres/Wiggle Wiggle Wiggle.fxp
+%%DATADIR%%/patches_3rdparty/qb/Basses/Buzz Bass.fxp
+%%DATADIR%%/patches_3rdparty/qb/Basses/Filter Envelope Drone.fxp
+%%DATADIR%%/patches_3rdparty/qb/Basses/Hard Attack Soft Bass.fxp
+%%DATADIR%%/patches_3rdparty/qb/Basses/Heavy Sub Sine.fxp
+%%DATADIR%%/patches_3rdparty/qb/Basses/Steady Saw Bass.fxp
+%%DATADIR%%/patches_3rdparty/qb/Basses/Supersaw Bass.fxp
+%%DATADIR%%/patches_3rdparty/qb/Bells/Deep Bell Impact.fxp
+%%DATADIR%%/patches_3rdparty/qb/Bells/Glitters.fxp
+%%DATADIR%%/patches_3rdparty/qb/Bells/Hard Transient Bell.fxp
+%%DATADIR%%/patches_3rdparty/qb/Bells/Noisy High Bell.fxp
+%%DATADIR%%/patches_3rdparty/qb/Bells/Sparkles.fxp
+%%DATADIR%%/patches_3rdparty/qb/Bells/Tuned Resonance Bell.fxp
+%%DATADIR%%/patches_3rdparty/qb/Brass/Comfy Horns 1.fxp
+%%DATADIR%%/patches_3rdparty/qb/Brass/Comfy Horns 2.fxp
+%%DATADIR%%/patches_3rdparty/qb/Brass/Lo-Fi Horns.fxp
+%%DATADIR%%/patches_3rdparty/qb/Drums/Kick Hit.fxp
+%%DATADIR%%/patches_3rdparty/qb/Drums/Snare Tail.fxp
+%%DATADIR%%/patches_3rdparty/qb/Drums/Snare Transient.fxp
+%%DATADIR%%/patches_3rdparty/qb/FX/Night Bugs.fxp
+%%DATADIR%%/patches_3rdparty/qb/FX/Pasta Rain Very Weird.fxp
+%%DATADIR%%/patches_3rdparty/qb/FX/Sick Impact Hex Hit.fxp
+%%DATADIR%%/patches_3rdparty/qb/FX/Tremolo War.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/8-bit Vibrato Pads.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/80s Hard Keys 1.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/80s Hard Keys 2.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/80s Running Up That Hill.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/Accordion-ish.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/Battle Keys.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/Buzzy Day Van.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/Detuned Liminal Keys 1.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/Detuned Liminal Keys 2.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/Dirty Keys.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/Flutter Keys.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/Leady Keys.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/Liminal Keys Wet.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/Noise Supersaw.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/Soft Portamento.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/Soft Space Keys.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/Soft Vibrato Keys.fxp
+%%DATADIR%%/patches_3rdparty/qb/Keys/Squarish Low.fxp
+%%DATADIR%%/patches_3rdparty/qb/Leads/Alt Triangle 1.fxp
+%%DATADIR%%/patches_3rdparty/qb/Leads/Alt Triangle 2.fxp
+%%DATADIR%%/patches_3rdparty/qb/Leads/Arpeggio Transient.fxp
+%%DATADIR%%/patches_3rdparty/qb/Leads/Daft Beep.fxp
+%%DATADIR%%/patches_3rdparty/qb/Leads/Humming Transient.fxp
+%%DATADIR%%/patches_3rdparty/qb/Leads/Liminal Waters Lead.fxp
+%%DATADIR%%/patches_3rdparty/qb/Leads/Quick Portamento.fxp
+%%DATADIR%%/patches_3rdparty/qb/Leads/Weird Duck.fxp
+%%DATADIR%%/patches_3rdparty/qb/Organs/Analog Organ.fxp
+%%DATADIR%%/patches_3rdparty/qb/Organs/Belly Organ.fxp
+%%DATADIR%%/patches_3rdparty/qb/Organs/Comfy Organ.fxp
+%%DATADIR%%/patches_3rdparty/qb/Organs/Daft Saw Organ 1.fxp
+%%DATADIR%%/patches_3rdparty/qb/Organs/Daft Saw Organ 2.fxp
+%%DATADIR%%/patches_3rdparty/qb/Organs/Filter Sweep Organ.fxp
+%%DATADIR%%/patches_3rdparty/qb/Organs/Glitched Organ.fxp
+%%DATADIR%%/patches_3rdparty/qb/Organs/Liminal Organ.fxp
+%%DATADIR%%/patches_3rdparty/qb/Organs/Lost Signal.fxp
+%%DATADIR%%/patches_3rdparty/qb/Organs/Moogy Organ.fxp
+%%DATADIR%%/patches_3rdparty/qb/Organs/Sine Organ.fxp
+%%DATADIR%%/patches_3rdparty/qb/Pads/Ambient Sines.fxp
+%%DATADIR%%/patches_3rdparty/qb/Pads/Damaged FM.fxp
+%%DATADIR%%/patches_3rdparty/qb/Pads/Damaged Liminal.fxp
+%%DATADIR%%/patches_3rdparty/qb/Pads/Double Saw Pad+FX.fxp
+%%DATADIR%%/patches_3rdparty/qb/Pads/Kaos Pad.fxp
+%%DATADIR%%/patches_3rdparty/qb/Pads/Living Pad.fxp
+%%DATADIR%%/patches_3rdparty/qb/Pads/Muffled Air.fxp
+%%DATADIR%%/patches_3rdparty/qb/Pads/Sequenced Pad.fxp
+%%DATADIR%%/patches_3rdparty/qb/Pads/Slow Filter Tremolo Sweep.fxp
+%%DATADIR%%/patches_3rdparty/qb/Pads/Triangle Soft Pad.fxp
+%%DATADIR%%/patches_3rdparty/qb/Pads/Tuned Resonances Soothing.fxp
+%%DATADIR%%/patches_3rdparty/qb/Plucks/Comfy Koto.fxp
+%%DATADIR%%/patches_3rdparty/qb/Plucks/Pluck Fast Filter.fxp
+%%DATADIR%%/patches_3rdparty/qb/Plucks/Space Koto Buzz.fxp
+%%DATADIR%%/patches_3rdparty/qb/Plucks/Space Koto.fxp
+%%DATADIR%%/patches_3rdparty/qb/Plucks/Sustained Plucks.fxp
+%%DATADIR%%/patches_3rdparty/qb/Sequences/High Bugs.fxp
+%%DATADIR%%/patches_3rdparty/qb/Sequences/Is This Techno.fxp
+%%DATADIR%%/patches_3rdparty/qb/Sequences/More Wiggles.fxp
+%%DATADIR%%/patches_3rdparty/qb/Strings/Airy Strings.fxp
+%%DATADIR%%/patches_3rdparty/qb/Strings/Cello Staccatos.fxp
+%%DATADIR%%/patches_3rdparty/qb/Strings/Cello-ish.fxp
+%%DATADIR%%/patches_3rdparty/qb/Strings/Cello.fxp
+%%DATADIR%%/patches_3rdparty/qb/Strings/Distorted Cello.fxp
+%%DATADIR%%/patches_3rdparty/qb/Strings/FM Strings.fxp
+%%DATADIR%%/patches_3rdparty/qb/Strings/Sweet Pizz.fxp
+%%DATADIR%%/patches_3rdparty/qb/Voices/80s Choir.fxp
+%%DATADIR%%/patches_3rdparty/qb/Voices/Buzzy Choir.fxp
+%%DATADIR%%/patches_3rdparty/qb/Voices/Soft Ambient Choir.fxp
+%%DATADIR%%/patches_3rdparty/qb/Voices/Upper-ish Choir.fxp
 %%DATADIR%%/patches_factory/Basses/Attacky.fxp
 %%DATADIR%%/patches_factory/Basses/Bass 1.fxp
 %%DATADIR%%/patches_factory/Basses/Bass 2.fxp
@@ -2878,6 +3952,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_factory/FX/Spooky Fish.fxp
 %%DATADIR%%/patches_factory/FX/Unsettler.fxp
 %%DATADIR%%/patches_factory/FX/Vinyl.fxp
+%%DATADIR%%/patches_factory/FX/XG Stardust.fxp
 %%DATADIR%%/patches_factory/Keys/Artificial 1.fxp
 %%DATADIR%%/patches_factory/Keys/Artificial 2.fxp
 %%DATADIR%%/patches_factory/Keys/Church.fxp
@@ -3356,6 +4431,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_factory/Sequences/Phase 1.fxp
 %%DATADIR%%/patches_factory/Sequences/Phase 2.fxp
 %%DATADIR%%/patches_factory/Sequences/Retrig Me.fxp
+%%DATADIR%%/patches_factory/Sequences/Ripping Sequence.fxp
 %%DATADIR%%/patches_factory/Sequences/S&H Classic.fxp
 %%DATADIR%%/patches_factory/Sequences/Seq 1234.fxp
 %%DATADIR%%/patches_factory/Sequences/Sine Sequencer 1.fxp
@@ -3376,6 +4452,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_factory/Templates/Audio In Left Scene A + Right Scene B.fxp
 %%DATADIR%%/patches_factory/Templates/Audio In Mono Osc 1.fxp
 %%DATADIR%%/patches_factory/Templates/Audio In Stereo Osc 1.fxp
+%%DATADIR%%/patches_factory/Templates/Init Arpeggiator.fxp
 %%DATADIR%%/patches_factory/Templates/Init Duophonic.fxp
 %%DATADIR%%/patches_factory/Templates/Init Env Per Osc.fxp
 %%DATADIR%%/patches_factory/Templates/Init Experimental.fxp
@@ -3400,6 +4477,7 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/patches_factory/Tutorials/Formula Modulator/11 Example - Reich - Piano Phase.fxp
 %%DATADIR%%/patches_factory/Tutorials/Formula Modulator/12 A Slew Limiter.fxp
 %%DATADIR%%/patches_factory/Tutorials/Formula Modulator/13 Duophony.fxp
+%%DATADIR%%/patches_factory/Tutorials/Formula Modulator/14 Portamento Using The Shared Table.fxp
 %%DATADIR%%/patches_factory/Vocoder/Noise.fxp
 %%DATADIR%%/patches_factory/Vocoder/Pop.fxp
 %%DATADIR%%/patches_factory/Vocoder/Solo.fxp
@@ -3935,6 +5013,19 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/wavetables/Sampled/Vocal O Formant 2.wt
 %%DATADIR%%/wavetables/Sampled/Vocal O.wt
 %%DATADIR%%/wavetables/Sampled/Wonky.wt
+%%DATADIR%%/wavetables/Scripted/Additive/Hard Sync Saw HQ.wtscript
+%%DATADIR%%/wavetables/Scripted/Additive/Hard Sync Saw.wtscript
+%%DATADIR%%/wavetables/Scripted/Additive/Sine to Saw.wtscript
+%%DATADIR%%/wavetables/Scripted/Additive/Sine to Square.wtscript
+%%DATADIR%%/wavetables/Scripted/Additive/Sine to Triangle.wtscript
+%%DATADIR%%/wavetables/Scripted/Additive/Square PWM HQ.wtscript
+%%DATADIR%%/wavetables/Scripted/Additive/Square PWM.wtscript
+%%DATADIR%%/wavetables/Scripted/Additive/Square to Saw HQ.wtscript
+%%DATADIR%%/wavetables/Scripted/Additive/Square to Saw.wtscript
+%%DATADIR%%/wavetables/Scripted/Additive/Triangle to Saw HQ.wtscript
+%%DATADIR%%/wavetables/Scripted/Additive/Triangle to Saw.wtscript
+%%DATADIR%%/wavetables/Scripted/Additive/Triangle to Square HQ.wtscript
+%%DATADIR%%/wavetables/Scripted/Additive/Triangle to Square.wtscript
 %%DATADIR%%/wavetables/WT fileformat.txt
 %%DATADIR%%/wavetables/Waldorf/B3Waves.wt
 %%DATADIR%%/wavetables/Waldorf/BELLTR.wt
@@ -3983,20 +5074,19 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/wavetables/Waldorf/WETFONE.wt
 %%DATADIR%%/wavetables/Waldorf/microwave1.wt
 %%DATADIR%%/wavetables/Waldorf/microwave4.wt
-%%DATADIR%%/wavetables/Waldorf/mw1.wt
 %%DATADIR%%/wavetables/Waldorf/sine swee.wt
 %%DATADIR%%/wavetables/Waldorf/vs1.wt
 %%DATADIR%%/wavetables/Waldorf/vs2.wt
-%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic11.wav
-%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic13.wav
-%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic15.wav
-%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic2.wav
-%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic3.wav
-%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic5.wav
-%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic7.wav
-%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic9.wav
-%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Sine Asym.wav
-%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Sine Sym.wav
+%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic 11.wav
+%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic 13.wav
+%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic 15.wav
+%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic 2.wav
+%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic 3.wav
+%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic 5.wav
+%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic 7.wav
+%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Harmonic 9.wav
+%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Sine Asymmeetric.wav
+%%DATADIR%%/wavetables_3rdparty/A.Liv/Crust PD/Sine Symmetric.wav
 %%DATADIR%%/wavetables_3rdparty/A.Liv/Crust Wave/Crust Wave 1.wav
 %%DATADIR%%/wavetables_3rdparty/A.Liv/Crust Wave/Crust Wave 10.wav
 %%DATADIR%%/wavetables_3rdparty/A.Liv/Crust Wave/Crust Wave 2.wav
@@ -4032,6 +5122,66 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/wavetables_3rdparty/A.Liv/Tape Wave/Tape Wave 1.wav
 %%DATADIR%%/wavetables_3rdparty/A.Liv/Tape Wave/Tape Wave 2.wav
 %%DATADIR%%/wavetables_3rdparty/A.Liv/Tape Wave/Tape Wave 3.wav
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/AOS Waveset 1.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/AOS Waveset 10.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/AOS Waveset 2.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/AOS Waveset 3.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/AOS Waveset 4.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/AOS Waveset 5.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/AOS Waveset 6.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/AOS Waveset 7.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/AOS Waveset 8.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/AOS Waveset 9.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Buzzy 1.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Buzzy 2.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Buzzy 3.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Buzzy 4.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Buzzy 5.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Buzzy 6.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Buzzy 7.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Dirty Double Saw.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Dirty Narrow Pulse.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Dirty Saw 1.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Dirty Saw 2.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Dirty Sine 1.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Dirty Sine 2.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Fuzzy Saw 1.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Fuzzy Saw 2.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Fuzzy Saw 3.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Harsh Organ 1.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Harsh Organ 2.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Harsh Organ 3.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Harsh Organ 4.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Narrow Pulse Blend 1.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Narrow Pulse Blend 2.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Narrow Pulse Blend 3.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Opposite Peaks 1.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Opposite Peaks 2.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Organ Blend 1.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Organ Blend 2.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Organ Blend 3.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Organ Blend 4.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Organ Blend 5.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Pulse.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Rippled Saw.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Rippled Square.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Robotic Voice.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Sharkteeth 1.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Sharkteeth 2.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Sharkteeth 3.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Sharkteeth 4.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Sine.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Square Blend 1.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Square Blend 2.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Square With Curves.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Square.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Strangely Squarish.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Thin Fuzz 1.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Thin Fuzz 2.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Thin Peaks.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Throaty 1.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Throaty 2.wt
+%%DATADIR%%/wavetables_3rdparty/Art of Sound/Single-Cycle/Throaty 3.wt
 %%DATADIR%%/wavetables_3rdparty/Damon Armani/Damon Armani 1.WT
 %%DATADIR%%/wavetables_3rdparty/Damon Armani/Damon Armani 10.WT
 %%DATADIR%%/wavetables_3rdparty/Damon Armani/Damon Armani 11.wt
@@ -4391,19 +5541,73 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/wavetables_3rdparty/Layzer/Vocal/Vocal 7.wt
 %%DATADIR%%/wavetables_3rdparty/Layzer/Vocal/Vocal 8.wt
 %%DATADIR%%/wavetables_3rdparty/Layzer/Vocal/Vocal 9.wt
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Additive Crunch 1.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Additive Crunch 2.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Additive Crunch 3.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Additive Harmonics 1.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Additive Harmonics 2.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Additive Harmonics 3.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Additive To Shapes.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Amp Mod Selected.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Bend Games.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/C Wave Flow.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/C Wave Glitch.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/C Wave Grains.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Complex And Additive 1.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Complex And Additive 2.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Complex And Additive 3.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Complex Doubles.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Crossing Things 1.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Crossing Things 2.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Crossing Things 3.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/FM Interflows 1.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/FM Interflows 2.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/FM Interleaved 1.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/FM Interleaved 2.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/FM Interleaved 3.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/FM Snags 1.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/FM Snags 2.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Fading Doubles 1.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Fading Doubles 2.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Partial Interacted.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Phase Harmonics 1.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Phase Harmonics 2.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Phase Harmonics 3.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Phase Mod Shaped.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Phase Modded 1.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Phase Modded 2.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Ring Mod Dreams.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Simply Mix 1.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Simply Mix 2.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Simply Mix 3.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Sometimes Duals.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Square Saw Grains 1.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Square Saw Grains 2.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Square Saw Grains 3.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Squared Inverted 1.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Squared Inverted 2.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Squared Inverted 3.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Tri Life.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Wave Remorse 1.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Wave Remorse 2.wav
+%%DATADIR%%/wavetables_3rdparty/Ocean Swift Synthesis/Wave Remorse 3.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Breaks/Breaks 1.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Breaks/Breaks 2.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Breaks/Breaks 3.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Breaks/Breaks 4.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Breaks/Breaks 5.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Breaks/Breaks 6.wav
-%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Breaks/Breaks Info.pdf
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Breaks/Breaks 7.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Breaks/Breaks 8.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Combs/Combs 1.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Combs/Combs 2.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Combs/Combs 3.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Combs/Combs 4.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Combs/Combs 5.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Combs/Noisy Comb.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Cross Mod/Cross Mod 1.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Cross Mod/Cross Mod 2.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Cross Mod/Cross Mod 3.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/FM/FM 1.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/FM/FM 2.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/FM/FM 3.wav
@@ -4419,6 +5623,8 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Filtering/Filtering 5.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Filtering/Filtering 6.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Filtering/Filtering 7.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Filtering/Filtering 8.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Filtering/Filtering 9.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Formant/Formant 1.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Formant/Formant 2.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Formant/Formant 3.wav
@@ -4436,6 +5642,43 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Phaser/Phaser 2.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Phaser/Phaser 3.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Phaser/Phaser 4.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/README.txt
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 1.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 10.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 11.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 12.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 13.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 14.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 15.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 16.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 17.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 18.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 19.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 2.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 20.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 21.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 22.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 23.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 24.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 25.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 26.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 27.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 28.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 29.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 3.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 30.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 31.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 32.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 33.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 34.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 35.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 36.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 4.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 5.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 6.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 7.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 8.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Resonances/Resonance 9.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Ring Mod/Ring Mod 1.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Ring Mod/Ring Mod 2.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Ring Mod/Ring Mod 3.wav
@@ -4464,7 +5707,12 @@ lib/lv2/Surge XT.lv2/ui.ttl
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Tones/Tones 23.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Tones/Tones 24.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Tones/Tones 25.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Tones/Tones 26.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Tones/Tones 27.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Tones/Tones 28.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Tones/Tones 29.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Tones/Tones 3.wav
+%%DATADIR%%/wavetables_3rdparty/Philippe Favre/Tones/Tones 30.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Tones/Tones 4.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Tones/Tones 5.wav
 %%DATADIR%%/wavetables_3rdparty/Philippe Favre/Tones/Tones 6.wav
