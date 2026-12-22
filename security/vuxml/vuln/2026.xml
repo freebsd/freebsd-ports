@@ -1,3 +1,510 @@
+  <vuln vid="97472c72-fdf8-11f1-9b74-3497f65b111b">
+    <topic>chromium -- security fixes</topic>
+    <affects>
+      <package>
+       <name>chromium</name>
+       <range><lt>159.0.8154.107</lt></range>
+      </package>
+      <package>
+       <name>ungoogled-chromium</name>
+       <range><lt>159.0.8154.107</lt></range>
+      </package>
+      <package>
+       <name>linux-chrome</name>
+       <range><lt>159.0.8154.107</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+       <p>Chrome Releases reports:</p>
+       <blockquote cite="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html">
+	 <p>This update includes 236 security fixes:</p>
+	 <ul>
+	    <li>Critical CVE-2026-153134: Use after free in Tint.</li>
+	    <li>Critical CVE-2026-153207: Use after free in Tint.</li>
+	    <li>Critical CVE-2026-153241: Buffer overflow in Tint.</li>
+	    <li>Critical CVE-2026-153227: Expired pointer dereference in Tint.</li>
+	    <li>Critical CVE-2026-153324: Type confusion in Tint.</li>
+	    <li>Critical CVE-2026-153226: Buffer overflow in Dawn.</li>
+	    <li>Critical CVE-2026-153268: Use after free in Network.</li>
+	    <li>Critical CVE-2026-153270: Use after free in SVG.</li>
+	    <li>Critical CVE-2026-153124: Use after free in Layout.</li>
+	    <li>Critical CVE-2026-153315: Use after free in Paint.</li>
+	    <li>Critical CVE-2026-153260: Use after free in Core.</li>
+	    <li>Critical CVE-2026-153100: Use after free in BFCache.</li>
+	    <li>Critical CVE-2026-153102: Use after free in Contextual Tasks.</li>
+	    <li>Critical CVE-2026-153115: Use after free in Views.</li>
+	    <li>Critical CVE-2026-153117: Use after free in WebAppInstalls.</li>
+	    <li>Critical CVE-2026-153119: Use after free in Navigation.</li>
+	    <li>Critical CVE-2026-153280: Use after free in BFCache.</li>
+	    <li>Critical CVE-2026-153281: Use after free in Navigation.</li>
+	    <li>Critical CVE-2026-153284: Use after free in SiteIsolation.</li>
+	    <li>Critical CVE-2026-153285: Use after free in Navigation.</li>
+	    <li>Critical CVE-2026-153299: Use after free in Tint.</li>
+	    <li>Critical CVE-2026-153172: Use after free in Navigation.</li>
+	    <li>High CVE-2026-153205: Incorrect authorization in Workers.</li>
+	    <li>High CVE-2026-153196: Use after free in WebUI.</li>
+	    <li>High CVE-2026-153130: Use after free in Paint.</li>
+	    <li>High CVE-2026-153150: Use after free in Preload.</li>
+	    <li>High CVE-2026-153173: Use after free in CustomTabs.</li>
+	    <li>High CVE-2026-153182: Use after free in XML.</li>
+	    <li>High CVE-2026-153259: Missing authorization in SiteIsolation.</li>
+	    <li>High CVE-2026-153201: Incorrect authorization in Core.</li>
+	    <li>High CVE-2026-153127: Incorrect reference resolution in Downloads.</li>
+	    <li>High CVE-2026-153277: Incorrect authorization in TrustedWebActivities.</li>
+	    <li>High CVE-2026-153109: Use after free in Loader.</li>
+	    <li>High CVE-2026-153269: Use after free in Workers.</li>
+	    <li>High CVE-2026-153231: Type confusion in XML.</li>
+	    <li>High CVE-2026-153210: Incorrect authorization in Canvas.</li>
+	    <li>High CVE-2026-153170: Use after free in Ozone.</li>
+	    <li>High CVE-2026-153308: Buffer overflow in ThreadPool.</li>
+	    <li>High CVE-2026-153311: Information leak in Paint.</li>
+	    <li>High CVE-2026-153250: Use after free in DOM.</li>
+	    <li>High CVE-2026-153317: Uninitialized resource in Skia.</li>
+	    <li>High CVE-2026-153143: Use after free in WebGL.</li>
+	    <li>High CVE-2026-153136: Uninitialized resource in Skia.</li>
+	    <li>High CVE-2026-153305: Out of bounds read in Skia.</li>
+	    <li>High CVE-2026-153209: Missing authorization in MediaCapture.</li>
+	    <li>High CVE-2026-153287: Use after free in ServiceWorker.</li>
+	    <li>High CVE-2026-153307: Incorrect authorization in Paint.</li>
+	    <li>High CVE-2026-153298: Incorrect reference resolution in OptimizationGuide.</li>
+	    <li>High CVE-2026-153161: Use of released resource in Skia.</li>
+	    <li>High CVE-2026-153329: Improper state validation in FileSystem.</li>
+	    <li>High CVE-2026-153159: Use after free in Extensions.</li>
+	    <li>High CVE-2026-153165: Use after free in WebUI.</li>
+	    <li>High CVE-2026-153110: Use after free in WebUI.</li>
+	    <li>High CVE-2026-153212: Uninitialized resource in ServiceWorker.</li>
+	    <li>High CVE-2026-153186: Race condition in Bindings.</li>
+	    <li>High CVE-2026-153114: Integer overflow in Core.</li>
+	    <li>High CVE-2026-153131: Concurrent execution using shared resource with improper synchronization in Core.</li>
+	    <li>High CVE-2026-153290: Uninitialized resource in Dawn.</li>
+	    <li>High CVE-2026-153258: Free of non-heap memory in XML.</li>
+	    <li>High CVE-2026-153154: Use after free in Browser.</li>
+	    <li>High CVE-2026-153245: Use after free in Omnibox.</li>
+	    <li>High CVE-2026-153111: Concurrent execution using shared resource with improper synchronization in FileSystem.</li>
+	    <li>High CVE-2026-153248: Use after free in Animation.</li>
+	    <li>High CVE-2026-153149: Origin validation error in Offline.</li>
+	    <li>High CVE-2026-153184: Incorrect authorization in Headless.</li>
+	    <li>High CVE-2026-153156: Improper input validation in Desktop.</li>
+	    <li>High CVE-2026-153181: Use after free in WebAppInstalls.</li>
+	    <li>High CVE-2026-153319: Missing authorization in Navigation.</li>
+	    <li>High CVE-2026-153125: Use after free in Serial.</li>
+	    <li>High CVE-2026-153302: Incorrect authorization in SiteIsolation.</li>
+	    <li>High CVE-2026-153141: Use after free in PDF.</li>
+	    <li>High CVE-2026-153135: Improper privilege management in Workers.</li>
+	    <li>High CVE-2026-153236: Use after free in Safebrowsing.</li>
+	    <li>High CVE-2026-153192: Type confusion in V8.</li>
+	    <li>High CVE-2026-153195: Concurrent execution using shared resource with improper synchronization in V8.</li>
+	    <li>High CVE-2026-153108: Race condition in V8.</li>
+	    <li>High CVE-2026-153155: Missing authorization in Core.</li>
+	    <li>High CVE-2026-153106: Confused deputy in Mobile.</li>
+	    <li>High CVE-2026-153229: Use after free in WebGL.</li>
+	    <li>High CVE-2026-153276: Uninitialized resource in Dawn.</li>
+	    <li>High CVE-2026-153331: Out of bounds write in V8.</li>
+	    <li>High CVE-2026-153304: Improper input validation in CustomTabs.</li>
+	    <li>High CVE-2026-153171: Out of bounds write in Dawn.</li>
+	    <li>High CVE-2026-153244: Buffer overflow in V8.</li>
+	    <li>High CVE-2026-153217: Use after free in DOMStorage.</li>
+	    <li>High CVE-2026-153238: Use after free in Paint.</li>
+	    <li>High CVE-2026-153272: Incorrect authorization in PDF.</li>
+	    <li>High CVE-2026-153249: Type confusion in V8.</li>
+	    <li>High CVE-2026-153257: Incomplete cleanup in PDF.</li>
+	    <li>High CVE-2026-153282: Use after free in Media.</li>
+	    <li>High CVE-2026-153288: Improper state validation in History.</li>
+	    <li>High CVE-2026-153292: Use after free in Canvas.</li>
+	    <li>High CVE-2026-153239: Buffer overflow in Device.</li>
+	    <li>High CVE-2026-153214: Incorrect authorization in Bindings.</li>
+	    <li>High CVE-2026-153219: Use after free in Frames.</li>
+	    <li>High CVE-2026-153220: Use after free in TabStrip.</li>
+	    <li>High CVE-2026-153222: Type confusion in Workers.</li>
+	    <li>High CVE-2026-153223: Missing authorization in PDF.</li>
+	    <li>High CVE-2026-153301: Type confusion in V8.</li>
+	    <li>High CVE-2026-153306: Use after free in Loader.</li>
+	    <li>High CVE-2026-153266: Type confusion in Turbolev.</li>
+	    <li>High CVE-2026-153176: Use after free in Layout.</li>
+	    <li>High CVE-2026-153118: Concurrent execution using shared resource with improper synchronization in CacheStorage.</li>
+	    <li>High CVE-2026-153122: Use after free in Scroll.</li>
+	    <li>High CVE-2026-153113: Use after free in DOM.</li>
+	    <li>High CVE-2026-153325: Use after free in CSS.</li>
+	    <li>High CVE-2026-153326: Use after free in SidePanel.</li>
+	    <li>High CVE-2026-153328: Use after free in Omnibox.</li>
+	    <li>High CVE-2026-153137: Use after free in Preload.</li>
+	    <li>High CVE-2026-153203: Use after free in Loader.</li>
+	    <li>High CVE-2026-153204: Use after free in Geometry.</li>
+	    <li>High CVE-2026-153213: Improper initialization in Simple.</li>
+	    <li>High CVE-2026-153191: Use after free in Auth.</li>
+	    <li>High CVE-2026-153194: Use after free in File.</li>
+	    <li>High CVE-2026-153262: Incorrect authorization in Loader.</li>
+	    <li>High CVE-2026-153264: Race condition in Editing.</li>
+	    <li>High CVE-2026-153267: Use of released resource in Skia.</li>
+	    <li>High CVE-2026-153251: Use after free in Desktop.</li>
+	    <li>High CVE-2026-153255: Use after free in FileSystem.</li>
+	    <li>High CVE-2026-153121: Improper input validation in WebView.</li>
+	    <li>High CVE-2026-153228: Use after free in Safebrowsing.</li>
+	    <li>High CVE-2026-153098: Use after free in Bluetooth.</li>
+	    <li>High CVE-2026-153103: Use after free in PDF.</li>
+	    <li>High CVE-2026-153104: Use after free in Parser.</li>
+	    <li>High CVE-2026-153105: Use after free in Views.</li>
+	    <li>High CVE-2026-153116: Use after free in Core.</li>
+	    <li>High CVE-2026-153123: Use after free in WebAppInstalls.</li>
+	    <li>High CVE-2026-153279: Use after free in Input.</li>
+	    <li>High CVE-2026-153286: Use after free in Accessibility.</li>
+	    <li>High CVE-2026-153291: Use after free in PictureInPicture.</li>
+	    <li>High CVE-2026-153309: UI misrepresentation in Payments.</li>
+	    <li>High CVE-2026-153310: Incorrect authorization in Cache.</li>
+	    <li>High CVE-2026-153312: Information leak in Loader.</li>
+	    <li>High CVE-2026-153313: Incorrect authorization in Media.</li>
+	    <li>High CVE-2026-153233: Use after free in Canvas.</li>
+	    <li>High CVE-2026-153240: Incomplete cleanup in Simple.</li>
+	    <li>High CVE-2026-153112: Use after free in CSS.</li>
+	    <li>High CVE-2026-153183: Use after free in CSS.</li>
+	    <li>High CVE-2026-153278: Use after free in WebCodecs.</li>
+	    <li>High CVE-2026-153283: Use after free in Autofill.</li>
+	    <li>High CVE-2026-153221: Use after free in Translate.</li>
+	    <li>High CVE-2026-153162: Use after free in XML.</li>
+	    <li>High CVE-2026-153256: Use after free in TabStrip.</li>
+	    <li>High CVE-2026-153230: Use after free in Blink.</li>
+	    <li>High CVE-2026-153138: Use after free in Loader.</li>
+	    <li>High CVE-2026-153126: Use after free in Downloads.</li>
+	    <li>High CVE-2026-153128: Use after free in SidePanel.</li>
+	    <li>High CVE-2026-153216: Use after free in Web Authentication (Passkeys &amp; Security Keys).</li>
+	    <li>High CVE-2026-153318: Use after free in OptimizationGuide.</li>
+	    <li>High CVE-2026-153202: Use after free in DOM.</li>
+	    <li>High CVE-2026-153133: Integer overflow in Workers.</li>
+	    <li>High CVE-2026-153234: Out of bounds read in Video.</li>
+	    <li>High CVE-2026-153193: Use after free in Auth.</li>
+	    <li>High CVE-2026-153197: Use after free in Layout.</li>
+	    <li>High CVE-2026-153199: Use after free in Skia.</li>
+	    <li>High CVE-2026-153200: Use after free in Ruby.</li>
+	    <li>High CVE-2026-153185: Use after free in Inline.</li>
+	    <li>High CVE-2026-153187: Use after free in Inline.</li>
+	    <li>High CVE-2026-153225: Use after free in Media.</li>
+	    <li>High CVE-2026-153180: Out of bounds read in Video.</li>
+	    <li>High CVE-2026-153316: Use after free in PageInfo.</li>
+	    <li>High CVE-2026-153321: Use after free in Workers.</li>
+	    <li>High CVE-2026-153322: Use after free in Bluetooth.</li>
+	    <li>High CVE-2026-153323: Use after free in Fieldset.</li>
+	    <li>High CVE-2026-153243: Use after free in Permissions.</li>
+	    <li>High CVE-2026-153247: Use after free in Inline.</li>
+	    <li>High CVE-2026-153174: Use after free in Inline.</li>
+	    <li>High CVE-2026-153177: Use after free in Input.</li>
+	    <li>High CVE-2026-153179: Use after free in CSS.</li>
+	    <li>High CVE-2026-153157: Use after free in WebAudio.</li>
+	    <li>High CVE-2026-153296: Use after free in Navigation.</li>
+	    <li>High CVE-2026-153300: Use after free in AppManifest.</li>
+	    <li>High CVE-2026-153303: Use after free in MediaStream.</li>
+	    <li>High CVE-2026-153208: Use after free in Fullscreen.</li>
+	    <li>High CVE-2026-153242: Use after free in Layout.</li>
+	    <li>High CVE-2026-153107: Use after free in ServiceWorker.</li>
+	    <li>High CVE-2026-153142: Buffer overflow in PDFium.</li>
+	    <li>High CVE-2026-153297: Buffer overflow in Tint.</li>
+	    <li>High CVE-2026-153158: Out of bounds write in Media.</li>
+	    <li>High CVE-2026-153232: Buffer overflow in Tint.</li>
+	    <li>High CVE-2026-153294: Memory corruption in ShapeDetection.</li>
+	    <li>High CVE-2026-153097: Use after free in UI.</li>
+	    <li>High CVE-2026-153101: Use after free in CSS.</li>
+	    <li>High CVE-2026-153151: Use after free in DOM.</li>
+	    <li>High CVE-2026-153175: Use after free in Model.</li>
+	    <li>High CVE-2026-153178: Use after free in ViewTransitions.</li>
+	    <li>High CVE-2026-153146: Out of bounds write in ANGLE.</li>
+	    <li>High CVE-2026-153164: Use after free in Input.</li>
+	    <li>High CVE-2026-153167: Use after free in Autofill.</li>
+	    <li>High CVE-2026-153169: Use after free in CSS.</li>
+	    <li>High CVE-2026-153273: Use after free in Selection.</li>
+	    <li>High CVE-2026-153211: Use after free in ViewTransitions.</li>
+	    <li>High CVE-2026-153215: Use after free in Grid.</li>
+	    <li>High CVE-2026-153188: Use after free in CSS.</li>
+	    <li>High CVE-2026-153189: Use after free in CSS.</li>
+	    <li>High CVE-2026-153190: Use after free in Ruby.</li>
+	    <li>High CVE-2026-153144: Use after free in Fullscreen.</li>
+	    <li>High CVE-2026-153099: Use after free in Ruby.</li>
+	    <li>High CVE-2026-153235: Use after free in DOM.</li>
+	    <li>High CVE-2026-153152: Use after free in Views.</li>
+	    <li>High CVE-2026-153168: Use after free in Grid.</li>
+	    <li>High CVE-2026-153274: Use after free in Input.</li>
+	    <li>High CVE-2026-153289: Out of bounds write in V8.</li>
+	    <li>High CVE-2026-153147: Type confusion in V8.</li>
+	    <li>High CVE-2026-153096: Type confusion in V8.</li>
+	    <li>High CVE-2026-153129: Type confusion in V8.</li>
+	    <li>High CVE-2026-153265: Buffer overflow in V8.</li>
+	    <li>High CVE-2026-153198: Use after free in Messaging.</li>
+	    <li>High CVE-2026-153314: Use after free in MediaCapture.</li>
+	    <li>High CVE-2026-153320: Use after free in Layout.</li>
+	    <li>High CVE-2026-153327: Concurrent execution using shared resource with improper synchronization in WebCodecs.</li>
+	    <li>High CVE-2026-153275: Use after free in Editing.</li>
+	    <li>High CVE-2026-153132: Use after free in MediaStream.</li>
+	    <li>High CVE-2026-153252: Use after free in Editing.</li>
+	    <li>High CVE-2026-153139: Use after free in SVG.</li>
+	    <li>High CVE-2026-153145: Concurrent execution using shared resource with improper synchronization in Canvas.</li>
+	    <li>High CVE-2026-153148: Use after free in DOM.</li>
+	    <li>High CVE-2026-153120: Use after free in Downloads.</li>
+	    <li>Medium CVE-2026-153253: Race condition in V8.</li>
+	    <li>Medium CVE-2026-153246: Privilege elevation in Sandbox.</li>
+	    <li>Medium CVE-2026-153271: Use after free in Sessions.</li>
+	    <li>Medium CVE-2026-153254: Origin validation error in Downloads.</li>
+	    <li>Medium CVE-2026-153224: Race condition in Turbolev.</li>
+	    <li>Medium CVE-2026-153293: Incomplete cleanup in GuestView.</li>
+	    <li>Medium CVE-2026-153160: Uninitialized resource in Skia.</li>
+	    <li>Medium CVE-2026-153261: Race condition in V8.</li>
+	    <li>Medium CVE-2026-153237: Concurrent execution using shared resource with improper synchronization in V8.</li>
+	    <li>Medium CVE-2026-153163: Race condition in V8.</li>
+	    <li>Medium CVE-2026-153295: Type confusion in V8.</li>
+	    <li>Low CVE-2026-153330: UI misrepresentation in Autofill.</li>
+	    <li>Low CVE-2026-153206: Incorrect authorization in FileSystem.</li>
+	    <li>Low CVE-2026-153263: Incorrect reference resolution in Desktop.</li>
+	    <li>Low CVE-2026-153140: Use after free in Safebrowsing.</li>
+	    <li>Low CVE-2026-153218: Non-equivalent data transformation in WebSQL.</li>
+	    <li>Low CVE-2026-153166: Out of bounds read in CacheStorage.</li>
+	    <li>Low CVE-2026-153153: Use after free in Sessions.</li>
+	 </ul>
+       </blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-153134</cvename>
+      <cvename>CVE-2026-153207</cvename>
+      <cvename>CVE-2026-153241</cvename>
+      <cvename>CVE-2026-153227</cvename>
+      <cvename>CVE-2026-153324</cvename>
+      <cvename>CVE-2026-153226</cvename>
+      <cvename>CVE-2026-153268</cvename>
+      <cvename>CVE-2026-153270</cvename>
+      <cvename>CVE-2026-153124</cvename>
+      <cvename>CVE-2026-153315</cvename>
+      <cvename>CVE-2026-153260</cvename>
+      <cvename>CVE-2026-153100</cvename>
+      <cvename>CVE-2026-153102</cvename>
+      <cvename>CVE-2026-153115</cvename>
+      <cvename>CVE-2026-153117</cvename>
+      <cvename>CVE-2026-153119</cvename>
+      <cvename>CVE-2026-153280</cvename>
+      <cvename>CVE-2026-153281</cvename>
+      <cvename>CVE-2026-153284</cvename>
+      <cvename>CVE-2026-153285</cvename>
+      <cvename>CVE-2026-153299</cvename>
+      <cvename>CVE-2026-153172</cvename>
+      <cvename>CVE-2026-153205</cvename>
+      <cvename>CVE-2026-153196</cvename>
+      <cvename>CVE-2026-153130</cvename>
+      <cvename>CVE-2026-153150</cvename>
+      <cvename>CVE-2026-153173</cvename>
+      <cvename>CVE-2026-153182</cvename>
+      <cvename>CVE-2026-153259</cvename>
+      <cvename>CVE-2026-153201</cvename>
+      <cvename>CVE-2026-153127</cvename>
+      <cvename>CVE-2026-153277</cvename>
+      <cvename>CVE-2026-153109</cvename>
+      <cvename>CVE-2026-153269</cvename>
+      <cvename>CVE-2026-153231</cvename>
+      <cvename>CVE-2026-153210</cvename>
+      <cvename>CVE-2026-153170</cvename>
+      <cvename>CVE-2026-153308</cvename>
+      <cvename>CVE-2026-153311</cvename>
+      <cvename>CVE-2026-153250</cvename>
+      <cvename>CVE-2026-153317</cvename>
+      <cvename>CVE-2026-153143</cvename>
+      <cvename>CVE-2026-153136</cvename>
+      <cvename>CVE-2026-153305</cvename>
+      <cvename>CVE-2026-153209</cvename>
+      <cvename>CVE-2026-153287</cvename>
+      <cvename>CVE-2026-153307</cvename>
+      <cvename>CVE-2026-153298</cvename>
+      <cvename>CVE-2026-153161</cvename>
+      <cvename>CVE-2026-153329</cvename>
+      <cvename>CVE-2026-153159</cvename>
+      <cvename>CVE-2026-153165</cvename>
+      <cvename>CVE-2026-153110</cvename>
+      <cvename>CVE-2026-153212</cvename>
+      <cvename>CVE-2026-153186</cvename>
+      <cvename>CVE-2026-153114</cvename>
+      <cvename>CVE-2026-153131</cvename>
+      <cvename>CVE-2026-153290</cvename>
+      <cvename>CVE-2026-153258</cvename>
+      <cvename>CVE-2026-153154</cvename>
+      <cvename>CVE-2026-153245</cvename>
+      <cvename>CVE-2026-153111</cvename>
+      <cvename>CVE-2026-153248</cvename>
+      <cvename>CVE-2026-153149</cvename>
+      <cvename>CVE-2026-153184</cvename>
+      <cvename>CVE-2026-153156</cvename>
+      <cvename>CVE-2026-153181</cvename>
+      <cvename>CVE-2026-153319</cvename>
+      <cvename>CVE-2026-153125</cvename>
+      <cvename>CVE-2026-153302</cvename>
+      <cvename>CVE-2026-153141</cvename>
+      <cvename>CVE-2026-153135</cvename>
+      <cvename>CVE-2026-153236</cvename>
+      <cvename>CVE-2026-153192</cvename>
+      <cvename>CVE-2026-153195</cvename>
+      <cvename>CVE-2026-153108</cvename>
+      <cvename>CVE-2026-153155</cvename>
+      <cvename>CVE-2026-153106</cvename>
+      <cvename>CVE-2026-153229</cvename>
+      <cvename>CVE-2026-153276</cvename>
+      <cvename>CVE-2026-153331</cvename>
+      <cvename>CVE-2026-153304</cvename>
+      <cvename>CVE-2026-153171</cvename>
+      <cvename>CVE-2026-153244</cvename>
+      <cvename>CVE-2026-153217</cvename>
+      <cvename>CVE-2026-153238</cvename>
+      <cvename>CVE-2026-153272</cvename>
+      <cvename>CVE-2026-153249</cvename>
+      <cvename>CVE-2026-153257</cvename>
+      <cvename>CVE-2026-153282</cvename>
+      <cvename>CVE-2026-153288</cvename>
+      <cvename>CVE-2026-153292</cvename>
+      <cvename>CVE-2026-153239</cvename>
+      <cvename>CVE-2026-153214</cvename>
+      <cvename>CVE-2026-153219</cvename>
+      <cvename>CVE-2026-153220</cvename>
+      <cvename>CVE-2026-153222</cvename>
+      <cvename>CVE-2026-153223</cvename>
+      <cvename>CVE-2026-153301</cvename>
+      <cvename>CVE-2026-153306</cvename>
+      <cvename>CVE-2026-153266</cvename>
+      <cvename>CVE-2026-153176</cvename>
+      <cvename>CVE-2026-153118</cvename>
+      <cvename>CVE-2026-153122</cvename>
+      <cvename>CVE-2026-153113</cvename>
+      <cvename>CVE-2026-153325</cvename>
+      <cvename>CVE-2026-153326</cvename>
+      <cvename>CVE-2026-153328</cvename>
+      <cvename>CVE-2026-153137</cvename>
+      <cvename>CVE-2026-153203</cvename>
+      <cvename>CVE-2026-153204</cvename>
+      <cvename>CVE-2026-153213</cvename>
+      <cvename>CVE-2026-153191</cvename>
+      <cvename>CVE-2026-153194</cvename>
+      <cvename>CVE-2026-153262</cvename>
+      <cvename>CVE-2026-153264</cvename>
+      <cvename>CVE-2026-153267</cvename>
+      <cvename>CVE-2026-153251</cvename>
+      <cvename>CVE-2026-153255</cvename>
+      <cvename>CVE-2026-153121</cvename>
+      <cvename>CVE-2026-153228</cvename>
+      <cvename>CVE-2026-153098</cvename>
+      <cvename>CVE-2026-153103</cvename>
+      <cvename>CVE-2026-153104</cvename>
+      <cvename>CVE-2026-153105</cvename>
+      <cvename>CVE-2026-153116</cvename>
+      <cvename>CVE-2026-153123</cvename>
+      <cvename>CVE-2026-153279</cvename>
+      <cvename>CVE-2026-153286</cvename>
+      <cvename>CVE-2026-153291</cvename>
+      <cvename>CVE-2026-153309</cvename>
+      <cvename>CVE-2026-153310</cvename>
+      <cvename>CVE-2026-153312</cvename>
+      <cvename>CVE-2026-153313</cvename>
+      <cvename>CVE-2026-153233</cvename>
+      <cvename>CVE-2026-153240</cvename>
+      <cvename>CVE-2026-153112</cvename>
+      <cvename>CVE-2026-153183</cvename>
+      <cvename>CVE-2026-153278</cvename>
+      <cvename>CVE-2026-153283</cvename>
+      <cvename>CVE-2026-153221</cvename>
+      <cvename>CVE-2026-153162</cvename>
+      <cvename>CVE-2026-153256</cvename>
+      <cvename>CVE-2026-153230</cvename>
+      <cvename>CVE-2026-153138</cvename>
+      <cvename>CVE-2026-153126</cvename>
+      <cvename>CVE-2026-153128</cvename>
+      <cvename>CVE-2026-153216</cvename>
+      <cvename>CVE-2026-153318</cvename>
+      <cvename>CVE-2026-153202</cvename>
+      <cvename>CVE-2026-153133</cvename>
+      <cvename>CVE-2026-153234</cvename>
+      <cvename>CVE-2026-153193</cvename>
+      <cvename>CVE-2026-153197</cvename>
+      <cvename>CVE-2026-153199</cvename>
+      <cvename>CVE-2026-153200</cvename>
+      <cvename>CVE-2026-153185</cvename>
+      <cvename>CVE-2026-153187</cvename>
+      <cvename>CVE-2026-153225</cvename>
+      <cvename>CVE-2026-153180</cvename>
+      <cvename>CVE-2026-153316</cvename>
+      <cvename>CVE-2026-153321</cvename>
+      <cvename>CVE-2026-153322</cvename>
+      <cvename>CVE-2026-153323</cvename>
+      <cvename>CVE-2026-153243</cvename>
+      <cvename>CVE-2026-153247</cvename>
+      <cvename>CVE-2026-153174</cvename>
+      <cvename>CVE-2026-153177</cvename>
+      <cvename>CVE-2026-153179</cvename>
+      <cvename>CVE-2026-153157</cvename>
+      <cvename>CVE-2026-153296</cvename>
+      <cvename>CVE-2026-153300</cvename>
+      <cvename>CVE-2026-153303</cvename>
+      <cvename>CVE-2026-153208</cvename>
+      <cvename>CVE-2026-153242</cvename>
+      <cvename>CVE-2026-153107</cvename>
+      <cvename>CVE-2026-153142</cvename>
+      <cvename>CVE-2026-153297</cvename>
+      <cvename>CVE-2026-153158</cvename>
+      <cvename>CVE-2026-153232</cvename>
+      <cvename>CVE-2026-153294</cvename>
+      <cvename>CVE-2026-153097</cvename>
+      <cvename>CVE-2026-153101</cvename>
+      <cvename>CVE-2026-153151</cvename>
+      <cvename>CVE-2026-153175</cvename>
+      <cvename>CVE-2026-153178</cvename>
+      <cvename>CVE-2026-153146</cvename>
+      <cvename>CVE-2026-153164</cvename>
+      <cvename>CVE-2026-153167</cvename>
+      <cvename>CVE-2026-153169</cvename>
+      <cvename>CVE-2026-153273</cvename>
+      <cvename>CVE-2026-153211</cvename>
+      <cvename>CVE-2026-153215</cvename>
+      <cvename>CVE-2026-153188</cvename>
+      <cvename>CVE-2026-153189</cvename>
+      <cvename>CVE-2026-153190</cvename>
+      <cvename>CVE-2026-153144</cvename>
+      <cvename>CVE-2026-153099</cvename>
+      <cvename>CVE-2026-153235</cvename>
+      <cvename>CVE-2026-153152</cvename>
+      <cvename>CVE-2026-153168</cvename>
+      <cvename>CVE-2026-153274</cvename>
+      <cvename>CVE-2026-153289</cvename>
+      <cvename>CVE-2026-153147</cvename>
+      <cvename>CVE-2026-153096</cvename>
+      <cvename>CVE-2026-153129</cvename>
+      <cvename>CVE-2026-153265</cvename>
+      <cvename>CVE-2026-153198</cvename>
+      <cvename>CVE-2026-153314</cvename>
+      <cvename>CVE-2026-153320</cvename>
+      <cvename>CVE-2026-153327</cvename>
+      <cvename>CVE-2026-153275</cvename>
+      <cvename>CVE-2026-153132</cvename>
+      <cvename>CVE-2026-153252</cvename>
+      <cvename>CVE-2026-153139</cvename>
+      <cvename>CVE-2026-153145</cvename>
+      <cvename>CVE-2026-153148</cvename>
+      <cvename>CVE-2026-153120</cvename>
+      <cvename>CVE-2026-153253</cvename>
+      <cvename>CVE-2026-153246</cvename>
+      <cvename>CVE-2026-153271</cvename>
+      <cvename>CVE-2026-153254</cvename>
+      <cvename>CVE-2026-153224</cvename>
+      <cvename>CVE-2026-153293</cvename>
+      <cvename>CVE-2026-153160</cvename>
+      <cvename>CVE-2026-153261</cvename>
+      <cvename>CVE-2026-153237</cvename>
+      <cvename>CVE-2026-153163</cvename>
+      <cvename>CVE-2026-153295</cvename>
+      <cvename>CVE-2026-153330</cvename>
+      <cvename>CVE-2026-153206</cvename>
+      <cvename>CVE-2026-153263</cvename>
+      <cvename>CVE-2026-153140</cvename>
+      <cvename>CVE-2026-153218</cvename>
+      <cvename>CVE-2026-153166</cvename>
+      <cvename>CVE-2026-153153</cvename>
+      <url>https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-22</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="17763230-fc75-11f1-8edf-91bfb7c7d8a0">
     <topic>Forgejo Runner -- multiple vulnerabilities</topic>
     <affects>
