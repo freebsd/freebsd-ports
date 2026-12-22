@@ -1,6 +1,6 @@
-TIMESTAMP = 1797363348
-SHA256 (pinecone-11.0.0.tar.gz) = 441bc09017487c94b3c6cd0f604b5a01ff7199980ac4332f2acd3f6e8f3b57b6
-SIZE (pinecone-11.0.0.tar.gz) = 627148
+TIMESTAMP = 1797899969
+SHA256 (pinecone-11.1.0.tar.gz) = ac2409ceaf704c67ab81ca211f2667643a5ea926c1a24627310a32c93a71fd05
+SIZE (pinecone-11.1.0.tar.gz) = 638787
 SHA256 (rust/crates/aho-corasick-1.1.4.crate) = ddd31a130427c27518df266943a5308ed92d4b226cc639f5a8f1002816174301
 SIZE (rust/crates/aho-corasick-1.1.4.crate) = 184015
 SHA256 (rust/crates/anyhow-1.0.104.crate) = 330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470
