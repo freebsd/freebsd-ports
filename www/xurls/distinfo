@@ -1,5 +1,5 @@
-TIMESTAMP = 1739804280
-SHA256 (go/www_xurls/xurls-v2.6.0/v2.6.0.mod) = 72a71fb34705ad6a2c99abeda0286b676cc9587177ae782c35a1c9a2ee0b786f
-SIZE (go/www_xurls/xurls-v2.6.0/v2.6.0.mod) = 264
-SHA256 (go/www_xurls/xurls-v2.6.0/v2.6.0.zip) = 5f2c3f53bfadabad9522412f2ea52412f3629f11753877db975f8e23dc21555f
-SIZE (go/www_xurls/xurls-v2.6.0/v2.6.0.zip) = 34425
+TIMESTAMP = 1797773474
+SHA256 (go/www_xurls/xurls-v2.7.0/v2.7.0.mod) = 05664dec0e0ab80c90ec2e524edc9cabd90270ee49872d05ad598cc2ea219f83
+SIZE (go/www_xurls/xurls-v2.7.0/v2.7.0.mod) = 208
+SHA256 (go/www_xurls/xurls-v2.7.0/v2.7.0.zip) = f73a3ab76faf0130485812c09a133f690a1ccba78aa407e2412a33221f6f7438
+SIZE (go/www_xurls/xurls-v2.7.0/v2.7.0.zip) = 41310
