@@ -2,7 +2,7 @@ PORTNAME=	rspack-binding
 DISTVERSION=	2.3.4
 DISTVERSIONPREFIX=	v
 CATEGORIES=	www
-MASTER_SITES=	https://github.com/web-infra-dev/rspack/archive/refs/tags/v${DISTVERSION}
+MASTER_SITES=	https://github.com/web-infra-dev/rspack/archive/refs/tags/v${DISTVERSION}/
 DISTNAME=	rspack
 # Only the source tarball is extracted; the vendored cargo registry is
 # unpacked by hand in do-build.
