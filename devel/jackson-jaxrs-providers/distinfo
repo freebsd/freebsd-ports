@@ -1,5 +1,5 @@
-TIMESTAMP = 1794606736
-SHA256 (jackson-jaxrs-base-2.23.0.jar) = ffae9103cd739a1e761b5937a63cab5d9fa1ed6254e14b28b6b990b555e304ba
-SIZE (jackson-jaxrs-base-2.23.0.jar) = 36397
-SHA256 (jackson-jaxrs-json-provider-2.23.0.jar) = 8103dc026b59cc7ebda55a102a7636bc92a781189af02287a7e9428801302d02
-SIZE (jackson-jaxrs-json-provider-2.23.0.jar) = 16608
+TIMESTAMP = 1797954896
+SHA256 (jackson-jaxrs-base-2.23.1.jar) = 71802477e4da28aca6700167313094e794becc29c9c62146e7fef60b261f85e0
+SIZE (jackson-jaxrs-base-2.23.1.jar) = 36398
+SHA256 (jackson-jaxrs-json-provider-2.23.1.jar) = 8d3bfcac4efd21e290a0cb849a5c3e6fed003478792e7aed091a58fec216e7a2
+SIZE (jackson-jaxrs-json-provider-2.23.1.jar) = 16608
