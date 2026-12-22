@@ -1,4 +1,4 @@
-TIMESTAMP = 1797869805
+TIMESTAMP = 1797949981
 SHA256 (rust/crates/addr2line-0.26.1.crate) = 59317f77929f0e679d39364702289274de2f0f0b22cbf50b2b8cff2169a0b27a
 SIZE (rust/crates/addr2line-0.26.1.crate) = 43193
 SHA256 (rust/crates/addr2line-0.27.1.crate) = e567177890eb1617b1f774005b66b26b2377afd138a2ca37aae7d8f0c81429d4
@@ -1745,5 +1745,5 @@ SHA256 (crossterm-rs-crossterm-94ed7154e35d24a2f643c61760e1eb05b8ca9e63_GH0.tar.
 SIZE (crossterm-rs-crossterm-94ed7154e35d24a2f643c61760e1eb05b8ca9e63_GH0.tar.gz) = 166046
 SHA256 (tontinton-syntect-01df275f6f25da670e5ba5b7128cb89d03795119_GH0.tar.gz) = ee96b75c2e3c53d8e7593960aa60148c89551b99ac52e01576f8a03d57f824e9
 SIZE (tontinton-syntect-01df275f6f25da670e5ba5b7128cb89d03795119_GH0.tar.gz) = 964957
-SHA256 (tontinton-maki-v0.8.1_GH0.tar.gz) = 69e8c3f64f5a0fa2d0633bec46d1519514d143f270048fe895595a20d65f8514
-SIZE (tontinton-maki-v0.8.1_GH0.tar.gz) = 16228677
+SHA256 (tontinton-maki-v0.8.2_GH0.tar.gz) = adeee5b8ce4ef9f64fdc04285c05520d7a9e90a22257a9f8b78df2c886b25165
+SIZE (tontinton-maki-v0.8.2_GH0.tar.gz) = 16252194
