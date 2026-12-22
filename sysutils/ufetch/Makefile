@@ -1,9 +1,9 @@
 PORTNAME=	ufetch
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.3
+DISTVERSION=	0.4
 CATEGORIES=	sysutils
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	laxul@pm.me
 COMMENT=	Tiny system info for Unix-like operating systems
 WWW=		https://gitlab.com/jschx/ufetch/
 
