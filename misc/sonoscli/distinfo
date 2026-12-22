@@ -1,5 +1,5 @@
-TIMESTAMP = 1797645949
-SHA256 (go/misc_sonoscli/sonoscli-v0.4.1/v0.4.1.mod) = a003d7d06fb895c3aabea28971472dbfc46b0b82516cbc8107e35eb1a3f0c2f2
-SIZE (go/misc_sonoscli/sonoscli-v0.4.1/v0.4.1.mod) = 218
-SHA256 (go/misc_sonoscli/sonoscli-v0.4.1/v0.4.1.zip) = e457c2ce0f0df752d9e117a8a125a5db48e75b947fe1d74241bcd7985a084777
-SIZE (go/misc_sonoscli/sonoscli-v0.4.1/v0.4.1.zip) = 367424
+TIMESTAMP = 1797960430
+SHA256 (go/misc_sonoscli/sonoscli-v0.4.2/v0.4.2.mod) = a003d7d06fb895c3aabea28971472dbfc46b0b82516cbc8107e35eb1a3f0c2f2
+SIZE (go/misc_sonoscli/sonoscli-v0.4.2/v0.4.2.mod) = 218
+SHA256 (go/misc_sonoscli/sonoscli-v0.4.2/v0.4.2.zip) = 344062872a9e53ac41fd79e3502789800191c1ea11e7de1b7c140a7204bb1c81
+SIZE (go/misc_sonoscli/sonoscli-v0.4.2/v0.4.2.zip) = 364085
