@@ -1,4 +1,4 @@
---- plv8_func.cc.orig	2026-06-01 05:04:31 UTC
+--- plv8_func.cc.orig	2025-07-05 17:44:26 UTC
 +++ plv8_func.cc
 @@ -71,14 +71,15 @@ WrapCallback(FunctionCallback func)
  	Isolate* isolate = Isolate::GetCurrent();
@@ -18,6 +18,15 @@
  }
  
  static inline void
+@@ -320,7 +321,7 @@ plv8_FunctionInvoker(const FunctionCallbackInfo<v8::Va
+ 	Handle<Context> context = isolate->GetCurrentContext();
+ 	HandleScope		handle_scope(isolate);
+ 	MemoryContext	ctx = CurrentMemoryContext;
+-	FunctionCallback	fn = UnwrapCallback(args.Data());
++	FunctionCallback	fn = UnwrapCallback(args.DataV2().As<v8::Value>());
+ 
+ 	try
+ 	{
 @@ -645,8 +646,8 @@ plv8_Prepare(const FunctionCallbackInfo<v8::Value> &ar
  	Local<ObjectTemplate> templ = Local<ObjectTemplate>::New(isolate, current_context->plan_template);
  

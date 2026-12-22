@@ -1,6 +1,6 @@
 PORTNAME=	cbang
 PORTVERSION=	1.8.0
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	devel
 
 MAINTAINER=	thierry@FreeBSD.org
@@ -20,6 +20,8 @@ LIB_DEPENDS=	libv8.so:lang/v8		\
 		libsnappy.so:archivers/snappy	\
 		libsysinfo.so:devel/libsysinfo	\
 		libleveldb.so:databases/leveldb
+TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}six>0:devel/py-six@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}sqlite3>0:databases/py-sqlite3@${PY_FLAVOR}
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	CauldronDevelopmentLLC
