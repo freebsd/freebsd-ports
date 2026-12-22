@@ -4,6 +4,10 @@ DISTVERSION=	1.64.0
 CATEGORIES=	misc devel
 PKGNAMESUFFIX=	-cli
 
+PATCH_SITES=	https://github.com/dialai-ca/llama-cpp-rs/commit/
+PATCHFILES=	87cedfcb92d1e94d1ac0662ca6b49a8ad9f95e42.patch?full_index=1:-p2 \
+		693b70882ec7da559fa7425cc599d366114b7cfa.patch?full_index=1:-p2
+
 MAINTAINER=	joneum@FreeBSD.org
 COMMENT=	Open source, extensible AI agent
 WWW=		https://goose-docs.ai/ \
@@ -23,6 +27,8 @@ CPE_VENDOR=	aaif-goose
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	aaif-goose
+
+PATCH_DIST_ARGS=	-d ${WRKSRC}/cargo-crates/llama-cpp-sys-2-0.1.146
 
 CARGO_BUILD_ARGS=	--package goose-cli --bin ${PORTNAME}
 CARGO_FEATURES=	--no-default-features \

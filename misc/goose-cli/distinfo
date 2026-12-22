@@ -2177,3 +2177,7 @@ SHA256 (jbg-cudaforge-e7c1967340e40673db98dc9e17da0f04834a456f_GH0.tar.gz) = d18
 SIZE (jbg-cudaforge-e7c1967340e40673db98dc9e17da0f04834a456f_GH0.tar.gz) = 25681
 SHA256 (aaif-goose-goose-v1.64.0_GH0.tar.gz) = 31f1cc2fc33ab03f907f37531977ed89ab7006b0245babf9e134b6923ee95156
 SIZE (aaif-goose-goose-v1.64.0_GH0.tar.gz) = 317011855
+SHA256 (87cedfcb92d1e94d1ac0662ca6b49a8ad9f95e42.patch?full_index=1) = 1ca1c99c975ab42d71558058f6838a8faa940141164b289ec7c33cb1c318f3ac
+SIZE (87cedfcb92d1e94d1ac0662ca6b49a8ad9f95e42.patch?full_index=1) = 1777
+SHA256 (693b70882ec7da559fa7425cc599d366114b7cfa.patch?full_index=1) = 73a2ee6b1a1d0fef76188e3bf985376417d9858bc36aba08289f31681cf93d0a
+SIZE (693b70882ec7da559fa7425cc599d366114b7cfa.patch?full_index=1) = 2292
