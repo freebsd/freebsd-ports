@@ -1,7 +1,7 @@
-TIMESTAMP = 1797353535
-SHA256 (kibana-9.5.8-linux-x86_64.tar.gz) = 3d29d50f8f14b90758f1d8a3b022d7bdf96a943bb5379a512e11e5b855865be4
-SIZE (kibana-9.5.8-linux-x86_64.tar.gz) = 457713079
+TIMESTAMP = 1797979797
+SHA256 (kibana-9.5.9-linux-x86_64.tar.gz) = d836aed2f64afbc63f649606bcbd8413ff1082edf14250c60dc92051a486a2bc
+SIZE (kibana-9.5.9-linux-x86_64.tar.gz) = 458144067
 SHA256 (nodejs-nan-v2.30.0_GH0.tar.gz) = 02af884d35d727cb76921dde21b84c29123a1b1f13be74d421c205a837be17c9
 SIZE (nodejs-nan-v2.30.0_GH0.tar.gz) = 114780
-SHA256 (uhop-node-re2-1.27.2_GH0.tar.gz) = 15156842d55203e09169c6e9fe428ae1ebc94da81301414c794acc7e03d365ac
-SIZE (uhop-node-re2-1.27.2_GH0.tar.gz) = 161115
+SHA256 (uhop-node-re2-1.27.3_GH0.tar.gz) = 22ae5a90fa9f0cda2c60ed9b4c89a9c3ebae3574f3283e6da1e76a0f5c20bbab
+SIZE (uhop-node-re2-1.27.3_GH0.tar.gz) = 166571
