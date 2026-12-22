@@ -1,5 +1,5 @@
 PORTNAME=	gpu-screen-recorder-ui
-DISTVERSION=	2.0.3
+DISTVERSION=	2.0.4
 CATEGORIES=	multimedia
 MASTER_SITES=	https://dec05eba.com/snapshot/
 DISTFILES=	${PORTNAME}.git.${DISTVERSION}.tar.gz

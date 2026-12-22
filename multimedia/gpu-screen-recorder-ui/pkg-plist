@@ -2,8 +2,6 @@ bin/gsr-global-hotkeys
 bin/gsr-ui
 bin/gsr-ui-cli
 bin/gsr-wayland-bridge
-libexec/gsr-ui/gsr-gnome-helper
-libexec/gsr-ui/gsr-kwin-helper
 libexec/gsr-ui/gsr-video-editor
 libexec/gsr-ui/gsr-video-metadata
 libexec/gsr-ui/gsr-video-player
@@ -37,6 +35,7 @@ share/gsr-ui/images/generic_start.png
 share/gsr-ui/images/generic_west.png
 share/gsr-ui/images/gpu_screen_recorder_logo.png
 share/gsr-ui/images/info.png
+share/gsr-ui/images/loading_icon.png
 share/gsr-ui/images/masked.png
 share/gsr-ui/images/pause.png
 share/gsr-ui/images/play.png

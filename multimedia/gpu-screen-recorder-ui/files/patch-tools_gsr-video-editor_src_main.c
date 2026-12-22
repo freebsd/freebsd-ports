@@ -1,6 +1,6 @@
---- tools/gsr-video-editor/src/main.c.orig	2026-12-11 11:14:15 UTC
+--- tools/gsr-video-editor/src/main.c.orig	2026-12-22 20:24:14 UTC
 +++ tools/gsr-video-editor/src/main.c
-@@ -173,9 +173,11 @@ static void use_idle_cpu_priority(void) {
+@@ -199,9 +199,11 @@ static void use_idle_cpu_priority(void) {
  }
  
  static void use_idle_cpu_priority(void) {

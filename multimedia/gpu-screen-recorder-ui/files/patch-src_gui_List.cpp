@@ -1,4 +1,4 @@
---- src/gui/List.cpp.orig	2026-12-11 11:14:15 UTC
+--- src/gui/List.cpp.orig	2026-12-22 20:24:14 UTC
 +++ src/gui/List.cpp
 @@ -1,7 +1,7 @@
  #include "../../include/gui/List.hpp"
@@ -29,8 +29,8 @@
 +        return gui_floor(spacing_scale * get_theme().scale_height);
      }
  
-     void List::set_wrap_width(float width) {
-@@ -183,7 +183,7 @@ namespace gsr {
+     void List::set_row_spacing(float spacing) {
+@@ -192,7 +192,7 @@ namespace gsr {
                      first_widget_in_row = false;
  
                      const mgl::vec2f widget_size = widget->get_size();

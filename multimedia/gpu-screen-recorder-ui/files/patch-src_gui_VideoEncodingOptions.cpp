@@ -1,7 +1,7 @@
---- src/gui/VideoEncodingOptions.cpp.orig	2026-12-11 11:14:15 UTC
+--- src/gui/VideoEncodingOptions.cpp.orig	2026-12-22 20:24:14 UTC
 +++ src/gui/VideoEncodingOptions.cpp
-@@ -13,6 +13,11 @@
- 
+@@ -15,6 +15,11 @@
+ #include <algorithm>
  #include <charconv>
  #include <string>
 +#ifdef __FreeBSD__
@@ -12,7 +12,7 @@
  
  namespace gsr {
      static const double min_target_file_size_mib = 0.1;
-@@ -33,9 +38,19 @@ namespace gsr {
+@@ -35,9 +40,19 @@ namespace gsr {
      template <typename T>
      static T parse_entry_number(const Entry *entry, T default_value) {
          const std::string_view text = entry->get_text();
