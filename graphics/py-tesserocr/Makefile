@@ -20,7 +20,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cysignals>0:devel/py-cysignals@${PY_FLAVOR}
 USES=		compiler:c++17-lang pkgconfig python
 USE_GITHUB=	yes
 GH_ACCOUNT=	sirfz
-USE_PYTHON=	cython pep517
+USE_PYTHON=	autoplist cython pep517
 
 PLIST_SUB=	DISTVERSION=${DISTVERSION}
 
