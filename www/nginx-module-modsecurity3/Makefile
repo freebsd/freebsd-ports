@@ -1,6 +1,6 @@
 PORTNAME=	nginx-module-modsecurity3
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.5
+DISTVERSION=	1.0.6
 CATEGORIES=	www
 
 MAINTAINER=	joneum@FreeBSD.org
