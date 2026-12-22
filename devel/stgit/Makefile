@@ -1,7 +1,6 @@
 PORTNAME=	stgit
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.7.0
-PORTREVISION=	2
+DISTVERSION=	2.7.1
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -20,134 +19,134 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	stacked-git
 
 CARGO_CRATES=	adler2-2.0.1 \
-		allocator-api2-0.2.21 \
-		anstream-1.0.0 \
-		anstyle-1.0.14 \
-		anstyle-parse-1.0.0 \
-		anstyle-query-1.1.5 \
-		anstyle-wincon-3.0.11 \
-		anyhow-1.0.104 \
-		arc-swap-1.9.2 \
-		autocfg-1.5.1 \
+		allocator-api2-0.2.22 \
+		anstream-1.0.1 \
+		anstyle-1.0.15 \
+		anstyle-parse-1.0.1 \
+		anstyle-query-1.1.6 \
+		anstyle-wincon-3.0.12 \
+		anyhow-1.0.105 \
+		arc-swap-1.9.5 \
 		bitflags-1.3.2 \
 		bitflags-2.13.2 \
 		block2-0.6.2 \
-		bstr-1.13.1 \
-		byteorder-1.5.0 \
-		bytes-1.12.1 \
+		bstr-1.14.0 \
+		bytes-1.12.2 \
 		bzip2-rs-0.1.2 \
-		cc-1.6.0 \
+		cc-1.14.0 \
 		cfg-if-1.0.5 \
 		cfg_aliases-0.2.2 \
-		clap-4.6.7 \
-		clap_builder-4.6.7 \
-		clap_lex-1.1.1 \
+		clap-4.6.10 \
+		clap_builder-4.6.10 \
+		clap_lex-1.1.2 \
 		clru-0.6.3 \
-		colorchoice-1.0.5 \
+		colorchoice-1.0.6 \
 		core_detect-1.0.0 \
-		crc32fast-1.5.2 \
+		crc32fast-1.5.6 \
 		crossbeam-channel-0.5.17 \
 		crossbeam-utils-0.8.23 \
-		ctrlc-3.5.2 \
+		ctrlc-3.5.4 \
 		curl-0.4.51 \
 		curl-sys-0.4.91+curl-8.22.0 \
 		dashmap-6.2.1 \
-		defmt-0.3.100 \
-		defmt-1.1.1 \
-		defmt-macros-1.1.1 \
-		defmt-parser-1.0.0 \
+		defmt-0.3.101 \
+		defmt-1.2.0 \
+		defmt-macros-1.2.0 \
+		defmt-parser-1.1.0 \
 		dispatch2-0.3.1 \
 		dunce-1.0.5 \
-		encoding_rs-0.8.42 \
-		equivalent-1.0.2 \
-		errno-0.3.14 \
-		faster-hex-0.10.1 \
+		encoding_rs-0.8.44 \
+		equivalent-1.0.3 \
+		errno-0.3.15 \
+		faster-hex-2.1.0 \
 		fastrand-2.5.0 \
-		filetime-0.2.29 \
-		find-msvc-tools-0.1.14 \
-		flate2-1.1.10 \
+		filetime-0.2.30 \
+		find-msvc-tools-0.1.18 \
+		flate2-1.1.11 \
 		fnv-1.0.7 \
 		foldhash-0.2.0 \
-		getrandom-0.4.3 \
-		gix-0.89.0 \
-		gix-actor-0.44.0 \
-		gix-attributes-0.37.0 \
-		gix-bitmap-0.6.0 \
-		gix-chunk-0.10.0 \
-		gix-command-0.12.0 \
-		gix-commitgraph-0.41.0 \
-		gix-config-0.62.0 \
-		gix-config-value-0.21.0 \
-		gix-date-0.18.0 \
-		gix-diff-0.69.0 \
-		gix-discover-0.57.0 \
-		gix-error-0.5.0 \
-		gix-filter-0.36.0 \
-		gix-fs-0.24.0 \
-		gix-glob-0.29.0 \
-		gix-hash-0.28.0 \
-		gix-hashtable-0.18.0 \
-		gix-index-0.57.0 \
-		gix-lock-26.0.0 \
-		gix-macros-0.2.0 \
-		gix-note-0.3.0 \
-		gix-object-0.66.0 \
-		gix-odb-0.86.0 \
-		gix-pack-0.76.0 \
-		gix-packetline-0.24.0 \
-		gix-parallel-0.50.0 \
-		gix-path-0.14.0 \
-		gix-protocol-0.67.0 \
-		gix-quote-0.10.0 \
-		gix-ref-0.69.0 \
-		gix-refspec-0.47.0 \
-		gix-revision-0.51.0 \
-		gix-revwalk-0.37.0 \
-		gix-sec-0.16.0 \
-		gix-shallow-0.15.0 \
-		gix-tempfile-26.0.0 \
-		gix-trace-0.3.0 \
-		gix-transport-0.61.0 \
-		gix-traverse-0.63.0 \
-		gix-url-0.40.0 \
-		gix-utils-0.5.0 \
-		gix-validate-0.13.0 \
-		gix-worktree-stream-0.38.0 \
-		gix-zlib-0.3.0 \
-		hash32-0.3.1 \
+		getrandom-0.4.4 \
+		gix-0.91.0 \
+		gix-actor-0.45.0 \
+		gix-attributes-0.38.0 \
+		gix-bitmap-0.6.2 \
+		gix-chunk-0.10.2 \
+		gix-command-0.12.2 \
+		gix-commitgraph-0.43.0 \
+		gix-config-0.63.0 \
+		gix-config-value-0.21.2 \
+		gix-date-0.19.0 \
+		gix-diff-0.71.0 \
+		gix-discover-0.58.0 \
+		gix-encoding-0.1.0 \
+		gix-error-0.5.3 \
+		gix-filter-0.37.0 \
+		gix-fs-1.0.0 \
+		gix-glob-0.30.0 \
+		gix-hash-0.29.0 \
+		gix-hashtable-0.19.0 \
+		gix-index-0.59.0 \
+		gix-lock-27.0.0 \
+		gix-macros-0.2.2 \
+		gix-note-0.4.0 \
+		gix-object-0.67.0 \
+		gix-odb-0.88.0 \
+		gix-pack-0.78.0 \
+		gix-packetline-0.24.2 \
+		gix-parallel-0.50.2 \
+		gix-path-0.14.2 \
+		gix-protocol-0.69.0 \
+		gix-quote-0.10.2 \
+		gix-ref-0.70.0 \
+		gix-refspec-0.48.0 \
+		gix-revision-0.53.0 \
+		gix-revwalk-0.39.0 \
+		gix-sec-0.17.0 \
+		gix-shallow-0.16.0 \
+		gix-tempfile-27.0.0 \
+		gix-trace-0.3.2 \
+		gix-transport-0.63.0 \
+		gix-traverse-0.65.0 \
+		gix-url-0.41.0 \
+		gix-utils-0.5.3 \
+		gix-validate-0.13.2 \
+		gix-worktree-stream-0.40.0 \
+		gix-zlib-0.4.1 \
 		hashbrown-0.14.5 \
 		hashbrown-0.16.1 \
-		hashbrown-0.17.1 \
-		heapless-0.8.0 \
+		hashbrown-0.17.2 \
 		hermit-abi-0.5.3 \
-		indexmap-2.14.2 \
+		indexmap-2.15.0 \
 		is-terminal-0.4.17 \
 		is_terminal_polyfill-1.70.2 \
-		itoa-1.0.18 \
-		jiff-0.2.38 \
-		jiff-core-0.1.1 \
-		jiff-static-0.2.38 \
-		jiff-tzdb-0.1.9 \
-		jiff-tzdb-platform-0.1.3 \
-		libc-0.2.190 \
-		libz-sys-1.1.29 \
+		itoa-1.0.19 \
+		jiff-1.1.1 \
+		jiff-core-1.1.1 \
+		jiff-static-1.1.1 \
+		jiff-tzdb-1.0.0 \
+		jiff-tzdb-platform-1.0.0 \
+		libc-0.2.191 \
+		libz-sys-1.1.33 \
 		linux-raw-sys-0.12.1 \
 		lock_api-0.4.14 \
-		log-0.4.34 \
-		memchr-2.8.3 \
-		memmap2-0.9.11 \
+		lock_api-0.5.0 \
+		log-0.4.35 \
+		memchr-2.8.4 \
+		memmap2-0.9.12 \
 		miniz_oxide-0.9.1 \
 		multiversion_no_op-1.0.0 \
-		nix-0.31.3 \
+		nix-0.32.0 \
 		nonempty-0.12.0 \
 		objc2-0.6.5 \
 		objc2-encode-4.1.0 \
 		once_cell-1.21.4 \
 		once_cell_polyfill-1.70.2 \
 		openssl-probe-0.1.6 \
-		openssl-sys-0.9.117 \
+		openssl-sys-0.9.118 \
 		parking_lot-0.12.5 \
+		parking_lot-0.13.0 \
 		parking_lot_core-0.9.12 \
+		parking_lot_core-0.10.0 \
 		percent-encoding-2.3.2 \
 		pkg-config-0.3.34 \
 		portable-atomic-1.15.0 \
@@ -155,28 +154,27 @@ CARGO_CRATES=	adler2-2.0.1 \
 		proc-macro2-1.0.107 \
 		prodash-31.0.1 \
 		quote-1.0.47 \
-		r-efi-6.0.0 \
+		r-efi-7.2.0 \
 		redox_syscall-0.5.18 \
-		regex-automata-0.4.18 \
-		rustix-1.1.5 \
+		redox_syscall-0.9.5 \
+		regex-automata-0.4.19 \
+		rustix-1.1.6 \
 		rustversion-1.0.23 \
 		same-file-1.0.6 \
-		schannel-0.1.29 \
+		schannel-0.1.31 \
 		scopeguard-1.2.0 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
-		serde_json-1.0.152 \
+		serde-1.0.230 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
+		serde_json-1.0.157 \
 		sha1dc-0.1.5 \
 		shlex-2.0.1 \
 		simd-adler32-0.3.10 \
 		simdutf8-0.1.5 \
-		smallvec-1.16.3 \
-		socket2-0.6.5 \
-		stable_deref_trait-1.2.1 \
+		smallvec-1.16.6 \
+		socket2-0.6.7 \
 		strsim-0.11.1 \
-		syn-2.0.119 \
-		syn-3.0.6 \
+		syn-3.0.10 \
 		tar-0.4.46 \
 		tempfile-3.27.0 \
 		termcolor-1.4.1 \
@@ -185,17 +183,20 @@ CARGO_CRATES=	adler2-2.0.1 \
 		thiserror-impl-2.0.21 \
 		tinyvec-1.13.3 \
 		unicode-bom-2.0.3 \
-		unicode-ident-1.0.26 \
-		unicode-normalization-0.1.25 \
+		unicode-ident-1.0.27 \
+		unicode-normalization-0.1.26 \
 		utf8parse-0.2.2 \
 		vcpkg-0.2.15 \
-		walkdir-2.5.0 \
+		walkdir-2.5.1 \
 		winapi-util-0.1.11 \
 		windows-link-0.2.1 \
+		windows-link-0.101.0 \
 		windows-sys-0.61.2 \
-		winnow-1.0.4 \
-		xattr-1.6.1 \
-		zlib-rs-0.6.8 \
+		windows-sys-0.101.0 \
+		winnow-1.0.5 \
+		winreg-0.56.0 \
+		xattr-1.7.0 \
+		zlib-rs-0.6.9 \
 		zmij-1.0.23
 
 OPENSSLINC=	/usr/include
