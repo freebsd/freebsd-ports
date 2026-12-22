@@ -1,5 +1,5 @@
 PORTNAME=	vimb
-DISTVERSION=	4.0.0
+DISTVERSION=	4.1.0
 CATEGORIES=	www
 
 MAINTAINER=	mce@FreeBSD.org
@@ -18,6 +18,7 @@ GH_ACCOUNT=	fanglingsu
 USE_GNOME=	glib20 gtk40
 
 MAKE_ARGS=	V=1
+TEST_TARGET=	test
 LDFLAGS+=	-Wl,--as-needed
 
 PLIST_FILES=	bin/vimb \
@@ -35,7 +36,7 @@ post-patch:
 	${ECHO_CMD} "#define VERSION \"${DISTVERSION}\"" > ${WRKSRC}/version.h
 
 post-install:
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/vimb \
+	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/vimb \
 		${STAGEDIR}${PREFIX}/lib/vimb/webext_main.so
 
 .include <bsd.port.mk>
