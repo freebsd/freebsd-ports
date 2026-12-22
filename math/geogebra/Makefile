@@ -1,8 +1,7 @@
 PORTNAME=	geogebra
-DISTVERSION=	5-2-909-9
-PORTREVISION=	2
+DISTVERSION=	5-4-940-0
 CATEGORIES=	math education java
-MASTER_SITES=	http://download.geogebra.org/installers/5.2/ \
+MASTER_SITES=	http://download.geogebra.org/installers/5.4/ \
 		https://static.geogebra.org/images/ \
 		http://freebsd.uzsolt.hu/src/
 DISTNAME=	GeoGebra-Linux-Portable-${DISTVERSION}
@@ -17,10 +16,12 @@ WWW=		https://www.geogebra.org/
 
 LICENSE=	GEOGEBRA
 LICENSE_NAME=	GeoGebra Non-Commercial License Agreement
-LICENSE_FILE=	${WRKSRC}/zulu11.62.17-ca-jre11.0.18-linux_x64/DISCLAIMER
+LICENSE_FILE=	${WRKSRC}/zulu25.38.109-ca-jre25.0.5.0.3-linux_x64/DISCLAIMER
 LICENSE_PERMS=	dist-mirror no-dist-sell pkg-mirror no-pkg-sell auto-accept
 
 ONLY_FOR_ARCHS=	amd64 i386
+
+LIB_DEPENDS=	libgluegen_rt.so:graphics/jogamp-jogl
 
 USES=		desktop-file-utils gnome java shared-mime-info shebangfix \
 		tar:bzip2
