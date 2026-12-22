@@ -74,7 +74,10 @@ OCC_DESC=	Enable OpenCASCADE geometrical models
 SLEPC_DESC=	Enable PETSc and SLEPc solvers
 STATIC_DESC=	Build static library
 
-PLIST_SUB=	VER=${PORTVERSION} VE=${PORTVERSION:R}
+.if exists(${DISTDIR}/${DISTFILES})
+_DATE!=		date "+%Y%m%d"
+.endif
+PLIST_SUB=	VER=${PORTVERSION} VE=${PORTVERSION:R} DATE=${_DATE}
 
 # TODO
 # Dependencies against PythonLibs and swig are found and registered if

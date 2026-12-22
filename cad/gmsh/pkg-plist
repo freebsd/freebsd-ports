@@ -4,7 +4,7 @@ include/gmsh.f90
 include/gmsh.h
 include/gmsh.h_cwrap
 include/gmshc.h
-lib/gmsh-%%VER%%.dev20261220.dist-info/METADATA
+lib/gmsh-%%VER%%.dev%%DATE%%.dist-info/METADATA
 lib/gmsh.jl
 lib/gmsh.py
 lib/libgmsh.so
