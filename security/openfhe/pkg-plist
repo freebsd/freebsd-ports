@@ -205,7 +205,6 @@ include/openfhe/core/utils/get-call-stack.h
 include/openfhe/core/utils/hashutil.h
 include/openfhe/core/utils/inttypes.h
 include/openfhe/core/utils/memory.h
-include/openfhe/core/utils/openfhebase64.h
 include/openfhe/core/utils/parallel.h
 include/openfhe/core/utils/prng/CPPLINT.cfg
 include/openfhe/core/utils/prng/README.md
@@ -219,6 +218,7 @@ include/openfhe/core/utils/sertype.h
 include/openfhe/core/utils/type_name.h
 include/openfhe/core/utils/utilities-int.h
 include/openfhe/core/utils/utilities.h
+include/openfhe/core/utils/vector-allocator.h
 include/openfhe/core/version.h
 include/openfhe/pke/README.md
 include/openfhe/pke/ciphertext-fwd.h
@@ -348,14 +348,14 @@ include/openfhe/pke/unittest/utils/UnitTestUtils.h
 include/openfhe/pke/unittest/utils/schemeswitching-data-serializer.h
 lib/OpenFHE/OpenFHEConfig.cmake
 lib/OpenFHE/OpenFHEConfigVersion.cmake
-lib/OpenFHE/OpenFHETargets-release.cmake
+lib/OpenFHE/OpenFHETargets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/OpenFHE/OpenFHETargets.cmake
 lib/libOPENFHEbinfhe.so
 lib/libOPENFHEbinfhe.so.1
-lib/libOPENFHEbinfhe.so.1.6.1
+lib/libOPENFHEbinfhe.so.1.6.2
 lib/libOPENFHEcore.so
 lib/libOPENFHEcore.so.1
-lib/libOPENFHEcore.so.1.6.1
+lib/libOPENFHEcore.so.1.6.2
 lib/libOPENFHEpke.so
 lib/libOPENFHEpke.so.1
-lib/libOPENFHEpke.so.1.6.1
+lib/libOPENFHEpke.so.1.6.2

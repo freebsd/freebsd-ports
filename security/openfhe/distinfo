@@ -1,6 +1,6 @@
-TIMESTAMP = 1793412708
-SHA256 (openfheorg-openfhe-development-v1.6.1_GH0.tar.gz) = f350f1be92415717dcde9efd460c4bcc6762a95d1b60b6c300a2783f19cc4896
-SIZE (openfheorg-openfhe-development-v1.6.1_GH0.tar.gz) = 2422414
+TIMESTAMP = 1797974977
+SHA256 (openfheorg-openfhe-development-v1.6.2_GH0.tar.gz) = 81f6eeb08b5ea487e586d5641fa0964f1b1f9c31f690cad546d6f56ee2935199
+SIZE (openfheorg-openfhe-development-v1.6.2_GH0.tar.gz) = 2582110
 SHA256 (openfheorg-cereal-984e3f1_GH0.tar.gz) = d79d6b97a53c1adb67a001d3b85a3f7396131bfefb09a64b6ea78fa5a17c5fc5
 SIZE (openfheorg-cereal-984e3f1_GH0.tar.gz) = 386502
 SHA256 (google-googletest-52eb810_GH0.tar.gz) = 80531feac7856fda42b659c0dbbb4de017704319f9071ea3cc167dcf0df17249
