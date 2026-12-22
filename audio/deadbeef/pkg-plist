@@ -3,7 +3,6 @@ bin/deadbeef
 include/deadbeef/deadbeef.h
 include/deadbeef/gtkui_api.h
 %%ADPLUG%%lib/deadbeef/adplug.so
-%%CDDA%%lib/deadbeef/cdda.so
 %%FFAP%%lib/deadbeef/ffap.so
 %%FFMPEG%%lib/deadbeef/ffmpeg.so
 %%FLAC%%lib/deadbeef/flac.so
