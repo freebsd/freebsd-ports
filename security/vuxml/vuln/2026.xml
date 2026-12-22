@@ -1,3 +1,109 @@
+  <vuln vid="3706a3f8-fe2a-11f1-80fc-002590fa20c8">
+    <topic>Angie -- Multiple vulnerabilities</topic>
+    <affects>
+    <package>
+      <name>angie</name>
+      <range><lt>1.12.7</lt></range>
+    </package>
+    </affects>
+    <description>
+    <body xmlns="http://www.w3.org/1999/xhtml">
+    <p>Angie Webserver LLC reports:</p>
+    <blockquote cite="https://en.angie.software/angie/docs/oss_changes/#angie-1-12-7">
+      <p>
+	When HTTP/3 was used, an attacker could cause a worker process crash
+	with specially crafted messages. Thanks to Andrey Kuvshinov for the
+	vulnerability report.
+      </p>
+      <p>
+	When the mqtt_preread directive in the Stream module was used,
+	processing of a specially crafted MQTT CONNECT packet from an
+	attacker might lead to a worker process crash. Thanks to Andrey
+	Kuvshinov for the vulnerability report.
+      </p>
+      <p>
+	Processing of a specially crafted file by the MP4 module could
+	result in a buffer overflow, allowing an attacker to corrupt worker
+	process memory (CVE-2026-141138); the fix was ported from nginx
+	1.31.11.
+      </p>
+      <p>
+	When proxying over FastCGI, SCGI, or uwsgi with the
+	underscores_in_headers directive enabled, a request containing two
+	headers whose names differed only in a hyphen versus an underscore
+	(for example, X-Foo and X_Foo) could result in a buffer overflow,
+	allowing an attacker to corrupt worker process memory
+	(CVE-2026-141132); the fix was ported from nginx 1.31.11.
+      </p>
+      <p>
+	When TLSv1.3 was used, switching an HTTP/1.x connection accepted from a
+	client to the keepalive state before a write operation had completed
+	could, in rare cases, cause a worker process crash (CVE-2026-141128);
+	the fix was ported from nginx 1.31.11.
+      </p>
+      <p>
+	When HTTP/3 was used, an attacker could cause excessive server resource
+	usage before the TLS handshake was complete; the bug had appeared in
+	1.4.0. Thanks to Andrey Kuvshinov for the vulnerability report.
+      </p>
+      <p>
+	When SSL was used in the HTTP module, an attacker could prevent idle
+	connections of a worker process from being closed, so that new
+	connections might be rejected when free connections were running out
+	(the worker_connections directive). Thanks to Andrey Kuvshinov for the
+	vulnerability report.
+      </p>
+      <p>
+	An attacker in a man-in-the-middle (MITM) position before a proxied
+	server could corrupt worker process memory or cause a worker process
+	crash when requests were proxied over HTTP/3 (proxy_http_version 3).
+	Thanks to Andrey Kuvshinov for the vulnerability report.
+      </p>
+      <p>
+	When HTTP/3 was used with OCSP (the ssl_stapling or ssl_ocsp directive)
+	and there were not enough free connections (the worker_connections
+	directive), a QUIC connection could be mistakenly closed during an SSL
+	handshake; as a result, worker process memory corruption or a worker
+	process crash could occur (CVE-2026-141135). Thanks to Andrey Kuvshinov
+	for the vulnerability report.
+      </p>
+      <p>
+	If a request body was left unread after the response was sent and a
+	subrequest was created while this body was being discarded, in rare
+	cases this could result in worker process memory corruption or a worker
+	process crash (CVE-2026-137663); the fix was ported from nginx 1.31.11.
+      </p>
+      <p>
+	If the root or alias directive was set to a value containing a null
+	character (in practice, a client can pass such a character only in the
+	request body, via $request_body), the value of the $document_root
+	variable could include extra bytes from worker process memory
+	(CVE-2026-141133); the fix was ported from nginx 1.31.11.
+      </p>
+      <p>
+	On builds with memory checking (address sanitizer, guard pages), an
+	attacker could cause a worker process crash with a specially crafted
+	connection request when the rdp_preread directive in the Stream module
+	was used. Thanks to Andrey Kuvshinov for the vulnerability report.
+      </p>
+    </blockquote>
+    </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-141138</cvename>
+      <cvename>CVE-2026-141132</cvename>
+      <cvename>CVE-2026-141128</cvename>
+      <cvename>CVE-2026-141135</cvename>
+      <cvename>CVE-2026-137663</cvename>
+      <cvename>CVE-2026-141133</cvename>
+      <url>https://en.angie.software/angie/docs/oss_changes/#angie-1-12-7</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-22</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="eb6b7237-fe1f-11f1-9523-a0369f7f7be0">
     <topic>jackson-databind -- denial of service</topic>
     <affects>
