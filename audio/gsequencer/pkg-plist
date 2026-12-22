@@ -515,6 +515,11 @@ include/ags/thread/ags_concurrency_provider.h
 include/ags/thread/ags_destroy_worker.h
 include/ags/thread/ags_frame_clock.h
 include/ags/thread/ags_generic_main_loop.h
+include/ags/thread/ags_ipc_connection.h
+include/ags/thread/ags_ipc_message.h
+include/ags/thread/ags_ipc_response.h
+include/ags/thread/ags_ipc_server.h
+include/ags/thread/ags_ipc_util.h
 include/ags/thread/ags_message_delivery.h
 include/ags/thread/ags_message_envelope.h
 include/ags/thread/ags_message_queue.h
@@ -527,6 +532,9 @@ include/ags/thread/ags_thread_application_context.h
 include/ags/thread/ags_thread_pool.h
 include/ags/thread/ags_timestamp.h
 include/ags/thread/ags_worker_thread.h
+include/ags/thread/controller/ags_ipc_controller.h
+include/ags/thread/controller/ags_ipc_front_controller.h
+include/ags/thread/controller/ags_ipc_send_controller.h
 include/ags/util/ags_destroy_util.h
 include/ags/util/ags_id_generator.h
 include/ags/util/ags_list_util.h
