@@ -1,6 +1,7 @@
 PORTNAME=	powershell
 DISTVERSIONPREFIX=v
 DISTVERSION=	7.6.10
+PORTREVISION=	1
 CATEGORIES=	shells
 
 MAINTAINER=	arrowd@FreeBSD.org
@@ -11,15 +12,13 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS=	dotnet>=${DOTNET_VER}:lang/dotnet
-LIB_DEPENDS=	libbrotlienc.so:archivers/brotli \
-		libinotify.so:devel/libinotify \
-		libunwind.so:devel/libunwind
+LIB_DEPENDS=	libunwind.so.11:devel/libunwind-devel
 RUN_DEPENDS=	dotnet:lang/dotnet-host \
 		terminfo-db>0:misc/terminfo-db \
 		${LOCALBASE}/lib/powershell/libpsl-native.so:shells/libpowershell-native \
 		${LOCALBASE}/lib/libicuuc.so:devel/icu
 
-USES=		cpe gssapi:mit ssl:run
+USES=		cpe gssapi:mit inotify ssl:run
 
 CPE_VENDOR=	microsoft
 
