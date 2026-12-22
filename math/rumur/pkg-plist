@@ -63,3 +63,5 @@ share/man/man1/rumur.1.gz
 %%DATADIR%%/lib/v2026.09.13/_set
 %%DATADIR%%/lib/v2026.12.20/_list
 %%DATADIR%%/lib/v2026.12.20/_set
+%%DATADIR%%/lib/v2026.12.21/_list
+%%DATADIR%%/lib/v2026.12.21/_set
