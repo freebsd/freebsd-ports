@@ -2885,6 +2885,7 @@ etc/newsyslog.conf.d/immich-public-proxy.conf
 %%WWWDIR%%/node_modules/preact-render-to-string/src/lib/client.js
 %%WWWDIR%%/node_modules/preact-render-to-string/src/lib/constants.js
 %%WWWDIR%%/node_modules/preact-render-to-string/src/lib/polyfills.js
+%%WWWDIR%%/node_modules/preact-render-to-string/src/lib/recoverable.js
 %%WWWDIR%%/node_modules/preact-render-to-string/src/lib/util.js
 %%WWWDIR%%/node_modules/preact-render-to-string/src/pretty.js
 %%WWWDIR%%/node_modules/preact-render-to-string/src/stream-node.d.ts
