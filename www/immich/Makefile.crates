@@ -112,7 +112,7 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		memmap2-0.9.12 \
 		miniz_oxide-0.9.1 \
 		moxcms-0.8.1 \
-		moxcms-0.9.2 \
+		moxcms-0.9.3 \
 		mp4parse-0.17.0 \
 		multiversion-0.9.2 \
 		multiversion-macros-0.9.2 \
@@ -152,6 +152,7 @@ CARGO_CRATES=	addr2line-0.27.1 \
 		proc-macro-crate-3.5.0 \
 		proc-macro2-1.0.107 \
 		pxfm-0.1.30 \
+		pxfm-0.2.2 \
 		quick_cache-0.7.0 \
 		quote-1.0.47 \
 		r-efi-6.0.0 \
