@@ -1,6 +1,6 @@
 PORTNAME=	streamvbyte
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.2.3
+DISTVERSION=	3.3.1
 CATEGORIES=	archivers
 
 MAINTAINER=	mzar@FreeBSD.org
@@ -28,6 +28,6 @@ PLIST_FILES=	include/streamvbyte.h \
 		lib/libstreamvbyte.a \
 		lib/libstreamvbyte.so \
 		lib/libstreamvbyte.so.3 \
-		lib/libstreamvbyte.so.3.2.3
+		lib/libstreamvbyte.so.3.3.1
 
 .include <bsd.port.mk>
