@@ -1,7 +1,6 @@
 PORTNAME=	simde
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.8.2
-PORTREVISION=	1
+DISTVERSION=	0.8.4
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -25,5 +24,9 @@ do-test: # tests fail to link, see https://github.com/simd-everywhere/simde/issu
 	@${RM} -r ${BUILD_WRKSRC}/*
 	@cd ${CONFIGURE_WRKSRC} && ${SETENV} ${CONFIGURE_ENV} ${CONFIGURE_CMD} ${CONFIGURE_ARGS:S/Dtests=false/Dtests=true/}
 	@cd ${BUILD_WRKSRC} && ${SETENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} ${TEST_TARGET}
+
+# tests as of 0.8.4
+# Ok:                2058
+# Fail:              0
 
 .include <bsd.port.mk>
