@@ -1,5 +1,5 @@
-TIMESTAMP = 1797670079
-SHA256 (immich-freebsd-buildkit-4.0.0.tar.gz) = 2f1e7396bfbfab14211ff035661f0686ae58fdd2ae1e5207b7dfe3c3e92fff7c
-SIZE (immich-freebsd-buildkit-4.0.0.tar.gz) = 395125925
-SHA256 (immich-app-immich-v4.0.0_GH0.tar.gz) = 9e29ebacfdbe1dcbc553d97128c4775ae90a62f5bc30c1803a996829443575b1
-SIZE (immich-app-immich-v4.0.0_GH0.tar.gz) = 74973239
+TIMESTAMP = 1797926568
+SHA256 (immich-freebsd-buildkit-4.0.1.tar.gz) = 72f0cc7c18beaebd8ebfbb0507a5440f5acfbdc4f197f8de2c18c3ea74ad3859
+SIZE (immich-freebsd-buildkit-4.0.1.tar.gz) = 395217042
+SHA256 (immich-app-immich-v4.0.1_GH0.tar.gz) = c4a3cf158fda10a795b495bc42cae4eff57119fce2b1502c079570bed0a7333c
+SIZE (immich-app-immich-v4.0.1_GH0.tar.gz) = 74976333
