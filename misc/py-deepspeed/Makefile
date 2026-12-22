@@ -1,5 +1,5 @@
 PORTNAME=	deepspeed
-DISTVERSION=	0.20.2
+DISTVERSION=	0.20.3
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -43,6 +43,6 @@ PYTEST_BROKEN_TESTS=	test_llm_layers_replaced_with_distributed_attention \
 
 NO_ARCH=	yes
 
-# tests as of 0.20.2: 44 passed, 2 deselected
+# tests as of 0.20.3: 44 passed, 2 deselected, 1 warning in 2.74s
 
 .include <bsd.port.mk>
