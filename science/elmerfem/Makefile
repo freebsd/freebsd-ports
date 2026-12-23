@@ -58,6 +58,7 @@ OPTIONS_SUB=		yes
 
 GUI_DESC=		Build with ElmerGUI (Graphical User Interface)
 OCC_DESC=		Use OpenCASCADE for CAD import in ElmerGUI
+MUMPS_DESC=		Use the MUMPS solver
 
 DOCS_USES=		tex
 DOCS_USE=		tex=pdftex:build
@@ -86,7 +87,8 @@ OCC_CMAKE_ON=		-DVTK_DIR=${LOCALBASE}/lib/cmake/vtk-${VTK_VER} \
 			-DPython3_EXECUTABLE=${PYTHON_CMD}
 
 MUMPS_LIB_DEPENDS=	libcmumps.so:math/mumps \
-			libparmetis.so:math/parmetis
+			libparmetis.so:math/parmetis \
+			libscalapack.so:math/scalapack
 MUMPS_CMAKE_BOOL=	WITH_Mumps
 
 _LIBSTAGEDIR=	${STAGEDIR}/${PREFIX}/lib/elmersolver
