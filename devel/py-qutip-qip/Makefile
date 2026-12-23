@@ -1,5 +1,5 @@
 PORTNAME=	qutip-qip
-DISTVERSION=	0.4.2
+DISTVERSION=	0.4.3
 CATEGORIES=	devel
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -22,7 +22,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16.6:math/py-numpy@${PY_FLAVOR} \
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}ipython>0:devel/ipython@${PY_FLAVOR}
 
 USES=		python
-USE_PYTHON=	distutils autoplist pytest
+USE_PYTHON=	pep517 autoplist pytest
 
 TEST_ENV=	${MAKE_ENV} LD_PRELOAD=/lib/libgcc_s.so.1 MPLBACKEND=Agg \
 		PYTHONPATH=${STAGEDIR}${PYTHON_SITELIBDIR}
@@ -33,6 +33,6 @@ NO_ARCH=	yes
 post-patch:
 	@cd ${WRKSRC} && ${ECHO} ${DISTVERSION} > VERSION
 
-# tests as of 0.4.2: 506 passed, 15 skipped, 30 warnings in 81.96s (0:01:21)
+# tests as of 0.4.3: 511 passed, 14 skipped, 2 warnings in 6.81s
 
 .include <bsd.port.mk>
