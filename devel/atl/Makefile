@@ -1,6 +1,6 @@
 PORTNAME=	atl
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.4.1
+DISTVERSION=	2.4.2
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -20,6 +20,6 @@ GH_ACCOUNT=	GTkorvo
 
 SHEBANG_FILES=	atl-config.in
 
-# tests as of 2.4.1: 100% tests passed, 0 tests failed out of 2
+# tests as of 2.4.2: 100% tests passed, 0 tests failed out of 3
 
 .include <bsd.port.mk>
