@@ -21,13 +21,14 @@ FFF_VERSION=	0.10.5
 # the daemon as a protocol mismatch.
 GHOSTTY_REVISION=	83fb95624b0439ee660c2679b43b38c8b63769cd
 
-MASTER_SITES=	https://registry.npmjs.org/@ff-labs/fff-bun/-/:fffbun
+MASTER_SITES=	https://registry.npmjs.org/@ff-labs/fff-bun/-/:fffbun \
+		https://github.com/dendem1980/freebsd-ports/releases/download/opencode-${DISTVERSION}-distfiles/:ocache
 DISTFILES=	fff-bun-${FFF_VERSION}.tgz:fffbun \
-		opencode-webui-cargo-vendor-${DISTVERSION}.tar.gz \
-		opencode-webui-sidecars-${DISTVERSION}.tar.gz \
-		opencode-bun-cache-${DISTVERSION}.tar.gz \
-		opencode-webui-wasm-${DISTVERSION}.tar.gz \
-		opencode-pty-zig-cache-${DISTVERSION}.tar.gz
+		opencode-webui-cargo-vendor-${DISTVERSION}.tar.gz:ocache \
+		opencode-webui-sidecars-${DISTVERSION}.tar.gz:ocache \
+		opencode-bun-cache-${DISTVERSION}.tar.gz:ocache \
+		opencode-webui-wasm-${DISTVERSION}.tar.gz:ocache \
+		opencode-pty-zig-cache-${DISTVERSION}.tar.gz:ocache
 DIST_SUBDIR=	${PORTNAME}
 
 USES=		cpe python:build cargo gmake
