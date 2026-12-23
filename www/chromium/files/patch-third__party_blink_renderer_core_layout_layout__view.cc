@@ -1,4 +1,4 @@
---- third_party/blink/renderer/core/layout/layout_view.cc.orig	2026-11-11 14:44:17 UTC
+--- third_party/blink/renderer/core/layout/layout_view.cc.orig	2026-12-22 13:31:19 UTC
 +++ third_party/blink/renderer/core/layout/layout_view.cc
 @@ -78,7 +78,7 @@
  #include "ui/display/screen_info.h"
@@ -9,7 +9,7 @@
  #include "third_party/blink/renderer/platform/fonts/font_cache.h"
  #endif
  
-@@ -841,7 +841,7 @@ void LayoutView::LayoutRoot() {
+@@ -849,7 +849,7 @@ void LayoutView::LayoutRoot() {
      intrinsic_logical_widths_ = LogicalWidth();
    }
  

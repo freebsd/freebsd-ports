@@ -1,6 +1,6 @@
---- chrome/browser/browser_process_impl.cc.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/browser_process_impl.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/browser_process_impl.cc
-@@ -276,7 +276,7 @@ void OnLocalStatePrefsLoaded();
+@@ -279,7 +279,7 @@ void OnLocalStatePrefsLoaded();
  #include "components/enterprise/browser/controller/chrome_browser_cloud_management_controller.h"
  #endif
  
@@ -9,7 +9,7 @@
  #include "chrome/browser/browser_features.h"
  #include "components/os_crypt/async/browser/freedesktop_secret_key_provider.h"
  #include "components/os_crypt/async/browser/secret_portal_key_provider.h"
-@@ -300,7 +300,7 @@ void OnLocalStatePrefsLoaded();
+@@ -303,7 +303,7 @@ void OnLocalStatePrefsLoaded();
  #include "components/os_crypt/async/common/encryptor.h"
  #endif
  
@@ -18,7 +18,7 @@
  // How often to check if the persistent instance of Chrome needs to restart
  // to install an update.
  static const int kUpdateCheckIntervalHours = 6;
-@@ -1396,7 +1396,7 @@ void BrowserProcessImpl::RegisterPrefs(PrefRegistrySim
+@@ -1392,7 +1392,7 @@ void BrowserProcessImpl::RegisterPrefs(PrefRegistrySim
    registry->RegisterBooleanPref(prefs::kDevToolsRemoteDebuggingAllowed, true);
    registry->RegisterBooleanPref(prefs::kDevToolsRemoteDebuggingEnabled, false);
  
@@ -27,7 +27,7 @@
    os_crypt_async::SecretPortalKeyProvider::RegisterLocalPrefs(registry);
  #endif
  }
-@@ -1662,7 +1662,7 @@ void BrowserProcessImpl::PreMainMessageLoopRun() {
+@@ -1663,7 +1663,7 @@ void BrowserProcessImpl::PreMainMessageLoopRun() {
            local_state(), /*force_protection_level=*/std::nullopt)));
  #endif  // BUILDFLAG(IS_WIN)
  
@@ -36,7 +36,7 @@
    base::CommandLine* cmd_line = base::CommandLine::ForCurrentProcess();
    const auto password_store =
        cmd_line->GetSwitchValueASCII(password_manager::kPasswordStore);
-@@ -2017,7 +2017,7 @@ void BrowserProcessImpl::Unpin() {
+@@ -2038,7 +2038,7 @@ void BrowserProcessImpl::Unpin() {
  }
  
  // Mac is currently not supported.

@@ -1,6 +1,15 @@
---- gpu/ipc/service/gpu_init_2.cc.orig	2026-12-02 00:03:02 UTC
+--- gpu/ipc/service/gpu_init_2.cc.orig	2026-12-22 13:31:19 UTC
 +++ gpu/ipc/service/gpu_init_2.cc
-@@ -744,7 +744,7 @@ void GpuInit2::StartWatchdogAndMaybeSandboxEarly(InitS
+@@ -39,7 +39,7 @@
+ #include "ui/gl/gpu_preference.h"
+ #include "ui/gl/init/gl_factory.h"
+ 
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+ #include <unistd.h>
+ #endif
+ 
+@@ -744,7 +744,7 @@ void GpuInit2::ConfigureGpuSelection() {
  }
  
  void GpuInit2::StartWatchdogAndMaybeSandboxEarly(InitState& state) {

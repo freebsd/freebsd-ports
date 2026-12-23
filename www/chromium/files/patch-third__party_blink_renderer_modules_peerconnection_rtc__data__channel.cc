@@ -1,6 +1,6 @@
---- third_party/blink/renderer/modules/peerconnection/rtc_data_channel.cc.orig	2026-10-18 13:29:39 UTC
+--- third_party/blink/renderer/modules/peerconnection/rtc_data_channel.cc.orig	2026-12-22 13:31:19 UTC
 +++ third_party/blink/renderer/modules/peerconnection/rtc_data_channel.cc
-@@ -588,6 +588,7 @@ void RTCDataChannel::send(Blob* data, ExceptionState& 
+@@ -602,6 +602,7 @@ void RTCDataChannel::send(Blob* data, ExceptionState& 
    pending_messages_.push_back(message);
  }
  

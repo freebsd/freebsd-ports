@@ -1,6 +1,6 @@
---- gpu/config/gpu_info_collector.cc.orig	2026-11-19 12:25:27 UTC
+--- gpu/config/gpu_info_collector.cc.orig	2026-12-22 13:31:19 UTC
 +++ gpu/config/gpu_info_collector.cc
-@@ -366,7 +366,7 @@ void ReportWebGPUAdapterMetrics(dawn::native::Instance
+@@ -368,7 +368,7 @@ void ReportWebGPUAdapterMetrics(dawn::native::Instance
  
  void ReportWebGPUSupportMetrics(dawn::native::Instance* instance) {
    static BASE_FEATURE(kCollectWebGPUSupportMetrics,
@@ -9,7 +9,7 @@
                        base::FEATURE_DISABLED_BY_DEFAULT);
  #else
                        base::FEATURE_ENABLED_BY_DEFAULT);
-@@ -946,7 +946,7 @@ void CollectDawnInfo(const gpu::GpuPreferences& gpu_pr
+@@ -1006,7 +1006,7 @@ void CollectDawnInfo(const gpu::GpuPreferences& gpu_pr
  #if BUILDFLAG(IS_WIN)
        {wgpu::FeatureLevel::Compatibility, wgpu::BackendType::D3D11},
  #endif

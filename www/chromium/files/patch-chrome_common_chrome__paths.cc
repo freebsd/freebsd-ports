@@ -1,4 +1,4 @@
---- chrome/common/chrome_paths.cc.orig	2026-12-02 00:03:02 UTC
+--- chrome/common/chrome_paths.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/common/chrome_paths.cc
 @@ -33,7 +33,7 @@
  #include "base/apple/foundation_util.h"
@@ -9,7 +9,7 @@
  #include "components/policy/core/common/policy_paths.h"
  #endif
  
-@@ -50,16 +50,16 @@ std::optional<bool> g_override_using_default_data_dire
+@@ -50,16 +50,16 @@ namespace {
  bool g_user_data_dir_set_by_policy = false;
  std::optional<bool> g_override_using_default_data_directory_for_testing;
  

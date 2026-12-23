@@ -1,6 +1,6 @@
---- components/proxy_config/proxy_config_pref_names.h.orig	2026-12-02 00:03:02 UTC
+--- components/proxy_config/proxy_config_pref_names.h.orig	2026-12-22 13:31:19 UTC
 +++ components/proxy_config/proxy_config_pref_names.h
-@@ -20,7 +20,7 @@ inline constexpr char kProxyOverrideRules[] = "proxy_o
+@@ -20,7 +20,7 @@ inline constexpr char kUseSharedProxies[] = "settings.
  inline constexpr char kProxyOverrideRules[] = "proxy_override_rules";
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \

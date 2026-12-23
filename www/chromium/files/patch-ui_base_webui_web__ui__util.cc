@@ -1,4 +1,4 @@
---- ui/base/webui/web_ui_util.cc.orig	2026-09-25 15:26:43 UTC
+--- ui/base/webui/web_ui_util.cc.orig	2026-12-22 13:31:19 UTC
 +++ ui/base/webui/web_ui_util.cc
 @@ -44,7 +44,7 @@ namespace {
  constexpr float kMaxScaleFactor = 1000.0f;
@@ -9,7 +9,7 @@
    return "Roboto, " + GetFontFamily();
  #else
    return GetFontFamily();
-@@ -239,7 +239,7 @@ void AppendWebUiCssTextDefaults(std::string* html) {
+@@ -240,7 +240,7 @@ void AppendWebUiCssTextDefaults(std::string* html) {
  std::string GetFontFamily() {
    std::string font_family = l10n_util::GetStringUTF8(IDS_WEB_FONT_FAMILY);
  

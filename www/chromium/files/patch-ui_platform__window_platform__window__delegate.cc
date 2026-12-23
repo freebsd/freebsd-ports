@@ -1,6 +1,6 @@
---- ui/platform_window/platform_window_delegate.cc.orig	2025-10-02 04:28:32 UTC
+--- ui/platform_window/platform_window_delegate.cc.orig	2026-12-22 13:31:19 UTC
 +++ ui/platform_window/platform_window_delegate.cc
-@@ -58,7 +58,7 @@ gfx::Insets PlatformWindowDelegate::CalculateInsetsInD
+@@ -63,7 +63,7 @@ gfx::Insets PlatformWindowDelegate::CalculateInsetsInD
    return gfx::Insets();
  }
  

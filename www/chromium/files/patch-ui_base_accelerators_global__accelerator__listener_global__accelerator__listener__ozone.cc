@@ -1,4 +1,4 @@
---- ui/base/accelerators/global_accelerator_listener/global_accelerator_listener_ozone.cc.orig	2026-12-02 00:03:02 UTC
+--- ui/base/accelerators/global_accelerator_listener/global_accelerator_listener_ozone.cc.orig	2026-12-22 13:31:19 UTC
 +++ ui/base/accelerators/global_accelerator_listener/global_accelerator_listener_ozone.cc
 @@ -12,7 +12,7 @@
  
@@ -9,7 +9,7 @@
  #include "base/environment.h"
  #include "base/feature_list.h"
  #include "base/version_info/nix/version_extra_utils.h"
-@@ -21,7 +21,7 @@ namespace {
+@@ -21,7 +21,7 @@
  #endif
  
  namespace {

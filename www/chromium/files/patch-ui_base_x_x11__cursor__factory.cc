@@ -1,4 +1,4 @@
---- ui/base/x/x11_cursor_factory.cc.orig	2023-11-03 10:09:45 UTC
+--- ui/base/x/x11_cursor_factory.cc.orig	2026-12-22 13:31:19 UTC
 +++ ui/base/x/x11_cursor_factory.cc
 @@ -13,7 +13,7 @@
  #include "ui/gfx/geometry/point.h"
@@ -16,5 +16,5 @@
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
    auto* linux_ui = LinuxUi::instance();
-   DCHECK(linux_ui);
+   CHECK(linux_ui, base::NotFatalUntil::M163);
    cursor_theme_observation_.Observe(linux_ui);

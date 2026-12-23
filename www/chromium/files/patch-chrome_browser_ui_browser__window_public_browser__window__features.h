@@ -1,4 +1,4 @@
---- chrome/browser/ui/browser_window/public/browser_window_features.h.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/ui/browser_window/public/browser_window_features.h.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/browser_window/public/browser_window_features.h
 @@ -129,7 +129,7 @@ class ZoomBubbleManager;
  class WindowsTaskbarIconUpdater;
@@ -18,7 +18,7 @@
  namespace session_restore_infobar {
  class SessionRestoreInfobarController;
  }  // namespace session_restore_infobar
-@@ -520,7 +520,7 @@ class BrowserWindowFeatures {
+@@ -528,7 +528,7 @@ class BrowserWindowFeatures {
        pin_infobar_controller_;
  #endif
  

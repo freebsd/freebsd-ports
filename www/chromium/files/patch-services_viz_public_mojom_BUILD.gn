@@ -1,6 +1,6 @@
---- services/viz/public/mojom/BUILD.gn.orig	2026-10-18 13:29:39 UTC
+--- services/viz/public/mojom/BUILD.gn.orig	2026-12-22 13:31:19 UTC
 +++ services/viz/public/mojom/BUILD.gn
-@@ -56,7 +56,7 @@ mojom("mojom") {
+@@ -55,7 +55,7 @@ mojom("mojom") {
  
    # Used in thread.mojom
    enabled_features = []

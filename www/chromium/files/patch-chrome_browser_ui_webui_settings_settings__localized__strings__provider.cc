@@ -1,4 +1,4 @@
---- chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc.orig	2026-12-02 00:03:02 UTC
+--- chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
 @@ -161,7 +161,7 @@
  #include "chrome/browser/ui/webui/settings/system_handler.h"
@@ -59,7 +59,7 @@
    bool show_custom_chrome_frame = ui::OzonePlatform::GetInstance()
                                        ->GetPlatformRuntimeProperties()
                                        .supports_server_side_window_decorations;
-@@ -2248,7 +2248,7 @@ void AddSignOutDialogStrings(content::WebUIDataSource*
+@@ -2248,7 +2248,7 @@ void AddAutofillStrings(content::WebUIDataSource* html
  
  void AddSignOutDialogStrings(content::WebUIDataSource* html_source,
                               Profile* profile) {

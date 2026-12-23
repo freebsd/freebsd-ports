@@ -1,6 +1,6 @@
---- media/ffmpeg/scripts/build_ffmpeg.py.orig	2026-12-02 00:03:02 UTC
+--- media/ffmpeg/scripts/build_ffmpeg.py.orig	2026-12-22 13:31:19 UTC
 +++ media/ffmpeg/scripts/build_ffmpeg.py
-@@ -34,7 +34,7 @@ sys.path.append(os.path.join(CHROMIUM_ROOT_DIR, 'build
+@@ -34,7 +34,7 @@ NDK_ROOT_DIR = os.path.abspath(
  SUCCESS_TOKEN = 'THIS_BUILD_WORKED'
  
  sys.path.append(os.path.join(CHROMIUM_ROOT_DIR, 'build'))
@@ -9,7 +9,7 @@
  
  BRANDINGS = [
      'Chrome',
-@@ -44,6 +44,8 @@ ARCH_MAP = {
+@@ -44,6 +44,8 @@ BRANDINGS = [
  ARCH_MAP = {
      'android': ['ia32', 'x64', 'arm-neon', 'arm64'],
      'linux': ['ia32', 'x64', 'noasm-x64', 'arm-neon', 'arm64', 'riscv64'],
@@ -18,7 +18,7 @@
      'mac': ['x64', 'arm64'],
      'win': ['ia32', 'x64', 'arm64'],
  }
-@@ -127,7 +129,7 @@ def GetDsoName(target_os, dso_name, dso_version):
+@@ -127,7 +129,7 @@ def PrintAndCheckCall(argv, *args, **kwargs):
  
  
  def GetDsoName(target_os, dso_name, dso_version):

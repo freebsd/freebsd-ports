@@ -1,4 +1,4 @@
---- chrome/browser/platform_util.h.orig	2026-12-02 00:03:02 UTC
+--- chrome/browser/platform_util.h.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/platform_util.h
 @@ -12,7 +12,7 @@
  #include "ui/gfx/geometry/rect.h"
@@ -9,7 +9,7 @@
  #include <string>
  
  #include "base/memory/scoped_refptr.h"
-@@ -26,7 +26,7 @@ class FilePath;
+@@ -26,7 +26,7 @@ namespace base {
  class FilePath;
  }
  
@@ -18,7 +18,7 @@
  namespace dbus {
  class Bus;
  }
-@@ -145,7 +145,7 @@ bool IsBrowserLockedFullscreen(const BrowserWindowInte
+@@ -145,7 +145,7 @@ gfx::NativeWindow GetActiveWindow();
  bool IsBrowserLockedFullscreen(const BrowserWindowInterface* browser);
  #endif
  

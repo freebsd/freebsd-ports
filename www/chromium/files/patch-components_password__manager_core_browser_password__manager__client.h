@@ -1,4 +1,4 @@
---- components/password_manager/core/browser/password_manager_client.h.orig	2026-11-11 14:44:17 UTC
+--- components/password_manager/core/browser/password_manager_client.h.orig	2026-12-22 13:31:19 UTC
 +++ components/password_manager/core/browser/password_manager_client.h
 @@ -33,7 +33,7 @@
  #include "net/cert/cert_status_flags.h"
@@ -9,7 +9,7 @@
  #include "base/i18n/rtl.h"
  #include "components/password_manager/core/browser/password_cross_domain_confirmation_popup_controller.h"
  #include "ui/gfx/geometry/rect_f.h"
-@@ -594,7 +594,7 @@ class PasswordManagerClient {
+@@ -605,7 +605,7 @@ class PasswordManagerClient {
    virtual void TriggerSignIn(signin_metrics::AccessPoint access_point) const;
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \

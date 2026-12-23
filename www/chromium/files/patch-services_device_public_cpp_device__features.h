@@ -1,6 +1,6 @@
---- services/device/public/cpp/device_features.h.orig	2026-12-02 00:03:02 UTC
+--- services/device/public/cpp/device_features.h.orig	2026-12-22 13:31:19 UTC
 +++ services/device/public/cpp/device_features.h
-@@ -69,15 +69,15 @@ GetLocationProviderManagerMode();
+@@ -69,15 +69,15 @@ DEVICE_FEATURES_EXPORT bool IsOsLevelGeolocationPermis
  DEVICE_FEATURES_EXPORT device::mojom::LocationProviderManagerMode
  GetLocationProviderManagerMode();
  

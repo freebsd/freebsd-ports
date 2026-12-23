@@ -1,6 +1,6 @@
---- third_party/openscreen/src/util/BUILD.gn.orig	2026-09-25 15:26:43 UTC
+--- third_party/openscreen/src/util/BUILD.gn.orig	2026-12-22 13:31:19 UTC
 +++ third_party/openscreen/src/util/BUILD.gn
-@@ -152,7 +152,7 @@ openscreen_source_set("util") {
+@@ -157,7 +157,7 @@ openscreen_source_set("util") {
      sources += [ "scoped_wake_lock_mac.cc" ]
    }
  

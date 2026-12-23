@@ -1,6 +1,6 @@
---- content/browser/compositor/viz_process_transport_factory.cc.orig	2026-06-04 10:12:25 UTC
+--- content/browser/compositor/viz_process_transport_factory.cc.orig	2026-12-22 13:31:19 UTC
 +++ content/browser/compositor/viz_process_transport_factory.cc
-@@ -101,7 +101,7 @@ class HostDisplayClient : public viz::HostDisplayClien
+@@ -115,7 +115,7 @@ class HostDisplayClient : public viz::HostDisplayClien
    HostDisplayClient& operator=(const HostDisplayClient&) = delete;
  
    // viz::HostDisplayClient:

@@ -1,6 +1,6 @@
---- components/feature_engagement/public/feature_constants.h.orig	2026-12-02 00:03:02 UTC
+--- components/feature_engagement/public/feature_constants.h.orig	2026-12-22 13:31:19 UTC
 +++ components/feature_engagement/public/feature_constants.h
-@@ -34,7 +34,7 @@ FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHDummyFeature);
+@@ -34,7 +34,7 @@ FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHDemoMode);
  FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHDummyFeature);
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) || \

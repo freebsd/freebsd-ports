@@ -1,6 +1,6 @@
---- chrome/browser/ui/webui_browser/webui_browser_window.cc.orig	2026-10-18 13:29:39 UTC
+--- chrome/browser/ui/webui_browser/webui_browser_window.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/webui_browser/webui_browser_window.cc
-@@ -78,7 +78,7 @@ const char* const kWebUIBrowserWindowKey = "__WEBUI_BR
+@@ -77,7 +77,7 @@ const char* const kWebUIBrowserWindowKey = "__WEBUI_BR
  
  // Copied from chrome/browser/ui/views/frame/browser_widget.cc.
  bool IsUsingLinuxSystemTheme(Profile* profile) {

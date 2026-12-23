@@ -1,4 +1,4 @@
---- chrome/app/chrome_main_delegate.cc.orig	2026-12-02 00:03:02 UTC
+--- chrome/app/chrome_main_delegate.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/app/chrome_main_delegate.cc
 @@ -95,7 +95,7 @@
  #include "ui/webui/buildflags.h"
@@ -9,7 +9,7 @@
  #include "components/webapps/isolated_web_apps/scheme.h"
  #endif
  
-@@ -163,16 +163,16 @@
+@@ -163,11 +163,11 @@
  #include "v8/include/v8.h"
  #endif
  
@@ -21,12 +21,6 @@
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  #include "base/nix/scoped_xdg_activation_token_injector.h"
- #endif
- 
- #if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ANDROID) || \
--    BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-+    BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
- #include "components/crash/core/app/crashpad.h"
  #endif
  
 @@ -227,12 +227,12 @@
@@ -53,7 +47,7 @@
        webapps::kIsolatedAppScheme,
  #endif
        content::kChromeDevToolsScheme,    content::kChromeUIScheme,
-@@ -400,7 +400,7 @@ bool SubprocessNeedsResourceBundle(const std::string& 
+@@ -400,7 +400,7 @@ void AdjustLinuxOOMScore(const std::string& process_ty
  // and resources loaded.
  bool SubprocessNeedsResourceBundle(const std::string& process_type) {
    return

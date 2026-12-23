@@ -1,6 +1,6 @@
---- ui/ozone/platform/wayland/common/wayland_util.cc.orig	2026-01-14 08:33:23 UTC
+--- ui/ozone/platform/wayland/common/wayland_util.cc.orig	2026-12-22 13:31:19 UTC
 +++ ui/ozone/platform/wayland/common/wayland_util.cc
-@@ -417,6 +417,7 @@ void RecordConnectionMetrics(wl_display* display) {
+@@ -418,6 +418,7 @@ void RecordConnectionMetrics(wl_display* display) {
          {"weston", WaylandCompositor::kWeston},
      };
  
@@ -8,7 +8,7 @@
      const int fd = wl_display_get_fd(display);
      if (fd == -1) {
        return WaylandCompositor::kUnknown;
-@@ -442,6 +443,7 @@ void RecordConnectionMetrics(wl_display* display) {
+@@ -443,6 +444,7 @@ void RecordConnectionMetrics(wl_display* display) {
          return compositor;
        }
      }

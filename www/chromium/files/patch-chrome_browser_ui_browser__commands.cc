@@ -1,4 +1,4 @@
---- chrome/browser/ui/browser_commands.cc.orig	2026-12-02 00:03:02 UTC
+--- chrome/browser/ui/browser_commands.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/browser_commands.cc
 @@ -283,7 +283,7 @@
  #include "chrome/browser/ui/views/contextual_tasks/contextual_tasks_close_button_controller.h"
@@ -9,7 +9,7 @@
  #include "chrome/browser/ui/views/scheduled_restart/scheduled_restart_bubble_controller.h"
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
  
-@@ -1415,7 +1415,7 @@ void NewTabFromClipboardURL(BrowserWindowInterface* br
+@@ -1415,7 +1415,7 @@ void NewTabToRight(BrowserWindowInterface* browser) {
  }
  
  void NewTabFromClipboardURL(BrowserWindowInterface* browser) {

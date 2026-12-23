@@ -1,6 +1,6 @@
---- components/autofill/core/browser/foundations/browser_autofill_manager.cc.orig	2026-11-19 12:25:27 UTC
+--- components/autofill/core/browser/foundations/browser_autofill_manager.cc.orig	2026-12-22 13:31:19 UTC
 +++ components/autofill/core/browser/foundations/browser_autofill_manager.cc
-@@ -891,7 +891,7 @@ BrowserAutofillManager::GetAmountExtractionManager() {
+@@ -901,7 +901,7 @@ BrowserAutofillManager::GetAmountExtractionManager() {
  
  payments::BnplManager* BrowserAutofillManager::GetPaymentsBnplManager() {
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \

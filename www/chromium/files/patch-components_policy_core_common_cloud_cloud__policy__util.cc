@@ -1,4 +1,4 @@
---- components/policy/core/common/cloud/cloud_policy_util.cc.orig	2026-03-13 06:02:14 UTC
+--- components/policy/core/common/cloud/cloud_policy_util.cc.orig	2026-12-22 13:31:19 UTC
 +++ components/policy/core/common/cloud/cloud_policy_util.cc
 @@ -24,7 +24,7 @@
  #include "base/win/wincred_shim.h"
@@ -26,7 +26,7 @@
  #include <algorithm>
  #include <utility>
  
-@@ -93,7 +98,7 @@ const int kMinimumVersionForExtensionInstallPolicy = 1
+@@ -109,7 +114,7 @@ const int kMinimumVersionForExtensionInstallPolicy = 1
  }  // namespace
  
  std::string GetMachineName() {
@@ -35,7 +35,7 @@
    char hostname[HOST_NAME_MAX];
    if (gethostname(hostname, HOST_NAME_MAX) == 0)  // Success.
      return hostname;
-@@ -149,7 +154,7 @@ std::string GetMachineName() {
+@@ -182,7 +187,7 @@ std::string GetMachineName() {
  
  std::string GetOSVersion() {
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_APPLE) || \
@@ -44,7 +44,7 @@
    return base::SysInfo::OperatingSystemVersion();
  #elif BUILDFLAG(IS_WIN)
    base::win::OSInfo::VersionNumber version_number =
-@@ -171,7 +176,7 @@ std::string GetOSArchitecture() {
+@@ -204,7 +209,7 @@ std::string GetOSArchitecture() {
  }
  
  std::string GetOSUsername() {

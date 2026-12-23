@@ -1,6 +1,6 @@
---- chrome/browser/ui/test/test_browser_ui.cc.orig	2026-10-18 13:29:39 UTC
+--- chrome/browser/ui/test/test_browser_ui.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/test/test_browser_ui.cc
-@@ -24,7 +24,7 @@
+@@ -26,7 +26,7 @@
  #include "ui/events/test/event_generator.h"  // nogncheck
  #endif
  
@@ -9,7 +9,7 @@
  #include "content/public/common/content_switches.h"
  #include "ui/base/test/skia_gold_matching_algorithm.h"
  #include "ui/compositor/compositor.h"
-@@ -38,7 +38,7 @@
+@@ -40,7 +40,7 @@
  #endif
  
  // TODO(crbug.com/40625383) support Mac for pixel tests.

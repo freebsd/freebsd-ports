@@ -1,4 +1,4 @@
---- third_party/vulkan-loader/src/loader/vk_loader_platform.c.orig	2026-12-02 00:03:02 UTC
+--- third_party/vulkan-loader/src/loader/vk_loader_platform.c.orig	2026-12-22 13:31:19 UTC
 +++ third_party/vulkan-loader/src/loader/vk_loader_platform.c
 @@ -133,7 +133,29 @@ char* loader_platform_executable_path(const struct loa
  
@@ -9,14 +9,14 @@
 +char *loader_platform_executable_path(const struct loader_instance *inst, bool *oom) {
 +    size_t size = 1024;
 +    char *buffer = loader_instance_heap_calloc(inst, size, VK_SYSTEM_ALLOCATION_SCOPE_COMMAND);
-+    if (NULL == buffer) {
++    if (NULL == buffer) { 
 +        *oom = true;
 +        return NULL;
 +    }
 +#if (OpenBSD >= 202610)
 +    char execpath[PATH_MAX];
 +    if (getexecpath(execpath, sizeof(execpath)) != 0) {
-+        return NULL;   
++        return NULL;
 +    }
 +    *buffer = execpath;
 +#else

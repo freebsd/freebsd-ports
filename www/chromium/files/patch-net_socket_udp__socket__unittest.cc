@@ -1,47 +1,73 @@
---- net/socket/udp_socket_unittest.cc.orig	2026-12-02 00:03:02 UTC
+--- net/socket/udp_socket_unittest.cc.orig	2026-12-22 13:31:19 UTC
 +++ net/socket/udp_socket_unittest.cc
-@@ -520,7 +520,7 @@ TEST_F(UDPSocketTest, PartialRecv) {
- // Verifies that two `UDPServerSocket` instances listening on `0.0.0.0` with
- // `AllowAddressReuse()` and `AllowBroadcast()` both receive packets sent to the
- // loopback broadcast address `127.255.255.255`.
--#if BUILDFLAG(IS_APPLE)
-+#if BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_BSD)
- // - MacOS: requires root permissions on OSX 10.7+.
- #define MAYBE_LocalBroadcast DISABLED_LocalBroadcast
- #else
-@@ -829,7 +829,7 @@ TEST_F(UDPSocketTest, ClientSetDoNotFragment) {
-     EXPECT_THAT(rv, IsOk());
+@@ -2617,7 +2617,7 @@ TEST_F(UDPSocketTest, SSMSourceFilteringMultiNICIPv6) 
+ // InternalRecvFrom).
+ #if BUILDFLAG(IS_POSIX) || BUILDFLAG(IS_FUCHSIA)
+ TEST_F(UDPSocketTest, ReadMultiple) {
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)
+   base::MetricsSubSampler::ScopedAlwaysSampleForTesting scoped_always_sample;
+   base::HistogramTester histogram_tester;
+ #endif
+@@ -2708,7 +2708,7 @@ TEST_F(UDPSocketTest, ReadMultiple) {
+     auto packet_span = read_buf->span().subspan(actual.offset, actual.length);
+     EXPECT_EQ(base::as_string_view(packet_span), expected.data);
+   }
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)
+   histogram_tester.ExpectUniqueSample("Net.UDPSocketPosix.RecvMmsgPacketsRead",
+                                       packets.size(), 1);
+ #endif
+@@ -2723,7 +2723,7 @@ TEST_F(UDPSocketTest, ReadMultiple) {
+ // platforms. Consequently, the read operation succeeds instead of failing, and
+ // we cannot test the control message truncation behavior on fallback platforms
+ // without modifying the general-purpose RecvFrom implementation.
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)
+ TEST_F(UDPSocketTest, ReadMultipleControlTruncated) {
+   base::MetricsSubSampler::ScopedAlwaysSampleForTesting scoped_always_sample;
+   base::HistogramTester histogram_tester;
+@@ -2790,7 +2790,7 @@ TEST_F(UDPSocketTest, ReadMultipleControlTruncated) {
+         // BUILDFLAG(IS_ANDROID)
  
-     rv = client.SetDoNotFragment();
--#if BUILDFLAG(IS_IOS) || BUILDFLAG(IS_FUCHSIA)
-+#if BUILDFLAG(IS_IOS) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_BSD)
-     // TODO(crbug.com/42050633): IP_MTU_DISCOVER is not implemented on Fuchsia.
-     EXPECT_THAT(rv, IsError(ERR_NOT_IMPLEMENTED));
- #else
-@@ -851,7 +851,7 @@ TEST_F(UDPSocketTest, ServerSetDoNotFragment) {
-     EXPECT_THAT(rv, IsOk());
+ TEST_F(UDPSocketTest, ReadMultiple_TooBig) {
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)
+   base::MetricsSubSampler::ScopedAlwaysSampleForTesting scoped_always_sample;
+   base::HistogramTester histogram_tester;
+ #endif
+@@ -2834,14 +2834,14 @@ TEST_F(UDPSocketTest, ReadMultiple_TooBig) {
  
-     rv = server.SetDoNotFragment();
--#if BUILDFLAG(IS_IOS) || BUILDFLAG(IS_FUCHSIA)
-+#if BUILDFLAG(IS_IOS) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_BSD)
-     // TODO(crbug.com/42050633): IP_MTU_DISCOVER is not implemented on Fuchsia.
-     EXPECT_THAT(rv, IsError(ERR_NOT_IMPLEMENTED));
- #else
-@@ -917,7 +917,7 @@ TEST_F(UDPSocketTest, JoinMulticastGroup) {
+   ASSERT_FALSE(read_result.has_value());
+   EXPECT_EQ(read_result.error(), ERR_MSG_TOO_BIG);
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)
+   histogram_tester.ExpectTotalCount("Net.UDPSocketPosix.RecvMmsgPacketsRead",
+                                     0);
+ #endif
+ }
  
- // TODO(crbug.com/40620614): failing on device on iOS 12.2.
- // TODO(crbug.com/40189274): flaky on Mac 11.
--#if BUILDFLAG(IS_IOS) || BUILDFLAG(IS_MAC)
-+#if BUILDFLAG(IS_IOS) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_BSD)
- #define MAYBE_SharedMulticastAddress DISABLED_SharedMulticastAddress
- #else
- #define MAYBE_SharedMulticastAddress SharedMulticastAddress
-@@ -968,7 +968,7 @@ TEST_F(UDPSocketTest, MAYBE_SharedMulticastAddress) {
-                                 NetLogSource(), handles::kInvalidNetworkHandle);
-   ASSERT_THAT(client_socket.Connect(send_address), IsOk());
+ TEST_F(UDPSocketTest, ReadMultiple_Async) {
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)
+   base::MetricsSubSampler::ScopedAlwaysSampleForTesting scoped_always_sample;
+   base::HistogramTester histogram_tester;
+ #endif
+@@ -2899,7 +2899,7 @@ TEST_F(UDPSocketTest, ReadMultiple_Async) {
+   auto packet_span = read_buf->span().subspan(read_result.value()[0].offset,
+                                               read_result.value()[0].length);
+   EXPECT_EQ(base::as_string_view(packet_span), packet);
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)
+   histogram_tester.ExpectUniqueSample("Net.UDPSocketPosix.RecvMmsgPacketsRead",
+                                       1, 1);
+ #endif
+@@ -2936,7 +2936,7 @@ TEST_F(UDPSocketTest, ReadFailsWhenGroEnabled) {
+       receiver.Read(read_buf.get(), read_buf->size(), callback.callback()));
+ }
  
--#if !BUILDFLAG(IS_CHROMEOS)
-+#if !BUILDFLAG(IS_CHROMEOS) && !BUILDFLAG(IS_BSD)
-   // Send a message via the multicast group. That message is expected be be
-   // received by both receving sockets.
-   //
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)
+ class UDPSocketGroTest : public UDPSocketTest {
+  protected:
+   UDPSocketGroTest()

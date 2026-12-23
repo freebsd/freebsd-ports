@@ -1,6 +1,6 @@
---- sandbox/policy/features.h.orig	2026-10-18 13:29:39 UTC
+--- sandbox/policy/features.h.orig	2026-12-22 13:31:19 UTC
 +++ sandbox/policy/features.h
-@@ -45,7 +45,7 @@ SANDBOX_POLICY_EXPORT BASE_DECLARE_FEATURE(
+@@ -50,7 +50,7 @@ SANDBOX_POLICY_EXPORT BASE_DECLARE_FEATURE(
  SANDBOX_POLICY_EXPORT BASE_DECLARE_FEATURE(kSpectreVariant2Mitigation);
  #endif  // BUILDFLAG(IS_CHROMEOS)
  
