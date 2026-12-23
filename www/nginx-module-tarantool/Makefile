@@ -1,6 +1,6 @@
 PORTNAME=	nginx-module-tarantool
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.8.1
+DISTVERSION=	2.8.2
 CATEGORIES=	www
 
 MAINTAINER=	joneum@FreeBSD.org
