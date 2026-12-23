@@ -1,5 +1,5 @@
 PORTNAME=	nginx-module-cache-purge
-DISTVERSION=	4.0.2
+DISTVERSION=	4.0.4
 CATEGORIES=	www
 
 MAINTAINER=	joneum@FreeBSD.org
