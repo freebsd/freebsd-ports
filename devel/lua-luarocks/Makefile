@@ -7,7 +7,8 @@ PKGNAMEPREFIX=	${LUA_PKGNAMEPREFIX}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Package manager for Lua modules
-WWW=		https://luarocks.org/
+WWW=		https://luarocks.org/ \
+		https://github.com/luarocks/luarocks
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/COPYING
