@@ -1,6 +1,6 @@
 PORTNAME=	nginx-module-cert-expiry
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.1.1
+DISTVERSION=	0.1.4
 CATEGORIES=	www
 
 MAINTAINER=	joneum@FreeBSD.org
@@ -22,7 +22,10 @@ SUB_FILES=	pkg-message
 _MODDIR=	share/nginx/modules/${PORTNAME}
 MODULESDIR=	${PREFIX}/${_MODDIR}
 
-_MODFILES=	src/ngx_http_cert_expiry_module.c
+_MODFILES=	src/ngx_cert_expiry.h \
+		src/ngx_cert_expiry_module.c \
+		src/ngx_http_cert_expiry_module.c \
+		src/ngx_stream_cert_expiry_module.c
 
 PLIST_FILES=	${_MODDIR}/config \
 		${_MODFILES:S!^!${_MODDIR}/!}
