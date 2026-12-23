@@ -11,10 +11,11 @@ WWW=		https://www.sanger.ac.uk/tool/artemis/ \
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	maven310>0:devel/maven310
+BUILD_DEPENDS=	maven39>0:devel/maven39
 RUN_DEPENDS=	bash:shells/bash
 
 USES=		java shebangfix
+JAVA_VERSION=	11+
 USE_GITHUB=	yes
 GH_ACCOUNT=	sanger-pathogens
 SHEBANG_FILES=	act art bamview dnaplotter test/*.sh etc/go_associations.pl
