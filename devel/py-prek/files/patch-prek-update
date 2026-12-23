@@ -1,29 +1,29 @@
+% sed -i .orig '/prek-update/d' Cargo.toml crates/prek/Cargo.toml
+
 --- Cargo.toml.orig	2006-07-24 01:21:28 UTC
 +++ Cargo.toml
-@@ -15,7 +15,6 @@ prek-ignore = { path = "crates/prek-ignore", version =
- prek-consts = { path = "crates/prek-consts", version = "0.6.1" }
- prek-identify = { path = "crates/prek-identify", version = "0.6.1" }
- prek-ignore = { path = "crates/prek-ignore", version = "0.6.1" }
--prek-update = { path = "crates/prek-update", version = "0.6.1" }
+@@ -16,7 +16,6 @@ prek-json = { path = "crates/prek-json", version = "0.
+ prek-identify = { path = "crates/prek-identify", version = "0.6.2" }
+ prek-ignore = { path = "crates/prek-ignore", version = "0.6.2" }
+ prek-json = { path = "crates/prek-json", version = "0.6.2" }
+-prek-update = { path = "crates/prek-update", version = "0.6.2" }
  
  aho-corasick = { version = "1.1.4" }
  annotate-snippets = { version = "0.12.13" }
 --- crates/prek/Cargo.toml.orig	2006-07-24 01:21:28 UTC
 +++ crates/prek/Cargo.toml
-@@ -12,9 +12,6 @@ default = ["docker"]
- 
- [features]
+@@ -14,7 +14,6 @@ default = ["docker"]
  default = ["docker"]
--# Adds self-update functionality. This feature is only enabled for prek built binarys
--# and should be left unselected when building prek for package managers.
+ # Adds self-update functionality. This feature is only enabled for prek built binarys
+ # and should be left unselected when building prek for package managers.
 -self-update = ["dep:prek-update"]
  # Enable the profiler for benchmarking
  profiler = ["dep:pprof", "pprof/flamegraph"]
  # Enable tests that depend on the CI environment
-@@ -28,7 +25,6 @@ prek-ignore = { workspace = true }
- prek-consts = { workspace = true }
+@@ -29,7 +28,6 @@ prek-json = { workspace = true }
  prek-identify = { workspace = true, features = ["serde"] }
  prek-ignore = { workspace = true }
+ prek-json = { workspace = true }
 -prek-update = { workspace = true, optional = true }
  
  aho-corasick = { workspace = true }
