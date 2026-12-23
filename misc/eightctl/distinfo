@@ -1,7 +1,7 @@
-TIMESTAMP = 1797920379
-SHA256 (go/misc_eightctl/steipete-eightctl-v0.3.0_GH0/v0.3.0.mod) = 2f6e941c1fe8412ff0d1da10e340c25e2fa45a84b55648225ffc134e7220ebbb
-SIZE (go/misc_eightctl/steipete-eightctl-v0.3.0_GH0/v0.3.0.mod) = 2326
-SHA256 (go/misc_eightctl/steipete-eightctl-v0.3.0_GH0/v0.3.0.zip) = b7b031c6a07e3307e7d37cc9abd22ab3629dd11fe56a903dad89da5d9c69402f
-SIZE (go/misc_eightctl/steipete-eightctl-v0.3.0_GH0/v0.3.0.zip) = 145473
-SHA256 (go/misc_eightctl/steipete-eightctl-v0.3.0_GH0/steipete-eightctl-v0.3.0_GH0.tar.gz) = d00c6fb2dd76646a63b83202951cd5ee2b6b1897a29b50f5a780c464f9cb0dcd
-SIZE (go/misc_eightctl/steipete-eightctl-v0.3.0_GH0/steipete-eightctl-v0.3.0_GH0.tar.gz) = 90182
+TIMESTAMP = 1797998758
+SHA256 (go/misc_eightctl/steipete-eightctl-v0.3.1_GH0/v0.3.1.mod) = 34b825ccfbbd77f160c9fdd014534d2081ca851bace0fbd9379dd85583e649e3
+SIZE (go/misc_eightctl/steipete-eightctl-v0.3.1_GH0/v0.3.1.mod) = 2326
+SHA256 (go/misc_eightctl/steipete-eightctl-v0.3.1_GH0/v0.3.1.zip) = 3f65f1a4a27f2a70c1043cf534f36d99f3c4e44d6e4c5693e8fe00f1ebac7707
+SIZE (go/misc_eightctl/steipete-eightctl-v0.3.1_GH0/v0.3.1.zip) = 148349
+SHA256 (go/misc_eightctl/steipete-eightctl-v0.3.1_GH0/steipete-eightctl-v0.3.1_GH0.tar.gz) = fb18209ba95a9c4cba10693cd4bda49336ebcb743840b159aaccde1fabf254c2
+SIZE (go/misc_eightctl/steipete-eightctl-v0.3.1_GH0/steipete-eightctl-v0.3.1_GH0.tar.gz) = 91894
