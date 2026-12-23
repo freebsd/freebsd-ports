@@ -52,7 +52,8 @@ _V8_FLAVOR=	${FLAVOR}
 .  endif
 .endif
 
-CONFLICTS_INSTALL=	v8-beta
+# Each package conflicts with its counterpart of lang/v8-beta
+CONFLICTS_INSTALL=	v8-beta${PKGNAMESUFFIX}
 
 .if ${_V8_FLAVOR} != headers
 OPTIONS_DEFINE=		GOOGLE_ZLIB

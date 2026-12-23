@@ -1,0 +1,27 @@
+The ICU of devel/icu carries all of the data, while Chromium trims the one it
+bundles, and its time zone data may be older than that of the bundled ICU.
+
+--- test/test262/test262.status
++++ test/test262/test262.status
+@@ -28,6 +28,11 @@
+ [
+ 
+ [ALWAYS, {
++  # Chromium trims its ICU data to the names of the circulating currencies;
++  # with all of them, DisplayNames also names withdrawn ones (ADP...), which
++  # supportedValuesOf leaves out
++  'intl402/Intl/supportedValuesOf/currencies-accepted-by-DisplayNames': [FAIL],
++
+   ###################### MISSING ES6 FEATURES #######################
+ 
+   # https://code.google.com/p/v8/issues/detail?id=4248
+@@ -176,7 +181,8 @@
+ 
+   # https://crbug.com/594760142 - TZDB 2026d+ split CST6CDT/EST5EDT/MST7MDT/PST8PDT
+   # into primary zones, but upstream test262 links.js still expects them as links.
+-  'intl402/Temporal/ZonedDateTime/links': [FAIL],
++  # FreeBSD: it passes when the time zone data of devel/icu predates 2026d.
++  'intl402/Temporal/ZonedDateTime/links': [PASS, FAIL],
+ 
+   # https://crbug.com/562608147
+   'intl402/Temporal/PlainDate/from/islamic': [FAIL],

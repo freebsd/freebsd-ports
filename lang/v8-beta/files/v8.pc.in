@@ -1,11 +1,11 @@
 prefix=%%PREFIX%%
 exec_prefix=${prefix}
-libdir=${prefix}/lib
+libdir=${prefix}/%%LIBDIR%%
 includedir=${prefix}/include
 
-Name: v8
+Name: v8%%SUFFIX%%
 Description: V8 JavaScript Engine
 Version: %%PORTVERSION%%
-Requires: icu-uc, icu-i18n, v8_libbase = %%PORTVERSION%%
-Libs: -L${libdir} -lv8 -pthread
-Cflags: -I${includedir}
+Requires: icu-uc, icu-i18n, v8_libbase%%SUFFIX%% = %%PORTVERSION%%
+Libs: -L${libdir} %%RPATH%% -lv8 -pthread
+Cflags: -I${includedir}/%%GNDIR%% -I${includedir} -DV8_GN_HEADER
