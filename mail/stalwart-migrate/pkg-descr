@@ -9,3 +9,6 @@ v0.16 store into a new, empty v1 store, converting each object with the
 v1 code as it goes. The copy can be repeated while v0.16 keeps serving
 users; each repetition transfers only what changed, so the final switch
 needs only a short downtime window.
+
+v0.15 deployments can be migrated to v1 the same way, except for the
+configuration, but not moved back.
