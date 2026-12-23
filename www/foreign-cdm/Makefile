@@ -1,6 +1,5 @@
 PORTNAME=	foreign-cdm
-DISTVERSION=	20260906
-PORTREVISION=	1
+DISTVERSION=	20261223
 CATEGORIES=	www multimedia linux
 MASTER_SITES=	https://arrowd.name/:cdm
 DISTFILES=	cdm-${CDM_INT_HASH}.tar.gz:cdm
@@ -23,7 +22,7 @@ USE_LINUX=	base:build,run devtools:build
 
 GH_ACCOUNT=	shkhln
 GH_PROJECT=	foreign-cdm
-GH_TUPLE=	capnproto:capnproto:d135c9ca5e15219eaf131dfce1a41afdbaea9aab:capnproto/third_party/capnproto
+GH_TUPLE=	capnproto:capnproto:a375659ea6f8edb55e077b85b3aa0e94dfa573b8:capnproto/third_party/capnproto
 
 MAKE_ENV=	MAKE_JOBS_NUMBER=${MAKE_JOBS_NUMBER}
 
