@@ -1,7 +1,7 @@
---- programs/CMakeLists.txt.orig	2025-03-31 19:34:42 UTC
+--- programs/CMakeLists.txt.orig	2022-12-05 13:27:57 UTC
 +++ programs/CMakeLists.txt
-@@ -13,9 +13,14 @@ endforeach(prog)
- #  target_link_libraries(${prog} metis profiler)
+@@ -14,7 +14,12 @@ endforeach(prog)
+   target_link_libraries(${prog} metis GKlib m)
  endforeach(prog)
  
 +# Borrowed from metis-edf
@@ -13,5 +13,3 @@
 +# Borrowed from metis-edf
 +  install(FILES ${metis_h} DESTINATION include/programs)
  endif()
- 
- # Try to find subversion revision.
