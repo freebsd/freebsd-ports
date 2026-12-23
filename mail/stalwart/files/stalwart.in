@@ -15,15 +15,14 @@ load_rc_config stalwart
 : ${stalwart_user:="%%USERS%%"}
 : ${stalwart_group:="%%GROUPS%%"}
 : ${stalwart_config:="%%ETCDIR%%/config.json"}
-: ${stalwart_log:="/var/log/stalwart.log"}
-: ${stalwart_path:="/var/db/stalwart"}
+: ${stalwart_log:="/var/log/stalwart/stalwart.log"}
 
 pidfile="/var/run/stalwart/server.pid"
 procname="%%LOCALBASE%%/bin/stalwart"
 start_cmd="stalwart_start"
 start_precmd="stalwart_prestart"
 
-stalwart_env="STALWART_PATH=${stalwart_path} RUN_AS_USER=${stalwart_user} RUN_AS_GROUP=${stalwart_group} ${stalwart_env}"
+stalwart_env="RUN_AS_USER=${stalwart_user} RUN_AS_GROUP=${stalwart_group} ${stalwart_env}"
 
 stalwart_prestart() {
     if [ ! -f "${stalwart_log}" ]; then

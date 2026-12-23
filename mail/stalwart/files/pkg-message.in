@@ -11,9 +11,9 @@ Stalwart has been installed as %%PREFIX%%/bin/stalwart.
 2. Without %%ETCDIR%%/config.json, Stalwart starts in bootstrap
    mode. It then only serves the setup WebUI at
    http://<hostname>:8080/admin on all addresses, and prints a
-   temporary administrator password to /var/log/stalwart.log:
+   temporary administrator password to /var/log/stalwart/stalwart.log:
 
-     grep -A8 'bootstrap mode' /var/log/stalwart.log
+     grep -A8 'bootstrap mode' /var/log/stalwart/stalwart.log
 
    To change this, add environment variables to stalwart_env before
    the first start, e.g.:
@@ -147,11 +147,50 @@ Further changes that may need attention:
   List the issuer's host name or address in the new
   tenantTrustedDestinations system setting instead.
 - Calendar: RSVP links use /rsvp#i=... and the httpRsvpUrl setting is
-  removed. RSVP links in invitations sent by earlier versions
-  (/calendar/rsvp) no longer work.
+  removed. Since 1.3.1, RSVP links in invitations sent by earlier
+  versions (/calendar/rsvp) work again until they expire
+  (httpRsvpLinkExpiry, 90 days by default).
 - book, poll, video and rsvp are reserved application path prefixes.
 
 See https://stalw.art/docs/auth/authorization/permissions#default-roles-on-upgraded-servers
+EOM
+}
+{ type: upgrade
+  maximum_version: "1.3.1"
+  message: <<EOM
+Stalwart 1.3.1 changes some defaults and checks:
+
+- Domains: a domain with enable turned off no longer accepts mail,
+  and its accounts can no longer sign in with its addresses. The
+  setting was ignored before.
+- Calendar: the default maxAttendees is 100 (was 20). CalDAV PUT now
+  enforces it, as JMAP already did.
+- Tenants: moving an account to another tenant removes its shares
+  with accounts outside the new tenant. Shares left over from moves
+  with an earlier version must be removed by their owner.
+EOM
+}
+{ type: upgrade
+  maximum_version: "1.3.2"
+  message: <<EOM
+Stalwart 1.3.2 checks links rewritten by services such as Microsoft
+Defender Safe Links for phishing by their original destination. This
+needs updated spam filter rules: run a SpamFilterMaintenance task
+with maintenanceType set to updateRules.
+EOM
+}
+{ type: upgrade
+  maximum_version: "1.3.2"
+  message: <<EOM
+The rc script now writes the output of Stalwart to
+/var/log/stalwart/stalwart.log instead of /var/log/stalwart.log, as
+upstream's installation script does. Stalwart's own log files are in
+the same directory. The old /var/log/stalwart.log is kept; remove it
+when you no longer need it. If you set stalwart_log in rc.conf, that
+setting still applies.
+
+The rc variable stalwart_path and the empty directory
+/var/db/stalwart/data are removed; Stalwart 1.x does not use them.
 EOM
 }
 ]
