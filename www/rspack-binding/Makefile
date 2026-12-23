@@ -2,7 +2,8 @@ PORTNAME=	rspack-binding
 DISTVERSION=	2.3.4
 DISTVERSIONPREFIX=	v
 CATEGORIES=	www
-MASTER_SITES=	https://github.com/web-infra-dev/rspack/archive/refs/tags/v${DISTVERSION}/
+MASTER_SITES=	https://github.com/web-infra-dev/rspack/archive/refs/tags/v${DISTVERSION}/ \
+		LOCAL/mfechner/${PORTNAME}/
 DISTNAME=	rspack
 # Only the source tarball is extracted; the vendored cargo registry is
 # unpacked by hand in do-build.
@@ -23,6 +24,11 @@ WWW=	https://rspack.dev \	https://github.com/web-infra-dev/rspack
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+# Only x64 is supported: the JS loader in @rspack/binding 2.3.4 probes
+# rspack.freebsd-x64.node / @rspack/binding-freebsd-x64 (x64 branch only).
+ONLY_FOR_ARCHS=	amd64
+ONLY_FOR_ARCHS_REASON=	no freebsd-${ARCH} binding in @rspack/binding
 
 # The Rust workspace uses edition 2024 (needs Rust >= 1.85); the lang/rust
 # port builds rustc, cargo and rust-std as one package.
@@ -74,9 +80,3 @@ make-cargo-vendor:
 	@${ECHO_CMD} "Please upload the file: scp ${WRKDIR}/${DISTNAME}-${DISTVERSIONPREFIX}${DISTVERSION}-cargo.tar.xz mfechner@freefall.freebsd.org:public_distfiles/rspack-binding/"
 
 .include <bsd.port.mk>
-
-# Only x64 is supported: the JS loader in @rspack/binding 2.3.4 probes
-# rspack.freebsd-x64.node / @rspack/binding-freebsd-x64 (x64 branch only).
-.if ${ARCH} != "amd64"
-BROKEN=	no freebsd-${ARCH} binding in @rspack/binding
-.endif
