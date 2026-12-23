@@ -1,13 +1,14 @@
 PORTNAME=	xstow
 PORTVERSION=	1.1.1
+PORTREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	https://github.com/majorkingleo/xstow/releases/download/${PORTVERSION}/
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	alexey@pentode.fi
 COMMENT=	Enhanced replacement for GNU stow written in C++
-WWW=		https://xstow.sourceforge.net/
+WWW=		https://github.com/majorkingleo/xstow
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
