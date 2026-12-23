@@ -1,5 +1,5 @@
 PORTNAME=	aws-sdk-sagemaker
-PORTVERSION=	1.427.0
+PORTVERSION=	1.428.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
