@@ -387,7 +387,11 @@ RSPACK_VERSION= 2.3.4
 # .yarn/cache mirror and a yarn.lock/.yarnrc.yml regenerated for the patched
 # package.json. Shared by the ce and ee flavors. Not auto-extracted
 # (EXTRACT_ONLY); do-install unpacks it into ${WRKSRC}.
-# Regenerate with "make make-yarn-cache" (see below).
+# Regenerate with "make make-yarn-cache" (see below); the generated archive
+# is uploaded to the maintainer's freefall public_distfiles, mirrored by the
+# distcache local-distfiles sites - add that LOCAL mirror so a fresh poudriere
+# can fetch it (the gitlab.com archive site carries no such generated file).
+MASTER_SITES+=	LOCAL/mfechner/gitlab/
 DISTFILES+=	yarn-offline-cache-${GITLAB_VERSION}.tar.xz
 # EXTRACT_SUFX is .tar.gz here but the GitLab distfile is .tar.bz2, so select
 # the distfile that is actually extracted by name.
