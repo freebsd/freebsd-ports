@@ -1,7 +1,7 @@
 PORTNAME=	milkytracker
 PORTVERSION=	1.06
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	audio
 
 MAINTAINER=	ehaupt@FreeBSD.org
@@ -17,7 +17,7 @@ LIB_DEPENDS=	libjack.so:audio/jack \
 		liblhasa.so:archivers/lhasa \
 		libzzip.so:devel/zziplib
 
-USES=		cmake compiler:c11 cpe pkgconfig sdl
+USES=		cmake compiler:c11 cpe localbase pkgconfig sdl
 CPE_VENDOR=	milkytracker_project
 USE_GITHUB=	yes
 GH_PROJECT=	MilkyTracker

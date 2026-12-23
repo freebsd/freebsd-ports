@@ -1,0 +1,40 @@
+--- CMakeLists.txt.orig	2026-10-15 23:06:27 UTC
++++ CMakeLists.txt
+@@ -71,7 +71,15 @@ set(RTMIDI_TARGETNAME_UNINSTALL "rt_uninstall" CACHE S
+ # Build Options
+ set(RTMIDI_TARGETNAME_UNINSTALL "rt_uninstall" CACHE STRING "Name of 'uninstall' build target")
+ 
++# default to ALSA?
++if((CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT ANDROID) OR CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
++  set(_rtmidi_alsa_default ON)
++else()
++  set(_rtmidi_alsa_default OFF)
++endif()
++
+ # API Options
++option(RTMIDI_API_ALSA "Compile with ALSA support." ${_rtmidi_alsa_default})
+ option(RTMIDI_API_JACK "Compile with JACK support." ${HAVE_JACK})
+ option(RTMIDI_API_WINMM "Compile with WINMM support." ${WIN32})
+ option(RTMIDI_API_WMS "Compile with Windows MIDI Services support (the in-box Windows.Devices.Midi2 API, Windows 11 25H2 and later; unavailable elsewhere at run time)." OFF)
+@@ -362,16 +370,16 @@ endif()
+   endif()
+ endif()
+ 
+-# Compile and run hotplug regression tests whenever the ALSA library is built.
+-if("alsa" IN_LIST API_LIST)
+-  include(tests/AlsaHotplug.cmake)
+-  rtmidi_add_hotplug_test(rtmidi "${CMAKE_CURRENT_SOURCE_DIR}")
+-endif()
+ 
+ # Add tests if requested.
+ option(RTMIDI_BUILD_TESTING "Build test programs" ON)
+ if (NOT DEFINED RTMIDI_BUILD_TESTING OR RTMIDI_BUILD_TESTING STREQUAL "")
+   set(RTMIDI_BUILD_TESTING ${BUILD_TESTING})
++endif()
++# Compile and run hotplug regression tests whenever the ALSA library is built.
++if(RTMIDI_API_ALSA AND RTMIDI_BUILD_TESTING)
++  include(tests/AlsaHotplug.cmake)
++  rtmidi_add_hotplug_test(rtmidi "${CMAKE_CURRENT_SOURCE_DIR}")
+ endif()
+ if(RTMIDI_BUILD_TESTING)
+   include(CTest)

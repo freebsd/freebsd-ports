@@ -1,0 +1,10 @@
+include/rtmidi/RtMidi.h
+include/rtmidi/rtmidi_c.h
+lib/librtmidi.so
+lib/librtmidi.so.8
+lib/librtmidi.so.8.0.0
+libdata/pkgconfig/rtmidi.pc
+%%DATADIR%%/RtMidiTargets-%%CMAKE_BUILD_TYPE%%.cmake
+%%DATADIR%%/RtMidiTargets.cmake
+%%DATADIR%%/rtmidi-config-version.cmake
+%%DATADIR%%/rtmidi-config.cmake
