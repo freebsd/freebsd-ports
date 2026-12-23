@@ -1,6 +1,6 @@
 PORTNAME=	freetube
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.26.0-beta
+DISTVERSION=	0.26.1-beta
 PORTREVISION=	0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/FreeTubeApp/FreeTube/releases/download/${DISTVERSIONFULL}/ \
@@ -13,7 +13,7 @@ MAINTAINER=	nivit@FreeBSD.org
 COMMENT=	The Private YouTube Client (Linux version)
 WWW=		https://freetubeapp.io/
 
-LICENSE=	AGPLv3 BSD3CLAUSE LGPL21 MIT MPL11
+LICENSE=	AGPL-3.0-only BSD-3-Clause LGPL-2.1-only MIT MPL-1.1
 LICENSE_COMB=	multi
 
 ONLY_FOR_ARCHS=	amd64
