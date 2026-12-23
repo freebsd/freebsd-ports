@@ -28,7 +28,7 @@ GH_ACCOUNT=	NginxProxyManager
 USE_RC_SUBR=	nginx_proxy_manager
 
 MASTER_SITES+=	https://github.com/joneum/FreeBSD-NginxProxyManager/releases/download/${DISTVERSION}/:buildkit
-DISTFILES+=	${PORTNAME}-buildkit-${DISTVERSION}.tar.xz:buildkit
+DISTFILES+=	${PORTNAME}-kit-${DISTVERSION}.tar.xz:buildkit
 
 MAKE_ENV+=	HOME=${WRKDIR}
 
@@ -58,7 +58,6 @@ NPM_DNS=	cloudflare cpanel digitalocean dnsimple dnsmadeeasy dnsmulti \
 
 post-extract:
 	${MV} ${WRKDIR}/backend/node_modules ${WRKSRC}/backend
-	${MV} ${WRKDIR}/frontend/node_modules ${WRKSRC}/frontend
 
 post-patch:
 	${GREP} -rlE --null --exclude-dir=node_modules --exclude-dir=test \
@@ -80,7 +79,7 @@ post-patch:
 		-e 's|%%PYTHON_PKGNAMEPREFIX%%|${PYTHON_PKGNAMEPREFIX}|g'
 	${ECHO_CMD} "config-dir = ${NPM_DATADIR}/letsencrypt" >> ${WRKSRC}/docker/rootfs/etc/letsencrypt.ini
 	${REINPLACE_CMD} -e 's|"version": "2\.0\.0"|"version": "${DISTVERSION}"|' \
-		${WRKSRC}/backend/package.json ${WRKSRC}/frontend/package.json
+		${WRKSRC}/backend/package.json
 	${FIND} ${WRKSRC}/backend ${WRKSRC}/frontend ${WRKSRC}/docker -name '*.bak' -delete
 
 do-build:
@@ -95,10 +94,6 @@ do-build:
 		${LOCALBASE}/bin/node ${WRKSRC}/backend/node_modules/node-gyp/bin/node-gyp.js \
 		rebuild --release --nodedir=${LOCALBASE}
 .endfor
-	cd ${WRKSRC}/frontend && ${SETENV} ${MAKE_ENV} ${LOCALBASE}/bin/node \
-		${FILESDIR}/locale-compile.mjs src/locale/src src/locale/lang
-	cd ${WRKSRC}/frontend && ${SETENV} ${MAKE_ENV} ${LOCALBASE}/bin/node node_modules/typescript/bin/tsc
-	cd ${WRKSRC}/frontend && ${SETENV} ${MAKE_ENV} ${LOCALBASE}/bin/node node_modules/vite/bin/vite.js build
 
 post-build:
 .for m in ${NPM_ADDONS}
@@ -119,7 +114,7 @@ post-build:
 do-install:
 	@${MKDIR} ${STAGEDIR}${WWWDIR}/html ${STAGEDIR}${ETCDIR}/conf.d/include
 	cd ${WRKSRC}/backend && ${COPYTREE_SHARE} . ${STAGEDIR}${WWWDIR}
-	cd ${WRKSRC}/frontend && ${COPYTREE_SHARE} dist ${STAGEDIR}${WWWDIR}
+	cd ${WRKDIR}/frontend && ${COPYTREE_SHARE} dist ${STAGEDIR}${WWWDIR}
 	${MV} ${STAGEDIR}${WWWDIR}/dist ${STAGEDIR}${WWWDIR}/frontend
 	${INSTALL_DATA} ${WRKSRC}/docker/rootfs/var/www/html/index.html ${STAGEDIR}${WWWDIR}/html
 	${FIND} ${STAGEDIR}${WWWDIR}/node_modules -name '*.node' -exec ${STRIP_CMD} {} +
