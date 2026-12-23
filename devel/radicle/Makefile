@@ -1,6 +1,5 @@
 PORTNAME=	radicle
-DISTVERSION=	1.10.2
-PORTREVISION=	3
+DISTVERSION=	1.11.0
 CATEGORIES=	devel
 MASTER_SITES=	https://distfiles.pirateparty.in/ashish/:sources \
 		LOCAL/ashish:sources
@@ -18,14 +17,14 @@ LICENSE_FILE_APACHE20=	${WRKSRC}/LICENSE-APACHE
 OPTIONS_DEFINE=		DOCS
 OPTIONS_DEFAULT=	DOCS
 
-GIT_HEAD=	7f5de25223c43ee90365fbbca85fc1bdfb41797f
+GIT_HEAD=	1435ed3eec72417d918ddfd92bd9ab01ee4d4623
 
 USES=			cargo
 CARGO_INSTALL_PATH=	crates/radicle-cli crates/radicle-remote-helper \
 			crates/radicle-node
 CARGO_ENV=		GIT_HEAD=${GIT_HEAD} \
 			RADICLE_VERSION=${DISTVERSION} \
-			SOURCE_DATE_EPOCH=1787771930
+			SOURCE_DATE_EPOCH=1798046828
 PLIST_FILES=		bin/git-remote-rad \
 			bin/rad \
 			bin/radicle-node
