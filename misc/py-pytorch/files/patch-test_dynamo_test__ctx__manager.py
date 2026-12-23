@@ -1,6 +1,6 @@
---- test/dynamo/test_ctx_manager.py.orig	2026-10-28 18:13:22 UTC
+--- test/dynamo/test_ctx_manager.py.orig	2026-12-17 17:13:06 UTC
 +++ test/dynamo/test_ctx_manager.py
-@@ -181,6 +181,7 @@ class CtxManagerTests(torch._dynamo.test_case.TestCase
+@@ -433,6 +433,7 @@ class CtxManagerTests(torch._dynamo.test_case.TestCase
              opt_fn(a)
          self.assertEqual(cnts.frame_count, 2)
  
@@ -8,7 +8,7 @@
      def test_torch_profiler(self):
          # wrap torch.profiler.* as NullContextVariable and do nothing
          def fn(x):
-@@ -201,6 +202,7 @@ class CtxManagerTests(torch._dynamo.test_case.TestCase
+@@ -453,6 +454,7 @@ class CtxManagerTests(torch._dynamo.test_case.TestCase
          self.assertTrue(same(ref, res))
          self.assertEqual(cnts.frame_count, 2)
  
@@ -16,7 +16,7 @@
      def test_autograd_profiler(self):
          # wrap torch.autograd.profiler.* as NullContextVariable and do nothing
          def fn(x):
-@@ -221,6 +223,7 @@ class CtxManagerTests(torch._dynamo.test_case.TestCase
+@@ -473,6 +475,7 @@ class CtxManagerTests(torch._dynamo.test_case.TestCase
          self.assertTrue(same(ref, res))
          self.assertEqual(cnts.frame_count, 2)
  
@@ -24,7 +24,7 @@
      def test_autograd_profiler_enabled(self):
          def fn(x):
              if torch.autograd._profiler_enabled():
-@@ -1826,6 +1829,7 @@ class GraphModule(torch.nn.Module):
+@@ -2078,6 +2081,7 @@ class GraphModule(torch.nn.Module):
          opt_f = torch.compile(f, backend="eager")
          opt_f(torch.randn(2, 2))
  

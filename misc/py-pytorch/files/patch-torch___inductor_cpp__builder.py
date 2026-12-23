@@ -1,6 +1,6 @@
---- torch/_inductor/cpp_builder.py.orig	2026-10-28 18:16:03 UTC
+--- torch/_inductor/cpp_builder.py.orig	2026-12-17 17:13:15 UTC
 +++ torch/_inductor/cpp_builder.py
-@@ -1481,6 +1481,10 @@ def _get_torch_related_args(
+@@ -1529,6 +1529,10 @@ def _get_torch_related_args(
      if _IS_WINDOWS:
          libraries.append("sleef")
  

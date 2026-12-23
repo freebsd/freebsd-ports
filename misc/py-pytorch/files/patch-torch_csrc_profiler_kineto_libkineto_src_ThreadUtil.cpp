@@ -1,8 +1,6 @@
--- Guard basename() with #ifdef __linux__ since it is only called from Linux-specific
--- code; without the guard Clang emits -Wunneeded-internal-declaration treated as error.
---- third_party/kineto/libkineto/src/ThreadUtil.cpp.orig	2026-10-28 18:15:59 UTC
-+++ third_party/kineto/libkineto/src/ThreadUtil.cpp
-@@ -132,11 +132,13 @@ constexpr size_t kMaxThreadNameLength = 16;
+--- torch/csrc/profiler/kineto/libkineto/src/ThreadUtil.cpp.orig	2026-12-23 18:23:30 UTC
++++ torch/csrc/profiler/kineto/libkineto/src/ThreadUtil.cpp
+@@ -134,11 +134,13 @@ constexpr size_t kMaxThreadNameLength = 16;
  namespace {
  constexpr size_t kMaxThreadNameLength = 16;
  

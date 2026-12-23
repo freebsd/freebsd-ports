@@ -1,6 +1,6 @@
---- test/dynamo/test_repros.py.orig	2026-10-28 18:13:22 UTC
+--- test/dynamo/test_repros.py.orig	2026-12-17 17:13:06 UTC
 +++ test/dynamo/test_repros.py
-@@ -6504,6 +6504,7 @@ def forward(self, L_x_ : torch.Tensor, s77 : torch.Sym
+@@ -6689,6 +6689,7 @@ def forward(self, L_x_ : torch.Tensor, s77 : torch.Sym
          self.assertIn("torch._C._nn.linear", graph_code)
  
      @torch._dynamo.config.patch(record_runtime_overhead=True)

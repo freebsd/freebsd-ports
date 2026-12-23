@@ -1,6 +1,6 @@
---- test/test_multiprocessing.py.orig	2026-10-28 18:13:31 UTC
+--- test/test_multiprocessing.py.orig	2026-12-17 17:13:07 UTC
 +++ test/test_multiprocessing.py
-@@ -41,7 +41,7 @@ TEST_REPEATS = 30
+@@ -45,7 +45,7 @@ TEST_REPEATS = 30
  load_tests = load_tests  # noqa: PLW0127
  
  TEST_REPEATS = 30

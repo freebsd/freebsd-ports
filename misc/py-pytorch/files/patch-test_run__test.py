@@ -1,6 +1,6 @@
---- test/run_test.py.orig	2026-10-28 18:13:31 UTC
+--- test/run_test.py.orig	2026-12-17 17:13:07 UTC
 +++ test/run_test.py
-@@ -1281,6 +1281,12 @@ def run_doctests(test_module, test_directory, options)
+@@ -1494,6 +1494,12 @@ def run_doctests(test_module, test_directory, options)
          else:
              enabled["onnx"] = True
  
@@ -13,7 +13,7 @@
      # Set doctest environment variables
      if enabled["cuda"]:
          os.environ["TORCH_DOCTEST_CUDA"] = "1"
-@@ -2052,6 +2058,35 @@ def get_selected_tests(options) -> list[str]:
+@@ -2323,6 +2329,35 @@ def get_selected_tests(options) -> list[str]:
              "Skip distributed tests on s390x",
          )
  
@@ -49,7 +49,7 @@
      # skip all distributed tests if distributed package is not available.
      if not dist.is_available():
          selected_tests = exclude_tests(
-@@ -2362,7 +2397,7 @@ def check_pip_packages() -> None:
+@@ -2682,7 +2717,7 @@ def check_pip_packages() -> None:
  def check_pip_packages() -> None:
      packages = [
          "pytest-rerunfailures",

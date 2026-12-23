@@ -1,4 +1,4 @@
---- CMakeLists.txt.orig	2026-10-28 18:13:02 UTC
+--- CMakeLists.txt.orig	2026-12-17 17:13:06 UTC
 +++ CMakeLists.txt
 @@ -297,7 +297,7 @@ set(CPU_RISCV OFF)
  set(CPU_POWER OFF)
@@ -16,18 +16,9 @@
 -       "Build and use Caffe2's own protobuf under third_party" ON)
 +	"Build and use Caffe2's own protobuf under third_party" OFF)
  option(BUILD_PYTHON "Build Python binaries" ON)
- option(BUILD_LITE_INTERPRETER "Master flag to build Lite Interpreter" OFF)
  option(BUILD_SHARED_LIBS "Build libcaffe2.so" ON)
-@@ -407,7 +407,7 @@ option(USE_GLOG "Use GLOG" OFF)
- option(USE_CUPTI_SO "Use CUPTI as a shared library" ON)
- option(USE_GFLAGS "Use GFLAGS" OFF)
- option(USE_GLOG "Use GLOG" OFF)
--option(USE_LITE_PROTO "Use lite protobuf instead of full." OFF)
-+option(USE_LITE_PROTO "Use lite protobuf instead of full." ON)
- option(USE_MAGMA "Use MAGMA" ON)
- option(USE_PYTORCH_METAL "Use Metal for PyTorch iOS build" OFF)
- option(USE_PYTORCH_METAL_EXPORT "Export Metal models on MacOSX desktop" OFF)
-@@ -657,15 +657,15 @@ option(USE_SYSTEM_CPUINFO "Use system-provided cpuinfo
+ cmake_dependent_option(
+@@ -640,15 +640,15 @@ option(USE_SYSTEM_CPUINFO "Use system-provided cpuinfo
  # USE_SYSTEM_LIBS being "OFF".
  option(USE_SYSTEM_LIBS "Use all available system-provided libraries." OFF)
  option(USE_SYSTEM_CPUINFO "Use system-provided cpuinfo." OFF)
