@@ -53,6 +53,7 @@ share/aclocal/zziplib.m4
 %%MANPAGES%%share/man/man3/__zzip_fetch_disk_trailer.3.gz
 %%MANPAGES%%share/man/man3/__zzip_parse_root_directory.3.gz
 %%MANPAGES%%share/man/man3/__zzip_try_open.3.gz
+%%MANPAGES%%share/man/man3/posix_write.3.gz
 %%MANPAGES%%share/man/man3/zzip_close.3.gz
 %%MANPAGES%%share/man/man3/zzip_closedir.3.gz
 %%MANPAGES%%share/man/man3/zzip_compr_str.3.gz
