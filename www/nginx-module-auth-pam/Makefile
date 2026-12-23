@@ -1,6 +1,6 @@
 PORTNAME=	nginx-module-auth-pam
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.6.1
+DISTVERSION=	1.6.2
 CATEGORIES=	www
 
 MAINTAINER=	joneum@FreeBSD.org
