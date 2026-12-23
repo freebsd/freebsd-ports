@@ -1,0 +1,6 @@
+litehtml is a lightweight HTML/CSS rendering engine written in C++.
+It parses HTML and CSS and computes the layout of the document, but
+does not draw anything by itself: the application provides a
+document_container implementation that handles fonts, images and
+drawing, which makes it easy to embed in any toolkit or graphics
+library.

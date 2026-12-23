@@ -388,6 +388,7 @@
     SUBDIR += linux-rl9-webkit2gtk3-jsc
     SUBDIR += linux-vieb
     SUBDIR += linux-widevine-cdm
+    SUBDIR += litehtml
     SUBDIR += litmus
     SUBDIR += littlefedi
     SUBDIR += llhttp
