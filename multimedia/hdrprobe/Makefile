@@ -1,19 +1,18 @@
-PORTNAME=		hdrprobe
+PORTNAME=	hdrprobe
 DISTVERSIONPREFIX=	v
-DISTVERSION=		1.0.1
-PORTREVISION=	3
-CATEGORIES=		multimedia
+DISTVERSION=	1.1.0
+CATEGORIES=	multimedia
 
-MAINTAINER=		michiel@vanbaak.eu
-COMMENT=		Fast HDR, HDR10+, and Dolby Vision metadata inspector
-WWW=			https://github.com/matthane/hdrprobe
+MAINTAINER=	michiel@vanbaak.eu
+COMMENT=	Fast HDR, HDR10+, and Dolby Vision metadata inspector
+WWW=		https://github.com/matthane/hdrprobe
 
-LICENSE=		MIT
+LICENSE=	MIT
 
-USES=			cargo
-USE_GITHUB=		yes
-GH_ACCOUNT=		matthane
+USES=		cargo
+USE_GITHUB=	yes
+GH_ACCOUNT=	matthane
 
-PLIST_FILES=		bin/hdrprobe
+PLIST_FILES=	bin/hdrprobe
 
 .include <bsd.port.mk>
