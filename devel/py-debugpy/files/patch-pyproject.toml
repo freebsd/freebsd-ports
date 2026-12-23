@@ -1,0 +1,16 @@
+--- pyproject.toml.orig	2026-12-22 05:04:14 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["wheel", "setuptools>=65.4.1"]
++requires = ["wheel", "setuptools>=61"]
+ build-backend = "setuptools.build_meta"
+ 
+ 
+@@ -78,4 +78,4 @@ target-version = "py310"
+ 
+ [tool.ruff.per-file-ignores]
+ "tests/debugpy/test_breakpoints.py" = ["F841"]
+-"tests/debugpy/test_output.py" = ["F841"]
+\ No newline at end of file
++"tests/debugpy/test_output.py" = ["F841"]
