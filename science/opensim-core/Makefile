@@ -10,6 +10,8 @@ WWW=		https://opensim.stanford.edu/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
+BROKEN=		not compatible with simbody-3.9, see https://github.com/opensim-org/opensim-core/issues/4511
+
 BUILD_DEPENDS=	bash:shells/bash
 LIB_DEPENDS=	libfmt.so:devel/libfmt \
 		libipopt.so:math/ipopt \
