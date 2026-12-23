@@ -1,5 +1,5 @@
 PORTNAME=	aioquic
-PORTVERSION=	1.9.3
+PORTVERSION=	1.10.0
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -22,7 +22,6 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}certifi>=0:security/py-certifi@${PY_FLAVOR} 
 USES=		python ssl
 USE_PYTHON=	autoplist concurrent cryptography pep517
 
-post-install:
-	${FIND} ${STAGEDIR}${PYTHON_SITELIBDIR} -name '*.so' -exec ${STRIP_CMD} {} +
+NO_ARCH=	yes
 
 .include <bsd.port.mk>
