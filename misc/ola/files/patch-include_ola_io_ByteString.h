@@ -1,13 +1,13 @@
 - workaround for https://github.com/OpenLightingProject/ola/issues/1982
 
---- include/ola/io/ByteString.h.orig	2025-11-04 00:31:22.940654000 -0800
-+++ include/ola/io/ByteString.h	2025-11-04 00:31:40.486954000 -0800
-@@ -23,7 +23,36 @@
+--- include/ola/io/ByteString.h.orig	2023-02-26 01:30:48 UTC
++++ include/ola/io/ByteString.h
+@@ -23,6 +23,35 @@
  
  #include <stdint.h>
  #include <string>
 +#include <cstring>
- 
++
 +namespace std {
 +
 +template<>
@@ -35,7 +35,6 @@
 +};
 +
 +}  // namespace std
-+
+ 
  namespace ola {
  namespace io {
- 

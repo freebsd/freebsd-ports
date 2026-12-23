@@ -248,6 +248,10 @@ lib/libolaopenpixelcontrol.a
 lib/libolaopenpixelcontrol.so
 lib/libolaopenpixelcontrol.so.0
 lib/libolaopenpixelcontrol.so.0.0.0
+lib/libolaosc.a
+lib/libolaosc.so
+lib/libolaosc.so.0
+lib/libolaosc.so.0.0.0
 lib/libolapathport.a
 lib/libolapathport.so
 lib/libolapathport.so.0

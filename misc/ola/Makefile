@@ -1,12 +1,8 @@
 PORTNAME=	ola
 DISTVERSION=	0.10.9
-PORTREVISION=	12
+PORTREVISION=	13
 CATEGORIES=	misc
 MASTER_SITES=	https://github.com/OpenLightingProject/ola/releases/download/${DISTVERSION}/
-
-PATCH_SITES=	https://github.com/OpenLightingProject/${PORTNAME}/commit/
-PATCHFILES+=	321731ce73be4ea79adb2174591ce94695d3e85b.patch:-p1
-PATCHFILES+=	4006f2129f0a6061d59fe5892a2a17c53699a31a.patch:-p1
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Open Lighting Architecture: framework for lighting control information
@@ -15,20 +11,25 @@ WWW=		https://www.openlighting.org/ola/ \
 
 LICENSE=	GPLv2+
 
-DEPRECATED=	Depends on expired devel/protobuf3
-EXPIRATION_DATE=2026-12-31
-
-LIB_DEPENDS=	libavahi-common.so:net/avahi-app \
+LIB_DEPENDS=	libabsl_base.so:devel/abseil \
+		libavahi-common.so:net/avahi-app \
 		libftdi1.so:devel/libftdi1 \
+		liblo.so:audio/liblo \
 		libmicrohttpd.so:www/libmicrohttpd \
-		libprotobuf.so:devel/protobuf3 \
+		libprotobuf.so:devel/protobuf \
 		libuuid.so:misc/libuuid
 TEST_DEPENDS=	cppunit>0:devel/cppunit
 
 USES=		bison gmake libtool localbase pkgconfig
 USE_LDCONFIG=	yes
 
-LDFLAGS+=	-lprotobuf # workaround for https://github.com/OpenLightingProject/ola/issues/1871
+# C++17 is required by protobuf 29.x; re-enable C++17-removed features that
+# OLA 0.10.x still uses.
+CXXFLAGS+=	-std=gnu++17 \
+		-D_LIBCPP_ENABLE_CXX17_REMOVED_AUTO_PTR \
+		-D_LIBCPP_ENABLE_CXX17_REMOVED_UNARY_BINARY_FUNCTION \
+		-D_LIBCPP_ENABLE_CXX17_REMOVED_BINDERS \
+		-D_LIBCPP_ENABLE_CXX17_REMOVED_RANDOM_SHUFFLE
 
 GNU_CONFIGURE=	yes
 
@@ -43,5 +44,7 @@ do-test:
 	@cd ${WRKSRC} && \
 		${SETENV} ${MAKE_ENV} ./configure ${CONFIGURE_ARGS} --enable-unittests && \
 		${SETENV} ${MAKE_ENV} ${GMAKE} ${TEST_TARGET}
+
+# tests as of 0.10.9: # TOTAL: 80 # PASS: 79 # SKIP: 0 # XFAIL: 0 # FAIL: 1 # XPASS: 0 # ERROR: 0
 
 .include <bsd.port.mk>
