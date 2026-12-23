@@ -1,3 +1,140 @@
+  <vuln vid="64e1bde2-fea4-11f1-9cc2-3c7c3fba4204">
+    <topic>Keycloak -- multiple vulnerabilities</topic>
+    <affects>
+	<package>
+	  <name>keycloak</name>
+	  <range><lt>26.8.4</lt></range>
+	</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Keycloak Team reports:</p>
+	<blockquote cite="https://www.keycloak.org/2026/12/keycloak-2683-released">
+	  <ul>
+	    <li>CVE-2026-18967: SAML OneTimeUse Assertion Replay in IdP-Initiated Broker Flow.</li>
+	    <li>CVE-2026-97176: Essential (forced) acr requirement silently bypassed when a browser
+		flow re-evaluates an already active session with no interactive step.</li>
+	    <li>CVE-2026-105302: Keycloak 26.7.3: User Session Note mapper exposes upstream access
+		tokens to managed clients.</li>
+	    <li>CVE-2026-107604: Incomplete fix for CVE-2026-89298 - view-clients role allows client
+		secret retrieval via installation providers.</li>
+	    <li>CVE-2026-109082: CIBA confidential-only contract not enforced — public clients obtain
+		user access tokens end-to-end.</li>
+	    <li>CVE-2026-114438: Update User Locale can bypass required OTP enrollment.</li>
+	    <li>CVE-2026-116470: Keycloak 26.8.x: SCIM user listing returns all users' PII without
+		per-user VIEW authorization.</li>
+	    <li>CVE-2026-116468: Privilege escalation: delegated admin to realm-admin via group
+		move (incomplete fix of CVE-2026-94000).</li>
+	    <li>CVE-2026-117627: JWT Authorization Grant bypasses identity provider login restrictions.</li>
+	    <li>CVE-2026-117859: Incomplete fix of CVE-2026-96446: PAR single-use bypass
+		via /login-actions/restart.</li>
+	    <li>CVE-2026-117688: Incomplete fix: DCR RAT-controlled Vault reference exposes plaintext
+		secrets.</li>
+	    <li>CVE-2026-118030: HOTP Race Condition — Single OTP Code Reused for Multiple
+		Concurrent Logins.</li>
+	    <li>CVE-2026-118947: Authorization Bypass via UMA Registration.</li>
+	    <li>CVE-2026-118959: Required actions VERIFY_PROFILE and TERMS_AND_CONDITIONS bypassed
+		via kc_action (26.8.1).</li>
+	    <li>CVE-2026-119605: Forged authorization code lets any client detach another client's
+		client session (token endpoint).</li>
+	    <li>CVE-2026-135100: Client registration lets manage-clients disable fine-grained admin
+		permissions.</li>
+	    <li>CVE-2026-133222: Link-only identity provider bypass via legacy external-to-internal
+		token exchange.</li>
+	    <li>CVE-2026-127227: Account takeover in 26.8.2: post-broker login flag is not bound to
+		the user who completed it.</li>
+	    <li>CVE-2026-133434: Client registration accepts bearer tokens after realm revocation,
+		user disable, and client disable.</li>
+	    <li>CVE-2026-133431: Privilege escalation: "impersonation" role can impersonate
+		administrators of other realms.</li>
+	    <li>CVE-2026-133227: Unicode email domain canonicalization mismatch delivers password
+		reset and required action emails to a different registrable domain.</li>
+	    <li>CVE-2026-114461: Authentication Bypass to 0-click Account Takeover in Keycloak
+		WebAuthn Passwordless Authenticator.</li>
+	    <li>CVE-2026-112206: Unauthenticated heap exhaustion through pushed authorization
+		requests (raw form map retained).</li>
+	  </ul>
+	</blockquote>
+	<blockquote cite="https://www.keycloak.org/2026/12/keycloak-2684-released">
+	  <ul>
+	    <li>CVE-2026-118425: Redirect URI Domain Allowlist Bypass.</li>
+	    <li>CVE-2026-125652: Client-level mandatory PKCE is not applied to authorization
+		codes from the login-actions entry point.</li>
+	    <li>CVE-2026-133221: Pending required actions (e.g. CONFIGURE_TOTP) bypassed by
+		a POST to login-actions/consent without session_code.</li>
+	    <li>CVE-2026-133220: Consent completion can issue tokens after user is disabled.</li>
+	    <li>CVE-2026-133228: A client's minimum ACR is not applied when the login starts
+		at the credential reset endpoint (Keycloak 26.8.2).</li>
+	    <li>CVE-2026-133224: Pre-revocation ID tokens can mint fresh UMA RPTs after realm
+		not-before.</li>
+	    <li>CVE-2026-133225: UMA issues fresh RPTs for disabled resource-server clients.</li>
+	    <li>CVE-2026-133537: Keycloak 26.8.2 UMA URI suffix matching authorization bypass.</li>
+	    <li>CVE-2026-133536: Disabled client redirect URI configuration still respected
+		for post-logout redirect URIs, leading to open redirects.</li>
+	    <li>CVE-2026-136703: Admin API v2 client PUT reveals client-ID existence to
+		unauthorized callers.</li>
+	    <li>CVE-2026-137602: Parameterized Scope User Property mapper skips the user-access
+		check on non-username scope types, letting an authenticated user read other
+		users' attributes.</li>
+	    <li>CVE-2026-143801: Admin REST users/count ignores per-user view filtering: an
+		administrator with only query-users can extract e-mails, names and attribute
+		values of users they cannot view.</li>
+	    <li>CVE-2026-135768: Policy-selected OTP flow accepts password-only SSO.</li>
+	    <li>CVE-2026-144906: UMA ID token claims mint fresh RPTs for disabled users
+		and expired sessions.</li>
+	    <li>CVE-2026-148842: Client policy flow replacement can inherit an earlier LoA.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-18967</cvename>
+      <cvename>CVE-2026-97176</cvename>
+      <cvename>CVE-2026-105302</cvename>
+      <cvename>CVE-2026-107604</cvename>
+      <cvename>CVE-2026-109082</cvename>
+      <cvename>CVE-2026-114438</cvename>
+      <cvename>CVE-2026-116470</cvename>
+      <cvename>CVE-2026-116468</cvename>
+      <cvename>CVE-2026-117627</cvename>
+      <cvename>CVE-2026-117859</cvename>
+      <cvename>CVE-2026-117688</cvename>
+      <cvename>CVE-2026-118030</cvename>
+      <cvename>CVE-2026-118947</cvename>
+      <cvename>CVE-2026-118959</cvename>
+      <cvename>CVE-2026-119605</cvename>
+      <cvename>CVE-2026-135100</cvename>
+      <cvename>CVE-2026-133222</cvename>
+      <cvename>CVE-2026-127227</cvename>
+      <cvename>CVE-2026-133434</cvename>
+      <cvename>CVE-2026-133431</cvename>
+      <cvename>CVE-2026-133227</cvename>
+      <cvename>CVE-2026-114461</cvename>
+      <cvename>CVE-2026-112206</cvename>
+      <cvename>CVE-2026-118425</cvename>
+      <cvename>CVE-2026-125652</cvename>
+      <cvename>CVE-2026-133221</cvename>
+      <cvename>CVE-2026-133220</cvename>
+      <cvename>CVE-2026-133228</cvename>
+      <cvename>CVE-2026-133224</cvename>
+      <cvename>CVE-2026-133225</cvename>
+      <cvename>CVE-2026-133537</cvename>
+      <cvename>CVE-2026-133536</cvename>
+      <cvename>CVE-2026-136703</cvename>
+      <cvename>CVE-2026-137602</cvename>
+      <cvename>CVE-2026-143801</cvename>
+      <cvename>CVE-2026-135768</cvename>
+      <cvename>CVE-2026-144906</cvename>
+      <cvename>CVE-2026-148842</cvename>
+      <url>https://www.keycloak.org/2026/12/keycloak-2683-released</url>
+      <url>https://www.keycloak.org/2026/12/keycloak-2684-released</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-23</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="af733675-f40c-11f1-a9c4-ff61768b1d59">
     <topic>mantis -- multiple vulnerabilities</topic>
     <affects>
