@@ -465,7 +465,7 @@ lib/libosimActuators.so
 lib/libosimAnalyses.so
 lib/libosimCommon.so
 lib/libosimExampleComponents.so
-lib/libosimJavaJNI.so
+%%JAVA%%lib/libosimJavaJNI.so
 lib/libosimLepton.so
 lib/libosimMoco.so
 lib/libosimSimulation.so
