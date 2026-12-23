@@ -1,4 +1,4 @@
---- package.json.orig	2026-12-12 18:28:03 UTC
+--- package.json.orig	2026-12-18 14:46:59 UTC
 +++ package.json
 @@ -13,7 +13,8 @@
      "playwright:ci": "cross-env CI=true playwright test",
@@ -21,7 +21,15 @@
    },
    "devEngines": {
      "packageManager": {
-@@ -85,8 +86,7 @@
+@@ -56,6 +57,7 @@
+     "@playwright/test": "^1.63.0",
+     "@redocly/cli": "^2.62.0",
+     "@redocly/openapi-core": "^2.53.3",
++    "@rolldown/binding-wasm32-wasi": "1.2.19",
+     "@storybook/vue3": "^10.6.0",
+     "@storybook/vue3-vite": "^10.6.0",
+     "@types/body-parser": "^1.19.6",
+@@ -85,8 +87,7 @@
      "ts-json-schema-generator": "^2.10.0",
      "tsx": "^4.23.13",
      "typescript": "^6.0.3",
@@ -31,7 +39,15 @@
      "vue-hot-reload-api": "^2.3.4",
      "vue-tsc": "3.3.11",
      "wait-on": "^9.1.0",
-@@ -99,9 +99,6 @@
+@@ -94,14 +95,14 @@
+     "yaml": "^2.9.1"
+   },
+   "overrides": {
++    "@emnapi/core": "2.0.0-beta.2",
++    "@emnapi/runtime": "2.0.0-beta.2",
++    "@emnapi/wasi-threads": "2.2.0",
+     "joi": "^18.3.1",
+     "js-beautify": {
        "editorconfig": "^4.0.1",
        "glob": "^14.0.2"
      },
