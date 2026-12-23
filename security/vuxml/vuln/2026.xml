@@ -1,3 +1,32 @@
+  <vuln vid="f0ed10cc-fec1-11f1-98a1-6c3c8c48b2d0">
+    <topic>ripmime -- TNEF attachment titles</topic>
+    <affects>
+<package>
+<name>ripmime</name>
+<range><lt>1.4.1.1</lt></range>
+</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>ripmime reports:</p>
+	<blockquote cite="https://github.com/inflex/ripMIME/releases/tag/1.4.1.1">
+	  <p>TNEF (winmail.dat) attachment titles were used as file
+	    names without being checked, so a title such as "../../x" was
+	    written outside of the output directory. Titles are now reduced
+	    to a plain file name.</p>
+	  <p>Workaround for older versions: --no-tnef.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/inflex/ripMIME/releases/tag/1.4.1.1</url>
+    </references>
+    <dates>
+      <discovery>2026-12-23</discovery>
+      <entry>2026-12-23</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="64e1bde2-fea4-11f1-9cc2-3c7c3fba4204">
     <topic>Keycloak -- multiple vulnerabilities</topic>
     <affects>
