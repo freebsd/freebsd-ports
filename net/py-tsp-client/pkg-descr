@@ -1,0 +1,5 @@
+tsp-client is an implementation of the RFC 3161 TSP protocol in Python.
+
+TSP is used for point-in-time attestation and non-repudiation as part of various
+electronic signature and code signing schemes, including eIDAS XAdES (tsp-client
+is used by SignXML to implement XAdES).
