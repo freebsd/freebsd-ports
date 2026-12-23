@@ -11,6 +11,7 @@
 %%HTML%%%%DOCBASE%%/en/articles/freebsd-releng/index.html
 %%HTML%%%%DOCBASE%%/en/articles/freebsd-src-lsp/index.html
 %%HTML%%%%DOCBASE%%/en/articles/freebsd-status-report-process/index.html
+%%HTML%%%%DOCBASE%%/en/articles/distset-update-server/index.html
 %%HTML%%%%DOCBASE%%/en/articles/freebsd-update-server/index.html
 %%HTML%%%%DOCBASE%%/en/articles/geom-class/index.html
 %%HTML%%%%DOCBASE%%/en/articles/gjournal-desktop/index.html
@@ -181,6 +182,7 @@
 %%HTML%%%%DOCBASE%%/en/books/porters-handbook/versions/index.html
 %%HTML%%%%DOCBASE%%/css/font-awesome-min.css
 %%HTML%%%%DOCBASE%%/favicon.ico
+%%HTML%%%%DOCBASE%%/favicon.svg
 %%HTML%%%%DOCBASE%%/fonts/fontawesome-webfont.woff
 %%HTML%%%%DOCBASE%%/fonts/fontawesome-webfont.woff2
 %%HTML%%%%DOCBASE%%/fonts/inter/Inter-Regular.woff
@@ -189,6 +191,8 @@
 %%HTML%%%%DOCBASE%%/fonts/inter/LICENSE.txt
 %%HTML%%%%DOCBASE%%/images/FreeBSD-colors.svg
 %%HTML%%%%DOCBASE%%/images/FreeBSD-monochromatic.svg
+%%HTML%%%%DOCBASE%%/images/apple-touch-icon.png
+%%HTML%%%%DOCBASE%%/images/og-image.png
 %%HTML%%%%DOCBASE%%/images/articles/building-products/freebsd-branches.png
 %%HTML%%%%DOCBASE%%/images/articles/building-products/freebsd-organization.png
 %%HTML%%%%DOCBASE%%/images/articles/gjournal-desktop/disklabel1.png
@@ -504,7 +508,6 @@
 %%HTML%%%%DOCBASE%%/images/books/handbook/wine/winetricks-uninstall-1.png
 %%HTML%%%%DOCBASE%%/images/books/handbook/wine/winetricks-uninstall-2.png
 %%HTML%%%%DOCBASE%%/images/books/handbook/wine/winetricks-uninstall-3.png
-%%HTML%%%%DOCBASE%%/images/favicon.ico
 %%HTML%%%%DOCBASE%%/images/freebsd-logo.svg
 %%HTML%%%%DOCBASE%%/images/freebsd-official.svg
 %%HTML%%%%DOCBASE%%/images/language.png
@@ -712,7 +715,9 @@
 %%HTML%%%%DOCBASE%%/pgpkeys/gsutter.key
 %%HTML%%%%DOCBASE%%/pgpkeys/guido.key
 %%HTML%%%%DOCBASE%%/pgpkeys/harti.key
+%%HTML%%%%DOCBASE%%/pgpkeys/hayzam.key
 %%HTML%%%%DOCBASE%%/pgpkeys/hiren.key
+%%HTML%%%%DOCBASE%%/pgpkeys/hiroo.key
 %%HTML%%%%DOCBASE%%/pgpkeys/hmp.key
 %%HTML%%%%DOCBASE%%/pgpkeys/hq.key
 %%HTML%%%%DOCBASE%%/pgpkeys/hrs.key
@@ -864,11 +869,13 @@
 %%HTML%%%%DOCBASE%%/pgpkeys/mmoll.key
 %%HTML%%%%DOCBASE%%/pgpkeys/mp.key
 %%HTML%%%%DOCBASE%%/pgpkeys/mr.key
+%%HTML%%%%DOCBASE%%/pgpkeys/msvoelker.key
 %%HTML%%%%DOCBASE%%/pgpkeys/mtm.key
 %%HTML%%%%DOCBASE%%/pgpkeys/murray.key
 %%HTML%%%%DOCBASE%%/pgpkeys/mux.key
 %%HTML%%%%DOCBASE%%/pgpkeys/mva.key
 %%HTML%%%%DOCBASE%%/pgpkeys/mwlucas.key
+%%HTML%%%%DOCBASE%%/pgpkeys/mzar.key
 %%HTML%%%%DOCBASE%%/pgpkeys/naddy.key
 %%HTML%%%%DOCBASE%%/pgpkeys/nate.key
 %%HTML%%%%DOCBASE%%/pgpkeys/nc.key
@@ -877,6 +884,7 @@
 %%HTML%%%%DOCBASE%%/pgpkeys/nemysis.key
 %%HTML%%%%DOCBASE%%/pgpkeys/netchild.key
 %%HTML%%%%DOCBASE%%/pgpkeys/ngie.key
+%%HTML%%%%DOCBASE%%/pgpkeys/nibanks.key
 %%HTML%%%%DOCBASE%%/pgpkeys/nick.key
 %%HTML%%%%DOCBASE%%/pgpkeys/niels.key
 %%HTML%%%%DOCBASE%%/pgpkeys/nik.key
@@ -1069,7 +1077,7 @@
 %%HTML%%%%DOCBASE%%/source/articles/pam/converse.c
 %%HTML%%%%DOCBASE%%/source/articles/pam/pam_unix.c
 %%HTML%%%%DOCBASE%%/source/articles/pam/su.c
-%%HTML%%%%DOCBASE%%/styles/main.min.css
+%%HTML%%%%DOCBASE%%/styles/main.min.c5017b8e20dc6f22ebddf7fa2cccc6c6261e976e61c9916d2a473c4f03e3f71b.css
 %%PDF%%%%DOCBASE%%/en/articles/bsdl-gpl/bsdl-gpl_en.pdf
 %%PDF%%%%DOCBASE%%/en/articles/building-products/building-products_en.pdf
 %%PDF%%%%DOCBASE%%/en/articles/committers-guide/committers-guide_en.pdf
@@ -1083,6 +1091,7 @@
 %%PDF%%%%DOCBASE%%/en/articles/freebsd-releng/freebsd-releng_en.pdf
 %%PDF%%%%DOCBASE%%/en/articles/freebsd-src-lsp/freebsd-src-lsp_en.pdf
 %%PDF%%%%DOCBASE%%/en/articles/freebsd-status-report-process/freebsd-status-report-process_en.pdf
+%%PDF%%%%DOCBASE%%/en/articles/distset-update-server/distset-update-server_en.pdf
 %%PDF%%%%DOCBASE%%/en/articles/freebsd-update-server/freebsd-update-server_en.pdf
 %%PDF%%%%DOCBASE%%/en/articles/geom-class/geom-class_en.pdf
 %%PDF%%%%DOCBASE%%/en/articles/gjournal-desktop/gjournal-desktop_en.pdf
