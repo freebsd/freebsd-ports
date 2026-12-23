@@ -1,3 +1,46 @@
+  <vuln vid="68c1bc82-fec9-11f1-b7f3-6717106fa562">
+    <topic>mp4v2 -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>mp4v2</name>
+	<range><lt>2.1.4</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>mp4v2 project reports:</p>
+	<blockquote cite="https://github.com/enzo1982/mp4v2/releases/tag/v2.1.4">
+	  <ul>
+	    <li>Unencrypted track sample writing in MP4EncAndCopySample() and MP4EncAndCopyTrack() when dependency data is present</li>
+	    <li>CVE-2023-33716, CVE-2023-33720: Memory leaks in MP4StringProperty and MP4BytesProperty</li>
+	    <li>CVE-2023-33717, CVE-2023-33718, CVE-2023-33719: Memory leaks when MP4File::ReadBytes() throws an exception</li>
+	    <li>CVE-2024-58397: Null pointer dereference and out-of-bounds read in MP4File::GetChapters()</li>
+	    <li>Heap buffer overflow in MP4Track::WriteSample() on very large samples</li>
+	    <li>Heap buffer overflow in MP4Info(), out-of-bounds reads on malformed tags, and memory leaks or crashes</li>
+	    <li>Stack buffer overflow in mp4chaps when importing overlong chapter titles</li>
+	    <li>Stack overflow when parsing deeply nested atoms</li>
+	    <li>Excessive memory allocations caused by invalid atom sizes</li>
+	    <li>Out-of-bounds reads when parsing RTP packets from malformed hint tracks</li>
+	    <li>Several null pointer dereferences</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2023-33716</cvename>
+      <cvename>CVE-2023-33717</cvename>
+      <cvename>CVE-2023-33718</cvename>
+      <cvename>CVE-2023-33719</cvename>
+      <cvename>CVE-2023-33720</cvename>
+      <cvename>CVE-2024-58397</cvename>
+      <url>https://github.com/enzo1982/mp4v2/releases/tag/v2.1.4</url>
+    </references>
+    <dates>
+      <discovery>2023-06-14</discovery>
+      <entry>2026-12-23</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="d200853a-f988-11f1-b524-5bb568049d55">
     <topic>Stalwart -- multiple vulnerabilities</topic>
     <affects>
