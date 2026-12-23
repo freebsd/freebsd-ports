@@ -1,5 +1,5 @@
 PORTNAME=	libtatsu
-PORTVERSION=	1.1.1
+PORTVERSION=	1.2.0
 CATEGORIES=	security
 MASTER_SITES=	https://github.com/libimobiledevice/${PORTNAME}/releases/download/${PORTVERSION}/
 
@@ -13,7 +13,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 LIB_DEPENDS=	libplist-2.0.so:devel/libplist \
 		libcurl.so:ftp/curl
 
-USES=		libtool pathfix pkgconfig tar:bzip2
+USES=		libtool pkgconfig tar:bzip2
 USE_LDCONFIG=	yes
 
 GNU_CONFIGURE=	yes
