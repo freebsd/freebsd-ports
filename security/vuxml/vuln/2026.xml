@@ -1,3 +1,41 @@
+  <vuln vid="3db4f8ca-fecd-11f1-98c4-04421a04139e">
+    <topic>librelp -- remotely triggerable crash on failed TLS handshake</topic>
+    <affects>
+      <package>
+	<name>librelp</name>
+	<range><ge>2.0.0</ge><lt>2.0.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The librelp project reports:</p>
+	<blockquote cite="https://github.com/rsyslog/librelp/releases/tag/v2.0.1">
+	  <p>OpenSSL: a failed first TLS handshake no longer crashes a
+	  listener with DNS lookups enabled.</p>
+	  <p>Since 2.0.0 a new connection waits for its reverse DNS
+	  lookup before TLS starts. If the TLS handshake then failed,
+	  librelp tried to send a "serverclose" over the TLS object
+	  that was already freed. With OpenSSL before 3.2 this crashed
+	  the process. Any host that can reach the listener could
+	  trigger it, without credentials. Listeners that use GnuTLS,
+	  plain TCP or OpenSSL 3.2 and newer are not affected, nor are
+	  librelp releases before 2.0.0.</p>
+	  <p>Workaround for 2.0.0: disable DNS lookups (rsyslog:
+	  global(net.enableDNS="off")), use GnuTLS, or restrict the
+	  RELP port to known senders.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-151663</cvename>
+      <url>https://github.com/rsyslog/librelp/releases/tag/v2.0.1</url>
+    </references>
+    <dates>
+      <discovery>2026-12-23</discovery>
+      <entry>2026-12-23</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="68c1bc82-fec9-11f1-b7f3-6717106fa562">
     <topic>mp4v2 -- multiple vulnerabilities</topic>
     <affects>
