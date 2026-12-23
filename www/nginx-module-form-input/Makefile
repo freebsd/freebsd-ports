@@ -1,6 +1,6 @@
 PORTNAME=	nginx-module-form-input
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.13.1
+DISTVERSION=	0.13.2
 CATEGORIES=	www
 
 MAINTAINER=	joneum@FreeBSD.org
