@@ -1,7 +1,6 @@
 PORTNAME=	vikunja
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.8.0
-PORTREVISION=	3
+DISTVERSION=	2.9.1
 CATEGORIES=	www
 MASTER_SITES=	LOCAL/decke:ui
 DISTFILES=	vikunja-frontend-${DISTVERSION}.tar.gz:ui
@@ -10,7 +9,7 @@ MAINTAINER=	decke@FreeBSD.org
 COMMENT=	Todo-app to organize your life
 WWW=		https://vikunja.io
 
-LICENSE=	AGPLv3+
+LICENSE=	AGPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		cpe go:1.27,modules
@@ -18,6 +17,8 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	go-vikunja
 
 USE_RC_SUBR=	vikunja
+
+CGO_LDFLAGS=	-lm
 
 GO_MOD_DIST=	https://raw.githubusercontent.com/go-vikunja/vikunja/refs/tags/v${DISTVERSION}/
 GO_MODULE=	code.vikunja.io/api
