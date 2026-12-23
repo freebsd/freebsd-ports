@@ -1,5 +1,5 @@
 PORTNAME=	nginx-module-postgres
-DISTVERSION=	1.0.0
+DISTVERSION=	1.0.2
 CATEGORIES=	www
 
 MAINTAINER=	joneum@FreeBSD.org
