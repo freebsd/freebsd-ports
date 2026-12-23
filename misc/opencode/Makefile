@@ -128,9 +128,6 @@ post-fetch:
 	@${ECHO_MSG} "===> Warming bun dependency cache"
 	@${RM} -rf ${WRKDIR}/gen && ${MKDIR} ${WRKDIR}/gen
 	@${TAR} xf ${DISTDIR}/${DIST_SUBDIR}/${DISTFILE_DEFAULT} -C ${WRKDIR}/gen
-	@for p in ${BUN_CACHE_TARBALL} /distfiles/${DIST_SUBDIR}/opencode-bun-cache-${DISTVERSION}.tar.gz /portdistfiles/${DIST_SUBDIR}/opencode-bun-cache-${DISTVERSION}.tar.gz; do \
-		if [ -f "$$p" ] && [ ! -f ${BUN_CACHE_TARBALL} ]; then ${CP} "$$p" ${BUN_CACHE_TARBALL}; break; fi; \
-	done
 	@if [ ! -f ${BUN_CACHE_TARBALL} ]; then \
 		cd ${WRKDIR}/gen/opencode-${DISTVERSION} && \
 		${SETENV} BUN_INSTALL_CACHE_DIR=${BUN_INSTALL_CACHE_DIR} \
@@ -145,24 +142,18 @@ post-fetch:
 		${SETENV} BUN_INSTALL_CACHE_DIR=${BUN_INSTALL_CACHE_DIR} ${BUN} i && \
 		${TAR} czf ${WEBUI_WASM_CACHE} -C ${WEBUI_WASM_DIR} node_modules ; \
 	fi
-	@for p in ${ZIG_PTY_CACHE} /distfiles/${DIST_SUBDIR}/opencode-pty-zig-cache-${DISTVERSION}.tar.gz /portdistfiles/${DIST_SUBDIR}/opencode-pty-zig-cache-${DISTVERSION}.tar.gz; do \
-		if [ -f "$$p" ] && [ ! -f ${ZIG_PTY_CACHE} ]; then ${CP} "$$p" ${ZIG_PTY_CACHE}; break; fi; \
-	done
 	@if [ ! -f ${ZIG_PTY_CACHE} ]; then \
 		${ECHO_MSG} "===> Warming the Ghostty Zig dependency cache"; \
 		${RM} -rf ${WRKDIR}/gen-ghostty && ${MKDIR} ${WRKDIR}/gen-ghostty && \
 		${TAR} xf ${DISTDIR}/${DIST_SUBDIR}/${DISTFILE_ghostty} \
 			-C ${WRKDIR}/gen-ghostty && \
 		${MKDIR} ${ZIG_PTY_CACHE_DIR}/p && \
-		(${CP} ${DISTDIR}/${DIST_SUBDIR}/zig-cache/p/* ${ZIG_PTY_CACHE_DIR}/p/ 2>/dev/null || ${CP} /distfiles/${DIST_SUBDIR}/zig-cache/p/* ${ZIG_PTY_CACHE_DIR}/p/ 2>/dev/null || ${CP} /portdistfiles/${DIST_SUBDIR}/zig-cache/p/* ${ZIG_PTY_CACHE_DIR}/p/ 2>/dev/null || true) && \
+		(${CP} ${DISTDIR}/${DIST_SUBDIR}/zig-cache/p/* ${ZIG_PTY_CACHE_DIR}/p/ 2>/dev/null || true) && \
 		cd ${WRKDIR}/gen-ghostty/ghostty-${GHOSTTY_REVISION} && \
 		${SETENV} ZIG_GLOBAL_CACHE_DIR=${ZIG_PTY_CACHE_DIR} \
 			${ZIG} build --fetch=all && \
 		${TAR} czf ${ZIG_PTY_CACHE} -C ${ZIG_PTY_CACHE_DIR} . ; \
 	fi
-	@for p in ${WEBUI_CARGO_VENDOR} /distfiles/${DIST_SUBDIR}/opencode-webui-cargo-vendor-${DISTVERSION}.tar.gz /portdistfiles/${DIST_SUBDIR}/opencode-webui-cargo-vendor-${DISTVERSION}.tar.gz; do \
-		if [ -f "$$p" ] && [ ! -f ${WEBUI_CARGO_VENDOR} ]; then ${CP} "$$p" ${WEBUI_CARGO_VENDOR}; break; fi; \
-	done
 	@if [ ! -f ${WEBUI_CARGO_VENDOR} ]; then \
 		${ECHO_MSG} "===> Vendoring web UI cargo dependencies (offline cache)"; \
 		${RM} -rf ${WEBUI_CARGO_VENDOR_DIR} ${WRKDIR}/.cargo-home-web && ${MKDIR} ${WEBUI_CARGO_VENDOR_DIR} ${WRKDIR}/.cargo-home-web; \
@@ -184,9 +175,6 @@ post-extract:
 	@${TAR} xf ${ZIG_PTY_CACHE} -C ${ZIG_PTY_CACHE_DIR}
 	@${TAR} xf ${WEBUI_CARGO_VENDOR} -C ${WRKDIR}
 	@${SED} -i '' 's|directory = ".*cargo-vendor-web"|directory = "${WEBUI_CARGO_VENDOR_DIR}"|' ${WEBUI_CARGO_CONFIG}
-	@for p in ${WEBUI_SIDECARS} /distfiles/${DIST_SUBDIR}/opencode-webui-sidecars-${DISTVERSION}.tar.gz /portdistfiles/${DIST_SUBDIR}/opencode-webui-sidecars-${DISTVERSION}.tar.gz; do \
-		if [ -f "$$p" ] && [ ! -f ${WEBUI_SIDECARS} ]; then ${CP} "$$p" ${WEBUI_SIDECARS}; break; fi; \
-	done
 	@${MKDIR} ${WEBUI_SIDECARS_DIR}
 	@${TAR} xf ${WEBUI_SIDECARS} -C ${WEBUI_SIDECARS_DIR}
 
