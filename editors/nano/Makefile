@@ -1,5 +1,5 @@
 PORTNAME=	nano
-DISTVERSION=	9.3
+DISTVERSION=	9.4
 CATEGORIES=	editors
 MASTER_SITES=	https://www.nano-editor.org/dist/v${DISTVERSION:R:R}/ GNU
 
