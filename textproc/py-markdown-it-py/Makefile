@@ -23,4 +23,9 @@ CPE_VENDOR=	executablebooks
 
 NO_ARCH=	yes
 
+OPTIONS_DEFINE=	LINKIFY
+LINKIFY_DESC=	Linkify extension
+
+LINKIFY_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}linkify-it-py>=2.2.1<3:textproc/py-linkify-it-py@${PY_FLAVOR}
+
 .include <bsd.port.mk>
