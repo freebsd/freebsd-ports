@@ -22,6 +22,17 @@ USE_PYTHON=	autoplist concurrent pep517
 
 NO_ARCH=	yes
 
+OPTIONS_DEFINE=	LOGGING RICH SETTINGS
+OPTIONS_DEFAULT=SETTINGS
+LOGGING_DESC=	Shared logging for scverse packages
+RICH_DESC=	Logger rendering via rich
+SETTINGS_DESC=	Settings class via Pydantic Settings
+
+LOGGING_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pydantic2>=0:devel/py-pydantic2@${PY_FLAVOR}
+RICH_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}rich>=0:textproc/py-rich@${PY_FLAVOR}
+SETTINGS_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pydantic-settings>=0:devel/py-pydantic-settings@${PY_FLAVOR} \
+			${PYTHON_PKGNAMEPREFIX}python-dotenv>=0:www/py-python-dotenv@${PY_FLAVOR}
+
 .include <bsd.port.pre.mk>
 
 .if ${PYTHON_REL} < 31300
