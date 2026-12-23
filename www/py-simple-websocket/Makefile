@@ -1,5 +1,5 @@
 PORTNAME=	simple-websocket
-PORTVERSION=	1.1.0
+PORTVERSION=	1.2.1
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -8,6 +8,7 @@ DISTNAME=	simple_websocket-${PORTVERSION}
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Simple WebSocket server and client for Python
 WWW=		https://simple-websocket.readthedocs.io/en/latest/ \
+		https://code.miguelgrinberg.com/miguelgrinberg/simple-websocket \
 		https://github.com/miguelgrinberg/simple-websocket
 
 LICENSE=	MIT

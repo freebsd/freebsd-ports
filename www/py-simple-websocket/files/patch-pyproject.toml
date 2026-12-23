@@ -1,0 +1,11 @@
+--- pyproject.toml.orig	2026-12-21 10:35:38 UTC
++++ pyproject.toml
+@@ -11,7 +11,7 @@ classifiers = [
+     "Programming Language :: Python :: 3",
+     "Operating System :: OS Independent",
+ ]
+-license = "MIT"
++license = { text = "MIT" }
+ requires-python = ">=3.6"
+ dependencies = [
+     "wsproto",
