@@ -3,9 +3,9 @@
 -- prevent fetch of aantron:better-enums, use GH_TUPLE instead
 -- correct docs directory
 
---- CMakeLists.txt.orig	2026-08-28 02:56:41 UTC
+--- CMakeLists.txt.orig	2026-11-26 14:48:34 UTC
 +++ CMakeLists.txt
-@@ -97,16 +97,29 @@ if(NOT MSVC AND RDK_OPTIMIZE_POPCNT)
+@@ -139,7 +139,7 @@ if(NOT MSVC AND RDK_OPTIMIZE_POPCNT)
  if(NOT MSVC AND RDK_OPTIMIZE_POPCNT)
    if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(ppc64|powerpc64)")
      set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -mpopcntd")
@@ -14,33 +14,8 @@
      set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -mpopcnt")
    else()
      message(STATUS "POPCNT hardware flag not supported or not required for ${CMAKE_SYSTEM_PROCESSOR} architecture")
+@@ -236,15 +236,7 @@ endif()
    endif()
- endif()
- 
--# Detect clang, which masquerades as gcc.  CMake 2.6 doesn't know how to
--# detect it.
--string(REGEX MATCH "clang" CMAKE_COMPILER_IS_CLANG "${CMAKE_C_COMPILER}")
-+# Run the compiler with --version and capture the output
-+execute_process(
-+    COMMAND ${CMAKE_C_COMPILER} --version
-+    OUTPUT_VARIABLE COMPILER_VERSION_OUTPUT
-+    ERROR_VARIABLE COMPILER_VERSION_ERROR
-+    RESULT_VARIABLE COMPILER_VERSION_RESULT
-+)
-+
-+# Corrected regex condition using MATCHES
-+if("${COMPILER_VERSION_OUTPUT}" MATCHES "clang")
-+    set(CMAKE_COMPILER_IS_CLANG TRUE)
-+else()
-+    set(CMAKE_COMPILER_IS_CLANG FALSE)
-+endif()
-+message(STATUS "YURI CMAKE_COMPILER_IS_CLANG: ${CMAKE_COMPILER_IS_CLANG}")
-+
- # Detect emcc
- string(REGEX MATCH "Emscripten" CMAKE_COMPILER_IS_EMCC "${CMAKE_SYSTEM_NAME}")
- 
-@@ -192,15 +205,7 @@ endif()
-   FetchContent_MakeAvailable(Catch2)
  endif()
  
 -# make sure we have better_enums
@@ -55,7 +30,7 @@
  if(RDK_INSTALL_INTREE)
    set(RDKit_BinDir "${CMAKE_SOURCE_DIR}/bin")
    set(RDKit_LibDir "${CMAKE_SOURCE_DIR}/lib")
-@@ -550,12 +555,14 @@ if(NOT RDK_INSTALL_INTREE)
+@@ -679,12 +671,14 @@ if(NOT RDK_INSTALL_INTREE)
        COMPONENT data
        PATTERN ".svn" EXCLUDE
        )
