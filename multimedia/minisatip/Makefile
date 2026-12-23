@@ -1,5 +1,5 @@
 PORTNAME=	minisatip
-PORTVERSION=	2.0.223
+PORTVERSION=	2.0.233
 DISTVERSIONPREFIX=	v
 PORTEPOCH=	1
 CATEGORIES=	multimedia
@@ -8,7 +8,7 @@ MAINTAINER=	decke@FreeBSD.org
 COMMENT=	Multi-threaded SATIP server that supports DVB cards
 WWW=		https://github.com/catalinii/minisatip
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 
 BUILD_DEPENDS=	${LOCALBASE}/include/linux/videodev2.h:multimedia/v4l_compat
 LIB_DEPENDS=	libdvbcsa.so:multimedia/libdvbcsa \
