@@ -1,6 +1,6 @@
 PORTNAME=	clipcat
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.29.2
+DISTVERSION=	0.30.1
 CATEGORIES=	x11
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -46,6 +46,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		arboard-3.7.0 \
 		arc-swap-1.9.5 \
 		arg_enum_proc_macro-0.3.4 \
+		arrayref-0.3.9 \
 		arrayvec-0.7.9 \
 		as-raw-xcb-connection-1.0.1 \
 		as-slice-0.2.1 \
@@ -144,6 +145,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		darling_core-0.24.1 \
 		darling_macro-0.20.11 \
 		darling_macro-0.24.1 \
+		data-url-0.3.2 \
 		deltae-0.3.2 \
 		deranged-0.5.9 \
 		derive_builder-0.20.2 \
@@ -203,15 +205,22 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		fearless_simd_macros-0.1.0 \
 		file-locker-1.1.4 \
 		filedescriptor-0.8.3 \
+		filtra-0.1.1 \
+		filtra_core-0.1.1 \
+		filtra_kernels-0.1.1 \
+		filtra_types-0.1.1 \
 		find-msvc-tools-0.1.18 \
 		finl_unicode-1.5.1 \
 		fixedbitset-0.4.2 \
 		fixedbitset-0.5.9 \
 		flate2-1.1.11 \
+		float-cmp-0.9.0 \
 		fnv-1.0.7 \
 		foldhash-0.1.5 \
 		foldhash-0.2.0 \
 		font-types-0.12.7 \
+		fontconfig-parser-0.5.9 \
+		fontdb-0.24.0 \
 		fontique-0.13.0 \
 		foreign-types-0.5.0 \
 		foreign-types-macros-0.2.4 \
@@ -248,6 +257,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		h2-0.4.21 \
 		half-2.7.1 \
 		harfrust-0.15.0 \
+		harfrust-0.16.2 \
 		hash32-0.2.1 \
 		hashbrown-0.9.1 \
 		hashbrown-0.12.3 \
@@ -283,6 +293,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		idna_adapter-1.2.2 \
 		image-0.25.10 \
 		image-webp-0.2.5 \
+		imagesize-0.15.0 \
 		imgref-1.12.3 \
 		indenter-0.3.4 \
 		indexmap-1.9.3 \
@@ -462,6 +473,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		phf_generator-0.11.3 \
 		phf_macros-0.11.3 \
 		phf_shared-0.11.3 \
+		pico-args-0.5.0 \
 		pin-project-1.2.0 \
 		pin-project-internal-1.2.0 \
 		pin-project-lite-0.2.19 \
@@ -527,6 +539,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		rayon-1.12.0 \
 		rayon-core-1.13.0 \
 		read-fonts-0.46.0 \
+		read-fonts-0.47.0 \
 		recvmsg-1.0.0 \
 		redox_syscall-0.4.1 \
 		redox_syscall-0.5.18 \
@@ -538,6 +551,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		regex-automata-0.4.19 \
 		regex-syntax-0.8.12 \
 		renderdoc-sys-1.1.0 \
+		resvg-0.51.0 \
 		rfd-0.16.1 \
 		rgb-0.8.53 \
 		roff-1.1.1 \
@@ -587,9 +601,11 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		simd_cesu8-1.2.1 \
 		simd_helpers-0.1.1 \
 		simdutf8-0.1.5 \
+		simplecss-0.2.2 \
 		siphasher-1.0.5 \
 		skim-5.9.0 \
 		skrifa-0.49.0 \
+		skrifa-0.50.0 \
 		slab-0.4.12 \
 		slotmap-1.1.1 \
 		smallvec-1.16.7 \
@@ -604,9 +620,11 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		stable_deref_trait-1.2.1 \
 		stacker-0.1.25 \
 		static_assertions-1.1.0 \
+		strict-num-0.1.1 \
 		strsim-0.11.1 \
 		strum-0.28.0 \
 		strum_macros-0.28.0 \
+		svgtypes-0.16.2 \
 		syn-1.0.109 \
 		syn-2.0.119 \
 		syn-3.0.10 \
@@ -630,6 +648,8 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		time-0.3.55 \
 		time-core-0.1.9 \
 		time-macros-0.2.32 \
+		tiny-skia-0.12.0 \
+		tiny-skia-path-0.12.0 \
 		tinystr-0.8.5 \
 		tinyvec-1.13.3 \
 		tokio-1.55.0 \
@@ -662,6 +682,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		ucd-trie-0.1.8 \
 		uds_windows-1.2.1 \
 		unicase-2.10.0 \
+		unicode-bidi-0.3.18 \
 		unicode-display-width-0.3.0 \
 		unicode-general-category-1.1.0 \
 		unicode-ident-1.0.27 \
@@ -670,11 +691,13 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		unicode-script-0.5.9 \
 		unicode-segmentation-1.14.0 \
 		unicode-truncate-2.0.1 \
+		unicode-vo-0.1.0 \
 		unicode-width-0.1.14 \
 		unicode-width-0.2.3 \
 		unicode-xid-0.2.6 \
 		url-2.5.9 \
 		urlencoding-2.1.3 \
+		usvg-0.51.0 \
 		utf8_iter-1.1.0 \
 		utf8parse-0.2.2 \
 		utf_types-1.0.0 \
@@ -785,6 +808,7 @@ CARGO_CRATES=	accesskit-0.25.2 \
 		xkbcommon-dl-0.4.2 \
 		xkeysym-0.2.1 \
 		xml-rs-0.8.29 \
+		xmlwriter-0.1.0 \
 		xxhash-rust-0.8.21 \
 		y4m-0.8.0 \
 		yeslogic-fontconfig-sys-6.0.2 \
