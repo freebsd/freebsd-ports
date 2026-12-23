@@ -1,5 +1,5 @@
 PORTNAME=	xlsxio
-PORTVERSION=	0.2.38
+PORTVERSION=	0.2.39
 CATEGORIES=	textproc
 MASTER_SITES=	https://github.com/brechtsanders/xlsxio/releases/download/${PORTVERSION}/
 
