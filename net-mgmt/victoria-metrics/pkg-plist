@@ -78,7 +78,6 @@ bin/victoria-metrics
 %%PORTDOCS%%%%DOCSDIR%%/anomaly-detection/vmanomaly-default-dashboard-filters.webp
 %%PORTDOCS%%%%DOCSDIR%%/anomaly-detection/vmanomaly-default-dashboard-sections-global.webp
 %%PORTDOCS%%%%DOCSDIR%%/anomaly-detection/vmanomaly-default-dashboard-sections-local.webp
-%%PORTDOCS%%%%DOCSDIR%%/anomaly-detection/vmanomaly-holtwinters-example.webp
 %%PORTDOCS%%%%DOCSDIR%%/anomaly-detection/vmanomaly-prophet-example.webp
 %%PORTDOCS%%%%DOCSDIR%%/anomaly-detection/vmanomaly-sharding-ha-diagram.d2
 %%PORTDOCS%%%%DOCSDIR%%/anomaly-detection/vmanomaly-sharding-ha-diagram.md
