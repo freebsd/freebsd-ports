@@ -388,8 +388,8 @@
     SUBDIR += tolua++
     SUBDIR += trealla-prolog
     SUBDIR += tuareg-mode.el
+    SUBDIR += typescript
     SUBDIR += typescript-devel
-    SUBDIR += typescript-go
     SUBDIR += typstyle
     SUBDIR += ucc
     SUBDIR += urweb
