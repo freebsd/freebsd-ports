@@ -916,6 +916,7 @@
     SUBDIR += gitty
     SUBDIR += gitu
     SUBDIR += gitui
+    SUBDIR += gklib
     SUBDIR += glab
     SUBDIR += glab-tui
     SUBDIR += glade
