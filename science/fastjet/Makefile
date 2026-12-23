@@ -1,5 +1,5 @@
 PORTNAME=	fastjet
-DISTVERSION=	3.5.1
+DISTVERSION=	3.5.3
 CATEGORIES=	science
 MASTER_SITES=	https://fastjet.fr/repo/
 
