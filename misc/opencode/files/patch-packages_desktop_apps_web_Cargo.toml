@@ -1,0 +1,10 @@
+--- packages/desktop/apps/web/Cargo.toml.orig	2026-12-20 06:36:25 UTC
++++ packages/desktop/apps/web/Cargo.toml
+@@ -26,6 +26,7 @@
+ opencode-kit = { path = "../../crates/opencode-kit" }
+ opencode-storage = { path = "../../crates/opencode-storage" }
+ opencode-ui = { path = "../../crates/opencode-ui" }
++opencode-feature-settings = { path = "../../features/settings" }
+ # `web-browser` enables browser JS bindings in `rune-image` (URL fetches, `createImageBitmap`,
+ # WebCodecs `ImageDecoder`, Canvas 2D SVG rasterization) and `rune-text` (`document.fonts`
+ # fallback, `Intl.Collator`, and `Intl.Segmenter`, anomalyco/rune#7227); `rune-text-raster`'s

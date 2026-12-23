@@ -237,6 +237,7 @@ do-build:
 		VENDOR_DIR=${WEBUI_CARGO_VENDOR_DIR} \
 		CARGO_CONFIG_VENDOR=${WEBUI_CARGO_CONFIG} \
 		WEBUI_SIDECARS_DIR=${WEBUI_SIDECARS_DIR} \
+		OPENCODE_VERSION=${DISTVERSION} \
 		${SH} ${FILESDIR}/build-webui-freebsd.sh
 	@${ECHO_MSG} "===> Compiling the OpenCode binary (with embedded web UI)"
 	@cd ${WRKSRC}/packages/cli && ${SETENV} \
