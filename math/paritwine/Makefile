@@ -1,6 +1,5 @@
 PORTNAME=	paritwine
-DISTVERSION=	0.2.2
-PORTREVISION=	1
+DISTVERSION=	0.2.3
 CATEGORIES=	math
 MASTER_SITES=	https://www.multiprecision.org/downloads/
 
@@ -31,7 +30,7 @@ INFO=		paritwine
 TEST_TARGET=	check
 
 # ============================================================================
-# Testsuite summary for paritwine 0.2.2
+# Testsuite summary for paritwine 0.2.3
 # ============================================================================
 # TOTAL: 4
 # PASS:  3
@@ -40,5 +39,6 @@ TEST_TARGET=	check
 # FAIL:  0
 # XPASS: 0
 # ERROR: 0
+# ============================================================================
 
 .include <bsd.port.mk>
