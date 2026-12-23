@@ -11,8 +11,8 @@ WWW=		https://bulwarkmail.org/
 LICENSE=	AGPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-ONLY_FOR_ARCHS=	aarch64 amd64
-ONLY_FOR_ARCHS_REASON=	esbuild ships FreeBSD binaries for aarch64 and amd64 only
+ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64 powerpc64le
+ONLY_FOR_ARCHS_REASON=	Tailwind CSS has native modules for these architectures only
 
 BUILD_DEPENDS=	${BUILD_DEPENDS_${ARCH}}
 
@@ -36,12 +36,17 @@ NPM_FETCH_FLAGS+=	--cpu x64
 
 # The native modules Tailwind CSS needs at build time (Tailwind oxide and
 # lightningcss) have FreeBSD binaries for x64 only, which are in the
-# archive. On aarch64 they are taken from www/tailwindcss4, which builds
-# them from source; its versions must match the upstream package-lock.json,
-# and it needs the same Node.js version (node24 and node26 conflict).
-# @parcel/watcher, which next-intl loads, is built with node-gyp. esbuild
-# has binaries for both, the aarch64 one is not in the x64 archive.
+# archive. On the other architectures they are taken from www/tailwindcss4,
+# which builds them from source; its versions must match the upstream
+# package-lock.json, and it needs the same Node.js version (node24 and
+# node26 conflict).
+# @parcel/watcher, which next-intl loads, is built with node-gyp, and so is
+# sharp on powerpc64 against graphics/vips: its WebAssembly build is
+# little-endian only. esbuild has binaries for both, the aarch64 one is not
+# in the x64 archive; powerpc64* use esbuild-wasm.
 BUILD_DEPENDS_aarch64=	tailwindcss:www/tailwindcss4
+BUILD_DEPENDS_powerpc64=	${BUILD_DEPENDS_aarch64}
+BUILD_DEPENDS_powerpc64le=	${BUILD_DEPENDS_aarch64}
 
 _ESBUILD_VER=	0.28.2
 
@@ -66,8 +71,10 @@ SUB_LIST=	CACHEDIR=${BULWARK_CACHEDIR} \
 BULWARK_CACHEDIR?=	/var/cache/${PORTNAME}
 BULWARK_DBDIR?=		/var/db/${PORTNAME}
 
-_NODE_ARCH=	${ARCH:S/aarch64/arm64/:S/amd64/x64/}
+_NODE_ARCH=	${ARCH:S/aarch64/arm64/:S/amd64/x64/:C/powerpc64.*/ppc64/}
 _NODE_GYP=	${LOCALBASE}/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
+_GYP_DIRS=	@parcel/watcher
+_UNTRACED=	@emnapi @img
 _MODULES=	${WRKSRC}/node_modules
 _STANDALONE=	${WRKSRC}/.next/standalone
 _TW_MODULES=	${LOCALBASE}/lib/node_modules/@tailwindcss/cli/node_modules
@@ -78,6 +85,21 @@ _DATA_DIRS=	${BULWARK_CACHEDIR}:750 ${BULWARK_DBDIR}:750 \
 		${BULWARK_DBDIR}/plugin-secrets:700 \
 		${BULWARK_DBDIR}/settings:750 ${BULWARK_DBDIR}/telemetry:750 \
 		${BULWARK_DBDIR}/version-check:750
+
+.include <bsd.port.options.mk>
+
+.if ${ARCH:Mpowerpc64*}
+MASTER_SITES+=	https://registry.npmjs.org/esbuild-wasm/-/:esbuildwasm
+DISTFILES+=	esbuild-wasm-${_ESBUILD_VER}.tgz:esbuildwasm
+EXTRACT_ONLY=	${_DISTFILES:Nesbuild-wasm-*}
+_UNTRACED+=	esbuild
+.endif
+
+.if ${ARCH} == powerpc64
+LIB_DEPENDS+=	libvips-cpp.so:graphics/vips
+USES+=		pkgconfig
+_GYP_DIRS+=	sharp/src
+.endif
 
 post-extract:
 	@${MKDIR} ${_MODULES}/@next ${_MODULES}/@fontsource-variable
@@ -93,6 +115,12 @@ post-extract:
 		> ${_MODULES}/next-intl/node_modules/@swc/core/index.js
 # the prebuilt x64 module gives way to the one built from source
 	@${RM} -r ${_MODULES}/@parcel/watcher-freebsd-x64
+.if ${ARCH:Mpowerpc64*}
+	@${RM} -r ${_MODULES}/esbuild
+	@${MKDIR} ${_MODULES}/esbuild
+	${TAR} -xf ${DISTDIR}/esbuild-wasm-${_ESBUILD_VER}.tgz \
+		-C ${_MODULES}/esbuild --strip-components 1
+.endif
 
 post-patch:
 	${INSTALL_DATA} ${FILESDIR}/freebsd-fonts.css ${WRKSRC}/app/
@@ -107,14 +135,19 @@ post-patch:
 	@cd ${WRKSRC} && ${FIND} . -path ./node_modules -prune -o \
 		\( -name __tests__ -o -name "*.test.ts" -o -name "*.test.tsx" \) \
 		-prune -exec ${RM} -r {} +
+.if ${ARCH:Mpowerpc64*}
+	@${REINPLACE_CMD} -e '/Unsupported architecture on FreeBSD/s|loadErrors\.push(.*)|return require(`./tailwindcss-oxide.freebsd-$${process.arch}.node`)|' \
+		${_MODULES}/@tailwindcss/oxide/index.js
+.endif
 
 pre-build:
-# Tailwind oxide and lightningcss on aarch64, from www/tailwindcss4: their
-# loaders try a binary next to their own code first. They do not share a
-# directory: oxide is @tailwindcss/oxide, lightningcss is its own package,
-# and the .node file inside the platform package is named after the package.
+# Tailwind oxide and lightningcss on aarch64 and powerpc64*, from
+# www/tailwindcss4: their loaders try a binary next to their own code
+# first. They do not share a directory: oxide is @tailwindcss/oxide,
+# lightningcss is its own package, and the .node file inside the platform
+# package is named after the package.
 .for m in @tailwindcss/oxide:@tailwindcss/oxide-freebsd-${_NODE_ARCH}:tailwindcss-oxide lightningcss:lightningcss-freebsd-${_NODE_ARCH}:lightningcss
-	@if [ ${ARCH} = aarch64 ]; then \
+	@if [ ${ARCH} != amd64 ]; then \
 		v=$$(${LOCALBASE}/bin/node -p 'require("${_MODULES}/${m:C/:.*//}/package.json").version'); \
 		t=$$(${LOCALBASE}/bin/node -p 'require("${_TW_MODULES}/${m:C/^[^:]*://:C/:.*//}/package.json").version'); \
 		if [ "$$v" != "$$t" ]; then \
@@ -127,9 +160,11 @@ pre-build:
 .endfor
 # @parcel/watcher falls back to build/Release/watcher.node; gmake chokes on
 # the MAKEFLAGS of make(1)
-	cd ${_MODULES}/@parcel/watcher && ${SETENV} -u MAKEFLAGS -u MFLAGS \
+.for d in ${_GYP_DIRS}
+	cd ${_MODULES}/${d} && ${SETENV} -u MAKEFLAGS -u MFLAGS \
 		${MAKE_ENV} ${LOCALBASE}/bin/node ${_NODE_GYP} rebuild --release \
 		--nodedir=${LOCALBASE}
+.endfor
 
 do-build:
 .for s in build-pst-worker build-store-worker build-plugin-sandbox
@@ -140,9 +175,10 @@ do-build:
 		node_modules/next/dist/bin/next build --webpack
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${LOCALBASE}/bin/node \
 		scripts/standalone-guard.mjs
-# sharp loads its FreeBSD (WebAssembly) build at run time by a name the
-# output file tracing may not follow
-.for d in @emnapi @img
+# sharp loads its FreeBSD (WebAssembly) build, and esbuild-wasm its
+# WebAssembly module, at run time by a name the output file tracing may not
+# follow
+.for d in ${_UNTRACED}
 	if [ -d ${_MODULES}/${d} ]; then \
 		cd ${_MODULES} && ${COPYTREE_SHARE} ${d} ${_STANDALONE}/node_modules; \
 	fi
@@ -165,6 +201,9 @@ do-install:
 
 post-install:
 	@${FIND} ${STAGEDIR}${WWWDIR} -type f -name "*.map" -delete
+.if ${ARCH} == powerpc64
+	${STRIP_CMD} ${STAGEDIR}${WWWDIR}/node_modules/sharp/src/build/Release/*.node
+.endif
 	@${FIND} ${STAGEDIR}${WWWDIR} -type d -empty -delete
 	@cd ${STAGEDIR}${PREFIX} && ${FIND} ${WWWDIR_REL} \
 		\( -type f -or -type l \) | ${SORT} >> ${TMPPLIST}
