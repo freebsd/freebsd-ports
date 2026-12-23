@@ -1,5 +1,5 @@
 PORTNAME=	librelp
-DISTVERSION=	2.0.0
+DISTVERSION=	2.0.1
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/rsyslog/${PORTNAME}/releases/download/v${DISTVERSION}/
 
@@ -34,7 +34,7 @@ PLIST_FILES=	include/${PORTNAME}.h \
 		lib/${PORTNAME}.a \
 		lib/${PORTNAME}.so \
 		lib/${PORTNAME}.so.0 \
-		lib/${PORTNAME}.so.0.6.0 \
+		lib/${PORTNAME}.so.0.7.0 \
 		libdata/pkgconfig/relp.pc
 
 .include <bsd.port.mk>
