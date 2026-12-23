@@ -1,6 +1,10 @@
 TIMESTAMP = 1797867132
 SHA256 (opencode/fff-bun-0.10.5.tgz) = 16afa70bcb078c9b28378545396298f73a67fc10e7ff7bba4f9ff1d0462c27f0
 SIZE (opencode/fff-bun-0.10.5.tgz) = 83121
+SHA256 (opencode/opencode-webui-cargo-vendor-2.6.6.tar.gz) = 2e23e7d77a0f999861084e305c33d94fc933a6eb94cdd7ec914b70a8d5601377
+SIZE (opencode/opencode-webui-cargo-vendor-2.6.6.tar.gz) = 105673057
+SHA256 (opencode/opencode-webui-sidecars-2.6.6.tar.gz) = b2766410b6e5d896d16788ec7fca4d6459256c32d0ebf0cb5d2a0c90dd2ecb63
+SIZE (opencode/opencode-webui-sidecars-2.6.6.tar.gz) = 4837187
 SHA256 (opencode/rust/crates/ahash-0.8.12.crate) = 5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75
 SIZE (opencode/rust/crates/ahash-0.8.12.crate) = 43413
 SHA256 (opencode/rust/crates/aho-corasick-1.1.4.crate) = ddd31a130427c27518df266943a5308ed92d4b226cc639f5a8f1002816174301

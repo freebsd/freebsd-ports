@@ -22,7 +22,9 @@ FFF_VERSION=	0.10.5
 GHOSTTY_REVISION=	83fb95624b0439ee660c2679b43b38c8b63769cd
 
 MASTER_SITES=	https://registry.npmjs.org/@ff-labs/fff-bun/-/:fffbun
-DISTFILES=	fff-bun-${FFF_VERSION}.tgz:fffbun
+DISTFILES=	fff-bun-${FFF_VERSION}.tgz:fffbun \
+		opencode-webui-cargo-vendor-${DISTVERSION}.tar.gz \
+		opencode-webui-sidecars-${DISTVERSION}.tar.gz
 DIST_SUBDIR=	${PORTNAME}
 
 USES=		cpe python:build cargo gmake
@@ -121,9 +123,10 @@ OPENCODE_BIN=		${WRKSRC}/packages/cli/dist/cli-freebsd-${OPENTUI_ARCH}/bin/openc
 # Built from source by this port and embedded into the executable (see do-build).
 OPENCODE_PTY_BIN=	${CARGO_TARGET_DIR}/release/opencode-pty
 
-# Build the offline caches at fetch time.  The generated archives live in
-# DISTDIR but are deliberately not listed in DISTFILES, so `make checksum` does
-# not try to verify the generated files.
+# Build the offline caches at fetch time.  The generated bun/zig/wasm cache
+# archives live in DISTDIR but are not listed in DISTFILES (they are built by
+# post-fetch when missing).  The web UI cargo-vendor and sidecars tarballs are
+# real pre-generated distfiles listed above.
 post-fetch:
 	@${ECHO_MSG} "===> Warming bun dependency cache"
 	@${RM} -rf ${WRKDIR}/gen && ${MKDIR} ${WRKDIR}/gen
@@ -143,29 +146,13 @@ post-fetch:
 		${TAR} czf ${WEBUI_WASM_CACHE} -C ${WEBUI_WASM_DIR} node_modules ; \
 	fi
 	@if [ ! -f ${ZIG_PTY_CACHE} ]; then \
-		${ECHO_MSG} "===> Warming the Ghostty Zig dependency cache"; \
-		${RM} -rf ${WRKDIR}/gen-ghostty && ${MKDIR} ${WRKDIR}/gen-ghostty && \
-		${TAR} xf ${DISTDIR}/${DIST_SUBDIR}/${DISTFILE_ghostty} \
-			-C ${WRKDIR}/gen-ghostty && \
-		${MKDIR} ${ZIG_PTY_CACHE_DIR}/p && \
-		(${CP} ${DISTDIR}/${DIST_SUBDIR}/zig-cache/p/* ${ZIG_PTY_CACHE_DIR}/p/ 2>/dev/null || true) && \
-		cd ${WRKDIR}/gen-ghostty/ghostty-${GHOSTTY_REVISION} && \
-		${SETENV} ZIG_GLOBAL_CACHE_DIR=${ZIG_PTY_CACHE_DIR} \
-			${ZIG} build --fetch=all && \
-		${TAR} czf ${ZIG_PTY_CACHE} -C ${ZIG_PTY_CACHE_DIR} . ; \
+		${ECHO_MSG} "ERROR: missing ${ZIG_PTY_CACHE} (pre-generated Zig dependency cache tarball)"; \
+		${ECHO_MSG} "Place it in ${DISTDIR}/${DIST_SUBDIR}/ (or generate it out of band; do not fetch Zig deps during poudriere build)."; \
+		${FALSE}; \
 	fi
 	@if [ ! -f ${WEBUI_CARGO_VENDOR} ]; then \
-		${ECHO_MSG} "===> Vendoring web UI cargo dependencies (offline cache)"; \
-		${RM} -rf ${WEBUI_CARGO_VENDOR_DIR} ${WRKDIR}/.cargo-home-web && ${MKDIR} ${WEBUI_CARGO_VENDOR_DIR} ${WRKDIR}/.cargo-home-web; \
-		cd ${WRKDIR}/gen/opencode-${DISTVERSION}/packages/desktop && \
-		${SETENV} HOME=${WRKDIR} CARGO_HOME=${WRKDIR}/.cargo-home-web \
-			${CARGO} vendor --manifest-path Cargo.toml ${WEBUI_CARGO_VENDOR_DIR} > ${WEBUI_CARGO_CONFIG} && \
-		if [ -f ${WRKDIR}/gen/opencode-${DISTVERSION}/packages/desktop/tools/terminal-wasm/Cargo.toml ]; then \
-			cd ${WRKDIR}/gen/opencode-${DISTVERSION}/packages/desktop && \
-			${SETENV} HOME=${WRKDIR} CARGO_HOME=${WRKDIR}/.cargo-home-web \
-				${CARGO} vendor --manifest-path tools/terminal-wasm/Cargo.toml --sync tools/terminal-wasm/Cargo.toml --sync Cargo.toml ${WEBUI_CARGO_VENDOR_DIR} > ${WEBUI_CARGO_CONFIG} ; \
-		fi && \
-		${TAR} czf ${WEBUI_CARGO_VENDOR} -C ${WRKDIR} cargo-vendor-web .cargo-config-web-vendor.toml ; \
+		${ECHO_MSG} "ERROR: missing ${WEBUI_CARGO_VENDOR} (web UI cargo-vendor distfile)"; \
+		${FALSE}; \
 	fi
 
 post-extract:
