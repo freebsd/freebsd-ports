@@ -24,7 +24,10 @@ GHOSTTY_REVISION=	83fb95624b0439ee660c2679b43b38c8b63769cd
 MASTER_SITES=	https://registry.npmjs.org/@ff-labs/fff-bun/-/:fffbun
 DISTFILES=	fff-bun-${FFF_VERSION}.tgz:fffbun \
 		opencode-webui-cargo-vendor-${DISTVERSION}.tar.gz \
-		opencode-webui-sidecars-${DISTVERSION}.tar.gz
+		opencode-webui-sidecars-${DISTVERSION}.tar.gz \
+		opencode-bun-cache-${DISTVERSION}.tar.gz \
+		opencode-webui-wasm-${DISTVERSION}.tar.gz \
+		opencode-pty-zig-cache-${DISTVERSION}.tar.gz
 DIST_SUBDIR=	${PORTNAME}
 
 USES=		cpe python:build cargo gmake
@@ -123,10 +126,9 @@ OPENCODE_BIN=		${WRKSRC}/packages/cli/dist/cli-freebsd-${OPENTUI_ARCH}/bin/openc
 # Built from source by this port and embedded into the executable (see do-build).
 OPENCODE_PTY_BIN=	${CARGO_TARGET_DIR}/release/opencode-pty
 
-# Build the offline caches at fetch time.  The generated bun/zig/wasm cache
-# archives live in DISTDIR but are not listed in DISTFILES (they are built by
-# post-fetch when missing).  The web UI cargo-vendor and sidecars tarballs are
-# real pre-generated distfiles listed above.
+# Pre-generated cache distfiles (bun/zig/wasm + web UI vendor/sidecars) must be
+# present in DISTDIR.  They are listed in DISTFILES/distinfo so poudriere
+# gathers them into the build jail; regenerate with files/prefetch-caches.sh.
 post-fetch:
 	@${ECHO_MSG} "===> Warming bun dependency cache"
 	@${RM} -rf ${WRKDIR}/gen && ${MKDIR} ${WRKDIR}/gen
