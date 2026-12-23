@@ -47,16 +47,15 @@ mkdir -p "$CARGO_HOME"
 # Optional vendoring for deterministic/offline builds (poudriere-safe, like 2.5.1 caches).
 # Set VENDOR=1 to (re)generate vendor dir, OFFLINE=1 to build with --offline.
 VENDOR_DIR="${VENDOR_DIR:-$WRKDIR/cargo-vendor-web}"
-CARGO_CONFIG_VENDOR="$WRKDIR/.cargo-config-web-vendor.toml"
+CARGO_CONFIG_VENDOR="${CARGO_CONFIG_VENDOR:-$WRKDIR/.cargo-config-web-vendor.toml}"
 OFFLINE_FLAG=""
-CARGO_NET_OFFLINE_ENV=""
 if [ "${OFFLINE:-0}" = "1" ]; then
   OFFLINE_FLAG="--offline"
   export CARGO_NET_OFFLINE=true
-  CARGO_NET_OFFLINE_ENV=1
 fi
 if [ -f "$CARGO_CONFIG_VENDOR" ]; then
-  export CARGO_CONFIG="$CARGO_CONFIG_VENDOR"
+  mkdir -p "$CARGO_HOME"
+  cp -f "$CARGO_CONFIG_VENDOR" "$CARGO_HOME/config.toml"
 fi
 
 # Resolve pinned Rune checkout (from cargo metadata) and wasm-bindgen version (from Cargo.lock).
@@ -238,7 +237,18 @@ PY
 
 # 5) Chunk loader + static assets.
 echo "==> chunk loader + assets"
-cp "$RUNE_ROOT/scripts/web-chunk-loader.mjs" "$NEXT/chunk-loader.js"
+CHUNK_LOADER="${CHUNK_LOADER:-}"
+if [ -z "$CHUNK_LOADER" ] && [ -n "${WEBUI_SIDECARS_DIR:-}" ] && [ -f "${WEBUI_SIDECARS_DIR}/web-chunk-loader.mjs" ]; then
+  CHUNK_LOADER="${WEBUI_SIDECARS_DIR}/web-chunk-loader.mjs"
+fi
+if [ -z "$CHUNK_LOADER" ] && [ -f "$RUNE_ROOT/scripts/web-chunk-loader.mjs" ]; then
+  CHUNK_LOADER="$RUNE_ROOT/scripts/web-chunk-loader.mjs"
+fi
+if [ -z "$CHUNK_LOADER" ] || [ ! -f "$CHUNK_LOADER" ]; then
+  echo "ERROR: web-chunk-loader.mjs not found" >&2
+  exit 1
+fi
+cp "$CHUNK_LOADER" "$NEXT/chunk-loader.js"
 mkdir -p "$NEXT/fonts" "$NEXT/spell" "$NEXT/assets" "$NEXT/i18n" "$NEXT/icons"
 cp "$ROOT"/apps/web/fonts/*.woff2 "$NEXT/fonts/" 2>/dev/null || true
 cp "$ROOT"/apps/desktop/assets/fonts/CommitMono-*.otf "$ROOT"/apps/desktop/assets/fonts/*-LICENSE.txt "$ROOT"/apps/desktop/assets/fonts/OpenMono-OFL.txt "$NEXT/fonts/" 2>/dev/null || true

@@ -166,6 +166,7 @@ post-extract:
 	@${SED} -i '' 's|directory = ".*cargo-vendor-web"|directory = "${WEBUI_CARGO_VENDOR_DIR}"|' ${WEBUI_CARGO_CONFIG}
 	@${MKDIR} ${WEBUI_SIDECARS_DIR}
 	@${TAR} xf ${WEBUI_SIDECARS} -C ${WEBUI_SIDECARS_DIR}
+	@${CP} ${FILESDIR}/web-chunk-loader.mjs ${WEBUI_SIDECARS_DIR}/web-chunk-loader.mjs
 
 # OpenTUI and Ghostty are extra source trees, and opencode-pty lives in
 # packages/process-daemon, so their patches are applied by hand.
