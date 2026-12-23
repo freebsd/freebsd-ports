@@ -6001,3 +6001,4 @@ math/py-iohexperimenter|math/py-ioh|2026-12-21|Remove obsoleted port. Use math/p
 devel/rubygem-rabl-rails50|devel/rubygem-rabl|2026-12-21|Remove obsoleted port. Use devel/rubygem-rabl instead
 x11-themes/qtcurve-kf5||2026-12-22|Has expired: Depends on deprecated KDE Frameworks 5
 lang/typescript-go|lang/typescript|2026-12-23|TypeScript has entirely moved to Go. -go suffix makes no sense anymore
+devel/protobuf3|devel/protobuf|2026-12-23|Remove expired port. Use devel/protobuf instead
