@@ -1,6 +1,6 @@
---- services/device/public/cpp/device_features.cc.orig	2026-12-02 00:03:02 UTC
+--- services/device/public/cpp/device_features.cc.orig	2026-12-22 13:31:19 UTC
 +++ services/device/public/cpp/device_features.cc
-@@ -226,17 +226,17 @@ BASE_FEATURE(kAutomaticUsbDetach, base::FEATURE_ENABLE
+@@ -226,17 +226,17 @@ device::mojom::LocationProviderManagerMode GetLocation
  // a USB interface is busy.
  #if BUILDFLAG(IS_ANDROID)
  BASE_FEATURE(kAutomaticUsbDetach, base::FEATURE_ENABLED_BY_DEFAULT);

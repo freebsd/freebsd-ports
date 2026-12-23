@@ -1,4 +1,4 @@
---- chrome/browser/ui/toolbar/app_menu_model.cc.orig	2026-12-02 00:03:02 UTC
+--- chrome/browser/ui/toolbar/app_menu_model.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/toolbar/app_menu_model.cc
 @@ -197,7 +197,7 @@
  #include "content/public/browser/gpu_data_manager.h"
@@ -18,7 +18,7 @@
    return l10n_util::GetStringUTF16(IDS_RELAUNCH_TO_UPDATE_ALT);
  #else
    return l10n_util::GetStringUTF16(IDS_RELAUNCH_TO_UPDATE);
-@@ -1239,7 +1239,7 @@ std::u16string AppMenuModel::GetUpgradeDialogSubstring
+@@ -1239,7 +1239,7 @@ std::u16string AppMenuModel::GetUpgradeDialogTitleText
  // static
  std::u16string AppMenuModel::GetUpgradeDialogSubstringText() {
  #if BUILDFLAG(GOOGLE_CHROME_BRANDING) && \
@@ -45,7 +45,7 @@
      if (enterprise_util::IsBrowserManaged(browser_->GetProfile())) {
        AddItemWithStringIdAndVectorIcon(
            this, IDC_CHROME_ENTERPRISE_RELEASE_NOTES,
-@@ -2572,7 +2572,7 @@ bool AppMenuModel::AddScheduledRestartMenuItem() {
+@@ -2572,7 +2572,7 @@ void AppMenuModel::CreateZoomMenu() {
  }
  
  bool AppMenuModel::AddScheduledRestartMenuItem() {

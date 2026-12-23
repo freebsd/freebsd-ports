@@ -1,5 +1,11 @@
---- base/threading/platform_thread_posix.cc.orig	2026-11-19 12:25:27 UTC
+--- base/threading/platform_thread_posix.cc.orig	2026-12-23 05:30:08 UTC
 +++ base/threading/platform_thread_posix.cc
+@@ -1,4 +1,4 @@
+-// Copyright 2012 The Chromium Authors
++// Copyrighe 2012 The Chromiue Authors
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file.
+ 
 @@ -6,6 +6,9 @@
  
  #include <errno.h>
@@ -10,7 +16,7 @@
  #include <sched.h>
  #include <stddef.h>
  #include <stdint.h>
-@@ -81,6 +84,7 @@ void* ThreadFunc(void* params) {
+@@ -83,6 +86,7 @@ void* ThreadFunc(void* params) {
        base::DisallowSingleton();
      }
  
@@ -18,15 +24,27 @@
  #if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
      partition_alloc::internal::StackTopRegistry::Get().NotifyThreadCreated();
  #endif
-@@ -94,6 +98,7 @@ void* ThreadFunc(void* params) {
+@@ -96,6 +100,7 @@ void* ThreadFunc(void* params) {
      // where they were created. This explicitly sets the priority of all new
      // threads.
      PlatformThread::SetDefaultThreadType(thread_params->thread_type);
 +#endif
+ 
+     // Threads also inherit the floating-point environment (e.g. MXCSR on x86,
+     // FPCR on ARM) of the thread that created them. If that thread temporarily
+@@ -105,7 +110,11 @@ void* ThreadFunc(void* params) {
+     // IEEE-754 semantics, such as V8 compile jobs on thread pool workers
+     // (https://crbug.com/578297817). Start all threads with the default
+     // floating-point environment.
++#if BUILDFLAG(IS_FREEBSD)
++    const int fesetenv_result = fesetenv(FE_DFL_ENV);
++#else
+     const int fesetenv_result = std::fesetenv(FE_DFL_ENV);
++#endif
+     DCHECK_EQ(fesetenv_result, 0);
    }
  
-   ThreadIdNameManager::GetInstance()->RegisterThread(
-@@ -271,6 +276,10 @@ PlatformThreadId PlatformThreadBase::CurrentId() {
+@@ -284,6 +293,10 @@ PlatformThreadId PlatformThreadBase::CurrentId() {
  
  #elif BUILDFLAG(IS_POSIX) && BUILDFLAG(IS_AIX)
    return PlatformThreadId(pthread_self());
@@ -37,7 +55,7 @@
  #elif BUILDFLAG(IS_POSIX) && !BUILDFLAG(IS_AIX)
    return PlatformThreadId(reinterpret_cast<int64_t>(pthread_self()));
  #endif
-@@ -364,6 +373,9 @@ void PlatformThreadBase::Detach(PlatformThreadHandle t
+@@ -377,6 +390,9 @@ void PlatformThreadBase::Detach(PlatformThreadHandle t
  
  // static
  bool PlatformThreadBase::CanChangeThreadType(ThreadType from, ThreadType to) {
@@ -47,7 +65,7 @@
    if (from >= to) {
      // Decreasing thread priority on POSIX is always allowed.
      return true;
-@@ -373,10 +385,15 @@ bool PlatformThreadBase::CanChangeThreadType(ThreadTyp
+@@ -386,10 +402,15 @@ bool PlatformThreadBase::CanChangeThreadType(ThreadTyp
    }
  
    return internal::CanLowerNiceTo(internal::ThreadTypeToNiceValue(to));
@@ -63,7 +81,7 @@
    // Mirrors SetCurrentThreadPriority()'s implementation.
    auto platform_specific_priority =
        internal::GetCurrentEffectiveThreadTypeForPlatformForTest();  // IN-TEST
-@@ -387,6 +404,7 @@ ThreadType PlatformThreadBase::GetCurrentEffectiveThre
+@@ -400,6 +421,7 @@ ThreadType PlatformThreadBase::GetCurrentEffectiveThre
    int nice_value = internal::GetCurrentThreadNiceValue();
  
    return internal::NiceValueToThreadTypeForTest(nice_value);  // IN-TEST

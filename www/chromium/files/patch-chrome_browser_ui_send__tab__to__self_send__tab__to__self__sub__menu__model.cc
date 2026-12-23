@@ -1,6 +1,6 @@
---- chrome/browser/ui/send_tab_to_self/send_tab_to_self_sub_menu_model.cc.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/ui/send_tab_to_self/send_tab_to_self_sub_menu_model.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/send_tab_to_self/send_tab_to_self_sub_menu_model.cc
-@@ -141,7 +141,7 @@ bool ShouldShowSubmenu(ShareEntryPoint entry_point,
+@@ -142,7 +142,7 @@ bool ShouldShowSubmenu(ShareEntryPoint entry_point,
      case EntryPointDisplayReason::kOfferReauth:
        return base::FeatureList::IsEnabled(kSendTabToSelfSubmenuSigninPromos);
      case EntryPointDisplayReason::kInformNoTargetDevice:

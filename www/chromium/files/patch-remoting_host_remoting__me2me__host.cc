@@ -1,4 +1,4 @@
---- remoting/host/remoting_me2me_host.cc.orig	2026-11-11 14:44:17 UTC
+--- remoting/host/remoting_me2me_host.cc.orig	2026-12-22 13:31:19 UTC
 +++ remoting/host/remoting_me2me_host.cc
 @@ -160,7 +160,7 @@
  #include "remoting/host/mac/permission_utils.h"
@@ -126,7 +126,7 @@
    // For Multi-process hosts and Mac, ChromotingHostServices connections are
    // handled by another process, then the message pipe is forwarded to the
    // network process.
-@@ -2431,7 +2431,7 @@ int HostProcessMain(bool multi_process) {
+@@ -2438,7 +2438,7 @@ int HostProcessMain(bool multi_process) {
                                                     : " (single-process)");
    const base::CommandLine* cmd_line = base::CommandLine::ForCurrentProcess();
  
@@ -135,7 +135,7 @@
    // For the multi-process host, screen capturing and UI rendering should be
    // done by the desktop process.
    if (!multi_process) {
-@@ -2488,7 +2488,7 @@ int HostProcessMain(bool multi_process) {
+@@ -2495,7 +2495,7 @@ int HostProcessMain(bool multi_process) {
    std::unique_ptr<net::NetworkChangeNotifier> network_change_notifier(
        net::NetworkChangeNotifier::CreateIfNeeded());
  

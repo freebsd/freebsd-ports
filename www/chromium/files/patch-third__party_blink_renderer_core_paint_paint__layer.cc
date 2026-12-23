@@ -1,6 +1,6 @@
---- third_party/blink/renderer/core/paint/paint_layer.cc.orig	2026-04-09 06:05:42 UTC
+--- third_party/blink/renderer/core/paint/paint_layer.cc.orig	2026-12-22 13:31:19 UTC
 +++ third_party/blink/renderer/core/paint/paint_layer.cc
-@@ -124,7 +124,7 @@ namespace blink {
+@@ -125,7 +125,7 @@ namespace blink {
  
  namespace {
  

@@ -1,4 +1,4 @@
---- chrome/browser/metrics/BUILD.gn.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/metrics/BUILD.gn.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/metrics/BUILD.gn
 @@ -216,7 +216,7 @@ source_set("metrics") {
      ]
@@ -18,7 +18,7 @@
      public += [ "chrome_metrics_service_crash_reporter.h" ]
    }
  
-@@ -497,7 +497,7 @@ source_set("impl") {
+@@ -504,7 +504,7 @@ source_set("impl") {
      sources += [ "structured/chrome_structured_metrics_delegate.cc" ]
    }
  
@@ -27,7 +27,7 @@
      sources += [ "bluetooth_metrics_provider.cc" ]
    }
  
-@@ -516,7 +516,7 @@ source_set("impl") {
+@@ -523,7 +523,7 @@ source_set("impl") {
      deps += [ "//chrome/browser/default_browser:startup_metrics" ]
    }
  

@@ -1,4 +1,4 @@
---- chrome/browser/ui/views/profiles/signin_view_controller_delegate_views.cc.orig	2026-12-02 00:03:02 UTC
+--- chrome/browser/ui/views/profiles/signin_view_controller_delegate_views.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/views/profiles/signin_view_controller_delegate_views.cc
 @@ -67,7 +67,7 @@
  #include "chrome/browser/ui/webui/signin/signin_ui_error.h"
@@ -9,7 +9,7 @@
  #include "chrome/browser/ui/webui/signin/history_sync_optin/history_sync_optin_ui.h"
  #include "chrome/browser/ui/webui/signin/managed_user_profile_notice_ui.h"
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN)
-@@ -75,7 +75,7 @@ const int kModalDialogWidth = 448;
+@@ -75,7 +75,7 @@
  namespace {
  
  const int kModalDialogWidth = 448;

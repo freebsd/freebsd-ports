@@ -1,7 +1,7 @@
---- components/variations/service/variations_service.cc.orig	2026-11-19 12:25:27 UTC
+--- components/variations/service/variations_service.cc.orig	2026-12-22 13:31:19 UTC
 +++ components/variations/service/variations_service.cc
-@@ -158,7 +158,7 @@ std::string GetPlatformString() {
-   return "android";
+@@ -166,7 +166,7 @@ std::string GetPlatformString() {
+                                                   : "android";
  #elif BUILDFLAG(IS_FUCHSIA)
    return "fuchsia";
 -#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD) || BUILDFLAG(IS_SOLARIS)

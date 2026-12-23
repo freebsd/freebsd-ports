@@ -1,6 +1,6 @@
---- components/viz/service/display/skia_renderer.cc.orig	2026-11-19 12:25:27 UTC
+--- components/viz/service/display/skia_renderer.cc.orig	2026-12-22 13:31:19 UTC
 +++ components/viz/service/display/skia_renderer.cc
-@@ -1462,7 +1462,7 @@ void SkiaRenderer::ClearFramebuffer() {
+@@ -1470,7 +1470,7 @@ void SkiaRenderer::ClearFramebuffer() {
    if (current_frame()->current_render_pass->has_transparent_background) {
      ClearCanvas(SkColors::kTransparent);
    } else {

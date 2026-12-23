@@ -1,4 +1,4 @@
---- content/public/common/content_features.cc.orig	2026-11-19 12:25:27 UTC
+--- content/public/common/content_features.cc.orig	2026-12-22 13:31:19 UTC
 +++ content/public/common/content_features.cc
 @@ -146,7 +146,7 @@ BASE_FEATURE(kAttachUnownedInnerWebContents, base::FEA
  
@@ -18,7 +18,7 @@
               base::FEATURE_ENABLED_BY_DEFAULT
  #else
               base::FEATURE_DISABLED_BY_DEFAULT
-@@ -1375,10 +1375,10 @@ BASE_FEATURE(kWebAssemblyTiering, base::FEATURE_ENABLE
+@@ -1408,10 +1408,10 @@ BASE_FEATURE(kWebAssemblyTiering, base::FEATURE_ENABLE
  
  // Enable WebAssembly trap handler.
  BASE_FEATURE(kWebAssemblyTrapHandler,
@@ -31,7 +31,7 @@
       defined(ARCH_CPU_ARM64))
               base::FEATURE_ENABLED_BY_DEFAULT
  #else
-@@ -1447,7 +1447,11 @@ BASE_FEATURE(kWebUIInProcessResourceLoadingV2,
+@@ -1480,7 +1480,11 @@ BASE_FEATURE(kWebUIInProcessResourceLoadingV2,
  
  // Controls whether the WebUSB API is enabled:
  // https://wicg.github.io/webusb

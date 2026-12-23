@@ -1,6 +1,6 @@
---- chrome/common/chrome_switches.h.orig	2026-11-19 12:25:27 UTC
+--- chrome/common/chrome_switches.h.orig	2026-12-22 13:31:19 UTC
 +++ chrome/common/chrome_switches.h
-@@ -1053,7 +1053,7 @@ inline constexpr char kDebugPrint[] = "debug-print";
+@@ -1056,7 +1056,7 @@ inline constexpr char kDebugPrint[] = "debug-print";
  #endif
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_MAC) || \
@@ -9,7 +9,7 @@
  // Causes the browser to launch directly in guest mode.
  inline constexpr char kGuest[] = "guest";
  
-@@ -1127,7 +1127,7 @@ inline constexpr char kGlicGuestUrlPresetPreprod[] =
+@@ -1131,7 +1131,7 @@ inline constexpr char kGlicGuestUrlPresetPreprod[] =
  
  inline constexpr char kGlicGuestUrlPresetProd[] = "glic-guest-url-preset-prod";
  

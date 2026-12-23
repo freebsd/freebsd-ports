@@ -1,9 +1,10 @@
---- third_party/dawn/src/utils/BUILD.gn.orig	2026-12-02 00:03:02 UTC
+--- third_party/dawn/src/utils/BUILD.gn.orig	2026-12-22 13:31:19 UTC
 +++ third_party/dawn/src/utils/BUILD.gn
-@@ -136,15 +136,6 @@ config("dawn_warnings") {
+@@ -135,22 +135,6 @@ config("dawn_warnings") {
+           "-Wdeprecated-builtins",
            "-Wc++98-compat-extra-semi",
          ]
- 
+-
 -        cflags += [
 -          # The lifetime-safety-* warnings are part of an experimental analysis.
 -          # Many individual diagnostics (like
@@ -13,6 +14,12 @@
 -          "-Wno-lifetime-safety-all",
 -        ]
 -
-         # Experimental lifetime-safety diagnostic that is not part of the
-         # lifetime-safety-all group. Not known by the (older) emsdk clang used
-         # for WASM builds.
+-        # Experimental lifetime-safety diagnostic that is not part of the
+-        # lifetime-safety-all group. Not known by the (older) emsdk clang used
+-        # for WASM builds.
+-        if (!is_wasm) {
+-          cflags += [ "-Wno-experimental-lifetime-safety-field-origin-escape" ]
+-        }
+       } else {
+         cflags = [
+           "-Wall",

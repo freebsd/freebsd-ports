@@ -1,6 +1,6 @@
---- third_party/ipcz/src/BUILD.gn.orig	2025-04-04 08:52:13 UTC
+--- third_party/ipcz/src/BUILD.gn.orig	2026-12-22 13:31:19 UTC
 +++ third_party/ipcz/src/BUILD.gn
-@@ -7,7 +7,7 @@ import("//build_overrides/ipcz.gni")
+@@ -6,7 +6,7 @@ import("//build/buildflag_header.gni")
  import("//testing/libfuzzer/fuzzer_test.gni")
  import("//testing/test.gni")
  

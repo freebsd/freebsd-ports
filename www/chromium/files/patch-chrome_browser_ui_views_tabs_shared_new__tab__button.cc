@@ -1,4 +1,4 @@
---- chrome/browser/ui/views/tabs/shared/new_tab_button.cc.orig	2026-12-02 00:03:02 UTC
+--- chrome/browser/ui/views/tabs/shared/new_tab_button.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/views/tabs/shared/new_tab_button.cc
 @@ -47,7 +47,7 @@ NewTabButton::NewTabButton(BrowserWindowInterface* bro
  
@@ -9,7 +9,7 @@
    // On Linux, middle-clicking the New Tab Button triggers
    // paste and navigate, either to URLs or to search queries.
    SetTriggerableEventFlags(GetTriggerableEventFlags() |
-@@ -119,7 +119,7 @@ void NewTabButton::NotifyClick(const ui::Event& event)
+@@ -119,7 +119,7 @@ void NewTabButton::SetMiddleClickCallbackForTesting(
  
  void NewTabButton::NotifyClick(const ui::Event& event) {
    base::RecordAction(base::UserMetricsAction("NewTab_Button"));

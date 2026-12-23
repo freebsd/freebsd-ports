@@ -1,8 +1,8 @@
---- third_party/blink/renderer/platform/graphics/canvas_non_2d_resource_provider.cc.orig	2026-11-19 12:25:27 UTC
+--- third_party/blink/renderer/platform/graphics/canvas_non_2d_resource_provider.cc.orig	2026-12-22 13:31:19 UTC
 +++ third_party/blink/renderer/platform/graphics/canvas_non_2d_resource_provider.cc
-@@ -96,7 +96,7 @@ CanvasNon2DResourceProvider::Create(
-           gpu::SHARED_IMAGE_USAGE_CONCURRENT_READ_WRITE);
- #endif
+@@ -91,7 +91,7 @@ CanvasNon2DResourceProvider::Create(
+       !shared_image_usage_flags.HasAny(gpu::SHARED_IMAGE_USAGE_WEBGPU_READ |
+                                        gpu::SHARED_IMAGE_USAGE_WEBGPU_WRITE);
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)

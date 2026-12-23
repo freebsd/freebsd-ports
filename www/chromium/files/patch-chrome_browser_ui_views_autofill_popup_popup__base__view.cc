@@ -1,6 +1,6 @@
---- chrome/browser/ui/views/autofill/popup/popup_base_view.cc.orig	2026-10-18 13:29:39 UTC
+--- chrome/browser/ui/views/autofill/popup/popup_base_view.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/views/autofill/popup/popup_base_view.cc
-@@ -135,7 +135,7 @@ class PopupBaseView::Widget : public views::Widget {
+@@ -140,7 +140,7 @@ class PopupBaseView::Widget : public views::Widget {
      // and setups is not consistent). This is not required for regular
      // Autofill popup use, but it makes certain attacks (those based on the
      // popup being obscured) less practical.

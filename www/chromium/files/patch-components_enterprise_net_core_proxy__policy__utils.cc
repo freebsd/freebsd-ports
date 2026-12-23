@@ -1,6 +1,6 @@
---- components/enterprise/net/core/proxy_policy_utils.cc.orig	2026-12-02 00:03:02 UTC
+--- components/enterprise/net/core/proxy_policy_utils.cc.orig	2026-12-22 13:31:19 UTC
 +++ components/enterprise/net/core/proxy_policy_utils.cc
-@@ -21,7 +21,7 @@ namespace enterprise_net {
+@@ -21,7 +21,7 @@
  namespace enterprise_net {
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \

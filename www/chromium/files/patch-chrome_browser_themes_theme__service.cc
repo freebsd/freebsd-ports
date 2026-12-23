@@ -1,4 +1,4 @@
---- chrome/browser/themes/theme_service.cc.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/themes/theme_service.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/themes/theme_service.cc
 @@ -92,7 +92,7 @@
  #include "extensions/common/extension_set.h"
@@ -9,7 +9,7 @@
  #include "base/time/time.h"
  #include "ui/linux/linux_ui.h"
  #include "ui/linux/linux_ui_factory.h"
-@@ -309,7 +309,7 @@ std::unique_ptr<ui::ThemeProvider> ThemeService::Creat
+@@ -311,7 +311,7 @@ std::unique_ptr<ui::ThemeProvider> ThemeService::Creat
  // static
  void ThemeService::RegisterProfilePrefs(
      user_prefs::PrefRegistrySyncable* registry) {
@@ -18,7 +18,7 @@
    registry->RegisterIntegerPref(prefs::kSystemTheme,
                                  static_cast<int>(ui::GetDefaultSystemTheme()));
  #endif
-@@ -424,7 +424,7 @@ CustomThemeSupplier* ThemeService::GetThemeSupplier() 
+@@ -481,7 +481,7 @@ CustomThemeSupplier* ThemeService::GetThemeSupplier() 
  }
  
  bool ThemeService::ShouldUseCustomFrame() const {

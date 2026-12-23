@@ -1,4 +1,4 @@
---- chrome/browser/ui/views/toolbar/webui_toolbar_web_view.cc.orig	2026-12-02 00:03:02 UTC
+--- chrome/browser/ui/views/toolbar/webui_toolbar_web_view.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/views/toolbar/webui_toolbar_web_view.cc
 @@ -597,7 +597,7 @@ void WebUIToolbarWebView::AddedToWidget() {
      if (features::IsWebUIExtensionsContainerEnabled()) {
@@ -9,7 +9,7 @@
      if (features::IsWebUIMediaButtonEnabled()) {
        media_control_.Init();
      }
-@@ -1063,7 +1063,7 @@ MediaToolbarButton* WebUIToolbarWebView::GetMediaToolb
+@@ -1063,7 +1063,7 @@ WebUIToolbarWebView::GetAvatarToolbarButtonInterface()
  }
  
  MediaToolbarButton* WebUIToolbarWebView::GetMediaToolbarButton() {

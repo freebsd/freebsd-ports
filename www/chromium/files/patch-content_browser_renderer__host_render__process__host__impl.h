@@ -1,6 +1,6 @@
---- content/browser/renderer_host/render_process_host_impl.h.orig	2026-11-11 14:44:17 UTC
+--- content/browser/renderer_host/render_process_host_impl.h.orig	2026-12-22 13:31:19 UTC
 +++ content/browser/renderer_host/render_process_host_impl.h
-@@ -110,7 +110,7 @@
+@@ -111,7 +111,7 @@
  #include "media/fuchsia_media_codec_provider_impl.h"
  #endif
  
@@ -9,7 +9,7 @@
  #include "content/browser/child_thread_type_switcher_linux.h"
  #include "media/mojo/mojom/video_encode_accelerator.mojom.h"
  #endif
-@@ -1056,7 +1056,7 @@ class CONTENT_EXPORT RenderProcessHostImpl
+@@ -1059,7 +1059,7 @@ class CONTENT_EXPORT RenderProcessHostImpl
      mojo::Remote<media::mojom::VideoEncodeAcceleratorProviderFactory>
          video_encode_accelerator_factory_remote_;
  #endif
@@ -18,7 +18,7 @@
      ChildThreadTypeSwitcher child_thread_type_switcher_;
  #endif
    };
-@@ -1326,7 +1326,7 @@ class CONTENT_EXPORT RenderProcessHostImpl
+@@ -1329,7 +1329,7 @@ class CONTENT_EXPORT RenderProcessHostImpl
    // if the request isn't handled on the IO thread.
    void OnBindHostReceiver(mojo::GenericPendingReceiver receiver);
  
