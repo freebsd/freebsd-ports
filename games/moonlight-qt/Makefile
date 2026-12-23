@@ -22,12 +22,14 @@ LIB_DEPENDS=	libavcodec.so:multimedia/ffmpeg \
 		libvdpau.so:multimedia/libvdpau \
 		libwayland-client.so:graphics/wayland
 
-USES=		desktop-file-utils gl localbase:ldflags pkgconfig \
+USES=		cpe desktop-file-utils gl localbase:ldflags pkgconfig \
 		qmake:outsource qt:6 sdl ssl xorg
 USE_GL=		egl
 USE_QT=		base declarative svg
 USE_SDL=	sdl2 ttf2
 USE_XORG=	x11
+CPE_VENDOR=	moonlight-stream
+CPE_PRODUCT=	moonlight_qt\/pc
 
 NO_WRKSUBDIR=	yes
 
