@@ -1,9 +1,9 @@
---- src/arviz_stats/base/core.py.orig	2026-04-17 15:52:28 UTC
+--- src/arviz_stats/base/core.py.orig	2026-12-21 08:37:24 UTC
 +++ src/arviz_stats/base/core.py
-@@ -118,10 +118,13 @@ class _CoreBase:
-            "Sample quantiles in statistical packages,"
-            The American Statistician, 50(4), pp. 361-365, 1996
-         """
+@@ -169,10 +169,13 @@ class _CoreBase:
+         ary = np.asarray(ary)
+         if ary.dtype.kind == "b":
+             ary = ary.astype(float)
 +        _kwargs = {"axis": axis, "method": method}
 +        if weights is not None:
 +            _kwargs["weights"] = weights
