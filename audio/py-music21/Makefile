@@ -1,5 +1,5 @@
 PORTNAME=	music21
-DISTVERSION=	10.5.2
+DISTVERSION=	10.5.3
 CATEGORIES=	audio python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -40,6 +40,6 @@ post-patch:
 		s|/usr/bin/xdg-open|${LOCALBASE}/bin/xdg-open|" \
 		${WRKSRC}/music21/environment.py
 
-# tests as of 10.5.2: 926 passed, 2 skipped, 83 subtests passed in 14.67s
+# tests as of 10.5.3: 926 passed, 2 skipped, 83 subtests passed in 32.96s
 
 .include <bsd.port.mk>
