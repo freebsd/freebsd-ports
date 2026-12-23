@@ -1,13 +1,12 @@
 PORTNAME=		Ice
-PORTVERSION=		3.7.11
-PORTREVISION=	2
+PORTVERSION=		3.7.12
 DISTVERSIONPREFIX=	v
 CATEGORIES=		devel
 PKGNAMESUFFIX?=		37
 
 MAINTAINER=		grembo@FreeBSD.org
 COMMENT=		Modern alternative to object middleware such as CORBA/COM/DCOM/COM+
-WWW=		http://www.zeroc.com/
+WWW=			http://www.zeroc.com/
 
 LICENSE=		GPLv2
 
@@ -30,7 +29,7 @@ OPTIONS_DEFINE?=	DEBUG STATIC TEST
 OPTIONS_SUB=		yes
 
 USES+=			compiler:c++14-lang iconv gmake
-USE_CXXSTD=	c++14
+USE_CXXSTD=		c++14
 DEBUG_MAKE_ENV=		OPTIMIZE=no
 TEST_ALL_TARGET_OFF=	srcs
 MAKE_ARGS+=		V=1
