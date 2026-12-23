@@ -1,5 +1,8 @@
-include/parmetis/metis.h
-include/parmetis/parmetis.h
-%%STATIC%%lib/libparmetis.a
-%%NO_STATIC%%lib/libparmetis.so
-%%NO_STATIC%%lib/libparmetis.so.2
+bin/pm_dglpart
+bin/pm_mtest
+bin/pm_parmetis
+bin/pm_pometis
+bin/pm_ptest
+include/parmetis.h
+lib/libparmetis.so
+lib/libparmetis.so.2
