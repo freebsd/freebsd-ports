@@ -1,10 +1,10 @@
 PORTNAME=	faac
 DISTVERSIONPREFIX=	${PORTNAME}-
-DISTVERSION=	3.1
+DISTVERSION=	3.1.1
 CATEGORIES=	audio
 
 MAINTAINER=	multimedia@FreeBSD.org
-COMMENT=	MPEG-2 and MPEG-4 AAC audio encoder
+COMMENT=	MPEG-2/4 AAC audio encoder/decoder suite
 WWW=		https://github.com/FreewareAdvancedAudio/faac
 
 LICENSE=	LGPL-2.1-or-later
@@ -15,7 +15,7 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	FreewareAdvancedAudio
 USE_LDCONFIG=	yes
 
-# Only needed for tests (particularly tests/check_symbol_collisions.py).
+# Only needed for tests
 BINARY_ALIAS=	python3=${PYTHON_CMD}
 
 .include <bsd.port.mk>
