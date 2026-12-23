@@ -1,9 +1,9 @@
 PORTNAME=	libslirp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.9.8
+DISTVERSION=	4.9.9
 CATEGORIES=	net
 
-MAINTAINER=	makc@FreeBSD.org
+MAINTAINER=	novel@FreeBSD.org
 COMMENT=	General purpose TCP-IP emulator library
 WWW=		https://gitlab.freedesktop.org/slirp/libslirp
 
