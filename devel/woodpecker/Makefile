@@ -1,6 +1,7 @@
 PORTNAME=	woodpecker
 DISTVERSIONPREFIX=	v
 DISTVERSION=	3.21.0
+PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/woodpecker-ci/woodpecker/releases/download/${DISTVERSIONPREFIX}${DISTVERSION}/
 DISTNAME=	woodpecker-src
@@ -41,7 +42,7 @@ GO_TARGET=	./cmd/agent:${PREFIX}/bin/woodpecker-agent
 ROLE=		server
 GO_TARGET=	./cmd/cli:${PREFIX}/bin/woodpecker-cli \
 		./cmd/server:${PREFIX}/bin/woodpecker-server
-GO_BUILDFLAGS=	-tags sqlite_unlock_notify
+GO_BUILDFLAGS=	-tags "sqlite sqlite_unlock_notify"
 .endif
 USE_RC_SUBR=	woodpecker_${ROLE}
 PKGMESSAGE=	${WRKDIR}/pkg-message${PKGNAMESUFFIX:U}
