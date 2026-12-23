@@ -1,4 +1,3 @@
-/compat/linux/usr/%%LINUX_LIB%%/epsonscan2-obr/libbarcoderecognizer.so
 /compat/linux/usr/%%LINUX_LIB%%/epsonscan2/libexec/libcnx-esci-es0282.so
 /compat/linux/usr/%%LINUX_LIB%%/epsonscan2/libexec/libcnx-esci-es0282.so.0
 /compat/linux/usr/%%LINUX_LIB%%/epsonscan2/libexec/libcnx-esci-es0282.so.0.0.0
@@ -24,18 +23,18 @@
 /compat/linux/usr/%%LINUX_LIB%%/epsonscan2/non-free-exec/es2intif
 /compat/linux/usr/%%LINUX_LIB%%/epsonscan2/non-free-exec/es2netif
 /compat/linux/usr/%%LINUX_LIB%%/epsonscan2/non-free-exec/fitplugin
+/compat/linux/usr/%%LINUX_LIB%%/epsonscan2/non-free-exec/pdfplugin
 /compat/linux/usr/%%LINUX_LIB%%/epsonscan2/non-free-exec/libdde6.so
 /compat/linux/usr/%%LINUX_LIB%%/epsonscan2/non-free-exec/libesdtr.so
 /compat/linux/usr/%%LINUX_LIB%%/epsonscan2/non-free-exec/libesimp2.so
 /compat/linux/usr/%%LINUX_LIB%%/epsonscan2/non-free-exec/libimf6.so
 /compat/linux/usr/%%LINUX_LIB%%/epsonscan2/non-free-exec/libpdflib.so
-/compat/linux/usr/%%LINUX_LIB%%/epsonscan2/non-free-exec/pdfplugin
-%%PORTDOCS%%/compat/linux/usr/%%DOCSDIR%%-1.0.0.7-1/COPYING.EPSON
-%%PORTDOCS%%/compat/linux/usr/%%DOCSDIR%%-1.0.0.7-1/COPYING_fr.EPSON
-%%PORTDOCS%%/compat/linux/usr/%%DOCSDIR%%-1.0.0.7-1/NEWS
-%%PORTDOCS%%/compat/linux/usr/%%DOCSDIR%%-1.0.0.7-1/changelog.Debian
-%%PORTDOCS%%/compat/linux/usr/%%DOCSDIR%%-1.0.0.7-1/copyright
-%%PORTDOCS%%/compat/linux/usr/%%DOCSDIR%%-1.0.0.7-1/copyright_fr
+/compat/linux/usr/%%LINUX_LIB%%/epsonscan2-obr/libbarcoderecognizer.so
+/compat/linux/usr/%%DOCSDIR%%-1.0.0.7-1/COPYING.EPSON
+/compat/linux/usr/%%DOCSDIR%%-1.0.0.7-1/COPYING_fr.EPSON
+/compat/linux/usr/%%DOCSDIR%%-1.0.0.7-1/NEWS
+/compat/linux/usr/%%DOCSDIR%%-1.0.0.7-1/copyright
+/compat/linux/usr/%%DOCSDIR%%-1.0.0.7-1/copyright_fr
 /compat/linux/usr/share/epsonscan2/esfw010c.bin
 /compat/linux/usr/share/epsonscan2/esfw0282.bin
 /compat/linux/usr/share/epsonscan2/esfwA1.bin
@@ -48,13 +47,11 @@ lib/epsonscan2/non-free-exec/es2intif
 lib/epsonscan2/non-free-exec/es2netif
 lib/epsonscan2/non-free-exec/fitplugin
 lib/epsonscan2/non-free-exec/pdfplugin
-libdata/ldconfig/epsonscan2-non-free-plugin
-%%PORTDOCS%%%%DOCSDIR%%/COPYING.EPSON
-%%PORTDOCS%%%%DOCSDIR%%/COPYING_fr.EPSON
-%%PORTDOCS%%%%DOCSDIR%%/NEWS
-%%PORTDOCS%%%%DOCSDIR%%/changelog.Debian
-%%PORTDOCS%%%%DOCSDIR%%/copyright
-%%PORTDOCS%%%%DOCSDIR%%/copyright_fr
+%%DOCSDIR%%/COPYING.EPSON
+%%DOCSDIR%%/COPYING_fr.EPSON
+%%DOCSDIR%%/NEWS
+%%DOCSDIR%%/copyright
+%%DOCSDIR%%/copyright_fr
 @dir /compat/linux/usr/%%LINUX_LIB%%/epsonscan2/libexec
 @dir /compat/linux/usr/%%LINUX_LIB%%/epsonscan2/non-free-exec
 @dir /compat/linux/usr/%%LINUX_LIB%%/epsonscan2
@@ -62,7 +59,7 @@ libdata/ldconfig/epsonscan2-non-free-plugin
 @dir /compat/linux/usr/%%LINUX_LIB%%
 @dir /compat/linux/usr/lib
 @dir /compat/linux/usr/libexec
-%%PORTDOCS%%@dir /compat/linux/usr/%%DOCSDIR%%-1.0.0.7-1
+@dir /compat/linux/usr/%%DOCSDIR%%-1.0.0.7-1
 @dir /compat/linux/usr/share/doc
 @dir /compat/linux/usr/share/epsonscan2
 @dir /compat/linux/usr/share
