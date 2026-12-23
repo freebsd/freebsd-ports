@@ -1,10 +1,19 @@
 -- Remove version constraint on setuptools to be compatible with the port.
---- pyproject.toml.orig	2025-12-17 22:23:08 UTC
+--- pyproject.toml.orig	2026-12-23 09:17:57 UTC
 +++ pyproject.toml
 @@ -1,5 +1,5 @@
  [build-system]
--requires = ["setuptools>=64.0"]
-+requires = ["setuptools"]
+-requires = ["setuptools>=77"]
++requires = ["setuptools>=63.1.0"]
  build-backend = "setuptools.build_meta"
  
  [project]
+@@ -7,7 +7,7 @@ requires-python = ">=3.11"
+ description = "A fork of sqlite-minutils for apsw"
+ readme = "README.md"
+ requires-python = ">=3.11"
+-license = "Apache-2.0"
++license = {text = "Apache-2.0"}
+ authors = [{name = "Daniel and Audrey Roy Greenfeld, and Jeremy Howard", email = "info@fast.ai"}]
+ keywords = ['python', 'sqlite', 'apsw']
+ classifiers = ["Natural Language :: English", "Intended Audience :: Developers", "Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3 :: Only"]
