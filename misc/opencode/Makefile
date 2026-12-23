@@ -4,10 +4,10 @@ DISTVERSION=	2.6.6
 CATEGORIES=	misc
 
 # Upstream ships no FreeBSD builds of OpenTUI's Zig core, fff's Rust cdylib, the
-# opencode-pty terminal daemon or the web UI's native Vite 8 bindings, so the
-# port builds them from source (extra source trees plus a WASM fallback) and
-# embeds everything into a single `bun --compile` executable.  See
-# files/setup-*-freebsd.py, files/*.patch and files/webui-wasm-package.json.
+# opencode-pty terminal daemon or the web UI, so the port builds them from
+# source (extra source trees plus a Rune/WASM web UI bundle) and embeds
+# everything into a single `bun --compile` executable.  See
+# files/setup-*-freebsd.py, files/build-webui-freebsd.sh and files/*.patch.
 #
 # OPENTUI_VERSION and FFF_VERSION must match the pinned @opentui/core and
 # @ff-labs/fff-bun releases (the root package.json catalog and
@@ -25,6 +25,15 @@ MASTER_SITES=	https://registry.npmjs.org/@ff-labs/fff-bun/-/:fffbun
 DISTFILES=	fff-bun-${FFF_VERSION}.tgz:fffbun
 DIST_SUBDIR=	${PORTNAME}
 
+USES=		cpe python:build cargo gmake
+CPE_VENDOR=	anoma
+CPE_TARGET_SW=	-
+
+# The port drives the whole build; keep cargo.mk from adding its own
+# do-build/do-install/do-test.
+CARGO_BUILD=	no
+CARGO_INSTALL=	no
+CARGO_TEST=	no
 USE_GITHUB=	yes
 GH_ACCOUNT=	anomalyco
 GH_PROJECT=	opencode
@@ -43,31 +52,20 @@ LICENSE=	MIT
 ONLY_FOR_ARCHS=		aarch64 amd64
 ONLY_FOR_ARCHS_REASON=	OpenTUI's Zig core is only wired up for FreeBSD/aarch64 and FreeBSD/amd64
 
-USES=		cpe python:build cargo
-CPE_VENDOR=	anoma
-CPE_TARGET_SW=	-
-
-# The port drives the whole build; keep cargo.mk from adding its own
-# do-build/do-install/do-test.
-CARGO_BUILD=	no
-CARGO_INSTALL=	no
-CARGO_TEST=	no
-
-# node (husky `prepare` + Vite 8 web UI).  Use node24: on aarch64 Vite 8's
-# rolldown has no native binding and its WASI fallback SIGSEGVs under node26.
+# node24/npm-node24: web UI build scripts and node-gyp (for @parcel/watcher).
 BUILD_DEPENDS=	${LOCALBASE}/bin/bun:lang/bun \
 		${LOCALBASE}/bin/zig:lang/zig \
 		${LOCALBASE}/bin/node:www/node24 \
 		npm-node24>0:www/npm-node24 \
-		gmake:devel/gmake \
 		${LOCALBASE}/bin/brotli:archivers/brotli \
-		${LOCALBASE}/bin/wasm-opt:devel/binaryen \
-		${LOCALBASE}/bin/python3:lang/python3
+		${LOCALBASE}/bin/wasm-opt:devel/binaryen
 
-# post-fetch warms the offline bun and Ghostty Zig caches, so both are needed.
-# Zig 0.16 hardcodes /etc/ssl/cert.pem on FreeBSD; ca_root_nss provides it.
+# post-fetch warms the offline bun/Ghostty Zig caches and webui cargo vendor,
+# so bun/zig/rust/ca_root_nss are needed.  Zig 0.16 hardcodes /etc/ssl/cert.pem
+# on FreeBSD; ca_root_nss provides it.
 FETCH_DEPENDS=	${LOCALBASE}/bin/bun:lang/bun \
 		${LOCALBASE}/bin/zig:lang/zig \
+		${LOCALBASE}/bin/cargo:lang/rust \
 		${LOCALBASE}/share/certs/ca-root-nss.crt:security/ca_root_nss
 
 # OpenCode's bundled ripgrep bootstrap has no FreeBSD build and only falls back
@@ -94,6 +92,11 @@ WEBUI_WASM_CACHE=	${DISTDIR}/${DIST_SUBDIR}/opencode-webui-wasm-${DISTVERSION}.t
 BUN_CACHE_TARBALL=	${DISTDIR}/${DIST_SUBDIR}/opencode-bun-cache-${DISTVERSION}.tar.gz
 ZIG_PTY_CACHE_DIR=	${WRKDIR}/zig-pty-cache
 ZIG_PTY_CACHE=		${DISTDIR}/${DIST_SUBDIR}/opencode-pty-zig-cache-${DISTVERSION}.tar.gz
+WEBUI_CARGO_VENDOR_DIR=	${WRKDIR}/cargo-vendor-web
+WEBUI_CARGO_VENDOR=	${DISTDIR}/${DIST_SUBDIR}/opencode-webui-cargo-vendor-${DISTVERSION}.tar.gz
+WEBUI_CARGO_CONFIG=	${WRKDIR}/.cargo-config-web-vendor.toml
+WEBUI_SIDECARS=		${DISTDIR}/${DIST_SUBDIR}/opencode-webui-sidecars-${DISTVERSION}.tar.gz
+WEBUI_SIDECARS_DIR=	${WRKDIR}/webui-sidecars
 
 PLIST_FILES=	bin/${PORTNAME} \
 		lib/opencode/watcher.node
@@ -125,6 +128,9 @@ post-fetch:
 	@${ECHO_MSG} "===> Warming bun install cache"
 	@${RM} -rf ${WRKDIR}/gen && ${MKDIR} ${WRKDIR}/gen
 	@${TAR} xf ${DISTDIR}/${DIST_SUBDIR}/${DISTFILE_DEFAULT} -C ${WRKDIR}/gen
+	@for p in ${BUN_CACHE_TARBALL} /distfiles/${DIST_SUBDIR}/opencode-bun-cache-${DISTVERSION}.tar.gz /portdistfiles/${DIST_SUBDIR}/opencode-bun-cache-${DISTVERSION}.tar.gz; do \
+		if [ -f "$$p" ] && [ ! -f ${BUN_CACHE_TARBALL} ]; then ${CP} "$$p" ${BUN_CACHE_TARBALL}; break; fi; \
+	done
 	@if [ ! -f ${BUN_CACHE_TARBALL} ]; then \
 		cd ${WRKDIR}/gen/opencode-${DISTVERSION} && \
 		${SETENV} BUN_INSTALL_CACHE_DIR=${BUN_INSTALL_CACHE_DIR} \
@@ -139,15 +145,36 @@ post-fetch:
 		${SETENV} BUN_INSTALL_CACHE_DIR=${BUN_INSTALL_CACHE_DIR} ${BUN} install && \
 		${TAR} czf ${WEBUI_WASM_CACHE} -C ${WEBUI_WASM_DIR} node_modules ; \
 	fi
+	@for p in ${ZIG_PTY_CACHE} /distfiles/${DIST_SUBDIR}/opencode-pty-zig-cache-${DISTVERSION}.tar.gz /portdistfiles/${DIST_SUBDIR}/opencode-pty-zig-cache-${DISTVERSION}.tar.gz; do \
+		if [ -f "$$p" ] && [ ! -f ${ZIG_PTY_CACHE} ]; then ${CP} "$$p" ${ZIG_PTY_CACHE}; break; fi; \
+	done
 	@if [ ! -f ${ZIG_PTY_CACHE} ]; then \
 		${ECHO_MSG} "===> Warming the Ghostty Zig dependency cache"; \
 		${RM} -rf ${WRKDIR}/gen-ghostty && ${MKDIR} ${WRKDIR}/gen-ghostty && \
 		${TAR} xf ${DISTDIR}/${DIST_SUBDIR}/${DISTFILE_ghostty} \
 			-C ${WRKDIR}/gen-ghostty && \
+		${MKDIR} ${ZIG_PTY_CACHE_DIR}/p && \
+		(${CP} ${DISTDIR}/${DIST_SUBDIR}/zig-cache/p/* ${ZIG_PTY_CACHE_DIR}/p/ 2>/dev/null || ${CP} /distfiles/${DIST_SUBDIR}/zig-cache/p/* ${ZIG_PTY_CACHE_DIR}/p/ 2>/dev/null || ${CP} /portdistfiles/${DIST_SUBDIR}/zig-cache/p/* ${ZIG_PTY_CACHE_DIR}/p/ 2>/dev/null || true) && \
 		cd ${WRKDIR}/gen-ghostty/ghostty-${GHOSTTY_REVISION} && \
 		${SETENV} ZIG_GLOBAL_CACHE_DIR=${ZIG_PTY_CACHE_DIR} \
 			${ZIG} build --fetch=all && \
 		${TAR} czf ${ZIG_PTY_CACHE} -C ${ZIG_PTY_CACHE_DIR} . ; \
+	fi
+	@for p in ${WEBUI_CARGO_VENDOR} /distfiles/${DIST_SUBDIR}/opencode-webui-cargo-vendor-${DISTVERSION}.tar.gz /portdistfiles/${DIST_SUBDIR}/opencode-webui-cargo-vendor-${DISTVERSION}.tar.gz; do \
+		if [ -f "$$p" ] && [ ! -f ${WEBUI_CARGO_VENDOR} ]; then ${CP} "$$p" ${WEBUI_CARGO_VENDOR}; break; fi; \
+	done
+	@if [ ! -f ${WEBUI_CARGO_VENDOR} ]; then \
+		${ECHO_MSG} "===> Vendoring web UI cargo dependencies (offline cache)"; \
+		${RM} -rf ${WEBUI_CARGO_VENDOR_DIR} ${WRKDIR}/.cargo-home-web && ${MKDIR} ${WEBUI_CARGO_VENDOR_DIR} ${WRKDIR}/.cargo-home-web; \
+		cd ${WRKDIR}/gen/opencode-${DISTVERSION}/packages/desktop && \
+		${SETENV} HOME=${WRKDIR} CARGO_HOME=${WRKDIR}/.cargo-home-web \
+			${CARGO} vendor --manifest-path Cargo.toml ${WEBUI_CARGO_VENDOR_DIR} > ${WEBUI_CARGO_CONFIG} && \
+		if [ -f ${WRKDIR}/gen/opencode-${DISTVERSION}/packages/desktop/tools/terminal-wasm/Cargo.toml ]; then \
+			cd ${WRKDIR}/gen/opencode-${DISTVERSION}/packages/desktop && \
+			${SETENV} HOME=${WRKDIR} CARGO_HOME=${WRKDIR}/.cargo-home-web \
+				${CARGO} vendor --manifest-path tools/terminal-wasm/Cargo.toml --sync tools/terminal-wasm/Cargo.toml --sync Cargo.toml ${WEBUI_CARGO_VENDOR_DIR} > ${WEBUI_CARGO_CONFIG} ; \
+		fi && \
+		${TAR} czf ${WEBUI_CARGO_VENDOR} -C ${WRKDIR} cargo-vendor-web .cargo-config-web-vendor.toml ; \
 	fi
 
 post-extract:
@@ -155,6 +182,13 @@ post-extract:
 	@${TAR} xf ${BUN_CACHE_TARBALL} -C ${BUN_INSTALL_CACHE_DIR}
 	@${MKDIR} ${ZIG_PTY_CACHE_DIR}
 	@${TAR} xf ${ZIG_PTY_CACHE} -C ${ZIG_PTY_CACHE_DIR}
+	@${TAR} xf ${WEBUI_CARGO_VENDOR} -C ${WRKDIR}
+	@${SED} -i '' 's|directory = ".*cargo-vendor-web"|directory = "${WEBUI_CARGO_VENDOR_DIR}"|' ${WEBUI_CARGO_CONFIG}
+	@for p in ${WEBUI_SIDECARS} /distfiles/${DIST_SUBDIR}/opencode-webui-sidecars-${DISTVERSION}.tar.gz /portdistfiles/${DIST_SUBDIR}/opencode-webui-sidecars-${DISTVERSION}.tar.gz; do \
+		if [ -f "$$p" ] && [ ! -f ${WEBUI_SIDECARS} ]; then ${CP} "$$p" ${WEBUI_SIDECARS}; break; fi; \
+	done
+	@${MKDIR} ${WEBUI_SIDECARS_DIR}
+	@${TAR} xf ${WEBUI_SIDECARS} -C ${WEBUI_SIDECARS_DIR}
 
 # OpenTUI and Ghostty are extra source trees, and opencode-pty lives in
 # packages/process-daemon, so their patches are applied by hand.
@@ -213,7 +247,23 @@ do-build:
 		OPENCODE_ZIG_CPU=baseline \
 		${CARGO} build --release --locked
 	@test -x ${OPENCODE_PTY_BIN} || (${ECHO_MSG} "Missing ${OPENCODE_PTY_BIN}"; ${FALSE})
-	@${ECHO_MSG} "===> Building the web UI and compiling the OpenCode binary"
+	@${ECHO_MSG} "===> Building the web UI (Rune/WASM, offline)"
+	@cd ${WRKSRC} && ${SETENV} \
+		HOME=${WRKDIR} \
+		WRKDIR=${WRKDIR} \
+		WRKSRC=${WRKSRC} \
+		ZIG=${ZIG} \
+		NODE=${NODE} \
+		BROTLI=${LOCALBASE}/bin/brotli \
+		WASM_OPT=${LOCALBASE}/bin/wasm-opt \
+		PYTHON=${PYTHON_CMD} \
+		CARGO=${CARGO} \
+		OFFLINE=1 \
+		VENDOR_DIR=${WEBUI_CARGO_VENDOR_DIR} \
+		CARGO_CONFIG_VENDOR=${WEBUI_CARGO_CONFIG} \
+		WEBUI_SIDECARS_DIR=${WEBUI_SIDECARS_DIR} \
+		${SH} ${FILESDIR}/build-webui-freebsd.sh
+	@${ECHO_MSG} "===> Compiling the OpenCode binary (with embedded web UI)"
 	@cd ${WRKSRC}/packages/cli && ${SETENV} \
 		HOME=${WRKDIR} \
 		OPENCODE_VERSION=${DISTVERSION} \
@@ -223,6 +273,7 @@ do-build:
 		OPENCODE_WEB_DIR=${WRKSRC}/packages/desktop/target/web \
 		${BUN} run script/build.ts \
 			--skip-install \
+			--skip-web-ui \
 			--outdir=dist
 	@test -x ${OPENCODE_BIN} || (${ECHO_MSG} "Missing ${OPENCODE_BIN}"; ${FALSE})
 
@@ -253,8 +304,5 @@ do-test:
 	@${ECHO_MSG} "==> Checking the @parcel/watcher native binding is installed..."
 	@test -f ${STAGEDIR}${PREFIX}/lib/opencode/watcher.node || \
 		(${ECHO_MSG} "ERROR: watcher.node is missing"; ${FALSE})
-
-# Local override: installed rust 1.99.1 is sufficient; avoid building rust 1.100.x from ports
-BUILD_DEPENDS:=	${BUILD_DEPENDS:Nrust>=1.100.0*} ${LOCALBASE}/bin/rustc:lang/rust
 
 .include <bsd.port.post.mk>

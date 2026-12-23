@@ -44,11 +44,30 @@ export HOME="${HOME:-$WRKDIR}"
 export CARGO_HOME="${CARGO_HOME:-$WRKDIR/.cargo-home-web}"
 mkdir -p "$CARGO_HOME"
 
+# Optional vendoring for deterministic/offline builds (poudriere-safe, like 2.5.1 caches).
+# Set VENDOR=1 to (re)generate vendor dir, OFFLINE=1 to build with --offline.
+VENDOR_DIR="${VENDOR_DIR:-$WRKDIR/cargo-vendor-web}"
+CARGO_CONFIG_VENDOR="$WRKDIR/.cargo-config-web-vendor.toml"
+OFFLINE_FLAG=""
+CARGO_NET_OFFLINE_ENV=""
+if [ "${OFFLINE:-0}" = "1" ]; then
+  OFFLINE_FLAG="--offline"
+  export CARGO_NET_OFFLINE=true
+  CARGO_NET_OFFLINE_ENV=1
+fi
+if [ -f "$CARGO_CONFIG_VENDOR" ]; then
+  export CARGO_CONFIG="$CARGO_CONFIG_VENDOR"
+fi
+
 # Resolve pinned Rune checkout (from cargo metadata) and wasm-bindgen version (from Cargo.lock).
 META_JSON="$WRKDIR/desktop-web-metadata.json"
 cd "$ROOT"
-"$CARGO" metadata --format-version=1 --offline --manifest-path Cargo.toml > "$META_JSON" 2>/dev/null || \
-  "$CARGO" metadata --format-version=1 --manifest-path Cargo.toml > "$META_JSON"
+if [ "${OFFLINE:-0}" = "1" ]; then
+  "$CARGO" metadata --format-version=1 --offline --manifest-path Cargo.toml > "$META_JSON"
+else
+  "$CARGO" metadata --format-version=1 --offline --manifest-path Cargo.toml > "$META_JSON" 2>/dev/null || \
+    "$CARGO" metadata --format-version=1 --manifest-path Cargo.toml > "$META_JSON"
+fi
 
 RUNE_ROOT=$("$PYTHON" - "$META_JSON" <<'PY'
 import json,os,sys
@@ -97,17 +116,23 @@ echo "==> rune checkout: $RUNE_ROOT"
 echo "==> wasm-bindgen-cli version: $WB_VER"
 
 # Build/install pinned wasm-bindgen-cli if missing or wrong.
-WB_BIN="$CARGO_HOME/bin/wasm-bindgen"
+WB_BIN="${WASM_BINDGEN_BIN:-$CARGO_HOME/bin/wasm-bindgen}"
+if [ ! -x "$WB_BIN" ] && [ -n "${WEBUI_SIDECARS_DIR:-}" ] && [ -x "${WEBUI_SIDECARS_DIR}/bin/wasm-bindgen" ]; then
+  WB_BIN="${WEBUI_SIDECARS_DIR}/bin/wasm-bindgen"
+fi
 if [ ! -x "$WB_BIN" ] || ! "$WB_BIN" --version 2>/dev/null | grep -q "$WB_VER"; then
   echo "==> building wasm-bindgen-cli $WB_VER"
-  "$CARGO" install wasm-bindgen-cli --version "$WB_VER" --root "$CARGO_HOME" --locked
+  "$CARGO" install wasm-bindgen-cli --version "$WB_VER" --root "$CARGO_HOME" --locked $OFFLINE_FLAG
 fi
 
 # Build rune-cli (pinned checkout).
-RUNE_CLI="$RUNE_ROOT/target/release/rune"
+RUNE_CLI="${RUNE_CLI_BIN:-$RUNE_ROOT/target/release/rune}"
+if [ ! -x "$RUNE_CLI" ] && [ -n "${WEBUI_SIDECARS_DIR:-}" ] && [ -x "${WEBUI_SIDECARS_DIR}/bin/rune" ]; then
+  RUNE_CLI="${WEBUI_SIDECARS_DIR}/bin/rune"
+fi
 if [ ! -x "$RUNE_CLI" ]; then
   echo "==> building rune-cli"
-  (cd "$RUNE_ROOT" && "$CARGO" build -p rune-cli --release)
+  (cd "$RUNE_ROOT" && "$CARGO" build -p rune-cli --release $OFFLINE_FLAG)
 fi
 
 # Ensure wasm32 target is available (Rust/Zig themselves stay external as-is).
@@ -116,21 +141,17 @@ SYSROOT=$(rustc --print sysroot 2>/dev/null || true)
 if [ -z "$SYSROOT" ] || [ ! -d "$SYSROOT/lib/rustlib/wasm32-unknown-unknown" ]; then
   # fallback check common location
   if [ ! -d "/usr/local/lib/rustlib/wasm32-unknown-unknown" ] && [ ! -d "$(rustc --print sysroot 2>/dev/null)/lib/rustlib/wasm32-unknown-unknown" ]; then
-    echo "==> wasm32-unknown-unknown target missing; attempting rustup target add (if rustup exists)" >&2
-    if command -v rustup >/dev/null 2>&1; then
+    echo "==> wasm32-unknown-unknown target missing" >&2
+    if [ "${OFFLINE:-0}" != "1" ] && command -v rustup >/dev/null 2>&1; then
       rustup target add wasm32-unknown-unknown
     else
-      echo "ERROR: wasm32-unknown-unknown target not installed and rustup not available." >&2
+      echo "ERROR: wasm32-unknown-unknown target not installed (and no rustup/offline mode)." >&2
       echo "Install Rust wasm32 target (rust std for wasm32-unknown-unknown) and retry." >&2
       exit 1
     fi
   fi
 fi
 
-# Optional vendoring for deterministic/offline builds.
-# Set VENDOR=1 to (re)generate vendor dir, OFFLINE=1 to build with --offline.
-VENDOR_DIR="${VENDOR_DIR:-$WRKDIR/cargo-vendor-web}"
-CARGO_CONFIG_VENDOR="$WRKDIR/.cargo-config-web-vendor.toml"
 if [ "${VENDOR:-0}" = "1" ]; then
   echo "==> vendoring cargo deps to $VENDOR_DIR"
   rm -rf "$VENDOR_DIR"
@@ -143,13 +164,7 @@ if [ "${VENDOR:-0}" = "1" ]; then
       "$CARGO" vendor --manifest-path "$mf" --sync "$mf" "$VENDOR_DIR" > "$CARGO_CONFIG_VENDOR.tmp" 2>/dev/null || true
     fi
   done
-  # use config from main desktop vendor output
-  :
-fi
-OFFLINE_FLAG=""
-if [ "${OFFLINE:-0}" = "1" ]; then
-  OFFLINE_FLAG="--offline"
-  export CARGO_NET_OFFLINE=true
+  export CARGO_CONFIG="$CARGO_CONFIG_VENDOR"
 fi
 
 # 1) Build web wasm with split metadata.
@@ -281,13 +296,18 @@ build_sidecar() {
 # mermaid/spell sidecars from rune checkout tools
 MERMAID_MANIFEST="$RUNE_ROOT/tools/mermaid-wasm/Cargo.toml"
 SPELL_MANIFEST="$RUNE_ROOT/tools/spell-wasm/Cargo.toml"
+SIDECARS_DIR="${WEBUI_SIDECARS_DIR:-}"
 if [ -f "$RUNE_ROOT/crates/rune-mermaid/assets/mermaid.wasm" ]; then
   cp "$RUNE_ROOT/crates/rune-mermaid/assets/mermaid.wasm" "$NEXT/mermaid.wasm"
+elif [ -n "$SIDECARS_DIR" ] && [ -f "$SIDECARS_DIR/mermaid.wasm" ]; then
+  cp "$SIDECARS_DIR/mermaid.wasm" "$NEXT/mermaid.wasm"
 else
   build_sidecar mermaid "$MERMAID_MANIFEST" "$NEXT/mermaid.wasm" 67108864 mermaid_wasm.wasm
 fi
 if [ -f "$RUNE_ROOT/crates/rune-spell/assets/spell.wasm" ]; then
   cp "$RUNE_ROOT/crates/rune-spell/assets/spell.wasm" "$NEXT/spell.wasm"
+elif [ -n "$SIDECARS_DIR" ] && [ -f "$SIDECARS_DIR/spell.wasm" ]; then
+  cp "$SIDECARS_DIR/spell.wasm" "$NEXT/spell.wasm"
 else
   build_sidecar spell "$SPELL_MANIFEST" "$NEXT/spell.wasm" 268435456 spell_wasm.wasm
 fi
@@ -298,6 +318,8 @@ TERMINAL_TARGET="$WRKDIR/cargo-target-terminal-wasm"
 if [ ! -f "$NEXT/terminal.wasm" ]; then
   if [ -f "$OUT/terminal.wasm" ]; then
     cp "$OUT/terminal.wasm" "$NEXT/terminal.wasm"
+  elif [ -n "$SIDECARS_DIR" ] && [ -f "$SIDECARS_DIR/terminal.wasm" ]; then
+    cp "$SIDECARS_DIR/terminal.wasm" "$NEXT/terminal.wasm"
   else
     echo "==> building terminal-wasm"
     (cd "$ROOT" && \
