@@ -1,5 +1,5 @@
 PORTNAME=	sqlframe
-PORTVERSION=	4.12.0
+PORTVERSION=	4.13.0
 CATEGORIES=	databases python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -17,7 +17,7 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=61:devel/py-setuptools@${PY_FL
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}more-itertools>=0:devel/py-more-itertools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}prettytable>=0<4:devel/py-prettytable@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}sqlglot>=30.0.0<30.41:databases/py-sqlglot@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}sqlglot>=30.0.0<30.42:databases/py-sqlglot@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}typing-extensions>=0:devel/py-typing-extensions@${PY_FLAVOR}
 
 USES=		python
@@ -47,6 +47,6 @@ POSTGRES_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}psycopg2>=2.8<3:databases/py-psycop
 REDSHIFT_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}redshift-connector>=2.1.14<2.3.0:databases/py-redshift-connector@${PY_FLAVOR}
 SNOWFLAKE_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}keyring>=23.1.0,1<26.0.0,1:security/py-keyring@${PY_FLAVOR} \
 			${PYTHON_PKGNAMEPREFIX}snowflake-connector-python>=4.7.3<6:databases/py-snowflake-connector-python@${PY_FLAVOR}
-STANDALONE_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyarrow>=10<27:databases/py-pyarrow@${PY_FLAVOR}
+STANDALONE_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyarrow>=10<28:databases/py-pyarrow@${PY_FLAVOR}
 
 .include <bsd.port.mk>
