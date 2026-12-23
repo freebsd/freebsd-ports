@@ -36,7 +36,7 @@ BUILD_DEPENDS=	bash:shells/bash \
 		flock:sysutils/flock \
 		node:www/node \
 		rustc:lang/rust \
-		tsc:lang/typescript-go \
+		tsc:lang/typescript \
 		vulkan-headers>0:graphics/vulkan-headers \
 		xcb-proto>0:x11/xcb-proto \
 		${LOCALBASE}/include/linux/videodev2.h:multimedia/v4l_compat \

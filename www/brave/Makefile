@@ -108,7 +108,7 @@ CARGO_TEST=		no
 # www/chromium does it.  Since 157 Chromium's own WebUI is compiled with it as
 # well, whatever use_typescript_go says, through third_party/typescript's
 # typescript.py; that has to find this tsgo and not the tsc of
-# lang/typescript-go in PATH, whose lib.dom.d.ts lacks Chromium's change
+# lang/typescript in PATH, whose lib.dom.d.ts lacks Chromium's change
 # (innerHTML taking TrustedHTML) and fails the WebUI sources on TS2322.
 _ESBUILD_VERSION=	${MAKE} -C ${PORTSDIR}/devel/esbuild -V DISTVERSION
 
@@ -126,7 +126,7 @@ BUILD_DEPENDS=	${LOCALBASE}/include/linux/videodev2.h:multimedia/v4l_compat \
 		gperf:devel/gperf \
 		libva>0:multimedia/libva \
 		rust>=1.99.1_2:lang/rust \
-		tsc:lang/typescript-go \
+		tsc:lang/typescript \
 		xcb-proto>0:x11/xcb-proto
 
 LIB_DEPENDS=	libatk-bridge-2.0.so:accessibility/at-spi2-core \
