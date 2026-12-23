@@ -1,9 +1,8 @@
 PORTNAME=	tailwindcss4
-DISTVERSION=	4.3.3
-PORTREVISION=	7
+DISTVERSION=	4.3.5
 CATEGORIES=	www devel
-MASTER_SITES=	LOCAL/dch/${PORTNAME}/:npm
-MASTER_SITES+=	https://codeload.github.com/tailwindlabs/tailwindcss/tar.gz/v${DISTVERSION}?dummy=/:twsrc \
+MASTER_SITES=	LOCAL/dch/${PORTNAME}/:npm \
+		https://codeload.github.com/tailwindlabs/tailwindcss/tar.gz/v${DISTVERSION}?dummy=/:twsrc \
 		LOCAL/dch/${PORTNAME}/:twsrc \
 		https://codeload.github.com/parcel-bundler/lightningcss/tar.gz/v${_LCSS_VER}?dummy=/:lcsssrc \
 		LOCAL/dch/${PORTNAME}/:lcsssrc \
@@ -18,35 +17,35 @@ WWW=		https://tailwindcss.com/
 LICENSE=	MIT
 
 ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64 powerpc64le # internal .node libraries not supported elsewhere
-BUILD_DEPENDS=	corepack:www/corepack \
-		npm:www/npm-node${_NODE_VERSION}
+
+BUILD_DEPENDS=	npm:www/npm-node${_NODE_VERSION}
+
 USES=		nodejs:${_NODE_VERSION},build,run python:build tar:txz
 
 CONFLICTS_INSTALL=	tailwindcss*
 
-_LCSS_VER=	1.32.0
+_ESBUILD_VER=	0.28.2
+_LCSS_VER=	1.33.0
 _NODE_ARCH=	${ARCH:S/aarch64/arm64/:C/powerpc64.*/ppc64/}
 _NODE_VERSION=	26
 _TAILWIND_VER=	${DISTVERSION}
-_WATCHER_VER=	2.5.1
+_WATCHER_VER=	2.6.0
 
-_CACHE_TAG=	202608292202
+_CACHE_TAG=	202612221425
 _NPM_CACHE=	${WRKDIR}/cache
 _NPM_ARCHIVE=	${PORTNAME}-npm-cache-${DISTVERSION}-${_CACHE_TAG}${EXTRACT_SUFX}
 _CARGO_ARCHIVE=	${PORTNAME}-cargo-vendor-${DISTVERSION}-${_CACHE_TAG}${EXTRACT_SUFX}
-_TW_MODULES=	${STAGEDIR}${PREFIX}/lib/node_modules/@tailwindcss/cli/node_modules
-_TW_NODE_DIST=	${_TW_MODULES}/@tailwindcss/node/dist
-_WATCHER_PKG=	${STAGEDIR}${PREFIX}/lib/node_modules/@parcel/watcher
+_NPM_TREE=	${WRKDIR}/npmtree
+_TW_MODULES=	${_NPM_TREE}/lib/node_modules/@tailwindcss/cli/node_modules
+_WATCHER_PKG=	${_NPM_TREE}/lib/node_modules/@parcel/watcher
+_TOOLS=		${WRKDIR}/tools
+_TW_OUT=	${WRKDIR}/dist
+_TW_ASSETS=	lib/${PORTNAME}
 _TAILWIND_SRC=	${WRKDIR}/tailwindcss-${DISTVERSION}
 _LCSS_SRC=	${WRKDIR}/lightningcss-${_LCSS_VER}
 _CARGO_VENDOR=	${WRKDIR}/cargo-vendor
 
 .include <bsd.port.pre.mk>
-
-.if ${ARCH} == amd64
-PLIST=		${.CURDIR}/pkg-plist.amd64
-.endif
-PLIST_SUB=	NODE_ARCH=${_NODE_ARCH}
 
 # oxide & lightningcss need to be built from source crates on all but amd64
 DISTFILES+=	tailwindcss-v${DISTVERSION}.tar.gz:twsrc \
@@ -61,8 +60,7 @@ do-extract:
 	${TAR} -xf ${_DISTDIR}/tailwindcss-v${DISTVERSION}.tar.gz -C ${WRKDIR}
 	${TAR} -xf ${_DISTDIR}/lightningcss-v${_LCSS_VER}.tar.gz -C ${WRKDIR}
 	${MKDIR} ${_CARGO_VENDOR}
-	${TAR} -xf ${_DISTDIR}/${_CARGO_ARCHIVE} \
-		-C ${_CARGO_VENDOR}
+	${TAR} -xf ${_DISTDIR}/${_CARGO_ARCHIVE} -C ${_CARGO_VENDOR}
 .endif
 
 do-build:
@@ -87,7 +85,6 @@ do-build:
 		cargo build --release -p lightningcss_node)
 .endif
 
-do-install:
 # scrub MAKEFLAGS/MFLAGS as it breaks node-gyp & gmake
 # npm 12 breaks a lot of things
 # - blocks dependency install scripts which skips .node builds
@@ -102,105 +99,66 @@ do-install:
 		npm install --global --no-audit --no-fund --cache \
 		${_NPM_CACHE} --prefer-offline --verbose --no-progress \
 		--allow-scripts=@parcel/watcher \
-		--prefix=${STAGEDIR}${PREFIX} @parcel/watcher@${_WATCHER_VER} \
+		--prefix=${_NPM_TREE} @parcel/watcher@${_WATCHER_VER} \
 		@tailwindcss/cli@${_TAILWIND_VER})
-# create symlinks for the CLI tools
-	${LN} -sf ../lib/node_modules/@tailwindcss/cli/dist/index.mjs \
-		${STAGEDIR}${PREFIX}/bin/tailwind
-	${LN} -sf ../lib/node_modules/@tailwindcss/cli/dist/index.mjs \
-		${STAGEDIR}${PREFIX}/bin/tailwindcss
-# remove files already present in node, npm, or yarn packages
-.for m in corepack npm
-	${RM} -rf ${STAGEDIR}${PREFIX}/lib/node_modules/${m}
-.endfor
-# remove build detritus
-.for file in Release/.deps Release/obj.target Makefile binding.Makefile \
-	config.gypi watcher.target.mk
-	${RM} -rf ${STAGEDIR}${PREFIX}/lib/node_modules/@parcel/watcher/build/${file}
-.endfor
 .if ${ARCH} != amd64
-# drop x86 binaries in favour of our source-built ones
-	${RM} -rf ${_TW_MODULES}/@tailwindcss/oxide-freebsd-x64 \
-		${_TW_MODULES}/lightningcss-freebsd-x64 \
+# drop x86 binaries in favour of our source-built ones. build.mjs finds each
+# addon by globbing its directory, so the package.json shims are not needed
+	${RM} -rf ${_TW_MODULES}/@tailwindcss/oxide-freebsd-x64 ${_TW_MODULES}/lightningcss-freebsd-x64 \
 		${_WATCHER_PKG}/node_modules/@parcel/watcher-freebsd-x64
 	${MKDIR} ${_TW_MODULES}/@tailwindcss/oxide-freebsd-${_NODE_ARCH}
 	${INSTALL_DATA} ${_TAILWIND_SRC}/crates/node/tailwindcss-oxide.freebsd-${_NODE_ARCH}.node \
 		${_TW_MODULES}/@tailwindcss/oxide-freebsd-${_NODE_ARCH}/
-	${PRINTF} '{"name":"@tailwindcss/oxide-freebsd-${_NODE_ARCH}","version":"%s","main":"tailwindcss-oxide.freebsd-${_NODE_ARCH}.node"}\n' \
-		${_TAILWIND_VER} > ${_TW_MODULES}/@tailwindcss/oxide-freebsd-${_NODE_ARCH}/package.json
 	${MKDIR} ${_TW_MODULES}/lightningcss-freebsd-${_NODE_ARCH}
 	${INSTALL_DATA} ${_LCSS_SRC}/target/release/liblightningcss_node.so \
 		${_TW_MODULES}/lightningcss-freebsd-${_NODE_ARCH}/lightningcss.freebsd-${_NODE_ARCH}.node
-	${PRINTF} '{"name":"lightningcss-freebsd-${_NODE_ARCH}","version":"%s","main":"lightningcss.freebsd-${_NODE_ARCH}.node"}\n' \
-		${_LCSS_VER} > ${_TW_MODULES}/lightningcss-freebsd-${_NODE_ARCH}/package.json
-	${MKDIR} ${_WATCHER_PKG}/node_modules/@parcel/watcher-freebsd-${_NODE_ARCH}
-	${INSTALL_DATA} ${_WATCHER_PKG}/build/Release/watcher.node \
-		${_WATCHER_PKG}/node_modules/@parcel/watcher-freebsd-${_NODE_ARCH}/
-	${PRINTF} '{"name":"@parcel/watcher-freebsd-${_NODE_ARCH}","version":"%s","main":"watcher.node"}\n' \
-		${_WATCHER_VER} > ${_WATCHER_PKG}/node_modules/@parcel/watcher-freebsd-${_NODE_ARCH}/package.json
 # the x86 shims we replaced shipped a LICENSE, keep one alongside ours. oxide &
 # lightningcss come from the source trees we built, watcher from its own package
 	${INSTALL_DATA} ${_TAILWIND_SRC}/LICENSE \
 		${_TW_MODULES}/@tailwindcss/oxide-freebsd-${_NODE_ARCH}/
 	${INSTALL_DATA} ${_LCSS_SRC}/LICENSE \
 		${_TW_MODULES}/lightningcss-freebsd-${_NODE_ARCH}/
-	${INSTALL_DATA} ${_WATCHER_PKG}/LICENSE \
-		${_WATCHER_PKG}/node_modules/@parcel/watcher-freebsd-${_NODE_ARCH}/
-# the napi-rs loader of oxide only probes x64 & arm64 on FreeBSD
-	@${REINPLACE_CMD} -e '/Unsupported architecture on FreeBSD/s|loadErrors\.push(.*)|try { return require(`@tailwindcss/oxide-freebsd-$${process.arch}`) } catch (e) { loadErrors.push(e) }|' \
-		${_TW_MODULES}/@tailwindcss/oxide/index.js
-	@${RM} ${_TW_MODULES}/@tailwindcss/oxide/index.js.bak
-	@if ! ${GREP} -q 'oxide-freebsd-$${process.arch}' ${_TW_MODULES}/@tailwindcss/oxide/index.js; then \
-		${ECHO_CMD} "===> oxide loader not patched; upstream layout changed"; \
-		exit 1; \
-	fi
 .endif
-# upstream JS plugin resolvers probe only .js/.json/.node/.ts
-# Phoenix & DaisyUI reference plugins by appending .mjs/.cjs to the resolver
-	@${REINPLACE_CMD} -e 's|extensions:\["\.js","\.json","\.node","\.ts"\]|extensions:[".js",".json",".node",".ts",".mjs",".cjs"]|g' \
-		${_TW_NODE_DIST}/index.js ${_TW_NODE_DIST}/index.mjs
-# `@import "tailwindcss"`, and the plugin imports inside jiti-loaded user
-# configs, are resolved from the user's own file, so our globally installed
-# package is unreachable by that path. prepend both node_modules dirs to
-# NODE_PATH from inside the resolver module itself: enhanced-resolve folds
-# NODE_PATH into its module list, and _initPaths() makes the CJS loader that
-# jiti uses pick it up too. the paths are relative to this file, so they work
-# in STAGEDIR while testing and under PREFIX once installed
-	@${REINPLACE_CMD} -e 's|"use strict";|&{const d=__dirname+"/../../..",g=__dirname+"/../../../../../..";process.env.NODE_PATH=d+":"+g+(process.env.NODE_PATH?":"+process.env.NODE_PATH:"");require("module")._initPaths();}|' \
-		${_TW_NODE_DIST}/index.js
-	@${REINPLACE_CMD} -e 's|import\*as M from"module";|&{const d=import.meta.dirname+"/../../..",g=import.meta.dirname+"/../../../../../..";process.env.NODE_PATH=d+":"+g+(process.env.NODE_PATH?":"+process.env.NODE_PATH:"");M.Module._initPaths();}|' \
-		${_TW_NODE_DIST}/index.mjs
-# a plugin bundled as CJS by esbuild exports {__esModule:true,default:fn}, so
-# upstream's `m.default ?? m` gives tailwind the wrapper instead of the plugin
-# and it reports `does not accept options`. daisyUI ships such a bundle, both
-# in deps/daisyui/packages/bundle and Elixir's phx.new vendored version. Unwrap
-# the extra default the way an ESM importer would.
-	@${REINPLACE_CMD} -e 's|module:\([A-Za-z_$$][A-Za-z0-9_$$]*\)\.default??\1|module:(m=>m\&\&m.__esModule\&\&"default" in m?m.default:m)(\1.default??\1)|g' \
-		${_TW_NODE_DIST}/index.js ${_TW_NODE_DIST}/index.mjs
-	@${RM} -f ${_TW_NODE_DIST}/index.js.bak ${_TW_NODE_DIST}/index.mjs.bak
-	@interop=$$(${AWK} '{ n += gsub(/"default" in m\?m\.default:m/, "&") } END { print n + 0 }' \
-		${_TW_NODE_DIST}/index.js ${_TW_NODE_DIST}/index.mjs); \
-	if [ "$$interop" != "4" ]; then \
-		${ECHO_CMD} "===> CJS default unwrap applied $$interop of 4 times; upstream layout changed"; \
-		exit 1; \
-	fi
-	@nodepath=$$(${GREP} -c '_initPaths' ${_TW_NODE_DIST}/index.js \
-		${_TW_NODE_DIST}/index.mjs | ${AWK} -F: '{ n += $$2 } END { print n }'); \
-	if [ "$$nodepath" != "2" ]; then \
-		${ECHO_CMD} "===> NODE_PATH prologue applied $$nodepath of 2 times; upstream layout changed"; \
-		exit 1; \
-	fi
-# fail loudly rather than silently shipping a CLI that cannot load .mjs plugins
-# the files are minified onto one line, so count occurrences, not lines
-	@patched=$$(${AWK} '{ n += gsub(/"\.mjs","\.cjs"\]/, "&") } END { print n + 0 }' \
-		${_TW_NODE_DIST}/index.js ${_TW_NODE_DIST}/index.mjs); \
-	if [ "$$patched" != "4" ]; then \
-		${ECHO_CMD} "===> resolver extensions patched at $$patched of 4 sites; upstream layout changed"; \
-		exit 1; \
-	fi
 # strip .node files; they are shared libraries, path varies between architectures
-	${FIND} ${STAGEDIR}${PREFIX}/lib/node_modules -name "*.node" -exec \
-		${STRIP_CMD} {} +
+	${FIND} ${_NPM_TREE} -name "*.node" -exec ${STRIP_CMD} {} +
+# bundle the CLI into one script, run by the system node. esbuild-wasm runs on
+# every arch node does; there is no native esbuild for FreeBSD on powerpc64
+	${MKDIR} ${_TOOLS}
+	${CP} ${FILESDIR}/build.mjs ${FILESDIR}/launcher.mjs \
+		${_TOOLS}/
+	(cd ${_TOOLS} && \
+		${SETENV} HOME=${WRKDIR} npm install --no-audit --no-fund \
+		--cache ${_NPM_CACHE} --prefer-offline --no-progress esbuild-wasm@${_ESBUILD_VER})
+	(cd ${_TOOLS} && \
+		${SETENV} HOME=${WRKDIR} TW_TREE=${_NPM_TREE}/lib/node_modules \
+		TW_OUT=${_TW_OUT} TW_SYSTEM_DIR=${PREFIX}/${_TW_ASSETS} \
+		TW_NODE=${LOCALBASE}/bin/node node build.mjs)
+
+do-install:
+# runtime assets: native addons + the tailwindcss package. the launcher reads
+# them from there (TW_SYSTEM_DIR above); they are not bundled, so the CLI
+# needs them present
+	${MKDIR} ${STAGEDIR}${PREFIX}/${_TW_ASSETS}
+	(cd ${_TW_OUT}/assets && \
+		${COPYTREE_SHARE} . ${STAGEDIR}${PREFIX}/${_TW_ASSETS})
+	${INSTALL_SCRIPT} ${_TW_OUT}/tailwindcss.mjs \
+		${STAGEDIR}${PREFIX}/${_TW_ASSETS}
+# node picks the module type from the .mjs extension of the symlink target
+	${RLN} ${STAGEDIR}${PREFIX}/${_TW_ASSETS}/tailwindcss.mjs \
+		${STAGEDIR}${PREFIX}/bin/tailwindcss
+	${RLN} ${STAGEDIR}${PREFIX}/${_TW_ASSETS}/tailwindcss.mjs \
+		${STAGEDIR}${PREFIX}/bin/tailwind
+
+# bundled tailwindcss has content-hashed dist/ chunk names per release
+post-install:
+	@${FIND} -s \
+		${STAGEDIR}${PREFIX}/${_TW_ASSETS}/node_modules \
+		-not \
+		-type \
+		d | \
+		${SED} -e 's|^${STAGEDIR}${PREFIX}/||' \
+		>> \
+		${TMPPLIST}
 
 # Basic functional tests:
 # oxide scanner, variant engine, lightningcss minification, TypeScript
@@ -213,7 +171,8 @@ _TEST_DIR=	${WRKDIR}/twtest
 
 do-test:
 	${RM} -r ${_TEST_DIR}
-	${MKDIR} ${_TEST_DIR} ${_TEST_DIR}/deps/daisyui/packages/bundle \
+	${MKDIR} ${_TEST_DIR} \
+		${_TEST_DIR}/deps/daisyui/packages/bundle \
 		${_TEST_DIR}/vendor
 	${PRINTF} '@import "tailwindcss";\n@plugin "./plug.ts";\n@plugin "daisyui/packages/bundle/daisyui" {\n  zoom: 3;\n}\n@plugin "daisyui/packages/bundle/daisyui-theme" {\n  zoom: 4;\n}\n@plugin "./vendor/fake";\n@plugin "./vendor/bundle.js" {\n  zoom: 6;\n}\n' \
 		> ${_TEST_DIR}/input.css
@@ -232,9 +191,10 @@ do-test:
 		> ${_TEST_DIR}/index.html
 	${PRINTF} '@import "tailwindcss";\n' > ${_TEST_DIR}/bare.css
 # minified output
-	(cd ${_TEST_DIR} && ${SETENV} \
-		NODE_PATH=${_TEST_DIR}/deps \
-		${STAGEDIR}${PREFIX}/bin/tailwindcss -i input.css -o out.css --minify)
+	(cd ${_TEST_DIR} && \
+		${SETENV} TAILWINDCSS_ASSETS=${STAGEDIR}${PREFIX}/${_TW_ASSETS} \
+		NODE_PATH=${_TEST_DIR}/deps ${STAGEDIR}${PREFIX}/bin/tailwindcss \
+		-i input.css -o out.css --minify)
 	${GREP} -q 'zoom:2' ${_TEST_DIR}/out.css
 	${GREP} -q 'zoom:3' ${_TEST_DIR}/out.css
 	${GREP} -q 'zoom:4' ${_TEST_DIR}/out.css
@@ -243,14 +203,19 @@ do-test:
 	${GREP} -q 'grid-cols-2' ${_TEST_DIR}/out.css
 	${GREP} -q 'bg-red-500' ${_TEST_DIR}/out.css
 # same again, unminified
-	(cd ${_TEST_DIR} && ${SETENV} \
-		NODE_PATH=${_TEST_DIR}/deps \
-		${STAGEDIR}${PREFIX}/bin/tailwindcss -i input.css -o plain.css)
+	(cd ${_TEST_DIR} && \
+		${SETENV} TAILWINDCSS_ASSETS=${STAGEDIR}${PREFIX}/${_TW_ASSETS} \
+		NODE_PATH=${_TEST_DIR}/deps ${STAGEDIR}${PREFIX}/bin/tailwindcss \
+		-i input.css -o plain.css)
 	${GREP} -q 'zoom: 2' ${_TEST_DIR}/plain.css
 # canonicalize round-trips without touching the filesystem
-	${STAGEDIR}${PREFIX}/bin/tailwind canonicalize flex | ${GREP} -qx flex
-# test @import "tailwindcss" from a tree with no node_modules, and no NODE_PATH
+	${SETENV} TAILWINDCSS_ASSETS=${STAGEDIR}${PREFIX}/${_TW_ASSETS} \
+		${STAGEDIR}${PREFIX}/bin/tailwind canonicalize flex | \
+		${GREP} -qx flex
+# test @import "tailwindcss" from a tree with no node_modules, and no NODE_PATH;
+# launcher.mjs points NODE_PATH at the node_modules in the assets
 	(cd ${_TEST_DIR} && ${SETENV} -u NODE_PATH \
+		TAILWINDCSS_ASSETS=${STAGEDIR}${PREFIX}/${_TW_ASSETS} \
 		${STAGEDIR}${PREFIX}/bin/tailwindcss -i bare.css -o bare.out.css)
 	${GREP} -q 'grid-cols-2' ${_TEST_DIR}/bare.out.css
 # -webkit-text-size-adjust only appears if the base layer of the resolved
@@ -272,11 +237,12 @@ _tarball: build-depends
 		${ECHO_CMD} "===> distfiles for _CACHE_TAG=${_CACHE_TAG} already exist;"; \
 		${ECHO_CMD} "===> bump _CACHE_TAG before rebuilding them"; \
 		exit 1; \
-	fi
+		fi
 # we tar up whatever is left lying around, so start both staging areas empty
 	${RM} -rf ${_NPM_CACHE} ${WRKDIR}/vendor-stage
 	@${MKDIR} ${WRKDIR} \
-		${_NPM_CACHE} ${_DISTDIR}
+		${_NPM_CACHE} \
+		${_DISTDIR}
 	${ECHO_CMD} python=${PYTHON_CMD} > ${WRKDIR}/.npmrc
 	(cd ${WRKDIR} && \
 		${SETENV} HOME=${WRKDIR} npm_config_cache=${_NPM_CACHE} \
@@ -284,7 +250,8 @@ _tarball: build-depends
 		npm_config_node_gyp_include_dir=${PREFIX}/include/node \
 		npm install --global --no-audit --no-fund --cache \
 		${_NPM_CACHE} --verbose --no-progress --prefix=${WRKDIR}/stage \
-		@parcel/watcher@${_WATCHER_VER} @tailwindcss/cli@${_TAILWIND_VER})
+		@parcel/watcher@${_WATCHER_VER} @tailwindcss/cli@${_TAILWIND_VER} \
+		esbuild-wasm@${_ESBUILD_VER})
 
 # normally npm only caches tarballs for the host architecture
 	(cd ${WRKDIR} && \
@@ -304,10 +271,11 @@ _tarball: build-depends
 		cargo vendor --versioned-dirs --no-delete ${WRKDIR}/vendor-stage)
 	(cd ${_LCSS_SRC} && \
 		cargo vendor --versioned-dirs --no-delete ${WRKDIR}/vendor-stage)
-	${TAR} -caf ${_DISTDIR}/${_CARGO_ARCHIVE} \
-		-C ${WRKDIR}/vendor-stage .
+	${TAR} -caf ${_DISTDIR}/${_CARGO_ARCHIVE} -C ${WRKDIR}/vendor-stage \
+		.
 	${CHMOD} 644 ${_DISTDIR}/${_CARGO_ARCHIVE}
-	cd ${.CURDIR} && ${MAKE} makesum
+	cd ${.CURDIR} && \
+		${MAKE} makesum
 	@${ECHO_MSG} "===> distinfo updated; run \"make _upload\" to publish"
 
 _upload:
