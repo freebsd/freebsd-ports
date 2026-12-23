@@ -1,6 +1,6 @@
 PORTNAME=	castxml
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.8.0
+DISTVERSION=	0.9.0
 CATEGORIES=	textproc devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -32,6 +32,6 @@ post-stage: # autoplist: plist changes with llvm versions
 	@cd ${STAGEDIR}${PREFIX} && \
 		${FIND} * -type f -or -type l | ${SED} 's|castxml\.1|castxml.1.gz|' > ${TMPPLIST}
 
-# tests as of 0.8.0: 100% tests passed, 0 tests failed out of 5242
+# tests as of 0.9.0: 99% tests passed, 3 tests failed out of 5343, see https://github.com/CastXML/CastXML/issues/344
 
 .include <bsd.port.mk>
