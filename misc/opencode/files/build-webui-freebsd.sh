@@ -108,10 +108,9 @@ raise SystemExit('wasm-bindgen version not found')
 PY
 )
 
-: "${RUNE_ROOT:?rune-cli checkout not found in cargo metadata}"
 : "${WB_VER:?wasm-bindgen version not found}"
 
-echo "==> rune checkout: $RUNE_ROOT"
+echo "==> rune checkout: ${RUNE_ROOT:-<not found; using sidecars>}"
 echo "==> wasm-bindgen-cli version: $WB_VER"
 
 # Build/install pinned wasm-bindgen-cli if missing or wrong.
@@ -125,13 +124,21 @@ if [ ! -x "$WB_BIN" ] || ! "$WB_BIN" --version 2>/dev/null | grep -q "$WB_VER"; 
 fi
 
 # Build rune-cli (pinned checkout).
-RUNE_CLI="${RUNE_CLI_BIN:-$RUNE_ROOT/target/release/rune}"
-if [ ! -x "$RUNE_CLI" ] && [ -n "${WEBUI_SIDECARS_DIR:-}" ] && [ -x "${WEBUI_SIDECARS_DIR}/bin/rune" ]; then
+RUNE_CLI="${RUNE_CLI_BIN:-}"
+if [ -z "$RUNE_CLI" ] && [ -n "$RUNE_ROOT" ] && [ -x "$RUNE_ROOT/target/release/rune" ]; then
+  RUNE_CLI="$RUNE_ROOT/target/release/rune"
+fi
+if [ -z "$RUNE_CLI" ] && [ -n "${WEBUI_SIDECARS_DIR:-}" ] && [ -x "${WEBUI_SIDECARS_DIR}/bin/rune" ]; then
   RUNE_CLI="${WEBUI_SIDECARS_DIR}/bin/rune"
 fi
-if [ ! -x "$RUNE_CLI" ]; then
+if [ -z "$RUNE_CLI" ] || [ ! -x "$RUNE_CLI" ]; then
+  if [ -z "$RUNE_ROOT" ]; then
+    echo "ERROR: rune-cli not found (no RUNE_ROOT and no sidecar)" >&2
+    exit 1
+  fi
   echo "==> building rune-cli"
   (cd "$RUNE_ROOT" && "$CARGO" build -p rune-cli --release $OFFLINE_FLAG)
+  RUNE_CLI="$RUNE_ROOT/target/release/rune"
 fi
 
 # Ensure wasm32 target is available (Rust/Zig themselves stay external as-is).
