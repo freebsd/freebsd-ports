@@ -1,0 +1,48 @@
+--- Makefile.orig	2026-12-22 14:12:01 UTC
++++ Makefile
+@@ -6,10 +6,16 @@ MKDIR_P = mkdir -p
+ MKDIR = mkdir
+ MKDIR_P = mkdir -p
+ 
+-ARCH = $(shell $(CC) -print-multiarch)
++ARCH = $(shell $(CC) -print-multiarch 2>/dev/null)
+ VER_MAJ = 0
+ VERSION = 0.8.2
+ PREFIX ?= /usr/local
++LIBREL = lib/$(ARCH)
++PCLIBREL = $(LIBREL)/pkgconfig
++ifeq ($(ARCH),)
++LIBREL = lib
++PCLIBREL = libdata/pkgconfig
++endif
+ 
+ PKG_CONFIG ?= pkg-config
+ GLIB_CFLAGS ?= $(shell $(PKG_CONFIG) --cflags glib-2.0)
+@@ -94,7 +100,7 @@ $(BDIR)/libomemo.pc: $(BDIR)
+ $(BDIR)/libomemo.pc: $(BDIR)
+ 	echo 'prefix='$(PREFIX) > $@
+ 	echo 'exec_prefix=$${prefix}' >> $@
+-	echo 'libdir=$${prefix}/lib/$(ARCH)' >> $@
++	echo 'libdir=$${prefix}/$(LIBREL)' >> $@
+ 	echo 'includedir=$${prefix}/include' >> $@
+ 	echo 'Name: libomemo' >> $@
+ 	echo 'Version: ${VERSION}' >> $@
+@@ -107,12 +113,12 @@ install: $(BDIR)
+ shared: $(BDIR)/libomemo.so $(BDIR)/libomemo.pc
+ 
+ install: $(BDIR)
+-	install -d $(DESTDIR)/$(PREFIX)/lib/$(ARCH)/pkgconfig/
+-	install -m 644 $(BDIR)/libomemo-conversations.a  $(DESTDIR)/$(PREFIX)/lib/$(ARCH)/libomemo.a
+-	install -m 644 $(BDIR)/libomemo.so $(DESTDIR)/$(PREFIX)/lib/$(ARCH)/libomemo.so.$(VERSION)
+-	ln -s libomemo.so.$(VERSION) $(DESTDIR)/$(PREFIX)/lib/$(ARCH)/libomemo.so.$(VER_MAJ)
+-	ln -s libomemo.so.$(VERSION) $(DESTDIR)/$(PREFIX)/lib/$(ARCH)/libomemo.so
+-	install -m 644 $(BDIR)/libomemo.pc $(DESTDIR)/$(PREFIX)/lib/$(ARCH)/pkgconfig/
++	install -d $(DESTDIR)/$(PREFIX)/$(LIBREL) $(DESTDIR)/$(PREFIX)/$(PCLIBREL)/
++	install -m 644 $(BDIR)/libomemo-conversations.a  $(DESTDIR)/$(PREFIX)/$(LIBREL)/libomemo.a
++	install -m 644 $(BDIR)/libomemo.so $(DESTDIR)/$(PREFIX)/$(LIBREL)/libomemo.so.$(VERSION)
++	ln -s libomemo.so.$(VERSION) $(DESTDIR)/$(PREFIX)/$(LIBREL)/libomemo.so.$(VER_MAJ)
++	ln -s libomemo.so.$(VERSION) $(DESTDIR)/$(PREFIX)/$(LIBREL)/libomemo.so
++	install -m 644 $(BDIR)/libomemo.pc $(DESTDIR)/$(PREFIX)/$(PCLIBREL)/
+ 	install -d $(DESTDIR)/$(PREFIX)/include/libomemo/
+ 	install -m 644 $(SDIR)/libomemo_crypto.h $(DESTDIR)/$(PREFIX)/include/libomemo/
+ 	install -m 644 $(SDIR)/libomemo_storage.h $(DESTDIR)/$(PREFIX)/include/libomemo/

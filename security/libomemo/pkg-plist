@@ -1,7 +1,8 @@
 include/libomemo/libomemo.h
 include/libomemo/libomemo_crypto.h
 include/libomemo/libomemo_storage.h
+lib/libomemo.a
 lib/libomemo.so
 lib/libomemo.so.0
-lib/libomemo.so.0.8.1
+lib/libomemo.so.0.8.2
 libdata/pkgconfig/libomemo.pc
