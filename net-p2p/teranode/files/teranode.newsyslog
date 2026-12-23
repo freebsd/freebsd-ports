@@ -1,0 +1,2 @@
+# logfilename                    [owner:group]  mode count size  when  flags [/pid_file]            [sig_num]
+/var/log/teranode/teranode.log   root:wheel     640  7     10240 *     JC    /var/run/teranode.pid

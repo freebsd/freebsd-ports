@@ -1,0 +1,71 @@
+--- a/app/p2p/dht.go
++++ b/app/p2p/dht.go
+@@ -52,6 +52,9 @@ func (s *Server) initDHT(ctx context.Context) (*dht.IpfsDHT, error) {
+ 	connected := uint32(0)
+ 	for atomic.LoadUint32(&connected) == 0 {
+ 		select {
++		case <-ctx.Done():
++			_ = kademliaDHT.Close()
++			return nil, ctx.Err()
+ 		case <-s.quitPeerInitializationChannel:
+ 			return kademliaDHT, nil
+ 		default:
+@@ -75,7 +78,13 @@ func (s *Server) initDHT(ctx context.Context) (*dht.IpfsDHT, error) {
+ 					atomic.StoreUint32(&connected, 1)
+ 				}(logger, pi)
+ 			}
+-			time.Sleep(1 * time.Second)
++			select {
++			case <-ctx.Done():
++				wg.Wait()
++				_ = kademliaDHT.Close()
++				return nil, ctx.Err()
++			case <-time.After(1 * time.Second):
++			}
+ 			wg.Wait()
+ 		}
+ 	}
+--- a/app/p2p/server.go
++++ b/app/p2p/server.go
+@@ -362,18 +362,32 @@ func (s *Server) Stop() error {
+ 	// todo there needs to be a way to stop the server
+ 	s.config.Services.Log.Infof("stopping the p2p server")
+ 	s.config.Services.Log.Debugf("sending signals to persistent processes...")
+-	s.quitPeerDiscoveryChannel <- true
+-	s.quitAlertProcessingChannel <- true
+-	s.quitPeerInitializationChannel <- true
++	for _, ch := range []chan bool{
++		s.quitPeerDiscoveryChannel,
++		s.quitAlertProcessingChannel,
++		s.quitPeerInitializationChannel,
++	} {
++		if ch != nil {
++			select {
++			case ch <- true:
++			default:
++			}
++		}
++	}
+ 
+ 	s.config.Services.Log.Debugf("removing stream handler to stop allowing connections")
+-	s.host.RemoveStreamHandler(protocol.ID(s.config.P2P.AlertSystemProtocolID))
+-	s.config.Services.Log.Debugf("shutting down libp2p host")
+-	if err := s.closeHostResources(); err != nil {
+-		return err
++	if s.host != nil {
++		s.host.RemoveStreamHandler(protocol.ID(s.config.P2P.AlertSystemProtocolID))
++		s.config.Services.Log.Debugf("shutting down libp2p host")
++		if err := s.closeHostResources(); err != nil {
++			return err
++		}
++	}
++	if s.dht != nil {
++		s.config.Services.Log.Debugf("shutting down dht") // this is maybe redundant
++		return s.dht.Close()
+ 	}
+-	s.config.Services.Log.Debugf("shutting down dht") // this is maybe redundant
+-	return s.dht.Close()
++	return nil
+ }
+ 
+ // ActivePeers returns the number of active peers

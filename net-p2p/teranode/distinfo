@@ -1,0 +1,9 @@
+TIMESTAMP = 1796203677
+SHA256 (go/net-p2p_teranode/teranode-v0.16.1/v0.16.1.mod) = 2f5795e82abaeac13ac687f69b811496747ec0c2e2c58de6cb7ac55f9c6eaef4
+SIZE (go/net-p2p_teranode/teranode-v0.16.1/v0.16.1.mod) = 24823
+SHA256 (go/net-p2p_teranode/teranode-v0.16.1/v0.16.1.zip) = da6066829575ed417a827f44607412f5a9d589cf0d937bd9e2e4ec6d3cf53fc2
+SIZE (go/net-p2p_teranode/teranode-v0.16.1/v0.16.1.zip) = 72612880
+SHA256 (go/net-p2p_teranode/teranode-v0.16.1/bitcoin-sv-bdk-8a4e1d3ddb16cbb2b3a98f82ea1ee6ff19a297e9_GH0.tar.gz) = 8fbeb31f39315ab82de1b362df2b9c08c6b53f4f7094b5d36312fd34f4428da1
+SIZE (go/net-p2p_teranode/teranode-v0.16.1/bitcoin-sv-bdk-8a4e1d3ddb16cbb2b3a98f82ea1ee6ff19a297e9_GH0.tar.gz) = 26591566
+SHA256 (go/net-p2p_teranode/teranode-v0.16.1/bitcoin-sv-bitcoin-sv-6504a3aff65ba97c0f6c80962b033e35ecbfed4b_GH0.tar.gz) = 74af990200a338ad0f5a9e67cf46a2657919891a97ae268f0613b0b3efbeb494
+SIZE (go/net-p2p_teranode/teranode-v0.16.1/bitcoin-sv-bitcoin-sv-6504a3aff65ba97c0f6c80962b033e35ecbfed4b_GH0.tar.gz) = 6864889

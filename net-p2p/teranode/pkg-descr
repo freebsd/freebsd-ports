@@ -1,0 +1,12 @@
+Teranode is a BSV blockchain node implementation that runs the Teranode
+service stack as a single Go daemon binary. The packaged daemon reads the
+standard Teranode settings.conf configuration and can be managed through
+the FreeBSD rc.d service installed by this port.
+
+This port builds the headless daemon binary; the embedded web dashboard is
+satisfied with a small static placeholder so the package does not require
+Node/npm during ports builds.
+
+Teranode links against the BSV BDK C++ library via CGO bindings
+(github.com/bitcoin-sv/bdk/module/gobdk), compiled as an internal static
+archive during the port build.

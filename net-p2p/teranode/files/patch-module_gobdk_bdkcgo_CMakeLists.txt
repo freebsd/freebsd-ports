@@ -1,0 +1,44 @@
+--- module/gobdk/bdkcgo/CMakeLists.txt.orig	2025-11-18 14:43:39 UTC
++++ module/gobdk/bdkcgo/CMakeLists.txt
+@@ -119,17 +119,8 @@ if(NOT BDK_BUILD_GOBDK_SHARED)
+     endif()
+   endforeach()
+   # Get list of archive from our build ####################################
+-  set(buildtype "release")
+-  set(debugPostfix "")
+-  if("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
+-    set(buildtype "debug")
+-    set(debugPostfix "d")
+-  endif()
++  string(TOLOWER "${CMAKE_BUILD_TYPE}" buildtype)
+   set(buildDir ${CMAKE_BINARY_DIR}/x64/${buildtype})
+-  foreach(buildTarget IN ITEMS univalue secp256k1 bdk_core static-${_GO_MODULE_NAME})
+-    set(buildFile "${buildDir}/lib${buildTarget}${debugPostfix}.a")
+-    list(APPEND listArchive ${buildFile})
+-  endforeach()
+ 
+   # extract all archive files to object files #############################
+   set(extractCommands)
+@@ -143,6 +134,13 @@ if(NOT BDK_BUILD_GOBDK_SHARED)
+     COMMAND ${CMAKE_COMMAND} -E make_directory "${objDir}"
+     COMMAND ${CMAKE_COMMAND} -E chdir "${objDir}" ${CMAKE_AR} x ${archive})
+   endforeach()
++  foreach(buildTarget IN ITEMS univalue secp256k1 bdk_core static-${_GO_MODULE_NAME})
++    set(objDir "${buildDir}/merge_gobdk/${buildTarget}")
++    list(APPEND extractCommands
++    COMMAND ${CMAKE_COMMAND} -E rm -rf "${objDir}"
++    COMMAND ${CMAKE_COMMAND} -E make_directory "${objDir}"
++    COMMAND ${CMAKE_COMMAND} -E chdir "${objDir}" ${CMAKE_AR} x $<TARGET_FILE:${buildTarget}>)
++  endforeach()
+ 
+   # merge all object files to a single archive file #######################
+   # OsArch variable is used to define the static libraries used in CGo build
+@@ -163,7 +161,7 @@ if(NOT BDK_BUILD_GOBDK_SHARED)
+                   ${extractCommands}
+                   COMMAND ${CMAKE_COMMAND} -E rm -f "${mergedArchive}"
+                   COMMAND ${CMAKE_AR} rcs "${mergedArchive}" "${buildDir}/merge_gobdk/*/*.o"
+-                  DEPENDS static-${_GO_MODULE_NAME}
++                  DEPENDS univalue secp256k1 bdk_core static-${_GO_MODULE_NAME}
+                   WORKING_DIRECTORY ${buildDir}
+                   COMMENT "Merge all in one ${mergedArchive}")
+ 

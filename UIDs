@@ -697,7 +697,7 @@ zonemaster:*:736:736::0:0:Zonemaster Daemon:/nonexistent:/usr/sbin/nologin
 # free: 747
 # free: 748
 # free: 749
-# free: 750
+teranode:*:750:750::0:0:Teranode Daemon User:/var/db/teranode:/usr/sbin/nologin
 supysonic:*:751:751::0:0:Subsonic server API:/var/db/supysonic:/usr/sbin/nologin
 # free: 752
 # free: 753

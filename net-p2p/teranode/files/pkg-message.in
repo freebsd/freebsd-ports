@@ -1,0 +1,51 @@
+[
+{ type: install
+  message: <<EOM
+Teranode and teranode-cli have been installed.
+
+1. PostgreSQL setup (default .freebsd single-node profile)
+   %%ETCDIR%%/settings.conf is installed from settings.conf.sample
+   (mode 0640, root:teranode) with a FreeBSD context block
+   (SETTINGS_CONTEXT=freebsd) pre-configured for PostgreSQL + in-memory
+   Kafka on teratestnet. All RPC, internal gRPC, health, and profiler
+   endpoints bind to 127.0.0.1 by default.
+
+   Install databases/postgresql%%PGSQL_DEFAULT%%-server, raise max_connections
+   (e.g. 200), initialize/start PostgreSQL, and create the role (choosing a
+   strong password) and databases:
+
+     createuser -U postgres -P teranode
+     createdb   -U postgres -O teranode teranode
+     createdb   -U postgres -O teranode coinbase
+
+2. Required credentials in %%ETCDIR%%/settings.conf
+   Edit %%ETCDIR%%/settings.conf and configure:
+
+     - Your chosen PostgreSQL password in the three postgres:// URIs
+     - grpc_admin_api_key.freebsd  (e.g. `openssl rand -hex 24`)
+     - rpc_user.freebsd / rpc_pass.freebsd
+
+3. Enable, start, and inspect FSM state
+   sysrc teranode_enable=YES
+   service teranode start
+
+   Teranode exits if its database is unreachable at startup, and is not
+   restarted automatically.  If PostgreSQL may come up later than Teranode
+   (e.g. on another host), make it wait for up to one minute:
+
+     sysrc teranode_args="-wait_for_postgres=1"
+
+   The address probed is postgres_check_address in settings.conf
+   (default: localhost:5432).
+
+   Use teranode-cli from /var/db/teranode to inspect or change FSM state:
+
+     cd /var/db/teranode
+     SETTINGS_CONTEXT=freebsd teranode-cli diagnose -config
+     SETTINGS_CONTEXT=freebsd teranode-cli getfsmstate
+
+   Logs are written to /var/log/teranode/teranode.log and rotated via
+   %%PREFIX%%/etc/newsyslog.conf.d/teranode.conf.
+EOM
+}
+]
