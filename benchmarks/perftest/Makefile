@@ -25,7 +25,7 @@ GNU_CONFIGURE=yes
 .if ${FLAVOR} == rdma_core
 USES+=		localbase:ldflags
 
-LIB_DEPENDS+=	libibverbs.so.100:net/rdma-core
+LIB_DEPENDS+=	libibverbs.so.101:net/rdma-core
 
 # transitive dep of rdma-core
 CFLAGS+=	-I${LOCALBASE}/include/linuxapi
