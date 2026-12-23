@@ -1,11 +1,21 @@
---- pyproject.toml.orig	2025-01-22 21:35:30 UTC
+--- pyproject.toml.orig	2026-12-20 15:09:42 UTC
 +++ pyproject.toml
 @@ -2,7 +2,7 @@
  # https://packaging.python.org/en/latest/specifications/pyproject-toml/
  
  [build-system]
--requires = ["setuptools>=75.6.0"]
-+requires = ["setuptools>=61"]
+-requires = ["setuptools>=82", "wheel>=0.46.3", "setuptools_scm>=10.3.4"]
++requires = ["setuptools>=61", "wheel>=0.46.3", "setuptools_scm>=9.2"]
  build-backend = "setuptools.build_meta"
  
  [project]
+@@ -10,8 +10,7 @@ readme = { file = "README.rst", content-type = "text/x
+ description = "Pure-Python HTTP/2 framing"
+ readme = { file = "README.rst", content-type = "text/x-rst" }
+ 
+-license = "MIT"
+-license-files = [ "LICENSE" ]
++license = { text = "MIT" }
+ 
+ authors = [
+   { name = "Cory Benfield", email = "cory@lukasa.co.uk" }
