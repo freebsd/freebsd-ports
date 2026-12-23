@@ -125,7 +125,7 @@ OPENCODE_PTY_BIN=	${CARGO_TARGET_DIR}/release/opencode-pty
 # DISTDIR but are deliberately not listed in DISTFILES, so `make checksum` does
 # not try to verify the generated files.
 post-fetch:
-	@${ECHO_MSG} "===> Warming bun install cache"
+	@${ECHO_MSG} "===> Warming bun dependency cache"
 	@${RM} -rf ${WRKDIR}/gen && ${MKDIR} ${WRKDIR}/gen
 	@${TAR} xf ${DISTDIR}/${DIST_SUBDIR}/${DISTFILE_DEFAULT} -C ${WRKDIR}/gen
 	@for p in ${BUN_CACHE_TARBALL} /distfiles/${DIST_SUBDIR}/opencode-bun-cache-${DISTVERSION}.tar.gz /portdistfiles/${DIST_SUBDIR}/opencode-bun-cache-${DISTVERSION}.tar.gz; do \
@@ -134,7 +134,7 @@ post-fetch:
 	@if [ ! -f ${BUN_CACHE_TARBALL} ]; then \
 		cd ${WRKDIR}/gen/opencode-${DISTVERSION} && \
 		${SETENV} BUN_INSTALL_CACHE_DIR=${BUN_INSTALL_CACHE_DIR} \
-			${BUN} install --frozen-lockfile && \
+			${BUN} i --frozen-lockfile && \
 		${TAR} czf ${BUN_CACHE_TARBALL} -C ${BUN_INSTALL_CACHE_DIR} . ; \
 	fi
 	@if [ ! -f ${WEBUI_WASM_CACHE} ]; then \
@@ -142,7 +142,7 @@ post-fetch:
 		${RM} -rf ${WEBUI_WASM_DIR} && ${MKDIR} ${WEBUI_WASM_DIR} && \
 		${CP} ${FILESDIR}/webui-wasm-package.json ${WEBUI_WASM_DIR}/package.json && \
 		cd ${WEBUI_WASM_DIR} && \
-		${SETENV} BUN_INSTALL_CACHE_DIR=${BUN_INSTALL_CACHE_DIR} ${BUN} install && \
+		${SETENV} BUN_INSTALL_CACHE_DIR=${BUN_INSTALL_CACHE_DIR} ${BUN} i && \
 		${TAR} czf ${WEBUI_WASM_CACHE} -C ${WEBUI_WASM_DIR} node_modules ; \
 	fi
 	@for p in ${ZIG_PTY_CACHE} /distfiles/${DIST_SUBDIR}/opencode-pty-zig-cache-${DISTVERSION}.tar.gz /portdistfiles/${DIST_SUBDIR}/opencode-pty-zig-cache-${DISTVERSION}.tar.gz; do \
@@ -201,7 +201,7 @@ post-patch:
 do-build:
 	@${ECHO_MSG} "===> Installing OpenCode dependencies (offline)"
 	@cd ${WRKSRC} && ${SETENV} BUN_INSTALL_CACHE_DIR=${BUN_INSTALL_CACHE_DIR} \
-		${BUN} install --frozen-lockfile
+		${BUN} i --frozen-lockfile
 	@${ECHO_MSG} "===> Building the @parcel/watcher kqueue backend"
 	@for d in ${WRKSRC}/node_modules/.bun/@parcel+watcher@*/node_modules/@parcel/watcher; do \
 		[ -d "$${d}" ] || continue; \
