@@ -1,5 +1,5 @@
-TIMESTAMP = 1797759906
-SHA256 (go/sysutils_gomplate/gomplate-v5.3.2/v5.3.2.mod) = f1a9aa61c0def47b9ac754a3496f032ea1fab0a827b92f19052798988977cf8b
-SIZE (go/sysutils_gomplate/gomplate-v5.3.2/v5.3.2.mod) = 10423
-SHA256 (go/sysutils_gomplate/gomplate-v5.3.2/v5.3.2.zip) = 88d4284f1621f6044305a636ac089f23eba4306a919d10603f29ffa5db51d437
-SIZE (go/sysutils_gomplate/gomplate-v5.3.2/v5.3.2.zip) = 467799
+TIMESTAMP = 1798049929
+SHA256 (go/sysutils_gomplate/gomplate-v5.3.3/v5.3.3.mod) = 70e06c279e7eb6792d7fbed5979c46981e5f4f92c4f8ab62d915726d66707fd0
+SIZE (go/sysutils_gomplate/gomplate-v5.3.3/v5.3.3.mod) = 10473
+SHA256 (go/sysutils_gomplate/gomplate-v5.3.3/v5.3.3.zip) = 914d86df9c3844de9fd55b74140a7bb15202a9a08a8988aca7635c33d0f63d9f
+SIZE (go/sysutils_gomplate/gomplate-v5.3.3/v5.3.3.zip) = 473932
