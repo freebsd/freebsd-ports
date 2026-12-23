@@ -1,3 +1,56 @@
+  <vuln vid="d200853a-f988-11f1-b524-5bb568049d55">
+    <topic>Stalwart -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>stalwart</name>
+	<range><lt>1.3.1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Stalwart 1.3.1 changelog reports:</p>
+	<blockquote cite="https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.1">
+	  <ul>
+	    <li>Outbound delivery verifies the MX certificate against
+	      WebPKI for domains with an enforced MTA-STS policy whose MX
+	      publishes only unusable DNSSEC TLSA records; it was not
+	      verified at all.</li>
+	    <li>Header parsing memory is bounded by mail-parser 1.0.6's
+	      header limits, and messages that reach them are
+	      rejected.</li>
+	    <li>Sieve: user scripts' :regex tests, flag actions and regex
+	      compilation count against the script's scan limit, and user
+	      scripts can no longer use look-around, back-references or
+	      atomic groups in :regex.</li>
+	    <li>DMARC failure and aggregate reports are sent to at most the
+	      first five ruf or rua addresses of a record.</li>
+	    <li>Unauthenticated mail without a From header and without a
+	      DMARC author domain is rejected.</li>
+	    <li>Tenant administrators no longer see principals, free/busy
+	      or working hours of other tenants.</li>
+	    <li>A sharee who sees an event with hideAttendees restricted
+	      can no longer move it, within the owner's account, to a
+	      calendar where they would see every attendee.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-6v92-3hf7-wpfg</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-m4r2-2mw2-rcfv</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-gc5x-8gpx-4ch5</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-gxwx-4rmh-4h2r</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-835h-7v8h-pvm5</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-gm3m-m78r-xcg4</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-m86w-pqvx-8hh4</url>
+      <url>https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.1</url>
+    </references>
+    <dates>
+      <discovery>2026-12-16</discovery>
+      <entry>2026-12-23</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="f0ed10cc-fec1-11f1-98a1-6c3c8c48b2d0">
     <topic>ripmime -- TNEF attachment titles</topic>
     <affects>
@@ -1993,11 +2046,14 @@
       <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-j8q8-7gp2-3fvx</url>
       <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-whgm-9wf9-v2hh</url>
       <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-qwhw-69fg-jr4w</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-8ph4-gxp2-47mm</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-wvr2-9rch-wjf5</url>
       <url>https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.0</url>
     </references>
     <dates>
       <discovery>2026-12-14</discovery>
       <entry>2026-12-14</entry>
+      <modified>2026-12-23</modified>
     </dates>
   </vuln>
 
