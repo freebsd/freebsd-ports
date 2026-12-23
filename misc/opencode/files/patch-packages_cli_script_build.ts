@@ -13,9 +13,9 @@ exists on FreeBSD:
     native package (the server treats it as unavailable, like Intel Macs);
   * disable bytecode on FreeBSD, where bun does not emit it.
 
---- packages/cli/script/build.ts.orig
+--- packages/cli/script/build.ts.orig	2026-12-20 06:36:25 UTC
 +++ packages/cli/script/build.ts
-@@ -55,6 +55,8 @@
+@@ -58,6 +58,8 @@ const allTargets: {
    { os: "win32", arch: "arm64" },
    { os: "win32", arch: "x64" },
    { os: "win32", arch: "x64", avx2: false },
@@ -24,7 +24,7 @@ exists on FreeBSD:
  ]
  
  const targets =
-@@ -159,6 +161,7 @@
+@@ -176,6 +178,7 @@ export default { path: file, sha256: ${JSON.stringify(
    const parcelWatcherPlugin: BunPlugin = {
      name: "parcel-watcher-binding",
      setup(build) {
@@ -32,7 +32,7 @@ exists on FreeBSD:
        build.onLoad({ filter: /filesystem[/\\]watcher-binding\.ts$/ }, () => ({
          contents: `export default () => require(${JSON.stringify(parcelWatcherPackage)})`,
          loader: "js",
-@@ -168,7 +171,7 @@
+@@ -185,7 +188,7 @@ export default { path: file, sha256: ${JSON.stringify(
    // The machine link's Iroh binding: this target's native package is embedded, and a target with none (Intel Macs)
    // gets `undefined`, which the server takes as Iroh being unavailable.
    const irohPackage =
@@ -41,7 +41,7 @@ exists on FreeBSD:
        ? undefined
        : `@number0/iroh-${item.os}-${item.arch}${item.os === "linux" ? `-${item.abi === "musl" ? "musl" : "gnu"}` : item.os === "win32" ? "-msvc" : ""}`
    const irohBindingPlugin: BunPlugin = {
-@@ -201,7 +204,7 @@
+@@ -219,7 +222,7 @@ export default { path: file, sha256: ${JSON.stringify(
      external: ["node-gyp"],
      format: "esm",
      minify: true,

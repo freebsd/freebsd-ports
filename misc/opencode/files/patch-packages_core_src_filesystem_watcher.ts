@@ -7,9 +7,9 @@ the addon's native snapshot API for directory watches and a small JS poller
 for immediate file/entry watches instead.  Await the initial snapshot before
 reporting the subscription ready so config reloads cannot miss the first write.
 
---- packages/core/src/filesystem/watcher.ts.orig
+--- packages/core/src/filesystem/watcher.ts.orig	2026-12-20 06:36:25 UTC
 +++ packages/core/src/filesystem/watcher.ts
-@@ -8,7 +8,8 @@
+@@ -8,7 +8,8 @@ import { lazy } from "../util/lazy.js"
  import { isRecord } from "@opencode/util/record"
  import { Cause, Context, Deferred, Effect, Exit, FiberSet, Layer, PubSub, RcMap, Scope, Stream } from "effect"
  import { lazy } from "../util/lazy.js"
@@ -19,7 +19,7 @@ reporting the subscription ready so config reloads cannot miss the first write.
  import path from "path"
  import loadBinding from "./watcher-binding.js"
  
-@@ -199,6 +200,100 @@
+@@ -459,6 +460,100 @@ export const testLayer = Layer.effectContext(
    }),
  )
  
@@ -120,7 +120,7 @@ reporting the subscription ready so config reloads cannot miss the first write.
  export const nativeLayer = Layer.effect(
    Native,
    Effect.gen(function* () {
-@@ -206,9 +301,27 @@
+@@ -466,9 +561,27 @@ export const nativeLayer = Layer.effect(
      const runFork = yield* FiberSet.makeRuntime()
      return Native.of({
        subscribe: (input) => {

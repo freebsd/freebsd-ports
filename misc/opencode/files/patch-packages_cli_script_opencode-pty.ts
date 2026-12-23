@@ -5,9 +5,9 @@ and win32, so a FreeBSD build ships without one and the client fails to spawn
 the persistent terminal daemon at runtime.  Accept the freebsd platform so the
 binary passed via OPENCODE_PTY_BIN is embedded into the executable.
 
---- packages/cli/script/opencode-pty.ts.orig
+--- packages/cli/script/opencode-pty.ts.orig	2026-12-20 06:36:25 UTC
 +++ packages/cli/script/opencode-pty.ts
-@@ -19,7 +19,13 @@
+@@ -19,7 +19,13 @@ export async function resolveOpencodePty(target: Targe
  const pty = createRequire(core.resolve("@opencode/pty/package.json"))
  
  export async function resolveOpencodePty(target: Target): Promise<OpencodePtyAsset | undefined> {
