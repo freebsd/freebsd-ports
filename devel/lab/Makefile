@@ -1,7 +1,7 @@
 PORTNAME=	lab
 PORTVERSION=	${MODVERSION:S/-/./g:R}
 DISTVERSIONPREFIX=	v
-PORTREVISION=	38
+PORTREVISION=	39
 CATEGORIES=	devel
 
 MAINTAINER=	bofh@FreeBSD.org
@@ -10,6 +10,9 @@ WWW=		https://zaquestion.github.io/lab
 
 LICENSE=	UNLICENSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+DEPRECATED=	Upstream unmaintained please use the official cli devel/glab
+EXPIRATION_DATE=	2027-01-24
 
 RUN_DEPENDS=	git:devel/git
 
