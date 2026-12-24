@@ -5,6 +5,37 @@ they are unavoidable.
 You should get into the habit of checking this file for changes each time
 you update your ports collection, before attempting any port upgrades.
 
+20261224:
+  AFFECTS: users of security/openbao
+  AUTHOR: jsi@jules.de
+
+  OpenBao has been updated to 2.7.4. Version 2.7.0 removed the following
+  features from the bao binary:
+
+  - The "file" storage backend. A server that uses it no longer starts.
+    Before you start the new version, stop the server, back up the data
+    directory and migrate it to "pebbledb" (or "raft") with
+    "bao operator migrate". The migrate command of 2.7.x can still read
+    the "file" backend. Example configuration (adjust the paths):
+
+      storage_source "file" {
+        path = "/var/db/openbao/file"
+      }
+      storage_destination "pebbledb" {
+        path = "/var/db/openbao/pebbledb"
+      }
+
+    Then change the "storage" stanza in /usr/local/etc/openbao.hcl to
+    the new backend.
+
+  - The built-in LDAP, Kerberos and RADIUS auth methods, the LDAP secrets
+    engine and the pkcs11, alicloudkms, awskms, azurekeyvault, gcpckms
+    and ocikms seals. These are now available as external plugins from
+    https://github.com/openbao/openbao-plugins.
+
+  See https://github.com/openbao/openbao/releases/tag/v2.7.0 for all
+  changes.
+
 20261215:
   AFFECTS: users of sysutils/anvil
   AUTHOR: dvl@FreeBSD.org
