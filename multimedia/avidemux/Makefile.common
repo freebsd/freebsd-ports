@@ -22,8 +22,10 @@ USES=		cmake:noninja pkgconfig iconv gmake compiler:features sqlite
 USES+=		dos2unix gnome
 DOS2UNIX_FILES=	cmake/admCheckAudioEncoderLibs.cmake \
 		cmake/admCheckMiscLibs.cmake \
+		cmake/admDetermineSystem.cmake \
 		avidemux_core/ADM_coreVideoCodec/include/ADM_coreVideoCodec6_export.h \
 		avidemux_core/ADM_coreVideoCodec/include/ADM_ffmp43.h \
+		avidemux_plugins/ADM_audioDecoders/ADM_ad_mad/CMakeLists.txt \
 		avidemux_plugins/ADM_audioEncoders/faac/audioencoder_faac.cpp
 
 CMAKE_ARGS+=	-DGNUMAKE_EXECUTABLE=gmake
@@ -301,7 +303,7 @@ LDFLAGS+=	-lc++
 
 USE_GCC=	yes
 
-NOT_FOR_ARCHS=		powerpc powerpc64 powerpcspe
+NOT_FOR_ARCHS=		powerpc powerpcspe
 NOT_FOR_ARCHS_REASON=	cmake/admDetermineSystem.cmake:78: CPU not supported
 
 post-extract:
