@@ -370,6 +370,7 @@
     SUBDIR += spidermonkey140
     SUBDIR += spidermonkey153
     SUBDIR += squeak
+    SUBDIR += squeak6
     SUBDIR += squirrel
     SUBDIR += starlark-rust
     SUBDIR += swift510
