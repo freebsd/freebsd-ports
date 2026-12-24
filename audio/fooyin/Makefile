@@ -1,13 +1,13 @@
 PORTNAME=	fooyin
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.15.1
+DISTVERSION=	0.16.2
 CATEGORIES=	audio multimedia
 
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	foobar2000 inspired audio player
 WWW=		https://github.com/fooyin/fooyin
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 NOT_FOR_ARCHS=  armv7 i386 powerpc
