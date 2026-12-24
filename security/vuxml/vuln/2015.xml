@@ -14461,11 +14461,6 @@
 	<range><lt>0.9.1</lt></range>
       </package>
       <package>
-	<name>flphoto</name>
-	<!-- no known fixed version -->
-	<range><ge>0</ge></range>
-      </package>
-      <package>
 	<name>freeimage</name>
 	<range><ge>3.13.0</ge><lt>3.16.0_1</lt></range>
       </package>
@@ -14524,7 +14519,7 @@
     <dates>
       <discovery>2015-04-24</discovery>
       <entry>2015-05-15</entry>
-      <modified>2016-01-08</modified>
+      <modified>2026-12-24</modified>
     </dates>
   </vuln>
 
