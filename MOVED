@@ -6004,3 +6004,4 @@ lang/typescript-go|lang/typescript|2026-12-23|TypeScript has entirely moved to G
 devel/protobuf3|devel/protobuf|2026-12-23|Remove expired port. Use devel/protobuf instead
 devel/py-ordereddict||2026-12-24|Removed: Python 2 backport of collections.OrderedDict, fails to import on Python 3
 www/py-django-mezzanine-filebrowser||2026-12-24|Has expired: Mezzanine-specific fork; Mezzanine was removed from the tree in 2021
+www/p5-WebService-IMDB||2026-12-24|Has expired: Relies on IMDb's retired app.imdb.com API
