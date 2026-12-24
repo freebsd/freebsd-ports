@@ -7,6 +7,6 @@
 +
 +const hasRawVforkSyscall = false
 +
-+func rawVforkSyscall(trap, a1 uintptr) (r1 uintptr, err Errno) {
++func rawVforkSyscall(trap, a1, a2, a3 uintptr) (r1 uintptr, err Errno) {
 +	panic("not implemented")
 +}
