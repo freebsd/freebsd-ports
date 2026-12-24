@@ -5661,7 +5661,6 @@
     SUBDIR += py-optype
     SUBDIR += py-orca
     SUBDIR += py-ordered-set
-    SUBDIR += py-ordereddict
     SUBDIR += py-orderedmultidict
     SUBDIR += py-orderly-set
     SUBDIR += py-orjson
