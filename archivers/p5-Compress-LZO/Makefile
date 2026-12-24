@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Interface to the LZO compression library
 WWW=		https://metacpan.org/release/Compress-LZO
 
-LICENSE=	GPLv2
+LICENSE=	GPL-1.0-or-later
 
 BUILD_DEPENDS=	p5-Devel-CheckLib>=0.9:devel/p5-Devel-CheckLib
 LIB_DEPENDS=	liblzo2.so:archivers/lzo2

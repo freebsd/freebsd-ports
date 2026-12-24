@@ -10,7 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl module for creation and manipulation of tar files
 WWW=		https://metacpan.org/release/Archive-Tar
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	${RUN_DEPENDS}
