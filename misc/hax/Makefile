@@ -1,8 +1,7 @@
 PORTNAME=	hax
-DISTVERSIONPREFIX=	v
-DISTVERSION=	0.7.0
-PORTREVISION=	1
+DISTVERSION=	0.8.0
 CATEGORIES=	misc devel
+MASTER_SITES=	https://github.com/OleksandrChekhovskyi/${PORTNAME}/releases/download/v${DISTVERSION}/
 
 MAINTAINER=	eac@ewencrawford.com
 COMMENT=	Minimalist, terminal-native coding agent written in C
@@ -15,10 +14,7 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libjansson.so:devel/jansson
 TEST_DEPENDS=	tmux:sysutils/tmux
 
-USES=		meson pkgconfig
-
-USE_GITHUB=	yes
-GH_ACCOUNT=	OleksandrChekhovskyi
+USES=		meson pkgconfig tar:xz
 
 PLIST_FILES=	bin/hax \
 		share/man/man1/hax.1.gz \
