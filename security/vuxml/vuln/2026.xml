@@ -1,3 +1,67 @@
+  <vuln vid="3118a237-ffc3-11f1-b5eb-1c697a616631">
+    <topic>Emacs -- Multiple arbitrary code execution vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>emacs</name>
+	<name>emacs-canna</name>
+	<name>emacs-nox</name>
+	<name>emacs-wayland</name>
+	<range><lt>31.1_7,3</lt></range>
+      </package>
+      <package>
+	<name>emacs-devel</name>
+	<name>emacs-devel-nox</name>
+	<range><lt>32.0.50.20261224,3</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	  <h1>Problem Description</h1>
+	  <p>Three vulnerabilities in Lisp packages distributed with GNU Emacs
+	  allow files supplied by an attacker to execute arbitrary code.</p>
+	  <p>CVE-2026-149590: VHDL mode loads its project and cache files with
+	  load-file, which evaluates any Lisp code they contain.  In the default
+	  configuration this happens without asking the user.  Such files can be
+	  included in a tarball or Git repository that otherwise has nothing to
+	  do with VHDL.  All versions since Emacs 22.1 are affected.</p>
+	  <p>CVE-2026-155801: SES (Simple Emacs Spreadsheet) accepts
+	  non-standard cell names when it loads a spreadsheet file, which a
+	  specially crafted file can use to execute arbitrary code when it is
+	  opened.  The file does not need any particular extension.  Emacs 25.2
+	  and newer are probably affected.</p>
+	  <p>CVE-2026-155802: When etags-regen-mode is enabled and an existing
+	  TAGS file does not cover every file in the project, a
+	  jump-to-definition command such as M-. runs a shell command to update
+	  the tags.  The names of the missing files are passed to that command
+	  without quoting, so shell metacharacters in a file name are
+	  interpreted by the shell.  Emacs 30.1 and newer are affected.</p>
+	  <h1>Impact</h1>
+	  <p>An attacker who can get a user to work with crafted files, for
+	  example by unpacking a tarball or cloning a repository, can execute
+	  arbitrary code with the privileges of the user running Emacs.
+	  CVE-2026-155801 requires the user to open the crafted file.
+	  CVE-2026-155802 requires the user to invoke a jump-to-definition
+	  command in the repository; etags-regen-mode does not have to be
+	  enabled beforehand, because the attacker can enable it with file-local
+	  variables.</p>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-149590</cvename>
+      <cvename>CVE-2026-155801</cvename>
+      <cvename>CVE-2026-155802</cvename>
+      <url>https://www.openwall.com/lists/oss-security/2026/12/12/6</url>
+      <url>https://www.openwall.com/lists/oss-security/2026/12/22/21</url>
+      <url>https://git.savannah.gnu.org/cgit/emacs.git/commit/?id=4d338b3cbc6bd4c842c3095addd02873373eac58</url>
+      <url>https://git.savannah.gnu.org/cgit/emacs.git/commit/?id=f1fee8291127b090046e3c2f3b442ecd15334ae8</url>
+      <url>https://git.savannah.gnu.org/cgit/emacs.git/commit/?id=25a99b0a22335e7b66263a0fb64f353e4dbb1b8e</url>
+    </references>
+    <dates>
+      <discovery>2026-12-12</discovery>
+      <entry>2026-12-24</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="d1c671bd-f5f6-11f1-a9e4-f13060287c8f">
     <topic>py-multidict -- reference leak in items-view union and subtraction</topic>
     <affects>
