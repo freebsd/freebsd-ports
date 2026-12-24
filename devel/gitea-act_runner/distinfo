@@ -1,5 +1,5 @@
-TIMESTAMP = 1783211946
-SHA256 (go/devel_gitea-act_runner/act_runner-v0.4.0/v0.4.0.mod) = 4f04fd126ebcb277a37df81b943a50d7b4e1461253bdfd75753135289f16fecb
-SIZE (go/devel_gitea-act_runner/act_runner-v0.4.0/v0.4.0.mod) = 5769
-SHA256 (go/devel_gitea-act_runner/act_runner-v0.4.0/v0.4.0.zip) = 03e2ddf4d0abd7797e41ccae8b6ab5f584543fd1b4e9e85779471343a22e8409
-SIZE (go/devel_gitea-act_runner/act_runner-v0.4.0/v0.4.0.zip) = 93924
+TIMESTAMP = 1798147373
+SHA256 (go/devel_gitea-act_runner/act_runner-v0.4.1/v0.4.1.mod) = 9863a6049f423c537b02caf6307c8bb6c7dcfe809fb314193b1856274a160824
+SIZE (go/devel_gitea-act_runner/act_runner-v0.4.1/v0.4.1.mod) = 5697
+SHA256 (go/devel_gitea-act_runner/act_runner-v0.4.1/v0.4.1.zip) = 80c6f898417a63e50be4c0179c84839809852ed64160223d71057bfbf04d16ee
+SIZE (go/devel_gitea-act_runner/act_runner-v0.4.1/v0.4.1.zip) = 94569
