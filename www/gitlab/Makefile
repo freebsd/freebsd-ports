@@ -509,7 +509,13 @@ do-install:
 	# its tmp/tests path).
 	${MKDIR} -p ${WRKDIR}/gitlab-shell
 	${REINPLACE_CMD} -e "s|^    path: .*share/gitlab-shell.*|    path: ${WRKDIR}/gitlab-shell/|" ${WRKSRC}/config/gitlab.yml
-	(cd ${WRKSRC} && PATH=${WRKDIR}/yarnbin:${PATH} \
+	# ${WRK_ENV} is required: it sets HOME=${WRKDIR}.  Without it a
+	# poudriere BUILD_AS_NON_ROOT build runs yarn as nobody with
+	# HOME=/nonexistent, and yarn fails with EACCES creating
+	# $HOME/.yarn/berry (PR 302414).  PATH must follow ${WRK_ENV}:
+	# it carries its own PATH which would shadow the yarn shim.
+	(cd ${WRKSRC} && ${WRK_ENV} \
+	    PATH=${WRKDIR}/yarnbin:${PATH} \
 	    YARN_ENABLE_NETWORK=0 YARN_ENABLE_GLOBAL_CACHE=0 \
 	    yarn install --immutable)
 	# @rspack/binding ships no native FreeBSD binary, so without this npm
