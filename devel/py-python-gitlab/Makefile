@@ -1,5 +1,5 @@
 PORTNAME=	python-gitlab
-DISTVERSION=	8.6.0
+DISTVERSION=	9.1.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -55,6 +55,7 @@ YAML_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyyaml>=5.2:devel/py-pyyaml@${PY_FLAVOR
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|/etc|${LOCALBASE}/etc|g' ${WRKSRC}/gitlab/config.py
+	@${CP} -v ${FILESDIR}/CONTRIBUTING.rst ${WRKSRC}
 
 do-build-DOCS-on::
 	(cd ${WRKSRC} && sphinx-build -j auto -n -W --keep-going -b html docs build/sphinx/html)
