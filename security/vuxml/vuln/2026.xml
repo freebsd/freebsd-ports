@@ -1,3 +1,57 @@
+  <vuln vid="3b23e9fa-ff71-11f1-9ce2-901b0e9408dc">
+    <topic>ejabberd -- Multiple security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>ejabberd</name>
+	<range><lt>26.12</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>ejabberd team reports:</p>
+	<blockquote cite="https://www.process-one.net/blog/ejabberd-26-12/#a-namesecurityasecurity-fixes">
+	  <ul>
+	    <li>Anonymous sessions can create persistent password
+	    accounts, bypassing registration controls</li>
+	    <li>Dialback keys sent on every outbound s2s stream are an
+	    offline oracle for the Erlang distribution cookie, leading
+	    to code execution and domain impersonation</li>
+	    <li>FAST tokens are not bound to the requested HT
+	    mechanism, allowing a channel-binding downgrade</li>
+	    <li>Unauthenticated memory exhaustion through unbounded
+	    WebSocket messages</li>
+	    <li>auth_method [jwt, anonymous] and login_anon, anyone
+	    can log in as any offline JWT user, including admins</li>
+	    <li>mod_configure: A single-vhost admin can shut down or
+	    restart the whole node via XEP-0133 ad-hoc commands</li>
+	    <li>mod_fail2ban: Non-atomic failure counter lets
+	    concurrent failed logins evade the brute-force ban</li>
+	    <li>mod_fail2ban: a successful login by any user resets
+	    the failure counter of the whole IP</li>
+	    <li>mod_mam: a chat peer's XEP-0424 retraction deletes
+	    messages the victim sent, from the victim's own
+	    archive</li>
+	    <li>mod_mam: archive of password-protected MUC rooms is
+	    readable by non-members</li>
+	    <li>mod_muc: Invitation decline relay lets anyone make a
+	    room send an attacker-controlled stanza to any JID</li>
+	    <li>mod_register_web: bypasses captcha_protected when only
+	    captcha_pow (proof-of-work CAPTCHA) is configured</li>
+	    <li>WebAdmin: user page runs offline-message removal before
+	    the CSRF check</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://www.process-one.net/blog/ejabberd-26-12/#a-namesecurityasecurity-fixes</url>
+    </references>
+    <dates>
+      <discovery>2026-12-22</discovery>
+      <entry>2026-12-24</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="2aa2164e-f700-4eca-8135-1bc398d3f408">
     <topic>openbao -- multiple vulnerabilities</topic>
     <affects>
