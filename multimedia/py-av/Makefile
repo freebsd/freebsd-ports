@@ -1,5 +1,5 @@
 PORTNAME=	av
-DISTVERSION=	19.0.2
+DISTVERSION=	19.1.0
 CATEGORIES=	multimedia python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -8,7 +8,7 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Pythonic binding for FFmpeg
 WWW=		https://docs.mikeboers.com/pyav/develop/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS} \
