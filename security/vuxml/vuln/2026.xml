@@ -1,3 +1,45 @@
+  <vuln vid="4563f27a-b1ac-47cb-b081-931fc102160b">
+    <topic>mod_wsgi -- predictable secret allows local request forgery to daemon processes</topic>
+    <affects>
+      <package>
+	<name>ap24-py312-mod_wsgi</name>
+	<range><lt>6.1.2</lt></range>
+      </package>
+      <package>
+	<name>ap24-py27-mod_wsgi4</name>
+	<range><ge>0</ge></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Graham Dumpleton reports:</p>
+	<blockquote cite="https://github.com/GrahamDumpleton/mod_wsgi/security/advisories/GHSA-4v4x-gp4j-299h">
+	  <p>When mod_wsgi runs applications in daemon mode, a per-group
+	  secret is used as a safeguard against requests arriving on a
+	  daemon process group's socket that did not originate from the
+	  Apache child processes. That secret was generated using a random
+	  number generator that is not suitable for security purposes, and
+	  the values it produced could be predicted by a local attacker.</p>
+	  <p>A local attacker already running code as the Apache user (for
+	  example, another application embedded in the Apache child
+	  processes, or a compromised Apache child) could use this to send
+	  forged requests to a daemon process group, bypassing the checks
+	  Apache normally applies before a request is handed over.</p>
+	  <p>The issue cannot be exploited remotely. It requires the
+	  ability to run code on the host as the Apache user.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/GrahamDumpleton/mod_wsgi/security/advisories/GHSA-4v4x-gp4j-299h</url>
+      <url>https://modwsgi.readthedocs.io/en/latest/release-notes/version-6.1.2.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-14</discovery>
+      <entry>2026-12-25</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="3118a237-ffc3-11f1-b5eb-1c697a616631">
     <topic>Emacs -- Multiple arbitrary code execution vulnerabilities</topic>
     <affects>
