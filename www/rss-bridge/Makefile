@@ -15,7 +15,6 @@ USES=		php:web,flavors
 USE_GITHUB=	yes
 GH_ACCOUNT=	RSS-Bridge
 USE_PHP=	curl dom filter mbstring simplexml zip
-IGNORE_WITH_PHP=	82 83
 
 NO_ARCH=	yes
 NO_BUILD=	yes
