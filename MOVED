@@ -6003,3 +6003,4 @@ x11-themes/qtcurve-kf5||2026-12-22|Has expired: Depends on deprecated KDE Framew
 lang/typescript-go|lang/typescript|2026-12-23|TypeScript has entirely moved to Go. -go suffix makes no sense anymore
 devel/protobuf3|devel/protobuf|2026-12-23|Remove expired port. Use devel/protobuf instead
 devel/py-ordereddict||2026-12-24|Removed: Python 2 backport of collections.OrderedDict, fails to import on Python 3
+www/py-django-mezzanine-filebrowser||2026-12-24|Has expired: Mezzanine-specific fork; Mezzanine was removed from the tree in 2021
