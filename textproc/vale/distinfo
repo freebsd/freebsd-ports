@@ -1,5 +1,5 @@
-TIMESTAMP = 1797603821
-SHA256 (go/textproc_vale/vale-v3.32.0/v3.32.0.mod) = dd4bf9f1325e012786e48fe9d2742b92e2b3b4ea87166fdb80b93afc266a4081
-SIZE (go/textproc_vale/vale-v3.32.0/v3.32.0.mod) = 2872
-SHA256 (go/textproc_vale/vale-v3.32.0/v3.32.0.zip) = df94a720b7e5282ffaead8a1dddc1b7c8a944fad65a9d84462d966ede0b38ec0
-SIZE (go/textproc_vale/vale-v3.32.0/v3.32.0.zip) = 17758054
+TIMESTAMP = 1798152177
+SHA256 (go/textproc_vale/vale-v3.33.1/v3.33.1.mod) = fe3e01c4d6fcc78d02e76783053000f98b2c9bc095289e03d57fc1ad77bcf1ed
+SIZE (go/textproc_vale/vale-v3.33.1/v3.33.1.mod) = 2069
+SHA256 (go/textproc_vale/vale-v3.33.1/v3.33.1.zip) = 5188a32550e53568f7538d5f4fd8baf5ec06d061d961decd6bb1fa1a0514c15b
+SIZE (go/textproc_vale/vale-v3.33.1/v3.33.1.zip) = 17832559
