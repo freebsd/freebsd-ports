@@ -1,58 +1,60 @@
 PORTNAME=	mgba
-DISTVERSION=	0.10.5
-PORTREVISION=	3
+DISTVERSION=	0.11.0
 CATEGORIES=	emulators
 
 MAINTAINER=	pkubaj@FreeBSD.org
 COMMENT=	Game Boy Advance (GBA) emulator/debugger
 WWW=		https://mgba.io
 
-LICENSE=	MPL20 BSD3CLAUSE LGPL21+
+# res/fceux.ttf (built into mgba-qt) is CC-BY-NC-3.0,
+# res/scripts/demos/SourceSans3-Regular.otf is OFL11
+LICENSE=	MPL20 BSD3CLAUSE CC-BY-NC-3.0 OFL11
 LICENSE_COMB=	multi
 LICENSE_FILE_BSD3CLAUSE=	${WRKSRC}/src/third-party/inih/LICENSE.txt
-LICENSE_FILE_LGPL21+ =	${WRKSRC}/src/third-party/blip_buf/license.txt
 LICENSE_FILE_MPL20=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libepoxy.so:graphics/libepoxy \
-		libelf.so:devel/elfutils \
-		libpng.so:graphics/png
+		libfreetype.so:print/freetype2 \
+		libjson-c.so:devel/json-c \
+		libpng.so:graphics/png \
+		libzip.so:archivers/libzip
+TEST_DEPENDS=	cmocka>0:sysutils/cmocka
 
-USES=		cmake compiler:c++14-lang gl gnome localbase:ldflags lua \
+USES=		cmake:testing compiler:c++17-lang gl localbase:ldflags lua \
 		pkgconfig sdl sqlite:3
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	mgba-emu
 
-USE_GL=		gl glu
+USE_GL=		egl gl
 
 USE_LDCONFIG=	yes
 
-USE_SDL=	sdl2
+USE_SDL=	sdl3
 
+# libelf is in base and has no pkg-config file
 CMAKE_ARGS=	-DCMAKE_INSTALL_DOCDIR:STRING="${DOCSDIR}" \
-		-DUSE_ELF:BOOL=ON \
-		-DUSE_MINIZIP:BOOL=OFF \
-		-DUSE_LIBZIP:BOOL=OFF \
-		-DUSE_ZLIB:BOOL=ON \
-		-DUSE_LZMA:BOOL=ON \
-		-DUSE_SQLITE3:BOOL=ON \
-		-DUSE_DISCORD_RPC:BOOL=OFF \
-		-DBUILD_GL:BOOL=ON \
-		-DBUILD_GLES2:BOOL=OFF
-LDFLAGS+=	-Wl,--as-needed # glu
+		-DSDL_VERSION:STRING=3 \
+		-Dlibelf_FOUND:BOOL=ON \
+		-Dlibelf_LIBRARIES:STRING=elf
+CMAKE_ON=	BUILD_GL BUILD_HEADLESS SKIP_GIT USE_ELF USE_FREETYPE \
+		USE_JSON_C USE_LIBZIP USE_LZMA USE_SQLITE3 USE_ZLIB
+CMAKE_OFF=	BUILD_GLES2 USE_DISCORD_RPC USE_MINIZIP
+CMAKE_TESTING_ON=	BUILD_CINEMA BUILD_SUITE
 
-OPTIONS_DEFINE=	DEBUGGERS FFMPEG LIBRETRO MAGICK QT5 DOCS
-OPTIONS_DEFAULT=	DEBUGGERS FFMPEG LIBRETRO MAGICK QT5
+TEST_ENV=	QT_QPA_PLATFORM=offscreen
+
+OPTIONS_DEFINE=	DEBUGGERS DOCS FFMPEG LIBRETRO QT6
+OPTIONS_DEFAULT=	DEBUGGERS FFMPEG LIBRETRO QT6
 OPTIONS_SUB=	yes
 
 DEBUGGERS_DESC=	Debugging infrastructure (CLI debugger, GDB remote stub)
 FFMPEG_DESC=	FFmpeg video recording support
 LIBRETRO_DESC=	libretro core
-MAGICK_DESC=	ImageMagick GIF recording support
-QT5_DESC=	Qt 5 frontend
+QT6_DESC=	Qt 6 frontend
 
 DEBUGGERS_USES=		libedit
-DEBUGGERS_CMAKE_BOOL=	USE_DEBUGGERS USE_EDITLINE USE_GDB_STUB
+DEBUGGERS_CMAKE_BOOL=	ENABLE_DEBUGGERS ENABLE_GDB_STUB USE_EDITLINE
 
 FFMPEG_LIB_DEPENDS=	libavcodec.so:multimedia/ffmpeg
 FFMPEG_CMAKE_BOOL=	USE_FFMPEG
@@ -61,11 +63,9 @@ LIBRETRO_CMAKE_BOOL=	BUILD_LIBRETRO
 LIBRETRO_CMAKE_ON=	-DLIBRETRO_LIBDIR:PATH="${PREFIX}/lib/libretro"
 LIBRETRO_CONFLICTS_INSTALL=	libretro-mgba
 
-MAGICK_USES=		magick
-MAGICK_CMAKE_BOOL=	USE_MAGICK
-
-QT5_USES=	desktop-file-utils qt:5
-QT5_USE=	qt=qmake:build,buildtools:build,core,gui,widgets,network,opengl,multimedia
-QT5_CMAKE_BOOL=	BUILD_QT
+QT6_USES=		desktop-file-utils qt:6
+QT6_USE=		QT=base,multimedia,tools:build
+QT6_CMAKE_BOOL=		BUILD_QT
+QT6_CMAKE_ON=		-DFORCE_QT_VERSION:STRING=6
 
 .include <bsd.port.mk>
