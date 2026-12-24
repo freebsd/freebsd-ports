@@ -1,3 +1,32 @@
+  <vuln vid="dcf0a421-ff9e-11f1-a7ce-5404a68ad561">
+    <topic>traefik -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+      <name>traefik</name>
+      <range><lt>3.7.23</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+      <p>The traefik project releases a new version addressing multiple vulnerabilities:</p>
+      <blockquote cite="https://github.com/traefik/traefik/releases/tag/v3.7.23">
+      <ul>
+      <li>GHSA-7vpc-68c2-vjw4 (Unbounded TLS handshake allows stale connections)</li>
+      <li>GHSA-h7j7-gm2j-mq6j (Kubernetes: forged X-Original-URL header bypasses auth-url external authentication)</li>
+      <li>GHSA-jh7r-pf92-7jp8 (Compress middleware: unbounded Accept-Encoding parsing allows unauthenticated memory exhaustion)</li>
+      </ul>
+      </blockquote>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/traefik/traefik/releases/tag/v3.7.23</url>
+    </references>
+   <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-24</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="482c5345-ff7f-11f1-9b74-3497f65b111b">
     <topic>openbao -- multiple vulnerabilities</topic>
     <affects>
