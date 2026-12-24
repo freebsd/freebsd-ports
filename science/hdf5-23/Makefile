@@ -1,25 +1,27 @@
 PORTNAME=	hdf5
-PORTVERSION=	2.1.1
-PORTREVISION=	1
+PORTVERSION=	2.3.1
 CATEGORIES=	science archivers graphics
-PKGNAMESUFFIX=	-21
+PKGNAMESUFFIX=	-23
 
 MAINTAINER=	wen@FreeBSD.org
-COMMENT=	Hierarchical Data Format library (from NCSA) 2.1
+COMMENT=	Hierarchical Data Format library (from NCSA) 2.3
 WWW=		https://www.hdfgroup.org/HDF5/
 
 LICENSE=	BSD4CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-OPTIONS_DEFINE=	FORTRAN SZIP
-OPTIONS_DEFAULT=	FORTRAN
+OPTIONS_DEFINE=		FORTRAN SZIP
+OPTIONS_RADIO=		SUPPORT
+OPTIONS_RADIO_SUPPORT=	CXX PARALLEL
+OPTIONS_DEFAULT=	CXX FORTRAN SZIP
+OPTIONS_SUB=		yes
 
-USES=		cmake:testing cpe localbase pkgconfig tar:bzip2
+USES=		cmake:testing cpe localbase perl5 pkgconfig tar:bzip2
 CPE_VENDOR=	hdfgroup
 TEST_TARGET=	test
 USE_LDCONFIG=	yes
 PORTSUFF=	${PORTNAME}${PKGNAMESUFFIX}
-CMAKE_ARGS=	-DHDF5_LIB_INFIX:STRING="-21"
+CMAKE_ARGS=	-DHDF5_LIB_INFIX:STRING="-23"
 EXAMPLESDIR=	${PREFIX}/share/examples/${PORTSUFF}
 
 USE_GITHUB=	yes
@@ -27,11 +29,17 @@ GH_ACCOUNT=	HDFGroup
 
 SUFF2FIX=	c++/src/h5c++.in fortran/src/h5fc.in
 
+CXX_CMAKE_BOOL=	HDF5_BUILD_CPP_LIB
+
 FORTRAN_USES=		fortran
 FORTRAN_CMAKE_BOOL=	HDF5_BUILD_FORTRAN
-FORTRAN_PLIST_SUB=	FORTRAN=""
-FORTRAN_PLIST_SUB_OFF=	FORTRAN="@comment "
 FORTRAN__VARS=		FCFLAGS_f90="${FCFLAGS}" LIBS="-lstdc++"
+
+PARALLEL_DESC=		Parallel support
+PARALLEL_IMPLIES=	FORTRAN
+PARALLEL_CMAKE_BOOL=	HDF5_ENABLE_PARALLEL
+PARALLEL_USES=		localbase:ldflags mpi:mpich
+PARALLEL_VARS=		FCFLAGS+=-I${LOCALBASE}/include
 
 SZIP_CMAKE_BOOL=	HDF5_ENABLE_SZIP_SUPPORT
 SZIP_LIB_DEPENDS=	libsz.so:science/libaec
@@ -39,25 +47,24 @@ SZIP_LIB_DEPENDS=	libsz.so:science/libaec
 post-stage:
 	cd ${STAGEDIR}${PREFIX}/bin && ( \
 		for f in `${FIND} . -type f`; do \
-			${MV} $$f $${f}-21; \
+			${MV} $$f $${f}-23; \
 		done; \
 	)
-	${MKDIR} ${STAGEDIR}${PREFIX}/include/hdf5-21
+	${MKDIR} ${STAGEDIR}${PREFIX}/include/hdf5-23
 	${MV} ${STAGEDIR}${PREFIX}/include/*.h	\
-		${STAGEDIR}${PREFIX}/include/hdf5-21/
-	@${MKDIR} ${STAGEDIR}${DATADIR}-21 ${STAGEDIR}${PREFIX}/lib/cmake/hdf5-21
-	${MV} ${STAGEDIR}${PREFIX}/cmake/* ${STAGEDIR}${PREFIX}/lib/cmake/hdf5-21
-
-	${MV} ${STAGEDIR}${PREFIX}/lib/libhdf5.settings	\
-		${STAGEDIR}${PREFIX}/lib/libhdf5-21.settings
-	${RMDIR} ${STAGEDIR}${PREFIX}/cmake
+		${STAGEDIR}${PREFIX}/include/hdf5-23/
+	@${MKDIR} ${STAGEDIR}${DATADIR}-23 ${STAGEDIR}${PREFIX}/lib/cmake/hdf5-23
+	${MV} ${STAGEDIR}${PREFIX}/lib/cmake/hdf5/* ${STAGEDIR}${PREFIX}/lib/cmake/hdf5-23
+	${RM} -r ${STAGEDIR}${PREFIX}/lib/cmake/hdf5 ${STAGEDIR}${DATADIR}-23	\
+		${STAGEDIR}${PREFIX}/share/doc/HDF5
+	${RM} ${STAGEDIR}${PREFIX}/share/LICENSE
 
 post-stage-FORTRAN-on:
 .for ext in mod
 	${MV} ${STAGEDIR}${PREFIX}/include/*.${ext}	\
-		${STAGEDIR}${PREFIX}/include/hdf5-21/
+		${STAGEDIR}${PREFIX}/include/hdf5-23/
 .endfor
-	${MV} ${STAGEDIR}${PREFIX}/mod/* ${STAGEDIR}${PREFIX}/include/hdf5-21/
-	${RMDIR} ${STAGEDIR}${PREFIX}/mod
+	${MV} ${STAGEDIR}${PREFIX}/include/mod/* ${STAGEDIR}${PREFIX}/include/hdf5-23/
+	${RMDIR} ${STAGEDIR}${PREFIX}/include/mod
 
 .include <bsd.port.mk>
