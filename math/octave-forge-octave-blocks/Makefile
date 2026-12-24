@@ -1,6 +1,6 @@
 PORTNAME=	octave-forge-octave-blocks
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.0
+DISTVERSION=	1.0.1
 CATEGORIES=	math
 
 MAINTAINER=	stephen@FreeBSD.org
