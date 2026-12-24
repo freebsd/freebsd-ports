@@ -681,6 +681,7 @@
     SUBDIR += octave-forge-optiminterp
     SUBDIR += octave-forge-outliers
     SUBDIR += octave-forge-parallel
+    SUBDIR += octave-forge-parquet
     SUBDIR += octave-forge-parts
     SUBDIR += octave-forge-paymos
     SUBDIR += octave-forge-pde1dm
