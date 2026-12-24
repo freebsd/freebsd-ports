@@ -2,16 +2,16 @@ PORTNAME=	rspack-binding
 DISTVERSION=	2.3.4
 DISTVERSIONPREFIX=	v
 CATEGORIES=	www
-MASTER_SITES=	https://github.com/web-infra-dev/rspack/archive/refs/tags/v${DISTVERSION}/ \
-		LOCAL/mfechner/${PORTNAME}/
+MASTER_SITES=	https://github.com/web-infra-dev/rspack/archive/refs/tags/v${DISTVERSION}/:source \
+		LOCAL/mfechner/${PORTNAME}/:cargo
 DISTNAME=	rspack
 # Only the source tarball is extracted; the vendored cargo registry is
 # unpacked by hand in do-build.
 EXTRACT_ONLY=	${DISTNAME}-${DISTVERSIONPREFIX}${DISTVERSION}.tar.gz
-DISTFILES+=	${DISTNAME}-${DISTVERSIONPREFIX}${DISTVERSION}.tar.gz
+DISTFILES+=	${DISTNAME}-${DISTVERSIONPREFIX}${DISTVERSION}.tar.gz:source
 # Vendored cargo registry for the offline build stage. Regenerate with
 # "make make-cargo-vendor" (maintainer, needs network + lang/rust).
-DISTFILES+=	${DISTNAME}-${DISTVERSIONPREFIX}${DISTVERSION}-cargo.tar.xz
+DISTFILES+=	${DISTNAME}-${DISTVERSIONPREFIX}${DISTVERSION}-cargo.tar.xz:cargo
 # The GitHub tarball's top-level directory drops the tag's "v"
 # (rspack-2.3.4/, not rspack-v2.3.4/), which differs from the
 # framework's default work/${DISTNAME}; point WRKSRC at the real dir
