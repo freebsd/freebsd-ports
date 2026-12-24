@@ -578,7 +578,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		libdbus-sys-0.2.7 \
 		libloading-0.8.9 \
 		libm-0.2.16 \
-		libredox-0.1.12 \
+		libredox-0.1.25 \
 		libsqlite3-sys-0.39.1 \
 		libz-sys-1.1.33 \
 		line-clipping-0.3.7 \
@@ -643,7 +643,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		nom-8.0.0 \
 		nonempty-0.12.0 \
 		normalize-line-endings-0.3.0 \
-		notify-9.0.0 \
+		notify-9.0.1 \
 		notify-types-2.3.1 \
 		nu-ansi-term-0.50.3 \
 		num-0.4.3 \
@@ -682,6 +682,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		objc2-local-authentication-0.3.2 \
 		objc2-quartz-core-0.3.2 \
 		objc2-security-0.3.2 \
+		objc2-system-configuration-0.3.2 \
 		objc2-ui-kit-0.3.2 \
 		objc2-user-notifications-0.3.2 \
 		object-0.37.3 \
@@ -753,6 +754,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		piper-0.2.4 \
 		pkcs8-0.10.2 \
 		pkg-config-0.3.32 \
+		plain-0.2.3 \
 		plist-1.10.0 \
 		png-0.18.1 \
 		polling-3.11.0 \
@@ -852,7 +854,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		rayon-core-1.13.0 \
 		rcgen-0.14.9 \
 		redox_syscall-0.5.18 \
-		redox_syscall-0.7.0 \
+		redox_syscall-0.9.5 \
 		redox_users-0.4.6 \
 		redox_users-0.5.2 \
 		ref-cast-1.0.25 \
@@ -994,11 +996,13 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		spiffe-0.18.0 \
 		spin-0.9.8 \
 		spki-0.7.3 \
-		sqlx-0.9.0 \
-		sqlx-macros-0.9.0 \
-		sqlx-macros-core-0.9.0 \
-		sqlx-mysql-0.9.0 \
-		sqlx-postgres-0.9.0 \
+		sqlx-0.9.1 \
+		sqlx-core-0.9.1 \
+		sqlx-macros-0.9.1 \
+		sqlx-macros-core-0.9.1 \
+		sqlx-mysql-0.9.1 \
+		sqlx-postgres-0.9.1 \
+		sqlx-sqlite-0.9.1 \
 		sse-stream-0.2.5 \
 		stable_deref_trait-1.2.1 \
 		starlark-0.14.2 \
@@ -1234,6 +1238,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		windows-interface-0.58.0 \
 		windows-interface-0.59.3 \
 		windows-link-0.2.1 \
+		windows-link-0.101.0 \
 		windows-numerics-0.3.1 \
 		windows-registry-0.6.1 \
 		windows-result-0.2.0 \
@@ -1245,6 +1250,7 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		windows-sys-0.59.0 \
 		windows-sys-0.60.2 \
 		windows-sys-0.61.2 \
+		windows-sys-0.101.0 \
 		windows-targets-0.48.5 \
 		windows-targets-0.52.6 \
 		windows-targets-0.53.5 \
@@ -1337,9 +1343,8 @@ CARGO_CRATES=	Inflector-0.11.4 \
 		tungstenite@git+https://github.com/openai-oss-forks/tungstenite-rs?rev=e19950ef7828cb311e6d51a6bedcebf0192e055c\#e19950ef7828cb311e6d51a6bedcebf0192e055c \
 		nucleo,nucleo-matcher@git+https://github.com/helix-editor/nucleo.git?rev=4253de9faabb4e5c6d81d946a5e35a90f87347ee\#4253de9faabb4e5c6d81d946a5e35a90f87347ee \
 		rmcp,rmcp-macros@git+https://github.com/modelcontextprotocol/rust-sdk?rev=3a03a8418e431cea9329c0956e4f680c99e6047b\#3a03a8418e431cea9329c0956e4f680c99e6047b \
-		mxc-sdk@git+https://github.com/microsoft/mxc?rev=c66201839d63cae2239db5e92f1f1d6076cf5181\#c66201839d63cae2239db5e92f1f1d6076cf5181 \
-		sqlx-core,sqlx-sqlite@git+https://github.com/transact-rs/sqlx?rev=10462fa4414c6c7f1ed1d39bb31678e3b726878c\#10462fa4414c6c7f1ed1d39bb31678e3b726878c \
 		crossterm@git+https://github.com/openai-oss-forks/crossterm?rev=dba8a0c326f197ff20ad2653cbecd736eb8374d0\#dba8a0c326f197ff20ad2653cbecd736eb8374d0 \
+		mxc-sdk@git+https://github.com/microsoft/mxc?rev=d666552e8d88074f337ac522973341221f5f15cb\#d666552e8d88074f337ac522973341221f5f15cb \
 		tokio-tungstenite@git+https://github.com/openai-oss-forks/tokio-tungstenite?rev=7a920470d62138955446b64220c7609e46ad770e\#7a920470d62138955446b64220c7609e46ad770e \
 		h3,h3-quinn@git+https://github.com/hyperium/h3?rev=e07e69412876f7e26f026bd75a48b2704d8c8283\#e07e69412876f7e26f026bd75a48b2704d8c8283 \
 		v8@git+https://github.com/openai-oss-forks/rusty_v8.git?rev=90a65f887a0c0f048f3784afbcb320b373c8a2e0\#90a65f887a0c0f048f3784afbcb320b373c8a2e0

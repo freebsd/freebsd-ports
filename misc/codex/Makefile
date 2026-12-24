@@ -1,6 +1,6 @@
 PORTNAME=	codex
 DISTVERSIONPREFIX=	rust-v
-DISTVERSION=	0.179.0
+DISTVERSION=	0.180.0
 CATEGORIES=	misc devel
 DIST_SUBDIR=	${PORTNAME}
 EXTRACT_ONLY=	${DISTFILE_DEFAULT} \
@@ -154,6 +154,7 @@ post-patch:
 		WRKSRC=${WRKSRC_crate_mxc-sdk} do-patch
 	@${BSDMAKE} PATCHDIR=${PATCHDIR}/rusty_v8 \
 		WRKSRC=${WRKSRC_crate_v8} do-patch
+.ifndef MAINTAINER_MODE
 	@${REINPLACE_CMD} -e 's|/bin/bash|${LOCALBASE}&|' \
 		${BUILD_WRKSRC}/app-server/tests/suite/v2/environment_info.rs \
 		${BUILD_WRKSRC}/cli/src/debug_sandbox/pid_tracker.rs \
@@ -280,6 +281,7 @@ post-patch:
 		${BUILD_WRKSRC}/tui/src/ui_tree/visual_fixture_tests.rs \
 		${BUILD_WRKSRC}/tui/tests/suite/job_control_tests.rs \
 		${BUILD_WRKSRC}/utils/pty/src/tests.rs
+.endif
 .if ${ARCH} == powerpc64
 # ICU refuses data that is not in the host byte order
 	@${CP} ${WRKSRC_crate_deno_core_icudata}/src/icudtl.dat \
