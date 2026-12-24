@@ -12,7 +12,7 @@ DIST_SUBDIR=	bdb
 DEPRECATED=	EOLd, potential security issues, maybe use db18 instead
 EXPIRATION_DATE=2022-06-30
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	joneum@FreeBSD.org
 COMMENT=	Oracle Berkeley DB, revision ${BDBVER}
 WWW=		https://www.oracle.com/database/berkeley-db/db.html
 

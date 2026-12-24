@@ -9,7 +9,7 @@ PKGNAMEPREFIX?=
 DISTNAME=	db-${PORTVERSION}
 DIST_SUBDIR=	bdb
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	joneum@FreeBSD.org
 COMMENT=	Oracle Berkeley DB, Release ${BDBVER}
 WWW=		https://www.oracle.com/database/berkeley-db/
 
