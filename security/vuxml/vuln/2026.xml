@@ -1,3 +1,42 @@
+  <vuln vid="482c5345-ff7f-11f1-9b74-3497f65b111b">
+    <topic>openbao -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>openbao</name>
+	<range><lt>2.7.4</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>OpenBao reports:</p>
+	<blockquote cite="https://github.com/openbao/openbao/security/advisories">
+	  <ul>
+	    <li>Canonicalization of path, parameters leads to controls bypasses (high, GHSA-6746-jjxj-w8mv)</li>
+	    <li>MySQL Library Allows URI-Based Local File Override (high, GHSA-g232-fw5f-824v)</li>
+	    <li>OpenBao leaks senstive information via sys/pprof/goroutine debug parameter (medium, GHSA-cqgp-rm3g-rc9g)</li>
+	    <li>OpenBao's OIDC provider caches large authorization requests (medium, GHSA-vpjc-grhc-rqh6)</li>
+	    <li>Namespace root key rotation overwrites root Shamir KEK and prevents node from becoming active (low, GHSA-xjrm-7q3h-qvj3)</li>
+	    <li>OIDC provider UI redirects to unvalidated redirect_uri on unhandled errors (residual of #4528) (low, GHSA-p9wc-mwjq-cj66)</li>
+	    <li>Control Group is silently discarded when two path rules collide, bypassing second-party approval (low, GHSA-w9fh-5cq3-gq56)</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-6746-jjxj-w8mv</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-g232-fw5f-824v</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-cqgp-rm3g-rc9g</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-vpjc-grhc-rqh6</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-xjrm-7q3h-qvj3</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-p9wc-mwjq-cj66</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-w9fh-5cq3-gq56</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-24</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="3b23e9fa-ff71-11f1-9ce2-901b0e9408dc">
     <topic>ejabberd -- Multiple security vulnerabilities</topic>
     <affects>
