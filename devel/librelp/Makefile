@@ -1,5 +1,6 @@
 PORTNAME=	librelp
-DISTVERSION=	2.0.1
+PORTVERSION=	2.0.0
+DISTVERSIONPREFIX=	v
 CATEGORIES=	devel
 
 MAINTAINER=	matthew@FreeBSD.org
@@ -34,7 +35,7 @@ PLIST_FILES=	include/${PORTNAME}.h \
 		lib/${PORTNAME}.a \
 		lib/${PORTNAME}.so \
 		lib/${PORTNAME}.so.0 \
-		lib/${PORTNAME}.so.0.7.0 \
+		lib/${PORTNAME}.so.0.6.0 \
 		libdata/pkgconfig/relp.pc
 
 .include <bsd.port.mk>
