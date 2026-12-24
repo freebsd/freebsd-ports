@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Generic stellar catalogue object
 WWW=		https://metacpan.org/release/Astro-Catalog
 
-LICENSE=	GPLv3
+LICENSE=	GPL-2.0-or-later
 
 BUILD_DEPENDS=	${RUN_DEPENDS}
 RUN_DEPENDS=	p5-Astro-Coords>=0.12:astro/p5-Astro-Coords \
