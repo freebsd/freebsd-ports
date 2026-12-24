@@ -390,9 +390,11 @@ RSPACK_VERSION= 2.3.4
 # Regenerate with "make make-yarn-cache" (see below); the generated archive
 # is uploaded to the maintainer's freefall public_distfiles, mirrored by the
 # distcache local-distfiles sites - add that LOCAL mirror so a fresh poudriere
-# can fetch it (the gitlab.com archive site carries no such generated file).
-MASTER_SITES+=	LOCAL/mfechner/gitlab/
-DISTFILES+=	yarn-offline-cache-${GITLAB_VERSION}.tar.xz
+# can fetch it (the gitlab.com archive site carries no such generated file;
+# the :yarn modifier keeps the fetch from probing it there and keeps the
+# upstream tarball from probing these LOCAL mirrors).
+MASTER_SITES+=	LOCAL/mfechner/gitlab/:yarn
+DISTFILES+=	yarn-offline-cache-${GITLAB_VERSION}.tar.xz:yarn
 # EXTRACT_SUFX is .tar.gz here but the GitLab distfile is .tar.bz2, so select
 # the distfile that is actually extracted by name.
 EXTRACT_ONLY=	${DISTFILES:M*.tar.bz2}
