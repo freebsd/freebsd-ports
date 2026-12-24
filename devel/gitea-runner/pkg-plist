@@ -1,0 +1,6 @@
+bin/gitea-runner
+@sample(root,%%GITEA_RUNNER_GROUP%%,640) %%ETCDIR%%/config.yaml.sample
+@sample etc/newsyslog.conf.d/gitea-runner.conf.sample
+@sample etc/syslog.d/gitea-runner.conf.sample
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/config.example.yaml
+@dir(%%GITEA_RUNNER_USER%%,%%GITEA_RUNNER_GROUP%%,755) /var/db/gitea-runner

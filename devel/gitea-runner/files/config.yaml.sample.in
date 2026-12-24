@@ -1,0 +1,3 @@
+# Minimal config file. Every option it does not set keeps its default.
+# "gitea-runner config generate" prints all options, and
+# "gitea-runner -c %%ETCDIR%%/config.yaml config set <key> <value>" sets one here.

@@ -897,6 +897,7 @@
     SUBDIR += gitaly
     SUBDIR += gitea-act_runner
     SUBDIR += gitea-cli
+    SUBDIR += gitea-runner
     SUBDIR += gitg
     SUBDIR += github-act-runner
     SUBDIR += github-backup-utils
