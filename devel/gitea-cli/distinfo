@@ -1,5 +1,5 @@
-TIMESTAMP = 1796078395
-SHA256 (go/devel_gitea-cli/gitea-cli-v2.1.0/v2.1.0.tar.gz) = 1e19d30013aaece63d69fdf36e0218344ce609dc87b44dcd332083226c420957
-SIZE (go/devel_gitea-cli/gitea-cli-v2.1.0/v2.1.0.tar.gz) = 1231030
-SHA256 (go/devel_gitea-cli/gitea-cli-v2.1.0/go.mod) = 406fb91e110eda08171ed7650a1d8f03d253b1b7ff37227dff65c2a7a47daf2b
-SIZE (go/devel_gitea-cli/gitea-cli-v2.1.0/go.mod) = 3032
+TIMESTAMP = 1798079158
+SHA256 (go/devel_gitea-cli/gitea-cli-v2.3.0/v2.3.0.tar.gz) = ec59eb0e8163bb396274e926427e246e75081d53a80007188e5a064e3a64f976
+SIZE (go/devel_gitea-cli/gitea-cli-v2.3.0/v2.3.0.tar.gz) = 1284295
+SHA256 (go/devel_gitea-cli/gitea-cli-v2.3.0/go.mod) = b0d601a05863ea646c661901da0b3911533f68e195a2dfe54b29129af035150a
+SIZE (go/devel_gitea-cli/gitea-cli-v2.3.0/go.mod) = 3274
