@@ -9,6 +9,15 @@
  build-backend = "setuptools.build_meta"
  
  [project]
+@@ -36,7 +36,7 @@ dependencies = [
+   "jinja2 ~= 3.1",
+   "python-gitlab ~= 4.0; python_version == '3.8'",
+   "python-gitlab >= 4.0.0, < 7.0.0; python_version == '3.9'",
+-  "python-gitlab >= 4.0.0, < 9.0.0; python_version >= '3.10'",
++  "python-gitlab >= 4.0.0, < 10.0.0; python_version >= '3.10'",
+   "tomlkit ~= 0.13.0; python_version == '3.8'",
+   "tomlkit ~= 0.15.0; python_version >= '3.9'",
+   "dotty-dict ~= 1.3",
 @@ -45,7 +45,7 @@ dependencies = [
    "rich ~= 14.0; python_version == '3.8'",
    "rich ~= 15.0; python_version >= '3.9'",
