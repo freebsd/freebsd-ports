@@ -22,7 +22,7 @@ include/vgm/emu/cores/c352.h
 include/vgm/emu/cores/c6280intf.h
 include/vgm/emu/cores/es5503.h
 include/vgm/emu/cores/es5506.h
-include/vgm/emu/cores/gb.h
+include/vgm/emu/cores/gbintf.h
 include/vgm/emu/cores/ics2115.h
 include/vgm/emu/cores/iremga20.h
 include/vgm/emu/cores/k005289.h
