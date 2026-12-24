@@ -1,7 +1,6 @@
 PORTNAME=	kanidm
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.12.3
-PORTREVISION=	0
+DISTVERSION=	1.12.4
 CATEGORIES=	security net
 
 # implicit-approval+: dtxdf
