@@ -85,6 +85,6 @@ create-caches-tarball:
 	${RM} -r ${WRKDIR}/.npm/_logs ${WRKDIR}/.npm/_update-notifier-last-checked
 
 	cd ${WRKDIR} && \
-		${TAR} czf libsignal-node-${DISTVERSION}-npm-cache.tar.gz .npm
+		${TAR} czf libsignal-node-${DISTVERSION}-npm-cache.tar.gz .npm pnpm .cache
 
 .include <bsd.port.mk>
