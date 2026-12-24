@@ -43,7 +43,14 @@ SUB_FILES=	pkg-message
 
 # rusqlite is built with the "bundled" feature; link databases/sqlite3
 # instead.  librocksdb-sys runs bindgen on the databases/rocksdb headers.
-CARGO_ENV=	LIBCLANG_PATH=${LLVM_PREFIX}/lib \
+# LTO (from the framework and upstream's release profile) with one codegen
+# unit needs more memory for the binary than the package builders have:
+# rustc is killed.  LTO_UNSAFE only turns off the framework's LTO, so
+# turn off upstream's as well.
+LTO_UNSAFE=	yes
+CARGO_ENV=	CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 \
+		CARGO_PROFILE_RELEASE_LTO=false \
+		LIBCLANG_PATH=${LLVM_PREFIX}/lib \
 		LIBSQLITE3_SYS_USE_PKG_CONFIG=1 \
 		ROCKSDB_INCLUDE_DIR=${LOCALBASE}/include
 CARGO_FEATURES=	--no-default-features
