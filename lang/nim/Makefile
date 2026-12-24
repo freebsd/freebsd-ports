@@ -1,11 +1,7 @@
 PORTNAME=	nim
-DISTVERSION=	2.2.12
-PORTREVISION=	2
+DISTVERSIONPREFIX=	v
+DISTVERSION=	2.4.4
 CATEGORIES=	lang
-MASTER_SITES=	https://nim-lang.org/download/
-# e97b0bb541ee: semfold folded shr wrongly on big-endian hosts
-PATCH_SITES=	https://github.com/nim-lang/Nim/commit/
-PATCHFILES=	e97b0bb541ee182c4f38709e2dbbaee03be12138.patch:-p1
 
 MAINTAINER=	ports@nicandneal.net
 COMMENT=	Nim programming language
@@ -17,14 +13,24 @@ LICENSE_FILE=	${WRKSRC}/copying.txt
 LIB_DEPENDS=	libpcre.so:devel/pcre
 TEST_DEPENDS=	node>=0:www/node
 
-USES=		compiler:c11 cpe tar:xz
+USES=		compiler:c11 cpe tar:xz gmake
 CPE_VENDOR=	nim-lang
+
+USE_GITHUB=	yes
+
+GH_TUPLE=	nim-lang:Nim:${DISTVERSIONPREFIX}${DISTVERSION} \
+		nim-lang:csources_v4:a7a446aa4e2d73cf120c6735b7c1a903cfddb56a:csources/csources_v4 \
+		nim-lang:checksums:5c132cd332cce5d64a0da9ac3e4c9664313dccb4:dist_checksums/dist/checksums \
+		nim-lang:nimony:95afaa04c950bca65dd34054e39aba68956b14ff:nimony/dist/nimony
 
 SUB_FILES=	pkg-message
 
 OPTIONS_DEFINE=		DOCS TOOLS
 OPTIONS_DEFAULT=	TOOLS
 OPTIONS_SUB=		yes
+
+DOCS_GH_TUPLE=	nitely:nim-regex:v0.27.0:regex/build/deps/nim-regex \
+		nitely:nim-unicodedb:v0.14.1:unicodedb/build/deps/nim-unicodedb
 
 TOOLS_DESC=	Build and install nim tools, not including nimble nor nimfind
 
@@ -41,21 +47,25 @@ NIMDIR=	${STAGEDIR}${PREFIX}/nim
 do-build:
 	cd ${WRKSRC} && ${SETENV} CC="${CC}" LINKER="${CC}" \
 		COMP_FLAGS="${CPPFLAGS} ${CFLAGS}" LINK_FLAGS="${LDFLAGS}" \
-		${SH} build.sh
+		${SH} build_all.sh
 	cd ${WRKSRC} && bin/nim c --parallelBuild=${MAKE_JOBS_NUMBER} \
-		--nimcache=${WRKDIR}/nimcache -d:release koch
+		--nimcache=${WRKDIR}/nimcache --noNimblePath --skipUserCfg \
+		--skipParentCfg --hints:off -d:release koch
 	cd ${WRKSRC} && ./koch boot --parallelBuild=${MAKE_JOBS_NUMBER} \
-		-d:release --nimcache=${WRKDIR}/nimcache
+		-d:release --nimcache=${WRKDIR}/nimcache --skipUserCfg \
+		--skipParentCfg --hints:off
 	cd ${WRKSRC} && bin/nim c --parallelBuild=${MAKE_JOBS_NUMBER} \
 		-d:release --nimcache=${WRKDIR}/nimcache --app:lib \
 		-d:createNimRtl lib/nimrtl.nim
 
 do-build-DOCS-on:
 	cd ${WRKSRC} && ./koch --localdocs docs \
-		-d:release --nimcache=${WRKDIR}/nimcache --docCmd=skip
+		-d:release --nimcache=${WRKDIR}/nimcache --docCmd=skip \
+		--skipUserCfg --skipParentCfg --hints:off
 
 do-build-TOOLS-on:
 	cd ${WRKSRC} && ./koch tools --parallelBuild=${MAKE_JOBS_NUMBER} \
+		--skipUserCfg --skipParentCfg --hints:off \
 		-d:release --nimcache=${WRKSRC}/nimcache
 
 do-install:
