@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Lingua-Han-Utils
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Encode-Detect-CJK>=0:converters/p5-Encode-Detect-CJK
+BUILD_RUN_DEPENDS=	p5-Encode-Detect-CJK>=0:converters/p5-Encode-Detect-CJK
 
 USES=		perl5
 USE_PERL5=	configure

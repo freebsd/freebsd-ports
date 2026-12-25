@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/Archive-Rar
 LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-IPC-Run>=0:devel/p5-IPC-Run \
-		rar:archivers/rar
+BUILD_RUN_DEPENDS=	p5-IPC-Run>=0:devel/p5-IPC-Run \
+			rar:archivers/rar
 
 NO_ARCH=	yes
 USES=		perl5

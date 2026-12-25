@@ -11,17 +11,14 @@ WWW=		https://metacpan.org/release/Device-Modem
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Device-SerialPort>=0:comms/p5-Device-SerialPort
+BUILD_RUN_DEPENDS=	p5-Device-SerialPort>=0:comms/p5-Device-SerialPort
 
 USES=		perl5 shebangfix
 USE_PERL5=	configure
 
 NO_ARCH=	yes
 
-SHEBANG_FILES=	examples/xmodem.pl \
-		examples/shell.pl \
-		examples/caller-id.pl
+SHEBANG_FILES=	examples/caller-id.pl examples/shell.pl examples/xmodem.pl
 
 OPTIONS_DEFINE=	EXAMPLES
 

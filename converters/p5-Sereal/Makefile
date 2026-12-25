@@ -12,13 +12,12 @@ WWW=		https://metacpan.org/pod/Sereal
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Sereal-Decoder>=${PORTVERSION}:converters/p5-Sereal-Decoder \
-		p5-Sereal-Encoder>=${PORTVERSION}:converters/p5-Sereal-Encoder
-TEST_DEPENDS=	p5-Test-Deep>=0:devel/p5-Test-Deep \
-		p5-Test-Differences>=0,1:devel/p5-Test-Differences \
-		p5-Test-LongString>=0:devel/p5-Test-LongString \
-		p5-Test-Warn>=0:devel/p5-Test-Warn
+BUILD_RUN_DEPENDS=	p5-Sereal-Decoder>=${PORTVERSION}:converters/p5-Sereal-Decoder \
+			p5-Sereal-Encoder>=${PORTVERSION}:converters/p5-Sereal-Encoder
+TEST_DEPENDS=		p5-Test-Deep>=0:devel/p5-Test-Deep \
+			p5-Test-Differences>=0,1:devel/p5-Test-Differences \
+			p5-Test-LongString>=0:devel/p5-Test-LongString \
+			p5-Test-Warn>=0:devel/p5-Test-Warn
 
 USES=		perl5
 USE_PERL5=	configure

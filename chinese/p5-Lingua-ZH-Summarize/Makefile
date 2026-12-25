@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Chinese Text Summarization
 WWW=		https://metacpan.org/release/Lingua-ZH-Summarize
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Lingua-ZH-Toke>=0:chinese/p5-Lingua-ZH-Toke \
-		p5-Lingua-ZH-Wrap>=0:chinese/p5-Lingua-ZH-Wrap
+BUILD_RUN_DEPENDS=	p5-Lingua-ZH-Toke>=0:chinese/p5-Lingua-ZH-Toke \
+			p5-Lingua-ZH-Wrap>=0:chinese/p5-Lingua-ZH-Wrap
 
 USES=		perl5
 USE_PERL5=	configure

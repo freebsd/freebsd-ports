@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Support versions 1 and 2 of JSON::XS
 WWW=		https://metacpan.org/release/JSON-XS-VersionOneAndTwo
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-JSON-XS>=0:converters/p5-JSON-XS
+BUILD_RUN_DEPENDS=	p5-JSON-XS>=0:converters/p5-JSON-XS
 
 USES=		perl5
 USE_PERL5=	configure

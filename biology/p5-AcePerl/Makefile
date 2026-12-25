@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/AcePerl
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Cache-Cache>=0:devel/p5-Cache-Cache
+BUILD_RUN_DEPENDS=	p5-Cache-Cache>=0:devel/p5-Cache-Cache
 
 MAKE_JOBS_UNSAFE=	yes
 USES=		perl5

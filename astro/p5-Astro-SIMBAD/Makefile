@@ -11,10 +11,9 @@ WWW=		http://www.estar.org.uk/
 
 LICENSE=	GPL-2.0-or-later
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Parser>=3.36:www/p5-HTML-Parser \
-		p5-HTML-Tree>=3.17:www/p5-HTML-Tree \
-		p5-libwww>=5.53:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-HTML-Parser>=3.36:www/p5-HTML-Parser \
+			p5-HTML-Tree>=3.17:www/p5-HTML-Tree \
+			p5-libwww>=5.53:www/p5-libwww
 
 NO_ARCH=	yes
 USES=		perl5

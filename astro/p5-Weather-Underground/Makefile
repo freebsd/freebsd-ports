@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/Weather-Underground
 LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Parser>=0:www/p5-HTML-Parser \
-		p5-libwww>=0:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-HTML-Parser>=0:www/p5-HTML-Parser \
+			p5-libwww>=0:www/p5-libwww
 
 USE_PERL5=	configure
 USES=		perl5

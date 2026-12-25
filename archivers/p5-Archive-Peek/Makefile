@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/Archive-Peek
 LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Archive-Zip>=0:archivers/p5-Archive-Zip \
-		p5-Moo>=0:devel/p5-Moo \
-		p5-Types-Path-Tiny>=0:devel/p5-Types-Path-Tiny
+BUILD_RUN_DEPENDS=	p5-Archive-Zip>=0:archivers/p5-Archive-Zip \
+			p5-Moo>=0:devel/p5-Moo \
+			p5-Types-Path-Tiny>=0:devel/p5-Types-Path-Tiny
 
 USES=		perl5
 USE_PERL5=	configure

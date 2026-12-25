@@ -20,9 +20,8 @@ USE_PERL5=	configure
 OPTIONS_DEFINE=	DB
 DB_DESC=	Use database backend
 
-DB_BUILD_DEPENDS=	p5-DBD-SQLite>=0:databases/p5-DBD-SQLite \
+DB_BUILD_RUN_DEPENDS=	p5-DBD-SQLite>=0:databases/p5-DBD-SQLite \
 			p5-DBI>=0:databases/p5-DBI \
 			p5-SQL-Abstract>=0:databases/p5-SQL-Abstract
-DB_RUN_DEPENDS=		${DB_BUILD_DEPENDS}
 
 .include <bsd.port.mk>

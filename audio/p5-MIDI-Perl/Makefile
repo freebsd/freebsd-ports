@@ -18,7 +18,6 @@ NO_ARCH=	yes
 
 OPTIONS_DEFINE=	GD
 
-GD_BUILD_DEPENDS=	p5-GD>=0:graphics/p5-GD
-GD_RUN_DEPENDS=		p5-GD>=0:graphics/p5-GD
+GD_BUILD_RUN_DEPENDS=	p5-GD>=0:graphics/p5-GD
 
 .include <bsd.port.mk>

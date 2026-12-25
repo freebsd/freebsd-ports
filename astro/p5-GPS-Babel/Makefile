@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/GPS-Babel
 LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-File-Which>=0.05:sysutils/p5-File-Which \
-		p5-Geo-Gpx>=0.25:graphics/p5-Geo-Gpx
+BUILD_RUN_DEPENDS=	p5-File-Which>=0.05:sysutils/p5-File-Which \
+			p5-Geo-Gpx>=0.25:graphics/p5-Geo-Gpx
 
 USES=		perl5
 USE_PERL5=	configure

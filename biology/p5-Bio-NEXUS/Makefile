@@ -9,12 +9,11 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Object-oriented Perl API for the NEXUS file format
 WWW=		https://metacpan.org/release/Bio-NEXUS
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Clone-PP>=1.02:devel/p5-Clone-PP
+BUILD_RUN_DEPENDS=	p5-Clone-PP>=1.02:devel/p5-Clone-PP
 
 TEST_DEPENDS=	p5-Test-Deep>=0.106:devel/p5-Test-Deep \
-		p5-Test-Pod>=0:devel/p5-Test-Pod \
-		p5-Test-Pod-Coverage>=0:devel/p5-Test-Pod-Coverage
+		p5-Test-Pod-Coverage>=0:devel/p5-Test-Pod-Coverage \
+		p5-Test-Pod>=0:devel/p5-Test-Pod
 
 USES=		perl5
 USE_PERL5=	configure

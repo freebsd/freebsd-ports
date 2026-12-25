@@ -12,10 +12,10 @@ WWW=		https://metacpan.org/release/Text-Iconv
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-USES=		perl5 iconv:translit
-USE_PERL5=	configure
-CONFIGURE_ARGS+=INC="-I${ICONV_PREFIX}/include ${CFLAGS}" \
-		LIBS="-L${ICONV_PREFIX}/lib ${ICONV_LIB}"
+USES=			iconv:translit perl5
+USE_PERL5=		configure
+CONFIGURE_ARGS+=	INC="-I${ICONV_PREFIX}/include ${CFLAGS}" \
+			LIBS="-L${ICONV_PREFIX}/lib ${ICONV_LIB}"
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/${SITE_ARCH_REL}/auto/Text/Iconv/Iconv.so
