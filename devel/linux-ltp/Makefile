@@ -5,6 +5,7 @@
 PORTNAME=	ltp
 PORTVERSION=	20200605
 DISTVERSIONSUFFIX=	.b54247721-368.1
+PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	LOCAL/trasz:DEFAULT,amd64,SOURCE
 
@@ -13,6 +14,9 @@ COMMENT=	Linux Test Project (SUSE Linux Enterprise 15)
 WWW=		https://github.com/linux-test-project/ltp
 
 LICENSE=	GPLv2+
+
+DEPRECATED=		Requires Linux packages that are only available for CentOS 7 (EOL since June 2024)
+EXPIRATION_DATE=	2027-01-31
 
 ONLY_FOR_ARCHS=	amd64
 
