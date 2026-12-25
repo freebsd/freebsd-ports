@@ -10,6 +10,9 @@ WWW=		https://github.com/samyeyo/clx
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+NOT_FOR_ARCHS=	i386
+NOT_FOR_ARCHS_REASON=	requires a 128-bit integer type (__uint128_t)
+
 USES=		cmake compiler:c++20-lang
 
 USE_GITHUB=	yes
