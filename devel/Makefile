@@ -1651,7 +1651,6 @@
     SUBDIR += llvm-devel
     SUBDIR += llvm-morello
     SUBDIR += llvm12
-    SUBDIR += llvm13
     SUBDIR += llvm14
     SUBDIR += llvm15
     SUBDIR += llvm16

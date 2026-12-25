@@ -6013,3 +6013,4 @@ devel/wasi-compiler-rt18||2026-12-25|Has expired: Depends on deprecated LLVM ver
 devel/wasi-libcxx17||2026-12-25|Has expired: Depends on deprecated LLVM version
 devel/wasi-compiler-rt17||2026-12-25|Has expired: Depends on deprecated LLVM version
 lang/halide||2026-12-25|Has expired: Depends on deprecated devel/llvm17
+devel/llvm13||2026-12-25|Has expired: Sole dependency is deprecated
