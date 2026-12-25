@@ -11,6 +11,9 @@ WWW=		https://derekwisong.github.io/datui
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+NOT_FOR_ARCHS=	i386
+NOT_FOR_ARCHS_REASON=	rustc runs out of memory
+
 LIB_DEPENDS=	libzstd.so:archivers/zstd
 
 USES=		cargo pkgconfig sqlite
