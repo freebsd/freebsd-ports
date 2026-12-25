@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Inline-Tcl
 
 LICENSE=	ARTPERL10
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Inline>=0:devel/p5-Inline
+BUILD_RUN_DEPENDS=	p5-Inline>=0:devel/p5-Inline
 
 USES=		perl5 tcl
 USE_PERL5=	configure

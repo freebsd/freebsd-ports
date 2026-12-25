@@ -10,8 +10,7 @@ WWW=		https://metacpan.org/release/File-SearchPath
 
 LICENSE=	GPLv2
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Env-Path>=0:devel/p5-Env-Path
+BUILD_RUN_DEPENDS=	p5-Env-Path>=0:devel/p5-Env-Path
 
 USES=		perl5
 USE_PERL5=	modbuild

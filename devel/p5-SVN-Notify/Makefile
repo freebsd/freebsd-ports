@@ -11,11 +11,10 @@ WWW=		https://metacpan.org/release/SVN-Notify
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Email-Address-XS>=1.03:mail/p5-Email-Address-XS \
-		p5-HTML-Parser>=0:www/p5-HTML-Parser \
-		p5-Net-SMTP-TLS>=0:mail/p5-Net-SMTP-TLS \
-		p5-Text-Trac>=0.10:textproc/p5-Text-Trac
+BUILD_RUN_DEPENDS=	p5-Email-Address-XS>=1.03:mail/p5-Email-Address-XS \
+			p5-HTML-Parser>=0:www/p5-HTML-Parser \
+			p5-Net-SMTP-TLS>=0:mail/p5-Net-SMTP-TLS \
+			p5-Text-Trac>=0.10:textproc/p5-Text-Trac
 
 NO_ARCH=	yes
 USES=		perl5

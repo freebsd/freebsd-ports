@@ -12,11 +12,10 @@ WWW=		https://metacpan.org/release/SVN-Simple
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
 .if ${WITH_SUBVERSION_VER:U} == LTS
-RUN_DEPENDS=	p5-subversion-lts>=0:devel/p5-subversion
+BUILD_RUN_DEPENDS=	p5-subversion-lts>=0:devel/p5-subversion
 .else
-RUN_DEPENDS=	p5-subversion>=0:devel/p5-subversion
+BUILD_RUN_DEPENDS=	p5-subversion>=0:devel/p5-subversion
 .endif
 
 USES=		perl5

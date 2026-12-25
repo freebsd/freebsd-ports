@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Cache-Memcached-Managed
 LICENSE=	GPLv2 GPLv3
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Cache-Memcached>=0:databases/p5-Cache-Memcached
-TEST_DEPENDS=	memcached:databases/memcached
+BUILD_RUN_DEPENDS=	p5-Cache-Memcached>=0:databases/p5-Cache-Memcached
+TEST_DEPENDS=		memcached:databases/memcached
 
 USES=		perl5
 USE_PERL5=	configure extract

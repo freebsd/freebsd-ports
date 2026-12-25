@@ -13,10 +13,9 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Moose>=2.0203:devel/p5-Moose \
-		p5-MooseX-Role-Parameterized>=0.23:devel/p5-MooseX-Role-Parameterized \
-		p5-POE>=1.294:devel/p5-POE
+BUILD_RUN_DEPENDS=	p5-Moose>=2.0203:devel/p5-Moose \
+			p5-MooseX-Role-Parameterized>=0.23:devel/p5-MooseX-Role-Parameterized \
+			p5-POE>=1.294:devel/p5-POE
 
 NO_ARCH=	yes
 USES=		perl5 shebangfix

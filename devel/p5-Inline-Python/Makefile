@@ -11,11 +11,10 @@ WWW=		https://metacpan.org/release/Inline-Python
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Inline>=0.46:devel/p5-Inline
-TEST_DEPENDS=	p5-Proc-ProcessTable>=0.53:devel/p5-Proc-ProcessTable \
-		p5-Test-Deep>=0:devel/p5-Test-Deep \
-		p5-Test-Number-Delta>=0:devel/p5-Test-Number-Delta
+BUILD_RUN_DEPENDS=	p5-Inline>=0.46:devel/p5-Inline
+TEST_DEPENDS=		p5-Proc-ProcessTable>=0.53:devel/p5-Proc-ProcessTable \
+			p5-Test-Deep>=0:devel/p5-Test-Deep \
+			p5-Test-Number-Delta>=0:devel/p5-Test-Number-Delta
 
 USES=		perl5 python
 USE_PERL5=	configure

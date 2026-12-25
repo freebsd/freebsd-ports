@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/POE-Component-Daemon
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-POE>=1:devel/p5-POE
+BUILD_RUN_DEPENDS=	p5-POE>=1:devel/p5-POE
 
 USES=		perl5 shebangfix
 SHEBANG_FILES=	eg/forking eg/preforking

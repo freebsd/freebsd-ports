@@ -18,13 +18,12 @@ USE_PERL5=	configure
 
 NO_ARCH=	yes
 
-OPTIONS_DEFINE=	STRICTURES_EXTRA
-OPTIONS_DEFAULT=STRICTURES_EXTRA
+OPTIONS_DEFINE=		STRICTURES_EXTRA
+OPTIONS_DEFAULT=	STRICTURES_EXTRA
 
-STRICTURES_EXTRA_DESC=		Enable full set of strictures (recommended)
-STRICTURES_EXTRA_BUILD_DEPENDS=	p5-bareword-filehandles>=0:devel/p5-bareword-filehandles \
-				p5-indirect>=0:devel/p5-indirect \
-				p5-multidimensional>=0:devel/p5-multidimensional
-STRICTURES_EXTRA_RUN_DEPENDS=	${STRICTURES_EXTRA_BUILD_DEPENDS}
+STRICTURES_EXTRA_DESC=			Enable full set of strictures (recommended)
+STRICTURES_EXTRA_BUILD_RUN_DEPENDS=	p5-bareword-filehandles>=0:devel/p5-bareword-filehandles \
+					p5-indirect>=0:devel/p5-indirect \
+					p5-multidimensional>=0:devel/p5-multidimensional
 
 .include <bsd.port.mk>

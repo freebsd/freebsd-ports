@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/IO-YAML
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-IO-Stringy>=0:devel/p5-IO-Stringy \
-		p5-YAML-LibYAML>=0:textproc/p5-YAML-LibYAML
+BUILD_RUN_DEPENDS=	p5-IO-Stringy>=0:devel/p5-IO-Stringy \
+			p5-YAML-LibYAML>=0:textproc/p5-YAML-LibYAML
 
 USES=		perl5
 USE_PERL5=	modbuild

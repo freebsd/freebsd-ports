@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/MooseX-SemiAffordanceAccessor
 LICENSE=	ART20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Moose>=0.94:devel/p5-Moose
+BUILD_RUN_DEPENDS=	p5-Moose>=0.94:devel/p5-Moose
 
 NO_ARCH=	yes
 USES=		perl5

@@ -10,7 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Stateful tail of multiple files
 WWW=		https://metacpan.org/pod/File::Tail::Multi
 
-LICENSE=	GPLv1 ART10
+LICENSE=	ART10 GPLv1
 LICENSE_COMB=	dual
 
 USES=		perl5

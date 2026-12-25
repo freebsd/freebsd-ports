@@ -10,10 +10,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for paging results without total entries
 WWW=		https://metacpan.org/release/Data-Page-NoTotalEntries
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-Class-Accessor-Lite>=0.05:devel/p5-Class-Accessor-Lite
-TEST_DEPENDS=	p5-Test-Simple>=0.96:devel/p5-Test-Simple
+BUILD_RUN_DEPENDS=	p5-Class-Accessor-Lite>=0.05:devel/p5-Class-Accessor-Lite
+TEST_DEPENDS=		p5-Test-Simple>=0.96:devel/p5-Test-Simple
 
 USES=		perl5
 USE_PERL5=	configure

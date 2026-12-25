@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Provides standardized logging facilities using the Log::Message module
 WWW=		https://metacpan.org/release/Log-Message-Simple
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Log-Message>=0:devel/p5-Log-Message
+BUILD_RUN_DEPENDS=	p5-Log-Message>=0:devel/p5-Log-Message
 
 USES=		perl5
 USE_PERL5=	configure

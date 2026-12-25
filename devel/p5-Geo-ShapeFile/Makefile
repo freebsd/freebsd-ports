@@ -11,14 +11,13 @@ WWW=		https://metacpan.org/pod/Geo::ShapeFile
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Tree-R>0:devel/p5-Tree-R \
-		p5-autovivification>0:devel/p5-autovivification
-TEST_DEPENDS=	p5-Test-Exception>0:devel/p5-Test-Exception
+BUILD_RUN_DEPENDS=	p5-autovivification>0:devel/p5-autovivification \
+			p5-Tree-R>0:devel/p5-Tree-R
+TEST_DEPENDS=		p5-Test-Exception>0:devel/p5-Test-Exception
 
 NO_ARCH=	yes
 USES=		dos2unix perl5
-DOS2UNIX_GLOB=	*.pm *.pl *.t
+DOS2UNIX_GLOB=	*.pl *.pm *.t
 USE_PERL5=	configure
 
 .include <bsd.port.mk>

@@ -9,16 +9,15 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Detect and get configuration setting for SDL
 WWW=		https://metacpan.org/release/Alien-SDL
 
-LICENSE=	GPLv1 ART10
+LICENSE=	ART10 GPLv1
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS} \
-		p5-Text-Patch>=1.4:textproc/p5-Text-Patch
-RUN_DEPENDS=	p5-Archive-Extract>=0:archivers/p5-Archive-Extract \
-		p5-File-Which>=0:sysutils/p5-File-Which \
-		p5-File-ShareDir>=0:devel/p5-File-ShareDir \
-		p5-Capture-Tiny>=0:devel/p5-Capture-Tiny
+BUILD_RUN_DEPENDS=	p5-Archive-Extract>=0:archivers/p5-Archive-Extract \
+			p5-Capture-Tiny>=0:devel/p5-Capture-Tiny \
+			p5-File-ShareDir>=0:devel/p5-File-ShareDir \
+			p5-File-Which>=0:sysutils/p5-File-Which
+BUILD_DEPENDS=		p5-Text-Patch>=1.4:textproc/p5-Text-Patch
 
 USES=		perl5 sdl
 USE_PERL5=	modbuild

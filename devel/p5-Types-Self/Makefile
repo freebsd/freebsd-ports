@@ -14,10 +14,9 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Role-Hooks>=0:devel/p5-Role-Hooks \
-		p5-Type-Tiny>=1.012:devel/p5-Type-Tiny
-TEST_DEPENDS=	p5-Role-Tiny>=0:devel/p5-Role-Tiny
+BUILD_RUN_DEPENDS=	p5-Role-Hooks>=0:devel/p5-Role-Hooks \
+			p5-Type-Tiny>=1.012:devel/p5-Type-Tiny
+TEST_DEPENDS=		p5-Role-Tiny>=0:devel/p5-Role-Tiny
 
 USES=		perl5
 USE_PERL5=	configure

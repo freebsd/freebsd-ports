@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	CPAN Testers report object
 WWW=		https://metacpan.org/release/CPAN-Testers-Report
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Metabase-Fact>0:devel/p5-Metabase-Fact
+BUILD_RUN_DEPENDS=	p5-Metabase-Fact>0:devel/p5-Metabase-Fact
 
 USES=		perl5
 USE_PERL5=	configure

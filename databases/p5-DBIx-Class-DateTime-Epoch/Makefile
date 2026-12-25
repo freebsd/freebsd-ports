@@ -12,12 +12,11 @@ WWW=		https://metacpan.org/release/DBIx-Class-DateTime-Epoch
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime>=0:devel/p5-DateTime \
-		p5-DBIx-Class>=0.08103:databases/p5-DBIx-Class \
-		p5-DBIx-Class-TimeStamp>=0.07:databases/p5-DBIx-Class-TimeStamp
-TEST_DEPENDS=	p5-DBICx-TestDatabase>=0:databases/p5-DBICx-TestDatabase \
-		p5-DateTime-Format-SQLite>=0:devel/p5-DateTime-Format-SQLite
+BUILD_RUN_DEPENDS=	p5-DateTime>=0:devel/p5-DateTime \
+			p5-DBIx-Class-TimeStamp>=0.07:databases/p5-DBIx-Class-TimeStamp \
+			p5-DBIx-Class>=0.08103:databases/p5-DBIx-Class
+TEST_DEPENDS=		p5-DateTime-Format-SQLite>=0:devel/p5-DateTime-Format-SQLite \
+			p5-DBICx-TestDatabase>=0:databases/p5-DBICx-TestDatabase
 
 USES=		perl5
 USE_PERL5=	configure

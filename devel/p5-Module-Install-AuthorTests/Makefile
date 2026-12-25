@@ -9,9 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension to designate tests only run by module authors
 WWW=		https://metacpan.org/release/Module-Install-AuthorTests
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-Module-Install>0:devel/p5-Module-Install
+BUILD_RUN_DEPENDS=	p5-Module-Install>0:devel/p5-Module-Install
 
 USES=		perl5
 USE_PERL5=	configure

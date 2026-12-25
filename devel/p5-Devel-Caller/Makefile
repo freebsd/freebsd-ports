@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Devel-Caller
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-PadWalker>=0.08:devel/p5-PadWalker
+BUILD_RUN_DEPENDS=	p5-PadWalker>=0.08:devel/p5-PadWalker
 
 USES=		perl5
 USE_PERL5=	configure

@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/Config-JSON
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-JSON>=2.16:converters/p5-JSON \
-		p5-Moo>=0:devel/p5-Moo
-TEST_DEPENDS=	p5-Test-Deep>=0:devel/p5-Test-Deep
+BUILD_RUN_DEPENDS=	p5-JSON>=2.16:converters/p5-JSON \
+			p5-Moo>=0:devel/p5-Moo
+TEST_DEPENDS=		p5-Test-Deep>=0:devel/p5-Test-Deep
 
 USES=		perl5
 USE_PERL5=	configure

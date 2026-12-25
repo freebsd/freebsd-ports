@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/Net-DNS-Lite
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-List-MoreUtils>=0:lang/p5-List-MoreUtils
-TEST_DEPENDS=	p5-Cache-LRU>=0:devel/p5-Cache-LRU \
-		p5-Test-Requires>=0:devel/p5-Test-Requires
+BUILD_RUN_DEPENDS=	p5-List-MoreUtils>=0:lang/p5-List-MoreUtils
+TEST_DEPENDS=		p5-Cache-LRU>=0:devel/p5-Cache-LRU \
+			p5-Test-Requires>=0:devel/p5-Test-Requires
 
 USES=		perl5
 USE_PERL5=	configure

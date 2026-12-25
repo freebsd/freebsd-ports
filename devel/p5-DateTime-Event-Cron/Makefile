@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/DateTime-Event-Cron
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime>=0:devel/p5-DateTime \
-		p5-DateTime-Set>=0:devel/p5-DateTime-Set \
-		p5-Set-Crontab>=0:devel/p5-Set-Crontab
+BUILD_RUN_DEPENDS=	p5-DateTime-Set>=0:devel/p5-DateTime-Set \
+			p5-DateTime>=0:devel/p5-DateTime \
+			p5-Set-Crontab>=0:devel/p5-Set-Crontab
 
 NO_ARCH=	yes
 USES=		perl5

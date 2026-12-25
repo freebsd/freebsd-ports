@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/OLE-Storage_Lite
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-IO-Stringy>=0:devel/p5-IO-Stringy
+BUILD_RUN_DEPENDS=	p5-IO-Stringy>=0:devel/p5-IO-Stringy
 
 USES=		perl5
 USE_PERL5=	configure

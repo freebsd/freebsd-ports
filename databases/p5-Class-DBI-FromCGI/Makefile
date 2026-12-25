@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Update Class::DBI data using CGI::Untaint
 WWW=		https://metacpan.org/release/Class-DBI-FromCGI
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-DBI>=0:databases/p5-Class-DBI \
-		p5-CGI-Untaint>=0:www/p5-CGI-Untaint
+BUILD_RUN_DEPENDS=	p5-CGI-Untaint>=0:www/p5-CGI-Untaint \
+			p5-Class-DBI>=0:databases/p5-Class-DBI
 
 USES=		perl5
 USE_PERL5=	configure

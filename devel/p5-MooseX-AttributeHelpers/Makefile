@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/MooseX-AttributeHelpers
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Moose>=0.56:devel/p5-Moose
-TEST_DEPENDS=	p5-Test-Exception>=0:devel/p5-Test-Exception
+BUILD_RUN_DEPENDS=	p5-Moose>=0.56:devel/p5-Moose
+TEST_DEPENDS=		p5-Test-Exception>=0:devel/p5-Test-Exception
 
 NO_ARCH=	yes
 USES=		perl5

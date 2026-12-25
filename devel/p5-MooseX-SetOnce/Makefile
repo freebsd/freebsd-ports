@@ -15,7 +15,7 @@ LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-Moose>=0.90:devel/p5-Moose
-TEST_DEPENDS=	p5-Test-Fatal>=0:devel/p5-Test-Fatal
+TEST_DEPENDS=		p5-Test-Fatal>=0:devel/p5-Test-Fatal
 
 USES=		perl5
 USE_PERL5=	configure

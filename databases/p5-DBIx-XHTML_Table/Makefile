@@ -10,9 +10,8 @@ WWW=		https://metacpan.org/release/DBIx-XHTML_Table
 
 LICENSE=	ART20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI
-TEST_DEPENDS=	p5-HTML-TableExtract>=0:www/p5-HTML-TableExtract
+BUILD_RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI
+TEST_DEPENDS=		p5-HTML-TableExtract>=0:www/p5-HTML-TableExtract
 
 NO_ARCH=	yes
 USES=		perl5

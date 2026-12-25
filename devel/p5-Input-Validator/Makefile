@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/pod/Input::Validator
 
 LICENSE=	ART20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Load>=0:devel/p5-Class-Load \
-		p5-String-CamelCase>=0:textproc/p5-String-CamelCase
+BUILD_RUN_DEPENDS=	p5-Class-Load>=0:devel/p5-Class-Load \
+			p5-String-CamelCase>=0:textproc/p5-String-CamelCase
 
 USES=		perl5
 USE_PERL5=	configure

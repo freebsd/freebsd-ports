@@ -13,9 +13,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE_ART10=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime>=0:devel/p5-DateTime \
-		p5-Date-Manip>=0:devel/p5-Date-Manip
+BUILD_RUN_DEPENDS=	p5-Date-Manip>=0:devel/p5-Date-Manip \
+			p5-DateTime>=0:devel/p5-DateTime
 
 USES=		perl5
 USE_PERL5=	modbuild

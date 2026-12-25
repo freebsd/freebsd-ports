@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/Test-CheckDeps
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-CPAN-Meta-Check>=0.007:devel/p5-CPAN-Meta-Check
+BUILD_RUN_DEPENDS=	p5-CPAN-Meta-Check>=0.007:devel/p5-CPAN-Meta-Check
 
 NO_ARCH=	yes
 USES=		perl5

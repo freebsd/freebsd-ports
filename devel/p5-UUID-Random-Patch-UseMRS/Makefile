@@ -12,9 +12,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Math-Random-Secure>=0:math/p5-Math-Random-Secure \
-		p5-UUID-Random>=0:devel/p5-UUID-Random
+BUILD_RUN_DEPENDS=	p5-Math-Random-Secure>=0:math/p5-Math-Random-Secure \
+			p5-UUID-Random>=0:devel/p5-UUID-Random
 
 USES=		perl5
 USE_PERL5=	configure

@@ -12,8 +12,7 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Hook-LexWrap>=0.20:devel/p5-Hook-LexWrap
+BUILD_RUN_DEPENDS=	p5-Hook-LexWrap>=0.20:devel/p5-Hook-LexWrap
 
 NO_ARCH=	yes
 USES=		perl5

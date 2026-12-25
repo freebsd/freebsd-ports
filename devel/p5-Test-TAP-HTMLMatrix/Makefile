@@ -9,11 +9,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Creates colorful matrix of Test::Harness test run results
 WWW=		https://metacpan.org/release/Test-TAP-HTMLMatrix
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Test-TAP-Model>=0:devel/p5-Test-TAP-Model \
-		p5-Petal>=0:textproc/p5-Petal \
-		p5-Petal-Utils>=0:textproc/p5-Petal-Utils \
-		p5-URI>=0:net/p5-URI
+BUILD_RUN_DEPENDS=	p5-Petal-Utils>=0:textproc/p5-Petal-Utils \
+			p5-Petal>=0:textproc/p5-Petal \
+			p5-Test-TAP-Model>=0:devel/p5-Test-TAP-Model \
+			p5-URI>=0:net/p5-URI
 
 USES=		perl5
 USE_PERL5=	configure

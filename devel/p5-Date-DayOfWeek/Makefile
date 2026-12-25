@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Determine the day of the week for any date
 WWW=		https://metacpan.org/release/Date-DayOfWeek
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Date-Leapyear>=0:devel/p5-Date-Leapyear \
-		p5-Test-Simple>=0:devel/p5-Test-Simple
+BUILD_RUN_DEPENDS=	p5-Date-Leapyear>=0:devel/p5-Date-Leapyear \
+			p5-Test-Simple>=0:devel/p5-Test-Simple
 
 USES=		perl5
 USE_PERL5=	configure

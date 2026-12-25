@@ -12,12 +12,11 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE_GPLv1+ =	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Kwalify>=0:textproc/p5-Kwalify \
-		p5-Params-Validate>=0:devel/p5-Params-Validate \
-		p5-YAML-Syck>=0:textproc/p5-YAML-Syck
-TEST_DEPENDS=	p5-DBIx-Class>=0:databases/p5-DBIx-Class \
-		p5-Test-Requires>=0:devel/p5-Test-Requires
+BUILD_RUN_DEPENDS=	p5-Kwalify>=0:textproc/p5-Kwalify \
+			p5-Params-Validate>=0:devel/p5-Params-Validate \
+			p5-YAML-Syck>=0:textproc/p5-YAML-Syck
+TEST_DEPENDS=		p5-DBIx-Class>=0:databases/p5-DBIx-Class \
+			p5-Test-Requires>=0:devel/p5-Test-Requires
 
 USES=		perl5
 USE_PERL5=	configure

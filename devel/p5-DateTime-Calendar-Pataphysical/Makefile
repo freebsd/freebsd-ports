@@ -12,10 +12,9 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime>=0:devel/p5-DateTime \
-		p5-DateTime-Locale>=0:devel/p5-DateTime-Locale
-TEST_DEPENDS=	p5-Test-MockTime>=0:devel/p5-Test-MockTime
+BUILD_RUN_DEPENDS=	p5-DateTime-Locale>=0:devel/p5-DateTime-Locale \
+			p5-DateTime>=0:devel/p5-DateTime
+TEST_DEPENDS=		p5-Test-MockTime>=0:devel/p5-Test-MockTime
 
 USES=		perl5
 USE_PERL5=	configure

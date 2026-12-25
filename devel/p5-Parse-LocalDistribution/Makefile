@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/Parse-LocalDistribution
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	p5-ExtUtils-MakeMaker-CPANfile>=0.09:devel/p5-ExtUtils-MakeMaker-CPANfile \
-		${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Parse-PMFile>=0.37:devel/p5-Parse-PMFile
-TEST_DEPENDS=	p5-Test-UseAllModules>=0.10:devel/p5-Test-UseAllModules
+BUILD_RUN_DEPENDS=	p5-Parse-PMFile>=0.37:devel/p5-Parse-PMFile
+BUILD_DEPENDS=		p5-ExtUtils-MakeMaker-CPANfile>=0.09:devel/p5-ExtUtils-MakeMaker-CPANfile
+TEST_DEPENDS=		p5-Test-UseAllModules>=0.10:devel/p5-Test-UseAllModules
 
 USES=		perl5
 USE_PERL5=	configure

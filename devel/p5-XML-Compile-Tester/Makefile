@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/XML-Compile-Tester
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Log-Report>=0.17:devel/p5-Log-Report \
-		p5-Test-Deep>=0.095:devel/p5-Test-Deep
+BUILD_RUN_DEPENDS=	p5-Log-Report>=0.17:devel/p5-Log-Report \
+			p5-Test-Deep>=0.095:devel/p5-Test-Deep
 
 USES=		perl5
 USE_PERL5=	configure

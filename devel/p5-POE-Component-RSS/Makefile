@@ -14,7 +14,7 @@ LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-POE>=0:devel/p5-POE \
-		p5-XML-RSS>=0:textproc/p5-XML-RSS
+			p5-XML-RSS>=0:textproc/p5-XML-RSS
 
 USES=		perl5
 USE_PERL5=	configure

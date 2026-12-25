@@ -10,9 +10,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Moose-mounted police
 WWW=		https://metacpan.org/release/Moose-Policy
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Moose>=0:devel/p5-Moose
-TEST_DEPENDS=	p5-Test-Exception>=0:devel/p5-Test-Exception
+BUILD_RUN_DEPENDS=	p5-Moose>=0:devel/p5-Moose
+TEST_DEPENDS=		p5-Test-Exception>=0:devel/p5-Test-Exception
 
 USES=		perl5
 USE_PERL5=	configure

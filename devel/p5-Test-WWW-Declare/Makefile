@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/Test-WWW-Declare
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Test-WWW-Mechanize>=0:devel/p5-Test-WWW-Mechanize
+BUILD_RUN_DEPENDS=	p5-Test-WWW-Mechanize>=0:devel/p5-Test-WWW-Mechanize
 
 NO_ARCH=	yes
 USES=		perl5

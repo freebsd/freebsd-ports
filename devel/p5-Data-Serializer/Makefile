@@ -23,12 +23,12 @@ TEST_DEPENDS=	p5-Bencode>=0:converters/p5-Bencode \
 		p5-MD5>=0:security/p5-MD5 \
 		p5-PHP-Serialization>=0:devel/p5-PHP-Serialization \
 		p5-Test-Kwalitee>=0:devel/p5-Test-Kwalitee \
-		p5-Test-Pod>=0:devel/p5-Test-Pod \
 		p5-Test-Pod-Coverage>=0:devel/p5-Test-Pod-Coverage \
+		p5-Test-Pod>=0:devel/p5-Test-Pod \
 		p5-XML-Dumper>=0:textproc/p5-XML-Dumper \
 		p5-XML-Simple>=0:textproc/p5-XML-Simple \
-		p5-YAML>=0:textproc/p5-YAML \
-		p5-YAML-Syck>=0:textproc/p5-YAML-Syck
+		p5-YAML-Syck>=0:textproc/p5-YAML-Syck \
+		p5-YAML>=0:textproc/p5-YAML
 
 NO_ARCH=	yes
 USES=		perl5

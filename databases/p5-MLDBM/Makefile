@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/MLDBM
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-FreezeThaw>=0:devel/p5-FreezeThaw
+BUILD_RUN_DEPENDS=	p5-FreezeThaw>=0:devel/p5-FreezeThaw
 
 USES=		perl5
 USE_PERL5=	configure

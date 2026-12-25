@@ -13,12 +13,11 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Algorithm-Diff>=0:devel/p5-Algorithm-Diff \
-		p5-CPAN-DistnameInfo>=0:devel/p5-CPAN-DistnameInfo \
-		p5-Try-Tiny>=0:lang/p5-Try-Tiny \
-		p5-YAML>=0:textproc/p5-YAML \
-		p5-libwww>=0:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-Algorithm-Diff>=0:devel/p5-Algorithm-Diff \
+			p5-CPAN-DistnameInfo>=0:devel/p5-CPAN-DistnameInfo \
+			p5-libwww>=0:www/p5-libwww \
+			p5-Try-Tiny>=0:lang/p5-Try-Tiny \
+			p5-YAML>=0:textproc/p5-YAML
 
 USES=		perl5
 USE_PERL5=	modbuild

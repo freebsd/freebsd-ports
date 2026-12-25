@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/DateTime-Set
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime>=0.12:devel/p5-DateTime \
-		p5-Params-Validate>=0:devel/p5-Params-Validate \
-		p5-Set-Infinite>=0.59:devel/p5-Set-Infinite
+BUILD_RUN_DEPENDS=	p5-DateTime>=0.12:devel/p5-DateTime \
+			p5-Params-Validate>=0:devel/p5-Params-Validate \
+			p5-Set-Infinite>=0.59:devel/p5-Set-Infinite
 
 OPTIONS_DEFINE=	DOCS
 

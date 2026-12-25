@@ -8,11 +8,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for yet another messagepack streaming deserializer
 WWW=		https://metacpan.org/release/Data-MessagePack-Stream
 
-BUILD_DEPENDS=	p5-File-Which>=0:sysutils/p5-File-Which \
-		p5-Module-Build-XSUtil>=0:devel/p5-Module-Build-XSUtil \
-		${RUN_DEPENDS}
-LIB_DEPENDS=	libmsgpackc.so:devel/msgpack-c
-RUN_DEPENDS=	p5-Data-MessagePack>=0:devel/p5-Data-MessagePack
+BUILD_RUN_DEPENDS=	p5-Data-MessagePack>=0:devel/p5-Data-MessagePack
+BUILD_DEPENDS=		p5-File-Which>=0:sysutils/p5-File-Which \
+			p5-Module-Build-XSUtil>=0:devel/p5-Module-Build-XSUtil
+LIB_DEPENDS=		libmsgpackc.so:devel/msgpack-c
 
 USES=		localbase:ldflags perl5
 USE_PERL5=	modbuild

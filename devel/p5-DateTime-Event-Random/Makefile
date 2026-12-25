@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	DateTime extension for creating random datetimes
 WWW=		https://metacpan.org/release/DateTime-Event-Random
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime>=0:devel/p5-DateTime \
-		p5-DateTime-Set>=0:devel/p5-DateTime-Set
+BUILD_RUN_DEPENDS=	p5-DateTime-Set>=0:devel/p5-DateTime-Set \
+			p5-DateTime>=0:devel/p5-DateTime
 
 USES=		perl5
 USE_PERL5=	configure

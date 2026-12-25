@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Date-Calc-Iterator
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Date-Calc>=0:devel/p5-Date-Calc \
-		p5-Ref-Util>=0.202:devel/p5-Ref-Util
+BUILD_RUN_DEPENDS=	p5-Date-Calc>=0:devel/p5-Date-Calc \
+			p5-Ref-Util>=0.202:devel/p5-Ref-Util
 
 NO_ARCH=	yes
 USES=		perl5

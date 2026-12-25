@@ -12,9 +12,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Module-Runtime>=0:devel/p5-Module-Runtime \
-		p5-Software-License>=0.103005:misc/p5-Software-License
+BUILD_RUN_DEPENDS=	p5-Module-Runtime>=0:devel/p5-Module-Runtime \
+			p5-Software-License>=0.103005:misc/p5-Software-License
 
 USES=		perl5
 USE_PERL5=	configure

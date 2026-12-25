@@ -10,9 +10,8 @@ WWW=		https://metacpan.org/release/DBIx-Tree
 
 LICENSE=	ART20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DBI>=1.622:databases/p5-DBI
-TEST_DEPENDS=	p5-DBD-SQLite>=1.37:databases/p5-DBD-SQLite
+BUILD_RUN_DEPENDS=	p5-DBI>=1.622:databases/p5-DBI
+TEST_DEPENDS=		p5-DBD-SQLite>=1.37:databases/p5-DBD-SQLite
 
 USES=		perl5 tar:tgz
 USE_PERL5=	configure

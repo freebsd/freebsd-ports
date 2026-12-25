@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Getopt processing in a compact statement with long and short options
 WWW=		https://metacpan.org/release/Getopt-Compact
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Text-Table>=0:textproc/p5-Text-Table \
-		p5-Env-Path>=0:devel/p5-Env-Path
+BUILD_RUN_DEPENDS=	p5-Env-Path>=0:devel/p5-Env-Path \
+			p5-Text-Table>=0:textproc/p5-Text-Table
 
 USES=		perl5
 USE_PERL5=	configure

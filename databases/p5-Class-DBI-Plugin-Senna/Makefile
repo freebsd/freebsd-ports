@@ -10,7 +10,7 @@ COMMENT=	Add Instant Fulltext Search Capability With Senna to Class::DBI
 WWW=		https://metacpan.org/release/Class-DBI-Plugin-Senna
 
 BUILD_DEPENDS=	p5-Class-DBI>=0:databases/p5-Class-DBI \
-	p5-Senna>=0:textproc/p5-Senna
+		p5-Senna>=0:textproc/p5-Senna
 
 USES=		perl5
 USE_PERL5=	configure

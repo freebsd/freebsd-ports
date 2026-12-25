@@ -10,9 +10,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Test Runner for the Moose test suite
 WWW=		https://metacpan.org/release/Moose-Test
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Mouse>=0:devel/p5-Mouse \
-		p5-Path-Class>=0:devel/p5-Path-Class
+BUILD_RUN_DEPENDS=	p5-Mouse>=0:devel/p5-Mouse \
+			p5-Path-Class>=0:devel/p5-Path-Class
 
 USES=		perl5
 USE_PERL5=	configure

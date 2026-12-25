@@ -10,9 +10,8 @@ WWW=		https://metacpan.org/release/Config-Parser
 
 LICENSE=	GPLv3+
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Config-AST>=1.05:devel/p5-Config-AST \
-		p5-Text-Locus>=1.01:textproc/p5-Text-Locus
+BUILD_RUN_DEPENDS=	p5-Config-AST>=1.05:devel/p5-Config-AST \
+			p5-Text-Locus>=1.01:textproc/p5-Text-Locus
 
 USES=		perl5
 USE_PERL5=	configure

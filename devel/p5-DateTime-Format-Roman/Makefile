@@ -12,10 +12,9 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE_ART10=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime>=0.22:devel/p5-DateTime \
-		p5-Params-Validate>=0:devel/p5-Params-Validate \
-		p5-Roman>=0:math/p5-Roman
+BUILD_RUN_DEPENDS=	p5-DateTime>=0.22:devel/p5-DateTime \
+			p5-Params-Validate>=0:devel/p5-Params-Validate \
+			p5-Roman>=0:math/p5-Roman
 
 USES=		perl5
 USE_PERL5=	configure

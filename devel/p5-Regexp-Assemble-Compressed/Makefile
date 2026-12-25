@@ -9,9 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension to compress Regular Expression
 WWW=		https://metacpan.org/release/Regexp-Assemble-Compressed
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-Regexp-Assemble>0:devel/p5-Regexp-Assemble
+BUILD_RUN_DEPENDS=	p5-Regexp-Assemble>0:devel/p5-Regexp-Assemble
 
 USES=		perl5
 USE_PERL5=	configure

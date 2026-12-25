@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/DBD-Sybase
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-BUILD_DEPENDS+=	freetds>=1.3.10:databases/freetds
-LIB_DEPENDS=	libct.so:databases/freetds
-RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI
+BUILD_RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI
+BUILD_DEPENDS=		freetds>=1.3.10:databases/freetds
+LIB_DEPENDS=		libct.so:databases/freetds
 
 USES=		gettext perl5
 USE_PERL5=	configure
@@ -22,7 +21,8 @@ USE_PERL5=	configure
 CONFIGURE_ENV=	SYBASE=${LOCALBASE}
 
 .if defined(BATCH)
-CONFIGURE_ARGS=	< /dev/null
+CONFIGURE_ARGS=	/dev/null \
+		<
 .endif
 
 post-install:

@@ -12,15 +12,14 @@ WWW=		https://metacpan.org/release/DateTime-Format-Strptime
 LICENSE=	ART20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime>=1:devel/p5-DateTime \
-		p5-DateTime-Locale>=1.30:devel/p5-DateTime-Locale \
-		p5-DateTime-TimeZone>=2.09:devel/p5-DateTime-TimeZone \
-		p5-Params-ValidationCompiler>=0:devel/p5-Params-ValidationCompiler \
-		p5-Specio>=0.33:devel/p5-Specio \
-		p5-Try-Tiny>=0:lang/p5-Try-Tiny
-TEST_DEPENDS=	p5-Test-Fatal>=0:devel/p5-Test-Fatal \
-		p5-Test-Warnings>=0:devel/p5-Test-Warnings
+BUILD_RUN_DEPENDS=	p5-DateTime-Locale>=1.30:devel/p5-DateTime-Locale \
+			p5-DateTime-TimeZone>=2.09:devel/p5-DateTime-TimeZone \
+			p5-DateTime>=1:devel/p5-DateTime \
+			p5-Params-ValidationCompiler>=0:devel/p5-Params-ValidationCompiler \
+			p5-Specio>=0.33:devel/p5-Specio \
+			p5-Try-Tiny>=0:lang/p5-Try-Tiny
+TEST_DEPENDS=		p5-Test-Fatal>=0:devel/p5-Test-Fatal \
+			p5-Test-Warnings>=0:devel/p5-Test-Warnings
 
 USES=		perl5
 USE_PERL5=	configure

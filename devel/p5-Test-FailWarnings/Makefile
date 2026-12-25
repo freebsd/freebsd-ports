@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Test-FailWarnings
 
 LICENSE=	APACHE20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Capture-Tiny>=0.21:devel/p5-Capture-Tiny
+BUILD_RUN_DEPENDS=	p5-Capture-Tiny>=0.21:devel/p5-Capture-Tiny
 
 USES=		perl5
 USE_PERL5=	configure

@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/DBD-ODBC
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-LIB_DEPENDS=	libodbc.so:databases/unixODBC
-RUN_DEPENDS=	p5-DBI>=1.609:databases/p5-DBI
-TEST_DEPENDS=	p5-Test-Output>=1.031:devel/p5-Test-Output
+BUILD_RUN_DEPENDS=	p5-DBI>=1.609:databases/p5-DBI
+LIB_DEPENDS=		libodbc.so:databases/unixODBC
+TEST_DEPENDS=		p5-Test-Output>=1.031:devel/p5-Test-Output
 
 OPTIONS_DEFINE=	DOCS
 
@@ -23,7 +22,8 @@ PORTSCOUT=	limit:^[0-9\.]*$$
 USES=		perl5
 USE_PERL5=	configure
 
-CONFIGURE_ARGS=	-o ${LOCALBASE}
+CONFIGURE_ARGS=	${LOCALBASE} \
+		-o
 
 PORTDOCS=	Changes README README.adabas README.informix
 

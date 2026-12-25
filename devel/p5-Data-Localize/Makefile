@@ -11,13 +11,11 @@ WWW=		https://metacpan.org/release/Data-Localize
 
 LICENSE=	MIT
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-Moo>=1.000008:devel/p5-Moo \
-	p5-MooX-Types-MooseLike>0:devel/p5-MooX-Types-MooseLike \
-	p5-Log-Minimal>=0.14:devel/p5-Log-Minimal
+BUILD_RUN_DEPENDS=	p5-Log-Minimal>=0.14:devel/p5-Log-Minimal \
+			p5-Moo>=1.000008:devel/p5-Moo \
+			p5-MooX-Types-MooseLike>0:devel/p5-MooX-Types-MooseLike
 
-USES=	perl5
+USES=		perl5
 USE_PERL5=	modbuildtiny
 NO_ARCH=	YES
 

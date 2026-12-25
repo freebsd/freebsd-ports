@@ -12,12 +12,11 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Guard>=0:devel/p5-Guard
+BUILD_RUN_DEPENDS=	p5-Guard>=0:devel/p5-Guard
 
 NO_ARCH=	yes
 
-USES=	perl5
+USES=		perl5
 USE_PERL5=	configure
 
 .include <bsd.port.mk>

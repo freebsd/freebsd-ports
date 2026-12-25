@@ -14,8 +14,7 @@ WWW=		https://metacpan.org/release/Date-Piece
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Date-Simple>=3.03:devel/p5-Date-Simple
+BUILD_RUN_DEPENDS=	p5-Date-Simple>=3.03:devel/p5-Date-Simple
 
 NO_ARCH=	yes
 USES=		perl5

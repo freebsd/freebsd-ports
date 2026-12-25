@@ -13,9 +13,8 @@ WWW=		https://metacpan.org/release/TCAINE/POE-Component-RRDTool-0.18
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	rrdtool:databases/rrdtool \
-		p5-POE>=0:devel/p5-POE
+BUILD_RUN_DEPENDS=	p5-POE>=0:devel/p5-POE \
+			rrdtool:databases/rrdtool
 
 USES=		perl5
 USE_PERL5=	configure

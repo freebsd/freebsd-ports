@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Test CGI applications with Test::WWW::Mechanize
 WWW=		https://metacpan.org/release/Test-WWW-Mechanize-CGI
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-WWW-Mechanize-CGI>=0.2:www/p5-WWW-Mechanize-CGI \
-		p5-Test-WWW-Mechanize>=0:devel/p5-Test-WWW-Mechanize
+BUILD_RUN_DEPENDS=	p5-Test-WWW-Mechanize>=0:devel/p5-Test-WWW-Mechanize \
+			p5-WWW-Mechanize-CGI>=0.2:www/p5-WWW-Mechanize-CGI
 
 USES=		perl5
 USE_PERL5=	configure

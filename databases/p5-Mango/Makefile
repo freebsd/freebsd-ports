@@ -13,8 +13,7 @@ WWW=		https://metacpan.org/release/Mango
 LICENSE=	ART20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Mojolicious>=5.40:www/p5-Mojolicious
+BUILD_RUN_DEPENDS=	p5-Mojolicious>=5.40:www/p5-Mojolicious
 
 USES=		perl5
 USE_PERL5=	configure

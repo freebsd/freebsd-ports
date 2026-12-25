@@ -10,10 +10,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Object-oriented interface to CVS command
 WWW=		https://metacpan.org/release/Cvs
 
-RUN_DEPENDS=	p5-IO-Tty>=0:devel/p5-IO-Tty \
-		p5-Class-Accessor>=0:devel/p5-Class-Accessor \
-		p5-IPC-Run>=0:devel/p5-IPC-Run
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-Class-Accessor>=0:devel/p5-Class-Accessor \
+			p5-IO-Tty>=0:devel/p5-IO-Tty \
+			p5-IPC-Run>=0:devel/p5-IPC-Run
 
 USES=		perl5
 USE_PERL5=	configure

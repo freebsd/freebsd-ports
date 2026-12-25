@@ -10,9 +10,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Produce Perl code from a tree
 WWW=		https://metacpan.org/release/Code-Perl
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-MethodMaker>=0:devel/p5-Class-MethodMaker
-TEST_DEPENDS=	p5-Test-Deep>=0:devel/p5-Test-Deep
+BUILD_RUN_DEPENDS=	p5-Class-MethodMaker>=0:devel/p5-Class-MethodMaker
+TEST_DEPENDS=		p5-Test-Deep>=0:devel/p5-Test-Deep
 
 USES=		perl5
 USE_PERL5=	configure

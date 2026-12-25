@@ -13,9 +13,8 @@ WWW=		https://metacpan.org/release/Rose-DateTime
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime>=0:devel/p5-DateTime \
-		p5-Rose-Object>=0.82:devel/p5-Rose-Object
+BUILD_RUN_DEPENDS=	p5-DateTime>=0:devel/p5-DateTime \
+			p5-Rose-Object>=0.82:devel/p5-Rose-Object
 
 USES=		perl5
 USE_PERL5=	configure

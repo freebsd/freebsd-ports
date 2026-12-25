@@ -9,11 +9,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Metabase Facts
 WWW=		https://metacpan.org/release/Metabase-Fact
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-JSON>=2.0:converters/p5-JSON \
-		p5-Data-GUID>=0:devel/p5-Data-GUID \
-		p5-Test-Exception>=0:devel/p5-Test-Exception \
-		p5-CPAN-DistnameInfo>0:devel/p5-CPAN-DistnameInfo
+BUILD_RUN_DEPENDS=	p5-CPAN-DistnameInfo>0:devel/p5-CPAN-DistnameInfo \
+			p5-Data-GUID>=0:devel/p5-Data-GUID \
+			p5-JSON>=2.0:converters/p5-JSON \
+			p5-Test-Exception>=0:devel/p5-Test-Exception
 
 USES=		perl5
 USE_PERL5=	configure

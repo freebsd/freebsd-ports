@@ -11,7 +11,7 @@ WWW=		https://metacpan.org/release/ExtUtils-PkgConfig
 LICENSE=	LGPL3
 
 NO_ARCH=	yes
-USES=		pkgconfig:both perl5
+USES=		perl5 pkgconfig:both
 USE_PERL5=	configure
 
 .include <bsd.port.mk>

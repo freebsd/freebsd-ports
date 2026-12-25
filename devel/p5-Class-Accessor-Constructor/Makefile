@@ -9,12 +9,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for constructor generator
 WWW=		https://metacpan.org/release/Class-Accessor-Constructor
 
-RUN_DEPENDS=	\
-	p5-Class-Accessor>0:devel/p5-Class-Accessor \
-	p5-Class-Accessor-Complex>0:devel/p5-Class-Accessor-Complex \
-	p5-Class-Accessor-Installer>=1.100880:devel/p5-Class-Accessor-Installer \
-	p5-Data-Inherited>0:devel/p5-Data-Inherited
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-Class-Accessor-Complex>0:devel/p5-Class-Accessor-Complex \
+			p5-Class-Accessor-Installer>=1.100880:devel/p5-Class-Accessor-Installer \
+			p5-Class-Accessor>0:devel/p5-Class-Accessor \
+			p5-Data-Inherited>0:devel/p5-Data-Inherited
 
 USES=		perl5
 USE_PERL5=	configure

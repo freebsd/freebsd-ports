@@ -12,11 +12,10 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	p5-ExtUtils-MakeMaker-CPANfile>=0.09:devel/p5-ExtUtils-MakeMaker-CPANfile \
-		${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Try-Tiny>=0:lang/p5-Try-Tiny
-TEST_DEPENDS=	p5-Test-Fatal>=0:devel/p5-Test-Fatal \
-		p5-Test-Needs>=0:devel/p5-Test-Needs
+BUILD_RUN_DEPENDS=	p5-Try-Tiny>=0:lang/p5-Try-Tiny
+BUILD_DEPENDS=		p5-ExtUtils-MakeMaker-CPANfile>=0.09:devel/p5-ExtUtils-MakeMaker-CPANfile
+TEST_DEPENDS=		p5-Test-Fatal>=0:devel/p5-Test-Fatal \
+			p5-Test-Needs>=0:devel/p5-Test-Needs
 
 USES=		perl5
 USE_PERL5=	configure

@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/namespace-clean
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-B-Hooks-EndOfScope>=0.12:devel/p5-B-Hooks-EndOfScope \
-		p5-Package-Stash>=0.23:devel/p5-Package-Stash
+BUILD_RUN_DEPENDS=	p5-B-Hooks-EndOfScope>=0.12:devel/p5-B-Hooks-EndOfScope \
+			p5-Package-Stash>=0.23:devel/p5-Package-Stash
 
 USES=		perl5
 USE_PERL5=	configure

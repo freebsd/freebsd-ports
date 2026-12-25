@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Devel-GlobalDestruction
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Sub-Exporter-Progressive>=0.001011:devel/p5-Sub-Exporter-Progressive
+BUILD_RUN_DEPENDS=	p5-Sub-Exporter-Progressive>=0.001011:devel/p5-Sub-Exporter-Progressive
 
 USES=		perl5
 USE_PERL5=	configure

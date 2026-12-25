@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Compare XML in perl tests
 WWW=		https://metacpan.org/release/Test-XML
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-XML-SemanticDiff>=0:textproc/p5-XML-SemanticDiff \
-		p5-XML-Parser>=0:textproc/p5-XML-Parser
+BUILD_RUN_DEPENDS=	p5-XML-Parser>=0:textproc/p5-XML-Parser \
+			p5-XML-SemanticDiff>=0:textproc/p5-XML-SemanticDiff
 
 USES=		perl5
 USE_PERL5=	configure

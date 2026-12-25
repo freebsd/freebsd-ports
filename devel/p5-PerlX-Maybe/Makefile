@@ -20,7 +20,6 @@ NO_ARCH=	yes
 
 OPTIONS_DEFINE=	XS
 
-XS_BUILD_DEPENDS=	p5-PerlX-Maybe-XS>=0:devel/p5-PerlX-Maybe-XS
-XS_RUN_DEPENDS=		p5-PerlX-Maybe-XS>=0:devel/p5-PerlX-Maybe-XS
+XS_BUILD_RUN_DEPENDS=	p5-PerlX-Maybe-XS>=0:devel/p5-PerlX-Maybe-XS
 
 .include <bsd.port.mk>

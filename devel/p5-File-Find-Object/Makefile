@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/File-Find-Object
 LICENSE=	ART20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-XSAccessor>=0:devel/p5-Class-XSAccessor
+BUILD_RUN_DEPENDS=	p5-Class-XSAccessor>=0:devel/p5-Class-XSAccessor
 
 NO_ARCH=	yes
 USES=		perl5

@@ -12,8 +12,7 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENCE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Log-Dispatch>=1.16:devel/p5-Log-Dispatch
+BUILD_RUN_DEPENDS=	p5-Log-Dispatch>=1.16:devel/p5-Log-Dispatch
 
 USES=		perl5
 USE_PERL5=	configure

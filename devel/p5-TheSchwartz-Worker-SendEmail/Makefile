@@ -10,9 +10,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	TheSchwartz Worker Task to Send Email
 WWW=		https://metacpan.org/release/TheSchwartz-Worker-SendEmail
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-TheSchwartz>=1.10:devel/p5-TheSchwartz \
-		p5-Net-DNS>=0.66_1:dns/p5-Net-DNS
+BUILD_RUN_DEPENDS=	p5-Net-DNS>=0.66_1:dns/p5-Net-DNS \
+			p5-TheSchwartz>=1.10:devel/p5-TheSchwartz
 
 USES=		perl5
 USE_PERL5=	configure

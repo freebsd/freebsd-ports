@@ -13,8 +13,7 @@ WWW=		https://metacpan.org/release/RPSL-Parser
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Accessor>=0.31:devel/p5-Class-Accessor
+BUILD_RUN_DEPENDS=	p5-Class-Accessor>=0.31:devel/p5-Class-Accessor
 
 PORTSCOUT=	skipv:0.039001,0.039_001,0.19,0.28,0.29,0.32,0.38,0.39
 

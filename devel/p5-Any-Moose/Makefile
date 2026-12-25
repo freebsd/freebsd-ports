@@ -18,21 +18,12 @@ USES=		perl5
 USE_PERL5=	configure
 NO_ARCH=	YES
 
-OPTIONS_DEFINE=	MOOSE MOUSE
+OPTIONS_DEFINE=		MOOSE MOUSE
 OPTIONS_DEFAULT=	MOUSE
-MOOSE_DESC=	Use Moose
-MOUSE_DESC=	Use Mouse
+MOOSE_DESC=		Use Moose
+MOUSE_DESC=		Use Mouse
 
-.include <bsd.port.options.mk>
-
-.if ${PORT_OPTIONS:MMOOSE}
-BUILD_DEPENDS+=	p5-Moose>0:devel/p5-Moose
-RUN_DEPENDS+=	p5-Moose>0:devel/p5-Moose
-.endif
-
-.if ${PORT_OPTIONS:MMOUSE}
-BUILD_DEPENDS+=	p5-Mouse>=0.40:devel/p5-Mouse
-RUN_DEPENDS+=	p5-Mouse>=0.40:devel/p5-Mouse
-.endif
+MOOSE_BUILD_RUN_DEPENDS=	p5-Moose>0:devel/p5-Moose
+MOUSE_BUILD_RUN_DEPENDS=	p5-Mouse>=0.40:devel/p5-Mouse
 
 .include <bsd.port.mk>

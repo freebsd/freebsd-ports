@@ -11,13 +11,12 @@ WWW=		https://metacpan.org/release/Perl-Metrics-Simple
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-PPI>=1.113:textproc/p5-PPI \
-		p5-Readonly>=1.03:devel/p5-Readonly \
-		p5-Statistics-Basic>=0:math/p5-Statistics-Basic
-TEST_DEPENDS=	p5-Test-Compile>=0:devel/p5-Test-Compile \
-		p5-Test-Pod-Coverage>=1.04:devel/p5-Test-Pod-Coverage \
-		p5-Test-Pod>=1.00:devel/p5-Test-Pod
+BUILD_RUN_DEPENDS=	p5-PPI>=1.113:textproc/p5-PPI \
+			p5-Readonly>=1.03:devel/p5-Readonly \
+			p5-Statistics-Basic>=0:math/p5-Statistics-Basic
+TEST_DEPENDS=		p5-Test-Compile>=0:devel/p5-Test-Compile \
+			p5-Test-Pod-Coverage>=1.04:devel/p5-Test-Pod-Coverage \
+			p5-Test-Pod>=1.00:devel/p5-Test-Pod
 
 USES=		perl5
 USE_PERL5=	configure

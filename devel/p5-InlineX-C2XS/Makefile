@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/InlineX-C2XS
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Inline-C>=0.54:devel/p5-Inline-C
-TEST_DEPENDS=	p5-Test-Warn>=0.24:devel/p5-Test-Warn
+BUILD_RUN_DEPENDS=	p5-Inline-C>=0.54:devel/p5-Inline-C
+TEST_DEPENDS=		p5-Test-Warn>=0.24:devel/p5-Test-Warn
 
 USES=		perl5
 USE_PERL5=	configure

@@ -13,10 +13,9 @@ WWW=		https://metacpan.org/release/autobox
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Scope-Guard>=0.20:devel/p5-Scope-Guard
-TEST_DEPENDS=	p5-Test-Fatal>=0.017:devel/p5-Test-Fatal \
-		p5-IPC-System-Simple>=1.30:devel/p5-IPC-System-Simple
+BUILD_RUN_DEPENDS=	p5-Scope-Guard>=0.20:devel/p5-Scope-Guard
+TEST_DEPENDS=		p5-IPC-System-Simple>=1.30:devel/p5-IPC-System-Simple \
+			p5-Test-Fatal>=0.017:devel/p5-Test-Fatal
 
 USES=		perl5
 USE_PERL5=	configure

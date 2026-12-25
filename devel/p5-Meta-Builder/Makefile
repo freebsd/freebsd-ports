@@ -12,8 +12,8 @@ WWW=		https://metacpan.org/release/Meta-Builder
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-TEST_DEPENDS=	p5-Test-Exception>=0:devel/p5-Test-Exception \
-		p5-Fennec-Lite>=0:devel/p5-Fennec-Lite
+TEST_DEPENDS=	p5-Fennec-Lite>=0:devel/p5-Fennec-Lite \
+		p5-Test-Exception>=0:devel/p5-Test-Exception
 
 USES=		perl5
 USE_PERL5=	modbuild

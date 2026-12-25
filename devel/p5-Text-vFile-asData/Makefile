@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/Text-vFile-asData
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Accessor-Chained>0:devel/p5-Class-Accessor-Chained
+BUILD_RUN_DEPENDS=	p5-Class-Accessor-Chained>0:devel/p5-Class-Accessor-Chained
 
 USES=		perl5
 USE_PERL5=	configure

@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Time-Piece-Range
 
 LICENSE=	GPLv2+
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Date-Range>=0:devel/p5-Date-Range
+BUILD_RUN_DEPENDS=	p5-Date-Range>=0:devel/p5-Date-Range
 
 NO_ARCH=	yes
 USES=		perl5

@@ -11,9 +11,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Resource pool wrapper for DBI Perl module
 WWW=		https://metacpan.org/release/ResourcePool-Resource-DBI
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-ResourcePool>=0:devel/p5-ResourcePool \
-		p5-DBI>=0:databases/p5-DBI
+BUILD_RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI \
+			p5-ResourcePool>=0:devel/p5-ResourcePool
 
 USES=		perl5
 USE_PERL5=	configure

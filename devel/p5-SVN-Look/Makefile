@@ -13,13 +13,12 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-List-MoreUtils>=0:lang/p5-List-MoreUtils \
-		p5-XML-Simple>=0:textproc/p5-XML-Simple
+BUILD_RUN_DEPENDS=	p5-List-MoreUtils>=0:lang/p5-List-MoreUtils \
+			p5-XML-Simple>=0:textproc/p5-XML-Simple
 .if ${WITH_SUBVERSION_VER:U} == LTS
-RUN_DEPENDS+=	subversion-lts>0:devel/subversion-lts
+BUILD_RUN_DEPENDS+=	subversion-lts>0:devel/subversion-lts
 .else
-RUN_DEPENDS+=	subversion>0:devel/subversion
+BUILD_RUN_DEPENDS+=	subversion>0:devel/subversion
 .endif
 
 USES=		perl5

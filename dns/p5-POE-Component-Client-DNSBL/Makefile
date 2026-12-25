@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl POE component that provides non-blocking DNSBL lookups
 WWW=		https://metacpan.org/release/POE-Component-Client-DNSBL
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-POE>=1.004:devel/p5-POE \
-		p5-Net-IP-Minimal>=0:net/p5-Net-IP-Minimal \
-		p5-POE-Component-Client-DNS>=0:dns/p5-POE-Component-Client-DNS
+BUILD_RUN_DEPENDS=	p5-Net-IP-Minimal>=0:net/p5-Net-IP-Minimal \
+			p5-POE-Component-Client-DNS>=0:dns/p5-POE-Component-Client-DNS \
+			p5-POE>=1.004:devel/p5-POE
 
 USES=		perl5
 USE_PERL5=	configure

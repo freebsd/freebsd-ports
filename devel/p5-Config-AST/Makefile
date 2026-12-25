@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Config-AST
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Clone>=0:devel/p5-Clone \
-		p5-Text-Locus>=1.01:textproc/p5-Text-Locus
+BUILD_RUN_DEPENDS=	p5-Clone>=0:devel/p5-Clone \
+			p5-Text-Locus>=1.01:textproc/p5-Text-Locus
 
 USES=		perl5
 USE_PERL5=	configure

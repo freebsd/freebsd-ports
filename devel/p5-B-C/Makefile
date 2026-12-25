@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/B-C
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-B-Flags>=0.15:devel/p5-B-Flags \
-		p5-Opcodes>=0:devel/p5-Opcodes \
-		p5-IPC-Run>=0:devel/p5-IPC-Run
+BUILD_RUN_DEPENDS=	p5-B-Flags>=0.15:devel/p5-B-Flags \
+			p5-IPC-Run>=0:devel/p5-IPC-Run \
+			p5-Opcodes>=0:devel/p5-Opcodes
 
 PORTSCOUT=	limit:^[0-9\.]*$$
 

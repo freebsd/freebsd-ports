@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Keeps track of file creation times
 WWW=		https://metacpan.org/release/File-CreationTime
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-File-Attributes>=0:devel/p5-File-Attributes
+BUILD_RUN_DEPENDS=	p5-File-Attributes>=0:devel/p5-File-Attributes
 
 USES=		perl5
 USE_PERL5=	configure

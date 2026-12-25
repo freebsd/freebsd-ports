@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/Carp-Clan-Share
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Carp-Clan>=0:devel/p5-Carp-Clan
+BUILD_RUN_DEPENDS=	p5-Carp-Clan>=0:devel/p5-Carp-Clan
 
 USES=		perl5
 USE_PERL5=	configure

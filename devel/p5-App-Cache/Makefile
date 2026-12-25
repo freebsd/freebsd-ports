@@ -12,12 +12,11 @@ WWW=		https://metacpan.org/release/App-Cache
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Accessor-Chained>=0:devel/p5-Class-Accessor-Chained \
-		p5-File-Find-Rule>=0:devel/p5-File-Find-Rule \
-		p5-File-HomeDir>=0:devel/p5-File-HomeDir \
-		p5-Path-Class>=0:devel/p5-Path-Class \
-		p5-libwww>=0:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-Class-Accessor-Chained>=0:devel/p5-Class-Accessor-Chained \
+			p5-File-Find-Rule>=0:devel/p5-File-Find-Rule \
+			p5-File-HomeDir>=0:devel/p5-File-HomeDir \
+			p5-libwww>=0:www/p5-libwww \
+			p5-Path-Class>=0:devel/p5-Path-Class
 
 USES=		perl5
 USE_PERL5=	configure

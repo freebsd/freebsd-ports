@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Split-terminal user interface
 WWW=		https://metacpan.org/release/Term-Visual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-POE>=0:devel/p5-POE \
-		p5-Curses>=0:devel/p5-Curses
+BUILD_RUN_DEPENDS=	p5-Curses>=0:devel/p5-Curses \
+			p5-POE>=0:devel/p5-POE
 
 USES=		perl5
 USE_PERL5=	configure

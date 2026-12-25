@@ -9,12 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Seamlessly integrate Net::DBus into AnyEvent
 WWW=		https://metacpan.org/release/AnyEvent-DBus
 
-BUILD_DEPENDS=	p5-AnyEvent>=5:devel/p5-AnyEvent \
-		p5-Net-DBus>=0.33:devel/p5-Net-DBus \
-		p5-common-sense>=3.2:devel/p5-common-sense
-RUN_DEPENDS=	p5-AnyEvent>=5:devel/p5-AnyEvent \
-		p5-Net-DBus>=0.33:devel/p5-Net-DBus \
-		p5-common-sense>=3.2:devel/p5-common-sense
+BUILD_RUN_DEPENDS=	p5-AnyEvent>=5:devel/p5-AnyEvent \
+			p5-common-sense>=3.2:devel/p5-common-sense \
+			p5-Net-DBus>=0.33:devel/p5-Net-DBus
 
 USES=		perl5
 USE_PERL5=	configure

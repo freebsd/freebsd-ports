@@ -13,8 +13,7 @@ LICENSE_COMB=	dual
 LICENSE_FILE_ART10=	${WRKSRC}/ARTISTIC-1.0
 LICENSE_FILE_GPLv1+ =	${WRKSRC}/GPL-1
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Capture-Tiny>=0:devel/p5-Capture-Tiny
+BUILD_RUN_DEPENDS=	p5-Capture-Tiny>=0:devel/p5-Capture-Tiny
 
 USES=		perl5
 USE_PERL5=	configure

@@ -9,11 +9,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Extra sweet features for Class::DBI
 WWW=		https://metacpan.org/release/Class-DBI-Sweet
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-DBI>=3.0.12:databases/p5-Class-DBI \
-		p5-DBI>=0:databases/p5-DBI \
-		p5-Data-Page>=0:databases/p5-Data-Page \
-		p5-SQL-Abstract>=1.55:databases/p5-SQL-Abstract
+BUILD_RUN_DEPENDS=	p5-Class-DBI>=3.0.12:databases/p5-Class-DBI \
+			p5-Data-Page>=0:databases/p5-Data-Page \
+			p5-DBI>=0:databases/p5-DBI \
+			p5-SQL-Abstract>=1.55:databases/p5-SQL-Abstract
 
 USES=		perl5
 USE_PERL5=	modbuild

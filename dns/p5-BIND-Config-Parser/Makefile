@@ -10,8 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Parse BIND Config files
 WWW=		https://metacpan.org/release/BIND-Config-Parser
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Parse-RecDescent>=0:devel/p5-Parse-RecDescent
+BUILD_RUN_DEPENDS=	p5-Parse-RecDescent>=0:devel/p5-Parse-RecDescent
 
 USES=		perl5
 USE_PERL5=	configure

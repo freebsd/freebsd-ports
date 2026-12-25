@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Work with a range of dates in Perl
 WWW=		https://metacpan.org/release/Date-Range
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Date-Simple>=0.03:devel/p5-Date-Simple
+BUILD_RUN_DEPENDS=	p5-Date-Simple>=0.03:devel/p5-Date-Simple
 
 USES=		perl5
 USE_PERL5=	configure

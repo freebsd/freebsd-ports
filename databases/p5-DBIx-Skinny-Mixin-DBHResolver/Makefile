@@ -9,10 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension of DBIx::DBHResolver mixin for DBIx::Skinny
 WWW=		https://metacpan.org/release/DBIx-Skinny-Mixin-DBHResolver
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-DBIx-DBHResolver>0:databases/p5-DBIx-DBHResolver \
-	p5-DBIx-Skinny>0:databases/p5-DBIx-Skinny
+BUILD_RUN_DEPENDS=	p5-DBIx-DBHResolver>0:databases/p5-DBIx-DBHResolver \
+			p5-DBIx-Skinny>0:databases/p5-DBIx-Skinny
 
 USES=		perl5
 USE_PERL5=	configure

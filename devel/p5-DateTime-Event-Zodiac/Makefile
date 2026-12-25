@@ -9,11 +9,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Return zodiac for a given date
 WWW=		https://metacpan.org/release/DateTime-Event-Zodiac
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime>=0:devel/p5-DateTime \
-		p5-DateTime-Astro>=0:devel/p5-DateTime-Astro
-TEST_DEPENDS=	p5-Test-Pod>=0:devel/p5-Test-Pod \
-		p5-Test-Pod-Coverage>=0:devel/p5-Test-Pod-Coverage
+BUILD_RUN_DEPENDS=	p5-DateTime-Astro>=0:devel/p5-DateTime-Astro \
+			p5-DateTime>=0:devel/p5-DateTime
+TEST_DEPENDS=		p5-Test-Pod-Coverage>=0:devel/p5-Test-Pod-Coverage \
+			p5-Test-Pod>=0:devel/p5-Test-Pod
 
 USES=		perl5
 USE_PERL5=	configure

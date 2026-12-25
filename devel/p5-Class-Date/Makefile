@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Class-Date
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-TimeDate>0:devel/p5-TimeDate
-TEST_DEPENDS=	p5-Test-Warnings>0:devel/p5-Test-Warnings
+BUILD_RUN_DEPENDS=	p5-TimeDate>0:devel/p5-TimeDate
+TEST_DEPENDS=		p5-Test-Warnings>0:devel/p5-Test-Warnings
 
 NO_ARCH=	yes
 USES=		perl5

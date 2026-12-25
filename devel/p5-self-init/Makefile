@@ -10,8 +10,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Invoke package init methods at compile time
 WWW=		https://metacpan.org/release/self-init
 
-TEST_DEPENDS=	p5-Test-NoWarnings>=0:devel/p5-Test-NoWarnings \
-		p5-ex-lib>=0:devel/p5-ex-lib
+TEST_DEPENDS=	p5-ex-lib>=0:devel/p5-ex-lib \
+		p5-Test-NoWarnings>=0:devel/p5-Test-NoWarnings
 
 USES=		perl5
 USE_PERL5=	configure

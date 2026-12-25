@@ -13,8 +13,7 @@ WWW=		https://metacpan.org/release/Class-Std-Fast
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Std>=0.0.8:devel/p5-Class-Std
+BUILD_RUN_DEPENDS=	p5-Class-Std>=0.0.8:devel/p5-Class-Std
 
 USES=		perl5
 USE_PERL5=	configure

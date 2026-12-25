@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Class-Tiny-Chained
 LICENSE=	ART20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Tiny>0:devel/p5-Class-Tiny
+BUILD_RUN_DEPENDS=	p5-Class-Tiny>0:devel/p5-Class-Tiny
 
 USES=		perl5
 USE_PERL5=	configure

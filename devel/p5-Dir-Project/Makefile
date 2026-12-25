@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Project Environment determination
 WWW=		https://metacpan.org/release/Dir-Project
 
-LICENSE=	LGPL3 ART20
+LICENSE=	ART20 LGPL3
 LICENSE_COMB=	dual
 
 NO_ARCH=	yes

@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Test-Warn
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Sub-Uplevel>=0.12:devel/p5-Sub-Uplevel
+BUILD_RUN_DEPENDS=	p5-Sub-Uplevel>=0.12:devel/p5-Sub-Uplevel
 
 USES=		perl5
 USE_PERL5=	configure

@@ -9,13 +9,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Client that submits to Metabase servers
 WWW=		https://metacpan.org/release/Metabase-Client-Simple
 
-BUILD_DEPENDS=	p5-JSON>=0:converters/p5-JSON \
-		p5-libwww>=0:www/p5-libwww \
-		p5-Metabase-Fact>0:devel/p5-Metabase-Fact
-RUN_DEPENDS=	p5-JSON>=0:converters/p5-JSON \
-		p5-libwww>=0:www/p5-libwww \
-		p5-Metabase-Fact>0:devel/p5-Metabase-Fact \
-		p5-Crypt-SSLeay>0:security/p5-Crypt-SSLeay
+BUILD_RUN_DEPENDS=	p5-JSON>=0:converters/p5-JSON \
+			p5-libwww>=0:www/p5-libwww \
+			p5-Metabase-Fact>0:devel/p5-Metabase-Fact
+RUN_DEPENDS=		p5-Crypt-SSLeay>0:security/p5-Crypt-SSLeay
 
 USES=		perl5
 USE_PERL5=	configure

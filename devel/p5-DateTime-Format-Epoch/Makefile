@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/pod/DateTime::Format::Epoch
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime>=0.31:devel/p5-DateTime \
-		p5-Params-Validate>=0:devel/p5-Params-Validate
+BUILD_RUN_DEPENDS=	p5-DateTime>=0.31:devel/p5-DateTime \
+			p5-Params-Validate>=0:devel/p5-Params-Validate
 
 PORTSCOUT=	skipv:0.801
 

@@ -12,16 +12,15 @@ WWW=		https://metacpan.org/release/Shell-Config-Generate
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Shell-Guess>=0.09:devel/p5-Shell-Guess \
-		p5-Test-Simple>=1.302200:devel/p5-Test-Simple
+BUILD_RUN_DEPENDS=	p5-Shell-Guess>=0.09:devel/p5-Shell-Guess \
+			p5-Test-Simple>=1.302200:devel/p5-Test-Simple
 
 USES=		perl5
 USE_PERL5=	configure
 
 NO_ARCH=	yes
 
-PLIST_FILES=	${SITE_PERL_REL}/Shell/Config/Generate.pm \
-		${SITE_MAN3_REL}/Shell::Config::Generate.3.gz
+PLIST_FILES=	${SITE_MAN3_REL}/Shell::Config::Generate.3.gz \
+		${SITE_PERL_REL}/Shell/Config/Generate.pm
 
 .include <bsd.port.mk>

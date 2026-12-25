@@ -10,11 +10,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for pluggable Perl Code Metrics System
 WWW=		https://metacpan.org/release/Perl-Metrics-Lite
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-PPI>=1.205:textproc/p5-PPI \
-	p5-Readonly>=1.03:devel/p5-Readonly \
-	p5-Text-ASCIITable>0:textproc/p5-Text-ASCIITable
+BUILD_RUN_DEPENDS=	p5-PPI>=1.205:textproc/p5-PPI \
+			p5-Readonly>=1.03:devel/p5-Readonly \
+			p5-Text-ASCIITable>0:textproc/p5-Text-ASCIITable
 
 USES=		perl5
 USE_PERL5=	configure

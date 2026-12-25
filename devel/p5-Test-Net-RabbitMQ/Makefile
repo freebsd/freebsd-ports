@@ -8,8 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl mock RabbitMQ implementation for use when testing
 WWW=		https://metacpan.org/release/Test-Net-RabbitMQ
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Moose>=0:devel/p5-Moose
+BUILD_RUN_DEPENDS=	p5-Moose>=0:devel/p5-Moose
 
 TEST_DEPENDS=	p5-Test-Exception>=0:devel/p5-Test-Exception
 

@@ -10,8 +10,7 @@ WWW=		https://metacpan.org/release/Log-Agent-Logger
 
 LICENSE=	ART20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Log-Agent>=0.208:devel/p5-Log-Agent
+BUILD_RUN_DEPENDS=	p5-Log-Agent>=0.208:devel/p5-Log-Agent
 
 USES=		perl5
 USE_PERL5=	configure

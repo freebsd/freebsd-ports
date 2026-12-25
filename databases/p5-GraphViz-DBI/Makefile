@@ -10,10 +10,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl module for graph database tables and relations
 WWW=		https://metacpan.org/release/GraphViz-DBI
 
-BUILD_DEPENDS=	p5-DBI>=0:databases/p5-DBI \
-		p5-GraphViz>=0:graphics/p5-GraphViz
-RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI \
-		p5-GraphViz>=0:graphics/p5-GraphViz
+BUILD_RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI \
+			p5-GraphViz>=0:graphics/p5-GraphViz
 
 USES=		perl5
 USE_PERL5=	configure

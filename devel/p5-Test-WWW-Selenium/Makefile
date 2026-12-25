@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/Test-WWW-Selenium
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-libwww>=0:www/p5-libwww \
-		p5-Devel-REPL>=0:devel/p5-Devel-REPL
+BUILD_RUN_DEPENDS=	p5-Devel-REPL>=0:devel/p5-Devel-REPL \
+			p5-libwww>=0:www/p5-libwww
 
 TEST_DEPENDS=	p5-Test-Exception>=0:devel/p5-Test-Exception \
 		p5-Test-Mock-LWP>=0:devel/p5-Test-Mock-LWP \
