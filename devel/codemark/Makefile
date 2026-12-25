@@ -9,6 +9,9 @@ WWW=		https://github.com/DanielCardonaRojas/codemark
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+NOT_FOR_ARCHS=	i386
+NOT_FOR_ARCHS_REASON=	wasmtime does not support 32-bit x86
+
 LIB_DEPENDS=	libonig.so:devel/oniguruma \
 		libzstd.so:archivers/zstd
 
