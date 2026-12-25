@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Pod-Autopod
 LICENSE=	LGPL3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Pod-Abstract>=0:textproc/p5-Pod-Abstract
+BUILD_RUN_DEPENDS=	p5-Pod-Abstract>=0:textproc/p5-Pod-Abstract
 
 USES=		perl5
 USE_PERL5=	configure

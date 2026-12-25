@@ -13,10 +13,9 @@ WWW=		https://metacpan.org/release/MogileFS-Network
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Net-Netmask>=0:net-mgmt/p5-Net-Netmask \
-		p5-Net-Patricia>=0:net/p5-Net-Patricia \
-		p5-MogileFS-Server>=2.50:sysutils/p5-MogileFS-Server
+BUILD_RUN_DEPENDS=	p5-MogileFS-Server>=2.50:sysutils/p5-MogileFS-Server \
+			p5-Net-Netmask>=0:net-mgmt/p5-Net-Netmask \
+			p5-Net-Patricia>=0:net/p5-Net-Patricia
 
 USES=		perl5
 USE_PERL5=	configure

@@ -19,7 +19,7 @@ NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
 
-PLIST_FILES=	${SITE_PERL_REL}/Net/Netcat.pm \
-		${SITE_MAN3_REL}/Net::Netcat.3.gz
+PLIST_FILES=	${SITE_MAN3_REL}/Net::Netcat.3.gz \
+		${SITE_PERL_REL}/Net/Netcat.pm
 
 .include <bsd.port.mk>

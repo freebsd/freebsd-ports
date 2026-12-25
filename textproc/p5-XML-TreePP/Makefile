@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/XML-TreePP
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-libwww>=5.811:www/p5-libwww
-TEST_DEPENDS=	p5-HTTP-Lite>=0:www/p5-HTTP-Lite \
-		p5-Tie-IxHash>=0:devel/p5-Tie-IxHash
+BUILD_RUN_DEPENDS=	p5-libwww>=5.811:www/p5-libwww
+TEST_DEPENDS=		p5-HTTP-Lite>=0:www/p5-HTTP-Lite \
+			p5-Tie-IxHash>=0:devel/p5-Tie-IxHash
 
 USES=		perl5 shebangfix
 USE_PERL5=	configure

@@ -9,9 +9,8 @@ PKGNAMEPREFIX=	p5-
 MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Mod_perl interface into HTML::Clean
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	${APACHE_PKGNAMEPREFIX}mod_perl2>=0:www/mod_perl2 \
-		p5-HTML-Clean>=0.8:www/p5-HTML-Clean
+BUILD_RUN_DEPENDS=	${APACHE_PKGNAMEPREFIX}mod_perl2>=0:www/mod_perl2 \
+			p5-HTML-Clean>=0.8:www/p5-HTML-Clean
 
 USES=		apache perl5
 USE_PERL5=	configure

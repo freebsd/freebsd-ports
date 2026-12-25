@@ -13,14 +13,10 @@ WWW=		https://metacpan.org/release/Chemistry-Reaction
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	p5-Chemistry-Mol>=0:science/p5-Chemistry-Mol \
-		p5-Chemistry-File-SMILES>=0:science/p5-Chemistry-File-SMILES \
-		p5-Statistics-Regression>=0:math/p5-Statistics-Regression \
-		p5-Chemistry-Pattern>=0:science/p5-Chemistry-Pattern
-RUN_DEPENDS=	p5-Chemistry-Mol>=0:science/p5-Chemistry-Mol \
-		p5-Chemistry-File-SMILES>=0:science/p5-Chemistry-File-SMILES \
-		p5-Statistics-Regression>=0:math/p5-Statistics-Regression \
-		p5-Chemistry-Pattern>=0:science/p5-Chemistry-Pattern
+BUILD_RUN_DEPENDS=	p5-Chemistry-File-SMILES>=0:science/p5-Chemistry-File-SMILES \
+			p5-Chemistry-Mol>=0:science/p5-Chemistry-Mol \
+			p5-Chemistry-Pattern>=0:science/p5-Chemistry-Pattern \
+			p5-Statistics-Regression>=0:math/p5-Statistics-Regression
 
 USES=		perl5
 USE_PERL5=	configure

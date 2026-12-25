@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Apache-Config-Preproc
 LICENSE=	LGPL21
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Apache-Admin-Config>=0.95:www/p5-Apache-Admin-Config \
-		p5-Text-Locus>=1.03:textproc/p5-Text-Locus
+BUILD_RUN_DEPENDS=	p5-Apache-Admin-Config>=0.95:www/p5-Apache-Admin-Config \
+			p5-Text-Locus>=1.03:textproc/p5-Text-Locus
 
 USES=		perl5
 USE_PERL5=	configure

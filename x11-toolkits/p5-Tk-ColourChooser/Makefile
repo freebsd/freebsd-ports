@@ -10,8 +10,7 @@ COMMENT=	Perl/Tk module providing a Colour selection dialogue box
 
 LICENSE=	LGPL20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Tk>=0:x11-toolkits/p5-Tk
+BUILD_RUN_DEPENDS=	p5-Tk>=0:x11-toolkits/p5-Tk
 
 USES=		perl5
 USE_PERL5=	configure

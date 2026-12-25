@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/WWW-Mechanize-GZip
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-WWW-Mechanize>=0:www/p5-WWW-Mechanize
+BUILD_RUN_DEPENDS=	p5-WWW-Mechanize>=0:www/p5-WWW-Mechanize
 
 USES=		perl5
 USE_PERL5=	configure

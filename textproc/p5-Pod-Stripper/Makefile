@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Strip all pod, and output what's left
 WWW=		https://metacpan.org/release/Pod-Stripper
 
-USES=		perl5 dos2unix
+USES=		dos2unix perl5
 USE_PERL5=	configure
 
 .include <bsd.port.mk>

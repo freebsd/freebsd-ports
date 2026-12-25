@@ -12,17 +12,14 @@ WWW=		https://gtk2-perl.sourceforge.net/
 
 LICENSE=	LGPL21
 
-BUILD_DEPENDS=	p5-Cairo>=1:graphics/p5-Cairo \
-		p5-ExtUtils-Depends>=0.300:devel/p5-ExtUtils-Depends \
-		p5-ExtUtils-PkgConfig>=1.03:devel/p5-ExtUtils-PkgConfig \
-		p5-Glib>=1.280:devel/p5-Glib \
-		p5-Pango>=1.220:x11-toolkits/p5-Pango
-LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \
-		libfreetype.so:print/freetype2 \
-		libharfbuzz.so:print/harfbuzz
-RUN_DEPENDS=	p5-Cairo>=1:graphics/p5-Cairo \
-		p5-Glib>=1.280:devel/p5-Glib \
-		p5-Pango>=1.220:x11-toolkits/p5-Pango
+BUILD_RUN_DEPENDS=	p5-Cairo>=1:graphics/p5-Cairo \
+			p5-Glib>=1.280:devel/p5-Glib \
+			p5-Pango>=1.220:x11-toolkits/p5-Pango
+BUILD_DEPENDS=		p5-ExtUtils-Depends>=0.300:devel/p5-ExtUtils-Depends \
+			p5-ExtUtils-PkgConfig>=1.03:devel/p5-ExtUtils-PkgConfig
+LIB_DEPENDS=		libfontconfig.so:x11-fonts/fontconfig \
+			libfreetype.so:print/freetype2 \
+			libharfbuzz.so:print/harfbuzz
 
 USES=		gmake gnome perl5
 USE_GNOME=	cairo gdkpixbuf gtk20 pango

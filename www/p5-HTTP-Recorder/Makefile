@@ -9,14 +9,13 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Record interaction with websites
 WWW=		https://metacpan.org/release/HTTP-Recorder
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Parser>=0:www/p5-HTML-Parser \
-		p5-HTTP-Proxy>=0:www/p5-HTTP-Proxy \
-		p5-HTTP-Request-Params>=0:www/p5-HTTP-Request-Params \
-		p5-URI>=0:net/p5-URI \
-		p5-libwww>=0:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-HTML-Parser>=0:www/p5-HTML-Parser \
+			p5-HTTP-Proxy>=0:www/p5-HTTP-Proxy \
+			p5-HTTP-Request-Params>=0:www/p5-HTTP-Request-Params \
+			p5-libwww>=0:www/p5-libwww \
+			p5-URI>=0:net/p5-URI
 
-USES=		perl5 dos2unix
+USES=		dos2unix perl5
 USE_PERL5=	configure
 
 post-patch:

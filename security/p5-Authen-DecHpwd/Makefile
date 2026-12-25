@@ -10,10 +10,9 @@ WWW=		https://metacpan.org/release/Authen-DecHpwd
 
 LICENSE=	GPLv2+
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Data-Integer>=0:devel/p5-Data-Integer \
-		p5-Digest-CRC>=0:security/p5-Digest-CRC \
-		p5-Scalar-String>=0:devel/p5-Scalar-String
+BUILD_RUN_DEPENDS=	p5-Data-Integer>=0:devel/p5-Data-Integer \
+			p5-Digest-CRC>=0:security/p5-Digest-CRC \
+			p5-Scalar-String>=0:devel/p5-Scalar-String
 
 USES=		perl5
 USE_PERL5=	modbuild

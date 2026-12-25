@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	FillInForm with UTF-8 encoding
 WWW=		https://metacpan.org/release/HTML-FillInForm-ForceUTF8
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-FillInForm>0:www/p5-HTML-FillInForm
+BUILD_RUN_DEPENDS=	p5-HTML-FillInForm>0:www/p5-HTML-FillInForm
 
 USES=		perl5
 USE_PERL5=	modbuild

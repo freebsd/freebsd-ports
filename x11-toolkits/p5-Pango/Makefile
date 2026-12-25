@@ -12,11 +12,10 @@ WWW=		https://metacpan.org/release/Pango
 
 LICENSE=	LGPL21
 
-BUILD_DEPENDS=	p5-ExtUtils-Depends>=0.300:devel/p5-ExtUtils-Depends \
-		p5-ExtUtils-PkgConfig>=1.03:devel/p5-ExtUtils-PkgConfig \
-		p5-Cairo>=1:graphics/p5-Cairo \
-		${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Glib>=1.220:devel/p5-Glib
+BUILD_RUN_DEPENDS=	p5-Glib>=1.220:devel/p5-Glib
+BUILD_DEPENDS=		p5-Cairo>=1:graphics/p5-Cairo \
+			p5-ExtUtils-Depends>=0.300:devel/p5-ExtUtils-Depends \
+			p5-ExtUtils-PkgConfig>=1.03:devel/p5-ExtUtils-PkgConfig
 
 USES=		gnome perl5
 USE_GNOME=	pango

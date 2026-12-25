@@ -13,8 +13,7 @@ WWW=		https://www.jabber.org/
 LICENSE=	LGPL20+
 LICENSE_FILE=	${WRKSRC}/LICENSE.LGPL
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Net-XMPP>=0:net-im/p5-Net-XMPP
+BUILD_RUN_DEPENDS=	p5-Net-XMPP>=0:net-im/p5-Net-XMPP
 
 USES=		perl5
 USE_PERL5=	configure

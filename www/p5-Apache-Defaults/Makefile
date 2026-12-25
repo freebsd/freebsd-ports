@@ -10,9 +10,8 @@ WWW=		https://metacpan.org/release/Apache-Defaults
 
 LICENSE=	GPLv3+
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime-Format-Strptime>=1.54:devel/p5-DateTime-Format-Strptime \
-		p5-Shell-GetEnv>=0.10:devel/p5-Shell-GetEnv
+BUILD_RUN_DEPENDS=	p5-DateTime-Format-Strptime>=1.54:devel/p5-DateTime-Format-Strptime \
+			p5-Shell-GetEnv>=0.10:devel/p5-Shell-GetEnv
 
 USES=		perl5
 USE_PERL5=	configure

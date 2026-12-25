@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Process CGI input parameters
 WWW=		https://metacpan.org/release/CGI-Untaint
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-UNIVERSAL-require>=0.01:devel/p5-UNIVERSAL-require
+BUILD_RUN_DEPENDS=	p5-UNIVERSAL-require>=0.01:devel/p5-UNIVERSAL-require
 
 USES=		perl5
 USE_PERL5=	configure

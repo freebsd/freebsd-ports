@@ -12,12 +12,11 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-POSIX-strftime-Compiler>=0.30:devel/p5-POSIX-strftime-Compiler
-TEST_DEPENDS=	p5-HTTP-Message>=0:www/p5-HTTP-Message \
-		p5-Test-MockTime>=0:devel/p5-Test-MockTime \
-		p5-Try-Tiny>=0.12:lang/p5-Try-Tiny \
-		p5-URI>=1.60:net/p5-URI
+BUILD_RUN_DEPENDS=	p5-POSIX-strftime-Compiler>=0.30:devel/p5-POSIX-strftime-Compiler
+TEST_DEPENDS=		p5-HTTP-Message>=0:www/p5-HTTP-Message \
+			p5-Test-MockTime>=0:devel/p5-Test-MockTime \
+			p5-Try-Tiny>=0.12:lang/p5-Try-Tiny \
+			p5-URI>=1.60:net/p5-URI
 
 USES=		perl5
 USE_PERL5=	modbuildtiny

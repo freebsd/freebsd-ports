@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/WWW-Search-MSN
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Tree>=0:www/p5-HTML-Tree \
-		p5-WWW-Search>=0:www/p5-WWW-Search
+BUILD_RUN_DEPENDS=	p5-HTML-Tree>=0:www/p5-HTML-Tree \
+			p5-WWW-Search>=0:www/p5-WWW-Search
 
 NO_ARCH=	yes
 USES=		perl5

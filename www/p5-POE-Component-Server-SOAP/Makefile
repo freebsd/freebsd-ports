@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Publish POE event handlers via SOAP over HTTP
 WWW=		https://metacpan.org/release/POE-Component-Server-SOAP
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-SOAP-Lite>=0.55:net/p5-SOAP-Lite \
-		p5-POE-Component-Server-SimpleHTTP>=1.54:www/p5-POE-Component-Server-SimpleHTTP \
-		p5-POE>=0:devel/p5-POE
+BUILD_RUN_DEPENDS=	p5-POE-Component-Server-SimpleHTTP>=1.54:www/p5-POE-Component-Server-SimpleHTTP \
+			p5-POE>=0:devel/p5-POE \
+			p5-SOAP-Lite>=0.55:net/p5-SOAP-Lite
 
 USES=		perl5
 USE_PERL5=	configure

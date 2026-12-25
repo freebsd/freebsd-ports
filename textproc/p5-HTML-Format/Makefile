@@ -13,10 +13,9 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Font-AFM>=0:x11-fonts/p5-Font-AFM \
-		p5-HTML-Tree>=3.15:www/p5-HTML-Tree
-TEST_DEPENDS=	p5-File-Slurper>=0:devel/p5-File-Slurper
+BUILD_RUN_DEPENDS=	p5-Font-AFM>=0:x11-fonts/p5-Font-AFM \
+			p5-HTML-Tree>=3.15:www/p5-HTML-Tree
+TEST_DEPENDS=		p5-File-Slurper>=0:devel/p5-File-Slurper
 
 USES=		perl5
 USE_PERL5=	modbuild

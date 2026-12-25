@@ -12,10 +12,9 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Parser>=3.47:www/p5-HTML-Parser
-TEST_DEPENDS=	p5-Test-Differences>=0:devel/p5-Test-Differences \
-		p5-Test-Memory-Cycle>=0:devel/p5-Test-Memory-Cycle
+BUILD_RUN_DEPENDS=	p5-HTML-Parser>=3.47:www/p5-HTML-Parser
+TEST_DEPENDS=		p5-Test-Differences>=0:devel/p5-Test-Differences \
+			p5-Test-Memory-Cycle>=0:devel/p5-Test-Memory-Cycle
 
 USES=		cpe perl5
 USE_PERL5=	configure

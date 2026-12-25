@@ -12,12 +12,10 @@ WWW=		https://metacpan.org/release/Text-LTSV
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	\
-	p5-Project-Libs>0:devel/p5-Project-Libs \
-	p5-Tie-IxHash>0:devel/p5-Tie-IxHash \
-	p5-UNIVERSAL-require>0:devel/p5-UNIVERSAL-require \
-	p5-YAML-Tiny-Color>0:textproc/p5-YAML-Tiny-Color
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-Project-Libs>0:devel/p5-Project-Libs \
+			p5-Tie-IxHash>0:devel/p5-Tie-IxHash \
+			p5-UNIVERSAL-require>0:devel/p5-UNIVERSAL-require \
+			p5-YAML-Tiny-Color>0:textproc/p5-YAML-Tiny-Color
 
 USES=		perl5
 USE_PERL5=	configure

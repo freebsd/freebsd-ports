@@ -19,7 +19,7 @@ NO_ARCH=	yes
 
 PORTEXAMPLES=	*
 
-SHEBANG_FILES=	examples/*.pl examples/*.cgi examples/*.psgi
+SHEBANG_FILES=	examples/*.cgi examples/*.pl examples/*.psgi
 
 OPTIONS_DEFINE=	EXAMPLES
 

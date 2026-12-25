@@ -10,10 +10,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for centralized input validation for Dancer
 WWW=		https://metacpan.org/release/AWNCORP/Dancer-Plugin-ValidationClass-0.120490
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-Dancer>0:www/p5-Dancer \
-	p5-Validation-Class>0:devel/p5-Validation-Class
+BUILD_RUN_DEPENDS=	p5-Dancer>0:www/p5-Dancer \
+			p5-Validation-Class>0:devel/p5-Validation-Class
 
 USES=		perl5
 USE_PERL5=	configure

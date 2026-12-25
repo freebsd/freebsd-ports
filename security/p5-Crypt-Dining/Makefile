@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	The Dining Cryptographers' Protocol
 WWW=		https://metacpan.org/release/Crypt-Dining
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Crypt-Random>=0:security/p5-Crypt-Random \
-		p5-Net-Address-IPv4-Local>=0:net/p5-Net-Address-IPv4-Local
+BUILD_RUN_DEPENDS=	p5-Crypt-Random>=0:security/p5-Crypt-Random \
+			p5-Net-Address-IPv4-Local>=0:net/p5-Net-Address-IPv4-Local
 
 USES=		perl5
 USE_PERL5=	configure

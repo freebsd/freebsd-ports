@@ -13,10 +13,9 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE_ART10=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-CGI>=0:www/p5-CGI \
-		p5-URI>=0:net/p5-URI \
-		xclip:x11/xclip
+BUILD_RUN_DEPENDS=	p5-CGI>=0:www/p5-CGI \
+			p5-URI>=0:net/p5-URI \
+			xclip:x11/xclip
 
 USES=		cpe perl5
 USE_PERL5=	modbuild

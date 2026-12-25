@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for PayPal Encrypted Website Payments
 WWW=		https://metacpan.org/release/Business-PayPal-EWP
 
-RUN_DEPENDS=	p5-Net-SSLeay>=0:security/p5-Net-SSLeay
-BUILD_DEPENDS=	p5-Net-SSLeay>=0:security/p5-Net-SSLeay
+BUILD_RUN_DEPENDS=	p5-Net-SSLeay>=0:security/p5-Net-SSLeay
 
 USES=		dos2unix perl5 ssl
 USE_PERL5=	configure

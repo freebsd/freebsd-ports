@@ -11,9 +11,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	ResourcePool wrapper for SOAP::Lite
 WWW=		http://www.fatalmind.com/software/ResourcePool/perl/
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-ResourcePool>=1.0100:devel/p5-ResourcePool \
-		p5-SOAP-Lite>=0:net/p5-SOAP-Lite
+BUILD_RUN_DEPENDS=	p5-ResourcePool>=1.0100:devel/p5-ResourcePool \
+			p5-SOAP-Lite>=0:net/p5-SOAP-Lite
 
 USES=		perl5
 USE_PERL5=	configure

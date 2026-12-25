@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	ResourcePool wrapper for Net::LDAP
 WWW=		https://metacpan.org/release/ResourcePool-Resource-Net-LDAP
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-ResourcePool>=0:devel/p5-ResourcePool \
-		p5-perl-ldap>=0:net/p5-perl-ldap
+BUILD_RUN_DEPENDS=	p5-perl-ldap>=0:net/p5-perl-ldap \
+			p5-ResourcePool>=0:devel/p5-ResourcePool
 
 USES=		perl5
 USE_PERL5=	configure

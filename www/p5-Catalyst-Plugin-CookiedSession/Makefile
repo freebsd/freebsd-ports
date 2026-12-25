@@ -9,12 +9,11 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Catalyst Plugin for storing sessions in a browser cookie
 WWW=		https://metacpan.org/release/Catalyst-Plugin-CookiedSession
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Accessor>=0:devel/p5-Class-Accessor \
-		p5-Crypt-CBC>=0:security/p5-Crypt-CBC \
-		p5-Crypt-Rijndael>=0:security/p5-Crypt-Rijndael \
-		p5-JSON-XS-VersionOneAndTwo>=0:converters/p5-JSON-XS-VersionOneAndTwo \
-		p5-Catalyst-Runtime>=0:www/p5-Catalyst-Runtime
+BUILD_RUN_DEPENDS=	p5-Catalyst-Runtime>=0:www/p5-Catalyst-Runtime \
+			p5-Class-Accessor>=0:devel/p5-Class-Accessor \
+			p5-Crypt-CBC>=0:security/p5-Crypt-CBC \
+			p5-Crypt-Rijndael>=0:security/p5-Crypt-Rijndael \
+			p5-JSON-XS-VersionOneAndTwo>=0:converters/p5-JSON-XS-VersionOneAndTwo
 
 USES=		perl5
 USE_PERL5=	configure

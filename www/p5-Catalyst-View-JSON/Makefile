@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/Catalyst-View-JSON
 
 LICENSE=	ART10
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Catalyst-Runtime>=5.6000:www/p5-Catalyst-Runtime \
-		p5-JSON-Any>=1.15:converters/p5-JSON-Any \
-		p5-MRO-Compat>0:devel/p5-MRO-Compat
+BUILD_RUN_DEPENDS=	p5-Catalyst-Runtime>=5.6000:www/p5-Catalyst-Runtime \
+			p5-JSON-Any>=1.15:converters/p5-JSON-Any \
+			p5-MRO-Compat>0:devel/p5-MRO-Compat
 
 USES=		perl5
 USE_PERL5=	configure

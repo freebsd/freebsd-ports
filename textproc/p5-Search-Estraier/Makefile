@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Pure perl module to use Hyper Estraier search engine
 WWW=		https://metacpan.org/release/Search-Estraier
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-URI>=0:net/p5-URI \
-		p5-libwww>=0:www/p5-libwww
-TEST_DEPENDS=	p5-Test-Exception>0:devel/p5-Test-Exception
+BUILD_RUN_DEPENDS=	p5-libwww>=0:www/p5-libwww \
+			p5-URI>=0:net/p5-URI
+TEST_DEPENDS=		p5-Test-Exception>0:devel/p5-Test-Exception
 
 USES=		perl5 shebangfix
 SHEBANG_FILES=	scripts/*

@@ -12,12 +12,11 @@ WWW=		https://metacpan.org/release/Markapl
 
 LICENSE=	MIT
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Exporter-Lite>=0:devel/p5-Exporter-Lite \
-		p5-HTML-Lint>=0:www/p5-HTML-Lint \
-		p5-B-Hooks-EndOfScope>=0.05:devel/p5-B-Hooks-EndOfScope \
-		p5-String-BufferStack>=1.15:textproc/p5-String-BufferStack \
-		p5-Devel-Declare>=0:devel/p5-Devel-Declare
+BUILD_RUN_DEPENDS=	p5-B-Hooks-EndOfScope>=0.05:devel/p5-B-Hooks-EndOfScope \
+			p5-Devel-Declare>=0:devel/p5-Devel-Declare \
+			p5-Exporter-Lite>=0:devel/p5-Exporter-Lite \
+			p5-HTML-Lint>=0:www/p5-HTML-Lint \
+			p5-String-BufferStack>=1.15:textproc/p5-String-BufferStack
 
 USES=		perl5
 USE_PERL5=	configure

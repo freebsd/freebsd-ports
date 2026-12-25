@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl interface to the Technorati web services interface
 WWW=		https://metacpan.org/release/WebService-Technorati
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-XML-XPath>=0:textproc/p5-XML-XPath \
-		p5-Exception-Class>=0:devel/p5-Exception-Class \
-		p5-libwww>=0:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-Exception-Class>=0:devel/p5-Exception-Class \
+			p5-libwww>=0:www/p5-libwww \
+			p5-XML-XPath>=0:textproc/p5-XML-XPath
 
 USES=		perl5 shebangfix
 SHEBANG_FILES=	pod2html.pl

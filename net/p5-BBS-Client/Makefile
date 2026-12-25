@@ -13,8 +13,7 @@ WWW=		https://metacpan.org/release/CORNELIUS/BBS-Client-0.03
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Net-Telnet>=0:net/p5-Net-Telnet
+BUILD_RUN_DEPENDS=	p5-Net-Telnet>=0:net/p5-Net-Telnet
 
 USES=		perl5
 USE_PERL5=	configure

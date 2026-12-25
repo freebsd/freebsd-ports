@@ -11,9 +11,7 @@ WWW=		https://metacpan.org/pod/Plack::Middleware::Headers
 LICENSE=	ARTPERL10
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-Plack>0:www/p5-Plack
+BUILD_RUN_DEPENDS=	p5-Plack>0:www/p5-Plack
 
 USES=		perl5
 USE_PERL5=	configure

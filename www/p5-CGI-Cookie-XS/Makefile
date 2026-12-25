@@ -13,8 +13,7 @@ WWW=		https://metacpan.org/release/Cookie-XS
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Filter-Simple>=0:textproc/p5-Filter-Simple
+BUILD_RUN_DEPENDS=	p5-Filter-Simple>=0:textproc/p5-Filter-Simple
 
 USES=		perl5
 USE_PERL5=	configure

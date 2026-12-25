@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl module for validating XML documents against a W3C XML Schema
 WWW=		https://metacpan.org/release/XML-Validator-Schema
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Tree-DAG_Node>=0:devel/p5-Tree-DAG_Node \
-		p5-XML-SAX>=0:textproc/p5-XML-SAX \
-		p5-XML-Filter-BufferText>=0:textproc/p5-XML-Filter-BufferText
+BUILD_RUN_DEPENDS=	p5-Tree-DAG_Node>=0:devel/p5-Tree-DAG_Node \
+			p5-XML-Filter-BufferText>=0:textproc/p5-XML-Filter-BufferText \
+			p5-XML-SAX>=0:textproc/p5-XML-SAX
 
 USES=		perl5
 USE_PERL5=	configure

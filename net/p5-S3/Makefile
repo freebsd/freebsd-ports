@@ -11,9 +11,9 @@ COMMENT=	Library in Perl for working with the Amazon S3 REST interface
 WWW=		http://developer.amazonwebservices.com/connect/entry!default.jspa?externalID=133
 
 RUN_DEPENDS=	p5-Digest-HMAC>=0:security/p5-Digest-HMAC \
+		p5-libwww>=0:www/p5-libwww \
 		p5-URI>=0:net/p5-URI \
-		p5-XML-Simple>=0:textproc/p5-XML-Simple \
-		p5-libwww>=0:www/p5-libwww
+		p5-XML-Simple>=0:textproc/p5-XML-Simple
 
 NO_BUILD=	yes
 USES=		perl5 shebangfix zip

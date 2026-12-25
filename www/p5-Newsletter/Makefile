@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/KALELE/Newsletter-0.033
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-File-Type>0:devel/p5-File-Type \
-		p5-MIME-Explode>0:mail/p5-MIME-Explode \
-		p5-MIME-Lite>0:mail/p5-MIME-Lite
+BUILD_RUN_DEPENDS=	p5-File-Type>0:devel/p5-File-Type \
+			p5-MIME-Explode>0:mail/p5-MIME-Explode \
+			p5-MIME-Lite>0:mail/p5-MIME-Lite
 
 USES=		perl5
 USE_PERL5=	configure

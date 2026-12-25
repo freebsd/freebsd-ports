@@ -10,12 +10,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for multiple HTTP requests with Coro
 WWW=		https://metacpan.org/release/FurlX-Coro
 
-RUN_DEPENDS=	\
-	p5-Coro>0:devel/p5-Coro \
-	p5-Furl>0:www/p5-Furl
-BUILD_DEPENDS=	\
-	${RUN_DEPENDS} \
-	p5-Test-Requires>0:devel/p5-Test-Requires
+BUILD_RUN_DEPENDS=	p5-Coro>0:devel/p5-Coro \
+			p5-Furl>0:www/p5-Furl
+BUILD_DEPENDS=		p5-Test-Requires>0:devel/p5-Test-Requires
 
 USES=		perl5
 USE_PERL5=	modbuild

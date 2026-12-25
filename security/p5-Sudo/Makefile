@@ -10,10 +10,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for running a command line sudo
 WWW=		https://metacpan.org/release/Sudo
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Term-ReadPassword>=0:devel/p5-Term-ReadPassword \
-		p5-Class-Accessor>=0:devel/p5-Class-Accessor \
-		p5-IPC-Run>=0:devel/p5-IPC-Run
+BUILD_RUN_DEPENDS=	p5-Class-Accessor>=0:devel/p5-Class-Accessor \
+			p5-IPC-Run>=0:devel/p5-IPC-Run \
+			p5-Term-ReadPassword>=0:devel/p5-Term-ReadPassword
 
 USES=		perl5
 USE_PERL5=	configure

@@ -11,12 +11,9 @@ WWW=		https://metacpan.org/release/Lingua-EN-Number-IsOrdinal
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	\
-	p5-Lingua-EN-FindNumber>0:textproc/p5-Lingua-EN-FindNumber
-BUILD_DEPENDS=	${RUN_DEPENDS}
-TEST_DEPENDS=	\
-	p5-Test-Fatal>0:devel/p5-Test-Fatal \
-	p5-Try-Tiny:lang/p5-Try-Tiny
+BUILD_RUN_DEPENDS=	p5-Lingua-EN-FindNumber>0:textproc/p5-Lingua-EN-FindNumber
+TEST_DEPENDS=		p5-Test-Fatal>0:devel/p5-Test-Fatal \
+			p5-Try-Tiny:lang/p5-Try-Tiny
 
 USES=		perl5
 USE_PERL5=	configure

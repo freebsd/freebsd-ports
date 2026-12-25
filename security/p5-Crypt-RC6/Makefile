@@ -8,7 +8,7 @@ PKGNAMEPREFIX=	p5-
 MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl implementation of the RC6 encryption algorithm
 
-USES=		perl5 dos2unix
+USES=		dos2unix perl5
 USE_PERL5=	configure
 
 .include <bsd.port.mk>

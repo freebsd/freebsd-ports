@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Tk-Contrib
 
 LICENSE=	ARTPERL10
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Test-Tk>=3.00:x11-toolkits/p5-Test-Tk \
-		p5-Tk>=800.024:x11-toolkits/p5-Tk
+BUILD_RUN_DEPENDS=	p5-Test-Tk>=3.00:x11-toolkits/p5-Test-Tk \
+			p5-Tk>=800.024:x11-toolkits/p5-Tk
 
 USES=		perl5
 USE_PERL5=	configure

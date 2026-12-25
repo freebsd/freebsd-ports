@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/Pod-WSDL
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-IO-Stringy>=2.110:devel/p5-IO-Stringy \
-		p5-XML-Writer>=0.531:textproc/p5-XML-Writer \
-		p5-XML-XPath>=1.13:textproc/p5-XML-XPath
+BUILD_RUN_DEPENDS=	p5-IO-Stringy>=2.110:devel/p5-IO-Stringy \
+			p5-XML-Writer>=0.531:textproc/p5-XML-Writer \
+			p5-XML-XPath>=1.13:textproc/p5-XML-XPath
 
 USES=		perl5
 USE_PERL5=	configure

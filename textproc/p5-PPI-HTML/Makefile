@@ -13,10 +13,9 @@ WWW=		https://metacpan.org/release/PPI-HTML
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-PPI>=0.990:textproc/p5-PPI \
-		p5-CSS-Tiny>=0.10:textproc/p5-CSS-Tiny \
-		p5-Params-Util>=0.05:devel/p5-Params-Util
+BUILD_RUN_DEPENDS=	p5-CSS-Tiny>=0.10:textproc/p5-CSS-Tiny \
+			p5-Params-Util>=0.05:devel/p5-Params-Util \
+			p5-PPI>=0.990:textproc/p5-PPI
 
 USES=		perl5
 USE_PERL5=	configure

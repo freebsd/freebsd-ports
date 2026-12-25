@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/HTML-Element-Extended
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Tree>=3.01:www/p5-HTML-Tree
+BUILD_RUN_DEPENDS=	p5-HTML-Tree>=3.01:www/p5-HTML-Tree
 
 USES=		perl5
 USE_PERL5=	configure

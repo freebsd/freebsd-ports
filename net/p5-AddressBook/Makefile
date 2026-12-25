@@ -10,10 +10,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl5 module providing an LDAP addressbook interface
 WWW=		https://metacpan.org/release/AddressBook
 
-BUILD_DEPENDS=	p5-Date-Manip>=0:devel/p5-Date-Manip \
-		p5-XML-DOM>=0:textproc/p5-XML-DOM
-RUN_DEPENDS=	p5-Date-Manip>=0:devel/p5-Date-Manip \
-		p5-XML-DOM>=0:textproc/p5-XML-DOM
+BUILD_RUN_DEPENDS=	p5-Date-Manip>=0:devel/p5-Date-Manip \
+			p5-XML-DOM>=0:textproc/p5-XML-DOM
 
 USES=		perl5
 USE_PERL5=	configure

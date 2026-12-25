@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Source filter for Cipher Block Chaining
 WWW=		https://metacpan.org/release/Filter-CBC
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Filter>=0:devel/p5-Filter \
-		p5-Crypt-Rijndael>=0:security/p5-Crypt-Rijndael \
-		p5-Crypt-CBC>=0:security/p5-Crypt-CBC
+BUILD_RUN_DEPENDS=	p5-Crypt-CBC>=0:security/p5-Crypt-CBC \
+			p5-Crypt-Rijndael>=0:security/p5-Crypt-Rijndael \
+			p5-Filter>=0:devel/p5-Filter
 
 PLIST_SUB=	EXAMPLESDIR="share/examples/${PORTNAME}"
 USES=		perl5 shebangfix

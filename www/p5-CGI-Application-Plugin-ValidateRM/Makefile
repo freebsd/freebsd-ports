@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Help validate forms with the CGI::Application framework
 WWW=		https://metacpan.org/release/CGI-Application-Plugin-ValidateRM
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-FillInForm>=0:www/p5-HTML-FillInForm \
-		p5-Data-FormValidator>=0:textproc/p5-Data-FormValidator \
-		p5-CGI-Application>=0:www/p5-CGI-Application
+BUILD_RUN_DEPENDS=	p5-CGI-Application>=0:www/p5-CGI-Application \
+			p5-Data-FormValidator>=0:textproc/p5-Data-FormValidator \
+			p5-HTML-FillInForm>=0:www/p5-HTML-FillInForm
 
 USES=		perl5
 USE_PERL5=	modbuild

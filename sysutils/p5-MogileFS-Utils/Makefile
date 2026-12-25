@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	MogileFS tools
 WWW=		https://metacpan.org/release/MogileFS-Utils
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-MogileFS-Client>=1.16:sysutils/p5-MogileFS-Client \
-		p5-libwww>=0:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-libwww>=0:www/p5-libwww \
+			p5-MogileFS-Client>=1.16:sysutils/p5-MogileFS-Client
 
 USES=		perl5
 USE_PERL5=	configure

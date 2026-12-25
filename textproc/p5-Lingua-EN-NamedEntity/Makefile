@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Lingua-EN-NamedEntity
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Lingua-Stem>=0:textproc/p5-Lingua-Stem
+BUILD_RUN_DEPENDS=	p5-Lingua-Stem>=0:textproc/p5-Lingua-Stem
 
 NO_ARCH=	yes
 USES=		perl5

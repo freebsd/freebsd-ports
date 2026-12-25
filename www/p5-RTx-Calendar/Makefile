@@ -11,14 +11,10 @@ WWW=		https://metacpan.org/release/RTx-Calendar
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${LOCALBASE}/bin/rt:www/rt${RT_VER} \
-		p5-Data-ICal>0:deskutils/p5-Data-ICal \
-		p5-Date-ICal>0:devel/p5-Date-ICal \
-		p5-DateTime-Set>0:devel/p5-DateTime-Set
-RUN_DEPENDS=	${LOCALBASE}/bin/rt:www/rt${RT_VER} \
-		p5-Data-ICal>0:deskutils/p5-Data-ICal \
-		p5-Date-ICal>0:devel/p5-Date-ICal \
-		p5-DateTime-Set>0:devel/p5-DateTime-Set
+BUILD_RUN_DEPENDS=	${LOCALBASE}/bin/rt:www/rt${RT_VER} \
+			p5-Data-ICal>0:deskutils/p5-Data-ICal \
+			p5-Date-ICal>0:devel/p5-Date-ICal \
+			p5-DateTime-Set>0:devel/p5-DateTime-Set
 
 USES=		perl5
 USE_PERL5=	configure

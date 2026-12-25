@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/File-Stat-ModeString
 
 LICENSE=	GPLv2
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-File-Stat-Bits>0:sysutils/p5-File-Stat-Bits
+BUILD_RUN_DEPENDS=	p5-File-Stat-Bits>0:sysutils/p5-File-Stat-Bits
 
 USES=		perl5
 USE_PERL5=	configure

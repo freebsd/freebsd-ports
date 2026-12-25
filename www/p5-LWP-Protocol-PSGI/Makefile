@@ -12,10 +12,9 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Plack>=0:www/p5-Plack \
-		p5-libwww>=5:www/p5-libwww
-TEST_DEPENDS=	p5-Test-Requires>=0:devel/p5-Test-Requires
+BUILD_RUN_DEPENDS=	p5-libwww>=5:www/p5-libwww \
+			p5-Plack>=0:www/p5-Plack
+TEST_DEPENDS=		p5-Test-Requires>=0:devel/p5-Test-Requires
 
 USES=		perl5
 USE_PERL5=	modbuildtiny

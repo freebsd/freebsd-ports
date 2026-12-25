@@ -13,10 +13,9 @@ WWW=		https://metacpan.org/release/Nagios-Plugins-Memcached
 USES=		perl5 shebangfix
 USE_PERL5=	configure
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Nagios-Plugin>=0:net-mgmt/p5-Nagios-Plugin \
-		p5-Cache-Memcached>=0:databases/p5-Cache-Memcached \
-		p5-Carp-Clan>=0:devel/p5-Carp-Clan
+BUILD_RUN_DEPENDS=	p5-Cache-Memcached>=0:databases/p5-Cache-Memcached \
+			p5-Carp-Clan>=0:devel/p5-Carp-Clan \
+			p5-Nagios-Plugin>=0:net-mgmt/p5-Nagios-Plugin
 
 PORTDOCS=	Changes README
 

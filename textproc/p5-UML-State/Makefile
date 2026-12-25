@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl module that produce simple UML state diagrams
 WWW=		https://metacpan.org/release/UML-State
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-XML-DOM>=0:textproc/p5-XML-DOM
+BUILD_RUN_DEPENDS=	p5-XML-DOM>=0:textproc/p5-XML-DOM
 
 USES=		perl5
 USE_PERL5=	configure

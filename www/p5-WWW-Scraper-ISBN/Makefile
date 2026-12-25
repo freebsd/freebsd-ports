@@ -10,8 +10,7 @@ WWW=		https://metacpan.org/release/WWW-Scraper-ISBN
 
 LICENSE=	ART20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Module-Pluggable>=0:devel/p5-Module-Pluggable
+BUILD_RUN_DEPENDS=	p5-Module-Pluggable>=0:devel/p5-Module-Pluggable
 
 USES=		perl5
 USE_PERL5=	configure

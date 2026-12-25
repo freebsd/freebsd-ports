@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/Spreadsheet-ParseExcel
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Crypt-RC4>=0:security/p5-Crypt-RC4 \
-		p5-Digest-Perl-MD5>=0:security/p5-Digest-Perl-MD5 \
-		p5-OLE-Storage_Lite>=0.19:devel/p5-OLE-Storage_Lite
+BUILD_RUN_DEPENDS=	p5-Crypt-RC4>=0:security/p5-Crypt-RC4 \
+			p5-Digest-Perl-MD5>=0:security/p5-Digest-Perl-MD5 \
+			p5-OLE-Storage_Lite>=0.19:devel/p5-OLE-Storage_Lite
 
 USES=		cpe perl5 shebangfix
 USE_PERL5=	configure

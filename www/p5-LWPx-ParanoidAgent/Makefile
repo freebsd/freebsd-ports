@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/LWPx-ParanoidAgent
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Crypt-SSLeay>=0.58:security/p5-Crypt-SSLeay \
-		p5-Net-DNS>=0:dns/p5-Net-DNS \
-		p5-libwww>=0:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-Crypt-SSLeay>=0.58:security/p5-Crypt-SSLeay \
+			p5-libwww>=0:www/p5-libwww \
+			p5-Net-DNS>=0:dns/p5-Net-DNS
 
 USES=		perl5
 USE_PERL5=	configure

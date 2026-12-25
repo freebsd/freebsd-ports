@@ -10,9 +10,8 @@ WWW=		https://metacpan.org/release/Getopt-Lucid
 
 LICENSE=	APACHE20
 
-BUILD_DEPENDS=	p5-Exception-Class>=1.23:devel/p5-Exception-Class
-RUN_DEPENDS=	p5-Exception-Class>=1.23:devel/p5-Exception-Class
-TEST_DEPENDS=	p5-Exception-Class-TryCatch>=1.10:devel/p5-Exception-Class-TryCatch
+BUILD_RUN_DEPENDS=	p5-Exception-Class>=1.23:devel/p5-Exception-Class
+TEST_DEPENDS=		p5-Exception-Class-TryCatch>=1.10:devel/p5-Exception-Class-TryCatch
 
 NO_ARCH=	yes
 USES=		perl5

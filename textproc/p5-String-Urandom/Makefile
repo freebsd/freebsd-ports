@@ -12,9 +12,7 @@ WWW=		https://metacpan.org/release/String-Urandom
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-Params-Validate>0:devel/p5-Params-Validate
+BUILD_RUN_DEPENDS=	p5-Params-Validate>0:devel/p5-Params-Validate
 
 USES=		perl5
 USE_PERL5=	configure

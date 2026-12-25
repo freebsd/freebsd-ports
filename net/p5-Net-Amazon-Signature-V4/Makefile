@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Net-Amazon-Signature-V4
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-URI>=0:net/p5-URI
-TEST_DEPENDS=	p5-File-Slurper>0:devel/p5-File-Slurper
+BUILD_RUN_DEPENDS=	p5-URI>=0:net/p5-URI
+TEST_DEPENDS=		p5-File-Slurper>0:devel/p5-File-Slurper
 
 USES=		perl5
 USE_PERL5=	configure

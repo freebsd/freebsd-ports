@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl module to read and write PDB files
 WWW=		https://metacpan.org/release/Chemistry-File-PDB
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Chemistry-Mol>=0.37:science/p5-Chemistry-Mol \
-		p5-Chemistry-MacroMol>=0.06:science/p5-Chemistry-MacroMol
+BUILD_RUN_DEPENDS=	p5-Chemistry-MacroMol>=0.06:science/p5-Chemistry-MacroMol \
+			p5-Chemistry-Mol>=0.37:science/p5-Chemistry-Mol
 
 USES=		perl5
 USE_PERL5=	configure

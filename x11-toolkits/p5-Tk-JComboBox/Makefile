@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Tk-JComboBox
 
 LICENSE=	ARTPERL10
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Tk>=804.027:x11-toolkits/p5-Tk
+BUILD_RUN_DEPENDS=	p5-Tk>=804.027:x11-toolkits/p5-Tk
 
 USES=		perl5
 USE_PERL5=	configure

@@ -9,10 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension to generate signed OAuth requests
 WWW=		https://metacpan.org/release/LWP-Authen-OAuth
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-libwww>=0:www/p5-libwww \
-	p5-URI>0:net/p5-URI
+BUILD_RUN_DEPENDS=	p5-libwww>=0:www/p5-libwww \
+			p5-URI>0:net/p5-URI
 
 USES=		perl5
 USE_PERL5=	configure

@@ -10,10 +10,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl API for RDF Storage
 WWW=		https://metacpan.org/release/RDFStore
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-XML-Parser>=0:textproc/p5-XML-Parser \
-		p5-URI>=0:net/p5-URI \
-		p5-DBI>=0:databases/p5-DBI
+BUILD_RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI \
+			p5-URI>=0:net/p5-URI \
+			p5-XML-Parser>=0:textproc/p5-XML-Parser
 
 USES=		bdb perl5
 USE_PERL5=	configure

@@ -12,11 +12,10 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Data-Inheritable>=0:devel/p5-Class-Data-Inheritable \
-		p5-Data-Phrasebook>=0:textproc/p5-Data-Phrasebook \
-		p5-Data-Phrasebook-Loader-YAML>=0:textproc/p5-Data-Phrasebook-Loader-YAML \
-		p5-List-MoreUtils>=0:lang/p5-List-MoreUtils
+BUILD_RUN_DEPENDS=	p5-Class-Data-Inheritable>=0:devel/p5-Class-Data-Inheritable \
+			p5-Data-Phrasebook-Loader-YAML>=0:textproc/p5-Data-Phrasebook-Loader-YAML \
+			p5-Data-Phrasebook>=0:textproc/p5-Data-Phrasebook \
+			p5-List-MoreUtils>=0:lang/p5-List-MoreUtils
 
 NO_ARCH=	yes
 USES=		perl5

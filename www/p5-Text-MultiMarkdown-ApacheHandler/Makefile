@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Module for processing files with MultiMarkdown syntax for Apache
 WWW=		https://metacpan.org/release/Text-MultiMarkdown-ApacheHandler
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Text-MultiMarkdown>=0:textproc/p5-Text-MultiMarkdown \
-		p5-Text-Typography>=0:textproc/p5-Text-Typography \
-		${APACHE_PKGNAMEPREFIX}mod_perl2>=2.0.5:www/mod_perl2
+BUILD_RUN_DEPENDS=	${APACHE_PKGNAMEPREFIX}mod_perl2>=2.0.5:www/mod_perl2 \
+			p5-Text-MultiMarkdown>=0:textproc/p5-Text-MultiMarkdown \
+			p5-Text-Typography>=0:textproc/p5-Text-Typography
 
 USES=		apache:run perl5
 USE_PERL5=	configure

@@ -12,9 +12,7 @@ WWW=		https://metacpan.org/release/Text-MicroTemplate-Extended
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	\
-	p5-Text-MicroTemplate>=0.18:textproc/p5-Text-MicroTemplate
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-Text-MicroTemplate>=0.18:textproc/p5-Text-MicroTemplate
 
 USES=		perl5
 USE_PERL5=	configure

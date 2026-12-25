@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/XML-XPath
 LICENSE=	ART20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-XML-Parser>=2.23:textproc/p5-XML-Parser
-TEST_DEPENDS=	p5-Path-Tiny>=0.076:devel/p5-Path-Tiny
+BUILD_RUN_DEPENDS=	p5-XML-Parser>=2.23:textproc/p5-XML-Parser
+TEST_DEPENDS=		p5-Path-Tiny>=0.076:devel/p5-Path-Tiny
 
 USES=		perl5
 USE_PERL5=	configure

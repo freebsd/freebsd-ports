@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl/Tk widget to display XML
 WWW=		https://metacpan.org/release/Tk-XMLViewer
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Tk>=0:x11-toolkits/p5-Tk \
-		p5-XML-Parser>=0:textproc/p5-XML-Parser
+BUILD_RUN_DEPENDS=	p5-Tk>=0:x11-toolkits/p5-Tk \
+			p5-XML-Parser>=0:textproc/p5-XML-Parser
 
 NO_ARCH=	yes
 USES=		perl5

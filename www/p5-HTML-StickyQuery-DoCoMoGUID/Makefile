@@ -10,9 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension to add guid in query for DoCoMo imode
 WWW=		https://metacpan.org/release/HTML-StickyQuery-DoCoMoGUID
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-HTML-StickyQuery>0:www/p5-HTML-StickyQuery
+BUILD_RUN_DEPENDS=	p5-HTML-StickyQuery>0:www/p5-HTML-StickyQuery
 
 USES=		perl5
 USE_PERL5=	configure

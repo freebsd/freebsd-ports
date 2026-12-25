@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/Data-Phrasebook-Loader-YAML
 
 LICENSE=	ART20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Data-Phrasebook>=0.24:textproc/p5-Data-Phrasebook \
-		p5-YAML>=0.35:textproc/p5-YAML
-TEST_DEPENDS=	p5-Test-Distribution>=0:devel/p5-Test-Distribution
+BUILD_RUN_DEPENDS=	p5-Data-Phrasebook>=0.24:textproc/p5-Data-Phrasebook \
+			p5-YAML>=0.35:textproc/p5-YAML
+TEST_DEPENDS=		p5-Test-Distribution>=0:devel/p5-Test-Distribution
 
 USES=		perl5
 USE_PERL5=	configure

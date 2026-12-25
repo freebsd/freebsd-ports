@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Pluggable Captcha framework for Perl
 WWW=		https://metacpan.org/release/Authen-PluggableCaptcha
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Number-Spell>=0:textproc/p5-Number-Spell \
-		p5-HTML-Email-Obfuscate>=0:security/p5-HTML-Email-Obfuscate
+BUILD_RUN_DEPENDS=	p5-HTML-Email-Obfuscate>=0:security/p5-HTML-Email-Obfuscate \
+			p5-Number-Spell>=0:textproc/p5-Number-Spell
 
 USES=		perl5
 USE_PERL5=	configure

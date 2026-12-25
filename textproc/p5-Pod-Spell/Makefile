@@ -10,11 +10,10 @@ WWW=		https://metacpan.org/release/Pod-Spell
 
 LICENSE=	ART20
 
-BUILD_DEPENDS=	${RUN_DEPENDS} \
-		p5-File-ShareDir-Install>=0.06:devel/p5-File-ShareDir-Install
-RUN_DEPENDS=	p5-Class-Tiny>=0:devel/p5-Class-Tiny \
-		p5-File-ShareDir>=0:devel/p5-File-ShareDir \
-		p5-Lingua-EN-Inflect>=0:textproc/p5-Lingua-EN-Inflect
+BUILD_RUN_DEPENDS=	p5-Class-Tiny>=0:devel/p5-Class-Tiny \
+			p5-File-ShareDir>=0:devel/p5-File-ShareDir \
+			p5-Lingua-EN-Inflect>=0:textproc/p5-Lingua-EN-Inflect
+BUILD_DEPENDS=		p5-File-ShareDir-Install>=0.06:devel/p5-File-ShareDir-Install
 
 USES=		perl5
 USE_PERL5=	configure

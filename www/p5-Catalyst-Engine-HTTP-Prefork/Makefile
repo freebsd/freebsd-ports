@@ -9,12 +9,11 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	High-performance pre-forking Catalyst engine
 WWW=		https://metacpan.org/release/Catalyst-Engine-HTTP-Prefork
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Catalyst-Runtime>=5.7012:www/p5-Catalyst-Runtime \
-		p5-Net-Server>=0.97:net/p5-Net-Server \
-		p5-HTTP-HeaderParser-XS>=0:www/p5-HTTP-HeaderParser-XS \
-		p5-CGI-Cookie-XS>=0:www/p5-CGI-Cookie-XS \
-		p5-HTTP-Body>=0:www/p5-HTTP-Body
+BUILD_RUN_DEPENDS=	p5-Catalyst-Runtime>=5.7012:www/p5-Catalyst-Runtime \
+			p5-CGI-Cookie-XS>=0:www/p5-CGI-Cookie-XS \
+			p5-HTTP-Body>=0:www/p5-HTTP-Body \
+			p5-HTTP-HeaderParser-XS>=0:www/p5-HTTP-HeaderParser-XS \
+			p5-Net-Server>=0.97:net/p5-Net-Server
 
 USES=		perl5
 USE_PERL5=	configure

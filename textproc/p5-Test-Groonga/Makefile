@@ -12,10 +12,8 @@ WWW=		https://metacpan.org/release/Test-Groonga
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	\
-	p5-File-Which>=0:sysutils/p5-File-Which \
-	p5-Test-TCP>=1.1:devel/p5-Test-TCP
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-File-Which>=0:sysutils/p5-File-Which \
+			p5-Test-TCP>=1.1:devel/p5-Test-TCP
 
 USES=		perl5
 USE_PERL5=	configure

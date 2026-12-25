@@ -10,8 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	XYZ molecule format reader/writer
 WWW=		https://metacpan.org/release/Chemistry-File-XYZ
 
-BUILD_DEPENDS=	p5-Chemistry-Mol>=0:science/p5-Chemistry-Mol
-RUN_DEPENDS=	p5-Chemistry-Mol>=0:science/p5-Chemistry-Mol
+BUILD_RUN_DEPENDS=	p5-Chemistry-Mol>=0:science/p5-Chemistry-Mol
 
 USES=		perl5
 USE_PERL5=	configure

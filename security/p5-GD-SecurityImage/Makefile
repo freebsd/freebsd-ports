@@ -14,11 +14,10 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-GD>=2.45:graphics/p5-GD
+BUILD_RUN_DEPENDS=	p5-GD>=2.45:graphics/p5-GD
 
-OPTIONS_DEFINE=	IMAGEMAGICK X11
-OPTIONS_DEFAULT=X11
+OPTIONS_DEFINE=		IMAGEMAGICK X11
+OPTIONS_DEFAULT=	X11
 IMAGEMAGICK_DESC=	Build ImageMagick module
 
 PORTSCOUT=	skipv:1.581
@@ -31,11 +30,11 @@ NO_ARCH=	yes
 .include <bsd.port.options.mk>
 
 .if ${PORT_OPTIONS:MIMAGEMAGICK}
-.if ${PORT_OPTIONS:MX11}
+.  if ${PORT_OPTIONS:MX11}
 USES+=		magick:6,build,run
-.else
+.  else
 USES+=		magick:6,build,run,nox11
-.endif
+.  endif
 .endif
 
 .include <bsd.port.mk>

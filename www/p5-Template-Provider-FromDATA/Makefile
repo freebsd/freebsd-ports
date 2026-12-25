@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/Template-Provider-FromDATA
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Template-Toolkit>=2.15:www/p5-Template-Toolkit \
-		p5-Class-Accessor>0:devel/p5-Class-Accessor
+BUILD_RUN_DEPENDS=	p5-Class-Accessor>0:devel/p5-Class-Accessor \
+			p5-Template-Toolkit>=2.15:www/p5-Template-Toolkit
 
 USES=		perl5
 USE_PERL5=	configure

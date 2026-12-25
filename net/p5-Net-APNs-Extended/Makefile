@@ -12,11 +12,9 @@ WWW=		https://metacpan.org/release/Net-APNs-Extended
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	\
-	p5-Class-Accessor-Lite>0:devel/p5-Class-Accessor-Lite \
-	p5-JSON-XS>0:converters/p5-JSON-XS \
-	p5-Net-SSLeay>0:security/p5-Net-SSLeay
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-Class-Accessor-Lite>0:devel/p5-Class-Accessor-Lite \
+			p5-JSON-XS>0:converters/p5-JSON-XS \
+			p5-Net-SSLeay>0:security/p5-Net-SSLeay
 
 USES=		perl5
 USE_PERL5=	modbuildtiny

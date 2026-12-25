@@ -11,10 +11,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl WWW::Search class for searching Google
 WWW=		https://metacpan.org/release/WWW-Search-Google
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-WWW-Search>=0:www/p5-WWW-Search \
-		p5-SOAP-Lite>=0:net/p5-SOAP-Lite \
-		p5-Net-Google>=0:net/p5-Net-Google
+BUILD_RUN_DEPENDS=	p5-Net-Google>=0:net/p5-Net-Google \
+			p5-SOAP-Lite>=0:net/p5-SOAP-Lite \
+			p5-WWW-Search>=0:www/p5-WWW-Search
 
 USES=		perl5
 USE_PERL5=	configure

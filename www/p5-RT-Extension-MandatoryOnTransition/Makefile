@@ -9,8 +9,7 @@ WWW=		https://metacpan.org/release/RT-Extension-MandatoryOnTransition
 
 LICENSE=	GPLv2
 
-BUILD_DEPENDS=	${LOCALBASE}/bin/rt:www/rt${RT_VER}
-RUN_DEPENDS=	${LOCALBASE}/bin/rt:www/rt${RT_VER}
+BUILD_RUN_DEPENDS=	${LOCALBASE}/bin/rt:www/rt${RT_VER}
 
 FLAVOR?=		${FLAVORS:[1]}
 FLAVORS=		rt44 rt50

@@ -9,9 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for Sinatra-ish routers on Router::Simple
 WWW=		https://metacpan.org/release/Router-Simple-Sinatraish
 
-RUN_DEPENDS=	\
-	p5-Router-Simple>=0.09:www/p5-Router-Simple
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-Router-Simple>=0.09:www/p5-Router-Simple
 
 USES=		perl5
 USE_PERL5=	modbuild

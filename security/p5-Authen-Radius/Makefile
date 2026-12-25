@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/Authen-Radius
 LICENSE=	ART20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Data-HexDump>=0.02:devel/p5-Data-HexDump \
-		p5-Net-IP>=1.26:net-mgmt/p5-Net-IP
-TEST_DEPENDS=	p5-Test-NoWarnings>=0:devel/p5-Test-NoWarnings
+BUILD_RUN_DEPENDS=	p5-Data-HexDump>=0.02:devel/p5-Data-HexDump \
+			p5-Net-IP>=1.26:net-mgmt/p5-Net-IP
+TEST_DEPENDS=		p5-Test-NoWarnings>=0:devel/p5-Test-NoWarnings
 
 USES=		perl5
 USE_PERL5=	configure

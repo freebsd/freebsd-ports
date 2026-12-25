@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Module to convert POD to XML
 WWW=		https://metacpan.org/release/Pod-XML
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-IO-Stringy>=0:devel/p5-IO-Stringy
-TEST_DEPENDS=	p5-Test-File-Contents>=0:devel/p5-Test-File-Contents
+BUILD_RUN_DEPENDS=	p5-IO-Stringy>=0:devel/p5-IO-Stringy
+TEST_DEPENDS=		p5-Test-File-Contents>=0:devel/p5-Test-File-Contents
 
 USES=		perl5
 USE_PERL5=	configure

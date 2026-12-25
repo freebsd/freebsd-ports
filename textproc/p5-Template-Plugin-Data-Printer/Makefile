@@ -12,12 +12,11 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Data-Printer>=1.000000:devel/p5-Data-Printer \
-		p5-HTML-FromANSI-Tiny>=0.104:textproc/p5-HTML-FromANSI-Tiny \
-		p5-Hash-Merge-Simple>=0:devel/p5-Hash-Merge-Simple \
-		p5-Template-Toolkit>=0:www/p5-Template-Toolkit
-TEST_DEPENDS=	p5-Test-NoWarnings>=0:devel/p5-Test-NoWarnings
+BUILD_RUN_DEPENDS=	p5-Data-Printer>=1.000000:devel/p5-Data-Printer \
+			p5-Hash-Merge-Simple>=0:devel/p5-Hash-Merge-Simple \
+			p5-HTML-FromANSI-Tiny>=0.104:textproc/p5-HTML-FromANSI-Tiny \
+			p5-Template-Toolkit>=0:www/p5-Template-Toolkit
+TEST_DEPENDS=		p5-Test-NoWarnings>=0:devel/p5-Test-NoWarnings
 
 USES=		perl5
 USE_PERL5=	configure

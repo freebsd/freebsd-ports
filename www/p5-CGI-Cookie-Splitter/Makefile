@@ -12,9 +12,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-CGI-Simple>=0:www/p5-CGI-Simple \
-		p5-namespace-clean>=0.19:devel/p5-namespace-clean
+BUILD_RUN_DEPENDS=	p5-CGI-Simple>=0:www/p5-CGI-Simple \
+			p5-namespace-clean>=0.19:devel/p5-namespace-clean
 
 NO_ARCH=	yes
 USES=		perl5

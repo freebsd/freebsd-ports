@@ -11,8 +11,8 @@ WWW=		https://metacpan.org/dist/Template-Plugin-YAML
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	p5-YAML>=0:textproc/p5-YAML \
-		p5-Template-Toolkit>=0:www/p5-Template-Toolkit
+RUN_DEPENDS=	p5-Template-Toolkit>=0:www/p5-Template-Toolkit \
+		p5-YAML>=0:textproc/p5-YAML
 
 USES=		perl5
 USE_PERL5=	configure

@@ -13,13 +13,12 @@ WWW=		https://metacpan.org/release/FRODWITH/Plack-Server-POE-0.4
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_RUN_DEPENDS=	\
-	p5-Plack>0:www/p5-Plack \
-	p5-libwww>0:www/p5-libwww \
-	p5-POE>0:devel/p5-POE \
-	p5-POE-Filter-HTTP-Parser>0:www/p5-POE-Filter-HTTP-Parser
-TEST_DEPENDS=	p5-Test-Requires>=0:devel/p5-Test-Requires \
-		p5-Test-TCP>=0:devel/p5-Test-TCP
+BUILD_RUN_DEPENDS=	p5-libwww>0:www/p5-libwww \
+			p5-Plack>0:www/p5-Plack \
+			p5-POE-Filter-HTTP-Parser>0:www/p5-POE-Filter-HTTP-Parser \
+			p5-POE>0:devel/p5-POE
+TEST_DEPENDS=		p5-Test-Requires>=0:devel/p5-Test-Requires \
+			p5-Test-TCP>=0:devel/p5-Test-TCP
 
 USES=		perl5
 USE_PERL5=	configure

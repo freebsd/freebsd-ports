@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Dancer2-Plugin-Auth-Extensible-Provider-Datab
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Dancer2-Plugin-Auth-Extensible>=0.600:security/p5-Dancer2-Plugin-Auth-Extensible \
-		p5-Dancer2-Plugin-Database>=0.600:databases/p5-Dancer2-Plugin-Database
+BUILD_RUN_DEPENDS=	p5-Dancer2-Plugin-Auth-Extensible>=0.600:security/p5-Dancer2-Plugin-Auth-Extensible \
+			p5-Dancer2-Plugin-Database>=0.600:databases/p5-Dancer2-Plugin-Database
 
 USES=		perl5
 USE_PERL5=	configure

@@ -11,13 +11,11 @@ WWW=		https://metacpan.org/release/Plack-Middleware-SocketIO
 
 LICENSE=	ART20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-AnyEvent>0:devel/p5-AnyEvent \
-	p5-JSON>0:converters/p5-JSON \
-	p5-Plack>0:www/p5-Plack \
-	p5-Protocol-WebSocket>=0.00901:www/p5-Protocol-WebSocket \
-	p5-Try-Tiny>0:lang/p5-Try-Tiny
+BUILD_RUN_DEPENDS=	p5-AnyEvent>0:devel/p5-AnyEvent \
+			p5-JSON>0:converters/p5-JSON \
+			p5-Plack>0:www/p5-Plack \
+			p5-Protocol-WebSocket>=0.00901:www/p5-Protocol-WebSocket \
+			p5-Try-Tiny>0:lang/p5-Try-Tiny
 
 USES=		perl5
 USE_PERL5=	configure

@@ -13,9 +13,8 @@ LICENSE_COMB=	dual
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE-MIT
 LICENSE_FILE_MPL11=	${WRKSRC}/LICENSE-MPL-1.1
 
-BUILD_DEPENDS=	p5-Devel-CheckLib>=0:devel/p5-Devel-CheckLib \
-		${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Math-Int64>0.34:math/p5-Math-Int64
+BUILD_RUN_DEPENDS=	p5-Math-Int64>0.34:math/p5-Math-Int64
+BUILD_DEPENDS=		p5-Devel-CheckLib>=0:devel/p5-Devel-CheckLib
 
 USES=		perl5
 USE_PERL5=	configure

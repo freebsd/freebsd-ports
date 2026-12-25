@@ -15,10 +15,10 @@ LICENSE_COMB=	dual
 USES=		perl5
 USE_PERL5=	modbuild
 
-PLIST_FILES=	%%SITE_ARCH%%/Unicode/CaseFold.pm \
-		%%SITE_ARCH%%/Unicode/CaseFoldPP.pm \
+PLIST_FILES=	%%PERL5_MAN3%%/Unicode::CaseFold.3.gz \
 		%%SITE_ARCH%%/auto/Unicode/CaseFold/CaseFold.so \
-		%%PERL5_MAN3%%/Unicode::CaseFold.3.gz
+		%%SITE_ARCH%%/Unicode/CaseFold.pm \
+		%%SITE_ARCH%%/Unicode/CaseFoldPP.pm
 
 post-install:
 		${STRIP_CMD} ${STAGEDIR}${PREFIX}/${SITE_ARCH_REL}/auto/Unicode/CaseFold/CaseFold.so

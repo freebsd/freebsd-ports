@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/HTTP-Response-Encoding
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-libwww>=0:www/p5-libwww \
-		p5-HTTP-Message>=0:www/p5-HTTP-Message
+BUILD_RUN_DEPENDS=	p5-HTTP-Message>=0:www/p5-HTTP-Message \
+			p5-libwww>=0:www/p5-libwww
 
 NO_ARCH=	yes
 USES=		perl5

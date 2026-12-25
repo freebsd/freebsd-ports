@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Utility routines for Net::Pcap module
 WWW=		https://metacpan.org/release/Net-PcapUtils
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Net-Pcap>=0:net/p5-Net-Pcap
+BUILD_RUN_DEPENDS=	p5-Net-Pcap>=0:net/p5-Net-Pcap
 
 USES=		perl5
 USE_PERL5=	configure

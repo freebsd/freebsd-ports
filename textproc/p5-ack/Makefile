@@ -15,11 +15,10 @@ WWW=		https://metacpan.org/release/ack \
 LICENSE=	ART20
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-File-Next>=1.18:sysutils/p5-File-Next
-TEST_DEPENDS=	bash:shells/bash \
-		p5-IO-Tty>=0:devel/p5-IO-Tty \
-		p5-YAML-PP>=0:textproc/p5-YAML-PP
+BUILD_RUN_DEPENDS=	p5-File-Next>=1.18:sysutils/p5-File-Next
+TEST_DEPENDS=		bash:shells/bash \
+			p5-IO-Tty>=0:devel/p5-IO-Tty \
+			p5-YAML-PP>=0:textproc/p5-YAML-PP
 
 USES=		cpe perl5
 USE_PERL5=	configure

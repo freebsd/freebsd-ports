@@ -13,11 +13,10 @@ WWW=		https://metacpan.org/release/XML-RSS-Feed
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Clone>=0:devel/p5-Clone \
-		p5-HTML-Parser>=0:www/p5-HTML-Parser \
-		p5-URI>=0:net/p5-URI \
-		p5-XML-RSS>=0:textproc/p5-XML-RSS
+BUILD_RUN_DEPENDS=	p5-Clone>=0:devel/p5-Clone \
+			p5-HTML-Parser>=0:www/p5-HTML-Parser \
+			p5-URI>=0:net/p5-URI \
+			p5-XML-RSS>=0:textproc/p5-XML-RSS
 
 NO_ARCH=	yes
 USES=		perl5

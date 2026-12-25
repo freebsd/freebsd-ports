@@ -11,9 +11,8 @@ WWW=		https://gnatsperl.sourceforge.net/
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-strictures>=0:devel/p5-strictures
-TEST_DEPENDS=	p5-Test-MockObject>=0:devel/p5-Test-MockObject
+BUILD_RUN_DEPENDS=	p5-strictures>=0:devel/p5-strictures
+TEST_DEPENDS=		p5-Test-MockObject>=0:devel/p5-Test-MockObject
 
 NO_ARCH=	yes
 USES=		perl5

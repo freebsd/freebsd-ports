@@ -12,6 +12,7 @@ WWW=		https://metacpan.org/release/HTTP-HeaderParser-XS
 USES=		perl5
 USE_PERL5=	configure
 
-MAKE_ARGS=	CC="${CXX}" LD="${CXX}"
+MAKE_ARGS=	CC="${CXX}" \
+		LD="${CXX}"
 
 .include <bsd.port.mk>

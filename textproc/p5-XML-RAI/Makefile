@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/XML-RAI
 
 LICENSE=	ART10
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-XML-RSS-Parser>=0:textproc/p5-XML-RSS-Parser \
-		p5-TimeDate>=0:devel/p5-TimeDate
+BUILD_RUN_DEPENDS=	p5-TimeDate>=0:devel/p5-TimeDate \
+			p5-XML-RSS-Parser>=0:textproc/p5-XML-RSS-Parser
 
 NO_ARCH=	yes
 USES=		perl5

@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Simple-to-use, lightweight web CGI framework
 WWW=		https://metacpan.org/release/CGI-Framework
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Template>=0:www/p5-HTML-Template \
-		p5-CGI-Session>=0:www/p5-CGI-Session \
-		p5-CGI>=0:www/p5-CGI
+BUILD_RUN_DEPENDS=	p5-CGI-Session>=0:www/p5-CGI-Session \
+			p5-CGI>=0:www/p5-CGI \
+			p5-HTML-Template>=0:www/p5-HTML-Template
 
 USES=		perl5
 USE_PERL5=	configure

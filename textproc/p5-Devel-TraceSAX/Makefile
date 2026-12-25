@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Trace SAX events
 WWW=		https://metacpan.org/release/Devel-TraceSAX
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Devel-TraceCalls>=0.03:devel/p5-Devel-TraceCalls \
-		p5-XML-SAX-Machines>=0:textproc/p5-XML-SAX-Machines
+BUILD_RUN_DEPENDS=	p5-Devel-TraceCalls>=0.03:devel/p5-Devel-TraceCalls \
+			p5-XML-SAX-Machines>=0:textproc/p5-XML-SAX-Machines
 
 USES=		perl5
 USE_PERL5=	configure

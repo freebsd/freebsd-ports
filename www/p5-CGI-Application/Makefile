@@ -11,12 +11,11 @@ WWW=		https://metacpan.org/release/CGI-Application
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-CGI>=0:www/p5-CGI \
-		p5-Class-ISA>=0:devel/p5-Class-ISA \
-		p5-HTML-Template>=0:www/p5-HTML-Template
-TEST_DEPENDS=	p5-CGI-PSGI>=0.09:www/p5-CGI-PSGI \
-		p5-Test-Requires>=0:devel/p5-Test-Requires
+BUILD_RUN_DEPENDS=	p5-CGI>=0:www/p5-CGI \
+			p5-Class-ISA>=0:devel/p5-Class-ISA \
+			p5-HTML-Template>=0:www/p5-HTML-Template
+TEST_DEPENDS=		p5-CGI-PSGI>=0.09:www/p5-CGI-PSGI \
+			p5-Test-Requires>=0:devel/p5-Test-Requires
 
 NO_ARCH=	yes
 USES=		perl5

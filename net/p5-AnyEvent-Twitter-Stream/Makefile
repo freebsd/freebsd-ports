@@ -11,8 +11,8 @@ WWW=		https://metacpan.org/release/AnyEvent-Twitter-Stream
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	p5-AnyEvent>=0:devel/p5-AnyEvent \
-		p5-AnyEvent-HTTP>=2.0:www/p5-AnyEvent-HTTP \
+RUN_DEPENDS=	p5-AnyEvent-HTTP>=2.0:www/p5-AnyEvent-HTTP \
+		p5-AnyEvent>=0:devel/p5-AnyEvent \
 		p5-JSON>=2.0:converters/p5-JSON \
 		p5-URI>=0:net/p5-URI
 

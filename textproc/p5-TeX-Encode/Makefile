@@ -13,9 +13,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Parser>=3.35:www/p5-HTML-Parser \
-		p5-Pod-LaTeX>=0.56:textproc/p5-Pod-LaTeX
+BUILD_RUN_DEPENDS=	p5-HTML-Parser>=3.35:www/p5-HTML-Parser \
+			p5-Pod-LaTeX>=0.56:textproc/p5-Pod-LaTeX
 
 USES=		perl5
 USE_PERL5=	configure

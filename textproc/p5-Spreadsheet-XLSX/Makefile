@@ -8,9 +8,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for reading MS Excel 2007 files
 WWW=		https://metacpan.org/release/Spreadsheet-XLSX
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Spreadsheet-ParseExcel>0:textproc/p5-Spreadsheet-ParseExcel \
-		p5-Archive-Zip>=1.18:archivers/p5-Archive-Zip
+BUILD_RUN_DEPENDS=	p5-Archive-Zip>=1.18:archivers/p5-Archive-Zip \
+			p5-Spreadsheet-ParseExcel>0:textproc/p5-Spreadsheet-ParseExcel
 
 USES=		perl5
 USE_PERL5=	configure

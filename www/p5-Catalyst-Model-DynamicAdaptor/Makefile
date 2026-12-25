@@ -10,10 +10,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Dynamically load adaptor modules
 WWW=		https://metacpan.org/release/Catalyst-Model-DynamicAdaptor
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Catalyst-Runtime>=0:www/p5-Catalyst-Runtime \
-		p5-Module-Recursive-Require>=0:devel/p5-Module-Recursive-Require \
-		p5-Test-Spelling>=0:devel/p5-Test-Spelling
+BUILD_RUN_DEPENDS=	p5-Catalyst-Runtime>=0:www/p5-Catalyst-Runtime \
+			p5-Module-Recursive-Require>=0:devel/p5-Module-Recursive-Require \
+			p5-Test-Spelling>=0:devel/p5-Test-Spelling
 
 USES=		perl5
 USE_PERL5=	configure

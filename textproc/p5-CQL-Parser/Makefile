@@ -13,12 +13,11 @@ WWW=		https://metacpan.org/release/CQL-Parser
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Accessor>=0.1:devel/p5-Class-Accessor \
-		p5-Clone>=0.15:devel/p5-Clone \
-		p5-String-Tokenizer>=0.05:textproc/p5-String-Tokenizer
-TEST_DEPENDS=	p5-CPAN-Changes>=0:devel/p5-CPAN-Changes \
-		p5-Test-Exception>=0.21:devel/p5-Test-Exception
+BUILD_RUN_DEPENDS=	p5-Class-Accessor>=0.1:devel/p5-Class-Accessor \
+			p5-Clone>=0.15:devel/p5-Clone \
+			p5-String-Tokenizer>=0.05:textproc/p5-String-Tokenizer
+TEST_DEPENDS=		p5-CPAN-Changes>=0:devel/p5-CPAN-Changes \
+			p5-Test-Exception>=0.21:devel/p5-Test-Exception
 
 USES=		perl5
 USE_PERL5=	configure

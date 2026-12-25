@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Simple wrapper around the Google Maps API
 WWW=		https://metacpan.org/release/HTML-GoogleMaps
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Geo-Coder-Google>=0.02:misc/p5-Geo-Coder-Google
+BUILD_RUN_DEPENDS=	p5-Geo-Coder-Google>=0.02:misc/p5-Geo-Coder-Google
 
 USES=		perl5
 USE_PERL5=	configure

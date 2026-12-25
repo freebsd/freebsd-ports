@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl interface to obtain translations from the babelfish server
 WWW=		https://metacpan.org/release/WWW-Babelfish
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-libwww>=0:www/p5-libwww \
-		p5-IO-String>=0:devel/p5-IO-String
+BUILD_RUN_DEPENDS=	p5-IO-String>=0:devel/p5-IO-String \
+			p5-libwww>=0:www/p5-libwww
 
 USES=		perl5
 USE_PERL5=	configure

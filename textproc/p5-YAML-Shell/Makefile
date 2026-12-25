@@ -8,8 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	YAML Test Shell
 WWW=		https://metacpan.org/release/YAML-Shell
 
-BUILD_DEPENDS=	p5-YAML>=0.67:textproc/p5-YAML
-RUN_DEPENDS=	p5-YAML>=0.67:textproc/p5-YAML
+BUILD_RUN_DEPENDS=	p5-YAML>=0.67:textproc/p5-YAML
 
 USES=		perl5
 USE_PERL5=	configure

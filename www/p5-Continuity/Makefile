@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/Continuity
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Coro>=4.37:devel/p5-Coro \
-		p5-Event>=0:devel/p5-Event \
-		p5-HTTP-Daemon>=1.36:www/p5-HTTP-Daemon
+BUILD_RUN_DEPENDS=	p5-Coro>=4.37:devel/p5-Coro \
+			p5-Event>=0:devel/p5-Event \
+			p5-HTTP-Daemon>=1.36:www/p5-HTTP-Daemon
 
 USES=		perl5
 USE_PERL5=	configure

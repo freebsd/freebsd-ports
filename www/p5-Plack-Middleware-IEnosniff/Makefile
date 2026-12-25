@@ -10,9 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension to add X-Content-Type-Options:nosniff
 WWW=		https://metacpan.org/release/Plack-Middleware-IEnosniff
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-Plack>0:www/p5-Plack
+BUILD_RUN_DEPENDS=	p5-Plack>0:www/p5-Plack
 
 USES=		perl5
 USE_PERL5=	modbuild

@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/POE-Component-Client-Ping
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-POE>=1.0070:devel/p5-POE
+BUILD_RUN_DEPENDS=	p5-POE>=1.0070:devel/p5-POE
 
 USES=		perl5
 USE_PERL5=	configure

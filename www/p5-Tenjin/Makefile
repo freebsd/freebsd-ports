@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Tenjin
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Parser>=0:www/p5-HTML-Parser
-TEST_DEPENDS=	p5-Try-Tiny>=0:lang/p5-Try-Tiny
+BUILD_RUN_DEPENDS=	p5-HTML-Parser>=0:www/p5-HTML-Parser
+TEST_DEPENDS=		p5-Try-Tiny>=0:lang/p5-Try-Tiny
 
 USES=		perl5
 USE_PERL5=	configure

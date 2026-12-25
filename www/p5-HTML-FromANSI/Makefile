@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/HTML-FromANSI
 LICENSE=	ART10 GPLv1 MIT
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Parser>=0:www/p5-HTML-Parser \
-		p5-Term-VT102-Boundless>=0:devel/p5-Term-VT102-Boundless
+BUILD_RUN_DEPENDS=	p5-HTML-Parser>=0:www/p5-HTML-Parser \
+			p5-Term-VT102-Boundless>=0:devel/p5-Term-VT102-Boundless
 
 NO_ARCH=	yes
 USES=		perl5

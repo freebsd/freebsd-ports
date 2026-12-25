@@ -12,7 +12,6 @@ WWW=		https://metacpan.org/release/Crypt-DES
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/COPYRIGHT
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
 TEST_DEPENDS=	p5-Crypt-CBC>=0:security/p5-Crypt-CBC
 
 USES=		perl5

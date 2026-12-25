@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/Senna
 
 LICENSE=	LGPL21
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	senna-cfg:textproc/senna
+BUILD_RUN_DEPENDS=	senna-cfg:textproc/senna
 
 USES=		localbase perl5
 USE_PERL5=	modbuild

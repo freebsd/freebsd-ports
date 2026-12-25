@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/HTML-Chunks
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-IO-Stringy>=0:devel/p5-IO-Stringy
+BUILD_RUN_DEPENDS=	p5-IO-Stringy>=0:devel/p5-IO-Stringy
 
 NO_ARCH=	yes
 USE_PERL5=	configure

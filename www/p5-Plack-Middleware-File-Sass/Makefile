@@ -9,10 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for Sass support for all Plack frameworks
 WWW=		https://metacpan.org/release/Plack-Middleware-File-Sass
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-Plack>0:www/p5-Plack \
-	p5-Text-Sass>0:textproc/p5-Text-Sass
+BUILD_RUN_DEPENDS=	p5-Plack>0:www/p5-Plack \
+			p5-Text-Sass>0:textproc/p5-Text-Sass
 # Now, sass gem can be used instead of p5-Text-Sass.
 
 USES=		perl5

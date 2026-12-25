@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/String-Fraction
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Fraction>=0.40:textproc/p5-HTML-Fraction
+BUILD_RUN_DEPENDS=	p5-HTML-Fraction>=0.40:textproc/p5-HTML-Fraction
 
 USES=		perl5
 USE_PERL5=	configure

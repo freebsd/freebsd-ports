@@ -13,16 +13,15 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Data-Dump>=0:devel/p5-Data-Dump \
-		p5-HTTP-Date>=0:www/p5-HTTP-Date \
-		p5-HTTP-Message>=0:www/p5-HTTP-Message \
-		p5-HTTP-Parser-XS>=0:www/p5-HTTP-Parser-XS \
-		p5-Net-Server>=2.007:net/p5-Net-Server \
-		p5-Plack>=0.9971:www/p5-Plack \
-		p5-Test-TCP>=2.00:devel/p5-Test-TCP
-TEST_DEPENDS=	p5-Test-Requires>=0:devel/p5-Test-Requires \
-		p5-libwww>=0:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-Data-Dump>=0:devel/p5-Data-Dump \
+			p5-HTTP-Date>=0:www/p5-HTTP-Date \
+			p5-HTTP-Message>=0:www/p5-HTTP-Message \
+			p5-HTTP-Parser-XS>=0:www/p5-HTTP-Parser-XS \
+			p5-Net-Server>=2.007:net/p5-Net-Server \
+			p5-Plack>=0.9971:www/p5-Plack \
+			p5-Test-TCP>=2.00:devel/p5-Test-TCP
+TEST_DEPENDS=		p5-libwww>=0:www/p5-libwww \
+			p5-Test-Requires>=0:devel/p5-Test-Requires
 
 USES=		cpe perl5
 CPE_VENDOR=	miyagawa

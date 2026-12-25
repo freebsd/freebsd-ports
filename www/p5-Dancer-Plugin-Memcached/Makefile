@@ -10,8 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Cache response content to memcached
 WWW=		https://metacpan.org/release/Dancer-Plugin-Memcached
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Dancer>0:www/p5-Dancer
+BUILD_RUN_DEPENDS=	p5-Dancer>0:www/p5-Dancer
 
 USES=		perl5
 USE_PERL5=	configure
