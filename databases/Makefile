@@ -607,6 +607,7 @@
     SUBDIR += pgpool-II-45
     SUBDIR += pgpool-II-46
     SUBDIR += pgpool-II-47
+    SUBDIR += pgpool-II-48
     SUBDIR += pgreplay
     SUBDIR += pgroonga
     SUBDIR += pgrouting
