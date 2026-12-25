@@ -10,7 +10,6 @@ COMMENT=	Interface to the Starlink AST library
 WWW=		https://metacpan.org/release/Starlink-AST
 
 LICENSE=	GPL-2.0-or-later
-LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	${RUN_DEPENDS}
 RUN_DEPENDS=	p5-Astro-FITS-CFITSIO>=0:astro/p5-Astro-FITS-CFITSIO \
