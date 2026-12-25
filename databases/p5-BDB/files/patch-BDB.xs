@@ -13,7 +13,19 @@ collision.
 
 --- BDB.xs.orig	2016-02-02 04:27:15 UTC
 +++ BDB.xs
-@@ -986,7 +986,11 @@ static void atfork_parent (void)
+@@ -118,7 +118,11 @@ static void
+ }
+ 
+ static void
++#if DB_VERSION_MAJOR >= 18
++debug_msgcall (const DB_ENV *dbenv, const char *msgpfx, const char *msg)
++#else
+ debug_msgcall (const DB_ENV *dbenv, const char *msg)
++#endif
+ {
+   printf ("msg[%s]\n", msg);
+ }
+@@ -986,7 +990,11 @@ static void atfork_parent (void)
    X_UNLOCK (wrklock);
  }
  
@@ -26,7 +38,7 @@ collision.
  {
    bdb_req prv;
  
-@@ -1441,7 +1445,7 @@ BOOT:
+@@ -1441,7 +1449,7 @@ BOOT:
  
          create_respipe ();
  
