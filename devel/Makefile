@@ -1653,7 +1653,6 @@
     SUBDIR += llvm12
     SUBDIR += llvm14
     SUBDIR += llvm15
-    SUBDIR += llvm16
     SUBDIR += llvm17
     SUBDIR += llvm18
     SUBDIR += llvm19
