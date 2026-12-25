@@ -12,12 +12,11 @@ WWW=		https://bucardo.org/Bucardo/
 LICENSE=	BSD-2-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-boolean>=0:devel/p5-boolean \
-		p5-DBD-Pg>=2.0:databases/p5-DBD-Pg \
-		p5-DBI>=1.51:databases/p5-DBI \
-		p5-DBIx-Safe>=1.2.4:databases/p5-DBIx-Safe \
-		p5-Encode-Locale>=0:converters/p5-Encode-Locale
+BUILD_RUN_DEPENDS=	p5-boolean>=0:devel/p5-boolean \
+			p5-DBD-Pg>=2.0:databases/p5-DBD-Pg \
+			p5-DBI>=1.51:databases/p5-DBI \
+			p5-DBIx-Safe>=1.2.4:databases/p5-DBIx-Safe \
+			p5-Encode-Locale>=0:converters/p5-Encode-Locale
 
 USES=		perl5
 USE_PERL5=	configure
