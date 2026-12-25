@@ -1,6 +1,6 @@
 PORTNAME=	ffmpegthumbnailer
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.4.2
+DISTVERSION=	2.4.3
 CATEGORIES=	multimedia graphics
 
 MAINTAINER=	nxjoseph@FreeBSD.org
