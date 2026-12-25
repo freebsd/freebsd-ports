@@ -1,6 +1,6 @@
 PORTNAME=	doom3-demo
 PORTVERSION=	1.1.1286
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	games linux
 MASTER_SITES=	http://www.hup.hu/~trey/DOOM3/ \
 		http://darkstar.ist.utl.pt/pub/games/ \
@@ -19,6 +19,9 @@ LICENSE=	doom3
 LICENSE_NAME=	doom3
 LICENSE_TEXT=	Redistribution is limited, see license; Requested by id Software
 LICENSE_PERMS=	dist-mirror pkg-mirror auto-accept
+
+DEPRECATED=	Requires libstdc++.so.5, which is only available with CentOS 7 (EOL since June 2024)
+EXPIRATION_DATE=	2027-01-31
 
 ONLY_FOR_ARCHS=	i386 amd64
 USES=		linux:c7
