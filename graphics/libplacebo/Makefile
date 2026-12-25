@@ -1,6 +1,7 @@
 PORTNAME=	libplacebo
 DISTVERSIONPREFIX=	v
 DISTVERSION=	7.387.0
+PORTREVISION=	1
 CATEGORIES=	graphics
 
 MAINTAINER=	jbeich@FreeBSD.org
@@ -29,7 +30,7 @@ OPTIONS_EXCLUDE+=	${ARCH:Naarch64:Namd64:Narmv[67]:Ni386:Npowerpc64:Npowerpc64le
 OPTIONS_SUB=	yes
 
 GLSLANG_DESC=		glslang SPIR-V compiler
-GLSLANG_BUILD_DEPENDS=	glslang>0:graphics/glslang
+GLSLANG_LIB_DEPENDS=	libglslang.so:graphics/glslang
 GLSLANG_MESON_ENABLED=	glslang
 GLSLANG_IMPLIES=	VULKAN
 
