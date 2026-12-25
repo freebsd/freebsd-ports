@@ -1,5 +1,6 @@
 PORTNAME=	rustingstrata
-DISTVERSION=	g20261221
+DISTVERSIONPREFIX=	v
+DISTVERSION=	1.8.9
 CATEGORIES=	misc
 
 MAINTAINER=	dendem1980@gmail.com
@@ -16,15 +17,13 @@ LIB_DEPENDS=	libonig.so:devel/oniguruma \
 		libvulkan.so:graphics/vulkan-loader
 
 USES=		cargo
+CARGO_BUILDDEP=	any-version
 USE_GITHUB=	yes
 GH_ACCOUNT=	RustingStudio
 GH_PROJECT=	RustingStrata
-GH_TAGNAME=	580833b7019968843660a7e52a5a76896325f77f
 PLIST_FILES=	bin/rustingstrata
 
 post-install:
-# 1.4.2 уже ставит bin/rustingstrata; старое имя strata поддерживаем для совместимости
-	@if [ -f ${STAGEDIR}${PREFIX}/bin/strata ]; then ${MV} ${STAGEDIR}${PREFIX}/bin/strata ${STAGEDIR}${PREFIX}/bin/rustingstrata; fi
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/rustingstrata
 
 .include <bsd.port.mk>

@@ -106,9 +106,9 @@ CARGO_CRATES=	adler2-2.0.1 \
 		rustls-0.23.46 \
 		rustls-pki-types-1.15.1 \
 		rustls-webpki-0.103.16 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
+		serde-1.0.230 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
 		serde_json-1.0.151 \
 		shlex-2.0.1 \
 		simd-adler32-0.3.10 \
