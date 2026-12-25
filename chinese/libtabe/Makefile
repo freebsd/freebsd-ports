@@ -1,6 +1,6 @@
 PORTNAME=	libtabe
 PORTVERSION=	0.2.6
-PORTREVISION=	8
+PORTREVISION=	9
 CATEGORIES=	chinese
 MASTER_SITES=	http://old-releases.ubuntu.com/ubuntu/pool/universe/libt/libtabe/
 DISTNAME=	libtabe_${PORTVERSION}.orig
@@ -12,7 +12,7 @@ WWW=		https://libtabe.sourceforge.net/
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		bdb gmake libtool
+USES=		bdb:18 gmake libtool
 USE_LDCONFIG=	yes
 GNU_CONFIGURE=	yes
 OBSOLETE_BDB_VAR=	USE_DB2
