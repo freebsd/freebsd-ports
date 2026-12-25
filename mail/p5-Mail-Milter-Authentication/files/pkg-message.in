@@ -17,6 +17,10 @@ Check and/or modify the following configuration files to suit your needs:
         To enable DMARC report feature, now TODO. Because it's required
         p5-Mail-DMARC port setup.
 
+        A default configuration file containing all available options and
+        recommended values is also installed in:
+            %%SITE_PERL%%/auto/share/dist/Mail-Milter-Authentication/
+
 For sendmail users, please add the following line to your sendmail.mc:
 
     INPUT_MAIL_FILTER(`authentication_milter', \
@@ -28,6 +32,21 @@ For postfix users, please add the following line to your main.cf:
 
     Note: milter sockets must be accessible from postfix/smtpd;
           using inet sockets might be preferred.
+EOM
+},
+{
+  type: upgrade
+  message: <<EOM
+When upgrading p5-Mail-Milter-Authentication, please review your configuration
+file (authentication_milter.json).
+
+New releases may introduce optional configuration switches (e.g., setting
+"arcseal_strip_aar_comments": 1 under handlers.ARC to prevent verification
+issues with external mail services like Microsoft 365, or "helo_check": 1
+under handlers.SPF).
+
+To check all available options and their default values in
+  %%SITE_PERL%%/auto/share/dist/Mail-Milter-Authentication/
 EOM
 }
 ]

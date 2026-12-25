@@ -1,0 +1,11 @@
+--- t/data/example/google_apps_good_sanitize.smtp.eml.orig	2026-10-01 03:32:17 UTC
++++ t/data/example/google_apps_good_sanitize.smtp.eml
+@@ -18,7 +18,7 @@ Received-SPF: pass
+     x-google-dkim=pass (2048-bit rsa key) header.d=1e100.net header.i=@1e100.net header.b=aIL04w54;
+     x-ptr=pass smtp.helo=mail-we0-f171.google.com policy.ptr=mail-we0-f171.google.com
+ Received-SPF: pass
+-    (marcbradshaw.net: Sender is authorized to use 'marc@marcbradshaw.net' in 'mfrom' identity (mechanism 'include:_spf.google.com' matched))
++    (marcbradshaw.net: Sender is authorized to use 'marc@marcbradshaw.net' in 'mfrom' identity \(mechanism 'include:_spf.google.com' matched\))
+     receiver=server.example.com;
+     identity=mailfrom;
+     envelope-from="marc@marcbradshaw.net";

@@ -1,0 +1,11 @@
+--- t/data/example/google_apps_noxgdkim_hide_none.eml.orig	2026-10-01 03:32:17 UTC
++++ t/data/example/google_apps_noxgdkim_hide_none.eml
+@@ -4,7 +4,7 @@ Received-SPF: pass
+     dmarc=pass policy.published-domain-policy=none policy.applied-disposition=none policy.evaluated-disposition=none (p=none,d=none,d.eval=none) policy.policy-from=p header.from=marcbradshaw.net;
+     spf=pass smtp.mailfrom=marc@marcbradshaw.net smtp.helo=mail-we0-f171.google.com
+ Received-SPF: pass
+-    (marcbradshaw.net: Sender is authorized to use 'marc@marcbradshaw.net' in 'mfrom' identity (mechanism 'include:_spf.google.com' matched))
++    (marcbradshaw.net: Sender is authorized to use 'marc@marcbradshaw.net' in 'mfrom' identity \(mechanism 'include:_spf.google.com' matched\))
+     receiver=test.module;
+     identity=mailfrom;
+     envelope-from="marc@marcbradshaw.net";

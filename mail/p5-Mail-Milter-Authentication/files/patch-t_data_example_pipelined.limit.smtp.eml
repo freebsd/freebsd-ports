@@ -1,0 +1,29 @@
+--- t/data/example/pipelined.limit.smtp.eml.orig	2026-10-01 03:32:17 UTC
++++ t/data/example/pipelined.limit.smtp.eml
+@@ -17,7 +17,7 @@ Received-SPF: fail
+     x-google-dkim=none (no signatures found);
+     x-ptr=fail smtp.helo=test.example.com policy.ptr=""
+ Received-SPF: fail
+-    (example.com: Sender is not authorized by default to use 'test@example.com' in 'mfrom' identity (mechanism '-all' matched))
++    (example.com: Sender is not authorized by default to use 'test@example.com' in 'mfrom' identity \(mechanism '-all' matched\))
+     receiver=server.example.com;
+     identity=mailfrom;
+     envelope-from="test@example.com";
+@@ -136,7 +136,7 @@ Received-SPF: softfail
+     x-google-dkim=fail (bad RSA signature, 2048-bit rsa key) header.d=1e100.net header.i=@1e100.net header.b=aIL04w54;
+     x-ptr=fail smtp.helo=bad.name.google.com policy.ptr=""
+ Received-SPF: softfail
+-    (marcbradshaw.net: Sender is not authorized by default to use 'marc@marcbradshaw.net' in 'mfrom' identity, however domain is not currently prepared for false failures (mechanism '~all' matched))
++    (marcbradshaw.net: Sender is not authorized by default to use 'marc@marcbradshaw.net' in 'mfrom' identity, however domain is not currently prepared for false failures \(mechanism '~all' matched\))
+     receiver=server.example.com;
+     identity=mailfrom;
+     envelope-from="marc@marcbradshaw.net";
+@@ -216,7 +216,7 @@ Received-SPF: fail
+     x-google-dkim=none (no signatures found);
+     x-ptr=fail smtp.helo=test.example.com policy.ptr=""
+ Received-SPF: fail
+-    (example.com: Sender is not authorized by default to use 'test@example.com' in 'mfrom' identity (mechanism '-all' matched))
++    (example.com: Sender is not authorized by default to use 'test@example.com' in 'mfrom' identity \(mechanism '-all' matched\))
+     receiver=server.example.com;
+     identity=mailfrom;
+     envelope-from="test@example.com";

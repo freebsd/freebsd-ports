@@ -1,7 +1,8 @@
 PORTNAME=	Mail-Milter-Authentication
-PORTVERSION=	4.20250811
+PORTVERSION=	4.20261122
 CATEGORIES=	mail perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:MBRADSHAW
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	nork@FreeBSD.org
@@ -15,6 +16,7 @@ BUILD_DEPENDS=	p5-File-ShareDir-Install>0:devel/p5-File-ShareDir-Install
 RUN_DEPENDS=	p5-App-Cmd>0:devel/p5-App-Cmd \
 		p5-Clone>0:devel/p5-Clone \
 		p5-Date-Manip>0:devel/p5-Date-Manip \
+		p5-Domain-PublicSuffix>0:dns/p5-Domain-PublicSuffix \
 		p5-Email-Address-XS>=1.05:mail/p5-Email-Address-XS \
 		p5-Email-Date-Format>0:mail/p5-Email-Date-Format \
 		p5-Email-Sender>0:mail/p5-Email-Sender \
@@ -30,7 +32,7 @@ RUN_DEPENDS=	p5-App-Cmd>0:devel/p5-App-Cmd \
 		p5-Mail-DataFeed-Abusix>=1.20200617.1:mail/p5-Mail-DataFeed-Abusix \
 		p5-Mail-DKIM>=1.20200824:mail/p5-Mail-DKIM \
 		p5-Mail-DMARC>=1.20160612:mail/p5-Mail-DMARC \
-		p5-Mail-SPF>0:mail/p5-Mail-SPF \
+		p5-Mail-SPF>=3.20261105:mail/p5-Mail-SPF \
 		p5-Net-DNS-Resolver-Mock>=1.20171219:dns/p5-Net-DNS-Resolver-Mock \
 		p5-Net-DNS>=1.01:dns/p5-Net-DNS \
 		p5-Net-IP>0:net-mgmt/p5-Net-IP \
@@ -67,6 +69,7 @@ REINPLACE_VARS=	CACHEDIR \
 		DEFAULT_USER \
 		ETCDIR \
 		RUNDIR \
+		SITE_PERL \
 		SPOOLDIR \
 		VARLIBDIR \
 		VARLIBDIRBASE

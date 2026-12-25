@@ -1,0 +1,11 @@
+--- t/data/example/spam_headers.smtp.eml.orig	2026-10-01 03:32:17 UTC
++++ t/data/example/spam_headers.smtp.eml
+@@ -19,7 +19,7 @@ Received-SPF: fail
+     x-ptr=fail smtp.helo=test.example.com policy.ptr="";
+     x-tls=pass smtp.version=TLSv1.2 smtp.cipher=ECDHE-RSA-AES256-GCM-SHA384 smtp.bits=256/256
+ Received-SPF: fail
+-    (example.com: Sender is not authorized by default to use 'test@example.com' in 'mfrom' identity (mechanism '-all' matched))
++    (example.com: Sender is not authorized by default to use 'test@example.com' in 'mfrom' identity \(mechanism '-all' matched\))
+     receiver=server.example.com;
+     identity=mailfrom;
+     envelope-from="test@example.com";

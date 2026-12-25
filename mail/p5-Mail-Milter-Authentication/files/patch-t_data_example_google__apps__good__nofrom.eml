@@ -1,0 +1,11 @@
+--- t/data/example/google_apps_good_nofrom.eml.orig	2026-10-01 03:32:17 UTC
++++ t/data/example/google_apps_good_nofrom.eml
+@@ -7,7 +7,7 @@ Received-SPF: pass
+     x-google-dkim=pass (2048-bit rsa key) header.d=1e100.net header.i=@1e100.net header.b=aIL04w54;
+     x-ptr=fail smtp.helo=marcbradshaw.net policy.ptr=mail-we0-f171.google.com
+ Received-SPF: pass
+-    (marcbradshaw.net: Sender is authorized to use 'marcbradshaw.net' in 'helo' identity (mechanism 'include:_spf.google.com' matched))
++    (marcbradshaw.net: Sender is authorized to use 'marcbradshaw.net' in 'helo' identity \(mechanism 'include:_spf.google.com' matched\))
+     receiver=test.module;
+     identity=helo;
+     helo=marcbradshaw.net;

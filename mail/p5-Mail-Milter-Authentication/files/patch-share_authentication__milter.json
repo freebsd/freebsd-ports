@@ -1,4 +1,4 @@
---- share/authentication_milter.json.orig	2024-10-11 04:07:26 UTC
+--- share/authentication_milter.json.orig	2026-11-22 23:57:18 UTC
 +++ share/authentication_milter.json
 @@ -2,19 +2,19 @@
      "debug"     : 0,
@@ -8,7 +8,7 @@
 +    "log_dispatchouli" : {},
  
 -    "connection"             : "inet:12345@localhost",
--    "umask"                  : "0000",
+-    "umask"                  : "0007",
 -    "runas"                  : "nobody",
 -    "rungroup"               : "nogroup",
 +    "connection"             : "unix:%%RUNDIR%%/auth_milter.sock",
@@ -30,13 +30,13 @@
      "max_requests_per_child" : 200,
  
      "connect_timeout"       : 30,
-@@ -32,19 +32,30 @@
-     "handlers" : {
+@@ -33,21 +33,34 @@
  
          "SPF" : {
--            "hide_none" : 0
-+            "hide_none" : 0,
-+            "hide_received-spf_header": 1
+             "hide_none" : 0,
++            "hide_received-spf_header": 1,
++            "helo_check": 1,
+             "log_dns_record" : 0
          },
  
          "DKIM" : {
@@ -45,22 +45,26 @@
 +            "check_adsp" : 0,
 +            "hide_domainkeys" : 1,
              "show_default_adsp" : 0,
--            "adsp_hide_none" : 0
-+            "adsp_hide_none" : 1
+-            "adsp_hide_none" : 0,
++            "adsp_hide_none" : 1,
+             "log_dns_record" : 0
          },
  
          "DMARC" : {
-             "hide_none" : 0,
+-            "hide_none" : 0,
 +            "hard_reject" : 0,
 +            "no_reject_disposition" : "quarantine",
 +            "use_arc" : 1,
 +            "no_report" : 1,
 +            "config_file": "%%ETCDIR%%/mail-dmarc.ini",
-             "detect_list_id" : "1"
+             "detect_list_id" : "1",
++            "strict_multifrom": 1,
+             "log_dns_record" : 0
 +        },
 +
 +        "ARC" : {
-+            "hide_none" : 0
++            "hide_none" : 0,
++            "arcseal_strip_aar_comments": 1
          },
  
          "PTR" : {},
