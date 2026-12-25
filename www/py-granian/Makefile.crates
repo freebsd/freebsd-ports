@@ -1,79 +1,86 @@
-CARGO_CRATES=	aes-0.8.4 \
-		anyhow-1.0.102 \
-		arc-swap-1.9.1 \
+CARGO_CRATES=	aead-0.6.1 \
+		aes-0.9.4 \
+		aes-gcm-0.11.1 \
+		anyhow-1.0.105 \
+		arc-swap-1.9.5 \
 		atomic-waker-1.1.2 \
-		autocfg-1.5.1 \
 		base64-0.22.1 \
 		base64ct-1.8.3 \
-		bitflags-2.13.0 \
-		block-buffer-0.10.4 \
-		block-padding-0.3.3 \
-		bytes-1.11.1 \
-		cbc-0.1.2 \
-		cc-1.2.63 \
-		cfg-if-1.0.4 \
+		bitflags-2.13.2 \
+		block-buffer-0.12.1 \
+		block-padding-0.4.2 \
+		bytes-1.12.2 \
+		cbc-0.2.1 \
+		cc-1.12.0 \
+		cfg-if-1.0.5 \
+		chacha20-0.10.2 \
 		ciborium-0.2.2 \
 		ciborium-io-0.2.2 \
 		ciborium-ll-0.2.2 \
-		cipher-0.4.4 \
-		const-oid-0.9.6 \
-		cpufeatures-0.2.17 \
-		crossbeam-channel-0.5.15 \
-		crossbeam-utils-0.8.21 \
+		cipher-0.5.2 \
+		cmov-0.5.4 \
+		const-oid-0.10.3 \
+		core_detect-1.0.0 \
+		cpubits-0.1.1 \
+		cpufeatures-0.3.1 \
+		crossbeam-channel-0.5.17 \
+		crossbeam-utils-0.8.23 \
 		crunchy-0.2.4 \
-		crypto-common-0.1.7 \
-		data-encoding-2.11.0 \
-		der-0.7.10 \
-		digest-0.10.7 \
+		crypto-common-0.2.2 \
+		ctr-0.10.1 \
+		ctutils-0.4.8 \
+		data-encoding-2.11.1 \
+		der-0.8.3 \
+		digest-0.11.3 \
 		dispatch2-0.3.1 \
 		doctest-file-1.1.1 \
-		either-1.16.0 \
-		encoding_rs-0.8.35 \
-		equivalent-1.0.2 \
-		errno-0.3.14 \
-		find-msvc-tools-0.1.9 \
+		either-1.19.0 \
+		encoding_rs-0.8.44 \
+		equivalent-1.0.3 \
+		errno-0.3.15 \
+		find-msvc-tools-0.1.16 \
 		fnv-1.0.7 \
-		futures-0.3.32 \
-		futures-channel-0.3.32 \
-		futures-core-0.3.32 \
-		futures-executor-0.3.32 \
-		futures-io-0.3.32 \
-		futures-macro-0.3.32 \
-		futures-sink-0.3.32 \
-		futures-task-0.3.32 \
-		futures-util-0.3.32 \
-		generic-array-0.14.7 \
+		futures-0.3.34 \
+		futures-channel-0.3.34 \
+		futures-core-0.3.34 \
+		futures-executor-0.3.34 \
+		futures-io-0.3.34 \
+		futures-macro-0.3.34 \
+		futures-sink-0.3.34 \
+		futures-task-0.3.34 \
+		futures-util-0.3.34 \
 		getrandom-0.2.17 \
-		getrandom-0.3.4 \
-		h2-0.4.14 \
+		getrandom-0.4.3 \
+		ghash-0.6.0 \
+		h2-0.4.21 \
 		half-2.7.1 \
-		hashbrown-0.17.1 \
+		hashbrown-0.17.2 \
 		heck-0.5.0 \
-		hmac-0.12.1 \
-		http-1.4.2 \
-		http-body-1.0.1 \
-		http-body-util-0.1.3 \
+		hmac-0.13.0 \
+		http-1.6.0 \
+		http-body-1.1.0 \
+		http-body-util-0.1.5 \
 		httparse-1.10.1 \
 		httpdate-1.0.3 \
-		hyper-1.10.1 \
-		hyper-util-0.1.20 \
-		indexmap-2.14.0 \
-		indoc-2.0.7 \
-		inout-0.1.4 \
-		itertools-0.14.0 \
-		itoa-1.0.18 \
-		libc-0.2.186 \
+		hybrid-array-0.4.15 \
+		hyper-1.13.0 \
+		hyper-util-0.1.21 \
+		indexmap-2.14.2 \
+		inout-0.2.6 \
+		itertools-0.15.0 \
+		itoa-1.0.19 \
+		libc-0.2.191 \
 		libmimalloc-sys-0.1.49 \
 		lock_api-0.4.14 \
-		log-0.4.32 \
-		memchr-2.8.1 \
-		memoffset-0.9.1 \
+		log-0.4.35 \
+		memchr-2.8.3 \
 		mimalloc-0.1.52 \
-		mime-0.3.17 \
+		mime-0.3.18 \
 		mime_guess-2.0.5 \
-		mio-1.2.1 \
+		mio-1.2.5 \
+		multiversion_no_op-1.0.0 \
 		ntapi-0.4.3 \
-		objc2-0.6.4 \
+		objc2-0.6.5 \
 		objc2-core-foundation-0.3.2 \
 		objc2-encode-4.1.0 \
 		objc2-foundation-0.3.2 \
@@ -82,74 +89,71 @@ CARGO_CRATES=	aes-0.8.4 \
 		once_cell-1.21.4 \
 		parking_lot-0.12.5 \
 		parking_lot_core-0.9.12 \
-		pbkdf2-0.12.2 \
+		pbkdf2-0.13.0 \
 		pem-3.0.6 \
 		percent-encoding-2.3.2 \
-		pin-project-lite-0.2.17 \
-		pkcs5-0.7.1 \
-		pkcs8-0.10.2 \
-		portable-atomic-1.13.1 \
-		ppv-lite86-0.2.21 \
-		proc-macro2-1.0.106 \
-		pyo3-0.27.2 \
-		pyo3-build-config-0.27.2 \
-		pyo3-ffi-0.27.2 \
-		pyo3-macros-0.27.2 \
-		pyo3-macros-backend-0.27.2 \
-		python3-dll-a-0.2.15 \
-		quote-1.0.45 \
-		r-efi-5.3.0 \
-		rand-0.9.4 \
-		rand_chacha-0.9.0 \
-		rand_core-0.6.4 \
-		rand_core-0.9.5 \
+		pin-project-lite-0.2.19 \
+		pkcs5-0.8.1 \
+		pkcs8-0.11.0 \
+		polyval-0.7.3 \
+		portable-atomic-1.15.0 \
+		proc-macro2-1.0.107 \
+		pyo3-0.30.1 \
+		pyo3-build-config-0.30.1 \
+		pyo3-ffi-0.30.1 \
+		pyo3-macros-0.30.1 \
+		pyo3-macros-backend-0.30.1 \
+		quote-1.0.47 \
+		r-efi-6.0.0 \
+		rand-0.10.4 \
+		rand_core-0.10.1 \
 		recvmsg-1.0.0 \
 		redox_syscall-0.5.18 \
 		ring-0.17.14 \
-		rustls-0.23.40 \
+		rustls-0.23.47 \
 		rustls-pemfile-2.2.0 \
-		rustls-pki-types-1.14.1 \
-		rustls-webpki-0.103.13 \
-		rustversion-1.0.22 \
-		salsa20-0.10.2 \
+		rustls-pki-types-1.16.0 \
+		rustls-webpki-0.103.17 \
+		rustversion-1.0.23 \
+		salsa20-0.11.0 \
 		scopeguard-1.2.0 \
-		scrypt-0.11.0 \
-		serde-1.0.228 \
-		serde_core-1.0.228 \
-		serde_derive-1.0.228 \
-		sha1-0.10.6 \
-		sha2-0.10.9 \
+		scrypt-0.12.0 \
+		serde-1.0.229 \
+		serde_core-1.0.229 \
+		serde_derive-1.0.229 \
+		sha1-0.11.0 \
+		sha2-0.11.3 \
 		shlex-2.0.1 \
 		signal-hook-registry-1.4.8 \
+		simdutf8-0.1.5 \
 		slab-0.4.12 \
-		smallvec-1.15.1 \
-		socket2-0.6.4 \
-		spki-0.7.3 \
+		smallvec-1.16.6 \
+		socket2-0.6.5 \
+		spki-0.8.1 \
 		subtle-2.6.1 \
-		syn-2.0.117 \
-		sysinfo-0.39.3 \
-		target-lexicon-0.13.5 \
-		thiserror-2.0.18 \
-		thiserror-impl-2.0.18 \
+		syn-2.0.119 \
+		syn-3.0.10 \
+		sysinfo-0.40.5 \
+		target-lexicon-0.13.6 \
+		thiserror-2.0.21 \
+		thiserror-impl-2.0.21 \
 		tikv-jemalloc-sys-0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8 \
 		tikv-jemallocator-0.7.0 \
-		tokio-1.52.3 \
-		tokio-macros-2.7.0 \
-		tokio-rustls-0.26.4 \
-		tokio-stream-0.1.18 \
-		tokio-tungstenite-0.29.0 \
-		tokio-util-0.7.18 \
+		tokio-1.54.1 \
+		tokio-macros-2.7.2 \
+		tokio-rustls-0.26.6 \
+		tokio-stream-0.1.19 \
+		tokio-tungstenite-0.30.0 \
+		tokio-util-0.7.20 \
 		tracing-0.1.44 \
 		tracing-core-0.1.36 \
-		tungstenite-0.29.0 \
+		tungstenite-0.30.0 \
 		typenum-1.20.1 \
-		unicase-2.9.0 \
-		unicode-ident-1.0.24 \
-		unindent-0.2.4 \
+		unicase-2.10.0 \
+		unicode-ident-1.0.27 \
+		universal-hash-0.6.1 \
 		untrusted-0.9.0 \
-		version_check-0.9.5 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
-		wasip2-1.0.3+wasi-0.2.9 \
 		widestring-1.2.1 \
 		winapi-0.3.9 \
 		winapi-i686-pc-windows-gnu-0.4.0 \
@@ -176,10 +180,9 @@ CARGO_CRATES=	aes-0.8.4 \
 		windows_x86_64_gnu-0.52.6 \
 		windows_x86_64_gnullvm-0.52.6 \
 		windows_x86_64_msvc-0.52.6 \
-		wit-bindgen-0.57.1 \
-		zerocopy-0.8.52 \
-		zerocopy-derive-0.8.52 \
-		zeroize-1.8.2 \
-		pyo3-log@git+https://github.com/gi0baro/pyo3-log.git?branch=pyo3-027\#5725d1dc79f34c6286938d3be8bcd89e540bae76 \
+		zerocopy-0.8.66 \
+		zerocopy-derive-0.8.66 \
+		zeroize-1.9.2 \
+		pyo3-log@git+https://github.com/gi0baro/pyo3-log.git?branch=relaxed-pyo3-pin\#398e91fde35980054b420d405c865e7defe39a63 \
 		tls-listener@git+https://github.com/gi0baro/tls-listener.git?branch=0.11.x\#28d8a48209466324343d133414ea9af218faebb3 \
 		interprocess@git+https://github.com/kotauskas/interprocess.git?rev=44351c4fe88c72ead4f3b0b762c4cf45beb90841\#44351c4fe88c72ead4f3b0b762c4cf45beb90841
