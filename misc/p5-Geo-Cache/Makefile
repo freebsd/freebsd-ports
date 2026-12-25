@@ -1,19 +1,18 @@
 PORTNAME=	Geo-Cache
-PORTVERSION=	0.11
-PORTREVISION=	1
+DISTVERSION=	0.28
 CATEGORIES=	misc perl5 geography
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:RBOW
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Object interface for GPS waypoints
 WWW=		https://metacpan.org/release/Geo-Cache
 
-LICENSE=	ART10 GPLv1+
-LICENSE_COMB=	dual
+LICENSE=	Apache-2.0
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Time-modules>=0:devel/p5-Time-modules \
+BUILD_RUN_DEPENDS=	p5-Time-modules>=0:devel/p5-Time-modules \
 		p5-XML-Simple>=0:textproc/p5-XML-Simple
 
 USES=		perl5
