@@ -1,3 +1,8 @@
-bin/ptouch-print
-share/locale/de/LC_MESSAGES/ptouch.mo
-share/locale/en/LC_MESSAGES/ptouch.mo
+/usr/bin/ptouch-print
+/usr/share/locale/de/LC_MESSAGES/ptouch-print.mo
+/usr/share/locale/en/LC_MESSAGES/ptouch-print.mo
+/usr/share/man/man1/ptouch-print.1
+@dir /usr/share/locale/de/LC_MESSAGES
+@dir /usr/share/locale/de
+@dir /usr/share/locale/en/LC_MESSAGES
+@dir /usr/share/locale/en

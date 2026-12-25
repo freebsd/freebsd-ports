@@ -1,8 +1,0 @@
---- Makefile.am.orig	2026-12-13 13:43:01 UTC
-+++ Makefile.am
-@@ -7,4 +7,4 @@ ptouch_print_SOURCES=src/ptouch-print.c src/libptouch.
- bin_PROGRAMS=ptouch-print
- noinst_HEADERS=include/ptouch.h include/gettext.h
- ptouch_print_SOURCES=src/ptouch-print.c src/libptouch.c include/ptouch.h include/gettext.h
--ptouch_print_LDFLAGS=-lusb-1.0 -lgd
-+ptouch_print_LDFLAGS=-lusb -lgd

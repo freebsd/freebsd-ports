@@ -1,31 +1,31 @@
 PORTNAME=	brother-ptouch-print
-DISTVERSION=	${GIT_SRC_DATE}
+DISTVERSION=	1.9
+DISTVERSIONPREFIX=	v
+PORTEPOCH=	1
 PORTREVISION=	1
 
 CATEGORIES=	print
 
 MAINTAINER=	mr@freebsd.org
 COMMENT=	Print labels on Brother P-Touch printers
-WWW=		https://github.com/cdplayer/ptouch-print-1
+WWW=		https://dominic.familie-radermacher.ch/projekte/ptouch-print/
 
 LICENSE=        GPLv3
 LICENSE_FILE=   ${WRKSRC}/COPYING
 
-LIB_DEPENDS=	libgd.so:graphics/gd
+FETCH_DEPENDS=	git:devel/git
+LIB_DEPENDS=	libargp.so:devel/argp-standalone \
+		libgd.so:graphics/gd \
+		libpng.so:graphics/png
 
-USES=		autoreconf:2.69 gettext-tools iconv libtool localbase:ldflags pkgconfig
-USE_LDCONFIG=	yes
-LIBS+=          ${ICONV_LIB} -lintl
-# USE_GNOME=	intltool
+USES=		cmake gettext-tools iconv jpeg pkgconfig tar:xz
 
-GNU_CONFIGURE=	yes
-
-USE_GITHUB=	yes
-
-GH_ACCOUNT=	cdplayer
-GH_PROJECT=	ptouch-print-1
-GH_TAGNAME=	${GIT_SRC_HASH}
-
-.include "Makefile.git_rev"
+do-fetch:
+	@${MKDIR} ${_DISTDIR}
+	cd ${_DISTDIR} && [ -f ${DISTNAME}.tar.xz ] || \
+	( git clone https://git.familie-radermacher.ch/linux/ptouch-print.git ${DISTNAME} && \
+        git --work-tree=${DISTNAME}  --git-dir=${DISTNAME}/.git checkout tags/${DISTVERSIONFULL} && \
+	${TAR} -c --exclude .git -f - ${DISTNAME} | ${XZ_CMD} > ${DISTNAME}.tar.xz && \
+	rm -rf ${DISTNAME} )
 
 .include <bsd.port.mk>
