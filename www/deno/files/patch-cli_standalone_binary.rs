@@ -6,7 +6,7 @@ The env variable DENORT_BIN can also be used to point to
 another binary
 
 Index: cli/standalone/binary.rs
---- cli/standalone/binary.rs.orig	2026-09-16 15:45:55 UTC
+--- cli/standalone/binary.rs	2026-09-16 15:45:55 UTC
 +++ cli/standalone/binary.rs
 @@ -1624,7 +1624,7 @@ fn write_binary_bytes(
    compile_flags: &CompileFlags,

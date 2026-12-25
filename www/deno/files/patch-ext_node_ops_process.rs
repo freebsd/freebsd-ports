@@ -1,6 +1,6 @@
 Implement process.title on FreeBSD with setproctitle(3).
 
---- ext/node/ops/process.rs.orig	2026-10-02 17:58:05 UTC
+--- ext/node/ops/process.rs	2026-10-02 17:58:05 UTC
 +++ ext/node/ops/process.rs
 @@ -187,9 +187,21 @@ fn set_process_title(title: &str) {
    }

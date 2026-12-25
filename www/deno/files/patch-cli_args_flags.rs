@@ -1,6 +1,6 @@
---- cli/args/flags.rs.orig	2026-09-17 12:50:50 UTC
+--- cli/args/flags.rs	2026-12-07 15:28:39 UTC
 +++ cli/args/flags.rs
-@@ -136,6 +136,14 @@ pub fn npm_system_info(subcommand: &DenoSubcommand) ->
+@@ -137,6 +137,14 @@ pub fn npm_system_info(subcommand: &DenoSubcommand) ->
            os: "linux".into(),
            cpu: "x64".into(),
          },

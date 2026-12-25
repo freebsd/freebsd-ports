@@ -7,7 +7,7 @@ executable file at runtime.  Shared libraries (desktop mode's
 libdenort.so) keep the upstream layout, which rtld handles.  Also define
 PT_NOTE locally, as libc does not export it for FreeBSD.
 
---- cargo-crates/libsui-0.16.4/lib.rs.orig	2006-07-24 01:21:28 UTC
+--- cargo-crates/libsui-0.16.4/lib.rs	2006-07-24 01:21:28 UTC
 +++ cargo-crates/libsui-0.16.4/lib.rs
 @@ -1187,6 +1187,11 @@ impl<'a> Elf<'a> {
      ///   3. Repoint `e_phoff`/`e_phnum` (and `PT_PHDR`, if present) at the new

@@ -1,4 +1,4 @@
---- cargo-crates/libuv-sys-lite-1.48.4/Cargo.lock.orig	1970-01-01 00:00:01 UTC
+--- cargo-crates/libuv-sys-lite-1.48.4/Cargo.lock	1970-01-01 00:00:01 UTC
 +++ cargo-crates/libuv-sys-lite-1.48.4/Cargo.lock
 @@ -13,9 +13,9 @@ name = "bindgen"
  
@@ -24,7 +24,7 @@
  
  [[package]]
  name = "shlex"
---- cargo-crates/libuv-sys-lite-1.48.4/Cargo.toml.orig	1970-01-01 00:00:01 UTC
+--- cargo-crates/libuv-sys-lite-1.48.4/Cargo.toml	1970-01-01 00:00:01 UTC
 +++ cargo-crates/libuv-sys-lite-1.48.4/Cargo.toml
 @@ -47,4 +47,4 @@ optional = true
  optional = true

@@ -1,7 +1,7 @@
 Implement os.cpus() on FreeBSD with sysctl(3) (hw.model, hw.clockrate,
 kern.cp_times), matching libuv.
 
---- ext/node/ops/os/cpus.rs.orig	2026-09-16 15:45:55 UTC
+--- ext/node/ops/os/cpus.rs	2026-09-16 15:45:55 UTC
 +++ ext/node/ops/os/cpus.rs
 @@ -364,6 +364,85 @@ pub fn cpu_info() -> Option<Vec<CpuInfo>> {
    }

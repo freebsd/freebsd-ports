@@ -1,5 +1,5 @@
 Index: ext/node/ops/constant.rs
---- ext/node/ops/constant.rs.orig	2026-07-01 13:28:43 UTC
+--- ext/node/ops/constant.rs	2026-07-01 13:28:43 UTC
 +++ ext/node/ops/constant.rs
 @@ -242,6 +242,13 @@ fn common_unix_fs_constants() -> FsConstants {
    }

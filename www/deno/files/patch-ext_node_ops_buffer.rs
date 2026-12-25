@@ -1,4 +1,4 @@
---- ext/node/ops/buffer.rs.orig	2026-09-16 15:45:55 UTC
+--- ext/node/ops/buffer.rs	2026-09-16 15:45:55 UTC
 +++ ext/node/ops/buffer.rs
 @@ -399,7 +399,7 @@ fn decode_utf16le_from_bytes<'a>(
    // Fallback for big-endian architectures (uncommon environments).

@@ -1,5 +1,5 @@
 Index: cli/tools/bundle/esbuild.rs
---- cli/tools/bundle/esbuild.rs.orig	2026-09-16 15:45:55 UTC
+--- cli/tools/bundle/esbuild.rs	2026-09-16 15:45:55 UTC
 +++ cli/tools/bundle/esbuild.rs
 @@ -25,10 +25,14 @@ fn esbuild_platform() -> &'static str {
  

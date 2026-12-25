@@ -1,14 +1,15 @@
-deno's upgrade feature cannot work on FreeBSD, directly disable it
+Use the system zlib and libdbus instead of bundled ones, and disable the
+upgrade feature, which cannot work on FreeBSD
 
 Index: cli/Cargo.toml
---- cli/Cargo.toml.orig	2026-09-16 15:45:55 UTC
+--- cli/Cargo.toml	2026-09-16 15:45:55 UTC
 +++ cli/Cargo.toml
 @@ -29,7 +29,7 @@ quickjs = ["__runtime_defaults", "deno_core/quickjs", 
  # crate name so the engine integration does not require source-level churn.
  v8 = ["__runtime_defaults", "deno_core/v8", "v8/v8"]
  quickjs = ["__runtime_defaults", "deno_core/quickjs", "v8/quickjs"]
 -__runtime_defaults = ["upgrade", "__vendored_zlib_ng"]
-+__runtime_defaults = ["__vendored_zlib_ng"]
++__runtime_defaults = []
  # A feature that enables heap profiling with dhat on Linux.
  # 1. Compile with `cargo build --profile=release-with-debug --features=dhat-heap`
  # 2. Run the executable. It will output a dhat-heap.json file.

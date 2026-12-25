@@ -1,4 +1,4 @@
---- ext/os/sys_info.rs.orig	2026-07-01 13:28:43 UTC
+--- ext/os/sys_info.rs	2026-07-01 13:28:43 UTC
 +++ ext/os/sys_info.rs
 @@ -192,6 +192,26 @@ pub fn hostname() -> String {
    }

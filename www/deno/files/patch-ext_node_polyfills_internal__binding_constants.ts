@@ -1,4 +1,4 @@
---- ext/node/polyfills/internal_binding/constants.ts.orig	2026-07-01 13:28:43 UTC
+--- ext/node/polyfills/internal_binding/constants.ts	2026-07-01 13:28:43 UTC
 +++ ext/node/polyfills/internal_binding/constants.ts
 @@ -337,6 +337,137 @@ if (buildOs === "darwin") {
        PRIORITY_HIGHEST: -20,

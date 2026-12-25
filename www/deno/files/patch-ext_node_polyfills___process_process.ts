@@ -1,4 +1,4 @@
---- ext/node/polyfills/_process/process.ts.orig	2026-09-17 22:38:34 UTC
+--- ext/node/polyfills/_process/process.ts	2026-09-17 22:38:34 UTC
 +++ ext/node/polyfills/_process/process.ts
 @@ -47,7 +47,7 @@ function arch(): string {
      return "riscv64";

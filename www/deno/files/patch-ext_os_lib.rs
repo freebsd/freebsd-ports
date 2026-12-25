@@ -1,4 +1,4 @@
---- ext/os/lib.rs.orig	2026-07-01 13:28:43 UTC
+--- ext/os/lib.rs.orig	2026-12-22 11:51:15 UTC
 +++ ext/os/lib.rs
 @@ -5,6 +5,7 @@ use std::ops::ControlFlow;
  use std::env;
@@ -6,9 +6,9 @@
  use std::ops::ControlFlow;
 +use std::path::PathBuf;
  use std::sync::Arc;
- use std::sync::atomic::AtomicI32;
- use std::sync::atomic::Ordering;
-@@ -149,7 +150,8 @@ fn op_exec_path() -> Result<String, OsError> {
+ use std::sync::LazyLock;
+ use std::sync::Mutex;
+@@ -152,7 +153,8 @@ fn op_exec_path() -> Result<String, OsError> {
  #[op2]
  #[string]
  fn op_exec_path() -> Result<String, OsError> {
@@ -18,7 +18,7 @@
    // normalize path so it doesn't include '.' or '..' components
    let path = normalize_path(Cow::Owned(current_exe));
  
-@@ -778,6 +780,46 @@ fn rss() -> u64 {
+@@ -917,6 +919,46 @@ fn rss() -> u64 {
      pagesize * unsafe { (*kinfoproc.as_mut_ptr()).p_vm_rssize as u64 }
    } else {
      0
