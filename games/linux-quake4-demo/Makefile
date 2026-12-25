@@ -1,6 +1,6 @@
 PORTNAME=	quake4
 PORTVERSION=	1.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	games linux
 MASTER_SITES=	IDSOFTWARE/${PORTNAME}/demo
 PKGNAMEPREFIX=	linux-
@@ -17,6 +17,9 @@ LICENSE=	IDSOFTWARE
 LICENSE_NAME=	IDSOFTWARE
 LICENSE_TEXT=	Redistribution is limited, see license
 LICENSE_PERMS=	dist-mirror pkg-mirror auto-accept
+
+DEPRECATED=	Requires libstdc++.so.5, which is only available with CentOS 7 (EOL since June 2024)
+EXPIRATION_DATE=	2027-01-31
 
 USES=		linux:c7
 USE_LINUX=	sdl12
