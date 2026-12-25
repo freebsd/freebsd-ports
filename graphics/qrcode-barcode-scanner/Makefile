@@ -1,5 +1,5 @@
 PORTNAME=	qrcode-barcode-scanner
-DISTVERSION=	0.14.1
+DISTVERSION=	0.14.2
 CATEGORIES=	graphics
 MASTER_SITES=	https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v${DISTVERSION}/
 DISTNAME=	qrcode-barcode-scanner-cli-${DISTVERSION}-source
