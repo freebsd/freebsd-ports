@@ -1,0 +1,19 @@
+[
+{ type: upgrade
+  maximum_version: "1.3.0"
+  message: <<EOM
+Since 1.3.0 toke prints nothing if there are no errors or warnings.
+Pass -v to get the version, the file names, the summary and the size
+of the output as before.
+
+Ordinary words inside the messages of toke, detok and romheaders are
+now in lower case, e.g. "Tokenization completed" and "Fatal error".
+Scripts that search the output for the old spelling have to be adapted.
+
+toke now fails if the FCode pointer or the length of a PCI image does
+not fit into the 16-bit fields of the PCI headers, or if it cannot
+write all of its output.  detok exits with 1 if an option is unknown
+or lacks its argument.
+EOM
+}
+]
