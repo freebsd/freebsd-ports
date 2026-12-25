@@ -6010,3 +6010,4 @@ net/vether-kmod||2026-12-25|Has expired: Doesn't build on 15+, upstream has vani
 editors/hexer||2026-12-25|Has expired: Unmaintained since import and doesn't compile with modern clang
 devel/wasi-libcxx18||2026-12-25|Has expired: Depends on deprecated LLVM version
 devel/wasi-compiler-rt18||2026-12-25|Has expired: Depends on deprecated LLVM version
+devel/wasi-libcxx17||2026-12-25|Has expired: Depends on deprecated LLVM version
