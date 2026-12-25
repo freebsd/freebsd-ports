@@ -1,0 +1,4 @@
+Treeless, one-pass HTML extraction: CSS/XPath selectors matched on a
+streaming scan, with no DOM.
+
+WWW: https://github.com/scrapy/frostwork
