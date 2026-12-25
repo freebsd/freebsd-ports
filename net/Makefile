@@ -1703,7 +1703,6 @@
     SUBDIR += v2ray
     SUBDIR += vde
     SUBDIR += vde2
-    SUBDIR += vether-kmod
     SUBDIR += viamillipede
     SUBDIR += vinagre
     SUBDIR += vino

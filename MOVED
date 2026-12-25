@@ -6006,3 +6006,4 @@ devel/py-ordereddict||2026-12-24|Removed: Python 2 backport of collections.Order
 www/py-django-mezzanine-filebrowser||2026-12-24|Has expired: Mezzanine-specific fork; Mezzanine was removed from the tree in 2021
 www/p5-WebService-IMDB||2026-12-24|Has expired: Relies on IMDb's retired app.imdb.com API
 audio/p5-Net-FreeDB|audio/p5-MusicBrainz-DiscID|2026-12-24|Has expired: Client for the defunct freedb.org service, use audio/p5-MusicBrainz-DiscID (MusicBrainz) instead
+net/vether-kmod||2026-12-25|Has expired: Doesn't build on 15+, upstream has vanished
