@@ -1,6 +1,6 @@
 PORTNAME=	babeltrace
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.0.0
+DISTVERSION=	2.0.1
 CATEGORIES=	devel
 
 MAINTAINER=	bofh@FreeBSD.org
@@ -29,7 +29,9 @@ CFLAGS+=	-Wno-error=enum-conversion \
 		-Wno-error=unused-but-set-variable
 LDFLAGS+=	-L${LOCALBASE}/lib
 
-PORTDOCS=	CONTRIBUTING.adoc ChangeLog README.adoc std-ext-lib.txt
+DOCSDIR=	${PREFIX}/share/doc/${PORTNAME}2
+
+PORTDOCS=	CONTRIBUTING.adoc ChangeLog README.adoc lgpl-2.1.txt std-ext-lib.txt
 
 OPTIONS_DEFINE=	DOCS MANPAGES
 
