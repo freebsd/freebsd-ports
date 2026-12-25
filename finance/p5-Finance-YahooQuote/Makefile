@@ -10,9 +10,8 @@ WWW=		https://metacpan.org/release/Finance-YahooQuote
 
 LICENSE=	GPLv2+
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Parser>=2.2:www/p5-HTML-Parser \
-		p5-libwww>=1.62:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-HTML-Parser>=2.2:www/p5-HTML-Parser \
+			p5-libwww>=1.62:www/p5-libwww
 
 NO_ARCH=	yes
 USES=		perl5

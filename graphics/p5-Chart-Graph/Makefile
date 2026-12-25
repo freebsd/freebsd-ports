@@ -12,8 +12,8 @@ WWW=		https://metacpan.org/release/Chart-Graph
 LICENSE=	GPLv2
 
 RUN_DEPENDS=	gnuplot:math/gnuplot \
-		xmgrace:math/grace \
-		ppmtogif:graphics/netpbm
+		ppmtogif:graphics/netpbm \
+		xmgrace:math/grace
 
 USES=		perl5
 USE_PERL5=	configure

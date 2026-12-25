@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl module to perform T-test on 2 independent samples
 WWW=		https://metacpan.org/release/Statistics-TTest
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Statistics-Descriptive>=0:math/p5-Statistics-Descriptive \
-		p5-Statistics-Distributions>=0.07:math/p5-Statistics-Distributions
+BUILD_RUN_DEPENDS=	p5-Statistics-Descriptive>=0:math/p5-Statistics-Descriptive \
+			p5-Statistics-Distributions>=0.07:math/p5-Statistics-Distributions
 
 USES=		perl5
 USE_PERL5=	configure

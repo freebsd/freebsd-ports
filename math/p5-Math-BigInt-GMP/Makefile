@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Math-BigInt-GMP
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-LIB_DEPENDS=	libgmp.so:math/gmp
-RUN_DEPENDS=	p5-Math-BigInt>=2.005001:math/p5-Math-BigInt
+LIB_DEPENDS=		libgmp.so:math/gmp
+BUILD_RUN_DEPENDS=	p5-Math-BigInt>=2.005001:math/p5-Math-BigInt
 
 USES=		localbase perl5
 USE_PERL5=	configure

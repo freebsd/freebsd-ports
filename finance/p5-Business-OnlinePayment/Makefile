@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/Business-OnlinePayment
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Net-HTTPS-Any>=0:net/p5-Net-HTTPS-Any \
-		p5-Tie-IxHash>=0:devel/p5-Tie-IxHash
+BUILD_RUN_DEPENDS=	p5-Net-HTTPS-Any>=0:net/p5-Net-HTTPS-Any \
+			p5-Tie-IxHash>=0:devel/p5-Tie-IxHash
 
 PORTSCOUT=	limit:^[0-9\.]*$$
 

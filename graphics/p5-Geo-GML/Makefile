@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/Geo-GML
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Log-Report>=1.25:devel/p5-Log-Report \
-		p5-XML-Compile>=1.59:textproc/p5-XML-Compile \
-		p5-XML-Compile-Cache>=1.05:textproc/p5-XML-Compile-Cache
+BUILD_RUN_DEPENDS=	p5-Log-Report>=1.25:devel/p5-Log-Report \
+			p5-XML-Compile-Cache>=1.05:textproc/p5-XML-Compile-Cache \
+			p5-XML-Compile>=1.59:textproc/p5-XML-Compile
 
 NO_ARCH=	yes
 USES=		perl5

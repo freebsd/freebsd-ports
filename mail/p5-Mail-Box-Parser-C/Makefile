@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Mail-Box-Parser-C
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Mail-Box>=0:mail/p5-Mail-Box
+BUILD_RUN_DEPENDS=	p5-Mail-Box>=0:mail/p5-Mail-Box
 
 USES=		perl5
 USE_PERL5=	configure

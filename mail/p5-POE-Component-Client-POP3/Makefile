@@ -9,11 +9,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Implement a POP3 client POE component
 WWW=		https://metacpan.org/release/POE-Component-Client-POP3
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-POE>=0:devel/p5-POE
+BUILD_RUN_DEPENDS=	p5-POE>=0:devel/p5-POE
 
 USES=		perl5 shebangfix
-SHEBANG_FILES=	samples/test.perl samples/term.perl
+SHEBANG_FILES=	samples/term.perl samples/test.perl
 USE_PERL5=	configure
 NO_ARCH=	yes
 

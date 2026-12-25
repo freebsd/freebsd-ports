@@ -12,10 +12,9 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE_GPLv1+ =	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Email-Simple>=1.998:mail/p5-Email-Simple \
-		p5-MRO-Compat>=0:devel/p5-MRO-Compat \
-		p5-Module-Pluggable>1.5:devel/p5-Module-Pluggable
+BUILD_RUN_DEPENDS=	p5-Email-Simple>=1.998:mail/p5-Email-Simple \
+			p5-Module-Pluggable>1.5:devel/p5-Module-Pluggable \
+			p5-MRO-Compat>=0:devel/p5-MRO-Compat
 
 USES=		perl5
 USE_PERL5=	configure

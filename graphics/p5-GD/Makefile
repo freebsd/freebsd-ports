@@ -12,11 +12,10 @@ WWW=		https://metacpan.org/release/GD
 LICENSE=	ART20 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	p5-ExtUtils-PkgConfig>=0:devel/p5-ExtUtils-PkgConfig \
-		p5-File-Which>=0:sysutils/p5-File-Which
-LIB_DEPENDS=	libgd.so:graphics/gd
-RUN_DEPENDS=	p5-File-Which>=0:sysutils/p5-File-Which
-TEST_DEPENDS=	p5-Test-NoWarnings>=1.00:devel/p5-Test-NoWarnings
+BUILD_RUN_DEPENDS=	p5-File-Which>=0:sysutils/p5-File-Which
+BUILD_DEPENDS=		p5-ExtUtils-PkgConfig>=0:devel/p5-ExtUtils-PkgConfig
+LIB_DEPENDS=		libgd.so:graphics/gd
+TEST_DEPENDS=		p5-Test-NoWarnings>=1.00:devel/p5-Test-NoWarnings
 
 USES=		perl5
 USE_PERL5=	configure

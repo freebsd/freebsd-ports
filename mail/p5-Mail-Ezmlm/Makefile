@@ -13,9 +13,8 @@ WWW=		https://metacpan.org/release/Ezmlm
 LICENSE=	BSD3CLAUSE GPLv2 GPLv3
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	${EZMLM_DIR}/bin/ezmlm-idx:mail/ezmlm-idx \
-		p5-Crypt-GPG>=0:security/p5-Crypt-GPG
+BUILD_RUN_DEPENDS=	${EZMLM_DIR}/bin/ezmlm-idx:mail/ezmlm-idx \
+			p5-Crypt-GPG>=0:security/p5-Crypt-GPG
 
 NO_ARCH=	yes
 USES=		perl5

@@ -8,12 +8,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for encoding for mobile phones in Japan
 WWW=		https://metacpan.org/release/Encode-JP-Mobile
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-File-ShareDir>=0.05:devel/p5-File-ShareDir \
-	p5-MIME-Tools>=5.428:mail/p5-MIME-Tools
-TEST_DEPENDS=	\
-	p5-YAML>0:textproc/p5-YAML
+BUILD_RUN_DEPENDS=	p5-File-ShareDir>=0.05:devel/p5-File-ShareDir \
+			p5-MIME-Tools>=5.428:mail/p5-MIME-Tools
+TEST_DEPENDS=		p5-YAML>0:textproc/p5-YAML
 
 USES=		perl5
 USE_PERL5=	configure

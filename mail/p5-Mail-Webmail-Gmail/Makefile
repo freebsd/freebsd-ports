@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl interface to Google webmail service
 WWW=		https://metacpan.org/release/Mail-Webmail-Gmail
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-libwww>=0:www/p5-libwww \
-		p5-Crypt-SSLeay>=0:security/p5-Crypt-SSLeay
+BUILD_RUN_DEPENDS=	p5-Crypt-SSLeay>=0:security/p5-Crypt-SSLeay \
+			p5-libwww>=0:www/p5-libwww
 
 USES=		perl5
 USE_PERL5=	configure

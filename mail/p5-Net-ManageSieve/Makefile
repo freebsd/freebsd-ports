@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Net-ManageSieve
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Authen-SASL>=0:security/p5-Authen-SASL
+BUILD_RUN_DEPENDS=	p5-Authen-SASL>=0:security/p5-Authen-SASL
 
 NO_ARCH=	yes
 USES=		perl5

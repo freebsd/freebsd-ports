@@ -12,8 +12,7 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Math-Utils>=1.06:math/p5-Math-Utils
+BUILD_RUN_DEPENDS=	p5-Math-Utils>=1.06:math/p5-Math-Utils
 
 NO_ARCH=	yes
 USES=		dos2unix perl5

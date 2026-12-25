@@ -9,11 +9,10 @@ DISTNAME=	MailFolder-${PORTVERSION}
 MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl module for a folder-independant interface to email folders
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Mail-Tools>=0:mail/p5-Mail-Tools \
-		p5-TimeDate>=0:devel/p5-TimeDate \
-		p5-File-Sync>=0:devel/p5-File-Sync \
-		p5-MIME-Tools>=0:mail/p5-MIME-Tools
+BUILD_RUN_DEPENDS=	p5-File-Sync>=0:devel/p5-File-Sync \
+			p5-Mail-Tools>=0:mail/p5-Mail-Tools \
+			p5-MIME-Tools>=0:mail/p5-MIME-Tools \
+			p5-TimeDate>=0:devel/p5-TimeDate
 
 USES=		perl5
 USE_PERL5=	configure

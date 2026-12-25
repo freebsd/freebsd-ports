@@ -13,8 +13,7 @@ WWW=		https://metacpan.org/release/Chart
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-GD>=2:graphics/p5-GD
+BUILD_RUN_DEPENDS=	p5-GD>=2:graphics/p5-GD
 
 USES=		perl5
 USE_PERL5=	configure

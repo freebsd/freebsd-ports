@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Simple class holding IRC related methods for bingo
 WWW=		https://metacpan.org/release/JONASBN/Games-Bingo-Bot-0.01
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Games-Bingo>=0:games/p5-Games-Bingo
+BUILD_RUN_DEPENDS=	p5-Games-Bingo>=0:games/p5-Games-Bingo
 
 USES=		perl5 shebangfix
 SHEBANG_FILES=	bin/bingobot.pl

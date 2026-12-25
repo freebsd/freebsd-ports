@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/Net-IMAP-Simple-SSL
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-IO-Socket-SSL>=0:security/p5-IO-Socket-SSL \
-		p5-Net-IMAP-Simple>=0:mail/p5-Net-IMAP-Simple
+BUILD_RUN_DEPENDS=	p5-IO-Socket-SSL>=0:security/p5-IO-Socket-SSL \
+			p5-Net-IMAP-Simple>=0:mail/p5-Net-IMAP-Simple
 
 NO_ARCH=	yes
 USES=		perl5

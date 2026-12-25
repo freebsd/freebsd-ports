@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/Mail-Field-Received
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Mail-Tools>0:mail/p5-Mail-Tools
+BUILD_RUN_DEPENDS=	p5-Mail-Tools>0:mail/p5-Mail-Tools
 
 TEST_DEPENDS=	p5-Test-Differences>0:devel/p5-Test-Differences
 

@@ -10,8 +10,7 @@ WWW=		https://metacpan.org/release/Statistics-Basic
 
 LICENSE=	LGPL20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Number-Format>=1.61:textproc/p5-Number-Format
+BUILD_RUN_DEPENDS=	p5-Number-Format>=1.61:textproc/p5-Number-Format
 
 USES=		perl5
 USE_PERL5=	configure

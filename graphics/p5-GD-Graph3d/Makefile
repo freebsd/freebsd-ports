@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Creates 3D charts with GD::Graph and GD
 WWW=		https://metacpan.org/release/GD-Graph3d
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-GD-Graph>=0:graphics/p5-GD-Graph
+BUILD_RUN_DEPENDS=	p5-GD-Graph>=0:graphics/p5-GD-Graph
 
-USES=		perl5 dos2unix
+USES=		dos2unix perl5
 USE_PERL5=	configure
 DOS2UNIX_FILES=	lib/GD/Graph3d.pm # pod2man doesn't work without this
 

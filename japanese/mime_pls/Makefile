@@ -16,7 +16,8 @@ NO_WRKSUBDIR=	yes
 
 BINS=		rmime wmime rbody wbody
 LIBS=		mimer.pl mimew.pl
-PLIST_FILES=	${BINS:C,^,bin/,} ${LIBS:C,^,${SITE_PERL_REL}/,}
+PLIST_FILES=	${BINS:C,^,bin/,} \
+		${LIBS:C,^,${SITE_PERL_REL}/,}
 
 do-install:
 	${INSTALL_SCRIPT} ${BINS:C,^,${WRKSRC}/,} ${STAGEDIR}${PREFIX}/bin

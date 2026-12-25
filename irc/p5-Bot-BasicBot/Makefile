@@ -12,9 +12,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-POE>=0:devel/p5-POE \
-		p5-POE-Component-IRC>=6.90:irc/p5-POE-Component-IRC
+BUILD_RUN_DEPENDS=	p5-POE-Component-IRC>=6.90:irc/p5-POE-Component-IRC \
+			p5-POE>=0:devel/p5-POE
 
 NO_ARCH=	yes
 USES=		perl5

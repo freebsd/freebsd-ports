@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Calculate precision, recall, F1, accuracy, etc
 WWW=		https://metacpan.org/release/Statistics-Contingency
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Params-Validate>=0:devel/p5-Params-Validate
+BUILD_RUN_DEPENDS=	p5-Params-Validate>=0:devel/p5-Params-Validate
 
 USES=		perl5
 USE_PERL5=	configure

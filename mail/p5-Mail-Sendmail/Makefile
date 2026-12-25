@@ -13,8 +13,7 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Sys-Hostname-Long>=0:sysutils/p5-Sys-Hostname-Long
+BUILD_RUN_DEPENDS=	p5-Sys-Hostname-Long>=0:sysutils/p5-Sys-Hostname-Long
 
 USES=		perl5
 USE_PERL5=	configure

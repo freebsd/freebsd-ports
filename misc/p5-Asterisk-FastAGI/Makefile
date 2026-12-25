@@ -12,12 +12,10 @@ WWW=		https://metacpan.org/release/Asterisk-FastAGI
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	p5-Module-Install>=0:devel/p5-Module-Install \
-		p5-asterisk-perl>=0:misc/p5-asterisk-perl \
-		p5-Net-Server>=0:net/p5-Net-Server \
-		p5-File-Remove>=0:devel/p5-File-Remove
-RUN_DEPENDS=	p5-asterisk-perl>=0:misc/p5-asterisk-perl \
-		p5-Net-Server>=0:net/p5-Net-Server
+BUILD_RUN_DEPENDS=	p5-asterisk-perl>=0:misc/p5-asterisk-perl \
+			p5-Net-Server>=0:net/p5-Net-Server
+BUILD_DEPENDS=		p5-File-Remove>=0:devel/p5-File-Remove \
+			p5-Module-Install>=0:devel/p5-Module-Install
 
 NO_ARCH=	yes
 USES=		perl5

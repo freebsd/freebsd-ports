@@ -12,7 +12,7 @@ WWW=		https://metacpan.org/release/Fuse
 
 LICENSE=	LGPL21
 
-USES=		perl5 fuse pkgconfig
+USES=		fuse perl5 pkgconfig
 USE_PERL5=	configure
 
 PORTSCOUT=	limit:^[0-9\.]*$$

@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Mail-IMAPTalk
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Authen-SASL>=0:security/p5-Authen-SASL \
-		p5-Encode-IMAPUTF7>=0:converters/p5-Encode-IMAPUTF7
+BUILD_RUN_DEPENDS=	p5-Authen-SASL>=0:security/p5-Authen-SASL \
+			p5-Encode-IMAPUTF7>=0:converters/p5-Encode-IMAPUTF7
 
 USES=		perl5
 USE_PERL5=	configure

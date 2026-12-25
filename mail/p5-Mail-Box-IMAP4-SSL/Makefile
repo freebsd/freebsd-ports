@@ -10,12 +10,11 @@ WWW=		https://metacpan.org/release/Mail-Box-IMAP4-SSL
 
 LICENSE=	APACHE20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Mail-Box>=0:mail/p5-Mail-Box \
-		p5-superclass>=0.003:devel/p5-superclass \
-		p5-IO-Socket-SSL>=0:security/p5-IO-Socket-SSL
-TEST_DEPENDS=	p5-Probe-Perl>=0:sysutils/p5-Probe-Perl \
-		p5-Proc-Background>=1.08:devel/p5-Proc-Background
+BUILD_RUN_DEPENDS=	p5-IO-Socket-SSL>=0:security/p5-IO-Socket-SSL \
+			p5-Mail-Box>=0:mail/p5-Mail-Box \
+			p5-superclass>=0.003:devel/p5-superclass
+TEST_DEPENDS=		p5-Probe-Perl>=0:sysutils/p5-Probe-Perl \
+			p5-Proc-Background>=1.08:devel/p5-Proc-Background
 
 NO_ARCH=	yes
 USES=		perl5

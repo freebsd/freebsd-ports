@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Finance-Currency-Convert-XE
 
 LICENSE=	ART20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Parser>=0:www/p5-HTML-Parser \
-		p5-WWW-Mechanize>=1.60:www/p5-WWW-Mechanize
+BUILD_RUN_DEPENDS=	p5-HTML-Parser>=0:www/p5-HTML-Parser \
+			p5-WWW-Mechanize>=1.60:www/p5-WWW-Mechanize
 
 OPTIONS_DEFINE=	DOCS
 

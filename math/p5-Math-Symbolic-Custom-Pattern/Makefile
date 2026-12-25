@@ -9,11 +9,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Pattern matching on Math::Symbolic trees
 WWW=		https://metacpan.org/release/Math-Symbolic-Custom-Pattern
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Math-Symbolic>=0.510:math/p5-Math-Symbolic \
-		p5-Clone>=0:devel/p5-Clone
-TEST_DEPENDS=	p5-Test-Pod>=1.0:devel/p5-Test-Pod \
-		p5-Test-Pod-Coverage>=1.0:devel/p5-Test-Pod-Coverage
+BUILD_RUN_DEPENDS=	p5-Clone>=0:devel/p5-Clone \
+			p5-Math-Symbolic>=0.510:math/p5-Math-Symbolic
+TEST_DEPENDS=		p5-Test-Pod-Coverage>=1.0:devel/p5-Test-Pod-Coverage \
+			p5-Test-Pod>=1.0:devel/p5-Test-Pod
 
 USES=		perl5
 USE_PERL5=	configure

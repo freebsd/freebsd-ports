@@ -12,10 +12,10 @@ WWW=		https://metacpan.org/release/OpenGL
 
 MANUAL_PACKAGE_BUILD=	needs the X server it will be used with to build
 
-USES=		gl perl5 display:configure xorg
+USES=		display:configure gl perl5 xorg
 USE_PERL5=	configure
 USE_GL=		glut
-USE_XORG=	x11 xext xmu xi ice
+USE_XORG=	ice x11 xext xi xmu
 
 CONFIGURE_ARGS=	interface=FREEGLUT
 

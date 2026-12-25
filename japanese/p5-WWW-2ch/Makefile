@@ -9,11 +9,11 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl module for scraping of 2ch.net BBS
 WWW=		https://metacpan.org/release/WWW-2ch
 
-DEPRECATED=     Abandoned, the domain has been moved from 2ch.net to 5ch.io
-EXPIRATION_DATE=2026-12-31
+DEPRECATED=	Abandoned, the domain has been moved from 2ch.net to 5ch.io
+EXPIRATION_DATE=	2026-12-31
 
-RUN_DEPENDS=	p5-libwww>=0:www/p5-libwww \
-		p5-Class-Accessor>=0:devel/p5-Class-Accessor
+RUN_DEPENDS=	p5-Class-Accessor>=0:devel/p5-Class-Accessor \
+		p5-libwww>=0:www/p5-libwww
 TEST_DEPENDS=	p5-UNIVERSAL-require>=0:devel/p5-UNIVERSAL-require
 
 USES=		perl5

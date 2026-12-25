@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Imager-QRCode
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Imager>=0.55:graphics/p5-Imager
+BUILD_RUN_DEPENDS=	p5-Imager>=0.55:graphics/p5-Imager
 
 MAKE_JOBS_UNSAFE=	yes
 USES=		localbase perl5

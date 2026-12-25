@@ -14,7 +14,8 @@ LIB_DEPENDS=	libzbar.so:graphics/zbar
 USES=		perl5
 USE_PERL5=	configure
 
-CONFIGURE_ARGS=	INC="-I${LOCALBASE}/include" LIBS="-L${LOCALBASE}/lib -lzbar"
+CONFIGURE_ARGS=	INC="-I${LOCALBASE}/include" \
+		LIBS="-L${LOCALBASE}/lib -lzbar"
 
 pre-install:
 	${STRIP_CMD} ${WRKSRC}/blib/arch/auto/Barcode/ZBar/ZBar.so

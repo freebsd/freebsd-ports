@@ -12,9 +12,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-IO-Socket-SSL>=1.26:security/p5-IO-Socket-SSL \
-		p5-Net-SSLeay>=0:security/p5-Net-SSLeay
+BUILD_RUN_DEPENDS=	p5-IO-Socket-SSL>=1.26:security/p5-IO-Socket-SSL \
+			p5-Net-SSLeay>=0:security/p5-Net-SSLeay
 
 USES=		perl5
 USE_PERL5=	configure

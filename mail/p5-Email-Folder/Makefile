@@ -12,9 +12,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Email-FolderType>=0.600:mail/p5-Email-FolderType \
-		p5-Email-Simple>=0:mail/p5-Email-Simple
+BUILD_RUN_DEPENDS=	p5-Email-FolderType>=0.600:mail/p5-Email-FolderType \
+			p5-Email-Simple>=0:mail/p5-Email-Simple
 
 NO_ARCH=	yes
 USES=		perl5
