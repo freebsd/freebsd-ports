@@ -5,7 +5,7 @@ CATEGORIES=	games
 
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Port of Virtual Jaguar to Libretro
-WWW=		https://jaguar.provenance-emu.com \
+WWW=		https://virtualjaguar.org/ \
 		https://github.com/libretro/virtualjaguar-libretro
 
 LICENSE=	GPLv3
