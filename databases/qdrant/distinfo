@@ -1785,3 +1785,5 @@ SHA256 (tikv-raft-rs-aafb07c7bab439c6139926a77dfafc5b10e9bc84_GH0.tar.gz) = 962d
 SIZE (tikv-raft-rs-aafb07c7bab439c6139926a77dfafc5b10e9bc84_GH0.tar.gz) = 252289
 SHA256 (qdrant-qdrant-v1.21.0_GH0.tar.gz) = d7b596cff15fbe7f8ff316e4513109f5053fc47fb90f3265d4fef362fbf26c24
 SIZE (qdrant-qdrant-v1.21.0_GH0.tar.gz) = 8535733
+SHA256 (e1d8c216ce5b2cb75f0aa5378fbfecd5976e63f0.patch) = b41f5df29b5843a6d5fcd590df6ba6491320d64771da8828db0ef0fc6ff770a0
+SIZE (e1d8c216ce5b2cb75f0aa5378fbfecd5976e63f0.patch) = 4235
