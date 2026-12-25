@@ -6011,3 +6011,4 @@ editors/hexer||2026-12-25|Has expired: Unmaintained since import and doesn't com
 devel/wasi-libcxx18||2026-12-25|Has expired: Depends on deprecated LLVM version
 devel/wasi-compiler-rt18||2026-12-25|Has expired: Depends on deprecated LLVM version
 devel/wasi-libcxx17||2026-12-25|Has expired: Depends on deprecated LLVM version
+devel/wasi-compiler-rt17||2026-12-25|Has expired: Depends on deprecated LLVM version
