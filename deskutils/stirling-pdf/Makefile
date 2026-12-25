@@ -1,5 +1,5 @@
 PORTNAME=	stirling-pdf
-PORTVERSION=	3.6.2
+PORTVERSION=	3.6.3
 CATEGORIES=	deskutils java
 MASTER_SITES=	https://files.stirlingpdf.com/v${PORTVERSION}/
 DISTNAME=	Stirling-PDF-with-login
