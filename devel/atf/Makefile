@@ -1,5 +1,5 @@
 PORTNAME=	atf
-DISTVERSION=	0.27.0
+DISTVERSION=	0.27.1
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/freebsd/${PORTNAME}/releases/download/${PORTNAME}-${DISTVERSION}/
 
