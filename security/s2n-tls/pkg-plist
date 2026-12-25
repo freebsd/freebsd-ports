@@ -3,6 +3,7 @@ include/s2n/unstable/allow_ip_in_cn.h
 include/s2n/unstable/async_offload.h
 include/s2n/unstable/cert_authorities.h
 include/s2n/unstable/cleanup.h
+include/s2n/unstable/client_session_store.h
 include/s2n/unstable/crl.h
 include/s2n/unstable/custom_x509_extensions.h
 include/s2n/unstable/events.h
