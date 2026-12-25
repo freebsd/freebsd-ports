@@ -10,6 +10,9 @@ WWW=		https://github.com/elevenlabs/cli
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+NOT_FOR_ARCHS=	i386
+NOT_FOR_ARCHS_REASON=	rustc runs out of memory
+
 # The keyring crate's "vendored" feature makes libdbus-sys build a bundled
 # copy of D-Bus; files/patch-Cargo.toml drops it so the system library is
 # used instead.  OPENSSL_NO_VENDOR does the same for openssl-sys.
