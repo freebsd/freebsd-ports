@@ -6008,3 +6008,4 @@ www/p5-WebService-IMDB||2026-12-24|Has expired: Relies on IMDb's retired app.imd
 audio/p5-Net-FreeDB|audio/p5-MusicBrainz-DiscID|2026-12-24|Has expired: Client for the defunct freedb.org service, use audio/p5-MusicBrainz-DiscID (MusicBrainz) instead
 net/vether-kmod||2026-12-25|Has expired: Doesn't build on 15+, upstream has vanished
 editors/hexer||2026-12-25|Has expired: Unmaintained since import and doesn't compile with modern clang
+devel/wasi-libcxx18||2026-12-25|Has expired: Depends on deprecated LLVM version
