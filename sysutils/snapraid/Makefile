@@ -1,5 +1,5 @@
 PORTNAME=	snapraid
-DISTVERSION=	15.2
+DISTVERSION=	15.3
 CATEGORIES=	sysutils archivers
 MASTER_SITES=	https://github.com/amadvance/snapraid/releases/download/v${DISTVERSION}/
 
