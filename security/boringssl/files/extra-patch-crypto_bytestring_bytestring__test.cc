@@ -1,4 +1,4 @@
---- crypto/bytestring/bytestring_test.cc.orig	2026-11-12 00:02:59 UTC
+--- crypto/bytestring/bytestring_test.cc.orig	2026-12-08 12:53:34 UTC
 +++ crypto/bytestring/bytestring_test.cc
 @@ -621,28 +621,6 @@ TEST(CBBTest, Discard) {
    EXPECT_EQ(Bytes(""), Bytes(CBB_data(cbb.get()), CBB_len(cbb.get())));

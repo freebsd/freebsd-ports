@@ -1,6 +1,5 @@
 PORTNAME=	boringssl
-DISTVERSION=	0.20261105.0
-PORTREVISION=	1
+DISTVERSION=	0.20261208.0
 CATEGORIES=	security
 EXTRACT_ONLY=	${GH_ACCOUNT}-${PORTNAME}-${DISTVERSION}_GH0.tar.gz
 
@@ -45,12 +44,12 @@ DISTFILES+=	filippo.io/edwards25519/@v/v1.2.0.zip:gomods \
 		filippo.io/edwards25519/@v/v1.2.0.mod:gomods \
 		github.com/hexops/gotextdiff/@v/v1.0.3.zip:gomods \
 		github.com/hexops/gotextdiff/@v/v1.0.3.mod:gomods \
-		golang.org/x/crypto/@v/v0.55.0.zip:gomods \
-		golang.org/x/crypto/@v/v0.55.0.mod:gomods \
-		golang.org/x/sys/@v/v0.47.0.zip:gomods \
-		golang.org/x/sys/@v/v0.47.0.mod:gomods \
-		golang.org/x/term/@v/v0.45.0.zip:gomods \
-		golang.org/x/term/@v/v0.45.0.mod:gomods
+		golang.org/x/crypto/@v/v0.59.0.zip:gomods \
+		golang.org/x/crypto/@v/v0.59.0.mod:gomods \
+		golang.org/x/sys/@v/v0.50.0.zip:gomods \
+		golang.org/x/sys/@v/v0.50.0.mod:gomods \
+		golang.org/x/term/@v/v0.48.0.zip:gomods \
+		golang.org/x/term/@v/v0.48.0.mod:gomods
 .endif
 
 post-install:
