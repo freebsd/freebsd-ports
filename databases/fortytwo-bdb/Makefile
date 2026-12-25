@@ -1,6 +1,6 @@
 PORTNAME=	bdb
 PORTVERSION=	0.2.1
-PORTREVISION=	13
+PORTREVISION=	14
 CATEGORIES=	databases gnustep
 MASTER_SITES=	SF/fortytwo/Berkeley%20DB%20Wrapper%20%28BDB%29/${PORTVERSION}
 PKGNAMEPREFIX=	fortytwo-
@@ -14,7 +14,7 @@ WWW=		https://fortytwo.sourceforge.net/
 LICENSE=	LGPL21+
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		bdb gnustep
+USES=		bdb:18 gnustep
 USE_GNUSTEP=	back build
 
 LIB_DEPENDS=	libEncore.so:devel/fortytwo-encore
