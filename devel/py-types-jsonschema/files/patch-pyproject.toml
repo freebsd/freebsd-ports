@@ -1,14 +1,14 @@
---- pyproject.toml.orig	2026-12-23 07:59:18 UTC
+--- pyproject.toml.orig	2026-12-24 07:59:26 UTC
 +++ pyproject.toml
 @@ -1,12 +1,11 @@ build-backend = "setuptools.build_meta"
  [build-system]
  build-backend = "setuptools.build_meta"
 -requires = ["setuptools>=82.0.1"]
-+requires = ["setuptools>=61"]
++requires = ["setuptools>=63"]
  
  [project]
  name = "types-jsonschema"
- version = "4.26.0.20261223"
+ version = "4.26.0.20261224"
 -license = "Apache-2.0"
 -license-files = ["LICENSE"]
 +license = { text = "Apache-2.0" }
