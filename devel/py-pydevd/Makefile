@@ -1,5 +1,5 @@
 PORTNAME=	pydevd
-DISTVERSION=	3.5.0
+DISTVERSION=	4.0.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -16,6 +16,6 @@ LICENSE_FILE_EPL=	${WRKSRC}/LICENSE-EPL
 #		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
 
 USES=		python
-USE_PYTHON=	autoplist concurrent distutils pytest
+USE_PYTHON=	autoplist concurrent cython distutils pytest
 
 .include <bsd.port.mk>
