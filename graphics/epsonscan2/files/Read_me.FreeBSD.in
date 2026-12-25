@@ -45,7 +45,7 @@ to a scanner over network sockets and works well.  es2intif appears
 to provide support for firmware downloads to the scanner device over
 USB and may not be fully working at this time.  These binaries require
 the kernel Linux emulator modules and the Linux userland support in
-emulators/linux_base-c7.  The kernel Linux modules include:
+emulators/linux_base-rl9.  The kernel Linux modules include:
 	linux.ko
 	linux64.ko
 	linux_common.ko
