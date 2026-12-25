@@ -12,6 +12,9 @@ LICENSE=	LGPL3 MIT
 LICENSE_COMB=	multi
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE
 
+NOT_FOR_ARCHS=	i386
+NOT_FOR_ARCHS_REASON=	requires LLVM backends not built on i386
+
 LIB_DEPENDS=	libzstd.so:archivers/zstd
 
 USES=		cmake compiler:c++17-lang llvm:19
