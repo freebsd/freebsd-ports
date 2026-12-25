@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Automate launching of fake mdp for testing purposes
 WWW=		https://metacpan.org/release/Test-Corpus-Audio-MPD
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-File-ShareDir-PathClass>0:devel/p5-File-ShareDir-PathClass \
 			p5-Path-Class>=0:devel/p5-Path-Class \
 			p5-Readonly>=0:devel/p5-Readonly

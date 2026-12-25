@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Fetch/manipulate information from Ogg-Vorbis audio files
 WWW=		https://metacpan.org/release/Ogg-Vorbis-Header
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE.GPL
 
 BUILD_RUN_DEPENDS=	p5-Inline-C>=0:devel/p5-Inline-C \

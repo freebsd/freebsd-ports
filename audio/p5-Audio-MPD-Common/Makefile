@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Bunch of common helper classes for mpd
 WWW=		https://metacpan.org/release/Audio-MPD-Common
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-Moose>=0.92:devel/p5-Moose \

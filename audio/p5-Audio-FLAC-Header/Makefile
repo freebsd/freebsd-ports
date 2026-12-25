@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Interface to FLAC header metadata
 WWW=		https://metacpan.org/release/Audio-FLAC-Header
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 LIB_DEPENDS=	libFLAC.so:audio/flac
