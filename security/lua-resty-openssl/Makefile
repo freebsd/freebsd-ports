@@ -1,5 +1,5 @@
 PORTNAME=	lua-resty-openssl
-DISTVERSION=	1.10.0
+DISTVERSION=	1.10.1
 CATEGORIES=	security
 
 MAINTAINER=	bofh@FreeBSD.org
