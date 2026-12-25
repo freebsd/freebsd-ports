@@ -1,6 +1,6 @@
 PORTNAME=	greyfix
 PORTVERSION=	0.4.0
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	mail
 MASTER_SITES=	http://www.kim-minh.com/pub/greyfix/ \
 		http://stereochro.me/distfiles/
@@ -8,6 +8,9 @@ MASTER_SITES=	http://www.kim-minh.com/pub/greyfix/ \
 MAINTAINER=	k@stereochro.me
 COMMENT=	Greylisting policy daemon for Postfix
 WWW=		https://www.kim-minh.com/pub/greyfix/
+
+DEPRECATED=	Distfile has no license, upstream license is not compatible with databases/db18
+EXPIRATION_DATE=2027-01-31
 
 SUB_FILES=	pkg-message
 
