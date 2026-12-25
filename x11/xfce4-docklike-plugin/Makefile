@@ -1,6 +1,5 @@
 PORTNAME=	xfce4-docklike-plugin
-DISTVERSION=	0.5.1
-PORTREVISION=	1
+DISTVERSION=	0.5.2
 CATEGORIES=	x11 xfce
 MASTER_SITES=	XFCE/panel-plugins
 DIST_SUBDIR=	xfce4
@@ -11,10 +10,12 @@ WWW=		https://docs.xfce.org/panel-plugins/xfce4-docklike-plugin/start
 
 LICENSE=	GPLv3
 
+RUN_DEPENDS=	xfsettingsd:sysutils/xfce4-settings
+
 USES=		compiler:c++11-lang gettext-tools gnome meson pkgconfig tar:xz \
 		xfce xorg
-USE_GNOME=	gdkpixbuf gtk30
-USE_XFCE=	libmenu panel windowing
+USE_GNOME=	gtk30
+USE_XFCE=	libmenu panel windowing xfconf
 USE_XORG=	x11 xi
 
 MESON_ARGS=	-Dx11=enabled
