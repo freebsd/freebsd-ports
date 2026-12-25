@@ -13,7 +13,7 @@ LICENSE=	GPL-1.0-or-later
 BUILD_DEPENDS=	p5-Devel-CheckLib>=0.9:devel/p5-Devel-CheckLib
 LIB_DEPENDS=	liblzo2.so:archivers/lzo2
 
-USES=		perl5 localbase:ldflags
+USES=		localbase:ldflags perl5
 USE_PERL5=	configure
 
 post-install:

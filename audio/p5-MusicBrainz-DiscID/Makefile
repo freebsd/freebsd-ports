@@ -11,11 +11,10 @@ WWW=		https://metacpan.org/release/MusicBrainz-DiscID
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Test-Pod>=0:devel/p5-Test-Pod
-LIB_DEPENDS=	libdiscid.so:audio/libdiscid
+BUILD_RUN_DEPENDS=	p5-Test-Pod>=0:devel/p5-Test-Pod
+LIB_DEPENDS=		libdiscid.so:audio/libdiscid
 
-USES=		localbase pkgconfig perl5
+USES=		localbase perl5 pkgconfig
 USE_PERL5=	configure
 
 .include <bsd.port.mk>

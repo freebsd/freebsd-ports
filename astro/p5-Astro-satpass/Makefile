@@ -25,10 +25,10 @@ NO_ARCH=	yes
 
 PORTSCOUT=	limit:^[0-9\.]*$$
 
-OPTIONS_DEFAULT=SIMBAD SPACETRACK USGS
-SIMBAD_DESC=	Add support for Astro::SIMBAD::Client
-SPACETRACK_DESC=Add support for Astro::SpaceTrack
-USGS_DESC=	Add support for Geo::WebService::Elevation::USGS
+OPTIONS_DEFAULT=	SIMBAD SPACETRACK USGS
+SIMBAD_DESC=		Add support for Astro::SIMBAD::Client
+SPACETRACK_DESC=	Add support for Astro::SpaceTrack
+USGS_DESC=		Add support for Geo::WebService::Elevation::USGS
 
 SIMBAD_RUN_DEPENDS=	p5-Astro-SIMBAD-Client>=0:astro/p5-Astro-SIMBAD-Client
 SPACETRACK_RUN_DEPENDS=	p5-Astro-SpaceTrack>=0:astro/p5-Astro-SpaceTrack

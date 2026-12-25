@@ -11,7 +11,7 @@ WWW=		https://metacpan.org/release/Net-LibLO
 
 LIB_DEPENDS=	liblo.so:audio/liblo
 
-USES=		pkgconfig perl5
+USES=		perl5 pkgconfig
 USE_PERL5=	modbuild
 
 .include <bsd.port.mk>

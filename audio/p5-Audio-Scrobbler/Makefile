@@ -12,9 +12,8 @@ WWW=		https://devel.ringlet.net/audio/Audio-Scrobbler/
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Config-IniFiles>=0:devel/p5-Config-IniFiles \
-		p5-libwww>=5:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-Config-IniFiles>=0:devel/p5-Config-IniFiles \
+			p5-libwww>=5:www/p5-libwww
 
 USES=		perl5
 USE_PERL5=	configure

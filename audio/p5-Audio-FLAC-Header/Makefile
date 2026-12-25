@@ -14,7 +14,7 @@ LICENSE_COMB=	dual
 
 LIB_DEPENDS=	libFLAC.so:audio/flac
 
-USES=		perl5 localbase
+USES=		localbase perl5
 USE_PERL5=	configure
 
 .include <bsd.port.mk>
