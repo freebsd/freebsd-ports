@@ -16,6 +16,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 ONLY_FOR_ARCHS=	amd64 powerpc64 powerpc64le
 ONLY_FOR_ARCHS_REASON=	bundles non-portable AngelScript
 
+BROKEN=		Fails to build with CMake 4
 DEPRECATED=	Last release years ago, does not build with CMake 4
 EXPIRATION_DATE=2026-12-31
 

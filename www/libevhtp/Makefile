@@ -10,6 +10,8 @@ WWW=		https://github.com/ellzey/libevhtp
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+BROKEN=		Fails to build with CMake 4
+
 LIB_DEPENDS=	libevent.so:devel/libevent
 
 USES=		cmake
