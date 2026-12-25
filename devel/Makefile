@@ -5141,6 +5141,7 @@
     SUBDIR += py-foolscap
     SUBDIR += py-forbiddenfruit
     SUBDIR += py-forklib
+    SUBDIR += py-formerly
     SUBDIR += py-fortranformat
     SUBDIR += py-freebsd
     SUBDIR += py-freebsd-sysctl
