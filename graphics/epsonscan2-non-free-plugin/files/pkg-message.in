@@ -5,7 +5,7 @@ The graphics/epsonscan2 scanner driver is the main Epson scanner port.
 
 This port provides the Linux binaries needed to access the scanner over
 the network and for some older USB models.  This port requires the kernel
-Linux emulation and emulators/linux_base-c7 ports.  Depending on your scanner
+Linux emulation and emulators/linux_base-rl9 ports.  Depending on your scanner
 model, if you do not need network access, you may not need this port or the
 Linux emulator.
 

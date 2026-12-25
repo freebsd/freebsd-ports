@@ -19,7 +19,7 @@ LEGAL_TEXT=	License does not permit public sharing or revenue earning, and restr
 ONLY_FOR_ARCHS=	amd64 armv7
 
 RUN_DEPENDS=	epsonscan2:graphics/epsonscan2 \
-		linux_libusb-${LINUX_DEFAULT}>=13.1.0:devel/linux_libusb@${LINUX_DEFAULT}
+		linux_libusb-rl9>=13.1.0:devel/linux_libusb@rl9
 
 USES=		linux
 USE_LDCONFIG=	${LINUXBASE}/usr/${LINUX_LIB}/epsonscan2-obr \
