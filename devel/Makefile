@@ -9006,7 +9006,6 @@
     SUBDIR += wandio
     SUBDIR += wasi-compiler-rt
     SUBDIR += wasi-compiler-rt17
-    SUBDIR += wasi-compiler-rt18
     SUBDIR += wasi-compiler-rt19
     SUBDIR += wasi-compiler-rt20
     SUBDIR += wasi-compiler-rt21
