@@ -1,5 +1,5 @@
 PORTNAME=	xfce4-smartbookmark-plugin
-PORTVERSION=	0.6.0
+PORTVERSION=	0.6.1
 CATEGORIES=	www xfce
 MASTER_SITES=	XFCE/panel-plugins
 DIST_SUBDIR=	xfce4
