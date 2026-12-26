@@ -1,3 +1,186 @@
+  <vuln vid="15734f6b-a37d-4560-b4dc-29e6e72d84d5">
+    <topic>webmin, usermin -- multiple vulnerabilities, including authentication bypass</topic>
+    <affects>
+      <package>
+	<name>usermin</name>
+	<range><lt>2.590</lt></range>
+      </package>
+      <package>
+	<name>webmin</name>
+	<range><lt>2.690</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Multiple vulnerabilities were fixed in Webmin 2.690 and Usermin
+	2.590:</p>
+	<ul>
+	  <li>CVE-2026-156569: when full PAM conversations are enabled, which
+	  is not the default, an unauthenticated attacker can make a failed
+	  PAM login be accepted as a successful login of another user,
+	  including root.</li>
+	  <li>CVE-2026-158983: when the sudo login feature is combined with
+	  full PAM conversations or local authentication, all Unix users are
+	  treated as able to use sudo and can obtain a root session.</li>
+	  <li>CVE-2026-146398: the page parameter of the login page is not
+	  escaped in the pre-login banner. A crafted link can run scripts in
+	  the session of a logged in user.</li>
+	  <li>CVE-2026-134336: user names from failed logins are not escaped
+	  in the list of blocked users, which allows unauthenticated
+	  attackers to store scripts that run in the session of an
+	  administrator (Webmin only).</li>
+	  <li>CVE-2026-146399: monitor history values received from remote
+	  servers are not escaped in the System and Server Status module
+	  (Webmin only).</li>
+	  <li>With MySQL clients that lack the --sandbox option, a restricted
+	  user who can execute SQL files can run commands as root (Webmin
+	  only).</li>
+	</ul>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-134336</cvename>
+      <cvename>CVE-2026-146398</cvename>
+      <cvename>CVE-2026-146399</cvename>
+      <cvename>CVE-2026-156569</cvename>
+      <cvename>CVE-2026-158983</cvename>
+      <url>https://webmin.com/security/</url>
+      <url>https://webmin.com/changelog/webmin-2.690-and-usermin-2.590-released/</url>
+    </references>
+    <dates>
+      <discovery>2026-11-25</discovery>
+      <entry>2026-12-26</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="41ecd467-8cab-4e4d-9c3b-f4019273997f">
+    <topic>webmin -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>webmin</name>
+	<range><lt>2.680</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Multiple vulnerabilities were fixed in Webmin 2.680:</p>
+	<ul>
+	  <li>CVE-2026-149213: newlines in HTTP Basic passwords can
+	  desynchronize the external authentication helper, which allows
+	  unauthenticated remote attackers to log in as other users,
+	  including root.</li>
+	  <li>CVE-2026-134643: unauthenticated attackers can set the password
+	  of accounts with an empty password hash when changing expired
+	  passwords at login is enabled.</li>
+	  <li>CVE-2026-134642, CVE-2026-134647: fast RPC file transfers
+	  accept unauthenticated connections, and fast RPC traffic is sent in
+	  clear text even when SSL is configured.</li>
+	  <li>CVE-2026-126780, CVE-2026-126781, CVE-2026-159154: users with
+	  limited access to the Webmin Users or Users and Groups modules, or
+	  to certificate requests, can obtain root privileges.</li>
+	  <li>CVE-2026-125391, CVE-2026-134440, CVE-2026-134635,
+	  CVE-2026-137715: command or code injection in the Samba, Cluster
+	  Users and Groups, LDAP Client and Webalizer modules.</li>
+	  <li>CVE-2026-134632, CVE-2026-134637, CVE-2026-134646,
+	  CVE-2026-146400: credentials can be disclosed through missing
+	  certificate checks, STARTTLS handling and status monitor
+	  webhooks.</li>
+	  <li>CVE-2026-124552, CVE-2026-125392, CVE-2026-134304,
+	  CVE-2026-134305, CVE-2026-134328, CVE-2026-134333, CVE-2026-134340,
+	  CVE-2026-134368, CVE-2026-134437, CVE-2026-134439, CVE-2026-134441,
+	  CVE-2026-134442, CVE-2026-134445, CVE-2026-134447, CVE-2026-134462,
+	  CVE-2026-134645, CVE-2026-137713: cross-site scripting in several
+	  modules. Some can be triggered by unauthenticated attackers, for
+	  example through email attachments or web server error logs.</li>
+	</ul>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-124552</cvename>
+      <cvename>CVE-2026-125391</cvename>
+      <cvename>CVE-2026-125392</cvename>
+      <cvename>CVE-2026-126780</cvename>
+      <cvename>CVE-2026-126781</cvename>
+      <cvename>CVE-2026-134304</cvename>
+      <cvename>CVE-2026-134305</cvename>
+      <cvename>CVE-2026-134328</cvename>
+      <cvename>CVE-2026-134333</cvename>
+      <cvename>CVE-2026-134340</cvename>
+      <cvename>CVE-2026-134368</cvename>
+      <cvename>CVE-2026-134437</cvename>
+      <cvename>CVE-2026-134439</cvename>
+      <cvename>CVE-2026-134440</cvename>
+      <cvename>CVE-2026-134441</cvename>
+      <cvename>CVE-2026-134442</cvename>
+      <cvename>CVE-2026-134445</cvename>
+      <cvename>CVE-2026-134447</cvename>
+      <cvename>CVE-2026-134462</cvename>
+      <cvename>CVE-2026-134632</cvename>
+      <cvename>CVE-2026-134635</cvename>
+      <cvename>CVE-2026-134637</cvename>
+      <cvename>CVE-2026-134642</cvename>
+      <cvename>CVE-2026-134643</cvename>
+      <cvename>CVE-2026-134645</cvename>
+      <cvename>CVE-2026-134646</cvename>
+      <cvename>CVE-2026-134647</cvename>
+      <cvename>CVE-2026-137713</cvename>
+      <cvename>CVE-2026-137715</cvename>
+      <cvename>CVE-2026-146400</cvename>
+      <cvename>CVE-2026-149213</cvename>
+      <cvename>CVE-2026-159154</cvename>
+      <url>https://webmin.com/security/</url>
+      <url>https://github.com/webmin/webmin/releases/tag/2.680</url>
+      <url>https://github.com/webmin/webmin/issues/2941</url>
+    </references>
+    <dates>
+      <discovery>2026-11-08</discovery>
+      <entry>2026-12-26</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="3fdc85dc-113b-467b-b21d-c07ab1480c0f">
+    <topic>usermin -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>usermin</name>
+	<range><lt>2.580</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Multiple vulnerabilities were fixed in Usermin 2.580:</p>
+	<ul>
+	  <li>CVE-2026-149213: newlines in HTTP Basic passwords can
+	  desynchronize the external authentication helper, which allows
+	  unauthenticated remote attackers to log in as other users,
+	  including root.</li>
+	  <li>CVE-2026-123620: IMAP folder names are not sanitized when a
+	  folder is deleted, which allows authenticated users to run commands
+	  under their system account.</li>
+	  <li>CVE-2026-123621: attachment file names containing ../ can write
+	  files outside the temporary directory when the recipient downloads
+	  all attachments.</li>
+	  <li>CVE-2026-123622: a crafted link to an HTML attachment can
+	  bypass the script filter and run scripts in the session of the
+	  recipient.</li>
+	</ul>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-123620</cvename>
+      <cvename>CVE-2026-123621</cvename>
+      <cvename>CVE-2026-123622</cvename>
+      <cvename>CVE-2026-149213</cvename>
+      <url>https://webmin.com/security/</url>
+      <url>https://github.com/webmin/usermin/releases/tag/2.580</url>
+      <url>https://github.com/webmin/usermin/issues/142</url>
+    </references>
+    <dates>
+      <discovery>2026-11-06</discovery>
+      <entry>2026-12-26</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="4563f27a-b1ac-47cb-b081-931fc102160b">
     <topic>mod_wsgi -- predictable secret allows local request forgery to daemon processes</topic>
     <affects>
