@@ -1,0 +1,2 @@
+u8hd is a hex dump tool that displays file contents as hexadecimal
+bytes alongside their UTF-8 text representation.

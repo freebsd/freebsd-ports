@@ -1620,6 +1620,7 @@
     SUBDIR += u-boot-starfive-visionfive2
     SUBDIR += u-boot-tools
     SUBDIR += u-boot-wandboard
+    SUBDIR += u8hd
     SUBDIR += ua
     SUBDIR += ucored
     SUBDIR += ucspi-ipc
