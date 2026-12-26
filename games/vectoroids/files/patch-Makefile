@@ -1,0 +1,11 @@
+--- Makefile.orig	2026-12-26 10:33:43 UTC
++++ Makefile
+@@ -23,7 +23,7 @@ CFLAGS=-Wall -Wno-long-long -pedantic -std=c99 -O2 \
+ MIXER=-lSDL3_mixer
+ 
+ CFLAGS=-Wall -Wno-long-long -pedantic -std=c99 -O2 \
+-	$(shell pkg-config sdl --cflags) -D$(NOSOUNDFLAG) \
++	$(shell pkg-config sdl3 --cflags) -D$(NOSOUNDFLAG) \
+ 	-DDATA_PREFIX=\"$(DATA_PREFIX)\" -DJOY_$(JOY) -D$(TARGET_DEF) \
+ 	-DVER_VERSION=\"$(VER_VERSION)\" \
+ 	-DVER_DATE=\"$(VER_DATE)\"

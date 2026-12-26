@@ -1,6 +1,5 @@
 PORTNAME=	vectoroids
-DISTVERSION=	1.1.2
-PORTREVISION=	1
+DISTVERSION=	1.2.0
 CATEGORIES=	games
 MASTER_SITES=	https://tuxpaint.org/ftp/unix/x/${PORTNAME}/src/
 
@@ -11,17 +10,17 @@ WWW=		http://www.newbreedsoftware.com/vectoroids/
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		gmake sdl
-USE_SDL=	image2 mixer2 sdl2
+USES=		gmake pkgconfig sdl
+USE_SDL=	image3 mixer3 sdl3
 
+DESKTOP_ENTRIES=	"Vectoroids" \
+			"" \
+			"${PORTNAME}" \
+			"${PORTNAME}" \
+			"Game;ArcadeGame;" \
+			""
 PORTDOCS=	CHANGES.txt README.txt
 OPTIONS_DEFINE=	DOCS
-
-DESKTOP_ENTRIES="Vectoroids" "" "${PORTNAME}" \
-		"${PORTNAME}" "Game;ArcadeGame;" ""
-
-post-patch:
-	@${FIND} ${WRKDIR} -name .xvpics | ${XARGS} ${RM} -r
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/${PORTNAME} ${STAGEDIR}${PREFIX}/bin/
