@@ -10,7 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension to deal with IMAP UTF-7
 WWW=		https://metacpan.org/release/FABPOT/Unicode-IMAPUtf7-2.01
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-Unicode-String>=0:converters/p5-Unicode-String

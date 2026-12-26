@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Utility tools of Chinese character(HanZi)
 WWW=		https://metacpan.org/release/Lingua-Han-Utils
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-Encode-Detect-CJK>=0:converters/p5-Encode-Detect-CJK

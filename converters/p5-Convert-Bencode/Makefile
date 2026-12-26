@@ -9,11 +9,12 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Encode and decode bencoded strings
 WWW=		https://metacpan.org/release/Convert-Bencode
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

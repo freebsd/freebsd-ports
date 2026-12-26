@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl Wrapper Class for the various JSON classes
 WWW=		https://metacpan.org/release/JSON-Any
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 TEST_DEPENDS=	p5-Cpanel-JSON-XS>=0:converters/p5-Cpanel-JSON-XS \
@@ -20,6 +20,11 @@ TEST_DEPENDS=	p5-Cpanel-JSON-XS>=0:converters/p5-Cpanel-JSON-XS \
 		p5-Test-Warnings>=0.009:devel/p5-Test-Warnings \
 		p5-Test-Without-Module>=0.17:devel/p5-Test-Without-Module
 
+USES=		perl5
+USE_PERL5=	configure
+
+NO_ARCH=	yes
+
 # Author preference: Cpanel::JSON::XS > JSON::XS > JSON::PP > JSON > JSON::DWIW
 OPTIONS_DEFINE=		CPANEL JSON JSON_DWIW JSON_PP JSON_XS
 OPTIONS_DEFAULT=	CPANEL
@@ -28,11 +33,6 @@ JSON_DESC=		Use JSON
 JSON_DWIW_DESC=		Use JSON::DWIW
 JSON_PP_DESC=		Use JSON::PP
 JSON_XS_DESC=		Use JSON::XS
-
-USES=		perl5
-USE_PERL5=	configure
-
-NO_ARCH=	yes
 
 CPANEL_BUILD_RUN_DEPENDS=	p5-Cpanel-JSON-XS>=0:converters/p5-Cpanel-JSON-XS
 JSON_BUILD_RUN_DEPENDS=		p5-JSON>=0:converters/p5-JSON
