@@ -59,4 +59,5 @@ runtime-compile setup (see cleanup_stale_assets in
 /usr/local/etc/rc.d/gitlab). No manual cleanup is needed.
 EOM
   type: upgrade
-}]
+}
+]
