@@ -1,4 +1,3 @@
-=> SHA256 Checksum OK for mwo-dk-coxswain-v3.0.0_GH0.tar.gz.
 CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		addr2line-0.26.1 \
 		adler2-2.0.1 \
@@ -12,7 +11,6 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		alloc-stdlib-0.2.4 \
 		alloc-stdlib-0.3.0 \
 		allocator-api2-0.2.21 \
-		android_system_properties-0.1.6 \
 		anyhow-1.0.104 \
 		approx-0.5.1 \
 		arbitrary-1.5.0 \
@@ -50,13 +48,12 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		block-padding-0.3.3 \
 		block-padding-0.4.2 \
 		block2-0.6.2 \
-		bragd-boards-0.1.0 \
-		bragd-gamefiles-0.2.2 \
+		bragd-boards-0.2.0 \
+		bragd-gamefiles-0.3.0 \
 		brotli-8.0.4 \
-		brotli-9.0.0 \
+		brotli-9.1.6 \
 		brotli-decompressor-5.0.3 \
-		brotli-decompressor-6.0.1 \
-		bs58-0.5.1 \
+		brotli-decompressor-6.4.2 \
 		bstr-1.13.1 \
 		bumpalo-3.20.3 \
 		by_address-1.2.1 \
@@ -64,7 +61,7 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		bytemuck_derive-1.12.1 \
 		byteorder-1.5.0 \
 		byteorder-lite-0.1.0 \
-		bytes-1.12.1 \
+		bytes-1.12.2 \
 		bzip2-0.6.1 \
 		cab-0.6.0 \
 		cairo-rs-0.22.11 \
@@ -89,10 +86,9 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		cfg-if-1.0.5 \
 		cfg_aliases-0.2.2 \
 		chacha20-0.10.2 \
-		chrono-0.4.45 \
 		cipher-0.4.4 \
 		cipher-0.5.2 \
-		clipboard-rs-0.3.5 \
+		clipboard-rs-0.3.6 \
 		clipboard-win-5.4.3 \
 		cmov-0.5.4 \
 		cobs-0.3.0 \
@@ -133,7 +129,7 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		cranelift-isle-0.138.2 \
 		cranelift-native-0.138.2 \
 		cranelift-srcgen-0.138.2 \
-		crc32fast-1.5.2 \
+		crc32fast-1.5.6 \
 		critical-section-1.2.0 \
 		crossbeam-channel-0.5.17 \
 		crossbeam-deque-0.8.8 \
@@ -160,9 +156,6 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		data-encoding-2.11.1 \
 		data-url-0.3.2 \
 		dbus-0.9.12 \
-		defmt-1.2.0 \
-		defmt-macros-1.2.0 \
-		defmt-parser-1.1.0 \
 		deltae-0.3.2 \
 		der-parser-10.0.0 \
 		deranged-0.5.9 \
@@ -269,7 +262,7 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		gethostname-1.1.0 \
 		getrandom-0.2.17 \
 		getrandom-0.3.4 \
-		getrandom-0.4.3 \
+		getrandom-0.4.4 \
 		gif-0.14.2 \
 		gimli-0.33.0 \
 		gio-0.22.11 \
@@ -285,7 +278,6 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		gtk3-macros-0.19.0 \
 		guillotiere-0.7.0 \
 		half-2.7.1 \
-		hashbrown-0.12.3 \
 		hashbrown-0.15.5 \
 		hashbrown-0.16.1 \
 		hashbrown-0.17.1 \
@@ -312,8 +304,6 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		hybrid-array-0.4.15 \
 		hyper-1.12.0 \
 		hyper-util-0.1.21 \
-		iana-time-zone-0.1.65 \
-		iana-time-zone-haiku-0.1.2 \
 		ico-0.6.0 \
 		icu_collator-2.3.1 \
 		icu_collections-2.3.0 \
@@ -334,7 +324,6 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		image-0.25.10 \
 		image-webp-0.2.4 \
 		imagesize-0.15.0 \
-		indexmap-1.9.3 \
 		indexmap-2.14.2 \
 		indoc-2.0.8 \
 		infer-0.22.0 \
@@ -346,17 +335,12 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		ipnet-2.12.2 \
 		itertools-0.14.0 \
 		itoa-1.0.18 \
-		javascriptcore-rs-2.0.0 \
-		javascriptcore-rs-sys-2.0.0 \
-		jiff-0.2.38 \
-		jiff-1.0.3 \
-		jiff-core-0.1.1 \
-		jiff-core-1.0.2 \
-		jiff-static-0.2.38 \
-		jiff-static-1.0.3 \
-		jiff-tzdb-0.1.9 \
+		javascriptcore-rs-2.1.0 \
+		javascriptcore-rs-sys-2.1.0 \
+		jiff-1.1.1 \
+		jiff-core-1.1.1 \
+		jiff-static-1.1.1 \
 		jiff-tzdb-1.0.0 \
-		jiff-tzdb-platform-0.1.3 \
 		jiff-tzdb-platform-1.0.0 \
 		jni-0.21.1 \
 		jni-0.22.4 \
@@ -364,6 +348,7 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		jni-sys-0.3.1 \
 		jni-sys-0.4.1 \
 		jni-sys-macros-0.4.1 \
+		jobserver-0.1.36 \
 		js-sys-0.3.106 \
 		json-patch-5.0.0 \
 		jsonptr-0.8.2 \
@@ -412,8 +397,8 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		log-0.4.34 \
 		lopdf-0.42.0 \
 		lru-0.18.5 \
-		lz4_flex-0.14.0 \
-		lzma-rust2-0.25.0 \
+		lz4_flex-0.14.2 \
+		lzma-rust2-0.27.0 \
 		lzxd-0.2.7 \
 		mac_address-1.2.1 \
 		mach2-0.6.0 \
@@ -424,9 +409,9 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		markup5ever-0.40.0 \
 		md-5-0.10.6 \
 		md-5-0.11.0 \
-		memchr-2.8.3 \
+		memchr-2.8.4 \
 		memfd-0.6.6 \
-		memmap2-0.9.11 \
+		memmap2-0.9.12 \
 		memmem-0.1.1 \
 		memoffset-0.9.1 \
 		metal-0.29.0 \
@@ -450,8 +435,8 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		nix-0.31.3 \
 		nom-7.1.3 \
 		nom-8.0.0 \
-		notify-8.2.2 \
-		notify-types-2.1.0 \
+		notify-9.0.1 \
+		notify-types-2.3.1 \
 		num-0.4.3 \
 		num-bigint-0.4.8 \
 		num-bigint-0.5.1 \
@@ -545,7 +530,7 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		postscript-0.14.1 \
 		potential_utf-0.1.6 \
 		powerfmt-0.2.1 \
-		ppmd-rust-1.5.1 \
+		ppmd-rust-1.6.0 \
 		ppv-lite86-0.2.21 \
 		precomputed-hash-0.1.1 \
 		proc-macro-crate-3.5.0 \
@@ -566,7 +551,7 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		quick-xml-0.42.0 \
 		quote-1.0.47 \
 		r-efi-5.3.0 \
-		r-efi-6.0.0 \
+		r-efi-7.2.0 \
 		rand-0.8.8 \
 		rand-0.9.5 \
 		rand-0.10.3 \
@@ -592,25 +577,23 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		reborrow-0.5.5 \
 		redox_syscall-0.5.18 \
 		redox_users-0.5.3 \
-		ref-cast-1.0.27 \
-		ref-cast-impl-1.0.27 \
 		regalloc2-0.15.3 \
-		regex-1.13.1 \
-		regex-automata-0.4.18 \
-		regex-syntax-0.8.11 \
+		regex-1.13.2 \
+		regex-automata-0.4.19 \
+		regex-syntax-0.8.12 \
 		reqwest-0.13.5 \
 		resvg-0.50.0 \
 		rgb-0.8.53 \
 		ring-0.17.14 \
 		roxmltree-0.21.1 \
 		rsqlite-vfs-0.2.0 \
-		rules-backgammon-0.1.0 \
+		rules-backgammon-0.2.0 \
 		rules-chess-0.1.1 \
 		rules-draughts-0.1.2 \
 		rules-go-0.1.0 \
 		rules-senet-0.1.0 \
 		rules-shogi-0.1.0 \
-		rules-tafl-0.1.0 \
+		rules-tafl-0.2.0 \
 		rules-ur-0.1.0 \
 		rules-xiangqi-0.1.0 \
 		rusqlite-0.43.0 \
@@ -619,7 +602,7 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		rustc_version-0.4.1 \
 		rusticata-macros-4.1.0 \
 		rustix-1.1.6 \
-		rustls-0.23.46 \
+		rustls-0.23.49 \
 		rustls-native-certs-0.8.5 \
 		rustls-pki-types-1.15.1 \
 		rustls-platform-verifier-0.7.1 \
@@ -633,8 +616,6 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		same-file-1.0.6 \
 		schannel-0.1.30 \
 		schemars-0.8.22 \
-		schemars-0.9.0 \
-		schemars-1.2.3 \
 		schemars_derive-0.8.22 \
 		scopeguard-1.2.0 \
 		security-framework-3.7.0 \
@@ -656,7 +637,7 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		serialize-to-javascript-0.1.2 \
 		serialize-to-javascript-impl-0.1.2 \
 		servo_arc-0.5.0 \
-		sevenz-rust2-0.25.0 \
+		sevenz-rust2-0.30.0 \
 		sha1-0.11.0 \
 		sha2-0.10.9 \
 		sha2-0.11.3 \
@@ -667,7 +648,7 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		simd-adler32-0.3.10 \
 		simd_cesu8-1.2.0 \
 		simdutf8-0.1.5 \
-		similar-3.2.1 \
+		similar-3.3.0 \
 		simplecss-0.2.2 \
 		siphasher-1.0.4 \
 		skrifa-0.49.0 \
@@ -676,9 +657,9 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		smallvec-1.16.3 \
 		snap-1.1.2 \
 		socket2-0.6.5 \
-		softbuffer-0.4.8 \
 		soup3-0.9.0 \
 		soup3-sys-0.9.0 \
+		spin-0.9.9 \
 		spm_precompiled-0.1.4 \
 		sqlite-wasm-rs-0.6.3 \
 		stable_deref_trait-1.2.1 \
@@ -686,6 +667,7 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		static_assertions-1.1.0 \
 		static_vcruntime-3.0.0 \
 		strict-num-0.1.1 \
+		string-interner-0.19.0 \
 		string_cache-0.11.0 \
 		string_cache_codegen-0.11.2 \
 		stringprep-0.1.5 \
@@ -704,21 +686,21 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		syntect-5.3.0 \
 		sys-locale-0.3.2 \
 		sysctl-0.6.0 \
-		sysinfo-0.40.4 \
+		sysinfo-0.40.5 \
 		system-deps-7.0.8 \
 		system-deps-9.0.1 \
 		tao-0.38.0 \
 		tao-macros-0.1.4 \
-		tar-0.4.46 \
+		tar-0.4.47 \
 		target-lexicon-0.12.16 \
 		target-lexicon-0.13.6 \
-		tauri-2.13.0 \
-		tauri-build-2.8.0 \
-		tauri-codegen-2.8.0 \
-		tauri-macros-2.8.0 \
-		tauri-runtime-2.13.0 \
-		tauri-runtime-wry-2.13.0 \
-		tauri-utils-2.11.0 \
+		tauri-2.13.1 \
+		tauri-build-2.8.1 \
+		tauri-codegen-2.8.1 \
+		tauri-macros-2.8.1 \
+		tauri-runtime-2.13.1 \
+		tauri-runtime-wry-2.14.0 \
+		tauri-utils-2.11.1 \
 		tauri-winres-0.3.7 \
 		tempfile-3.27.0 \
 		tendril-0.5.1 \
@@ -755,12 +737,11 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		tracing-0.1.44 \
 		tracing-attributes-0.1.31 \
 		tracing-core-0.1.36 \
-		trash-5.4.0 \
 		tray-icon-0.27.0 \
 		tree_magic_mini-3.2.2 \
 		try-lock-0.2.5 \
 		ttf-parser-0.25.1 \
-		two-face-0.5.2+bat-0.26.1 \
+		two-face-0.5.3+bat-0.27.0 \
 		twox-hash-2.1.5 \
 		type1-encoding-parser-0.1.1 \
 		typed-path-0.13.0 \
@@ -780,10 +761,9 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		unicode-width-0.2.3 \
 		unicode_categories-0.1.1 \
 		untrusted-0.9.0 \
-		ureq-3.5.2 \
-		ureq-proto-0.7.1 \
+		ureq-3.6.0 \
+		ureq-proto-0.7.2 \
 		url-2.5.9 \
-		urlencoding-2.1.3 \
 		urlpattern-0.6.0 \
 		usvg-0.50.0 \
 		utf16_iter-1.0.5 \
@@ -811,7 +791,13 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		wasm-encoder-0.263.0 \
 		wasm-metadata-0.263.0 \
 		wasm-streams-0.5.0 \
+		wasmi-2.0.6 \
+		wasmi_collections-2.0.6 \
+		wasmi_core-2.0.6 \
+		wasmi_ir-2.0.6 \
+		wasmparser-0.228.0 \
 		wasmparser-0.263.0 \
+		wasmparser-0.264.0 \
 		wasmprinter-0.263.0 \
 		wasmtime-51.0.2 \
 		wasmtime-environ-51.0.2 \
@@ -834,8 +820,8 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		web-sys-0.3.106 \
 		web-time-1.1.0 \
 		web_atoms-0.3.0 \
-		webkit2gtk-3.0.0 \
-		webkit2gtk-sys-3.0.0 \
+		webkit2gtk-3.1.0 \
+		webkit2gtk-sys-3.1.0 \
 		webpki-root-certs-1.0.10 \
 		webpki-roots-1.0.10 \
 		webview2-com-0.39.1 \
@@ -854,62 +840,61 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		winapi-x86_64-pc-windows-gnu-0.4.0 \
 		window-vibrancy-0.8.1 \
 		windows-0.52.0 \
-		windows-0.59.0 \
 		windows-0.62.2 \
+		windows-0.101.0 \
 		windows-collections-0.3.2 \
+		windows-collections-0.101.0 \
 		windows-core-0.52.0 \
 		windows-core-0.58.0 \
-		windows-core-0.59.0 \
 		windows-core-0.62.2 \
+		windows-core-0.101.0 \
 		windows-future-0.3.2 \
+		windows-future-0.101.0 \
 		windows-implement-0.52.0 \
 		windows-implement-0.58.0 \
-		windows-implement-0.59.0 \
 		windows-implement-0.60.2 \
+		windows-implement-0.101.0 \
 		windows-interface-0.52.0 \
 		windows-interface-0.58.0 \
 		windows-interface-0.59.3 \
-		windows-link-0.1.3 \
+		windows-interface-0.101.0 \
 		windows-link-0.2.1 \
+		windows-link-0.101.0 \
 		windows-numerics-0.3.1 \
+		windows-numerics-0.101.0 \
+		windows-reference-0.101.0 \
 		windows-result-0.2.0 \
-		windows-result-0.3.4 \
 		windows-result-0.4.1 \
+		windows-result-0.101.0 \
 		windows-strings-0.1.0 \
-		windows-strings-0.3.1 \
 		windows-strings-0.5.1 \
+		windows-strings-0.101.0 \
 		windows-sys-0.45.0 \
 		windows-sys-0.52.0 \
 		windows-sys-0.61.2 \
+		windows-sys-0.101.0 \
 		windows-targets-0.42.2 \
 		windows-targets-0.52.6 \
-		windows-targets-0.53.5 \
 		windows-threading-0.2.1 \
+		windows-threading-0.101.0 \
+		windows-time-0.101.0 \
 		windows-version-0.1.7 \
 		windows-win-3.0.0 \
 		windows_aarch64_gnullvm-0.42.2 \
 		windows_aarch64_gnullvm-0.52.6 \
-		windows_aarch64_gnullvm-0.53.1 \
 		windows_aarch64_msvc-0.42.2 \
 		windows_aarch64_msvc-0.52.6 \
-		windows_aarch64_msvc-0.53.1 \
 		windows_i686_gnu-0.42.2 \
 		windows_i686_gnu-0.52.6 \
-		windows_i686_gnu-0.53.1 \
 		windows_i686_gnullvm-0.52.6 \
-		windows_i686_gnullvm-0.53.1 \
 		windows_i686_msvc-0.42.2 \
 		windows_i686_msvc-0.52.6 \
-		windows_i686_msvc-0.53.1 \
 		windows_x86_64_gnu-0.42.2 \
 		windows_x86_64_gnu-0.52.6 \
-		windows_x86_64_gnu-0.53.1 \
 		windows_x86_64_gnullvm-0.42.2 \
 		windows_x86_64_gnullvm-0.52.6 \
-		windows_x86_64_gnullvm-0.53.1 \
 		windows_x86_64_msvc-0.42.2 \
 		windows_x86_64_msvc-0.52.6 \
-		windows_x86_64_msvc-0.53.1 \
 		winnow-1.0.4 \
 		winreg-0.56.0 \
 		wit-bindgen-0.57.1 \
@@ -924,7 +909,8 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		x11rb-0.13.2 \
 		x11rb-protocol-0.13.2 \
 		x509-parser-0.18.1 \
-		xattr-1.6.1 \
+		xattr-1.7.0 \
+		xxhash-rust-0.8.21 \
 		yaml-rust2-0.13.2 \
 		yoke-0.7.5 \
 		yoke-0.8.4 \
@@ -939,7 +925,7 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		zerotrie-0.2.5 \
 		zerovec-0.11.9 \
 		zerovec-derive-0.11.7 \
-		zip-9.8.2 \
+		zip-9.10.0 \
 		zlib-rs-0.6.8 \
 		zmij-1.0.23 \
 		zune-core-0.5.3 \

@@ -1,6 +1,6 @@
 PORTNAME=	coxswain
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.0.0
+DISTVERSION=	3.1.0
 CATEGORIES=	sysutils
 
 MAINTAINER=	michael.w.olesen@gmail.com
@@ -24,6 +24,11 @@ CARGO_TEST_ARGS=	--package coxswain-core --package coxswain
 PLIST_FILES=	bin/cox \
 		bin/coxswain \
 		share/man/man1/coxswain.1.gz
+
+OPTIONS_DEFINE=	SQL
+OPTIONS_DEFAULT=	SQL
+SQL_DESC=	SQL over Parquet and CSV files (built-in DuckDB; about 8 GB to build)
+SQL_VARS=	CARGO_FEATURES+=sql
 
 post-install:
 	${INSTALL_MAN} ${WRKSRC}/crates/coxswain/coxswain.1 \
