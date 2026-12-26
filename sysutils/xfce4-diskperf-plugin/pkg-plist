@@ -27,7 +27,10 @@ lib/xfce4/panel/plugins/libdiskperf.so
 %%NLS%%share/locale/is/LC_MESSAGES/xfce4-diskperf-plugin.mo
 %%NLS%%share/locale/it/LC_MESSAGES/xfce4-diskperf-plugin.mo
 %%NLS%%share/locale/ja/LC_MESSAGES/xfce4-diskperf-plugin.mo
+%%NLS%%share/locale/ka/LC_MESSAGES/xfce4-diskperf-plugin.mo
+%%NLS%%share/locale/kk/LC_MESSAGES/xfce4-diskperf-plugin.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/xfce4-diskperf-plugin.mo
+%%NLS%%share/locale/lo/LC_MESSAGES/xfce4-diskperf-plugin.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/xfce4-diskperf-plugin.mo
 %%NLS%%share/locale/lv/LC_MESSAGES/xfce4-diskperf-plugin.mo
 %%NLS%%share/locale/ms/LC_MESSAGES/xfce4-diskperf-plugin.mo
