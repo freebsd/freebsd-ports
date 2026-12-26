@@ -29,9 +29,12 @@ share/applications/xfmpc.desktop
 %%NLS%%share/locale/is/LC_MESSAGES/xfmpc.mo
 %%NLS%%share/locale/it/LC_MESSAGES/xfmpc.mo
 %%NLS%%share/locale/ja/LC_MESSAGES/xfmpc.mo
+%%NLS%%share/locale/ka/LC_MESSAGES/xfmpc.mo
 %%NLS%%share/locale/kk/LC_MESSAGES/xfmpc.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/xfmpc.mo
+%%NLS%%share/locale/lo/LC_MESSAGES/xfmpc.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/xfmpc.mo
+%%NLS%%share/locale/lv/LC_MESSAGES/xfmpc.mo
 %%NLS%%share/locale/ms/LC_MESSAGES/xfmpc.mo
 %%NLS%%share/locale/nb/LC_MESSAGES/xfmpc.mo
 %%NLS%%share/locale/nl/LC_MESSAGES/xfmpc.mo
@@ -53,6 +56,7 @@ share/applications/xfmpc.desktop
 %%NLS%%share/locale/uk/LC_MESSAGES/xfmpc.mo
 %%NLS%%share/locale/ur/LC_MESSAGES/xfmpc.mo
 %%NLS%%share/locale/ur_PK/LC_MESSAGES/xfmpc.mo
+%%NLS%%share/locale/vi/LC_MESSAGES/xfmpc.mo
 %%NLS%%share/locale/zh_CN/LC_MESSAGES/xfmpc.mo
 %%NLS%%share/locale/zh_TW/LC_MESSAGES/xfmpc.mo
 share/man/man1/xfmpc.1.gz
