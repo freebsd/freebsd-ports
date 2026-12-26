@@ -1,5 +1,5 @@
 PORTNAME=	xfburn
-PORTVERSION=	0.8.0
+PORTVERSION=	0.8.1
 CATEGORIES=	sysutils
 MASTER_SITES=	XFCE/apps
 DIST_SUBDIR=	xfce4
@@ -19,7 +19,7 @@ LIB_DEPENDS=	libburn.so:devel/libburn \
 RUN_DEPENDS=	cdrdao:sysutils/cdrdao
 
 USES=		compiler:c11 desktop-file-utils gettext-tools gnome meson \
-		pkgconfig tar:bzip2 xfce
+		pkgconfig tar:xz xfce
 USE_GNOME=	glib20 gtk30
 USE_XFCE=	libexo
 

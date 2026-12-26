@@ -1,5 +1,4 @@
 bin/xfburn
-share/man/man1/xfburn.1.gz
 share/Thunar/sendto/thunar-sendto-xfburn.desktop
 share/applications/xfburn.desktop
 share/icons/hicolor/16x16/stock/media/stock_xfburn-audio-cd.png
@@ -57,6 +56,7 @@ share/icons/hicolor/scalable/stock/media/stock_xfburn.svg
 %%NLS%%share/locale/el/LC_MESSAGES/xfburn.mo
 %%NLS%%share/locale/en_AU/LC_MESSAGES/xfburn.mo
 %%NLS%%share/locale/en_GB/LC_MESSAGES/xfburn.mo
+%%NLS%%share/locale/eo/LC_MESSAGES/xfburn.mo
 %%NLS%%share/locale/es/LC_MESSAGES/xfburn.mo
 %%NLS%%share/locale/et/LC_MESSAGES/xfburn.mo
 %%NLS%%share/locale/eu/LC_MESSAGES/xfburn.mo
@@ -73,8 +73,10 @@ share/icons/hicolor/scalable/stock/media/stock_xfburn.svg
 %%NLS%%share/locale/is/LC_MESSAGES/xfburn.mo
 %%NLS%%share/locale/it/LC_MESSAGES/xfburn.mo
 %%NLS%%share/locale/ja/LC_MESSAGES/xfburn.mo
+%%NLS%%share/locale/ka/LC_MESSAGES/xfburn.mo
 %%NLS%%share/locale/kk/LC_MESSAGES/xfburn.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/xfburn.mo
+%%NLS%%share/locale/lo/LC_MESSAGES/xfburn.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/xfburn.mo
 %%NLS%%share/locale/lv/LC_MESSAGES/xfburn.mo
 %%NLS%%share/locale/ms/LC_MESSAGES/xfburn.mo
