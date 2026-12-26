@@ -42,9 +42,13 @@ share/icons/hicolor/scalable/apps/org.xfce.mousepad.svg
 %%NLS%%share/locale/is/LC_MESSAGES/mousepad.mo
 %%NLS%%share/locale/it/LC_MESSAGES/mousepad.mo
 %%NLS%%share/locale/ja/LC_MESSAGES/mousepad.mo
+%%NLS%%share/locale/ka/LC_MESSAGES/mousepad.mo
 %%NLS%%share/locale/kk/LC_MESSAGES/mousepad.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/mousepad.mo
+%%NLS%%share/locale/la/LC_MESSAGES/mousepad.mo
+%%NLS%%share/locale/lo/LC_MESSAGES/mousepad.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/mousepad.mo
+%%NLS%%share/locale/lv/LC_MESSAGES/mousepad.mo
 %%NLS%%share/locale/ms/LC_MESSAGES/mousepad.mo
 %%NLS%%share/locale/nb/LC_MESSAGES/mousepad.mo
 %%NLS%%share/locale/nl/LC_MESSAGES/mousepad.mo
