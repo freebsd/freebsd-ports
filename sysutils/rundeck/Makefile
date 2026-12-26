@@ -1,6 +1,6 @@
 PORTNAME=	rundeck
-DISTVERSION=	6.2.1
-DISTVERSIONSUFFIX=	-20260909
+DISTVERSION=	6.4.1
+DISTVERSIONSUFFIX=	-20261221
 PORTREVISION=	1
 CATEGORIES=	sysutils java
 MASTER_SITES=	https://packages.rundeck.com/pagerduty/rundeck/packages/java/org.rundeck/${DISTNAME}.war/artifacts/${DISTNAME}.war/download?/
