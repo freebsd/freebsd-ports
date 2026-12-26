@@ -54,11 +54,30 @@ start_precmd=start_precmd
 stop_precmd=stop_precmd
 stop_postcmd=stop_postcmd
 
+# Make sure a directory exists and is owned by the service user.
+# The controller creates directories below data/ at runtime (for example
+# data/device-firmware/<id>/ for uploaded firmware images).  pkg(8) does not
+# change the ownership of a directory that already exists, and it creates the
+# parent directories of installed files as root, so data/ itself may be
+# root-owned.  Without write access the controller still starts, but every
+# device firmware upgrade fails with "file download failed" before the
+# device is contacted.
+# Not recursive on purpose: data/db is used by the external mongodb.
+omada_ensure_dir()
+{
+	[ -d "$1" ] || install -d -o ${omada_user} -g ${omada_group} "$1"
+	chown ${omada_user}:${omada_group} "$1"
+}
+
 start_precmd()
 {
-	if [ ! -e /var/run/omada ] ; then
-		install -d -o %%USERS%% -g %%GROUPS%% /var/run/omada;
-	fi
+	omada_ensure_dir /var/run/omada
+	omada_ensure_dir %%JAVASHAREDIR%%/omada/logs
+	omada_ensure_dir %%JAVASHAREDIR%%/omada/data
+	omada_ensure_dir %%JAVASHAREDIR%%/omada/data/db
+	omada_ensure_dir %%JAVASHAREDIR%%/omada/data/keystore
+	omada_ensure_dir %%JAVASHAREDIR%%/omada/data/pdf
+	omada_ensure_dir %%JAVASHAREDIR%%/omada/data/device-firmware
 }
 
 stop_precmd()

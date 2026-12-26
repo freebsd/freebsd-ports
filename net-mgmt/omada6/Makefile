@@ -1,6 +1,6 @@
 PORTNAME=	omada6
 PORTVERSION=	6.4.0.53
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	net-mgmt java
 MASTER_SITES=	https://static.tp-link.com/upload/software/${OMADAY}/${OMADAY}${OMADAM}/${OMADAY}${OMADAM}${OMADAD}/
 DISTNAME=	Omada_Network_Application_v${PORTVERSION}_linux_x64_${OMADA_REL}
@@ -73,5 +73,10 @@ do-install:
 	(cd ${WRKSRC} && \
 		${COPYTREE_SHARE} . ${STAGEDIR}${JAVASHAREDIR}/omada)
 	${RLN} /usr/bin/true ${STAGEDIR}${JAVASHAREDIR}/omada/bin/topdf
+
+# Runtime directory for uploaded device firmware, declared in pkg-plist.
+# It is not part of the distfile, so it has to be created here.
+post-install:
+	${MKDIR} ${STAGEDIR}${JAVASHAREDIR}/omada/data/device-firmware
 
 .include <bsd.port.mk>

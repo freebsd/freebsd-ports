@@ -653,6 +653,7 @@
 @sample(omada,wheel,) %%JAVASHAREDIR%%/omada/properties/omada.properties.sample
 @dir(omada,wheel,) %%JAVASHAREDIR%%/omada/data
 @dir(omada,wheel,) %%JAVASHAREDIR%%/omada/data/db
+@dir(omada,wheel,) %%JAVASHAREDIR%%/omada/data/device-firmware
 @dir(omada,wheel,) %%JAVASHAREDIR%%/omada/data/keystore
 @dir(omada,wheel,) %%JAVASHAREDIR%%/omada/data/pdf
 @dir(omada,wheel,) %%JAVASHAREDIR%%/omada/data/static/theme/img/deviceIcon

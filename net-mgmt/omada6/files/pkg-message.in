@@ -31,4 +31,18 @@ It is unclear what effect these have on the Controller software.
 Use at your own risk!
 EOM
 }
+{ type: upgrade
+  maximum_version: "6.4.0.53_1"
+  message: <<EOM
+Earlier versions of this port left some of the controller's runtime
+directories owned by root.  The controller still started, but every
+device firmware upgrade failed with "file download failed" before the
+device was contacted.
+
+The directories are now fixed up when the service starts, so restart it
+after this upgrade:
+
+	service omada restart
+EOM
+}
 ]
