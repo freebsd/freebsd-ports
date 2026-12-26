@@ -1,7 +1,6 @@
 PORTNAME=	lib${GH_PROJECT}
-PORTVERSION=	51.0.1
+PORTVERSION=	52.0.1
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	longros@FreeBSD.org
@@ -23,8 +22,8 @@ CPE_PRODUCT=	wasmtime
 USE_GITHUB=	yes
 GH_ACCOUNT=	bytecodealliance
 GH_PROJECT=	wasmtime
-GH_TUPLE=	WebAssembly:component-model:5b724da:component_model/tests/component-model \
-		WebAssembly:testsuite:44f1503:testsuite/tests/spec_testsuite \
+GH_TUPLE=	WebAssembly:component-model:d230073:component_model/tests/component-model \
+		WebAssembly:testsuite:92a3d80:testsuite/tests/spec_testsuite \
 		WebAssembly:wasi-testsuite:6345da2:wasi_testsuite/tests/wasi-testsuite
 USE_LDCONFIG=	yes
 
