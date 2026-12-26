@@ -1,6 +1,6 @@
 --- src/efs_utils_common/proxy.py.orig
 +++ src/efs_utils_common/proxy.py
-@@ -368,7 +368,7 @@ def write_stunnel_config_file(
+@@ -372,7 +372,7 @@ def write_stunnel_config_file(
          # Only support in stunnel version 5.25+.
          global_config["foreground"] = "quiet"
  
@@ -9,7 +9,18 @@
          release in system_release_version
          for release in SKIP_NO_SO_BINDTODEVICE_RELEASES
      ):
-@@ -901,7 +901,9 @@ def poll_tunnel_process(tunnel_proc, fs_id, mount_completed):
+@@ -475,6 +475,10 @@ def write_stunnel_config_file(
+             )
+         if "client_az" in options:
+             efs_config["client_az"] = options["client_az"]
++        # The uid-0 loopback peer check is opt-in since efs-proxy 4.0.2; FreeBSD
++        # reads the peer owner with net.inet.tcp.getcred, so keep it on.
++        if sys.platform.startswith("freebsd"):
++            efs_config["peer_owner_check"] = "yes"
+ 
+         # Configured network_origin takes priority over the resolver-inferred origin
+         network_origin = MountContext().network_origin_inferred
+@@ -905,7 +909,9 @@ def poll_tunnel_process(tunnel_proc, fs_id, mount_completed):
  
  def get_init_system(comm_file="/proc/1/comm"):
      init_system = DEFAULT_UNKNOWN_VALUE
@@ -20,7 +31,7 @@
          try:
              with open(comm_file) as f:
                  init_system = f.read().strip()
-@@ -950,6 +952,25 @@ def start_watchdog(init_system):
+@@ -954,6 +960,25 @@ def start_watchdog(init_system):
          else:
              logging.debug("%s is already running", WATCHDOG_SERVICE)
  
