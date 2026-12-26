@@ -1,6 +1,5 @@
 PORTNAME=	phonors
-DISTVERSION=	0.9.0
-PORTREVISION=	1
+DISTVERSION=	0.10.0
 CATEGORIES=	science python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -25,11 +24,11 @@ CARGO_INSTALL=	no
 CARGO_TEST=	no
 CARGO_TARGET_DIR=	${WRKSRC}/target
 
-CARGO_CRATES=	autocfg-1.5.1 \
+CARGO_CRATES=	autocfg-1.5.2 \
 		bitflags-2.13.2 \
 		bytemuck-1.25.2 \
 		bytemuck_derive-1.12.1 \
-		byteorder-1.5.0 \
+		byteorder-1.5.1 \
 		cfg-if-1.0.5 \
 		crossbeam-deque-0.8.8 \
 		crossbeam-epoch-0.9.21 \
@@ -58,7 +57,7 @@ CARGO_CRATES=	autocfg-1.5.1 \
 		heck-0.5.0 \
 		hermit-abi-0.5.3 \
 		interpol-0.2.1 \
-		libc-0.2.191 \
+		libc-0.2.192 \
 		libm-0.2.16 \
 		matrixmultiply-0.3.11 \
 		nano-gemm-0.2.2 \
@@ -73,7 +72,7 @@ CARGO_CRATES=	autocfg-1.5.1 \
 		num-integer-0.1.47 \
 		num-traits-0.2.19 \
 		num_cpus-1.17.0 \
-		numpy-0.28.0 \
+		numpy-0.30.0 \
 		once_cell-1.21.4 \
 		paste-1.0.15 \
 		portable-atomic-1.15.0 \
@@ -82,11 +81,11 @@ CARGO_CRATES=	autocfg-1.5.1 \
 		proc-macro2-1.0.107 \
 		pulp-0.22.3 \
 		pulp-wasm-simd-flag-0.1.1 \
-		pyo3-0.28.3 \
-		pyo3-build-config-0.28.3 \
-		pyo3-ffi-0.28.3 \
-		pyo3-macros-0.28.3 \
-		pyo3-macros-backend-0.28.3 \
+		pyo3-0.30.1 \
+		pyo3-build-config-0.30.1 \
+		pyo3-ffi-0.30.1 \
+		pyo3-macros-0.30.1 \
+		pyo3-macros-backend-0.30.1 \
 		qd-0.8.0 \
 		quote-1.0.47 \
 		raw-cpuid-11.6.0 \
@@ -94,7 +93,7 @@ CARGO_CRATES=	autocfg-1.5.1 \
 		rayon-1.12.0 \
 		rayon-core-1.13.0 \
 		reborrow-0.5.5 \
-		rustc-hash-2.1.3 \
+		rustc-hash-2.1.5 \
 		same-file-1.0.6 \
 		seq-macro-0.3.6 \
 		syn-1.0.109 \
@@ -110,7 +109,7 @@ CARGO_CRATES=	autocfg-1.5.1 \
 		winapi-util-0.1.11 \
 		windows-link-0.2.1 \
 		windows-sys-0.61.2 \
-		zerocopy-0.8.64 \
-		zerocopy-derive-0.8.64
+		zerocopy-0.8.66 \
+		zerocopy-derive-0.8.66
 
 .include <bsd.port.mk>
