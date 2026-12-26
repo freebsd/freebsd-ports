@@ -1,3 +1,43 @@
+  <vuln vid="80ce6b43-db31-46c8-9ea1-a42292ab1d7c">
+    <topic>libwasmtime -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>libwasmtime</name>
+	<name>wasmtime</name>
+	<range><lt>36.0.25</lt></range>
+	<range><ge>37.0.0</ge><lt>48.0.12</lt></range>
+	<range><ge>49.0.0</ge><lt>50.0.5</lt></range>
+	<range><ge>51.0.0</ge><lt>51.0.2</lt></range>
+	<range><ge>52.0.0</ge><lt>52.0.1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Wasmtime development team reports:</p>
+	<blockquote cite="https://github.com/bytecodealliance/wasmtime/releases/tag/v52.0.1">
+	  <ul>
+	    <li>GC on another thread misses Wasm stack roots and corrupts GC
+	    heap leading to host panic</li>
+	    <li>Winch: table.copy, table.fill and table.init desynchronise the
+	    native stack pointer, which can let a guest corrupt host
+	    memory</li>
+	    <li>Nested Wasm entry on an async fiber gets a fresh stack limit,
+	    guest can abort host</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2fwf-9c8x-wc25</url>
+      <url>https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-pjcp-54pf-p75p</url>
+      <url>https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-gcf4-4grr-pjg8</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-26</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="15734f6b-a37d-4560-b4dc-29e6e72d84d5">
     <topic>webmin, usermin -- multiple vulnerabilities, including authentication bypass</topic>
     <affects>
