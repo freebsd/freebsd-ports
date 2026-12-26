@@ -1,5 +1,5 @@
-TIMESTAMP = 1797998825
-SHA256 (go/misc_camsnap/camsnap-v0.6.4/v0.6.4.mod) = d7b56288bf2e148062e8c5905ef41b44a4cf5533dc99197fa69123594d684bcc
-SIZE (go/misc_camsnap/camsnap-v0.6.4/v0.6.4.mod) = 1018
-SHA256 (go/misc_camsnap/camsnap-v0.6.4/v0.6.4.zip) = a64920c941108972957e08ed49bde465431d6ec3875f8d328249a50789cfeeca
-SIZE (go/misc_camsnap/camsnap-v0.6.4/v0.6.4.zip) = 136958
+TIMESTAMP = 1798306742
+SHA256 (go/misc_camsnap/camsnap-v0.6.6/v0.6.6.mod) = 4a075830e2f4cb39130989ef33ef9ca596b48cf8cce69851df84f2d6fd1f66f4
+SIZE (go/misc_camsnap/camsnap-v0.6.6/v0.6.6.mod) = 1045
+SHA256 (go/misc_camsnap/camsnap-v0.6.6/v0.6.6.zip) = 53265ae2031914569bf30118aa300b3ee9674f0d8439f6c2db0c0ea3d537e433
+SIZE (go/misc_camsnap/camsnap-v0.6.6/v0.6.6.zip) = 443671
