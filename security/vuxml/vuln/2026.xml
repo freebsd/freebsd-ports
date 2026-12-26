@@ -1,3 +1,69 @@
+  <vuln vid="e2507816-0130-11f2-a655-0d9f5c33953f">
+    <topic>libde265 -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>libde265</name>
+	<range><lt>1.1.3</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Multiple vulnerabilities affect libde265 prior to 1.1.3:</p>
+	<p>Fixed in 1.1.2 and 1.1.3:</p>
+	<ul>
+	  <li>CVE-2026-88373: A NULL pointer dereference vulnerability in
+	      the NAL parsing path causing process termination in
+	      UBSan-instrumented builds and denial of service.</li>
+	  <li>GHSA-xp3h-6f5r-8cxp: A crafted stream can cause a use-after-free
+	      and a double free in multi-threaded decoding.</li>
+	  <li>GHSA-mm7m-v26f-wf8x: Decoding a dependent slice after a call
+	      to de265_reset() reads freed memory.</li>
+	  <li>GHSA-vm5w-mrw5-q329: Streams with more than 8 bits per sample that
+	      refer to a missing picture can disclose uninitialized heap memory
+	      in the decoded image.</li>
+	</ul>
+	<p>Fixed in 1.0.17 through 1.1.1:</p>
+	<ul>
+	  <li>Out-of-bounds writes and reads on the heap (CVE-2026-33165,
+	  CVE-2026-45382, CVE-2026-45383, CVE-2026-49295, CVE-2026-49346,
+	  CVE-2026-54240, CVE-2026-54241).</li>
+	  <li>CVE-2026-33164: A malformed H.265 PPS NAL unit causes a
+	      segmentation fault in pic_parameter_set::set_derived_values().</li>
+	  <li>CVE-2026-49337: Unbounded memory leak via orphaned slice headers.</li>
+	</ul>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-33164</cvename>
+      <cvename>CVE-2026-33165</cvename>
+      <cvename>CVE-2026-45382</cvename>
+      <cvename>CVE-2026-45383</cvename>
+      <cvename>CVE-2026-49295</cvename>
+      <cvename>CVE-2026-49337</cvename>
+      <cvename>CVE-2026-49346</cvename>
+      <cvename>CVE-2026-54240</cvename>
+      <cvename>CVE-2026-54241</cvename>
+      <cvename>CVE-2026-88373</cvename>
+      <url>https://github.com/strukturag/libde265/security/advisories/GHSA-wqrf-6rf5-v78r</url>
+      <url>https://github.com/strukturag/libde265/security/advisories/GHSA-653q-9f73-8hvg</url>
+      <url>https://github.com/strukturag/libde265/security/advisories/GHSA-hwhx-x2mq-ccr9</url>
+      <url>https://github.com/strukturag/libde265/security/advisories/GHSA-wg9q-ppqw-6q38</url>
+      <url>https://github.com/strukturag/libde265/security/advisories/GHSA-g2rg-wj66-w594</url>
+      <url>https://github.com/strukturag/libde265/security/advisories/GHSA-g5hj-rf9f-7vxm</url>
+      <url>https://github.com/strukturag/libde265/security/advisories/GHSA-vv8h-932h-7r86</url>
+      <url>https://github.com/strukturag/libde265/security/advisories/GHSA-ccfw-29x7-rrx3</url>
+      <url>https://github.com/strukturag/libde265/security/advisories/GHSA-j2qq-x2xq-g9wr</url>
+      <url>https://nvd.nist.gov/vuln/detail/cve-2026-88373</url>
+      <url>https://github.com/strukturag/libde265/security/advisories/GHSA-xp3h-6f5r-8cxp</url>
+      <url>https://github.com/strukturag/libde265/security/advisories/GHSA-mm7m-v26f-wf8x</url>
+      <url>https://github.com/strukturag/libde265/security/advisories/GHSA-vm5w-mrw5-q329</url>
+    </references>
+    <dates>
+      <discovery>2026-03-17</discovery>
+      <entry>2026-12-27</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="80ce6b43-db31-46c8-9ea1-a42292ab1d7c">
     <topic>libwasmtime -- Multiple vulnerabilities</topic>
     <affects>
