@@ -251,6 +251,7 @@ bin/paperless
 %%PYTHON_SITELIBDIR%%/paperless/documents/migrations/1072_workflowtrigger_filter_custom_field_query_and_more.py
 %%PYTHON_SITELIBDIR%%/paperless/documents/migrations/1073_migrate_workflow_title_jinja.py
 %%PYTHON_SITELIBDIR%%/paperless/documents/migrations/1074_workflowrun_deleted_at_workflowrun_restored_at_and_more.py
+%%PYTHON_SITELIBDIR%%/paperless/documents/migrations/1075_workflowaction_order.py
 %%PYTHON_SITELIBDIR%%/paperless/documents/migrations/__init__.py
 %%PYTHON_SITELIBDIR%%/paperless/documents/migrations/__pycache__/0001_initial%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_SITELIBDIR%%/paperless/documents/migrations/__pycache__/0001_initial%%PYTHON_TAG%%.pyc
@@ -462,6 +463,8 @@ bin/paperless
 %%PYTHON_SITELIBDIR%%/paperless/documents/migrations/__pycache__/1073_migrate_workflow_title_jinja%%PYTHON_TAG%%.pyc
 %%PYTHON_SITELIBDIR%%/paperless/documents/migrations/__pycache__/1074_workflowrun_deleted_at_workflowrun_restored_at_and_more%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_SITELIBDIR%%/paperless/documents/migrations/__pycache__/1074_workflowrun_deleted_at_workflowrun_restored_at_and_more%%PYTHON_TAG%%.pyc
+%%PYTHON_SITELIBDIR%%/paperless/documents/migrations/__pycache__/1075_workflowaction_order%%PYTHON_TAG%%.opt-1.pyc
+%%PYTHON_SITELIBDIR%%/paperless/documents/migrations/__pycache__/1075_workflowaction_order%%PYTHON_TAG%%.pyc
 %%PYTHON_SITELIBDIR%%/paperless/documents/migrations/__pycache__/__init__%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_SITELIBDIR%%/paperless/documents/migrations/__pycache__/__init__%%PYTHON_TAG%%.pyc
 %%PYTHON_SITELIBDIR%%/paperless/documents/models.py
@@ -582,6 +585,7 @@ bin/paperless
 %%PYTHON_SITELIBDIR%%/paperless/documents/tests/samples/test_with_bom.pdf
 %%PYTHON_SITELIBDIR%%/paperless/documents/tests/test_admin.py
 %%PYTHON_SITELIBDIR%%/paperless/documents/tests/test_api_app_config.py
+%%PYTHON_SITELIBDIR%%/paperless/paperless/tests/test_api_auth.py
 %%PYTHON_SITELIBDIR%%/paperless/documents/tests/test_api_bulk_download.py
 %%PYTHON_SITELIBDIR%%/paperless/documents/tests/test_api_bulk_edit.py
 %%PYTHON_SITELIBDIR%%/paperless/documents/tests/test_api_custom_fields.py

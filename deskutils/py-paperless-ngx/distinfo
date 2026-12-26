@@ -1,5 +1,5 @@
-TIMESTAMP = 1765827777
-SHA256 (paperless-ngx-v2.20.2.tar.xz) = 40c26862b39700a1559e71abddb9aaa70bce0d5b861e9ce33f8561bb2029c1a7
-SIZE (paperless-ngx-v2.20.2.tar.xz) = 82759084
-SHA256 (paperless-ngx-paperless-ngx-v2.20.2_GH0.tar.gz) = 4a7ecdb1607d8d12627b2dbcf33b385d25dd9a353b5b8939ea98c2f1f9a54160
-SIZE (paperless-ngx-paperless-ngx-v2.20.2_GH0.tar.gz) = 50228785
+TIMESTAMP = 1798297695
+SHA256 (paperless-ngx-v2.20.15.tar.xz) = e9bfb6ec0425e5e72a85f64811829167b6c22753f83e325b95d5068393073bf6
+SIZE (paperless-ngx-v2.20.15.tar.xz) = 82240196
+SHA256 (paperless-ngx-paperless-ngx-v2.20.15_GH0.tar.gz) = a09d102408953bb5b22a6c4d4bc79a3ebb84fb983545445e28561abdff4fe485
+SIZE (paperless-ngx-paperless-ngx-v2.20.15_GH0.tar.gz) = 50340474
