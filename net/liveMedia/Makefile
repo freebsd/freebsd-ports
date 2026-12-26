@@ -1,5 +1,5 @@
 PORTNAME=	liveMedia
-DISTVERSION=	2026.12.24
+DISTVERSION=	2026.12.26
 PORTEPOCH=	2
 CATEGORIES=	net devel
 MASTER_SITES=	https://download.live555.com/ \
