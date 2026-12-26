@@ -1,0 +1,11 @@
+--- modules/libpref/init/StaticPrefList.yaml.orig	2026-12-07 13:59:29 UTC
++++ modules/libpref/init/StaticPrefList.yaml
+@@ -6150,7 +6150,7 @@ - name: dom.webnotifications.requireinteraction.enable
+ 
+ - name: dom.webnotifications.requireinteraction.enabled
+   type: RelaxedAtomicBool
+-#if defined(XP_WIN) || defined(XP_LINUX)
++#if defined(XP_WIN) || defined(XP_LINUX) || defined(XP_FREEBSD)
+   value: true
+ #else
+   value: @IS_NIGHTLY_BUILD@

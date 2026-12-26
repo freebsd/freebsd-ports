@@ -505,6 +505,7 @@
     SUBDIR += moodle52
     SUBDIR += moodle53
     SUBDIR += morty
+    SUBDIR += mullvad-browser
     SUBDIR += multisort
     SUBDIR += multiwatch
     SUBDIR += mybb

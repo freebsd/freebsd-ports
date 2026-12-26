@@ -1,0 +1,11 @@
+Mullvad Browser is a privacy-focused web browser developed by Mullvad VPN
+and the Tor Project. It carries the anti-fingerprinting work of Tor Browser,
+but connects directly instead of through the Tor network and is meant to be
+used together with a trustworthy VPN.
+
+It ships with NoScript, uBlock Origin and the Mullvad Browser Extension,
+uses DNS over HTTPS and sends no telemetry. Changing its fonts or adding
+extensions makes a browser stand out and weakens the protection.
+
+The process sandbox of the Linux, macOS and Windows versions is not available
+on FreeBSD.

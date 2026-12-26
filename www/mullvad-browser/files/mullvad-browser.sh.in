@@ -1,0 +1,7 @@
+#!/bin/sh
+
+unset SESSION_MANAGER
+export GSETTINGS_BACKEND=memory
+export __GL_SHADER_DISK_CACHE=0
+
+exec %%PREFIX%%/lib/mullvad-browser/mullvad-browser "$@"
