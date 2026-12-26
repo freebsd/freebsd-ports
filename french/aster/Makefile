@@ -15,7 +15,7 @@ NOT_FOR_ARCHS_REASON=	ARG_MAX is too small for Code_Aster on 32 bits systems
 BUILD_DEPENDS=	gnproc:sysutils/coreutils	\
 		getopt>=0:misc/getopt		\
 		gsed:textproc/gsed		\
-		pylupdate5:devel/py-qt5-pyqt	\
+		pylupdate6:devel/py-qt6-pyqt@${PY_FLAVOR}	\
 		pybind11>=0:devel/pybind11
 LIB_DEPENDS=	libAsterInterface.so:science/tfel-edf		\
 		libMFrontGenericInterface.so:science/mgis	\
@@ -48,7 +48,7 @@ BUILD_RUN_DEPENDS=	bash:shells/bash	\
 		${PYTHON_PKGNAMEPREFIX}sympy>0:math/py-sympy@${PY_FLAVOR}
 
 USES=		bison blaslapack:openblas fortran gmake gettext gettext-tools	\
-		localbase python qt:5 shebangfix
+		localbase python qt:6 shebangfix
 SHEBANG_FILES=	.devhelper/check_requirements.sh .devhelper/check_updates.sh	\
 		astest/asrun01b.88 check_ci.sh check_docs.sh configure		\
 		data/create_install_script data/create_install_script		\
@@ -57,7 +57,7 @@ SHEBANG_FILES=	.devhelper/check_requirements.sh .devhelper/check_updates.sh	\
 		data/run_aster_extract data/run_aster_for_ctest data/run_aster	\
 		data/run_ctest data/run_sbatch waf.engine waf_variant waf.main
 USE_BINUTILS=	yes
-USE_QT=		linguisttools:build
+USE_QT=		tools:build
 
 CFLAGS+=	-I${LOCALBASE}/include/hdf5-110
 FCFLAGS+=	-I${LOCALBASE}/include
@@ -73,8 +73,12 @@ CONFIGURE_ARGS=	--disable-parmetis	\
 		--without-repo		\
 		--enable-i18n
 #CONFIGURE_ARGS+=	--verbose
-CONFIGURE_ENV=	LINKFLAGS=-pthread
+# fontconfig produces a stage_fs_violation with Qt6 tools
+FC_ENV=		FONTCONFIG_FILE=${WRKDIR}/fonts.conf
+CONFIGURE_ENV=	LINKFLAGS=-pthread	\
+		${FC_ENV}
 MAKE_ENV=	LINKFLAGS=-pthread	\
+		${FC_ENV}		\
 		ASTER_CONFIG=${OPSYS:tl}-${ARCH}
 MAKE_ARGS=	OPTS="--destdir=${STAGEDIR}"
 
@@ -137,7 +141,7 @@ BINARY_ALIAS=	bash=${LOCALBASE}/bin/bash	\
 		git=true			\
 		lrelease=${LRELEASE}		\
 		make=${GMAKE}			\
-		pylupdate4=${LOCALBASE}/bin/pylupdate5 \
+		pylupdate4=${LOCALBASE}/bin/pylupdate6 \
 		python3=${PYTHON_CMD}		\
 		python=${PYTHON_CMD}		\
 		sed=${LOCALBASE}/bin/gsed
@@ -153,8 +157,8 @@ TEST_TARGET=	test
 TEST_ARGS?=	asrun01a	# Mode STD with MUMPS needed
 ASTER_LIBDIR=	${PREFIX}/lib/aster
 
-SUB_FILES=	pkg-message
-SUB_LIST=	tools_dir=${tools_dir}
+SUB_FILES=	pkg-message fonts.conf
+SUB_LIST=	tools_dir=${tools_dir} WRKDIR=${WRKDIR}
 
 .include "${.CURDIR}/../../french/aster/bsd.aster.mk"
 .include <bsd.port.pre.mk>
