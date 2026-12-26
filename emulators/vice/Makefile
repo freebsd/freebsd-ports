@@ -1,5 +1,5 @@
 PORTNAME=	vice
-PORTVERSION=	3.10
+PORTVERSION=	3.11
 CATEGORIES=	emulators
 MASTER_SITES=	SF/vice-emu/releases
 
