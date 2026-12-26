@@ -1,5 +1,5 @@
-TIMESTAMP = 1797646029
-SHA256 (go/security_trufflehog/trufflehog-v3.100.2/v3.100.2.mod) = 72198f6a161da4a777bd74ff9f1777f26418a1e0472308e1904b8b3d0a838eac
-SIZE (go/security_trufflehog/trufflehog-v3.100.2/v3.100.2.mod) = 15915
-SHA256 (go/security_trufflehog/trufflehog-v3.100.2/v3.100.2.zip) = 1396367f5770e77763e39670ba7adeea763435cfb90727a2b1f561f62da98d6a
-SIZE (go/security_trufflehog/trufflehog-v3.100.2/v3.100.2.zip) = 10377903
+TIMESTAMP = 1798306541
+SHA256 (go/security_trufflehog/trufflehog-v3.101.0/v3.101.0.mod) = 3a4fd2214774f2b9e6581eb6fe981a1363b04f482dc0bec1c88c21c2fb9892ca
+SIZE (go/security_trufflehog/trufflehog-v3.101.0/v3.101.0.mod) = 15915
+SHA256 (go/security_trufflehog/trufflehog-v3.101.0/v3.101.0.zip) = 1e7beec69cf94ac9f99aba179abdb41493f201af30644632bbddd8d0349e630a
+SIZE (go/security_trufflehog/trufflehog-v3.101.0/v3.101.0.zip) = 10394451
