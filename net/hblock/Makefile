@@ -1,9 +1,9 @@
 PORTNAME=	hblock
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.5.1
+DISTVERSION=	3.5.2
 CATEGORIES=	net
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	laxul@pm.me
 COMMENT=	Adblocker using automatically generated hosts file
 WWW=		https://github.com/hectorm/hblock
 
