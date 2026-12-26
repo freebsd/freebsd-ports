@@ -1,3 +1,66 @@
+  <vuln vid="576af1ef-012f-11f2-8a9a-4d76b1057da0">
+    <topic>SnappyMail -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>snappymail-php82</name>
+	<name>snappymail-php83</name>
+	<name>snappymail-php84</name>
+	<name>snappymail-php85</name>
+	<range><lt>3.3.2</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Multiple vulnerabilities were fixed in SnappyMail 3.0.0, 3.2.0,
+	3.3.1 and 3.3.2, among them:</p>
+	<ul>
+	  <li>Cross-site scripting through the sender name of a message: a
+	  crafted message runs scripts in the webmail session as soon as it
+	  is opened (GHSA-63mh-fhjg-6288).</li>
+	  <li>Cross-site scripting through javascript: links in messages and
+	  through IMAP folder names (GHSA-7463-5wp4-wx54,
+	  GHSA-q76m-wrw4-pc7q).</li>
+	  <li>Server-side request forgery without authentication in the
+	  proxy for external images and in the /?/Test diagnostic page
+	  (GHSA-wq6r-r5m6-485g, GHSA-9p4x-xp46-hxrh).</li>
+	  <li>GnuPG option injection, which allows authenticated users to
+	  write files as the web server user (GHSA-q76m-wrw4-pc7q).</li>
+	  <li>IMAP, Sieve and SMTP command injection through unescaped line
+	  breaks (GHSA-9cg5-w57w-g5f8, GHSA-fxmr-mpr7-79vr).</li>
+	  <li>Altered S/MIME messages are reported as validly signed
+	  (GHSA-crj4-pmx2-cxqm).</li>
+	  <li>TLS certificates are not verified when updates and plugins are
+	  downloaded (GHSA-j9c4-gf64-rph2).</li>
+	  <li>Accounts whose addresses differ only in special characters can
+	  share settings and identities (GHSA-m3v9-gh63-3jc8).</li>
+	</ul>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-35m9-73cf-crcg</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-63mh-fhjg-6288</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-7463-5wp4-wx54</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-9cg5-w57w-g5f8</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-9cmw-3ghj-9q55</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-9p4x-xp46-hxrh</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-c7cr-pr8h-mpp5</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-cjq6-6gwv-qxjj</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-crj4-pmx2-cxqm</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-fxmr-mpr7-79vr</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-j9c4-gf64-rph2</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-m3v9-gh63-3jc8</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-pj4h-72xq-c8wq</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-q76m-wrw4-pc7q</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-wq6r-r5m6-485g</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-wxf6-3mh5-rcj6</url>
+      <url>https://github.com/the-djmaze/snappymail/security/advisories/GHSA-xpr6-5vj6-wq26</url>
+    </references>
+    <dates>
+      <discovery>2026-11-05</discovery>
+      <entry>2026-12-26</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="03544ebc-fea6-474c-b705-57d208a5a35c">
     <topic>vim -- arbitrary command execution</topic>
     <affects>
