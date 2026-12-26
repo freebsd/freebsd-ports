@@ -1,5 +1,5 @@
 PORTNAME=	xfce4-mailwatch-plugin
-PORTVERSION=	1.4.0
+PORTVERSION=	1.4.1
 CATEGORIES=	mail xfce
 MASTER_SITES=	XFCE/panel-plugins
 DIST_SUBDIR=	xfce4
