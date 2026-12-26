@@ -1,0 +1,7 @@
+An example log rotation file is installed at %%EXAMPLESDIR%%
+
+To use it:
+
+mkdir %%PREFIX%%/etc/newsyslog.conf.d/
+cp %%EXAMPLESDIR%%/syncthing.conf.newsyslog %%PREFIX%%/etc/newsyslog.conf.d/
+
