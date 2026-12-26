@@ -1,0 +1,14 @@
+[
+{ type: install
+  message: <<EOM
+fheroes2 is only an engine: to play, you need the data files of the
+original Heroes of Might and Magic II (the full game or its free demo).
+
+To get the demo, install shells/bash and ftp/curl and run:
+
+	%%DOCSDIR%%/demo/download_demo_version.sh
+
+If you own the game, copy its DATA and MAPS directories to ~/.fheroes2.
+EOM
+}
+]
