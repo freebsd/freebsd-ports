@@ -1,10 +1,10 @@
 PORTNAME=	clout
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.1.0
+DISTVERSION=	1.0.0
 CATEGORIES=	sysutils
 
 MAINTAINER=	mahdifeyzolahy@gmail.com
-COMMENT=	Colorize command standard error output
+COMMENT=	Colorize command standard output and standard error
 WWW=		https://github.com/mateofz/clout
 
 LICENSE=	BSD2CLAUSE
