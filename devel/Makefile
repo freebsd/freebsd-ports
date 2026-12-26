@@ -322,6 +322,7 @@
     SUBDIR += binaryen
     SUBDIR += bingrep
     SUBDIR += binutils
+    SUBDIR += biome
     SUBDIR += bison
     SUBDIR += bitkeeper
     SUBDIR += bitsery
