@@ -184,11 +184,6 @@ bin/xvic
 %%DATADIR%%/C64/ptoing.vpl
 %%DATADIR%%/C64/rgb.vpl
 %%SDLUI2%%%%DATADIR%%/C64/sdl_c64p.vkm
-%%SDLUI2%%%%DATADIR%%/C64/sdl_joymap_8bitdo_6b.vjm
-%%SDLUI2%%%%DATADIR%%/C64/sdl_joymap_keyrah_v3.vjm
-%%SDLUI2%%%%DATADIR%%/C64/sdl_joymap_thec64.vjm
-%%SDLUI2%%%%DATADIR%%/C64/sdl_joymap_ps3.vjm
-%%SDLUI2%%%%DATADIR%%/C64/sdl_joymap_xbox360.vjm
 %%SDLUI2%%%%DATADIR%%/C64/sdl_keyrah.vkm
 %%SDLUI2%%%%DATADIR%%/C64/sdl_keyrah_combian.vkm
 %%SDLUI2%%%%DATADIR%%/C64/sdl_keyrah_de.vkm
