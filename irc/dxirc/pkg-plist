@@ -27,6 +27,7 @@
 %%DATADIR%%/icons/default/irc_voice.png
 %%DATADIR%%/icons/disconnect.png
 %%DATADIR%%/icons/door_out.png
+%%DATADIR%%/icons/dxirc-256.png
 %%DATADIR%%/icons/dxirc.png
 %%DATADIR%%/icons/emoji/emoji.csv
 %%DATADIR%%/icons/emoji/E0AA.png
@@ -4535,6 +4536,7 @@
 %%DATADIR%%/sounds/connected.wav
 %%DATADIR%%/sounds/disconnected.wav
 %%DATADIR%%/sounds/message.wav
+share/icons/hicolor/256x256/apps/dxirc.png
 share/icons/hicolor/48x48/apps/dxirc.png
 %%NLS%%share/locale/cs/LC_MESSAGES/dxirc.mo
 %%NLS%%share/locale/sk/LC_MESSAGES/dxirc.mo
