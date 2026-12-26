@@ -148,16 +148,26 @@ def main() -> int:
     print("+", " ".join(cargo_args), flush=True)
     proc = subprocess.Popen(cargo_args, cwd=desktop, env=env, stdout=subprocess.PIPE, text=True)
     desktop_out = None
+    matched_wasm_out = False
     assert proc.stdout is not None
     for line in proc.stdout:
         if line.startswith("{") and '"build-script-executed"' in line and "opencode-desktop" in line:
             try:
                 msg = json.loads(line)
+                pkg_id = msg.get("package_id") or ""
                 out_dir = msg.get("out_dir") or ""
-                if msg.get("reason") == "build-script-executed" and re.search(
-                    r"[/\\]wasm32-unknown-unknown[/\\][^/\\]+[/\\]build[/\\]opencode-desktop-[0-9a-f]+[/\\]out$", out_dir
-                ):
-                    desktop_out = out_dir
+                # Match the exact opencode-desktop package across Cargo pkgid formats,
+                # without depending on the pre-1.100 build/<pkg>-<hash>/out layout
+                # (upstream scripts/web.ps1 does the same; cargo 1.99+ changed it).
+                is_desktop = re.search(r"(?:^opencode-desktop |#opencode-desktop(?:@|$)|/opencode-desktop#[0-9])", pkg_id)
+                if msg.get("reason") == "build-script-executed" and is_desktop:
+                    is_wasm_out = bool(re.search(r"[/\\]wasm32-unknown-unknown[/\\]", out_dir)) or os.path.isfile(
+                        os.path.join(out_dir, "web-plugins", "index.json")
+                    )
+                    if is_wasm_out or not matched_wasm_out:
+                        desktop_out = out_dir
+                        if is_wasm_out:
+                            matched_wasm_out = True
             except ValueError:
                 pass
     rc = proc.wait()

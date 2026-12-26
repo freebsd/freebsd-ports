@@ -1,4 +1,4 @@
-TIMESTAMP = 1797634713
+TIMESTAMP = 1798303922
 SHA256 (opencode/fff-bun-0.10.5.tgz) = 16afa70bcb078c9b28378545396298f73a67fc10e7ff7bba4f9ff1d0462c27f0
 SIZE (opencode/fff-bun-0.10.5.tgz) = 83121
 SHA256 (opencode/rust/crates/ahash-0.8.12.crate) = 5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75
@@ -701,8 +701,8 @@ SHA256 (opencode/rust/crates/zlob-1.6.3.crate) = f0f010d9b10495cc0037cb47cedc143
 SIZE (opencode/rust/crates/zlob-1.6.3.crate) = 172523
 SHA256 (opencode/rust/crates/zmij-1.0.23.crate) = 29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b
 SIZE (opencode/rust/crates/zmij-1.0.23.crate) = 28612
-SHA256 (opencode/anomalyco-opencode-v2.6.6_GH0.tar.gz) = fa288235fea6b2f9c3d0dd0247ce2fec169098383017a6c1ef7fb341f4060372
-SIZE (opencode/anomalyco-opencode-v2.6.6_GH0.tar.gz) = 123496833
+SHA256 (opencode/anomalyco-opencode-v2.6.7_GH0.tar.gz) = 0f77d5d2b259c8149bc89bbb5ef4d18cc659f336c64bca553aa8f103f2ef1f1c
+SIZE (opencode/anomalyco-opencode-v2.6.7_GH0.tar.gz) = 125133827
 SHA256 (opencode/anomalyco-opentui-v0.9.18_GH0.tar.gz) = 3bc32f384a5e7affa4e28dae1f9839424141ca490fb49a8d63776657ed15c84b
 SIZE (opencode/anomalyco-opentui-v0.9.18_GH0.tar.gz) = 37793346
 SHA256 (opencode/dmtrKovalenko-fff-v0.10.5_GH0.tar.gz) = db50fa8aaabb77211f8dbeb4d77dc8852e0ee52070e40bfd9ef5af44ac50accc
