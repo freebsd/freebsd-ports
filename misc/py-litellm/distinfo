@@ -1,6 +1,6 @@
-TIMESTAMP = 1797904712
-SHA256 (litellm-1.114.2.tar.gz) = 764a5fede67e2a75407ca56e3fb4a53d632a60d43724c927274421c59f885a1c
-SIZE (litellm-1.114.2.tar.gz) = 25063140
+TIMESTAMP = 1798172268
+SHA256 (litellm-1.115.1.tar.gz) = 819643f6804fe8cafce687a97890d0e8679e0c27afd91ce600acdb41b7a53573
+SIZE (litellm-1.115.1.tar.gz) = 33390125
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
 SIZE (rust/crates/adler2-2.0.1.crate) = 13366
 SHA256 (rust/crates/aead-0.5.2.crate) = d122413f284cf2d62fb1b7db97e02edb8cda96d769b16e443a4f6195e35662b0
