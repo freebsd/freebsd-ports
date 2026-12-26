@@ -1,5 +1,5 @@
 PORTNAME=	xfce4-notes-plugin
-PORTVERSION=	1.12.0
+PORTVERSION=	1.12.1
 CATEGORIES=	deskutils xfce
 MASTER_SITES=	XFCE/panel-plugins
 DIST_SUBDIR=	xfce4
