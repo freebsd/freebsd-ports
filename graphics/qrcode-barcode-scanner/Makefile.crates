@@ -172,7 +172,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		proptest-1.12.0 \
 		pxfm-0.1.29 \
 		qrcode-0.14.1 \
-		qrcode-ai-rxing-0.10.1 \
+		qrcode-ai-rxing-0.10.2 \
 		quick-error-1.2.3 \
 		quick-error-2.0.1 \
 		quote-1.0.47 \

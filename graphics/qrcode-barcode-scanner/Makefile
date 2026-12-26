@@ -1,5 +1,5 @@
 PORTNAME=	qrcode-barcode-scanner
-DISTVERSION=	0.14.2
+DISTVERSION=	0.15.0
 CATEGORIES=	graphics
 MASTER_SITES=	https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v${DISTVERSION}/
 DISTNAME=	qrcode-barcode-scanner-cli-${DISTVERSION}-source
@@ -9,7 +9,7 @@ MAINTAINER=	contact@qrcode-ai.com
 COMMENT=	Read QR codes, Data Matrix and barcodes from images (qrscan)
 WWW=		https://qrcode-ai.com/en-US/qr-code-scanner/cli
 
-LICENSE=	APACHE20 MIT
+LICENSE=	APACHE20 ISCL MIT
 LICENSE_COMB=	multi
 LICENSE_FILE_APACHE20=	${WRKSRC}/crates/qrcode-ai-scanner/LICENSE-APACHE-2.0
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE
