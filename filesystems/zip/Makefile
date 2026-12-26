@@ -1,27 +1,25 @@
 PORTNAME=	fuse-zip
-PORTVERSION=	0.4.4
-PORTREVISION=	2
+PORTVERSION=	0.7.2
 CATEGORIES=	filesystems sysutils
 MASTER_SITES=	https://bitbucket.org/agalanin/fuse-zip/downloads/
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	longros@FreeBSD.org
 COMMENT=	FUSE filesystem to mount ZIP archives with write support
 WWW=		https://bitbucket.org/agalanin/fuse-zip/
 
-LICENSE=	LGPL3
+LICENSE=	GPLv3+
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libzip.so:archivers/libzip
-BUILD_DEPENDS=	libzip>=0.11.1:archivers/libzip
 
-USES=		gmake fuse pkgconfig
+USES=		compiler:c++11-lang fuse gmake pkgconfig
+
+MAKE_ARGS=	CXXFLAGS="${CXXFLAGS} -std=c++11"
 
 PLIST_FILES=	bin/${PORTNAME} share/man/man1/${PORTNAME}.1.gz
 PORTDOCS=	README.md changelog
 
 OPTIONS_DEFINE=	DOCS
-
-post-patch:
-	@${REINPLACE_CMD} -e 's|make|$${MAKE}|' ${WRKSRC}/Makefile
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/${PORTNAME} ${STAGEDIR}${PREFIX}/bin
