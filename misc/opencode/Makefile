@@ -1,6 +1,6 @@
 PORTNAME=	opencode
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.6.6
+DISTVERSION=	2.6.7
 CATEGORIES=	misc
 
 # Upstream ships no FreeBSD builds of OpenTUI, fff, opencode-pty or the Rune
