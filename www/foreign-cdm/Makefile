@@ -1,5 +1,5 @@
 PORTNAME=	foreign-cdm
-DISTVERSION=	20261223
+DISTVERSION=	20261225
 CATEGORIES=	www multimedia linux
 MASTER_SITES=	https://arrowd.name/:cdm
 DISTFILES=	cdm-${CDM_INT_HASH}.tar.gz:cdm
