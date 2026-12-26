@@ -1,5 +1,5 @@
 PORTNAME=	plumed
-DISTVERSION=	2.10.2
+DISTVERSION=	2.10.3
 CATEGORIES=	science graphics
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}2/releases/download/v${DISTVERSION}/
 
@@ -52,6 +52,12 @@ post-install:
 	@${RMDIR} ${STAGEDIR}${PREFIX}/lib/plumed/obj
 	@cd ${STAGEDIR}${PREFIX} && ${STRIP_CMD} bin/plumed lib/plumed/plumed-runtime lib/libplumed.so lib/libplumedKernel.so
 
-# tests as of 2.10.2: 285 tests performed, 503 tests not applicable
+# tests as of 2.10.3:
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++
+#+ Final report:
+#+ 325 tests performed, 529 tests not applicable
+#+ 0 errors found
+#+ Well done!!
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 .include <bsd.port.mk>
