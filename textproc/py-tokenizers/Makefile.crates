@@ -35,6 +35,7 @@ CARGO_CRATES=	ahash-0.8.14 \
 		crossbeam-utils-0.8.23 \
 		crunchy-0.2.4 \
 		dary_heap-0.3.9 \
+		displaydoc-0.2.7 \
 		dlpark-0.9.0 \
 		either-1.19.0 \
 		equivalent-1.0.3 \
@@ -54,6 +55,13 @@ CARGO_CRATES=	ahash-0.8.14 \
 		heck-0.5.0 \
 		hermit-abi-0.5.3 \
 		hifijson-0.5.1 \
+		icu_collections-2.3.0 \
+		icu_locale_core-2.3.0 \
+		icu_normalizer-2.3.0 \
+		icu_normalizer_data-2.3.0 \
+		icu_properties-2.3.0 \
+		icu_properties_data-2.3.0 \
+		icu_provider-2.3.0 \
 		is-terminal-0.4.17 \
 		itertools-0.10.5 \
 		itertools-0.15.0 \
@@ -61,6 +69,7 @@ CARGO_CRATES=	ahash-0.8.14 \
 		js-sys-0.3.107 \
 		libc-0.2.191 \
 		linux-raw-sys-0.12.1 \
+		litemap-0.8.3 \
 		log-0.4.35 \
 		mem_dbg-0.4.4 \
 		mem_dbg-derive-0.3.4 \
@@ -78,6 +87,7 @@ CARGO_CRATES=	ahash-0.8.14 \
 		plotters-backend-0.3.7 \
 		plotters-svg-0.3.7 \
 		portable-atomic-1.15.0 \
+		potential_utf-0.1.6 \
 		ppv-lite86-0.2.21 \
 		prefetch-index-0.2.1 \
 		proc-macro2-1.0.107 \
@@ -109,11 +119,14 @@ CARGO_CRATES=	ahash-0.8.14 \
 		serde_json-1.0.157 \
 		shlex-2.0.1 \
 		slab-0.4.12 \
+		smallvec-1.16.6 \
 		snafu-0.9.2 \
 		snafu-derive-0.9.2 \
 		spm_precompiled-0.1.4 \
+		stable_deref_trait-1.2.1 \
 		syn-2.0.119 \
 		syn-3.0.10 \
+		synstructure-0.14.0 \
 		tap-1.0.1 \
 		target-lexicon-0.13.6 \
 		tempfile-3.27.0 \
@@ -121,12 +134,13 @@ CARGO_CRATES=	ahash-0.8.14 \
 		thiserror-impl-2.0.21 \
 		tikv-jemalloc-sys-0.5.4+5.3.0-patched \
 		tikv-jemallocator-0.5.4 \
+		tinystr-0.8.5 \
 		tinytemplate-1.2.1 \
-		tinyvec-1.13.3 \
 		unicode-ident-1.0.27 \
-		unicode-normalization-0.1.25 \
 		unicode-segmentation-1.13.3 \
 		unicode_categories-0.1.1 \
+		utf8_iter-1.1.0 \
+		utf_types-1.0.0 \
 		version_check-0.9.5 \
 		voracious_radix_sort-1.2.2 \
 		walkdir-2.5.1 \
@@ -139,9 +153,17 @@ CARGO_CRATES=	ahash-0.8.14 \
 		winapi-util-0.1.11 \
 		windows-link-0.2.1 \
 		windows-sys-0.61.2 \
+		writeable-0.6.4 \
 		wyz-0.5.1 \
 		xxhash-rust-0.8.21 \
 		yada-0.7.0 \
+		yoke-0.8.4 \
+		yoke-derive-0.8.4 \
 		zerocopy-0.8.66 \
 		zerocopy-derive-0.8.66 \
+		zerofrom-0.1.8 \
+		zerofrom-derive-0.1.8 \
+		zerotrie-0.2.5 \
+		zerovec-0.11.9 \
+		zerovec-derive-0.11.7 \
 		zmij-1.0.23
