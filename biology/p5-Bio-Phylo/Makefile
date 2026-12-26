@@ -9,9 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Phylogenetic analysis using Perl
 WWW=		https://metacpan.org/release/Bio-Phylo
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
-LICENSE_FILE_ART10=	${WRKSRC}/COPYING
+LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_RUN_DEPENDS=	p5-Archive-Zip>=0:archivers/p5-Archive-Zip \
 			p5-BioPerl>=0:biology/p5-BioPerl \
@@ -29,9 +29,10 @@ BUILD_RUN_DEPENDS=	p5-Archive-Zip>=0:archivers/p5-Archive-Zip \
 			p5-XML-XML2JSON>=0:textproc/p5-XML-XML2JSON
 TEST_DEPENDS=		p5-JSON>=0:converters/p5-JSON
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 post-patch:
 	@${REINPLACE_CMD} -e '/NAME/ s|Bio-Phylo|Bio::Phylo|' ${WRKSRC}/Makefile.PL

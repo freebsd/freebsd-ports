@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Data model and utility API for the MAGE-TAB format
 WWW=		https://metacpan.org/release/Bio-MAGETAB
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 BUILD_RUN_DEPENDS=	p5-Date-Manip>=5.44:devel/p5-Date-Manip \
 			p5-DateTime-Format-DateManip>=0.04:devel/p5-DateTime-Format-DateManip \

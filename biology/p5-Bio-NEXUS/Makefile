@@ -9,6 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Object-oriented Perl API for the NEXUS file format
 WWW=		https://metacpan.org/release/Bio-NEXUS
 
+LICENSE=	MIT
+
 BUILD_RUN_DEPENDS=	p5-Clone-PP>=1.02:devel/p5-Clone-PP
 
 TEST_DEPENDS=	p5-Test-Deep>=0.106:devel/p5-Test-Deep \
