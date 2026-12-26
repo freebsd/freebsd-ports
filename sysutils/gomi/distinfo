@@ -1,5 +1,5 @@
-TIMESTAMP = 1797602186
-SHA256 (go/sysutils_gomi/gomi-v1.14.1/v1.14.1.mod) = e7f94a5de06239235bc271f34a5cd38fd1d9ede9a7c008d11fd2e028aa22a022
-SIZE (go/sysutils_gomi/gomi-v1.14.1/v1.14.1.mod) = 2458
-SHA256 (go/sysutils_gomi/gomi-v1.14.1/v1.14.1.zip) = d6099ac53f0126b2762705e77bc206fc6de0cfb54a24fbf8b618b3f3b3f7304d
-SIZE (go/sysutils_gomi/gomi-v1.14.1/v1.14.1.zip) = 6428319
+TIMESTAMP = 1798283720
+SHA256 (go/sysutils_gomi/gomi-v1.14.2/v1.14.2.mod) = 2a8b92c538dd247342f58a40f3a70ada3a1a7e168fa221461b601dc77ca337c1
+SIZE (go/sysutils_gomi/gomi-v1.14.2/v1.14.2.mod) = 2458
+SHA256 (go/sysutils_gomi/gomi-v1.14.2/v1.14.2.zip) = 7a3d4542a4bdbe2108de590c196f68586f25e52f009d187e6bea526345fe2723
+SIZE (go/sysutils_gomi/gomi-v1.14.2/v1.14.2.zip) = 6433070
