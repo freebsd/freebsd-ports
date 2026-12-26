@@ -11,6 +11,8 @@ WWW=		https://github.com/containers/netavark
 LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+IGNORE_FreeBSD_14=	requires pf(4) and libpfctl APIs added in FreeBSD 15.0
+
 BUILD_DEPENDS=	go-md2man:textproc/go-md2man \
 		protoc:devel/protobuf
 LIB_DEPENDS=	libpfctl.so:net/libpfctl
