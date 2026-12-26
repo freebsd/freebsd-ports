@@ -1,6 +1,5 @@
 PORTNAME=	ImageMagick
-DISTVERSION=	7.1.2-36
-PORTREVISION=	2
+DISTVERSION=	7.1.2-39
 CATEGORIES=	graphics perl5
 MASTER_SITES=	https://ftp.acc.umu.se/mirror/imagemagick.org/ftp/releases/ \
 		https://mirror.dogado.de/imagemagick/releases/ \
@@ -14,7 +13,7 @@ COMMENT=	Image processing tools
 WWW=		https://imagemagick.org/
 
 LICENSE=	APACHE20
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
 LIB_DEPENDS=	libltdl.so:devel/libltdl	\
 		libzstd.so:archivers/zstd	\
