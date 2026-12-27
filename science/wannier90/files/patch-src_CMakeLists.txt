@@ -1,0 +1,30 @@
+-- Adjust the install destination for the Fortran module file set and the
+-- exported include interface to match the new include/wannier90 path.
+-- Keeps the CMake package and pkg-config files consistent with the install.
+
+--- src/CMakeLists.txt.orig	2026-12-27 18:22:58 UTC
++++ src/CMakeLists.txt
+@@ -68,7 +68,7 @@ target_include_directories(Wannier90_lib PUBLIC
+ target_include_directories(Wannier90_lib PUBLIC
+ 		"$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>"
+ 		"$<BUILD_INTERFACE:${CMAKE_Fortran_MODULE_DIRECTORY}>"
+-		"$<INSTALL_INTERFACE:${CMAKE_INSTALL_MODULEDIR}/Wannier90>"
++		"$<INSTALL_INTERFACE:${CMAKE_INSTALL_MODULEDIR}>"
+ )
+ if (WANNIER90_WITH_C)
+ 	target_sources(Wannier90_lib
+@@ -137,12 +137,12 @@ if (WANNIER90_INSTALL)
+ 		install(TARGETS Wannier90_lib Wannier90_exe
+ 				EXPORT Wannier90Targets
+ 				FILE_SET wannier90_C_Headers
+-				FILE_SET wannier90_Fortran_Headers DESTINATION ${CMAKE_INSTALL_MODULEDIR}/Wannier90
++				FILE_SET wannier90_Fortran_Headers DESTINATION ${CMAKE_INSTALL_MODULEDIR}
+ 				)
+ 	else ()
+ 		install(TARGETS Wannier90_lib Wannier90_exe
+ 				EXPORT Wannier90Targets
+-				FILE_SET wannier90_Fortran_Headers DESTINATION ${CMAKE_INSTALL_MODULEDIR}/Wannier90
++				FILE_SET wannier90_Fortran_Headers DESTINATION ${CMAKE_INSTALL_MODULEDIR}
+ 				)
+ 	endif ()
+ endif ()

@@ -1,0 +1,14 @@
+-- Remove the hardcoded /Wannier90 suffix from the pkg-config moduledir so
+-- the .mod files are reported at include/wannier90, matching the install path.
+
+--- cmake/wannier90.pc.in.orig	2026-12-27 18:23:14 UTC
++++ cmake/wannier90.pc.in
+@@ -1,7 +1,7 @@ includedir=@pkgconf_includedir@
+ prefix=@CMAKE_INSTALL_PREFIX@
+ libdir=@pkgconf_libdir@
+ includedir=@pkgconf_includedir@
+-moduledir=@pkgconf_moduledir@/Wannier90
++moduledir=@pkgconf_moduledir@
+ 
+ Name: wannier90
+ Version: @PROJECT_VERSION@
