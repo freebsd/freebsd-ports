@@ -16,4 +16,23 @@ write all of its output.  detok exits with 1 if an option is unknown
 or lacks its argument.
 EOM
 }
+{ type: upgrade
+  maximum_version: "1.4.0"
+  message: <<EOM
+Since 1.4.0 toke no longer adds a space to a string that continues on
+the next line if the source file has DOS line ends.  The FCode of such
+a file changes.
+
+toke follows the branches of a definition when it checks the use of
+>r and r>.  The warnings for correct code are gone and mistakes that
+were missed are reported, so a source file can get other warnings
+than before.
+
+Messages of toke about the text of a macro have "In macro NAME." after
+the line number.
+
+detok skips the images of a PCI ROM that are not Open Firmware images,
+such as x86 or EFI code, and no longer tries to decode them as FCode.
+EOM
+}
 ]
