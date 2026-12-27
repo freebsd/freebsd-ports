@@ -1,8 +1,7 @@
 PORTNAME=	moonshine
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.22.0
+DISTVERSION=	0.23.0
 DISTVERSIONSUFFIX=	-freebsd
-PORTREVISION=	1
 CATEGORIES=	multimedia
 
 MAINTAINER=	olivier@FreeBSD.org
@@ -16,14 +15,17 @@ ONLY_FOR_ARCHS=	aarch64 amd64
 ONLY_FOR_ARCHS_REASON=	game-streaming compositor host, tested on amd64 only
 
 BUILD_DEPENDS=	${LOCALBASE}/lib/libshaderc_shared.so:graphics/shaderc
-LIB_DEPENDS=	libxkbcommon.so:x11/libxkbcommon \
-		libgbm.so:graphics/mesa-libs
+LIB_DEPENDS=	libgbm.so:graphics/mesa-libs \
+		libpipewire-0.3.so:multimedia/pipewire \
+		libxkbcommon.so:x11/libxkbcommon
 RUN_DEPENDS=	Xwayland:x11-servers/xwayland
 
-USES=		cargo localbase:ldflags pkgconfig
+USES=		cargo llvm localbase:ldflags pkgconfig
 USE_GITHUB=	yes
 GH_ACCOUNT=	ocochard
 USE_RC_SUBR=	moonshine
+
+MAKE_ENV=	LIBCLANG_PATH=${LLVM_PREFIX}/lib
 
 SUB_FILES=	pkg-message
 
