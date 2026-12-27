@@ -1,16 +1,21 @@
 CARGO_CRATES=	allocator-api2-0.2.21 \
 		arrayvec-0.7.8 \
+		bitflags-2.13.2 \
 		blake3-1.8.7 \
+		block-buffer-0.12.1 \
 		bstr-1.13.1 \
 		cc-1.4.4 \
 		cfg-if-1.0.4 \
+		const-oid-0.10.2 \
 		constant_time_eq-0.4.2 \
-		cpp_demangle-0.4.5 \
+		cpp_demangle-0.6.0 \
 		cpufeatures-0.3.1 \
 		crc32fast-1.5.1 \
 		crossbeam-deque-0.8.7 \
 		crossbeam-epoch-0.9.20 \
 		crossbeam-utils-0.8.22 \
+		crypto-common-0.2.2 \
+		digest-0.11.3 \
 		either-1.18.0 \
 		equivalent-1.0.2 \
 		find-msvc-tools-0.1.11 \
@@ -18,11 +23,16 @@ CARGO_CRATES=	allocator-api2-0.2.21 \
 		foldhash-0.2.0 \
 		getrandom-0.4.3 \
 		hashbrown-0.17.1 \
+		hybrid-array-0.4.15 \
+		itoa-1.0.18 \
 		jobserver-0.1.35 \
 		libc-0.2.189 \
-		libz-sys-1.1.29 \
+		libz-rs-sys-0.6.8 \
 		memchr-2.8.3 \
 		memmap2-0.9.11 \
+		mold-mimalloc-3.7.2 \
+		mold-mimalloc-sys-3.7.2 \
+		msvc-demangler-0.11.0 \
 		pkg-config-0.3.34 \
 		portable-atomic-1.15.0 \
 		proc-macro2-1.0.107 \
@@ -32,15 +42,21 @@ CARGO_CRATES=	allocator-api2-0.2.21 \
 		rayon-core-1.13.0 \
 		regex-automata-0.4.18 \
 		rustc-demangle-0.1.28 \
+		rustversion-1.0.23 \
+		serde-1.0.229 \
 		serde_core-1.0.229 \
 		serde_derive-1.0.229 \
+		serde_json-1.0.151 \
+		sha1-0.11.0 \
+		sha2-0.11.0 \
 		shlex-2.0.1 \
 		syn-3.0.4 \
+		typenum-1.20.1 \
 		unicode-ident-1.0.24 \
 		uuid-1.27.0 \
-		vcpkg-0.2.15 \
 		xxhash-rust-0.8.18 \
+		zlib-rs-0.6.8 \
+		zmij-1.0.23 \
 		zstd-0.13.3 \
 		zstd-safe-7.2.4 \
-		zstd-sys-2.0.16+zstd.1.5.7 \
-		libmimalloc-sys,mimalloc@git+https://github.com/rui314/mimalloc_rust?rev=3979460494f1cd1e7f936cb8e10f41e927c9f698\#3979460494f1cd1e7f936cb8e10f41e927c9f698
+		zstd-sys-2.0.16+zstd.1.5.7
