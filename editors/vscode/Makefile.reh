@@ -50,6 +50,7 @@ CFLAGS+=	-Wno-error=implicit-function-declaration
 
 BINARY_ALIAS=	python=${PYTHON_CMD}
 
+NPM_PREFETCH_REVISION=	1
 NPM_FETCH_CMD=		${NPM_CMDNAME} install
 NPM_FETCH_FLAGS+=	--os freebsd \
 			--os linux
