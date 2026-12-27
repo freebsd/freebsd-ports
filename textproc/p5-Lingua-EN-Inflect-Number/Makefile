@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Lingua-EN-Inflect-Number
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Lingua-EN-Inflect>=0:textproc/p5-Lingua-EN-Inflect
+BUILD_RUN_DEPENDS=	p5-Lingua-EN-Inflect>=0:textproc/p5-Lingua-EN-Inflect
 
 USES=		perl5
 USE_PERL5=	configure

@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Extensible database with SQL and DBI
 WWW=		https://metacpan.org/release/Genezzo
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Parse-RecDescent>=0:devel/p5-Parse-RecDescent
+BUILD_RUN_DEPENDS=	p5-Parse-RecDescent>=0:devel/p5-Parse-RecDescent
 
 USES=		perl5 shebangfix
 SHEBANG_FILES=	lib/Genezzo/*.pl

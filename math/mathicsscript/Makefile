@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Terminal CLI to Mathics
 WWW=		https://mathics.org/
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS} \
 		${PYTHON_PKGNAMEPREFIX}Mathics3>0:math/py-mathics \
@@ -48,6 +48,10 @@ SHEBANG_GLOB=	*.py
 
 MAKE_ENV+=	PYTHON=${PYTHON_CMD}
 NO_ARCH=	yes
+
+post-install: # dist-info contents differ between setuptools versions (licenses/ subdirectory)
+	@cd ${STAGEDIR}${PREFIX} && ${FIND} ${PYTHON_SITELIBDIR:S|^${PREFIX}/||}/*.dist-info \
+		-type f >> ${TMPPLIST}
 
 post-stage:
 	${RM} -r ${STAGEDIR}/${PYTHON_SITELIBDIR}/test

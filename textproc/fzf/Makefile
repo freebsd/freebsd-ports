@@ -1,7 +1,6 @@
 PORTNAME=	fzf
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.75.0
-PORTREVISION=	2
+DISTVERSION=	0.76.0
 CATEGORIES=	textproc
 
 MAINTAINER=	bofh@FreeBSD.org
@@ -16,7 +15,7 @@ CPE_VENDOR=	junegunn
 GO_MODULE=	github.com/junegunn/fzf
 GO_BUILDFLAGS=	-ldflags="-X main.version=${DISTVERSION} -X main.revision=${COMMIT_ID} -s -w"
 
-COMMIT_ID=	c7bf2b8
+COMMIT_ID=	96b2a98
 
 PLIST_FILES=	bin/fzf share/man/man1/fzf.1.gz
 

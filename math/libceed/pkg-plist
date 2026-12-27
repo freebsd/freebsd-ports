@@ -11,10 +11,13 @@ include/ceed/fortran.h
 include/ceed/hip.h
 include/ceed/jit-source/cpu-gen/cpu-gen-basis-templates.h
 include/ceed/jit-source/cpu-gen/cpu-gen-restriction-templates.h
+include/ceed/jit-source/cpu-gen/cpu-gen-tensor-contract-templates-ref.h
+include/ceed/jit-source/cpu-gen/cpu-gen-tensor-contract-templates-xsmm.h
 include/ceed/jit-source/cpu-gen/cpu-gen-types.h
 include/ceed/jit-source/cpu-gen/cpu-gen-utils.h
 include/ceed/jit-source/cpu-gen/cpu-jit.h
 include/ceed/jit-source/cuda/cuda-atomic-add-fallback.h
+include/ceed/jit-source/cuda/cuda-cutlass-basis-nontensor.h
 include/ceed/jit-source/cuda/cuda-gen-templates.h
 include/ceed/jit-source/cuda/cuda-jit.h
 include/ceed/jit-source/cuda/cuda-ref-basis-nontensor-templates.h

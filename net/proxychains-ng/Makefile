@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Redirect connection through proxy servers
 WWW=		https://github.com/rofl0r/proxychains-ng
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		cpe gmake tar:xz

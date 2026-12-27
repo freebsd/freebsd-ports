@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Python interface for fplll
 WWW=		https://github.com/fplll/fpylll
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR}	\
 		${PYTHON_PKGNAMEPREFIX}black>0:devel/py-black@${PY_FLAVOR}	\

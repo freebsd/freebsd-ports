@@ -1,5 +1,5 @@
 PORTNAME=	qgis
-DISTVERSION=	3.44.16
+DISTVERSION=	3.44.17
 CATEGORIES=	graphics geography
 MASTER_SITES=	https://qgis.org/downloads/
 PKGNAMESUFFIX=	-ltr
@@ -11,7 +11,7 @@ WWW=		https://qgis.org/en/site/
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/doc/LICENSE
 
-BUILD_DEPENDS=	gpsbabel>=1.7.0:astro/gpsbabel \
+BUILD_DEPENDS=	gpsbabel>=1.10.0:astro/gpsbabel \
 		opencl>=0:devel/opencl \
 		${PY_SETUPTOOLS} \
 		${PYTHON_PKGNAMEPREFIX}cycler>=0.11.0:devel/py-cycler@${PY_FLAVOR} \

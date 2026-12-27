@@ -1,5 +1,6 @@
 PORTNAME=	okteta
 DISTVERSION=	0.26.60
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	devel kde
 MASTER_SITES=	KDE/stable/${PORTNAME}/${DISTVERSION}/src
@@ -25,7 +26,7 @@ USE_QT=		5compat base declarative \
 		tools:build
 USE_LDCONFIG=	yes
 
-KDE_INVENT=	09e8c273159bc303ac7e7195e43b241c0474ccce utilities
+KDE_INVENT=	5cb96e41 utilities
 DIST_SUBDIR=	KDE/okteta
 
 .include <bsd.port.mk>

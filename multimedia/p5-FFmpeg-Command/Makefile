@@ -10,11 +10,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Wrapper class for ffmpeg command line utility
 WWW=		https://metacpan.org/release/FFmpeg-Command
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Accessor>=0:devel/p5-Class-Accessor \
-		p5-Class-ErrorHandler>=0:devel/p5-Class-ErrorHandler \
-		p5-IPC-Run>=0:devel/p5-IPC-Run
-RUN_DEPENDS+=	ffmpeg:multimedia/ffmpeg
+BUILD_RUN_DEPENDS=	ffmpeg:multimedia/ffmpeg \
+			p5-Class-Accessor>=0:devel/p5-Class-Accessor \
+			p5-Class-ErrorHandler>=0:devel/p5-Class-ErrorHandler \
+			p5-IPC-Run>=0:devel/p5-IPC-Run
 
 USES=		perl5
 USE_PERL5=	configure

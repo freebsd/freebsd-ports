@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Net-Patricia
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Net-CIDR-Lite>=0.20:net/p5-Net-CIDR-Lite \
-		p5-Socket6>=0:net/p5-Socket6
+BUILD_RUN_DEPENDS=	p5-Net-CIDR-Lite>=0.20:net/p5-Net-CIDR-Lite \
+			p5-Socket6>=0:net/p5-Socket6
 
 USES=		perl5
 USE_PERL5=	configure

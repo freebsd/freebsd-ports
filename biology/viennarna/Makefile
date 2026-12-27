@@ -1,5 +1,6 @@
 PORTNAME=	viennarna
 DISTVERSION=	2.8.0
+PORTREVISION=	1
 CATEGORIES=	biology
 MASTER_SITES=	https://www.tbi.univie.ac.at/RNA/download/sourcecode/2_8_x/
 DISTNAME=	ViennaRNA-${DISTVERSION}
@@ -20,13 +21,14 @@ BUILD_DEPENDS=	bash:shells/bash \
 BUILD_DEPENDS+=	swig:devel/swig \
 		xxd:sysutils/xxd
 LIB_DEPENDS=	libdlib.so:science/dlib-cpp \
+		libgif.so:graphics/giflib \
 		libgmp.so:math/gmp \
 		libgsl.so:math/gsl \
 		liblapack.so:math/lapack \
 		libmpfr.so:math/mpfr
 
 USES=		autoreconf bison compiler:c++17-lang fortran gmake \
-		libtool localbase perl5 pkgconfig xorg # w/out autoreconf -lstdc++ is present in configure and Makefiles and this causes link failure
+		libtool localbase perl5 pkgconfig sqlite xorg # w/out autoreconf -lstdc++ is present in configure and Makefiles and this causes link failure
 USE_XORG=	ice x11 xext # only for build
 
 GNU_CONFIGURE=	yes

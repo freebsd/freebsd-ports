@@ -1,22 +1,22 @@
--- Relax version requirements and remove missing programmer dependencies
--- The removed dependencies (blackiceprog, tinyprog, etc.) are not yet in the FreeBSD ports tree.
--- apio will still work for other boards.
+-- Relax version requirements from == to >=, and adjust the flit-core
+-- build-system requirement to match the version currently available in the
+-- FreeBSD ports tree.
 
 --- pyproject.toml.orig	2026-05-27 05:22:31 UTC
 +++ pyproject.toml
 @@ -2,7 +2,7 @@
- # Package version is set in apio/__init.py
- 
+ # Package version is set in apio/__init__.py
+
  [build-system]
--requires = ["flit_core >=2,<4"]
-+requires = ["flit_core >=0,<4"]
+-requires = ["flit_core>=4,<5"]
++requires = ["flit_core>=3.12.0,<5"]
  build-backend = "flit_core.buildapi"
- 
- [tool.flit.metadata.urls]
-@@ -34,25 +34,19 @@
- ]
- requires-python = ">=3.11"
- requires = [
+
+ [project]
+@@ -42,26 +42,26 @@
+ requires-python = ">=3.11.4"
+
+ dependencies = [
 -    'click==8.2.1',
 -    'colorama==0.4.6',
 -    'configobj==5.0.9',
@@ -26,16 +26,17 @@
 -    'requests==2.33.1',
 -    'scons==4.8.1',
 -    'semantic_version==2.10.0',
--    'wheel==0.45.1',
+-    'wheel==0.46.2',
 -    'blackiceprog==2.0.0',
 -    'tinyfpgab==1.1.0',
 -    'tinyprog==1.0.21',
 -    'icefunprog==2.0.3',
 -    'apollo_fpga==1.1.1',
--    'protobuf==6.33.0',
+-    'protobuf==6.33.5',
 -    'rich==14.0.0',
 -    'vcdvcd==2.6.0',
--    'invoke==2.2.1'
+-    'invoke==2.2.1',
+-    'json5==0.15.0',
 +    'click>=0',
 +    'colorama>=0',
 +    'configobj>=0',
@@ -46,9 +47,15 @@
 +    'scons>=0',
 +    'semantic_version>=0',
 +    'wheel>=0',
++    'blackiceprog>=0',
++    'tinyfpgab>=0',
++    'tinyprog>=0',
++    'icefunprog>=0',
++    'apollo_fpga>=0',
 +    'protobuf>=0',
 +    'rich>=0',
-+    'invoke>=0'
++    'vcdvcd>=0',
++    'invoke>=0',
++    'json5>=0',
+     'typing-extensions>=4.4.0',
  ]
- 
- [tool.flit.sdist]

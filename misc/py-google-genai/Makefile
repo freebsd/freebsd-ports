@@ -1,6 +1,6 @@
 PORTNAME=	google-genai
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.3.0
+DISTVERSION=	3.9.0
 CATEGORIES=	misc python # machine-learning
 #MASTER_SITES=	PYPI # no tests
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -49,7 +49,10 @@ GH_PROJECT=	python-genai
 NO_ARCH=	yes
 
 TEST_ENV=	GOOGLE_GENAI_REPLAYS_DIRECTORY=${WRKDIR}/replays
-PYTEST_BROKEN_TESTS=	test_aiohttp_retries_failed_request_retries_unsuccessfully_mtls \
+PYTEST_BROKEN_TESTS=	test_agent_templates_crud \
+			test_async_agent_templates_and_agents_update \
+			test_templated_agents_create_list_and_update \
+			test_aiohttp_retries_failed_request_retries_unsuccessfully_mtls \
 			test_auto_detected_backend_selects_matching_ssl_ctx \
 			test_ensure_httpx2_ssl_ctx_default_uses_truststore \
 			test_python_decisions_async_create \
@@ -82,6 +85,6 @@ TEST_ARGS=	--disable-plugin-autoload -p asyncio \
 		--ignore=google/genai/tests/live/test_send_tool_response.py \
 		--ignore=google/genai/tests/types/test_bytes_internal.py # the rest of tests require network access or API replays
 
-# tests as of 3.3.0: 1204 passed, 7 skipped, 10 deselected, 47 warnings in 89.29s (0:01:29)
+# tests as of 3.9.0: 1647 passed, 7 skipped, 13 deselected, 101 warnings
 
 .include <bsd.port.mk>

@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/RT-Extension-LDAPImport
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-perl-ldap>0:net/p5-perl-ldap \
-		p5-Class-Accessor>0:devel/p5-Class-Accessor \
-		${LOCALBASE}/bin/rt:www/rt${RT_VER}
+BUILD_RUN_DEPENDS=	${LOCALBASE}/bin/rt:www/rt${RT_VER} \
+			p5-Class-Accessor>0:devel/p5-Class-Accessor \
+			p5-perl-ldap>0:net/p5-perl-ldap
 
 RT_VER=		44
 

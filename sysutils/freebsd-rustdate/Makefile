@@ -1,6 +1,6 @@
 PORTNAME=	freebsd-rustdate
 DISTVERSION=	1.3.1
-PORTREVISION=	12
+PORTREVISION=	13
 CATEGORIES=	sysutils
 MASTER_SITES=	https://rustdate.over-yonder.net/dl/ \
 		https://distfiles.over-yonder.net/freebsd-rustdate/

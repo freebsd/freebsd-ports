@@ -1,7 +1,6 @@
 PORTNAME=	immich-cli
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.4.2
-PORTREVISION=	1
+DISTVERSION=	4.0.1
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/joneum/FreeBSD-Immich/releases/download/v${DISTVERSION}/:buildkit
 DISTFILES=	immich-freebsd-buildkit-${DISTVERSION}${EXTRACT_SUFX}:buildkit
@@ -17,7 +16,7 @@ ONLY_FOR_ARCHS=	amd64
 ONLY_FOR_ARCHS_REASON=	the prebuilt dependency store holds x64 binaries only
 
 
-USES=		cpe nodejs:22,build,run
+USES=		cpe nodejs:26,build,run
 CPE_VENDOR=	futo
 CPE_PRODUCT=	immich
 
@@ -29,7 +28,7 @@ GH_PROJECT=	immich
 # how it is made.
 BUILDKIT=	${WRKDIR}/immich-freebsd-buildkit-${DISTVERSION}
 PNPM=		${WRKDIR}/pnpm-prefix/pnpm
-PNPM_VERSION=	12.15.0
+PNPM_VERSION=	12.26.0
 
 MAKE_ENV=	CI=1 \
 		COREPACK_ENABLE_STRICT=0 \

@@ -71,20 +71,16 @@ VirtualHost "jitsi.example.com"
         key = "/var/db/prosody/jitsi.example.com.key";
         certificate = "/var/db/prosody/jitsi.example.com.crt";
     }
-    av_moderation_component = "avmoderation.jitsi.example.com"
-    speakerstats_component = "speakerstats.jitsi.example.com"
-    conference_duration_component = "conferenceduration.jitsi.example.com"
     -- we need bosh
     modules_enabled = {
         "bosh";
         "pubsub";
         "ping"; -- Enable mod_ping
-        "speakerstats";
         "external_services";
+        "features_identity";
         "conference_duration";
         "muc_lobby_rooms";
         "muc_breakout_rooms";
-        "av_moderation";
         "saslauth";
     }
     c2s_require_encryption = false
@@ -149,9 +145,6 @@ Component "focus.jitsi.example.com" "client_proxy"
     target_address = "focus@auth.jitsi.example.com"
 
 Component "speakerstats.jitsi.example.com" "speakerstats_component"
-    muc_component = "conference.jitsi.example.com"
-
-Component "conferenceduration.jitsi.example.com" "conference_duration_component"
     muc_component = "conference.jitsi.example.com"
 
 Component "avmoderation.jitsi.example.com" "av_moderation_component"

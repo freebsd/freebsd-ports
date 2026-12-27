@@ -15,7 +15,7 @@ NO_ARCH=	YES
 USES=		perl5
 USE_PERL5=	configure
 
-PLIST_FILES=	${SITE_PERL_REL}/Thread/Queue.pm \
-		${SITE_MAN3_REL}/Thread::Queue.3.gz
+PLIST_FILES=	${SITE_MAN3_REL}/Thread::Queue.3.gz \
+		${SITE_PERL_REL}/Thread/Queue.pm
 
 .include <bsd.port.mk>

@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Convert proprietary .drg file format into SBaGen format
 WWW=		https://github.com/manuel-arguelles/drg2sbg
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 USES=		autoreconf
 USE_GITHUB=	yes

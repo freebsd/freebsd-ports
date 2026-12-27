@@ -19,7 +19,7 @@ TEST_DEPENDS=	p5-JSON>=0:converters/p5-JSON
 USES=		perl5
 USE_PERL5=	configure
 
-PLIST_FILES=	%%SITE_PERL%%/WWW/Wordnik/API.pm \
-		%%PERL5_MAN3%%/WWW::Wordnik::API.3.gz
+PLIST_FILES=	%%PERL5_MAN3%%/WWW::Wordnik::API.3.gz \
+		%%SITE_PERL%%/WWW/Wordnik/API.pm
 
 .include <bsd.port.mk>

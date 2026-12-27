@@ -1,5 +1,5 @@
 PORTNAME=	pg-gvm
-DISTVERSION=	22.6.18
+DISTVERSION=	22.6.20
 DISTVERSIONPREFIX=v
 CATEGORIES=	databases devel
 
@@ -7,7 +7,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Greenbone Library for helper functions in PostgreSQL
 WWW=		https://github.com/greenbone/pg-gvm
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libgvm_base.so:security/gvm-libs \

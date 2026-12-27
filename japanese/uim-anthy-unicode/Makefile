@@ -28,14 +28,14 @@ CONFIGURE_ARGS+=	--with-gtk3 --enable-dict
 UIM_SLAVE=	yes
 
 do-build:
-	(cd ${WRKSRC}/uim && ${MAKE_CMD} libuim-anthy-utf8.la)
+	(cd ${WRKSRC}/uim && ${MAKE_CMD} libuim-anthy.la)
 .if !defined(WITHOUT_X11)
 	(cd ${WRKSRC}/gtk3/dict && ${MAKE_CMD} uim-dict-gtk3)
 .endif
 
 do-install:
 	(cd ${WRKSRC}/uim && \
-	${MAKE_CMD} DESTDIR=${STAGEDIR} uimplugin_LTLIBRARIES=libuim-anthy-utf8.la lib_LTLIBRARIES= INSTALL_STRIP_FLAG=-s install-uimpluginLTLIBRARIES)
+	${MAKE_CMD} DESTDIR=${STAGEDIR} uimplugin_LTLIBRARIES=libuim-anthy.la lib_LTLIBRARIES= INSTALL_STRIP_FLAG=-s install-uimpluginLTLIBRARIES)
 .if !defined(WITHOUT_X11)
 	(cd ${WRKSRC}/gtk3/dict && ${MAKE_CMD} DESTDIR=${STAGEDIR} bin_PROGRAMS=uim-dict-gtk3 INSTALL_STRIP_FLAG=-s install-binPROGRAMS install-uim_dict_uiDATA)
 .endif

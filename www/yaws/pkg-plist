@@ -61,6 +61,7 @@ lib/erlang/lib/yaws-%%VERSION%%/examples/ebin/authmod_gssapi.beam
 lib/erlang/lib/yaws-%%VERSION%%/examples/ebin/basic_echo_callback.beam
 lib/erlang/lib/yaws-%%VERSION%%/examples/ebin/basic_echo_callback_extended.beam
 lib/erlang/lib/yaws-%%VERSION%%/examples/ebin/myappmod.beam
+lib/erlang/lib/yaws-%%VERSION%%/examples/ebin/patch_counter.beam
 lib/erlang/lib/yaws-%%VERSION%%/examples/ebin/server_sent_events.beam
 lib/erlang/lib/yaws-%%VERSION%%/examples/ebin/shopcart.beam
 lib/erlang/lib/yaws-%%VERSION%%/include/soap-envelope.hrl

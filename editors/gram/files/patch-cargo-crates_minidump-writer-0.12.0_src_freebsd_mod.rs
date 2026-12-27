@@ -1,3 +1,6 @@
+-- Add a FreeBSD stub module with a Pid alias and a process_reader that returns an unsupported error.
+-- upstreamed: https://github.com/rust-minidump/minidump-writer/pull/262
+
 --- cargo-crates/minidump-writer-0.12.0/src/freebsd/mod.rs.orig	1970-01-01 00:00:00 UTC
 +++ cargo-crates/minidump-writer-0.12.0/src/freebsd/mod.rs
 @@ -0,0 +1,5 @@

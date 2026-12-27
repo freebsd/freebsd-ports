@@ -1,0 +1,12 @@
+Use gtest_prod.h of devel/googletest instead of the bundled copy.
+
+--- testing/gtest/include/gtest/gtest_prod.h	2026-11-10 17:33:40 UTC
++++ testing/gtest/include/gtest/gtest_prod.h
+@@ -8,5 +8,5 @@
+ // third_party/googletest.
+ 
+ #if !defined(GOOGLE3)
+-#include "third_party/googletest/src/googletest/include/gtest/gtest_prod.h"
++#include <gtest/gtest_prod.h>
+ #endif
+\ No newline at end of file

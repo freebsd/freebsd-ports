@@ -1,11 +1,12 @@
 PORTNAME=	stalwart-proxy
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2.0.0
+PORTREVISION=	1
 CATEGORIES=	mail
 
 MAINTAINER=	jsi@jules.de
-COMMENT=	Multi-protocol e-mail migration proxy for Stalwart
-WWW=		https://stalw.art/docs/migration/proxy/
+COMMENT=	Multi-protocol e-mail proxy for Stalwart
+WWW=		https://stalw.art/docs/cluster/proxy/
 
 LICENSE=			AGPL-3.0-only LicenseRef-SEL
 LICENSE_COMB=			dual

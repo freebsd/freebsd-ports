@@ -8,11 +8,12 @@
 %%PYTHON_SITELIBDIR%%/cypari2/convert.pxd
 %%PYTHON_SITELIBDIR%%/cypari2/custom_block%%PYTHON_TAG%%.so
 %%PYTHON_SITELIBDIR%%/cypari2/cypari.h
-%%PYTHON_SITELIBDIR%%/cypari2/cypari2.py
+%%PYTHON_SITELIBDIR%%/cypari2/cypari2.pc
 %%PYTHON_SITELIBDIR%%/cypari2/gen%%PYTHON_TAG%%.so
 %%PYTHON_SITELIBDIR%%/cypari2/gen.pxd
 %%PYTHON_SITELIBDIR%%/cypari2/handle_error%%PYTHON_TAG%%.so
 %%PYTHON_SITELIBDIR%%/cypari2/handle_error.pxd
+%%PYTHON_SITELIBDIR%%/cypari2/pari.pc
 %%PYTHON_SITELIBDIR%%/cypari2/pari_instance%%PYTHON_TAG%%.so
 %%PYTHON_SITELIBDIR%%/cypari2/pari_instance.pxd
 %%PYTHON_SITELIBDIR%%/cypari2/paridecl.pxd

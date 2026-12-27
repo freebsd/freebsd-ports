@@ -7,7 +7,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Code generation tool dedicated to material knowledge
 WWW=		https://tfel.sourceforge.net/
 
-LICENSE=	GPLv3
+LICENSE=	CECILL-B GPL-3.0-only LGPL-3.0-only
+LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	gnuplot:math/gnuplot	\
 		${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR}

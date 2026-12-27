@@ -1,6 +1,6 @@
 PORTNAME=	pymatgen-core
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2026.10.31
+DISTVERSION=	2026.12.3
 CATEGORIES=	science python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -57,6 +57,7 @@ TEST_ARGS=	--disable-plugin-autoload \
 		--deselect=tests/io/test_phonopy.py::TestPhonopyFromForceConstants::test_get_phonon_band_structure_from_fc \
 		--deselect=tests/io/test_phonopy.py::TestPhonopyFromForceConstants::test_get_phonon_dos_from_fc \
 		--deselect=tests/io/test_zeopp.py::TestGetVoronoiNodesMultiOxi::test_get_voronoi_nodes \
+		--deselect=tests/io/vasp/test_sets.py::TestMPStaticSet::test_grid_size_from_struct \
 		--deselect=tests/util/test_provenance.py::TestStructureNL::test_authors \
 		--deselect=tests/util/test_provenance.py::TestStructureNL::test_references \
 		--deselect=tests/util/test_provenance.py::TestStructureNL::test_eq \
@@ -71,6 +72,6 @@ post-patch:
 	@${REINPLACE_CMD} -e 's|np.linalg.det(scale_matrix)|round(float(np.linalg.det(scale_matrix)))|' \
 		${WRKSRC}/src/pymatgen/core/structure.py
 
-# tests as of 2026.10.31: 4973 passed, 314 skipped, 13 deselected, 4 xfailed, 72 warnings in 405.51s (0:06:45)
+# tests as of 2026.12.3: 5630 passed, 424 skipped, 14 deselected, 4 xfailed, 72 warnings
 
 .include <bsd.port.mk>

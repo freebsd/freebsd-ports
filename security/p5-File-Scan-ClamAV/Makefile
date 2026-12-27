@@ -12,8 +12,7 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	clamscan:security/clamav
+BUILD_RUN_DEPENDS=	clamscan:security/clamav
 
 NO_ARCH=	yes
 USES=		perl5

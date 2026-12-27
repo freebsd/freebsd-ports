@@ -12,14 +12,13 @@ WWW=		https://metacpan.org/release/Catalyst-Plugin-Authentication
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Catalyst-Runtime>=0:www/p5-Catalyst-Runtime \
-		p5-Moose>=0:devel/p5-Moose \
-		p5-MooseX-Emulate-Class-Accessor-Fast>=0:devel/p5-MooseX-Emulate-Class-Accessor-Fast \
-		p5-String-RewritePrefix>=0:textproc/p5-String-RewritePrefix \
-		p5-Try-Tiny>=0:lang/p5-Try-Tiny \
-		p5-namespace-autoclean>=0:devel/p5-namespace-autoclean
-TEST_DEPENDS=	p5-Test-Fatal>=0:devel/p5-Test-Fatal
+BUILD_RUN_DEPENDS=	p5-Catalyst-Runtime>=0:www/p5-Catalyst-Runtime \
+			p5-Moose>=0:devel/p5-Moose \
+			p5-MooseX-Emulate-Class-Accessor-Fast>=0:devel/p5-MooseX-Emulate-Class-Accessor-Fast \
+			p5-namespace-autoclean>=0:devel/p5-namespace-autoclean \
+			p5-String-RewritePrefix>=0:textproc/p5-String-RewritePrefix \
+			p5-Try-Tiny>=0:lang/p5-Try-Tiny
+TEST_DEPENDS=		p5-Test-Fatal>=0:devel/p5-Test-Fatal
 
 USES=		perl5
 USE_PERL5=	configure

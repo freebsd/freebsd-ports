@@ -1,0 +1,8 @@
+Squeak is an open, highly portable Smalltalk system. It includes a compiler,
+large class libraries, a graphical user interface framework (Morphic), and an
+integrated development environment, all written in Smalltalk and open to
+inspection and change while the system is running.
+
+This port provides Squeak 6 and the OpenSmalltalk (Cog) virtual machine, which
+compiles Smalltalk code to machine code at run time. It can be installed next
+to lang/squeak, which provides an older release for older images.

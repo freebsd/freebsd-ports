@@ -1,5 +1,4 @@
 bin/fmit
-share/appdata/fmit.appdata.xml
 share/applications/fmit.desktop
 %%DATADIR%%/scales/15-edo.scl
 %%DATADIR%%/scales/16-edo.scl
@@ -13,3 +12,4 @@ share/applications/fmit.desktop
 share/icons/hicolor/128x128/apps/fmit.png
 share/icons/hicolor/scalable/apps/fmit.svg
 share/icons/hicolor/symbolic/apps/fmit-symbolic.svg
+share/metadata/fmit.appdata.xml

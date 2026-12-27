@@ -1,6 +1,6 @@
---- tools/deps.nim.orig	2025-05-07 14:22:20 UTC
+--- tools/deps.nim.orig	2026-12-02 17:13:36 UTC
 +++ tools/deps.nim
-@@ -22,30 +22,31 @@ proc cloneDependency*(destDirBase: string, url: string
+@@ -22,31 +22,31 @@ proc cloneDependency*(destDirBase: string, url: string
  
  proc cloneDependency*(destDirBase: string, url: string, commit = commitHead,
                        appendRepoName = true, allowBundled = false) =
@@ -25,10 +25,11 @@
 -    let oldDir = getCurrentDir()
 -    setCurrentDir(destDir)
 -    try:
--      let checkoutCmd = fmt"git checkout -q {commit}"
+-      let checkoutCmd = fmt"git checkout -q {commit.quoteShell}"
 -      if tryexec(checkoutCmd) != 0:
--        execRetry "git fetch -q"
--        exec checkoutCmd
+-        # A pinned commit may not be reachable from the default fetch refs.
+-        execRetry fmt"git fetch -q origin {commit.quoteShell}"
+-        exec "git checkout -q FETCH_HEAD"
 -    finally:
 -      setCurrentDir(oldDir)
 -  elif allowBundled:

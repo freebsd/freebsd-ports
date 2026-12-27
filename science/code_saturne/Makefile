@@ -1,59 +1,69 @@
 PORTNAME=	code_saturne
-PORTVERSION=	8.1.1
-PORTREVISION=	11
+PORTVERSION=	9.2.0	# Devel channel
+DISTVERSIONPREFIX=	v
 CATEGORIES=	science parallel
-MASTER_SITES=	https://www.code-saturne.org/releases/
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	EDF's general purpose Computational Fluid Dynamics (CFD) software
 WWW=		https://www.code-saturne.org/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	${MPI4PY}	\
-		gsed:textproc/gsed
-LIB_DEPENDS=	libsysinfo.so:devel/libsysinfo	\
-		libcgns.so:science/cgnslib	\
-		libpetsc.so:science/PETSc	\
-		libHYPRE.so:science/hypre	\
-		libhdf5.so:science/hdf5		\
-		libscotch.so:cad/scotch		\
-		libsmumps.so:math/mumps		\
-		libcblas.so:math/cblas		\
-		libmedC.so:french/med
+		gsed:textproc/gsed	\
+		${PYTHON_PKGNAMEPREFIX}pyside6-tools>0:devel/pyside6-tools@${PY_FLAVOR}
+LIB_DEPENDS=	libcgns.so:science/cgnslib \
+		libhdf5.so:science/hdf5	 \
+		libHYPRE.so:science/hypre \
+		libpetsc.so:science/PETSc \
+		libsmumps.so:math/mumps \
+		libmedC.so:french/med \
+		libmedcoupling.so:science/medcoupling \
+		libscalapack.so:math/scalapack \
+		libscotch.so:cad/scotch	\
+		libsuperlu.so:math/superlu \
+		libsysinfo.so:devel/libsysinfo
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}matplotlib>0:math/py-matplotlib@${PY_FLAVOR}	\
 		${MPI4PY}	\
 		xmgrace:math/grace	\
 		bash:shells/bash	\
 		xterm:x11/xterm
 
-USES=		autoreconf bison blaslapack compiler:c11 fortran gettext gnome gmake \
-		iconv localbase libtool mpi pyqt:5 python shebangfix xorg
+USES=		autoreconf bison blaslapack:openblas compiler:c11 fortran gettext	\
+		gnome gmake iconv localbase libtool mpi:mpich pyqt:6 python shebangfix	\
+		xorg
+
+USE_GITHUB=	yes
+GH_ACCOUNT=	code-saturne
+
 USE_GNOME=	libxml2
-USE_PYQT=	pyqt5
+USE_PYQT=	pyqt6
 USE_XORG=	x11
 SHEBANG_FILES=	install_saturne.py tests/unittests.py build-aux/*.py
-CFLAGS+=	-D__XSI_VISIBLE -Wno-error=incompatible-function-pointer-types
-CPPFLAGS+=	-I${LOCALBASE}/include -I${LOCALBASE}/include/libxml2
+CFLAGS+=	-D__XSI_VISIBLE
+CPPFLAGS+=	-I${LOCALBASE}/include -I${LOCALBASE}/include/libxml2	\
+		-Wno-error=incompatible-function-pointer-types		\
+		-Wno-incompatible-function-pointer-types -Wno-implicit-int
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--without-salome --without-salome-yacs --without-salome-kernel	\
 		--without-salome-gui --enable-python	\
-		--with-blas=yes --with-blas-type=BLAS	\
-		--with-blas-include=${LOCALBASE}/include/cblas	\
+		--with-blas=${LOCALBASE} --with-blas-type=BLAS	\
+		--with-blas-include=${LOCALBASE}/include	\
 		--with-blas-lib=${LOCALBASE}/lib	\
+		--with-blas-libs=${BLASLIB}	\
 		--with-hypre="${LOCALBASE}" --with-mpi	\
 		--with-mumps="${LOCALBASE}" --with-petsc="${LOCALBASE}"	\
 		--with-scotch-include="${LOCALBASE}/include"
-CONFIGURE_ENV=	ac_cv_path_SED=${LOCALBASE}/bin/gsed ldflags_rpath="-R"	\
-		MUMPS_LIBS="-lmpiseq -llapack"
+CONFIGURE_ENV=	ac_cv_path_SED=${LOCALBASE}/bin/gsed
+LIBS=		-lsysinfo
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
+MAKE_ENV=	PYTHONDONTWRITEBYTECODE=1
 
 USE_LDCONFIG=	yes
 INSTALL_TARGET=	install-strip
-BINARY_ALIAS=	python=${PYTHON_CMD} \
-		pyrcc5=pyrcc5-${PYTHON_VER} \
-		pyuic5=pyuic5-${PYTHON_VER}
+BINARY_ALIAS=	python=${PYTHON_CMD}	\
+		pyuic=pyuic6 rcc=${LOCALBASE}/PySide6/bin/rcc
 
 OPTIONS_DEFINE=		DOCS
 OPTIONS_DEFAULT=	METIS
@@ -95,6 +105,7 @@ BUILD_DEPENDS+=	fig2dev:print/fig2dev		\
 		doxygen:devel/doxygen		\
 		dot:graphics/graphviz		\
 		dvips:print/tex-dvipsk		\
+		${PYTHON_PKGNAMEPREFIX}pyside6>0:devel/pyside6@${PY_FLAVOR}	\
 		${PYTHON_PKGNAMEPREFIX}sphinx>=0,1:textproc/py-sphinx@${PY_FLAVOR}
 BINARY_ALIAS+=	sphinx-build=sphinx-build-${PYTHON_VER}
 ALL_TARGET=	all pdf
@@ -105,13 +116,17 @@ PORTDOCS=	*
 pre-configure:
 	${REINPLACE_CMD} -e 's|/usr/bin/env python|${PYTHON_CMD}|'	\
 		${WRKSRC}/Makefile.am
-	${REINPLACE_CMD} -e 's|make -s|${GMAKE} -s|' ${WRKSRC}/m4/cs_petsc.m4
 .for cs in config/cs_auto_flags.sh libple/config/ple_auto_flags.sh
 	${REINPLACE_CMD} -e 's|fopenmp=libomp|fopenmp|' ${WRKSRC}/${cs}
 .endfor
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/libexec/code_saturne/cs_solver
+	(cd ${STAGEDIR}${PREFIX} && PYTHONDONTWRITEBYTECODE=1	\
+		${PYTHON_CMD} ${PYTHON_LIBDIR}/compileall.py	\
+		-d ${PREFIX} -f ${PYTHONPREFIX_SITELIBDIR:S,${PREFIX}/,,})
+	${SED} -i '' -e 's|${STAGEDIR}/||'	\
+		${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/code_saturne/install_files.txt
 
 post-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}

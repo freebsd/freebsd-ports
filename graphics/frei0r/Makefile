@@ -1,15 +1,15 @@
 PORTNAME=	frei0r
 DISTVERSIONPREFIX=	v
 DISTVERSION=	${FREI0R_VERSION}
-PORTREVISION?=	0
+PORTREVISION?=	1
 CATEGORIES=	graphics
 
 MAINTAINER=	jhale@FreeBSD.org
 COMMENT?=	Minimalistic plugin API for video effects
 WWW=		https://frei0r.dyne.org/
 
-LICENSE=	GPLv2+
-LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE=	GPL-2.0-or-later
+LICENSE_FILE=	${WRKSRC}/LICENSES/GPL-2.0-or-later.txt
 
 USES=		cmake compiler:c++11-lang pkgconfig
 USE_GITHUB=	yes

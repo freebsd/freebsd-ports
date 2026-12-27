@@ -1,5 +1,5 @@
 PORTNAME=	xfce4-calculator-plugin
-PORTVERSION=	0.8.0
+PORTVERSION=	0.8.1
 CATEGORIES=	math xfce
 MASTER_SITES=	XFCE/panel-plugins
 DIST_SUBDIR=	xfce4

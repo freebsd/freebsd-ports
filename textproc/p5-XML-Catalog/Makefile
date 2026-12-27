@@ -14,10 +14,10 @@ WWW=		https://metacpan.org/release/XML-Catalog
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_RUN_DEPENDS=	p5-URI>=0:net/p5-URI \
-		p5-XML-Parser>=0:textproc/p5-XML-Parser \
-		p5-Text-ParseWords>0:textproc/p5-Text-ParseWords \
-		p5-libwww>=0:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-libwww>=0:www/p5-libwww \
+			p5-Text-ParseWords>0:textproc/p5-Text-ParseWords \
+			p5-URI>=0:net/p5-URI \
+			p5-XML-Parser>=0:textproc/p5-XML-Parser
 
 USES=		dos2unix perl5
 DOS2UNIX_GLOB=	Catalog.pm

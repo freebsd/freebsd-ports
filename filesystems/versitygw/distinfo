@@ -1,5 +1,5 @@
-TIMESTAMP = 1794248384
-SHA256 (go/filesystems_versitygw/versitygw-v1.11.0/v1.11.0.mod) = 5fe72cb33d7188d866306b59a3fde17e435b9ac4e676ba230ea95dd6429a2975
-SIZE (go/filesystems_versitygw/versitygw-v1.11.0/v1.11.0.mod) = 4492
-SHA256 (go/filesystems_versitygw/versitygw-v1.11.0/v1.11.0.zip) = 39baaf7adc60f083bbca0c1b33a3028a4a91e2532b780abfa83232fffa2a0b04
-SIZE (go/filesystems_versitygw/versitygw-v1.11.0/v1.11.0.zip) = 3187875
+TIMESTAMP = 1797471960
+SHA256 (go/filesystems_versitygw/versitygw-v1.12.0/v1.12.0.mod) = 8592544eae3cf4da94a404f2b3d10f420544d3bc5031d2d27a85c65928f21c51
+SIZE (go/filesystems_versitygw/versitygw-v1.12.0/v1.12.0.mod) = 4501
+SHA256 (go/filesystems_versitygw/versitygw-v1.12.0/v1.12.0.zip) = c2154e17504aa635867dc5b7c16552d7bdb0d3d8d3ba102e4b52b07da3f2ad96
+SIZE (go/filesystems_versitygw/versitygw-v1.12.0/v1.12.0.zip) = 3628491

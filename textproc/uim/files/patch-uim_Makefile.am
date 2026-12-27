@@ -1,6 +1,6 @@
---- uim/Makefile.am.orig	2026-09-20 08:21:15 UTC
+--- uim/Makefile.am.orig	2026-12-13 12:34:27 UTC
 +++ uim/Makefile.am
-@@ -86,7 +86,7 @@ if M17NLIB
+@@ -93,7 +93,7 @@ if M17NLIB
  if M17NLIB
    uimplugin_LTLIBRARIES += libuim-m17nlib.la
    libuim_m17nlib_la_SOURCES = m17nlib.c
@@ -9,21 +9,12 @@
    libuim_m17nlib_la_LDFLAGS = -rpath $(uimplugindir) -avoid-version -module
    libuim_m17nlib_la_CPPFLAGS = $(AM_CPPFLAGS) @M17NLIB_CFLAGS@
  endif
-@@ -105,7 +105,7 @@ else
+@@ -104,7 +104,7 @@ else
  else
    uimplugin_LTLIBRARIES += libuim-anthy.la
    libuim_anthy_la_SOURCES = anthy.c
--  libuim_anthy_la_LIBADD = @ANTHY_LIBS@ libuim-scm.la libuim.la
-+  libuim_anthy_la_LIBADD = @ANTHY_LIBS@ -luim-scm -luim
+-  libuim_anthy_la_LIBADD = @ANTHY_PLUGIN_LIBS@ libuim-scm.la libuim.la
++  libuim_anthy_la_LIBADD = @ANTHY_PLUGIN_LIBS@ -luim-scm -luim
    libuim_anthy_la_LDFLAGS = -rpath $(uimplugindir) -avoid-version -module
-   libuim_anthy_la_CPPFLAGS = $(AM_CPPFLAGS)
- endif
-@@ -117,7 +117,7 @@ else
- else
-   uimplugin_LTLIBRARIES += libuim-anthy-utf8.la
-   libuim_anthy_utf8_la_SOURCES = anthy-utf8.c
--  libuim_anthy_utf8_la_LIBADD = @ANTHY_UTF8_LIBS@ libuim-scm.la libuim.la
-+  libuim_anthy_utf8_la_LIBADD = @ANTHY_UTF8_LIBS@ -luim-scm -luim
-   libuim_anthy_utf8_la_LDFLAGS = -rpath $(uimplugindir) -avoid-version -module
-   libuim_anthy_utf8_la_CPPFLAGS = $(AM_CPPFLAGS) @ANTHY_UTF8_CFLAGS@
+   libuim_anthy_la_CPPFLAGS = $(AM_CPPFLAGS) @ANTHY_PLUGIN_CFLAGS@
  endif

@@ -13,10 +13,9 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Mojolicious>=0:www/p5-Mojolicious \
-		p5-MongoDB>=0:databases/p5-MongoDB \
-		p5-Tie-IxHash>=0:devel/p5-Tie-IxHash
+BUILD_RUN_DEPENDS=	p5-Mojolicious>=0:www/p5-Mojolicious \
+			p5-MongoDB>=0:databases/p5-MongoDB \
+			p5-Tie-IxHash>=0:devel/p5-Tie-IxHash
 
 NO_ARCH=	yes
 USES=		perl5

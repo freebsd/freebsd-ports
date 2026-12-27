@@ -1,6 +1,5 @@
 PORTNAME=	pfstools
-DISTVERSION=	2.1.0
-PORTREVISION=	27
+DISTVERSION=	2.2.0
 CATEGORIES=	graphics
 MASTER_SITES=	SF
 
@@ -18,10 +17,12 @@ CONFLICTS=	pfstmo-1.* pfscalibration-1.*
 CFLAGS+=	-I${LOCALBASE}/include/Imath
 LDFLAGS+=	-lthr
 
-USES=		cmake cpe tar:tgz dos2unix jpeg perl5
-USE_CXXSTD=	c++14
+USES=		cmake compiler:c++17-lang cpe dos2unix perl5 python shebangfix \
+		tar:tgz
 USE_PERL5=	run
 USE_LDCONFIG=	yes
+
+SHEBANG_FILES=	src/camera/pfs_automerge src/camera/pfs_split_exposures.py
 
 CMAKE_ARGS+=	-DBUILD_SHARED_LIBS=ON \
 		-DWITH_MATLAB=OFF \
@@ -35,8 +36,7 @@ DOS2UNIX_GLOB=	*.txt *.cmake \
 MANCOMPRESSED=	yes
 
 OPTIONS_DEFINE=	TIFF OPENEXR IMAGEMAGICK NETPBM \
-		OCTAVE FFTW GSL \
-		ALIGN GLVIEW VIEW \
+		OCTAVE FFTW GSL GLVIEW VIEW \
 		OPENMP
 OPTIONS_DEFAULT=	TIFF FFTW GSL
 NO_OPTIONS_SORT=	yes
@@ -66,7 +66,6 @@ OCTAVE_PATCH_DEPENDS=	octave-config:math/octave
 OCTAVE_BUILD_DEPENDS=	mkoctfile:math/octave
 OCTAVE_RUN_DEPENDS=	octave:math/octave
 OCTAVE_USES=		shebangfix
-OCTAVE_CXXFLAGS=	-std=c++11
 
 FFTW_CMAKE_BOOL=	WITH_FFTW
 FFTW_CMAKE_ON=		-DFFTW_INCLUDE_DIRS=${LOCALBASE}/include
@@ -76,18 +75,14 @@ FFTW_LIB_DEPENDS=	libfftw3.so:math/fftw3 \
 GSL_CMAKE_BOOL=		WITH_GSL
 GSL_LIB_DEPENDS=	libgsl.so:math/gsl
 
-ALIGN_CMAKE_BOOL=	WITH_OpenCV # requires NONFREE=on which isn't a default
-ALIGN_LIB_DEPENDS=	libopencv_nonfree.so:graphics/opencv \
-			libexif.so:graphics/libexif
-
 GLVIEW_CMAKE_BOOL=	WITH_pfsglview
 GLVIEW_CMAKE_ON=	-DGLUT_INCLUDE_DIRS=${LOCALBASE}/include
 GLVIEW_USES=		gl
 GLVIEW_USE=		GL=glut GL=gl,glu
 
 VIEW_CMAKE_BOOL=	WITH_QT
-VIEW_USES=		gl qt:5
-VIEW_USE=		GL=glut GL=gl,glu QT=core,gui,widgets,buildtools:build,qmake:build
+VIEW_USES=		qt:6
+VIEW_USE=		QT=base
 
 .include <bsd.port.options.mk>
 
@@ -108,5 +103,19 @@ SHEBANG_LANG=	octave
 octave_OLD_CMD?=/usr/bin/octave
 octave_CMD?=	${OCTAVE_BASE}/bin/octave-cli
 .endif
+
+# C++17 Qt6 compatibility for VIEW build option and
+# post-configure to avoid makepatch polution
+post-configure:
+	${REINPLACE_CMD} -e 's|register float|float|' \
+		${WRKSRC}/src/tmo/ferradans11/tmo_ferradans11.cpp
+	${REINPLACE_CMD} -e 's|: public std::binary_function<const char\*,const char\*,bool>||' \
+		${WRKSRC}/src/pfs/pfs.cpp
+	${REINPLACE_CMD} -e 's|std::auto_ptr<|std::unique_ptr<|g' \
+		${WRKSRC}/src/tmo/mantiuk08/display_adaptive_tmo.h \
+		${WRKSRC}/src/tmo/mantiuk08/display_adaptive_tmo.cpp \
+		${WRKSRC}/src/tmo/mantiuk08/pfstmo_mantiuk08.cpp
+	${REINPLACE_CMD} -e 's|return (std::unique_ptr<datmoConditionalDensity>)C;|return std::move(C);|' \
+		${WRKSRC}/src/tmo/mantiuk08/display_adaptive_tmo.cpp
 
 .include <bsd.port.mk>

@@ -10,11 +10,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Modules to streamline writing Nagios plugins
 WWW=		https://metacpan.org/release/Nagios-Plugin
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Accessor>=0:devel/p5-Class-Accessor \
-		p5-Params-Validate>=0:devel/p5-Params-Validate \
-		p5-Math-Calc-Units>=0:math/p5-Math-Calc-Units \
-		p5-Config-Tiny>=0:devel/p5-Config-Tiny
+BUILD_RUN_DEPENDS=	p5-Class-Accessor>=0:devel/p5-Class-Accessor \
+			p5-Config-Tiny>=0:devel/p5-Config-Tiny \
+			p5-Math-Calc-Units>=0:math/p5-Math-Calc-Units \
+			p5-Params-Validate>=0:devel/p5-Params-Validate
 
 USES=		perl5
 USE_PERL5=	configure

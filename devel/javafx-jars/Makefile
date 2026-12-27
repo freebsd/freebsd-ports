@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	jar files provided by OpenJFX
 WWW=		https://openjdk.org/projects/openjfx/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 USES=		cpe java:run zip
 CPE_VENDOR=	oracle

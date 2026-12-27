@@ -15,13 +15,17 @@ lib/xfce4/panel/plugins/libdocklike.so
 %%NLS%%share/locale/gl/LC_MESSAGES/xfce4-docklike-plugin.mo
 %%NLS%%share/locale/he/LC_MESSAGES/xfce4-docklike-plugin.mo
 %%NLS%%share/locale/hr/LC_MESSAGES/xfce4-docklike-plugin.mo
+%%NLS%%share/locale/hu/LC_MESSAGES/xfce4-docklike-plugin.mo
 %%NLS%%share/locale/id/LC_MESSAGES/xfce4-docklike-plugin.mo
 %%NLS%%share/locale/ie/LC_MESSAGES/xfce4-docklike-plugin.mo
 %%NLS%%share/locale/it/LC_MESSAGES/xfce4-docklike-plugin.mo
 %%NLS%%share/locale/ja/LC_MESSAGES/xfce4-docklike-plugin.mo
+%%NLS%%share/locale/ka/LC_MESSAGES/xfce4-docklike-plugin.mo
 %%NLS%%share/locale/kk/LC_MESSAGES/xfce4-docklike-plugin.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/xfce4-docklike-plugin.mo
+%%NLS%%share/locale/lo/LC_MESSAGES/xfce4-docklike-plugin.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/xfce4-docklike-plugin.mo
+%%NLS%%share/locale/lv/LC_MESSAGES/xfce4-docklike-plugin.mo
 %%NLS%%share/locale/nb/LC_MESSAGES/xfce4-docklike-plugin.mo
 %%NLS%%share/locale/nl/LC_MESSAGES/xfce4-docklike-plugin.mo
 %%NLS%%share/locale/oc/LC_MESSAGES/xfce4-docklike-plugin.mo

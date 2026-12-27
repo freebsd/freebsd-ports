@@ -1,5 +1,5 @@
 PORTNAME=	nbd-client
-DISTVERSION=	g20261115
+DISTVERSION=	g20261206
 CATEGORIES=	filesystems
 PKGNAMESUFFIX=	-kmod
 
@@ -18,7 +18,7 @@ USES=		kmod ssl uidfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	ryan-moeller
 GH_PROJECT=	kernel-nbd-client
-GH_TAGNAME=	3cefe3ef9e9ef35f4bbf48c9360891cd56e4bb66
+GH_TAGNAME=	81168bedffe7964d6fab6882bd1d5e07d0188bc9
 USE_RC_SUBR=	gnbd
 
 MAKE_ENV=	GEOM_CLASS_DIR="${PREFIX}/lib/geom" \

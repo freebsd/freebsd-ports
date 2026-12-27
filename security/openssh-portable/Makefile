@@ -1,6 +1,6 @@
 PORTNAME=	openssh
 DISTVERSION=	10.6p2
-PORTREVISION=	2
+PORTREVISION=	3
 PORTEPOCH=	1
 CATEGORIES=	security
 MASTER_SITES=	OPENBSD/OpenSSH/portable
@@ -18,12 +18,11 @@ LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 CONFLICTS?=		openssh-3.* ssh-1.* ssh2-3.* openssh-portable-devel
 
 USES=			autoreconf compiler:c11 cpe localbase ncurses \
-			pkgconfig ssl
+			pkgconfig
 GNU_CONFIGURE=		yes
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
 CONFIGURE_ARGS=		--prefix=${PREFIX} \
 			--without-zlib-version-check \
-			--with-ssl-engine \
 			--with-mantype=man
 
 ETCOLD=			${PREFIX}/etc
@@ -44,8 +43,8 @@ gssapi_PKGNAMESUFFIX=		-portable-gssapi
 
 OPTIONS_DEFINE=		DOCS PAM TCP_WRAPPERS LIBEDIT BSM \
 			HPN KERB_GSSAPI \
-			LDNS NONECIPHER FIDO_U2F BLOCKLISTD
-OPTIONS_DEFAULT=	BLOCKLISTD LIBEDIT PAM TCP_WRAPPERS LDNS FIDO_U2F
+			LDNS NONECIPHER FIDO_U2F BLOCKLISTD OPENSSL
+OPTIONS_DEFAULT=	BLOCKLISTD LIBEDIT PAM TCP_WRAPPERS LDNS FIDO_U2F OPENSSL
 .if ${FLAVOR:U} == hpn
 OPTIONS_DEFAULT+=	HPN NONECIPHER
 .endif
@@ -65,6 +64,7 @@ MIT_DESC=		MIT Kerberos (security/krb5)
 NONECIPHER_DESC=	NONE Cipher support
 FIDO_U2F_DESC=		FIDO/U2F support (security/libfido2)
 BLOCKLISTD_DESC=	FreeBSD blocklistd(8) support
+OPENSSL_DESC=		Use OpenSSL crypto (disabling is experimental)
 
 OPTIONS_SUB=		yes
 
@@ -93,6 +93,10 @@ FIDO_U2F_CONFIGURE_ON=	--with-security-key-builtin
 FIDO_U2F_CONFIGURE_OFF=	--disable-security-key
 
 BLOCKLISTD_EXTRA_PATCHES=	${FILESDIR}/extra-patch-blocklistd
+
+OPENSSL_CONFIGURE_ON=	--with-ssl-engine
+OPENSSL_CONFIGURE_OFF=	--without-openssl
+OPENSSL_USES=		ssl
 
 ETCDIR?=		${PREFIX}/etc/ssh
 
@@ -189,7 +193,7 @@ CONFIGURE_ARGS+=	--with-kerberos5=/usr
 CONFIGURE_LIBS+=	-lgssapi_krb5
 CONFIGURE_ARGS+=	--with-kerberos5=${LOCALBASE}
 .	endif
-.	if ${OPENSSLBASE} == "/usr"
+.	if ${PORT_OPTIONS:MOPENSSL} && ${OPENSSLBASE} == "/usr"
 CONFIGURE_ARGS+=	--without-rpath
 LDFLAGS=		# empty
 .	endif
@@ -199,7 +203,7 @@ IGNORE=	KERB_GSSAPI requires one of MIT HEIMDAL or HEIMDAL_BASE
 .	endif
 .endif
 
-.if ${OPENSSLBASE} != "/usr"
+.if ${PORT_OPTIONS:MOPENSSL} && ${OPENSSLBASE} != "/usr"
 CONFIGURE_ARGS+=	--with-ssl-dir=${OPENSSLBASE}
 .endif
 

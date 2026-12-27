@@ -13,13 +13,12 @@ WWW=		https://metacpan.org/release/ORLite
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DBD-SQLite>=1.27:databases/p5-DBD-SQLite \
-		p5-DBI>=1.60.7:databases/p5-DBI \
-		p5-File-Remove>=1.40:devel/p5-File-Remove \
-		p5-Params-Util>=0.33:devel/p5-Params-Util
-TEST_DEPENDS=	p5-Class-XSAccessor>=0:devel/p5-Class-XSAccessor \
-		p5-Test-Script>=1.06:devel/p5-Test-Script
+BUILD_RUN_DEPENDS=	p5-DBD-SQLite>=1.27:databases/p5-DBD-SQLite \
+			p5-DBI>=1.60.7:databases/p5-DBI \
+			p5-File-Remove>=1.40:devel/p5-File-Remove \
+			p5-Params-Util>=0.33:devel/p5-Params-Util
+TEST_DEPENDS=		p5-Class-XSAccessor>=0:devel/p5-Class-XSAccessor \
+			p5-Test-Script>=1.06:devel/p5-Test-Script
 
 USES=		perl5
 USE_PERL5=	configure

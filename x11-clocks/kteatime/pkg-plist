@@ -1,5 +1,6 @@
 bin/kteatime
 share/applications/org.kde.kteatime.desktop
+share/config.kcfg/kteatimesettings.kcfg
 share/icons/hicolor/16x16/apps/kteatime.png
 share/icons/hicolor/22x22/apps/kteatime.png
 share/icons/hicolor/32x32/apps/kteatime.png

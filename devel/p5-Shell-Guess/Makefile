@@ -17,7 +17,7 @@ USE_PERL5=	configure
 
 NO_ARCH=	yes
 
-PLIST_FILES=	${SITE_PERL_REL}/Shell/Guess.pm \
-		${SITE_MAN3_REL}/Shell::Guess.3.gz
+PLIST_FILES=	${SITE_MAN3_REL}/Shell::Guess.3.gz \
+		${SITE_PERL_REL}/Shell/Guess.pm
 
 .include <bsd.port.mk>

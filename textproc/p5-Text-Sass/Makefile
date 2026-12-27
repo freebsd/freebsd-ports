@@ -13,11 +13,9 @@ WWW=		https://metacpan.org/release/Text-Sass
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-Readonly>=1.03:devel/p5-Readonly \
-	p5-Convert-Color>0:graphics/p5-Convert-Color
-TEST_DEPENDS=	p5-Try-Tiny>0:lang/p5-Try-Tiny
+BUILD_RUN_DEPENDS=	p5-Convert-Color>0:graphics/p5-Convert-Color \
+			p5-Readonly>=1.03:devel/p5-Readonly
+TEST_DEPENDS=		p5-Try-Tiny>0:lang/p5-Try-Tiny
 
 USES=		perl5
 USE_PERL5=	modbuild

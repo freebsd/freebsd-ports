@@ -1,6 +1,6 @@
 PORTNAME=	mesa
-DISTVERSION=	26.3-branchpoint-4145
-DISTVERSIONSUFFIX=	-gfea348548dc
+DISTVERSION=	26.3-branchpoint-5326
+DISTVERSIONSUFFIX=	-g31ffcd5c605
 CATEGORIES=	graphics
 PKGNAMESUFFIX=	-devel
 
@@ -156,6 +156,13 @@ post-install-COINST-on:
 		suffix=$${f#00-}; infix=$${suffix%-defaults.conf}; \
 		${MV} 00-$$infix-defaults.conf \
 			 00-$$infix${PKGNAMESUFFIX}-defaults.conf; \
+	done)
+
+post-install-radv-on:
+	@(cd ${STAGEDIR}${PREFIX}/share/drirc.d; for f in 01-*-performance.conf; do \
+		suffix=$${f#01-}; infix=$${suffix%-performance.conf}; \
+		${MV} 01-$$infix-performance.conf \
+			 01-$$infix${PKGNAMESUFFIX}-performance.conf; \
 	done)
 
 .include <bsd.port.mk>

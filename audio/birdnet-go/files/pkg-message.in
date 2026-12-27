@@ -1,0 +1,25 @@
+[
+{ type: install
+  message: <<EOM
+BirdNET-Go has been installed.
+
+This port is built with ONNX Runtime (misc/onnxruntime) and OpenVINO support
+(-tags notflite,noembed,openvino); the embedded TFLite BirdNET v2.4 model is
+not bundled. After starting BirdNET-Go, open the Web UI (Settings -> Models)
+to install and enable an ONNX model such as BirdNET v3.0 or Perch v2 (along
+with geomodel v3.0 for range filtering).
+
+For optional Intel iGPU acceleration via OpenVINO, install devel/openvino and
+lang/intel-compute-runtime, load i915kms (drm-kmod), and ensure the service
+user has access to /dev/dri/renderD128 (video group).
+
+To enable and start the service:
+
+  sysrc birdnet_go_enable="YES"
+  service birdnet_go start
+
+By default, configuration and data are stored in /var/db/birdnet-go and logs
+are written to /var/log/birdnet-go.log.
+EOM
+}
+]

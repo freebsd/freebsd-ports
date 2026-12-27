@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Extension to B::Deparse for use in de-obfuscating source code
 WWW=		https://metacpan.org/release/B-Deobfuscate
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-YAML>=0:textproc/p5-YAML \
-		p5-B-Keywords>=0:devel/p5-B-Keywords
+BUILD_RUN_DEPENDS=	p5-B-Keywords>=0:devel/p5-B-Keywords \
+			p5-YAML>=0:textproc/p5-YAML
 
 USES=		perl5
 USE_PERL5=	configure

@@ -744,7 +744,6 @@ include/fcppt/math/clamp.hpp
 include/fcppt/math/deg_to_rad.hpp
 include/fcppt/math/detail/array_equal.hpp
 include/fcppt/math/detail/array_less.hpp
-include/fcppt/math/detail/assert_static_storage.hpp
 include/fcppt/math/detail/assign.hpp
 include/fcppt/math/detail/binary_map.hpp
 include/fcppt/math/detail/binary_type.hpp
@@ -1746,6 +1745,8 @@ include/fcppt/preprocessor/fixme.hpp
 include/fcppt/preprocessor/function.hpp
 include/fcppt/preprocessor/ignore_dangling_reference.h
 include/fcppt/preprocessor/ignore_dangling_reference.hpp
+include/fcppt/preprocessor/ignore_lifetime_safety_invalidation.h
+include/fcppt/preprocessor/ignore_lifetime_safety_invalidation.hpp
 include/fcppt/preprocessor/ignore_unsafe_buffer_usage.h
 include/fcppt/preprocessor/ignore_unsafe_buffer_usage.hpp
 include/fcppt/preprocessor/ignore_unsafe_buffer_usage_in_libc_call.h

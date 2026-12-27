@@ -1,6 +1,6 @@
 PORTNAME=	chafa
 DISTVERSION=	1.18.3
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	graphics
 MASTER_SITES=	https://hpjansson.org/chafa/releases/ \
 		https://github.com/hpjansson/chafa/releases/download/${PORTVERSION}/
@@ -9,10 +9,11 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Character art facsimile generator
 WWW=		https://hpjansson.org/chafa/
 
-LICENSE=	GPLv3 LGPL3+
+LICENSE=	LGPL-3.0-or-later MIT Zlib
 LICENSE_COMB=	multi
-LICENSE_FILE_GPLv3=	${WRKSRC}/COPYING
-LICENSE_FILE_LGPL3+ =	${WRKSRC}/COPYING.LESSER
+LICENSE_FILE_LGPL-3.0-or-later=	${WRKSRC}/COPYING.LESSER
+LICENSE_FILE_MIT=	${WRKSRC}/libnsgif/COPYING
+LICENSE_FILE_Zlib=	${WRKSRC}/lodepng/LICENSE
 
 LIB_DEPENDS=	libavif.so:graphics/libavif \
 		libfreetype.so:print/freetype2 \

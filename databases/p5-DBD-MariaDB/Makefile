@@ -13,19 +13,18 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS} \
-		p5-Devel-CheckLib>=1.09:devel/p5-Devel-CheckLib
-RUN_DEPENDS=	p5-DBI>=1.08:databases/p5-DBI
-TEST_DEPENDS=	p5-Test-Deep>=0:devel/p5-Test-Deep
+BUILD_RUN_DEPENDS=	p5-DBI>=1.08:databases/p5-DBI
+BUILD_DEPENDS=		p5-Devel-CheckLib>=1.09:devel/p5-Devel-CheckLib
+TEST_DEPENDS=		p5-Test-Deep>=0:devel/p5-Test-Deep
 
-USES=			compiler:c11 mysql perl5
-USE_PERL5=		configure
+USES=		compiler:c11 mysql perl5
+USE_PERL5=	configure
 
 CONFIGURE_ARGS=		${CONFIGURE_ARGS_${CHOSEN_COMPILER_TYPE}}
 CONFIGURE_ARGS_gcc=	--libs="-L${PREFIX}/lib/gcc${GCC_DEFAULT} `mysql_config --libs | ${SED} 's/-pthread //'`"
 
 OPTIONS_DEFINE=		SSL
-SSL_RUN_DEPENDS=	p5-Crypt-SSLeay>=0:security/p5-Crypt-SSLeay
+SSL_BUILD_RUN_DEPENDS=	p5-Crypt-SSLeay>=0:security/p5-Crypt-SSLeay
 SSL_USES=		ssl:run
 
 post-install:

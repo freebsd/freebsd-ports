@@ -13,7 +13,7 @@ WWW=		https://metacpan.org/release/WWW-Pastebin-PastebinCom-Create
 LICENSE=	ART20
 
 BUILD_RUN_DEPENDS=	p5-Moo>=1.004001:devel/p5-Moo \
-		p5-WWW-Mechanize>=1.73:www/p5-WWW-Mechanize
+			p5-WWW-Mechanize>=1.73:www/p5-WWW-Mechanize
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,7 +1,7 @@
 PORTNAME=	or-tools
 DISTVERSIONPREFIX=	v
 DISTVERSION=	9.14
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	math
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -94,6 +94,12 @@ do-install: # by default cmake installs the whole or-tools project without the p
 		-type f ! -name METADATA ! -name WHEEL ! -name top_level.txt -delete
 	${FIND} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/ortools-${DISTVERSION}.${ORTOOLS_PATCHLEVEL}.dist-info \
 		-mindepth 1 -type d -empty -delete
+# newer setuptools puts these into the wheel, older ones don't
+.for f in graph/flow_problem_pb2.pyi sat/py.typed scheduling/course_scheduling_pb2.pyi \
+	scheduling/jobshop_scheduling_pb2.pyi scheduling/rcpsp_pb2.pyi set_cover/capacity_pb2.pyi \
+	set_cover/set_cover_pb2.pyi util/int128_pb2.pyi util/optional_boolean_pb2.pyi
+	${INSTALL_DATA} ${BUILD_WRKSRC}/python/ortools/${f} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/ortools/${f}
+.endfor
 	${FIND} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR} -name "*.so" -o -name "*.so.*" | ${XARGS} ${STRIP_CMD}
 
 run-examples: # one of the examples fail: https://github.com/google/or-tools/issues/3463

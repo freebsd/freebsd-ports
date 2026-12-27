@@ -7,10 +7,10 @@ MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Efficient compressor with very fast decompression
 WWW=		https://github.com/inikep/lizard
 
-LICENSE=	BSD2CLAUSE GPLv2
-LICENSE_COMB=	multi
-LICENSE_FILE_BSD2CLAUSE=	${WRKSRC}/lib/LICENSE
-LICENSE_FILE_GPLv2=	${WRKSRC}/programs/COPYING
+LICENSE=			BSD-2-Clause GPL-2.0-only
+LICENSE_COMB=			multi
+LICENSE_FILE_BSD-2-Clause=	${WRKSRC}/lib/LICENSE
+LICENSE_FILE_GPL-2.0-only=	${WRKSRC}/programs/COPYING
 
 USES=		cpe gmake
 CPE_VENDOR=	lizard_project

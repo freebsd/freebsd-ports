@@ -9,12 +9,11 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Interface to Musepack file information and APE tag fields
 WWW=		https://metacpan.org/release/Audio-Musepack
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-MP3-Info>=1.20:audio/p5-MP3-Info \
-		p5-Audio-Scan>=0.85:audio/p5-Audio-Scan
+BUILD_RUN_DEPENDS=	p5-Audio-Scan>=0.85:audio/p5-Audio-Scan \
+			p5-MP3-Info>=1.20:audio/p5-MP3-Info
 
 USES=		perl5
 USE_PERL5=	configure

@@ -10,7 +10,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Classes for working with various archivers
 WWW=		https://commons.apache.org/proper/commons-compress/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 USES=		cpe java
 CPE_VENDOR=	apache

@@ -1,5 +1,5 @@
 PORTNAME=	opentelemetry-instrumentation-trilogy
-PORTVERSION=	0.69.1
+PORTVERSION=	0.69.2
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 

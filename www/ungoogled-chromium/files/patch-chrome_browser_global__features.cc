@@ -1,7 +1,7 @@
---- chrome/browser/global_features.cc.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/global_features.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/global_features.cc
-@@ -44,7 +44,7 @@
- #include "chrome/browser/ui/tabs/tab_drag_api/desktop_tab_drag_impl/tab_drag_session_desktop_injector.h"
+@@ -49,7 +49,7 @@
+ #include "components/autofill/core/common/autofill_switches.h"
  #endif
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
@@ -9,7 +9,7 @@
  #include "chrome/browser/default_browser/default_browser_manager.h"
  #include "chrome/browser/ui/startup/default_browser_prompt/default_browser_prompt_manager.h"
  #include "chrome/browser/ui/webui/whats_new/whats_new_registrar.h"
-@@ -56,7 +56,7 @@
+@@ -61,7 +61,7 @@
  #include "chrome/browser/win/installer_downloader/installer_downloader_infobar_delegate.h"
  #endif
  
@@ -18,7 +18,7 @@
  #include "chrome/browser/lifetime/scheduled_restart_manager.h"
  #endif
  
-@@ -68,7 +68,7 @@
+@@ -73,7 +73,7 @@
  #include "chrome/common/chrome_features.h"
  #endif  // !BUILDFLAG(IS_ANDROID)
  
@@ -27,7 +27,7 @@
  #include "chrome/browser/lifetime/scheduled_restart_manager.h"
  #include "chrome/browser/ui/views/scheduled_restart/scheduled_restart_bubble_controller.h"
  #endif
-@@ -191,7 +191,7 @@ void GlobalFeatures::PostBrowserProcessInit() {
+@@ -198,7 +198,7 @@ void GlobalFeatures::PostBrowserProcessInit() {
    }
  #endif  // !BUILDFLAG(IS_ANDROID)
  
@@ -36,7 +36,7 @@
    default_browser_manager_ =
        GetUserDataFactory()
            .CreateInstance<default_browser::DefaultBrowserManager>(
-@@ -224,7 +224,7 @@ void GlobalFeatures::PostBrowserProcessInitCore() {
+@@ -231,7 +231,7 @@ void GlobalFeatures::PostBrowserProcessInitCore() {
    }
  #endif
    system_permissions_platform_handle_ = CreateSystemPermissionsPlatformHandle();
@@ -45,7 +45,7 @@
    // TODO(crbug.com/463742800): Migrate WhatsNewRegistry (and other non-core
    // features) to Init().
    whats_new_registry_ = CreateWhatsNewRegistry();
-@@ -298,7 +298,7 @@ void GlobalFeatures::PostMainMessageLoopRun() {
+@@ -321,7 +321,7 @@ void GlobalFeatures::PostMainMessageLoopRun() {
    profile_launch_observer_.reset();
  #endif  // !BUILDFLAG(IS_ANDROID)
  
@@ -54,7 +54,7 @@
    scheduled_restart_bubble_controller_.reset();
    scheduled_restart_manager_.reset();
  #endif
-@@ -330,7 +330,7 @@ void GlobalFeatures::PostMainMessageLoopRun() {
+@@ -353,7 +353,7 @@ void GlobalFeatures::PostMainMessageLoopRun() {
  #endif
  #endif
  
@@ -63,7 +63,7 @@
    DefaultBrowserPromptManager::GetInstance()->CloseAllPrompts(
        DefaultBrowserPromptManager::CloseReason::kDismiss);
    default_browser_manager_.reset();
-@@ -350,7 +350,7 @@ GlobalFeatures::CreateSystemPermissionsPlatformHandle(
+@@ -378,7 +378,7 @@ GlobalFeatures::CreateSystemPermissionsPlatformHandle(
    return system_permission_settings::PlatformHandle::Create();
  }
  
@@ -72,7 +72,7 @@
  std::unique_ptr<whats_new::WhatsNewRegistry>
  GlobalFeatures::CreateWhatsNewRegistry() {
    return whats_new::CreateWhatsNewRegistry();
-@@ -362,7 +362,7 @@ GlobalFeatures::CreateGlobalBrowserCollection() {
+@@ -390,7 +390,7 @@ GlobalFeatures::CreateGlobalBrowserCollection() {
    return std::make_unique<GlobalBrowserCollection>();
  }
  

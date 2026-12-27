@@ -1,0 +1,3 @@
+#!/bin/sh
+# newsyslog R flag: runs this after rotating /var/log/yarilo/*.log.
+exec %%PREFIX%%/etc/rc.d/yarilo reopen

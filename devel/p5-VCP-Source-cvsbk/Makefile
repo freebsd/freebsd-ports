@@ -13,15 +13,14 @@ WWW=		https://metacpan.org/release/CLKAO/VCP-Source-cvsbk-0.11
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-VCP-autrijus>=0:devel/p5-VCP-autrijus \
-		p5-Module-Install>0:devel/p5-Module-Install
+BUILD_RUN_DEPENDS=	p5-Module-Install>0:devel/p5-Module-Install \
+			p5-VCP-autrijus>=0:devel/p5-VCP-autrijus
 
 USES=		perl5
 USE_PERL5=	configure
 
 post-patch:
-	# Really old M::I code
+# Really old M::I code
 	${RM} -r ${WRKSRC}/inc
 
 .include <bsd.port.mk>

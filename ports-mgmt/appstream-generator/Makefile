@@ -1,15 +1,19 @@
 PORTNAME=	appstream-generator
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.0
+DISTVERSION=	1.0.1
 CATEGORIES=	ports-mgmt
-PORTREVISION=	1
-CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
+
 MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Fast AppStream metadata generator
 WWW=		https://github.com/ximion/appstream-generator
 
 LICENSE=	LGPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+NOT_FOR_ARCHS=		armv6 armv7 i386 powerpc
+NOT_FOR_ARCHS_REASON=	Upstream says it is only for 64-bits, \
+			look for comments near mdb_env_set_mapsize() calls \
+			in the code
 
 BUILD_DEPENDS=	nlohmann-json>=3:devel/nlohmann-json \
 		inja>=3:devel/inja \
@@ -22,7 +26,7 @@ LIB_DEPENDS=	libappstream.so:devel/appstream \
 		libappstream-compose.so:devel/appstream-compose \
 		libCatch2.so:devel/catch2 \
 		libcurl.so:ftp/curl \
-		liblmdb0.so:databases/lmdb0 \
+		liblmdb.so:databases/lmdb \
 		libicuuc.so:devel/icu \
 		libtbb.so:devel/onetbb \
 		libfyaml.so:textproc/libfyaml

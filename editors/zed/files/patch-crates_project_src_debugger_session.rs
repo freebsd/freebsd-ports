@@ -1,6 +1,6 @@
---- crates/project/src/debugger/session.rs.orig	2026-08-26 14:24:53 UTC
+--- crates/project/src/debugger/session.rs.orig	2026-12-16 15:10:32 UTC
 +++ crates/project/src/debugger/session.rs
-@@ -494,6 +494,8 @@ impl RunningMode {
+@@ -495,6 +495,8 @@ impl RunningMode {
                      }
                  })?;
  
@@ -9,7 +9,7 @@
                  if should_send_exception_breakpoints {
                      _ = session.update(cx, |this, _| {
                          filters.retain(|filter| {
-@@ -516,6 +518,7 @@ impl RunningMode {
+@@ -517,6 +519,7 @@ impl RunningMode {
                      this.send_exception_breakpoints(filters, supports_exception_filters)
                          .await
                          .ok();

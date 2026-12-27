@@ -1,6 +1,6 @@
 PORTNAME=	quantum++
 DISTVERSIONPREFIX=	v
-DISTVERSION=	7.0.3
+DISTVERSION=	8.0.1
 CATEGORIES=	misc devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -22,6 +22,7 @@ GH_PROJECT=	qpp
 
 CMAKE_TESTING_ON=	QPP_ENABLE_TESTING
 CMAKE_TESTING_TARGET=	unit_tests
+CMAKE_TESTING_OFF=	QPP_ENABLE_OPENMP # libomp on aarch64 aborts with "Too many args to microtask"
 
 CXXFLAGS=	-I${LOCALBASE}/include/eigen3
 
@@ -31,8 +32,8 @@ NO_ARCH=	yes
 post-test: # run tests
 	@${BUILD_WRKSRC}/unit_tests/unit_tests
 
-# tests as of 7.0.3:
-# [==========] 458 tests from 326 test suites ran. (2998 ms total)
-# [  PASSED  ] 458 tests.
+# tests as of 8.0.1:
+# [==========] 740 tests ran (OpenMP disabled).
+# [  PASSED  ] 740 tests.
 
 .include <bsd.port.mk>

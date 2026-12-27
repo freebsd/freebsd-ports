@@ -1,6 +1,8 @@
 include/rapidfuzz/details/CharSet.hpp
+include/rapidfuzz/details/Editops.hpp
 include/rapidfuzz/details/GrowingHashmap.hpp
 include/rapidfuzz/details/Matrix.hpp
+include/rapidfuzz/details/MultiPatternStorage.hpp
 include/rapidfuzz/details/PatternMatchVector.hpp
 include/rapidfuzz/details/Range.hpp
 include/rapidfuzz/details/SplittedSentenceView.hpp
@@ -9,8 +11,10 @@ include/rapidfuzz/details/common_impl.hpp
 include/rapidfuzz/details/config.hpp
 include/rapidfuzz/details/distance.hpp
 include/rapidfuzz/details/intrinsics.hpp
+include/rapidfuzz/details/seaweed.hpp
 include/rapidfuzz/details/simd.hpp
 include/rapidfuzz/details/simd_avx2.hpp
+include/rapidfuzz/details/simd_neon.hpp
 include/rapidfuzz/details/simd_sse2.hpp
 include/rapidfuzz/details/type_traits.hpp
 include/rapidfuzz/details/types.hpp
@@ -35,6 +39,8 @@ include/rapidfuzz/distance/Postfix.hpp
 include/rapidfuzz/distance/Postfix_impl.hpp
 include/rapidfuzz/distance/Prefix.hpp
 include/rapidfuzz/distance/Prefix_impl.hpp
+include/rapidfuzz/distance/SmithWaterman.hpp
+include/rapidfuzz/distance/SmithWaterman_impl.hpp
 include/rapidfuzz/fuzz.hpp
 include/rapidfuzz/fuzz_impl.hpp
 include/rapidfuzz/rapidfuzz_all.hpp

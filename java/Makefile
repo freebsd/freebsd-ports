@@ -37,7 +37,6 @@
     SUBDIR += jakarta-oro
     SUBDIR += jasmin
     SUBDIR += jattach
-    SUBDIR += java-cup
     SUBDIR += java-getopt
     SUBDIR += java-zoneinfo
     SUBDIR += java3d

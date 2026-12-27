@@ -32,11 +32,8 @@ share/icons/hicolor/scalable/apps/kanagram.svgz
 %%DATADIR%%/ui/images/chalkboard.png
 %%DATADIR%%/ui/images/header.png
 %%DATADIR%%/ui/main.qml
-%%DATADIR%%/ui/sounds/chalk.ogg
 %%DATADIR%%/ui/sounds/chalk.wav
-%%DATADIR%%/ui/sounds/right.ogg
 %%DATADIR%%/ui/sounds/right.wav
-%%DATADIR%%/ui/sounds/wrong.ogg
 %%DATADIR%%/ui/sounds/wrong.wav
 share/knsrcfiles/kanagram.knsrc
 share/locale/ar/LC_MESSAGES/kanagram.mo

@@ -1,4 +1,4 @@
---- content/utility/utility_main.cc.orig	2026-08-24 20:59:34 UTC
+--- content/utility/utility_main.cc.orig	2026-12-20 06:46:34 UTC
 +++ content/utility/utility_main.cc
 @@ -44,22 +44,31 @@
  #include "services/tracing/public/cpp/trace_startup.h"
@@ -51,16 +51,16 @@
  std::vector<std::string> GetNetworkContextsParentDirectories() {
    base::MemoryMappedFile::Region region;
    base::ScopedFD read_pipe_fd = base::FileDescriptorStore::GetInstance().TakeFD(
-@@ -293,7 +302,7 @@ int UtilityMain(MainFunctionParams parameters) {
-     CHECK(on_device_model::PreSandboxInit());
+@@ -299,7 +308,7 @@ int UtilityMain(MainFunctionParams parameters) {
    }
+ #endif
  
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
  
  #if BUILDFLAG(USE_LINUX_VIDEO_ACCELERATION) && BUILDFLAG(USE_VAAPI)
    // Regardless of the sandbox status, the VaapiWrapper needs to be initialized
-@@ -308,7 +317,10 @@ int UtilityMain(MainFunctionParams parameters) {
+@@ -314,7 +323,10 @@ int UtilityMain(MainFunctionParams parameters) {
    // thread type change in ChildProcess constructor. It also needs to be
    // registered before the process has multiple threads, which may race with
    // application of the sandbox.
@@ -71,7 +71,7 @@
  
    // Initializes the sandbox before any threads are created.
    // TODO(jorgelo): move this after GTK initialization when we enable a strict
-@@ -341,7 +353,7 @@ int UtilityMain(MainFunctionParams parameters) {
+@@ -354,7 +366,7 @@ int UtilityMain(MainFunctionParams parameters) {
            base::BindOnce(&speech::SpeechRecognitionPreSandboxHook);
        break;
  #if BUILDFLAG(ENABLE_ON_DEVICE_TRANSLATION) && \
@@ -80,7 +80,7 @@
      case sandbox::mojom::Sandbox::kOnDeviceTranslation:
        pre_sandbox_hook = base::BindOnce(
            &on_device_translation::OnDeviceTranslationSandboxHook);
-@@ -358,7 +370,7 @@ int UtilityMain(MainFunctionParams parameters) {
+@@ -371,7 +383,7 @@ int UtilityMain(MainFunctionParams parameters) {
  #else
        NOTREACHED();
  #endif
@@ -89,15 +89,13 @@
      case sandbox::mojom::Sandbox::kShapeDetection:
        pre_sandbox_hook =
            base::BindOnce(&shape_detection::ShapeDetectionPreSandboxHook);
-@@ -387,6 +399,7 @@ int UtilityMain(MainFunctionParams parameters) {
+@@ -400,11 +412,17 @@ int UtilityMain(MainFunctionParams parameters) {
      default:
        break;
    }
 +#if !BUILDFLAG(IS_BSD)
    if (!sandbox::policy::IsUnsandboxedSandboxType(sandbox_type) &&
        (parameters.zygote_child || !pre_sandbox_hook.is_null())) {
-     sandbox_options.use_amd_specific_policies =
-@@ -394,6 +407,11 @@ int UtilityMain(MainFunctionParams parameters) {
      sandbox::policy::Sandbox::Initialize(
          sandbox_type, std::move(pre_sandbox_hook), sandbox_options);
    }

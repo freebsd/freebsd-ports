@@ -1,4 +1,4 @@
---- v8/include/v8config.h.orig	2026-10-31 12:09:36 UTC
+--- v8/include/v8config.h.orig	2026-12-02 00:03:03 UTC
 +++ v8/include/v8config.h
 @@ -207,6 +207,8 @@ path. Add it with -I<path> to the command line
    && !defined(V8_TARGET_OS_IOS) \
@@ -41,5 +41,5 @@
           && !defined(_WIN32)))                         /* not on windows */    \
 +     && !defined(__OpenBSD__)                          /* not on OpenBSD */    \
       && !defined(COMPONENT_BUILD)                      /* no component build */\
+      && !defined(V8_DISABLE_PRESERVE_MOST)             /* embedder opt-out */  \
       && __clang_major__ >= 17                          /* clang >= 17 */
- # define V8_HAS_ATTRIBUTE_PRESERVE_MOST (__has_attribute(preserve_most))

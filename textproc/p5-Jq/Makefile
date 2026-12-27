@@ -12,9 +12,9 @@ WWW=		https://metacpan.org/dist/Jq
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	p5-IPC-Run>=0:devel/p5-IPC-Run \
-		p5-JSON>=0:converters/p5-JSON \
-		jq:textproc/jq
+RUN_DEPENDS=	jq:textproc/jq \
+		p5-IPC-Run>=0:devel/p5-IPC-Run \
+		p5-JSON>=0:converters/p5-JSON
 
 USES=		perl5
 USE_PERL5=	configure

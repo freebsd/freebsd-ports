@@ -12,8 +12,7 @@ WWW=		http://www.kwiki.org/
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-CGI>=0:www/p5-CGI
+BUILD_RUN_DEPENDS=	p5-CGI>=0:www/p5-CGI
 
 NO_ARCH=	yes
 USES=		perl5

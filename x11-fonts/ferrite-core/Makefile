@@ -6,7 +6,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Geometric shaped font lending it a futurist look
 WWW=		https://github.com/froyotam/ferrite-core
 
-LICENSE=	OFL11
+LICENSE=	OFL-1.1
 LICENSE_FILE=	${WRKSRC}/OFL.txt
 
 USES=		fonts

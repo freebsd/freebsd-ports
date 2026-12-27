@@ -110,11 +110,11 @@ include/visa/RelocationInfo.h
 lib/igc2/NOTICES.txt
 lib/libiga%%ARCH_SUFX%%.so
 lib/libiga%%ARCH_SUFX%%.so.2
-lib/libiga%%ARCH_SUFX%%.so.2.43.0+0
+lib/libiga%%ARCH_SUFX%%.so.2.44.0+0
 lib/libigc.so
 lib/libigc.so.2
-lib/libigc.so.2.43.0+0
+lib/libigc.so.2.44.0+0
 lib/libigdfcl.so
 lib/libigdfcl.so.2
-lib/libigdfcl.so.2.43.0+0
+lib/libigdfcl.so.2.44.0+0
 libdata/pkgconfig/igc-opencl.pc

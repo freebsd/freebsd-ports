@@ -9,9 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for persistent session data in CGI applications
 WWW=		https://metacpan.org/release/CGI-Session-Driver-memcached
 
-RUN_DEPENDS=	\
-	p5-CGI-Session>=4:www/p5-CGI-Session
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-CGI-Session>=4:www/p5-CGI-Session
 
 USES=		perl5
 USE_PERL5=	configure

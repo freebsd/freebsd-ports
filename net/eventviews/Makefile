@@ -1,6 +1,5 @@
 PORTNAME=	eventviews
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
-PORTREVISION=	1
 CATEGORIES=	net kde kde-applications
 
 MAINTAINER=	kde@FreeBSD.org
@@ -17,7 +16,7 @@ USE_KDE=	calendarcore codecs colorscheme completion contacts \
 		guiaddons holidays i18n iconthemes itemmodels service \
 		ecm:build
 # KDE PIM
-USE_KDE+=	akonadi akonadicalendar calendarsupport calendarutils \
+USE_KDE+=	akonadi akonadicalendar calendarsupport \
 		libkdepim
 USE_QT=		base
 USE_LDCONFIG=	yes

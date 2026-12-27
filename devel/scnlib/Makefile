@@ -7,7 +7,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	scanf for modern C++
 WWW=		https://www.scnlib.dev/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${NONEXISTENT}:devel/googletest:patch	\
 		${NONEXISTENT}:math/fast_float:patch	\

@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Compare directories and select files to copy
 WWW=		http://home.hccnet.nl/paul.schuurmans/linux/index.html\#xdircmp
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 USES=		ncurses
 LDFLAGS+=	-lncurses -lform

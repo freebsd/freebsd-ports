@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	SMTP client POE component
 WWW=		https://metacpan.org/release/POE-Component-Client-SMTP
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-POE>=0:devel/p5-POE \
-		p5-POE-Filter-Transparent-SMTP>=0:mail/p5-POE-Filter-Transparent-SMTP
+BUILD_RUN_DEPENDS=	p5-POE-Filter-Transparent-SMTP>=0:mail/p5-POE-Filter-Transparent-SMTP \
+			p5-POE>=0:devel/p5-POE
 
 USES=		perl5
 USE_PERL5=	modbuild

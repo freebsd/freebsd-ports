@@ -1,6 +1,6 @@
---- third_party/blink/renderer/core/page/context_menu_controller.cc.orig	2026-11-19 12:25:27 UTC
+--- third_party/blink/renderer/core/page/context_menu_controller.cc.orig	2026-12-22 13:31:19 UTC
 +++ third_party/blink/renderer/core/page/context_menu_controller.cc
-@@ -723,7 +723,7 @@ bool ContextMenuController::ShowContextMenu(
+@@ -741,7 +741,7 @@ bool ContextMenuController::ShowContextMenu(
        data.media_type = mojom::blink::ContextMenuDataMediaType::kCanvas;
        const auto* canvas = To<HTMLCanvasElement>(potential_image_node);
        data.has_image_contents = canvas->OriginClean();

@@ -1,0 +1,25 @@
+-- Drop the std::flat_map part of the C++23 STL configure check since it is not
+-- available in FreeBSD 15.1's libc++; std::expected is sufficient for the
+-- patched code.
+
+--- subprojects/zecalculator/meson.build.orig	2026-12-21 08:44:52 UTC
++++ subprojects/zecalculator/meson.build
+@@ -17,17 +17,15 @@ cpp23_code = '''
+ compiler = meson.get_compiler('cpp')
+ 
+ cpp23_code = '''
+-#include <flat_map>
+ #include <expected>
+ 
+ void func() {
+   [[maybe_unused]] std::expected<bool, int> v = std::unexpected(3);
+-  [[maybe_unused]] std::flat_map<int, int> m = {{2, 3}, {4, 5}};
+ }
+ '''
+ 
+ if not compiler.compiles(cpp23_code, name : 'C++23 STL support check')
+-  error('C++ STL doesn\'t implement std::flat_map or std::expected')
++  error('C++ STL doesn\'t implement std::expected')
+ endif
+ 
+ zecalculator_inc = include_directories('include')

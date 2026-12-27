@@ -1,6 +1,6 @@
 PORTNAME=	pacpl
 PORTVERSION=	6.1.3
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	audio
 MASTER_SITES=	SF
 
@@ -42,7 +42,7 @@ SOX_DESC=		Audio conversion support via SoX
 APE_RUN_DEPENDS=	mac:audio/mac
 CDPARANOIA_RUN_DEPENDS=	cdparanoia:audio/cdparanoia
 FAAC_RUN_DEPENDS=	faac:audio/faac
-FAAD_RUN_DEPENDS=	faad:audio/faad
+FAAD_RUN_DEPENDS=	faad:audio/faac
 FFMPEG_RUN_DEPENDS=	ffmpeg:multimedia/ffmpeg
 LAME_RUN_DEPENDS=	lame:audio/lame
 LAUDIO_RUN_DEPENDS=	laudio:audio/linux-laudio

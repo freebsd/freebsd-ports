@@ -1,5 +1,5 @@
 PORTNAME=	langgraph-checkpoint
-DISTVERSION=	4.3.2
+DISTVERSION=	4.4.1
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -41,6 +41,6 @@ TEST_ARGS=	--disable-plugin-autoload -p pytest_asyncio.plugin -p pytest_mock \
 		--deselect=tests/test_jsonplus.py::test_serde_jsonplus_pandas_dataframe[df16] \
 		--deselect=tests/test_jsonplus.py::test_serde_jsonplus_pandas_series[series9]
 
-# tests as of 4.3.2: 251 passed, 16 skipped, 4 deselected
+# tests as of 4.4.1: 283 passed, 16 skipped, 4 deselected in 128.91s (0:02:08)
 
 .include <bsd.port.mk>

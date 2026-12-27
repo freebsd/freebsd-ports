@@ -9,9 +9,11 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for liblo Lightweight OSC library
 WWW=		https://metacpan.org/release/Net-LibLO
 
+LICENSE=	GPL-2.0-or-later
+
 LIB_DEPENDS=	liblo.so:audio/liblo
 
-USES=		pkgconfig perl5
+USES=		perl5 pkgconfig
 USE_PERL5=	modbuild
 
 .include <bsd.port.mk>

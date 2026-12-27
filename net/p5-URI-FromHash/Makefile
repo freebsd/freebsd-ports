@@ -10,9 +10,8 @@ WWW=		https://metacpan.org/release/URI-FromHash
 
 LICENSE=	ART20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Params-Validate>=0:devel/p5-Params-Validate \
-		p5-URI>=1.68:net/p5-URI
+BUILD_RUN_DEPENDS=	p5-Params-Validate>=0:devel/p5-Params-Validate \
+			p5-URI>=1.68:net/p5-URI
 
 NO_ARCH=	yes
 USES=		perl5

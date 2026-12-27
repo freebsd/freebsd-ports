@@ -12,9 +12,7 @@ WWW=		https://metacpan.org/release/Test-Name-FromLine
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	\
-	p5-File-Slurp>0:devel/p5-File-Slurp
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-File-Slurp>0:devel/p5-File-Slurp
 
 USES=		perl5
 USE_PERL5=	modbuild

@@ -1,0 +1,17 @@
+--- src/tests/libraw_test/CMakeLists.txt.orig	2016-12-09 10:36:53 UTC
++++ src/tests/libraw_test/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-CMAKE_MINIMUM_REQUIRED (VERSION 2.6)
++CMAKE_MINIMUM_REQUIRED (VERSION 2.6...9.9)
+ 
+ PROJECT (libraw_test)
+ 
+@@ -6,7 +6,7 @@ IF( HAVE_LIBRAW )
+ FIND_PACKAGE( LibRaw )
+ IF( HAVE_LIBRAW )
+   INCLUDE_DIRECTORIES( ${LIBRAW_INCLUDE_DIR} )
+-  LINK_DIRECTORIES( ${LIBRAW_LIBRARY_DIRS} )
++  ADD_LINK_OPTIONS( -L${LIBRAW_LIBRARY_DIRS} )
+ ELSE(HAVE_LIBRAW)
+   MESSAGE( "whoops - no libRaw found" )
+ ENDIF(HAVE_LIBRAW)

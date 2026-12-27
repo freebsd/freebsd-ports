@@ -28,7 +28,7 @@ GO_ENV+=	GOWORK=off
 GO_TARGET=	./cmd/tsc
 GO_LDFLAGS=	-w -X ${GO_MODULE}/internal/core.version=${DISTVERSION}
 
-CONFLICTS_INSTALL=	typescript-go
+CONFLICTS_INSTALL=	typescript
 
 WRKSRC_SUBDIR=	tsc
 

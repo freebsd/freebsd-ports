@@ -1,5 +1,5 @@
-TIMESTAMP = 1794849494
-SHA256 (librosa-librosa-1.0.1_GH0.tar.gz) = 576e10e90fcf727f3b8ac494104990954c9ab24dbd323f5b1c728a60519c048f
-SIZE (librosa-librosa-1.0.1_GH0.tar.gz) = 4027012
+TIMESTAMP = 1797362964
+SHA256 (librosa-librosa-1.1.0_GH0.tar.gz) = ae2806fb2b49a81a8012a8d443801d800fa237f57cef8b1915d1b52db95ea611
+SIZE (librosa-librosa-1.1.0_GH0.tar.gz) = 4446371
 SHA256 (librosa-librosa-test-data-72bd79e_GH0.tar.gz) = c8a05a81cf6f071319056818deff82b21736a13230b32c6bea64ab2e1fe23a06
 SIZE (librosa-librosa-test-data-72bd79e_GH0.tar.gz) = 164601052

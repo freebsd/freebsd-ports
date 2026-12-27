@@ -1,14 +1,14 @@
 PORTNAME=	sympow
 PORTVERSION=	2.023.7
-PORTREVISION=	1
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	math
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Mathematical program for SYMmetric POWer elliptic curve L-functions
 WWW=		https://gitlab.com/rezozer/forks/sympow
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	help2man:misc/help2man	\

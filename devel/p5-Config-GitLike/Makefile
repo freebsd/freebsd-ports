@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/Config-GitLike
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Moo>=0:devel/p5-Moo \
-		p5-MooX-Types-MooseLike>=0:devel/p5-MooX-Types-MooseLike
-TEST_DEPENDS=	p5-Test-Exception>=0:devel/p5-Test-Exception
+BUILD_RUN_DEPENDS=	p5-Moo>=0:devel/p5-Moo \
+			p5-MooX-Types-MooseLike>=0:devel/p5-MooX-Types-MooseLike
+TEST_DEPENDS=		p5-Test-Exception>=0:devel/p5-Test-Exception
 
 USES=		perl5
 USE_PERL5=	configure

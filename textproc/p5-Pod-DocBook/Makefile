@@ -10,9 +10,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Convert Pod data to DocBook SGML
 WWW=		https://metacpan.org/release/Pod-DocBook
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-podlators>=0:textproc/p5-podlators \
-		p5-Text-Tabs+Wrap>=0:textproc/p5-Text-Tabs+Wrap
+BUILD_RUN_DEPENDS=	p5-podlators>=0:textproc/p5-podlators \
+			p5-Text-Tabs+Wrap>=0:textproc/p5-Text-Tabs+Wrap
 
 USES=		perl5
 USE_PERL5=	configure

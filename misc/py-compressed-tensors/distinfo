@@ -1,3 +1,3 @@
-TIMESTAMP = 1794509753
-SHA256 (compressed_tensors-0.20.1.tar.gz) = d06d475945d27cb1959a53dd9e3005e0d29237897c56ce3335bb220f9f2fa8ae
-SIZE (compressed_tensors-0.20.1.tar.gz) = 380198
+TIMESTAMP = 1797761940
+SHA256 (compressed_tensors-0.21.0.tar.gz) = a9fd756506145d4e96a69eff86b623d503f47f73e8f5dd97f077fbc4fe18f43f
+SIZE (compressed_tensors-0.21.0.tar.gz) = 435284

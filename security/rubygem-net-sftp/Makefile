@@ -1,5 +1,5 @@
 PORTNAME=	net-sftp
-PORTVERSION=	4.2.0
+PORTVERSION=	4.2.1
 CATEGORIES=	security rubygems
 MASTER_SITES=	RG
 

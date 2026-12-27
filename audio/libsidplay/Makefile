@@ -8,7 +8,7 @@ DISTNAME=	${PORTNAME}_${DISTVERSION}${DISTVERSIONSUFFIX}.orig
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Commodore SID-chip emulator library to play SID music files
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		autoreconf libtool tar:bz2

@@ -1,5 +1,5 @@
 PORTNAME=	sff
-DISTVERSION=	1.3
+DISTVERSION=	1.4
 CATEGORIES=	misc
 MASTER_SITES=	https://codeberg.org/sylphenix/${PORTNAME}/archive/${DISTVERSIONFULL}${EXTRACT_SUFX}?dummy=/
 
@@ -10,7 +10,6 @@ WWW=		https://codeberg.org/sylphenix/sff
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		ncurses
 USE_CSTD=	c11
 
 MAKE_ARGS=	CC="${CC}" \

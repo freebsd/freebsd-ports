@@ -1,5 +1,7 @@
-TIMESTAMP = 1739763418
-SHA256 (AdelKS-ZeGrapher-v3.1.1.20250115-d574a39_GH0.tar.gz) = ec6406a3bca01e06c1c9c47a3d008e1060c91bf5ea4230c976bf60d6204f8a0b
-SIZE (AdelKS-ZeGrapher-v3.1.1.20250115-d574a39_GH0.tar.gz) = 780545
-SHA256 (AdelKS-ZeCalculator-v0.11.1_GH0.tar.gz) = dfd35f22c66e1a4609ed3b5ff8376595805b2ee289da80727dbb5fcf2b6cd9f6
-SIZE (AdelKS-ZeCalculator-v0.11.1_GH0.tar.gz) = 97002
+TIMESTAMP = 1797842811
+SHA256 (AdelKS-ZeGrapher-v4.0.0_GH0.tar.gz) = 0454768d89646dfe96f4d62c9e73c06e935f0356997810533d671c4fef92fe2c
+SIZE (AdelKS-ZeGrapher-v4.0.0_GH0.tar.gz) = 12951139
+SHA256 (AdelKS-ZeCalculator-v0.13.6_GH0.tar.gz) = 7ed2842fc7842cc66d37b9db5a98e9ded8b008ec9661497678b7a25803206b35
+SIZE (AdelKS-ZeCalculator-v0.13.6_GH0.tar.gz) = 82951
+SHA256 (stephenberry-glaze-v9.0.0_GH0.tar.gz) = dd7b033c5bf6e4308615bb7834c541291d5b20f64121d9a68222a39414635517
+SIZE (stephenberry-glaze-v9.0.0_GH0.tar.gz) = 2299850

@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2026-05-13 02:28:12 UTC
+--- pyproject.toml.orig	2026-12-16 13:30:21 UTC
 +++ pyproject.toml
 @@ -10,10 +10,9 @@ readme = "README.md"
  ]
@@ -8,8 +8,8 @@
 -license-files = ["LICENSE"]
 +license = { file="LICENSE" }
  requires-python = ">=3.9"
--dependencies = ["packaging>=24.0", "setuptools>=77.0.3"]
-+dependencies = ["packaging>=24.0", "setuptools>=61.0"]
+-dependencies = ["setuptools>=77.0.3"]
++dependencies = ["setuptools>=61"]
  classifiers = [
      "Development Status :: 3 - Alpha",
      "Environment :: Console",

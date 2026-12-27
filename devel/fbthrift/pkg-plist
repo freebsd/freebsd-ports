@@ -214,6 +214,7 @@ include/thrift/lib/cpp2/async/FutureRequest.h
 include/thrift/lib/cpp2/async/GuardedRequestChannel-inl.h
 include/thrift/lib/cpp2/async/GuardedRequestChannel.h
 include/thrift/lib/cpp2/async/HTTPClientChannel.h
+include/thrift/lib/cpp2/async/HTTPStreamCallback.h
 include/thrift/lib/cpp2/async/HTTPStreamFraming.h
 include/thrift/lib/cpp2/async/HeaderChannel.h
 include/thrift/lib/cpp2/async/HeaderChannelTrait.h
@@ -371,6 +372,7 @@ include/thrift/lib/cpp2/fast_thrift/channel_pipeline/HandlerTag.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/Pipeline.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/PipelineAdapter.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/PipelineBuilder.h
+include/thrift/lib/cpp2/fast_thrift/channel_pipeline/PipelineFwd.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/PipelineImpl.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/PipelineRef.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/PipelineSpec.h
@@ -378,17 +380,26 @@ include/thrift/lib/cpp2/fast_thrift/channel_pipeline/PipelineStorage.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/StaticPipelineBuilder.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/StaticSegmentBuilder.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/TypeErasedBox.h
+include/thrift/lib/cpp2/fast_thrift/channel_pipeline/bench/PipelineBenchmarkHandlers.h
+include/thrift/lib/cpp2/fast_thrift/channel_pipeline/bench/PipelineBuildShapes.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/ContextImpl.h
+include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/EndpointSource.h
+include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/ErasedRun.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/ErasedStaticHandler.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/ErasedStaticSegment.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/HandlerNode.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/OwnedExecutionDomain.h
+include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/ReadyPass.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/ReadyWaiters.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/StaticContext.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/StaticEvents.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/StaticHandler.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/StaticHandlerContext.h
+include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/StaticHandlerSpec.h
+include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/StaticHandlerStorage.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/StaticPipeline.h
+include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/StaticPipelineBinding.h
+include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/StaticPipelineResources.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/detail/TypedContext.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/rust/CallbackContext.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/rust/PipelineTestHelper.h
@@ -400,6 +411,8 @@ include/thrift/lib/cpp2/fast_thrift/channel_pipeline/rust/RustTypeErasedBox.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/test/GenericAsyncTestHelpers.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/test/MockAdapters.h
 include/thrift/lib/cpp2/fast_thrift/channel_pipeline/test/MockHandler.h
+include/thrift/lib/cpp2/fast_thrift/channel_pipeline/test/StaticPipelineBindTestAdapters.h
+include/thrift/lib/cpp2/fast_thrift/channel_pipeline/test/StaticPipelineTestHandlers.h
 include/thrift/lib/cpp2/fast_thrift/common/CompactVariant.h
 include/thrift/lib/cpp2/fast_thrift/common/ServerStats.h
 include/thrift/lib/cpp2/fast_thrift/common/Stats.h
@@ -600,6 +613,7 @@ include/thrift/lib/cpp2/fast_thrift/thrift/server/common/MethodMetadata.h
 include/thrift/lib/cpp2/fast_thrift/thrift/server/common/PayloadVariants.h
 include/thrift/lib/cpp2/fast_thrift/thrift/server/common/ReadBackpressureArbiter.h
 include/thrift/lib/cpp2/fast_thrift/thrift/server/common/ServerAppAdapter.h
+include/thrift/lib/cpp2/fast_thrift/thrift/server/common/ServerRequestMetadataPool.h
 include/thrift/lib/cpp2/fast_thrift/thrift/server/common/StreamResponsePayloads.h
 include/thrift/lib/cpp2/fast_thrift/thrift/server/common/ThriftServerConnection.h
 include/thrift/lib/cpp2/fast_thrift/thrift/server/common/context/CachedEkmExtension.h
@@ -647,6 +661,7 @@ include/thrift/lib/cpp2/fast_thrift/thrift/server/util/RocketFrameDecoder.h
 include/thrift/lib/cpp2/fast_thrift/thrift/server/util/SetupMessages.h
 include/thrift/lib/cpp2/fast_thrift/thrift/server/util/StreamResponse.h
 include/thrift/lib/cpp2/fast_thrift/thrift/stream/ProducerPipeline.h
+include/thrift/lib/cpp2/fast_thrift/thrift/stream/ProducerPipelineBuild.h
 include/thrift/lib/cpp2/fast_thrift/thrift/stream/StreamElementEncoder.h
 include/thrift/lib/cpp2/fast_thrift/thrift/stream/StreamFactory.h
 include/thrift/lib/cpp2/fast_thrift/thrift/stream/common/Messages.h
@@ -753,7 +768,6 @@ include/thrift/lib/cpp2/op/detail/StructPatchImpl.h
 include/thrift/lib/cpp2/op/detail/ValuePatch.h
 include/thrift/lib/cpp2/patch/DynamicPatch.h
 include/thrift/lib/cpp2/patch/detail/PatchBadge.h
-include/thrift/lib/cpp2/patch/detail/PatchLogging.h
 include/thrift/lib/cpp2/patch/detail/TaggedPatch.h
 include/thrift/lib/cpp2/pmr/ArenaResource.h
 include/thrift/lib/cpp2/pmr/CopyRange.h
@@ -947,6 +961,7 @@ include/thrift/lib/cpp2/test/ProtoBufStructs-inl.h
 include/thrift/lib/cpp2/test/Structs.h
 include/thrift/lib/cpp2/test/ThriftStructs-inl.h
 include/thrift/lib/cpp2/test/e2e/E2ETestFixture.h
+include/thrift/lib/cpp2/test/e2e/HTTP2TestConfig.h
 include/thrift/lib/cpp2/test/server/ThriftServerTestUtils.h
 include/thrift/lib/cpp2/test/util/FakeClock.h
 include/thrift/lib/cpp2/test/util/TestHandler.h
@@ -1000,6 +1015,7 @@ include/thrift/lib/cpp2/transport/http2/client/ThriftTransactionHandler.h
 include/thrift/lib/cpp2/transport/http2/common/H2Channel.h
 include/thrift/lib/cpp2/transport/http2/common/HTTP2RoutingHandler.h
 include/thrift/lib/cpp2/transport/http2/common/SingleRpcChannel.h
+include/thrift/lib/cpp2/transport/http2/common/StreamingRpcChannel.h
 include/thrift/lib/cpp2/transport/http2/common/testutil/ChannelTestFixture.h
 include/thrift/lib/cpp2/transport/http2/common/testutil/FakeProcessors.h
 include/thrift/lib/cpp2/transport/http2/common/testutil/FakeResponseHandler.h
@@ -1191,6 +1207,7 @@ include/thrift/lib/python/server/execution/ExecutionSystem.h
 include/thrift/lib/python/server/execution/IntakeExecutorFacade.h
 include/thrift/lib/python/server/execution/RequestDispatch.h
 include/thrift/lib/python/server/execution/WorkScheduler.h
+include/thrift/lib/python/server/execution/test/NativeExecutorWorkTestHelper.h
 include/thrift/lib/python/server/flagged/RcAwareTaskPatch.h
 include/thrift/lib/python/server/interceptor/PythonServerModule.h
 include/thrift/lib/python/server/interceptor/PythonServiceInterceptor.h

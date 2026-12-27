@@ -1,6 +1,6 @@
 PORTNAME=	shadps4
 DISTVERSIONPREFIX=	v.
-DISTVERSION=	0.21.0
+DISTVERSION=	0.22.0
 CATEGORIES=	emulators
 
 MAINTAINER=	kenrap@FreeBSD.org
@@ -10,7 +10,11 @@ WWW=		https://shadps4.net/
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	spirv-headers>0:graphics/spirv-headers \
+ONLY_FOR_ARCHS=	aarch64 amd64
+ONLY_FOR_ARCHS_REASON=	upstream only supports them
+
+BUILD_DEPENDS=	nlohmann-json>=3.12:devel/nlohmann-json \
+		spirv-headers>0:graphics/spirv-headers \
 		vulkan-headers>0:graphics/vulkan-headers
 LIB_DEPENDS=	libavformat.so:multimedia/ffmpeg \
 		libboost_thread.so:devel/boost-libs \
@@ -32,6 +36,7 @@ GH_TUPLE=	shadexternals:CLI11:12ba4ac4:cli11/externals/CLI11 \
 		shadexternals:ImGuiFileDialog:57a1c6a6:imguifiledialog/externals/ImGuiFileDialog \
 		shadps4-emu:ext-LibAtrac9:946e05a9:extlibatrac9/externals/LibAtrac9 \
 		abseil:abseil-cpp:76bb2432:abseilcpp/externals/abseil-cpp \
+		boostorg:pfr:fab35799:pfr/externals/boost-pfr \
 		shadexternals:cpp-httplib:28f8264d:cpphttplib/externals/cpp-httplib \
 		HowardHinnant:date:a45ea7c1:date/externals/date \
 		shadps4-emu:ext-discord-rpc:19f66e6d:extdiscordrpc/externals/discord-rpc \
@@ -53,12 +58,12 @@ GH_TUPLE=	shadexternals:CLI11:12ba4ac4:cli11/externals/CLI11 \
 		shadexternals:libressl:b0504086:libressl/externals/libressl \
 		shadexternals:libusb:d087ea86:libusb/externals/libusb \
 		Neargye:magic_enum:a413fcc9:magic_enum/externals/magic_enum \
-		shadexternals:mesa-kosmickrisp:52d87b35:mesakosmickrisp/externals/mesa-kosmickrisp \
-		shadexternals:mesa:b23137f:mesa/externals/mesa-kosmickrisp/externals/mesa \
+		shadexternals:mesa-kosmickrisp:89621426:mesakosmickrisp/externals/mesa-kosmickrisp \
+		shadexternals:mesa:1c85316:mesa/externals/mesa-kosmickrisp/externals/mesa \
 		lieff:minimp3:7b590fdc:minimp3/externals/minimp3 \
 		miniupnp:miniupnp:bf4215a7:miniupnp/externals/miniupnp \
 		richgel999:miniz:174573d6:miniz/externals/miniz \
-		shadexternals:openal-soft:83ea7236:openalsoft/externals/openal-soft \
+		shadexternals:openal-soft:b41444fa:openalsoft/externals/openal-soft \
 		shadexternals:protobuf:5917ee22:protobuf/externals/protobuf \
 		zeux:pugixml:caade5a2:pugixml/externals/pugixml \
 		Tessil:robin-map:4ec1bf19:robinmap/externals/robin-map \
@@ -67,9 +72,6 @@ GH_TUPLE=	shadexternals:CLI11:12ba4ac4:cli11/externals/CLI11 \
 		KhronosGroup:SPIRV-Headers:2acb319:spirvheaders/externals/sirit/externals/SPIRV-Headers \
 		gabime:spdlog:b8944a4b:spdlog/externals/spdlog \
 		ToruNiina:toml11:a01fe3b4:toml11/externals/toml11 \
-		alex-shpak:hugo-book:2f64607:hugobook/externals/toml11/docs/themes/hugo-book \
-		doctest:doctest:ae7a135:doctest/externals/toml11/tests/extlib/doctest \
-		nlohmann:json:8c391e0:toml11json/externals/toml11/tests/extlib/json \
 		shadps4-emu:tracy:143a53d1:tracy/externals/tracy \
 		GPUOpen-LibrariesAndSDKs:VulkanMemoryAllocator:f378e7b3:vulkanmemoryallocator/externals/vma \
 		KhronosGroup:Vulkan-Headers:ee3b5caa:vulkanheaders/externals/vulkan-headers \

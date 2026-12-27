@@ -1,0 +1,30 @@
+PORTNAME=	GKlib
+DISTVERSIONPREFIX=	v
+DISTVERSION=	0.0.1
+CATEGORIES=	devel
+
+MAINTAINER=	thierry@FreeBSD.org
+COMMENT=	Various helper routines and frameworks used by KarypisLab's software
+WWW=		https://github.com/KarypisLab/GKlib
+
+LICENSE=	Apache-2.0
+LICENSE_FILE=	${WRKSRC}/LICENSE.txt
+
+USES=		cmake
+
+USE_GITHUB=	yes
+GH_ACCOUNT=	KarypisLab
+GH_PROJECT=	${PORTNAME}
+
+CMAKE_ON=	SHARED
+USE_LDCONFIG=	yes
+
+OPTIONS_DEFINE=		OPENMP
+OPTIONS_DEFAULT=	OPENMP
+OPTIONS_EXCLUDE_armv6+=	OPENMP
+OPTIONS_EXCLUDE_armv7+=	OPENMP
+OPTIONS_EXCLUDE_i386=	OPENMP
+OPTIONS_EXCLUDE_powerpc=OPENMP
+OPENMP_CMAKE_BOOL=	OPENMP
+
+.include <bsd.port.mk>

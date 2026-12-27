@@ -30,13 +30,12 @@ OPTIONS_GROUP=		APU
 OPTIONS_DEFINE=		IPV6
 OPTIONS_GROUP_APU=	GDBM LDAP MYSQL NDBM ODBC PGSQL SQLITE
 OPTIONS_RADIO=		BERKELEYDB CRYPTO
-OPTIONS_RADIO_BERKELEYDB=	BDB1 BDB5 BDB18
+OPTIONS_RADIO_BERKELEYDB=	BDB1 BDB18
 OPTIONS_RADIO_CRYPTO=	SSL NSS
 OPTIONS_DEFAULT=	BDB1 GDBM SSL
 
 APU_DESC=		Database support
 BDB1_DESC=		Berkeley DB 1.85 support (BSD 3-clause)
-BDB5_DESC=		Berkeley DB v5 support (deprecated)
 BDB18_DESC=		Berkeley DB 18.x support (AGPLv3)
 BERKELEYDB_DESC=	Berkeley DB provider
 CRYPTO_DESC=		Cryptography provider
@@ -45,7 +44,6 @@ NSS_DESC=		NSS crypto driver
 SSL_DESC=		OpenSSL crypto driver
 
 # APR-Util Options
-BDB5_USES=		bdb:5
 BDB18_USES=		bdb:18
 GDBM_LIB_DEPENDS=	libgdbm.so:databases/gdbm
 LDAP_USES=		ldap
@@ -88,8 +86,6 @@ APU_CPPFLAGS=	-I${APR_WRKDIR}/include
 BDB1_VARS=	LICENSE_COMB=dual LICENSE+=BSD4CLAUSE \
 		APU_CONF_ARGS+="--with-berkeley-db=/usr/include:/usr/lib \
 		--with-dbm=db1"
-BDB5_VARS=	APU_CONF_ARGS+="--with-berkeley-db=${BDB_INCLUDE_DIR}:${BDB_LIB_DIR} \
-		--with-dbm=db5"
 BDB18_VARS=	LICENSE_COMB=dual LICENSE+=AGPLv3 \
 		APU_CONF_ARGS+="--with-berkeley-db=${BDB_INCLUDE_DIR}:${BDB_LIB_DIR} \
 		--with-dbm=db185"
@@ -124,7 +120,7 @@ APU_CONF_ENV+=	${CONFIGURE_ENV:O:u} CC="${CC}" CFLAGS="${CFLAGS}" CPPFLAGS="${AP
 
 .include <bsd.port.options.mk>
 
-.if !${PORT_OPTIONS:MBDB1} && !${PORT_OPTIONS:MBDB18} && !${PORT_OPTIONS:MBDB5}
+.if !${PORT_OPTIONS:MBDB1} && !${PORT_OPTIONS:MBDB18}
 APU_CONF_ARGS+=	--without-berkeley-db
 PLIST_SUB+=	BERKELEYDB="@comment "
 .else

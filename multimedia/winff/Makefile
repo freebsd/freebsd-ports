@@ -10,7 +10,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Convert your videos quickly, easily, and all at once
 WWW=		https://www.biggmatt.com/p/winff.html
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 LIB_DEPENDS=	libavutil.so:multimedia/ffmpeg
 

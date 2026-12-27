@@ -1,6 +1,6 @@
---- src/ES2Command/Linux/CMakeLists.txt.orig	2024-09-12 07:10:30 UTC
+--- src/ES2Command/Linux/CMakeLists.txt.orig	2026-12-03 07:00:00 UTC
 +++ src/ES2Command/Linux/CMakeLists.txt
-@@ -19,8 +19,6 @@ PROJECT(es2command)
+@@ -19,8 +19,6 @@
  # プロジェクト名
  PROJECT(es2command)
  

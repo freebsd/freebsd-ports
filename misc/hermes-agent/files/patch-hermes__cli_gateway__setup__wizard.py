@@ -1,6 +1,6 @@
---- hermes_cli/gateway_setup_wizard.py.orig	2026-11-28 01:48:48 UTC
+--- hermes_cli/gateway_setup_wizard.py.orig	2026-12-24 19:30:34 UTC
 +++ hermes_cli/gateway_setup_wizard.py
-@@ -452,7 +452,7 @@ _WIZARD_BANNER = (
+@@ -459,7 +459,7 @@ _WIZARD_BANNER = (
  )
  
  

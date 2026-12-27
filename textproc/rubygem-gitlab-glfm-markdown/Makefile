@@ -1,5 +1,5 @@
 PORTNAME=	gitlab-glfm-markdown
-PORTVERSION=	0.0.48
+PORTVERSION=	0.1.9
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 

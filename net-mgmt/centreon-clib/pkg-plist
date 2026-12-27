@@ -9,8 +9,6 @@ include/centreon-clib/com/centreon/handle_action.hh
 include/centreon-clib/com/centreon/handle_listener.hh
 include/centreon-clib/com/centreon/handle_manager.hh
 include/centreon-clib/com/centreon/hash.hh
-include/centreon-clib/com/centreon/io/directory_entry.hh
-include/centreon-clib/com/centreon/io/file_entry.hh
 include/centreon-clib/com/centreon/io/file_stream.hh
 include/centreon-clib/com/centreon/library.hh
 include/centreon-clib/com/centreon/logging/backend.hh

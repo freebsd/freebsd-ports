@@ -15,6 +15,7 @@ lib/elmersolver/libfhuti.so
 lib/elmersolver/libfhuti.so.0
 lib/elmersolver/libmatc.so
 lib/elmersolver/libmatc.so.0
+lib/elmersolver/libmpi_stubs.so
 lib/elmersolver/libmpi_stubs.so.0
 %%GUI%%share/ElmerGUI/edf-extra/advection-diffusion.xml
 %%GUI%%share/ElmerGUI/edf-extra/advection-reaction.xml
@@ -334,7 +335,16 @@ lib/elmersolver/libmpi_stubs.so.0
 %%GUI%%share/ElmerGUI/samples/stl/wrapped_tube_n5.stl
 %%GUI%%share/ElmerGUI/samples/unv/README
 %%GUI%%share/ElmerGUI/samples/unv/box.unv
+%%PORTDOCS%%%%DOCSDIR%%/ShellMutiSolverUserGuide.pdf
+%%PORTDOCS%%%%DOCSDIR%%/m1qn3.pdf
+%%PORTDOCS%%%%DOCSDIR%%/poroussolver.pdf
+%%PORTDOCS%%%%DOCSDIR%%/siasolver.pdf
+%%PORTDOCS%%%%DOCSDIR%%/usf_damage.pdf
 share/elmersolver/include/adaptive.mod
+share/elmersolver/include/adios2utils.mod
+share/elmersolver/include/adios2utils.smod
+share/elmersolver/include/adiosoutputsolverutils.mod
+share/elmersolver/include/adiosoutputsolverutils.smod
 share/elmersolver/include/anisotropicmaterialmodels.mod
 share/elmersolver/include/ascbinoutpututils.mod
 share/elmersolver/include/bandmatrix.mod
@@ -343,13 +353,17 @@ share/elmersolver/include/batterymodule.mod
 share/elmersolver/include/binio.mod
 share/elmersolver/include/blocksolve.mod
 share/elmersolver/include/blowers.mod
+share/elmersolver/include/calvinggeometry.mod
 share/elmersolver/include/circmatinitmod.mod
 share/elmersolver/include/circuitsmod.mod
 share/elmersolver/include/circuitutils.mod
 share/elmersolver/include/clusteringmethods.mod
+share/elmersolver/include/computefluxutils.mod
 share/elmersolver/include/coordinatesystems.mod
+share/elmersolver/include/covarianceutils.mod
 share/elmersolver/include/crsmatrix.mod
 share/elmersolver/include/cutfemutils.mod
+share/elmersolver/include/defgrid.mod
 share/elmersolver/include/defutils.mod
 share/elmersolver/include/differentials.mod
 share/elmersolver/include/diffuseconvective.mod
@@ -359,6 +373,7 @@ share/elmersolver/include/dxfile.mod
 share/elmersolver/include/eigensolve.mod
 share/elmersolver/include/elementdescription.mod
 share/elmersolver/include/elementutils.mod
+share/elmersolver/include/elmericeutils.mod
 share/elmersolver/include/emwavesolverutils.mod
 share/elmersolver/include/exchangecorrelations.mod
 share/elmersolver/include/fetisolve.mod
@@ -381,6 +396,7 @@ share/elmersolver/include/huti_qmr.mod
 share/elmersolver/include/huti_sfe.mod
 share/elmersolver/include/huti_tfqmr.mod
 share/elmersolver/include/hydrostaticnsutils.mod
+share/elmersolver/include/iceproperties.mod
 share/elmersolver/include/incompressiblelocalforms.mod
 share/elmersolver/include/integration.mod
 share/elmersolver/include/interpolation.mod
@@ -416,6 +432,7 @@ share/elmersolver/include/multigrid.mod
 share/elmersolver/include/navierstokes.mod
 share/elmersolver/include/navierstokescylindrical.mod
 share/elmersolver/include/navierstokesgeneral.mod
+share/elmersolver/include/netcdfinterface.mod
 share/elmersolver/include/optimizationutils.mod
 share/elmersolver/include/paralleleigensolve.mod
 share/elmersolver/include/parallelutils.mod
@@ -423,7 +440,10 @@ share/elmersolver/include/particledynamicsstuff.mod
 share/elmersolver/include/particleutils.mod
 share/elmersolver/include/pelementbase.mod
 share/elmersolver/include/pelementmaps.mod
+share/elmersolver/include/permafrostmaterials.mod
+share/elmersolver/include/porousmaterialmodels.mod
 share/elmersolver/include/porousmaterials.mod
+share/elmersolver/include/projutils.mod
 share/elmersolver/include/radiation.mod
 share/elmersolver/include/saveutils.mod
 share/elmersolver/include/smoothers.mod
@@ -433,6 +453,7 @@ share/elmersolver/include/sparitercomm.mod
 share/elmersolver/include/spariterglobals.mod
 share/elmersolver/include/spariterprecond.mod
 share/elmersolver/include/sparitersolve.mod
+share/elmersolver/include/ssamaterialmodels.mod
 share/elmersolver/include/statelecboundaryutils.mod
 share/elmersolver/include/stressgeneral.mod
 share/elmersolver/include/stresslocal.mod
@@ -447,6 +468,7 @@ share/elmersolver/include/vtklegacyfile.mod
 share/elmersolver/include/vtuxmlfile.mod
 share/elmersolver/include/zirka.mod
 share/elmersolver/include/zirkautils.mod
+share/elmersolver/lib/ADIOS2OutputSolver.so
 share/elmersolver/lib/Acoustics.so
 share/elmersolver/lib/AdvectionDiffusion.so
 share/elmersolver/lib/AdvectionReaction.so
@@ -482,6 +504,10 @@ share/elmersolver/lib/ElementStats.so
 share/elmersolver/lib/EliminateDirichlet.so
 share/elmersolver/lib/EliminatePeriodic.so
 share/elmersolver/lib/Elmer2OpenFoamIO.so
+share/elmersolver/lib/ElmerIceSolvers.so
+share/elmersolver/lib/ElmerIceUSF.so
+share/elmersolver/lib/ElmerIceUtils.so
+share/elmersolver/lib/ElmerIce_MeshAdapt2D.so
 share/elmersolver/lib/EnergyRelease.so
 share/elmersolver/lib/FDiffusion.so
 share/elmersolver/lib/FDiffusion3D.so
@@ -497,6 +523,7 @@ share/elmersolver/lib/FourierLoss.so
 share/elmersolver/lib/FreeSurfaceReduced.so
 share/elmersolver/lib/FreeSurfaceSolver.so
 share/elmersolver/lib/GmshOutputReader.so
+share/elmersolver/lib/GridDataReader.so
 share/elmersolver/lib/HarmonicSignals.so
 share/elmersolver/lib/HeatSolve.so
 share/elmersolver/lib/HeatSolveVec.so
@@ -590,6 +617,7 @@ share/elmersolver/lib/WPotentialSolver.so
 share/elmersolver/lib/WVectorFix.so
 share/elmersolver/lib/WaveSolver.so
 share/elmersolver/lib/elements.def
+share/elmersolver/lib/permafrostmaterialdb.dat
 share/elmersolver/license_texts/GPL-2.txt
 share/elmersolver/license_texts/LGPL-2.1.txt
 share/elmersolver/license_texts/LICENSES

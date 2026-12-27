@@ -1,5 +1,5 @@
-TIMESTAMP = 1795362047
-SHA256 (go/sysutils_incus-client/incus-client-v7.6.0/v7.6.0.mod) = 1d1eeb2ff8eb4b4835a24769859461d542b58fabe1fa1e6e6887a61b91985502
-SIZE (go/sysutils_incus-client/incus-client-v7.6.0/v7.6.0.mod) = 9008
-SHA256 (go/sysutils_incus-client/incus-client-v7.6.0/v7.6.0.zip) = 6d356411cba6e37e14d30e40236f381f0e9b052c338d2ea0b55019d8aba39e00
-SIZE (go/sysutils_incus-client/incus-client-v7.6.0/v7.6.0.zip) = 7020609
+TIMESTAMP = 1798054849
+SHA256 (go/sysutils_incus-client/incus-client-v7.8.0/v7.8.0.mod) = 7333ccb48573dcdd65cdf0d6cdad25aa5e1fad7ee8894a474f7f53b515470a6a
+SIZE (go/sysutils_incus-client/incus-client-v7.8.0/v7.8.0.mod) = 9009
+SHA256 (go/sysutils_incus-client/incus-client-v7.8.0/v7.8.0.zip) = 752bc14addc060bee41c1f5999f6a13b878346152787bf59ea7f24c53df2776b
+SIZE (go/sysutils_incus-client/incus-client-v7.8.0/v7.8.0.zip) = 7545216

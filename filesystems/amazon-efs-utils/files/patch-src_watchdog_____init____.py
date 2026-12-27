@@ -1,6 +1,6 @@
 --- src/watchdog/__init__.py.orig
 +++ src/watchdog/__init__.py
-@@ -203,7 +203,7 @@ Mount = namedtuple(
+@@ -223,7 +223,7 @@ Mount = namedtuple(
  
  NFSSTAT_TIMEOUT = 5
  
@@ -9,8 +9,8 @@
  PROCESS_NAME_TIMEOUT_SEC = 5
  
  PROC_STAT_PATH_FORMAT = "/proc/%s/stat"
-@@ -977,6 +977,58 @@ def get_file_safe_mountpoint(mount):
-     return mountpoint + "." + opts["port"]
+@@ -1025,6 +1025,58 @@ def _parse_proc_mounts_line(line):
+     return mount._replace(mountpoint=unescape_proc_mounts_field(mount.mountpoint))
  
  
 +def _get_freebsd_established_loopback_ports():
@@ -68,7 +68,7 @@
  def get_current_local_nfs_mounts(mount_file="/proc/mounts"):
      """
      Return a dict of the current NFS mounts for servers running on localhost, keyed by the mountpoint and port as it
-@@ -984,7 +1036,92 @@ def get_current_local_nfs_mounts(mount_file="/proc/mounts"):
+@@ -1032,7 +1084,92 @@ def get_current_local_nfs_mounts(mount_file="/proc/mounts"):
      """
      mounts = []
  
@@ -162,7 +162,7 @@
          with open(mount_file) as f:
              for mount in f:
                  try:
-@@ -2091,6 +2228,65 @@ def check_stunnel_health(
+@@ -2708,6 +2845,65 @@ def check_stunnel_health(
          rewrite_state_file(state, state_file_dir, state_file)
  
      stunnel_pid = state["pid"]
@@ -228,7 +228,7 @@
      try:
          process = popen_with_spawn_deadline(
              ["df", mountpoint],
-@@ -3194,10 +3390,12 @@ def check_process_name_and_state(pid):
+@@ -3943,10 +4139,12 @@ def check_process_name_and_state(pid):
  
      Reads /proc/<pid>/stat, never /proc/<pid>/cmdline: a cmdline read enters the
      target's address space and can block forever on a wedged process. `state` is
@@ -242,7 +242,7 @@
  
      try:
          with open(PROC_STAT_PATH_FORMAT % pid, "rb") as f:
-@@ -3245,6 +3443,34 @@ def _check_process_name_and_state_macos(pid):
+@@ -3994,6 +4192,34 @@ def _check_process_name_and_state_macos(pid):
          return None, None
  
  

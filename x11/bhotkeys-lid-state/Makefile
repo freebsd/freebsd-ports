@@ -1,5 +1,5 @@
 PORTNAME=	bhotkeys-lid-state
-DISTVERSION=	1.3.2
+DISTVERSION=	1.4
 CATEGORIES=	x11
 
 MAINTAINER=	dteske@FreeBSD.org

@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Compression program similar to gzip or bzip2
 WWW=		https://rzip.samba.org/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 USES=		cpe
 

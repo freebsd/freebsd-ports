@@ -1,5 +1,5 @@
 PORTNAME=	bsdisks
-DISTVERSION=	0.41
+DISTVERSION=	0.42
 CATEGORIES=	sysutils
 
 MAINTAINER=	arrowd@FreeBSD.org

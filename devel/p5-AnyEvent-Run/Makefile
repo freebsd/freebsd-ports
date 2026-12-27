@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/AnyEvent-Run
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-AnyEvent>=4.15:devel/p5-AnyEvent
+BUILD_RUN_DEPENDS=	p5-AnyEvent>=4.15:devel/p5-AnyEvent
 
 USES=		perl5
 USE_PERL5=	configure

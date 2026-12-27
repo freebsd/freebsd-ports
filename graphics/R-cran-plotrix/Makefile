@@ -1,11 +1,11 @@
 PORTNAME=	plotrix
-DISTVERSION=	3.8-14
+DISTVERSION=	3.8-16
 CATEGORIES=	graphics
 DISTNAME=	${PORTNAME}_${DISTVERSION}
 
 MAINTAINER=	longros@FreeBSD.org
 COMMENT=	Various plotting functions
-WWW=		https://cran.r-project.org/package=plotrix
+WWW=		https://plotrix.github.io/plotrix/
 
 LICENSE=	GPLv2+
 

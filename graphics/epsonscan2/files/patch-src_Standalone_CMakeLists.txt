@@ -1,18 +1,38 @@
---- src/Standalone/CMakeLists.txt.orig	2024-09-12 07:10:30 UTC
+--- src/Standalone/CMakeLists.txt.orig	2026-11-13 08:55:16 UTC
 +++ src/Standalone/CMakeLists.txt
-@@ -28,8 +28,6 @@ find_package(Qt5Widgets REQUIRED)
- find_package(Qt5Gui REQUIRED)
- find_package(Qt5Widgets REQUIRED)
+@@ -24,12 +24,8 @@ set(CMAKE_AUTORCC ON)
+ set(CMAKE_AUTOUIC ON)
+ set(CMAKE_AUTORCC ON)
+ 
+-find_package(Qt5Core REQUIRED)
+-find_package(Qt5Gui REQUIRED)
+-find_package(Qt5Widgets REQUIRED)
++find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
  
 -add_definitions(-DBOOST_NO_CXX11_RVALUE_REFERENCES=1)
 -
  INCLUDE_DIRECTORIES(
  ../
  ../../
-@@ -167,5 +165,5 @@ QT5_USE_MODULES(es2standalone Widgets)
+@@ -154,19 +150,13 @@ add_executable(es2standalone 
+    	${QRC_FILES}
  )
  
- QT5_USE_MODULES(es2standalone Widgets)
+-if (${CMAKE_VERSION} LESS 3.0)
+-    qt5_wrap_ui(FORMS ${UI_FILES})
+-    add_custom_target(uic_cmake28_compat ALL DEPENDS ${FORMS})
+-endif()
+-
+ set_target_properties(es2standalone  PROPERTIES OUTPUT_NAME "epsonscan2")
+ 
+-target_link_libraries(es2standalone ${QT_LIBRARIES}
++target_link_libraries(es2standalone Qt6::Core Qt6::Gui Qt6::Widgets
+ 	pthread
+ 	dl	
+ 	commonutility
+ )
+ 
+-QT5_USE_MODULES(es2standalone Widgets)
 -install(TARGETS es2standalone DESTINATION "${EPSON_INSTALL_ROOT}/usr/bin")
 +install(TARGETS es2standalone DESTINATION "${EPSON_INSTALL_ROOT}${CMAKE_INSTALL_PREFIX}/bin")
  

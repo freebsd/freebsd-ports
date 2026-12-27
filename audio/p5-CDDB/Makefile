@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	High-level interface to the Compact Disc Database
 WWW=		https://metacpan.org/release/CDDB
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 USES=		perl5
 USE_PERL5=	configure
 

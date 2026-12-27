@@ -22,4 +22,25 @@ disable_mlock = 1
 to %%PREFIX%%/etc/openbao.hcl
 EOM
 }
+{ type: upgrade
+  maximum_version: "2.7.0"
+  message: <<EOM
+OpenBao 2.7.0 removed the "file" storage backend and the built-in LDAP,
+Kerberos and RADIUS auth methods, the LDAP secrets engine and the
+pkcs11, alicloudkms, awskms, azurekeyvault, gcpckms and ocikms seals.
+A server configured with any of these will no longer start or will lose
+that functionality.
+
+To move data from the "file" backend to "pebbledb" or "raft", stop the
+server, back up the data directory and run "bao operator migrate" with a
+configuration that names the old "file" storage as storage_source and
+the new backend as storage_destination. Then point the "storage" stanza
+in %%PREFIX%%/etc/openbao.hcl at the new backend.
+
+The removed auth methods, secrets engine and seals are now available as
+external plugins from https://github.com/openbao/openbao-plugins.
+
+Release notes: https://github.com/openbao/openbao/releases/tag/v2.7.0
+EOM
+}
 ]

@@ -1,0 +1,4 @@
+icefunprog is a programmer for the iceFUN FPGA board from Robot Electronics.
+It provides a command-line tool and Python API for uploading bitstream files to
+the iceFUN FPGA hardware over a serial/USB connection, supporting programming
+and SPI flash operations on this iCE40-based FPGA development board.

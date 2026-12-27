@@ -1,5 +1,5 @@
 PORTNAME=	pymbd
-DISTVERSION=	0.15.0
+DISTVERSION=	0.16.0
 CATEGORIES=	science # chemistry
 MASTER_SITES=	https://github.com/libmbd/libmbd/releases/download/${DISTVERSION}/
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}

@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/HTML-TableParser
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Parser>=3.26:www/p5-HTML-Parser
+BUILD_RUN_DEPENDS=	p5-HTML-Parser>=3.26:www/p5-HTML-Parser
 
 NO_ARCH=	yes
 USES=		perl5

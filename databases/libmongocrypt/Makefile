@@ -1,12 +1,13 @@
 PORTNAME=	libmongocrypt
 DISTVERSION=	1.21.2
+PORTREVISION=	1
 CATEGORIES=	databases
 
-MAINTAINER=	hiroo.ono+freebsd@gmail.com
+MAINTAINER=	hiroo@FreeBSD.org
 COMMENT=	MongoDB companion C library for client side encryption in drivers
 WWW=		https://github.com/mongodb/libmongocrypt
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libbson2.so:devel/libbson \

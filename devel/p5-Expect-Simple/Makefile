@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/Expect-Simple
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Expect>=0:lang/p5-Expect
+BUILD_RUN_DEPENDS=	p5-Expect>=0:lang/p5-Expect
 
 USES=		perl5
 USE_PERL5=	configure

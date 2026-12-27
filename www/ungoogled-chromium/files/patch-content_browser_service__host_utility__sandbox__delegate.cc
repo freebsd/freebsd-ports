@@ -1,4 +1,4 @@
---- content/browser/service_host/utility_sandbox_delegate.cc.orig	2026-11-17 11:49:09 UTC
+--- content/browser/service_host/utility_sandbox_delegate.cc.orig	2026-12-02 00:03:02 UTC
 +++ content/browser/service_host/utility_sandbox_delegate.cc
 @@ -24,7 +24,7 @@
  #include "sandbox/policy/sandbox_type.h"
@@ -9,7 +9,7 @@
  #include "media/gpu/buildflags.h"
  #include "media/media_buildflags.h"
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-@@ -53,7 +53,7 @@ UtilitySandboxedProcessLauncherDelegate::
+@@ -64,7 +64,7 @@ UtilitySandboxedProcessLauncherDelegate::
  #if DCHECK_IS_ON()
    bool supported_sandbox_type =
        sandbox_type_ == sandbox::mojom::Sandbox::kNoSandbox ||
@@ -18,7 +18,7 @@
        sandbox_type_ == sandbox::mojom::Sandbox::kXrCompositing ||
  #endif
  #if BUILDFLAG(IS_WIN)
-@@ -79,10 +79,10 @@ UtilitySandboxedProcessLauncherDelegate::
+@@ -90,10 +90,10 @@ UtilitySandboxedProcessLauncherDelegate::
        sandbox_type_ == sandbox::mojom::Sandbox::kOnDeviceModelExecution ||
        sandbox_type_ == sandbox::mojom::Sandbox::kCdm ||
        sandbox_type_ == sandbox::mojom::Sandbox::kPrintCompositor ||
@@ -31,7 +31,7 @@
        sandbox_type_ == sandbox::mojom::Sandbox::kShapeDetection ||
  #if BUILDFLAG(ENABLE_OOP_VIDEO_DECODER)
        sandbox_type_ == sandbox::mojom::Sandbox::kHardwareVideoDecoding ||
-@@ -97,12 +97,12 @@ UtilitySandboxedProcessLauncherDelegate::
+@@ -108,12 +108,12 @@ UtilitySandboxedProcessLauncherDelegate::
        sandbox_type_ == sandbox::mojom::Sandbox::kNearby ||
  #endif  // BUILDFLAG(IS_CHROMEOS)
  #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \
@@ -46,7 +46,7 @@
        sandbox_type_ == sandbox::mojom::Sandbox::kOnDeviceTranslation ||
  #endif
        sandbox_type_ == sandbox::mojom::Sandbox::kAudio ||
-@@ -161,22 +161,22 @@ ZygoteCommunication* UtilitySandboxedProcessLauncherDe
+@@ -172,22 +172,22 @@ ZygoteCommunication* UtilitySandboxedProcessLauncherDe
        sandbox_type_ == sandbox::mojom::Sandbox::kNearby ||
  #endif  // BUILDFLAG(IS_CHROMEOS)
        sandbox_type_ == sandbox::mojom::Sandbox::kAudio ||

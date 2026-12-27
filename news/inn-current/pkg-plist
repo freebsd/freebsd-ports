@@ -48,7 +48,6 @@ bin/getlist
 bin/grephistory
 bin/hissqlite-convert
 bin/hissqlite-util
-bin/imapfeed
 @(,news,%%MODE_INEWS%%) bin/inews
 bin/inncheck
 bin/innconfval
@@ -279,7 +278,6 @@ share/man/man8/expirerm.8.gz
 share/man/man8/hissqlite-convert.8.gz
 share/man/man8/hissqlite-util.8.gz
 share/man/man8/ident.8.gz
-share/man/man8/imapfeed.8.gz
 share/man/man8/innbind.8.gz
 share/man/man8/inncheck.8.gz
 share/man/man8/innd.8.gz

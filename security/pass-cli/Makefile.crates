@@ -6,12 +6,12 @@ CARGO_CRATES=	aead-0.5.2 \
 		aes-gcm-0.11.1 \
 		aes-kw-0.2.1 \
 		aho-corasick-1.1.5 \
-		android_system_properties-0.1.6 \
-		anstream-1.0.0 \
-		anstyle-1.0.14 \
-		anstyle-parse-1.0.0 \
-		anstyle-query-1.1.5 \
-		anstyle-wincon-3.0.11 \
+		android_system_properties-0.1.7 \
+		anstream-1.0.1 \
+		anstyle-1.0.15 \
+		anstyle-parse-1.0.1 \
+		anstyle-query-1.1.6 \
+		anstyle-wincon-3.0.12 \
 		anyhow-1.0.105 \
 		apple-native-keyring-store-1.0.0 \
 		arc-swap-1.9.5 \
@@ -30,13 +30,13 @@ CARGO_CRATES=	aead-0.5.2 \
 		async-executor-1.14.1 \
 		async-io-2.6.0 \
 		async-lock-3.5.0 \
-		async-process-2.5.0 \
+		async-process-2.6.0 \
 		async-recursion-1.2.0 \
-		async-signal-0.2.14 \
-		async-task-4.7.1 \
+		async-signal-0.2.15 \
+		async-task-4.8.0 \
 		async-trait-0.1.92 \
 		atomic-waker-1.1.2 \
-		autocfg-1.5.1 \
+		autocfg-1.5.2 \
 		axum-0.8.9 \
 		axum-core-0.5.6 \
 		base16ct-0.2.0 \
@@ -48,7 +48,6 @@ CARGO_CRATES=	aead-0.5.2 \
 		basic-toml-0.1.10 \
 		bcrypt-0.17.1 \
 		bcrypt-0.19.3 \
-		bcrypt-pbkdf-0.10.0 \
 		bcrypt-pbkdf-0.11.0 \
 		bindgen-0.72.1 \
 		bit-vec-0.9.1 \
@@ -59,7 +58,7 @@ CARGO_CRATES=	aead-0.5.2 \
 		blake2-0.10.6 \
 		blake2-0.11.0 \
 		block-buffer-0.10.4 \
-		block-buffer-0.12.1 \
+		block-buffer-0.12.2 \
 		block-padding-0.3.3 \
 		block-padding-0.4.2 \
 		blocking-1.7.0 \
@@ -70,7 +69,7 @@ CARGO_CRATES=	aead-0.5.2 \
 		buffer-redux-1.1.0 \
 		bumpalo-3.20.4 \
 		bytemuck-1.25.2 \
-		byteorder-1.5.0 \
+		byteorder-1.5.1 \
 		byteorder-lite-0.1.0 \
 		bytes-1.12.2 \
 		bzip2-0.6.1 \
@@ -79,16 +78,14 @@ CARGO_CRATES=	aead-0.5.2 \
 		cargo-platform-0.3.3 \
 		cargo_metadata-0.23.1 \
 		cast5-0.11.1 \
-		cbc-0.1.2 \
 		cbc-0.2.1 \
-		cc-1.11.3 \
+		cc-1.14.0 \
 		cexpr-0.6.0 \
 		cfb-mode-0.8.2 \
 		cfg-if-1.0.5 \
 		cfg_aliases-0.2.2 \
-		chacha20-0.9.1 \
 		chacha20-0.10.2 \
-		chrono-0.4.45 \
+		chrono-0.4.46 \
 		ciborium-0.2.2 \
 		ciborium-io-0.2.2 \
 		ciborium-ll-0.2.2 \
@@ -102,8 +99,8 @@ CARGO_CRATES=	aead-0.5.2 \
 		clap_lex-1.1.2 \
 		cmac-0.7.2 \
 		cmov-0.5.4 \
-		colorchoice-1.0.5 \
-		combine-4.6.9 \
+		codespan-reporting-0.13.1 \
+		colorchoice-1.0.6 \
 		common-multipart-rfc7578-0.7.0 \
 		concurrent-queue-2.5.0 \
 		console_error_panic_hook-0.1.7 \
@@ -113,30 +110,29 @@ CARGO_CRATES=	aead-0.5.2 \
 		constant_time_eq-0.6.2 \
 		convert_case-0.6.0 \
 		convert_case-0.10.0 \
-		cookie-0.18.3 \
-		core-foundation-0.9.4 \
+		cookie-0.18.4 \
 		core-foundation-0.10.1 \
 		core-foundation-sys-0.8.7 \
 		core_detect-1.0.0 \
 		coset-0.4.2 \
 		cpubits-0.1.1 \
 		cpufeatures-0.2.17 \
-		cpufeatures-0.3.1 \
+		cpufeatures-0.3.2 \
 		crc24-0.1.6 \
 		crc32fast-1.5.6 \
 		critical-section-1.2.0 \
 		crossbeam-utils-0.8.23 \
 		crunchy-0.2.4 \
 		crypto-bigint-0.5.5 \
-		crypto-bigint-0.7.11 \
+		crypto-bigint-0.7.12 \
 		crypto-common-0.1.7 \
 		crypto-common-0.2.2 \
 		crypto-primes-0.7.2 \
 		ctr-0.9.2 \
 		ctr-0.10.1 \
-		ctutils-0.4.8 \
+		ctutils-0.4.9 \
 		curve25519-dalek-4.1.3 \
-		curve25519-dalek-5.0.0 \
+		curve25519-dalek-5.1.0 \
 		curve25519-dalek-derive-0.1.1 \
 		cx448-0.1.1 \
 		darling-0.20.11 \
@@ -174,7 +170,7 @@ CARGO_CRATES=	aead-0.5.2 \
 		dyn-clone-1.0.20 \
 		eax-0.5.0 \
 		ecdsa-0.16.9 \
-		ecdsa-0.17.0 \
+		ecdsa-0.17.1 \
 		ed25519-2.2.3 \
 		ed25519-3.0.0 \
 		ed25519-dalek-2.2.0 \
@@ -199,7 +195,7 @@ CARGO_CRATES=	aead-0.5.2 \
 		fiat-crypto-0.2.9 \
 		fiat-crypto-0.3.0 \
 		file-format-0.29.0 \
-		find-msvc-tools-0.1.15 \
+		find-msvc-tools-0.1.18 \
 		flate2-1.1.11 \
 		fluent-uri-0.4.1 \
 		fnv-1.0.7 \
@@ -214,7 +210,7 @@ CARGO_CRATES=	aead-0.5.2 \
 		futures-core-0.3.34 \
 		futures-executor-0.3.34 \
 		futures-io-0.3.34 \
-		futures-lite-2.6.1 \
+		futures-lite-2.7.0 \
 		futures-macro-0.3.34 \
 		futures-rustls-0.26.0 \
 		futures-sink-0.3.34 \
@@ -223,7 +219,7 @@ CARGO_CRATES=	aead-0.5.2 \
 		generic-array-0.14.7 \
 		getrandom-0.2.17 \
 		getrandom-0.3.4 \
-		getrandom-0.4.3 \
+		getrandom-0.4.4 \
 		ghash-0.5.1 \
 		ghash-0.6.0 \
 		glob-0.3.4 \
@@ -236,7 +232,7 @@ CARGO_CRATES=	aead-0.5.2 \
 		half-2.7.1 \
 		hashbrown-0.12.3 \
 		hashbrown-0.17.2 \
-		hashlink-0.12.2 \
+		hashlink-0.12.3 \
 		heck-0.5.0 \
 		hermit-abi-0.5.3 \
 		hex-0.4.3 \
@@ -247,18 +243,18 @@ CARGO_CRATES=	aead-0.5.2 \
 		hmac-0.12.1 \
 		hmac-0.13.0 \
 		home-0.5.12 \
-		http-1.5.0 \
+		http-1.6.0 \
 		http-body-1.1.0 \
 		http-body-util-0.1.5 \
 		httparse-1.10.1 \
-		httpdate-1.0.3 \
+		httpdate-1.0.4 \
 		hybrid-array-0.2.3 \
 		hybrid-array-0.3.1 \
-		hybrid-array-0.4.15 \
-		hyper-1.13.0 \
-		hyper-rustls-0.27.10 \
+		hybrid-array-0.4.16 \
+		hyper-1.13.1 \
+		hyper-rustls-0.27.11 \
 		hyper-tls-0.6.0 \
-		hyper-util-0.1.21 \
+		hyper-util-0.1.22 \
 		iana-time-zone-0.1.65 \
 		iana-time-zone-haiku-0.1.2 \
 		icu_collections-2.4.0 \
@@ -274,11 +270,11 @@ CARGO_CRATES=	aead-0.5.2 \
 		idna_adapter-1.2.2 \
 		image-0.25.10 \
 		indexmap-1.9.3 \
-		indexmap-2.14.2 \
+		indexmap-2.15.0 \
 		inout-0.1.4 \
 		inout-0.2.6 \
-		interprocess-2.4.10 \
-		ipnet-2.12.2 \
+		interprocess-2.4.11 \
+		ipnet-2.12.3 \
 		is-docker-0.2.0 \
 		is-wsl-0.4.0 \
 		is_terminal_polyfill-1.70.2 \
@@ -286,24 +282,24 @@ CARGO_CRATES=	aead-0.5.2 \
 		itertools-0.14.0 \
 		itoa-1.0.19 \
 		jiff-0.2.46 \
-		jiff-1.0.3 \
+		jiff-1.1.1 \
 		jiff-core-0.1.8 \
-		jiff-core-1.0.2 \
+		jiff-core-1.1.1 \
 		jiff-static-0.2.46 \
-		jiff-static-1.0.3 \
+		jiff-static-1.1.1 \
 		jiff-tzdb-0.1.10 \
 		jiff-tzdb-1.0.0 \
 		jiff-tzdb-platform-0.1.3 \
 		jiff-tzdb-platform-1.0.0 \
-		jni-0.22.4 \
-		jni-macros-0.22.4 \
+		jni-0.22.5 \
+		jni-macros-0.22.5 \
 		jni-sys-0.4.1 \
 		jni-sys-macros-0.4.1 \
-		jobserver-0.1.35 \
+		jobserver-0.1.36 \
 		js-sys-0.3.107 \
 		k256-0.13.4 \
 		keccak-0.1.6 \
-		keccak-0.2.2 \
+		keccak-0.2.4 \
 		kem-0.3.0-pre.0 \
 		keyring-core-1.1.0 \
 		lazy_static-1.5.1 \
@@ -314,13 +310,13 @@ CARGO_CRATES=	aead-0.5.2 \
 		lexical-util-1.0.7 \
 		lexical-write-float-1.0.6 \
 		lexical-write-integer-1.0.6 \
-		libbz2-rs-sys-0.2.7 \
+		libbz2-rs-sys-0.2.8 \
 		libc-0.2.191 \
 		libloading-0.8.9 \
 		libm-0.2.16 \
 		libredox-0.1.25 \
-		libsqlite3-sys-0.40.0 \
-		linux-keyutils-0.2.5 \
+		libsqlite3-sys-0.41.0 \
+		linux-keyutils-0.2.6 \
 		linux-keyutils-keyring-store-1.0.0 \
 		linux-raw-sys-0.4.15 \
 		linux-raw-sys-0.12.1 \
@@ -334,17 +330,17 @@ CARGO_CRATES=	aead-0.5.2 \
 		matchit-0.8.4 \
 		md-5-0.10.6 \
 		md-5-0.11.0 \
-		memchr-2.8.3 \
+		memchr-2.8.4 \
 		memoffset-0.9.1 \
 		mime-0.3.18 \
 		mime_guess-2.0.5 \
 		minimal-lexical-0.2.1 \
-		mio-1.2.5 \
+		mio-1.2.6 \
 		ml-dsa-0.0.4 \
-		ml-dsa-0.1.2 \
+		ml-dsa-0.1.3 \
 		ml-kem-0.2.3 \
-		module-lattice-0.2.4 \
-		moxcms-0.8.1 \
+		module-lattice-0.2.7 \
+		moxcms-0.8.2 \
 		multiversion_no_op-1.0.0 \
 		native-tls-0.2.18 \
 		nix-0.32.0 \
@@ -372,7 +368,7 @@ CARGO_CRATES=	aead-0.5.2 \
 		opaque-debug-0.3.1 \
 		open-5.4.5 \
 		openssl-0.10.82 \
-		openssl-macros-0.1.1 \
+		openssl-macros-0.1.2 \
 		openssl-probe-0.2.2 \
 		openssl-src-300.6.1+3.6.3 \
 		openssl-sys-0.9.118 \
@@ -383,7 +379,7 @@ CARGO_CRATES=	aead-0.5.2 \
 		p384-0.13.1 \
 		p384-0.14.0 \
 		p521-0.13.3 \
-		p521-0.14.0 \
+		p521-0.14.1 \
 		parking-2.2.1 \
 		parking_lot-0.12.5 \
 		parking_lot-0.13.0 \
@@ -391,9 +387,8 @@ CARGO_CRATES=	aead-0.5.2 \
 		parking_lot_core-0.10.0 \
 		password-hash-0.5.0 \
 		password-hash-0.6.1 \
-		pbkdf2-0.12.2 \
 		pbkdf2-0.13.0 \
-		pem-4.0.0 \
+		pem-4.0.1 \
 		pem-rfc7468-0.7.0 \
 		pem-rfc7468-1.0.0 \
 		percent-encoding-2.3.2 \
@@ -401,15 +396,15 @@ CARGO_CRATES=	aead-0.5.2 \
 		phc-0.6.1 \
 		pin-project-1.2.0 \
 		pin-project-internal-1.2.0 \
-		pin-project-lite-0.2.18 \
+		pin-project-lite-0.2.19 \
 		piper-0.2.5 \
 		pkcs1-0.7.5 \
+		pkcs1-0.8.0 \
 		pkcs8-0.10.2 \
 		pkcs8-0.11.0 \
 		pkg-config-0.3.34 \
 		plain-0.2.3 \
-		polling-3.11.0 \
-		poly1305-0.8.0 \
+		polling-3.12.0 \
 		poly1305-0.9.1 \
 		polyval-0.6.2 \
 		polyval-0.7.3 \
@@ -417,7 +412,7 @@ CARGO_CRATES=	aead-0.5.2 \
 		portable-atomic-util-0.2.8 \
 		potential_utf-0.1.6 \
 		powerfmt-0.2.1 \
-		ppmd-rust-1.5.2 \
+		ppmd-rust-1.6.0 \
 		ppv-lite86-0.2.21 \
 		prettyplease-0.2.37 \
 		primefield-0.14.0 \
@@ -438,21 +433,21 @@ CARGO_CRATES=	aead-0.5.2 \
 		protoc-bin-vendored-macos-aarch_64-3.3.0 \
 		protoc-bin-vendored-macos-x86_64-3.3.0 \
 		protoc-bin-vendored-win32-3.3.0 \
-		psl-2.1.264 \
+		psl-2.1.280 \
 		psl-types-2.0.11 \
 		pulldown-cmark-0.13.6 \
-		pxfm-0.1.30 \
-		qrcode-0.14.1 \
+		pxfm-0.2.2 \
+		qrcode-0.15.0 \
 		quinn-0.11.12 \
 		quinn-proto-0.11.19 \
 		quinn-udp-0.5.16 \
 		quote-1.0.47 \
 		r-efi-5.3.0 \
-		r-efi-6.0.0 \
+		r-efi-7.2.0 \
 		radium-0.7.0 \
 		rand-0.8.8 \
 		rand-0.9.5 \
-		rand-0.10.4 \
+		rand-0.10.5 \
 		rand_chacha-0.3.1 \
 		rand_chacha-0.9.0 \
 		rand_chacha-0.10.0 \
@@ -461,7 +456,7 @@ CARGO_CRATES=	aead-0.5.2 \
 		rand_core-0.10.1 \
 		rand_pcg-0.10.3 \
 		raunch-1.0.1 \
-		rcgen-0.14.10 \
+		rcgen-0.14.12 \
 		recvmsg-1.0.0 \
 		redox_syscall-0.5.18 \
 		redox_syscall-0.9.5 \
@@ -485,20 +480,19 @@ CARGO_CRATES=	aead-0.5.2 \
 		rsa-0.10.0 \
 		rsqlite-vfs-0.2.0 \
 		rtoolbox-0.0.6 \
-		rusqlite-0.43.0 \
-		rustc-hash-2.1.3 \
+		rusqlite-0.44.0 \
+		rustc-hash-2.1.5 \
 		rustc_version-0.4.1 \
 		rusticata-macros-4.1.0 \
 		rustix-0.38.44 \
 		rustix-1.1.6 \
-		rustls-0.23.46 \
+		rustls-0.23.49 \
 		rustls-native-certs-0.8.5 \
 		rustls-pki-types-1.16.0 \
 		rustls-webpki-0.103.17 \
 		rustversion-1.0.23 \
 		ryu-1.0.23 \
-		same-file-1.0.6 \
-		schannel-0.1.30 \
+		schannel-0.1.31 \
 		schemars-0.9.0 \
 		schemars-1.2.3 \
 		scopeguard-1.2.0 \
@@ -512,13 +506,13 @@ CARGO_CRATES=	aead-0.5.2 \
 		security-framework-sys-2.17.0 \
 		semver-1.0.28 \
 		send_wrapper-0.6.0 \
-		serde-1.0.229 \
+		serde-1.0.230 \
 		serde-querystring-0.3.0 \
 		serde-wasm-bindgen-0.6.5 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
 		serde_derive_internals-0.29.1 \
-		serde_json-1.0.154 \
+		serde_json-1.0.157 \
 		serde_path_to_error-0.1.20 \
 		serde_qs-0.15.0 \
 		serde_repr-0.1.21 \
@@ -534,40 +528,39 @@ CARGO_CRATES=	aead-0.5.2 \
 		sha1-0.11.0 \
 		sha1-checked-0.10.0 \
 		sha2-0.10.9 \
-		sha2-0.11.2 \
+		sha2-0.11.3 \
 		sha3-0.10.9 \
 		shake-0.1.0 \
 		sharded-slab-0.1.7 \
 		shlex-1.3.0 \
 		shlex-2.0.1 \
-		signal-hook-registry-1.4.8 \
+		signal-hook-registry-1.4.9 \
 		signature-2.2.0 \
 		signature-3.0.0 \
 		simd-adler32-0.3.10 \
-		simd_cesu8-1.2.0 \
+		simd_cesu8-1.2.1 \
 		simdutf8-0.1.5 \
-		siphasher-1.0.4 \
+		siphasher-1.0.5 \
 		slab-0.4.12 \
 		slh-dsa-0.0.3 \
 		smallvec-1.16.6 \
 		smawk-0.3.3 \
 		snafu-0.9.2 \
 		snafu-derive-0.9.2 \
-		socket2-0.6.5 \
+		socket2-0.6.7 \
 		spin-0.9.9 \
 		spin-0.10.1 \
 		spki-0.7.3 \
 		spki-0.8.1 \
 		sponge-cursor-0.1.0 \
-		sqlcipher-src-420.0.0+sqlcipher-4.20.0-sqlite-3.54.1-libtomcrypt-1.18.2 \
-		sqlite-wasm-rs-0.6.3 \
-		ssh-agent-client-rs-1.1.4 \
-		ssh-cipher-0.2.0 \
-		ssh-cipher-0.3.0 \
-		ssh-encoding-0.2.0 \
-		ssh-encoding-0.3.0 \
-		ssh-key-0.6.7 \
-		ssh-key-0.7.0-rc.12 \
+		sqlcipher-src-421.0.0+sqlcipher-4.21.0-sqlite-3.54.1-libtomcrypt-1.18.2 \
+		sqlcipher-src-422.0.0+sqlcipher-4.22.0-sqlite-3.55.0-libtomcrypt-1.18.2 \
+		sqlite-wasm-rs-0.7.1 \
+		ssh-agent-client-rs-1.1.6 \
+		ssh-cipher-0.4.0 \
+		ssh-derive-0.4.2 \
+		ssh-encoding-0.4.2 \
+		ssh-key-0.7.0 \
 		stable_deref_trait-1.2.1 \
 		static_assertions-1.1.0 \
 		strsim-0.11.1 \
@@ -578,14 +571,16 @@ CARGO_CRATES=	aead-0.5.2 \
 		subtle-2.6.1 \
 		syn-2.0.119 \
 		syn-3.0.10 \
-		sync_wrapper-1.0.2 \
+		sync_wrapper-1.0.3 \
 		synstructure-0.13.2 \
 		synstructure-0.14.0 \
-		sysinfo-0.40.4 \
-		system-configuration-0.7.0 \
+		sysinfo-0.40.5 \
+		system-configuration-0.8.0 \
 		system-configuration-sys-0.6.0 \
 		tap-1.0.1 \
+		target-lexicon-0.13.6 \
 		tempfile-3.27.0 \
+		termcolor-1.4.1 \
 		textwrap-0.16.4 \
 		thiserror-1.0.69 \
 		thiserror-2.0.21 \
@@ -597,14 +592,14 @@ CARGO_CRATES=	aead-0.5.2 \
 		time-macros-0.2.32 \
 		tinystr-0.8.5 \
 		tinyvec-1.13.3 \
-		tokio-1.54.1 \
+		tokio-1.54.2 \
 		tokio-macros-2.7.2 \
 		tokio-native-tls-0.3.1 \
 		tokio-rustls-0.26.6 \
 		tokio-util-0.7.20 \
 		toml-1.2.3+spec-1.1.0 \
 		toml_datetime-1.1.3+spec-1.1.0 \
-		toml_edit-0.25.21+spec-1.1.0 \
+		toml_edit-0.25.22+spec-1.1.0 \
 		toml_parser-1.1.7+spec-1.1.0 \
 		toml_writer-1.2.0+spec-1.1.0 \
 		totp-rs-5.7.2 \
@@ -612,11 +607,11 @@ CARGO_CRATES=	aead-0.5.2 \
 		tower-http-0.6.11 \
 		tower-layer-0.3.3 \
 		tower-service-0.3.3 \
-		tracing-0.1.44 \
-		tracing-attributes-0.1.31 \
-		tracing-core-0.1.36 \
+		tracing-0.1.45 \
+		tracing-attributes-0.1.32 \
+		tracing-core-0.1.37 \
 		tracing-log-0.2.0 \
-		tracing-subscriber-0.3.23 \
+		tracing-subscriber-0.3.24 \
 		try-lock-0.2.5 \
 		tsify-0.5.8 \
 		tsify-macros-0.5.8 \
@@ -626,17 +621,18 @@ CARGO_CRATES=	aead-0.5.2 \
 		uds_windows-1.2.1 \
 		unicase-2.10.0 \
 		unicode-ident-1.0.27 \
-		unicode-segmentation-1.13.3 \
+		unicode-segmentation-1.14.0 \
 		unicode-width-0.2.3 \
 		unicode-xid-0.2.6 \
-		uniffi-0.32.2 \
-		uniffi_bindgen-0.32.2 \
-		uniffi_core-0.32.2 \
-		uniffi_internal_macros-0.32.2 \
-		uniffi_macros-0.32.2 \
-		uniffi_meta-0.32.2 \
-		uniffi_pipeline-0.32.2 \
-		uniffi_udl-0.32.2 \
+		uniffi-0.33.0 \
+		uniffi_bindgen-0.33.0 \
+		uniffi_core-0.33.0 \
+		uniffi_internal_macros-0.33.0 \
+		uniffi_macros-0.33.0 \
+		uniffi_meta-0.33.0 \
+		uniffi_parse_rs-0.33.0 \
+		uniffi_pipeline-0.33.0 \
+		uniffi_udl-0.33.0 \
 		universal-hash-0.5.1 \
 		universal-hash-0.6.1 \
 		untrusted-0.9.0 \
@@ -649,7 +645,6 @@ CARGO_CRATES=	aead-0.5.2 \
 		valuable-0.1.1 \
 		vcpkg-0.2.15 \
 		version_check-0.9.5 \
-		walkdir-2.5.1 \
 		want-0.3.2 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
 		wasip2-1.0.4+wasi-0.2.12 \
@@ -676,14 +671,19 @@ CARGO_CRATES=	aead-0.5.2 \
 		windows-implement-0.60.2 \
 		windows-interface-0.59.3 \
 		windows-link-0.2.1 \
+		windows-link-0.100.0 \
+		windows-link-0.101.0 \
 		windows-native-keyring-store-1.1.0 \
 		windows-numerics-0.3.1 \
-		windows-registry-0.6.1 \
+		windows-registry-0.101.0 \
 		windows-result-0.4.1 \
+		windows-result-0.101.0 \
 		windows-strings-0.5.1 \
+		windows-strings-0.101.0 \
 		windows-sys-0.52.0 \
 		windows-sys-0.59.0 \
 		windows-sys-0.61.2 \
+		windows-sys-0.101.0 \
 		windows-targets-0.52.6 \
 		windows-threading-0.2.1 \
 		windows_aarch64_gnullvm-0.52.6 \
@@ -721,8 +721,8 @@ CARGO_CRATES=	aead-0.5.2 \
 		zerotrie-0.2.5 \
 		zerovec-0.11.9 \
 		zerovec-derive-0.11.7 \
-		zip-9.8.2 \
-		zlib-rs-0.6.9 \
+		zip-9.9.0 \
+		zlib-rs-0.6.10 \
 		zmij-1.0.23 \
 		zopfli-0.8.4 \
 		zstd-0.14.5 \
@@ -731,6 +731,6 @@ CARGO_CRATES=	aead-0.5.2 \
 		zvariant-5.15.1 \
 		zvariant_derive-5.15.1 \
 		zvariant_utils-4.2.0 \
-		proton-pass-common,proton-pass-derive,proton-pass-totp,proton-pass-types@git+https://github.com/protonpass/proton-pass-common.git?tag=2.4.2\#c2227153fd70dc9de5dcca1668e3565a3ea23c66 \
 		passkey,passkey-authenticator,passkey-client,passkey-crypto,passkey-transports,passkey-types,public-suffix@git+https://github.com/cquintana92/passkey-rs.git?rev=46fd3fa0df9cb24f80f43805f440489d5a4ddba1\#46fd3fa0df9cb24f80f43805f440489d5a4ddba1 \
-		ssh-agent-lib@git+https://github.com/wiktor-k/ssh-agent-lib.git?rev=3114e4ee3cbe1f3e2ea187f70b82372789da0fef\#3114e4ee3cbe1f3e2ea187f70b82372789da0fef
+		ssh-agent-lib@git+https://github.com/wiktor-k/ssh-agent-lib.git?rev=5553eaa37e4a801fddd5ad629a833326407066fd\#5553eaa37e4a801fddd5ad629a833326407066fd \
+		proton-pass-common,proton-pass-derive,proton-pass-totp,proton-pass-types@git+https://github.com/protonpass/proton-pass-common.git?tag=2.5.0\#c566d8e0efb9b7ba29f715280d1e42c22560ebcc

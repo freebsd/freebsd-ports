@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/Catalyst-Plugin-DateTime
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	p5-Catalyst-Runtime>=5.7000:www/p5-Catalyst-Runtime \
-		p5-DateTime>=0:devel/p5-DateTime
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-Catalyst-Runtime>=5.7000:www/p5-Catalyst-Runtime \
+			p5-DateTime>=0:devel/p5-DateTime
 
 USES=		perl5 tar:tgz
 USE_PERL5=	configure

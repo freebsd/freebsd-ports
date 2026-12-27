@@ -13,9 +13,8 @@ WWW=		https://metacpan.org/release/Class-DBI-FromForm
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-DBI>=0:databases/p5-Class-DBI \
-		p5-Data-FormValidator>=0:textproc/p5-Data-FormValidator
+BUILD_RUN_DEPENDS=	p5-Class-DBI>=0:databases/p5-Class-DBI \
+			p5-Data-FormValidator>=0:textproc/p5-Data-FormValidator
 
 USES=		perl5
 USE_PERL5=	configure

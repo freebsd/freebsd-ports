@@ -1,0 +1,4 @@
+python-neo-lzf provides Python bindings for the liblzf compression library.
+
+It exposes low-level compress() and decompress() functions for fast block
+compression.

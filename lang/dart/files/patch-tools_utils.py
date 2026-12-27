@@ -1,8 +1,6 @@
-Let tools/test.py run on FreeBSD (series 0023).
-FreeBSD-specific, not submitted upstream yet.
---- tools/utils.py.orig	2026-09-29 08:00:52 UTC
+--- tools/utils.py.orig	2026-12-08 08:01:08 UTC
 +++ tools/utils.py
-@@ -1001,7 +1001,7 @@ def FileDescriptorLimitIncreaser():
+@@ -1007,7 +1007,7 @@ def FileDescriptorLimitIncreaser():
      if osname == 'macos':
          return IncreasedNumberOfFileDescriptors(nofiles=10000)
  

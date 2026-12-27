@@ -1,5 +1,5 @@
 PORTNAME=	sqlalchemy
-PORTVERSION=	2.1.9
+PORTVERSION=	2.1.10
 CATEGORIES=	databases python
 MASTER_SITES=	PYPI \
 		https://github.com/sqlalchemy/sqlalchemy/releases/download/rel_${PORTVERSION:S|.|_|g}/

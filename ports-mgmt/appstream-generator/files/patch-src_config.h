@@ -1,6 +1,6 @@
---- src/config.h.orig	2026-02-10 19:57:51 UTC
+--- src/config.h.orig	2026-12-20 17:51:37 UTC
 +++ src/config.h
-@@ -44,7 +44,7 @@ inline constexpr std::array<ImageSize, 6> AllowedIconS
+@@ -46,7 +46,7 @@ inline constexpr std::array<ImageSize, 6> AllowedIconS
  /**
   * Fake package name AppStream Generator uses internally to inject additional metainfo on users' request
   */

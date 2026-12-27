@@ -89,6 +89,7 @@ share/locale/vi/LC_MESSAGES/keditbookmarks.mo
 share/locale/wa/LC_MESSAGES/keditbookmarks.mo
 share/locale/zh_CN/LC_MESSAGES/keditbookmarks.mo
 share/locale/zh_TW/LC_MESSAGES/keditbookmarks.mo
+share/man/ar/man1/kbookmarkmerger.1.gz
 share/man/ca/man1/kbookmarkmerger.1.gz
 share/man/da/man1/kbookmarkmerger.1.gz
 share/man/de/man1/kbookmarkmerger.1.gz
@@ -98,7 +99,6 @@ share/man/et/man1/kbookmarkmerger.1.gz
 share/man/fr/man1/kbookmarkmerger.1.gz
 share/man/it/man1/kbookmarkmerger.1.gz
 share/man/man1/kbookmarkmerger.1.gz
-share/man/nb/man1/kbookmarkmerger.1.gz
 share/man/nl/man1/kbookmarkmerger.1.gz
 share/man/pl/man1/kbookmarkmerger.1.gz
 share/man/pt/man1/kbookmarkmerger.1.gz

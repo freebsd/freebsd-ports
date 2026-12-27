@@ -11,10 +11,10 @@ or ':cd'.
 
 But broot needs a companion function in the shell in order to be able to change directory.
 
-When you start broot, it checks whether the 'br# shell function seems to have been installed
+When you start broot, it checks whether the 'br' shell function seems to have been installed
 (or to have been refused). If needed, and if the used shell seems compatible (supported
-shells today are bash, zsh and fish), then broot asks the permission to register this shell
-function.
+shells today are bash, zsh, fish, nushell and powershell), then broot asks the permission to
+register this shell function.
 
 If you have messed with the configuration files, you might want to have the shell function
 reinstalled.

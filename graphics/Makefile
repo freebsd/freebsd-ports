@@ -848,6 +848,7 @@
     SUBDIR += photopc
     SUBDIR += photoqt
     SUBDIR += phototonic
+    SUBDIR += php-bacon-qr-code
     SUBDIR += php-facedetect
     SUBDIR += php-geos
     SUBDIR += php-qrencode
@@ -939,6 +940,7 @@
     SUBDIR += py-colour
     SUBDIR += py-colour-science
     SUBDIR += py-contextily
+    SUBDIR += py-datashader
     SUBDIR += py-descartes
     SUBDIR += py-diplib
     SUBDIR += py-dj60-sorl-thumbnail
@@ -972,7 +974,6 @@
     SUBDIR += py-gvgen
     SUBDIR += py-h3
     SUBDIR += py-haishoku
-    SUBDIR += py-hiplot
     SUBDIR += py-hsluv
     SUBDIR += py-imagecodecs
     SUBDIR += py-imageio
@@ -1254,6 +1255,7 @@
     SUBDIR += skanpage
     SUBDIR += skia
     SUBDIR += skia124
+    SUBDIR += slang
     SUBDIR += spirv-cross
     SUBDIR += spirv-headers
     SUBDIR += spirv-tools

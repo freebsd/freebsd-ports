@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Eclipse Implementation of JAXB
 WWW=		https://github.com/eclipse-ee4j/jaxb-ri
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 USES=		java:run
 

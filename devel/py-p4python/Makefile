@@ -1,5 +1,5 @@
 PORTNAME=	p4python
-PORTVERSION=	2026.1.3027817
+PORTVERSION=	2026.2.3176729
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -8,7 +8,7 @@ MAINTAINER=	antonfb@hesiod.org
 COMMENT=	Python bindings for the Perforce API
 WWW=		https://www.perforce.com/manuals/p4python/Content/P4Python/Home-p4python.html
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS+=	${LOCALBASE}/lib/perforce/libclient.a:devel/p4api

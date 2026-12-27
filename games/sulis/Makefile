@@ -1,6 +1,6 @@
 PORTNAME=	sulis
 DISTVERSION=	1.0.0
-PORTREVISION=	18
+PORTREVISION=	19
 CATEGORIES=	games
 
 PATCH_SITES=	https://github.com/${GH_ACCOUNT}/${GH_PROJECT}/commit/
@@ -24,6 +24,9 @@ USES=		cargo dos2unix
 DOS2UNIX_REGEX=	.*\.(rs|toml|yml)
 USE_GITHUB=	yes
 GH_ACCOUNT=	Grokmoo
+
+DEPRECATED=	build fails with rust 1.100.1, no more development upstream 
+EXPIRATION_DATE=2027-03-31
 
 CARGO_BUILD_ARGS=	--workspace	# to also build the editor
 CARGO_INSTALL=		no

@@ -1,5 +1,6 @@
 bin/kmines
 share/applications/org.kde.kmines.desktop
+share/config.kcfg/kmines.kcfg
 share/icons/hicolor/128x128/apps/kmines.png
 share/icons/hicolor/16x16/apps/kmines.png
 share/icons/hicolor/22x22/apps/kmines.png

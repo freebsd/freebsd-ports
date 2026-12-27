@@ -43,7 +43,7 @@ TEST_DEPENDS=	graphviz>=0:graphics/graphviz \
 		${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}typing-extensions>=4.9:devel/py-typing-extensions@${PY_FLAVOR}
 
-USES=		magick:test python:3.11+
+USES=		magick:test python
 USE_PYTHON=	autoplist concurrent pep517 pytest
 
 NO_ARCH=	yes

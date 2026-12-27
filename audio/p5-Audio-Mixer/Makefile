@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for Sound Mixer control
 WWW=		https://metacpan.org/release/Audio-Mixer
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 USE_PERL5=	configure

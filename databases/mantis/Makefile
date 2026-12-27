@@ -1,6 +1,5 @@
 PORTNAME=	mantis
-PORTVERSION=	2.26.0
-PORTREVISION=	1
+PORTVERSION=	2.29.0
 PORTEPOCH=	1
 CATEGORIES=	databases www
 MASTER_SITES=	SF/mantisbt/mantis-stable/${PORTVERSION}
@@ -18,7 +17,7 @@ USES=		cpe php:flavors
 CPE_PRODUCT=	mantisbt
 CPE_VENDOR=	mantisbt
 USE_GITHUB=	nodefault
-USE_PHP=	fileinfo filter mbstring session xml
+USE_PHP=	fileinfo filter mbstring session tokenizer xml
 
 DATADIR=	${WWWDIR}
 NO_ARCH=	yes
@@ -61,7 +60,7 @@ ANNOUNCE_GH_TUPLE=		mantisbt-plugins:Announce:v2.4.3:announce/plugins/Announce
 COLORIZED_GH_TUPLE=		mantisbt-plugins:MantisBT-Colorized:f43dc4cc36e8851f8df1797116f904ccf5f1689d:colorized/css/themes/colorized
 CUSTOMREPORTER_GH_TUPLE=	mantisbt-plugins:CustomReporter:v2.0.0:customreporter/plugins/CustomReporter
 EMAILREP_GH_TUPLE=		mantisbt-plugins:EmailReporting:EmailReporting_0.10.1:emailrep/plugins/EmailReporting
-EVENTLOG_GH_TUPLE=		mantisbt-plugins:EventLog:74fd03cf85a32088a0206bc73bb14ddbd148aed2:eventlog/plugins/EventLog
+EVENTLOG_GH_TUPLE=		mantisbt-plugins:EventLog:2ed9ec2d72c1ae2d83eb0debff9aa248bb829be4:eventlog/plugins/EventLog
 FLTBUGLST_GH_TUPLE=		mantisbt-plugins:FilterBugList:v2.1.0:fltbuglist/plugins/FilterBugList
 GAUGE_GH_TUPLE=			mantisbt-plugins:GaugeSupport:9bd7e7dd1f496d28ee7ad2d831db3a276f996054:gauge/plugins/GaugeSupport
 JQUERYCHOSEN_GH_TUPLE=		mantisbt-plugins:JqueryChosen:dc305e987ea3693bb92d22545ba23f3fc44d04c3:jquerychosen

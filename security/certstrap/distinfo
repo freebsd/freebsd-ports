@@ -1,0 +1,5 @@
+TIMESTAMP = 1797512690
+SHA256 (go/security_certstrap/certstrap-v1.4.1/v1.4.1.mod) = 30487028b1e4378bd25655c57c1862f084014b7a270f123225ef770bdf0f0c0f
+SIZE (go/security_certstrap/certstrap-v1.4.1/v1.4.1.mod) = 504
+SHA256 (go/security_certstrap/certstrap-v1.4.1/v1.4.1.zip) = 5236e6d86e4ed69c306c520f384960836baa3ae1c333fafd0e1fcc6b23719202
+SIZE (go/security_certstrap/certstrap-v1.4.1/v1.4.1.zip) = 89547

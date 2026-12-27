@@ -1,0 +1,27 @@
+[
+  {
+    type: install,
+    message: <<EOM
+To enable Spack in your shell, add to your shell init:
+
+  # bash/zsh
+  . ${PREFIX}/libexec/spack/share/spack/setup-env.sh
+
+  # csh/tcsh
+  ${PREFIX}/libexec/spack/share/spack/setup-env.csh
+
+  # fish
+  ${PREFIX}/libexec/spack/share/spack/setup-env.fish
+
+
+Or, for a one-off session:
+  eval "$(spack load --sh)"            # after installing a package
+
+
+Site configuration may be placed in:
+
+  ${PREFIX}/etc/spack
+Docs: https://spack.readthedocs.io/
+EOM
+  }
+]

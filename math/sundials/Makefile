@@ -1,6 +1,6 @@
 PORTNAME=	sundials
 DISTVERSION=	7.9.0
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	math
 MASTER_SITES=	https://github.com/LLNL/sundials/releases/download/v${DISTVERSION}/
 
@@ -25,7 +25,7 @@ CMAKE_TESTING_ON=	SUNDIALS_TEST_UNITTESTS \
 FCFLAGS:=		${FFLAGS} # project checks that these flags are equal
 
 OPTIONS_DEFINE=		BLAS EXAMPLES KLU LAPACK MPI OPENMP SUPERLUMT
-OPTIONS_DEFAULT=	KLU LAPACK MPI OPENMP SUPERLUMT
+OPTIONS_DEFAULT=	BLAS KLU LAPACK MPI OPENMP PETSC SUPERLUMT
 # no OpenMP on armv7
 .if !exists(/usr/include/omp.h)
 OPTIONS_EXCLUDE=	OPENMP
@@ -71,14 +71,13 @@ MPI_LIB_DEPENDS=	libmpich.so:net/mpich
 OPENMP_CMAKE_BOOL=	ENABLE_OPENMP
 
 PETSC_DESC=		PETSc vectors support (also enables MPI)
+PETSC_USES=		pkgconfig
 PETSC_CMAKE_BOOL=	ENABLE_PETSC
 PETSC_CMAKE_ON=		-DPETSC_DIR=${LOCALBASE} \
 			-DPETSC_INCLUDE_DIR=${LOCALBASE}/include \
 			-DPETSC_LIBRARY_DIR=${LOCALBASE}/lib
 PETSC_LIB_DEPENDS=	libpetsc.so:science/PETSc
 PETSC_IMPLIES=		MPI
-PETSC_PREVENTS=		LAPACK  # error: Incompatible sunindextype for LAPACK; disable LAPACK and rebuild
-PETSC_BROKEN=		ERROR: PETSc not functional due to index size mismatch: SUNDIALS_INDEX_SIZE=64, but PETSc was built with 32-bit indices
 
 SUPERLUMT_DESC=		Use SuperLU_MT sparse linear solver
 SUPERLUMT_CMAKE_BOOL=	ENABLE_SUPERLUMT

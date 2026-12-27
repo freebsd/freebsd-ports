@@ -1,7 +1,7 @@
 PORTNAME=	gurk-rs
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.6.1
-PORTREVISION=	15
+PORTREVISION=	16
 CATEGORIES=	net-im
 
 MAINTAINER=	bsd@orsolic.org
@@ -17,6 +17,9 @@ LIB_DEPENDS=	libsqlcipher.so:databases/sqlcipher
 
 USES=		cargo perl5 ssl
 USE_PERL5=	build
+
+DEPRECATED=	build fails with rust 1.100.1
+EXPIRATION_DATE=2027-03-31
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	boxdot

@@ -1,0 +1,22 @@
+-- Drop the SPDX license fields and relax the setuptools requirement to match devel/py-setuptools in the ports tree.
+
+--- pyproject.toml.orig
++++ pyproject.toml
+@@ -6,8 +6,6 @@
+ authors = [
+   {name = "The Astroquery Developers"},
+ ]
+-license = "BSD-3-Clause"
+-license-files = ["LICENSE.rst"]
+ classifiers = [
+   "Intended Audience :: Science/Research",
+   "Operating System :: OS Independent",
+@@ -66,7 +64,7 @@
+ ]
+ 
+ [build-system]
+-requires = ['setuptools>=70.1',
++requires = ['setuptools>=63.1.0',
+             'setuptools_scm']
+ build-backend = 'setuptools.build_meta'
+ 

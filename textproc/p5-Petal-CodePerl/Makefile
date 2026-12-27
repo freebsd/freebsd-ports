@@ -10,10 +10,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Make Petal go faster by compiling the expressions
 WWW=		https://metacpan.org/release/Petal-CodePerl
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Petal>=0:textproc/p5-Petal \
-		p5-Parse-RecDescent>=0:devel/p5-Parse-RecDescent \
-		p5-Code-Perl>=0:devel/p5-Code-Perl
+BUILD_RUN_DEPENDS=	p5-Code-Perl>=0:devel/p5-Code-Perl \
+			p5-Parse-RecDescent>=0:devel/p5-Parse-RecDescent \
+			p5-Petal>=0:textproc/p5-Petal
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,6 +1,6 @@
 PORTNAME=	onednn
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.14.2
+DISTVERSION=	3.15
 CATEGORIES=	math # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -66,8 +66,6 @@ ARCH_LOCAL!=	/usr/bin/uname -p # because OPTIONS_SINGLE_SIMD doesn't support per
 OPTIONS_SINGLE_SIMD+=	SIMD_SSE41
 .endif
 
-CXXFLAGS:=	${CXXFLAGS:S/-O2/-O3/} # clang writes wrong binary code when -O2 optimization is used and one testcase is failing, see https://bugs.llvm.org/show_bug.cgi?id=48104
-
 .include <bsd.port.options.mk>
 
 .if ${ARCH} == powerpc64 && !defined(CPUTYPE)
@@ -84,6 +82,6 @@ do-test:
 		${SETENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} ${ALL_TARGET} && \
 		${SETENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} test
 
-# tests as of 3.13.4: 100% tests passed, 0 tests failed out of 236
+# tests as of 3.15: 100% tests passed, 0 tests failed out of 235 (on CPU)
 
 .include <bsd.port.mk>

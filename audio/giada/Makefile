@@ -1,5 +1,6 @@
 PORTNAME=	giada
-DISTVERSION=	1.6.0
+DISTVERSION=	1.6.1
+PORTREVISION=	1
 CATEGORIES=	audio
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -41,9 +42,9 @@ GH_TUPLE=	cameron314:concurrentqueue:6dd38b8:concurrentqueue/src/deps/concurrent
 		fltk:fltk:a9b1113:fltk/src/deps/fltk \
 		juce-framework:JUCE:29396c2:juce/src/deps/juce \
 		monocasual:geompp:b7ef442:geompp/src/deps/geompp \
-		monocasual:mcl-atomic-swapper:4aa864c:mclatomicswapper/src/deps/mcl-atomic-swapper \
 		monocasual:mcl-audio-buffer:de184d0:mclaudiobuffer/src/deps/mcl-audio-buffer \
 		monocasual:mcl-utils:ea5b1b5:mclutils/src/deps/mcl-utils \
+		monocasual:realtime-model:0f5cf21:realtime_model/src/deps/realtime-model \
 		monocasual:rtaudio:0f18dfd:rtaudio/src/deps/rtaudio \
 		steinbergmedia:vst3sdk:cc2adc9:vst3sdk/src/deps/vst3sdk
 USE_GNOME=	cairo gdkpixbuf glib20 gtk30 pango
@@ -52,6 +53,9 @@ USE_XORG=	ice sm x11 xcursor xext xfixes xft xinerama xpm xrender
 
 CMAKE_ON=	CMAKE_SKIP_RPATH
 
-PLIST_FILES=	bin/${PORTNAME}
+PLIST_FILES=	bin/${PORTNAME} \
+		share/applications/com.giadamusic.Giada.desktop \
+		share/icons/hicolor/scalable/apps/com.giadamusic.Giada.svg \
+		share/metainfo/com.giadamusic.Giada.metainfo.xml
 
 .include <bsd.port.mk>

@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Player for many different Amiga and PC module formats
 WWW=		https://xmp.sourceforge.net/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 LIB_DEPENDS=	libxmp.so:audio/libxmp
 

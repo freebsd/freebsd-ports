@@ -1,6 +1,5 @@
 PORTNAME=	handbrake
-DISTVERSION=	1.11.2
-PORTREVISION=	2
+DISTVERSION=	1.12.0
 CATEGORIES=	multimedia
 MASTER_SITES=	https://github.com/HandBrake/HandBrake/releases/download/${DISTVERSION}/
 MASTER_SITES+=	https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs/:contrib
@@ -22,11 +21,9 @@ LICENSE_PERMS_FDK_AAC=	dist-mirror pkg-mirror auto-accept
 
 ONLY_FOR_ARCHS=	amd64 powerpc powerpc64 powerpc64le
 
-BUILD_DEPENDS=	bash:shells/bash \
-		nasm:devel/nasm \
+BUILD_DEPENDS=	nasm:devel/nasm \
 		meson:devel/meson \
-		appstreamcli:devel/appstream \
-		git:devel/git@lite
+		appstreamcli:devel/appstream
 LIB_DEPENDS=	libdrm.so:graphics/libdrm \
 		libturbojpeg.so:graphics/libjpeg-turbo \
 		libass.so:multimedia/libass \
@@ -48,16 +45,17 @@ USES=		autoreconf:build cmake:indirect compiler:c11 cpe gmake iconv \
 CPE_PRODUCT=	ffmpeg
 CPE_VERSION=	${DISTFILES:Mffmpeg-*:C/^ffmpeg-//:C/\.tar.*//}
 
-CONTRIB_FILES=	SVT-AV1-v4.1.0.tar.gz \
-		fdk-aac-2.0.3.tar.gz \
-		ffmpeg-8.0.2.tar.bz2 \
-		libbluray-1.4.0.tar.xz \
-		libdvdnav-7.0.0.tar.bz2 \
-		libdvdread-7.0.1.tar.bz2 \
-		dav1d-1.5.3.tar.bz2 \
+CONTRIB_FILES=	SVT-AV1-4.3.1.tar.gz \
+		dav1d-1.5.5.tar.bz2 \
 		dovi_tool-libdovi-3.3.2.tar.gz \
-		x265-snapshot-20260216-13309.tar.gz \
-		zimg-snapshot-20250624.tar.gz
+		fdk-aac-2.0.3.tar.gz \
+		ffmpeg-9.1.tar.bz2 \
+		libbluray-1.5.2.tar.bz2 \
+		libdvdnav-7.0.0.tar.bz2 \
+		libdvdread-7.1.1.tar.bz2 \
+		libudfread-1.2.0.tar.xz \
+		x265_4.4.tar.gz \
+		zimg-snapshot-20250624.tar.gz \
 
 .if !defined(PACKAGE_BUILDING)
 # DVDCSS version hardcoded in contrib/libdvdread/libdvdread-5.0.0-6-gcb1ae87/src/dvd_input.c (dlopen'ed)
@@ -118,13 +116,6 @@ pre-configure:
 	cd ${DISTDIR}/${DIST_SUBDIR} && \
 	    ${INSTALL_DATA} ${CONTRIB_FILES} \
 	    ${WRKSRC}/download
-
-# x265's CMakeLists.txt adds the GCC-only `-mabi=altivec` flag on POWER, which
-# clang rejects.  Hand it to HandBrake's contrib patch machinery, which applies
-# `P??-freebsd*.patch` to the bundled x265 source at build time.
-post-patch:
-	${CP} ${FILESDIR}/P00-freebsd-x265-mabi-altivec.patch \
-	    ${WRKSRC}/contrib/x265
 
 # Some unbundled software uses a hardcoded  `lib/pkgconfig` directory for .pc
 # files. But the unbundled software built by Meson correctly places the .pc

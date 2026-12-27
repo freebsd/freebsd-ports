@@ -1,5 +1,6 @@
 PORTNAME=	riffdiff
 DISTVERSION=	3.7.0
+PORTREVISION=	1
 CATEGORIES=	textproc
 
 MAINTAINER=	yuri@FreeBSD.org

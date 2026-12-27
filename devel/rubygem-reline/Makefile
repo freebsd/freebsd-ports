@@ -1,5 +1,5 @@
 PORTNAME=	reline
-PORTVERSION=	0.7.0
+PORTVERSION=	0.8.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -12,7 +12,7 @@ LICENSE_COMB=	dual
 LICENSE_FILE_BSD2CLAUSE=${WRKSRC}/BSDL
 LICENSE_FILE_RUBY=	${WRKSRC}/COPYING
 
-RUN_DEPENDS=	rubygem-io-console>=0.5<1:devel/rubygem-io-console
+RUN_DEPENDS=	rubygem-io-console>=0.9<1:devel/rubygem-io-console
 
 USES=		gem
 

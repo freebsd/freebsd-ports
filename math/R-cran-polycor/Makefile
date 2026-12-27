@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Polychoric and Polyserial Correlations
 WWW=		https://cran.r-project.org/package=polycor
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 
 RUN_DEPENDS=	R-cran-admisc>0:math/R-cran-admisc	\
 		R-cran-mvtnorm>0:math/R-cran-mvtnorm

@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Plotting Multi-Dimensional Data
 WWW=		https://cran.r-project.org/package=plot3D
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 
 RUN_DEPENDS=	R-cran-misc3d>0:math/R-cran-misc3d
 

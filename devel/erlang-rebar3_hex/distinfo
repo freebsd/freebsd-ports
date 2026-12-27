@@ -1,3 +1,7 @@
-TIMESTAMP = 1464769024
-SHA256 (hexpm-rebar3_hex-v2.5.0_GH0.tar.gz) = f2dc6d05afb8665af4444b3f6f1c952bd652d5a60752768c14567fa9c08d66e6
-SIZE (hexpm-rebar3_hex-v2.5.0_GH0.tar.gz) = 13204
+TIMESTAMP = 1797843769
+SHA256 (erlef-rebar3_hex-v7.5.1_GH0.tar.gz) = 685ac782689c8f3e4ac570aec0c2e454453a427f4b0e60f5c17d7eee7793c9be
+SIZE (erlef-rebar3_hex-v7.5.1_GH0.tar.gz) = 87372
+SHA256 (hexpm-hex_core-v0.21.1_GH0.tar.gz) = 2c9dc1fedd98a11ba2a5faa0966e38f89053c28c68cf984505e15004c382cf09
+SIZE (hexpm-hex_core-v0.21.1_GH0.tar.gz) = 216366
+SHA256 (jelly-beam-verl-v1.1.1_GH0.tar.gz) = 1de0cd5a1dec0fd4195791db27f7bf0cef33a3a77a9662ffb0ec5e0d6eeee451
+SIZE (jelly-beam-verl-v1.1.1_GH0.tar.gz) = 15069

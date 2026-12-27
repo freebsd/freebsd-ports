@@ -1,3 +1,6 @@
+-- Restrict abstract Unix socket names to Linux/Android; add FreeBSD PID handling and stub out minidump writing.
+-- upstreamed: https://github.com/EmbarkStudios/crash-handling/pull/129
+
 --- cargo-crates/minidumper-0.10.1/src/ipc/server.rs.orig	2006-07-24 01:21:28 UTC
 +++ cargo-crates/minidumper-0.10.1/src/ipc/server.rs
 @@ -38,7 +38,7 @@ impl ClientConn {

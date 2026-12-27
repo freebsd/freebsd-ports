@@ -61,6 +61,7 @@ lib/libcantorlibs.so.28
 %%WEBENGINE%%%%QT_PLUGINDIR%%/cantor_plugins/panels/cantor_documentationpanelplugin.so
 %%QT_PLUGINDIR%%/cantor_plugins/panels/cantor_filebrowserpanelplugin.so
 %%QT_PLUGINDIR%%/cantor_plugins/panels/cantor_helppanelplugin.so
+%%QT_PLUGINDIR%%/cantor_plugins/panels/cantor_plotpanelplugin.so
 %%QT_PLUGINDIR%%/cantor_plugins/panels/cantor_tocpanelplugin.so
 %%QT_PLUGINDIR%%/cantor_plugins/panels/cantor_variablemanagerplugin.so
 %%QT_PLUGINDIR%%/kf6/parts/cantorpart.so

@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	ANARI Cross-Platform 3D Rendering Engine API
 WWW=		https://www.khronos.org/anari/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 USES=		cmake:testing python
 

@@ -1,5 +1,5 @@
 PORTNAME=	qxmpp
-DISTVERSION=	1.17.0
+DISTVERSION=	1.17.2
 CATEGORIES=	net-im
 MASTER_SITES=	KDE/unstable/${PORTNAME}
 PKGNAMESUFFIX=	-qt6
@@ -12,11 +12,10 @@ WWW=		https://invent.kde.org/libraries/qxmpp
 LICENSE=	LGPL21+
 LICENSE_FILE=	${WRKSRC}/LICENSES/LGPL-2.1-or-later.txt
 
-LIB_DEPENDS=	libomemo-c.so:security/libomemo-c \
-		libqca-qt6.so:devel/qca@qt6
+LIB_DEPENDS=	libomemo-c.so:security/libomemo-c
 
 USES=		cmake:testing compiler:c++20-lang kde:6 pathfix pkgconfig \
-		qt:6 tar:xz
+		qt:6 ssl tar:xz
 USE_LDCONFIG=	yes
 USE_QT=		base
 

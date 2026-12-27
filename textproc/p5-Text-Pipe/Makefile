@@ -12,12 +12,10 @@ WWW=		https://metacpan.org/release/Text-Pipe
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	\
-	p5-Class-Accessor-Complex>0:devel/p5-Class-Accessor-Complex \
-	p5-Class-Accessor-Constructor>0:devel/p5-Class-Accessor-Constructor \
-	p5-Sub-Name>0:devel/p5-Sub-Name \
-	p5-UNIVERSAL-require>0:devel/p5-UNIVERSAL-require
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-Class-Accessor-Complex>0:devel/p5-Class-Accessor-Complex \
+			p5-Class-Accessor-Constructor>0:devel/p5-Class-Accessor-Constructor \
+			p5-Sub-Name>0:devel/p5-Sub-Name \
+			p5-UNIVERSAL-require>0:devel/p5-UNIVERSAL-require
 
 USES=		perl5
 USE_PERL5=	configure

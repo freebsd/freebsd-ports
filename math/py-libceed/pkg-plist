@@ -11,10 +11,13 @@
 %%PYTHON_SITELIBDIR%%/libceed/include/ceed/hip.h
 %%PYTHON_SITELIBDIR%%/libceed/include/ceed/jit-source/cpu-gen/cpu-gen-basis-templates.h
 %%PYTHON_SITELIBDIR%%/libceed/include/ceed/jit-source/cpu-gen/cpu-gen-restriction-templates.h
+%%PYTHON_SITELIBDIR%%/libceed/include/ceed/jit-source/cpu-gen/cpu-gen-tensor-contract-templates-ref.h
+%%PYTHON_SITELIBDIR%%/libceed/include/ceed/jit-source/cpu-gen/cpu-gen-tensor-contract-templates-xsmm.h
 %%PYTHON_SITELIBDIR%%/libceed/include/ceed/jit-source/cpu-gen/cpu-gen-types.h
 %%PYTHON_SITELIBDIR%%/libceed/include/ceed/jit-source/cpu-gen/cpu-gen-utils.h
 %%PYTHON_SITELIBDIR%%/libceed/include/ceed/jit-source/cpu-gen/cpu-jit.h
 %%PYTHON_SITELIBDIR%%/libceed/include/ceed/jit-source/cuda/cuda-atomic-add-fallback.h
+%%PYTHON_SITELIBDIR%%/libceed/include/ceed/jit-source/cuda/cuda-cutlass-basis-nontensor.h
 %%PYTHON_SITELIBDIR%%/libceed/include/ceed/jit-source/cuda/cuda-gen-templates.h
 %%PYTHON_SITELIBDIR%%/libceed/include/ceed/jit-source/cuda/cuda-jit.h
 %%PYTHON_SITELIBDIR%%/libceed/include/ceed/jit-source/cuda/cuda-ref-basis-nontensor-templates.h

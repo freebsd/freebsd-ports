@@ -26,6 +26,7 @@ include/libktorrent/dht/key.h
 include/libktorrent/dht/node.h
 include/libktorrent/dht/nodelookup.h
 include/libktorrent/dht/pack.h
+include/libktorrent/dht/packednodecontainer.h
 include/libktorrent/dht/pingreq.h
 include/libktorrent/dht/pingrsp.h
 include/libktorrent/dht/rpccall.h
@@ -151,6 +152,7 @@ include/libktorrent/util/circularbuffer.h
 include/libktorrent/util/compressfilejob.h
 include/libktorrent/util/constants.h
 include/libktorrent/util/decompressfilejob.h
+include/libktorrent/util/endian.h
 include/libktorrent/util/error.h
 include/libktorrent/util/extractfilejob.h
 include/libktorrent/util/file.h
@@ -167,7 +169,6 @@ include/libktorrent/util/signalcatcher.h
 include/libktorrent/util/timer.h
 include/libktorrent/util/urlencoder.h
 include/libktorrent/util/waitjob.h
-include/libktorrent/util/win32.h
 include/libktorrent/utp/connection.h
 include/libktorrent/utp/delaywindow.h
 include/libktorrent/utp/localwindow.h

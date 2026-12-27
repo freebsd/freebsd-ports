@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Async-Interrupt
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	p5-Canary-Stability>=0:devel/p5-Canary-Stability \
-		${RUN_DEPENDS}
-RUN_DEPENDS=	p5-common-sense>=0:devel/p5-common-sense
+BUILD_RUN_DEPENDS=	p5-common-sense>=0:devel/p5-common-sense
+BUILD_DEPENDS=		p5-Canary-Stability>=0:devel/p5-Canary-Stability
 
 USES=		perl5
 USE_PERL5=	configure

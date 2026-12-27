@@ -1,5 +1,5 @@
 PORTNAME=	ta-lib
-DISTVERSION=	0.8.3
+DISTVERSION=	0.8.4
 DISTVERSIONSUFFIX=	-src
 CATEGORIES=	devel finance
 MASTER_SITES=	https://github.com/TA-Lib/ta-lib/releases/download/v${DISTVERSION}/

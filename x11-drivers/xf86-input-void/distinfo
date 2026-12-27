@@ -1,3 +1,3 @@
-TIMESTAMP = 1782932710
-SHA256 (xorg/driver/xf86-input-void-1.4.2.tar.xz) = a211d8e21ce0e2ed8af5b8a2e8d4409d70c9c7e5ee528f5e6002ad279bf07885
-SIZE (xorg/driver/xf86-input-void-1.4.2.tar.xz) = 257888
+TIMESTAMP = 1797169028
+SHA256 (xorg/driver/xf86-input-void-1.4.3.tar.xz) = 5ca366c3853e45a19753a0a6c2cc043e7d44771588a992e2d74d0181c7901670
+SIZE (xorg/driver/xf86-input-void-1.4.3.tar.xz) = 271648

@@ -1,0 +1,26 @@
+--- Makefile.orig	2026-04-08 19:21:06 UTC
++++ Makefile
+@@ -12,6 +12,7 @@ RANLIB = ranlib
+ DOCPREFIX = ${PREFIX}/share/doc/${NAME}
+ 
+ RANLIB = ranlib
++STRIP = strip
+ 
+ # use system flags.
+ SFEED_CFLAGS = ${CFLAGS}
+@@ -109,6 +110,7 @@ ${OBJ}: ${HDR}
+ 
+ .o:
+ 	${CC} -o $@ $< ${LIB} ${SFEED_LDFLAGS}
++	${STRIP} $@
+ 
+ .c.o:
+ 	${CC} -o $@ -c $< ${SFEED_CFLAGS} ${SFEED_CPPFLAGS}
+@@ -118,6 +120,7 @@ sfeed_curses: ${LIB} sfeed_curses.o
+ 
+ sfeed_curses: ${LIB} sfeed_curses.o
+ 	${CC} -o $@ sfeed_curses.o ${LIB} ${SFEED_CURSES_LDFLAGS}
++	${STRIP} $@
+ 
+ ${LIBUTIL}: ${LIBUTILOBJ}
+ 	${AR} -rc $@ $?

@@ -1,5 +1,5 @@
 PORTNAME=	fastest_pkg
-PORTVERSION=	0.2.3
+PORTVERSION=	0.2.4
 DISTVERSIONPREFIX=	v
 CATEGORIES=	ports-mgmt python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -8,7 +8,8 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Script to find the fastest pkg mirror
 WWW=		https://github.com/ehaupt/fastest_pkg
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}

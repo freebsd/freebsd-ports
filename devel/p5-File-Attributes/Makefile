@@ -9,11 +9,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Manipulate file metadata in Perl
 WWW=		https://metacpan.org/release/File-Attributes
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-YAML>=0:textproc/p5-YAML \
-		p5-Directory-Scratch>=0:devel/p5-Directory-Scratch \
-		p5-Best>=0:devel/p5-Best \
-		p5-YAML-Syck>0:textproc/p5-YAML-Syck
+BUILD_RUN_DEPENDS=	p5-Best>=0:devel/p5-Best \
+			p5-Directory-Scratch>=0:devel/p5-Directory-Scratch \
+			p5-YAML-Syck>0:textproc/p5-YAML-Syck \
+			p5-YAML>=0:textproc/p5-YAML
 
 USES=		perl5
 USE_PERL5=	configure

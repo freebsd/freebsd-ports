@@ -10,8 +10,7 @@ WWW=		https://metacpan.org/release/Exception-Class-TryCatch
 
 LICENSE=	APACHE20
 
-BUILD_DEPENDS+=	p5-Exception-Class>=0:devel/p5-Exception-Class
-RUN_DEPENDS+=	p5-Exception-Class>=0:devel/p5-Exception-Class
+BUILD_RUN_DEPENDS+=	p5-Exception-Class>=0:devel/p5-Exception-Class
 
 NO_ARCH=	yes
 USES=		perl5

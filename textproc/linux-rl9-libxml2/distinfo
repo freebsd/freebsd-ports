@@ -1,8 +1,10 @@
-TIMESTAMP = 1794958371
+TIMESTAMP = 1796070395
 SHA256 (rocky/l/libxml2-2.9.13-18.el9_9.1.aarch64.rpm) = ae0d6250704c89e6d019c8673bf8e1a5782eb8131032b07c3a50ab6958783706
 SIZE (rocky/l/libxml2-2.9.13-18.el9_9.1.aarch64.rpm) = 746923
 SHA256 (rocky/l/libxml2-2.9.13-18.el9_9.1.i686.rpm) = 898a3c3f5f102ab5c7312143eeb430cf782f0d4d2e2871bdfdda5ebc84f26c75
 SIZE (rocky/l/libxml2-2.9.13-18.el9_9.1.i686.rpm) = 803189
+SHA256 (rocky/l/libxml2-2.9.13-18.el9_9.1.ppc64le.rpm) = 8a5043b8004e1e99ac647ba47551067884cd35290bdd671e1b71a7479c19a98c
+SIZE (rocky/l/libxml2-2.9.13-18.el9_9.1.ppc64le.rpm) = 842462
 SHA256 (rocky/l/libxml2-2.9.13-18.el9_9.1.x86_64.rpm) = 9c209f2eda3ddbf73cbff68d2fa7bd0f873ac3dee2594dc1ccb1bc6a9558a339
 SIZE (rocky/l/libxml2-2.9.13-18.el9_9.1.x86_64.rpm) = 764894
 SHA256 (rocky/l/libxml2-2.9.13-18.el9_9.1.src.rpm) = 50ce4de52e77a7e6afae4a9e9cfec6e1c329c831581bb3cc9eb9232db196373e

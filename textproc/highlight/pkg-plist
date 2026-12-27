@@ -2,7 +2,7 @@ bin/highlight
 %%GUI%%bin/highlight-gui
 @sample %%ETCDIR%%/filetypes.conf.sample
 @sample %%ETCDIR%%/lsp.conf.sample
-%%GUI%%share/applications/highlight.desktop
+%%GUI%%share/applications/io.gitlab.saalen.highlight.desktop
 share/bash-completion/completions/highlight
 share/fish/vendor_completions.d/highlight.fish
 %%GUI%%share/icons/hicolor/256x256/apps/highlight.png

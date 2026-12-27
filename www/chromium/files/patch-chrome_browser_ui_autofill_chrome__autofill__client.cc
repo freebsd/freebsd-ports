@@ -1,6 +1,6 @@
---- chrome/browser/ui/autofill/chrome_autofill_client.cc.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/ui/autofill/chrome_autofill_client.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/autofill/chrome_autofill_client.cc
-@@ -343,7 +343,7 @@ void ChromeAutofillClient::AtMemoryCopyPasteObserver::
+@@ -361,7 +361,7 @@ void ChromeAutofillClient::AtMemoryCopyPasteObserver::
                                             ->GetPrimaryMainFrame()
                                             ->GetPageUkmSourceId())) {
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -9,7 +9,7 @@
      client_->ShowAutofillAtMemoryPromo();
  #endif
    }
-@@ -395,7 +395,7 @@ void ChromeAutofillClient::AtMemoryCopyPasteObserver::
+@@ -413,7 +413,7 @@ void ChromeAutofillClient::AtMemoryCopyPasteObserver::
  }
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \

@@ -1,4 +1,5 @@
 bin/parla
+bin/parla-cli
 share/applications/io.github.trufae.Parla.desktop
 share/dbus-1/services/io.github.trufae.Parla.service
 share/icons/hicolor/scalable/apps/io.github.trufae.Parla.svg

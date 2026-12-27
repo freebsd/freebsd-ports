@@ -35,8 +35,10 @@ share/icons/hicolor/scalable/apps/org.xfce.ristretto.svg
 %%NLS%%share/locale/is/LC_MESSAGES/ristretto.mo
 %%NLS%%share/locale/it/LC_MESSAGES/ristretto.mo
 %%NLS%%share/locale/ja/LC_MESSAGES/ristretto.mo
+%%NLS%%share/locale/ka/LC_MESSAGES/ristretto.mo
 %%NLS%%share/locale/kk/LC_MESSAGES/ristretto.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/ristretto.mo
+%%NLS%%share/locale/lo/LC_MESSAGES/ristretto.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/ristretto.mo
 %%NLS%%share/locale/lv/LC_MESSAGES/ristretto.mo
 %%NLS%%share/locale/ms/LC_MESSAGES/ristretto.mo

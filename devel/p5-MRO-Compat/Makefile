@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/MRO-Compat
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-C3>=0.19:devel/p5-Class-C3
+BUILD_RUN_DEPENDS=	p5-Class-C3>=0.19:devel/p5-Class-C3
 
 USES=		perl5
 USE_PERL5=	configure

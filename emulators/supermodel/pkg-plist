@@ -1,5 +1,6 @@
 bin/supermodel
 @sample %%ETCDIR%%/Games.xml.sample
 @sample %%ETCDIR%%/Music.xml.sample
+@dir %%ETCDIR%%/Overlays
 %%DATADIR%%/p1crosshair.bmp
 %%DATADIR%%/p2crosshair.bmp

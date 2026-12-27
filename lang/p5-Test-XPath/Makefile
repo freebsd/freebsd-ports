@@ -18,7 +18,7 @@ USE_PERL5=	configure
 
 OPTIONS_DEFINE=	CSS
 
-CSS_DESC=	Include CSS selectors
-CSS_RUN_DEPENDS=p5-HTML-Selector-XPath>=0.06:www/p5-HTML-Selector-XPath
+CSS_DESC=		Include CSS selectors
+CSS_RUN_DEPENDS=	p5-HTML-Selector-XPath>=0.06:www/p5-HTML-Selector-XPath
 
 .include <bsd.port.mk>

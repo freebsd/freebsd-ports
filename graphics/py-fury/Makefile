@@ -1,5 +1,5 @@
 PORTNAME=	fury
-DISTVERSION=	2.1.0
+DISTVERSION=	2.2.0
 CATEGORIES=	graphics
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -19,7 +19,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}aiohttp>0:www/py-aiohttp@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}numpy>=2.0,1:math/py-numpy@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}packaging>=23.0:devel/py-packaging@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pillow>=10.4.0:graphics/py-pillow@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}polyxios>=0.2.0:graphics/py-polyxios@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}polyxios>=0.5.1:graphics/py-polyxios@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pygfx>=0.16.0:graphics/py-pygfx@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}scipy>=1.13.0:science/py-scipy@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}matplotlib>=3.9.0:math/py-matplotlib@${PY_FLAVOR}
@@ -35,6 +35,6 @@ TEST_ARGS=	--disable-plugin-autoload -p no:cacheprovider \
 
 NO_ARCH=	yes
 
-# tests as of 2.1.0: 263 passed, 9 skipped, 1 deselected, 1 warning in 5.23s
+# tests as of 2.2.0: 347 passed, 9 skipped, 1 warning in 26.07s
 
 .include <bsd.port.mk>

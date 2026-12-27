@@ -1,31 +1,33 @@
+bin/akonadimcpprotocol
 bin/kmail_antivir.sh
 bin/kmail_clamav.sh
 bin/kmail_fprot.sh
 bin/kmail_sav.sh
+etc/xdg/autostart/org.kde.akonadimcpprotocol.desktop
 etc/xdg/kmail.antispamrc
 etc/xdg/kmail.antivirusrc
 lib/libKPim6AutoGenerateText.so.6
-lib/libKPim6AutoGenerateText.so.%%KDE_PIM_SHLIB_VER%%
+lib/libKPim6AutoGenerateText.so.%%KDE_PIM_SHLIB_VERSION%%
 lib/libakonadidatasetools.so.6
-lib/libakonadidatasetools.so.%%KDE_PIM_SHLIB_VER%%
+lib/libakonadidatasetools.so.%%KDE_PIM_SHLIB_VERSION%%
 lib/libdkimverifyconfigure.so.6
-lib/libdkimverifyconfigure.so.%%KDE_PIM_SHLIB_VER%%
+lib/libdkimverifyconfigure.so.%%KDE_PIM_SHLIB_VERSION%%
 lib/libexpireaccounttrashfolderconfig.so.6
-lib/libexpireaccounttrashfolderconfig.so.%%KDE_PIM_SHLIB_VER%%
+lib/libexpireaccounttrashfolderconfig.so.%%KDE_PIM_SHLIB_VERSION%%
 lib/libfolderconfiguresettings.so.6
-lib/libfolderconfiguresettings.so.%%KDE_PIM_SHLIB_VER%%
+lib/libfolderconfiguresettings.so.%%KDE_PIM_SHLIB_VERSION%%
 lib/libkaddressbookmergelibprivate.so.6
-lib/libkaddressbookmergelibprivate.so.%%KDE_PIM_SHLIB_VER%%
+lib/libkaddressbookmergelibprivate.so.%%KDE_PIM_SHLIB_VERSION%%
 lib/libkmailconfirmbeforedeleting.so.6
-lib/libkmailconfirmbeforedeleting.so.%%KDE_PIM_SHLIB_VER%%
+lib/libkmailconfirmbeforedeleting.so.%%KDE_PIM_SHLIB_VERSION%%
 lib/libkmailmarkdown.so.6
-lib/libkmailmarkdown.so.%%KDE_PIM_SHLIB_VER%%
+lib/libkmailmarkdown.so.%%KDE_PIM_SHLIB_VERSION%%
 lib/libkmailquicktextpluginprivate.so.6
-lib/libkmailquicktextpluginprivate.so.%%KDE_PIM_SHLIB_VER%%
+lib/libkmailquicktextpluginprivate.so.%%KDE_PIM_SHLIB_VERSION%%
 lib/libopenurlwithconfigure.so.6
-lib/libopenurlwithconfigure.so.%%KDE_PIM_SHLIB_VER%%
+lib/libopenurlwithconfigure.so.%%KDE_PIM_SHLIB_VERSION%%
 lib/libshorturlpluginprivate.so.6
-lib/libshorturlpluginprivate.so.%%KDE_PIM_SHLIB_VER%%
+lib/libshorturlpluginprivate.so.%%KDE_PIM_SHLIB_VERSION%%
 %%QT_PLUGINDIR%%/autogeneratetext/toolplugins/kaichat_addressbookplugin.so
 %%QT_PLUGINDIR%%/autogeneratetext/toolplugins/kaichat_calendarplugin.so
 %%QT_PLUGINDIR%%/pim6/akonadi/emailaddressselectionldapdialogplugin.so
@@ -44,6 +46,7 @@ lib/libshorturlpluginprivate.so.%%KDE_PIM_SHLIB_VER%%
 %%QT_PLUGINDIR%%/pim6/kaddressbook/mainview/kaddressbook_searchduplicatesplugin.so
 %%QT_PLUGINDIR%%/pim6/kaddressbook/mainview/kaddressbook_sendmailplugin.so
 %%QT_PLUGINDIR%%/pim6/kaddressbook/mainview/kaddressbook_sendvcardsplugin.so
+%%QT_PLUGINDIR%%/pim6/kcms/akonadimcpserver/kcm_akonadi_mcp_protocol.so
 %%QT_PLUGINDIR%%/pim6/kcms/kleopatra/kcm_kmail_gnupgsystem.so
 %%QT_PLUGINDIR%%/pim6/kmail/mainview/kmail_akonadidatabasetoolplugin.so
 %%QT_PLUGINDIR%%/pim6/kmail/mainview/kmail_antispamplugin.so
@@ -75,7 +78,6 @@ lib/libshorturlpluginprivate.so.%%KDE_PIM_SHLIB_VER%%
 %%QT_PLUGINDIR%%/pim6/mailtransport/mailtransport_sendplugin.so
 %%QT_PLUGINDIR%%/pim6/mailtransportactivities/kmailtransportactivitiesplugin.so
 %%QT_PLUGINDIR%%/pim6/messageviewer/bodypartformatter/messageviewer_bodypartformatter_application_gnupgwks.so
-%%QT_PLUGINDIR%%/pim6/messageviewer/bodypartformatter/messageviewer_bodypartformatter_application_mstnef.so
 %%QT_PLUGINDIR%%/pim6/messageviewer/bodypartformatter/messageviewer_bodypartformatter_pkpass.so
 %%QT_PLUGINDIR%%/pim6/messageviewer/bodypartformatter/messageviewer_bodypartformatter_semantic.so
 %%QT_PLUGINDIR%%/pim6/messageviewer/bodypartformatter/messageviewer_bodypartformatter_text_calendar.so
@@ -107,11 +109,15 @@ lib/libshorturlpluginprivate.so.%%KDE_PIM_SHLIB_VER%%
 %%QT_PLUGINDIR%%/pim6/templateparser/templateparseraddressrequesterplugin.so
 %%QT_PLUGINDIR%%/pim6/webengineviewer/urlinterceptor/webengineviewer_donottrackplugin.so
 %%QT_PLUGINDIR%%/plasmacalendarplugins/pimevents.so
-%%QT_PLUGINDIR%%/plasmacalendarplugins/pimevents/PimEventsConfig.qml
-%%QT_QMLDIR%%/org/kde/plasma/PimCalendars/libpimcalendarsplugin.so
-%%QT_QMLDIR%%/org/kde/plasma/PimCalendars/qmldir
+%%QT_QMLDIR%%/org/kde/CalendarEventsPlugin/PimEventsConfig.qml
+%%QT_QMLDIR%%/org/kde/CalendarEventsPlugin/kde-qmlmodule.version
+%%QT_QMLDIR%%/org/kde/CalendarEventsPlugin/libpimcalendarsplugin.so
+%%QT_QMLDIR%%/org/kde/CalendarEventsPlugin/pimcalendarsplugin.qmltypes
+%%QT_QMLDIR%%/org/kde/CalendarEventsPlugin/qmldir
+share/knotifications6/akonadimcpprotocol.notifyrc
 share/locale/af/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/af/LC_MESSAGES/korganizer_plugins.mo
+share/locale/ar/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/ar/LC_MESSAGES/cryptopageplugin.mo
 share/locale/ar/LC_MESSAGES/customtoolsplugin.mo
 share/locale/ar/LC_MESSAGES/importwizard_plugins.mo
@@ -130,7 +136,6 @@ share/locale/ar/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/ar/LC_MESSAGES/korganizer_plugins.mo
 share/locale/ar/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/ar/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/ar/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/ar/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/ar/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/ar/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -155,7 +160,6 @@ share/locale/ast/LC_MESSAGES/kmail_plugins.mo
 share/locale/ast/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/ast/LC_MESSAGES/korganizer_plugins.mo
 share/locale/ast/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/ast/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/ast/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/ast/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/ast/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -180,7 +184,6 @@ share/locale/az/LC_MESSAGES/kmail_plugins.mo
 share/locale/az/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/az/LC_MESSAGES/korganizer_plugins.mo
 share/locale/az/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/az/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/az/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/az/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/az/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -194,6 +197,7 @@ share/locale/be/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/be/LC_MESSAGES/korganizer_plugins.mo
 share/locale/be/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
 share/locale/be/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
+share/locale/bg/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/bg/LC_MESSAGES/cryptopageplugin.mo
 share/locale/bg/LC_MESSAGES/customtoolsplugin.mo
 share/locale/bg/LC_MESSAGES/importwizard_plugins.mo
@@ -212,7 +216,6 @@ share/locale/bg/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/bg/LC_MESSAGES/korganizer_plugins.mo
 share/locale/bg/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/bg/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/bg/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/bg/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/bg/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/bg/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -230,9 +233,9 @@ share/locale/br/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
 share/locale/bs/LC_MESSAGES/cryptopageplugin.mo
 share/locale/bs/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/bs/LC_MESSAGES/korganizer_plugins.mo
-share/locale/bs/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/bs/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
 share/locale/bs/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
+share/locale/ca/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/ca/LC_MESSAGES/cryptopageplugin.mo
 share/locale/ca/LC_MESSAGES/customtoolsplugin.mo
 share/locale/ca/LC_MESSAGES/importwizard_plugins.mo
@@ -251,7 +254,6 @@ share/locale/ca/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/ca/LC_MESSAGES/korganizer_plugins.mo
 share/locale/ca/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/ca/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/ca/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/ca/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/ca/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/ca/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -261,6 +263,7 @@ share/locale/ca/LC_MESSAGES/messageviewerheaderplugins.mo
 share/locale/ca/LC_MESSAGES/messageviewerplugins.mo
 share/locale/ca/LC_MESSAGES/sieveeditor_plugins.mo
 share/locale/ca/LC_MESSAGES/webengineurlinterceptor.mo
+share/locale/ca@valencia/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/ca@valencia/LC_MESSAGES/cryptopageplugin.mo
 share/locale/ca@valencia/LC_MESSAGES/customtoolsplugin.mo
 share/locale/ca@valencia/LC_MESSAGES/importwizard_plugins.mo
@@ -279,7 +282,6 @@ share/locale/ca@valencia/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/ca@valencia/LC_MESSAGES/korganizer_plugins.mo
 share/locale/ca@valencia/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/ca@valencia/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/ca@valencia/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/ca@valencia/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/ca@valencia/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/ca@valencia/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -307,7 +309,6 @@ share/locale/cs/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/cs/LC_MESSAGES/korganizer_plugins.mo
 share/locale/cs/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/cs/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/cs/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/cs/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/cs/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/cs/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -334,7 +335,6 @@ share/locale/da/LC_MESSAGES/kmail_plugins.mo
 share/locale/da/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/da/LC_MESSAGES/korganizer_plugins.mo
 share/locale/da/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/da/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/da/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/da/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/da/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -344,6 +344,7 @@ share/locale/da/LC_MESSAGES/messageviewerheaderplugins.mo
 share/locale/da/LC_MESSAGES/messageviewerplugins.mo
 share/locale/da/LC_MESSAGES/sieveeditor_plugins.mo
 share/locale/da/LC_MESSAGES/webengineurlinterceptor.mo
+share/locale/de/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/de/LC_MESSAGES/cryptopageplugin.mo
 share/locale/de/LC_MESSAGES/customtoolsplugin.mo
 share/locale/de/LC_MESSAGES/importwizard_plugins.mo
@@ -362,7 +363,6 @@ share/locale/de/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/de/LC_MESSAGES/korganizer_plugins.mo
 share/locale/de/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/de/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/de/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/de/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/de/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/de/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -375,7 +375,6 @@ share/locale/de/LC_MESSAGES/webengineurlinterceptor.mo
 share/locale/el/LC_MESSAGES/cryptopageplugin.mo
 share/locale/el/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/el/LC_MESSAGES/korganizer_plugins.mo
-share/locale/el/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/el/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
 share/locale/el/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
 share/locale/en_GB/LC_MESSAGES/cryptopageplugin.mo
@@ -393,7 +392,6 @@ share/locale/en_GB/LC_MESSAGES/kmail_plugins.mo
 share/locale/en_GB/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/en_GB/LC_MESSAGES/korganizer_plugins.mo
 share/locale/en_GB/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/en_GB/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/en_GB/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/en_GB/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/en_GB/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -418,7 +416,6 @@ share/locale/eo/LC_MESSAGES/kmail_plugins.mo
 share/locale/eo/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/eo/LC_MESSAGES/korganizer_plugins.mo
 share/locale/eo/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/eo/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/eo/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/eo/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/eo/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -428,6 +425,7 @@ share/locale/eo/LC_MESSAGES/messageviewerheaderplugins.mo
 share/locale/eo/LC_MESSAGES/messageviewerplugins.mo
 share/locale/eo/LC_MESSAGES/sieveeditor_plugins.mo
 share/locale/eo/LC_MESSAGES/webengineurlinterceptor.mo
+share/locale/es/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/es/LC_MESSAGES/cryptopageplugin.mo
 share/locale/es/LC_MESSAGES/customtoolsplugin.mo
 share/locale/es/LC_MESSAGES/importwizard_plugins.mo
@@ -446,7 +444,6 @@ share/locale/es/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/es/LC_MESSAGES/korganizer_plugins.mo
 share/locale/es/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/es/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/es/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/es/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/es/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/es/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -470,7 +467,6 @@ share/locale/et/LC_MESSAGES/kmail_plugins.mo
 share/locale/et/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/et/LC_MESSAGES/korganizer_plugins.mo
 share/locale/et/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/et/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/et/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/et/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/et/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -498,7 +494,6 @@ share/locale/eu/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/eu/LC_MESSAGES/korganizer_plugins.mo
 share/locale/eu/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/eu/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/eu/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/eu/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/eu/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/eu/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -530,7 +525,6 @@ share/locale/fi/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/fi/LC_MESSAGES/korganizer_plugins.mo
 share/locale/fi/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/fi/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/fi/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/fi/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/fi/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/fi/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -540,6 +534,7 @@ share/locale/fi/LC_MESSAGES/messageviewerheaderplugins.mo
 share/locale/fi/LC_MESSAGES/messageviewerplugins.mo
 share/locale/fi/LC_MESSAGES/sieveeditor_plugins.mo
 share/locale/fi/LC_MESSAGES/webengineurlinterceptor.mo
+share/locale/fr/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/fr/LC_MESSAGES/cryptopageplugin.mo
 share/locale/fr/LC_MESSAGES/customtoolsplugin.mo
 share/locale/fr/LC_MESSAGES/importwizard_plugins.mo
@@ -558,7 +553,6 @@ share/locale/fr/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/fr/LC_MESSAGES/korganizer_plugins.mo
 share/locale/fr/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/fr/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/fr/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/fr/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/fr/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/fr/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -590,7 +584,6 @@ share/locale/ga/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/ga/LC_MESSAGES/korganizer_plugins.mo
 share/locale/ga/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/ga/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/ga/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/ga/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/ga/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/ga/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -616,7 +609,6 @@ share/locale/gl/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/gl/LC_MESSAGES/korganizer_plugins.mo
 share/locale/gl/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/gl/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/gl/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/gl/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/gl/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/gl/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -626,6 +618,7 @@ share/locale/gl/LC_MESSAGES/messageviewerheaderplugins.mo
 share/locale/gl/LC_MESSAGES/messageviewerplugins.mo
 share/locale/gl/LC_MESSAGES/sieveeditor_plugins.mo
 share/locale/gl/LC_MESSAGES/webengineurlinterceptor.mo
+share/locale/he/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/he/LC_MESSAGES/cryptopageplugin.mo
 share/locale/he/LC_MESSAGES/customtoolsplugin.mo
 share/locale/he/LC_MESSAGES/importwizard_plugins.mo
@@ -644,7 +637,6 @@ share/locale/he/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/he/LC_MESSAGES/korganizer_plugins.mo
 share/locale/he/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/he/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/he/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/he/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/he/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/he/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -669,7 +661,6 @@ share/locale/hi/LC_MESSAGES/kmail_plugins.mo
 share/locale/hi/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/hi/LC_MESSAGES/korganizer_plugins.mo
 share/locale/hi/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/hi/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/hi/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/hi/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/hi/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -690,11 +681,11 @@ share/locale/hu/LC_MESSAGES/customtoolsplugin.mo
 share/locale/hu/LC_MESSAGES/importwizard_plugins.mo
 share/locale/hu/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/hu/LC_MESSAGES/korganizer_plugins.mo
-share/locale/hu/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/hu/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/hu/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
 share/locale/hu/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
 share/locale/hu/LC_MESSAGES/webengineurlinterceptor.mo
+share/locale/ia/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/ia/LC_MESSAGES/cryptopageplugin.mo
 share/locale/ia/LC_MESSAGES/customtoolsplugin.mo
 share/locale/ia/LC_MESSAGES/importwizard_plugins.mo
@@ -713,7 +704,6 @@ share/locale/ia/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/ia/LC_MESSAGES/korganizer_plugins.mo
 share/locale/ia/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/ia/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/ia/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/ia/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/ia/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/ia/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -727,6 +717,7 @@ share/locale/is/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/is/LC_MESSAGES/korganizer_plugins.mo
 share/locale/is/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
 share/locale/is/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
+share/locale/it/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/it/LC_MESSAGES/cryptopageplugin.mo
 share/locale/it/LC_MESSAGES/customtoolsplugin.mo
 share/locale/it/LC_MESSAGES/importwizard_plugins.mo
@@ -745,7 +736,6 @@ share/locale/it/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/it/LC_MESSAGES/korganizer_plugins.mo
 share/locale/it/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/it/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/it/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/it/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/it/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/it/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -770,7 +760,6 @@ share/locale/ja/LC_MESSAGES/kmail_plugins.mo
 share/locale/ja/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/ja/LC_MESSAGES/korganizer_plugins.mo
 share/locale/ja/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/ja/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/ja/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/ja/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/ja/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -780,6 +769,7 @@ share/locale/ja/LC_MESSAGES/messageviewerheaderplugins.mo
 share/locale/ja/LC_MESSAGES/messageviewerplugins.mo
 share/locale/ja/LC_MESSAGES/sieveeditor_plugins.mo
 share/locale/ja/LC_MESSAGES/webengineurlinterceptor.mo
+share/locale/ka/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/ka/LC_MESSAGES/cryptopageplugin.mo
 share/locale/ka/LC_MESSAGES/customtoolsplugin.mo
 share/locale/ka/LC_MESSAGES/importwizard_plugins.mo
@@ -798,7 +788,6 @@ share/locale/ka/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/ka/LC_MESSAGES/korganizer_plugins.mo
 share/locale/ka/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/ka/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/ka/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/ka/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/ka/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/ka/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -811,7 +800,6 @@ share/locale/ka/LC_MESSAGES/webengineurlinterceptor.mo
 share/locale/kk/LC_MESSAGES/cryptopageplugin.mo
 share/locale/kk/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/kk/LC_MESSAGES/korganizer_plugins.mo
-share/locale/kk/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/kk/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
 share/locale/kk/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
 share/locale/km/LC_MESSAGES/cryptopageplugin.mo
@@ -837,7 +825,6 @@ share/locale/ko/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/ko/LC_MESSAGES/korganizer_plugins.mo
 share/locale/ko/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/ko/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/ko/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/ko/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/ko/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/ko/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -865,7 +852,6 @@ share/locale/lt/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/lt/LC_MESSAGES/korganizer_plugins.mo
 share/locale/lt/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/lt/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/lt/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/lt/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/lt/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/lt/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -889,7 +875,6 @@ share/locale/mk/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
 share/locale/mr/LC_MESSAGES/cryptopageplugin.mo
 share/locale/mr/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/mr/LC_MESSAGES/korganizer_plugins.mo
-share/locale/mr/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/mr/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
 share/locale/mr/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
 share/locale/ms/LC_MESSAGES/kaddressbook_importexportplugins.mo
@@ -899,19 +884,18 @@ share/locale/ms/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
 share/locale/nb/LC_MESSAGES/cryptopageplugin.mo
 share/locale/nb/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/nb/LC_MESSAGES/korganizer_plugins.mo
-share/locale/nb/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/nb/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
 share/locale/nb/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
 share/locale/nds/LC_MESSAGES/cryptopageplugin.mo
 share/locale/nds/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/nds/LC_MESSAGES/korganizer_plugins.mo
-share/locale/nds/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/nds/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
 share/locale/nds/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
 share/locale/ne/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/ne/LC_MESSAGES/korganizer_plugins.mo
 share/locale/ne/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
 share/locale/ne/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
+share/locale/nl/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/nl/LC_MESSAGES/cryptopageplugin.mo
 share/locale/nl/LC_MESSAGES/customtoolsplugin.mo
 share/locale/nl/LC_MESSAGES/importwizard_plugins.mo
@@ -930,7 +914,6 @@ share/locale/nl/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/nl/LC_MESSAGES/korganizer_plugins.mo
 share/locale/nl/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/nl/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/nl/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/nl/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/nl/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/nl/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -968,7 +951,6 @@ share/locale/pl/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/pl/LC_MESSAGES/korganizer_plugins.mo
 share/locale/pl/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/pl/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/pl/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/pl/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/pl/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/pl/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -993,7 +975,6 @@ share/locale/pt/LC_MESSAGES/kmail_plugins.mo
 share/locale/pt/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/pt/LC_MESSAGES/korganizer_plugins.mo
 share/locale/pt/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/pt/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/pt/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/pt/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/pt/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1003,6 +984,7 @@ share/locale/pt/LC_MESSAGES/messageviewerheaderplugins.mo
 share/locale/pt/LC_MESSAGES/messageviewerplugins.mo
 share/locale/pt/LC_MESSAGES/sieveeditor_plugins.mo
 share/locale/pt/LC_MESSAGES/webengineurlinterceptor.mo
+share/locale/pt_BR/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/pt_BR/LC_MESSAGES/cryptopageplugin.mo
 share/locale/pt_BR/LC_MESSAGES/customtoolsplugin.mo
 share/locale/pt_BR/LC_MESSAGES/importwizard_plugins.mo
@@ -1021,7 +1003,6 @@ share/locale/pt_BR/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/pt_BR/LC_MESSAGES/korganizer_plugins.mo
 share/locale/pt_BR/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/pt_BR/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/pt_BR/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/pt_BR/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/pt_BR/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/pt_BR/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1036,10 +1017,10 @@ share/locale/ro/LC_MESSAGES/customtoolsplugin.mo
 share/locale/ro/LC_MESSAGES/importwizard_plugins.mo
 share/locale/ro/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/ro/LC_MESSAGES/korganizer_plugins.mo
-share/locale/ro/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/ro/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/ro/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
 share/locale/ro/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
+share/locale/ru/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/ru/LC_MESSAGES/cryptopageplugin.mo
 share/locale/ru/LC_MESSAGES/customtoolsplugin.mo
 share/locale/ru/LC_MESSAGES/importwizard_plugins.mo
@@ -1058,7 +1039,6 @@ share/locale/ru/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/ru/LC_MESSAGES/korganizer_plugins.mo
 share/locale/ru/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/ru/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/ru/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/ru/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/ru/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/ru/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1083,7 +1063,6 @@ share/locale/sa/LC_MESSAGES/kmail_plugins.mo
 share/locale/sa/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/sa/LC_MESSAGES/korganizer_plugins.mo
 share/locale/sa/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/sa/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/sa/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/sa/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/sa/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1097,6 +1076,7 @@ share/locale/se/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/se/LC_MESSAGES/korganizer_plugins.mo
 share/locale/se/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
 share/locale/se/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
+share/locale/sk/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/sk/LC_MESSAGES/cryptopageplugin.mo
 share/locale/sk/LC_MESSAGES/customtoolsplugin.mo
 share/locale/sk/LC_MESSAGES/importwizard_plugins.mo
@@ -1115,7 +1095,6 @@ share/locale/sk/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/sk/LC_MESSAGES/korganizer_plugins.mo
 share/locale/sk/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/sk/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/sk/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/sk/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/sk/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/sk/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1125,6 +1104,7 @@ share/locale/sk/LC_MESSAGES/messageviewerheaderplugins.mo
 share/locale/sk/LC_MESSAGES/messageviewerplugins.mo
 share/locale/sk/LC_MESSAGES/sieveeditor_plugins.mo
 share/locale/sk/LC_MESSAGES/webengineurlinterceptor.mo
+share/locale/sl/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/sl/LC_MESSAGES/cryptopageplugin.mo
 share/locale/sl/LC_MESSAGES/customtoolsplugin.mo
 share/locale/sl/LC_MESSAGES/importwizard_plugins.mo
@@ -1143,7 +1123,6 @@ share/locale/sl/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/sl/LC_MESSAGES/korganizer_plugins.mo
 share/locale/sl/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/sl/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/sl/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/sl/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/sl/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/sl/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1166,7 +1145,6 @@ share/locale/sr/LC_MESSAGES/kmail_plugins.mo
 share/locale/sr/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/sr/LC_MESSAGES/korganizer_plugins.mo
 share/locale/sr/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/sr/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/sr/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/sr/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/sr/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1186,7 +1164,6 @@ share/locale/sr@ijekavian/LC_MESSAGES/kmail_plugins.mo
 share/locale/sr@ijekavian/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/sr@ijekavian/LC_MESSAGES/korganizer_plugins.mo
 share/locale/sr@ijekavian/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/sr@ijekavian/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/sr@ijekavian/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/sr@ijekavian/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/sr@ijekavian/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1206,7 +1183,6 @@ share/locale/sr@ijekavianlatin/LC_MESSAGES/kmail_plugins.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/korganizer_plugins.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/sr@ijekavianlatin/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1226,7 +1202,6 @@ share/locale/sr@latin/LC_MESSAGES/kmail_plugins.mo
 share/locale/sr@latin/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/sr@latin/LC_MESSAGES/korganizer_plugins.mo
 share/locale/sr@latin/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/sr@latin/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/sr@latin/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/sr@latin/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/sr@latin/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1252,7 +1227,6 @@ share/locale/sv/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/sv/LC_MESSAGES/korganizer_plugins.mo
 share/locale/sv/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/sv/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/sv/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/sv/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/sv/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/sv/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1280,7 +1254,6 @@ share/locale/ta/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/ta/LC_MESSAGES/korganizer_plugins.mo
 share/locale/ta/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/ta/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/ta/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/ta/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/ta/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/ta/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1298,6 +1271,7 @@ share/locale/th/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/th/LC_MESSAGES/korganizer_plugins.mo
 share/locale/th/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
 share/locale/th/LC_MESSAGES/messageviewer_text_vcard_plugin.mo
+share/locale/tr/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/tr/LC_MESSAGES/cryptopageplugin.mo
 share/locale/tr/LC_MESSAGES/customtoolsplugin.mo
 share/locale/tr/LC_MESSAGES/importwizard_plugins.mo
@@ -1316,7 +1290,6 @@ share/locale/tr/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/tr/LC_MESSAGES/korganizer_plugins.mo
 share/locale/tr/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/tr/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/tr/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/tr/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/tr/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/tr/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1344,7 +1317,6 @@ share/locale/ug/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/ug/LC_MESSAGES/korganizer_plugins.mo
 share/locale/ug/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/ug/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/ug/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/ug/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/ug/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/ug/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1354,6 +1326,7 @@ share/locale/ug/LC_MESSAGES/messageviewerheaderplugins.mo
 share/locale/ug/LC_MESSAGES/messageviewerplugins.mo
 share/locale/ug/LC_MESSAGES/sieveeditor_plugins.mo
 share/locale/ug/LC_MESSAGES/webengineurlinterceptor.mo
+share/locale/uk/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/uk/LC_MESSAGES/cryptopageplugin.mo
 share/locale/uk/LC_MESSAGES/customtoolsplugin.mo
 share/locale/uk/LC_MESSAGES/importwizard_plugins.mo
@@ -1372,7 +1345,6 @@ share/locale/uk/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/uk/LC_MESSAGES/korganizer_plugins.mo
 share/locale/uk/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/uk/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/uk/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/uk/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/uk/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/uk/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1394,6 +1366,7 @@ share/locale/vi/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/wa/LC_MESSAGES/korganizer_plugins.mo
 share/locale/xh/LC_MESSAGES/kaddressbook_importexportplugins.mo
 share/locale/xh/LC_MESSAGES/korganizer_plugins.mo
+share/locale/zh_CN/LC_MESSAGES/akonadimcpprotocol.mo
 share/locale/zh_CN/LC_MESSAGES/cryptopageplugin.mo
 share/locale/zh_CN/LC_MESSAGES/customtoolsplugin.mo
 share/locale/zh_CN/LC_MESSAGES/importwizard_plugins.mo
@@ -1412,7 +1385,6 @@ share/locale/zh_CN/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/zh_CN/LC_MESSAGES/korganizer_plugins.mo
 share/locale/zh_CN/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/zh_CN/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/zh_CN/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/zh_CN/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/zh_CN/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/zh_CN/LC_MESSAGES/messageviewer_text_calendar_plugin.mo
@@ -1440,7 +1412,6 @@ share/locale/zh_TW/LC_MESSAGES/kmailtransport_plugins.mo
 share/locale/zh_TW/LC_MESSAGES/korganizer_plugins.mo
 share/locale/zh_TW/LC_MESSAGES/libpimautogeneratetext.mo
 share/locale/zh_TW/LC_MESSAGES/messageviewer_application_gnupgwks_plugin.mo
-share/locale/zh_TW/LC_MESSAGES/messageviewer_application_mstnef_plugin.mo
 share/locale/zh_TW/LC_MESSAGES/messageviewer_bodypartformatter_pkpass.mo
 share/locale/zh_TW/LC_MESSAGES/messageviewer_semantic_plugin.mo
 share/locale/zh_TW/LC_MESSAGES/messageviewer_text_calendar_plugin.mo

@@ -1,5 +1,5 @@
 PORTNAME=	ttkbootstrap
-DISTVERSION=	2.2.7
+DISTVERSION=	2.2.8
 PORTREVISION=	0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
@@ -9,7 +9,8 @@ MAINTAINER=	nivit@FreeBSD.org
 COMMENT=	Flat style theme extension for Python Tkinter
 WWW=		https://ttkbootstrap.readthedocs.io/en/latest/
 
-LICENSE=	MIT
+LICENSE=	BSD-2-Clause MIT
+LICENSE_COMB=	multi
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=0.61.0:devel/py-setuptools@${PY_FLAVOR} \

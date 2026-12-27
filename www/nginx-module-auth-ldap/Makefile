@@ -1,6 +1,6 @@
 PORTNAME=	nginx-module-auth-ldap
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.3.0
+DISTVERSION=	0.3.1
 CATEGORIES=	www
 
 MAINTAINER=	joneum@FreeBSD.org

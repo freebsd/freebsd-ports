@@ -1,4 +1,4 @@
---- codex-rs/code-mode-protocol/build.rs.orig	2026-08-22 04:54:14 UTC
+--- codex-rs/code-mode-protocol/build.rs.orig	2026-12-11 02:33:27 UTC
 +++ codex-rs/code-mode-protocol/build.rs
 @@ -5,7 +5,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
      println!("cargo:rerun-if-changed=src/grpc");

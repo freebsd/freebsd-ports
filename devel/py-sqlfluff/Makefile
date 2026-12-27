@@ -1,5 +1,5 @@
 PORTNAME=	sqlfluff
-PORTVERSION=	4.6.0
+PORTVERSION=	4.6.1
 PORTREVISION=	0
 CATEGORIES=	devel python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -39,10 +39,4 @@ GH_ACCOUNT=	sqlfluff
 
 NO_ARCH=	yes
 
-.include <bsd.port.pre.mk>
-
-.if ${PYTHON_REL} < 31100
-RUN_DEPENDS+=   ${PYTHON_PKGNAMEPREFIX}toml>=0:textproc/py-toml@${PY_FLAVOR}
-.endif
-
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>

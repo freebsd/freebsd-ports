@@ -1,0 +1,11 @@
+--- i18n/wscript.orig	2026-09-11 16:05:37 UTC
++++ i18n/wscript
+@@ -107,7 +107,7 @@ def configure(self):
+     )
+     self.env["do_i18n_qtlinguist"] = self.check_i18n_tool(
+         "lrelease", "LRELEASE", ["-version"]
+-    ) and self.check_i18n_tool("pylupdate4", "PYLUPDATE", ["-version"])
++    ) and self.check_i18n_tool("pylupdate4", "PYLUPDATE", ["-V"])
+ 
+ 
+ def build(self):

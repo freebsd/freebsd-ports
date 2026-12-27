@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/UI-Dialog
 LICENSE=	LGPL21+
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-File-Slurp>=0:devel/p5-File-Slurp \
-		p5-String-ShellQuote>=0:textproc/p5-String-ShellQuote
-RUN_DEPENDS+=	cdialog:devel/cdialog
+BUILD_RUN_DEPENDS=	cdialog:devel/cdialog \
+			p5-File-Slurp>=0:devel/p5-File-Slurp \
+			p5-String-ShellQuote>=0:textproc/p5-String-ShellQuote
 
 OPTIONS_DEFINE=	NEWT ZENITY
 
@@ -25,8 +24,8 @@ CPE_VENDOR=	cpan
 CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
 USE_PERL5=	configure
 
-NEWT_RUN_DEPENDS=	whiptail:devel/newt
-ZENITY_RUN_DEPENDS=	zenity:x11/zenity
+NEWT_BUILD_RUN_DEPENDS=		whiptail:devel/newt
+ZENITY_BUILD_RUN_DEPENDS=	zenity:x11/zenity
 
 .include <bsd.port.options.mk>
 

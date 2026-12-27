@@ -11,8 +11,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension to easily manage Cert REQUESTs
 WWW=		https://metacpan.org/release/OpenCA-REQ
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-X500-DN>=0:net/p5-X500-DN
+BUILD_RUN_DEPENDS=	p5-X500-DN>=0:net/p5-X500-DN
 
 USES=		perl5
 USE_PERL5=	configure

@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for asynchronous non-blocking DBI calls in POE
 WWW=		https://metacpan.org/release/POE-Component-LaDBI
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-POE>=0:devel/p5-POE \
-		p5-DBI>=0:databases/p5-DBI
+BUILD_RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI \
+			p5-POE>=0:devel/p5-POE
 
 USES=		perl5
 USE_PERL5=	configure patch

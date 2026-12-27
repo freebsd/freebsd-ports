@@ -1,5 +1,5 @@
-TIMESTAMP = 1792778134
-SHA256 (go/security_gosec/gosec-v2.30.0/v2.30.0.mod) = a0593611e26be15a6863e803dd174a9d5aefe1d5ce4783c13d99e09180c47ddc
-SIZE (go/security_gosec/gosec-v2.30.0/v2.30.0.mod) = 2812
-SHA256 (go/security_gosec/gosec-v2.30.0/v2.30.0.zip) = 167dd29ac153ac5d61f4e69111c9fa0f8e18e4071273f04e6cc1c78e4e4dac9f
-SIZE (go/security_gosec/gosec-v2.30.0/v2.30.0.zip) = 581005
+TIMESTAMP = 1797919955
+SHA256 (go/security_gosec/gosec-v2.31.0/v2.31.0.mod) = 1cfd31ff9a77c3dc6bf6aba3cb5f4ed0480dc86d453bfc459cc9a39a4545b34f
+SIZE (go/security_gosec/gosec-v2.31.0/v2.31.0.mod) = 2855
+SHA256 (go/security_gosec/gosec-v2.31.0/v2.31.0.zip) = ec7c4923a7fc7862b317438e4a2f08edccc8270f71db2b6c50e414a49f54b432
+SIZE (go/security_gosec/gosec-v2.31.0/v2.31.0.zip) = 639432

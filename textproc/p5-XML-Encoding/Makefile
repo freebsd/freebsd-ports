@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/XML-Encoding
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-XML-Parser>=2.18:textproc/p5-XML-Parser
+BUILD_RUN_DEPENDS=	p5-XML-Parser>=2.18:textproc/p5-XML-Parser
 
 USES=		perl5
 USE_PERL5=	configure

@@ -8,9 +8,11 @@ warp/bin/warp-terminal-oss
 warp/resources/THIRD_PARTY_LICENSES.txt
 warp/resources/bundled/harness_skills/oz-child-agent-orchestration/SKILL.md
 warp/resources/bundled/harness_skills/oz-finish-task/SKILL.md
+warp/resources/bundled/harness_skills/oz-media-links/SKILL.md
 warp/resources/bundled/harness_skills/oz-notify-user/SKILL.md
 warp/resources/bundled/harness_skills/oz-report-pr/SKILL.md
 warp/resources/bundled/harness_skills/oz-upload-file/SKILL.md
+warp/resources/bundled/harness_skills/wait-for-events/SKILL.md
 warp/resources/bundled/mcp_skills/figma/edit-figma-design/SKILL.md
 warp/resources/bundled/mcp_skills/figma/figma-code-connect-components/SKILL.md
 warp/resources/bundled/mcp_skills/figma/figma-create-design-system-rules/SKILL.md

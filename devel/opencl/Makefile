@@ -1,6 +1,5 @@
 PORTNAME=	opencl
-DISTVERSION=	3.1.1
-PORTREVISION=	1
+DISTVERSION=	3.1.3
 CATEGORIES=	devel
 
 MAINTAINER=	ohartmann@walstatt.org
@@ -23,8 +22,8 @@ NO_BUILD=	yes
 WRKSRC_SUBDIR=	CL
 
 # the header releases don't have tags yet, so use git commit for now
-CLHPP_TAG=	v2026.05.29 #  include missing CL/opencl.hpp
-HEADER_TAG=	v2026.05.29
+CLHPP_TAG=	v2026.12.21
+HEADER_TAG=	v2026.12.21
 
 do-install:
 	@${MKDIR} ${STAGEDIR}${PREFIX}/include/CL

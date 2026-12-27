@@ -1,6 +1,6 @@
---- chrome/browser/ui/views/tabs/shared/drop_arrow.cc.orig	2026-08-31 10:59:09 UTC
+--- chrome/browser/ui/views/tabs/shared/drop_arrow.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/views/tabs/shared/drop_arrow.cc
-@@ -82,7 +82,7 @@ DropArrow::~DropArrow() {
+@@ -83,7 +83,7 @@ DropArrow::~DropArrow() {
  
  // static
  void DropArrow::MaybeAdjustDisplayBounds(gfx::Rect& display_bounds) {

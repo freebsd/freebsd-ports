@@ -1,0 +1,5 @@
+BaconQrCode is a QR code generator for PHP, ported from the ZXing
+library. It encodes text into a QR code matrix and renders it as SVG
+(needs only the xmlwriter extension), EPS, or PNG and other bitmaps
+(with Imagick). Error correction level, encoding, size, margin and
+colours can be chosen.

@@ -30,8 +30,10 @@ share/applications/xfce4-mixer.desktop
 %%NLS%%share/locale/is/LC_MESSAGES/xfce4-mixer.mo
 %%NLS%%share/locale/it/LC_MESSAGES/xfce4-mixer.mo
 %%NLS%%share/locale/ja/LC_MESSAGES/xfce4-mixer.mo
+%%NLS%%share/locale/ka/LC_MESSAGES/xfce4-mixer.mo
 %%NLS%%share/locale/kk/LC_MESSAGES/xfce4-mixer.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/xfce4-mixer.mo
+%%NLS%%share/locale/lo/LC_MESSAGES/xfce4-mixer.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/xfce4-mixer.mo
 %%NLS%%share/locale/lv/LC_MESSAGES/xfce4-mixer.mo
 %%NLS%%share/locale/ms/LC_MESSAGES/xfce4-mixer.mo
@@ -56,10 +58,10 @@ share/applications/xfce4-mixer.desktop
 %%NLS%%share/locale/uk/LC_MESSAGES/xfce4-mixer.mo
 %%NLS%%share/locale/ur/LC_MESSAGES/xfce4-mixer.mo
 %%NLS%%share/locale/ur_PK/LC_MESSAGES/xfce4-mixer.mo
+%%NLS%%share/locale/vi/LC_MESSAGES/xfce4-mixer.mo
 %%NLS%%share/locale/zh_CN/LC_MESSAGES/xfce4-mixer.mo
 %%NLS%%share/locale/zh_HK/LC_MESSAGES/xfce4-mixer.mo
 %%NLS%%share/locale/zh_TW/LC_MESSAGES/xfce4-mixer.mo
-share/man/man1/xfce4-mixer.1.gz
 share/xfce4/mixer/icons/hicolor/16x16/status/audio-input-microphone-muted.png
 share/xfce4/mixer/icons/hicolor/scalable/status/audio-input-microphone-muted.svg
 share/xfce4/panel/plugins/mixer.desktop

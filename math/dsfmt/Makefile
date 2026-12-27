@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Double precision SIMD-oriented Fast Mersenne Twister
 WWW=		http://www.math.sci.hiroshima-u.ac.jp/m-mat/MT/SFMT/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 USE_GITHUB=	yes

@@ -13,9 +13,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-PerlIO-utf8_strict>=0:devel/p5-PerlIO-utf8_strict \
-		p5-Sub-Exporter>=0.900:devel/p5-Sub-Exporter
+BUILD_RUN_DEPENDS=	p5-PerlIO-utf8_strict>=0:devel/p5-PerlIO-utf8_strict \
+			p5-Sub-Exporter>=0.900:devel/p5-Sub-Exporter
 
 USES=		perl5
 USE_PERL5=	configure

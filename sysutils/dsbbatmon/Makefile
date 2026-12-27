@@ -1,6 +1,6 @@
 PORTNAME=	dsbbatmon
 DISTVERSION=	1.0.6
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	sysutils
 MASTER_SITES=	http://freeshell.de/~mk/download/
 
@@ -11,9 +11,13 @@ WWW=		https://freeshell.de/~mk/projects/dsbbatmon.html
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		compiler:c++11-lang gl qmake qt:5 tar:tgz
+USES=		compiler:c++17-lang gl qmake qt:6 tar:tgz
 
 USE_GL=		gl
-USE_QT=		buildtools:build core gui linguisttools:build widgets
+USE_QT=		base tools:build
+
+post-patch:
+	${REINPLACE_CMD} -e '/#include <QDesktopWidget>/d' \
+		 ${WRKSRC}/src/countdown.cpp
 
 .include <bsd.port.mk>

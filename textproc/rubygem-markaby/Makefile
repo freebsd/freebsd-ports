@@ -1,5 +1,5 @@
 PORTNAME=	markaby
-PORTVERSION=	0.9.4
+PORTVERSION=	0.9.6
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 

@@ -105,6 +105,8 @@
     SUBDIR += pcb-rnd
     SUBDIR += pdnmesh
     SUBDIR += py-amaranth
+    SUBDIR += py-apollo-fpga
+    SUBDIR += py-blackiceprog
     SUBDIR += py-cascadio
     SUBDIR += py-cocotb
     SUBDIR += py-csxcad
@@ -113,12 +115,16 @@
     SUBDIR += py-gdspy
     SUBDIR += py-gdstk
     SUBDIR += py-gmsh
+    SUBDIR += py-icefunprog
     SUBDIR += py-lcapy
     SUBDIR += py-phidl
     SUBDIR += py-pyfda
     SUBDIR += py-pygmsh
     SUBDIR += py-pymtl
     SUBDIR += py-pyvcd
+    SUBDIR += py-tinyfpgab
+    SUBDIR += py-tinyprog
+    SUBDIR += py-vcdvcd
     SUBDIR += py-verilog-parser
     SUBDIR += py-vunit-hdl
     SUBDIR += python-gdsii

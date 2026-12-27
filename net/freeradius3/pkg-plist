@@ -128,6 +128,9 @@ include/freeradius/xlat.h
 %%LIBDIR%%/rlm_cache_rbtree.a
 %%LIBDIR%%/rlm_cache_rbtree.la
 %%LIBDIR%%/rlm_cache_rbtree.so
+%%SQLITE3%%%%LIBDIR%%/rlm_cache_sqlite.a
+%%SQLITE3%%%%LIBDIR%%/rlm_cache_sqlite.la
+%%SQLITE3%%%%LIBDIR%%/rlm_cache_sqlite.so
 %%LIBDIR%%/rlm_chap.a
 %%LIBDIR%%/rlm_chap.la
 %%LIBDIR%%/rlm_chap.so
@@ -173,6 +176,9 @@ include/freeradius/xlat.h
 %%LIBDIR%%/rlm_eap_peap.a
 %%LIBDIR%%/rlm_eap_peap.la
 %%LIBDIR%%/rlm_eap_peap.so
+%%LIBDIR%%/rlm_eap_psk.a
+%%LIBDIR%%/rlm_eap_psk.la
+%%LIBDIR%%/rlm_eap_psk.so
 %%LIBDIR%%/rlm_eap_pwd.a
 %%LIBDIR%%/rlm_eap_pwd.la
 %%LIBDIR%%/rlm_eap_pwd.so
@@ -206,6 +212,9 @@ include/freeradius/xlat.h
 %%LIBDIR%%/rlm_ippool.a
 %%LIBDIR%%/rlm_ippool.la
 %%LIBDIR%%/rlm_ippool.so
+%%KAFKA%%%%LIBDIR%%/rlm_kafka.a
+%%KAFKA%%%%LIBDIR%%/rlm_kafka.la
+%%KAFKA%%%%LIBDIR%%/rlm_kafka.so
 %%RLMKRB5%%%%LIBDIR%%/rlm_krb5.a
 %%RLMKRB5%%%%LIBDIR%%/rlm_krb5.la
 %%RLMKRB5%%%%LIBDIR%%/rlm_krb5.so
@@ -254,9 +263,6 @@ include/freeradius/xlat.h
 %%EXPM%%%%LIBDIR%%/rlm_smsotp.a
 %%EXPM%%%%LIBDIR%%/rlm_smsotp.la
 %%EXPM%%%%LIBDIR%%/rlm_smsotp.so
-%%LIBDIR%%/rlm_soh.a
-%%LIBDIR%%/rlm_soh.la
-%%LIBDIR%%/rlm_soh.so
 %%LIBDIR%%/rlm_sometimes.a
 %%LIBDIR%%/rlm_sometimes.la
 %%LIBDIR%%/rlm_sometimes.so
@@ -389,6 +395,7 @@ sbin/radmin
 %%PORTDOCS%%%%DOCSDIR%%/configuration/dynamic_home_servers.md
 %%PORTDOCS%%%%DOCSDIR%%/configuration/load_balance.rst
 %%PORTDOCS%%%%DOCSDIR%%/configuration/post_auth_type
+%%PORTDOCS%%%%DOCSDIR%%/configuration/reverse_coa.md
 %%PORTDOCS%%%%DOCSDIR%%/configuration/session_type
 %%PORTDOCS%%%%DOCSDIR%%/configuration/simultaneous_use
 %%PORTDOCS%%%%DOCSDIR%%/configuration/snmp
@@ -415,7 +422,6 @@ sbin/radmin
 %%PORTDOCS%%%%DOCSDIR%%/modules/rlm_pam
 %%PORTDOCS%%%%DOCSDIR%%/modules/rlm_passwd
 %%PORTDOCS%%%%DOCSDIR%%/modules/rlm_python
-%%PORTDOCS%%%%DOCSDIR%%/modules/rlm_soh
 %%PORTDOCS%%%%DOCSDIR%%/modules/rlm_sql
 %%PORTDOCS%%%%DOCSDIR%%/modules/rlm_sqlcounter
 %%PORTDOCS%%%%DOCSDIR%%/modules/rlm_sqlippool
@@ -805,7 +811,6 @@ sbin/radmin
 %%EXAMPLESDIR%%/raddb/mods-available/rest
 %%EXAMPLESDIR%%/raddb/mods-available/smbpasswd
 %%EXAMPLESDIR%%/raddb/mods-available/smsotp
-%%EXAMPLESDIR%%/raddb/mods-available/soh
 %%EXAMPLESDIR%%/raddb/mods-available/sometimes
 %%EXAMPLESDIR%%/raddb/mods-available/sql
 %%EXAMPLESDIR%%/raddb/mods-available/sqlcounter
@@ -956,14 +961,12 @@ sbin/radmin
 %%EXAMPLESDIR%%/raddb/mods-enabled/radutmp
 %%EXAMPLESDIR%%/raddb/mods-enabled/realm
 %%EXAMPLESDIR%%/raddb/mods-enabled/replicate
-%%EXAMPLESDIR%%/raddb/mods-enabled/soh
 %%EXAMPLESDIR%%/raddb/mods-enabled/sradutmp
 %%EXAMPLESDIR%%/raddb/mods-enabled/totp
 %%EXAMPLESDIR%%/raddb/mods-enabled/unix
 %%EXAMPLESDIR%%/raddb/mods-enabled/unpack
 %%EXAMPLESDIR%%/raddb/mods-enabled/utf8
 %%EXAMPLESDIR%%/raddb/panic.gdb
-%%EXAMPLESDIR%%/raddb/policy.d/abfab-tr
 %%EXAMPLESDIR%%/raddb/policy.d/accounting
 %%EXAMPLESDIR%%/raddb/policy.d/canonicalization
 %%EXAMPLESDIR%%/raddb/policy.d/control
@@ -978,7 +981,6 @@ sbin/radmin
 %%EXAMPLESDIR%%/raddb/proxy.conf
 %%EXAMPLESDIR%%/raddb/radiusd.conf
 %%EXAMPLESDIR%%/raddb/sites-available/README
-%%EXAMPLESDIR%%/raddb/sites-available/abfab-tls
 %%EXAMPLESDIR%%/raddb/sites-available/abfab-tr-idp
 %%EXAMPLESDIR%%/raddb/sites-available/aws-nlb
 %%EXAMPLESDIR%%/raddb/sites-available/buffered-sql
@@ -1000,8 +1002,8 @@ sbin/radmin
 %%EXAMPLESDIR%%/raddb/sites-available/originate-coa
 %%EXAMPLESDIR%%/raddb/sites-available/proxy-inner-tunnel
 %%EXAMPLESDIR%%/raddb/sites-available/resource-check
+%%EXAMPLESDIR%%/raddb/sites-available/reverse-coa
 %%EXAMPLESDIR%%/raddb/sites-available/robust-proxy-accounting
-%%EXAMPLESDIR%%/raddb/sites-available/soh
 %%EXAMPLESDIR%%/raddb/sites-available/status
 %%EXAMPLESDIR%%/raddb/sites-available/totp
 %%EXAMPLESDIR%%/raddb/sites-available/tls

@@ -12,9 +12,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-MIME-Tools>=5.418:mail/p5-MIME-Tools \
-		p5-Mail-Tools>=2.04:mail/p5-Mail-Tools
+BUILD_RUN_DEPENDS=	p5-Mail-Tools>=2.04:mail/p5-Mail-Tools \
+			p5-MIME-Tools>=5.418:mail/p5-MIME-Tools
 
 USES=		perl5
 USE_PERL5=	configure

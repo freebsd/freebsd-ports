@@ -9,6 +9,8 @@ crate-type = ["staticlib"]
 
 [dependencies]
 temporal_capi = { version = "=0.2.6", features = ["zoneinfo64"] }
+# Chromium builds temporal_rs with this; test262 checks the float64 precision
+temporal_rs = { version = "=0.2.6", default-features = false, features = ["float64_representable_durations"] }
 
 [profile.release]
 opt-level = 2

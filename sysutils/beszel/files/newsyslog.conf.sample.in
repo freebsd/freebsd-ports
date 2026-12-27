@@ -1,0 +1,4 @@
+# Rotate the log of the beszel service. If you change beszel_logfile in
+# rc.conf, change the path here too.
+# logfilename            [owner:group]  mode count size(KB) when flags pid_file
+/var/log/beszel.log	root:wheel	600  7     1000     *    JC    /var/run/beszel.pid

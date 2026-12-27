@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Text-Quoted
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Text-Autoformat>=0:textproc/p5-Text-Autoformat
+BUILD_RUN_DEPENDS=	p5-Text-Autoformat>=0:textproc/p5-Text-Autoformat
 
 NO_ARCH=	yes
 USES=		perl5

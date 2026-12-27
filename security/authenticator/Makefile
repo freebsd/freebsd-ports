@@ -1,6 +1,6 @@
 PORTNAME=	authenticator
 DISTVERSION=	4.4.0
-PORTREVISION=	21
+PORTREVISION=	22
 CATEGORIES=	security
 
 MAINTAINER=	ports@FreeBSD.org
@@ -15,10 +15,14 @@ BROKEN_i386=	fails to build in aes crate
 LIB_DEPENDS=	libgraphene-1.0.so:graphics/graphene \
 		libzbar.so:graphics/zbar
 
+DEPRECATED=	build fails with rust 1.100.1
+EXPIRATION_DATE=2027-03-31
+
 USES=		cargo desktop-file-utils gettext gnome gstreamer meson pkgconfig sqlite ssl
 USE_GITLAB=	yes
 USE_GNOME=	gdkpixbuf gtk40 libadwaita
 USE_GSTREAMER=	gl rust zbar
+
 GL_SITE=	https://gitlab.gnome.org
 GL_ACCOUNT=	World
 GL_PROJECT=	Authenticator

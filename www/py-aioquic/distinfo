@@ -1,3 +1,3 @@
-TIMESTAMP = 1795453864
-SHA256 (aioquic-1.9.1.tar.gz) = cba2660ebf9619703bc3f23b0a9dda52067ad94fcc4eb18c6ad9de30e49cf010
-SIZE (aioquic-1.9.1.tar.gz) = 292880
+TIMESTAMP = 1797909834
+SHA256 (aioquic-1.10.0.tar.gz) = 3a97a3e71662b101adb21f1c84ac7a26c007ebfd21e173e1ee4390c2509c570b
+SIZE (aioquic-1.10.0.tar.gz) = 317757

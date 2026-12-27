@@ -1,12 +1,13 @@
 PORTNAME=	maolan-plugins
-DISTVERSION=	0.1.4
+DISTVERSION=	0.1.5
+PORTREVISION=	1
 CATEGORIES=	audio
 
 MAINTAINER=	meka@sys.it.com
 COMMENT=	CLAP plugins from the Maolan ecosystem
 WWW=		https://maolan.rs
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \

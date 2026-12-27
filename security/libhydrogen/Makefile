@@ -1,5 +1,5 @@
 PORTNAME=	libhydrogen
-PORTVERSION=	0.0.0.g20260608
+DISTVERSION=	0.0.0.g20261221
 CATEGORIES=	security
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -15,6 +15,6 @@ MESON_ARGS=	--default-library=both
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	jedisct1
-GH_TAGNAME=	f47ec4f
+GH_TAGNAME=	552f78f
 
 .include <bsd.port.mk>

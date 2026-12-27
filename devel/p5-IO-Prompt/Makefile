@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/IO-Prompt
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Term-ReadKey>0:devel/p5-Term-ReadKey \
-		p5-Want>0:devel/p5-Want
+BUILD_RUN_DEPENDS=	p5-Term-ReadKey>0:devel/p5-Term-ReadKey \
+			p5-Want>0:devel/p5-Want
 
 NO_ARCH=	yes
 USES=		perl5

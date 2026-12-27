@@ -1,5 +1,5 @@
 PORTNAME=	epazote
-PORTVERSION=	5.2.0
+PORTVERSION=	5.3.3
 CATEGORIES=	sysutils
 
 MAINTAINER=	nbari@tequila.io

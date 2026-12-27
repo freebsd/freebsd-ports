@@ -1,0 +1,13 @@
+# Replaces third_party/fp16/BUILD.gn: V8 includes
+# "third_party/fp16/src/include/fp16.h", forwarded to <fp16.h> from devel/fp16.
+
+import("//build/shim_headers.gni")
+
+shim_headers("fp16_shim") {
+  root_path = "src/include"
+  headers = [ "fp16.h" ]
+}
+
+source_set("fp16") {
+  public_deps = [ ":fp16_shim" ]
+}

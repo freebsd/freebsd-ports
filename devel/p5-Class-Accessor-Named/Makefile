@@ -9,11 +9,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Better profiling output for Class::Accessor
 WWW=		https://metacpan.org/release/Class-Accessor-Named
 
-RUN_DEPENDS=	p5-Sub-Name>=0:devel/p5-Sub-Name \
-		p5-Class-Accessor>=0:devel/p5-Class-Accessor \
-		p5-Hook-LexWrap>=0:devel/p5-Hook-LexWrap \
-		p5-UNIVERSAL-require>=0:devel/p5-UNIVERSAL-require
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-Class-Accessor>=0:devel/p5-Class-Accessor \
+			p5-Hook-LexWrap>=0:devel/p5-Hook-LexWrap \
+			p5-Sub-Name>=0:devel/p5-Sub-Name \
+			p5-UNIVERSAL-require>=0:devel/p5-UNIVERSAL-require
 
 USES=		perl5
 USE_PERL5=	configure

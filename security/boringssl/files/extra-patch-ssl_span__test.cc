@@ -1,4 +1,4 @@
---- ssl/span_test.cc.orig	2026-11-11 23:51:56 UTC
+--- ssl/span_test.cc.orig	2026-12-08 12:53:34 UTC
 +++ ssl/span_test.cc
 @@ -249,41 +249,7 @@ TEST(SpanTest, ConstExprCompileTime) {
    static_assert(span2[0] == 1, "wrong value");

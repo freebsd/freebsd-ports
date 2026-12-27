@@ -6,7 +6,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Modelisation et Echanges de Donnees
 WWW=		https://docs.salome-platform.org/med-4.2.0-documentation/
 
-LICENSE=	GPLv3
+LICENSE=	LGPL-3.0-only GPL-3.0-only
+LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	swig:devel/swig
 LIB_DEPENDS=	libhdf5-110.so:science/hdf5-110

@@ -12,8 +12,7 @@ WWW=		https://github.com/neilb/html-diff
 
 LICENSE=	ARTPERL10
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Algorithm-Diff>=0:devel/p5-Algorithm-Diff
+BUILD_RUN_DEPENDS=	p5-Algorithm-Diff>=0:devel/p5-Algorithm-Diff
 
 USES=		perl5
 USE_PERL5=	configure

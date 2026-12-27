@@ -1,5 +1,5 @@
 PORTNAME=	auth-sanitizer
-PORTVERSION=	0.2.5
+PORTVERSION=	0.2.7
 CATEGORIES=	security rubygems
 MASTER_SITES=	RG
 
@@ -10,7 +10,7 @@ WWW=		https://auth-sanitizer.galtzo.com/ \
 
 LICENSE=	MIT
 
-RUN_DEPENDS=	rubygem-version_gem>=1.1.16<2:devel/rubygem-version_gem
+RUN_DEPENDS=	rubygem-version_gem>=1.1.18<2:devel/rubygem-version_gem
 
 USES=		gem
 

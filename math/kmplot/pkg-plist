@@ -84,6 +84,7 @@ share/locale/vi/LC_MESSAGES/kmplot.mo
 share/locale/xh/LC_MESSAGES/kmplot.mo
 share/locale/zh_CN/LC_MESSAGES/kmplot.mo
 share/locale/zh_TW/LC_MESSAGES/kmplot.mo
+share/man/ar/man1/kmplot.1.gz
 share/man/ca/man1/kmplot.1.gz
 share/man/de/man1/kmplot.1.gz
 share/man/es/man1/kmplot.1.gz

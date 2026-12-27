@@ -1,0 +1,5 @@
+Beszel is a lightweight server monitoring platform with historical data,
+alerts and a web dashboard.
+
+This package contains the hub: the web application that stores metrics and
+authenticates agents. Monitored machines run sysutils/beszel-agent.

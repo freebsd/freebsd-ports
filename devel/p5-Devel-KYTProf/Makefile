@@ -13,11 +13,10 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Data-Lite>=0:devel/p5-Class-Data-Lite \
-		p5-Class-Inspector>=0:devel/p5-Class-Inspector \
-		p5-DBIx-Tracer>=0:databases/p5-DBIx-Tracer
-TEST_DEPENDS=	p5-Test-Requires>=0:devel/p5-Test-Requires
+BUILD_RUN_DEPENDS=	p5-Class-Data-Lite>=0:devel/p5-Class-Data-Lite \
+			p5-Class-Inspector>=0:devel/p5-Class-Inspector \
+			p5-DBIx-Tracer>=0:databases/p5-DBIx-Tracer
+TEST_DEPENDS=		p5-Test-Requires>=0:devel/p5-Test-Requires
 
 USES=		perl5
 USE_PERL5=	modbuildtiny

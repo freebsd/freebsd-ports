@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Class-InsideOut
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-ISA>=0:devel/p5-Class-ISA
+BUILD_RUN_DEPENDS=	p5-Class-ISA>=0:devel/p5-Class-ISA
 
 PORTSCOUT=	skipv:1.0301
 

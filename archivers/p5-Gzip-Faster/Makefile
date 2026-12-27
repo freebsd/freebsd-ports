@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Simple and fast gzip and gunzip
 WWW=		https://metacpan.org/release/Gzip-Faster
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 TEST_DEPENDS=	p5-Digest-CRC>=0:security/p5-Digest-CRC \

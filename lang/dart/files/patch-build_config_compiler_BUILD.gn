@@ -1,10 +1,6 @@
-Build FreeBSD as a Linux variant in GN (series 0003): pass a FreeBSD
---target triple, and don't depend on the CIPD clang's toolchain stamp,
-since FreeBSD uses the base system clang.
-FreeBSD-specific, not submitted upstream yet.
---- build/config/compiler/BUILD.gn.orig	2026-09-29 08:00:52 UTC
+--- build/config/compiler/BUILD.gn.orig	2026-12-08 08:01:08 UTC
 +++ build/config/compiler/BUILD.gn
-@@ -315,7 +315,15 @@ config("compiler") {
+@@ -327,7 +327,15 @@ config("compiler") {
    # ------------------------------------
    if (is_linux) {
      if (is_clang) {
@@ -21,7 +17,7 @@ FreeBSD-specific, not submitted upstream yet.
          # alpine linux target names can be found at:
          # https://pkgs.alpinelinux.org/contents?file=stdc%2B%2B.h&name=libstdc%2B%2B-dev
          if (current_cpu == "arm") {
-@@ -430,7 +438,8 @@ config("compiler") {
+@@ -452,7 +460,8 @@ config("compiler") {
    # changes since artifacts from an older version of the toolchain may or may
    # not be compatible with newer ones. To achieve this, we insert a synthetic
    # define into the compile line.

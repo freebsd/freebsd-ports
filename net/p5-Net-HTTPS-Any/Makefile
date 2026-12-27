@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/Net-HTTPS-Any
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Tie-IxHash>=0:devel/p5-Tie-IxHash \
-		p5-URI>=0:net/p5-URI \
-		p5-Net-SSLeay>=1.30:security/p5-Net-SSLeay
+BUILD_RUN_DEPENDS=	p5-Net-SSLeay>=1.30:security/p5-Net-SSLeay \
+			p5-Tie-IxHash>=0:devel/p5-Tie-IxHash \
+			p5-URI>=0:net/p5-URI
 
 NO_ARCH=	yes
 USES=		perl5

@@ -1,12 +1,14 @@
 include/KPim6/Gravatar/Gravatar/GravatarCache
 include/KPim6/Gravatar/Gravatar/GravatarConfigureSettingsDialog
 include/KPim6/Gravatar/Gravatar/GravatarConfigureSettingsWidget
+include/KPim6/Gravatar/Gravatar/GravatarDownloadPixmapDialog
 include/KPim6/Gravatar/Gravatar/GravatarDownloadPixmapWidget
 include/KPim6/Gravatar/Gravatar/GravatarResolvUrlJob
 include/KPim6/Gravatar/gravatar/gravatar_export.h
 include/KPim6/Gravatar/gravatar/gravatarcache.h
 include/KPim6/Gravatar/gravatar/gravatarconfiguresettingsdialog.h
 include/KPim6/Gravatar/gravatar/gravatarconfiguresettingswidget.h
+include/KPim6/Gravatar/gravatar/gravatardownloadpixmapdialog.h
 include/KPim6/Gravatar/gravatar/gravatardownloadpixmapwidget.h
 include/KPim6/Gravatar/gravatar/gravatarresolvurljob.h
 include/KPim6/Gravatar/gravatar/gravatarsettings.h
@@ -16,8 +18,8 @@ lib/cmake/KPim6Gravatar/KPim6GravatarConfigVersion.cmake
 lib/cmake/KPim6Gravatar/KPim6GravatarTargets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/KPim6Gravatar/KPim6GravatarTargets.cmake
 lib/libKPim6Gravatar.so
-lib/libKPim6Gravatar.so.6
 lib/libKPim6Gravatar.so.%%KDE_PIM_SHLIB_VER%%
+lib/libKPim6Gravatar.so.%%KDE_PIM_SHLIB_VERSION%%
 share/locale/ar/LC_MESSAGES/libgravatar6.mo
 share/locale/ast/LC_MESSAGES/libgravatar6.mo
 share/locale/bg/LC_MESSAGES/libgravatar6.mo
@@ -48,6 +50,7 @@ share/locale/ka/LC_MESSAGES/libgravatar6.mo
 share/locale/ko/LC_MESSAGES/libgravatar6.mo
 share/locale/lt/LC_MESSAGES/libgravatar6.mo
 share/locale/lv/LC_MESSAGES/libgravatar6.mo
+share/locale/nb/LC_MESSAGES/libgravatar6.mo
 share/locale/nl/LC_MESSAGES/libgravatar6.mo
 share/locale/nn/LC_MESSAGES/libgravatar6.mo
 share/locale/pl/LC_MESSAGES/libgravatar6.mo

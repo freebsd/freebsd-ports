@@ -1,5 +1,6 @@
 PORTNAME=	gstreamer1-plugins-rust
 DISTVERSION=	${_GST_VERSION}
+PORTREVISION=	1
 CATEGORIES=	multimedia
 
 MAINTAINER=	multimedia@FreeBSD.org
@@ -12,8 +13,7 @@ LICENSE_FILE_APACHE20=	${WRKSRC}/LICENSE-APACHE
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE-MIT
 LICENSE_FILE_MPL20=	${WRKSRC}/LICENSE-MPL-2.0
 
-BUILD_DEPENDS=	cargo-cbuild:devel/cargo-c \
-		${PY_TOMLI}
+BUILD_DEPENDS=	cargo-cbuild:devel/cargo-c
 
 USES=		cargo gnome gstreamer llvm:build,noexport meson \
 		pkgconfig python:build shebangfix ssl

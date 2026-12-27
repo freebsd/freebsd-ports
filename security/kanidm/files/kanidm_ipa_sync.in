@@ -1,0 +1,29 @@
+#!/bin/sh
+
+# PROVIDE: kanidm-ipa-sync
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+#
+# Add these lines to /etc/rc.conf.local or /etc/rc.conf
+# to enable this service:
+#
+# kanidm_ipa_sync_enable (bool):        Enable kanidm_ipa_sync. (default=NO)
+# kanidm_ipa_sync_config (str):         Configuration file.
+#                               (default=%%ETCDIR%%/config.toml)
+
+. /etc/rc.subr
+
+name=kanidm_ipa_sync
+rcvar=kanidm_ipa_sync_enable
+
+load_rc_config $name
+
+: ${kanidm_ipa_sync_enable:="NO"}
+: ${kanidm_ipa_sync_config:="%%ETCDIR%%/ipa-sync.toml"}
+
+pidfile="/var/run/kanidm-ipa-sync.pid"
+command=/usr/sbin/daemon
+command_args="-u %%USER%% -P /var/run/kanidm-ipa-sync.supervisor.pid -p /var/run/kanidm-ipa-sync.pid -T kanidm-ipa-sync -H -o /var/log/kanidm-ipa-sync %%PREFIX%%/libexec/kanidm-ipa-sync --ipa-sync-config ${kanidm_ipa_sync_config}"
+procname=%%PREFIX%%/libexec/${name}
+
+run_rc_command "$1"

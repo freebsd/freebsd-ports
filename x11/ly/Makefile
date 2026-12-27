@@ -1,9 +1,7 @@
 PORTNAME=	ly
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.5.0
-PORTREVISION=	1
+DISTVERSION=	1.5.1
 CATEGORIES=	x11
-MASTER_SITES=	https://codeberg.org/fairyglade/${PORTNAME}/archive/${DISTVERSIONFULL}${EXTRACT_SUFX}?dummy=/
 
 MAINTAINER=	kenrap@FreeBSD.org
 COMMENT=	TUI (ncurses-like) display manager for X and Wayland
@@ -14,11 +12,11 @@ LICENSE_FILE=	${WRKSRC}/license.md
 
 USES=		zig pkgconfig xorg
 USE_XORG=	xcb
-WRKSRC=		${WRKDIR}/${PORTNAME}
 
 SUB_FILES=	pkg-message
 
-USE_GITHUB=	yes
+USE_FORGEJO=	yes
+FJ_ACCOUNT=	fairyglade
 
 ZIG_ARGS=	-Dprefix_directory="${PREFIX}" \
 		-Dconfig_directory="${PREFIX}/etc" \

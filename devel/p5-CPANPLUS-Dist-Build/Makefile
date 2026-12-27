@@ -12,9 +12,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-CPANPLUS>=0.84:devel/p5-CPANPLUS \
-		p5-Module-Build>=0.32:devel/p5-Module-Build
+BUILD_RUN_DEPENDS=	p5-CPANPLUS>=0.84:devel/p5-CPANPLUS \
+			p5-Module-Build>=0.32:devel/p5-Module-Build
 
 NO_ARCH=	yes
 USES=		perl5

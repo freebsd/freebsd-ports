@@ -1,5 +1,5 @@
 PORTNAME=	sensors
-DISTVERSION=	0.6
+DISTVERSION=	0.7
 CATEGORIES=	sysutils
 MASTER_SITES=	https://github.com/vermaden/sensors/raw/master/release/:source \
 		https://github.com/vermaden/sensors/raw/master/:license

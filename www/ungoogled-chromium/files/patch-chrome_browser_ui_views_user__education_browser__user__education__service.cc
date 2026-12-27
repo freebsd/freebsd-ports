@@ -1,6 +1,6 @@
---- chrome/browser/ui/views/user_education/browser_user_education_service.cc.orig	2026-12-09 13:05:12 UTC
+--- chrome/browser/ui/views/user_education/browser_user_education_service.cc.orig	2026-12-12 11:01:30 UTC
 +++ chrome/browser/ui/views/user_education/browser_user_education_service.cc
-@@ -402,7 +402,7 @@ CreateNavigationAction(GURL target) {
+@@ -403,7 +403,7 @@ CreateNavigationAction(GURL target) {
  }
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -9,7 +9,7 @@
  void NavigateToSettingsPage(ContextPtr ctx,
                              user_education::FeaturePromoHandle promo_handle) {
    BrowserWindowInterface* const browser = GetBrowser(ctx);
-@@ -1649,7 +1649,7 @@ void MaybeRegisterChromeFeaturePromos(
+@@ -1670,7 +1670,7 @@ void MaybeRegisterChromeFeaturePromos(
                  "Triggered when a shared tab becomes the active tab.")));
    }
  
@@ -18,7 +18,7 @@
    // kIPHSupervisedUserProfileSigninFeature:
    registry.RegisterFeature(std::move(
        FeaturePromoSpecification::CreateForCustomAction(
-@@ -2019,7 +2019,7 @@ void MaybeRegisterChromeFeaturePromos(
+@@ -1997,7 +1997,7 @@ void MaybeRegisterChromeFeaturePromos(
                Metadata::FeatureSet{&omnibox::kWebUIOmniboxAskGAboutThisPage})));
  
  #if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN) || \
@@ -27,8 +27,8 @@
    // kIPHDesktopPWAsLinkCapturingLaunch:
    registry.RegisterFeature(std::move(
        FeaturePromoSpecification::CreateForCustomAction(
-@@ -3005,7 +3005,7 @@ void MaybeRegisterChromeNewBadges(user_education::NewB
-                                "Shown on the Focus on group item in the "
+@@ -2983,7 +2983,7 @@ void MaybeRegisterChromeNewBadges(user_education::NewB
+                                "Shown on the Focus on tab(s) item in the "
                                 "tab context menu.")));
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)

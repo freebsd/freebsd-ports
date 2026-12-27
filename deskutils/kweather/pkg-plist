@@ -44,6 +44,10 @@ share/locale/ru/LC_MESSAGES/kweather.mo
 share/locale/sa/LC_MESSAGES/kweather.mo
 share/locale/sk/LC_MESSAGES/kweather.mo
 share/locale/sl/LC_MESSAGES/kweather.mo
+share/locale/sr/LC_MESSAGES/kweather.mo
+share/locale/sr@ijekavian/LC_MESSAGES/kweather.mo
+share/locale/sr@ijekavianlatin/LC_MESSAGES/kweather.mo
+share/locale/sr@latin/LC_MESSAGES/kweather.mo
 share/locale/sv/LC_MESSAGES/kweather.mo
 share/locale/tr/LC_MESSAGES/kweather.mo
 share/locale/ug/LC_MESSAGES/kweather.mo

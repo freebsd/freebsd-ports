@@ -10,12 +10,11 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Non-blocking Redis client written in Perl
 WWW=		https://metacpan.org/release/AnyEvent-Redis
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Try-Tiny>=0:lang/p5-Try-Tiny \
-		p5-AnyEvent>=0:devel/p5-AnyEvent
-TEST_DEPENDS=	p5-Test-Simple>=0.88:devel/p5-Test-Simple \
-		p5-Test-TCP>=1.03:devel/p5-Test-TCP \
-		redis>=0:databases/redis
+BUILD_RUN_DEPENDS=	p5-AnyEvent>=0:devel/p5-AnyEvent \
+			p5-Try-Tiny>=0:lang/p5-Try-Tiny
+TEST_DEPENDS=		p5-Test-Simple>=0.88:devel/p5-Test-Simple \
+			p5-Test-TCP>=1.03:devel/p5-Test-TCP \
+			redis>=0:databases/redis
 
 USES=		perl5
 USE_PERL5=	configure

@@ -10,12 +10,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Represent the position of an atom using internal coordinates
 WWW=		https://metacpan.org/release/Chemistry-InternalCoords
 
-BUILD_DEPENDS=	p5-Chemistry-Mol>=0:science/p5-Chemistry-Mol \
-		p5-Chemistry-Bond-Find>=0:science/p5-Chemistry-Bond-Find \
-		p5-Chemistry-Canonicalize>=0:science/p5-Chemistry-Canonicalize
-RUN_DEPENDS=	p5-Chemistry-Mol>=0:science/p5-Chemistry-Mol \
-		p5-Chemistry-Bond-Find>=0:science/p5-Chemistry-Bond-Find \
-		p5-Chemistry-Canonicalize>=0:science/p5-Chemistry-Canonicalize
+BUILD_RUN_DEPENDS=	p5-Chemistry-Bond-Find>=0:science/p5-Chemistry-Bond-Find \
+			p5-Chemistry-Canonicalize>=0:science/p5-Chemistry-Canonicalize \
+			p5-Chemistry-Mol>=0:science/p5-Chemistry-Mol
 
 USES=		perl5
 USE_PERL5=	configure

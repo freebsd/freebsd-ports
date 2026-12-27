@@ -1,0 +1,11 @@
+usr/lib/udev/rules.d/91-drm-modeset.rules
+usr/lib64/libdrm.so.2
+usr/lib64/libdrm.so.2.%%LIBVERSION%%
+usr/lib64/libdrm_amdgpu.so.1
+usr/lib64/libdrm_amdgpu.so.1.%%LIBVERSION%%
+usr/lib64/libdrm_nouveau.so.2
+usr/lib64/libdrm_nouveau.so.2.%%LIBVERSION%%
+usr/lib64/libdrm_radeon.so.1
+usr/lib64/libdrm_radeon.so.1.%%LIBVERSION%%
+%%PORTDOCS%%usr/share/doc/libdrm/README.rst
+%%DATADIR%%/amdgpu.ids

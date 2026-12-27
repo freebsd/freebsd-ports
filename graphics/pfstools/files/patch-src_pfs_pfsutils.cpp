@@ -1,6 +1,6 @@
---- src/pfs/pfsutils.cpp.orig	2018-01-25 17:09:12 UTC
+--- src/pfs/pfsutils.cpp.orig	2026-12-01 23:29:27 UTC
 +++ src/pfs/pfsutils.cpp
-@@ -57,7 +57,13 @@ string getColorspaceString(ColorSpace cs
+@@ -56,6 +56,10 @@ string getColorspaceString(ColorSpace cs){
          return "HLG YCbCr 2020";
      case CS_RGB2020:
          return "RGB2020";
@@ -8,9 +8,6 @@
 +        return "YUV";
 +    case CS_Yxy:
 +        return "Yxy";
-+    default: ;
+ 	default:
+ 		return "Unknown";
    }
-+  return "(unknown)";
- }
- 
- string intToString(int a){

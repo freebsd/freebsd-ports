@@ -12,10 +12,9 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Term-ReadKey>=0:devel/p5-Term-ReadKey \
-		p5-Term-ReadLine-Gnu>=0:devel/p5-Term-ReadLine-Gnu \
-		p5-Term-Size>=0:devel/p5-Term-Size
+BUILD_RUN_DEPENDS=	p5-Term-ReadKey>=0:devel/p5-Term-ReadKey \
+			p5-Term-ReadLine-Gnu>=0:devel/p5-Term-ReadLine-Gnu \
+			p5-Term-Size>=0:devel/p5-Term-Size
 
 USES=		perl5
 USE_PERL5=	configure

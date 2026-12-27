@@ -1,6 +1,6 @@
 PORTNAME=	llama-cpp
 DISTVERSIONPREFIX=	b
-DISTVERSION=	12181 # gh release view --repo ggml-org/llama.cpp --json tagName -q .tagName (0.6.0 now but there is a compilation issue with it, so keep using the old scheme instead)
+DISTVERSION=	13368 # gh release view --repo ggml-org/llama.cpp --json tagName -q .tagName (0.6.0 now but there is a compilation issue with it, so keep using the old scheme instead)
 CATEGORIES=	misc # machine-learning
 MASTER_SITES=	https://huggingface.co/buckets/ggml-org/llama-ui/resolve/${UI_ASSETS_TAG}/:ui_assets
 DISTFILES=	dist.tar.gz:ui_assets \
@@ -36,7 +36,9 @@ GH_PROJECT=	llama.cpp
 
 SHEBANG_GLOB=	*.py
 
-UI_ASSETS_TAG=	b11669
+SO_SUFFIX=	1.2.0
+UI_ASSETS_TAG=	b${PORTVERSION}
+
 
 CMAKE_ON=	BUILD_SHARED_LIBS \
 		BUILD_STATIC_LIBS \
@@ -50,7 +52,8 @@ CMAKE_TESTING_ON=	LLAMA_BUILD_TESTS
 USER=		nobody
 SUB_LIST=	USER=${USER}
 
-PLIST_SUB+=	DISTVERSION=${DISTVERSION}
+PLIST_SUB+=	DISTVERSION=${DISTVERSION} \
+		SO_SUFFIX=${SO_SUFFIX}
 
 OPTIONS_DEFINE=		EXAMPLES
 OPTIONS_DEFAULT=	EXAMPLES

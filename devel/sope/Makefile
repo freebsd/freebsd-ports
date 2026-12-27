@@ -1,5 +1,5 @@
 PORTNAME=		sope
-PORTVERSION=		5.12.13
+PORTVERSION=		5.12.14
 CATEGORIES=		devel gnustep
 MASTER_SITES=		https://packages.sogo.nu/sources/
 PKGNAMESUFFIX=		-${FLAVOR}

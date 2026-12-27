@@ -7,7 +7,7 @@ PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	perl@FreeBSD.org
 COMMENT=	RIPEMD-160 message digest algorithm
-WWW=	 	https://metacpan.org/release/TODDR/Crypt-RIPEMD160
+WWW=		https://metacpan.org/release/TODDR/Crypt-RIPEMD160
 
 LICENSE=	ART20 GPLv1
 LICENSE_COMB=	dual

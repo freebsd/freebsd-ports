@@ -27,4 +27,6 @@ MAKE_ENV=	ONNX_SCRIPT_RELEASE=1
 
 NO_ARCH=	yes
 
+PORTSCOUT=	limit:^[0-9\.]*$$
+
 .include <bsd.port.mk>

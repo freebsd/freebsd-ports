@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Defer inflating of columns until they are used
 WWW=		https://metacpan.org/release/Class-DBI-LazyInflate
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Data-Lazy>=0:devel/p5-Data-Lazy \
-		p5-Class-DBI>=0:databases/p5-Class-DBI
+BUILD_RUN_DEPENDS=	p5-Class-DBI>=0:databases/p5-Class-DBI \
+			p5-Data-Lazy>=0:devel/p5-Data-Lazy
 
 USES=		perl5
 USE_PERL5=	configure

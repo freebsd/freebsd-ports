@@ -1,6 +1,6 @@
---- chrome/browser/ui/actions/chrome_action_id.h.orig	2026-11-30 23:13:45 UTC
+--- chrome/browser/ui/actions/chrome_action_id.h.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/actions/chrome_action_id.h
-@@ -298,7 +298,7 @@
+@@ -299,7 +299,7 @@
    E(kActionVisitDesktopOfLruUser4, IDC_VISIT_DESKTOP_OF_LRU_USER_4) \
    E(kActionVisitDesktopOfLruUser5, IDC_VISIT_DESKTOP_OF_LRU_USER_5) \
    E(kActionMoveToDesksSubmenu)

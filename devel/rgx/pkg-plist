@@ -3,6 +3,7 @@ bin/rgx
 %%PORTDOCS%%%%DOCSDIR%%/advanced.md
 %%PORTDOCS%%%%DOCSDIR%%/integrations.md
 %%PORTDOCS%%%%DOCSDIR%%/shortcuts.md
+%%PORTDOCS%%%%DOCSDIR%%/suite-conventions.md
 %%PORTDOCS%%%%DOCSDIR%%/superpowers/plans/2026-04-04-step-through-debugger.md
 %%PORTDOCS%%%%DOCSDIR%%/superpowers/plans/2026-04-05-architecture-refactor.md
 %%PORTDOCS%%%%DOCSDIR%%/superpowers/plans/2026-04-11-grex-overlay.md

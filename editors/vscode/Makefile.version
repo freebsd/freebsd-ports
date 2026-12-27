@@ -1,5 +1,5 @@
-VSCODE_VERSION=		1.150.0
-SOURCE_COMMIT_HASH=	c1c08d4bc39acf595a956a93846b9cd257d466af
+VSCODE_VERSION=		1.151.0
+SOURCE_COMMIT_HASH=	b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97
 # See ${WRKSRC}/node_modules/.pnpm/@vscode+os-proxy-resolver@<version>
 OS_PROXY_RESOLVER_VERSION=	0.4.0
 # See ${WRKSRC}/node_modules/.pnpm/typescript@<version>

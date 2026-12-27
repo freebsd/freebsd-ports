@@ -11,10 +11,9 @@ WWW=		https://html-template.sourceforge.net/html_template_jit.html
 
 LICENSE=	ARTPERL10
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Template>=2.8:www/p5-HTML-Template \
-		p5-Inline>=0.43:devel/p5-Inline \
-		p5-Inline-C>=0:devel/p5-Inline-C
+BUILD_RUN_DEPENDS=	p5-HTML-Template>=2.8:www/p5-HTML-Template \
+			p5-Inline-C>=0:devel/p5-Inline-C \
+			p5-Inline>=0.43:devel/p5-Inline
 
 USES=		perl5
 USE_PERL5=	configure

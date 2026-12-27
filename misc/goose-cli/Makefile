@@ -1,6 +1,6 @@
 PORTNAME=	goose
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.62.0
+DISTVERSION=	1.64.0
 CATEGORIES=	misc devel
 PKGNAMESUFFIX=	-cli
 
@@ -11,6 +11,9 @@ WWW=		https://goose-docs.ai/ \
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+ONLY_FOR_ARCHS=	amd64
+ONLY_FOR_ARCHS_REASON=	only built and tested on amd64
 
 BUILD_DEPENDS=	cmake:devel/cmake-core
 LIB_DEPENDS=	libdbus-1.so:devel/dbus \

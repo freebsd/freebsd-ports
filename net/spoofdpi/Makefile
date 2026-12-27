@@ -1,6 +1,6 @@
 PORTNAME=	spoofdpi
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.8.1
+DISTVERSION=	1.8.2
 PORTREVISION=	1
 CATEGORIES=	net
 
@@ -70,7 +70,8 @@ GO_BUILDFLAGS=	-ldflags="-s -w -X main.build=${OPSYS:tl} -X main.version=${DISTV
 CGO_CFLAGS+=	-I/usr/include
 CGO_LDFLAGS+=	-L/usr/lib
 SUB_FILES=	pkg-message
-SUB_LIST=	USER=${USERS}
+SUB_LIST=	PORTNAME=${PORTNAME} \
+		USER=${USERS}
 USERS=		${PORTNAME}
 GROUPS=		${PORTNAME}
 

@@ -11,13 +11,12 @@ WWW=		https://metacpan.org/release/Dancer2-Plugin-Database
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Dancer2>=0.166001:www/p5-Dancer2 \
-		p5-Dancer-Plugin-Database-Core>=0.16:databases/p5-Dancer-Plugin-Database-Core
-TEST_DEPENDS=	p5-DBD-SQLite>=0:databases/p5-DBD-SQLite \
-		p5-DBI>=0:databases/p5-DBI \
-		p5-HTTP-Message>=0:www/p5-HTTP-Message \
-		p5-Plack>=1.0032:www/p5-Plack
+BUILD_RUN_DEPENDS=	p5-Dancer-Plugin-Database-Core>=0.16:databases/p5-Dancer-Plugin-Database-Core \
+			p5-Dancer2>=0.166001:www/p5-Dancer2
+TEST_DEPENDS=		p5-DBD-SQLite>=0:databases/p5-DBD-SQLite \
+			p5-DBI>=0:databases/p5-DBI \
+			p5-HTTP-Message>=0:www/p5-HTTP-Message \
+			p5-Plack>=1.0032:www/p5-Plack
 
 NO_ARCH=	yes
 USES=		perl5

@@ -1,5 +1,5 @@
 PORTNAME=	MetaCPAN-Client
-PORTVERSION=	2.044000
+PORTVERSION=	2.045000
 CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:MICKEY
@@ -19,7 +19,6 @@ RUN_DEPENDS=	p5-IO-Socket-SSL>=1.42:security/p5-IO-Socket-SSL \
 		p5-Moo>=0:devel/p5-Moo \
 		p5-Net-SSLeay>=1.49:security/p5-Net-SSLeay \
 		p5-Ref-Util>=0:devel/p5-Ref-Util \
-		p5-Safe-Isa>=0:devel/p5-Safe-Isa \
 		p5-Type-Tiny>=0:devel/p5-Type-Tiny \
 		p5-URI>=0:net/p5-URI
 TEST_DEPENDS=	p5-LWP-Protocol-https>=0:www/p5-LWP-Protocol-https \

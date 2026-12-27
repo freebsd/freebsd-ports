@@ -1,5 +1,6 @@
 PORTNAME=	serverjre
 PORTVERSION=	${JRE_VERSION}.${JRE_UPDATE_VERSION}.${JRE_PATCH_VERSION}
+PORTREVISION=	1
 CATEGORIES=	java
 MASTER_SITES=	#
 PKGNAMEPREFIX=	linux-${JRE_VENDOR}-
@@ -9,6 +10,9 @@ DISTNAME=	serverjre-${JRE_VERSION}.${JRE_UPDATE_VERSION}.${JRE_PATCH_VERSION}_li
 MAINTAINER=	java@FreeBSD.org
 COMMENT=	Oracle Java ${JRE_VERSION} Server Runtime Environment for Linux
 WWW=		https://www.oracle.com/java/
+
+DEPRECATED=	CentOS 7 and Java 10 are End-of-Life
+EXPIRATION_DATE=	2027-01-31
 
 # Converted from RESTRICTED
 LICENSE=	serverjre

@@ -1,5 +1,5 @@
-TIMESTAMP = 1794474996
-SHA256 (go/sysutils_mackerel-agent/mackerel-agent-v0.87.3/v0.87.3.mod) = 4028c149a172202357282c7cf1b89269d8e3b3e5bb95c0b83d9a8e82fc6ca5bd
-SIZE (go/sysutils_mackerel-agent/mackerel-agent-v0.87.3/v0.87.3.mod) = 1371
-SHA256 (go/sysutils_mackerel-agent/mackerel-agent-v0.87.3/v0.87.3.zip) = 59549fbbb3aed651d6e20d586debd8062cb33bbadcb6258f63b4bd08a6c7e978
-SIZE (go/sysutils_mackerel-agent/mackerel-agent-v0.87.3/v0.87.3.zip) = 261301
+TIMESTAMP = 1797841164
+SHA256 (go/sysutils_mackerel-agent/mackerel-agent-v0.89.0/v0.89.0.mod) = 7f446f6cf5d5e0cbfa40f247071699c4ff2cfedc4031327b2c57dcf6f2219ae3
+SIZE (go/sysutils_mackerel-agent/mackerel-agent-v0.89.0/v0.89.0.mod) = 1481
+SHA256 (go/sysutils_mackerel-agent/mackerel-agent-v0.89.0/v0.89.0.zip) = b692ba29bc78c73752abfb0890e060d38bfbf36480bdfa17f4d81f33ef220364
+SIZE (go/sysutils_mackerel-agent/mackerel-agent-v0.89.0/v0.89.0.zip) = 261788

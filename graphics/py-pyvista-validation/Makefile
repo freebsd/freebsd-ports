@@ -1,5 +1,5 @@
 PORTNAME=	pyvista-validation
-DISTVERSION=	0.5.4
+DISTVERSION=	0.6.0
 CATEGORIES=	graphics python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -33,6 +33,6 @@ pre-test:
 	@${CP} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/pyvista_validation/_fast*.so \
 		${WRKSRC}/pyvista_validation/
 
-# tests as of 0.5.4: 2795 passed, 7 warnings in 6.69s
+# tests as of 0.6.0: 2795 passed in 7.92s
 
 .include <bsd.port.mk>

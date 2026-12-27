@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Java Chromium Embedded Framework
 WWW=		https://github.com/chromiumembedded/java-cef
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 ONLY_FOR_ARCHS=	amd64
 ONLY_FOR_ARCHS_REASON=	libvk_swiftshader.so is only available for amd64

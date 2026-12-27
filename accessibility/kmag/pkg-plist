@@ -80,6 +80,7 @@ share/locale/uk/LC_MESSAGES/kmag.mo
 share/locale/vi/LC_MESSAGES/kmag.mo
 share/locale/zh_CN/LC_MESSAGES/kmag.mo
 share/locale/zh_TW/LC_MESSAGES/kmag.mo
+share/man/ar/man1/kmag.1.gz
 share/man/ca/man1/kmag.1.gz
 share/man/de/man1/kmag.1.gz
 share/man/es/man1/kmag.1.gz

@@ -1,11 +1,11 @@
---- src/cbang/js/v8/Value.cpp.orig	2026-06-01 05:31:12 UTC
+--- src/cbang/js/v8/Value.cpp.orig	2023-03-09 16:36:47 UTC
 +++ src/cbang/js/v8/Value.cpp
 @@ -47,7 +47,7 @@ namespace {
  namespace {
    void _callback(const v8::FunctionCallbackInfo<v8::Value> &info) {
      js::Callback &cb =
 -      *static_cast<js::Callback *>(v8::External::Cast(*info.Data())->Value());
-+      *static_cast<js::Callback *>(v8::External::Cast(*info.Data())->Value(v8::kExternalPointerTypeTagDefault));
++      *static_cast<js::Callback *>(v8::External::Cast(*info.DataV2().As<v8::Value>())->Value(v8::kExternalPointerTypeTagDefault));
  
      try {
        // Convert args

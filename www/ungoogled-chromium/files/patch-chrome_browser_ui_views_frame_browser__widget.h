@@ -1,6 +1,6 @@
---- chrome/browser/ui/views/frame/browser_widget.h.orig	2026-11-17 11:49:09 UTC
+--- chrome/browser/ui/views/frame/browser_widget.h.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/views/frame/browser_widget.h
-@@ -65,7 +65,7 @@ class BrowserWidget : public views::Widget,
+@@ -66,7 +66,7 @@ class BrowserWidget : public views::Widget,
  
    ~BrowserWidget() override;
  
@@ -9,9 +9,9 @@
    // Returns whether the frame is in a tiled state.
    bool tiled() const { return tiled_; }
    void set_tiled(bool tiled) { tiled_ = tiled; }
-@@ -193,7 +193,7 @@ class BrowserWidget : public views::Widget,
-   // contents for smoother dragging.
-   TabDragKind tab_drag_kind_ = TabDragKind::kNone;
+@@ -204,7 +204,7 @@ class BrowserWidget : public views::Widget,
+   base::RepeatingCallbackList<void(bool is_dragging)>
+       tab_dragging_status_changed_callbacks_;
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)

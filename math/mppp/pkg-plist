@@ -15,7 +15,6 @@ include/mp++/detail/type_traits.hpp
 include/mp++/detail/utils.hpp
 include/mp++/detail/visibility.hpp
 include/mp++/exceptions.hpp
-include/mp++/extra/pybind11.hpp
 include/mp++/fwd.hpp
 include/mp++/integer.hpp
 include/mp++/mp++.hpp
@@ -31,5 +30,5 @@ lib/cmake/mp++/mp++-config.cmake
 lib/cmake/mp++/mp++_export-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/mp++/mp++_export.cmake
 lib/libmp++.so
-lib/libmp++.so.16
-lib/libmp++.so.16.0
+lib/libmp++.so.17
+lib/libmp++.so.17.0

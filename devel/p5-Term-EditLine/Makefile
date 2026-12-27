@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Perl interface to the NetBSD editline library
 WWW=		https://metacpan.org/release/Term-EditLine
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0-Perl GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 USES=		libedit perl5 pkgconfig

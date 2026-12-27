@@ -1,0 +1,5 @@
+GPU Screen Recorder records the screen using the GPU only, similar to
+ShadowPlay on Windows. It has a very low performance impact and supports X11
+and Wayland on AMD, Intel, and Nvidia GPUs. It can record your desktop offline,
+live stream, or do shadowplay-like instant replay, where only the last few
+minutes are saved.

@@ -1,10 +1,8 @@
 -- Fix leantar JSON stdin parsing to accept lake cache input format.
--- lake sends `--stdin --json` entries as objects (for example
--- `{"file":"...","hash":"..."}`), while older logic expected a positional
--- tuple shape and failed to parse these records reliably.
--- This patch accepts string, object, and legacy [hash,file] array entries.
+-- lake sends `--stdin --json` entries as objects, [hash, file] arrays, and strings,
+-- while older logic expected only objects and failed to parse the other shapes.
 
---- src/tar.rs.orig	2026-06-27 14:23:24 UTC
+--- src/tar.rs.orig	2026-12-19 00:05:55 UTC
 +++ src/tar.rs
 @@ -161,37 +161,77 @@ fn main() {
          assert!(!from_stdin, "two stdin inputs");

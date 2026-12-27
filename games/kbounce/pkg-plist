@@ -1,5 +1,6 @@
 bin/kbounce
 share/applications/org.kde.kbounce.desktop
+share/config.kcfg/kbounce.kcfg
 share/icons/hicolor/128x128/apps/kbounce.png
 share/icons/hicolor/16x16/apps/kbounce.png
 share/icons/hicolor/22x22/apps/kbounce.png

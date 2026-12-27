@@ -1,0 +1,19 @@
+--- pyproject.toml.orig	2026-12-15 10:30:25 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=77"]
++requires = ["setuptools>=61"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -7,8 +7,7 @@ readme = "README.rst"
+ dynamic = ["version"]
+ description = "All-in-one infinity value for Python. Can be compared to any object."
+ readme = "README.rst"
+-license = "BSD-3-Clause"
+-license-files = ["LICENSE"]
++license = { text = "BSD-3-Clause" }
+ authors = [{ name = "Konsta Vesterinen", email = "konsta@fastmonkeys.com" }]
+ requires-python = ">=3.11"
+ classifiers = [

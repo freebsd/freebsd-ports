@@ -8,10 +8,9 @@ PKGNAMEPREFIX=	p5-
 MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Browser detection for Catalyst::Requests
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Catalyst-Runtime>=0:www/p5-Catalyst-Runtime \
-		p5-CatalystX-RoleApplicator>=0:www/p5-CatalystX-RoleApplicator \
-		p5-HTTP-BrowserDetect>=0:www/p5-HTTP-BrowserDetect
+BUILD_RUN_DEPENDS=	p5-Catalyst-Runtime>=0:www/p5-Catalyst-Runtime \
+			p5-CatalystX-RoleApplicator>=0:www/p5-CatalystX-RoleApplicator \
+			p5-HTTP-BrowserDetect>=0:www/p5-HTTP-BrowserDetect
 
 USES=		perl5
 USE_PERL5=	configure

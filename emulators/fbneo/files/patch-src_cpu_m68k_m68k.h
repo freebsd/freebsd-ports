@@ -1,4 +1,4 @@
---- src/cpu/m68k/m68k.h.orig	2026-08-22 00:54:57 UTC
+--- src/cpu/m68k/m68k.h.orig	2026-12-14 23:29:25 UTC
 +++ src/cpu/m68k/m68k.h
 @@ -1,10 +1,6 @@
  #ifndef M68K__HEADER
@@ -23,7 +23,7 @@
  /* ======================================================================== */
  /* ====================== FUNCTIONS CALLED BY THE CPU ===================== */
  /* ======================================================================== */
-@@ -384,21 +382,19 @@ unsigned int m68k_disassemble_raw(char* str_buff, unsi
+@@ -385,21 +383,19 @@ unsigned int m68k_disassemble_raw(char* str_buff, unsi
   */
  unsigned int m68k_disassemble_raw(char* str_buff, unsigned int pc, const unsigned char* opdata, const unsigned char* argdata, unsigned int cpu_type);
  

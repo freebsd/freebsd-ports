@@ -1,7 +1,14 @@
+include/tiny_obj_c.h
+include/tiny_obj_c_impl.inc
+include/tiny_obj_c_pub.inc
 include/tiny_obj_loader.h
+include/tobj_tess.h
+include/tobj_tess_impl.inc
+include/tobj_tess_pub.inc
 lib/libtinyobjloader.so
 lib/libtinyobjloader.so.2
-lib/libtinyobjloader.so.2.0.0-rc.9
+lib/libtinyobjloader.so.2.0.1
+lib/libtinyobjloader_c.so
 lib/tinyobjloader/cmake/tinyobjloader-config-version.cmake
 lib/tinyobjloader/cmake/tinyobjloader-config.cmake
 lib/tinyobjloader/cmake/tinyobjloader-targets-%%CMAKE_BUILD_TYPE%%.cmake

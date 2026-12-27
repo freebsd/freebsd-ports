@@ -1,0 +1,20 @@
+[
+{ type: install
+  message: <<EOM
+This port installs the impeccable engine only: the impeccable binary and its
+anti-pattern detection rules. To make it useful in a project, run
+
+  impeccable install
+
+from the project root. That fetches the skill content (the instructions and
+reference material an agent reads to invoke the detector) into the current
+project. Update it later with
+
+  impeccable update
+
+Note: impeccable install and impeccable update download the skill content over
+the network on first use. The detector itself (impeccable detect) works offline
+against files and directories without any further setup.
+EOM
+}
+]

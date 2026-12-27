@@ -1,7 +1,6 @@
 PORTNAME=	msl
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.8.4
-PORTREVISION=	2
+DISTVERSION=	1.8.5
 CATEGORIES=	graphics
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -31,6 +30,6 @@ GH_TUPLE=	akb825:glslang:22683c8:akb825_glslang/Compile/glslang \
 		akb825:SPIRV-Tools:0b24642:akb825_SPIRV_Tools/Compile/SPIRV-Tools \
 			KhronosGroup:SPIRV-Headers:04f10f6:KhronosGroup_SPIRV_Headers/Compile/SPIRV-Tools/external/spirv-headers
 
-# tests as of 1.8.4: 100% tests passed, 0 tests failed out of 25
+# tests as of 1.8.5: 100% tests passed, 0 tests failed out of 25
 
 .include <bsd.port.mk>

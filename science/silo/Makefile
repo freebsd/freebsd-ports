@@ -1,6 +1,5 @@
 PORTNAME=	silo
-DISTVERSION=	4.12.1
-PORTREVISION=	1
+DISTVERSION=	4.12.2
 CATEGORIES=	science
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -58,6 +57,6 @@ pre-test-PYTHON-on: # tests don't work w/out the PYTHON option; BINARY_ALIAS can
 	@${MKDIR} ${WRKDIR}/bin
 	@${LN} -sf ${PYTHON_CMD} ${WRKDIR}/bin/python3
 
-# tests as of 4.12.1: 100% tests passed, 0 tests failed out of 180
+# tests as of 4.12.2: 93% tests passed, 14 tests failed out of 204
 
 .include <bsd.port.mk>

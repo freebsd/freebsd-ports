@@ -1,0 +1,2 @@
+# logfilename				[owner:group]		mode count size when flags /pid_file
+/var/log/continuwuity/continuwuity.log	%%USER%%:%%GROUP%%	600  7     1000 *    JC    /var/run/continuwuity/daemon.pid

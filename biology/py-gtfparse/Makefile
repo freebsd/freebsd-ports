@@ -1,5 +1,5 @@
 PORTNAME=	gtfparse
-DISTVERSION=	3.1.0
+DISTVERSION=	3.4.6
 CATEGORIES=	biology python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -16,12 +16,12 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pandas>=3:math/py-pandas@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pyarrow>=18.0.0:databases/py-pyarrow@${PY_FLAVOR}
 
 USES=		python
-USE_PYTHON=	pep517 autoplist pytest # tests from the PYPI tarball fail because 'data' module is missing, and the GH repository doesn't have tags, see https://github.com/openvax/gtfparse/issues/53
+USE_PYTHON=	pep517 autoplist pytest
 
 TEST_ARGS=	--disable-plugin-autoload
 
 NO_ARCH=	yes
 
-# tests as of 3.1.0: 204 passed, 10 skipped in 4.94s
+# tests as of 3.4.6: 269 passed, 2 warnings in 2.56s
 
 .include <bsd.port.mk>

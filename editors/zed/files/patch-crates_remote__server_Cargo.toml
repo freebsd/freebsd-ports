@@ -1,6 +1,6 @@
---- crates/remote_server/Cargo.toml.orig	2026-11-11 16:34:27 UTC
+--- crates/remote_server/Cargo.toml.orig	2026-12-02 15:06:54 UTC
 +++ crates/remote_server/Cargo.toml
-@@ -29,7 +29,6 @@ collections.workspace = true
+@@ -30,7 +30,6 @@ collections.workspace = true
  clap.workspace = true
  client.workspace = true
  collections.workspace = true

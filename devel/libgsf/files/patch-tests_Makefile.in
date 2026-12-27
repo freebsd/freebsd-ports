@@ -1,0 +1,11 @@
+--- tests/Makefile.in.orig	2026-12-26 10:22:58 UTC
++++ tests/Makefile.in
+@@ -336,7 +336,7 @@ test_regress_deep_dirs_OBJECTS = test-regress-deep-dir
+ 	$(top_builddir)/gsf/libgsf-1.la $(am__DEPENDENCIES_1)
+ test_regress_deep_dirs_SOURCES = test-regress-deep-dirs.c
+ test_regress_deep_dirs_OBJECTS = test-regress-deep-dirs.$(OBJEXT)
+-test_regress_deep_dirs_LDADD = $(LDADD)
++test_regress_deep_dirs_LDADD = $(LDADD) -pthread
+ test_regress_deep_dirs_DEPENDENCIES = libregress.la \
+ 	$(top_builddir)/gsf/libgsf-1.la $(am__DEPENDENCIES_1)
+ test_regress_doc_meta_data_SOURCES = test-regress-doc-meta-data.c

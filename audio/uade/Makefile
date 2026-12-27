@@ -1,5 +1,6 @@
 PORTNAME=	uade
 DISTVERSION=	3.05
+PORTREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	http://zakalwe.fi/uade/uade3/ \
 		LOCAL/ehaupt
@@ -8,7 +9,10 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Unix Amiga Delitracker Emulator
 WWW=		https://zakalwe.fi/uade/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later LGPL-2.1-or-later
+LICENSE_COMB=	multi
+LICENSE_FILE_GPL-2.0-or-later=	${WRKSRC}/COPYING.GPL
+LICENSE_FILE_LGPL-2.1-or-later=	${WRKSRC}/COPYING.LGPL
 
 BUILD_DEPENDS=	bash:shells/bash \
 		vasmm68k_mot:devel/vasm
@@ -16,8 +20,8 @@ LIB_DEPENDS=	libao.so:audio/libao \
 		libbencodetools.so:devel/bencodetools \
 		libzakalwe.so:devel/libzakalwe
 
-USES=		gmake localbase:ldflags pkgconfig python:build \
-		shebangfix tar:bzip2
+USES=		gmake localbase:ldflags pkgconfig python:build shebangfix \
+		tar:bzip2
 
 SHEBANG_FILES=	configure write_audio/generate_amiga_oscilloscope_view
 

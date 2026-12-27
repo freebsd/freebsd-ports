@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Android Application Identifier
 WWW=		https://rednaga.io/
 
-LICENSE=	GPLv3 RedNaga
+LICENSE=	GPL-3.0-only RedNaga
 LICENSE_COMB=	dual
 LICENSE_NAME_RedNaga=	Commercial
 LICENSE_FILE_RedNaga=	${WRKSRC}/LICENSE.COMMERCIAL

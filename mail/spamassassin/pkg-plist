@@ -19,6 +19,7 @@ bin/spamd
 @sample %%ETCDIR%%/v400.pre.sample
 @sample %%ETCDIR%%/v401.pre.sample
 @sample %%ETCDIR%%/v402.pre.sample
+@sample %%ETCDIR%%/v403.pre.sample
 include/libspamc.h
 lib/libspamc.so
 lib/libspamc.so.0
@@ -52,8 +53,21 @@ lib/libspamc.so.0
 %%SITE_PERL%%/Mail/SpamAssassin/GeoDB.pm
 %%SITE_PERL%%/Mail/SpamAssassin/HTML.pm
 %%SITE_PERL%%/Mail/SpamAssassin/HTML/Color.pm
+%%SITE_PERL%%/Mail/SpamAssassin/Handler.pm
+%%SITE_PERL%%/Mail/SpamAssassin/Handler/Archive.pm
+%%SITE_PERL%%/Mail/SpamAssassin/Handler/HTML.pm
+%%SITE_PERL%%/Mail/SpamAssassin/Handler/ICS.pm
+%%SITE_PERL%%/Mail/SpamAssassin/Handler/Image.pm
+%%SITE_PERL%%/Mail/SpamAssassin/Handler/PDF.pm
+%%SITE_PERL%%/Mail/SpamAssassin/Handler/SVG.pm
+%%SITE_PERL%%/Mail/SpamAssassin/Handler/Script.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Header.pm
+%%SITE_PERL%%/Mail/SpamAssassin/Header/ArcAuthenticationResults.pm
+%%SITE_PERL%%/Mail/SpamAssassin/Header/AuthenticationResults.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Header/ParameterHeader.pm
+%%SITE_PERL%%/Mail/SpamAssassin/FuzzyHash.pm
+%%SITE_PERL%%/Mail/SpamAssassin/FuzzyHash/Util.pm
+%%SITE_PERL%%/Mail/SpamAssassin/FuzzyHash/ZOrder.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Locales.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Locker.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Locker/Flock.pm
@@ -69,10 +83,19 @@ lib/libspamc.so.0
 %%SITE_PERL%%/Mail/SpamAssassin/Message/Metadata/Received.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Message/Node.pm
 %%SITE_PERL%%/Mail/SpamAssassin/NetSet.pm
+%%SITE_PERL%%/Mail/SpamAssassin/PDF/Context.pm
+%%SITE_PERL%%/Mail/SpamAssassin/PDF/Context/Info.pm
+%%SITE_PERL%%/Mail/SpamAssassin/PDF/Core.pm
+%%SITE_PERL%%/Mail/SpamAssassin/PDF/Filter/ASCII85Decode.pm
+%%SITE_PERL%%/Mail/SpamAssassin/PDF/Filter/Decrypt.pm
+%%SITE_PERL%%/Mail/SpamAssassin/PDF/Filter/FlateDecode.pm
+%%SITE_PERL%%/Mail/SpamAssassin/PDF/Filter/LZWDecode.pm
+%%SITE_PERL%%/Mail/SpamAssassin/PDF/Parser.pm
 %%SITE_PERL%%/Mail/SpamAssassin/PerMsgLearner.pm
 %%SITE_PERL%%/Mail/SpamAssassin/PerMsgStatus.pm
 %%SITE_PERL%%/Mail/SpamAssassin/PersistentAddrList.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin.pm
+%%SITE_PERL%%/Mail/SpamAssassin/Plugin/ARC.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/ASN.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/AWL.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/AccessDB.pm
@@ -86,9 +109,9 @@ lib/libspamc.so.0
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/Check.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/DCC.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/DKIM.pm
-%%SITE_PERL%%/Mail/SpamAssassin/Plugin/DMARC.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/DNSEval.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/DecodeShortURLs.pm
+%%SITE_PERL%%/Mail/SpamAssassin/Plugin/DMARC.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/ExtractText.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/FreeMail.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/FromNameSpoof.pm
@@ -99,6 +122,7 @@ lib/libspamc.so.0
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/ImageInfo.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/MIMEEval.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/MIMEHeader.pm
+%%SITE_PERL%%/Mail/SpamAssassin/Plugin/NeuralNetwork.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/OLEVBMacro.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/OneLineBodyRuleType.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Plugin/PDFInfo.pm
@@ -138,12 +162,14 @@ lib/libspamc.so.0
 %%SITE_PERL%%/Mail/SpamAssassin/SpamdForkScaling.pm
 %%SITE_PERL%%/Mail/SpamAssassin/SubProcBackChannel.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Timeout.pm
+%%SITE_PERL%%/Mail/SpamAssassin/URI.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Util.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Util/DependencyInfo.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Util/Progress.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Util/ScopedTimer.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Util/TieOneStringHash.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Util/TinyRedis.pm
+%%SITE_PERL%%/Mail/SpamAssassin/Util/Zip.pm
 %%SITE_PERL%%/spamassassin-run.pod
 %%PERL5_MAN1%%/sa-awl.1.gz
 %%PERL5_MAN1%%/sa-check_%%USER%%.1.gz
@@ -174,8 +200,21 @@ lib/libspamc.so.0
 %%PERL5_MAN3%%/Mail::SpamAssassin::DnsResolver.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::GeoDB.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::HTML::Color.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::Handler.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::Handler::Archive.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::Handler::HTML.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::Handler::ICS.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::Handler::Image.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::Handler::PDF.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::Handler::SVG.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::Handler::Script.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Header.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::Header::ArcAuthenticationResults.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::Header::AuthenticationResults.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Header::ParameterHeader.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::FuzzyHash.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::FuzzyHash::Util.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::FuzzyHash::ZOrder.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Logger.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Logger::File.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Logger::Stderr.3.gz
@@ -183,10 +222,14 @@ lib/libspamc.so.0
 %%PERL5_MAN3%%/Mail::SpamAssassin::Message.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Message::Metadata.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Message::Node.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::PDF::Core.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::PDF::Filter::Decrypt.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::PDF::Parser.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::PerMsgLearner.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::PerMsgStatus.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::PersistentAddrList.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::ARC.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::ASN.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::AWL.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::AccessDB.3.gz
@@ -199,9 +242,9 @@ lib/libspamc.so.0
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::Check.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::DCC.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::DKIM.3.gz
-%%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::DMARC.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::DNSEval.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::DecodeShortURLs.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::DMARC.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::ExtractText.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::FreeMail.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::FromNameSpoof.3.gz
@@ -209,6 +252,7 @@ lib/libspamc.so.0
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::HeaderEval.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::MIMEEval.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::MIMEHeader.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::NeuralNetwork.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::OLEVBMacro.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::OneLineBodyRuleType.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Plugin::PDFInfo.3.gz
@@ -244,13 +288,20 @@ lib/libspamc.so.0
 %%PERL5_MAN3%%/Mail::SpamAssassin::SQLBasedAddrList.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::SubProcBackChannel.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Timeout.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::URI.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Util.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Util::DependencyInfo.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Util::Progress.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::Util::Zip.3.gz
 %%PERL5_MAN3%%/spamassassin-run.3.gz
 %%DATADIR%%/languages
 %%DATADIR%%/sa-update-pubkey.txt
 %%DATADIR%%/user_prefs.template
+%%PORTDOCS%%%%DOCSDIR%%/HOWTO.Bayes-Redis/Redis-server/RH-redis-server.init
+%%PORTDOCS%%%%DOCSDIR%%/HOWTO.Bayes-Redis/Redis-server/redis.conf
+%%PORTDOCS%%%%DOCSDIR%%/HOWTO.Bayes-Redis/SA-rule/bayes_redis.cf
+%%PORTDOCS%%%%DOCSDIR%%/HOWTO.Bayes-Redis/readme.txt
+%%PORTDOCS%%%%DOCSDIR%%/Redirectors-Selenium-Security.pod
 @comment ##################################################################
 @postunexec rm -rf /var/lib/spamassassin/2* 2>&1 >/dev/null || true
 @dir /var/db/spamassassin

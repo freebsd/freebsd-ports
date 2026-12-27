@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	PerlSAX handlers for outputting HTML
 WWW=		https://metacpan.org/release/XML-Handler-HTMLWriter
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-XML-SAX-Writer>=0:textproc/p5-XML-SAX-Writer \
-		p5-HTML-Parser>=0:www/p5-HTML-Parser
+BUILD_RUN_DEPENDS=	p5-HTML-Parser>=0:www/p5-HTML-Parser \
+			p5-XML-SAX-Writer>=0:textproc/p5-XML-SAX-Writer
 
 USES=		perl5
 USE_PERL5=	configure

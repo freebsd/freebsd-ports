@@ -1,8 +1,28 @@
---- CMakeLists.txt.orig	2025-03-31 19:34:42 UTC
+--- CMakeLists.txt.orig	2022-12-05 13:27:57 UTC
 +++ CMakeLists.txt
-@@ -22,3 +22,5 @@ add_subdirectory("libmetis")
- add_subdirectory("include")
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 2.8)
++cmake_minimum_required(VERSION 3.5)
+ project(METIS C)
+ 
+ set(SHARED FALSE CACHE BOOL "build a shared library")
+@@ -37,6 +37,7 @@ include(./conf/gkbuild.cmake)
+ 
+ # Add include directories.
+ # i.e., the -I equivalent
++add_subdirectory("include")
+ include_directories(build/xinclude)
+ include_directories(${GKLIB_PATH}/include)
+ include_directories(${CMAKE_INSTALL_PREFIX}/include)
+@@ -47,6 +48,10 @@ link_directories(${CMAKE_INSTALL_PREFIX}/lib)
+ link_directories(${CMAKE_INSTALL_PREFIX}/lib)
+ 
+ # Recursively look for CMakeLists.txt in subdirs.
+-add_subdirectory("build/xinclude")
  add_subdirectory("libmetis")
- #add_subdirectory("programs")
-+# Borrowed from metis-edf
-+add_subdirectory("GKlib")
+ add_subdirectory("programs")
++
++INSTALL (
++    DIRECTORY build/xinclude/
++    DESTINATION include
++    FILES_MATCHING PATTERN "*.h*")

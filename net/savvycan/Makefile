@@ -1,5 +1,5 @@
 PORTNAME=	savvycan
-PORTVERSION=	220
+DISTVERSION=	243_2
 PORTEPOCH=	2
 CATEGORIES=	net
 
@@ -9,12 +9,12 @@ WWW=		https://www.savvycan.com/
 
 LICENSE=	MIT
 
-USES=		compiler:c++11-lang gmake python:build qmake qt:5
-USE_QT=		core gui help network opengl printsupport serialbus serialport \
-		websockets-qml widgets buildtools:build
+USES=		compiler:c++17-lang gl gmake pkgconfig qmake qt:6
+USE_GL=		opengl
+USE_QT=		base declarative serialbus serialport tools
 
 USE_GITHUB=	yes
-GH_TUPLE=	collin80:SavvyCAN:V${PORTVERSION}
+GH_TUPLE=	collin80:SavvyCAN:V${DISTVERSION}
 NO_MTREE=	yes
 PLIST_FILES=	bin/savvycan
 

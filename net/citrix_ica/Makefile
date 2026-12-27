@@ -1,5 +1,6 @@
 PORTNAME=	citrix_ica
 PORTVERSION=	13.10.0
+PORTREVISION=	1
 CATEGORIES=	net comms linux
 MASTER_SITES=	#
 DISTNAME=	linuxx86-${PORTVERSION}.20
@@ -13,6 +14,9 @@ LICENSE=	citrix
 LICENSE_NAME=	citrix
 LICENSE_TEXT=	License prohibits redistribution
 LICENSE_PERMS=	auto-accept
+
+DEPRECATED=	Requires Motif for Linux, which is only available for CentOS 7 (EOL since June 2024)
+EXPIRATION_DATE=	2027-01-31
 
 ONLY_FOR_ARCHS=	i386 amd64
 USES=		fakeroot linux:c7 webplugin:linux

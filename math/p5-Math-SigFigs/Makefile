@@ -13,6 +13,7 @@ USE_PERL5=	configure
 
 CONFLICTS_INSTALL=	latte latte-integrale schilyutils # # bin/count
 
-PLIST_FILES=	bin/count bin/format
+PLIST_FILES=	bin/count \
+		bin/format
 
 .include <bsd.port.mk>

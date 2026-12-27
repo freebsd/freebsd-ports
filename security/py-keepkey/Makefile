@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Library for communicating with KeepKey Hardware Wallet
 WWW=		https://github.com/keepkey/python-keepkey
 
-LICENSE=	LGPL3
+LICENSE=	LGPL-3.0-only
 
 BUILD_DEPENDS=	protoc:devel/protobuf \
 		${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \

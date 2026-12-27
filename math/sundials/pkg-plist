@@ -136,6 +136,7 @@ include/sunmemory/sunmemory_system.h
 include/sunnonlinsol/sunnonlinsol_auto.h
 include/sunnonlinsol/sunnonlinsol_fixedpoint.h
 include/sunnonlinsol/sunnonlinsol_newton.h
+%%PETSC%%include/sunnonlinsol/sunnonlinsol_petscsnes.h
 lib/cmake/sundials/SUNDIALSConfig.cmake
 lib/cmake/sundials/SUNDIALSConfigVersion.cmake
 lib/cmake/sundials/SUNDIALSTargets-%%CMAKE_BUILD_TYPE%%.cmake
@@ -245,3 +246,6 @@ lib/libsundials_sunnonlinsolfixedpoint.so.4.9.0
 lib/libsundials_sunnonlinsolnewton.so
 lib/libsundials_sunnonlinsolnewton.so.4
 lib/libsundials_sunnonlinsolnewton.so.4.9.0
+%%PETSC%%lib/libsundials_sunnonlinsolpetscsnes.so
+%%PETSC%%lib/libsundials_sunnonlinsolpetscsnes.so.4
+%%PETSC%%lib/libsundials_sunnonlinsolpetscsnes.so.4.9.0

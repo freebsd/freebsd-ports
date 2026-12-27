@@ -9,6 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for ecasound sampler, recorder, fx-processor
 WWW=		https://metacpan.org/release/Audio-Ecasound
 
+LICENSE=	Artistic-2.0
+
 BUILD_DEPENDS=	libecasoundc-config:audio/ecasound
 
 USES=		perl5

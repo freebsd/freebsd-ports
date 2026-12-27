@@ -9,14 +9,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	POE::Component::IRC plugin for IRC based DNSBL queries
 WWW=		https://metacpan.org/release/POE-Component-IRC-Plugin-QueryDNSBL
 
-BUILD_DEPENDS=	p5-POE>=0:devel/p5-POE \
-		p5-POE-Component-IRC>=6.68:irc/p5-POE-Component-IRC \
-		p5-POE-Component-Client-DNSBL>=0.06:dns/p5-POE-Component-Client-DNSBL \
-		p5-Net-IP>=1.25:net-mgmt/p5-Net-IP
-RUN_DEPENDS:=	p5-POE>=0:devel/p5-POE \
-		p5-POE-Component-IRC>=6.68:irc/p5-POE-Component-IRC \
-		p5-POE-Component-Client-DNSBL>=0.06:dns/p5-POE-Component-Client-DNSBL \
-		p5-Net-IP>=1.25:net-mgmt/p5-Net-IP
+BUILD_RUN_DEPENDS=	p5-Net-IP>=1.25:net-mgmt/p5-Net-IP \
+			p5-POE-Component-Client-DNSBL>=0.06:dns/p5-POE-Component-Client-DNSBL \
+			p5-POE-Component-IRC>=6.68:irc/p5-POE-Component-IRC \
+			p5-POE>=0:devel/p5-POE
 
 PLIST_SUB=	EXAMPLESDIR="share/examples/${PORTNAME}"
 USES=		perl5 shebangfix

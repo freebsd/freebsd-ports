@@ -10,7 +10,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Fast and flexible logging library for Java
 WWW=		https://logging.apache.org/log4j/2.x/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 USES=		cpe java zip

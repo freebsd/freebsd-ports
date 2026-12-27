@@ -11,13 +11,12 @@ WWW=		https://metacpan.org/release/XML-RSS
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS} \
-		p5-Test-Manifest>=0.9:devel/p5-Test-Manifest
-RUN_DEPENDS=	p5-DateTime-Format-Mail>=0:devel/p5-DateTime-Format-Mail \
-		p5-DateTime-Format-W3CDTF>=0:devel/p5-DateTime-Format-W3CDTF \
-		p5-DateTime>=0:devel/p5-DateTime \
-		p5-HTML-Parser>=0:www/p5-HTML-Parser \
-		p5-XML-Parser>=2.23:textproc/p5-XML-Parser
+BUILD_RUN_DEPENDS=	p5-DateTime-Format-Mail>=0:devel/p5-DateTime-Format-Mail \
+			p5-DateTime-Format-W3CDTF>=0:devel/p5-DateTime-Format-W3CDTF \
+			p5-DateTime>=0:devel/p5-DateTime \
+			p5-HTML-Parser>=0:www/p5-HTML-Parser \
+			p5-XML-Parser>=2.23:textproc/p5-XML-Parser
+BUILD_DEPENDS=		p5-Test-Manifest>=0.9:devel/p5-Test-Manifest
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,6 +1,6 @@
 PORTNAME=	heyoka
 DISTVERSIONPREFIX=	v
-DISTVERSION=	7.14.0
+DISTVERSION=	7.15.0
 CATEGORIES=	math
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -47,6 +47,6 @@ do-test:
 	# integrate and plot an example
 	@cd ${TEST_WRKSRC} && ${SETENV} ${TEST_ENV} ${PYTHON_CMD} ${FILESDIR}/example-restricted-three-body-problem.py
 
-# tests as of 7.14.0: 137 passed, 8 skipped, 2 warnings in 7.42s
+# tests as of 7.15.0: 137 passed, 8 skipped in 76.06s (0:01:16)
 
 .include <bsd.port.mk>

@@ -1,5 +1,5 @@
 PORTNAME=	bitsandbytes
-DISTVERSION=	0.50.2
+DISTVERSION=	0.51.0
 CATEGORIES=	misc # machine-learning
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -34,7 +34,7 @@ TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}/bitsandbytes/libbitsandbytes_cpu.so
 
-# tests as of 0.50.2: 2341 passed, 1136 skipped, 30 xfailed, 99 warnings, 27 errors in 905.70s (0:15:05)
+# tests as of 0.51.0: 2359 passed, 1991 skipped, 30 xfailed, 2 warnings, 27 errors in 625.54s (0:10:25) (the errors are benchmark tests that need the missing 'device' fixture)
 # failures are all "fixture 'device' not found", see https://github.com/bitsandbytes-foundation/bitsandbytes/issues/2084
 
 .include <bsd.port.mk>

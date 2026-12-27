@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Test-Output
 LICENSE=	ART20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Capture-Tiny>=0.17:devel/p5-Capture-Tiny \
-		p5-Sub-Exporter>=0:devel/p5-Sub-Exporter
+BUILD_RUN_DEPENDS=	p5-Capture-Tiny>=0.17:devel/p5-Capture-Tiny \
+			p5-Sub-Exporter>=0:devel/p5-Sub-Exporter
 
 USES=		perl5
 USE_PERL5=	configure

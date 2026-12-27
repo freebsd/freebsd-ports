@@ -1,0 +1,20 @@
+[
+{ type: upgrade
+  maximum_version: "4.0.0"
+  message: <<EOM
+Since 4.0.0 a standard audit warns about every host key algorithm that
+is not post-quantum safe (e.g. ssh-ed25519, rsa-sha2-512) and about
+post-quantum algorithms used on their own. Algorithms based on the NIST
+P-curves are no longer reported as failures. Enabled compression is
+now shown as a warning too, but it does not change the exit status.
+
+This changes the exit status of ssh-audit. A server that passed with 0
+can now return 2 (warnings), and one whose only failures were NIST
+P-curve algorithms now returns 2 instead of 3. Scripts that check the
+exit status have to be adapted.
+
+To get 0 again, the server needs a hybrid post-quantum host key like
+ssh-mldsa44-ed25519 (OpenSSH 10.6 or newer) as its only host key.
+EOM
+}
+]

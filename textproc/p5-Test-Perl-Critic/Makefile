@@ -12,9 +12,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-MCE>=1.827:devel/p5-MCE \
-		p5-Perl-Critic>=0:textproc/p5-Perl-Critic
+BUILD_RUN_DEPENDS=	p5-MCE>=1.827:devel/p5-MCE \
+			p5-Perl-Critic>=0:textproc/p5-Perl-Critic
 
 NO_ARCH=	yes
 USES=		perl5

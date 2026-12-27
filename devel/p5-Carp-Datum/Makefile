@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Debugging And Tracing Ultimate Module
 WWW=		https://metacpan.org/release/Carp-Datum
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Log-Agent>=0:devel/p5-Log-Agent \
-		p5-Getargs-Long>=0:devel/p5-Getargs-Long
+BUILD_RUN_DEPENDS=	p5-Getargs-Long>=0:devel/p5-Getargs-Long \
+			p5-Log-Agent>=0:devel/p5-Log-Agent
 
 USES=		perl5
 USE_PERL5=	configure

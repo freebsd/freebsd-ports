@@ -1,5 +1,5 @@
 PORTNAME=	pyvcd
-DISTVERSION=	0.5.1
+DISTVERSION=	0.5.2
 CATEGORIES=	cad python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -22,6 +22,6 @@ TEST_ARGS=	--disable-plugin-autoload
 
 NO_ARCH=	yes
 
-# tests as of 0.5.1: 721 passed in 0.52s
+# tests as of 0.5.2: 731 passed
 
 .include <bsd.port.mk>

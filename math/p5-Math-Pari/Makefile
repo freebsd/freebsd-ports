@@ -3,7 +3,7 @@ PORTVERSION=	2.030518
 PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	math perl5
-MASTER_SITES=	CPAN  \
+MASTER_SITES=	CPAN \
 		http://pari.math.u-bordeaux.fr/pub/pari/unix/OLD/2.3/:pari \
 		http://mirrors.rit.edu/zi/:pari
 PKGNAMEPREFIX=	p5-
@@ -22,11 +22,11 @@ LIB_DEPENDS=	libgmp.so:math/gmp
 USES=		perl5
 USE_PERL5=	configure
 
-MAKE_JOBS_UNSAFE=yes
+MAKE_JOBS_UNSAFE=	yes
 
 PARI_WRKSRC=	${WRKDIR}/pari-2.3.5
 
-CFLAGS+=	-I${PARI_WRKSRC}/src/headers -I${PARI_WRKSRC}/build
+CFLAGS+=		-I${PARI_WRKSRC}/src/headers -I${PARI_WRKSRC}/build
 CFLAGS_aarch64=		-fPIC
 CFLAGS_powerpc=		-fPIC
 CFLAGS_powerpc64=	-fPIC
@@ -34,8 +34,8 @@ CFLAGS_powerpc64le=	-fPIC
 CFLAGS_powerpcspe=	-fPIC
 CFLAGS_riscv64=		-fPIC
 
-CONFIGURE_ARGS=	parilib="-L${PARI_WRKSRC}/build -lpari" \
-		paridir=${PARI_WRKSRC}
+CONFIGURE_ARGS=	paridir=${PARI_WRKSRC} \
+		parilib="-L${PARI_WRKSRC}/build -lpari"
 MAKE_ARGS=	LDLOADLIBS="-lm -L${PARI_WRKSRC}/build -Wl,-rpath=${SITE_ARCH}/auto/Math/Pari -lpari"
 
 .include <bsd.port.options.mk>

@@ -9,9 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for portable filename comparison
 WWW=		https://metacpan.org/release/Test-Filename
 
-RUN_DEPENDS=	\
-	p5-Path-Tiny>0:devel/p5-Path-Tiny
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-Path-Tiny>0:devel/p5-Path-Tiny
 
 NO_ARCH=	yes
 USES=		perl5

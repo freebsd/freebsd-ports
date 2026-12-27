@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Python wrapper to the C++ Parma Polyhedra Library (PPL)
 WWW=		https://www.labri.fr/perso/vdelecro/pplpy/latest/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 BROKEN_aarch64=	runaway build, 7200 seconds with no output
 
@@ -29,10 +29,15 @@ USES=		compiler:c++14-lang localbase python
 USE_PYTHON=	cython pep517
 
 CFLAGS+=	-std=c++14
+CXXFLAGS+=	-std=c++14 # newer setuptools compiles C++ with CXXFLAGS only
 
 .if !defined(WITH_DEBUG)
 LDFLAGS+=	-s
 .endif
+
+post-install: # dist-info contents differ between setuptools versions (licenses/ subdirectory)
+	@cd ${STAGEDIR}${PREFIX} && ${FIND} ${PYTHON_SITELIBDIR:S|^${PREFIX}/||}/*.dist-info \
+		-type f >> ${TMPPLIST}
 
 do-test: install
 	(cd ${WRKSRC} && py.test)

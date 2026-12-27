@@ -10,16 +10,15 @@ WWW=		https://metacpan.org/release/Mail-Mbox-MessageParser
 
 LICENSE=	GPLv2
 
-BUILD_DEPENDS+=	\
-		p5-FileHandle-Unget>=0:devel/p5-FileHandle-Unget \
-		p5-URI>=0:net/p5-URI
-RUN_DEPENDS=	p5-FileHandle-Unget>=0:devel/p5-FileHandle-Unget
-TEST_DEPENDS=	p5-Text-Diff>=0:textproc/p5-Text-Diff \
-		p5-File-Slurper>=0:devel/p5-File-Slurper
+BUILD_RUN_DEPENDS=	p5-FileHandle-Unget>=0:devel/p5-FileHandle-Unget
+BUILD_DEPENDS=		p5-URI>=0:net/p5-URI
+TEST_DEPENDS=		p5-File-Slurper>=0:devel/p5-File-Slurper \
+			p5-Text-Diff>=0:textproc/p5-Text-Diff
 
 USES=		perl5
 USE_PERL5=	configure
 
-CONFIGURE_ARGS=	< /dev/null
+CONFIGURE_ARGS=	/dev/null \
+		<
 
 .include <bsd.port.mk>

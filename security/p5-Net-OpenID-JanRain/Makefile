@@ -9,12 +9,11 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	OpenID JanRain and Consumer with JanRain API
 WWW=		http://www.openidenabled.com/openid/libraries/perl/
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Crypt-DH>=0:security/p5-Crypt-DH \
-		p5-Digest-HMAC>=0:security/p5-Digest-HMAC \
-		p5-LWPx-ParanoidAgent>=0:www/p5-LWPx-ParanoidAgent \
-		p5-Net-Yadis>=0:net/p5-Net-Yadis \
-		p5-libwww>=0:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-Crypt-DH>=0:security/p5-Crypt-DH \
+			p5-Digest-HMAC>=0:security/p5-Digest-HMAC \
+			p5-libwww>=0:www/p5-libwww \
+			p5-LWPx-ParanoidAgent>=0:www/p5-LWPx-ParanoidAgent \
+			p5-Net-Yadis>=0:net/p5-Net-Yadis
 
 USES=		perl5
 USE_PERL5=	configure

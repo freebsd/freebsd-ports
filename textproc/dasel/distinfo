@@ -1,5 +1,5 @@
-TIMESTAMP = 1796851180
-SHA256 (go/textproc_dasel/dasel-v3.12.0/v3.12.0.mod) = f6112b0fd995f6a54f3d2718f7b150c31011371f0fe55afea380e45bf6d5f144
-SIZE (go/textproc_dasel/dasel-v3.12.0/v3.12.0.mod) = 1934
-SHA256 (go/textproc_dasel/dasel-v3.12.0/v3.12.0.zip) = 1a925cdfac90cb4379682b987db074057d1d25f17c1639b08752d42f77775f4a
-SIZE (go/textproc_dasel/dasel-v3.12.0/v3.12.0.zip) = 3357508
+TIMESTAMP = 1797048829
+SHA256 (go/textproc_dasel/dasel-v3.12.1/v3.12.1.mod) = 636cc12040a8376c2943f3eb90ca427497e44e9e2185e70e4e9557702d1c6876
+SIZE (go/textproc_dasel/dasel-v3.12.1/v3.12.1.mod) = 1942
+SHA256 (go/textproc_dasel/dasel-v3.12.1/v3.12.1.zip) = 96f4cb174c7df9285278f47e2643b5602b3bf97d55d105cb125d0c718794372c
+SIZE (go/textproc_dasel/dasel-v3.12.1/v3.12.1.zip) = 3361477

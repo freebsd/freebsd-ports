@@ -1,6 +1,6 @@
---- chrome/common/url_constants.h.orig	2026-11-19 12:25:27 UTC
+--- chrome/common/url_constants.h.orig	2026-12-22 13:31:19 UTC
 +++ chrome/common/url_constants.h
-@@ -717,7 +717,7 @@ inline constexpr char kProcessIsolationLearnMoreUrl[] 
+@@ -700,7 +700,7 @@ inline constexpr char kProcessIsolationLearnMoreUrl[] 
      "https://support.google.com/chrome?p=process_isolation";
  #endif
  

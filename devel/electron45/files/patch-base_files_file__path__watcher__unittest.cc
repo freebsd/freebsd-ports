@@ -1,4 +1,4 @@
---- base/files/file_path_watcher_unittest.cc.orig	2026-11-10 20:19:00 UTC
+--- base/files/file_path_watcher_unittest.cc.orig	2026-12-16 20:37:32 UTC
 +++ base/files/file_path_watcher_unittest.cc
 @@ -50,7 +50,7 @@
  #include "base/files/file_descriptor_watcher_posix.h"
@@ -77,8 +77,8 @@
  
  // Verify that creating a symlink is caught.
  TEST_F(FilePathWatcherTest, CreateLink) {
-@@ -1691,10 +1691,10 @@ TEST_F(FilePathWatcherTest, InotifyLimitInUpdateRecurs
-   }
+@@ -1726,10 +1726,10 @@ TEST_F(FilePathWatcherTest, RecursiveWatchSymlinkTarge
+       testing::Contains(HasPath(watched_dst_dir.AppendASCII("file"))));
  }
  
 -#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
@@ -90,7 +90,7 @@
  
  TEST_F(FilePathWatcherTest, ReturnFullPath_RecursiveInRootFolder) {
    FilePathWatcher directory_watcher;
-@@ -1905,7 +1905,7 @@ TEST_F(FilePathWatcherTest, ReturnWatchedPath_NonRecur
+@@ -2065,7 +2065,7 @@ TEST_F(FilePathWatcherTest,
  }
  
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) ||
@@ -99,7 +99,7 @@
  
  namespace {
  
-@@ -2065,7 +2065,7 @@ TEST_F(FilePathWatcherTest, TrivialDirMove) {
+@@ -2225,7 +2225,7 @@ TEST_F(FilePathWatcherTest, TrivialDirMove) {
  
  #endif  // BUILDFLAG(IS_APPLE)
  
@@ -108,7 +108,7 @@
  // TODO(crbug.com/40263777): Ideally most all of the tests above would be
  // parameterized in this way.
  // TODO(crbug.com/40260973): ChangeInfo is currently only supported by
-@@ -3067,6 +3067,6 @@ TEST_F(FilePathWatcherTest, UseDummyChangeInfoIfNotSup
+@@ -3227,6 +3227,6 @@ TEST_F(FilePathWatcherTest, UseDummyChangeInfoIfNotSup
  }
  
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) ||

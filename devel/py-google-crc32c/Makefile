@@ -1,5 +1,5 @@
 PORTNAME=	google-crc32c
-PORTVERSION=	1.9.0
+PORTVERSION=	1.9.1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -8,6 +8,8 @@ DISTNAME=	google_crc32c-${PORTVERSION}
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Wrapper of the C library Google CRC32C
 WWW=		https://github.com/googleapis/python-crc32c
+WWW=		https://github.com/googleapis/google-cloud-python/tree/main/packages/google-crc32c \
+		https://github.com/googleapis/google-cloud-python
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE

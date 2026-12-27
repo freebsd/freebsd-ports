@@ -1,5 +1,6 @@
 PORTNAME=	gzrecover
 PORTVERSION=	0.8
+PORTREVISION=	1
 CATEGORIES=	archivers
 MASTER_SITES=	https://www.urbanophile.com/arenn/hacking/gzrt/ \
 		LOCAL/ehaupt
@@ -9,7 +10,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	GZIP recovery toolkit
 WWW=		https://www.urbanophile.com/arenn/hacking/gzrt/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 CFLAGS+=	-D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -lz
 

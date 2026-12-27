@@ -12,9 +12,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE_ART10=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Term-ReadKey>=0:devel/p5-Term-ReadKey \
-		p5-Text-Autoformat>=0:textproc/p5-Text-Autoformat
+BUILD_RUN_DEPENDS=	p5-Term-ReadKey>=0:devel/p5-Term-ReadKey \
+			p5-Text-Autoformat>=0:textproc/p5-Text-Autoformat
 
 USES=		perl5
 USE_PERL5=	modbuild

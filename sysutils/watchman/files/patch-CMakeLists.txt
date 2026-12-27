@@ -1,0 +1,39 @@
+--- CMakeLists.txt.orig	2026-12-14 10:40:58 UTC
++++ CMakeLists.txt
+@@ -360,7 +360,10 @@ endif()
+ endif()
+ 
+ 
+-if(Python3_Development_FOUND)
++# pywatchman is packaged separately as sysutils/py-pywatchman; building
++# it here too would be redundant and needs setuptools, which this port
++# does not depend on.
++if(FALSE)
+   set(PYOUT "${CMAKE_CURRENT_BINARY_DIR}/pywatchman")
+   set(SETUP_PY "${CMAKE_CURRENT_SOURCE_DIR}/watchman/python/setup.py")
+   set(PYWATCHMAN_BASE ${CMAKE_CURRENT_SOURCE_DIR}/watchman/python)
+@@ -504,6 +507,7 @@ watchman/fs/FileInformation.cpp
+ watchman/Clock.cpp
+ watchman/fs/FileDescriptor.cpp
+ watchman/fs/FileInformation.cpp
++watchman/fs/FileSystem.cpp
+ watchman/fs/FSDetect.cpp
+ watchman/FlagMap.cpp
+ watchman/IgnoreSet.cpp
+@@ -714,8 +718,6 @@ install(TARGETS watchman RUNTIME DESTINATION bin)
+ 
+ install(TARGETS watchman RUNTIME DESTINATION bin)
+ 
+-add_subdirectory(watchman/cli)
+-
+ set(tests)
+ # Helper function to define a unit test executable
+ function(t_test NAME)
+@@ -758,6 +760,7 @@ t_test(eden_sha1 watchman/test/EdenSha1Test.cpp)
+ t_test(childproc watchman/test/ChildProcTest.cpp)
+ t_test(clockspec watchman/test/ClockSpecTest.cpp)
+ t_test(eden_sha1 watchman/test/EdenSha1Test.cpp)
++t_test(filedescriptor watchman/test/FileDescriptorTest.cpp)
+ t_test(fsdetect watchman/test/FSDetectTest.cpp)
+ t_test(ignore watchman/test/IgnoreTest.cpp)
+ # Linking this test needs the targets graph to be cleaned up.

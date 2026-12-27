@@ -54,7 +54,6 @@ include/spot/misc/bddlt.hh
 include/spot/misc/bitset.hh
 include/spot/misc/bitvect.hh
 include/spot/misc/casts.hh
-include/spot/misc/clz.hh
 include/spot/misc/common.hh
 include/spot/misc/escape.hh
 include/spot/misc/fixpool.hh
@@ -78,6 +77,8 @@ include/spot/misc/tmpfile.hh
 include/spot/misc/trival.hh
 include/spot/misc/version.hh
 include/spot/parseaut/public.hh
+include/spot/parsetlsf/public.hh
+include/spot/tl/apclass.hh
 include/spot/tl/apcollect.hh
 include/spot/tl/contain.hh
 include/spot/tl/declenv.hh
@@ -149,6 +150,7 @@ include/spot/twaalgos/gtec/sccstack.hh
 include/spot/twaalgos/gtec/status.hh
 include/spot/twaalgos/gv04.hh
 include/spot/twaalgos/hoa.hh
+include/spot/twaalgos/intersect.hh
 include/spot/twaalgos/iscolored.hh
 include/spot/twaalgos/isdet.hh
 include/spot/twaalgos/isunamb.hh

@@ -1,5 +1,5 @@
 PORTNAME=	vice
-PORTVERSION=	3.10
+PORTVERSION=	3.11
 CATEGORIES=	emulators
 MASTER_SITES=	SF/vice-emu/releases
 
@@ -69,6 +69,7 @@ GTK3UI_BUILD_DEPENDS=		bash:shells/bash
 SDLUI2_USES=			sdl
 SDLUI2_USE=			SDL=sdl2 SDL=image2
 SDLUI2_CONFIGURE_ENABLE=	sdl2ui
+SDLUI2_LDFLAGS=			-lpthread
 SDLSOUND_USES=			sdl
 SDLSOUND_USE=			SDL=sdl2
 SDLSOUND_CONFIGURE_ON=		--with-sdlsound

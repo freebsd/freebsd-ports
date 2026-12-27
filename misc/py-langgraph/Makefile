@@ -1,5 +1,5 @@
 PORTNAME=	langgraph
-DISTVERSION=	1.2.22
+DISTVERSION=	1.3.1
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -16,7 +16,7 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatchling>0:devel/py-hatchling@${PY_FLAVOR
 		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}langchain-core>=1.4.7:misc/py-langchain-core@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}langgraph-checkpoint>=4.3.0:misc/py-langgraph-checkpoint@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}langgraph-prebuilt>=1.1.0:misc/py-langgraph-prebuilt@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}langgraph-prebuilt>=1.1.3:misc/py-langgraph-prebuilt@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}langgraph-sdk>=0.4.6:misc/py-langgraph-sdk@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pydantic2>=2.7.4:devel/py-pydantic2@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}xxhash>=3.5.0:devel/py-xxhash@${PY_FLAVOR}
@@ -60,6 +60,6 @@ TEST_ARGS=	--disable-plugin-autoload \
 		--deselect=tests/test_pregel.py::test_tags_stream_mode_messages \
 		--deselect=tests/test_pregel_async.py::test_tags_stream_mode_messages
 
-# tests as of 1.2.22: 2932 passed, 43 skipped, 9 deselected, 179 warnings
+# tests as of 1.3.1: 3118 passed, 43 skipped, 9 deselected, 179 warnings
 
 .include <bsd.port.mk>

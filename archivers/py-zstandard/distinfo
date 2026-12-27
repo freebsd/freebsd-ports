@@ -1,3 +1,3 @@
-TIMESTAMP = 1776521155
-SHA256 (zstandard-0.25.0.tar.gz) = 7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b
-SIZE (zstandard-0.25.0.tar.gz) = 711513
+TIMESTAMP = 1796904282
+SHA256 (zstandard-0.26.0.tar.gz) = f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471
+SIZE (zstandard-0.26.0.tar.gz) = 730858

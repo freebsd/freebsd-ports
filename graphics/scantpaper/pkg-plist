@@ -31,6 +31,10 @@ bin/scantpaper
 %%PYTHON_SITELIBDIR%%/scantpaper/__pycache__/const%%PYTHON_TAG%%.pyc
 %%PYTHON_SITELIBDIR%%/scantpaper/__pycache__/dependencies%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_SITELIBDIR%%/scantpaper/__pycache__/dependencies%%PYTHON_TAG%%.pyc
+%%PYTHON_SITELIBDIR%%/scantpaper/__pycache__/deprecations%%PYTHON_TAG%%.opt-1.pyc
+%%PYTHON_SITELIBDIR%%/scantpaper/__pycache__/deprecations%%PYTHON_TAG%%.pyc
+%%PYTHON_SITELIBDIR%%/scantpaper/__pycache__/djvu%%PYTHON_TAG%%.opt-1.pyc
+%%PYTHON_SITELIBDIR%%/scantpaper/__pycache__/djvu%%PYTHON_TAG%%.pyc
 %%PYTHON_SITELIBDIR%%/scantpaper/__pycache__/docthread%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_SITELIBDIR%%/scantpaper/__pycache__/docthread%%PYTHON_TAG%%.pyc
 %%PYTHON_SITELIBDIR%%/scantpaper/__pycache__/document%%PYTHON_TAG%%.opt-1.pyc
@@ -92,6 +96,7 @@ bin/scantpaper
 %%PYTHON_SITELIBDIR%%/scantpaper/conftest.py
 %%PYTHON_SITELIBDIR%%/scantpaper/const.py
 %%PYTHON_SITELIBDIR%%/scantpaper/dependencies.py
+%%PYTHON_SITELIBDIR%%/scantpaper/deprecations.py
 %%PYTHON_SITELIBDIR%%/scantpaper/dialog/__init__.py
 %%PYTHON_SITELIBDIR%%/scantpaper/dialog/__pycache__/__init__%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_SITELIBDIR%%/scantpaper/dialog/__pycache__/__init__%%PYTHON_TAG%%.pyc
@@ -122,6 +127,7 @@ bin/scantpaper
 %%PYTHON_SITELIBDIR%%/scantpaper/dialog/save.py
 %%PYTHON_SITELIBDIR%%/scantpaper/dialog/scan.py
 %%PYTHON_SITELIBDIR%%/scantpaper/dialog/tesseractparams.py
+%%PYTHON_SITELIBDIR%%/scantpaper/djvu.py
 %%PYTHON_SITELIBDIR%%/scantpaper/docthread.py
 %%PYTHON_SITELIBDIR%%/scantpaper/document.py
 %%PYTHON_SITELIBDIR%%/scantpaper/edit_menu_mixins.py

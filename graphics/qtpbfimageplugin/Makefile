@@ -1,6 +1,5 @@
 PORTNAME=	qtpbfimageplugin
-PORTVERSION=	2.1
-PORTREVISION=	16
+PORTVERSION=	5.2
 CATEGORIES=	graphics
 
 MAINTAINER=	sikmir@gmail.com
@@ -10,18 +9,14 @@ WWW=		https://github.com/tumic0/QtPBFImagePlugin
 LICENSE=	LGPL3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-LIB_DEPENDS=	libprotobuf-lite.so:devel/protobuf
-
-USES=		compiler:c++17-lang gl qmake qt:5
-USE_QT=		core gui buildtools:build
+USES=		compiler:c++17-lang gl qmake qt:6
 USE_GL=		gl
+USE_QT=		base
 USE_LDCONFIG=	${PREFIX}/${QT_LIBDIR_REL}
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	tumic0
 GH_PROJECT=	QtPBFImagePlugin
-
-USE_CXXSTD=	c++17
 
 PLIST_FILES=	${QT_PLUGINDIR}/imageformats/libpbf.so
 

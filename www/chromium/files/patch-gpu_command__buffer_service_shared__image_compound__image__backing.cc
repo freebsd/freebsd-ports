@@ -1,6 +1,6 @@
---- gpu/command_buffer/service/shared_image/compound_image_backing.cc.orig	2026-11-19 12:25:27 UTC
+--- gpu/command_buffer/service/shared_image/compound_image_backing.cc.orig	2026-12-22 13:31:19 UTC
 +++ gpu/command_buffer/service/shared_image/compound_image_backing.cc
-@@ -66,7 +66,7 @@ gfx::GpuMemoryBufferType GetNativeBufferType() {
+@@ -63,7 +63,7 @@ gfx::GpuMemoryBufferType GetNativeBufferType() {
    return gfx::GpuMemoryBufferType::IO_SURFACE_BUFFER;
  #elif BUILDFLAG(IS_ANDROID)
    return gfx::GpuMemoryBufferType::ANDROID_HARDWARE_BUFFER;

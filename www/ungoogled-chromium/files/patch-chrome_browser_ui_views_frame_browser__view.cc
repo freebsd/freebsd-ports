@@ -1,6 +1,6 @@
---- chrome/browser/ui/views/frame/browser_view.cc.orig	2026-12-09 13:05:12 UTC
+--- chrome/browser/ui/views/frame/browser_view.cc.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/ui/views/frame/browser_view.cc
-@@ -2505,7 +2505,7 @@ void BrowserView::TabDraggingStatusChanged(bool is_dra
+@@ -2546,7 +2546,7 @@ void BrowserView::TabDraggingStatusChanged(bool is_dra
  }
  
  void BrowserView::TabDraggingStatusChanged(bool is_dragging) {

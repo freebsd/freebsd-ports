@@ -1,6 +1,5 @@
 PORTNAME=	mailio
-DISTVERSION=	0.26.0
-PORTREVISION=	1
+DISTVERSION=	0.26.2
 CATEGORIES=	mail devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -31,8 +30,8 @@ LDFLAGS+=	-lpthread
 post-test:
 	@cd ${WRKSRC}/test && ${BUILD_WRKSRC}/test/test_message
 
-# tests as of 0.26.0:
-# Running 142 test cases...
+# tests as of 0.26.2:
+# Running 145 test cases...
 # *** No errors detected
 
 .include <bsd.port.mk>

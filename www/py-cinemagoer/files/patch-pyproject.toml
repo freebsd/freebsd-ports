@@ -1,0 +1,19 @@
+--- pyproject.toml.orig	2026-11-29 10:07:46 UTC
++++ pyproject.toml
+@@ -8,8 +8,7 @@ authors = [
+     {name = "Davide Alberani", email = "da@mimante.net"},
+     {name = "H. Turgut Uyar", email = "uyar@tekir.org"},
+ ]
+-license = "GPL-2.0-or-later"
+-license-files = ["LICENSE.txt"]
++license = {text = "GPL-2.0-or-later"}
+ 
+ keywords = [
+     "imdb",
+@@ -166,5 +165,5 @@ commands =
+ """
+ 
+ [build-system]
+-requires = ["setuptools>=77.0.3"]
++requires = ["setuptools>=61"]
+ build-backend = "setuptools.build_meta"

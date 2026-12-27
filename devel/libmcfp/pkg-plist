@@ -1,5 +1,6 @@
 include/mcfp/charconv.hpp
 include/mcfp/error.hpp
+include/mcfp/export.hpp
 include/mcfp/mcfp.hpp
 include/mcfp/options.hpp
 include/mcfp/sections.hpp

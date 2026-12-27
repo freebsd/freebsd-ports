@@ -1,24 +1,39 @@
---- pyproject.toml.orig	2025-09-14 20:35:55 UTC
+--- pyproject.toml.orig
 +++ pyproject.toml
-@@ -6,7 +6,7 @@ authors = [
+@@ -6,7 +6,7 @@
  authors = [
      { name = "Gregory Szorc", email = "gregory.szorc@gmail.com" },
  ]
 -license = "BSD-3-Clause"
 +license = {text = "BSD-3-Clause"}
- requires-python = ">=3.9"
+ requires-python = ">=3.11"
  classifiers = [
      "Development Status :: 5 - Production/Stable",
-@@ -35,10 +35,10 @@ requires = [
+@@ -24,7 +24,7 @@
+ 
+ [project.optional-dependencies]
+ cffi = [
+-    "cffi>=2.1.0; platform_python_implementation != 'PyPy'",
++    "cffi>=1.17; platform_python_implementation != 'PyPy'",
+ ]
+ 
+ [project.urls]
+@@ -33,15 +33,15 @@
  
  [build-system]
  requires = [
--    "cffi~=1.17; platform_python_implementation != 'PyPy' and python_version < '3.14'",
-+    "cffi>=1.17; platform_python_implementation != 'PyPy' and python_version < '3.14'",
-     "cffi>=2.0.0b; platform_python_implementation != 'PyPy' and python_version >= '3.14'",
+-    "cffi>=2.1.0; platform_python_implementation != 'PyPy'",
++    "cffi>=1.17; platform_python_implementation != 'PyPy'",
      "packaging",
 -    "setuptools>=77.0.0",
 +    "setuptools",
  ]
  build-backend = "setuptools.build_meta"
  
+ [dependency-groups]
+ dev = [
+-    "cffi>=2.1.0; platform_python_implementation != 'PyPy'",
++    "cffi>=1.17; platform_python_implementation != 'PyPy'",
+     "hypothesis==6.111.0",
+     "mypy>=1.17.1",
+     "pytest>=8.4.1",

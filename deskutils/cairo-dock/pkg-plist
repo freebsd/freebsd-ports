@@ -6,14 +6,12 @@ include/cairo-dock/gldit/cairo-dock-applet-facility.h
 include/cairo-dock/gldit/cairo-dock-applet-manager.h
 include/cairo-dock/gldit/cairo-dock-applet-multi-instance.h
 include/cairo-dock/gldit/cairo-dock-applet-single-instance.h
-include/cairo-dock/gldit/cairo-dock-application-facility.h
 include/cairo-dock/gldit/cairo-dock-applications-manager.h
 include/cairo-dock/gldit/cairo-dock-backends-manager.h
 include/cairo-dock/gldit/cairo-dock-class-icon-manager.h
 include/cairo-dock/gldit/cairo-dock-class-manager.h
 include/cairo-dock/gldit/cairo-dock-config.h
 include/cairo-dock/gldit/cairo-dock-container.h
-include/cairo-dock/gldit/cairo-dock-core.h
 include/cairo-dock/gldit/cairo-dock-data-renderer-manager.h
 include/cairo-dock/gldit/cairo-dock-data-renderer.h
 include/cairo-dock/gldit/cairo-dock-dbus.h
@@ -72,7 +70,7 @@ include/cairo-dock/implementations/cairo-dock-wayland-manager.h
 lib/cairo-dock/libcd-Help.so
 lib/libgldi.so
 lib/libgldi.so.3
-lib/libgldi.so.3.6.2
+lib/libgldi.so.3.7.0
 libdata/pkgconfig/gldi.pc
 share/applications/cairo-dock-cairo.desktop
 share/applications/cairo-dock.desktop
@@ -261,10 +259,13 @@ share/locale/fr/LC_MESSAGES/cairo-dock.mo
 share/locale/gl/LC_MESSAGES/cairo-dock.mo
 share/locale/he/LC_MESSAGES/cairo-dock.mo
 share/locale/hu/LC_MESSAGES/cairo-dock.mo
+share/locale/ie/LC_MESSAGES/cairo-dock.mo
 share/locale/id/LC_MESSAGES/cairo-dock.mo
 share/locale/it/LC_MESSAGES/cairo-dock.mo
 share/locale/ja/LC_MESSAGES/cairo-dock.mo
+share/locale/ka/LC_MESSAGES/cairo-dock.mo
 share/locale/ko/LC_MESSAGES/cairo-dock.mo
+share/locale/lo/LC_MESSAGES/cairo-dock.mo
 share/locale/lt/LC_MESSAGES/cairo-dock.mo
 share/locale/nb/LC_MESSAGES/cairo-dock.mo
 share/locale/nl/LC_MESSAGES/cairo-dock.mo

@@ -14,7 +14,7 @@ LIB_DEPENDS=	libgmp.so:math/gmp \
 
 USES=		bison cmake desktop-file-utils gettext kde:6 pkgconfig qt:6 \
 		tar:xz
-USE_KDE=	config coreaddons i18n kirigami2 unitconversion \
+USE_KDE=	config coreaddons i18n kirigami-addons kirigami2 unitconversion \
 		ecm:build
 USE_QT=		base declarative
 

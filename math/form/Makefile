@@ -8,7 +8,7 @@ COMMENT=	Symbolic Manipulation System
 WWW=		https://www.nikhef.nl/~form/ \
 		https://github.com/form-dev/form
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libgmp.so:math/gmp \

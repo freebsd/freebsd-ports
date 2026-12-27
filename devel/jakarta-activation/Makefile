@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Jakarta Activation
 WWW=		https://jakarta.ee/specifications/activation/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 USES=		java:run
 

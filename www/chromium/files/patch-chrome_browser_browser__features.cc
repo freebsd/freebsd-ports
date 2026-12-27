@@ -1,4 +1,4 @@
---- chrome/browser/browser_features.cc.orig	2026-10-18 13:29:39 UTC
+--- chrome/browser/browser_features.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/browser_features.cc
 @@ -63,7 +63,7 @@ BASE_FEATURE(kCertVerificationNetworkTime, base::FEATU
  BASE_FEATURE(kClearUserDataUponProfileDestruction,
@@ -18,8 +18,8 @@
               base::FEATURE_ENABLED_BY_DEFAULT);
  #else
               base::FEATURE_DISABLED_BY_DEFAULT);
-@@ -155,7 +155,7 @@ BASE_FEATURE(kSandboxExternalProtocolBlocked, base::FE
- BASE_FEATURE(kSandboxExternalProtocolBlockedWarning,
+@@ -131,7 +131,7 @@ BASE_FEATURE(kInstallPlatformExperienceHelperWin,
+ BASE_FEATURE(kRestartNetworkServiceUnsandboxedForFailedLaunch,
               base::FEATURE_ENABLED_BY_DEFAULT);
  
 -#if BUILDFLAG(IS_LINUX)

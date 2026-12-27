@@ -79,6 +79,7 @@
     SUBDIR += coreterminal
     SUBDIR += cosmic-app-library
     SUBDIR += cosmic-bg
+    SUBDIR += cosmic-panel
     SUBDIR += damask
     SUBDIR += darktile
     SUBDIR += deforaos-integration
@@ -571,7 +572,6 @@
     SUBDIR += xascii
     SUBDIR += xauth
     SUBDIR += xautolock
-    SUBDIR += xautomation
     SUBDIR += xbacklight
     SUBDIR += xballoon
     SUBDIR += xbanish

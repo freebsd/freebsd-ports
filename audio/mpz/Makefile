@@ -30,7 +30,7 @@ GAPLESS_USES=	ebur128 sqlite
 GAPLESS_CMAKE_OFF=	-DENABLE_GAPLESS:BOOL=OFF
 
 QHOTKEY_DESC=	Global media-key hotkeys via QHotkey
-QHOTKEY_LIB_DEPENDS=	libqhotkey.so:x11-toolkits/qhotkey@${_QT_RELNAME}
+QHOTKEY_LIB_DEPENDS=	libqhotkey.so:x11-toolkits/qhotkey
 QHOTKEY_CMAKE_OFF=	-DENABLE_QHOTKEY:BOOL=OFF
 
 QT5_USES=	qt:5

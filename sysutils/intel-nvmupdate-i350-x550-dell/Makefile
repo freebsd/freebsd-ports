@@ -1,8 +1,9 @@
 PORTNAME=	nvmupdate
 DISTVERSION=	25.0.4
+PORTREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	https://dl.dell.com/FOLDER14205746M/2/:dell \
-		https://downloadmirror.intel.com/920687/:intel
+		https://downloadmirror.intel.com/930919/:intel
 PKGNAMEPREFIX=	intel-
 PKGNAMESUFFIX=	-i350-x550-dell
 DISTFILES=	${DELL_DISTFILE}:dell \
@@ -37,7 +38,7 @@ SUB_LIST=	NVMUPDATE_DIR=${NVMUPDATE_DIR}
 WRKSRC=		${WRKDIR}
 
 DELL_DISTFILE=	Network_Firmware_HMDDR_LN_25.0.4_A00.BIN
-INTEL_DISTFILE=	700Series_NVMUpdatePackage_v9_57_FreeBSD.tar.gz
+INTEL_DISTFILE=	700Series_NVMUpdatePackage_v9_58_FreeBSD.tar.gz
 
 INTEL_WRKSRC=	${WRKDIR}/700Series/FreeBSDx64
 DELL_WRKSRC=	${WRKDIR}/dell

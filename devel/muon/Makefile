@@ -1,8 +1,8 @@
 PORTNAME=	muon
-DISTVERSION=	0.7.0
+DISTVERSION=	0.7.1
 CATEGORIES=	devel
-MASTER_SITES=	https://muon.build/releases/v${DISTVERSION}/ \
-		https://muon.build/releases/v${DISTVERSION}/docs/:docs
+MASTER_SITES=	https://dl.muon.build/v${DISTVERSION}/ \
+		https://dl.muon.build/v${DISTVERSION}/docs/:docs
 DISTFILES=	${PORTNAME}-v${DISTVERSION}${EXTRACT_SUFX} \
 		man${EXTRACT_SUFX}:docs
 DIST_SUBDIR=	${PORTNAME}/${DISTVERSION}

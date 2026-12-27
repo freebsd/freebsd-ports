@@ -1,4 +1,4 @@
---- content/browser/file_system_access/file_path_watcher/file_path_watcher_unittest.cc.orig	2026-11-10 20:19:00 UTC
+--- content/browser/file_system_access/file_path_watcher/file_path_watcher_unittest.cc.orig	2026-12-16 20:37:32 UTC
 +++ content/browser/file_system_access/file_path_watcher/file_path_watcher_unittest.cc
 @@ -61,7 +61,7 @@
  #include "base/files/file_descriptor_watcher_posix.h"
@@ -119,8 +119,8 @@
  
  // Verify that creating a symlink is caught.
  TEST_F(FilePathWatcherTest, CreateLink) {
-@@ -2249,10 +2249,10 @@ TEST_F(FilePathWatcherTest, InotifyLimitInUpdateRecurs
-   }
+@@ -2287,10 +2287,10 @@ TEST_F(FilePathWatcherTest, RecursiveWatchSymlinkTarge
+       testing::Contains(HasPath(watched_dst_dir.AppendASCII("file"))));
  }
  
 -#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
@@ -132,7 +132,7 @@
  
  TEST_F(FilePathWatcherTest, ReturnFullPath_RecursiveInRootFolder) {
    FilePathWatcher directory_watcher;
-@@ -2468,7 +2468,7 @@ TEST_F(FilePathWatcherTest, ReturnWatchedPath_NonRecur
+@@ -2622,7 +2622,7 @@ TEST_F(FilePathWatcherTest,
  }
  
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) ||
@@ -141,7 +141,7 @@
  
  namespace {
  
-@@ -3174,7 +3174,7 @@ TEST_P(FilePathWatcherWithChangeInfoTest, MoveChild) {
+@@ -3328,7 +3328,7 @@ TEST_P(FilePathWatcherWithChangeInfoTest, MoveChild) {
    subdir_delegate.RunUntilEventsMatch(subdir_event_expecter);
  }
  
@@ -150,7 +150,7 @@
  TEST_P(FilePathWatcherWithChangeInfoTest, MoveParentWithTargetTypeChanged) {
    base::FilePath parent_dir(temp_dir_.GetPath().AppendASCII("parent"));
    base::FilePath moved_parent_dir(
-@@ -3224,7 +3224,7 @@ TEST_P(FilePathWatcherWithChangeInfoTest, MoveParentWi
+@@ -3378,7 +3378,7 @@ TEST_P(FilePathWatcherWithChangeInfoTest, MoveParentWi
    delegate.RunUntilEventsMatch(deleted_directory_event_expecter);
  }
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) ||
@@ -159,7 +159,7 @@
  
  TEST_P(FilePathWatcherWithChangeInfoTest, MoveChildWithinWatchedScope) {
    base::FilePath dir(temp_dir_.GetPath().AppendASCII("dir"));
-@@ -3345,7 +3345,7 @@ TEST_P(FilePathWatcherWithChangeInfoTest, NoEventWhenF
+@@ -3499,7 +3499,7 @@ TEST_P(FilePathWatcherWithChangeInfoTest, NoEventWhenF
  }
  #endif  // !BUILDFLAG(IS_MAC)
  
@@ -168,7 +168,7 @@
  TEST_P(FilePathWatcherWithChangeInfoTest, CreateLink) {
    EventExpecterWithChangeInfo event_expecter;
  
-@@ -3608,7 +3608,7 @@ TEST_P(FilePathWatcherWithChangeInfoTest, LinkedDirect
+@@ -3762,7 +3762,7 @@ TEST_P(FilePathWatcherWithChangeInfoTest, LinkedDirect
    ASSERT_TRUE(DeleteFile(file));
    delegate.RunUntilEventsMatch(matcher);
  }
@@ -177,7 +177,7 @@
  #endif  // !BUILDFLAG(IS_ANDROID)
  
  TEST_P(FilePathWatcherWithChangeInfoTest, CreatedFileInDirectory) {
-@@ -4076,7 +4076,7 @@ TEST_F(FilePathWatcherTest, UseDummyChangeInfoIfNotSup
+@@ -4230,7 +4230,7 @@ TEST_F(FilePathWatcherTest, UseDummyChangeInfoIfNotSup
  }
  
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) ||

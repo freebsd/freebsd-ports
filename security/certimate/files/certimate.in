@@ -1,0 +1,55 @@
+#!/bin/sh
+
+# PROVIDE: certimate
+# REQUIRE: LOGIN NETWORKING
+# KEYWORD: shutdown
+#
+# Add the following line to /etc/rc.conf to enable certimate:
+#
+# certimate_enable (bool):	Set to "NO" by default.
+#				Set to "YES" to enable certimate.
+# certimate_listen (str):	Address and port of the web interface.
+#				Default: "127.0.0.1:8090"
+# certimate_dir (str):		Data directory.
+#				Default: "/var/db/certimate"
+# certimate_user (str):		User to run certimate as.
+#				Default: "%%USER%%"
+# certimate_group (str):	Group to run certimate as.
+#				Default: "%%GROUP%%"
+# certimate_umask (str):	Umask for the data files.
+#				Default: "027"
+# certimate_env (str):		Extra environment, for example
+#				CERTIMATE_ADMIN_PASSWORD for the first start.
+
+. /etc/rc.subr
+
+name=certimate
+rcvar=certimate_enable
+
+load_rc_config $name
+
+: ${certimate_enable:="NO"}
+: ${certimate_listen:="127.0.0.1:8090"}
+: ${certimate_dir:="/var/db/certimate"}
+: ${certimate_user:="%%USER%%"}
+: ${certimate_group:="%%GROUP%%"}
+: ${certimate_umask:="027"}
+
+certimate_chdir="${certimate_dir}"
+pidfile="/var/run/${name}/${name}.pid"
+procname="%%PREFIX%%/bin/certimate"
+command="/usr/sbin/daemon"
+command_args="-f -S -T ${name} -p ${pidfile} \
+	${procname} serve --http ${certimate_listen} --dir ${certimate_dir}/pb_data"
+
+start_precmd=certimate_precmd
+
+certimate_precmd()
+{
+	install -d -o "${certimate_user}" -g "${certimate_group}" -m 755 \
+		"/var/run/${name}"
+	install -d -o "${certimate_user}" -g "${certimate_group}" -m 750 \
+		"${certimate_dir}"
+}
+
+run_rc_command "$1"

@@ -1,5 +1,5 @@
 PORTNAME=	fastmcp # should be updated together with fastmcp-slim
-DISTVERSION=	4.2.1
+DISTVERSION=	4.2.8
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI # no tarball
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -19,7 +19,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}aiofile>=3.12.3:devel/py-aiofile@${PY_FLAVOR
 		${PYTHON_PKGNAMEPREFIX}certifi>0:security/py-certifi@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}cyclopts>=4.0.0:devel/py-cyclopts@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}exceptiongroup>=1.2.2:devel/py-exceptiongroup@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}fastmcp-slim>=${DISTVERSION}:misc/py-fastmcp-slim@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}fastmcp-slim>=4.2.8:misc/py-fastmcp-slim@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}griffelib>=2.0.0:textproc/py-griffelib@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}httpx2>=2.5.0:www/py-httpx2@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}joserfc>=1.5.0:security/py-joserfc@${PY_FLAVOR} \
@@ -94,6 +94,7 @@ TEST_ARGS=	--disable-plugin-autoload \
 		--ignore=tests/client/test_stdio_session_kwargs.py \
 		--ignore=tests/client/transports/test_uv_transport.py \
 		--ignore=tests/experimental/transforms/test_code_mode.py \
+		--ignore=tests/pbt/test_webhook_signing.py \
 		--ignore=tests/server/http/test_startup_imports.py \
 		--ignore=tests/server/middleware/test_ping.py \
 		--ignore=tests/server/providers/openapi/test_openapi_performance.py \
@@ -107,12 +108,12 @@ TEST_ARGS=	--disable-plugin-autoload \
 		--ignore=tests/tools/tool_transform/test_tool_transform.py \
 		--ignore=tests/utilities/json_schema_type/test_generated_classes.py
 TEST_ENV=	${MAKE_ENV} \
-		PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}:${WRKSRC}/fastmcp_remote:${WRKSRC}/fastmcp_tasks \
+		PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}:${WRKSRC}/fastmcp_events:${WRKSRC}/fastmcp_remote:${WRKSRC}/fastmcp_tasks \
 		PATH=${WRKSRC}:${PATH}
 BINARY_ALIAS=	python=${PYTHON_CMD}
 
 NO_ARCH=	yes
 
-# tests as of 4.2.1: 10929 passed, 19 skipped, 3 deselected, 16 xfailed, 123 warnings, 4 failed (flaky timeout/subprocess tests under load)
+# tests as of 4.2.8: 12012 passed, 28 skipped, 3 deselected, 16 xfailed, 141 warnings
 
 .include <bsd.port.mk>

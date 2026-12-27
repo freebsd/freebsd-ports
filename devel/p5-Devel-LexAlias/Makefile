@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/Devel-LexAlias
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Devel-Caller>=0.03:devel/p5-Devel-Caller
+BUILD_RUN_DEPENDS=	p5-Devel-Caller>=0.03:devel/p5-Devel-Caller
 
 USES=		perl5
 USE_PERL5=	configure

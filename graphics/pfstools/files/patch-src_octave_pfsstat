@@ -1,8 +1,8 @@
---- src/octave/pfsstat.orig	2017-11-13 17:38:28 UTC
+--- src/octave/pfsstat.orig	2021-08-12 09:36:12 UTC
 +++ src/octave/pfsstat
-@@ -25,6 +25,8 @@
- #
- # See man page for more information
+@@ -27,6 +27,8 @@ pkg load signal
+ 
+ pkg load signal
  
 +pkg load signal;
 +

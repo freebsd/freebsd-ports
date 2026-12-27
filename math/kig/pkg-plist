@@ -366,6 +366,7 @@ share/locale/uk/LC_MESSAGES/kig.mo
 share/locale/xh/LC_MESSAGES/kig.mo
 share/locale/zh_CN/LC_MESSAGES/kig.mo
 share/locale/zh_TW/LC_MESSAGES/kig.mo
+share/man/ar/man1/kig.1.gz
 share/man/ca/man1/kig.1.gz
 share/man/de/man1/kig.1.gz
 share/man/es/man1/kig.1.gz

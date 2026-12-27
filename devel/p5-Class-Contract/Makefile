@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Design-by-Contract OO in Perl
 WWW=		https://metacpan.org/release/Class-Contract
 
-USES=		perl5 dos2unix
+USES=		dos2unix perl5
 USE_PERL5=	configure
 
 OPTIONS_DEFINE=	EXAMPLES

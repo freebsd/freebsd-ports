@@ -1,5 +1,5 @@
 PORTNAME=	xfce4-volumed-pulse
-PORTVERSION=	0.3.0
+PORTVERSION=	0.3.1
 CATEGORIES=	deskutils xfce
 MASTER_SITES=	XFCE/apps
 DIST_SUBDIR=	xfce4

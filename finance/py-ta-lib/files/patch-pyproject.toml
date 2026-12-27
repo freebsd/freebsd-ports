@@ -1,16 +1,17 @@
 -- remove license lines
 -- change package name case to lowercase
 
---- pyproject.toml.orig	2026-11-16 18:31:26 UTC
+--- pyproject.toml.orig
 +++ pyproject.toml
-@@ -3,11 +3,10 @@ build-backend = "setuptools.build_meta"
+@@ -3,12 +3,11 @@
  build-backend = "setuptools.build_meta"
  
  [project]
 -name = "TA-Lib"
 +name = "ta-lib"
- version = "0.8.3"
- description = "Python wrapper for TA-Lib"
+ version = "0.8.4"
+ description = "Python wrapper for TA-Lib, the technical analysis library"
+ keywords = ["technical analysis", "technical indicators", "candlestick", "streaming", "trading", "finance", "numpy", "pandas", "polars", "talib"]
  readme = "README.md"
 -license-files = ["LICENSE"]
  authors = [

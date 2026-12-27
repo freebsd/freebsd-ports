@@ -1,5 +1,5 @@
 PORTNAME=	libxfce4menu
-PORTVERSION=	4.20.2
+PORTVERSION=	4.20.3
 CATEGORIES=	x11 xfce
 MASTER_SITES=	XFCE
 DISTNAME=	libxfce4ui-${DISTVERSIONFULL}
@@ -13,12 +13,11 @@ LICENSE=	GPLv2
 
 LIB_DEPENDS=	libepoxy.so:graphics/libepoxy \
 		libgtop-2.0.so:devel/libgtop \
-		libgudev-1.0.so:devel/libgudev \
-		libharfbuzz.so:print/harfbuzz
+		libgudev-1.0.so:devel/libgudev
 
 USES=		compiler:c11 gettext-tools gmake gnome libtool pathfix \
 		pkgconfig tar:bzip2 xfce xorg
-USE_GNOME=	cairo gdkpixbufextra:run glib20 gtk30
+USE_GNOME=	gdkpixbufextra:run glib20 gtk30
 USE_LDCONFIG=	yes
 USE_XFCE=	libutil xfconf
 USE_XORG=	ice sm x11

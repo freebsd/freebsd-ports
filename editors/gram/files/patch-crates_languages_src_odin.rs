@@ -1,3 +1,6 @@
+-- Use Linux binary release names for the Odin LSP on FreeBSD.
+-- upstreamed: https://github.com/zed-industries/zed/pull/68160
+
 --- crates/languages/src/odin.rs.orig	2026-03-26 00:34:06 UTC
 +++ crates/languages/src/odin.rs
 @@ -32,6 +32,12 @@ impl OdinLspAdapter {

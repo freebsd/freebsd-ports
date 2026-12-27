@@ -1,9 +1,9 @@
---- libs/MVS/Mesh.cpp.orig	2024-05-27 00:00:00 UTC
+--- libs/MVS/Mesh.cpp.orig	2026-01-01 00:00:00 UTC
 +++ libs/MVS/Mesh.cpp
-@@ -35,6 +35,22 @@
- #include <boost/graph/adjacency_list.hpp>
- #include <boost/graph/filtered_graph.hpp>
- #include <boost/graph/connected_components.hpp>
+@@ -31,6 +31,22 @@
+ 
+ #include "Common.h"
+ #include "Mesh.h"
 +// Fix for vcglib compatibility with modern C++ standard library
 +#include <algorithm>
 +#include <random>
@@ -20,6 +20,6 @@
 +    typedef ResultType result_type;
 +};
 +}
- #ifdef _MSC_VER
- #pragma warning(push)
- #pragma warning(disable: 4244 4267 4305)
+ // VCG: mesh reconstruction post-processing
+ #define _SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS
+ #include <vcg/complex/complex.h>

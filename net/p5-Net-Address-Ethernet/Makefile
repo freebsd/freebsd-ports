@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Net-Address-Ethernet
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Net-Ifconfig-Wrapper>=0:net/p5-Net-Ifconfig-Wrapper \
-		p5-Regexp-Common>=0:textproc/p5-Regexp-Common
+BUILD_RUN_DEPENDS=	p5-Net-Ifconfig-Wrapper>=0:net/p5-Net-Ifconfig-Wrapper \
+			p5-Regexp-Common>=0:textproc/p5-Regexp-Common
 
 USES=		perl5
 USE_PERL5=	configure

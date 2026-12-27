@@ -1,5 +1,5 @@
 PORTNAME=	Crypt-Argon2
-DISTVERSION=	0.032
+DISTVERSION=	0.033
 CATEGORIES=	security
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:LEONT
@@ -12,11 +12,9 @@ WWW=		https://metacpan.org/release/Crypt-Argon2
 LICENSE=	CC0-1.0
 LICENSE_FILE=	${WRKSRC}/README
 
-MY_DEPENDS=	p5-Pod-Coverage-TrustPod>0:devel/p5-Pod-Coverage-TrustPod \
-		p5-Test-Pod>0:devel/p5-Test-Pod \
-		p5-Test-Pod-Coverage>1.08:devel/p5-Test-Pod-Coverage
-BUILD_DEPENDS=	${MY_DEPENDS}
-RUN_DEPENDS=	${MY_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-Pod-Coverage-TrustPod>0:devel/p5-Pod-Coverage-TrustPod \
+			p5-Test-Pod>0:devel/p5-Test-Pod \
+			p5-Test-Pod-Coverage>1.08:devel/p5-Test-Pod-Coverage
 
 USES=		cpe perl5
 CPE_VENDOR=	leont

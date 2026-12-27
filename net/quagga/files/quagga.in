@@ -10,7 +10,7 @@
 # You may also wish to use the following variables to fine-tune startup:
 #  quagga_flags=""
 #  quagga_daemons="zebra ripd ripngd ospfd ospf6d bgpd isisd"
-#  quagga_vysh_boot="YES"
+#  quagga_vtysh_boot="YES"
 # Per daemon tuning may be done with daemon_name_flags
 #  zebra_flags="-P 0"
 #  bgpd_flags="-nrP 0" and so on

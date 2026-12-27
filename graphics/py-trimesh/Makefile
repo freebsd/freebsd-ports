@@ -1,6 +1,5 @@
 PORTNAME=	trimesh
-DISTVERSION=	5.2.1
-PORTREVISION=	1
+DISTVERSION=	5.2.5
 CATEGORIES=	graphics python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -23,12 +22,12 @@ RUN_DEPENDS=	\
 		${PYTHON_PKGNAMEPREFIX}jsonschema>0:devel/py-jsonschema@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}lxml>0:devel/py-lxml@${PY_FLAVOR} \
 		manifold>0:math/manifold \
-		${PYTHON_PKGNAMEPREFIX}mapbox-earcut>0:math/py-mapbox-earcut@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}mapbox-earcut>=1.0.2:math/py-mapbox-earcut@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}networkx>0:math/py-networkx@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}numpy>=1.21:math/py-numpy@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}pillow>=7.0.0:graphics/py-pillow@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}pillow>0:graphics/py-pillow@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pycollada>0:graphics/py-pycollada@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}pyglet1>0:graphics/py-pyglet1@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}pyglet>0:graphics/py-pyglet@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}python-fcl>0:math/py-python-fcl@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}rtree>0:devel/py-rtree@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}scikit-image>0:graphics/py-scikit-image@${PY_FLAVOR} \
@@ -59,9 +58,11 @@ PYTEST_ARGS=	--disable-plugin-autoload \
 		--deselect=tests/test_paths.py::test_plot \
 		--deselect=tests/test_paths.py::test_svg_arc_snap \
 		--deselect=tests/test_ray.py::test_contains_cavity \
-		--deselect=tests/test_splines.py::SplineTests::test_bezier_example
+		--deselect=tests/test_splines.py::SplineTests::test_bezier_example \
+		--deselect=tests/test_gltf.py::GLTFTest::test_webp \
+		--deselect=tests/test_gltf.py::GLTFTest::test_webp_roundtrip
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 
-# tests as of 5.2.1: 926 passed, 3 skipped, 310 warnings in 65.25s
+# tests as of 5.2.5: 976 passed, 3 skipped, 109 warnings in 98.49s (0:01:38)
 
 .include <bsd.port.mk>

@@ -1,10 +1,9 @@
 PORTNAME=	GDBM
-PORTVERSION=	1.14
-PORTREVISION=	5
+PORTVERSION=	1.24
 CATEGORIES=	databases perl5
-MASTER_SITES=	CPAN/../../src
+MASTER_SITES=	CPAN/../../src/5.0
 PKGNAMEPREFIX=	p5-
-DISTNAME=	perl-5.14.2
+DISTNAME=	perl-5.42.3
 DIST_SUBDIR=	perl
 
 MAINTAINER=	perl@FreeBSD.org
@@ -15,7 +14,7 @@ LIB_DEPENDS=	libgdbm.so:databases/gdbm
 EXTRACT_AFTER_ARGS=	${DISTNAME}/ext/GDBM_File ${DISTNAME}/t/lib
 
 CFLAGS+=	-I${LOCALBASE}/include
-USES=		perl5 tar:bzip2
+USES=		perl5 tar:xz
 USE_PERL5=	configure
 WRKSRC_SUBDIR=	ext/GDBM_File
 

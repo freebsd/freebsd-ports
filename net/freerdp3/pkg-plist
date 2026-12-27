@@ -29,6 +29,7 @@ include/freerdp%%MAJORVERSION%%/freerdp/channels/rdp2tcp.h
 include/freerdp%%MAJORVERSION%%/freerdp/channels/rdpear.h
 include/freerdp%%MAJORVERSION%%/freerdp/channels/rdpdr.h
 include/freerdp%%MAJORVERSION%%/freerdp/channels/rdpecam.h
+include/freerdp%%MAJORVERSION%%/freerdp/channels/rdpeci.h
 include/freerdp%%MAJORVERSION%%/freerdp/channels/rdpei.h
 include/freerdp%%MAJORVERSION%%/freerdp/channels/rdpemsc.h
 include/freerdp%%MAJORVERSION%%/freerdp/channels/rdpewa.h
@@ -75,6 +76,7 @@ include/freerdp%%MAJORVERSION%%/freerdp/codec/bitmap.h
 include/freerdp%%MAJORVERSION%%/freerdp/codec/bulk.h
 include/freerdp%%MAJORVERSION%%/freerdp/codec/clear.h
 include/freerdp%%MAJORVERSION%%/freerdp/codec/color.h
+include/freerdp%%MAJORVERSION%%/freerdp/codec/decode_result.h
 include/freerdp%%MAJORVERSION%%/freerdp/codec/dsp.h
 include/freerdp%%MAJORVERSION%%/freerdp/codec/h264.h
 include/freerdp%%MAJORVERSION%%/freerdp/codec/interleaved.h

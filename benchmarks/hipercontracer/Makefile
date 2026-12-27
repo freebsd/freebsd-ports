@@ -1,5 +1,5 @@
 PORTNAME=	hipercontracer
-DISTVERSION=	2.2.12
+DISTVERSION=	2.2.13
 CATEGORIES=	benchmarks
 MASTER_SITES=	https://www.nntb.no/~dreibh/hipercontracer/download/
 
@@ -79,7 +79,7 @@ HIPERCONTRACER_USES=		shared-mime-info
 HIPERCONTRACER_CMAKE_BOOL=	WITH_HIPERCONTRACER
 
 ICONS_BUILD_DEPENDS=		gm:graphics/GraphicsMagick \
-				mutool:graphics/mupdf
+				pdf2svg:graphics/pdf2svg
 ICONS_USES=			ghostscript
 ICONS_CMAKE_BOOL=		WITH_ICONS
 

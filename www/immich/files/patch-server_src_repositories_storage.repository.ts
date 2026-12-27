@@ -3,9 +3,9 @@
 --
 -- TODO: reported upstream, drop once statfs is read portably.
 
---- server/src/repositories/storage.repository.ts.orig	2026-11-13 09:57:00 UTC
+--- server/src/repositories/storage.repository.ts.orig	2026-12-19 08:46:40 UTC
 +++ server/src/repositories/storage.repository.ts
-@@ -218,9 +218,9 @@ export class StorageRepository {
+@@ -220,9 +220,9 @@ export class StorageRepository {
    async checkDiskUsage(folder: string): Promise<DiskUsage> {
      const stats = await fs.statfs(folder);
      return {

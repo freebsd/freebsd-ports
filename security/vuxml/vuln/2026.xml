@@ -1,3 +1,2938 @@
+  <vuln vid="80ce6b43-db31-46c8-9ea1-a42292ab1d7c">
+    <topic>libwasmtime -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>libwasmtime</name>
+	<name>wasmtime</name>
+	<range><lt>36.0.25</lt></range>
+	<range><ge>37.0.0</ge><lt>48.0.12</lt></range>
+	<range><ge>49.0.0</ge><lt>50.0.5</lt></range>
+	<range><ge>51.0.0</ge><lt>51.0.2</lt></range>
+	<range><ge>52.0.0</ge><lt>52.0.1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Wasmtime development team reports:</p>
+	<blockquote cite="https://github.com/bytecodealliance/wasmtime/releases/tag/v52.0.1">
+	  <ul>
+	    <li>GC on another thread misses Wasm stack roots and corrupts GC
+	    heap leading to host panic</li>
+	    <li>Winch: table.copy, table.fill and table.init desynchronise the
+	    native stack pointer, which can let a guest corrupt host
+	    memory</li>
+	    <li>Nested Wasm entry on an async fiber gets a fresh stack limit,
+	    guest can abort host</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2fwf-9c8x-wc25</url>
+      <url>https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-pjcp-54pf-p75p</url>
+      <url>https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-gcf4-4grr-pjg8</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-26</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="15734f6b-a37d-4560-b4dc-29e6e72d84d5">
+    <topic>webmin, usermin -- multiple vulnerabilities, including authentication bypass</topic>
+    <affects>
+      <package>
+	<name>usermin</name>
+	<range><lt>2.590</lt></range>
+      </package>
+      <package>
+	<name>webmin</name>
+	<range><lt>2.690</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Multiple vulnerabilities were fixed in Webmin 2.690 and Usermin
+	2.590:</p>
+	<ul>
+	  <li>CVE-2026-156569: when full PAM conversations are enabled, which
+	  is not the default, an unauthenticated attacker can make a failed
+	  PAM login be accepted as a successful login of another user,
+	  including root.</li>
+	  <li>CVE-2026-158983: when the sudo login feature is combined with
+	  full PAM conversations or local authentication, all Unix users are
+	  treated as able to use sudo and can obtain a root session.</li>
+	  <li>CVE-2026-146398: the page parameter of the login page is not
+	  escaped in the pre-login banner. A crafted link can run scripts in
+	  the session of a logged in user.</li>
+	  <li>CVE-2026-134336: user names from failed logins are not escaped
+	  in the list of blocked users, which allows unauthenticated
+	  attackers to store scripts that run in the session of an
+	  administrator (Webmin only).</li>
+	  <li>CVE-2026-146399: monitor history values received from remote
+	  servers are not escaped in the System and Server Status module
+	  (Webmin only).</li>
+	  <li>With MySQL clients that lack the --sandbox option, a restricted
+	  user who can execute SQL files can run commands as root (Webmin
+	  only).</li>
+	</ul>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-134336</cvename>
+      <cvename>CVE-2026-146398</cvename>
+      <cvename>CVE-2026-146399</cvename>
+      <cvename>CVE-2026-156569</cvename>
+      <cvename>CVE-2026-158983</cvename>
+      <url>https://webmin.com/security/</url>
+      <url>https://webmin.com/changelog/webmin-2.690-and-usermin-2.590-released/</url>
+    </references>
+    <dates>
+      <discovery>2026-11-25</discovery>
+      <entry>2026-12-26</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="41ecd467-8cab-4e4d-9c3b-f4019273997f">
+    <topic>webmin -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>webmin</name>
+	<range><lt>2.680</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Multiple vulnerabilities were fixed in Webmin 2.680:</p>
+	<ul>
+	  <li>CVE-2026-149213: newlines in HTTP Basic passwords can
+	  desynchronize the external authentication helper, which allows
+	  unauthenticated remote attackers to log in as other users,
+	  including root.</li>
+	  <li>CVE-2026-134643: unauthenticated attackers can set the password
+	  of accounts with an empty password hash when changing expired
+	  passwords at login is enabled.</li>
+	  <li>CVE-2026-134642, CVE-2026-134647: fast RPC file transfers
+	  accept unauthenticated connections, and fast RPC traffic is sent in
+	  clear text even when SSL is configured.</li>
+	  <li>CVE-2026-126780, CVE-2026-126781, CVE-2026-159154: users with
+	  limited access to the Webmin Users or Users and Groups modules, or
+	  to certificate requests, can obtain root privileges.</li>
+	  <li>CVE-2026-125391, CVE-2026-134440, CVE-2026-134635,
+	  CVE-2026-137715: command or code injection in the Samba, Cluster
+	  Users and Groups, LDAP Client and Webalizer modules.</li>
+	  <li>CVE-2026-134632, CVE-2026-134637, CVE-2026-134646,
+	  CVE-2026-146400: credentials can be disclosed through missing
+	  certificate checks, STARTTLS handling and status monitor
+	  webhooks.</li>
+	  <li>CVE-2026-124552, CVE-2026-125392, CVE-2026-134304,
+	  CVE-2026-134305, CVE-2026-134328, CVE-2026-134333, CVE-2026-134340,
+	  CVE-2026-134368, CVE-2026-134437, CVE-2026-134439, CVE-2026-134441,
+	  CVE-2026-134442, CVE-2026-134445, CVE-2026-134447, CVE-2026-134462,
+	  CVE-2026-134645, CVE-2026-137713: cross-site scripting in several
+	  modules. Some can be triggered by unauthenticated attackers, for
+	  example through email attachments or web server error logs.</li>
+	</ul>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-124552</cvename>
+      <cvename>CVE-2026-125391</cvename>
+      <cvename>CVE-2026-125392</cvename>
+      <cvename>CVE-2026-126780</cvename>
+      <cvename>CVE-2026-126781</cvename>
+      <cvename>CVE-2026-134304</cvename>
+      <cvename>CVE-2026-134305</cvename>
+      <cvename>CVE-2026-134328</cvename>
+      <cvename>CVE-2026-134333</cvename>
+      <cvename>CVE-2026-134340</cvename>
+      <cvename>CVE-2026-134368</cvename>
+      <cvename>CVE-2026-134437</cvename>
+      <cvename>CVE-2026-134439</cvename>
+      <cvename>CVE-2026-134440</cvename>
+      <cvename>CVE-2026-134441</cvename>
+      <cvename>CVE-2026-134442</cvename>
+      <cvename>CVE-2026-134445</cvename>
+      <cvename>CVE-2026-134447</cvename>
+      <cvename>CVE-2026-134462</cvename>
+      <cvename>CVE-2026-134632</cvename>
+      <cvename>CVE-2026-134635</cvename>
+      <cvename>CVE-2026-134637</cvename>
+      <cvename>CVE-2026-134642</cvename>
+      <cvename>CVE-2026-134643</cvename>
+      <cvename>CVE-2026-134645</cvename>
+      <cvename>CVE-2026-134646</cvename>
+      <cvename>CVE-2026-134647</cvename>
+      <cvename>CVE-2026-137713</cvename>
+      <cvename>CVE-2026-137715</cvename>
+      <cvename>CVE-2026-146400</cvename>
+      <cvename>CVE-2026-149213</cvename>
+      <cvename>CVE-2026-159154</cvename>
+      <url>https://webmin.com/security/</url>
+      <url>https://github.com/webmin/webmin/releases/tag/2.680</url>
+      <url>https://github.com/webmin/webmin/issues/2941</url>
+    </references>
+    <dates>
+      <discovery>2026-11-08</discovery>
+      <entry>2026-12-26</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="3fdc85dc-113b-467b-b21d-c07ab1480c0f">
+    <topic>usermin -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>usermin</name>
+	<range><lt>2.580</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Multiple vulnerabilities were fixed in Usermin 2.580:</p>
+	<ul>
+	  <li>CVE-2026-149213: newlines in HTTP Basic passwords can
+	  desynchronize the external authentication helper, which allows
+	  unauthenticated remote attackers to log in as other users,
+	  including root.</li>
+	  <li>CVE-2026-123620: IMAP folder names are not sanitized when a
+	  folder is deleted, which allows authenticated users to run commands
+	  under their system account.</li>
+	  <li>CVE-2026-123621: attachment file names containing ../ can write
+	  files outside the temporary directory when the recipient downloads
+	  all attachments.</li>
+	  <li>CVE-2026-123622: a crafted link to an HTML attachment can
+	  bypass the script filter and run scripts in the session of the
+	  recipient.</li>
+	</ul>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-123620</cvename>
+      <cvename>CVE-2026-123621</cvename>
+      <cvename>CVE-2026-123622</cvename>
+      <cvename>CVE-2026-149213</cvename>
+      <url>https://webmin.com/security/</url>
+      <url>https://github.com/webmin/usermin/releases/tag/2.580</url>
+      <url>https://github.com/webmin/usermin/issues/142</url>
+    </references>
+    <dates>
+      <discovery>2026-11-06</discovery>
+      <entry>2026-12-26</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="4563f27a-b1ac-47cb-b081-931fc102160b">
+    <topic>mod_wsgi -- predictable secret allows local request forgery to daemon processes</topic>
+    <affects>
+      <package>
+	<name>ap24-py312-mod_wsgi</name>
+	<range><lt>6.1.2</lt></range>
+      </package>
+      <package>
+	<name>ap24-py27-mod_wsgi4</name>
+	<range><ge>0</ge></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Graham Dumpleton reports:</p>
+	<blockquote cite="https://github.com/GrahamDumpleton/mod_wsgi/security/advisories/GHSA-4v4x-gp4j-299h">
+	  <p>When mod_wsgi runs applications in daemon mode, a per-group
+	  secret is used as a safeguard against requests arriving on a
+	  daemon process group's socket that did not originate from the
+	  Apache child processes. That secret was generated using a random
+	  number generator that is not suitable for security purposes, and
+	  the values it produced could be predicted by a local attacker.</p>
+	  <p>A local attacker already running code as the Apache user (for
+	  example, another application embedded in the Apache child
+	  processes, or a compromised Apache child) could use this to send
+	  forged requests to a daemon process group, bypassing the checks
+	  Apache normally applies before a request is handed over.</p>
+	  <p>The issue cannot be exploited remotely. It requires the
+	  ability to run code on the host as the Apache user.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/GrahamDumpleton/mod_wsgi/security/advisories/GHSA-4v4x-gp4j-299h</url>
+      <url>https://modwsgi.readthedocs.io/en/latest/release-notes/version-6.1.2.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-14</discovery>
+      <entry>2026-12-25</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="9ca9550c-f61c-11f1-a5d5-bd6508b3356d">
+    <topic>orjson -- out-of-bounds write and use-after-free</topic>
+    <affects>
+      <package>
+	<name>py311-orjson</name>
+	<name>py312-orjson</name>
+	<name>py313-orjson</name>
+	<name>py313t-orjson</name>
+	<name>py314-orjson</name>
+	<name>py314t-orjson</name>
+	<name>py315-orjson</name>
+	<range><ge>3.5.0</ge><le>3.13.0</le></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CVE.org reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-120506">
+	  <p>Out-of-bounds write in the compact serializer of orjson. In
+	    affected releases through 3.11.9 the flaw is in
+	    Formatter::end_array; in versions 3.12.0 and 3.13.0 it is in
+	    CompactFormatter::array_close. [...] In versions 3.10.6 through
+	    3.13.0 the buffer-capacity checks performed before writing each
+	    closing ] are implemented as debug_assert! calls, which are
+	    compiled out in release builds and provide no protection [...].
+	    When nested JSON arrays are serialized, they can consume the
+	    pre-reserved buffer space, causing closing brackets to be
+	    written beyond the allocated buffer boundary and producing a
+	    heap buffer overflow.</p>
+	</blockquote>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-111189">
+	  <p>Affects orjson 3.5.0 through 3.13.0. orjson.loads() reads the
+	    buffer address and length from a C-contiguous memoryview without
+	    checking whether the view has been released. If an application
+	    erroneously passes a released view after its backing storage has
+	    been freed, the decoder reads through a dangling pointer. This
+	    can crash the process or, if the allocator has reused the
+	    storage for another request, disclose that request’s data to the
+	    caller.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-120506</cvename>
+      <url>https://kb.cert.org/vuls/id/691395</url>
+      <cvename>CVE-2026-111189</cvename>
+      <url>https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/</url>
+    </references>
+    <dates>
+      <discovery>2026-12-08</discovery>
+      <entry>2026-12-12</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="3118a237-ffc3-11f1-b5eb-1c697a616631">
+    <topic>Emacs -- Multiple arbitrary code execution vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>emacs</name>
+	<name>emacs-canna</name>
+	<name>emacs-nox</name>
+	<name>emacs-wayland</name>
+	<range><lt>31.1_7,3</lt></range>
+      </package>
+      <package>
+	<name>emacs-devel</name>
+	<name>emacs-devel-nox</name>
+	<range><lt>32.0.50.20261224,3</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	  <h1>Problem Description</h1>
+	  <p>Three vulnerabilities in Lisp packages distributed with GNU Emacs
+	  allow files supplied by an attacker to execute arbitrary code.</p>
+	  <p>CVE-2026-149590: VHDL mode loads its project and cache files with
+	  load-file, which evaluates any Lisp code they contain.  In the default
+	  configuration this happens without asking the user.  Such files can be
+	  included in a tarball or Git repository that otherwise has nothing to
+	  do with VHDL.  All versions since Emacs 22.1 are affected.</p>
+	  <p>CVE-2026-155801: SES (Simple Emacs Spreadsheet) accepts
+	  non-standard cell names when it loads a spreadsheet file, which a
+	  specially crafted file can use to execute arbitrary code when it is
+	  opened.  The file does not need any particular extension.  Emacs 25.2
+	  and newer are probably affected.</p>
+	  <p>CVE-2026-155802: When etags-regen-mode is enabled and an existing
+	  TAGS file does not cover every file in the project, a
+	  jump-to-definition command such as M-. runs a shell command to update
+	  the tags.  The names of the missing files are passed to that command
+	  without quoting, so shell metacharacters in a file name are
+	  interpreted by the shell.  Emacs 30.1 and newer are affected.</p>
+	  <h1>Impact</h1>
+	  <p>An attacker who can get a user to work with crafted files, for
+	  example by unpacking a tarball or cloning a repository, can execute
+	  arbitrary code with the privileges of the user running Emacs.
+	  CVE-2026-155801 requires the user to open the crafted file.
+	  CVE-2026-155802 requires the user to invoke a jump-to-definition
+	  command in the repository; etags-regen-mode does not have to be
+	  enabled beforehand, because the attacker can enable it with file-local
+	  variables.</p>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-149590</cvename>
+      <cvename>CVE-2026-155801</cvename>
+      <cvename>CVE-2026-155802</cvename>
+      <url>https://www.openwall.com/lists/oss-security/2026/12/12/6</url>
+      <url>https://www.openwall.com/lists/oss-security/2026/12/22/21</url>
+      <url>https://git.savannah.gnu.org/cgit/emacs.git/commit/?id=4d338b3cbc6bd4c842c3095addd02873373eac58</url>
+      <url>https://git.savannah.gnu.org/cgit/emacs.git/commit/?id=f1fee8291127b090046e3c2f3b442ecd15334ae8</url>
+      <url>https://git.savannah.gnu.org/cgit/emacs.git/commit/?id=25a99b0a22335e7b66263a0fb64f353e4dbb1b8e</url>
+    </references>
+    <dates>
+      <discovery>2026-12-12</discovery>
+      <entry>2026-12-24</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="d1c671bd-f5f6-11f1-a9e4-f13060287c8f">
+    <topic>py-multidict -- reference leak in items-view union and subtraction</topic>
+    <affects>
+      <package>
+	<name>py311-multidict</name>
+	<name>py312-multidict</name>
+	<name>py313-multidict</name>
+	<name>py313t-multidict</name>
+	<name>py314-multidict</name>
+	<name>py314t-multidict</name>
+	<name>py315-multidict</name>
+	<range><ge>6.7.0</ge><lt>6.9.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The multidict developers report:</p>
+	<blockquote cite="https://github.com/aio-libs/multidict/security/advisories/GHSA-54p9-h82j-f925">
+	  <p>A reference leak in the items-view union and subtraction
+	    operators of aio-libs/multidict 6.7.0 through 6.9.0 (C extension)
+	    lets a remote client drive unbounded, unreclaimable memory growth
+	    by having each operand element leak one key-identity object and
+	    one value object. The reflected-union path (operand | d.items(),
+	    multidict_itemsview_or2_impl) and the subtraction path
+	    (d.items() - operand, multidict_itemsview_sub1_impl) parse each
+	    element into new strong references but release only the tuple
+	    wrapper, never the identity and value. Servers in the aio-libs
+	    stack build these views over attacker-supplied HTTP headers and
+	    query strings, so the operand size is under remote control.
+	    Forced garbage collection does not recover the leaked objects, so
+	    resident memory rises monotonically until the process is
+	    killed.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-104874</cvename>
+      <url>https://github.com/aio-libs/multidict/security/advisories/GHSA-54p9-h82j-f925</url>
+      <url>https://nvd.nist.gov/vuln/detail/cve-2026-104874</url>
+    </references>
+    <dates>
+      <discovery>2026-09-21</discovery>
+      <entry>2026-12-24</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="dcf0a421-ff9e-11f1-a7ce-5404a68ad561">
+    <topic>traefik -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+      <name>traefik</name>
+      <range><lt>3.7.23</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+      <p>The traefik project releases a new version addressing multiple vulnerabilities:</p>
+      <blockquote cite="https://github.com/traefik/traefik/releases/tag/v3.7.23">
+      <ul>
+      <li>GHSA-7vpc-68c2-vjw4 (Unbounded TLS handshake allows stale connections)</li>
+      <li>GHSA-h7j7-gm2j-mq6j (Kubernetes: forged X-Original-URL header bypasses auth-url external authentication)</li>
+      <li>GHSA-jh7r-pf92-7jp8 (Compress middleware: unbounded Accept-Encoding parsing allows unauthenticated memory exhaustion)</li>
+      </ul>
+      </blockquote>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/traefik/traefik/releases/tag/v3.7.23</url>
+    </references>
+   <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-24</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="482c5345-ff7f-11f1-9b74-3497f65b111b">
+    <topic>openbao -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>openbao</name>
+	<range><lt>2.7.4</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>OpenBao reports:</p>
+	<blockquote cite="https://github.com/openbao/openbao/security/advisories">
+	  <ul>
+	    <li>Canonicalization of path, parameters leads to controls bypasses (high, GHSA-6746-jjxj-w8mv)</li>
+	    <li>MySQL Library Allows URI-Based Local File Override (high, GHSA-g232-fw5f-824v)</li>
+	    <li>OpenBao leaks senstive information via sys/pprof/goroutine debug parameter (medium, GHSA-cqgp-rm3g-rc9g)</li>
+	    <li>OpenBao's OIDC provider caches large authorization requests (medium, GHSA-vpjc-grhc-rqh6)</li>
+	    <li>Namespace root key rotation overwrites root Shamir KEK and prevents node from becoming active (low, GHSA-xjrm-7q3h-qvj3)</li>
+	    <li>OIDC provider UI redirects to unvalidated redirect_uri on unhandled errors (residual of #4528) (low, GHSA-p9wc-mwjq-cj66)</li>
+	    <li>Control Group is silently discarded when two path rules collide, bypassing second-party approval (low, GHSA-w9fh-5cq3-gq56)</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-6746-jjxj-w8mv</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-g232-fw5f-824v</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-cqgp-rm3g-rc9g</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-vpjc-grhc-rqh6</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-xjrm-7q3h-qvj3</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-p9wc-mwjq-cj66</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-w9fh-5cq3-gq56</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-24</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="3b23e9fa-ff71-11f1-9ce2-901b0e9408dc">
+    <topic>ejabberd -- Multiple security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>ejabberd</name>
+	<range><lt>26.12</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>ejabberd team reports:</p>
+	<blockquote cite="https://www.process-one.net/blog/ejabberd-26-12/#a-namesecurityasecurity-fixes">
+	  <ul>
+	    <li>Anonymous sessions can create persistent password
+	    accounts, bypassing registration controls</li>
+	    <li>Dialback keys sent on every outbound s2s stream are an
+	    offline oracle for the Erlang distribution cookie, leading
+	    to code execution and domain impersonation</li>
+	    <li>FAST tokens are not bound to the requested HT
+	    mechanism, allowing a channel-binding downgrade</li>
+	    <li>Unauthenticated memory exhaustion through unbounded
+	    WebSocket messages</li>
+	    <li>auth_method [jwt, anonymous] and login_anon, anyone
+	    can log in as any offline JWT user, including admins</li>
+	    <li>mod_configure: A single-vhost admin can shut down or
+	    restart the whole node via XEP-0133 ad-hoc commands</li>
+	    <li>mod_fail2ban: Non-atomic failure counter lets
+	    concurrent failed logins evade the brute-force ban</li>
+	    <li>mod_fail2ban: a successful login by any user resets
+	    the failure counter of the whole IP</li>
+	    <li>mod_mam: a chat peer's XEP-0424 retraction deletes
+	    messages the victim sent, from the victim's own
+	    archive</li>
+	    <li>mod_mam: archive of password-protected MUC rooms is
+	    readable by non-members</li>
+	    <li>mod_muc: Invitation decline relay lets anyone make a
+	    room send an attacker-controlled stanza to any JID</li>
+	    <li>mod_register_web: bypasses captcha_protected when only
+	    captcha_pow (proof-of-work CAPTCHA) is configured</li>
+	    <li>WebAdmin: user page runs offline-message removal before
+	    the CSRF check</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://www.process-one.net/blog/ejabberd-26-12/#a-namesecurityasecurity-fixes</url>
+    </references>
+    <dates>
+      <discovery>2026-12-22</discovery>
+      <entry>2026-12-24</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="2aa2164e-f700-4eca-8135-1bc398d3f408">
+    <topic>openbao -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>openbao</name>
+	<range><lt>2.7.4</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>OpenBao reports:</p>
+	<blockquote cite="https://github.com/openbao/openbao/releases/tag/v2.7.4">
+	  <ul>
+	    <li>Canonicalization of path, parameters leads to controls bypasses (high, GHSA-6746-jjxj-w8mv)</li>
+	    <li>MySQL Library Allows URI-Based Local File Override (high, GHSA-g232-fw5f-824v)</li>
+	    <li>OpenBao's OIDC provider caches large authorization requests (medium, GHSA-vpjc-grhc-rqh6)</li>
+	    <li>OpenBao leaks sensitive information via sys/pprof/goroutine debug parameter (medium, GHSA-cqgp-rm3g-rc9g)</li>
+	    <li>Control Group is silently discarded when two path rules collide, bypassing second-party approval (low, GHSA-w9fh-5cq3-gq56)</li>
+	    <li>Namespace root key rotation overwrites root Shamir KEK and prevents node from becoming active (low, GHSA-xjrm-7q3h-qvj3)</li>
+	    <li>OIDC provider UI redirects to unvalidated redirect_uri on unhandled errors (low, GHSA-p9wc-mwjq-cj66)</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-6746-jjxj-w8mv</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-g232-fw5f-824v</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-vpjc-grhc-rqh6</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-cqgp-rm3g-rc9g</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-w9fh-5cq3-gq56</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-xjrm-7q3h-qvj3</url>
+      <url>https://github.com/openbao/openbao/security/advisories/GHSA-p9wc-mwjq-cj66</url>
+      <url>https://github.com/openbao/openbao/releases/tag/v2.7.4</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-23</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="3db4f8ca-fecd-11f1-98c4-04421a04139e">
+    <topic>librelp -- remotely triggerable crash on failed TLS handshake</topic>
+    <affects>
+      <package>
+	<name>librelp</name>
+	<range><ge>2.0.0</ge><lt>2.0.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The librelp project reports:</p>
+	<blockquote cite="https://github.com/rsyslog/librelp/releases/tag/v2.0.1">
+	  <p>OpenSSL: a failed first TLS handshake no longer crashes a
+	  listener with DNS lookups enabled.</p>
+	  <p>Since 2.0.0 a new connection waits for its reverse DNS
+	  lookup before TLS starts. If the TLS handshake then failed,
+	  librelp tried to send a "serverclose" over the TLS object
+	  that was already freed. With OpenSSL before 3.2 this crashed
+	  the process. Any host that can reach the listener could
+	  trigger it, without credentials. Listeners that use GnuTLS,
+	  plain TCP or OpenSSL 3.2 and newer are not affected, nor are
+	  librelp releases before 2.0.0.</p>
+	  <p>Workaround for 2.0.0: disable DNS lookups (rsyslog:
+	  global(net.enableDNS="off")), use GnuTLS, or restrict the
+	  RELP port to known senders.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-151663</cvename>
+      <url>https://github.com/rsyslog/librelp/releases/tag/v2.0.1</url>
+    </references>
+    <dates>
+      <discovery>2026-12-23</discovery>
+      <entry>2026-12-23</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="68c1bc82-fec9-11f1-b7f3-6717106fa562">
+    <topic>mp4v2 -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>mp4v2</name>
+	<range><lt>2.1.4</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>mp4v2 project reports:</p>
+	<blockquote cite="https://github.com/enzo1982/mp4v2/releases/tag/v2.1.4">
+	  <ul>
+	    <li>Unencrypted track sample writing in MP4EncAndCopySample() and MP4EncAndCopyTrack() when dependency data is present</li>
+	    <li>CVE-2023-33716, CVE-2023-33720: Memory leaks in MP4StringProperty and MP4BytesProperty</li>
+	    <li>CVE-2023-33717, CVE-2023-33718, CVE-2023-33719: Memory leaks when MP4File::ReadBytes() throws an exception</li>
+	    <li>CVE-2024-58397: Null pointer dereference and out-of-bounds read in MP4File::GetChapters()</li>
+	    <li>Heap buffer overflow in MP4Track::WriteSample() on very large samples</li>
+	    <li>Heap buffer overflow in MP4Info(), out-of-bounds reads on malformed tags, and memory leaks or crashes</li>
+	    <li>Stack buffer overflow in mp4chaps when importing overlong chapter titles</li>
+	    <li>Stack overflow when parsing deeply nested atoms</li>
+	    <li>Excessive memory allocations caused by invalid atom sizes</li>
+	    <li>Out-of-bounds reads when parsing RTP packets from malformed hint tracks</li>
+	    <li>Several null pointer dereferences</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2023-33716</cvename>
+      <cvename>CVE-2023-33717</cvename>
+      <cvename>CVE-2023-33718</cvename>
+      <cvename>CVE-2023-33719</cvename>
+      <cvename>CVE-2023-33720</cvename>
+      <cvename>CVE-2024-58397</cvename>
+      <url>https://github.com/enzo1982/mp4v2/releases/tag/v2.1.4</url>
+    </references>
+    <dates>
+      <discovery>2023-06-14</discovery>
+      <entry>2026-12-23</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="d200853a-f988-11f1-b524-5bb568049d55">
+    <topic>Stalwart -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>stalwart</name>
+	<range><lt>1.3.1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Stalwart 1.3.1 changelog reports:</p>
+	<blockquote cite="https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.1">
+	  <ul>
+	    <li>Outbound delivery verifies the MX certificate against
+	      WebPKI for domains with an enforced MTA-STS policy whose MX
+	      publishes only unusable DNSSEC TLSA records; it was not
+	      verified at all.</li>
+	    <li>Header parsing memory is bounded by mail-parser 1.0.6's
+	      header limits, and messages that reach them are
+	      rejected.</li>
+	    <li>Sieve: user scripts' :regex tests, flag actions and regex
+	      compilation count against the script's scan limit, and user
+	      scripts can no longer use look-around, back-references or
+	      atomic groups in :regex.</li>
+	    <li>DMARC failure and aggregate reports are sent to at most the
+	      first five ruf or rua addresses of a record.</li>
+	    <li>Unauthenticated mail without a From header and without a
+	      DMARC author domain is rejected.</li>
+	    <li>Tenant administrators no longer see principals, free/busy
+	      or working hours of other tenants.</li>
+	    <li>A sharee who sees an event with hideAttendees restricted
+	      can no longer move it, within the owner's account, to a
+	      calendar where they would see every attendee.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-6v92-3hf7-wpfg</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-m4r2-2mw2-rcfv</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-gc5x-8gpx-4ch5</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-gxwx-4rmh-4h2r</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-835h-7v8h-pvm5</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-gm3m-m78r-xcg4</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-m86w-pqvx-8hh4</url>
+      <url>https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.1</url>
+    </references>
+    <dates>
+      <discovery>2026-12-16</discovery>
+      <entry>2026-12-23</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="f0ed10cc-fec1-11f1-98a1-6c3c8c48b2d0">
+    <topic>ripmime -- TNEF attachment titles</topic>
+    <affects>
+<package>
+<name>ripmime</name>
+<range><lt>1.4.1.1</lt></range>
+</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>ripmime reports:</p>
+	<blockquote cite="https://github.com/inflex/ripMIME/releases/tag/1.4.1.1">
+	  <p>TNEF (winmail.dat) attachment titles were used as file
+	    names without being checked, so a title such as "../../x" was
+	    written outside of the output directory. Titles are now reduced
+	    to a plain file name.</p>
+	  <p>Workaround for older versions: --no-tnef.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/inflex/ripMIME/releases/tag/1.4.1.1</url>
+    </references>
+    <dates>
+      <discovery>2026-12-23</discovery>
+      <entry>2026-12-23</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="64e1bde2-fea4-11f1-9cc2-3c7c3fba4204">
+    <topic>Keycloak -- multiple vulnerabilities</topic>
+    <affects>
+	<package>
+	  <name>keycloak</name>
+	  <range><lt>26.8.4</lt></range>
+	</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Keycloak Team reports:</p>
+	<blockquote cite="https://www.keycloak.org/2026/12/keycloak-2683-released">
+	  <ul>
+	    <li>CVE-2026-18967: SAML OneTimeUse Assertion Replay in IdP-Initiated Broker Flow.</li>
+	    <li>CVE-2026-97176: Essential (forced) acr requirement silently bypassed when a browser
+		flow re-evaluates an already active session with no interactive step.</li>
+	    <li>CVE-2026-105302: Keycloak 26.7.3: User Session Note mapper exposes upstream access
+		tokens to managed clients.</li>
+	    <li>CVE-2026-107604: Incomplete fix for CVE-2026-89298 - view-clients role allows client
+		secret retrieval via installation providers.</li>
+	    <li>CVE-2026-109082: CIBA confidential-only contract not enforced — public clients obtain
+		user access tokens end-to-end.</li>
+	    <li>CVE-2026-114438: Update User Locale can bypass required OTP enrollment.</li>
+	    <li>CVE-2026-116470: Keycloak 26.8.x: SCIM user listing returns all users' PII without
+		per-user VIEW authorization.</li>
+	    <li>CVE-2026-116468: Privilege escalation: delegated admin to realm-admin via group
+		move (incomplete fix of CVE-2026-94000).</li>
+	    <li>CVE-2026-117627: JWT Authorization Grant bypasses identity provider login restrictions.</li>
+	    <li>CVE-2026-117859: Incomplete fix of CVE-2026-96446: PAR single-use bypass
+		via /login-actions/restart.</li>
+	    <li>CVE-2026-117688: Incomplete fix: DCR RAT-controlled Vault reference exposes plaintext
+		secrets.</li>
+	    <li>CVE-2026-118030: HOTP Race Condition — Single OTP Code Reused for Multiple
+		Concurrent Logins.</li>
+	    <li>CVE-2026-118947: Authorization Bypass via UMA Registration.</li>
+	    <li>CVE-2026-118959: Required actions VERIFY_PROFILE and TERMS_AND_CONDITIONS bypassed
+		via kc_action (26.8.1).</li>
+	    <li>CVE-2026-119605: Forged authorization code lets any client detach another client's
+		client session (token endpoint).</li>
+	    <li>CVE-2026-135100: Client registration lets manage-clients disable fine-grained admin
+		permissions.</li>
+	    <li>CVE-2026-133222: Link-only identity provider bypass via legacy external-to-internal
+		token exchange.</li>
+	    <li>CVE-2026-127227: Account takeover in 26.8.2: post-broker login flag is not bound to
+		the user who completed it.</li>
+	    <li>CVE-2026-133434: Client registration accepts bearer tokens after realm revocation,
+		user disable, and client disable.</li>
+	    <li>CVE-2026-133431: Privilege escalation: "impersonation" role can impersonate
+		administrators of other realms.</li>
+	    <li>CVE-2026-133227: Unicode email domain canonicalization mismatch delivers password
+		reset and required action emails to a different registrable domain.</li>
+	    <li>CVE-2026-114461: Authentication Bypass to 0-click Account Takeover in Keycloak
+		WebAuthn Passwordless Authenticator.</li>
+	    <li>CVE-2026-112206: Unauthenticated heap exhaustion through pushed authorization
+		requests (raw form map retained).</li>
+	  </ul>
+	</blockquote>
+	<blockquote cite="https://www.keycloak.org/2026/12/keycloak-2684-released">
+	  <ul>
+	    <li>CVE-2026-118425: Redirect URI Domain Allowlist Bypass.</li>
+	    <li>CVE-2026-125652: Client-level mandatory PKCE is not applied to authorization
+		codes from the login-actions entry point.</li>
+	    <li>CVE-2026-133221: Pending required actions (e.g. CONFIGURE_TOTP) bypassed by
+		a POST to login-actions/consent without session_code.</li>
+	    <li>CVE-2026-133220: Consent completion can issue tokens after user is disabled.</li>
+	    <li>CVE-2026-133228: A client's minimum ACR is not applied when the login starts
+		at the credential reset endpoint (Keycloak 26.8.2).</li>
+	    <li>CVE-2026-133224: Pre-revocation ID tokens can mint fresh UMA RPTs after realm
+		not-before.</li>
+	    <li>CVE-2026-133225: UMA issues fresh RPTs for disabled resource-server clients.</li>
+	    <li>CVE-2026-133537: Keycloak 26.8.2 UMA URI suffix matching authorization bypass.</li>
+	    <li>CVE-2026-133536: Disabled client redirect URI configuration still respected
+		for post-logout redirect URIs, leading to open redirects.</li>
+	    <li>CVE-2026-136703: Admin API v2 client PUT reveals client-ID existence to
+		unauthorized callers.</li>
+	    <li>CVE-2026-137602: Parameterized Scope User Property mapper skips the user-access
+		check on non-username scope types, letting an authenticated user read other
+		users' attributes.</li>
+	    <li>CVE-2026-143801: Admin REST users/count ignores per-user view filtering: an
+		administrator with only query-users can extract e-mails, names and attribute
+		values of users they cannot view.</li>
+	    <li>CVE-2026-135768: Policy-selected OTP flow accepts password-only SSO.</li>
+	    <li>CVE-2026-144906: UMA ID token claims mint fresh RPTs for disabled users
+		and expired sessions.</li>
+	    <li>CVE-2026-148842: Client policy flow replacement can inherit an earlier LoA.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-18967</cvename>
+      <cvename>CVE-2026-97176</cvename>
+      <cvename>CVE-2026-105302</cvename>
+      <cvename>CVE-2026-107604</cvename>
+      <cvename>CVE-2026-109082</cvename>
+      <cvename>CVE-2026-114438</cvename>
+      <cvename>CVE-2026-116470</cvename>
+      <cvename>CVE-2026-116468</cvename>
+      <cvename>CVE-2026-117627</cvename>
+      <cvename>CVE-2026-117859</cvename>
+      <cvename>CVE-2026-117688</cvename>
+      <cvename>CVE-2026-118030</cvename>
+      <cvename>CVE-2026-118947</cvename>
+      <cvename>CVE-2026-118959</cvename>
+      <cvename>CVE-2026-119605</cvename>
+      <cvename>CVE-2026-135100</cvename>
+      <cvename>CVE-2026-133222</cvename>
+      <cvename>CVE-2026-127227</cvename>
+      <cvename>CVE-2026-133434</cvename>
+      <cvename>CVE-2026-133431</cvename>
+      <cvename>CVE-2026-133227</cvename>
+      <cvename>CVE-2026-114461</cvename>
+      <cvename>CVE-2026-112206</cvename>
+      <cvename>CVE-2026-118425</cvename>
+      <cvename>CVE-2026-125652</cvename>
+      <cvename>CVE-2026-133221</cvename>
+      <cvename>CVE-2026-133220</cvename>
+      <cvename>CVE-2026-133228</cvename>
+      <cvename>CVE-2026-133224</cvename>
+      <cvename>CVE-2026-133225</cvename>
+      <cvename>CVE-2026-133537</cvename>
+      <cvename>CVE-2026-133536</cvename>
+      <cvename>CVE-2026-136703</cvename>
+      <cvename>CVE-2026-137602</cvename>
+      <cvename>CVE-2026-143801</cvename>
+      <cvename>CVE-2026-135768</cvename>
+      <cvename>CVE-2026-144906</cvename>
+      <cvename>CVE-2026-148842</cvename>
+      <url>https://www.keycloak.org/2026/12/keycloak-2683-released</url>
+      <url>https://www.keycloak.org/2026/12/keycloak-2684-released</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-23</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="af733675-f40c-11f1-a9c4-ff61768b1d59">
+    <topic>mantis -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>mantis-php81</name>
+	<name>mantis-php82</name>
+	<name>mantis-php83</name>
+	<name>mantis-php84</name>
+	<name>mantis-php85</name>
+	<name>mantis-php86</name>
+	<range><lt>2.29.0,1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The MantisBT project reports:</p>
+	<blockquote cite="https://github.com/mantisbt/mantisbt/security/advisories">
+	<p>Fixed in 2.26.1:</p>
+	<ul>
+	  <li>CVE-2024-23830: MantisBT Host Header Injection vulnerability</li>
+	</ul>
+	<p>Fixed in 2.26.2:</p>
+	<ul>
+	  <li>CVE-2024-34077: User account takeover in the signup/reset password process</li>
+	  <li>CVE-2024-34080: Exposure of Sensitive Information to an Unauthorized Actor in MantisBT</li>
+	  <li>CVE-2024-34081: Cross-site scripting in Custom Field name</li>
+	</ul>
+	<p>Fixed in 2.26.4:</p>
+	<ul>
+	  <li>CVE-2024-45792: Information disclosure with user profiles</li>
+	</ul>
+	<p>Fixed in 2.27.2:</p>
+	<ul>
+	  <li>CVE-2025-46556: Denial-of-Service (DoS) via Excessive Note Length in MantisBT</li>
+	  <li>CVE-2025-47776: Authentication bypass for some passwords due to PHP type juggling</li>
+	  <li>CVE-2025-55155: Lack of verification when changing a user's email address</li>
+	  <li>CVE-2025-62520: Ability to copy private project configurations</li>
+	</ul>
+	<p>Fixed in 2.28.1:</p>
+	<ul>
+	  <li>CVE-2026-30849: Authentication bypass vulnerability in the MantisBT SOAP API on MySQL</li>
+	  <li>CVE-2026-33517: Stored HTML Injection / XSS in Tag Delete Confirmation</li>
+	</ul>
+	<p>Fixed in 2.28.2:</p>
+	<ul>
+	  <li>CVE-2026-33052: Authorization Bypass in Global Profile Creation</li>
+	  <li>CVE-2026-33548: Stored HTML Injection / XSS when displaying Tags in Timeline</li>
+	  <li>CVE-2026-34390: Privilege Escalation from Manager to Project-level Administrator</li>
+	  <li>CVE-2026-34463: Stored HTML Injection/XSS in Clone Issue Form</li>
+	  <li>CVE-2026-34579: Authorization bypass in private issue monitoring</li>
+	  <li>CVE-2026-34744: Authorization bypass allows reading attachments after losing access to a private issue</li>
+	  <li>CVE-2026-34754: Authorization Bypass Allows Uploading Attachments to Private Issues via REST API</li>
+	  <li>CVE-2026-34970: Bugnote Revision Page Leaks Private Issue Metadata After Issue Access Is Revoked</li>
+	  <li>CVE-2026-39960: Stored XSS in Custom Field Textarea Values</li>
+	  <li>CVE-2026-40596: XSS leading to account takeover via updating a user's font family preference</li>
+	  <li>CVE-2026-40597: Content Security Policy bypass via attachments</li>
+	  <li>CVE-2026-40598: Potential Referer-Based Reflected HTML Injection / XSS in Tag Update Page</li>
+	  <li>CVE-2026-40607: Stored XSS in Saved-Filter Owner Column</li>
+	  <li>CVE-2026-41897: Reflected XSS in Rendering Dynamic Custom Textarea Field</li>
+	  <li>CVE-2026-42070: Authorization Bypass in Bugnote Editing via Issue Update API</li>
+	  <li>CVE-2026-42071: Private Bugnote Attachment Content Leak via REST API</li>
+	  <li>CVE-2026-44655: Stored XSS on Move Attachments Admin Page</li>
+	  <li>CVE-2026-44657: Stored XSS in File Download</li>
+	</ul>
+	<p>Fixed in 2.28.4:</p>
+	<ul>
+	  <li>CVE-2026-47142: SQL Injection via history_order Configuration Value</li>
+	  <li>CVE-2026-49273: Remote Code Execution via eval() Class Hoisting in adm_config_set.php</li>
+	  <li>CVE-2026-49280: REST &amp; SOAP API unauthorized Issue status change</li>
+	  <li>CVE-2026-52847: Reflected XSS in admin/install.php via print_test_result()</li>
+	  <li>CVE-2026-52881: Reflected XSS in admin/install.php via unescaped printf</li>
+	  <li>CVE-2026-52882: Issue update via REST and SOAP API accepts unreleased Product Version from Updaters</li>
+	  <li>CVE-2026-52883: Injection of TIME_TRACKING and REMINDER Notes via REST and SOAP APIs</li>
+	  <li>CVE-2026-62944: Stored XSS in print_all_bug_page_word.php</li>
+	</ul>
+	<p>Fixed in 2.29.0:</p>
+	<ul>
+	  <li>CVE-2026-47156: SOAP API Authentication Bypass with Privilege Escalation to Administrator</li>
+	  <li>GHSA-5xh9-366r-7965: Custom-field write-access control bypass via group actions</li>
+	  <li>GHSA-6x7h-hm8p-xch9: Authorization bypass in mc_issue_note_update due to boolean coercion of Integer threshold</li>
+	  <li>GHSA-9p8q-vwgp-hx32: Unauthorized attachments deletion by owner without access to the Issue</li>
+	  <li>GHSA-jpf2-wjmq-x6cf: Private Bugnote Files Disclosure via Issue Cloning or Bulk Copying</li>
+	</ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2024-23830</cvename>
+      <cvename>CVE-2024-34077</cvename>
+      <cvename>CVE-2024-34080</cvename>
+      <cvename>CVE-2024-34081</cvename>
+      <cvename>CVE-2024-45792</cvename>
+      <cvename>CVE-2025-46556</cvename>
+      <cvename>CVE-2025-47776</cvename>
+      <cvename>CVE-2025-55155</cvename>
+      <cvename>CVE-2025-62520</cvename>
+      <cvename>CVE-2026-30849</cvename>
+      <cvename>CVE-2026-33052</cvename>
+      <cvename>CVE-2026-33517</cvename>
+      <cvename>CVE-2026-33548</cvename>
+      <cvename>CVE-2026-34390</cvename>
+      <cvename>CVE-2026-34463</cvename>
+      <cvename>CVE-2026-34579</cvename>
+      <cvename>CVE-2026-34744</cvename>
+      <cvename>CVE-2026-34754</cvename>
+      <cvename>CVE-2026-34970</cvename>
+      <cvename>CVE-2026-39960</cvename>
+      <cvename>CVE-2026-40596</cvename>
+      <cvename>CVE-2026-40597</cvename>
+      <cvename>CVE-2026-40598</cvename>
+      <cvename>CVE-2026-40607</cvename>
+      <cvename>CVE-2026-41897</cvename>
+      <cvename>CVE-2026-42070</cvename>
+      <cvename>CVE-2026-42071</cvename>
+      <cvename>CVE-2026-44655</cvename>
+      <cvename>CVE-2026-44657</cvename>
+      <cvename>CVE-2026-47142</cvename>
+      <cvename>CVE-2026-47156</cvename>
+      <cvename>CVE-2026-49273</cvename>
+      <cvename>CVE-2026-49280</cvename>
+      <cvename>CVE-2026-52847</cvename>
+      <cvename>CVE-2026-52881</cvename>
+      <cvename>CVE-2026-52882</cvename>
+      <cvename>CVE-2026-52883</cvename>
+      <cvename>CVE-2026-62944</cvename>
+      <url>https://github.com/mantisbt/mantisbt/security/advisories/GHSA-5xh9-366r-7965</url>
+      <url>https://github.com/mantisbt/mantisbt/security/advisories/GHSA-6x7h-hm8p-xch9</url>
+      <url>https://github.com/mantisbt/mantisbt/security/advisories/GHSA-9p8q-vwgp-hx32</url>
+      <url>https://github.com/mantisbt/mantisbt/security/advisories/GHSA-jpf2-wjmq-x6cf</url>
+      <url>https://github.com/mantisbt/mantisbt/security/advisories</url>
+    </references>
+    <dates>
+      <discovery>2024-02-20</discovery>
+      <entry>2026-12-22</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="3706a3f8-fe2a-11f1-80fc-002590fa20c8">
+    <topic>Angie -- Multiple vulnerabilities</topic>
+    <affects>
+    <package>
+      <name>angie</name>
+      <range><lt>1.12.7</lt></range>
+    </package>
+    </affects>
+    <description>
+    <body xmlns="http://www.w3.org/1999/xhtml">
+    <p>Angie Webserver LLC reports:</p>
+    <blockquote cite="https://en.angie.software/angie/docs/oss_changes/#angie-1-12-7">
+      <p>
+	When HTTP/3 was used, an attacker could cause a worker process crash
+	with specially crafted messages. Thanks to Andrey Kuvshinov for the
+	vulnerability report.
+      </p>
+      <p>
+	When the mqtt_preread directive in the Stream module was used,
+	processing of a specially crafted MQTT CONNECT packet from an
+	attacker might lead to a worker process crash. Thanks to Andrey
+	Kuvshinov for the vulnerability report.
+      </p>
+      <p>
+	Processing of a specially crafted file by the MP4 module could
+	result in a buffer overflow, allowing an attacker to corrupt worker
+	process memory (CVE-2026-141138); the fix was ported from nginx
+	1.31.11.
+      </p>
+      <p>
+	When proxying over FastCGI, SCGI, or uwsgi with the
+	underscores_in_headers directive enabled, a request containing two
+	headers whose names differed only in a hyphen versus an underscore
+	(for example, X-Foo and X_Foo) could result in a buffer overflow,
+	allowing an attacker to corrupt worker process memory
+	(CVE-2026-141132); the fix was ported from nginx 1.31.11.
+      </p>
+      <p>
+	When TLSv1.3 was used, switching an HTTP/1.x connection accepted from a
+	client to the keepalive state before a write operation had completed
+	could, in rare cases, cause a worker process crash (CVE-2026-141128);
+	the fix was ported from nginx 1.31.11.
+      </p>
+      <p>
+	When HTTP/3 was used, an attacker could cause excessive server resource
+	usage before the TLS handshake was complete; the bug had appeared in
+	1.4.0. Thanks to Andrey Kuvshinov for the vulnerability report.
+      </p>
+      <p>
+	When SSL was used in the HTTP module, an attacker could prevent idle
+	connections of a worker process from being closed, so that new
+	connections might be rejected when free connections were running out
+	(the worker_connections directive). Thanks to Andrey Kuvshinov for the
+	vulnerability report.
+      </p>
+      <p>
+	An attacker in a man-in-the-middle (MITM) position before a proxied
+	server could corrupt worker process memory or cause a worker process
+	crash when requests were proxied over HTTP/3 (proxy_http_version 3).
+	Thanks to Andrey Kuvshinov for the vulnerability report.
+      </p>
+      <p>
+	When HTTP/3 was used with OCSP (the ssl_stapling or ssl_ocsp directive)
+	and there were not enough free connections (the worker_connections
+	directive), a QUIC connection could be mistakenly closed during an SSL
+	handshake; as a result, worker process memory corruption or a worker
+	process crash could occur (CVE-2026-141135). Thanks to Andrey Kuvshinov
+	for the vulnerability report.
+      </p>
+      <p>
+	If a request body was left unread after the response was sent and a
+	subrequest was created while this body was being discarded, in rare
+	cases this could result in worker process memory corruption or a worker
+	process crash (CVE-2026-137663); the fix was ported from nginx 1.31.11.
+      </p>
+      <p>
+	If the root or alias directive was set to a value containing a null
+	character (in practice, a client can pass such a character only in the
+	request body, via $request_body), the value of the $document_root
+	variable could include extra bytes from worker process memory
+	(CVE-2026-141133); the fix was ported from nginx 1.31.11.
+      </p>
+      <p>
+	On builds with memory checking (address sanitizer, guard pages), an
+	attacker could cause a worker process crash with a specially crafted
+	connection request when the rdp_preread directive in the Stream module
+	was used. Thanks to Andrey Kuvshinov for the vulnerability report.
+      </p>
+    </blockquote>
+    </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-141138</cvename>
+      <cvename>CVE-2026-141132</cvename>
+      <cvename>CVE-2026-141128</cvename>
+      <cvename>CVE-2026-141135</cvename>
+      <cvename>CVE-2026-137663</cvename>
+      <cvename>CVE-2026-141133</cvename>
+      <url>https://en.angie.software/angie/docs/oss_changes/#angie-1-12-7</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-22</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="eb6b7237-fe1f-11f1-9523-a0369f7f7be0">
+    <topic>jackson-databind -- denial of service</topic>
+    <affects>
+    <package>
+	<name>jackson-databind</name>
+	<range><lt>2.23.1</lt></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>HeroDevs reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-142546">
+	  <p>When a polymorphic value uses a type id property
+	    (JsonTypeInfo.As.PROPERTY) and that property is not the first one
+	    in the JSON object, AsPropertyTypeDeserializer copies every
+	    property that precedes the type id into a TokenBuffer and replays
+	    it. When polymorphic values are nested, each nesting level copies
+	    its whole subtree again from its parent's replayed buffer, and all
+	    of these buffers stay reachable at the same time.</p>
+	  <p>An attacker who controls the JSON and puts the type id last in
+	    every object makes deserialization cost O(document size x nesting
+	    depth) in both CPU and memory: a request of a few megabytes can
+	    take seconds to process or cause an OutOfMemoryError, causing
+	    denial of service.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-142546</cvename>
+      <url>https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-wvjw-39xc-4jxc</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-22</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="1c24740b-fe16-11f1-abde-8447094a420f">
+    <topic>OpenSSL -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>openssl</name>
+	<range><lt>3.5.11,1</lt></range>
+      </package>
+      <package>
+	<name>openssl30</name>
+	<range><lt>3.0.25</lt></range>
+      </package>
+      <package>
+	<name>openss40</name>
+	<range><lt>4.0.5</lt></range>
+      </package>
+      <package>
+	<name>openss41</name>
+	<range><lt>4.1.2</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenSSL project reports:</p>
+	<blockquote cite="https://openssl-library.org/news/secadv/20261222.txt">
+	  <p>Excessive Memory Allocation in DTLS Handshake Message Reassembly (CVE-2026-95690) (Low).
+	    Receiving crafted out-of-sequence DTLS handshake fragments may cause OpenSSL to allocate a full messAge-length reassembly buffer for each buffered message, so a small amount of wire data consumes a large amount of memory.</p>
+	  <p>Integer Overflow in EVP_EncodeBlock() with Very Large Input Lengths (CVE-2026-121481) (Low).
+	    Calling EVP_EncodeBlock() with an input length close to INT_MAX may overflow the calculation of the encoded output size and write past the end of the caller-supplied output buffer.</p>
+	  <p>Quadratic RFC 3779 Path Validation Cost on Non-Canonical IPAddrBlocks Extensions (CVE-2026-120664) (Low).
+	    Verifying a certificate chain whose leaf carries an invalid RFC 3779 IPAddrBlocks extension, one that lists the same address family many times, may cause X.509 path validation to perform a disproportionately large amount of work if the application's verify callback accepts verification errors.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-95690</cvename>
+      <cvename>CVE-2026-121481</cvename>
+      <cvename>CVE-2026-120664</cvename>
+      <url>https://openssl-library.org/news/secadv/20261222.txt</url>
+    </references>
+    <dates>
+      <discovery>2026-12-22</discovery>
+      <entry>2026-12-22</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="97472c72-fdf8-11f1-9b74-3497f65b111b">
+    <topic>chromium -- security fixes</topic>
+    <affects>
+      <package>
+       <name>chromium</name>
+       <range><lt>159.0.8154.107</lt></range>
+      </package>
+      <package>
+       <name>ungoogled-chromium</name>
+       <range><lt>159.0.8154.107</lt></range>
+      </package>
+      <package>
+       <name>linux-chrome</name>
+       <range><lt>159.0.8154.107</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+       <p>Chrome Releases reports:</p>
+       <blockquote cite="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html">
+	 <p>This update includes 236 security fixes:</p>
+	 <ul>
+	    <li>Critical CVE-2026-153134: Use after free in Tint.</li>
+	    <li>Critical CVE-2026-153207: Use after free in Tint.</li>
+	    <li>Critical CVE-2026-153241: Buffer overflow in Tint.</li>
+	    <li>Critical CVE-2026-153227: Expired pointer dereference in Tint.</li>
+	    <li>Critical CVE-2026-153324: Type confusion in Tint.</li>
+	    <li>Critical CVE-2026-153226: Buffer overflow in Dawn.</li>
+	    <li>Critical CVE-2026-153268: Use after free in Network.</li>
+	    <li>Critical CVE-2026-153270: Use after free in SVG.</li>
+	    <li>Critical CVE-2026-153124: Use after free in Layout.</li>
+	    <li>Critical CVE-2026-153315: Use after free in Paint.</li>
+	    <li>Critical CVE-2026-153260: Use after free in Core.</li>
+	    <li>Critical CVE-2026-153100: Use after free in BFCache.</li>
+	    <li>Critical CVE-2026-153102: Use after free in Contextual Tasks.</li>
+	    <li>Critical CVE-2026-153115: Use after free in Views.</li>
+	    <li>Critical CVE-2026-153117: Use after free in WebAppInstalls.</li>
+	    <li>Critical CVE-2026-153119: Use after free in Navigation.</li>
+	    <li>Critical CVE-2026-153280: Use after free in BFCache.</li>
+	    <li>Critical CVE-2026-153281: Use after free in Navigation.</li>
+	    <li>Critical CVE-2026-153284: Use after free in SiteIsolation.</li>
+	    <li>Critical CVE-2026-153285: Use after free in Navigation.</li>
+	    <li>Critical CVE-2026-153299: Use after free in Tint.</li>
+	    <li>Critical CVE-2026-153172: Use after free in Navigation.</li>
+	    <li>High CVE-2026-153205: Incorrect authorization in Workers.</li>
+	    <li>High CVE-2026-153196: Use after free in WebUI.</li>
+	    <li>High CVE-2026-153130: Use after free in Paint.</li>
+	    <li>High CVE-2026-153150: Use after free in Preload.</li>
+	    <li>High CVE-2026-153173: Use after free in CustomTabs.</li>
+	    <li>High CVE-2026-153182: Use after free in XML.</li>
+	    <li>High CVE-2026-153259: Missing authorization in SiteIsolation.</li>
+	    <li>High CVE-2026-153201: Incorrect authorization in Core.</li>
+	    <li>High CVE-2026-153127: Incorrect reference resolution in Downloads.</li>
+	    <li>High CVE-2026-153277: Incorrect authorization in TrustedWebActivities.</li>
+	    <li>High CVE-2026-153109: Use after free in Loader.</li>
+	    <li>High CVE-2026-153269: Use after free in Workers.</li>
+	    <li>High CVE-2026-153231: Type confusion in XML.</li>
+	    <li>High CVE-2026-153210: Incorrect authorization in Canvas.</li>
+	    <li>High CVE-2026-153170: Use after free in Ozone.</li>
+	    <li>High CVE-2026-153308: Buffer overflow in ThreadPool.</li>
+	    <li>High CVE-2026-153311: Information leak in Paint.</li>
+	    <li>High CVE-2026-153250: Use after free in DOM.</li>
+	    <li>High CVE-2026-153317: Uninitialized resource in Skia.</li>
+	    <li>High CVE-2026-153143: Use after free in WebGL.</li>
+	    <li>High CVE-2026-153136: Uninitialized resource in Skia.</li>
+	    <li>High CVE-2026-153305: Out of bounds read in Skia.</li>
+	    <li>High CVE-2026-153209: Missing authorization in MediaCapture.</li>
+	    <li>High CVE-2026-153287: Use after free in ServiceWorker.</li>
+	    <li>High CVE-2026-153307: Incorrect authorization in Paint.</li>
+	    <li>High CVE-2026-153298: Incorrect reference resolution in OptimizationGuide.</li>
+	    <li>High CVE-2026-153161: Use of released resource in Skia.</li>
+	    <li>High CVE-2026-153329: Improper state validation in FileSystem.</li>
+	    <li>High CVE-2026-153159: Use after free in Extensions.</li>
+	    <li>High CVE-2026-153165: Use after free in WebUI.</li>
+	    <li>High CVE-2026-153110: Use after free in WebUI.</li>
+	    <li>High CVE-2026-153212: Uninitialized resource in ServiceWorker.</li>
+	    <li>High CVE-2026-153186: Race condition in Bindings.</li>
+	    <li>High CVE-2026-153114: Integer overflow in Core.</li>
+	    <li>High CVE-2026-153131: Concurrent execution using shared resource with improper synchronization in Core.</li>
+	    <li>High CVE-2026-153290: Uninitialized resource in Dawn.</li>
+	    <li>High CVE-2026-153258: Free of non-heap memory in XML.</li>
+	    <li>High CVE-2026-153154: Use after free in Browser.</li>
+	    <li>High CVE-2026-153245: Use after free in Omnibox.</li>
+	    <li>High CVE-2026-153111: Concurrent execution using shared resource with improper synchronization in FileSystem.</li>
+	    <li>High CVE-2026-153248: Use after free in Animation.</li>
+	    <li>High CVE-2026-153149: Origin validation error in Offline.</li>
+	    <li>High CVE-2026-153184: Incorrect authorization in Headless.</li>
+	    <li>High CVE-2026-153156: Improper input validation in Desktop.</li>
+	    <li>High CVE-2026-153181: Use after free in WebAppInstalls.</li>
+	    <li>High CVE-2026-153319: Missing authorization in Navigation.</li>
+	    <li>High CVE-2026-153125: Use after free in Serial.</li>
+	    <li>High CVE-2026-153302: Incorrect authorization in SiteIsolation.</li>
+	    <li>High CVE-2026-153141: Use after free in PDF.</li>
+	    <li>High CVE-2026-153135: Improper privilege management in Workers.</li>
+	    <li>High CVE-2026-153236: Use after free in Safebrowsing.</li>
+	    <li>High CVE-2026-153192: Type confusion in V8.</li>
+	    <li>High CVE-2026-153195: Concurrent execution using shared resource with improper synchronization in V8.</li>
+	    <li>High CVE-2026-153108: Race condition in V8.</li>
+	    <li>High CVE-2026-153155: Missing authorization in Core.</li>
+	    <li>High CVE-2026-153106: Confused deputy in Mobile.</li>
+	    <li>High CVE-2026-153229: Use after free in WebGL.</li>
+	    <li>High CVE-2026-153276: Uninitialized resource in Dawn.</li>
+	    <li>High CVE-2026-153331: Out of bounds write in V8.</li>
+	    <li>High CVE-2026-153304: Improper input validation in CustomTabs.</li>
+	    <li>High CVE-2026-153171: Out of bounds write in Dawn.</li>
+	    <li>High CVE-2026-153244: Buffer overflow in V8.</li>
+	    <li>High CVE-2026-153217: Use after free in DOMStorage.</li>
+	    <li>High CVE-2026-153238: Use after free in Paint.</li>
+	    <li>High CVE-2026-153272: Incorrect authorization in PDF.</li>
+	    <li>High CVE-2026-153249: Type confusion in V8.</li>
+	    <li>High CVE-2026-153257: Incomplete cleanup in PDF.</li>
+	    <li>High CVE-2026-153282: Use after free in Media.</li>
+	    <li>High CVE-2026-153288: Improper state validation in History.</li>
+	    <li>High CVE-2026-153292: Use after free in Canvas.</li>
+	    <li>High CVE-2026-153239: Buffer overflow in Device.</li>
+	    <li>High CVE-2026-153214: Incorrect authorization in Bindings.</li>
+	    <li>High CVE-2026-153219: Use after free in Frames.</li>
+	    <li>High CVE-2026-153220: Use after free in TabStrip.</li>
+	    <li>High CVE-2026-153222: Type confusion in Workers.</li>
+	    <li>High CVE-2026-153223: Missing authorization in PDF.</li>
+	    <li>High CVE-2026-153301: Type confusion in V8.</li>
+	    <li>High CVE-2026-153306: Use after free in Loader.</li>
+	    <li>High CVE-2026-153266: Type confusion in Turbolev.</li>
+	    <li>High CVE-2026-153176: Use after free in Layout.</li>
+	    <li>High CVE-2026-153118: Concurrent execution using shared resource with improper synchronization in CacheStorage.</li>
+	    <li>High CVE-2026-153122: Use after free in Scroll.</li>
+	    <li>High CVE-2026-153113: Use after free in DOM.</li>
+	    <li>High CVE-2026-153325: Use after free in CSS.</li>
+	    <li>High CVE-2026-153326: Use after free in SidePanel.</li>
+	    <li>High CVE-2026-153328: Use after free in Omnibox.</li>
+	    <li>High CVE-2026-153137: Use after free in Preload.</li>
+	    <li>High CVE-2026-153203: Use after free in Loader.</li>
+	    <li>High CVE-2026-153204: Use after free in Geometry.</li>
+	    <li>High CVE-2026-153213: Improper initialization in Simple.</li>
+	    <li>High CVE-2026-153191: Use after free in Auth.</li>
+	    <li>High CVE-2026-153194: Use after free in File.</li>
+	    <li>High CVE-2026-153262: Incorrect authorization in Loader.</li>
+	    <li>High CVE-2026-153264: Race condition in Editing.</li>
+	    <li>High CVE-2026-153267: Use of released resource in Skia.</li>
+	    <li>High CVE-2026-153251: Use after free in Desktop.</li>
+	    <li>High CVE-2026-153255: Use after free in FileSystem.</li>
+	    <li>High CVE-2026-153121: Improper input validation in WebView.</li>
+	    <li>High CVE-2026-153228: Use after free in Safebrowsing.</li>
+	    <li>High CVE-2026-153098: Use after free in Bluetooth.</li>
+	    <li>High CVE-2026-153103: Use after free in PDF.</li>
+	    <li>High CVE-2026-153104: Use after free in Parser.</li>
+	    <li>High CVE-2026-153105: Use after free in Views.</li>
+	    <li>High CVE-2026-153116: Use after free in Core.</li>
+	    <li>High CVE-2026-153123: Use after free in WebAppInstalls.</li>
+	    <li>High CVE-2026-153279: Use after free in Input.</li>
+	    <li>High CVE-2026-153286: Use after free in Accessibility.</li>
+	    <li>High CVE-2026-153291: Use after free in PictureInPicture.</li>
+	    <li>High CVE-2026-153309: UI misrepresentation in Payments.</li>
+	    <li>High CVE-2026-153310: Incorrect authorization in Cache.</li>
+	    <li>High CVE-2026-153312: Information leak in Loader.</li>
+	    <li>High CVE-2026-153313: Incorrect authorization in Media.</li>
+	    <li>High CVE-2026-153233: Use after free in Canvas.</li>
+	    <li>High CVE-2026-153240: Incomplete cleanup in Simple.</li>
+	    <li>High CVE-2026-153112: Use after free in CSS.</li>
+	    <li>High CVE-2026-153183: Use after free in CSS.</li>
+	    <li>High CVE-2026-153278: Use after free in WebCodecs.</li>
+	    <li>High CVE-2026-153283: Use after free in Autofill.</li>
+	    <li>High CVE-2026-153221: Use after free in Translate.</li>
+	    <li>High CVE-2026-153162: Use after free in XML.</li>
+	    <li>High CVE-2026-153256: Use after free in TabStrip.</li>
+	    <li>High CVE-2026-153230: Use after free in Blink.</li>
+	    <li>High CVE-2026-153138: Use after free in Loader.</li>
+	    <li>High CVE-2026-153126: Use after free in Downloads.</li>
+	    <li>High CVE-2026-153128: Use after free in SidePanel.</li>
+	    <li>High CVE-2026-153216: Use after free in Web Authentication (Passkeys &amp; Security Keys).</li>
+	    <li>High CVE-2026-153318: Use after free in OptimizationGuide.</li>
+	    <li>High CVE-2026-153202: Use after free in DOM.</li>
+	    <li>High CVE-2026-153133: Integer overflow in Workers.</li>
+	    <li>High CVE-2026-153234: Out of bounds read in Video.</li>
+	    <li>High CVE-2026-153193: Use after free in Auth.</li>
+	    <li>High CVE-2026-153197: Use after free in Layout.</li>
+	    <li>High CVE-2026-153199: Use after free in Skia.</li>
+	    <li>High CVE-2026-153200: Use after free in Ruby.</li>
+	    <li>High CVE-2026-153185: Use after free in Inline.</li>
+	    <li>High CVE-2026-153187: Use after free in Inline.</li>
+	    <li>High CVE-2026-153225: Use after free in Media.</li>
+	    <li>High CVE-2026-153180: Out of bounds read in Video.</li>
+	    <li>High CVE-2026-153316: Use after free in PageInfo.</li>
+	    <li>High CVE-2026-153321: Use after free in Workers.</li>
+	    <li>High CVE-2026-153322: Use after free in Bluetooth.</li>
+	    <li>High CVE-2026-153323: Use after free in Fieldset.</li>
+	    <li>High CVE-2026-153243: Use after free in Permissions.</li>
+	    <li>High CVE-2026-153247: Use after free in Inline.</li>
+	    <li>High CVE-2026-153174: Use after free in Inline.</li>
+	    <li>High CVE-2026-153177: Use after free in Input.</li>
+	    <li>High CVE-2026-153179: Use after free in CSS.</li>
+	    <li>High CVE-2026-153157: Use after free in WebAudio.</li>
+	    <li>High CVE-2026-153296: Use after free in Navigation.</li>
+	    <li>High CVE-2026-153300: Use after free in AppManifest.</li>
+	    <li>High CVE-2026-153303: Use after free in MediaStream.</li>
+	    <li>High CVE-2026-153208: Use after free in Fullscreen.</li>
+	    <li>High CVE-2026-153242: Use after free in Layout.</li>
+	    <li>High CVE-2026-153107: Use after free in ServiceWorker.</li>
+	    <li>High CVE-2026-153142: Buffer overflow in PDFium.</li>
+	    <li>High CVE-2026-153297: Buffer overflow in Tint.</li>
+	    <li>High CVE-2026-153158: Out of bounds write in Media.</li>
+	    <li>High CVE-2026-153232: Buffer overflow in Tint.</li>
+	    <li>High CVE-2026-153294: Memory corruption in ShapeDetection.</li>
+	    <li>High CVE-2026-153097: Use after free in UI.</li>
+	    <li>High CVE-2026-153101: Use after free in CSS.</li>
+	    <li>High CVE-2026-153151: Use after free in DOM.</li>
+	    <li>High CVE-2026-153175: Use after free in Model.</li>
+	    <li>High CVE-2026-153178: Use after free in ViewTransitions.</li>
+	    <li>High CVE-2026-153146: Out of bounds write in ANGLE.</li>
+	    <li>High CVE-2026-153164: Use after free in Input.</li>
+	    <li>High CVE-2026-153167: Use after free in Autofill.</li>
+	    <li>High CVE-2026-153169: Use after free in CSS.</li>
+	    <li>High CVE-2026-153273: Use after free in Selection.</li>
+	    <li>High CVE-2026-153211: Use after free in ViewTransitions.</li>
+	    <li>High CVE-2026-153215: Use after free in Grid.</li>
+	    <li>High CVE-2026-153188: Use after free in CSS.</li>
+	    <li>High CVE-2026-153189: Use after free in CSS.</li>
+	    <li>High CVE-2026-153190: Use after free in Ruby.</li>
+	    <li>High CVE-2026-153144: Use after free in Fullscreen.</li>
+	    <li>High CVE-2026-153099: Use after free in Ruby.</li>
+	    <li>High CVE-2026-153235: Use after free in DOM.</li>
+	    <li>High CVE-2026-153152: Use after free in Views.</li>
+	    <li>High CVE-2026-153168: Use after free in Grid.</li>
+	    <li>High CVE-2026-153274: Use after free in Input.</li>
+	    <li>High CVE-2026-153289: Out of bounds write in V8.</li>
+	    <li>High CVE-2026-153147: Type confusion in V8.</li>
+	    <li>High CVE-2026-153096: Type confusion in V8.</li>
+	    <li>High CVE-2026-153129: Type confusion in V8.</li>
+	    <li>High CVE-2026-153265: Buffer overflow in V8.</li>
+	    <li>High CVE-2026-153198: Use after free in Messaging.</li>
+	    <li>High CVE-2026-153314: Use after free in MediaCapture.</li>
+	    <li>High CVE-2026-153320: Use after free in Layout.</li>
+	    <li>High CVE-2026-153327: Concurrent execution using shared resource with improper synchronization in WebCodecs.</li>
+	    <li>High CVE-2026-153275: Use after free in Editing.</li>
+	    <li>High CVE-2026-153132: Use after free in MediaStream.</li>
+	    <li>High CVE-2026-153252: Use after free in Editing.</li>
+	    <li>High CVE-2026-153139: Use after free in SVG.</li>
+	    <li>High CVE-2026-153145: Concurrent execution using shared resource with improper synchronization in Canvas.</li>
+	    <li>High CVE-2026-153148: Use after free in DOM.</li>
+	    <li>High CVE-2026-153120: Use after free in Downloads.</li>
+	    <li>Medium CVE-2026-153253: Race condition in V8.</li>
+	    <li>Medium CVE-2026-153246: Privilege elevation in Sandbox.</li>
+	    <li>Medium CVE-2026-153271: Use after free in Sessions.</li>
+	    <li>Medium CVE-2026-153254: Origin validation error in Downloads.</li>
+	    <li>Medium CVE-2026-153224: Race condition in Turbolev.</li>
+	    <li>Medium CVE-2026-153293: Incomplete cleanup in GuestView.</li>
+	    <li>Medium CVE-2026-153160: Uninitialized resource in Skia.</li>
+	    <li>Medium CVE-2026-153261: Race condition in V8.</li>
+	    <li>Medium CVE-2026-153237: Concurrent execution using shared resource with improper synchronization in V8.</li>
+	    <li>Medium CVE-2026-153163: Race condition in V8.</li>
+	    <li>Medium CVE-2026-153295: Type confusion in V8.</li>
+	    <li>Low CVE-2026-153330: UI misrepresentation in Autofill.</li>
+	    <li>Low CVE-2026-153206: Incorrect authorization in FileSystem.</li>
+	    <li>Low CVE-2026-153263: Incorrect reference resolution in Desktop.</li>
+	    <li>Low CVE-2026-153140: Use after free in Safebrowsing.</li>
+	    <li>Low CVE-2026-153218: Non-equivalent data transformation in WebSQL.</li>
+	    <li>Low CVE-2026-153166: Out of bounds read in CacheStorage.</li>
+	    <li>Low CVE-2026-153153: Use after free in Sessions.</li>
+	 </ul>
+       </blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-153134</cvename>
+      <cvename>CVE-2026-153207</cvename>
+      <cvename>CVE-2026-153241</cvename>
+      <cvename>CVE-2026-153227</cvename>
+      <cvename>CVE-2026-153324</cvename>
+      <cvename>CVE-2026-153226</cvename>
+      <cvename>CVE-2026-153268</cvename>
+      <cvename>CVE-2026-153270</cvename>
+      <cvename>CVE-2026-153124</cvename>
+      <cvename>CVE-2026-153315</cvename>
+      <cvename>CVE-2026-153260</cvename>
+      <cvename>CVE-2026-153100</cvename>
+      <cvename>CVE-2026-153102</cvename>
+      <cvename>CVE-2026-153115</cvename>
+      <cvename>CVE-2026-153117</cvename>
+      <cvename>CVE-2026-153119</cvename>
+      <cvename>CVE-2026-153280</cvename>
+      <cvename>CVE-2026-153281</cvename>
+      <cvename>CVE-2026-153284</cvename>
+      <cvename>CVE-2026-153285</cvename>
+      <cvename>CVE-2026-153299</cvename>
+      <cvename>CVE-2026-153172</cvename>
+      <cvename>CVE-2026-153205</cvename>
+      <cvename>CVE-2026-153196</cvename>
+      <cvename>CVE-2026-153130</cvename>
+      <cvename>CVE-2026-153150</cvename>
+      <cvename>CVE-2026-153173</cvename>
+      <cvename>CVE-2026-153182</cvename>
+      <cvename>CVE-2026-153259</cvename>
+      <cvename>CVE-2026-153201</cvename>
+      <cvename>CVE-2026-153127</cvename>
+      <cvename>CVE-2026-153277</cvename>
+      <cvename>CVE-2026-153109</cvename>
+      <cvename>CVE-2026-153269</cvename>
+      <cvename>CVE-2026-153231</cvename>
+      <cvename>CVE-2026-153210</cvename>
+      <cvename>CVE-2026-153170</cvename>
+      <cvename>CVE-2026-153308</cvename>
+      <cvename>CVE-2026-153311</cvename>
+      <cvename>CVE-2026-153250</cvename>
+      <cvename>CVE-2026-153317</cvename>
+      <cvename>CVE-2026-153143</cvename>
+      <cvename>CVE-2026-153136</cvename>
+      <cvename>CVE-2026-153305</cvename>
+      <cvename>CVE-2026-153209</cvename>
+      <cvename>CVE-2026-153287</cvename>
+      <cvename>CVE-2026-153307</cvename>
+      <cvename>CVE-2026-153298</cvename>
+      <cvename>CVE-2026-153161</cvename>
+      <cvename>CVE-2026-153329</cvename>
+      <cvename>CVE-2026-153159</cvename>
+      <cvename>CVE-2026-153165</cvename>
+      <cvename>CVE-2026-153110</cvename>
+      <cvename>CVE-2026-153212</cvename>
+      <cvename>CVE-2026-153186</cvename>
+      <cvename>CVE-2026-153114</cvename>
+      <cvename>CVE-2026-153131</cvename>
+      <cvename>CVE-2026-153290</cvename>
+      <cvename>CVE-2026-153258</cvename>
+      <cvename>CVE-2026-153154</cvename>
+      <cvename>CVE-2026-153245</cvename>
+      <cvename>CVE-2026-153111</cvename>
+      <cvename>CVE-2026-153248</cvename>
+      <cvename>CVE-2026-153149</cvename>
+      <cvename>CVE-2026-153184</cvename>
+      <cvename>CVE-2026-153156</cvename>
+      <cvename>CVE-2026-153181</cvename>
+      <cvename>CVE-2026-153319</cvename>
+      <cvename>CVE-2026-153125</cvename>
+      <cvename>CVE-2026-153302</cvename>
+      <cvename>CVE-2026-153141</cvename>
+      <cvename>CVE-2026-153135</cvename>
+      <cvename>CVE-2026-153236</cvename>
+      <cvename>CVE-2026-153192</cvename>
+      <cvename>CVE-2026-153195</cvename>
+      <cvename>CVE-2026-153108</cvename>
+      <cvename>CVE-2026-153155</cvename>
+      <cvename>CVE-2026-153106</cvename>
+      <cvename>CVE-2026-153229</cvename>
+      <cvename>CVE-2026-153276</cvename>
+      <cvename>CVE-2026-153331</cvename>
+      <cvename>CVE-2026-153304</cvename>
+      <cvename>CVE-2026-153171</cvename>
+      <cvename>CVE-2026-153244</cvename>
+      <cvename>CVE-2026-153217</cvename>
+      <cvename>CVE-2026-153238</cvename>
+      <cvename>CVE-2026-153272</cvename>
+      <cvename>CVE-2026-153249</cvename>
+      <cvename>CVE-2026-153257</cvename>
+      <cvename>CVE-2026-153282</cvename>
+      <cvename>CVE-2026-153288</cvename>
+      <cvename>CVE-2026-153292</cvename>
+      <cvename>CVE-2026-153239</cvename>
+      <cvename>CVE-2026-153214</cvename>
+      <cvename>CVE-2026-153219</cvename>
+      <cvename>CVE-2026-153220</cvename>
+      <cvename>CVE-2026-153222</cvename>
+      <cvename>CVE-2026-153223</cvename>
+      <cvename>CVE-2026-153301</cvename>
+      <cvename>CVE-2026-153306</cvename>
+      <cvename>CVE-2026-153266</cvename>
+      <cvename>CVE-2026-153176</cvename>
+      <cvename>CVE-2026-153118</cvename>
+      <cvename>CVE-2026-153122</cvename>
+      <cvename>CVE-2026-153113</cvename>
+      <cvename>CVE-2026-153325</cvename>
+      <cvename>CVE-2026-153326</cvename>
+      <cvename>CVE-2026-153328</cvename>
+      <cvename>CVE-2026-153137</cvename>
+      <cvename>CVE-2026-153203</cvename>
+      <cvename>CVE-2026-153204</cvename>
+      <cvename>CVE-2026-153213</cvename>
+      <cvename>CVE-2026-153191</cvename>
+      <cvename>CVE-2026-153194</cvename>
+      <cvename>CVE-2026-153262</cvename>
+      <cvename>CVE-2026-153264</cvename>
+      <cvename>CVE-2026-153267</cvename>
+      <cvename>CVE-2026-153251</cvename>
+      <cvename>CVE-2026-153255</cvename>
+      <cvename>CVE-2026-153121</cvename>
+      <cvename>CVE-2026-153228</cvename>
+      <cvename>CVE-2026-153098</cvename>
+      <cvename>CVE-2026-153103</cvename>
+      <cvename>CVE-2026-153104</cvename>
+      <cvename>CVE-2026-153105</cvename>
+      <cvename>CVE-2026-153116</cvename>
+      <cvename>CVE-2026-153123</cvename>
+      <cvename>CVE-2026-153279</cvename>
+      <cvename>CVE-2026-153286</cvename>
+      <cvename>CVE-2026-153291</cvename>
+      <cvename>CVE-2026-153309</cvename>
+      <cvename>CVE-2026-153310</cvename>
+      <cvename>CVE-2026-153312</cvename>
+      <cvename>CVE-2026-153313</cvename>
+      <cvename>CVE-2026-153233</cvename>
+      <cvename>CVE-2026-153240</cvename>
+      <cvename>CVE-2026-153112</cvename>
+      <cvename>CVE-2026-153183</cvename>
+      <cvename>CVE-2026-153278</cvename>
+      <cvename>CVE-2026-153283</cvename>
+      <cvename>CVE-2026-153221</cvename>
+      <cvename>CVE-2026-153162</cvename>
+      <cvename>CVE-2026-153256</cvename>
+      <cvename>CVE-2026-153230</cvename>
+      <cvename>CVE-2026-153138</cvename>
+      <cvename>CVE-2026-153126</cvename>
+      <cvename>CVE-2026-153128</cvename>
+      <cvename>CVE-2026-153216</cvename>
+      <cvename>CVE-2026-153318</cvename>
+      <cvename>CVE-2026-153202</cvename>
+      <cvename>CVE-2026-153133</cvename>
+      <cvename>CVE-2026-153234</cvename>
+      <cvename>CVE-2026-153193</cvename>
+      <cvename>CVE-2026-153197</cvename>
+      <cvename>CVE-2026-153199</cvename>
+      <cvename>CVE-2026-153200</cvename>
+      <cvename>CVE-2026-153185</cvename>
+      <cvename>CVE-2026-153187</cvename>
+      <cvename>CVE-2026-153225</cvename>
+      <cvename>CVE-2026-153180</cvename>
+      <cvename>CVE-2026-153316</cvename>
+      <cvename>CVE-2026-153321</cvename>
+      <cvename>CVE-2026-153322</cvename>
+      <cvename>CVE-2026-153323</cvename>
+      <cvename>CVE-2026-153243</cvename>
+      <cvename>CVE-2026-153247</cvename>
+      <cvename>CVE-2026-153174</cvename>
+      <cvename>CVE-2026-153177</cvename>
+      <cvename>CVE-2026-153179</cvename>
+      <cvename>CVE-2026-153157</cvename>
+      <cvename>CVE-2026-153296</cvename>
+      <cvename>CVE-2026-153300</cvename>
+      <cvename>CVE-2026-153303</cvename>
+      <cvename>CVE-2026-153208</cvename>
+      <cvename>CVE-2026-153242</cvename>
+      <cvename>CVE-2026-153107</cvename>
+      <cvename>CVE-2026-153142</cvename>
+      <cvename>CVE-2026-153297</cvename>
+      <cvename>CVE-2026-153158</cvename>
+      <cvename>CVE-2026-153232</cvename>
+      <cvename>CVE-2026-153294</cvename>
+      <cvename>CVE-2026-153097</cvename>
+      <cvename>CVE-2026-153101</cvename>
+      <cvename>CVE-2026-153151</cvename>
+      <cvename>CVE-2026-153175</cvename>
+      <cvename>CVE-2026-153178</cvename>
+      <cvename>CVE-2026-153146</cvename>
+      <cvename>CVE-2026-153164</cvename>
+      <cvename>CVE-2026-153167</cvename>
+      <cvename>CVE-2026-153169</cvename>
+      <cvename>CVE-2026-153273</cvename>
+      <cvename>CVE-2026-153211</cvename>
+      <cvename>CVE-2026-153215</cvename>
+      <cvename>CVE-2026-153188</cvename>
+      <cvename>CVE-2026-153189</cvename>
+      <cvename>CVE-2026-153190</cvename>
+      <cvename>CVE-2026-153144</cvename>
+      <cvename>CVE-2026-153099</cvename>
+      <cvename>CVE-2026-153235</cvename>
+      <cvename>CVE-2026-153152</cvename>
+      <cvename>CVE-2026-153168</cvename>
+      <cvename>CVE-2026-153274</cvename>
+      <cvename>CVE-2026-153289</cvename>
+      <cvename>CVE-2026-153147</cvename>
+      <cvename>CVE-2026-153096</cvename>
+      <cvename>CVE-2026-153129</cvename>
+      <cvename>CVE-2026-153265</cvename>
+      <cvename>CVE-2026-153198</cvename>
+      <cvename>CVE-2026-153314</cvename>
+      <cvename>CVE-2026-153320</cvename>
+      <cvename>CVE-2026-153327</cvename>
+      <cvename>CVE-2026-153275</cvename>
+      <cvename>CVE-2026-153132</cvename>
+      <cvename>CVE-2026-153252</cvename>
+      <cvename>CVE-2026-153139</cvename>
+      <cvename>CVE-2026-153145</cvename>
+      <cvename>CVE-2026-153148</cvename>
+      <cvename>CVE-2026-153120</cvename>
+      <cvename>CVE-2026-153253</cvename>
+      <cvename>CVE-2026-153246</cvename>
+      <cvename>CVE-2026-153271</cvename>
+      <cvename>CVE-2026-153254</cvename>
+      <cvename>CVE-2026-153224</cvename>
+      <cvename>CVE-2026-153293</cvename>
+      <cvename>CVE-2026-153160</cvename>
+      <cvename>CVE-2026-153261</cvename>
+      <cvename>CVE-2026-153237</cvename>
+      <cvename>CVE-2026-153163</cvename>
+      <cvename>CVE-2026-153295</cvename>
+      <cvename>CVE-2026-153330</cvename>
+      <cvename>CVE-2026-153206</cvename>
+      <cvename>CVE-2026-153263</cvename>
+      <cvename>CVE-2026-153140</cvename>
+      <cvename>CVE-2026-153218</cvename>
+      <cvename>CVE-2026-153166</cvename>
+      <cvename>CVE-2026-153153</cvename>
+      <url>https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-22</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="17763230-fc75-11f1-8edf-91bfb7c7d8a0">
+    <topic>Forgejo Runner -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>forgejo-act_runner</name>
+	<range><lt>13.3.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Forgejo Runner pull requests report:</p>
+	<blockquote cite="https://code.forgejo.org/forgejo/runner/pulls/1793">
+	  <p>A reusable workflow (workflow_call) triggered by a pull
+	    request can write cache entries that later trusted runs
+	    restore.</p>
+	</blockquote>
+	<blockquote cite="https://code.forgejo.org/forgejo/runner/pulls/1825">
+	  <p>Currently Forgejo Runner creates scripts for a step's run:...
+	    in a filename based upon the step's id. This value isn't
+	    sanitized at all, which allows it to contain path traversal
+	    elements.</p>
+	</blockquote>
+	<blockquote cite="https://code.forgejo.org/forgejo/runner/pulls/1824">
+	  <p>Prevents a stack overflow in actionlint expression parsing
+	    which can be exploited to affect availability.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://code.forgejo.org/forgejo/runner/pulls/1793</url>
+      <url>https://code.forgejo.org/forgejo/runner/pulls/1825</url>
+      <url>https://code.forgejo.org/forgejo/runner/pulls/1824</url>
+      <url>https://code.forgejo.org/forgejo/runner/releases/tag/v13.2.2</url>
+      <url>https://code.forgejo.org/forgejo/runner/releases/tag/v13.3.0</url>
+    </references>
+    <dates>
+      <discovery>2026-11-11</discovery>
+      <entry>2026-12-21</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="349116ae-fd25-11f1-abde-8447094a420f">
+    <topic>Vaultwarden -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>vaultwarden</name>
+	<range><lt>1.38.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Vaultwarden project reports:</p>
+	<blockquote cite="https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0">
+	  <p>Admin panel role changes [GHSA-mjm7-vhfm-hjp7] (Medium)</p>
+	  <p>Account recovery enrollment [GHSA-9f85-5g8x-mrr8] (Medium)</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/dani-garcia/vaultwarden/security/advisories/GHSA-mjm7-vhfm-hjp7</url>
+      <url>https://github.com/dani-garcia/vaultwarden/security/advisories/GHSA-9f85-5g8x-mrr8</url>
+      <url>https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0</url>
+    </references>
+    <dates>
+      <discovery>2026-12-20</discovery>
+      <entry>2026-12-21</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="0ec08b7b-fd13-11f1-98a1-6c3c8c48b2d0">
+    <topic>DAViCal -- multiple vulnerabilities</topic>
+    <affects>
+<package>
+<name>davical-php85</name>
+<name>davical-php82</name>
+<name>davical-php83</name>
+<name>davical-php84</name>
+<name>davical-php85</name>
+<name>davical-php86</name>
+<range><lt>1.1.14</lt></range>
+</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>DAViCal Project reports:</p>
+	<blockquote cite="https://sourceforge.net/p/davical/mailman/message/59453238/">
+	  <p>DAViCal 1.1.14 fixes several security issues.
+	    We recommend that everyone upgrades,
+	    especially if the people using your server
+	    don't all trust each other.</p>
+	  <p>Most of the issues need a login on the server.
+	    The exceptions are those involving tickets,
+	    which work for anyone who has the ticket,
+	    and calendars or free/busy information
+	    which you have made public.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://sourceforge.net/p/davical/mailman/message/59453238/</url>
+    </references>
+    <dates>
+      <discovery>2026-12-20</discovery>
+      <entry>2026-12-21</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="a47f27a8-ee0c-45bb-84d1-b152c3ff061c">
+    <topic>Node.js -- memory corruption in JSON.parse()</topic>
+    <affects>
+      <package>
+	<name>node26</name>
+	<range><ge>26.0</ge><lt>26.15.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Node.js reports:</p>
+	<blockquote cite="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability">
+	  <p>Memory corruption in JSON.parse() on malformed input</p>
+	  <p>V8 leaves internal parser state inconsistent when rejecting
+	    certain deeply nested, malformed JSON. The SyntaxError is
+	    thrown, but the process keeps running with corrupted memory,
+	    which can lead to a crash or remote code execution.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-143945</cvename>
+      <url>https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-19</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="ad23deb9-fbae-11f1-b7f3-6717106fa562">
+    <topic>qt6-webengine -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>qt6-pdf</name>
+	<name>qt6-webengine</name>
+	<range><lt>6.140.1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Qt qtwebengine-chromium repo reports:</p>
+	<blockquote cite="https://code.qt.io/cgit/qt/qtwebengine-chromium.git/log/?h=140-based">
+	  <p>Backports for 26 security bugs in Chromium:</p>
+	  <ul>
+	    <li>CVE-2026-87626: Incorrect authorization in DeviceBoundSessionCredentials</li>
+	    <li>CVE-2026-121135: Security issue in Platform</li>
+	    <li>CVE-2026-121184: Out of bounds read in Media</li>
+	    <li>CVE-2026-126922: Out of bounds read in Skia</li>
+	    <li>CVE-2026-130946: Incorrect authorization in PerformanceAPIs</li>
+	    <li>CVE-2026-130977: Uninitialized resource in Dawn</li>
+	    <li>CVE-2026-131021: Use after free in Accessibility</li>
+	    <li>CVE-2026-131045: Incorrect authorization in PerformanceAPIs</li>
+	    <li>CVE-2026-131065: Use after free in Autofill</li>
+	    <li>CVE-2026-141683: Use after free in Canvas</li>
+	    <li>CVE-2026-141687: Use after free in SVG</li>
+	    <li>CVE-2026-141690: Use after free in Editing</li>
+	    <li>CVE-2026-141711: Use after free in Navigation</li>
+	    <li>CVE-2026-141722: Use after free in Preload</li>
+	    <li>CVE-2026-141728: Use after free in Animation</li>
+	    <li>CVE-2026-141729: Buffer overflow in ANGLE</li>
+	    <li>CVE-2026-141764: Out of bounds read in Blink</li>
+	    <li>CVE-2026-141809: Improper input validation in GPU</li>
+	    <li>CVE-2026-141839: Use after free in IndexedDB</li>
+	    <li>CVE-2026-141847: Use after free in Skia</li>
+	    <li>CVE-2026-141857: Use after free in Web Authentication (Passkeys &amp; Security Keys)</li>
+	    <li>CVE-2026-141877: Integer overflow in Skia</li>
+	    <li>CVE-2026-141885: Buffer overflow in ANGLE</li>
+	    <li>CVE-2026-141887: Improper state validation in ANGLE</li>
+	    <li>CVE-2026-141896: Use after free in Fonts</li>
+	    <li>CVE-2026-141903: Use after free in Layout</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-87626</cvename>
+      <cvename>CVE-2026-121135</cvename>
+      <cvename>CVE-2026-121184</cvename>
+      <cvename>CVE-2026-126922</cvename>
+      <cvename>CVE-2026-130946</cvename>
+      <cvename>CVE-2026-130977</cvename>
+      <cvename>CVE-2026-131021</cvename>
+      <cvename>CVE-2026-131045</cvename>
+      <cvename>CVE-2026-131065</cvename>
+      <cvename>CVE-2026-141683</cvename>
+      <cvename>CVE-2026-141687</cvename>
+      <cvename>CVE-2026-141690</cvename>
+      <cvename>CVE-2026-141711</cvename>
+      <cvename>CVE-2026-141722</cvename>
+      <cvename>CVE-2026-141728</cvename>
+      <cvename>CVE-2026-141729</cvename>
+      <cvename>CVE-2026-141764</cvename>
+      <cvename>CVE-2026-141809</cvename>
+      <cvename>CVE-2026-141839</cvename>
+      <cvename>CVE-2026-141847</cvename>
+      <cvename>CVE-2026-141857</cvename>
+      <cvename>CVE-2026-141877</cvename>
+      <cvename>CVE-2026-141885</cvename>
+      <cvename>CVE-2026-141887</cvename>
+      <cvename>CVE-2026-141896</cvename>
+      <cvename>CVE-2026-141903</cvename>
+      <url>https://code.qt.io/cgit/qt/qtwebengine-chromium.git/log/?h=140-based</url>
+    </references>
+    <dates>
+      <discovery>2026-12-01</discovery>
+      <entry>2026-12-19</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="b1cbcbdd-fbb8-11f1-aff8-901b0edee044">
+    <topic>py-mkdocs-material -- Two security issues</topic>
+    <affects>
+    <package>
+      <name>py311-mkdocs-material</name>
+      <name>py312-mkdocs-material</name>
+      <name>py313-mkdocs-material</name>
+      <name>py313t-mkdocs-material</name>
+      <name>py314-mkdocs-material</name>
+      <name>py314t-mkdocs-material</name>
+      <name>py315-mkdocs-material</name>
+      <range><lt>9.8.3</lt></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Martin Donath reports:</p>
+	<blockquote cite="https://github.com/squidfunk/mkdocs-material/security/advisories/GHSA-pcq3-h289-56q2">
+	<p>When a build fetches attacker-controlled asset URLs, the privacy
+	plugin may send matching HTTP Basic credentials from the build user's
+	.netrc file to the remote host.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/squidfunk/mkdocs-material/security/advisories/GHSA-pfj4-xpx6-c23w">
+	<p>When a build processes attacker-controlled content, the privacy
+	plugin could fetch direct local or non-public IP destinations,
+	including through redirects, and expose the response in build
+	output.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/squidfunk/mkdocs-material/security/advisories/GHSA-pcq3-h289-56q2</url>
+      <url>https://github.com/squidfunk/mkdocs-material/security/advisories/GHSA-pfj4-xpx6-c23w</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-19</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="afb2b866-fbaa-11f1-aff8-901b0edee044">
+    <topic>py-svglib -- Multiple security issues</topic>
+    <affects>
+    <package>
+      <name>py311-svglib</name>
+      <name>py312-svglib</name>
+      <name>py313-svglib</name>
+      <name>py313t-svglib</name>
+      <name>py314-svglib</name>
+      <name>py314t-svglib</name>
+      <name>py315-svglib</name>
+      <range><lt>2.6.0</lt></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Dinu Gherman reports:</p>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-vf8v-v7rp-6qj3">
+	<p>"SvgRenderer.get_clippath()" rebuilds the referenced
+	&lt;clipPath&gt; from scratch for every element that has a
+	clip-path="url(#id)". It merges the shapes with a loop whose cost is
+	quadratic in the number of shapes. Nothing caches the result, and none
+	of it is charged to the &lt;use&gt;/&lt;image&gt; budgets
+	("MAX_USE_EXPANSIONS", "MAX_USE_CLONED_ELEMENTS") that GHSA-555j,
+	GHSA-xpfm and GHSA-cmj4 introduced.  With N referencing elements and M
+	shapes in the clip path, the work grows as N × M², and "svg2rlg()" has
+	no other limit on it.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-v93r-jpv6-vqj6">
+	<p>"svglib.svg2rlg" uses O(n^2) CPU on an SVG with one path of many
+	subpaths. "convertPath" closes each unclosed subpath with
+	"list.insert", so N subpaths cost O(N^2). A ~512 KB SVG takes about
+	4.3 s.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-w5f3-g525-956m">
+	<p>svglib's "svg2rlg()" re-parses and re-samples a referenced
+	&lt;path&gt; for every &lt;textPath href="#id"&gt; element, with no
+	per-target cache and no charge against the "_UseExpansionCounter" work
+	budget. Many &lt;textPath&gt; elements pointing at one path definition
+	force O(N·M) CPU from a small SVG, an unauthenticated denial of service
+	under default configuration.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-66fq-8vj6-gw99">
+	<p>svglib 2.5.0 limits / expansion with "MAX_USE_EXPANSIONS" (10,000)
+	and "MAX_USE_CLONED_ELEMENTS" (20,000). The second limit charges each
+	clone only the number of elements ("_UseExpansionCounter.allow_clone",
+	svglib.py:1225). The size of attributes and text is never charged, so
+	one element with a large path d attribute referenced 10,000 times stays
+	inside both limits. This is a bypass of the GHSA-xpfm-fw4h-qxwv fix
+	(which counts elements, not size).</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-5xm8-gp64-c974">
+	<p>GHSA-h5r7-mh88-vjm4 restricted the decoder for images embedded as
+	"data:" URIs to PNG and JPEG ("DATA_URI_IMAGE_FORMATS"). An
+	&lt;image&gt; (or &lt;use&gt;) that refers to a raster file by a
+	relative path still reaches Pillow without a format restriction.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-3hwf-v7mg-hmhh">
+	<p>"svg2rlg()" gunzips .svgz files with no limit on decompressed size,
+	so a 41 KB attacker-supplied .svgz costs ~45 s CPU and ~1.35 GB RAM per
+	conversion (411x observed vs an equal-size uncompressed SVG); upload
+	quotas only bound the compressed bytes.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-rvww-476q-j8fq">
+	<p>The decompression-bomb guard in "svg2rlg" keys on the .svgz
+	extension and the gzip.GzipFile type, not on the actual content. A
+	gzip-compressed SVG supplied under any other name (for example
+	avatar.svg) falls through to "etree.parse", where libxml2 transparently
+	decompresses it with no size bound, so a small input exhausts
+	memory.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-vf8v-v7rp-6qj3</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-v93r-jpv6-vqj6</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-w5f3-g525-956m</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-66fq-8vj6-gw99</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-5xm8-gp64-c974</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-3hwf-v7mg-hmhh</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-rvww-476q-j8fq</url>
+    </references>
+    <dates>
+      <discovery>2026-12-16</discovery>
+      <entry>2026-12-19</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="94a94cc4-fad1-11f1-abde-8447094a420f">
+    <topic>mod_php82 -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>mod_php82</name>
+	<name>php82</name>
+	<range><ge>8.2</ge><lt>8.2.37</lt></range>
+      </package>
+      <package>
+	<name>mod_php83</name>
+	<name>php83</name>
+	<range><ge>8.3.0</ge><lt>8.3.38</lt></range>
+      </package>
+      <package>
+	<name>mod_php84</name>
+	<name>php84</name>
+	<range><ge>8.4.0</ge><lt>8.4.29</lt></range>
+      </package>
+      <package>
+	<name>mod_php85</name>
+	<name>php85</name>
+	<range><ge>8.5.0</ge><lt>8.5.14</lt></range>
+      </package>
+      <package>
+	<name>mod_php86</name>
+	<name>php86</name>
+	<range><ge>8.6.0</ge><lt>8.6.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+      <p>The PHP project reports:</p>
+      <blockquote cite="https://www.php.net/ChangeLog-8.php#8.6.1">
+	<p>CVE-2024-8928: Temporary files left behind by aborted requests can
+	  fill the disk. PHP stores uploaded files and buffered request bodies
+	  in temporary files before the script starts. The CGI, FPM and
+	  LiteSpeed SAPIs skip request shutdown when request startup fails, for
+	  example when parsing a multipart request exceeds memory_limit after
+	  its file parts have been written, so these files are never removed. An
+	  unauthenticated remote attacker can repeat such a request and exhaust
+	  disk space or inodes in the upload or system temporary directory.
+	  Uploads require file_uploads, which is enabled by default. Temporary
+	  files are also left behind when the hard timeout or the hard memory
+	  limit terminates the PHP process. This issue affects PHP versions
+	  before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before
+	  8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-128988: Shell escaping bypass with legacy charsets can lead
+	  to command injection. escapeshellcmd(), escapeshellarg() and the
+	  escaping of the fifth argument of mail() copy the bytes of a multibyte
+	  character, as determined by the LC_CTYPE locale, without checking them
+	  for shell metacharacters, and assume that the shell uses the same
+	  charset. With a charset whose trail bytes include ASCII, such as GBK,
+	  GB18030, Big5 or Shift_JIS, selected with setlocale(), inherited by a
+	  locale-aware /bin/sh such as bash, or used as a double-byte Windows
+	  ANSI code page, a metacharacter or the closing quote can remain
+	  unescaped. An attacker who controls data escaped this way for a shell
+	  command can execute arbitrary commands with the privileges of the PHP
+	  process. This issue affects PHP versions before 8.2.37, 8.3.* before
+	  8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before
+	  8.6.1.</p>
+	<p>CVE-2026-150185: Stale multibyte state in shell escaping can hang
+	  requests on ZTS builds. On thread-safe (ZTS) builds, escapeshellarg()
+	  and escapeshellcmd() keep the multibyte conversion state of the worker
+	  thread between calls and requests. An argument that ends in an
+	  incomplete multibyte character, escaped after the application selected
+	  a multibyte locale such as GBK, GB18030, Big5 or Shift_JIS with
+	  setlocale(), leaves that state pending. Once the locale is restored at
+	  the end of the request, the next call to either function on the same
+	  thread can hang. An attacker who controls such an argument can hang
+	  the worker threads one by one until the server is restarted.
+	  Non-thread-safe builds with glibc are not affected. This issue affects
+	  PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29,
+	  8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-150387: PHP-FPM sample status page XSS via status values
+	  inserted as HTML. The sample status page installed with PHP-FPM
+	  (status.html) inserts the values of the JSON status response into the
+	  page as HTML. An unauthenticated remote attacker can place markup in a
+	  worker's scoreboard entry, for example through the query string of an
+	  ordinary request to any PHP script of the pool, and it runs as
+	  JavaScript in the browser of an operator who later loads status data
+	  in that page. The status endpoint has to be enabled and the operator
+	  has to serve the page, which is not done by default. The script can
+	  read the status data and, on an origin shared with an application, act
+	  with the operator's session. This issue affects PHP versions before
+	  8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14
+	  and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-150630: PHP Apache module memory corruption after an included
+	  script is aborted. PHP running as an Apache module (apache2handler)
+	  continues executing a script after a PHP script that it included
+	  through virtual() or a server-side include was aborted by a fatal
+	  error, an exceeded execution time limit or, unless ignore_user_abort
+	  is enabled, a closed client connection. The aborted include leaves
+	  shared variables and the VM stack in an invalid state, so the
+	  including script can access freed values or write out of bounds. A
+	  remote attacker who can abort such an include may crash the worker,
+	  disclose process memory or execute arbitrary code with the privileges
+	  of the Apache worker. PHP-FPM and PHP-CGI are not affected. This issue
+	  affects PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before
+	  8.4.29, 8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-150690: OPcache shared cache type confusion can crash PHP
+	  workers. OPcache lets processes or threads read its shared script
+	  cache while another one adds or changes an entry. A new entry can
+	  become visible before all its fields are set, and the data pointer of
+	  a changed entry and the flag describing it are updated separately, so
+	  a reader can treat an entry as a compiled script and access invalid
+	  memory. An unauthenticated remote attacker can increase the chance of
+	  a worker crash by sending concurrent requests while previously
+	  uncached scripts are loaded, for example during a deployment. An
+	  invalid alias chain can make further requests fail until the cache is
+	  cleared. This issue affects PHP versions before 8.2.37, 8.3.* before
+	  8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before
+	  8.6.1.</p>
+	<p>CVE-2026-150691: JIT memory corruption after a process is terminated
+	  during a compilation. While the OPcache JIT compiles a function or a
+	  trace at run time, it stores pointers to memory of the compiling
+	  process in shared memory. If that process is terminated before the
+	  compilation finishes, other PHP processes sharing the OPcache
+	  instance, as with PHP-FPM or the Apache module, use the stale pointers
+	  in their own compilations. They crash until PHP is restarted, or
+	  corrupt memory, which may allow remote code execution. The JIT has to
+	  be enabled, which is not the default, and an attacker cannot cause the
+	  termination directly. It can follow from an unrelated crash on a
+	  threaded server or from request_terminate_timeout in PHP-FPM. This
+	  issue affects PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.*
+	  before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-150728: Session files handler leaks path existence in strict
+	  mode. With session.use_strict_mode enabled, which is not the default,
+	  the files session handler checks whether a supplied session ID exists
+	  before validating its characters. A session ID that contains directory
+	  traversal sequences makes this check reach paths outside
+	  session.save_path, and the response, including whether PHP sends a new
+	  session cookie, shows whether the path exists. An unauthenticated
+	  remote attacker can thus test for the existence of files and
+	  directories accessible to PHP, provided that a known, traversable
+	  directory whose name begins with sess_ exists in the session storage
+	  location. File contents are not disclosed. This issue affects PHP
+	  versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29,
+	  8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-150739: Unbounded loop in DateTimeZone::getTransitions() can
+	  lead to denial of service. DateTimeZone::getTransitions() and
+	  timezone_transitions_get() compute the daylight saving transitions of
+	  a time zone year by year up to the requested end timestamp, without
+	  limiting the number of years. An application that passes a
+	  request-controlled timestamp to them for a time zone with a daylight
+	  saving rule allows an attacker to keep a PHP worker at full CPU load
+	  for hours or indefinitely, or to make it allocate memory until the
+	  hard memory limit terminates the process, which on thread-safe builds
+	  ends every request the process serves. Calls without arguments are not
+	  affected. Only availability is affected. This issue affects PHP
+	  versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29,
+	  8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-151055: SOAP WSDL schema attribute that refers to itself can
+	  crash PHP. The SOAP extension accepts a top-level xsd:attribute
+	  declaration with a ref instead of a name in the schema of a WSDL
+	  document and stores it under the name it refers to. Resolving the
+	  reference then finds the declaration itself and recurses until the
+	  native stack is exhausted and the PHP process is terminated. An
+	  attacker who controls a WSDL that an application loads with SoapClient
+	  or SoapServer, for example through a malicious SOAP service, a WSDL
+	  fetched over plain HTTP or a WSDL location supplied by users, can
+	  crash the process handling the request. On thread-based deployments
+	  other requests in the same process fail as well. This issue affects
+	  PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29,
+	  8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-151056: SOAP WSDL schema group references resolved without a
+	  depth limit can crash PHP. The SOAP extension follows xsd:group and
+	  xsd:attributeGroup references in the schema of a WSDL document without
+	  a depth limit. A group that refers back to itself, or a long chain of
+	  grOups that refer to one another, exhausts the native stack and
+	  terminates the PHP process. An attacker who controls a WSDL that an
+	  application loads with SoapClient or SoapServer, for example through a
+	  malicious SOAP service, a WSDL fetched over plain HTTP or a WSDL
+	  location supplied by users, can crash the process handling the
+	  request. On thread-based deployments other requests in the same
+	  process fail as well. This issue affects PHP versions before 8.2.37,
+	  8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14 and
+	  8.6.* before 8.6.1.</p>
+	<p>CVE-2026-151070: MySQL string escaping bypass with the gb18030 charset
+	  can lead to SQL injection. The MySQL native driver (mysqlnd) does not
+	  escape a gb18030 lead byte that is not followed by a valid
+	  continuation, so the MySQL server can combine it with the backslash
+	  that PHP adds in front of a following quote. On a connection that uses
+	  the gb18030 character set, an attacker who controls a string that is
+	  escaped with mysqli_real_escape_string() or PDO::quote(), or bound to
+	  a PDO_MySQL emulated prepared statement (the default), can end the
+	  string literal and inject SQL, which can expose or modify data in the
+	  database. Statements prepared on the server and other connection
+	  character sets are not affected. This issue affects PHP versions
+	  before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before
+	  8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-151083: Mysqlnd over-reads in greeting and column definition
+	  packets. The MySQL native driver (mysqlnd), used by mysqli and
+	  PDO_MySQL, reads past the end of a server greeting packet that ends
+	  inside the authentication scramble, and of a result set column
+	  definition packet that is one byte short. A malicious or compromised
+	  MySQL server, or an attacker impersonating it, can recover up to 11
+	  bytes of stale stack or heap memory per connection from the
+	  mysql_native_password response of the client if it knows the account
+	  password or its stored hash, and can learn whether one byte after a
+	  column definition has a specific value. No memory is written. This
+	  issue affects PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.*
+	  before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-151112: PDO Firebird BLOB fetch can return uninitialized
+	  memory. When fetching a BLOB column, the PDO Firebird driver allocates
+	  a string of the length announced by the server without clearing it,
+	  and returns it with that length even when fewer bytes are delivered or
+	  reading the BLOB fails. A malicious or compromised Firebird server, or
+	  an attacker impersonating it on the network path, can thereby make the
+	  column value contain a chosen amount of stale heap memory, which can
+	  hold data of earlier requests and heap addresses. The memory is
+	  disclosed only if the application sends the value somewhere the
+	  attacker can read it, for example back to the database or in a
+	  response. This issue affects PHP versions before 8.2.37, 8.3.* before
+	  8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before
+	  8.6.1.</p>
+	<p>CVE-2026-151113: PHP Apache module use-after-free during internal
+	  redirects. PHP running as an Apache module (apache2handler) can start
+	  and shut down a second PHP request when Apache internally redirects a
+	  request that PHP is still handling. The nested shutdown frees memory
+	  and request state that the first request continues to use. When a
+	  local ErrorDocument 400 is handled by PHP, an unauthenticated remote
+	  attacker can trigger this with a chunked multipart request with
+	  malformed framing sent to any PHP script, which can crash the worker
+	  and may allow arbitrary code execution. Other internal redirects, such
+	  as a PHP-backed ErrorDocument 500, need a trigger in the application.
+	  PHP-FPM and PHP-CGI are not affected. This issue affects PHP versions
+	  before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before
+	  8.5.14 and 8.6.* before 8.6.1.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2024-8928</cvename>
+      <cvename>CVE-2026-128988</cvename>
+      <cvename>CVE-2026-150185</cvename>
+      <cvename>CVE-2026-150387</cvename>
+      <cvename>CVE-2026-150630</cvename>
+      <cvename>CVE-2026-150690</cvename>
+      <cvename>CVE-2026-150691</cvename>
+      <cvename>CVE-2026-150728</cvename>
+      <cvename>CVE-2026-150739</cvename>
+      <cvename>CVE-2026-151055</cvename>
+      <cvename>CVE-2026-151056</cvename>
+      <cvename>CVE-2026-151070</cvename>
+      <cvename>CVE-2026-151083</cvename>
+      <cvename>CVE-2026-151112</cvename>
+      <cvename>CVE-2026-151113</cvename>
+      <url>https://www.php.net/ChangeLog-8.php#8.6.1</url>
+      <url>https://www.php.net/ChangeLog-8.php#8.5.14</url>
+      <url>https://www.php.net/ChangeLog-8.php#8.4.29</url>
+      <url>https://www.php.net/ChangeLog-8.php#8.3.38</url>
+      <url>https://www.php.net/ChangeLog-8.php#8.2.37</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-18</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="20be6be4-fac4-11f1-9b74-3497f65b111b">
+    <topic>chromium -- security fixes</topic>
+    <affects>
+      <package>
+       <name>chromium</name>
+       <range><lt>159.0.8154.112</lt></range>
+      </package>
+      <package>
+       <name>ungoogled-chromium</name>
+       <range><lt>159.0.8154.112</lt></range>
+      </package>
+      <package>
+       <name>linux-chrome</name>
+       <range><lt>159.0.8154.112</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+       <p>Chrome Releases reports:</p>
+       <blockquote cite="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html">
+	 <p>This update includes 16 security fixes:</p>
+	 <ul>
+	    <li>Critical CVE-2026-155242: Use after free in FileAPI.</li>
+	    <li>High CVE-2026-155243: Use after free in XML.</li>
+	    <li>High CVE-2026-155244: Incorrect authorization in Downloads.</li>
+	    <li>High CVE-2026-155245: Use after free in Paint.</li>
+	    <li>High CVE-2026-155246: Missing authorization in WebUI.</li>
+	    <li>High CVE-2026-155247: Use after free in Prerender.</li>
+	    <li>High CVE-2026-155248: Use after free in FileSystem.</li>
+	    <li>High CVE-2026-155249: Buffer overflow in Media.</li>
+	    <li>High CVE-2026-155250: Improper state validation in Storage.</li>
+	    <li>High CVE-2026-155251: Concurrent execution using shared resource with improper synchronization in Interstitials.</li>
+	    <li>High CVE-2026-155252: Integer overflow in Scroll.</li>
+	    <li>High CVE-2026-155253: Use after free in Browser.</li>
+	    <li>High CVE-2026-155254: Use after free in Layout.</li>
+	    <li>High CVE-2026-155255: Non-equivalent data transformation in TrustedWebActivities.</li>
+	    <li>Medium CVE-2026-155256: UI misrepresentation in Animation.</li>
+	    <li>Low CVE-2026-155257: Incorrect authorization in Scroll.</li>
+	 </ul>
+       </blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-155242</cvename>
+      <cvename>CVE-2026-155243</cvename>
+      <cvename>CVE-2026-155244</cvename>
+      <cvename>CVE-2026-155245</cvename>
+      <cvename>CVE-2026-155246</cvename>
+      <cvename>CVE-2026-155247</cvename>
+      <cvename>CVE-2026-155248</cvename>
+      <cvename>CVE-2026-155249</cvename>
+      <cvename>CVE-2026-155250</cvename>
+      <cvename>CVE-2026-155251</cvename>
+      <cvename>CVE-2026-155252</cvename>
+      <cvename>CVE-2026-155253</cvename>
+      <cvename>CVE-2026-155254</cvename>
+      <cvename>CVE-2026-155255</cvename>
+      <cvename>CVE-2026-155256</cvename>
+      <cvename>CVE-2026-155257</cvename>
+      <url>https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-18</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="2791a54c-fa5a-11f1-98a1-6c3c8c48b2d0">
+    <topic>Racktables -- RCE via init_config()</topic>
+    <affects>
+<package>
+<name>racktables-php82</name>
+<name>racktables-php83</name>
+<name>racktables-php84</name>
+<name>racktables-php85</name>
+<name>racktables-php86</name>
+<range><lt>0.22.1</lt></range>
+</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Tcpdump Group reports:</p>
+	<blockquote cite="https://nvd.nist.gov/vuln/detail/cve-2026-74910">
+	  <p>.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-74910</cvename>
+      <url>https://github.com/advisories/GHSA-x28p-fjhg-8xmh</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-17</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="d8b57b00-f9f7-11f1-b557-2cf05da270f3">
+    <topic>Gitlab -- Vulnerability</topic>
+    <affects>
+<package>
+	<name>gitlab-ce</name>
+	<name>gitlab-ee</name>
+	<range><ge>19.6.0</ge><lt>19.6.4</lt></range>
+	<range><ge>19.5.0</ge><lt>19.5.11</lt></range>
+	<range><ge>18.7.0</ge><lt>19.4.13</lt></range>
+</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Gitlab reports:</p>
+	<blockquote cite="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/?nav=19.6.4">
+	  <p>CVE-2026-151084 (vulnerability in exiftool)</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-151084</cvename>
+      <url>https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/?nav=19.6.4</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-17</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="c40669d2-f619-11f1-b614-df1af777a5b8">
+    <topic>Dolibarr -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>dolibarr</name>
+	<name>dolibarr23</name>
+	<range><lt>23.0.3</lt></range>
+      </package>
+      <package>
+	<name>dolibarr16</name>
+	<name>dolibarr17</name>
+	<name>dolibarr18</name>
+	<name>dolibarr19</name>
+	<name>dolibarr20</name>
+	<name>dolibarr21</name>
+	<name>dolibarr22</name>
+	<range><ge>0</ge></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>GitHub Security Advisories report:</p>
+	<blockquote cite="https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-5cfw-655w-vqp8">
+	  <p>A sandbox bypass in <code>dol_eval_standard()</code> allows an
+	    authenticated administrator to achieve Remote Code Execution (RCE)
+	    by creating a malicious computed extrafield.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-w5j3-8fcr-h87w">
+	  <p>An authenticated administrator can execute arbitrary operating
+	    system commands by injecting a malicious payload into the
+	    <code>MAIN_ODT_AS_PDF</code> configuration constant.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-v5fq-cf5m-vwv7">
+	  <p>A SQL Injection vulnerability exists in the Third Party (Company)
+	    update functionality of Dolibarr ERP/CRM.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-2mfj-r695-5h9r">
+	  <p>A Local File Inclusion (LFI) vulnerability has been discovered in
+	    the core AJAX endpoint <code>/core/ajax/selectobject.php</code>.
+	    By manipulating the <code>objectdesc</code> parameter and
+	    exploiting a fail-open logic flaw in the core access control
+	    function <code>restrictedArea()</code>, an authenticated user with
+	    no specific privileges can read the contents of arbitrary non-PHP
+	    files on the server (such as <code>.env</code>,
+	    <code>.htaccess</code>, configuration backups, or logs…).</p>
+	</blockquote>
+	<blockquote cite="https://github.com/advisories/GHSA-j2g9-rprv-hrhc">
+	  <p>In the Website module of Dolibarr ERP &amp; CRM 22.0.4 and below,
+	    the application uses blacklist-based filtering to restrict
+	    dangerous PHP functions related to system command execution. An
+	    authenticated user with permission to edit PHP content can bypass
+	    this filtering, resulting in full remote code execution with the
+	    ability to execute arbitrary operating system commands on the
+	    server.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/advisories/GHSA-rvwr-q5hj-wq7g">
+	  <p>A vulnerability was identified in Dolibarr ERP CRM up to 23.0.2.
+	    This affects the function _checkValForAPI of the file
+	    htdocs/expedition/class/expedition.class.php of the component
+	    Shipments API Endpoint. The manipulation of the argument fields
+	    leads to sql injection.</p>
+	</blockquote>
+	<p>Upstream supports only the last two major versions. The 16 to 22
+	  branches receive no fixes.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-5cfw-655w-vqp8</url>
+      <cvename>CVE-2026-23500</cvename>
+      <url>https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-w5j3-8fcr-h87w</url>
+      <cvename>CVE-2026-33944</cvename>
+      <url>https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-v5fq-cf5m-vwv7</url>
+      <cvename>CVE-2026-34036</cvename>
+      <url>https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-2mfj-r695-5h9r</url>
+      <cvename>CVE-2026-31019</cvename>
+      <url>https://github.com/advisories/GHSA-j2g9-rprv-hrhc</url>
+      <cvename>CVE-2026-7688</cvename>
+      <url>https://github.com/advisories/GHSA-rvwr-q5hj-wq7g</url>
+    </references>
+    <dates>
+      <discovery>2026-03-27</discovery>
+      <entry>2026-12-16</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="0b6cd704-f9da-11f1-b1b0-ace2d30de67a">
+    <topic>SOGo -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>sogo-mysql</name>
+	<name>sogo-mysqlactivesync</name>
+	<name>sogo-pgsql</name>
+	<name>sogo-pgsqlactivesync</name>
+	<range><lt>5.12.14</lt></range>
+      </package>
+      <package>
+	<name>sope-mysql</name>
+	<name>sope-pgsql</name>
+	<range><lt>5.12.14</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The SOGo developers report:</p>
+	<blockquote cite="https://www.sogo.nu/news/2026/sogo-v51214-released.html">
+	  <p>Several vulnerabilities, some critical, have been reported and
+	    fixed in this version 5.12.14 [...]</p>
+	  <ul>
+	    <li>Add limits to TOTP attempts and password recovery</li>
+	    <li>Possible sieve injection</li>
+	    <li>Always check S/MIME certificates before storing them</li>
+	    <li>Add timeout param to IMAP and SMTP queries (new settings
+	      NGImap4ConnectionTimeout and NGSmtpConnectionTimeout)</li>
+	    <li>Prevent different scenario where a worker can crash (DDOS
+	      attack)</li>
+	    <li>Script injection via custom theme</li>
+	  </ul>
+	</blockquote>
+	<p>The CVE records state that versions before 5.12.13 are affected.
+	  Apart from CVE-2026-130066, which was fixed in 5.12.13, the fixes
+	  are in 5.12.14. The IMAP and SMTP timeouts are implemented in
+	  SOPE.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://www.sogo.nu/news/2026/sogo-v51214-released.html</url>
+      <cvename>CVE-2026-127111</cvename>
+      <cvename>CVE-2026-127121</cvename>
+      <cvename>CVE-2026-127131</cvename>
+      <cvename>CVE-2026-127135</cvename>
+      <cvename>CVE-2026-127141</cvename>
+      <cvename>CVE-2026-127145</cvename>
+      <cvename>CVE-2026-130066</cvename>
+    </references>
+    <dates>
+      <discovery>2026-11-12</discovery>
+      <entry>2026-12-16</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="e3d318e1-b835-442d-a29d-e341e8bd5007">
+    <topic>couchdb -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>couchdb3</name>
+	<range><lt>3.5.3</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Apache CouchDB reports:</p>
+	<blockquote cite="https://docs.couchdb.org/en/latest/cve/index.html">
+	  <p>CouchDB's weatherreport module used unsanitised configuration
+	  values to construct shell commands, allowing admins to run
+	  commands as the CouchDB user. Gzip decompression of request
+	  bodies was not bounded for unauthenticated endpoints, allowing
+	  out-of-memory conditions. The replicator followed HTTP redirects
+	  indefinitely, allowing denial of service. Crafted sequence values
+	  could exhaust the Erlang atom table and abort the VM. The
+	  admin-only restriction on prefixed _users and _replicator
+	  databases was not enforced. Credentials in object-form
+	  replication URLs were not obfuscated for non-owners.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-86471</cvename>
+      <cvename>CVE-2026-90797</cvename>
+      <cvename>CVE-2026-90798</cvename>
+      <cvename>CVE-2026-90799</cvename>
+      <cvename>CVE-2026-90800</cvename>
+      <cvename>CVE-2026-107755</cvename>
+      <url>https://docs.couchdb.org/en/latest/cve/index.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-10</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="7d3dcbc4-cb54-41e6-a625-4f3608494d65">
+    <topic>couchdb -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>couchdb3</name>
+	<range><lt>3.5.4</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Apache CouchDB reports:</p>
+	<blockquote cite="https://lists.apache.org/thread/g4mrs3p3dopqomf9yvgd7cvlqb7zv0k2">
+	  <p>CouchDB 3.5.4 fixes several vulnerabilities. Details will be
+	   published once the embargo lifts.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-121605</cvename>
+      <cvename>CVE-2026-141361</cvename>
+      <cvename>CVE-2026-147182</cvename>
+      <cvename>CVE-2026-147194</cvename>
+      <cvename>CVE-2026-147195</cvename>
+      <cvename>CVE-2026-147196</cvename>
+      <cvename>CVE-2026-147197</cvename>
+      <cvename>CVE-2026-147198</cvename>
+      <cvename>CVE-2026-147205</cvename>
+      <url>https://lists.apache.org/thread/g4mrs3p3dopqomf9yvgd7cvlqb7zv0k2</url>
+      <url>https://docs.couchdb.org/en/latest/whatsnew/3.5.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-08</discovery>
+      <entry>2026-12-15</entry> <!-- publication/embargo date -->
+    </dates>
+  </vuln>
+
+  <vuln vid="a03ff7a2-f7e4-11f1-9f41-4528bf872a3a">
+    <topic>Stalwart -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>stalwart</name>
+	<range><lt>1.3.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Stalwart 1.3.0 changelog reports:</p>
+	<blockquote cite="https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.0">
+	  <ul>
+	    <li>An RSVP link only updates the attendee's copy organized by
+	      the link's organizer, not another event with the same
+	      UID.</li>
+	    <li>EventSource, WebSocket and push subscription notifications
+	      only cover data types the app password or API key may
+	      read.</li>
+	    <li>A WebSocket is closed when the account's group memberships
+	      or permissions change, so a removed member stops receiving
+	      the group's push notifications.</li>
+	    <li>Sharing: a mailbox sharee can no longer grant rights it
+	      does not hold itself, over JMAP Mailbox/set or IMAP
+	      SETACL.</li>
+	    <li>DMARC uses the author domain a mail client shows: a control
+	      character in a From address makes it invalid, a comment or
+	      folded line inside the domain no longer cuts it short, and
+	      unauthenticated messages whose From gives no valid author
+	      domain are rejected.</li>
+	    <li>COPY of a whole calendar and MOVE of an event into another
+	      account apply the hidden attendees view, as a single event
+	      COPY already did.</li>
+	    <li>The acl-principal-prop-set REPORT requires the collection's
+	      PROPFIND permission.</li>
+	    <li>A PUT that fails with 412 only returns the stored resource
+	      for Prefer: return=representation when the caller may read
+	      it.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-9p88-m4rm-chmq</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-qx7r-2j72-4q9f</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-595p-p23g-vmww</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-ghcg-xp2h-7pw4</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-38gc-j5wg-226f</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-j8q8-7gp2-3fvx</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-whgm-9wf9-v2hh</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-qwhw-69fg-jr4w</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-8ph4-gxp2-47mm</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-wvr2-9rch-wjf5</url>
+      <url>https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.0</url>
+    </references>
+    <dates>
+      <discovery>2026-12-14</discovery>
+      <entry>2026-12-14</entry>
+      <modified>2026-12-23</modified>
+    </dates>
+  </vuln>
+
+  <vuln vid="2cfef148-f7fa-11f1-9dbd-771f9ab30480">
+    <topic>miniupnpd -- Divide by zero in SSDP M-SEARCH handling</topic>
+    <affects>
+      <package>
+	<name>miniupnpd</name>
+	<range><lt>2.3.12,1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>When miniupnpd is built with the UPNP_STRICT option, an
+	  SSDP M-SEARCH request with an MX header value of 0 leads to
+	  a division by zero in ProcessSSDPData() when the response
+	  delay is computed.  An unauthenticated attacker on the local
+	  network can crash the daemon with a single multicast
+	  datagram, denying UPnP IGD service.  Builds without the
+	  UPNP_STRICT option (the default) are not affected.</p>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-107159</cvename>
+      <url>https://www.vulncheck.com/advisories/miniupnpd-through-2.3.11-divide-by-zero-dos-via-ssdp-m-search-mx-header</url>
+      <url>https://github.com/miniupnp/miniupnp/commit/8f13b7a5843f5270db684099c0a083f98869636a</url>
+    </references>
+    <dates>
+      <discovery>2026-10-03</discovery>
+      <entry>2026-12-14</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="06be5345-f7a8-11f1-9cbe-3c7c3fba4204">
+    <topic>p5-TimeDate -- Inefficient Algorithmic/Regular Expression Complexity</topic>
+    <affects>
+	<package>
+	  <name>p5-TimeDate</name>
+	  <range><lt>2.37</lt></range>
+	</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>TimeDate Project reports:</p>
+	<blockquote cite="https://metacpan.org/release/ATOOMIC/TimeDate-2.37/source/Changes">
+	  <ul>
+	    <li>CVE-2026-124547 / GHSA-g2g8-x385-9cv3: str2time() and strptime() strip
+		parenthesised comments in one linear pass (nested parens were quadratic)
+		and return empty for input longer than 1024 characters.</li>
+	    <li>CVE-2026-124548 / GHSA-7m4f-44h5-c839: str2time() and strptime() no longer take
+		quadratic time on a number followed by a long whitespace run and no month
+		name (day-then-month regex backtracked over every split of the run).<br/>
+		str2time() and strptime() no longer take quadratic time on a long run of
+		repeated month or day name prefixes (such as "janjanjan...").</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-124547</cvename>
+      <cvename>CVE-2026-124548</cvename>
+      <url>https://metacpan.org/release/ATOOMIC/TimeDate-2.37/source/Changes</url>
+      <url>https://nvd.nist.gov/vuln/detail/cve-2026-124547</url>
+      <url>https://nvd.nist.gov/vuln/detail/cve-2026-124548</url>
+    </references>
+    <dates>
+      <discovery>2026-12-13</discovery>
+      <entry>2026-12-14</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="9386dfe0-f73b-11f1-84ab-74563cf85f9d">
+    <topic>ssldump -- Private key passphrase visible in process arguments</topic>
+    <affects>
+      <package>
+	<name>ssldump</name>
+	<range><lt>2.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CIRCL reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-150727">
+	  <p>When ssldump is used to decrypt traffic protected by an
+	  encrypted private key, the key's passphrase can be supplied
+	  on the command line with the -p option.  Command-line
+	  arguments are readable by other local users through ordinary
+	  process-inspection interfaces such as ps and
+	  /proc/&lt;pid&gt;/cmdline on many systems.  Consequently, a
+	  local attacker who can observe the process table may read
+	  the passphrase while ssldump runs, exposing a sensitive
+	  credential.  This could allow an unauthorized local user to
+	  decrypt captured traffic or otherwise misuse the protected
+	  private key.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-150727</cvename>
+      <url>https://github.com/adulau/ssldump/commit/3cabcb7c393fad0ebe5b81884dc590083e598d4c</url>
+      <url>https://github.com/adulau/ssldump/releases/tag/v2.0</url>
+    </references>
+    <dates>
+      <discovery>2026-12-12</discovery>
+      <entry>2026-12-13</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="01ed9906-f6f3-11f1-9eec-58d812477294">
+  <topic>mailpit --Unbounded memory amplification in `/proxy` CSS rewriting via long stylesheet URLs enables single-request OOM DoS</topic>
+  <affects>
+    <package>
+	<name>mailpit</name>
+	<range>
+	  <ge>1.8.3</ge>
+	  <lt>1.35.1</lt>
+	</range>
+    </package>
+  </affects>
+  <description>
+     <body xmlns="http://www.w3.org/1999/xhtml">
+     <p>Mailpit author reports:</p>
+     <blockquote cite="https://github.com/axllent/mailpit/security/advisories/GHSA-9m8h-fcwh-x67p">
+	<p>ProxyHandler in server/handlers/proxy.go enforces
+	maxProxyCSSSize (2 MiB), maxCSSAssets (1000 unique assets),
+	and maxConcurrentCSSRewrites (4) to prevent out-of-memory
+	(OOM) crashes when rewriting proxied stylesheets. However,
+	rewriteCSS imposes no upper bound on rewritten output
+	size, recordAsset does not count duplicate URLs against
+	maxCSSAssets, and neither buildAssets nor CheckRedirect
+	bounds stylesheet or redirect URL length.  As a result,
+	a single email referencing an external stylesheet (or
+	redirecting via HTTP 302 to a long URL) that serves a
+	small CSS body (&lt;= 2 MiB) filled with repeated short
+	url(x) tokens amplifies memory usage by 1,000x+ in a
+	single /proxy request.</p>
+     </blockquote>
+     </body>
+  </description>
+  <references>
+    <url>https://github.com/axllent/mailpit/security/advisories/GHSA-9m8h-fcwh-x67p</url>
+  </references>
+  <dates>
+    <discovery>2026-12-13</discovery>
+    <entry>2026-12-13</entry>
+  </dates>
+  </vuln>
+
+  <vuln vid="d36fde7e-f6d7-11f1-abde-8447094a420f">
+    <topic>WeeChat -- Out of bounds read</topic>
+    <affects>
+      <package>
+	<name>weechat</name>
+	<range><lt>4.10.6</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The WeeChat project reports:</p>
+	<blockquote cite="https://github.com/weechat/weechat/releases/tag/v4.10.6">
+	  <p>out-of-bounds read and write when displaying a WeeChat color code with an invalid background color, which could be received from a remote relay</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/weechat/weechat/releases/tag/v4.10.6</url>
+    </references>
+    <dates>
+      <discovery>2026-12-13</discovery>
+      <entry>2026-12-13</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="86dbbfc1-f6c2-11f1-8ead-93299b7f89e8">
+    <topic>fluidsynth -- out-of-bounds write via SoundFont modulator destination</topic>
+    <affects>
+      <package>
+	<name>fluidsynth</name>
+	<range><lt>2.6.3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>VulnCheck reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-111123">
+	  <p>FluidSynth contains an out-of-bounds write vulnerability that
+	    allows attackers to corrupt heap and stack memory by supplying
+	    unvalidated SoundFont modulator destination values. Attackers can
+	    craft an SF2 file with PMOD/IMOD destinations of 63 to 255 that,
+	    when loaded and played, write past the voice generator array and
+	    updated_gen_bit, causing memory corruption and crashes.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-111123</cvename>
+      <url>https://github.com/FluidSynth/fluidsynth/security/advisories/GHSA-xx3f-mq9p-5prg</url>
+      <url>https://github.com/FluidSynth/fluidsynth/releases/tag/v2.6.3</url>
+      <url>https://github.com/FluidSynth/fluidsynth/pull/1900</url>
+      <url>https://github.com/FluidSynth/fluidsynth/pull/1901</url>
+    </references>
+    <dates>
+      <discovery>2026-10-15</discovery>
+      <entry>2026-12-13</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="0209e966-f57d-11f1-ba22-a0369f7f7be0">
     <topic>nginx -- multiple vulnerabilities</topic>
     <affects>
@@ -69,6 +3004,7 @@
     <topic>orjson -- CWE-1025: Comparison Using Wrong Factors</topic>
     <affects>
     <package>
+	<name>py311-orjson</name>
 	<name>py312-orjson</name>
 	<name>py313-orjson</name>
 	<name>py313t-orjson</name>
@@ -107,6 +3043,7 @@ evidence of exploitation in the wild.</p>
     <dates>
       <discovery>2026-12-10</discovery>
       <entry>2026-12-11</entry>
+      <modified>2026-12-12</modified>
     </dates>
   </vuln>
 
@@ -8121,7 +11058,7 @@ evidence of exploitation in the wild.</p>
       </package>
       <package>
 	<name>krb5-devel</name>
-	<range><lt>2026-11-05</lt></range>
+	<range><lt>1.23.2026.11.05</lt></range>
       </package>
       <package>
 	<name>FreeBSD</name>

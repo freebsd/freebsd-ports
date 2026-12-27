@@ -1,0 +1,13 @@
+[
+{ type: install
+  message: <<EOM
+This package contains the sources of the NATS module only.  It does not
+install a loadable module.
+
+The module itself is built by the nginx ports.  To use NATS, build
+www/nginx-devel with the NATS option enabled.  That port picks the sources
+up from %%PREFIX%%/share/nginx/modules/nginx-module-nats and produces
+ngx_nats_module.so.
+EOM
+}
+]

@@ -1,5 +1,5 @@
 PORTNAME=	xfce4-genmon-plugin
-PORTVERSION=	4.3.0
+PORTVERSION=	4.3.1
 CATEGORIES=	sysutils xfce
 MASTER_SITES=	XFCE/panel-plugins
 DIST_SUBDIR=	xfce4
@@ -15,17 +15,18 @@ USES=		compiler:c11 gettext-tools gnome meson pkgconfig shebangfix \
 USE_GNOME=	glib20 gtk30
 USE_XFCE=	libmenu panel xfconf
 SHEBANG_FILES=	scripts/datetime \
-		scripts/disktemp \
 		scripts/dkspuse \
 		scripts/gmail \
 		scripts/googcal.in \
 		scripts/monBandwidth \
 		scripts/monBat \
+		scripts/monCores \
 		scripts/monCPU \
-		scripts/monTime \
 		scripts/monUSB \
 		scripts/monWIFI \
-		scripts/sysstat
+		scripts/sysstat \
+		scripts/weather \
+		scripts/yahtzee
 
 OPTIONS_DEFINE=	NLS
 OPTIONS_SUB=	yes

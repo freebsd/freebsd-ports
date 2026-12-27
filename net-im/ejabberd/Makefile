@@ -1,6 +1,5 @@
 PORTNAME=	ejabberd
-PORTVERSION=	26.09
-PORTREVISION=	1
+PORTVERSION=	26.12
 CATEGORIES=	net-im
 MASTER_SITES=	https://github.com/twbs/bootstrap/releases/download/v5.3.8/:bootstrap
 DISTFILES=	bootstrap-${BOOTSTRAP_VER}-dist.zip:bootstrap
@@ -54,7 +53,9 @@ GH_TUPLE=	processone:p1_utils:${P1_UTILS_VER}:p1_utils/deps/p1_utils \
 		processone:yconf:${YCONF_VER}:yconf/deps/yconf \
 		processone:p1_acme:${P1_ACME_VER}:p1_acme/deps/p1_acme \
 		benoitc:erlang-idna:${IDNA_VER}:idna/deps/idna \
-		erlydtl:erlydtl:${ERLYDTL_VER}:erlydtl/deps/erlydtl
+		erlydtl:erlydtl:${ERLYDTL_VER}:erlydtl/deps/erlydtl \
+		okeuday:uuid:v${UUID_VER}:uuid/deps/uuid \
+		okeuday:quickrand:v${QUICKRAND_VER}:quickrand/deps/quickrand
 
 OPTIONS_DEFINE=	ODBC PAM DOCS LUA MYSQL PGSQL REDIS SIP SQLITE \
 		STUN FULLXML
@@ -87,6 +88,7 @@ SUBS=		PORTNAME=${PORTNAME} PORTVERSION=${PORTVERSION}		\
 		P1_UTILS_VER=${P1_UTILS_VER} PKIX_VER=${PKIX_VER}	\
 		SQLITE3_VER=${SQLITE3_VER}				\
 		STRINGPREP_VER=${STRINGPREP_VER} STUN_VER=${STUN_VER}	\
+		UUID_VER=${UUID_VER:C/\.1$//1} QUICKRAND_VER=${QUICKRAND_VER}	\
 		XMPP_VER=${XMPP_VER} YCONF_VER=${YCONF_VER}		\
 		ERLYDTL_VER=${ERLYDTL_VER:C/-.*//1}
 
@@ -102,16 +104,16 @@ CACHE_TAB_VER=	1.0.34
 EIMP_VER=	1.0.27
 EPAM_VER=	1.0.14
 EREDIS_VER=	1.2.0
-ESIP_VER=	1.0.61
+ESIP_VER=	1.0.62
 EZLIB_VER=	1.0.16
-FAST_TLS_VER=	1.1.26
-FAST_XML_VER=	1.1.61
+FAST_TLS_VER=	1.1.27
+FAST_XML_VER=	1.1.62
 FAST_YAML_VER=	1.0.40
 IDNA_VER=	7.1.0
-JOSE_VER=	1.11.12
+JOSE_VER=	1.11.13
 LUERL_VER=	1.2
 MQTREE_VER=	1.0.20
-P1_ACME_VER=	1.0.31
+P1_ACME_VER=	1.0.32
 P1_MYSQL_VER=	1.0.28
 P1_OAUTH2_VER=	0.6.14
 P1_PGSQL_VER=	1.1.41
@@ -119,11 +121,13 @@ P1_UTILS_VER=	1.0.29
 PKIX_VER=	1.0.10
 SQLITE3_VER=	1.1.15
 STRINGPREP_VER=	1.0.34
-STUN_VER=	1.2.23
-XMPP_VER=	1.13.5
+STUN_VER=	1.2.24
+UUID_VER=	2.0.7.1
+XMPP_VER=	1.14.0
 YCONF_VER=	1.0.23
 ERLYDTL_VER=	0.15.0
 BOOTSTRAP_VER=	5.3.8
+QUICKRAND_VER=	2.0.7
 
 OPTIONS_SUB=		yes
 SIP_DESC=	SIP support

@@ -2,9 +2,14 @@ PORTNAME=	swift
 DISTVERSIONPREFIX=	swift-
 DISTVERSION=	6.4.3
 DISTVERSIONSUFFIX=	-RELEASE
+PORTREVISION=	1
 CATEGORIES=	lang
 PKGNAMESUFFIX=	6
 DIST_SUBDIR=	${PORTNAME}
+
+PATCH_SITES=	https://github.com/swiftlang/swift-corelibs-libdispatch/commit/
+PATCHFILES=	a37eeb617695310da8cfd330c3af3eb413914d3b.patch:-p1 \
+		493f3fe6f5f6fe80b2a27be08536c55610512ec2.patch:-p1
 
 OPTIONS_DEFINE=	DOCS
 
@@ -126,6 +131,8 @@ SHEBANG_FILES=	swift/utils/api_checker/sdk-module-lists/infer-imports.py \
 BINARY_ALIAS=	python3=${PYTHON_CMD}
 
 WRKSRC=		${WRKDIR}/swift-${DISTVERSION}
+PATCH_DIST_ARGS=--suffix ${DISTORIG} --forward --quiet -E ${PATCH_DIST_STRIP} \
+		-d ${WRKSRC}/swift-corelibs-libdispatch
 
 PLIST_SUB=	SWIFT_ARCH=${SWIFT_ARCH} \
 		SWIFT_TARGET_TRIPLE=${SWIFT_ARCH}-unknown-${OPSYS:tl}

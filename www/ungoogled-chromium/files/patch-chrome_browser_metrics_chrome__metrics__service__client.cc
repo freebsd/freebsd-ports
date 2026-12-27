@@ -1,6 +1,6 @@
---- chrome/browser/metrics/chrome_metrics_service_client.cc.orig	2026-12-09 13:05:11 UTC
+--- chrome/browser/metrics/chrome_metrics_service_client.cc.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/metrics/chrome_metrics_service_client.cc
-@@ -208,7 +208,7 @@
+@@ -214,7 +214,7 @@
  #include "chrome/browser/metrics/task_info_metrics_provider_mac.h"
  #endif
  
@@ -9,7 +9,7 @@
  #include "components/metrics/motherboard_metrics_provider.h"
  #endif
  
-@@ -220,7 +220,7 @@
+@@ -226,7 +226,7 @@
  #include "chrome/browser/metrics/bluetooth_metrics_provider.h"
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
  
@@ -18,7 +18,7 @@
  #include "chrome/browser/updates/update_metrics_provider.h"
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
  
-@@ -593,7 +593,7 @@ void ChromeMetricsServiceClient::RegisterPrefs(PrefReg
+@@ -599,7 +599,7 @@ void ChromeMetricsServiceClient::RegisterPrefs(PrefReg
  #endif  // BUILDFLAG(IS_CHROMEOS)
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \
@@ -27,7 +27,22 @@
    metrics::structured::StructuredMetricsService::RegisterPrefs(registry);
  
  #if !BUILDFLAG(IS_CHROMEOS)
-@@ -797,7 +797,7 @@ void ChromeMetricsServiceClient::Initialize() {
+@@ -697,12 +697,14 @@ void ChromeMetricsServiceClient::OnEnvironmentUpdate(s
+   // Updates the environment (system profile) for the crash reporter. Note that
+   // there is a window from startup to this point during which crash reports
+   // will not have an environment set.
++#if !BUILDFLAG(IS_BSD)
+   if (base::FeatureList::IsEnabled(
+           metrics::features::kSharedMemorySystemProfileMinidump)) {
+     metrics::WriteSystemProfileUserStream(*environment,
+                                           &crash_reporter::WriteUserStreamData);
+     return;
+   }
++#endif
+ 
+   // TODO(crbug.com/514425492): The old SystemProfile to crashpad sharing
+   // flow is deprecated and will be removed once
+@@ -804,7 +806,7 @@ void ChromeMetricsServiceClient::Initialize() {
          this, local_state);
    }
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \
@@ -36,7 +51,7 @@
    metrics::structured::Recorder::GetInstance()->SetUiTaskRunner(
        base::SequencedTaskRunner::GetCurrentDefault());
  #endif
-@@ -857,7 +857,7 @@ void ChromeMetricsServiceClient::RegisterMetricsServic
+@@ -864,7 +866,7 @@ void ChromeMetricsServiceClient::RegisterMetricsServic
    metrics_service_->RegisterMetricsProvider(
        std::make_unique<metrics::CPUMetricsProvider>());
  
@@ -45,7 +60,7 @@
    metrics_service_->RegisterMetricsProvider(
        std::make_unique<metrics::MotherboardMetricsProvider>());
  #endif
-@@ -957,7 +957,7 @@ void ChromeMetricsServiceClient::RegisterMetricsServic
+@@ -964,7 +966,7 @@ void ChromeMetricsServiceClient::RegisterMetricsServic
    }
  #endif
  
@@ -54,7 +69,7 @@
    metrics_service_->RegisterMetricsProvider(
        std::make_unique<DesktopPlatformFeaturesMetricsProvider>());
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-@@ -1065,7 +1065,7 @@ void ChromeMetricsServiceClient::RegisterMetricsServic
+@@ -1071,7 +1073,7 @@ void ChromeMetricsServiceClient::RegisterMetricsServic
        std::make_unique<PowerMetricsProvider>());
  #endif
  
@@ -63,7 +78,7 @@
    metrics_service_->RegisterMetricsProvider(
        metrics::CreateDesktopSessionMetricsProvider());
    metrics_service_->RegisterMetricsProvider(
-@@ -1289,7 +1289,7 @@ bool ChromeMetricsServiceClient::RegisterForProfileEve
+@@ -1295,7 +1297,7 @@ bool ChromeMetricsServiceClient::RegisterForProfileEve
    }
  #endif
  
@@ -72,7 +87,7 @@
    // This creates the DesktopProfileSessionDurationsServices if it didn't exist
    // already.
    metrics::DesktopProfileSessionDurationsServiceFactory::GetForBrowserContext(
-@@ -1684,7 +1684,7 @@ void ChromeMetricsServiceClient::CreateStructuredMetri
+@@ -1740,7 +1742,7 @@ void ChromeMetricsServiceClient::CreateStructuredMetri
    recorder =
        std::make_unique<metrics::structured::AshStructuredMetricsRecorder>(
            cros_system_profile_provider_.get());

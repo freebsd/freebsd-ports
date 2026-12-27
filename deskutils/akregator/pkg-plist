@@ -1,10 +1,12 @@
 bin/akregator
 bin/akregatorstorageexporter
 lib/libakregatorinterfaces.so.6
-lib/libakregatorinterfaces.so.%%KDE_PIM_SHLIB_VER%%
+lib/libakregatorinterfaces.so.%%KDE_PIM_SHLIB_VERSION%%
 lib/libakregatorprivate.so.6
-lib/libakregatorprivate.so.%%KDE_PIM_SHLIB_VER%%
+lib/libakregatorprivate.so.%%KDE_PIM_SHLIB_VERSION%%
 %%QT_PLUGINDIR%%/akregatorpart.so
+%%QT_PLUGINDIR%%/pim6/akregator/accountplugins/akregator_miniflux_plugin.so
+%%QT_PLUGINDIR%%/pim6/kcms/akregator/akregator_config_accounts.so
 %%QT_PLUGINDIR%%/pim6/kcms/akregator/akregator_config_advanced.so
 %%QT_PLUGINDIR%%/pim6/kcms/akregator/akregator_config_appearance.so
 %%QT_PLUGINDIR%%/pim6/kcms/akregator/akregator_config_archive.so

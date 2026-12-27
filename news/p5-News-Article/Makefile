@@ -15,11 +15,10 @@ NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
 
-OPTIONS_DEFINE=	PGP_SIGN
-OPTIONS_DEFAULT=PGP_SIGN
-PGP_SIGN_DESC=	PGP::Sign support for header signing
+OPTIONS_DEFINE=		PGP_SIGN
+OPTIONS_DEFAULT=	PGP_SIGN
+PGP_SIGN_DESC=		PGP::Sign support for header signing
 
-PGP_SIGN_BUILD_DEPENDS=	p5-PGP-Sign>=0:security/p5-PGP-Sign
-PGP_SIGN_RUN_DEPENDS=	p5-PGP-Sign>=0:security/p5-PGP-Sign
+PGP_SIGN_BUILD_RUN_DEPENDS=	p5-PGP-Sign>=0:security/p5-PGP-Sign
 
 .include <bsd.port.mk>

@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Standalone Language Identification (LangID) tool
 WWW=		https://github.com/saffsd/langid.py
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause-Views
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR}

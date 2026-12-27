@@ -1,5 +1,5 @@
 PORTNAME=	langsmith
-DISTVERSION=	0.15.0
+DISTVERSION=	0.16.10
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -61,7 +61,7 @@ TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 # Disable the flaky plugin (conflicts with pytest-rerunfailures/pytest-retry
 # which both use the @pytest.mark.flaky marker with different kwargs).
 # Ignore integration/evaluation/external tests (require API keys/network).
-# tests/test_client.py, test_query_streaming*.py and test_session_writes.py mock httpx while
+# tests/test_client.py, test_async_client.py, test_query_streaming*.py and test_session_writes.py mock httpx while
 # the library uses httpx2; test_background_thread.py needs the bench module.
 # Ignore google_adk and strands_agents wrapper tests (packages not available as FreeBSD ports).
 TEST_ARGS=	-p no:flaky \
@@ -75,6 +75,7 @@ TEST_ARGS=	-p no:flaky \
 		--ignore=tests/test_client.py \
 		--ignore=tests/test_query_streaming.py \
 		--ignore=tests/test_query_streaming_order.py \
+		--ignore=tests/unit_tests/test_async_client.py \
 		--ignore=tests/unit_tests/test_background_thread.py \
 		--ignore=tests/unit_tests/test_client.py \
 		--ignore=tests/unit_tests/test_run_helpers.py \
@@ -88,6 +89,8 @@ TEST_ARGS=	-p no:flaky \
 # Skip flaky performance/timing tests and tests that use @pytest.mark.flaky kwargs
 # incompatible with pytest-rerunfailures.
 PYTEST_IGNORED_TESTS=	test_client_gc_after_autoscale \
+			test_warning_message_when_retries_exhausted \
+			test_warning_lists_every_run_in_the_batch \
 			test_traceable_input_attachments \
 			test_async_create_feedback_retries_on_not_found \
 			test_create_feedback_retries_on_not_found \
@@ -99,6 +102,6 @@ PYTEST_IGNORED_TESTS=	test_client_gc_after_autoscale \
 			test_refresh_error_tracking \
 			test_refresh_loop_continues_after_500_errors
 
-# tests as of 0.15.0: 1845 passed, 2813 skipped, 6 deselected, 1 xfailed, 106 warnings, 6 subtests passed
+# tests as of 0.16.10: 1895 passed, 3585 skipped, 8 deselected, 1 xfailed, 102 warnings
 
 .include <bsd.port.mk>

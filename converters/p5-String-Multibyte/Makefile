@@ -8,11 +8,12 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl module to manipulate multibyte character strings
 WWW=		https://metacpan.org/release/String-Multibyte
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

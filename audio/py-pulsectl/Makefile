@@ -7,7 +7,8 @@ PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Python high-level interface and ctypes-based bindings for PulseAudio
-WWW=		https://pypi.python.org/pypi/pulsectl
+WWW=		https://pypi.python.org/pypi/pulsectl \
+		https://github.com/mk-fg/python-pulse-control
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/COPYING

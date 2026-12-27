@@ -13,9 +13,8 @@ WWW=		https://metacpan.org/release/Sisimai
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Accessor-Lite>=0.05:devel/p5-Class-Accessor-Lite \
-		p5-JSON>=2.90:converters/p5-JSON
+BUILD_RUN_DEPENDS=	p5-Class-Accessor-Lite>=0.05:devel/p5-Class-Accessor-Lite \
+			p5-JSON>=2.90:converters/p5-JSON
 
 USES=		perl5
 USE_PERL5=	modbuildtiny

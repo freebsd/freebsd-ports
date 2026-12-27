@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Mojolicious-Plugin-HamlRenderer
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Mojolicious>=1.3:www/p5-Mojolicious \
-		p5-Text-Haml>=0.990103:textproc/p5-Text-Haml
+BUILD_RUN_DEPENDS=	p5-Mojolicious>=1.3:www/p5-Mojolicious \
+			p5-Text-Haml>=0.990103:textproc/p5-Text-Haml
 
 NO_ARCH=	yes
 USES=		perl5

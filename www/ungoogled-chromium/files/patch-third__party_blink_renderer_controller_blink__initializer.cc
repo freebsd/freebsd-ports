@@ -1,6 +1,6 @@
---- third_party/blink/renderer/controller/blink_initializer.cc.orig	2026-10-31 12:09:36 UTC
+--- third_party/blink/renderer/controller/blink_initializer.cc.orig	2026-12-02 00:03:02 UTC
 +++ third_party/blink/renderer/controller/blink_initializer.cc
-@@ -83,12 +83,12 @@
+@@ -84,12 +84,12 @@
  #include "third_party/blink/renderer/platform/fonts/font_cache.h"
  #endif
  
@@ -15,7 +15,7 @@
  #include "third_party/blink/renderer/controller/highest_pmf_reporter.h"
  #endif
  
-@@ -260,7 +260,7 @@ void BlinkInitializer::RegisterInterfaces(mojo::Binder
+@@ -261,7 +261,7 @@ void BlinkInitializer::RegisterInterfaces(mojo::Binder
            CrossThreadBindRepeating(&CrashMemoryMetricsReporterImpl::Bind)),
        main_thread_task_runner);
  
@@ -24,7 +24,7 @@
    binders.Add<mojom::blink::MemoryUsageMonitorLinux>(
        ConvertToBaseRepeatingCallback(
            CrossThreadBindRepeating(&MemoryUsageMonitorPosix::Bind)),
-@@ -313,7 +313,7 @@ void BlinkInitializer::RegisterMemoryWatchers(Platform
+@@ -320,7 +320,7 @@ void BlinkInitializer::RegisterMemoryWatchers(Platform
    MemorySaverController::Initialize();
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || \

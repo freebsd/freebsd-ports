@@ -11,7 +11,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Pixelart-oriented bitmap painting program
 WWW=		https://pulkomandy.tk/projects/GrafX2
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 LIB_DEPENDS=	libpng.so:graphics/png \
 		libtiff.so:graphics/tiff \

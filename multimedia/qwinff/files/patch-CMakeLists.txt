@@ -1,0 +1,12 @@
+--- CMakeLists.txt.orig	2026-12-21 10:38:39 UTC
++++ CMakeLists.txt
+@@ -10,8 +10,7 @@ if(CMAKE_VERSION VERSION_LESS "3.7.0")
+     set(CMAKE_INCLUDE_CURRENT_DIR ON)
+ endif()
+ 
+-find_package(Qt5 COMPONENTS Widgets LinguistTools REQUIRED)
+-find_package(Qt5Network REQUIRED)
++find_package(Qt6 COMPONENTS Widgets Network Core5Compat LinguistTools REQUIRED)
+ 
+ add_subdirectory(src)
+ 

@@ -1,6 +1,6 @@
 PORTNAME=		sogo
-PORTVERSION=		5.12.13
-PORTREVISION=	1
+PORTVERSION=		5.12.14
+PORTREVISION=		1
 CATEGORIES=		www gnustep
 MASTER_SITES=		https://packages.sogo.nu/sources/
 PKGNAMESUFFIX=		-${FLAVOR}
@@ -28,12 +28,13 @@ USE_GNUSTEP=		base build
 USE_LDCONFIG=		${GNUSTEP_LOCAL_LIBRARIES}/sogo
 USE_RC_SUBR=		sogod
 
-SHEBANG_FILES=		${WRKSRC}/SoObjects/SOGo/gen-saml2-exceptions.py
+SHEBANG_FILES=		${WRKSRC}/SoObjects/SOGo/gen-saml2-exceptions.py \
+			${WRKSRC}/Scripts/sogo-backup.sh
 
 CONFIGURE_ARGS+=	--disable-debug --disable-strip
 
-mysql_CONFLICTS_INSTALL=        sogo2 ${PORTNAME}-pgsql ${PORTNAME}-pgsqlactivesync ${PORTNAME}-mysqlactivesync
-pgsql_CONFLICTS_INSTALL=        sogo2 ${PORTNAME}-mysql ${PORTNAME}-mysqlactivesync ${PORTNAME}-pgsqlactivesync
+mysql_CONFLICTS_INSTALL=	sogo2 ${PORTNAME}-pgsql ${PORTNAME}-pgsqlactivesync ${PORTNAME}-mysqlactivesync
+pgsql_CONFLICTS_INSTALL=	sogo2 ${PORTNAME}-mysql ${PORTNAME}-mysqlactivesync ${PORTNAME}-pgsqlactivesync
 mysqlactivesync_CONFLICTS_INSTALL=sogo2 ${PORTNAME}-mysql ${PORTNAME}-pgsql ${PORTNAME}-pgsqlactivesync
 pgsqlactivesync_CONFLICTS_INSTALL=sogo2 ${PORTNAME}-mysql ${PORTNAME}-pgsql ${PORTNAME}-mysqlactivesync
 
@@ -41,8 +42,8 @@ OPTIONS_DEFAULT=	MEMCACHED MFA SAML2
 OPTIONS_DEFINE=		ACTIVESYNC MEMCACHED MFA SAML2
 OPTIONS_SUB=		yes
 OPTIONS_SINGLE_DATABASE=MYSQL PGSQL
-OPTIONS_SINGLE=         DATABASE
-DATABASE_DESC=          Database support
+OPTIONS_SINGLE=		DATABASE
+DATABASE_DESC=		Database support
 
 ACTIVESYNC_DESC=	Enable support for ActiveSync protocol
 MEMCACHED_DESC=		Install memcached

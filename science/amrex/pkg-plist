@@ -150,6 +150,7 @@ include/AMReX_Extrapolater.H
 include/AMReX_FACopyDescriptor.H
 include/AMReX_FArrayBox.H
 include/AMReX_FBI.H
+include/AMReX_FBUnpackOnArrival.H
 include/AMReX_FEIntegrator.H
 include/AMReX_FPC.H
 include/AMReX_FabArray.H
@@ -247,6 +248,7 @@ include/AMReX_MFIter.H
 include/AMReX_MFParallelFor.H
 include/AMReX_MFParallelForC.H
 include/AMReX_MFParallelForG.H
+%%LINEAR_SOLVERS%%include/AMReX_MLABecLap_2D_K.H
 %%LINEAR_SOLVERS%%include/AMReX_MLABecLap_3D_K.H
 %%LINEAR_SOLVERS%%include/AMReX_MLABecLap_K.H
 %%LINEAR_SOLVERS%%include/AMReX_MLABecLaplacian.H

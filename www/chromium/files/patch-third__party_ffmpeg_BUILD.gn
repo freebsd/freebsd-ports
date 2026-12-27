@@ -1,6 +1,6 @@
---- third_party/ffmpeg/BUILD.gn.orig	2026-09-25 15:26:43 UTC
+--- third_party/ffmpeg/BUILD.gn.orig	2026-12-22 13:31:19 UTC
 +++ third_party/ffmpeg/BUILD.gn
-@@ -389,7 +389,6 @@ target(link_target_type, "ffmpeg_internal") {
+@@ -399,7 +399,6 @@ target(link_target_type, "ffmpeg_internal") {
        libs += [
          "m",
          "z",

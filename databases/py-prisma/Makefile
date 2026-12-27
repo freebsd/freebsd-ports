@@ -8,7 +8,7 @@ MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Type-safe database access for Python
 WWW=		https://github.com/RobertCraigie/prisma-client-py
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}httpx>=0.19.0:www/py-httpx@${PY_FLAVOR} \

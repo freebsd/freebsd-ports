@@ -11,9 +11,7 @@ WWW=		https://metacpan.org/release/MooseX-Types-Stringlike
 
 LICENSE=	APACHE20
 
-RUN_DEPENDS=	\
-	p5-MooseX-Types>0:devel/p5-MooseX-Types
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-MooseX-Types>0:devel/p5-MooseX-Types
 
 USES=		perl5
 USE_PERL5=	configure

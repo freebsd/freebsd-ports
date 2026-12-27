@@ -496,7 +496,9 @@ share/applications/cudatext.desktop
 %%DATADIR%%/py/cuda_project_man/libs/send2trash/win/__init__.py
 %%DATADIR%%/py/cuda_project_man/libs/send2trash/win/legacy.py
 %%DATADIR%%/py/cuda_project_man/libs/send2trash/win/modern.py
+%%DATADIR%%/py/cuda_project_man/projman_autorefresh.py
 %%DATADIR%%/py/cuda_project_man/projman_backup.py
+%%DATADIR%%/py/cuda_project_man/projman_dirwatch.py
 %%DATADIR%%/py/cuda_project_man/projman_dlg.py
 %%DATADIR%%/py/cuda_project_man/projman_glob.py
 %%DATADIR%%/py/cuda_project_man/projman_os_sort.py
@@ -551,6 +553,17 @@ share/applications/cudatext.desktop
 %%DATADIR%%/py/cuda_testing_dlg_proc/testing_doc1/pic/nature1.jpg
 %%DATADIR%%/py/cuda_testing_dlg_proc/testing_doc2/nature2.jpg
 %%DATADIR%%/py/cuda_testing_dlg_proc/testing_doc2/test2.md
+%%DATADIR%%/py/cuda_testing_dlg_proc_2/__init__.py
+%%DATADIR%%/py/cuda_testing_dlg_proc_2/dlg_aio_blocks_native.py
+%%DATADIR%%/py/cuda_testing_dlg_proc_2/dlg_aio_blocks_theme.py
+%%DATADIR%%/py/cuda_testing_dlg_proc_2/dlg_all_in_one.py
+%%DATADIR%%/py/cuda_testing_dlg_proc_2/install.inf
+%%DATADIR%%/py/cuda_testing_dlg_proc_2/repro_labels.py
+%%DATADIR%%/py/cuda_testing_dlg_proc_2/testcall.py
+%%DATADIR%%/py/cuda_testing_dlg_proc_2/testing_doc1/markdown+html.md
+%%DATADIR%%/py/cuda_testing_dlg_proc_2/testing_doc1/pic/nature1.jpg
+%%DATADIR%%/py/cuda_testing_dlg_proc_2/testing_doc2/nature2.jpg
+%%DATADIR%%/py/cuda_testing_dlg_proc_2/testing_doc2/test2.md
 %%DATADIR%%/py/cuda_testing_finder_proc/__init__.py
 %%DATADIR%%/py/cuda_testing_finder_proc/install.inf
 %%DATADIR%%/py/cuda_testing_gaps/__init__.py

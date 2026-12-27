@@ -1,5 +1,6 @@
 PORTNAME=	ripgrep
 DISTVERSION=	16.0.0
+PORTREVISION=	1
 CATEGORIES=	textproc
 
 MAINTAINER=	petteri.valkonen@iki.fi

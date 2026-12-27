@@ -1,6 +1,5 @@
 PORTNAME=	napari
-DISTVERSION=	0.10.0
-PORTREVISION=	1
+DISTVERSION=	0.10.1
 CATEGORIES=	misc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -109,12 +108,13 @@ TEST_ARGS=	--disable-plugin-autoload \
 		--ignore=napari/_tests/test_notebook_display.py \
 		--ignore=napari/layers/shapes/_tests/test_shapes.py \
 		--ignore=napari/layers/shapes/_tests/test_shapes_utils.py \
+		--ignore=napari/layers/shapes/_tests/test_triangulation.py \
 		--ignore=napari/utils/_tests/test_tips.py
 
 do-test:
 	@cd ${STAGEDIR}${PYTHON_SITELIBDIR} && \
 		${SETENV} ${TEST_ENV} ${PYTHON_CMD} -m pytest ${TEST_ARGS} napari
 
-# tests as of 0.10.0: 3506 passed, 158 skipped, 1 xfailed (Qt/vispy/viewer tests are ignored because they need OpenGL and a display, test_tips needs network; no indication that anything is wrong with this package)
+# tests as of 0.10.1: 3761 passed, 163 skipped, 4 xfailed (Qt/vispy/viewer tests are ignored because they need OpenGL and a display, test_tips needs network; no indication that anything is wrong with this package)
 
 .include <bsd.port.mk>

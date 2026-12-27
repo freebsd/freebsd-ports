@@ -1,5 +1,6 @@
 PORTNAME=	corkscrew
 PORTVERSION=	3.1
+PORTREVISION=	1
 CATEGORIES=	net
 MASTER_SITES=	https://github.com/patpadgett/corkscrew/releases/download/${PORTVERSION}/
 
@@ -7,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	HTTP tunnelling utility for SSH
 WWW=		https://github.com/patpadgett/corkscrew
 
-LICENSE=	GPLv2
+LICENSE=	MIT
 
 GNU_CONFIGURE=	yes
 

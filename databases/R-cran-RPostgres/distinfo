@@ -1,3 +1,3 @@
-TIMESTAMP = 1740355200
-SHA256 (RPostgres_1.4.10.tar.gz) = f73424438dbab7eb94e75b0732d62e7d25dd52040cac99b07b9c71f0a1fd03e9
-SIZE (RPostgres_1.4.10.tar.gz) = 1471625
+TIMESTAMP = 1796568187
+SHA256 (RPostgres_1.5.0.tar.gz) = c2bd0c6155fb7ec07ebcaf09ad2d59e9b74dfcc5ddb84760cb6941d208b32fdf
+SIZE (RPostgres_1.5.0.tar.gz) = 1502054

@@ -1,0 +1,20 @@
+-- Don't build the command-line player in this port: on FreeBSD JUCE is
+-- compiled without ALSA/JACK audio device backends, so the CLI segfaults
+-- at startup when it tries to enumerate audio interfaces.  The LV2
+-- plugin is the intended runtime deliverable.
+
+--- src/surge-xt/CMakeLists.txt.orig	2024-12-16 10:36:00 UTC
++++ src/surge-xt/CMakeLists.txt
+@@ -252,7 +252,11 @@ target_include_directories(${PROJECT_NAME}
+   ${CMAKE_CURRENT_SOURCE_DIR}
+ )
+
+-add_subdirectory(cli)
++option(SURGE_BUILD_CLI "Build the standalone command-line player for Surge XT" ON)
++
++if(SURGE_BUILD_CLI)
++  add_subdirectory(cli)
++endif()
+
+ if(APPLE)
+   add_dependencies(${PROJECT_NAME}_Standalone ${PROJECT_NAME}-cli)

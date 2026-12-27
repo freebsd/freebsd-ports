@@ -1,5 +1,5 @@
 PORTNAME=	webmock
-PORTVERSION=	4.3.0
+PORTVERSION=	6.0.0
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 
@@ -12,7 +12,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	rubygem-addressable>=2.8.0:www/rubygem-addressable \
 		rubygem-crack>=0.4.6:devel/rubygem-crack \
-		rubygem-hashdiff>=0.4.0<2.0.0:devel/rubygem-hashdiff
+		rubygem-diff-lcs>=1.3<3:textproc/rubygem-diff-lcs \
+		rubygem-hashdiff>=0.4.0<3:devel/rubygem-hashdiff
 
 USES=		gem
 

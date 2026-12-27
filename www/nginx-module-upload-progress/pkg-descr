@@ -1,0 +1,6 @@
+The uploadprogress module tracks RFC 1867 POST uploads as they are passed
+to an upstream server and reports their progress over a web API, without
+inspecting the uploaded content itself.
+
+This port only installs the module sources.  The module itself is built
+by the nginx ports when their HTTP_UPLOAD_PROGRESS option is enabled.

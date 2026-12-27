@@ -23,6 +23,7 @@ lib/libpala.so.0.2.0
 %%QT_PLUGINDIR%%/palapelislicers/palapeli_jigsawslicer.so
 %%QT_PLUGINDIR%%/palapelislicers/palapeli_rectslicer.so
 share/applications/org.kde.palapeli.desktop
+share/config.kcfg/palapeli.kcfg
 share/icons/hicolor/128x128/apps/palapeli.png
 share/icons/hicolor/128x128/mimetypes/application-x-palapeli.png
 share/icons/hicolor/16x16/apps/palapeli.png

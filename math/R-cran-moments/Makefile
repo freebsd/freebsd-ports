@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Moments, Cumulants, Skewness, Kurtosis and Related Tests
 WWW=		https://cran.r-project.org/package=moments
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 
 USES=		cran
 

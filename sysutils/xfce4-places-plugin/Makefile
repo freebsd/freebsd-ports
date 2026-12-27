@@ -1,5 +1,5 @@
 PORTNAME=	xfce4-places-plugin
-PORTVERSION=	1.9.0
+PORTVERSION=	1.9.1
 CATEGORIES=	sysutils xfce
 MASTER_SITES=	XFCE/panel-plugins
 DIST_SUBDIR=	xfce4

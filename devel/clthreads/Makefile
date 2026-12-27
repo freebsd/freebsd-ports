@@ -1,6 +1,5 @@
 PORTNAME=	clthreads
-DISTVERSION=	2.4.2
-PORTREVISION=	1
+DISTVERSION=	2.4.4
 CATEGORIES=	devel
 MASTER_SITES=	https://kokkinizita.linuxaudio.org/linuxaudio/downloads/
 
@@ -11,10 +10,13 @@ WWW=		https://kokkinizita.linuxaudio.org/linuxaudio
 LICENSE=	LGPL21
 LICENSE_FILE=	${WRKSRC}/../COPYING
 
-USES=		tar:bz2
+USES=		tar:xz
 USE_LDCONFIG=	yes
 
+WRKSRC=		${WRKDIR}/${PORTNAME}
 WRKSRC_SUBDIR=	source
+
+ALL_TARGET=
 
 PLIST_FILES=	include/clthreads.h \
 		lib/libclthreads.so \

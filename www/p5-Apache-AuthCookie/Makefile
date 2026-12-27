@@ -12,13 +12,12 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	${APACHE_PKGNAMEPREFIX}mod_perl2>=1.39:www/mod_perl2 \
-		p5-Class-Load>=0.03:devel/p5-Class-Load \
-		p5-Hash-MultiValue>=0:devel/p5-Hash-MultiValue \
-		p5-HTTP-Body>=0:www/p5-HTTP-Body \
-		p5-URI>=1.36:net/p5-URI \
-		p5-WWW-Form-UrlEncoded>=0:www/p5-WWW-Form-UrlEncoded
+BUILD_RUN_DEPENDS=	${APACHE_PKGNAMEPREFIX}mod_perl2>=1.39:www/mod_perl2 \
+			p5-Class-Load>=0.03:devel/p5-Class-Load \
+			p5-Hash-MultiValue>=0:devel/p5-Hash-MultiValue \
+			p5-HTTP-Body>=0:www/p5-HTTP-Body \
+			p5-URI>=1.36:net/p5-URI \
+			p5-WWW-Form-UrlEncoded>=0:www/p5-WWW-Form-UrlEncoded
 
 USES=		apache perl5
 USE_PERL5=	configure

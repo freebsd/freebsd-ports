@@ -11,14 +11,13 @@ WWW=		https://metacpan.org/release/Tk-DKW
 
 LICENSE=	ARTPERL10
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Tk>=804:x11-toolkits/p5-Tk \
-		p5-Tk-Contrib>=0.07:x11-toolkits/p5-Tk-Contrib
+BUILD_RUN_DEPENDS=	p5-Tk-Contrib>=0.07:x11-toolkits/p5-Tk-Contrib \
+			p5-Tk>=804:x11-toolkits/p5-Tk
 
 USES=		perl5
 USE_PERL5=	configure
-DKW_MODULES=	CheckBox Columns ComboEntry CornerBox DockFrame IconCanvas\
-		Menustrip ProgressIndicator SplitFrame TabFrame TabbedForm\
+DKW_MODULES=	CheckBox Columns ComboEntry CornerBox DockFrame IconCanvas \
+		Menustrip ProgressIndicator SplitFrame TabFrame TabbedForm \
 		TableEdit
 
 post-extract:

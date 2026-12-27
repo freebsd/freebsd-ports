@@ -1,5 +1,6 @@
 PORTNAME=	lyrionmusicserver
 DISTVERSION=	9.1.1
+PORTREVISION=	1
 CATEGORIES=	audio
 
 MAINTAINER=	trueos@norwegianrockcat.com
@@ -83,7 +84,7 @@ OPTIONS_DEFINE=	APE FAAD FLAC LAME SOX TEST DOCS
 OPTIONS_DEFAULT=APE FAAD FLAC SOX TEST
 SOX_DESC=	Support OGG Vorbis input via SoX (SliMP3 and SB1)
 APE_RUN_DEPENDS=	mac:audio/mac
-FAAD_RUN_DEPENDS=	faad:audio/faad
+FAAD_RUN_DEPENDS=	faad:audio/faac
 FLAC_RUN_DEPENDS=	flac:audio/flac
 LAME_RUN_DEPENDS=	lame:audio/lame
 SOX_RUN_DEPENDS=	sox:audio/sox
@@ -93,6 +94,10 @@ DOCFILES=	Changelog*.html License*.txt
 CONFFILES=	convert.conf types.conf
 
 .include <bsd.port.pre.mk>
+
+.if ${PERL_LEVEL} >= 504400
+BROKEN=	some bundled perl modules missing
+.endif
 
 # ARCHNAME=$(shell ${PERL} -V:archname | ${awk} -F\' '{print $2}')
 .if ${ARCH} == "i386"

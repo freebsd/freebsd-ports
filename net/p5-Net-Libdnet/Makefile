@@ -10,9 +10,8 @@ WWW=		https://metacpan.org/release/Net-Libdnet
 
 LICENSE=	BSD3CLAUSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Gomor>=0:devel/p5-Class-Gomor
-LIB_DEPENDS=	libdnet.so:net/libdnet
+BUILD_RUN_DEPENDS=	p5-Class-Gomor>=0:devel/p5-Class-Gomor
+LIB_DEPENDS=		libdnet.so:net/libdnet
 
 USES=		perl5
 USE_PERL5=	configure

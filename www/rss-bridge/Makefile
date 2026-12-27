@@ -1,5 +1,5 @@
 PORTNAME=	rss-bridge
-DISTVERSION=	2025-08-05
+DISTVERSION=	2026-12-19
 PORTEPOCH=	1
 CATEGORIES=	www
 PKGNAMESUFFIX=	${PHP_PKGNAMESUFFIX}
@@ -38,6 +38,7 @@ do-install:
 	    -or -name UNLICENSE -or -name app.json -or -name composer.json \
 	    -or -name composer.lock -or -name docker-bake.hcl \
 	    -or -name docker-entrypoint.sh \
+	    -or -name phpstan.neon -or -name rector.php \
 	    -or -path ./bin -or -path ./bin/cache-clear \
 	    -or -path ./bin/cache-prune -or -path ./bin/test \
 	    -or -path ./config -or -path ./config/nginx.conf \

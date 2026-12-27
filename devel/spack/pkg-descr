@@ -1,0 +1,6 @@
+Spack is a flexible package manager that supports multiple versions,
+configurations, platforms, and compilers. It is designed for High Performance
+Computing (HPC) and supercomputing environments.
+
+Spack builds software from source with precise control over dependency graphs,
+compilers, and ABI variants, and integrates with site modules.

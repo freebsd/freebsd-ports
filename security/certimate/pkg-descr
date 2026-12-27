@@ -1,0 +1,8 @@
+Certimate requests SSL/TLS certificates from ACME certificate authorities
+such as Let's Encrypt, renews them before they expire and deploys them to
+servers, load balancers, CDNs and cloud services. Requesting, renewing and
+deploying are set up as workflows in a web interface, and the DNS-01
+challenge works with a long list of DNS providers.
+
+The providers for China Mobile eCloud are not included, because the SDK they
+need has no license.

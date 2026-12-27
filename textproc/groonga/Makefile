@@ -1,5 +1,5 @@
 PORTNAME=	groonga
-DISTVERSION=	16.1.8
+DISTVERSION=	16.2.0
 CATEGORIES=	textproc
 MASTER_SITES=	https://packages.groonga.org/source/groonga/
 
@@ -9,6 +9,9 @@ WWW=		https://groonga.org/
 
 LICENSE=	LGPL-2.1-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
+
+NOT_FOR_ARCHS=	i386
+NOT_FOR_ARCHS_REASON=	Not supported on 32-bits
 
 BUILD_DEPENDS=	${LOCALBASE}/include/rapidjson/document.h:devel/rapidjson
 LIB_DEPENDS=	liblz4.so:archivers/liblz4 \

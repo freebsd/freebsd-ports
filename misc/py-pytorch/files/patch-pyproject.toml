@@ -1,9 +1,9 @@
---- pyproject.toml.orig	2026-10-28 18:13:14 UTC
+--- pyproject.toml.orig	2026-12-17 17:13:06 UTC
 +++ pyproject.toml
-@@ -314,10 +314,8 @@ dev = [
+@@ -344,10 +344,8 @@ dev = [
      # after which this can be removed as it is already specified in the
      # [build-system] section
-     "scikit-build-core>=1.0",
+     "scikit-build-core>=1.1.1",
 -    "setuptools>=77.0.0,<82",  # 77.0 is the first release with PEP 639 license-files support
 +    "setuptools",  # 77.0 is the first release with PEP 639 license-files support
      "spin",
@@ -12,7 +12,7 @@
      "numpy",
      "packaging>=24.2",  # required by setuptools>=77 to validate PEP 639 license expressions
      "pyyaml",
-@@ -353,70 +351,6 @@ requires-python = ">=3.11"
+@@ -382,71 +380,6 @@ requires-python = ">=3.11"
  #   - Explicit license-files list; audit in test/test_license.py (issue #183434).
  #   - third_party/nccl/ is gitignored and populated only when USE_SYSTEM_NCCL=0;
  #     static-NCCL wheels therefore ship no NCCL license text.
@@ -21,7 +21,6 @@
 -    "LICENSE",
 -    "third_party/FP16/LICENSE",
 -    "third_party/FXdiv/LICENSE",
--    "third_party/NNPACK/LICENSE",
 -    "third_party/NVTX/LICENSE.txt",
 -    "third_party/VulkanMemoryAllocator/LICENSE.txt",
 -    "third_party/XNNPACK/LICENSE",
@@ -36,6 +35,7 @@
 -    "third_party/cudnn_frontend/LICENSE.txt",
 -    "third_party/cudnn_frontend/python/cudnn/moe_ep/_megamoe_backend/cutedsl_src/LICENSE.Apache-2.0",
 -    "third_party/cutlass/LICENSE.txt",
+-    "third_party/dynolog_headers/LICENSE",
 -    "third_party/fbgemm/LICENSE",
 -    "third_party/fbgemm/external/asmjit/LICENSE.md",
 -    "third_party/fbgemm/external/composable_kernel/LICENSE",
@@ -57,8 +57,6 @@
 -    "third_party/ideep/mkl-dnn/LICENSE",
 -    "third_party/ideep/mkl-dnn/third_party/ittnotify/LICENSE.BSD",
 -    "third_party/ideep/mkl-dnn/third_party/opencl/LICENSE",
--    "third_party/kineto/LICENSE",
--    "third_party/kineto/libkineto/third_party/dynolog_headers/LICENSE",
 -    "third_party/llvm-openmp/LICENSE.txt",
 -    "third_party/mimalloc/LICENSE",
 -    "third_party/miniz-3.0.2/LICENSE",
@@ -66,6 +64,8 @@
 -    "third_party/mslk/external/composable_kernel/LICENSE",
 -    "third_party/mslk/external/cutlass/LICENSE.txt",
 -    "third_party/mslk/mslk/attention/flash_attn/LICENSE",
+-    "third_party/nccl_ep/LICENSE.txt",
+-    "third_party/nccl_ep/ThirdPartyNotices.txt",
 -    "third_party/nlohmann/LICENSE.MIT",
 -    "third_party/onnx/LICENSE",
 -    "third_party/perfetto/LICENSE",
@@ -79,6 +79,7 @@
 -    "third_party/tensorpipe/third_party/libnop/LICENSE",
 -    "third_party/tensorpipe/third_party/libuv/LICENSE",
 -    "third_party/tensorpipe/third_party/libuv/LICENSE-extra",
+-    "torch/csrc/profiler/kineto/LICENSE",
 -]
  authors = [{ name = "PyTorch Team", email = "packages@pytorch.org" }]
  keywords = ["pytorch", "machine learning"]

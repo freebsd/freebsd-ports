@@ -1,5 +1,5 @@
 PORTNAME=	vinyl
-DISTVERSION=	9.1.0
+DISTVERSION=	9.1.1
 PORTREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	https://vinyl-cache.org/downloads/
@@ -38,17 +38,9 @@ CONFIGURE_ARGS=	--localstatedir=${PREFIX} --without-dot
 # Needed for clang 15 (#268814)
 CONFIGURE_ENV+=	ax_cv_check_cflags___Werror=no
 
-.if defined(NO_INET6) || defined(WITHOUT_INET6)
-BAD_TESTS=	r00832
-EXTRA_PATCHES=	${FILESDIR}/no-inet6.patch
-.endif
-
 OPTIONS_DEFINE=	DOCS
 
 post-patch:
-.if defined(BAD_TESTS)
-	${RM} ${BAD_TESTS:C|.+|${WRKSRC}/bin/vinyltest/tests/\0.vtc|}
-.endif
 	${REINPLACE_CMD} 's|^\(.*install_sh.*VINYL_STATE_DIR.*\)$$|\techo \1|' \
 		${WRKSRC}/Makefile.in
 

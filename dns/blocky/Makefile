@@ -1,6 +1,6 @@
 PORTNAME=	blocky
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.38.0
+DISTVERSION=	0.39.0
 CATEGORIES=	dns
 
 MAINTAINER=	daniel.engberg.lists@pyret.net

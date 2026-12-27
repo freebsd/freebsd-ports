@@ -13,10 +13,9 @@ WWW=		https://metacpan.org/release/RunApp
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-App-Control>=0:devel/p5-App-Control \
-		p5-Template-Toolkit>=0:www/p5-Template-Toolkit \
-		p5-YAML>=0:textproc/p5-YAML
+BUILD_RUN_DEPENDS=	p5-App-Control>=0:devel/p5-App-Control \
+			p5-Template-Toolkit>=0:www/p5-Template-Toolkit \
+			p5-YAML>=0:textproc/p5-YAML
 
 USES=		perl5
 USE_PERL5=	configure

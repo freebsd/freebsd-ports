@@ -1,14 +1,13 @@
 PORTNAME=	zaproxy
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.17.0
-PORTREVISION=	4
+DISTVERSION=	2.17.1
 CATEGORIES=	security java
 
 MAINTAINER=	acm@FreeBSD.org
 COMMENT=	The zed attack proxy
 WWW=		https://www.zaproxy.org/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 BUILD_DEPENDS=	gradle8:devel/gradle8
 

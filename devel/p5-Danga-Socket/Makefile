@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Danga-Socket
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Sys-Syscall>=0:devel/p5-Sys-Syscall
-TEST_DEPENDS=	p5-Test-TCP>=0:devel/p5-Test-TCP
+BUILD_RUN_DEPENDS=	p5-Sys-Syscall>=0:devel/p5-Sys-Syscall
+TEST_DEPENDS=		p5-Test-TCP>=0:devel/p5-Test-TCP
 
 USES=		perl5
 USE_PERL5=	configure

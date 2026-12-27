@@ -1,6 +1,7 @@
 PORTNAME=	phasar
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2610
+PORTREVISION=	1
 CATEGORIES=	devel science
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -18,6 +19,8 @@ LIB_DEPENDS=	libboost_graph.so:devel/boost-libs \
 		libzstd.so:archivers/zstd
 RUN_DEPENDS=	bash:shells/bash
 TEST_DEPENDS=	googletest>0:devel/googletest
+
+BROKEN=		Depends on removed devel/llvm16
 
 USES=		cmake:testing llvm:build,min=20,max=20,noexport localbase:ldflags python shebangfix sqlite compiler:c++20-lang
 USE_LDCONFIG=	yes

@@ -3,7 +3,7 @@ include/KPim6/IncidenceEditor/IncidenceEditor/GroupwareUiDelegate
 include/KPim6/IncidenceEditor/IncidenceEditor/IncidenceDefaults
 include/KPim6/IncidenceEditor/IncidenceEditor/IncidenceDialog
 include/KPim6/IncidenceEditor/IncidenceEditor/IncidenceDialogFactory
-include/KPim6/IncidenceEditor/IncidenceEditor/IncidenceEditor-Ng
+include/KPim6/IncidenceEditor/IncidenceEditor/IncidenceEditor
 include/KPim6/IncidenceEditor/IncidenceEditor/IncidenceEditorSettings
 include/KPim6/IncidenceEditor/IncidenceEditor/IndividualMailComponentFactory
 include/KPim6/IncidenceEditor/incidenceeditor/editoritemmanager.h
@@ -12,7 +12,7 @@ include/KPim6/IncidenceEditor/incidenceeditor/groupwareuidelegate.h
 include/KPim6/IncidenceEditor/incidenceeditor/incidencedefaults.h
 include/KPim6/IncidenceEditor/incidenceeditor/incidencedialog.h
 include/KPim6/IncidenceEditor/incidenceeditor/incidencedialogfactory.h
-include/KPim6/IncidenceEditor/incidenceeditor/incidenceeditor-ng.h
+include/KPim6/IncidenceEditor/incidenceeditor/incidenceeditor.h
 include/KPim6/IncidenceEditor/incidenceeditor/incidenceeditor_export.h
 include/KPim6/IncidenceEditor/incidenceeditor/incidenceeditorsettings.h
 include/KPim6/IncidenceEditor/incidenceeditor/individualmailcomponentfactory.h
@@ -22,8 +22,8 @@ lib/cmake/KPim6IncidenceEditor/KPim6IncidenceEditorConfigVersion.cmake
 lib/cmake/KPim6IncidenceEditor/KPim6IncidenceEditorTargets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/KPim6IncidenceEditor/KPim6IncidenceEditorTargets.cmake
 lib/libKPim6IncidenceEditor.so
-lib/libKPim6IncidenceEditor.so.6
 lib/libKPim6IncidenceEditor.so.%%KDE_PIM_SHLIB_VER%%
+lib/libKPim6IncidenceEditor.so.%%KDE_PIM_SHLIB_VERSION%%
 share/locale/ar/LC_MESSAGES/libincidenceeditors6.mo
 share/locale/ast/LC_MESSAGES/libincidenceeditors6.mo
 share/locale/bg/LC_MESSAGES/libincidenceeditors6.mo

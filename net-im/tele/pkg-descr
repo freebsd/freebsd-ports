@@ -1,0 +1,7 @@
+tele is a Telegram client for the terminal written in Go. It provides a
+keyboard-first TUI to browse chats, read and send messages and view
+media, a background daemon that keeps the account connected, and a
+CLI suitable for scripts and AI agents.
+
+It talks to Telegram directly through MTProto, with no TDLib or cgo
+dependency.

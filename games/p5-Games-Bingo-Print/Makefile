@@ -11,12 +11,11 @@ WWW=		https://metacpan.org/release/Games-Bingo-Print
 
 LICENSE=	ART10
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Games-Bingo>=0:games/p5-Games-Bingo \
-		p5-PDFLib>=0:print/p5-PDFLib
-TEST_DEPENDS=	p5-Test-Perl-Critic>=0:textproc/p5-Test-Perl-Critic \
-		p5-Test-Pod>=0:devel/p5-Test-Pod \
-		p5-Test-Pod-Coverage>=0:devel/p5-Test-Pod-Coverage
+BUILD_RUN_DEPENDS=	p5-Games-Bingo>=0:games/p5-Games-Bingo \
+			p5-PDFLib>=0:print/p5-PDFLib
+TEST_DEPENDS=		p5-Test-Perl-Critic>=0:textproc/p5-Test-Perl-Critic \
+			p5-Test-Pod-Coverage>=0:devel/p5-Test-Pod-Coverage \
+			p5-Test-Pod>=0:devel/p5-Test-Pod
 
 NO_ARCH=	yes
 USES=		perl5

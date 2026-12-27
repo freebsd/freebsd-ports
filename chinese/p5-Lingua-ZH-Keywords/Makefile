@@ -9,8 +9,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Chinese Keywords Extraction via Lingua::ZH::TaBE
 WWW=		https://metacpan.org/release/Lingua-ZH-Keywords
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Lingua-ZH-TaBE>=0:chinese/p5-Lingua-ZH-TaBE
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
+BUILD_RUN_DEPENDS=	p5-Lingua-ZH-TaBE>=0:chinese/p5-Lingua-ZH-TaBE
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,4 +1,5 @@
 PKGNAMEPREFIX=	ja-uim-
+PORTREVISION=	1
 
 COMMENT=	Mozc engine for uim
 

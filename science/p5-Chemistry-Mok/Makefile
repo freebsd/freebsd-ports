@@ -10,14 +10,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Molecular awk interpreter
 WWW=		https://metacpan.org/release/Chemistry-Mok
 
-BUILD_DEPENDS=	p5-Chemistry-Mol>=0:science/p5-Chemistry-Mol \
-		p5-Chemistry-File-SMILES>=0:science/p5-Chemistry-File-SMILES \
-		p5-Chemistry-Bond-Find>=0:science/p5-Chemistry-Bond-Find \
-		p5-Chemistry-Pattern>=0:science/p5-Chemistry-Pattern
-RUN_DEPENDS=	p5-Chemistry-Mol>=0:science/p5-Chemistry-Mol \
-		p5-Chemistry-File-SMILES>=0:science/p5-Chemistry-File-SMILES \
-		p5-Chemistry-Bond-Find>=0:science/p5-Chemistry-Bond-Find \
-		p5-Chemistry-Pattern>=0:science/p5-Chemistry-Pattern
+BUILD_RUN_DEPENDS=	p5-Chemistry-Bond-Find>=0:science/p5-Chemistry-Bond-Find \
+			p5-Chemistry-File-SMILES>=0:science/p5-Chemistry-File-SMILES \
+			p5-Chemistry-Mol>=0:science/p5-Chemistry-Mol \
+			p5-Chemistry-Pattern>=0:science/p5-Chemistry-Pattern
 
 USES=		perl5
 USE_PERL5=	configure

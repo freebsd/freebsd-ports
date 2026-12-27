@@ -6,7 +6,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Compute quality functions of 2 and 3-dimensional regions
 WWW=		https://github.com/sandialabs/verdict
 
-LICENSE=	MIT
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libgtest.so:devel/googletest

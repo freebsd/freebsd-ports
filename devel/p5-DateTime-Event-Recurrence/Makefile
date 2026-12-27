@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/DateTime-Event-Recurrence
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime>=0.27:devel/p5-DateTime \
-		p5-DateTime-Set>=0.3600:devel/p5-DateTime-Set
+BUILD_RUN_DEPENDS=	p5-DateTime-Set>=0.3600:devel/p5-DateTime-Set \
+			p5-DateTime>=0.27:devel/p5-DateTime
 
 OPTIONS_DEFINE=	DOCS
 

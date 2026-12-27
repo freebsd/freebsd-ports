@@ -2,5 +2,14 @@ A set of utilities to process FCODE, OpenFirmware's byte code. This
 includes:
 
 - the tokenizer toke,
-- the detokenizer detok,
-- and a PCI rom header utility.
+- the detokenizer detok, which can also decompile FCode into Forth
+  source that toke turns back into the same bytes,
+- romheaders, which prints the headers of PCI option ROMs (x86, Open
+  Firmware and EFI images) and extracts their FCode,
+- macrom, which lists and unpacks the boot ROM of a PowerPC Mac,
+- the scripts dump-pci-rom and dump-mac-rom, which take such ROMs apart
+  into images, listings and Forth source.
+
+The Local Values support files for toke are installed in
+share/fcode-utils/localvalues, pass that directory to toke with -I
+(and -I. to keep searching the current directory).

@@ -13,9 +13,8 @@ WWW=		https://metacpan.org/release/Dancer-Template-Xslate
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Dancer>0:www/p5-Dancer \
-		p5-Text-Xslate>0:textproc/p5-Text-Xslate
+BUILD_RUN_DEPENDS=	p5-Dancer>0:www/p5-Dancer \
+			p5-Text-Xslate>0:textproc/p5-Text-Xslate
 
 USES=		perl5
 USE_PERL5=	modbuild

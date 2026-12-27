@@ -1,5 +1,5 @@
 PORTNAME=	compressed-tensors
-DISTVERSION=	0.20.1
+DISTVERSION=	0.21.0
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -27,7 +27,7 @@ USE_PYTHON=	pep517 autoplist pytest
 
 NO_ARCH=	yes
 
-# broken tests: need CUDA, network access (HuggingFace models) or newer transformers
+# broken tests: need CUDA, network access (HuggingFace models), gloo or newer transformers
 PYTEST_BROKEN_TESTS=	test_compress_decompress_embedding \
 			test_compress_decompress_module \
 			test_disk_load_context \
@@ -44,13 +44,17 @@ PYTEST_BROKEN_TESTS=	test_compress_decompress_embedding \
 			test_multi_apply_quantization_config \
 			test_serialization \
 			test_serialize_config_tinyllama \
-			test_target_prioritization
+			test_target_prioritization \
+			test_compress_model \
+			test_decompress_model \
+			test_torchrun_cleans_up_process_group
 
-TEST_ARGS=	--disable-plugin-autoload
+MAKE_ENV=	LD_STATIC_TLS_EXTRA=4096 # see pkg-message in misc/py-pytorch
+TEST_ARGS=	--disable-plugin-autoload --ignore=test_examples # test_examples need datasets and network access
 TEST_ENV=	${MAKE_ENV} HF_HUB_OFFLINE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 TEST_WRKSRC=	${WRKSRC}/tests
 
 # tests require accelerators for some cases, see https://github.com/vllm-project/compressed-tensors/issues/939
-# tests as of 0.20.1: 1040 passed, 424 skipped, 129 deselected, 8 warnings in 52.88s
+# tests as of 0.21.0: 1288 passed, 413 skipped, 163 deselected, 9 warnings in 104.75s
 
 .include <bsd.port.mk>

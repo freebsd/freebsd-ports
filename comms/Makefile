@@ -27,6 +27,7 @@
     SUBDIR += cyclonedds
     SUBDIR += dcf77pi
     SUBDIR += deforaos-phone
+    SUBDIR += dfu-buddy
     SUBDIR += dfu-programmer
     SUBDIR += dfu-util
     SUBDIR += digiham
@@ -240,5 +241,6 @@
     SUBDIR += xnecview
     SUBDIR += yagiuda
     SUBDIR += yfklog
+    SUBDIR += zeenkovna
 
 .include <bsd.port.subdir.mk>

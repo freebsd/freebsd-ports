@@ -10,7 +10,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Sphinx extension for rendering of Jupyter interactive widgets
 WWW=		https://jupyter-sphinx.readthedocs.io/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}sphinx>=0:textproc/py-sphinx@${PY_FLAVOR} \

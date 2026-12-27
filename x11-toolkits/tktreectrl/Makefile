@@ -19,6 +19,8 @@ USE_XORG=	x11
 
 TCL_PKG=	treectrl${PORTVERSION}
 
+PORTSCOUT=	limit:^[0-9\.]*$$
+
 USE_GITHUB=	yes
 GH_ACCOUNT=	tcltk-depot
 

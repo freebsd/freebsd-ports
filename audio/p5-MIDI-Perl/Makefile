@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl5 module for handling MIDI files
 WWW=		https://metacpan.org/release/MIDI-Perl
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 USES=		perl5
@@ -18,7 +18,6 @@ NO_ARCH=	yes
 
 OPTIONS_DEFINE=	GD
 
-GD_BUILD_DEPENDS=	p5-GD>=0:graphics/p5-GD
-GD_RUN_DEPENDS=		p5-GD>=0:graphics/p5-GD
+GD_BUILD_RUN_DEPENDS=	p5-GD>=0:graphics/p5-GD
 
 .include <bsd.port.mk>

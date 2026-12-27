@@ -1,6 +1,5 @@
 PORTNAME=	calendarsupport
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
-PORTREVISION=	1
 CATEGORIES=	net kde kde-applications
 
 MAINTAINER=	kde@FreeBSD.org
@@ -15,7 +14,7 @@ USE_KDE=	calendarcore codecs guiaddons holidays i18n kio \
 		ktextaddons mime \
 		ecm:build
 # KDE PIM
-USE_KDE+=	akonadi akonadicalendar calendarutils \
+USE_KDE+=	akonadi akonadicalendar \
 		identitymanagement
 USE_QT=		base
 USE_LDCONFIG=	yes

@@ -1,6 +1,5 @@
 PORTNAME=	passlib
-PORTVERSION=	1.7.4
-PORTREVISION=	2
+PORTVERSION=	1.9.6
 CATEGORIES=	security python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -12,22 +11,12 @@ WWW=		https://passlib.readthedocs.io/
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatchling>=0:devel/py-hatchling@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}bcrypt>=0:security/py-bcrypt@${PY_FLAVOR}
-TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}nose>=1.1:devel/py-nose@${PY_FLAVOR}
 
-# Python 2.6,3.3-3.8
 USES=		python
-USE_PYTHON=	autoplist distutils
+USE_PYTHON=	autoplist pep517 pytest
 
 NO_ARCH=	yes
-
-# A number of (bcrypt) tests are failing due to:
-# AssertionError: sanity check failed: 'os_crypt' backend supports $2b$ but has wraparound bug
-# See:
-#   WRKSRC/passlib/handlers/bcrypt.py#306
-#   http://www.openwall.com/lists/oss-security/2012/01/02/4
-
-do-test:
-	@cd ${WRKSRC} && ${PYTHON_CMD} ${PYDISTUTILS_SETUP} test
 
 .include <bsd.port.mk>

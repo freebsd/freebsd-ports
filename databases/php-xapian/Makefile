@@ -1,5 +1,5 @@
 PORTNAME=	xapian
-PORTVERSION=	2.2.0
+PORTVERSION=	2.2.1
 DISTVERSIONPREFIX=	bindings-
 CATEGORIES=	databases
 MASTER_SITES=	https://oligarchy.co.uk/xapian/${PORTVERSION}/ \
@@ -40,8 +40,6 @@ INSTALL_TARGET=	install-strip
 USE_CXXSTD=	c++17
 
 PLIST_SUB=	PHP_EXT_DIR=${PHP_EXT_DIR}
-
-CONFLICTS_INSTALL=	xapian-bindings12
 
 PORTSCOUT=	limitw:1,even
 

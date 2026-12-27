@@ -9,14 +9,13 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Simple module for extract archives
 WWW=		https://metacpan.org/release/Archive-SimpleExtractor
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Archive-Rar>=2.02:archivers/p5-Archive-Rar \
-		p5-Archive-Zip>=1.30:archivers/p5-Archive-Zip
-TEST_DEPENDS=	p5-Test-Pod>=0:devel/p5-Test-Pod \
-		p5-Test-Pod-Coverage>=0:devel/p5-Test-Pod-Coverage
+BUILD_RUN_DEPENDS=	p5-Archive-Rar>=2.02:archivers/p5-Archive-Rar \
+			p5-Archive-Zip>=1.30:archivers/p5-Archive-Zip
+TEST_DEPENDS=		p5-Test-Pod-Coverage>=0:devel/p5-Test-Pod-Coverage \
+			p5-Test-Pod>=0:devel/p5-Test-Pod
 
 USES=		perl5
 USE_PERL5=	configure

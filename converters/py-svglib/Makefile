@@ -1,5 +1,5 @@
 PORTNAME=	svglib
-DISTVERSION=	2.5.0
+DISTVERSION=	2.6.0
 CATEGORIES=	converters python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -21,8 +21,10 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cssselect2>=0.2.0:textproc/py-cssselect2@${P
 USES=		cpe python
 USE_PYTHON=	autoplist concurrent pep517 pytest
 CPE_VENDOR=	svglib_project
+# test_image_formats_are_decoded[JPEG2000] requires OpenJPEG (deprecated)
+# in py-pillow.
 # test_font_family leads to assertion errors
-PYTEST_IGNORED_TESTS=	test_font_family
+PYTEST_IGNORED_TESTS=	test_image_formats_are_decoded[JPEG2000] test_font_family
 
 TEST_ENV=	PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 

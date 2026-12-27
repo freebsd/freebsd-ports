@@ -1,0 +1,10 @@
+%%PYTHON_SITELIBDIR%%/pymadness-2026.12.14.dist-info/METADATA
+%%PYTHON_SITELIBDIR%%/pymadness-2026.12.14.dist-info/RECORD
+%%PYTHON_SITELIBDIR%%/pymadness-2026.12.14.dist-info/WHEEL
+%%PYTHON_SITELIBDIR%%/pymadness/__init__.py
+%%PYTHON_SITELIBDIR%%/pymadness/__pycache__/__init__%%PYTHON_TAG%%.opt-1.pyc
+%%PYTHON_SITELIBDIR%%/pymadness/__pycache__/__init__%%PYTHON_TAG%%.pyc
+%%PYTHON_SITELIBDIR%%/pymadness/__pycache__/plotting%%PYTHON_TAG%%.opt-1.pyc
+%%PYTHON_SITELIBDIR%%/pymadness/__pycache__/plotting%%PYTHON_TAG%%.pyc
+%%PYTHON_SITELIBDIR%%/pymadness/_pymadness%%PYTHON_TAG%%.so
+%%PYTHON_SITELIBDIR%%/pymadness/plotting.py

@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Text-Extract-Word
 
 LICENSE=	ART20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-OLE-Storage_Lite>0:devel/p5-OLE-Storage_Lite
+BUILD_RUN_DEPENDS=	p5-OLE-Storage_Lite>0:devel/p5-OLE-Storage_Lite
 
 USES=		perl5
 USE_PERL5=	configure

@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Command-line utility for checking mp3 files for errors
 WWW=		https://checkmate.gissen.nl/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 GNU_CONFIGURE=			yes
 

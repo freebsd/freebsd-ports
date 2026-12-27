@@ -2,7 +2,7 @@ PORTNAME=	ca_root_nss
 DISTVERSION=	3.135
 CATEGORIES=	security
 MASTER_SITES=	MOZILLA/security/nss/releases/${DISTNAME:tu:C/[-.]/_/g}_RTM/src
-DISTNAME=	nss-${DISTVERSION}${NSS_SUFFIX}
+DISTNAME=	nss-${DISTVERSION}
 
 MAINTAINER=	ports-secteam@FreeBSD.org
 COMMENT=	Root certificate bundle from the Mozilla Project

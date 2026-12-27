@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/Authen-Simple-SMB
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Authen-Simple>=0:security/p5-Authen-Simple \
-		p5-Authen-Smb>=0:security/p5-Authen-Smb
+BUILD_RUN_DEPENDS=	p5-Authen-Simple>=0:security/p5-Authen-Simple \
+			p5-Authen-Smb>=0:security/p5-Authen-Smb
 
 USES=		perl5
 USE_PERL5=	modbuild

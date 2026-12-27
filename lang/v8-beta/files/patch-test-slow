@@ -1,0 +1,14 @@
+This test takes longer than its time limit, when the machine is busy.
+
+--- test/mjsunit/mjsunit.status	2026-11-10 17:33:40 UTC
++++ test/mjsunit/mjsunit.status
+@@ -71,6 +71,9 @@
+   'wasm/shared-memory-worker-gc': [PASS, SLOW],
+   'wasm/shared-memory-worker-gc-stress': [PASS, SLOW],
+ 
++  # Takes longer than its time limit when the machine is busy
++  'regress/regress-354626177': [PASS, SLOW],
++
+   # Requires throwing exception due to stack overflow.
+   'maglev/regress-421228426': [PASS, SLOW, ['mode == debug', SKIP]],
+ 

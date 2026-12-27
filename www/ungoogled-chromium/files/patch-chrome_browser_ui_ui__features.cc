@@ -1,6 +1,6 @@
---- chrome/browser/ui/ui_features.cc.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/ui/ui_features.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/ui_features.cc
-@@ -56,7 +56,7 @@ BASE_FEATURE(kInfoBarQueuedCountPill, base::FEATURE_DI
+@@ -90,7 +90,7 @@ BASE_FEATURE(kKeyboardLockHeldEscExitsTabFullscreen,
  BASE_FEATURE(kKeyboardLockHeldEscExitsTabFullscreen,
               base::FEATURE_ENABLED_BY_DEFAULT);
  
@@ -9,7 +9,7 @@
  // Gives browser windows of non-default profiles their own identity for the
  // desktop environment: the X11 WM_CLASS res_name and the Wayland app_id are set
  // to a per-profile desktop entry ID (e.g. "google-chrome-Profile_1"), so the
-@@ -166,7 +166,7 @@ bool ShouldUseActionsForBrowserCommands() {
+@@ -214,7 +214,7 @@ bool ShouldUseActionsForBrowserCommands() {
           base::FeatureList::IsEnabled(kAppMenuGlowUp);
  }
  
@@ -18,7 +18,7 @@
  BASE_FEATURE(kDseIntegrity, base::FEATURE_ENABLED_BY_DEFAULT);
  
  // Enables the dialog shown when user feedback is disabled.
-@@ -385,7 +385,7 @@ BASE_FEATURE(kTabsFromOtherDevicesSidePanelPinnedByDef
+@@ -429,7 +429,7 @@ BASE_FEATURE(kNonMilestoneUpdateToast, base::FEATURE_E
  
  BASE_FEATURE(kNonMilestoneUpdateToast, base::FEATURE_ENABLED_BY_DEFAULT);
  

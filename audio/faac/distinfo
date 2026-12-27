@@ -1,5 +1,3 @@
-TIMESTAMP = 1776584559
-SHA256 (knik0-faac-faac-1.50_GH0.tar.gz) = e6876cba00cbd786a7f984d9aaada4d5bcb08d2582100366c70f6164d5c89214
-SIZE (knik0-faac-faac-1.50_GH0.tar.gz) = 113590
-SHA256 (ecd5a10122a9ce698516bb587b6036efab0a787d.patch) = 48be7a6418b837a5bb715877ce25d65f0634f3bf60677d1e3f38564615118f5b
-SIZE (ecd5a10122a9ce698516bb587b6036efab0a787d.patch) = 594
+TIMESTAMP = 1798005149
+SHA256 (FreewareAdvancedAudio-faac-faac-3.1.1_GH0.tar.gz) = 606daf51a3ac15b2a269bc5be2a04cd72e214c2de3864bc5d7dcdc3976083005
+SIZE (FreewareAdvancedAudio-faac-faac-3.1.1_GH0.tar.gz) = 862030

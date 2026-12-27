@@ -1,5 +1,5 @@
 PORTNAME=	dbus
-DISTVERSION=	4.2
+DISTVERSION=	4.3
 CATEGORIES=	devel
 MASTER_SITES=	https://chiselapp.com/user/schelte/repository/dbus/uv/
 PKGNAMESUFFIX=	-tcl
@@ -10,8 +10,8 @@ WWW=		http://chiselapp.com/user/schelte/repository/dbus/home
 
 LICENSE=	ISCL
 
-LIB_DEPENDS=	libdbus-1.so:devel/dbus
 BUILD_DEPENDS=	dtplite:devel/tcllib
+LIB_DEPENDS=	libdbus-1.so:devel/dbus
 
 USES=		pkgconfig tcl:tea
 
@@ -32,6 +32,7 @@ PLIST_FILES=	lib/${TCL_PKG}/lib${TCL_PKG_LIB_PREFIX}${TCL_PKG}.so \
 post-patch:
 	${REINPLACE_CMD} \
 	    -e '/^INSTALL_PROGRAM/s|$$| -s|' \
+	    -e '/^TCLSH_ENV/s|^|#|' \
 	    ${WRKSRC}/Makefile.in
 
 do-test:

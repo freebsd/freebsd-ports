@@ -11,7 +11,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Hierarchical Data Format library (from NCSA) 1.8
 WWW=		https://www.hdfgroup.org/HDF5/
 
-LICENSE=	BSD4CLAUSE
+LICENSE=	HDF5
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 OPTIONS_DEFINE=	EXAMPLES FORTRAN SZIP

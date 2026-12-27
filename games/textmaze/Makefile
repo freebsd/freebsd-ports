@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Generates mazes on a text terminal and lets you traverse them
 WWW=		https://www.robobunny.com/projects/textmaze/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/gpl.txt
 
 RUN_DEPENDS=	p5-Curses>=0:devel/p5-Curses

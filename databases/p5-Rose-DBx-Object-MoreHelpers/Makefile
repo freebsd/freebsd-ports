@@ -12,8 +12,8 @@ WWW=		https://metacpan.org/release/Rose-DBx-Object-MoreHelpers
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	p5-Rose-DB-Object>=0.7730,1:databases/p5-Rose-DB-Object \
-		p5-Data-Dump>=1.06:devel/p5-Data-Dump
+RUN_DEPENDS=	p5-Data-Dump>=1.06:devel/p5-Data-Dump \
+		p5-Rose-DB-Object>=0.7730,1:databases/p5-Rose-DB-Object
 
 USES=		perl5
 USE_PERL5=	configure

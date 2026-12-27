@@ -1,5 +1,5 @@
-TIMESTAMP = 1791068337
-SHA256 (go/graphics_vhs/vhs-v0.12.1/v0.12.1.mod) = fbdbc04a7b90047ce46b7d927b37f287f6522fea374917cdc1c8817cb67f218f
-SIZE (go/graphics_vhs/vhs-v0.12.1/v0.12.1.mod) = 3299
-SHA256 (go/graphics_vhs/vhs-v0.12.1/v0.12.1.zip) = 32db712b1da38216bec77fda76da58f3021f2772b7f469a50b5fab188083e7b7
-SIZE (go/graphics_vhs/vhs-v0.12.1/v0.12.1.zip) = 230755
+TIMESTAMP = 1797284845
+SHA256 (go/graphics_vhs/vhs-v2.0.0/v2.0.0.mod) = 1089855b5e956cf7e2d97670d5eda7edc95a87be2284fce34cdf1bcfa7a6bb00
+SIZE (go/graphics_vhs/vhs-v2.0.0/v2.0.0.mod) = 3188
+SHA256 (go/graphics_vhs/vhs-v2.0.0/v2.0.0.zip) = ab31e09bcb1d56d366f023c6b89e8776a8eaf308b7a01556060bb2b8d15a7a58
+SIZE (go/graphics_vhs/vhs-v2.0.0/v2.0.0.zip) = 268675

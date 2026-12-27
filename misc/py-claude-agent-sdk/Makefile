@@ -1,5 +1,5 @@
 PORTNAME=	claude-agent-sdk
-DISTVERSION=	0.2.190
+DISTVERSION=	0.2.203
 CATEGORIES=	misc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -19,7 +19,7 @@ RUN_DEPENDS=	claude:misc/claude-code \
 		${PYTHON_PKGNAMEPREFIX}mcp>=1.23.0<3.0.0:misc/py-mcp@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}sniffio>=1.0.0:devel/py-sniffio@${PY_FLAVOR}
 
-USES=		cpe python:3.11+
+USES=		cpe python
 USE_PYTHON=	pep517 autoplist
 CPE_VENDOR=	anthropic
 CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}

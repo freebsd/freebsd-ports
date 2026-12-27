@@ -1,0 +1,27 @@
+-- Fix SWIG downcasting of factory return values on FreeBSD.
+--
+-- The swigfaiss shared object was built with hidden default symbol visibility.
+-- This caused C++ dynamic_cast across the _swigfaiss.so -> libfaiss.so boundary
+-- to fail for classes whose RTTI is emitted as a weak symbol in libfaiss.so
+-- (e.g. IndexIDMapTemplate<Index>, IndexNSGFlat).  As a result index_factory()
+-- and similar functions returned the base Index class instead of the derived
+-- subclass, breaking Python class wrappers and causing many test failures.
+-- Build the SWIG module with default visibility so the weak RTTI from
+-- libfaiss.so is properly resolved.
+--
+--- CMakeLists.txt.orig	2026-12-17 22:02:55 UTC
++++ CMakeLists.txt
+@@ -125,13 +125,6 @@ swig_add_library(swigfaiss
+   SOURCES swigfaiss.swig
+ )
+ 
+-if(TARGET swigfaiss AND NOT CMAKE_SYSTEM_NAME MATCHES "Darwin")
+-  set_target_properties(swigfaiss PROPERTIES
+-    CXX_VISIBILITY_PRESET hidden
+-    VISIBILITY_INLINES_HIDDEN ON
+-  )
+-endif()
+-
+ set_property(TARGET swigfaiss PROPERTY SWIG_COMPILE_OPTIONS -doxygen)
+ 
+ set_property(SOURCE swigfaiss_avx2.swig

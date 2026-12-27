@@ -1,6 +1,6 @@
 PORTNAME=	trompeloeil
 DISTVERSIONPREFIX=	v
-DISTVERSION=	49
+DISTVERSION=	50
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -19,6 +19,7 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	rollbear
 
 CMAKE_TESTING_ON=	TROMPELOEIL_BUILD_TESTS
+CXXFLAGS+=	-Wno-error # tests are compiled with -Weverything -Werror, which fails with new compilers, see https://github.com/rollbear/trompeloeil/issues/322
 CMAKE_TESTING_TARGET=	self_test thread_terror custom_recursive_mutex # see the README
 
 NO_BUILD=	yes
@@ -34,10 +35,12 @@ post-install:
 		${MV} docs/* . && \
 		${RMDIR} docs
 
-post-test: # run tests (tests fail to compile, see https://github.com/rollbear/trompeloeil/issues/322)
+post-test: # run tests
 .for exe in ${CMAKE_TESTING_TARGET}
 	${ECHO} "==> Running tests executable ${exe}"
 	@cd ${TEST_WRKSRC} && test/${exe}
 .endfor
+
+# tests as of 50: All tests passed (1368 assertions in 609 test cases)
 
 .include <bsd.port.mk>

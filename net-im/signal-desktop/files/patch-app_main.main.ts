@@ -1,6 +1,6 @@
 --- app/main.main.ts.orig	2023-10-19 19:29:53 UTC
 +++ app/main.main.ts
-@@ -623,7 +623,7 @@ if (OS.isWindows()) {
+@@ -641,7 +641,7 @@ if (OS.isWindows()) {
  
  if (OS.isWindows()) {
    windowIcon = join(rootDir, 'build', 'icons', 'win', 'icon.ico');
@@ -9,7 +9,7 @@
    windowIcon = join(rootDir, 'images', 'signal-logo-desktop-linux.png');
  } else {
    windowIcon = join(rootDir, 'build', 'icons', 'png', '512x512.png');
-@@ -1013,7 +1013,7 @@ async function createWindow() {
+@@ -1049,7 +1049,7 @@ async function createWindow() {
      }
    };
  
@@ -18,7 +18,16 @@
      mainWindow.webContents.once('did-finish-load', async () => {
        log.info('main window webContents did-finish-load');
        drop(maybeShowMainWindow());
-@@ -1627,13 +1627,14 @@ function getSQLKey(): string {
+@@ -1259,7 +1259,7 @@ async function readyForUpdates() {
+     );
+     await updater.start({
+       canRunSilently: async () => {
+-        const canRestartInTray = OS.isLinux()
++        const canRestartInTray = (OS.isLinux() || OS.isFreeBSD()) 
+           ? (await systemTraySettingCache.get()) ===
+             SystemTraySetting.MinimizeToAndStartInSystemTray
+           : true;
+@@ -1783,24 +1783,25 @@ function getSQLKey(): string {
  function getSQLKey(): string {
    let update = false;
    const isLinux = OS.isLinux();
@@ -34,13 +43,11 @@
 +  const safeStorageBackend: string | undefined = (isLinux || isFreeBSD)
      ? safeStorage.getSelectedStorageBackend()
      : undefined;
-   const isEncryptionAvailable =
-@@ -1643,12 +1644,12 @@ function getSQLKey(): string {
-       (!process.env.GENERATE_PRELOAD_CACHE &&
-         !isTestEnvironment(getEnvironment()))) &&
-     safeStorage.isEncryptionAvailable() &&
--    (!isLinux || safeStorageBackend !== 'basic_text');
-+    (!(isLinux || isFreeBSD) || safeStorageBackend !== 'basic_text');
+   const isEncryptionAvailable = checkIsEncryptionAvailable(
+-    isLinux,
++    isLinux || isFreeBSD,
+     safeStorageBackend
+   );
  
    // On Linux the backend can change based on desktop environment and command line flags.
    // If the backend changes we won't be able to decrypt the key.
@@ -50,7 +57,7 @@
      typeof previousBackend === 'string' &&
      previousBackend !== safeStorageBackend
    ) {
-@@ -1688,7 +1689,7 @@ function getSQLKey(): string {
+@@ -1840,7 +1841,7 @@ function getSQLKey(): string {
        }
      }
  
@@ -59,7 +66,7 @@
        log.info(`getSQLKey: saving safeStorageBackend: ${safeStorageBackend}`);
        userConfig.set('safeStorageBackend', safeStorageBackend);
      }
-@@ -1724,7 +1725,7 @@ function getSQLKey(): string {
+@@ -1876,7 +1877,7 @@ function getSQLKey(): string {
        userConfig.set('key', undefined);
      }
  
@@ -68,7 +75,7 @@
        log.info(`getSQLKey: saving safeStorageBackend: ${safeStorageBackend}`);
        userConfig.set('safeStorageBackend', safeStorageBackend);
      }
-@@ -2669,7 +2670,7 @@ ipc.on('draw-attention', () => {
+@@ -2843,7 +2844,7 @@ ipc.on('draw-attention', () => {
      return;
    }
  

@@ -1,0 +1,28 @@
+Experimenter for Iterative Optimization Heuristics (IOHs), built in C++.
+
+IOHexperimenter provides:
+- A framework to ease the benchmarking of any iterative optimization heuristic.
+- Pseudo-Boolean Optimization (PBO) problem set (25 pseudo-Boolean problems).
+- Integration of the well-known Black-box Optimization Benchmarking (BBOB)
+  problem set (24 continuous problems).
+- W-model problem sets constructed on OneMax and LeadingOnes.
+- Integration of the Tree Decomposition (TD) Mk Landscapes problems.
+- Submodular optimization problems, as seen in the GECCO '22 workshop.
+- Several benchmark suites from the CEC conference.
+- Flexible interface for adding new suites and problems.
+- Advanced logging module that takes care of registering the data in a seamless
+  manner.
+- Data format is compatible with IOHanalyzer.
+- Dynamic BinVal functions.
+- Double funnel functions.
+
+Available Problem Suites:
+- BBOB (Single Objective Noiseless) (COCO)
+- SBOX-COST (COCO)
+- StarDiscrepancy
+- PBO
+- Submodular Graph Problems
+- CEC 2013 Special Session and Competition on Niching Methods for Multimodal
+  Function Optimization
+- CEC 2022 Special Session and Competition on Single Objective Bound Constrained
+  Numerical Optimization

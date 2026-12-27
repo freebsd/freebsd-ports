@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/XML-Elemental
 
 LICENSE=	ART10
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Task-Weaken>=1.02:devel/p5-Task-Weaken \
-		p5-XML-SAX>=0:textproc/p5-XML-SAX
+BUILD_RUN_DEPENDS=	p5-Task-Weaken>=1.02:devel/p5-Task-Weaken \
+			p5-XML-SAX>=0:textproc/p5-XML-SAX
 
 NO_ARCH=	yes
 USES=		perl5

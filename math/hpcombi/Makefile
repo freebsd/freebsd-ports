@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Fast combinatorics in C++ using SSE/AVX instruction sets
 WWW=		https://github.com/hivert/HPCombi
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 ONLY_FOR_ARCHS=		amd64
 ONLY_FOR_ARCHS_REASON=	uses AVX instruction set

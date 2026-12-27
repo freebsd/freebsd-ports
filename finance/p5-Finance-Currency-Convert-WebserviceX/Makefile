@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/Finance-Currency-Convert-WebserviceX
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-libwww>=0:www/p5-libwww \
-		p5-Module-Install>=0.65:devel/p5-Module-Install
+BUILD_RUN_DEPENDS=	p5-libwww>=0:www/p5-libwww \
+			p5-Module-Install>=0.65:devel/p5-Module-Install
 
 USES=		perl5
 USE_PERL5=	configure

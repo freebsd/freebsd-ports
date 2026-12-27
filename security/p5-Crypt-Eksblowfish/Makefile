@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/Crypt-Eksblowfish
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Mix>=0:devel/p5-Class-Mix
+BUILD_RUN_DEPENDS=	p5-Class-Mix>=0:devel/p5-Class-Mix
 
 USES=		perl5
 USE_PERL5=	modbuild

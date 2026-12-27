@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Dancer-Plugin-Auth-Extensible
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Crypt-SaltedHash>=0:security/p5-Crypt-SaltedHash \
-		p5-Dancer>=1.3118:www/p5-Dancer
+BUILD_RUN_DEPENDS=	p5-Crypt-SaltedHash>=0:security/p5-Crypt-SaltedHash \
+			p5-Dancer>=1.3118:www/p5-Dancer
 
 USES=		perl5
 USE_PERL5=	configure

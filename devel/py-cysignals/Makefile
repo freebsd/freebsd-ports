@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Interrupt and signal handling for Cython
 WWW=		https://pypi.org/project/cysignals/
 
-LICENSE=	LGPL3
+LICENSE=	LGPL-3.0-only
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}tomli>0:textproc/py-tomli@${PY_FLAVOR}	\
 		${PYTHON_PKGNAMEPREFIX}colorlog>0:devel/py-colorlog@${PY_FLAVOR}	\

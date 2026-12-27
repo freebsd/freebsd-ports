@@ -9,6 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Parse a CDDB/freedb data file
 WWW=		https://metacpan.org/release/CDDB-File
 
+LICENSE=	GPL-2.0-or-later
+
 USES=		perl5
 USE_PERL5=	configure
 

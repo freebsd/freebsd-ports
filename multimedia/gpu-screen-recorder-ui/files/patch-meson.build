@@ -1,0 +1,29 @@
+--- meson.build.orig	2026-12-22 20:24:14 UTC
++++ meson.build
+@@ -167,7 +167,8 @@ executable(
+         'tools/gsr-global-hotkeys/twin_keyboard.c'
+     ],
+     c_args : '-fstack-protector-all',
+-    install : true
++    install : true,
++    dependencies : [dependency('threads')],
+ )
+ 
+ executable(
+@@ -186,6 +187,8 @@ executable(
+     install : true
+ )
+ 
++# gsr-game-tracker needs the Linux-only netlink/cn_proc connector
++if host_machine.system() != 'freebsd'
+ executable(
+     'gsr-game-tracker',
+     [
+@@ -195,6 +198,7 @@ executable(
+     ],
+     install : true
+ )
++endif
+ 
+ cc = meson.get_compiler('c')
+ 

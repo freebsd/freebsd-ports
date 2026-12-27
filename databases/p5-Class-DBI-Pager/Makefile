@@ -9,11 +9,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Pager utility for Class::DBI
 WWW=		https://metacpan.org/release/Class-DBI-Pager
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-DBI>=0:databases/p5-Class-DBI \
-		p5-Exporter-Lite>=0:devel/p5-Exporter-Lite \
-		p5-Data-Page>=0:databases/p5-Data-Page \
-		p5-Clone>=0:devel/p5-Clone
+BUILD_RUN_DEPENDS=	p5-Class-DBI>=0:databases/p5-Class-DBI \
+			p5-Clone>=0:devel/p5-Clone \
+			p5-Data-Page>=0:databases/p5-Data-Page \
+			p5-Exporter-Lite>=0:devel/p5-Exporter-Lite
 
 USES=		perl5
 USE_PERL5=	configure

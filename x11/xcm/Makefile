@@ -9,9 +9,6 @@ COMMENT=	X Color Management tools
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/docs/COPYING
 
-DEPRECATED=	Depends on expiring graphics/oyranos
-EXPIRATION_DATE=2027-01-01
-
 LIB_DEPENDS=	libXcm.so:x11/libXcm \
 		libOyranos.so:graphics/oyranos
 

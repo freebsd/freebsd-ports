@@ -1,6 +1,6 @@
---- wayland/Makefile.am.orig	2026-10-10 17:21:59 UTC
+--- wayland/Makefile.am.orig	2026-12-06 10:50:05 UTC
 +++ wayland/Makefile.am
-@@ -26,8 +26,8 @@ uim_wayland_CFLAGS = @WAYLAND_CFLAGS@ -Wall
+@@ -34,8 +34,8 @@ uim_wayland_CFLAGS = @WAYLAND_CFLAGS@ -Wall
  nodist_uim_wayland_SOURCES = $(PROTOCOL_SOURCES)
  uim_wayland_CPPFLAGS = $(AM_CPPFLAGS)
  uim_wayland_CFLAGS = @WAYLAND_CFLAGS@ -Wall
@@ -10,4 +10,4 @@
 +		    -luim \
  		    @WAYLAND_LIBS@
  
- # Client code for zwp_input_method_v1 generated from wayland-protocols.
+ # Client code generated from the protocol descriptions.

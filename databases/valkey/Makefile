@@ -1,5 +1,5 @@
 PORTNAME=	valkey
-DISTVERSION=	9.2.1
+DISTVERSION=	9.2.2
 CATEGORIES=	databases
 
 MAINTAINER=	bofh@FreeBSD.org

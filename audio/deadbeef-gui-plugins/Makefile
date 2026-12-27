@@ -1,6 +1,6 @@
 PORTNAME=	deadbeef
 PORTVERSION=	0.7.2
-CATEGORIES=	audio misc
+CATEGORIES=	audio
 MASTER_SITES=	SF/${PORTNAME}/Archive
 PKGNAMESUFFIX=	-${FLAVOR}-gui-plugins
 
@@ -16,7 +16,7 @@ RUN_DEPENDS=	${PORTNAME}:${CATEGORIES:[1]}/${PORTNAME}
 
 USES=		gettext-tools gmake gnome libtool pkgconfig tar:bzip2
 GNU_CONFIGURE=	yes
-CONFIGURE_ARGS=	${_DISABLE_UNNEEDED_PLUGINS:sh}
+CONFIGURE_ARGS=	${_DISABLE_NONGUI_PLUGINS:sh}
 USE_GNOME=	intltool
 INSTALL_TARGET=	install-strip
 
@@ -41,7 +41,7 @@ post-patch:
 
 _FILTER_OUT_ENTRIES=	abstract-socket converter gtk pltbrowser \
 			portable shellexecui staticlink
-_DISABLE_UNNEEDED_PLUGINS=	${SED} -n "/^enable_nullout/,/^'/ { \
+_DISABLE_NONGUI_PLUGINS=	${SED} -n "/^enable_nullout/,/^'/ { \
 	s,^en,--dis,; s,_,-,g p; }" ${WRKSRC}/configure | \
 	${EGREP} -v '${_FILTER_OUT_ENTRIES:ts|}'
 

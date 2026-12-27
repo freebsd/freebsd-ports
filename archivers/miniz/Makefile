@@ -1,8 +1,9 @@
 PORTNAME=	miniz
 DISTVERSION=	3.1.2
+PORTREVISION=	1
 CATEGORIES=	archivers
 
-MAINTAINER=	hiroo.ono+freebsd@gmail.com
+MAINTAINER=	hiroo@FreeBSD.org
 COMMENT=	Single C source file zlib-replacement library
 WWW=		https://github.com/richgel999/miniz/
 

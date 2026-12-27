@@ -1,5 +1,5 @@
 PORTNAME=	rack-mini-profiler
-PORTVERSION=	5.0.0
+PORTVERSION=	5.0.2
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -10,7 +10,7 @@ WWW=		https://miniprofiler.com/ \
 
 LICENSE=	MIT
 
-RUN_DEPENDS=	rubygem-rack>=1.2.0,3:www/rubygem-rack
+RUN_DEPENDS=	rubygem-rack>=2.1.0,3:www/rubygem-rack
 
 USES=		cpe gem
 

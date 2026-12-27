@@ -1,6 +1,6 @@
---- ui/base/clipboard/clipboard_non_backed.cc.orig	2026-11-11 14:44:17 UTC
+--- ui/base/clipboard/clipboard_non_backed.cc.orig	2026-12-22 13:31:19 UTC
 +++ ui/base/clipboard/clipboard_non_backed.cc
-@@ -472,7 +472,7 @@ ClipboardNonBacked::ClipboardNonBacked() {
+@@ -474,7 +474,7 @@ ClipboardNonBacked::ClipboardNonBacked() {
    // so create internal clipboards for platform supported clipboard buffers.
    constexpr ClipboardBuffer kClipboardBuffers[] = {
        ClipboardBuffer::kCopyPaste,

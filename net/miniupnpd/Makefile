@@ -1,6 +1,5 @@
 PORTNAME=	miniupnpd
-DISTVERSION=	2.3.11
-PORTREVISION=	1
+DISTVERSION=	2.3.12
 PORTEPOCH=	1
 CATEGORIES=	net
 MASTER_SITES=	http://miniupnp.free.fr/files/ \
@@ -14,7 +13,7 @@ LICENSE=	BSD3CLAUSE
 
 LIB_DEPENDS=	libpfctl.so:net/libpfctl
 
-USES=		cpe localbase:ldflags ssl
+USES=		cpe localbase:ldflags
 CPE_VENDOR=	miniupnp_project
 
 USE_RC_SUBR=	${PORTNAME}
@@ -25,8 +24,7 @@ CONFIGURE_ARGS=	--firewall=pf --libpfctl
 
 MAKE_JOBS_UNSAFE=	yes
 
-CFLAGS+=	-I${OPENSSLINC}
-LDFLAGS+=	-L${OPENSSLLIB} -lpfctl
+LDFLAGS+=	-lpfctl
 
 PLIST_FILES=	etc/miniupnpd.conf.sample \
 		share/man/man8/miniupnpd.8.gz \
@@ -46,8 +44,7 @@ UPNP_IGDV2_CONFIGURE_ON=	--igd2
 UPNP_STRICT_CONFIGURE_ON=	--strict
 
 post-patch:
-	@${REINPLACE_CMD} -e 's|\(-lssl -lcrypto\)|$$(LDFLAGS) \1|g' \
-		-e 's|^INSTALLMANDIR.*|INSTALLMANDIR = ${PREFIX}/share/man|' \
+	@${REINPLACE_CMD} -e 's|^INSTALLMANDIR.*|INSTALLMANDIR = ${PREFIX}/share/man|' \
 		${WRKSRC}/Makefile.bsd
 
 .include <bsd.port.mk>

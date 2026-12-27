@@ -27,6 +27,7 @@ CPE_VENDOR=	pyjwt_project
 
 OPTIONS_DEFINE=	CRYPTO
 OPTIONS_DEFAULT=CRYPTO
+CRYPTO_DESC=	Cryptography support
 
 CRYPTO_USE=	PYTHON=cryptography
 

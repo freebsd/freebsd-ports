@@ -1,5 +1,5 @@
 PORTNAME=	pytest-check
-DISTVERSION=	3.0.3
+DISTVERSION=	3.2.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -26,9 +26,11 @@ TEST_ENV=	${MAKE_ENV} \
 		PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR} \
 		PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
 		PYTEST_PLUGINS=pytest_check.plugin
-# this test fails when pytest-run-parallel is installed (it is not skipped) but its plugin is not loaded due to disabled autoload
-TEST_ARGS=	--deselect tests/test_parallel_threads.py::test_check_failures_leak_across_parallel_threads
+# these tests fail when pytest-run-parallel/xdist are installed (they are not skipped) but their plugins are not loaded due to disabled autoload
+TEST_ARGS=	--deselect tests/test_parallel_threads.py::test_check_failures_leak_across_parallel_threads \
+		--deselect 'tests/test_assertion_colors.py::test_mixed_check_and_assert_keep_source_highlighting[2-yes]' \
+		--deselect 'tests/test_assertion_colors.py::test_mixed_check_and_assert_keep_source_highlighting[2-no]'
 
-# tests as of 3.0.3: 119 passed, 3 skipped, 1 deselected in 1.48s
+# tests as of 3.2.0: 170 passed, 3 skipped, 3 deselected
 
 .include <bsd.port.mk>

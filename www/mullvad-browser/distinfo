@@ -1,0 +1,11 @@
+TIMESTAMP = 1798312097
+SHA256 (src-firefox-mullvad-browser-153.9.0esr-16.0-1-build2.tar.xz) = 25ba99e936811043f864250e1131dc7d298d094d4b9d287eb714aa6d3440cecb
+SIZE (src-firefox-mullvad-browser-153.9.0esr-16.0-1-build2.tar.xz) = 791370400
+SHA256 (mullvad-browser-linux-x86_64-16.0.4.tar.xz) = d84c0439872b2e7bc021be9a6e8d5e486337eb84c4adddbc39309393687764ac
+SIZE (mullvad-browser-linux-x86_64-16.0.4.tar.xz) = 129627016
+SHA256 (mozilla-l10n-firefox-l10n-7098ff573b1c7bd1983e7fbb8ac33f18717a923f_GH0.tar.gz) = e914da295c4c0609e3a13d62a0d87d80c75d1ef4e145184e937ffd4ec16a2d57
+SIZE (mozilla-l10n-firefox-l10n-7098ff573b1c7bd1983e7fbb8ac33f18717a923f_GH0.tar.gz) = 96178438
+SHA256 (tpo-translation-4c39222497665d8cd25524a7339a8ac6e45a6161_GL0.tar.gz) = 6499380065fdc55d0f5c0cfaaba19a0e899bb7e945e5a716ac5cfe6f07dde625
+SIZE (tpo-translation-4c39222497665d8cd25524a7339a8ac6e45a6161_GL0.tar.gz) = 1146276
+SHA256 (tpo-translation-ce0d5f70fb363771eaa7b8c7eae3182cdea0b318_GL0.tar.gz) = 825e22270deeaab246e9168bac931b90c20ef480821fc4ca1565fd22aa74e09e
+SIZE (tpo-translation-ce0d5f70fb363771eaa7b8c7eae3182cdea0b318_GL0.tar.gz) = 31384

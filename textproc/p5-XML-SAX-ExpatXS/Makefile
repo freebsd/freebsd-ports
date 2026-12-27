@@ -9,13 +9,12 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	PerlSAX2 XS extension to Expat parser
 WWW=		https://metacpan.org/release/XML-SAX-ExpatXS
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-XML-SAX>=0:textproc/p5-XML-SAX
-LIB_DEPENDS=	libexpat.so:textproc/expat2
+BUILD_RUN_DEPENDS=	p5-XML-SAX>=0:textproc/p5-XML-SAX
+LIB_DEPENDS=		libexpat.so:textproc/expat2
 
 USES=		perl5
 USE_PERL5=	configure
-CONFIGURE_ARGS=	EXPATLIBPATH=${LOCALBASE}/lib \
-		EXPATINCPATH=${LOCALBASE}/include
+CONFIGURE_ARGS=	EXPATINCPATH=${LOCALBASE}/include \
+		EXPATLIBPATH=${LOCALBASE}/lib
 
 .include <bsd.port.mk>

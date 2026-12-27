@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Perl-Critic-Moose
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-namespace-autoclean>=0:devel/p5-namespace-autoclean \
-		p5-Perl-Critic>=0:textproc/p5-Perl-Critic
+BUILD_RUN_DEPENDS=	p5-namespace-autoclean>=0:devel/p5-namespace-autoclean \
+			p5-Perl-Critic>=0:textproc/p5-Perl-Critic
 
 USES=		perl5
 USE_PERL5=	configure

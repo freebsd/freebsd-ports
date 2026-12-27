@@ -1,6 +1,6 @@
 PORTNAME=	dsblogoutmgr
 PORTVERSION=	1.3.2
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	sysutils
 MASTER_SITES=	http://freeshell.de/~mk/download/
 
@@ -11,10 +11,10 @@ WWW=		https://freeshell.de/~mk/projects/dsblogoutmgr.html
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		compiler:c++11-lang gl qmake qt:5 tar:tgz
+USES=		compiler:c++17-lang gl qmake qt:6 tar:tgz
 
 USE_GL=		gl
-USE_QT=		buildtools:build core gui linguisttools:build widgets
+USE_QT=		base tools:build
 
 OPTIONS_DEFINE=	METALOCK
 
@@ -24,5 +24,9 @@ METALOCK_RUN_DEPENDS=	metalock:x11/metalock
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|man/man|share/man/man|' ${WRKSRC}/dsblogoutmgr.pro
+.for cpp in bgwin countdown delay mainwin timerwin
+	@${REINPLACE_CMD} -e '/#include <QDesktopWidget>/d' \
+		 ${WRKSRC}/src/${cpp}.cpp
+.endfor
 
 .include <bsd.port.mk>

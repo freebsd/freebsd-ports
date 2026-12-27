@@ -61,6 +61,7 @@
     SUBDIR += matterbridge
     SUBDIR += matterhorn
     SUBDIR += matterircd
+    SUBDIR += mautrix-signal
     SUBDIR += mautrix-whatsapp
     SUBDIR += mbpurple
     SUBDIR += mcabber
@@ -146,6 +147,7 @@
     SUBDIR += tdlib
     SUBDIR += tdlib-purple
     SUBDIR += teams
+    SUBDIR += tele
     SUBDIR += telegram-cli
     SUBDIR += telegram-desktop
     SUBDIR += telegramqml

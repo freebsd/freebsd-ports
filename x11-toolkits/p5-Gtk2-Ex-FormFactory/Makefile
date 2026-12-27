@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/Gtk2-Ex-FormFactory
 
 LICENSE=	GPLv2+
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Glib>=1.00:devel/p5-Glib \
-		p5-Gtk2>=1.060:x11-toolkits/p5-Gtk2 \
-		p5-Gtk2-Ex-Simple-List>=0:x11-toolkits/p5-Gtk2-Ex-Simple-List
+BUILD_RUN_DEPENDS=	p5-Glib>=1.00:devel/p5-Glib \
+			p5-Gtk2-Ex-Simple-List>=0:x11-toolkits/p5-Gtk2-Ex-Simple-List \
+			p5-Gtk2>=1.060:x11-toolkits/p5-Gtk2
 
 USES=		perl5
 USE_PERL5=	configure

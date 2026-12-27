@@ -1,4 +1,4 @@
---- content/browser/gpu/gpu_data_manager_impl_private.h.orig	2026-11-11 14:44:17 UTC
+--- content/browser/gpu/gpu_data_manager_impl_private.h.orig	2026-12-22 13:31:19 UTC
 +++ content/browser/gpu/gpu_data_manager_impl_private.h
 @@ -148,7 +148,7 @@ class CONTENT_EXPORT GpuDataManagerImplPrivate {
    void OnDisplayMetricsChanged(const display::Display& display,
@@ -9,7 +9,7 @@
    bool IsGpuMemoryBufferNV12Supported();
  #endif  // BUILDFLAG(IS_LINUX)
  
-@@ -310,7 +310,7 @@ class CONTENT_EXPORT GpuDataManagerImplPrivate {
+@@ -313,7 +313,7 @@ class CONTENT_EXPORT GpuDataManagerImplPrivate {
    bool application_is_visible_ = true;
  
    bool disable_gpu_compositing_ = false;

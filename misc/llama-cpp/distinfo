@@ -1,7 +1,7 @@
-TIMESTAMP = 1794016738
-SHA256 (llama-cpp-12181/dist.tar.gz) = 81d35456d45e17b5650fd8cc64d10f920e033e31cbbbc959eceeb0e47b6a3d4b
-SIZE (llama-cpp-12181/dist.tar.gz) = 3136013
-SHA256 (llama-cpp-12181/dist.tar.gz.sha256) = 7e22b6ed91fe0d97c59a1e12d46bf986f909138d335b3caffde871679a06d682
-SIZE (llama-cpp-12181/dist.tar.gz.sha256) = 78
-SHA256 (llama-cpp-12181/ggml-org-llama.cpp-b12181_GH0.tar.gz) = d776f0e93d9a7ee4f2c092e7d5ab4bc0b971a890dc0606c1f6d25f272b4bc25f
-SIZE (llama-cpp-12181/ggml-org-llama.cpp-b12181_GH0.tar.gz) = 39084948
+TIMESTAMP = 1797463417
+SHA256 (llama-cpp-13368/dist.tar.gz) = 6362dd4391467b2fa53f2bfa4a4784cf248aab5c0f3c4a5240d76bcf4c25873e
+SIZE (llama-cpp-13368/dist.tar.gz) = 2775135
+SHA256 (llama-cpp-13368/dist.tar.gz.sha256) = 3e249e62775f00d5abe58e986f08d3428e94c544f52c0e0625de7ed39a060262
+SIZE (llama-cpp-13368/dist.tar.gz.sha256) = 78
+SHA256 (llama-cpp-13368/ggml-org-llama.cpp-b13368_GH0.tar.gz) = 81e1232e7d10e175aeb1fcde4457c8f560475883c227639f18e7a7d995039f19
+SIZE (llama-cpp-13368/ggml-org-llama.cpp-b13368_GH0.tar.gz) = 41292200

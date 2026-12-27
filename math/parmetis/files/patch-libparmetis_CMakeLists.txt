@@ -1,0 +1,10 @@
+--- libparmetis/CMakeLists.txt.orig	2026-11-16 06:19:15 UTC
++++ libparmetis/CMakeLists.txt
+@@ -8,6 +8,7 @@ if(SHARED)
+ add_library(parmetis ${ParMETIS_LIBRARY_TYPE} ${parmetis_sources})
+ 
+ if(SHARED)
++  set_target_properties(parmetis PROPERTIES SOVERSION ${SHLIB_MAJOR})
+   target_link_libraries(parmetis metis GKlib)
+ endif()
+  

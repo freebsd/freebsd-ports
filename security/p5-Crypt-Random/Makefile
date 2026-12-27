@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/Crypt-Random
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Loader>=2.00:devel/p5-Class-Loader \
-		p5-Math-Pari>=2.001804:math/p5-Math-Pari \
-		p5-Statistics-ChiSquare>=1.0000:math/p5-Statistics-ChiSquare
+BUILD_RUN_DEPENDS=	p5-Class-Loader>=2.00:devel/p5-Class-Loader \
+			p5-Math-Pari>=2.001804:math/p5-Math-Pari \
+			p5-Statistics-ChiSquare>=1.0000:math/p5-Statistics-ChiSquare
 
 USES=		perl5
 USE_PERL5=	configure

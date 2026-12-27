@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/Net-Write
 LICENSE=	ART10
 LICENSE_FILE=	${WRKSRC}/LICENSE.Artistic
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Gomor>=1.00:devel/p5-Class-Gomor \
-		p5-Socket-GetAddrInfo>=0:net/p5-Socket-GetAddrInfo \
-		p5-Net-Pcap>=0.14:net/p5-Net-Pcap
+BUILD_RUN_DEPENDS=	p5-Class-Gomor>=1.00:devel/p5-Class-Gomor \
+			p5-Net-Pcap>=0.14:net/p5-Net-Pcap \
+			p5-Socket-GetAddrInfo>=0:net/p5-Socket-GetAddrInfo
 
 USES=		perl5
 USE_PERL5=	configure

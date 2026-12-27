@@ -1,6 +1,6 @@
---- tools/metagen/clang_bootstrap.py.orig	2026-10-12 21:12:54 UTC
+--- tools/metagen/clang_bootstrap.py.orig	2026-12-23 07:26:28 UTC
 +++ tools/metagen/clang_bootstrap.py
-@@ -158,6 +158,15 @@ def bootstrap_native(native_so: str,
+@@ -135,6 +135,15 @@ def bootstrap_native(native_so: str,
      sys.exit(1)
    cindex.Config.set_library_file(native_so)
  
@@ -13,6 +13,6 @@
 +        isinstance(other, cindex.Cursor) and _cursor_eq(self, other))
 +    cindex.Cursor.__hash__ = lambda self: self.hash
 +
-   # Log the libclang version and warn if it is older than the clang
-   # toolchain, so a mismatch is discoverable.
    get_version = getattr(cindex.Config(), "get_clang_version", None)
+   version = get_version() if get_version else None
+   major = _parse_clang_major(version) if version else None

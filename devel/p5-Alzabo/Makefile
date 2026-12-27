@@ -13,20 +13,24 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Exception-Class>=0:devel/p5-Exception-Class \
-		p5-Class-Factory-Util>=0:devel/p5-Class-Factory-Util \
-		p5-Params-Validate>=0:devel/p5-Params-Validate \
-		p5-Tie-IxHash>=0:devel/p5-Tie-IxHash \
-		p5-DBI>=0:databases/p5-DBI
+BUILD_RUN_DEPENDS=	p5-Class-Factory-Util>=0:devel/p5-Class-Factory-Util \
+			p5-DBI>=0:databases/p5-DBI \
+			p5-Exception-Class>=0:devel/p5-Exception-Class \
+			p5-Params-Validate>=0:devel/p5-Params-Validate \
+			p5-Tie-IxHash>=0:devel/p5-Tie-IxHash
 
 USES=		perl5
 USE_PERL5=	modbuild
 NO_ARCH=	yes
 
-EXAMPLES=	eg/alzabo_grep eg/alzabo_to_ascii eg/convert.pl eg/reverse_cardinality.pl
-EXAMPLESMASON=	mason/widgets/edit_field_checkbox mason/widgets/edit_field_text_input mason/widgets/edit_field_textarea mason/widgets/fk_to_one_select mason/widgets/insert mason/widgets/insert_or_update mason/widgets/update
-PORTDOCS=	README Changes TODO
+EXAMPLES=	eg/alzabo_grep eg/alzabo_to_ascii eg/convert.pl \
+		eg/reverse_cardinality.pl
+EXAMPLESMASON=	mason/widgets/edit_field_checkbox \
+		mason/widgets/edit_field_text_input \
+		mason/widgets/edit_field_textarea \
+		mason/widgets/fk_to_one_select mason/widgets/insert \
+		mason/widgets/insert_or_update mason/widgets/update
+PORTDOCS=	Changes README TODO
 PORTEXAMPLES=	*
 
 OPTIONS_DEFINE=	DOCS EXAMPLES

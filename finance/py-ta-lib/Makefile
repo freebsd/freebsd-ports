@@ -1,6 +1,6 @@
 PORTNAME=	ta-lib # provides Python namespace 'talib'
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.8.3
+DISTVERSION=	0.8.4
 CATEGORIES=	finance python
 #MASTER_SITES=	PYPI # tests fail whe PYPI is used, see https://github.com/TA-Lib/ta-lib-python/issues/663
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -35,6 +35,6 @@ TEST_ARGS=	--disable-plugin-autoload
 post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PYTHON_SITELIBDIR}/talib/_ta_lib${PYTHON_TAG}.so
 
-# tests as of 0.8.3: 2033 passed, 1 skipped in 7.22s
+# tests as of 0.8.4: 2136 passed, 5 skipped
 
 .include <bsd.port.mk>

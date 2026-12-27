@@ -12,9 +12,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-News-Article>=0:news/p5-News-Article \
-		p5-PGP-Sign>=0:security/p5-PGP-Sign
+BUILD_RUN_DEPENDS=	p5-News-Article>=0:news/p5-News-Article \
+			p5-PGP-Sign>=0:security/p5-PGP-Sign
 
 USES=		perl5
 USE_PERL5=	configure

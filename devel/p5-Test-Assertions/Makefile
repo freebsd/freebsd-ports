@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Simple set of building blocks for both unit and runtime testing
 WWW=		https://metacpan.org/release/Test-Assertions
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Log-Trace>0:devel/p5-Log-Trace
+BUILD_RUN_DEPENDS=	p5-Log-Trace>0:devel/p5-Log-Trace
 
 USES=		perl5
 USE_PERL5=	configure

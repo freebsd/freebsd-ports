@@ -1,5 +1,5 @@
 PORTNAME=	marginalia.el
-DISTVERSION=	2.11
+DISTVERSION=	2.13
 CATEGORIES=	editors elisp
 
 MAINTAINER=	patmaddox@FreeBSD.org
@@ -11,7 +11,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	compat.el>=31.0.0.0:misc/compat.el
 
-USES=		emacs
+USES=		emacs:build
 USE_GITHUB=	yes
 GH_ACCOUNT=	minad
 GH_PROJECT=	marginalia
@@ -19,13 +19,16 @@ GH_PROJECT=	marginalia
 CONFLICTS_INSTALL=	marginalia.el-emacs_*
 
 NO_ARCH=	yes
-NO_BUILD=	yes
 
 OPTIONS_DEFINE=	DOCS
 
+do-build:
+	${EMACS_CMD} -q --batch -f loaddefs-generate-batch \
+		${WRKSRC}/marginalia-autoloads.el ${WRKSRC}
+
 do-install:
 	@${MKDIR} ${STAGEDIR}${PREFIX}/${EMACS_SITE_LISPDIR}
-	${INSTALL_DATA} ${WRKSRC}/marginalia.el \
+	${INSTALL_DATA} ${WRKSRC}/*.el \
 		${STAGEDIR}${PREFIX}/${EMACS_SITE_LISPDIR}
 
 post-install-DOCS-on:

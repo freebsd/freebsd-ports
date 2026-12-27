@@ -54,6 +54,10 @@ share/locale/ru/LC_MESSAGES/kopeninghours.mo
 share/locale/sa/LC_MESSAGES/kopeninghours.mo
 share/locale/sk/LC_MESSAGES/kopeninghours.mo
 share/locale/sl/LC_MESSAGES/kopeninghours.mo
+share/locale/sr/LC_MESSAGES/kopeninghours.mo
+share/locale/sr@ijekavian/LC_MESSAGES/kopeninghours.mo
+share/locale/sr@ijekavianlatin/LC_MESSAGES/kopeninghours.mo
+share/locale/sr@latin/LC_MESSAGES/kopeninghours.mo
 share/locale/sv/LC_MESSAGES/kopeninghours.mo
 share/locale/tr/LC_MESSAGES/kopeninghours.mo
 share/locale/ug/LC_MESSAGES/kopeninghours.mo

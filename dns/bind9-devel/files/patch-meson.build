@@ -1,8 +1,8 @@
 Use bind-tools option to ease the server/tools package split
 
---- meson.build.orig	2026-11-06 09:46:42 UTC
+--- meson.build.orig	2026-12-02 16:05:00 UTC
 +++ meson.build
-@@ -73,6 +73,8 @@ zlib_opt = get_option('zlib').enable_auto_if(developer
+@@ -74,6 +74,8 @@ zlib_opt = get_option('zlib').enable_auto_if(developer
  tracing_opt = get_option('tracing')
  zlib_opt = get_option('zlib').enable_auto_if(developer_mode)
  
@@ -11,7 +11,7 @@ Use bind-tools option to ease the server/tools package split
  build_options = meson.build_options()
  if build_options == ''
      build_options = 'default'
-@@ -1404,6 +1406,7 @@ libisccfg_dep = declare_dependency(
+@@ -1489,6 +1491,7 @@ libisccfg_dep = declare_dependency(
      include_directories: isccfg_inc,
  )
  
@@ -19,7 +19,7 @@ Use bind-tools option to ease the server/tools package split
  executable(
      'arpaname',
      arpaname_src,
-@@ -1631,7 +1634,9 @@ executable(
+@@ -1716,7 +1719,9 @@ executable(
          libisc_dep,
      ],
  )
@@ -29,7 +29,7 @@ Use bind-tools option to ease the server/tools package split
  executable(
      'named-checkconf',
      named_checkconf_src,
-@@ -1708,7 +1713,9 @@ executable(
+@@ -1793,7 +1798,9 @@ executable(
          lmdb_dep,
      ],
  )
@@ -39,7 +39,7 @@ Use bind-tools option to ease the server/tools package split
  executable(
      'named-rrchecker',
      named_rrchecker_src,
-@@ -1722,6 +1729,7 @@ executable(
+@@ -1807,6 +1814,7 @@ executable(
      ],
  
  )
@@ -47,7 +47,7 @@ Use bind-tools option to ease the server/tools package split
  
  named_deps = []
  
-@@ -1759,6 +1767,7 @@ named_srcconf = named_srcset.apply(config, strict: fal
+@@ -1844,6 +1852,7 @@ named_srcconf = named_srcset.apply(config, strict: fal
  
  named_srcconf = named_srcset.apply(config, strict: false)
  
@@ -55,7 +55,7 @@ Use bind-tools option to ease the server/tools package split
  executable(
      'named',
      named_srcconf.sources(),
-@@ -1788,7 +1797,9 @@ executable(
+@@ -1873,7 +1882,9 @@ executable(
          named_srcconf.dependencies(),
      ],
  )
@@ -65,7 +65,7 @@ Use bind-tools option to ease the server/tools package split
  executable(
      'nsec3hash',
      nsec3hash_src,
-@@ -1836,7 +1847,9 @@ executable(
+@@ -1921,7 +1932,9 @@ executable(
          edit_dep,
      ],
  )
@@ -75,7 +75,7 @@ Use bind-tools option to ease the server/tools package split
  executable(
      'rndc-confgen',
      rndc_confgen_src,
-@@ -1947,6 +1960,7 @@ shared_library(
+@@ -2032,6 +2045,7 @@ shared_library(
          libns_dep,
      ],
  )
@@ -83,7 +83,7 @@ Use bind-tools option to ease the server/tools package split
  
  subdir('doc')
  subdir('tests')
-@@ -2029,7 +2043,6 @@ print(release_date, end="")
+@@ -2139,7 +2153,6 @@ print(release_date, end="")
  print(release_date, end="")
  '''
  
@@ -91,7 +91,7 @@ Use bind-tools option to ease the server/tools package split
      release_date = ''
      if python.found()
          release_date = run_command(python, ['-c', get_release_date], check: true).stdout()
-@@ -2050,6 +2063,7 @@ if doc_opt.allowed()
+@@ -2160,6 +2173,7 @@ if doc_opt.allowed()
  
      install_man(man_pages)
  

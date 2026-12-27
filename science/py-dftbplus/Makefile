@@ -1,5 +1,5 @@
 PORTNAME=	dftbplus
-DISTVERSION=	25.1
+DISTVERSION=	26.1
 CATEGORIES=	science
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -25,6 +25,5 @@ NO_ARCH=	yes
 
 post-patch: # patch pyproject.toml to use real version instead of 0.1
 	@${REINPLACE_CMD} -e 's/^version = "0.1"/version = "${DISTVERSION}"/' ${WRKSRC}/pyproject.toml
-
 
 .include <bsd.port.mk>

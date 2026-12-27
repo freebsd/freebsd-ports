@@ -1,5 +1,5 @@
 PORTNAME=	redis-cloud-auth
-PORTVERSION=	0.1.1
+PORTVERSION=	0.2.0
 CATEGORIES=	databases rubygems
 MASTER_SITES=	RG
 

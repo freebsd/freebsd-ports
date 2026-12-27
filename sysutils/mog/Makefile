@@ -1,6 +1,6 @@
 PORTNAME=	mog
 PORTVERSION=	0.6.0
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	sysutils
 
 MAINTAINER=	ehaupt@FreeBSD.org
@@ -10,13 +10,14 @@ WWW=		https://github.com/witchard/mog/
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pygments>=0:textproc/py-pygments@${PY_FLAVOR} \
+BUILD_DEPENDS=	${PY_SETUPTOOLS} \
+		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pygments>=0:textproc/py-pygments@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}mdv>0:devel/py-mdv@${PY_FLAVOR}
-RUN_DEPENDS:=	${BUILD_DEPENDS}
 
 USES=		python
 USE_GITHUB=	yes
-USE_PYTHON=	autoplist distutils concurrent optsuffix
+USE_PYTHON=	autoplist concurrent optsuffix pep517
 NO_ARCH=	yes
 
 GH_ACCOUNT=	witchard

@@ -1,6 +1,7 @@
 PORTNAME=	pass-git-helper
 DISTVERSIONPREFIX=	v
 DISTVERSION=	5.0.0
+PORTREVISION=	1
 CATEGORIES=	security python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -8,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Git credential helper interfacing with pass
 WWW=		https://github.com/languitar/pass-git-helper
 
-LICENSE=	GPLv3
+LICENSE=	LGPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS} \

@@ -1,3 +1,3 @@
-TIMESTAMP = 1796505762
-SHA256 (opentelemetry_instrumentation_psycopg2-0.67b1.tar.gz) = 53e03bf061b2577e301d974c51039baae2c03ad0acbafe402350d1853b3dc6d8
-SIZE (opentelemetry_instrumentation_psycopg2-0.67b1.tar.gz) = 13894
+TIMESTAMP = 1797660544
+SHA256 (opentelemetry_instrumentation_psycopg2-0.67b2.tar.gz) = 21ef330d54616f387cc6560b245105d1aa2bd717848ed3234ac2012b4d9f35ee
+SIZE (opentelemetry_instrumentation_psycopg2-0.67b2.tar.gz) = 13894

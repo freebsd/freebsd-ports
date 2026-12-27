@@ -21,6 +21,7 @@ USE_PYTHON=	autoplist concurrent pep517 pytest
 CPE_VENDOR=	oauthlib_project
 
 NO_ARCH=	yes
+TEST_ARGS=	--disable-plugin-autoload
 
 OPTIONS_DEFINE=	RSA SIGNALS SIGNEDTOKEN
 OPTIONS_DEFAULT=RSA SIGNALS SIGNEDTOKEN

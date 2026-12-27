@@ -1,7 +1,6 @@
 PORTNAME=	latte-integrale
 DISTVERSIONPREFIX=	version_
-DISTVERSION=	1_7_6
-PORTREVISION=	2
+DISTVERSION=	1_7_7
 CATEGORIES=	math
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -32,6 +31,7 @@ GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--disable-static \
 		--with-topcom=${LOCALBASE} --with-4ti2=${LOCALBASE} --with-cddlib=${LOCALBASE} --with-gmp=${LOCALBASE} --with-ntl=${LOCALBASE}
 
+DATADIR=	share/latte-int
 CONFLICTS_INSTALL=	latte p5-Math-SigFigs schilyutils # bin/count
 
 OPTIONS_DEFINE=	DOCS EXAMPLES

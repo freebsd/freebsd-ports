@@ -11,11 +11,10 @@ WWW=		https://metacpan.org/release/XML-DOM
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-XML-Parser>=2.30:textproc/p5-XML-Parser \
-		p5-XML-RegExp>=0:textproc/p5-XML-RegExp \
-		p5-libwww>=0:www/p5-libwww \
-		p5-libxml>=0.07:textproc/p5-libxml
+BUILD_RUN_DEPENDS=	p5-libwww>=0:www/p5-libwww \
+			p5-libxml>=0.07:textproc/p5-libxml \
+			p5-XML-Parser>=2.30:textproc/p5-XML-Parser \
+			p5-XML-RegExp>=0:textproc/p5-XML-RegExp
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,0 +1,11 @@
+A native Qt 6 desktop application for vector network analysers:
+
+    nanoVNA-H / nanoVNA-H4 (USB serial, v1 text protocol)
+    LiteVNA (USB CDC, binary protocol)
+    LibreVNA (USB WinUSB bulk, two-port)
+    LibreCAL electronic-calibration module (USB CDC, SCPI)
+
+It is a from-scratch C++20 / Qt 6 application.
+The device protocols and the analysis follow DiSlord/NanoVNA-App
+and the WebVNA reference implementation;
+the 12-term calibration solver uses parts of an MIT-licensed implementation.

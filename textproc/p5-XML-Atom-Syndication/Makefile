@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/XML-Atom-Syndication
 
 LICENSE=	ART10
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-ErrorHandler>=0:devel/p5-Class-ErrorHandler \
-		p5-XML-Elemental>=2:textproc/p5-XML-Elemental \
-		p5-XML-Writer>=0.6:textproc/p5-XML-Writer
+BUILD_RUN_DEPENDS=	p5-Class-ErrorHandler>=0:devel/p5-Class-ErrorHandler \
+			p5-XML-Elemental>=2:textproc/p5-XML-Elemental \
+			p5-XML-Writer>=0.6:textproc/p5-XML-Writer
 
 NO_ARCH=	yes
 USES=		perl5

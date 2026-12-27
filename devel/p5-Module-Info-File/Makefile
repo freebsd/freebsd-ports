@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Module-Info-File
 LICENSE=	ART20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Module-Info>=0.20:devel/p5-Module-Info \
-		p5-Try-Tiny>=0:lang/p5-Try-Tiny
+BUILD_RUN_DEPENDS=	p5-Module-Info>=0.20:devel/p5-Module-Info \
+			p5-Try-Tiny>=0:lang/p5-Try-Tiny
 
 USES=		perl5
 USE_PERL5=	configure

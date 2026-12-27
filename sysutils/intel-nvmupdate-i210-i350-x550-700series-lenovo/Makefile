@@ -1,8 +1,8 @@
 PORTNAME=	nvmupdate
-DISTVERSION=	9.55.6.50.1.3866.0.4
+DISTVERSION=	9.55.6.50.1.3866.0.10
 CATEGORIES=	sysutils
-MASTER_SITES=	https://download.lenovo.com/servers/mig/2026/01/12/63978/:lenovo \
-		https://downloadmirror.intel.com/923633/:intel
+MASTER_SITES=	https://download.lenovo.com/servers/mig/2026/06/26/64889/:lenovo \
+		https://downloadmirror.intel.com/930913/:intel
 PKGNAMEPREFIX=	intel-
 PKGNAMESUFFIX=	-i210-i350-x550-700series-lenovo
 DISTFILES=	${LENOVO_DISTFILE}:lenovo \
@@ -11,7 +11,7 @@ EXTRACT_ONLY=	${INTEL_DISTFILE}
 
 MAINTAINER=	kbowling@FreeBSD.org
 COMMENT=	NVM update utility for Lenovo Intel I210/I350/X550/700 Series adapters
-WWW=		https://datacentersupport.lenovo.com/us/en/downloads/ds578913
+WWW=		https://download.lenovo.com/servers/mig/2026/06/26/64889/intc-lnvgy_fw_nic_net-9.55-6.50-1.3866.0-10_linux_x86-64.txt
 
 LICENSE=	IFL IPL
 LICENSE_COMB=	multi
@@ -35,8 +35,8 @@ SUB_LIST=	NVMUPDATE_DIR=${NVMUPDATE_DIR}
 
 WRKSRC=		${WRKDIR}
 
-LENOVO_DISTFILE=	intc-lnvgy_fw_nic_net-9.55-6.50-1.3866.0-4_linux_x86-64.bin
-INTEL_DISTFILE=		E810_NVMUpdatePackage_v5_01_FreeBSD.tar.gz
+LENOVO_DISTFILE=	intc-lnvgy_fw_nic_net-9.55-6.50-1.3866.0-10_linux_x86-64.bin
+INTEL_DISTFILE=		E810_NVMUpdatePackage_v5_10_FreeBSD.tar.gz
 
 INTEL_WRKSRC=		${WRKDIR}/E810/FreeBSDx64
 LENOVO_EXTRACT_ROOT=	${WRKDIR}/lenovo

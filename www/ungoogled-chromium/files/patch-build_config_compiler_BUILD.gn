@@ -1,4 +1,4 @@
---- build/config/compiler/BUILD.gn.orig	2026-11-30 23:13:46 UTC
+--- build/config/compiler/BUILD.gn.orig	2026-12-02 00:03:03 UTC
 +++ build/config/compiler/BUILD.gn
 @@ -203,7 +203,7 @@ declare_args() {
    # This greatly reduces the size of debug builds, at the cost of
@@ -59,7 +59,7 @@
      cflags += [ "-fcrash-diagnostics-dir=" + clang_diagnostic_dir ]
      if (save_reproducers_on_lld_crash && use_lld) {
        ldflags += [
-@@ -1484,7 +1488,7 @@ config("clang_revision") {
+@@ -1486,7 +1490,7 @@ config("clang_revision") {
  }
  
  config("clang_revision") {
@@ -68,7 +68,7 @@
        current_os != "zos") {
      _perform_consistency_checks = current_toolchain == default_toolchain
      if (llvm_force_head_revision) {
-@@ -1631,7 +1635,7 @@ ubsan_hardening("c_array_bounds") {
+@@ -1633,7 +1637,7 @@ ubsan_hardening("c_array_bounds") {
  # See also: https://crbug.com/40891132#comment10
  ubsan_hardening("c_array_bounds") {
    sanitizer = "array-bounds"
@@ -77,7 +77,7 @@
  
    # Because we've enabled array-bounds sanitizing we also want to suppress
    # the related warning about "unsafe-buffer-usage-in-static-sized-array",
-@@ -1645,6 +1649,7 @@ ubsan_hardening("return") {
+@@ -1647,6 +1651,7 @@ ubsan_hardening("return") {
  # `NOTREACHED()` at the end of such functions.
  ubsan_hardening("return") {
    sanitizer = "return"
@@ -85,7 +85,7 @@
  }
  
  # Enable `-fsanitize=unreachable` to crash deterministically if control
-@@ -1656,7 +1661,7 @@ ubsan_hardening("unreachable") {
+@@ -1658,7 +1663,7 @@ ubsan_hardening("unreachable") {
    # 1.  `fuchsia-binary-size` tells us that web_engine and
    #     chrome_fuchsia both grow 32768 bytes (10x that, uncompressed).
    # 2.  `headless_shell_wpt_tests` fail on `mac-rel`.
@@ -94,7 +94,7 @@
  }
  
  config("rustc_revision") {
-@@ -1973,7 +1978,7 @@ config("default_warnings") {
+@@ -1975,7 +1980,7 @@ config("default_warnings") {
        "-Wno-psabi",
      ]
  
@@ -103,7 +103,7 @@
        cflags += [
          # TODO(crbug.com/526996813): Figure out what to do about this.
          "-Wno-stringop-overread",
-@@ -2006,7 +2011,7 @@ config("default_warnings") {
+@@ -2008,7 +2013,7 @@ config("default_warnings") {
        "-Wno-nontrivial-memcall",
      ]
  
@@ -112,7 +112,7 @@
        cflags += [
          # TODO(crbug.com/432275627): Fix and re-enable.
          "-Wno-uninitialized-const-pointer",
-@@ -2850,7 +2855,7 @@ config("afdo") {
+@@ -2852,7 +2857,7 @@ config("afdo") {
  # There are some targeted places that AFDO regresses, so we provide a separate
  # config to allow AFDO to be disabled per-target.
  config("afdo") {
@@ -121,7 +121,7 @@
      cflags = []
      if (clang_emit_debug_info_for_profiling) {
        # Add the following flags to generate debug info for profiling.
-@@ -2877,7 +2882,7 @@ config("afdo") {
+@@ -2879,7 +2884,7 @@ config("afdo") {
        cflags += [ "-Wno-backend-plugin" ]
        inputs = [ _clang_sample_profile ]
      }

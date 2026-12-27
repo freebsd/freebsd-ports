@@ -12,13 +12,12 @@ WWW=		https://metacpan.org/release/FCGI-Spawn
 LICENSE=	LGPL21
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-CGI-Fast>=0:www/p5-CGI-Fast \
-		p5-Const-Fast>0:devel/p5-Const-Fast \
-		p5-FCGI>0:www/p5-FCGI \
-		p5-FCGI-ProcManager>0:www/p5-FCGI-ProcManager
-TEST_DEPENDS=	p5-Test-Most>0:devel/p5-Test-Most \
-		p5-Test-Strict>0:devel/p5-Test-Strict
+BUILD_RUN_DEPENDS=	p5-CGI-Fast>=0:www/p5-CGI-Fast \
+			p5-Const-Fast>0:devel/p5-Const-Fast \
+			p5-FCGI-ProcManager>0:www/p5-FCGI-ProcManager \
+			p5-FCGI>0:www/p5-FCGI
+TEST_DEPENDS=		p5-Test-Most>0:devel/p5-Test-Most \
+			p5-Test-Strict>0:devel/p5-Test-Strict
 
 NO_ARCH=	yes
 USES=		perl5
@@ -36,14 +35,14 @@ PGSQL_DESC=	PgSQL dependency to run on RC start
 .if ${PORT_OPTIONS:MMYSQL}
 # RUN_DEPENDS+=	mysql-server>=0:databases/mysql${MYSQL_VER}-server
 SUB_LIST+=	MYSQL=mysql
-.	else
+.else
 SUB_LIST+=	MYSQL=
 .endif
 
 .if ${PORT_OPTIONS:MPGSQL}
 # RUN_DEPENDS+=	postgresql-server>=0:databases/postgresql${PGSQL_VER}-server
 SUB_LIST+=	PGSQL=postgresql
-.	else
+.else
 SUB_LIST+=	PGSQL=
 .endif
 

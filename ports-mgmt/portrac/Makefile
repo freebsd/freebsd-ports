@@ -1,5 +1,6 @@
 PORTNAME=	portrac
 PORTVERSION=	0.6
+PORTREVISION=	1
 CATEGORIES=	ports-mgmt
 DISTNAME=       v${PORTVERSION}
 MASTER_SITES=	https://github.com/e-soul/portrac/archive/refs/tags/
@@ -11,10 +12,9 @@ WWW=		https://portrac.e-soul.org/
 
 LICENSE=	BSD2CLAUSE
 
-USES=		compiler:c++11-lib gl qmake qt:5
-USE_CXXSTD=	c++11
+USES=		compiler:c++17-lang gl qmake qt:6
 USE_GL=		gl
-USE_QT=		buildtools:build core gui widgets
+USE_QT=		base
 
 PLIST_FILES=	bin/portrac \
 		share/portrac/portrac.png \

@@ -10,7 +10,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Java classes for XML
 WWW=		https://xmlbeans.apache.org/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
+LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 RUN_DEPENDS=	apache-log4j2>0:devel/apache-log4j2	\
 		slf4j>0:devel/slf4j

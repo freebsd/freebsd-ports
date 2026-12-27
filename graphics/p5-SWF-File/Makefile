@@ -10,10 +10,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Manipulating Flash movie (SWF) files
 WWW=		https://metacpan.org/release/SWF-File
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Data-TemporaryBag>=0:devel/p5-Data-TemporaryBag
+BUILD_RUN_DEPENDS=	p5-Data-TemporaryBag>=0:devel/p5-Data-TemporaryBag
 
-USES=		perl5 dos2unix
+USES=		dos2unix perl5
 USE_PERL5=	configure
 
 NO_ARCH=	yes

@@ -1,0 +1,83 @@
+.Dd December 13, 2026
+.Dt REGISTER-DNSCLIENT 8
+.Os
+.Sh NAME
+.Nm register-dnsclient
+.Nd perform dynamic DNS registration of this host via GSS-TSIG
+.Sh SYNOPSIS
+.Nm
+.Sh DESCRIPTION
+The
+.Nm
+utility performs dynamic DNS registration, Microsoft's term for a
+secure dynamic DNS update using GSS-TSIG
+.Pq RFC 3645 ,
+of this host with a DNS server, typically an Active Directory
+integrated DNS server.
+.Pp
+It obtains a Kerberos ticket for the host's own machine account using
+.Xr kinit 1 Fl k ,
+trying the lower-case principal
+.Dq Li hostname$
+first and the upper-case form if that fails, then invokes
+.Xr nsupdate 1
+in GSS-API mode
+.Pq Fl g
+against the command file
+.Pa %%LOCALBASE%%/etc/register-dnsclient.nsupdate .
+.Pp
+If
+.Xr nsupdate 1
+fails,
+.Nm
+retries it with exponential backoff; see
+.Xr register-dnsclient.conf 5
+for the tunable parameters.
+.Pp
+.Nm
+is intended to be run periodically from
+.Xr cron 8 ;
+a crontab entry running it
+.Ic @daily
+is installed under
+.Pa %%LOCALBASE%%/etc/cron.d .
+When run non-interactively, that is, when standard output is not a
+terminal,
+.Nm
+buffers all diagnostic output and only emits it, so that
+.Xr cron 8
+mails it, if the final attempt still fails; a run that succeeds, even
+after retries, produces no output at all.
+.Sh FILES
+.Bl -tag -width indent
+.It Pa %%LOCALBASE%%/etc/register-dnsclient.nsupdate
+The
+.Xr nsupdate 1
+command file describing the update to perform.
+An explicit
+.Ic quit
+command at the end is mandatory: omitting it, for example by ending
+the file with just a trailing blank line, causes
+.Xr nsupdate 1
+to perform an extra, empty update cycle after end of file, which
+serves no purpose and can itself fail.
+.It Pa %%LOCALBASE%%/etc/register-dnsclient.conf
+Optional configuration file; see
+.Xr register-dnsclient.conf 5 .
+.El
+.Sh EXIT STATUS
+.Ex -std
+Additionally:
+.Bl -tag -width indent -compact
+.It 1
+.Xr kinit 1
+failed for both the lower-case and upper-case machine principal.
+.It 2
+.Xr nsupdate 1
+still failed after all configured retry attempts.
+.El
+.Sh SEE ALSO
+.Xr kinit 1 ,
+.Xr nsupdate 1 ,
+.Xr register-dnsclient.conf 5 ,
+.Xr cron 8

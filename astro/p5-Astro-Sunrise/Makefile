@@ -8,12 +8,11 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for computing the sunrise/sunset on a given day
 WWW=		https://metacpan.org/release/Astro-Sunrise
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime>=0.16:devel/p5-DateTime
+BUILD_RUN_DEPENDS=	p5-DateTime>=0.16:devel/p5-DateTime
 
 USES=		perl5
 USE_PERL5=	configure

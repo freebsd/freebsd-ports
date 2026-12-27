@@ -1,5 +1,5 @@
 PORTNAME=	alembic
-PORTVERSION=	1.8.12
+PORTVERSION=	1.8.13
 CATEGORIES=	graphics
 
 MAINTAINER=	danfe@FreeBSD.org

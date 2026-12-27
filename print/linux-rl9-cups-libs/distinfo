@@ -1,8 +1,10 @@
-TIMESTAMP = 1795010248
+TIMESTAMP = 1796070395
 SHA256 (rocky/c/cups-libs-2.3.3op2-39.el9_8.aarch64.rpm) = c20e0c79bcd500ddba77fd95d1a64674bc0e436203303230152309f66641c8d2
 SIZE (rocky/c/cups-libs-2.3.3op2-39.el9_8.aarch64.rpm) = 263766
 SHA256 (rocky/c/cups-libs-2.3.3op2-39.el9_8.i686.rpm) = 55a8975d7c1e1fdca04363c4c5423915c3302949f129401bbe375bff30437049
 SIZE (rocky/c/cups-libs-2.3.3op2-39.el9_8.i686.rpm) = 283975
+SHA256 (rocky/c/cups-libs-2.3.3op2-39.el9_8.ppc64le.rpm) = 1ee3293f598ca1dae16a23797101acdbc39706eec5a3f1d7f2c301eea0974cb0
+SIZE (rocky/c/cups-libs-2.3.3op2-39.el9_8.ppc64le.rpm) = 318112
 SHA256 (rocky/c/cups-libs-2.3.3op2-39.el9_8.x86_64.rpm) = 98ff5478c7c8f8697591d4df0fead88275b952d7f44f532abf26b41440acf902
 SIZE (rocky/c/cups-libs-2.3.3op2-39.el9_8.x86_64.rpm) = 266681
 SHA256 (rocky/c/cups-2.3.3op2-39.el9_8.src.rpm) = c4bb363069b5df6d86065c2c7e3ec0f776392b5012434fc72ff078b29c57f238

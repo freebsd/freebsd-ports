@@ -7,7 +7,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Package for Analyzing Lattice Polytopes
 WWW=		http://hep.itp.tuwien.ac.at/~kreuzer/CY/CYpalp.html
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
+LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		gmake
 MAKEFILE=	GNUmakefile

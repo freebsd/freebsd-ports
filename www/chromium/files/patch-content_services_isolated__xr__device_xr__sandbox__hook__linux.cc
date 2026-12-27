@@ -1,6 +1,6 @@
---- content/services/isolated_xr_device/xr_sandbox_hook_linux.cc.orig	2026-11-11 14:44:17 UTC
+--- content/services/isolated_xr_device/xr_sandbox_hook_linux.cc.orig	2026-12-22 13:31:19 UTC
 +++ content/services/isolated_xr_device/xr_sandbox_hook_linux.cc
-@@ -450,6 +450,7 @@ bool XrPreSandboxHook(sandbox::policy::SandboxLinux::O
+@@ -471,6 +471,7 @@ bool XrPreSandboxHook(sandbox::policy::SandboxLinux::O
        manifest ? GetRuntimeLibraryPath(manifest_path, manifest->library_path)
                 : std::string();
  
@@ -8,7 +8,7 @@
    auto* instance = sandbox::policy::SandboxLinux::GetInstance();
    instance->StartBrokerProcess(
        MakeBrokerCommandSet({
-@@ -464,6 +465,7 @@ bool XrPreSandboxHook(sandbox::policy::SandboxLinux::O
+@@ -485,6 +486,7 @@ bool XrPreSandboxHook(sandbox::policy::SandboxLinux::O
            manifest_path, runtime_library_path,
            manifest ? manifest->runtime_id : XrRuntimeId::kOther),
        options);

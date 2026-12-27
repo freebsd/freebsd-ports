@@ -1,7 +1,7 @@
 PORTNAME=	naev
 PORTVERSION=	0.13.5
 DISTVERSIONSUFFIX=	-source
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	games
 MASTER_SITES=	https://codeberg.org/naev/naev/releases/download/v${PORTVERSION}/:naev_source \
 		LOCAL/acm/${PORTNAME}/:naev_cache
@@ -66,5 +66,13 @@ WRKSRC=		${WRKDIR}/${PORTNAME}-${PORTVERSION}
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|%%WRKDIR%%|${WRKDIR}|g' ${WRKSRC}/meson.build
+
+do-build:
+# XXX Workaround for rust >= 1.100: remove together with
+# files/patch-rust-1.100.1 when updating to naev 0.14 that no longer
+# uses meson.
+	cd ${BUILD_WRKSRC}; ${SETENV} ${MAKE_ENV} ${NINJA_CMD} || ${TRUE}
+	cd ${WRKSRC}; ${SETENV} ${MAKE_ENV} ${CONFIGURE_CMD} ${CONFIGURE_ARGS} ${MESON_ARGS} --reconfigure
+	cd ${BUILD_WRKSRC}; ${SETENV} ${MAKE_ENV} ${NINJA_CMD}
 
 .include <bsd.port.mk>

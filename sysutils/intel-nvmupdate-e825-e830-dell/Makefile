@@ -1,8 +1,9 @@
 PORTNAME=	nvmupdate
 DISTVERSION=	30.5.0.57
+PORTREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	https://dl.dell.com/FOLDER14838807M/1/:dell \
-		https://downloadmirror.intel.com/923594/:intel
+		https://downloadmirror.intel.com/930889/:intel
 PKGNAMEPREFIX=	intel-
 PKGNAMESUFFIX=	-e825-e830-dell
 DISTFILES=	${DELL_DISTFILE}:dell \
@@ -37,7 +38,7 @@ SUB_LIST=	NVMUPDATE_DIR=${NVMUPDATE_DIR}
 WRKSRC=		${WRKDIR}
 
 DELL_DISTFILE=	XR8720T_Network_Firmware_69TRD_WN64_30.5.0.57_A00.EXE
-INTEL_DISTFILE=	E830_E835_NVMUpdatePackage_v2_11_FreeBSD.tar.gz
+INTEL_DISTFILE=	E830_E835_NVMUpdatePackage_v2_20_FreeBSD.tar.gz
 
 INTEL_WRKSRC=	${WRKDIR}/E830_E835/FreeBSDx64
 DELL_WRKSRC=	${WRKDIR}/dell

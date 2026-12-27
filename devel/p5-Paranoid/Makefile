@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Paranoid
 LICENSE=	ART20 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Socket6>=0.23:net/p5-Socket6
+BUILD_RUN_DEPENDS=	p5-Socket6>=0.23:net/p5-Socket6
 
 USES=		perl5
 USE_PERL5=	configure

@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Command-line utility for generating and checking TTH message digests
 WWW=		http://tthsum.devs.nu/
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING.txt
 
 CONFLICTS=	microdc2

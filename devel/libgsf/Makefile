@@ -1,6 +1,5 @@
 PORTNAME=	libgsf
-DISTVERSION=	1.14.60
-PORTREVISION=	1
+DISTVERSION=	1.14.62
 CATEGORIES=	devel
 MASTER_SITES=	GNOME
 DIST_SUBDIR=	gnome
@@ -12,7 +11,8 @@ WWW=		https://gitlab.gnome.org/GNOME/libgsf/
 LICENSE=	LGPL21
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-TEST_DEPENDS=	zipinfo:archivers/unzip \
+TEST_DEPENDS=	gtar:archivers/gtar \
+		zipinfo:archivers/unzip \
 		p5-XML-Parser>=0:textproc/p5-XML-Parser
 
 USES=		cpe gmake gnome libtool localbase pathfix perl5 pkgconfig \

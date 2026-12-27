@@ -1,5 +1,6 @@
 bin/knavalbattle
 share/applications/org.kde.knavalbattle.desktop
+share/config.kcfg/knavalbattle.kcfg
 share/icons/hicolor/128x128/apps/knavalbattle.png
 share/icons/hicolor/16x16/apps/knavalbattle.png
 share/icons/hicolor/22x22/apps/knavalbattle.png

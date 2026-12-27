@@ -1,3 +1,3 @@
-TIMESTAMP = 1796451890
-SHA256 (timescale-pg_textsearch-v1.6.1_GH0.tar.gz) = ab8d12cf67ae5b838deed415b2e3a1fd2fae8e627d2ef4dcdf43d6be3f5445b3
-SIZE (timescale-pg_textsearch-v1.6.1_GH0.tar.gz) = 2380474
+TIMESTAMP = 1798093293
+SHA256 (timescale-pg_textsearch-v1.7.0_GH0.tar.gz) = bf29d2ae14c0ae44f06ecac0bec03c707fda4e601cde2e295d3426d0ceee7afb
+SIZE (timescale-pg_textsearch-v1.7.0_GH0.tar.gz) = 2776105

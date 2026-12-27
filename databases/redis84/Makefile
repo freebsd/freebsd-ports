@@ -1,5 +1,5 @@
 PORTNAME=	redis
-DISTVERSION=	8.4.9
+DISTVERSION=	8.4.10
 CATEGORIES=	databases
 MASTER_SITES=	https://download.redis.io/releases/
 PKGNAMESUFFIX=	84

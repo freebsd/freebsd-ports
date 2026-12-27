@@ -36,23 +36,26 @@ etc/pam.d/lms
 %%DATADIR%%/approot/playqueue.xml
 %%DATADIR%%/approot/release.xml
 %%DATADIR%%/approot/releases.xml
+%%DATADIR%%/approot/search.xml
 %%DATADIR%%/approot/settings-audio.xml
 %%DATADIR%%/approot/settings-lastfm.xml
 %%DATADIR%%/approot/settings-listenbrainz.xml
 %%DATADIR%%/approot/settings-password.xml
+%%DATADIR%%/approot/settings-scrobbling.xml
 %%DATADIR%%/approot/settings-subsonic.xml
 %%DATADIR%%/approot/settings-ui.xml
 %%DATADIR%%/approot/tracklist.xml
 %%DATADIR%%/approot/tracklists.xml
 %%DATADIR%%/approot/tracks.xml
-%%DATADIR%%/default.service
 %%DATADIR%%/docroot/css/bootstrap.solar.min.css
 %%DATADIR%%/docroot/css/lms.css
 %%DATADIR%%/docroot/images/favicon.svg
 %%DATADIR%%/docroot/js/bootstrap.bundle.min.js
+%%DATADIR%%/docroot/js/lms.js
 %%DATADIR%%/docroot/js/mediaplayer.js
 %%DATADIR%%/lms
 %%DATADIR%%/lms.conf
+%%DATADIR%%/lms.service
 %%DATADIR%%/models/MSD_musicnn_embedding.onnx
 @owner %%USER%%
 @group %%GROUP%%

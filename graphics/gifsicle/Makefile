@@ -1,5 +1,5 @@
 PORTNAME=	gifsicle
-DISTVERSION=	1.99
+DISTVERSION=	1.100
 CATEGORIES=	graphics
 MASTER_SITES=	https://www.lcdf.org/gifsicle/
 
@@ -15,11 +15,15 @@ FLAVORS=		x11 nox11
 FLAVOR?=		${FLAVORS:[1]}
 nox11_PKGNAMESUFFIX=	-nox11
 
-USES=		cpe
+USES=		cpe shebangfix
 
 CPE_VENDOR=	lcdf
 
+SHEBANG_FILES=	test/testie
+
 GNU_CONFIGURE=	yes
+
+TEST_TARGET=	check
 
 PORTDOCS=	NEWS.md README.md
 PLIST_FILES=	bin/gifdiff \
@@ -30,12 +34,12 @@ PLIST_FILES=	bin/gifdiff \
 .if ${FLAVOR} == x11
 USES+=			xorg
 USE_XORG=		ice sm x11
-CONFIGURE_ARGS=		--enable-gifview \
-			--with-x
+CONFIGURE_ARGS=		--with-x
 PLIST_FILES+=		bin/gifview \
 			share/man/man1/gifview.1.gz
 CONFLICTS_INSTALL=	gifsicle-nox11
 .else
+CONFIGURE_ARGS=		--disable-gifview
 CONFLICTS_INSTALL=	gifsicle
 .endif
 

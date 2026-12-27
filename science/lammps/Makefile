@@ -31,7 +31,7 @@ LIB_DEPENDS=	libevent.so:devel/libevent \
 BUILD_DEPENDS=	${PY_SETUPTOOLS}
 
 USE_GITHUB=	yes
-GH_TAGNAME=	patch_30Sep2026
+GH_TAGNAME=	patch_13Nov2026
 
 SHEBANG_GLOB=	*.sh *.bash
 SHEBANG_FILES=	lib/kokkos/bin/nvcc_wrapper
@@ -153,7 +153,7 @@ post-patch-FFMPEG-off:
 post-install:
 	@${RM} -r ${STAGEDIR}${PREFIX}/lib/python*
 
-# tests as of patch_30Sep2026: 100% tests passed, 0 tests failed out of 1302 (real time 58.06s)
+# tests as of patch_13Nov2026: 100% tests passed, 0 tests failed out of 1364
 
 .include "Makefile.packages"
 .include <../../math/vtk9/Makefile.version>

@@ -1,4 +1,4 @@
---- components/autofill/core/common/autofill_payments_features.cc.orig	2026-11-19 12:25:27 UTC
+--- components/autofill/core/common/autofill_payments_features.cc.orig	2026-12-22 13:31:19 UTC
 +++ components/autofill/core/common/autofill_payments_features.cc
 @@ -38,7 +38,7 @@ BASE_FEATURE(kAutofillDisableWalletDirectOffersLocaleC
  // page using server-side AI.
@@ -81,7 +81,7 @@
               base::FEATURE_ENABLED_BY_DEFAULT);
  #else
               base::FEATURE_DISABLED_BY_DEFAULT);
-@@ -251,7 +251,7 @@ BASE_FEATURE(kAutofillEnablePayNowPayLaterTabs,
+@@ -246,7 +246,7 @@ BASE_FEATURE(kAutofillEnablePayNowPayLaterTabs,
  // prompted to turn it back on in instances where they can benefit from it.
  BASE_FEATURE(kAutofillEnableResurrectingPaymentsUsers,
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -90,7 +90,7 @@
               base::FEATURE_ENABLED_BY_DEFAULT);
  #else
               base::FEATURE_DISABLED_BY_DEFAULT);
-@@ -283,7 +283,7 @@ BASE_FEATURE(kAutofillEnableTravelCategoryAndMerchantB
+@@ -278,7 +278,7 @@ BASE_FEATURE(kAutofillEnableTravelCategoryAndMerchantB
  // the card, and FIDO is not.
  BASE_FEATURE(kAutofillEnableVcn3dsAuthentication,
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -99,7 +99,7 @@
               base::FEATURE_ENABLED_BY_DEFAULT);
  #else
               base::FEATURE_DISABLED_BY_DEFAULT);
-@@ -350,7 +350,7 @@ BASE_FEATURE(kAutofillParseLegalMessageLines, base::FE
+@@ -345,7 +345,7 @@ BASE_FEATURE(kAutofillParseLegalMessageLines, base::FE
  // eligibility.
  BASE_FEATURE(kAutofillPreferBuyNowPayLaterBlocklists,
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \

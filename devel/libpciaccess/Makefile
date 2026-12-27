@@ -1,5 +1,5 @@
 PORTNAME=	libpciaccess
-DISTVERSION=	0.19
+DISTVERSION=	0.19.1
 CATEGORIES=	devel
 
 MAINTAINER=	x11@FreeBSD.org
@@ -12,6 +12,5 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 RUN_DEPENDS=	hwdata>0:misc/hwdata
 
 USES=		xorg-cat:lib,meson
-USE_LDCONFIG=	yes
 
 .include <bsd.port.mk>

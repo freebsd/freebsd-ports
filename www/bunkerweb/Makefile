@@ -1,5 +1,5 @@
 PORTNAME=	bunkerweb
-DISTVERSION=	1.6.19
+DISTVERSION=	1.6.20
 CATEGORIES=	www security
 
 MAINTAINER=	joneum@FreeBSD.org
@@ -9,7 +9,7 @@ WWW=		https://github.com/bunkerity/bunkerweb
 LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
-USES=		lua:51,run python:3.11+,run shebangfix
+USES=		lua:51,run python:run shebangfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	bunkerity
 GH_PROJECT=	bunkerweb

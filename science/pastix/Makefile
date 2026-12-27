@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	PaStiX: a sparse direct solver
 WWW=		https://solverstack.gitlabpages.inria.fr/pastix/
 
-LICENSE=	LGPL3
+LICENSE=	LGPL-3.0-only
 
 LIB_DEPENDS=	libhwloc.so:devel/hwloc2\
 		libjulia.so:lang/julia	\

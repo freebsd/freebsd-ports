@@ -9,8 +9,10 @@
     SUBDIR += R-cran-cachem
     SUBDIR += R-cran-dbplyr
     SUBDIR += R-cran-dtplyr
+    SUBDIR += R-cran-duckdb
     SUBDIR += R-cran-fastmap
     SUBDIR += R-cran-nanoparquet
+    SUBDIR += R-cran-odbc
     SUBDIR += R-cran-pool
     SUBDIR += R-cran-sqldf
     SUBDIR += WWWdb
@@ -399,6 +401,7 @@
     SUBDIR += p5-DBIx-Perlish
     SUBDIR += p5-DBIx-QueryLog
     SUBDIR += p5-DBIx-QuickDB
+    SUBDIR += p5-DBIx-QuickORM
     SUBDIR += p5-DBIx-Recordset
     SUBDIR += p5-DBIx-RetryOverDisconnects
     SUBDIR += p5-DBIx-SQLEngine
@@ -606,6 +609,7 @@
     SUBDIR += pgpool-II-45
     SUBDIR += pgpool-II-46
     SUBDIR += pgpool-II-47
+    SUBDIR += pgpool-II-48
     SUBDIR += pgreplay
     SUBDIR += pgroonga
     SUBDIR += pgrouting
@@ -900,7 +904,6 @@
     SUBDIR += py-redis
     SUBDIR += py-redis2
     SUBDIR += py-redis5
-    SUBDIR += py-redis6
     SUBDIR += py-redisvl
     SUBDIR += py-redshift-connector
     SUBDIR += py-rrdtool
@@ -918,7 +921,6 @@
     SUBDIR += py-sqlcipher3
     SUBDIR += py-sqlframe
     SUBDIR += py-sqlglot
-    SUBDIR += py-sqlglot-mypy
     SUBDIR += py-sqlglotc
     SUBDIR += py-sqlite-anyio
     SUBDIR += py-sqlite-fts4
@@ -1156,7 +1158,6 @@
     SUBDIR += rubygem-state_machines-activemodel-gitlab
     SUBDIR += rubygem-state_machines-activerecord
     SUBDIR += rubygem-state_machines-activerecord-gitlab
-    SUBDIR += rubygem-state_machines-activerecord08
     SUBDIR += rubygem-tarantool
     SUBDIR += rubygem-trilogy
     SUBDIR += sabiql

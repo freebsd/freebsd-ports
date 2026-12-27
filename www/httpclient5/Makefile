@@ -1,5 +1,5 @@
 PORTNAME=	httpclient5
-DISTVERSION=	5.6.2	# Check the compatibility with math/scilab
+DISTVERSION=	5.6.6	# Check the compatibility with math/scilab
 CATEGORIES=	www java
 MASTER_SITES=	https://repo1.maven.org/maven2/org/apache/httpcomponents/client5/httpclient5/${DISTVERSION}/
 EXTRACT_SUFX=	.jar
@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Java components implementing the client side HTTP services v5
 WWW=		https://hc.apache.org/httpcomponents-client-5.6.x/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 USES=		cpe java:run
 CPE_VENDOR=	apache

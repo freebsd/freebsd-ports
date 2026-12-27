@@ -1,7 +1,7 @@
---- CMakeLists.txt.orig	2026-11-05 18:06:46 UTC
+--- CMakeLists.txt.orig	2026-12-08 12:53:34 UTC
 +++ CMakeLists.txt
-@@ -769,6 +769,9 @@ endif()
-   target_link_libraries(generate_mldsa_certs crypto)
+@@ -771,6 +771,9 @@ endif()
+   target_link_libraries(generate_mtc_ca_intermediate_certs crypto)
  endif()
  
 +SET_TARGET_PROPERTIES(ssl PROPERTIES SOVERSION 1)

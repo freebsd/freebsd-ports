@@ -1,12 +1,21 @@
 -- Relax the setuptools requirement to match the version in the ports tree (devel/py-setuptools).
 -- Required by FreeBSD ports policy: devel/py-setuptools is pinned and not updated.
 
---- pyproject.toml.orig	2026-10-18 15:18:47 UTC
+--- pyproject.toml.orig
 +++ pyproject.toml
 @@ -1,5 +1,5 @@
  [build-system]
--requires = ["setuptools>=64", "wheel"]
+-requires = ["setuptools>=77.0.3", "wheel"]
 +requires = ["setuptools>=63", "wheel"]
  build-backend = "setuptools.build_meta"
  
  [project]
+@@ -7,8 +7,6 @@
+ dynamic = ["version"]
+ description = "Base class with serialization helpers for user-defined Python objects"
+ readme = "README.md"
+-license = "Apache-2.0"
+-license-files = ["LICENSE"]
+ authors = [
+     {name = "Alex Rubinsteyn", email = "alex.rubinsteyn@unc.edu"}
+ ]

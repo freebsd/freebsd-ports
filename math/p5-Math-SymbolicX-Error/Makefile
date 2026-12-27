@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Parser extension for dealing with numeric errors
 WWW=		https://metacpan.org/release/Math-SymbolicX-Error
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Math-Symbolic>=0:math/p5-Math-Symbolic \
-		p5-Math-SymbolicX-ParserExtensionFactory>=0:math/p5-Math-SymbolicX-ParserExtensionFactory \
-		p5-Number-WithError>=0:math/p5-Number-WithError
+BUILD_RUN_DEPENDS=	p5-Math-Symbolic>=0:math/p5-Math-Symbolic \
+			p5-Math-SymbolicX-ParserExtensionFactory>=0:math/p5-Math-SymbolicX-ParserExtensionFactory \
+			p5-Number-WithError>=0:math/p5-Number-WithError
 
 USES=		perl5
 USE_PERL5=	configure

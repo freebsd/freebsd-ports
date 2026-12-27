@@ -9,7 +9,7 @@ COMMENT=	SOCKS proxy connector for aiohttp
 WWW=		https://pypi.org/project/aiohttp-socks/ \
 		https://github.com/romis2012/aiohttp-socks
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \

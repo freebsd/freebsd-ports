@@ -1,6 +1,6 @@
 PORTNAME=	ag2
-DISTVERSIONPREFIX=	v.
-DISTVERSION=	1.3.1
+DISTVERSIONPREFIX=	v
+DISTVERSION=	1.4.4
 CATEGORIES=	misc python # machine-learning
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -23,7 +23,7 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}anthropic>=1.15.0:misc/py-anthropic@${PY_FL
 		${PYTHON_PKGNAMEPREFIX}dirty-equals>=0.11:devel/py-dirty-equals@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}freezegun>=1.5:devel/py-freezegun@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}httpx2>=2.10.0:www/py-httpx2@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}openai>=3.45.0:misc/py-openai@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}openai>=3.67.0:misc/py-openai@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pytest-asyncio>=1.4.0:devel/py-pytest-asyncio@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pytest-cov>0:devel/py-pytest-cov@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pytest-timeout>=2.4.0:devel/py-pytest-timeout@${PY_FLAVOR} \
@@ -62,6 +62,6 @@ pre-test:
 	@${MKDIR} ${WRKDIR}/.bin
 	@${LN} -sf ${PYTHON_CMD} ${WRKDIR}/.bin/python
 
-# tests as of 1.3.1: 5064 passed, 468 skipped, 2 xfailed, 7 warnings in 86.09s
+# tests as of 1.4.4: 5520 passed, 487 skipped, 7 warnings in 113.34s
 
 .include <bsd.port.mk>

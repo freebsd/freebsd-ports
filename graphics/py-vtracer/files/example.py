@@ -11,6 +11,6 @@ urllib.request.urlretrieve(url, input_path)
 
 # 2. Convert the downloaded image to SVG
 print("Converting image to SVG...")
-vtracer.convert_image_to_svg_py(input_path, output_path)
+vtracer.convert_file(input_path, output_path)
 
 print(f"Successfully saved vector graphic to {output_path}!")

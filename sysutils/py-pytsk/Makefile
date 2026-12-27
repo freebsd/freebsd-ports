@@ -1,5 +1,5 @@
 PORTNAME=	pytsk3
-PORTVERSION=	20260418
+PORTVERSION=	20260715
 CATEGORIES=	sysutils security devel python
 MASTER_SITES=	https://github.com/py4n6/pytsk/releases/download/${PORTVERSION}/ \
 		LOCAL/antoine

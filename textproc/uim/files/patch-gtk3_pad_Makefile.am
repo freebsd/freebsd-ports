@@ -1,6 +1,6 @@
---- gtk3/pad/Makefile.am.orig	2025-05-18 07:40:15 UTC
+--- gtk3/pad/Makefile.am.orig	2026-12-06 08:35:44 UTC
 +++ gtk3/pad/Makefile.am
-@@ -6,8 +6,7 @@ uim_input_pad_ja_gtk3_SOURCES  = ja.c
+@@ -8,8 +8,7 @@ uim_input_pad_ja_gtk3_SOURCES  = ja.c
  
  bin_PROGRAMS = uim-input-pad-ja-gtk3
  uim_input_pad_ja_gtk3_SOURCES  = ja.c

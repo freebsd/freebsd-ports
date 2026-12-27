@@ -1,0 +1,7 @@
+WebAuthn is a small PHP library for the server side of Web
+Authentication (FIDO2), as used by security keys and passkeys.
+It creates the arguments for navigator.credentials.create() and
+navigator.credentials.get(), decodes the CBOR attestation object,
+parses the COSE public key and verifies the challenge, origin,
+relying party ID and signature. It needs only the openssl and
+mbstring extensions.

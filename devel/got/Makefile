@@ -1,5 +1,5 @@
 PORTNAME=	got
-DISTVERSION=	0.131
+DISTVERSION=	0.133
 CATEGORIES=	devel
 MASTER_SITES=	https://gameoftrees.org/releases/portable/
 DISTNAME=	got-portable-${DISTVERSION}
@@ -8,7 +8,7 @@ MAINTAINER=	naddy@FreeBSD.org
 COMMENT=	Game of Trees version control system
 WWW=		https://gameoftrees.org
 
-LICENSE=	ISCL
+LICENSE=	ISC
 LICENSE_FILE=	${WRKSRC}/LICENCE
 
 USES=		localbase pkgconfig ssl
@@ -16,10 +16,6 @@ USES=		localbase pkgconfig ssl
 CONFLICTS_INSTALL=	p5-App-GitGot
 
 GNU_CONFIGURE=	Yes
-
-post-patch:
-	@${REINPLACE_CMD} -e "/printf '---/{ N; s/printf '/printf -- '/g; }" \
-		${WRKSRC}/regress/cmdline/*.sh
 
 # The regression test suite requires:
 #  installed got

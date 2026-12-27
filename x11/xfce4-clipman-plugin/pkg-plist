@@ -9,11 +9,17 @@ lib/xfce4/panel/plugins/libclipman.so
 share/applications/xfce4-clipman.desktop
 share/applications/xfce4-clipman-settings.desktop
 share/icons/hicolor/16x16/apps/clipman-symbolic.svg
+share/icons/hicolor/16x16/apps/clipman.png
 share/icons/hicolor/16x16/apps/xfce4-clipman-plugin.png
+share/icons/hicolor/24x24/apps/clipman.png
 share/icons/hicolor/24x24/apps/xfce4-clipman-plugin.png
+share/icons/hicolor/32x32/apps/clipman.png
 share/icons/hicolor/32x32/apps/xfce4-clipman-plugin.png
+share/icons/hicolor/48x48/apps/clipman.png
 share/icons/hicolor/48x48/apps/xfce4-clipman-plugin.png
+share/icons/hicolor/64x64/apps/clipman.png
 share/icons/hicolor/64x64/apps/xfce4-clipman-plugin.png
+share/icons/hicolor/scalable/apps/clipman.svg
 share/icons/hicolor/scalable/apps/xfce4-clipman-plugin.svg
 %%NLS%%share/locale/ar/LC_MESSAGES/xfce4-clipman-plugin.mo
 %%NLS%%share/locale/ast/LC_MESSAGES/xfce4-clipman-plugin.mo
@@ -25,6 +31,7 @@ share/icons/hicolor/scalable/apps/xfce4-clipman-plugin.svg
 %%NLS%%share/locale/de/LC_MESSAGES/xfce4-clipman-plugin.mo
 %%NLS%%share/locale/el/LC_MESSAGES/xfce4-clipman-plugin.mo
 %%NLS%%share/locale/en_AU/LC_MESSAGES/xfce4-clipman-plugin.mo
+%%NLS%%share/locale/en_CA/LC_MESSAGES/xfce4-clipman-plugin.mo
 %%NLS%%share/locale/en_GB/LC_MESSAGES/xfce4-clipman-plugin.mo
 %%NLS%%share/locale/es/LC_MESSAGES/xfce4-clipman-plugin.mo
 %%NLS%%share/locale/et/LC_MESSAGES/xfce4-clipman-plugin.mo
@@ -42,8 +49,10 @@ share/icons/hicolor/scalable/apps/xfce4-clipman-plugin.svg
 %%NLS%%share/locale/is/LC_MESSAGES/xfce4-clipman-plugin.mo
 %%NLS%%share/locale/it/LC_MESSAGES/xfce4-clipman-plugin.mo
 %%NLS%%share/locale/ja/LC_MESSAGES/xfce4-clipman-plugin.mo
+%%NLS%%share/locale/ka/LC_MESSAGES/xfce4-clipman-plugin.mo
 %%NLS%%share/locale/kk/LC_MESSAGES/xfce4-clipman-plugin.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/xfce4-clipman-plugin.mo
+%%NLS%%share/locale/lo/LC_MESSAGES/xfce4-clipman-plugin.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/xfce4-clipman-plugin.mo
 %%NLS%%share/locale/lv/LC_MESSAGES/xfce4-clipman-plugin.mo
 %%NLS%%share/locale/ms/LC_MESSAGES/xfce4-clipman-plugin.mo

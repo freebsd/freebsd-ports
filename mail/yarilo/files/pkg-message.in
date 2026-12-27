@@ -1,0 +1,103 @@
+[
+{ type: install
+  message: <<EOM
+yarilo runs without root. rc.d starts one supervisor, yarilo-master,
+which runs every component as the user yarilo. The mail is in
+/var/mail/vhosts, the state and the SQLite databases are in
+/var/db/yarilo, the logs in /var/log/yarilo.
+
+%%ETCDIR%%/yarilo.yaml is root's, group yarilo, mode 0640. A database
+password does not go in it: the DSN names a variable, and yarilo-master
+reads it from %%ETCDIR%%/auth.env or %%ETCDIR%%/dict.env into that
+component's environment alone. Each file must be owned by root with
+mode 0600, or its component does not start:
+
+  install -o root -m 0600 /dev/null %%ETCDIR%%/auth.env
+  echo 'YARILO_AUTH_DB_PASSWORD=...' >> %%ETCDIR%%/auth.env
+
+Start from the single-host sample:
+
+  install -o root -g yarilo -m 0640 %%ETCDIR%%/yarilo.yaml.sample %%ETCDIR%%/yarilo.yaml
+  sysrc yarilo_enable=YES
+  service yarilo start
+
+yarilo-master starts the components in master_components of yarilo.yaml
+and starts again one that dies. "service yarilo status" lists them, and
+"service yarilo restart imap" acts on one. Logs are rotated by
+%%PREFIX%%/etc/newsyslog.conf.d/yarilo.conf; with master_log_path set to
+syslog they go to syslog instead.
+
+Variables exported in /etc/rc.conf.d/yarilo, such as GOMAXPROCS, do not
+reach the components. Set them in master_environment of yarilo.yaml:
+
+  master:
+    master_environment: {GOMAXPROCS: "2"}
+
+For local delivery from Postfix:
+
+  postconf -e virtual_transport=lmtp:inet:127.0.0.1:24
+
+The listeners bind ports below 1024: 24, 110, 143, 465, 587, 993 and
+995. Grant them to the user with mac_portacl(4) instead of running
+anything as root:
+
+  sysrc -f /boot/loader.conf mac_portacl_load=YES
+  kldload mac_portacl
+  cat >> /etc/sysctl.conf <<EOF
+net.inet.ip.portrange.reservedhigh=0
+security.mac.portacl.suser_exempt=1
+security.mac.portacl.rules=uid:$(id -u yarilo):tcp:24,uid:$(id -u yarilo):tcp:110,uid:$(id -u yarilo):tcp:143,uid:$(id -u yarilo):tcp:465,uid:$(id -u yarilo):tcp:587,uid:$(id -u yarilo):tcp:993,uid:$(id -u yarilo):tcp:995
+EOF
+  service sysctl restart
+
+Put the certificate and key in %%ETCDIR%%/tls, readable by the group
+yarilo only:
+
+  chown root:yarilo %%ETCDIR%%/tls/key.pem
+  chmod 0640 %%ETCDIR%%/tls/key.pem
+
+To keep the login proxies apart from the rest, run them as a user of
+their own: a login proxy that is broken into then reaches neither the
+mail nor the users database. The name is yours; yarilo-login here, with
+the primary group yarilo. lmtp-login stays on yarilo.
+
+  pw useradd yarilo-login -g yarilo -d /nonexistent -s /usr/sbin/nologin \
+    -c "yarilo login proxies"
+
+In %%ETCDIR%%/yarilo.yaml, keep the lock, dict and auth master sockets
+to yarilo alone and name the new user for the login proxies:
+
+  auth_service:
+    socket_group: yarilo
+    master_socket_group: yarilo
+    master_socket_mode: "0600"
+    master_session_users: [yarilo]
+  warden_service:
+    socket_group: yarilo
+  locks_service:
+    socket_group: yarilo
+    socket_mode: "0600"
+  dict_service:
+    socket_group: yarilo
+    socket_mode: "0600"
+  master:
+    master_login_user: yarilo-login
+
+Then change the security.mac.portacl.rules line in /etc/sysctl.conf so
+that port 24 stays with yarilo and 110, 143, 465, 587, 993 and 995 go to
+the new user, keeping any rules of other services on that line. With
+none, and LOGIN the number "id -u yarilo-login" prints, it reads:
+
+security.mac.portacl.rules=uid:801:tcp:24,uid:LOGIN:tcp:110,uid:LOGIN:tcp:143,uid:LOGIN:tcp:465,uid:LOGIN:tcp:587,uid:LOGIN:tcp:993,uid:LOGIN:tcp:995
+
+and apply it:
+
+  service sysctl restart
+  service yarilo restart
+
+The Sieve extensions vnd.yarilo.execute, vnd.yarilo.pipe and
+vnd.yarilo.filter run external programs as the yarilo user. Leave them
+out of sieve_extensions unless you need them.
+EOM
+}
+]

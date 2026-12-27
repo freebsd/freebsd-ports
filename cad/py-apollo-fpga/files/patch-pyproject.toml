@@ -1,0 +1,10 @@
+-- Relax build-system requirements to match the versions of py-setuptools and
+-- py-setuptools-git-versioning currently available in the FreeBSD ports tree.
+
+--- pyproject.toml.orig	2024-11-22 00:00:00 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=64", "setuptools-git-versioning<2"]
++requires = ["setuptools>=63.1.0", "setuptools-git-versioning>=0"]
+ build-backend = "setuptools.build_meta"

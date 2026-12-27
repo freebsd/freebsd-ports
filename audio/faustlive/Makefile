@@ -1,6 +1,5 @@
 PORTNAME=	faustlive
-DISTVERSION=	2.5.19
-PORTREVISION=	1
+DISTVERSION=	2.5.22
 #MASTER_SITES=	https://github.com/grame-cncm/faustlive/releases/download/${DISTVERSION}/
 #DISTFILES=	FaustLive-${DISTVERSION}${EXTRACT_SUFX}
 CATEGORIES=	audio
@@ -27,7 +26,7 @@ USE_GL=		gl
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	grame-cncm
-GH_TUPLE=	grame-cncm:faustlibraries:3e74c39:grame_cncm_faustlibraries/Resources/Libs
+GH_TUPLE=	grame-cncm:faustlibraries:d02cd24:grame_cncm_faustlibraries/Resources/Libs
 
 SHEBANG_GLOB=	build install makelibs
 

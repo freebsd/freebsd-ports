@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Simple scientific visualization tool
 WWW=		https://www.ljll.fr/jouve/xd3d/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 #--------------------------------------------------------------------------
 # You may define these options:

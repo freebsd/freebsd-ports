@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Log::Dispatch output class for logging to shared files
 WWW=		https://metacpan.org/release/Log-Dispatch-FileShared
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Log-Dispatch>=0:devel/p5-Log-Dispatch \
-		p5-Params-Validate>=0:devel/p5-Params-Validate
+BUILD_RUN_DEPENDS=	p5-Log-Dispatch>=0:devel/p5-Log-Dispatch \
+			p5-Params-Validate>=0:devel/p5-Params-Validate
 
 USES=		perl5
 USE_PERL5=	configure

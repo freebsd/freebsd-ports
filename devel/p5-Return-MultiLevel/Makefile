@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/Return-MultiLevel
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Data-Munge>=0.07:devel/p5-Data-Munge \
-		p5-Scope-Upper>=0.29:devel/p5-Scope-Upper
-TEST_DEPENDS=	p5-Test-Fatal>=0:devel/p5-Test-Fatal
+BUILD_RUN_DEPENDS=	p5-Data-Munge>=0.07:devel/p5-Data-Munge \
+			p5-Scope-Upper>=0.29:devel/p5-Scope-Upper
+TEST_DEPENDS=		p5-Test-Fatal>=0:devel/p5-Test-Fatal
 
 NO_ARCH=	yes
 USES=		perl5

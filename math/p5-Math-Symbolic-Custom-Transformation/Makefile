@@ -9,8 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Transform Math::Symbolic trees
 WWW=		https://metacpan.org/release/Math-Symbolic-Custom-Transformation
 
-RUN_DEPENDS=	p5-Math-Symbolic>=0.507:math/p5-Math-Symbolic \
-		p5-Math-Symbolic-Custom-Pattern>=1.20:math/p5-Math-Symbolic-Custom-Pattern
+RUN_DEPENDS=	p5-Math-Symbolic-Custom-Pattern>=1.20:math/p5-Math-Symbolic-Custom-Pattern \
+		p5-Math-Symbolic>=0.507:math/p5-Math-Symbolic
 
 USES=		perl5
 USE_PERL5=	configure

@@ -355,7 +355,7 @@ cwagent:*:410:
 uhub:*:411:
 paseo-relay:*:412:
 paseo-hub:*:413:
-# free: 414
+certimate:*:414:
 # free: 415
 # free: 416
 # free: 417
@@ -584,7 +584,7 @@ xapsd:*:625:
 caldavd:*:639:
 # free: 640
 monkeysphere:*:641:
-# free: 642
+beszel:*:642:
 # free: 643
 # free: 644
 # free: 645
@@ -692,7 +692,7 @@ zonemaster:*:736:
 # free: 747
 # free: 748
 # free: 749
-# free: 750
+teranode:*:750:
 supysonic:*:751:
 # free: 752
 # free: 753
@@ -709,7 +709,7 @@ sopel:*:757:
 # free: 764
 # free: 765
 # free: 766
-# free: 767
+kanidmd_tool:*:767:
 # free: 768
 # free: 769
 postgres:*:770:
@@ -743,15 +743,15 @@ healthchecks:*:790:
 # free: 798
 # free: 799
 clickhouse:*:800:
-# free: 801
+yarilo:*:801:
 languagetool:*:802:
-# free: 803
+nginxpm:*:803:
 # free: 804
 # free: 805
 act_runner:*:806:
 bosun:*:807:
 clixon:*:808:
-# free: 809
+gitea-runner:*:809:
 # free: 810
 calibreweb:*:811:
 foreman_proxy:*:812:

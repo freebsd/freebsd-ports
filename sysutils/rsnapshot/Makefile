@@ -1,5 +1,6 @@
 PORTNAME=	rsnapshot
 PORTVERSION=	1.5.1
+PORTREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	http://www.rsnapshot.org/downloads/
 
@@ -11,13 +12,11 @@ LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	rsync:net/rsync
-RUN_DEPENDS=	rsync:net/rsync \
-		p5-Lchown>=0:sysutils/p5-Lchown
+RUN_DEPENDS=	rsync:net/rsync
 
 USES=		perl5
 
 GNU_CONFIGURE=	yes
-GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 NO_ARCH=	yes
 
 PORTDOCS=	AUTHORS ChangeLog README.md

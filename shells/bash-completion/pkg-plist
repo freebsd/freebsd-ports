@@ -808,6 +808,8 @@
 %%DATADIR%%/completions-fallback/asdf.bash
 %%DATADIR%%/completions-fallback/atlas.bash
 %%DATADIR%%/completions-fallback/atmos.bash
+%%DATADIR%%/completions-fallback/awless.bash
+%%DATADIR%%/completions-fallback/aws.bash
 %%DATADIR%%/completions-fallback/bao.bash
 %%DATADIR%%/completions-fallback/bashbot.bash
 %%DATADIR%%/completions-fallback/black.bash
@@ -859,6 +861,7 @@
 %%DATADIR%%/completions-fallback/dlv.bash
 %%DATADIR%%/completions-fallback/dmesg.bash
 %%DATADIR%%/completions-fallback/docker.bash
+%%DATADIR%%/completions-fallback/dockerfmt.bash
 %%DATADIR%%/completions-fallback/dpkg-deb.bash
 %%DATADIR%%/completions-fallback/dpkg-query.bash
 %%DATADIR%%/completions-fallback/dpkg-source.bash
@@ -874,6 +877,7 @@
 %%DATADIR%%/completions-fallback/etcdutl.bash
 %%DATADIR%%/completions-fallback/flamegraph.bash
 %%DATADIR%%/completions-fallback/flask.bash
+%%DATADIR%%/completions-fallback/flutter.bash
 %%DATADIR%%/completions-fallback/flux.bash
 %%DATADIR%%/completions-fallback/furyctl.bash
 %%DATADIR%%/completions-fallback/fx.bash
@@ -893,6 +897,7 @@
 %%DATADIR%%/completions-fallback/glen.bash
 %%DATADIR%%/completions-fallback/glow.bash
 %%DATADIR%%/completions-fallback/go-licenses.bash
+%%DATADIR%%/completions-fallback/go.bash
 %%DATADIR%%/completions-fallback/golangci-lint.bash
 %%DATADIR%%/completions-fallback/gomarklint.bash
 %%DATADIR%%/completions-fallback/gopass.bash
@@ -904,6 +909,8 @@
 %%DATADIR%%/completions-fallback/hd.bash
 %%DATADIR%%/completions-fallback/helm.bash
 %%DATADIR%%/completions-fallback/helmfile.bash
+%%DATADIR%%/completions-fallback/herdr.bash
+%%DATADIR%%/completions-fallback/hermes.bash
 %%DATADIR%%/completions-fallback/hexdump.bash
 %%DATADIR%%/completions-fallback/hostctl.bash
 %%DATADIR%%/completions-fallback/httpx.bash
@@ -989,7 +996,9 @@
 %%DATADIR%%/completions-fallback/nfpm.bash
 %%DATADIR%%/completions-fallback/ngrok.bash
 %%DATADIR%%/completions-fallback/nmcli.bash
+%%DATADIR%%/completions-fallback/node.bash
 %%DATADIR%%/completions-fallback/nomad.bash
+%%DATADIR%%/completions-fallback/nono.bash
 %%DATADIR%%/completions-fallback/notation.bash
 %%DATADIR%%/completions-fallback/nova.bash
 %%DATADIR%%/completions-fallback/nox.bash
@@ -1004,14 +1013,19 @@
 %%DATADIR%%/completions-fallback/oras.bash
 %%DATADIR%%/completions-fallback/ory.bash
 %%DATADIR%%/completions-fallback/packer.bash
+%%DATADIR%%/completions-fallback/pandoc.bash
+%%DATADIR%%/completions-fallback/pass-cli.bash
+%%DATADIR%%/completions-fallback/pew.bash
 %%DATADIR%%/completions-fallback/pip.bash
 %%DATADIR%%/completions-fallback/pip3.bash
 %%DATADIR%%/completions-fallback/pipenv.bash
+%%DATADIR%%/completions-fallback/pipx.bash
 %%DATADIR%%/completions-fallback/pitchfork.bash
 %%DATADIR%%/completions-fallback/pluto.bash
 %%DATADIR%%/completions-fallback/pnpm.bash
 %%DATADIR%%/completions-fallback/polygon-edge.bash
 %%DATADIR%%/completions-fallback/popeye.bash
+%%DATADIR%%/completions-fallback/prek.bash
 %%DATADIR%%/completions-fallback/pulumi.bash
 %%DATADIR%%/completions-fallback/px.bash
 %%DATADIR%%/completions-fallback/qrpc.bash
@@ -1032,6 +1046,7 @@
 %%DATADIR%%/completions-fallback/runuser.bash
 %%DATADIR%%/completions-fallback/rustic.bash
 %%DATADIR%%/completions-fallback/rustup.bash
+%%DATADIR%%/completions-fallback/sbx.bash
 %%DATADIR%%/completions-fallback/secret-tool.bash
 %%DATADIR%%/completions-fallback/sentry-cli.bash
 %%DATADIR%%/completions-fallback/shtab.bash
@@ -1053,11 +1068,13 @@
 %%DATADIR%%/completions-fallback/svn.bash
 %%DATADIR%%/completions-fallback/svnadmin.bash
 %%DATADIR%%/completions-fallback/svnlook.bash
+%%DATADIR%%/completions-fallback/svu.bash
 %%DATADIR%%/completions-fallback/syft.bash
 %%DATADIR%%/completions-fallback/syncthing.bash
 %%DATADIR%%/completions-fallback/talhelper.bash
 %%DATADIR%%/completions-fallback/tanzu-core.bash
 %%DATADIR%%/completions-fallback/tanzu.bash
+%%DATADIR%%/completions-fallback/taplo.bash
 %%DATADIR%%/completions-fallback/task.bash
 %%DATADIR%%/completions-fallback/tctl.bash
 %%DATADIR%%/completions-fallback/tendermint.bash
@@ -1071,6 +1088,7 @@
 %%DATADIR%%/completions-fallback/todoist.bash
 %%DATADIR%%/completions-fallback/tofu.bash
 %%DATADIR%%/completions-fallback/tokio-console.bash
+%%DATADIR%%/completions-fallback/topgrade.bash
 %%DATADIR%%/completions-fallback/tox.bash
 %%DATADIR%%/completions-fallback/trash-empty.bash
 %%DATADIR%%/completions-fallback/trash-list.bash
@@ -1098,6 +1116,7 @@
 %%DATADIR%%/completions-fallback/waydroid.bash
 %%DATADIR%%/completions-fallback/write.bash
 %%DATADIR%%/completions-fallback/xc.bash
+%%DATADIR%%/completions-fallback/xh.bash
 %%DATADIR%%/completions-fallback/xm.bash
 %%DATADIR%%/completions-fallback/yq.bash
 %%DATADIR%%/completions-fallback/ytt.bash
@@ -1105,6 +1124,7 @@
 %%DATADIR%%/completions-fallback/zarf.bash
 %%DATADIR%%/completions-fallback/zed.bash
 %%DATADIR%%/completions-fallback/zitadel.bash
+%%DATADIR%%/completions-fallback/zizmor.bash
 %%DATADIR%%/completions-fallback/zola.bash
 %%DATADIR%%/completions/README.md
 %%DATADIR%%/helpers-core/make-extract-targets.awk

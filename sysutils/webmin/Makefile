@@ -1,5 +1,5 @@
 PORTNAME=	webmin
-PORTVERSION=	2.680
+PORTVERSION=	2.690
 CATEGORIES=	sysutils
 MASTER_SITES=	http://download.webmin.com/updates/:up \
 		SF/webadmin/${PORTNAME}/${PORTVERSION}:sf
@@ -21,6 +21,7 @@ USES=		cpe perl5 python shebangfix
 USE_PYTHON=	py3kplist
 USE_RC_SUBR=	webmin
 SHEBANG_FILES=	${WRKSRC}/webmin/acme_tiny.py
+SHEBANG_GLOB=	*.cgi *.pl
 SUB_FILES=	pkg-message
 SUB_LIST=	PERL=${PERL}
 
@@ -39,14 +40,14 @@ post-extract:
 	@${RM} -r -f ${WRKSRC}/acl/Authen-SolarisRBAC-0.1
 
 post-patch:
-	@${REINPLACE_CMD} -e "s@%%PREFIX%%@${PREFIX}@g" ${WRKSRC}/setup.sh
+	@if [ "${PREFIX}" != "/usr/local" ]; then \
+		${FIND} ${WRKSRC} -type f \( -name config-freebsd\* -or -name config -or -name setup.sh \) \
+			-exec ${GREP} -l /usr/local {} + | \
+			${XARGS} ${REINPLACE_CMD} -e "s@/usr/local@${PREFIX}@g"; \
+	fi
 
-	@${FIND} ${WRKSRC} \( -type f -and \( -name config-freebsd\* -or -name config -or -name setup.sh \) \) \
-		-exec ${REINPLACE_CMD} -e "s@/usr/local@${PREFIX}@g" {} \; \
-		-exec ${REINPLACE_CMD} -e "s@%%PREFIX%%@${PREFIX}@g" {} \;
-
-	@${FIND} ${WRKSRC} \( -name "*.cgi" -or -name "*.pl" -or -name "*.sh" \) -exec \
-		${REINPLACE_CMD} -e "s@%%PERL%%@${PERL}@g; s@#!/usr/bin/perl@#!${PERL}@; s@#!/usr/local/bin/perl@#!${PERL}@" {} \;
+	@${REINPLACE_CMD} -e "s@%%PREFIX%%@${PREFIX}@g; s@%%PERL%%@${PERL}@g" \
+		${WRKSRC}/setup.sh ${WRKSRC}/usermin/config
 
 	@${FIND} ${WRKSRC} \( -name "*.orig" -or -name "*.bak" -or -name "*.pyc" \) -delete
 

@@ -1,6 +1,6 @@
---- Makefile.in.orig	2022-12-30 07:04:03 UTC
+--- Makefile.in.orig
 +++ Makefile.in
-@@ -11,7 +11,7 @@ exec_prefix ?= $(prefix)
+@@ -11,7 +11,7 @@
  first :: lib tools
  
  java: lib
@@ -9,7 +9,7 @@
  
  lib:
  	$(MAKE) -C biosig4c++ lib
-@@ -52,8 +52,8 @@ distclean : clean
+@@ -52,8 +52,8 @@
  		biosig4c++/python/setup.py \
  		biosig4c++/R/DESCRIPTION
  
@@ -20,7 +20,16 @@
  first :: lib
  	-$(MAKE) -C biosig4c++/java
  endif
-@@ -91,7 +91,7 @@ biosig4octave ::
+@@ -83,7 +83,7 @@
+ endif
+ 
+ # source package mexbiosig and biosig4octave
+-first :: biosig4octave
++#first :: biosig4octave
+ mexbiosig ::
+ 	$(MAKE) -C biosig4c++ mexbiosig
+ 	ln -sf biosig4c++/mex/mexbiosig-@PACKAGE_VERSION@.src.tar.gz
+@@ -91,7 +91,7 @@
  	$(MAKE) -C biosig4c++ biosig4octave
  	ln -sf biosig4c++/mex/biosig4octave-@PACKAGE_VERSION@.src.tar.gz
  
@@ -29,7 +38,7 @@
  ifneq (:,@MKOCTFILE@)
  BIOSIG_MEX_DIR = $(DESTDIR)$(shell octave-config -p LOCALOCTFILEDIR)/biosig
  BIOSIG_DIR     = $(DESTDIR)$(shell octave-config -p LOCALFCNFILEDIR)/biosig
-@@ -127,7 +127,7 @@ clean ::
+@@ -127,7 +127,7 @@
  	-$(MAKE) -C biosig4c++/php clean
  endif
  
@@ -38,7 +47,7 @@
  first :: python
  python ::
  	-PYTHON=@PYTHON3@ $(MAKE) -C biosig4c++/python sdist
-@@ -145,7 +145,7 @@ clean ::
+@@ -145,7 +145,7 @@
  	$(MAKE) -C biosig4c++/python clean
  endif
  

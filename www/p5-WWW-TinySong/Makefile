@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/WWW-TinySong
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Parser>=0:www/p5-HTML-Parser \
-		p5-libwww>=0:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-HTML-Parser>=0:www/p5-HTML-Parser \
+			p5-libwww>=0:www/p5-libwww
 
 NO_ARCH=	yes
 USES=		perl5

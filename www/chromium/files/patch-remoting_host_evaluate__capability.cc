@@ -1,6 +1,6 @@
---- remoting/host/evaluate_capability.cc.orig	2024-06-17 12:56:06 UTC
+--- remoting/host/evaluate_capability.cc.orig	2026-12-22 13:31:19 UTC
 +++ remoting/host/evaluate_capability.cc
-@@ -56,7 +56,7 @@ base::FilePath BuildHostBinaryPath() {
+@@ -55,7 +55,7 @@ base::FilePath BuildHostBinaryPath() {
    }
  #endif
  

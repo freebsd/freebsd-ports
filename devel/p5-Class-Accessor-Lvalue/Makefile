@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Create Lvalue accessors
 WWW=		https://metacpan.org/release/Class-Accessor-Lvalue
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Want>=0:devel/p5-Want \
-		p5-Class-Accessor>=0:devel/p5-Class-Accessor
+BUILD_RUN_DEPENDS=	p5-Class-Accessor>=0:devel/p5-Class-Accessor \
+			p5-Want>=0:devel/p5-Want
 
 USES=		perl5
 USE_PERL5=	modbuild

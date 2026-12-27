@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/Crypt-OpenSSL-EC
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Crypt-OpenSSL-Bignum>=0.04:security/p5-Crypt-OpenSSL-Bignum
+BUILD_RUN_DEPENDS=	p5-Crypt-OpenSSL-Bignum>=0.04:security/p5-Crypt-OpenSSL-Bignum
 
 USES=		perl5 ssl
 USE_PERL5=	configure

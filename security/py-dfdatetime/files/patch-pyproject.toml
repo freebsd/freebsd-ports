@@ -1,5 +1,12 @@
---- pyproject.toml.orig	2026-04-11 08:41:25 UTC
+--- pyproject.toml.orig	2026-10-27 05:39:27 UTC
 +++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=77", "wheel"]
++requires = ["setuptools>=63", "wheel"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
 @@ -9,8 +9,7 @@ maintainers = [
  maintainers = [
      { name = "Log2Timeline maintainers", email = "log2timeline-maintainers@googlegroups.com" },

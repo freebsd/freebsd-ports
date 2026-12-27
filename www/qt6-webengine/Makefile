@@ -14,7 +14,7 @@ PORTNAME?=	webengine
 DISTVERSION=	${QT6_WEBENGINE_VERSION}
 # Uncomment and bump when shipping a mid-cycle Chromium security rollup tarball.
 # Comment out when bumping QT6_WEBENGINE_VERSION in Mk/Uses/qt.mk.
-SECURITY_ROLLUP_REV=	1
+#SECURITY_ROLLUP_REV=	1
 # This is the parent port of print/qt6-pdf. Please always keep 'PORTREVISION?='
 # and reset the value to '0' only after increasing QT6_VERSION in Mk/Uses/qt.mk.
 PORTREVISION?=	0
@@ -45,11 +45,7 @@ USE_XORG=	x11 xcb xcomposite xcursor xdamage xext xfixes xi xkbfile \
 
 CONFIGURE_ENV=	NODEJS_EXECUTABLE="${LOCALBASE}/bin/node"
 
-CMAKE_ARGS=	-DQWELibClang_BIN_PATH="${LOCALBASE}/bin"
-CMAKE_ON=	QT_FEATURE_webengine_extensions \
-		QT_FEATURE_webengine_system_ffmpeg \
-		QT_FEATURE_webengine_proprietary_codecs
-CMAKE_OFF=	QT_FEATURE_webengine_precompiled_headers
+CMAKE_ARGS=	-DQWELibClang_LLVM_BIN_PATH="${LOCALBASE}/bin"
 
 .if defined(BUILD_QTPDF)
 CMAKE_ON+=	QT_FEATURE_qtpdf_build
@@ -87,8 +83,12 @@ USE_GNOME+=	glib20 libxml2 libxslt
 USE_XORG+=	x11 xcb xcomposite xcursor xdamage xext xfixes xi xkbfile \
 		xrandr xrender xscrnsaver xshmfence xtst
 
-CMAKE_ON+=	QT_FEATURE_qtwebengine_build
-CMAKE_OFF+=	QT_FEATURE_qtpdf_build
+CMAKE_ON+=	QT_FEATURE_qtwebengine_build \
+		QT_FEATURE_webengine_extensions \
+		QT_FEATURE_webengine_proprietary_codecs \
+		QT_FEATURE_webengine_system_ffmpeg
+CMAKE_OFF+=	QT_FEATURE_qtpdf_build \
+		QT_FEATURE_webengine_precompiled_headers
 
 CXXFLAGS+=	-I${LOCALBASE}/include/libepoll-shim
 

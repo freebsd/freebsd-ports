@@ -8,7 +8,7 @@
  try:
      import zbar
  except ImportError:
-@@ -210,35 +211,19 @@ class QR(object):
+@@ -219,35 +220,19 @@ class QR(object):
      def decode(self, filename=None, image=None):
          self.filename = filename or self.filename
          if self.filename is not None or image is not None:

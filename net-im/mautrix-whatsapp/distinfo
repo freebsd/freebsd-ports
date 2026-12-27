@@ -1,5 +1,5 @@
-TIMESTAMP = 1786900276
-SHA256 (go/net-im_mautrix-whatsapp/mautrix-whatsapp-v0.2608.0/v0.2608.0.mod) = 2c8e02f80ed15801ca7063cab9fbd95d850545ff41f52bbb1bcd338f32a21d5f
-SIZE (go/net-im_mautrix-whatsapp/mautrix-whatsapp-v0.2608.0/v0.2608.0.mod) = 1917
-SHA256 (go/net-im_mautrix-whatsapp/mautrix-whatsapp-v0.2608.0/v0.2608.0.zip) = 88ef342217bfae5a54abb7ad58e3ad8b5ed3d7f74ac6af832e17ca92b5e2c6c9
-SIZE (go/net-im_mautrix-whatsapp/mautrix-whatsapp-v0.2608.0/v0.2608.0.zip) = 193493
+TIMESTAMP = 1797631385
+SHA256 (go/net-im_mautrix-whatsapp/mautrix-whatsapp-v0.2612.0/v0.2612.0.mod) = e7cec8c2aefc1e3c1bf828dae35902e77c7a3e0a72bc32fef1bf06aee0fc475f
+SIZE (go/net-im_mautrix-whatsapp/mautrix-whatsapp-v0.2612.0/v0.2612.0.mod) = 1894
+SHA256 (go/net-im_mautrix-whatsapp/mautrix-whatsapp-v0.2612.0/v0.2612.0.zip) = 64d5a176eb3c888cf03711541fd2aab62dadf791b9fe3ae6f6ced8d0b2eca9fc
+SIZE (go/net-im_mautrix-whatsapp/mautrix-whatsapp-v0.2612.0/v0.2612.0.zip) = 228485

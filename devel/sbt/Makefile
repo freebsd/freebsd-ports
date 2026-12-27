@@ -1,5 +1,5 @@
 PORTNAME=	sbt
-PORTVERSION=	2.1.2
+PORTVERSION=	2.1.4
 CATEGORIES=	devel java
 MASTER_SITES=	https://github.com/sbt/sbt/releases/download/v${PORTVERSION}/
 

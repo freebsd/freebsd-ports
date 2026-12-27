@@ -1,6 +1,6 @@
 PORTNAME=	rust
-PORTVERSION?=	1.99.1
-PORTREVISION?=	5
+PORTVERSION?=	1.100.1
+PORTREVISION?=	0
 CATEGORIES=	lang
 MASTER_SITES=	https://static.rust-lang.org/dist/:src \
 		https://dev-static.rust-lang.org/dist/:src \
@@ -73,8 +73,8 @@ WASM_VARS=		_COMPONENTS+="rust-analysis-${_PACKAGE_VERS}-wasm32-unknown-unknown 
 EXTRACT_AFTER_ARGS=	--exclude .github --no-same-owner --no-same-permissions
 
 # See WRKSRC/src/stage0 for the date and version values
-BOOTSTRAPS_DATE?=		2026-08-20
-RUST_BOOTSTRAP_VERSION?=	1.98.1
+BOOTSTRAPS_DATE?=		2026-10-01
+RUST_BOOTSTRAP_VERSION?=	1.99.1
 
 _LLVM_VERSION=	22
 

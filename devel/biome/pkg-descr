@@ -1,0 +1,4 @@
+Biome is a formatter and linter for web projects.  It handles JavaScript,
+TypeScript, JSX, JSON, CSS, HTML and GraphQL, formats code much like Prettier
+and includes lint rules from ESLint, typescript-eslint and other sources.
+It also provides a language server for editors.

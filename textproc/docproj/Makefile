@@ -1,6 +1,5 @@
 PORTNAME=	docproj
-PORTVERSION=	4.1.9
-PORTREVISION=	1
+PORTVERSION=	4.1.10
 CATEGORIES=	textproc
 
 MAINTAINER=	doceng@FreeBSD.org
@@ -12,7 +11,7 @@ RUN_DEPENDS=	asciidoctor:textproc/rubygem-asciidoctor \
 		rougify:textproc/rubygem-rouge \
 		rubygem-asciidoctor-diagram>0:textproc/rubygem-asciidoctor-diagram
 
-USES=		metaport
+USES=		metaport ruby
 
 OPTIONS_DEFINE=	EPUB FONTS-CJK GIT IGOR PDF TRANSLATOR VALE
 OPTIONS_DEFAULT=	GIT IGOR PDF TRANSLATOR VALE
@@ -31,4 +30,11 @@ PDF_RUN_DEPENDS=	asciidoctor-pdf:textproc/rubygem-asciidoctor-pdf
 TRANSLATOR_RUN_DEPENDS=	po4a>=0.67:textproc/po4a
 VALE_RUN_DEPENDS=	vale>0:textproc/vale
 
-.include <bsd.port.mk>
+.include <bsd.port.pre.mk>
+
+# generate-wkd.rb in doc/ requires base64, which is a bundled gem since Ruby 3.4
+.if ${RUBY_VER} >= 3.4
+RUN_DEPENDS+=	rubygem-base64>0:converters/rubygem-base64
+.endif
+
+.include <bsd.port.post.mk>

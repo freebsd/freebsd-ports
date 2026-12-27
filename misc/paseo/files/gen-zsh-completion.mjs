@@ -8,11 +8,14 @@ const dist = path.resolve(process.argv[2]);
 const { runCli } = await import(pathToFileURL(path.join(dist, "run.js")).href);
 
 // The CLI loads only the command it runs: ask for each top-level command's
-// help and take the command from commander's "beforeAllHelp" event.
+// help and take the command from commander's "beforeAllHelp" event.  The
+// stub program the CLI uses to find the command name sets its own
+// formatHelp; let its help events through.
 let found;
 const realEmit = EventEmitter.prototype.emit;
 EventEmitter.prototype.emit = function (event, context) {
-  if (event !== "beforeAllHelp") return realEmit.apply(this, arguments);
+  if (event !== "beforeAllHelp" || context.command.configureHelp().formatHelp)
+    return realEmit.apply(this, arguments);
   found = context.command;
   throw new Error("stop before the help is printed");
 };
@@ -26,12 +29,23 @@ async function load(...names) {
   } finally {
     process.stderr.write = write;
   }
-  if (found?.name() !== (names[0] ?? "paseo")) throw new Error(`cannot load paseo ${names.join(" ")}`);
+  if (found?.name() !== (names.at(-1) ?? "paseo")) throw new Error(`cannot load paseo ${names.join(" ")}`);
   return found;
+}
+// Subcommands can be loaded lazily too (e.g. "daemon start"): load each
+// one that has neither an action nor subcommands of its own.
+async function loadTree(cmd, names) {
+  for (const [i, c] of cmd.commands.entries()) {
+    if (c._hidden) continue;
+    const sub = [...names, c.name()];
+    if (!c._actionHandler && !c.commands.length) cmd.commands[i] = await load(...sub);
+    await loadTree(cmd.commands[i], sub);
+  }
 }
 const program = await load();
 for (const [i, c] of program.commands.entries())
   if (!c._hidden) program.commands[i] = await load(c.name());
+await loadTree(program, []);
 
 const oneLine = (s) => (s || "").replace(/\s+/g, " ").trim();
 const q = (s) => oneLine(s).replace(/\\/g, "\\\\").replace(/'/g, "'\\''").replace(/:/g, "\\:")

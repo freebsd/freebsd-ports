@@ -1,0 +1,7 @@
+GPU Screen Recorder UI is a fullscreen overlay UI for gpu-screen-recorder in
+the style of ShadowPlay. It shows recording status, controls recordings, and
+screenshots, and ships helper binaries. It is primarily designed for X11 but
+also runs on Wayland.
+
+Note: gsr-game-tracker is not built on FreeBSD. Detecting running games through
+the Linux process connector (netlink/cn_proc) has no equivalent here.

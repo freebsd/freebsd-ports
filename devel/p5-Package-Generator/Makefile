@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Quickly and easily construct new packages
 WWW=		https://metacpan.org/release/Package-Generator
 
-LICENSE=	GPLv1 ART10
+LICENSE=	Artistic-1.0-Perl GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 

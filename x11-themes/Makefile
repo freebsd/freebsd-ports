@@ -161,7 +161,6 @@
     SUBDIR += qt6gtk2
     SUBDIR += qtcurve
     SUBDIR += qtcurve-gtk2
-    SUBDIR += qtcurve-kf5
     SUBDIR += qtcurve-kf6
     SUBDIR += qtcurve-qt5
     SUBDIR += qtcurve-qt6

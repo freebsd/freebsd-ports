@@ -1,10 +1,11 @@
 PORTNAME=	vgmplay
-PORTVERSION=	0.52.0
+PORTVERSION=	0.52.1
 CATEGORIES=	audio
 
 MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Command-line player for VGM (video game music) files
-WWW=		https://vgmrips.net/
+WWW=		https://vgmrips.net/ \
+		https://github.com/ValleyBell/vgmplay-libvgm
 
 LIB_DEPENDS=	libvgm-emu.so:audio/libvgm \
 		libinih.so:devel/inih

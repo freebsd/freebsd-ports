@@ -1,5 +1,6 @@
 PORTNAME=	cfait
 DISTVERSION=	1.2.1
+PORTREVISION=	1
 CATEGORIES=	deskutils
 MASTER_SITES=	https://codeberg.org/trougnouf/${PORTNAME}/archive/
 DISTNAME=	v${DISTVERSION}

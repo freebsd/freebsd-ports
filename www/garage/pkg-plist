@@ -91,8 +91,11 @@ bin/garage
 %%PORTDOCS%%%%DOCSDIR%%/book/working-documents/migration-1.md
 %%PORTDOCS%%%%DOCSDIR%%/book/working-documents/migration-2.md
 %%PORTDOCS%%%%DOCSDIR%%/book/working-documents/testing-strategy.md
+%%PORTDOCS%%%%DOCSDIR%%/book/reference-manual/known-issues.md
+%%PORTDOCS%%%%DOCSDIR%%/book/operations/debugging.md
 %%PORTDOCS%%%%DOCSDIR%%/drafts/admin-api.md
 %%PORTDOCS%%%%DOCSDIR%%/drafts/k2v-spec.md
+%%PORTDOCS%%%%DOCSDIR%%/drafts/garbage-collector.md
 %%PORTDOCS%%%%DOCSDIR%%/logo/%%USER%%-dark-notext.png
 %%PORTDOCS%%%%DOCSDIR%%/logo/%%USER%%-dark-notext.svg
 %%PORTDOCS%%%%DOCSDIR%%/logo/%%USER%%-dark.svg
@@ -477,7 +480,6 @@ bin/garage
 %%PORTDOCS%%%%DOCSDIR%%/talks/assets/timeline-22-24.svg
 %%PORTDOCS%%%%DOCSDIR%%/talks/assets/tl.drawio.png
 %%PORTDOCS%%%%DOCSDIR%%/talks/shell.nix
-%%PORTDOCS%%%%DOCSDIR%%/book/reference-manual/known-issues.md
 %%PORTDOCS%%%%DOCSDIR%%/talks/2026-01-31-fosdem/Makefile
 %%PORTDOCS%%%%DOCSDIR%%/talks/2026-01-31-fosdem/assets/AGPLv3_Logo.png
 %%PORTDOCS%%%%DOCSDIR%%/talks/2026-01-31-fosdem/assets/Garage Web Admin - Bucket details page@2x.png

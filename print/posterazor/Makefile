@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Cuts an image into pieces which can be printed out as a poster
 WWW=		https://github.com/aportale/posterazor
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		compiler:c++17-lang dos2unix gl localbase:ldflags qmake qt:6

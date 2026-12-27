@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/pod/Toadfarm
 
 LICENSE=	ART20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-File-Which>=1.00:sysutils/p5-File-Which \
-		p5-Mojolicious>=9.11:www/p5-Mojolicious
+BUILD_RUN_DEPENDS=	p5-File-Which>=1.00:sysutils/p5-File-Which \
+			p5-Mojolicious>=9.11:www/p5-Mojolicious
 
 USES=		perl5
 USE_PERL5=	configure

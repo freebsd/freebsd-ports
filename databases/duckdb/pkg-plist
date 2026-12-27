@@ -50,6 +50,8 @@ include/duckdb/catalog/dependency_list.hpp
 include/duckdb/catalog/dependency_manager.hpp
 include/duckdb/catalog/duck_catalog.hpp
 include/duckdb/catalog/entry_lookup_info.hpp
+include/duckdb/catalog/entry_scan_filters.hpp
+include/duckdb/catalog/schema_scan_filters.hpp
 include/duckdb/catalog/similar_catalog_entry.hpp
 include/duckdb/catalog/standard_entry.hpp
 include/duckdb/common/adbc/adbc-init.hpp
@@ -189,7 +191,6 @@ include/duckdb/common/enums/relation_type.hpp
 include/duckdb/common/enums/result_lifetime.hpp
 include/duckdb/common/enums/result_ordering.hpp
 include/duckdb/common/enums/row_group_append_mode.hpp
-include/duckdb/common/enums/row_id_handling.hpp
 include/duckdb/common/enums/scan_options.hpp
 include/duckdb/common/enums/scan_vector_type.hpp
 include/duckdb/common/enums/set_operation_type.hpp
@@ -325,6 +326,7 @@ include/duckdb/common/serializer/binary_deserializer.hpp
 include/duckdb/common/serializer/binary_serializer.hpp
 include/duckdb/common/serializer/buffered_file_reader.hpp
 include/duckdb/common/serializer/buffered_file_writer.hpp
+include/duckdb/common/serializer/deserialization_policy.hpp
 include/duckdb/common/serializer/deserializer.hpp
 include/duckdb/common/serializer/encoding_util.hpp
 include/duckdb/common/serializer/memory_stream.hpp
@@ -412,9 +414,11 @@ include/duckdb/common/types/hash.hpp
 include/duckdb/common/types/hugeint.hpp
 include/duckdb/common/types/hyperloglog.hpp
 include/duckdb/common/types/interval.hpp
+include/duckdb/common/types/interval_no_normalize.hpp
 include/duckdb/common/types/list_segment.hpp
 include/duckdb/common/types/null_value.hpp
 include/duckdb/common/types/row/block_iterator.hpp
+include/duckdb/common/types/row/integer_partitioned_tuple_data.hpp
 include/duckdb/common/types/row/partitioned_tuple_data.hpp
 include/duckdb/common/types/row/tuple_data_allocator.hpp
 include/duckdb/common/types/row/tuple_data_collection.hpp
@@ -715,6 +719,7 @@ include/duckdb/function/function_set.hpp
 include/duckdb/function/function_set_base.hpp
 include/duckdb/function/lambda_functions.hpp
 include/duckdb/function/macro_function.hpp
+include/duckdb/function/map_entry_encoding.hpp
 include/duckdb/function/partition_stats.hpp
 include/duckdb/function/pragma/pragma_functions.hpp
 include/duckdb/function/pragma_function.hpp
@@ -762,6 +767,7 @@ include/duckdb/function/table/read_csv.hpp
 include/duckdb/function/table/read_duckdb.hpp
 include/duckdb/function/table/read_file.hpp
 include/duckdb/function/table/summary.hpp
+include/duckdb/function/table/system_catalog_scanner.hpp
 include/duckdb/function/table/system_functions.hpp
 include/duckdb/function/table/table_scan.hpp
 include/duckdb/function/table_function.hpp
@@ -792,7 +798,7 @@ include/duckdb/function/window/window_token_tree.hpp
 include/duckdb/function/window_function.hpp
 include/duckdb/logging/file_system_logger.hpp
 include/duckdb/logging/log_manager.hpp
-include/duckdb/logging/log_storage.hpp
+include/duckdb/logging/log_sink.hpp
 include/duckdb/logging/log_type.hpp
 include/duckdb/logging/logger.hpp
 include/duckdb/logging/logging.hpp
@@ -852,6 +858,7 @@ include/duckdb/main/http/http_retry_budget.hpp
 include/duckdb/main/http/http_transport_config.hpp
 include/duckdb/main/http/http_transport_manager.hpp
 include/duckdb/main/http/http_util.hpp
+include/duckdb/main/os_util.hpp
 include/duckdb/main/parse_iterator.hpp
 include/duckdb/main/prepared_statement.hpp
 include/duckdb/main/prepared_statement_data.hpp
@@ -939,6 +946,7 @@ include/duckdb/optimizer/in_clause_rewriter.hpp
 include/duckdb/optimizer/join_elimination.hpp
 include/duckdb/optimizer/join_filter_pushdown_optimizer.hpp
 include/duckdb/optimizer/join_order/cardinality_estimator.hpp
+include/duckdb/optimizer/join_order/cardinality_value.hpp
 include/duckdb/optimizer/join_order/cost_model.hpp
 include/duckdb/optimizer/join_order/filter_info.hpp
 include/duckdb/optimizer/join_order/join_node.hpp
@@ -1013,6 +1021,7 @@ include/duckdb/optimizer/rule/timestamp_comparison.hpp
 include/duckdb/optimizer/runtime_filter_cast.hpp
 include/duckdb/optimizer/sampling_pushdown.hpp
 include/duckdb/optimizer/scalar_fn_pushdown.hpp
+include/duckdb/optimizer/self_join_aggregate.hpp
 include/duckdb/optimizer/statistics_propagator.hpp
 include/duckdb/optimizer/topn_optimizer.hpp
 include/duckdb/optimizer/topn_window_elimination.hpp
@@ -1187,6 +1196,7 @@ include/duckdb/parser/peg/literal_info.hpp
 include/duckdb/parser/peg/matcher.hpp
 include/duckdb/parser/peg/matcher/arithmetic_operator_matcher.hpp
 include/duckdb/parser/peg/matcher/choice_matcher.hpp
+include/duckdb/parser/peg/matcher/dotted_name_matcher.hpp
 include/duckdb/parser/peg/matcher/end_of_input_matcher.hpp
 include/duckdb/parser/peg/matcher/identifier_matcher.hpp
 include/duckdb/parser/peg/matcher/keyword_matcher.hpp
@@ -1205,6 +1215,7 @@ include/duckdb/parser/peg/parsed_grammar.hpp
 include/duckdb/parser/peg/parser_packrat.hpp
 include/duckdb/parser/peg/passthrough_dialect.hpp
 include/duckdb/parser/peg/peg_parser.hpp
+include/duckdb/parser/peg/peg_rule_id.hpp
 include/duckdb/parser/peg/special_string_utils.hpp
 include/duckdb/parser/peg/sql_formatter.hpp
 include/duckdb/parser/peg/token_type.hpp

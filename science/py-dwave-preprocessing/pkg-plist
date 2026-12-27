@@ -47,6 +47,7 @@
 %%PYTHON_SITELIBDIR%%/dwave/preprocessing/presolve/cypresolve.cpp
 %%PYTHON_SITELIBDIR%%/dwave/preprocessing/presolve/cypresolve%%PYTHON_TAG%%.so
 %%PYTHON_SITELIBDIR%%/dwave/preprocessing/presolve/cypresolve.pxd
+%%PYTHON_SITELIBDIR%%/dwave/preprocessing/presolve/cypresolve.pyi
 %%PYTHON_SITELIBDIR%%/dwave/preprocessing/presolve/cypresolve.pyx
 %%PYTHON_SITELIBDIR%%/dwave/preprocessing/presolve/exceptions.py
 %%PYTHON_SITELIBDIR%%/dwave/preprocessing/presolve/pypresolve.py

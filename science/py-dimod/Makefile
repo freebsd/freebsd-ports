@@ -1,5 +1,5 @@
 PORTNAME=	dimod
-DISTVERSION=	0.12.23
+DISTVERSION=	0.12.24
 CATEGORIES=	science python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -32,6 +32,6 @@ TEST_WRKSRC=	${WRKSRC}/tests
 post-install:
 	@${FIND} ${STAGEDIR}${PYTHON_SITELIBDIR}/${PORTNAME} -name "*${PYTHON_TAG}.so" | ${XARGS} ${STRIP_CMD}
 
-# tests as of 0.12.23: Ran 2968 tests in 8.440s
+# tests as of 0.12.24: Ran 3004 tests in 7.534s, OK (skipped=5)
 
 .include <bsd.port.mk>

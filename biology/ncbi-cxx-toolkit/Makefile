@@ -1,6 +1,6 @@
 PORTNAME=	ncbi-cxx-toolkit
 DISTVERSIONPREFIX=	release/
-DISTVERSION=	30.9.0
+DISTVERSION=	30.10.0
 CATEGORIES=	biology science devel
 CPPFLAGS+=	-I${LOCALBASE}/lmdb0/include
 LDFLAGS+=	-L${LOCALBASE}/lmdb0/lib

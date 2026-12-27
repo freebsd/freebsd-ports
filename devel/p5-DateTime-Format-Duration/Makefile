@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/DateTime-Format-Duration
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime>=0:devel/p5-DateTime
-TEST_DEPENDS=	p5-Test-Fatal>=0:devel/p5-Test-Fatal
+BUILD_RUN_DEPENDS=	p5-DateTime>=0:devel/p5-DateTime
+TEST_DEPENDS=		p5-Test-Fatal>=0:devel/p5-Test-Fatal
 
 USES=		perl5
 USE_PERL5=	configure

@@ -55,6 +55,7 @@ include/qgis/qgs3daxissettings.h
 include/qgis/qgs3dgamepadcontroller.h
 include/qgis/qgs3dhighlightfeaturehandler.h
 include/qgis/qgs3dmapcanvas.h
+include/qgis/qgs3dmapcanvastoolbarfactory.h
 include/qgis/qgs3dmapcontroller.h
 include/qgis/qgs3dmapscene.h
 include/qgis/qgs3dmapsceneentity.h
@@ -1366,6 +1367,7 @@ include/qgis/qgsphongmaterialsettings.h
 include/qgis/qgsphongtexturedmaterial.h
 include/qgis/qgsphongtexturedmaterial3dhandler.h
 include/qgis/qgsphongtexturedmaterialsettings.h
+include/qgis/qgspicture.h
 include/qgis/qgspicturerasterizer.h
 include/qgis/qgspiechartplot.h
 include/qgis/qgspiediagram.h
@@ -4061,6 +4063,7 @@ share/metainfo/org.qgis.qgis.appdata.xml
 %%DATADIR%%/i18n/qgis_ru.qm
 %%DATADIR%%/i18n/qgis_sc.qm
 %%DATADIR%%/i18n/qgis_sk.qm
+%%DATADIR%%/i18n/qgis_sr.qm
 %%DATADIR%%/i18n/qgis_sv.qm
 %%DATADIR%%/i18n/qgis_ta.qm
 %%DATADIR%%/i18n/qgis_tr.qm
@@ -5192,7 +5195,7 @@ share/metainfo/org.qgis.qgis.appdata.xml
 %%DATADIR%%/resources/cpt-city-qgis-min/dca/alarm.p4.1.5.svg
 %%DATADIR%%/resources/cpt-city-qgis-min/dca/alarm.p4.2.0.svg
 %%DATADIR%%/resources/cpt-city-qgis-min/dca/alarm.p4.3.0.svg
-%%DATADIR%%/resources/cpt-city-qgis-min/dca/alarm.p%%DISTVERSION%%.svg
+%%DATADIR%%/resources/cpt-city-qgis-min/dca/alarm.p4.4.0.svg
 %%DATADIR%%/resources/cpt-city-qgis-min/dca/alarm.p5.0.1.svg
 %%DATADIR%%/resources/cpt-city-qgis-min/dca/alarm.p5.0.2.svg
 %%DATADIR%%/resources/cpt-city-qgis-min/dca/alarm.p5.0.3.svg

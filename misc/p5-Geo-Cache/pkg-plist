@@ -1,2 +1,6 @@
-%%PERL5_MAN3%%/Geo::Cache.3.gz
 %%SITE_PERL%%/Geo/Cache.pm
+%%SITE_PERL%%/Geo/Cache/File.pm
+%%SITE_PERL%%/Geo/Cache/Log.pm
+%%PERL5_MAN3%%/Geo::Cache.3.gz
+%%PERL5_MAN3%%/Geo::Cache::File.3.gz
+%%PERL5_MAN3%%/Geo::Cache::Log.3.gz

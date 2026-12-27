@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/POE-Loop-Glib
 
 LICENSE=	GPLv2
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-POE>=1.288:devel/p5-POE \
-		p5-Glib>=1.222:devel/p5-Glib
+BUILD_RUN_DEPENDS=	p5-Glib>=1.222:devel/p5-Glib \
+			p5-POE>=1.288:devel/p5-POE
 
 USES=		perl5 shebangfix
 SHEBANG_FILES=	examples/gtk2_counter.pl

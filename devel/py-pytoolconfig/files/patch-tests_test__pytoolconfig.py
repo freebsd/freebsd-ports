@@ -1,6 +1,6 @@
---- tests/test_pytoolconfig.py.orig	2022-06-28 03:43:15 UTC
+--- tests/test_pytoolconfig.py.orig	2026-12-01 05:15:52 UTC
 +++ tests/test_pytoolconfig.py
-@@ -80,7 +80,7 @@ def test_global(cwd):
+@@ -178,7 +178,7 @@ def test_global(cwd):
  
  
  def test_global(cwd):

@@ -1,0 +1,6 @@
+GPU Screen Recorder Notification shows ShadowPlay-style popups for recording
+events. On X11 the notification shows on the monitor that the cursor is on. On
+Wayland the notification shows on the monitor the Wayland compositor considers
+focused. It doubles as a generic notification tool:
+
+	gsr-notify --text 'Recording has started' --timeout 3.0 --icon record --icon-color 76b900

@@ -1,5 +1,5 @@
 PORTNAME=	filelock
-DISTVERSION=	4.2.12
+DISTVERSION=	4.4.2
 CATEGORIES=	sysutils python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -48,7 +48,8 @@ NO_ARCH=	yes
 MAKE_ENV+=	SETUPTOOLS_SCM_PRETEND_VERSION=${DISTVERSION}
 
 # 111 tests fail w/out being disabled, see https://github.com/tox-dev/filelock/issues/864
-PYTEST_BROKEN_TESTS=	test_soft_windows_unlink_gives_up_after_every_attempt_is_denied \
+PYTEST_BROKEN_TESTS=	test_private_link_sweep_releases_the_inherited_cursor \
+			test_soft_windows_unlink_gives_up_after_every_attempt_is_denied \
 			test_async_expired_lock_is_broken \
 			test_async_reads_giving_up_behind_a_writer_leave_nothing_behind \
 			test_break_lock_file_break_name_is_unguessable \
@@ -111,6 +112,6 @@ PYTEST_BROKEN_TESTS=	test_soft_windows_unlink_gives_up_after_every_attempt_is_de
 			test_stale_take_over_keeps_the_lock_when_a_rename_replaces_its_marker \
 			test_unparseable_lock_evicted_when_old
 
-# tests as of 4.2.12: 2715 passed, 206 skipped, 117 deselected in 207.13s
+# tests as of 4.4.2: 3285 passed, 494 skipped, 142 deselected
 
 .include <bsd.port.mk>

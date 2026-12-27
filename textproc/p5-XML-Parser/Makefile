@@ -19,14 +19,16 @@ CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
 CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
-CONFIGURE_ARGS=	EXPATINCPATH=${LOCALBASE}/include EXPATLIBPATH=${LOCALBASE}/lib
+CONFIGURE_ARGS=	EXPATINCPATH=${LOCALBASE}/include \
+		EXPATLIBPATH=${LOCALBASE}/lib
 
-CONV_ENC=	${PERL} -e '$$e=shift @ARGV; undef $$/; $$_=<>; substr($$_,4,40)=pack("a40","$$e"); print'
+CONV_ENC=	${PERL} -e \
+		'$$e=shift @ARGV; undef $$/; $$_=<>; substr($$_,4,40)=pack("a40","$$e"); print'
 
-OPTIONS_RADIO=	EUCJP SJIS
+OPTIONS_RADIO=		EUCJP SJIS
 OPTIONS_RADIO_EUCJP=	EUCJP_JISX0221 EUCJP_UNICODE
 OPTIONS_RADIO_SJIS=	SJIS_CP932 SJIS_JDK117 SJIS_JISX0221 SJIS_UNICODE
-OPTIONS_SUB=	yes
+OPTIONS_SUB=		yes
 EUCJP_JISX0221_DESC=	Install euc-jp.enc (generated from x-euc-jp-jisx0221.enc)
 EUCJP_UNICODE_DESC=	Install euc-jp.enc (generated from x-euc-jp-unicode.enc)
 SJIS_CP932_DESC=	Install shift_jis.enc (generated from x-sjis-cp932.enc)

@@ -1,6 +1,6 @@
 PORTNAME=	librist
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.2.20
+DISTVERSION=	0.2.21
 CATEGORIES=	multimedia
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -31,14 +31,10 @@ do-test:
 		cd ${BUILD_WRKSRC} && \
 		${SETENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} test
 
-# tests as of 0.2.15:
-# Ok:                20
-# Expected Fail:     7
+# tests as of 0.2.21:
+# Ok:                115
+# Expected Fail:     11
 # Fail:              0
-
-# tests as of 0.2.17:
-# Ok:                44  
-# Expected Fail:     11  
-# Fail:              1   
+# Skipped:           3
 
 .include <bsd.port.mk>

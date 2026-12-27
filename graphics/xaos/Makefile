@@ -1,7 +1,6 @@
 PORTNAME=	xaos
 DISTVERSIONPREFIX=	release-
-DISTVERSION=	4.2.1
-PORTREVISION=	1
+DISTVERSION=	4.3.8
 CATEGORIES=	graphics math
 
 MAINTAINER=	joerg.preiss@slesa.de
@@ -11,24 +10,21 @@ WWW=		https://xaos-project.github.io/
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		compiler:c++11-lang gl qmake qt:5
+USES=		compiler:c++17-lang gl qmake qt:6
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	xaos-project
 GH_PROJECT=	XaoS
 
 USE_GL=		gl
-USE_QT=		core gui opengl widgets buildtools:build linguisttools:build
+USE_QT=		base tools:build
 
 QMAKE_ARGS+=	INCLUDEPATH+=${LOCALBASE}/include \
 		LIBS+=-L${LOCALBASE}/lib
 
-DESKTOP_ENTRIES=	"XaoS" \
-			"" \
-			"${PREFIX}/share/pixmaps/xaos.png" \
-			"xaos" \
-			"" \
-			false
+# Project's "make install" ignores the port options and uses a different layout.
+# All installation happens in the post-install rules below.
+NO_INSTALL=	yes
 
 OPTIONS_DEFINE=		EXAMPLES NLS TUTORIAL
 OPTIONS_DEFAULT=	TUTORIAL
@@ -43,6 +39,8 @@ post-install:
 		${STAGEDIR}${PREFIX}/share/pixmaps/xaos.png
 	${INSTALL_MAN} ${WRKSRC}/doc/xaos.6 \
 		${STAGEDIR}${PREFIX}/share/man/man6/xaos.6
+	${INSTALL_DATA} ${WRKSRC}/xdg/io.github.xaos_project.XaoS.desktop \
+		${STAGEDIR}${PREFIX}/share/applications/io.github.xaos_project.XaoS.desktop
 
 post-install-EXAMPLES-on:
 	(cd ${WRKSRC}/examples && ${COPYTREE_SHARE} . ${STAGEDIR}${EXAMPLESDIR})

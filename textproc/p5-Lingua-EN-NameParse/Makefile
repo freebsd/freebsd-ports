@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Lingua-EN-NameParse
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Parse-RecDescent>=1:devel/p5-Parse-RecDescent
+BUILD_RUN_DEPENDS=	p5-Parse-RecDescent>=1:devel/p5-Parse-RecDescent
 
 USES=		dos2unix perl5
 USE_PERL5=	configure

@@ -1,0 +1,6 @@
+# Replaces third_party/highway/src/hwy.gni, which build/linux/unbundle/highway.gn
+# imports for the list of headers to shim; V8 includes only this one.
+
+_hwy = get_path_info("hwy", "abspath")
+
+hwy_public = [ "$_hwy/highway.h" ]

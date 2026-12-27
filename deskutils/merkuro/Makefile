@@ -12,7 +12,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSES/GPL-3.0-only.txt
 USES=		cmake compiler:c++17-lang desktop-file-utils gettext kde:6 \
 		qt:6 tar:xz xorg
 USE_KDE=	akonadi akonadicalendar akonadicontacts auth calendarcore \
-		calendarsupport calendarutils codecs config configwidgets \
+		calendarsupport codecs config configwidgets \
 		contacts coreaddons dbusaddons eventviews grantleetheme i18n \
 		identitymanagement itemmodels kio kirigami-addons kirigami2 \
 		libplasma mailcommon mime mimetreeparser notifications people \

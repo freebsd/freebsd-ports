@@ -6,10 +6,10 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	C library for polynomial arithmetic
 WWW=		https://web.maths.unsw.edu.au/~davidharvey/code/zn_poly/
 
-LICENSE=		GPLv2 GPLv3
+LICENSE=		GPL-2.0-only GPL-3.0-only
 LICENSE_COMB=		dual
-LICENSE_FILE_GPLv2=	${WRKSRC}/COPYING
-LICENSE_FILE_GPLv3=	${WRKSRC}/COPYING
+LICENSE_FILE_GPL-2.0-only=	${WRKSRC}/gpl-2.0.txt
+LICENSE_FILE_GPL-3.0-only=	${WRKSRC}/gpl-3.0.txt
 
 LIB_DEPENDS=	libgmp.so:math/gmp
 

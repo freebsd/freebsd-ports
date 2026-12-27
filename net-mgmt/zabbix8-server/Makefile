@@ -1,5 +1,5 @@
 PORTNAME=	zabbix8
-DISTVERSION=	8.0.0
+DISTVERSION=	8.0.1
 PORTREVISION?=	0
 CATEGORIES=	net-mgmt
 MASTER_SITES=	https://cdn.zabbix.com/zabbix/sources/stable/${DISTVERSION:R}/

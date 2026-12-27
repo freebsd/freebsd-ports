@@ -1,5 +1,5 @@
 PORTNAME=	PHP_CodeCoverage
-PORTVERSION=	14.6.0
+PORTVERSION=	14.6.1
 CATEGORIES=	devel pear
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -28,7 +28,7 @@ XDEBUG_DESC=	Enable Xdebug support
 
 DOM_USE=	PHP=dom
 DOM_USES=	php
-XDEBUG_RUN_DEPENDS=	${PECL_PKGNAMEPREFIX}xdebug>=0:devel/pecl-xdebug@${PHP_FLAVOR}
+XDEBUG_RUN_DEPENDS=	${PHP_PKGNAMEPREFIX}xdebug>=0:devel/php-xdebug@${PHP_FLAVOR}
 
 do-install:
 	${MKDIR} ${STAGEDIR}${DATADIR}

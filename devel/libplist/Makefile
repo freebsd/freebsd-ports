@@ -1,5 +1,5 @@
 PORTNAME=	libplist
-PORTVERSION=	2.8.1
+PORTVERSION=	2.9.0
 PORTREVISION?=	0
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/libimobiledevice/${PORTNAME}/releases/download/${PORTVERSION}/
@@ -11,7 +11,7 @@ WWW=		https://www.libimobiledevice.org
 LICENSE=	LGPL21+
 LICENSE_FILE=	${WRKSRC}/COPYING.LESSER
 
-USES+=		autoreconf compiler cpe libtool pathfix pkgconfig tar:bzip2
+USES+=		autoreconf compiler cpe libtool pkgconfig tar:bzip2
 CPE_VENDOR=	libimobiledevice
 
 GNU_CONFIGURE=	yes

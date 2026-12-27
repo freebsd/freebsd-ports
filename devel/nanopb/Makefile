@@ -1,6 +1,5 @@
 PORTNAME=	nanopb
-DISTVERSION=	0.4.92
-PORTREVISION=	1
+DISTVERSION=	0.4.93
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -41,5 +40,7 @@ post-install:
 
 do-test:
 	@cd ${WRKSRC}/tests && ${SETENV} ${TEST_ENV} scons LINKLIBS=-lm
+
+# tests as of 0.4.93: all tests pass
 
 .include <bsd.port.mk>

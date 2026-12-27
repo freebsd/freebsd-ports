@@ -12,14 +12,13 @@ WWW=		https://metacpan.org/release/Catalyst-Controller-RateLimit
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Algorithm-FloodControl>=1.91:devel/p5-Algorithm-FloodControl \
-		p5-Catalyst-Plugin-Cache-FastMmap>=0:www/p5-Catalyst-Plugin-Cache-FastMmap \
-		p5-Catalyst-Plugin-ConfigLoader>=0:www/p5-Catalyst-Plugin-ConfigLoader \
-		p5-Catalyst-Runtime>=5.7002:www/p5-Catalyst-Runtime \
-		p5-Params-Validate>=0:devel/p5-Params-Validate
-TEST_DEPENDS=	p5-Test-WWW-Mechanize-Catalyst>=0:devel/p5-Test-WWW-Mechanize-Catalyst \
-		p5-Class-Data-Inheritable>=0:devel/p5-Class-Data-Inheritable
+BUILD_RUN_DEPENDS=	p5-Algorithm-FloodControl>=1.91:devel/p5-Algorithm-FloodControl \
+			p5-Catalyst-Plugin-Cache-FastMmap>=0:www/p5-Catalyst-Plugin-Cache-FastMmap \
+			p5-Catalyst-Plugin-ConfigLoader>=0:www/p5-Catalyst-Plugin-ConfigLoader \
+			p5-Catalyst-Runtime>=5.7002:www/p5-Catalyst-Runtime \
+			p5-Params-Validate>=0:devel/p5-Params-Validate
+TEST_DEPENDS=		p5-Class-Data-Inheritable>=0:devel/p5-Class-Data-Inheritable \
+			p5-Test-WWW-Mechanize-Catalyst>=0:devel/p5-Test-WWW-Mechanize-Catalyst
 
 NO_ARCH=	yes
 USES=		perl5

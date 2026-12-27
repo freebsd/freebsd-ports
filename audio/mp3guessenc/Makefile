@@ -1,5 +1,5 @@
 PORTNAME=	mp3guessenc
-PORTVERSION=	0.27.5
+PORTVERSION=	0.27.6
 CATEGORIES=	audio
 MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}-${PORTVERSION:C/\.[0-9]*$//}
 
@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Utility for guessing which encoder was used to encode an mp3 file
 WWW=		http://mp3guessenc.sourceforge.net/
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 PLIST_FILES=	bin/mp3guessenc

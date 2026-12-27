@@ -1,3 +1,6 @@
+-- Add the powerpc64 jump-buffer layout used by FreeBSD and Linux.
+-- upstreamed: https://github.com/EmbarkStudios/crash-handling/pull/129
+
 --- cargo-crates/crash-handler-0.7.0/src/linux/jmp.rs.orig	2006-07-24 01:21:28 UTC
 +++ cargo-crates/crash-handler-0.7.0/src/linux/jmp.rs
 @@ -55,6 +55,11 @@ cfg_if::cfg_if! {

@@ -1,0 +1,13 @@
+yarilo is a mail server built as a set of separate processes: login
+proxies that terminate TLS, per-protocol session backends (IMAP, POP3,
+LMTP, Submission, ManageSieve, JMAP), a shared authentication service,
+a connection warden and a lock service. It stores mail in maildir,
+sdbox or mdbox, supports Sieve, ACL, quota, shared namespaces and, with
+the FTS option, full-text search on Xapian.
+
+The same binaries serve a single host and a sharded deployment behind
+a director; the shape is chosen in the configuration. On a single host
+nothing external is required: locks are kept in memory, users can live
+in SQLite, and Redis, MySQL or PostgreSQL are used only when configured.
+MySQL, PostgreSQL and SQLite support is built in, with no client
+library to install; the database is chosen in the configuration.

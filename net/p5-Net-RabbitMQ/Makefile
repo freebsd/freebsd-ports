@@ -11,8 +11,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl module to interact with RabbitMQ over AMQP using librabbitmq
 WWW=		https://metacpan.org/release/Net--RabbitMQ
 
-BUILD_DEPENDS=	${LOCALBASE}/sbin/rabbitmqctl:net/rabbitmq
-RUN_DEPENDS=	${LOCALBASE}/sbin/rabbitmqctl:net/rabbitmq
+BUILD_RUN_DEPENDS=	${LOCALBASE}/sbin/rabbitmqctl:net/rabbitmq
 
 USES=		perl5
 USE_PERL5=	configure

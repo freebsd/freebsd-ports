@@ -1,7 +1,6 @@
 PORTNAME=	act_runner
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.4.0
-PORTREVISION=	8
+DISTVERSION=	0.4.1
 CATEGORIES=	devel
 PKGNAMEPREFIX=	gitea-
 
@@ -11,6 +10,9 @@ WWW=		https://gitea.com/gitea/act_runner
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+DEPRECATED=	Use devel/gitea-runner
+EXPIRATION_DATE=	2027-01-25
 
 USES=	go:modules
 USE_RC_SUBR=	${PORTNAME}

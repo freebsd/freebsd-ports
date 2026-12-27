@@ -1,0 +1,11 @@
+--- pyproject.toml.orig	2026-12-18 14:24:01 UTC
++++ pyproject.toml
+@@ -15,7 +15,7 @@ dependencies = [
+     "robotframework-assertion-engine>=3.0.3",
+     "sqlparse>=0.5.5",
+ ]
+-license = "Apache-2.0"
++license = {text = "Apache-2.0"}
+ classifiers = [
+     "Programming Language :: Python :: 3",
+     "Operating System :: OS Independent",

@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Visual difference for paragraphed text
 WWW=		https://metacpan.org/release/Text-ParagraphDiff
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Algorithm-Diff>=0:devel/p5-Algorithm-Diff \
-		p5-HTML-Parser>=0:www/p5-HTML-Parser
+BUILD_RUN_DEPENDS=	p5-Algorithm-Diff>=0:devel/p5-Algorithm-Diff \
+			p5-HTML-Parser>=0:www/p5-HTML-Parser
 
 USES=		perl5 shebangfix
 SHEBANG_FILES=	bin/tdiff

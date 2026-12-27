@@ -1,6 +1,5 @@
 PORTNAME=	prismlauncher
-DISTVERSION=	11.1.0
-PORTREVISION=	1
+DISTVERSION=	12.0.0
 CATEGORIES=	games java
 MASTER_SITES=	https://github.com/PrismLauncher/PrismLauncher/releases/download/${DISTVERSION}/
 DISTNAME=	PrismLauncher-${DISTVERSION}

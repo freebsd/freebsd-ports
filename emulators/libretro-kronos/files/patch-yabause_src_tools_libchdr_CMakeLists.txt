@@ -1,0 +1,8 @@
+--- yabause/src/tools/libchdr/CMakeLists.txt.orig	2021-06-01 21:12:00 UTC
++++ yabause/src/tools/libchdr/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.1)
++cmake_minimum_required(VERSION 3.5)
+ 
+ project(chdr C)
+ 

@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/IO-KQueue
 LICENSE=	ART10 GPLv2
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Devel-CheckLib>=0:devel/p5-Devel-CheckLib
+BUILD_RUN_DEPENDS=	p5-Devel-CheckLib>=0:devel/p5-Devel-CheckLib
 
 USES=		perl5
 USE_PERL5=	configure

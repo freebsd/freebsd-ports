@@ -2,7 +2,6 @@ bin/vectoroids
 share/man/man6/vectoroids.6.gz
 share/pixmaps/vectoroids.png
 %%DATADIR%%/images/icon.png
-%%DATADIR%%/images/redspot-e.bmp
 %%DATADIR%%/images/redspot.jpg
 %%DATADIR%%/music/decision.s3m
 %%DATADIR%%/music/decision.txt

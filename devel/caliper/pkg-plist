@@ -59,7 +59,7 @@ lib/caliper/caliperreader/readererror.py
 lib/caliper/caliperreader/version.py
 lib/libcaliper.so
 lib/libcaliper.so.2
-lib/libcaliper.so.2.15.0
+lib/libcaliper.so.2.16.0
 libdata/pkgconfig/caliper.pc
 share/cmake/caliper/caliper-config-version.cmake
 share/cmake/caliper/caliper-config.cmake

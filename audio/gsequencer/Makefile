@@ -1,5 +1,5 @@
 PORTNAME=	gsequencer
-DISTVERSION=	9.4.8
+DISTVERSION=	9.6.5
 CATEGORIES=	audio
 
 MAINTAINER=	yuri@FreeBSD.org

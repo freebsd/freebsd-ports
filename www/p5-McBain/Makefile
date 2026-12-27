@@ -9,13 +9,12 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Lightweight auto-validating, self-documenting web framework
 WWW=		https://metacpan.org/release/McBain
 
-LICENSE=	GPLv1 ARTPERL10
+LICENSE=	ARTPERL10 GPLv1
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Brannigan>=0:devel/p5-Brannigan \
-		p5-Getopt-Compact>=0:devel/p5-Getopt-Compact \
-		p5-Try-Tiny>=0:lang/p5-Try-Tiny
+BUILD_RUN_DEPENDS=	p5-Brannigan>=0:devel/p5-Brannigan \
+			p5-Getopt-Compact>=0:devel/p5-Getopt-Compact \
+			p5-Try-Tiny>=0:lang/p5-Try-Tiny
 
 USES=		perl5
 USE_PERL5=	configure

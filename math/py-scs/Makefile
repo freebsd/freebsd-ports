@@ -1,5 +1,5 @@
 PORTNAME=	scs
-DISTVERSION=	3.3.2
+DISTVERSION=	3.4.0
 CATEGORIES=	math python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -14,8 +14,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}meson-python>0:devel/meson-python@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR}
 LIB_DEPENDS=	libopenblas.so:math/openblas
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}scipy>=0.13.2:science/py-scipy@${PY_FLAVOR}
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>0:math/py-numpy@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}scipy>0:science/py-scipy@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pytest-timeout>=2.4.0:devel/py-pytest-timeout@${PY_FLAVOR}
 
 USES=		python blaslapack:openblas fortran localbase:ldflags pkgconfig # fortran is for openblas
@@ -34,6 +34,6 @@ post-install:
 		${STAGEDIR}${PYTHON_SITELIBDIR}/scs/_scs_direct${PYTHON_SOABI}.so  \
 		${STAGEDIR}${PYTHON_SITELIBDIR}/scs/_scs_indirect${PYTHON_SOABI}.so
 
-# tests as of 3.3.2: 26 passed, 1 warning in 33.35s
+# tests as of 3.4.0: 26 passed, 1 warning in 1.23s
 
 .include <bsd.port.mk>

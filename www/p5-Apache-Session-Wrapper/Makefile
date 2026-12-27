@@ -13,11 +13,10 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Container>=0:devel/p5-Class-Container \
-		p5-Params-Validate>=0:devel/p5-Params-Validate \
-		p5-Exception-Class>=0:devel/p5-Exception-Class \
-		p5-Apache-Session>=0:www/p5-Apache-Session
+BUILD_RUN_DEPENDS=	p5-Apache-Session>=0:www/p5-Apache-Session \
+			p5-Class-Container>=0:devel/p5-Class-Container \
+			p5-Exception-Class>=0:devel/p5-Exception-Class \
+			p5-Params-Validate>=0:devel/p5-Params-Validate
 
 USES=		perl5
 USE_PERL5=	modbuild

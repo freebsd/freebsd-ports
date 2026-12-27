@@ -1,5 +1,5 @@
 PORTNAME=	validates_timeliness
-PORTVERSION=	8.0.0
+PORTVERSION=	8.0.1
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -10,7 +10,7 @@ WWW=		https://github.com/adzap/validates_timeliness
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-RUN_DEPENDS=	rubygem-activemodel80>=8.0.0<9:databases/rubygem-activemodel80 \
+RUN_DEPENDS=	rubygem-activemodel81>=8.0.0<9:databases/rubygem-activemodel81 \
 		rubygem-timeliness>=0.3.10<1:devel/rubygem-timeliness
 
 USES=		gem

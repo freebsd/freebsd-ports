@@ -1,4 +1,4 @@
---- torch/csrc/Exceptions.h.orig	2026-10-28 18:16:03 UTC
+--- torch/csrc/Exceptions.h.orig	2026-12-17 17:13:15 UTC
 +++ torch/csrc/Exceptions.h
 @@ -158,7 +158,10 @@ extern PyObject *THPException_FatalError, *THPExceptio
  
@@ -36,7 +36,7 @@
  
    void build_message() {
      // Ensure we have the GIL.
-@@ -321,34 +318,31 @@ TORCH_PYTHON_API std::string processErrorMsg(std::stri
+@@ -320,34 +317,31 @@ TORCH_PYTHON_API std::string processErrorMsg(std::stri
  
  TORCH_PYTHON_API std::string processErrorMsg(std::string str);
  

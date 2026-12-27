@@ -1,6 +1,6 @@
 PORTNAME=	exchangelib
 DISTVERSIONPREFIX=	v
-DISTVERSION=	5.6.0
+DISTVERSION=	5.6.1
 CATEGORIES=	mail python
 #MASTER_SITES=	PYPI # no tests
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -35,6 +35,6 @@ GH_ACCOUNT=	ecederstrand
 
 NO_ARCH=	yes
 
-# tests as of 5.6.0: 62 passed, 435 skipped in 8.62s
+# tests as of 5.6.1: 63 passed, 435 skipped
 
 .include <bsd.port.mk>

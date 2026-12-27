@@ -1,5 +1,5 @@
 PORTNAME=	urbackup-server
-DISTVERSION=	2.5.38
+DISTVERSION=	2.5.39
 CATEGORIES=	archivers
 MASTER_SITES=	https://hndl.urbackup.org/Server/${DISTVERSION}/
 
@@ -15,8 +15,8 @@ LIB_DEPENDS=	libcryptopp.so:security/cryptopp \
 		liblmdb0.so:databases/lmdb0 \
 		libzstd.so:archivers/zstd
 
-USES=		autoreconf compiler:c++11-lang cpe dos2unix fakeroot fuse libtool \
-		localbase lua:53 pkgconfig sqlite:3
+USES=		autoreconf compiler:c++11-lang cpe dos2unix fakeroot fuse \
+		libtool localbase lua:53 pkgconfig sqlite:3
 CPE_VENDOR=	urbackup
 CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
 DOS2UNIX_GLOB=	*.am *.c *.cpp *.h

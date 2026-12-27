@@ -7,11 +7,10 @@ DISTFILES=
 MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Additional Russian encodings for XML::Parser
 
-BUILD_DEPENDS=	${RUN_DEPENDS} \
-		p5-XML-Encoding>=0:textproc/p5-XML-Encoding \
-		${NONEXISTENT}:converters/iconv:extract \
-		${NONEXISTENT}:converters/iconv-extra:extract
-RUN_DEPENDS=	p5-XML-Parser>=2.40:textproc/p5-XML-Parser
+BUILD_RUN_DEPENDS=	p5-XML-Parser>=2.40:textproc/p5-XML-Parser
+BUILD_DEPENDS=		${NONEXISTENT}:converters/iconv-extra:extract \
+			${NONEXISTENT}:converters/iconv:extract \
+			p5-XML-Encoding>=0:textproc/p5-XML-Encoding
 
 USES=		perl5
 NO_WRKSUBDIR=	YES

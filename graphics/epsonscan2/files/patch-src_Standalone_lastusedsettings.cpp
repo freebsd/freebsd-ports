@@ -1,4 +1,4 @@
---- src/Standalone/lastusedsettings.cpp.orig	2024-09-12 07:10:41 UTC
+--- src/Standalone/lastusedsettings.cpp.orig	2026-11-13 08:55:16 UTC
 +++ src/Standalone/lastusedsettings.cpp
 @@ -17,7 +17,6 @@
  //  lastusedsettings.cpp -- template and derived ESC/I ESC/I-2 protocol commands

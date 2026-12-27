@@ -1,5 +1,5 @@
 PORTNAME=	rectangle-packer
-DISTVERSION=	2.1.1
+DISTVERSION=	2.3.0
 CATEGORIES=	math python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -19,13 +19,13 @@ USE_PYTHON=	pep517 autoplist cython unittest
 USE_GITHUB=	yes
 GH_ACCOUNT=	Penlect
 
-TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
+TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}:${WRKSRC}
 TEST_WRKSRC=	${WRKSRC}/test
 
 post-install:
 	@${STRIP_CMD} \
 		${STAGEDIR}${PYTHON_SITELIBDIR}/rpack/_core${PYTHON_TAG}.so
 
-# tests as of 2.1.1: Ran 85 tests in 2.000s, OK (skipped=1)
+# tests as of 2.3.0: Ran 186 tests in 6.724s, OK (skipped=1)
 
 .include <bsd.port.mk>

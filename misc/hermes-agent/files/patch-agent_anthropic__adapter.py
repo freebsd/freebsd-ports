@@ -1,6 +1,6 @@
---- agent/anthropic_adapter.py.orig	2026-12-02 04:20:31 UTC
+--- agent/anthropic_adapter.py.orig	2026-12-24 19:30:34 UTC
 +++ agent/anthropic_adapter.py
-@@ -412,9 +412,37 @@ def _attribution_headers() -> dict[str, str]:
+@@ -420,9 +420,37 @@ def _attribution_headers() -> dict[str, str]:
      }
  
  
@@ -40,7 +40,7 @@
      read = timeout if (isinstance(timeout, (int, float)) and timeout > 0) else 900.0
      return Timeout(timeout=float(read), connect=10.0)
  
-@@ -452,7 +480,7 @@ def _build_anthropic_client_with_bearer_hook(
+@@ -511,7 +539,7 @@ def _build_anthropic_client_with_bearer_hook(
      # auth header follows each mint, the OAuth identity below the first one: a key_cmd switching
      # between OAuth and a Console key mid-session needs a client rebuild.
      kwargs["http_client"] = build_bearer_http_client(

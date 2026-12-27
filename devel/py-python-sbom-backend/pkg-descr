@@ -1,0 +1,4 @@
+Add a PEP 770 software bill of materials (SBOM) to each wheel. Keep your
+existing build requirements, add python-sbom-backend and select the matching
+backend. For example, a project using Hatchling would use this in
+pyproject.toml.

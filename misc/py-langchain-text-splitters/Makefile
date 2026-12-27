@@ -1,5 +1,5 @@
 PORTNAME=	langchain-text-splitters
-DISTVERSION=	1.1.3
+DISTVERSION=	1.2.0
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -32,6 +32,6 @@ NO_ARCH=	yes
 # Integration tests require network access and optional dependencies.
 TEST_ARGS=	--ignore=${WRKSRC}/tests/integration_tests
 
-# tests as of 1.1.3: 170 passed, 1 warning
+# tests as of 1.2.0: 159 passed
 
 .include <bsd.port.mk>

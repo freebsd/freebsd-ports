@@ -1,9 +1,10 @@
 PORTNAME=	owncloud
-PORTVERSION=	10.16.8
+PORTVERSION=	11.1.0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/owncloud/core/releases/download/v${PORTVERSION}/ \
 		https://download.owncloud.com/server/stable/
 PKGNAMESUFFIX=	${PHP_PKGNAMESUFFIX}
+DISTNAME=	${PORTNAME}-complete-20261103
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Personal cloud which runs on your own server
@@ -16,6 +17,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 USES=		cpe php:flavors,web tar:bzip2
 USE_PHP=	bz2 ctype curl dom fileinfo filter gd iconv intl mbstring pdo posix session simplexml xml xmlreader xmlwriter xsl zip zlib
 
+IGNORE_WITH_PHP=82 86
 NO_ARCH=	yes
 NO_BUILD=	yes
 WRKSRC=		${WRKDIR}/owncloud
@@ -36,7 +38,7 @@ EXIF_DESC=	Image rotation support
 EXIF_USE=	PHP=exif
 LDAP_USE=	PHP=ldap
 MYSQL_USE=	PHP=pdo_mysql
-PGSQL_USE=	PHP=pdo_pgsql
+PGSQL_USE=	PHP=pdo_pgsql,pgsql
 SMB_RUN_DEPENDS=${PECL_PKGNAMEPREFIX}smbclient>=0.8.0:net/pecl-smbclient@${PHP_FLAVOR}
 SQLITE_USE=	PHP=pdo_sqlite
 

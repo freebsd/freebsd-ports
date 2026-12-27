@@ -9,6 +9,7 @@ bin/bSplineSurface_example
 bin/basis_example
 bin/biharmonic2_example
 bin/biharmonic_example
+bin/cahn-hilliard_example
 bin/commandLineArg_example
 bin/compositions_example
 bin/constrained_fitting
@@ -19,6 +20,7 @@ bin/fitting_mspline
 bin/geometry_example
 bin/gsAdaptiveMeshing_example
 bin/gsHBox_example
+bin/gsHElement_marking_example
 bin/gsInterpolateMap
 bin/gsMakeMultiPatch
 bin/gsMappedSpline_example
@@ -44,11 +46,13 @@ bin/patches_from_mesh
 bin/poisson2_example
 bin/poissonTHB_example
 bin/precision_example
+bin/projection_example
 bin/quadrature_example
 bin/quasiInterpolation_example
 bin/refitting_example
 bin/sparseSolvers_example
 bin/stokes_ieti_example
+bin/subdivisionSurfaces_example
 bin/surfaceReparametrization_example
 bin/thbRefinement_example
 bin/thbSplineBasis_example
@@ -68,6 +72,7 @@ include/gismo/gsAssembler/gsBiharmonicExprAssembler.h
 include/gismo/gsAssembler/gsCDRAssembler.h
 include/gismo/gsAssembler/gsCPPInterface.h
 include/gismo/gsAssembler/gsDirichletValues.h
+include/gismo/gsAssembler/gsDofMapperCreator.h
 include/gismo/gsAssembler/gsExprAssembler.h
 include/gismo/gsAssembler/gsExprEvaluator.h
 include/gismo/gsAssembler/gsGaussRule.h
@@ -157,6 +162,7 @@ include/gismo/gsDomain/gsTensorDomainIterator.h
 include/gismo/gsEigen/Cholesky
 include/gismo/gsEigen/CholmodSupport
 include/gismo/gsEigen/Core
+include/gismo/gsEigen/Core.orig
 include/gismo/gsEigen/Dense
 include/gismo/gsEigen/Eigen
 include/gismo/gsEigen/Eigenvalues
@@ -270,10 +276,12 @@ include/gismo/gsEigen/src/Core/arch/AVX512/PacketMath.h
 include/gismo/gsEigen/src/Core/arch/AVX512/TypeCasting.h
 include/gismo/gsEigen/src/Core/arch/AltiVec/Complex.h
 include/gismo/gsEigen/src/Core/arch/AltiVec/MathFunctions.h
+include/gismo/gsEigen/src/Core/arch/AltiVec/MathFunctions.h.orig
 include/gismo/gsEigen/src/Core/arch/AltiVec/MatrixProduct.h
 include/gismo/gsEigen/src/Core/arch/AltiVec/MatrixProductCommon.h
 include/gismo/gsEigen/src/Core/arch/AltiVec/MatrixProductMMA.h
 include/gismo/gsEigen/src/Core/arch/AltiVec/PacketMath.h
+include/gismo/gsEigen/src/Core/arch/AltiVec/PacketMath.h.orig
 include/gismo/gsEigen/src/Core/arch/CUDA/Complex.h
 include/gismo/gsEigen/src/Core/arch/Default/BFloat16.h
 include/gismo/gsEigen/src/Core/arch/Default/ConjHelper.h
@@ -531,6 +539,7 @@ include/gismo/gsExpressions/integral_expr.h
 include/gismo/gsExpressions/jacInv_expr.h
 include/gismo/gsExpressions/jac_expr.h
 include/gismo/gsExpressions/lapl_expr.h
+include/gismo/gsExpressions/log_expr.h
 include/gismo/gsExpressions/matrix_by_space_expr.h
 include/gismo/gsExpressions/matrix_by_space_tr_expr.h
 include/gismo/gsExpressions/max_expr.h
@@ -561,9 +570,14 @@ include/gismo/gsExpressions/value_expr.h
 include/gismo/gsExpressions/voigt_expr.h
 include/gismo/gsHSplines/gsAABB.h
 include/gismo/gsHSplines/gsAAPolyline.h
+include/gismo/gsHSplines/gsElement.h
+include/gismo/gsHSplines/gsElementHelper.h
 include/gismo/gsHSplines/gsHBox.h
 include/gismo/gsHSplines/gsHBoxContainer.h
 include/gismo/gsHSplines/gsHBoxUtils.h
+include/gismo/gsHSplines/gsHElement.h
+include/gismo/gsHSplines/gsHElementHelper.h
+include/gismo/gsHSplines/gsHElementMarker.h
 include/gismo/gsHSplines/gsHFitting.h
 include/gismo/gsHSplines/gsHTensorBasis.h
 include/gismo/gsHSplines/gsRationalTHBSpline.h
@@ -579,6 +593,7 @@ include/gismo/gsIO/gsFileManager.h
 include/gismo/gsIO/gsGoTools.h
 include/gismo/gsIO/gsOptionList.h
 include/gismo/gsIO/gsOptionListXml.h
+include/gismo/gsIO/gsParaview.h
 include/gismo/gsIO/gsParaviewCollection.h
 include/gismo/gsIO/gsParaviewDataSet.h
 include/gismo/gsIO/gsParaviewUtils.h
@@ -614,7 +629,13 @@ include/gismo/gsMatrix/gsSparseVector.h
 include/gismo/gsMatrix/gsVector.h
 include/gismo/gsMesh2/IO.h
 include/gismo/gsMesh2/gsProperty.h
+include/gismo/gsMesh2/gsSubdivisionScheme.h
+include/gismo/gsMesh2/gsSubdivisionSchemes/gsCatmullClark.h
+include/gismo/gsMesh2/gsSubdivisionSchemes/gsChaikin.h
+include/gismo/gsMesh2/gsSubdivisionSchemes/gsDooSabin.h
+include/gismo/gsMesh2/gsSubdivisionSchemes/gsLoop.h
 include/gismo/gsMesh2/gsSurfMesh.h
+include/gismo/gsMesh2/gsSurfMeshTopology.h
 include/gismo/gsModeling/gsBarrierCore.h
 include/gismo/gsModeling/gsBarrierPatch.h
 include/gismo/gsModeling/gsCoonsPatch.h
@@ -700,6 +721,10 @@ include/gismo/gsSolver/gsProductOp.h
 include/gismo/gsSolver/gsSimplePreconditioners.h
 include/gismo/gsSolver/gsSolverUtils.h
 include/gismo/gsSolver/gsSumOp.h
+include/gismo/gsSubdivisionSchemes/gsCatmullClark.h
+include/gismo/gsSubdivisionSchemes/gsChaikin.h
+include/gismo/gsSubdivisionSchemes/gsDooSabin.h
+include/gismo/gsSubdivisionSchemes/gsLoop.h
 include/gismo/gsTensor/gsGenericTensorBasis.h
 include/gismo/gsTensor/gsGridIterator.h
 include/gismo/gsTensor/gsTensorBasis.h
@@ -717,6 +742,7 @@ include/gismo/gsUtils/gsMesh/gsMesh.h
 include/gismo/gsUtils/gsMesh/gsMeshElement.h
 include/gismo/gsUtils/gsMesh/gsVertex.h
 include/gismo/gsUtils/gsPointGrid.h
+include/gismo/gsUtils/gsProjection.h
 include/gismo/gsUtils/gsQuasiInterpolate.h
 include/gismo/gsUtils/gsSortedVector.h
 include/gismo/gsUtils/gsStopwatch.h
@@ -784,8 +810,8 @@ lib/gismo/ofa/cpuinfo_arm.c
 lib/gismo/ofa/cpuinfo_x86.cxx
 lib/libgismo.a
 lib/libgismo.so
-lib/libgismo.so.25
-lib/libgismo.so.25.7.0
+lib/libgismo.so.26
+lib/libgismo.so.26.9.1
 libdata/pkgconfig/gismo.pc
 %%DATADIR%%data/breps/2D/duck_BRep.xml
 %%DATADIR%%data/breps/3D/duck_BRep.xml
@@ -813,11 +839,13 @@ libdata/pkgconfig/gismo.pc
 %%DATADIR%%data/fitting/face.xml
 %%DATADIR%%data/fitting/shiphull.xml
 %%DATADIR%%data/gsBoundaryConditions/bc.xml
+%%DATADIR%%data/msplines/cube.xml
 %%DATADIR%%data/msplines/star3_0.xml.gz
 %%DATADIR%%data/msplines/star3_1.xml.gz
 %%DATADIR%%data/msplines/star3_2.xml.gz
 %%DATADIR%%data/msplines/star3_3.xml.gz
 %%DATADIR%%data/off/bitorus.off
+%%DATADIR%%data/off/cube.off
 %%DATADIR%%data/off/mushroom_triangulated.off
 %%DATADIR%%data/off/neon_side.off
 %%DATADIR%%data/off/octtorus.off
@@ -831,6 +859,8 @@ libdata/pkgconfig/gismo.pc
 %%DATADIR%%data/parametrization/powerplant-overlap.stl
 %%DATADIR%%data/parametrization/powerplant-stitch.xml
 %%DATADIR%%data/parametrization/powerplant-top.xml
+%%DATADIR%%data/pde/cahn_hilliard_bvp.xml
+%%DATADIR%%data/pde/cahn_hilliard_multipatch_bvp.xml
 %%DATADIR%%data/pde/linear_elasticity_example.xml
 %%DATADIR%%data/pde/poisson1d_sin.xml
 %%DATADIR%%data/pde/poisson2d_bvp.xml

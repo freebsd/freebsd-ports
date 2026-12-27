@@ -94,6 +94,7 @@ bin/exiftool
 %%SITE_PERL%%/Image/ExifTool/H264.pm
 %%SITE_PERL%%/Image/ExifTool/HP.pm
 %%SITE_PERL%%/Image/ExifTool/HTML.pm
+%%SITE_PERL%%/Image/ExifTool/Hasselblad.pm
 %%SITE_PERL%%/Image/ExifTool/HtmlDump.pm
 %%SITE_PERL%%/Image/ExifTool/ICC_Profile.pm
 %%SITE_PERL%%/Image/ExifTool/ICO.pm
@@ -108,6 +109,7 @@ bin/exiftool
 %%SITE_PERL%%/Image/ExifTool/JPEGDigest.pm
 %%SITE_PERL%%/Image/ExifTool/JSON.pm
 %%SITE_PERL%%/Image/ExifTool/JVC.pm
+%%SITE_PERL%%/Image/ExifTool/JXL.pm
 %%SITE_PERL%%/Image/ExifTool/Jpeg2000.pm
 %%SITE_PERL%%/Image/ExifTool/Kandao.pm
 %%SITE_PERL%%/Image/ExifTool/Kodak.pm
@@ -307,6 +309,7 @@ bin/exiftool
 %%PERL5_MAN3%%/Image::ExifTool::H264.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::HP.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::HTML.3.gz
+%%PERL5_MAN3%%/Image::ExifTool::Hasselblad.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::HtmlDump.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::ICC_Profile.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::ICO.3.gz
@@ -321,6 +324,7 @@ bin/exiftool
 %%PERL5_MAN3%%/Image::ExifTool::JPEGDigest.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::JSON.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::JVC.3.gz
+%%PERL5_MAN3%%/Image::ExifTool::JXL.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::Jpeg2000.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::Kandao.3.gz
 %%PERL5_MAN3%%/Image::ExifTool::Kodak.3.gz

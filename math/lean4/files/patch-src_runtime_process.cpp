@@ -1,6 +1,6 @@
---- src/runtime/process.cpp.orig	2026-02-24 00:20:30 UTC
+--- src/runtime/process.cpp.orig	2026-12-14 17:50:07 UTC
 +++ src/runtime/process.cpp
-@@ -31,6 +31,10 @@ Author: Jared Roesch
+@@ -20,6 +20,10 @@ Author: Jared Roesch
  #include <sys/syscall.h>
  #endif
  
@@ -10,8 +10,8 @@
 +
  #include "runtime/object.h"
  #include "runtime/io.h"
- #include "runtime/array_ref.h"
-@@ -343,6 +347,8 @@ extern "C" LEAN_EXPORT uint64_t lean_io_get_tid() {
+ #include "runtime/sstream.h"
+@@ -84,6 +88,8 @@ extern "C" LEAN_EXPORT uint64_t lean_io_get_tid() {
      lean_always_assert(pthread_threadid_np(NULL, &tid) == 0);
  #elif defined(LEAN_EMSCRIPTEN)
      tid = 0;

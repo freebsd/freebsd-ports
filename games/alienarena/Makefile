@@ -1,5 +1,5 @@
 PORTNAME=	alienarena
-DISTVERSION=	7.72.3
+DISTVERSION=	7.72.4
 PORTEPOCH=	1
 CATEGORIES=	games
 
@@ -7,7 +7,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Alien Arena (native version)
 WWW=		https://alienarena.org/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/../docs/license.txt
 
 RUN_DEPENDS=	${LOCALBASE}/${DATADIR_REL}/arena/default.cfg:games/alienarena-data

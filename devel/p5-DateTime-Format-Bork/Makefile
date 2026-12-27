@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Formats datetimes for that guy from The Muppet Show
 WWW=		https://metacpan.org/release/DateTime-Format-Bork
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Params-Validate>=0:devel/p5-Params-Validate \
-		p5-DateTime>=0:devel/p5-DateTime \
-		p5-DateTime-Format-Builder>=0:devel/p5-DateTime-Format-Builder
+BUILD_RUN_DEPENDS=	p5-DateTime-Format-Builder>=0:devel/p5-DateTime-Format-Builder \
+			p5-DateTime>=0:devel/p5-DateTime \
+			p5-Params-Validate>=0:devel/p5-Params-Validate
 
 USES=		perl5
 USE_PERL5=	modbuild

@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/App-GitHub
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-JSON-XS>=2.3:converters/p5-JSON-XS \
-		p5-Moose>=0:devel/p5-Moose \
-		p5-Net-GitHub>=0.12:net/p5-Net-GitHub
+BUILD_RUN_DEPENDS=	p5-JSON-XS>=2.3:converters/p5-JSON-XS \
+			p5-Moose>=0:devel/p5-Moose \
+			p5-Net-GitHub>=0.12:net/p5-Net-GitHub
 
 USES=		perl5
 USE_PERL5=	configure

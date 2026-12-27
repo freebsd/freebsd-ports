@@ -1,6 +1,5 @@
 PORTNAME=	pure-ftpd
-PORTVERSION=	1.0.54
-PORTREVISION=	2
+PORTVERSION=	1.0.55
 CATEGORIES=	ftp
 MASTER_SITES=	https://download.pureftpd.org/pub/pure-ftpd/releases/
 

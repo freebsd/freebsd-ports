@@ -14,15 +14,14 @@ WWW=		https://metacpan.org/release/DMEGG/SGMLSpm-1.03ii
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		shebangfix perl5
+USES=		perl5 shebangfix
 USE_PERL5=	run
 
-SHEBANG_FILES=	sgmlspl.pl \
-		DOC/sample.pl \
-		DOC/HTML/SGMLSpm/example.html
+SHEBANG_FILES=	DOC/HTML/SGMLSpm/example.html DOC/sample.pl sgmlspl.pl
 
 INSTALL_TARGET=	install BINDIR=${STAGEDIR}${PREFIX}/bin \
-		PERL5DIR=${STAGEDIR}${PREFIX}/${SITE_PERL_REL} SPECDIR=${STAGEDIR}${EXAMPLESDIR}
+		PERL5DIR=${STAGEDIR}${PREFIX}/${SITE_PERL_REL} \
+		SPECDIR=${STAGEDIR}${EXAMPLESDIR}
 
 NO_ARCH=	yes
 NO_BUILD=	yes

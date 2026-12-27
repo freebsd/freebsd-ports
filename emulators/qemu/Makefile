@@ -1,5 +1,5 @@
 PORTNAME=	qemu
-DISTVERSION=	11.1.4
+DISTVERSION=	11.2.0
 CATEGORIES=	emulators
 MASTER_SITES=	https://download.qemu.org/
 DIST_SUBDIR=	qemu/${PORTVERSION}

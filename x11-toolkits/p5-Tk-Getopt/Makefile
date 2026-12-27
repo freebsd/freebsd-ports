@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Tk-Getopt
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Tk>=804:x11-toolkits/p5-Tk \
-		p5-Tk-FontDialog>=0:x11-toolkits/p5-Tk-FontDialog
+BUILD_RUN_DEPENDS=	p5-Tk-FontDialog>=0:x11-toolkits/p5-Tk-FontDialog \
+			p5-Tk>=804:x11-toolkits/p5-Tk
 
 NO_ARCH=	yes
 USES=		perl5

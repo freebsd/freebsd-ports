@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Very basic vector-space search engine perl module
 WWW=		https://metacpan.org/release/Search-VectorSpace
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Lingua-Stem>=0:textproc/p5-Lingua-Stem \
-		p5-PDL>=0:math/p5-PDL
+BUILD_RUN_DEPENDS=	p5-Lingua-Stem>=0:textproc/p5-Lingua-Stem \
+			p5-PDL>=0:math/p5-PDL
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,5 +1,5 @@
 PORTNAME=	cdrdao
-DISTVERSION=	1_2_6
+DISTVERSION=	1_3_0
 CATEGORIES=	sysutils audio
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}/releases/download/rel_${DISTVERSION}/ \
 		SF/${PORTNAME}/rel_${DISTVERSION}
@@ -7,48 +7,44 @@ DISTNAME=	${PORTNAME}-${PORTVERSION}
 
 MAINTAINER=	jhale@FreeBSD.org
 COMMENT=	Record CD-R[W]s in disk-at-once mode
-WWW=		https://cdrdao.sourceforge.net/
+WWW=		https://cdrdao.sourceforge.net/ \
+		https://github.com/cdrdao/cdrdao
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		autoreconf compiler:c++14-lang gettext-tools gmake iconv \
-		localbase tar:bzip2
+USES=		compiler:c++17-lang gettext-tools gmake iconv \
+		localbase pkgconfig tar:bzip2
 
 GNU_CONFIGURE=	yes
-CONFIGURE_ARGS=	--with-gcdmaster=no \
-		--without-pcctsbin \
-		--without-pcctsinc \
-		--with-posix-threads=no \
-		--with-scglib
+CONFIGURE_ARGS=	--with-gcdmaster=no
 
-OPTIONS_DEFINE=		DOCS TOC2MP3 MP3OGG
-OPTIONS_DEFAULT=	MP3OGG
+OPTIONS_DEFINE=		FLAC LAME MP3 VORBIS
+OPTIONS_DEFAULT=	FLAC LAME MP3 VORBIS
 OPTIONS_SUB=		yes
 
-MP3OGG_DESC=		Build with MP3/Ogg
-MP3OGG_LIB_DEPENDS=	libao.so:audio/libao \
-			libmad.so:audio/libmad \
-			libvorbisfile.so:audio/libvorbis
-MP3OGG_USES=		pkgconfig
-MP3OGG_CONFIGURE_OFF=	--with-mp3-support=no --with-ogg-support=no
+FLAC_LIB_DEPENDS=	libFLAC++.so:audio/flac \
+			libao.so:audio/libao \
+			libsamplerate.so:audio/libsamplerate
+FLAC_CONFIGURE_OFF=	--with-flac-support=no
 
-TOC2MP3_DESC=		Build with toc2mp3 (requires audio/lame)
-TOC2MP3_LIB_DEPENDS=	libmp3lame.so:audio/lame
-TOC2MP3_CONFIGURE_OFF=	--with-lame=no
+LAME_LIB_DEPENDS=	libmp3lame.so:audio/lame
+LAME_CONFIGURE_OFF=	--with-lame=no
+
+MP3_LIB_DEPENDS=	libao.so:audio/libao \
+			libmad.so:audio/libmad
+MP3_CONFIGURE_OFF=	--with-mp3-support=no
+
+VORBIS_LIB_DEPENDS=	libao.so:audio/libao \
+			libvorbisfile.so:audio/libvorbis
+VORBIS_CONFIGURE_OFF=	--with-ogg-support=no
 
 post-patch:
 .for i in cdrdao.man main.cc
 	@${REINPLACE_CMD} -e 's|%%PREFIX%%|${PREFIX}|g' ${WRKSRC}/dao/${i}
 .endfor
 .for i in toc2cddb.1 toc2cue.1
-	@${REINPLACE_CMD} -e 's|1\.2\.2|${PORTVERSION}|g' ${WRKSRC}/utils/${i}
-.endfor
-
-post-install-DOCS-on:
-	@${MKDIR} ${STAGEDIR}${DOCSDIR}
-.for i in CREDITS ChangeLog README README.PlexDAE
-	${INSTALL_DATA} ${WRKSRC}/${i} ${STAGEDIR}${DOCSDIR}
+	@${REINPLACE_CMD} -e 's|1\.2\.2||g' ${WRKSRC}/utils/${i}
 .endfor
 
 .include <bsd.port.mk>

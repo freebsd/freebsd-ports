@@ -12,20 +12,19 @@ WWW=		https://metacpan.org/release/Web-Scraper
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Parser>0:www/p5-HTML-Parser \
-		p5-HTML-Selector-XPath>=0.03:www/p5-HTML-Selector-XPath \
-		p5-HTML-Tagset>0:www/p5-HTML-Tagset \
-		p5-HTML-TreeBuilder-LibXML>=0.04:www/p5-HTML-TreeBuilder-LibXML \
-		p5-HTML-TreeBuilder-XPath>=0.08:www/p5-HTML-TreeBuilder-XPath \
-		p5-HTML-Tree>=3.23:www/p5-HTML-Tree \
-		p5-UNIVERSAL-require>0:devel/p5-UNIVERSAL-require \
-		p5-URI>0:net/p5-URI \
-		p5-XML-XPathEngine>=0.08:textproc/p5-XML-XPathEngine \
-		p5-YAML>0:textproc/p5-YAML \
-		p5-libwww>=5.827:www/p5-libwww
-TEST_DEPENDS=	p5-Test-Base>=0:devel/p5-Test-Base \
-		p5-Test-Requires>=0:devel/p5-Test-Requires
+BUILD_RUN_DEPENDS=	p5-HTML-Parser>0:www/p5-HTML-Parser \
+			p5-HTML-Selector-XPath>=0.03:www/p5-HTML-Selector-XPath \
+			p5-HTML-Tagset>0:www/p5-HTML-Tagset \
+			p5-HTML-Tree>=3.23:www/p5-HTML-Tree \
+			p5-HTML-TreeBuilder-LibXML>=0.04:www/p5-HTML-TreeBuilder-LibXML \
+			p5-HTML-TreeBuilder-XPath>=0.08:www/p5-HTML-TreeBuilder-XPath \
+			p5-libwww>=5.827:www/p5-libwww \
+			p5-UNIVERSAL-require>0:devel/p5-UNIVERSAL-require \
+			p5-URI>0:net/p5-URI \
+			p5-XML-XPathEngine>=0.08:textproc/p5-XML-XPathEngine \
+			p5-YAML>0:textproc/p5-YAML
+TEST_DEPENDS=		p5-Test-Base>=0:devel/p5-Test-Base \
+			p5-Test-Requires>=0:devel/p5-Test-Requires
 
 USES=		perl5 shebangfix
 USE_PERL5=	modbuildtiny

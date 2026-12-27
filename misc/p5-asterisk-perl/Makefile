@@ -12,8 +12,7 @@ WWW=		http://asterisk.gnuinter.net/
 LICENSE=	ART10
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Net-Telnet>=0:net/p5-Net-Telnet
+BUILD_RUN_DEPENDS=	p5-Net-Telnet>=0:net/p5-Net-Telnet
 
 NO_ARCH=	yes
 USES=		perl5

@@ -182,6 +182,7 @@
 %%DATADIR%%/tzfile.scm
 %%DATADIR%%/umbscheme.init
 %%DATADIR%%/uri.scm
+%%DATADIR%%/utf-8.scm
 %%DATADIR%%/values.scm
 %%DATADIR%%/vet.scm
 %%DATADIR%%/vscm.init

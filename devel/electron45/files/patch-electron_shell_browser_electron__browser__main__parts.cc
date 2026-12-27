@@ -1,4 +1,4 @@
---- electron/shell/browser/electron_browser_main_parts.cc.orig	2026-12-09 04:21:13 UTC
+--- electron/shell/browser/electron_browser_main_parts.cc.orig	2026-12-18 01:47:37 UTC
 +++ electron/shell/browser/electron_browser_main_parts.cc
 @@ -78,7 +78,7 @@
  #include "ui/wm/core/wm_state.h"
@@ -15,10 +15,10 @@
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- // The display server connection or the session bus is gone: exit like
- // Chrome's SessionEnding(), with an off-thread watchdog that crashes us if
- // exiting hangs on the dead connection.
-@@ -211,13 +211,17 @@ ElectronBrowserMainParts::ElectronBrowserMainParts()
+ class LinuxUiGetterImpl : public ui::LinuxUiGetter {
+  public:
+   LinuxUiGetterImpl() = default;
+@@ -194,13 +194,17 @@ ElectronBrowserMainParts::ElectronBrowserMainParts()
    self_ = this;
  }
  
@@ -37,7 +37,7 @@
    return lib ? dlsym(lib, name) : nullptr;
  }
  
-@@ -248,10 +252,10 @@ std::vector<std::optional<std::string>> SnapshotFontCo
+@@ -231,10 +235,10 @@ std::vector<std::optional<std::string>> SnapshotFontCo
  }
  
  }  // namespace
@@ -50,7 +50,7 @@
    JoinSystemFontConfigInit();
  #endif
  }
-@@ -331,7 +335,7 @@ void ElectronBrowserMainParts::PostEarlyInitialization
+@@ -314,7 +318,7 @@ void ElectronBrowserMainParts::PostEarlyInitialization
  
    node_bindings_->Initialize(isolate, context);
  
@@ -59,7 +59,7 @@
    // Runs during Node.js environment creation and is joined before any app
    // code can run, so nothing else touches FontConfig or the environment.
    const auto fontconfig_env = SnapshotFontConfigEnv();
-@@ -385,7 +389,7 @@ void ElectronBrowserMainParts::PostEarlyInitialization
+@@ -368,7 +372,7 @@ void ElectronBrowserMainParts::PostEarlyInitialization
    // Wrap the uv loop with global env.
    node_bindings_->set_uv_env(node_env_.get());
  
@@ -68,7 +68,7 @@
    JoinSystemFontConfigInit();
  #endif
  
-@@ -395,7 +399,7 @@ void ElectronBrowserMainParts::PostEarlyInitialization
+@@ -378,7 +382,7 @@ void ElectronBrowserMainParts::PostEarlyInitialization
    // Wait for app
    node_bindings_->JoinAppCode();
  
@@ -77,7 +77,7 @@
    // Reload if the app's main script changed the FontConfig environment.
    if (fontconfig_env != SnapshotFontConfigEnv()) {
      if (auto fc_reinit = reinterpret_cast<int (*)()>(
-@@ -460,7 +464,7 @@ int ElectronBrowserMainParts::PreCreateThreads() {
+@@ -443,7 +447,7 @@ int ElectronBrowserMainParts::PreCreateThreads() {
    // happen before the ResourceBundle is loaded
    if (locale.empty())
      l10n_util::OverrideLocaleWithCocoaLocale();
@@ -86,7 +86,7 @@
    // l10n_util::GetApplicationLocaleInternal uses g_get_language_names(),
    // which keys off of getenv("LC_ALL").
    // We must set this env first to make ui::ResourceBundle accept the custom
-@@ -489,7 +493,7 @@ int ElectronBrowserMainParts::PreCreateThreads() {
+@@ -472,7 +476,7 @@ int ElectronBrowserMainParts::PreCreateThreads() {
    ElectronBrowserClient::SetApplicationLocale(app_locale);
    fake_browser_process_->SetApplicationLocale(app_locale);
  
@@ -95,7 +95,7 @@
    // Reset to the original LC_ALL since we should not be changing it.
    if (!locale.empty()) {
      if (lc_all)
-@@ -546,7 +550,7 @@ void ElectronBrowserMainParts::ToolkitInitialized() {
+@@ -529,7 +533,7 @@ void ElectronBrowserMainParts::ToolkitInitialized() {
  }
  
  void ElectronBrowserMainParts::ToolkitInitialized() {
@@ -104,7 +104,7 @@
    // GTK3's gtk_init() probes the display for OpenGL and loads the GL driver
    // into this process; nothing here uses GdkGLContext. GDK_GL is read once at
    // init and only by GTK3 (GTK4 renders with GL itself and ignores it).
-@@ -597,14 +601,14 @@ void ElectronBrowserMainParts::ToolkitInitialized() {
+@@ -580,14 +584,14 @@ void ElectronBrowserMainParts::ToolkitInitialized() {
  #endif
  }
  
@@ -121,8 +121,17 @@
  
  int ElectronBrowserMainParts::PreMainMessageLoopRun() {
    // Run user's main script before most things get initialized, so we can have
-@@ -677,19 +681,23 @@ void ElectronBrowserMainParts::PostCreateMainMessageLo
+@@ -659,7 +663,7 @@ void ElectronBrowserMainParts::WillRunMainMessageLoop(
+       run_loop->QuitWhenIdleClosure());
  }
+ 
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+ // static
+ void ElectronBrowserMainParts::ExitOnSessionLoss() {
+   // The display server connection or the session bus is gone: exit like
+@@ -680,18 +684,20 @@ void ElectronBrowserMainParts::PostCreateMainMessageLo
+ #endif
  
  void ElectronBrowserMainParts::PostCreateMainMessageLoop() {
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC)
@@ -132,22 +141,19 @@
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
    ui::OzonePlatform::GetInstance()->PostCreateMainMessageLoop(
-       base::BindOnce(&ExitOnSessionLoss),
+       base::BindOnce(&ElectronBrowserMainParts::ExitOnSessionLoss),
        content::GetUIThreadTaskRunner({content::BrowserTaskType::kUserInput}));
    dbus_thread_linux::SetDisconnectedCallback(
-       base::BindRepeating(&ExitOnSessionLoss));
+       base::BindRepeating(&ElectronBrowserMainParts::ExitOnSessionLoss));
  
 +#if BUILDFLAG(IS_LINUX)
    if (!bluez::BluezDBusManager::IsInitialized())
      bluez::DBusBluezManagerWrapperLinux::Initialize();
 +#endif
-+#endif
  
-+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
    // Set up crypt config. This needs to be done before anything starts the
    // network service, as the raw encryption key needs to be shared with the
-   // network service for encrypted cookie storage.
-@@ -769,7 +777,7 @@ void ElectronBrowserMainParts::PostMainMessageLoopRun(
+@@ -772,7 +778,7 @@ void ElectronBrowserMainParts::PostMainMessageLoopRun(
    fake_browser_process_->PostMainMessageLoopRun();
    content::DevToolsAgentHost::StopRemoteDebuggingPipeHandler();
  

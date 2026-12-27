@@ -1,0 +1,7 @@
+The NATS module holds a connection to one of the configured NATS servers,
+keeps it alive and reconnects when it breaks.  It has no request handler
+and no variable of its own: it exports a C interface for another module
+built into the same binary to publish and subscribe with.
+
+This port only installs the module sources.  The module itself is built
+by the nginx ports when their NATS option is enabled.

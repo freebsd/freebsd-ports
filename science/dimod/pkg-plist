@@ -4,6 +4,10 @@ include/dimod/constrained_quadratic_model.h
 include/dimod/constraint.h
 include/dimod/expression.h
 include/dimod/iterators.h
+include/dimod/presolve/exceptions.h
+include/dimod/presolve/flags.h
+include/dimod/presolve/presolve.h
 include/dimod/quadratic_model.h
+include/dimod/roof_duality/fix_variables.h
 include/dimod/utils.h
 include/dimod/vartypes.h

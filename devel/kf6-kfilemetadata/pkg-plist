@@ -40,6 +40,7 @@ lib/cmake/KF6FileMetaData/KF6FileMetaDataTargets.cmake
 lib/libKF6FileMetaData.so
 lib/libKF6FileMetaData.so.3
 lib/libKF6FileMetaData.so.%%KDE_FRAMEWORKS_VERSION%%
+%%QT_PLUGINDIR%%/kf6/kfilemetadata/kfilemetadata_csvextractor.so
 %%QT_PLUGINDIR%%/kf6/kfilemetadata/kfilemetadata_fb2extractor.so
 %%QT_PLUGINDIR%%/kf6/kfilemetadata/kfilemetadata_krita.so
 %%QT_PLUGINDIR%%/kf6/kfilemetadata/kfilemetadata_odfextractor.so

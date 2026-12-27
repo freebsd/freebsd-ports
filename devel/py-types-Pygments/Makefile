@@ -8,7 +8,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Typing stubs for Pygments
 WWW=		https://github.com/python/typeshed
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
+LICENSE_FILES=	${WRKSRC}/LICENSE
 
 USES=		python
 USE_PYTHON=	distutils

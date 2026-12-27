@@ -1,6 +1,6 @@
---- chrome/browser/ui/views/tabs/common/tab_group_header_view.cc.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/ui/views/tabs/common/tab_group_header_view.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/views/tabs/common/tab_group_header_view.cc
-@@ -420,7 +420,7 @@ void TabGroupHeaderView::OnMouseEntered(const ui::Mous
+@@ -486,7 +486,7 @@ void TabGroupHeaderView::OnMouseEntered(const ui::Mous
  
  void TabGroupHeaderView::OnMouseExited(const ui::MouseEvent& event) {
    UpdateEditorBubbleButtonVisibility(

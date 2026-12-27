@@ -39,7 +39,7 @@
              "linux-arm") ARCH="linux-armv7l";;
              "linux-arm64") ARCH="linux-arm64";;
              "osx-x64") ARCH="darwin-x64";;
-+            freebsd*64)
++            freebsd*)
 +                LOCALBASE=$(sysctl -n user.localbase)
 +
 +                # Create a link to node only for FreeBSD.

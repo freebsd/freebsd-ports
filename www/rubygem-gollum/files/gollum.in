@@ -22,6 +22,9 @@
 #
 # gollum_port              Set the IP address gollum listens on
 #                          Default is "80"
+#
+# gollum_args              Additional arguments to pass to gollum
+#                          Default is ""
 
 . /etc/rc.subr
 
@@ -40,10 +43,11 @@ load_rc_config $name
 : ${gollum_user:=root}
 : ${gollum_ip:=0.0.0.0}
 : ${gollum_port:=80}
+: ${gollum_args:=}
 
 pidfile=/var/run/${name}.pid
 command="/usr/sbin/daemon"
-command_args="-P ${pidfile} -r -f gollum --host ${gollum_ip} --port ${gollum_port} ${gollum_path}"
+command_args="-P ${pidfile} -r -f gollum --host ${gollum_ip} --port ${gollum_port} ${gollum_args} ${gollum_path}"
 
 load_rc_config $name
 run_rc_command "$1"

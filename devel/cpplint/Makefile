@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Static code checker for C++
 WWW=		https://github.com/cpplint/cpplint
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS}	\
 		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}

@@ -1,3 +1,3 @@
-TIMESTAMP = 1791664190
-SHA256 (langchain_huggingface-1.2.3.tar.gz) = 9848339ce197d48dd95668c2aac32a4523ca879840a31ebcef59a5b616315826
-SIZE (langchain_huggingface-1.2.3.tar.gz) = 282933
+TIMESTAMP = 1796904135
+SHA256 (langchain_huggingface-1.3.0.tar.gz) = 37acedc5e40d75045b3b9ceed4a29d62c1af306d17012b5d86c97966dd8561bb
+SIZE (langchain_huggingface-1.3.0.tar.gz) = 248826

@@ -31,16 +31,16 @@
 #
 #			  category/py-foo, installed as:
 #
-#			py27-foo for Python 2.7 (DEFAULT_VERSION)
-#			py33-foo for Python 3.3
+#			py312-foo for Python 3.12 (DEFAULT_VERSION)
+#			py314-foo for Python 3.14
 #
 #			  Results in:
 #
-#			py27-foo
-#			bin/foo-2.7             (UNIQUE_SUFFIX)
-#			bin/foo -> bin/foo-2.7  (symlinked original filename)
-#			py33-foo creates:
-#			bin/foo-3.3             (UNIQUE_SUFFIX)
+#                       py312-foo
+#                       bin/foo-3.12             (UNIQUE_SUFFIX)
+#                       bin/foo -> bin/foo-3.12  (symlinked original filename)
+#			py314-foo creates:
+#			bin/foo-3.14             (UNIQUE_SUFFIX)
 #
 #			  Default: no
 #

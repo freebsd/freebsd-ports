@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/autobox-Core
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Want>=0.26:devel/p5-Want \
-		p5-autobox>=2.71:devel/p5-autobox
+BUILD_RUN_DEPENDS=	p5-autobox>=2.71:devel/p5-autobox \
+			p5-Want>=0.26:devel/p5-Want
 
 NO_ARCH=	yes
 USES=		perl5

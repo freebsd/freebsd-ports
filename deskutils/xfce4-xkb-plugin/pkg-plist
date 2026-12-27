@@ -34,6 +34,7 @@ share/icons/hicolor/scalable/apps/org.xfce.panel.xkb.svg
 %%NLS%%share/locale/ka/LC_MESSAGES/xfce4-xkb-plugin.mo
 %%NLS%%share/locale/kk/LC_MESSAGES/xfce4-xkb-plugin.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/xfce4-xkb-plugin.mo
+%%NLS%%share/locale/lo/LC_MESSAGES/xfce4-xkb-plugin.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/xfce4-xkb-plugin.mo
 %%NLS%%share/locale/lv/LC_MESSAGES/xfce4-xkb-plugin.mo
 %%NLS%%share/locale/ms/LC_MESSAGES/xfce4-xkb-plugin.mo
@@ -58,6 +59,7 @@ share/icons/hicolor/scalable/apps/org.xfce.panel.xkb.svg
 %%NLS%%share/locale/ur_PK/LC_MESSAGES/xfce4-xkb-plugin.mo
 %%NLS%%share/locale/uz/LC_MESSAGES/xfce4-xkb-plugin.mo
 %%NLS%%share/locale/uz@Latn/LC_MESSAGES/xfce4-xkb-plugin.mo
+%%NLS%%share/locale/vi/LC_MESSAGES/xfce4-xkb-plugin.mo
 %%NLS%%share/locale/zh_CN/LC_MESSAGES/xfce4-xkb-plugin.mo
 %%NLS%%share/locale/zh_TW/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/xfce4/panel/plugins/xkb.desktop

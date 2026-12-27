@@ -1,6 +1,9 @@
 bin/ART
 bin/ART-cli
 bin/ART-dialogs
+include/ART.h
+lib/libART.so
+libdata/pkgconfig/ART.pc
 share/ART/camconst.json
 share/ART/cammatrices.json
 share/ART/dcpprofiles/CANON EOS 250D.dcp
@@ -455,6 +458,7 @@ share/ART/images/icons/ART-folders/scalable/places/user-desktop-symbolic.svg
 share/ART/images/icons/ART-folders/scalable/places/user-desktop.svg
 share/ART/images/icons/ART-folders/scalable/places/user-home-symbolic.svg
 share/ART/images/icons/ART-folders/scalable/places/user-home.svg
+share/ART/images/info-small.svg
 share/ART/images/info.svg
 share/ART/images/intent-absolute.svg
 share/ART/images/intent-perceptual.svg

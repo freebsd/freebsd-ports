@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	PerlSAX handlers for building tree structures
 WWW=		https://metacpan.org/release/XML-Handler-Trees
 
-USES=		perl5 dos2unix
+USES=		dos2unix perl5
 USE_PERL5=	configure
 DOS2UNIX_FILES=	Trees.pm
 

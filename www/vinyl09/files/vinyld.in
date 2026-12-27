@@ -15,7 +15,11 @@
 #	default: "/var/run/vinyld.pid"
 #
 # vinyld_listen - address and port at which vinyld will listen for
-#	client requests.
+#	client requests. Several listen addresses can be given, separated
+#	by spaces, each is passed with -a. Give additional listen
+#	addresses here rather than in vinyld_extra_flags: the configuration
+#	check run by configtest and restart (vinyld -C) would open their
+#	sockets too and fail while vinyld runs.
 #	default: ":80"
 #
 # vinyld_admin - address and port at which vinyld will listen for
@@ -68,23 +72,33 @@ restart_precmd="vinyld_checkconfig"
 start_precmd="vinyld_precmd"
 extra_commands="status reload configtest"
 
+_vinyld_listen_flags=""
+set -f	# addresses like [::1]:80 are no glob patterns
+for _l in ${vinyld_listen}; do
+	_vinyld_listen_flags="${_vinyld_listen_flags} -a ${_l}"
+done
+set +f
+
 if [ -n "${vinyld_config}" ] ; then
-	: ${vinyld_flags:="-j unix,user=${vinyld_jailuser} -P ${vinyld_pidfile} -a ${vinyld_listen} -T ${vinyld_admin} -f ${vinyld_config} -s ${vinyld_storage} -h ${vinyld_hash} ${vinyld_extra_flags}"}
+	: ${vinyld_flags:="-j unix,user=${vinyld_jailuser} -P ${vinyld_pidfile} ${_vinyld_listen_flags} -T ${vinyld_admin} -f ${vinyld_config} -s ${vinyld_storage} -h ${vinyld_hash} ${vinyld_extra_flags}"}
 else
-	: ${vinyld_flags:="-j unix,user=${vinyld_jailuser} -P ${vinyld_pidfile} -a ${vinyld_listen} -T ${vinyld_admin} -b ${vinyld_backend} -s ${vinyld_storage} -h ${vinyld_hash} ${vinyld_extra_flags}"}
+	: ${vinyld_flags:="-j unix,user=${vinyld_jailuser} -P ${vinyld_pidfile} ${_vinyld_listen_flags} -T ${vinyld_admin} -b ${vinyld_backend} -s ${vinyld_storage} -h ${vinyld_hash} ${vinyld_extra_flags}"}
 fi
 
 vinyld_checkconfig()
 {
+	local _out
+
 	if [ -z "${vinyld_config}" ]; then
 		echo "${name}: nothing to check, no configuration file defined, builtin VCL used"
+		return 0
+	fi
+	echo "Performing sanity check on ${name} configuration:"
+	if _out=$(eval ${command} -s ${vinyld_storage} ${vinyld_extra_flags} -C -f "${vinyld_config}" 2>&1 >/dev/null); then
+		echo "${name}: the configuration file ${vinyld_config} syntax is ok"
 	else
-		echo "Performing sanity check on ${name} configuration:"
-		if eval ${command} -s ${vinyld_storage} ${vinyld_extra_flags} -C -f "${vinyld_config}" 2> /dev/null ; then
-			echo "${name}: the configuration file ${vinyld_config} syntax is ok"
-		else
-			err 1 "${name}: the configuration file ${vinyld_config} syntax is NOT ok"
-		fi
+		echo "${_out}" >&2
+		err 1 "${name}: the configuration file ${vinyld_config} syntax is NOT ok"
 	fi
 }
 

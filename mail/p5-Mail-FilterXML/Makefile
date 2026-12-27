@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl module that allows writing mail filter rules in XML
 WWW=		https://metacpan.org/release/Mail-FilterXML
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Mail-Audit>=0:mail/p5-Mail-Audit \
-		p5-XML-Parser>=0:textproc/p5-XML-Parser
+BUILD_RUN_DEPENDS=	p5-Mail-Audit>=0:mail/p5-Mail-Audit \
+			p5-XML-Parser>=0:textproc/p5-XML-Parser
 
 USES=		perl5 shebangfix
 SHEBANG_FILES=	mailfilter.pl

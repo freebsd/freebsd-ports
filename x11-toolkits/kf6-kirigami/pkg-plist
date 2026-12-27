@@ -140,6 +140,7 @@ lib/libKirigamiTemplates.so.%%KDE_FRAMEWORKS_VERSION%%
 %%QT_QMLDIR%%/org/kde/kirigami/controls/qmldir
 %%QT_QMLDIR%%/org/kde/kirigami/delegates/CheckSubtitleDelegate.qml
 %%QT_QMLDIR%%/org/kde/kirigami/delegates/IconTitleSubtitle.qml
+%%QT_QMLDIR%%/org/kde/kirigami/delegates/IconTitleSubtitleWithActions.qml
 %%QT_QMLDIR%%/org/kde/kirigami/delegates/KirigamiDelegates.qmltypes
 %%QT_QMLDIR%%/org/kde/kirigami/delegates/RadioSubtitleDelegate.qml
 %%QT_QMLDIR%%/org/kde/kirigami/delegates/SubtitleDelegate.qml
@@ -167,6 +168,7 @@ lib/libKirigamiTemplates.so.%%KDE_FRAMEWORKS_VERSION%%
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/cards/FormEntry.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/cards/FormGroup.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/cards/FormSeparator.qml
+%%QT_QMLDIR%%/org/kde/kirigami/forms/private/cards/GridFormGroup.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/cards/KirigamiFormsPrivateCards.qmltypes
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/cards/kde-qmlmodule.version
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/cards/libKirigamiFormsPrivateCardsplugin.so
@@ -176,6 +178,7 @@ lib/libKirigamiTemplates.so.%%KDE_FRAMEWORKS_VERSION%%
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/flat/FormEntry.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/flat/FormGroup.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/flat/FormSeparator.qml
+%%QT_QMLDIR%%/org/kde/kirigami/forms/private/flat/GridFormGroup.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/flat/KirigamiFormsPrivateFlat.qmltypes
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/flat/kde-qmlmodule.version
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/flat/libKirigamiFormsPrivateFlatplugin.so
@@ -185,6 +188,7 @@ lib/libKirigamiTemplates.so.%%KDE_FRAMEWORKS_VERSION%%
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/templates/FormEntry.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/templates/FormGroup.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/templates/FormSeparator.qml
+%%QT_QMLDIR%%/org/kde/kirigami/forms/private/templates/GridFormGroup.qml
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/templates/KirigamiFormsPrivateTemplates.qmltypes
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/templates/kde-qmlmodule.version
 %%QT_QMLDIR%%/org/kde/kirigami/forms/private/templates/libKirigamiFormsPrivateTemplatesplugin.so

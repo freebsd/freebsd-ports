@@ -1,5 +1,5 @@
 PORTNAME=	yash
-DISTVERSION=	2.61
+DISTVERSION=	2.62
 CATEGORIES=	shells
 MASTER_SITES=	https://github.com/magicant/${PORTNAME}/releases/download/${DISTVERSION}/
 
@@ -7,7 +7,7 @@ MAINTAINER=	naddy@FreeBSD.org
 COMMENT=	POSIX-compliant command line shell
 WWW=		https://magicant.github.io/yash/
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		ncurses tar:xz

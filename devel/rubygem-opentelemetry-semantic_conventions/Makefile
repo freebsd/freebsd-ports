@@ -1,5 +1,5 @@
 PORTNAME=	opentelemetry-semantic_conventions
-PORTVERSION=	1.45.0
+PORTVERSION=	1.46.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 

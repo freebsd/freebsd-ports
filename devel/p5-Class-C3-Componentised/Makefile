@@ -11,11 +11,10 @@ WWW=		https://metacpan.org/release/Class-C3-Componentised
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-C3>=0.20:devel/p5-Class-C3 \
-		p5-Class-Inspector>=1.32:devel/p5-Class-Inspector \
-		p5-MRO-Compat>=0.09:devel/p5-MRO-Compat
-TEST_DEPENDS=	p5-Test-Exception>=0.31:devel/p5-Test-Exception
+BUILD_RUN_DEPENDS=	p5-Class-C3>=0.20:devel/p5-Class-C3 \
+			p5-Class-Inspector>=1.32:devel/p5-Class-Inspector \
+			p5-MRO-Compat>=0.09:devel/p5-MRO-Compat
+TEST_DEPENDS=		p5-Test-Exception>=0.31:devel/p5-Test-Exception
 
 NO_ARCH=	yes
 USES=		perl5

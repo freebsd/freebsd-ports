@@ -1,13 +1,13 @@
 PORTNAME=	trippy
 DISTVERSION=	0.13.0
-PORTREVISION=	14
+PORTREVISION=	15
 CATEGORIES=	net
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Network diagnostic tool inspired by mtr
 WWW=		https://github.com/fujiapple852/trippy
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		cargo

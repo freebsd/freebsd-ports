@@ -1,2 +1,9 @@
 libgphoto2 is a library that can be used by applications to access
-various digital cameras.
+various digital cameras (including smart phones) which support the
+following protocols:
+
+  - PTP (Picture Transfer Protocol), developed by Kodak and others,
+    PTP is a dedicated protocol for transferring images
+
+  - MTP (Media Transfer Protocol), a Microsoft-developed extension
+    to the PTP

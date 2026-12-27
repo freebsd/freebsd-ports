@@ -10,7 +10,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Efficient sparse bitset implementation for Java
 WWW=		https://github.com/brettwooldridge/SparseBitSet
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 USES=		java
 

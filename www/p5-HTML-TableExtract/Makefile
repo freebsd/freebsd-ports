@@ -12,9 +12,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Element-Extended>=1.17:www/p5-HTML-Element-Extended \
-		p5-HTML-Parser>=0:www/p5-HTML-Parser
+BUILD_RUN_DEPENDS=	p5-HTML-Element-Extended>=1.17:www/p5-HTML-Element-Extended \
+			p5-HTML-Parser>=0:www/p5-HTML-Parser
 
 NO_ARCH=	yes
 USES=		perl5

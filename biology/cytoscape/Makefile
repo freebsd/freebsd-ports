@@ -1,6 +1,6 @@
 PORTNAME=	cytoscape
 DISTVERSION=	3.6.1
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	biology java
 MASTER_SITES=	LOCAL/yuri/:maven \
 		http://people.freebsd.org/~yuri/:maven
@@ -13,6 +13,8 @@ WWW=		https://www.cytoscape.org
 LICENSE=	LGPL21
 LICENSE_FILE=	${WRKSRC}/api/LICENSE
 
+DEPRECATED=	multiple versions/years behind on upstream, stalled open PRs, jdk8 only
+EXPIRATION_DATE=	2027-01-20
 BROKEN_armv6=	build runs out of memory
 BROKEN_armv7=	build runs out of memory
 BROKEN_i386=	runs out of memory: Failed to create assembly: Error creating assembly archive windows: Problem creating zip: Execution exception: Java heap space

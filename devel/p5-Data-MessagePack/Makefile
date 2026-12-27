@@ -13,8 +13,8 @@ WWW=		https://metacpan.org/release/Data-MessagePack
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-TEST_DEPENDS=	p5-Test-Requires>=0:devel/p5-Test-Requires \
-		p5-Test-LeakTrace>0:devel/p5-Test-LeakTrace
+TEST_DEPENDS=	p5-Test-LeakTrace>0:devel/p5-Test-LeakTrace \
+		p5-Test-Requires>=0:devel/p5-Test-Requires
 
 USES=		perl5
 USE_PERL5=	configure

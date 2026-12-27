@@ -1,0 +1,3 @@
+A DBI-compatible interface to ODBC databases such as SQL Server, Oracle,
+PostgreSQL, MySQL and SQLite.  It is built on the nanodbc C++ library and
+uses the drivers configured in unixODBC.

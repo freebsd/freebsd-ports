@@ -1,5 +1,5 @@
 PORTNAME=	resdk
-DISTVERSION=	22.2.3
+DISTVERSION=	23.0.0
 CATEGORIES=	biology python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -39,6 +39,6 @@ TEST_ENV=	${MAKE_ENV} \
 
 NO_ARCH=	yes
 
-# tests as of 22.2.3: 168 passed, 2 warnings in 8.85s
+# tests as of 23.0.0: 309 passed, 3 warnings
 
 .include <bsd.port.mk>

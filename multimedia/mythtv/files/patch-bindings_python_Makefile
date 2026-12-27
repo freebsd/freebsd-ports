@@ -1,0 +1,20 @@
+Description: Install the Python bindings wheel with installer instead of
+ pip. "pip install --root" byte-compiles in place, so every .pyc embeds
+ the staging directory. installer --destdir embeds the final path, as
+ USE_PYTHON=pep517 does. Only optimization level 0 is compiled, to
+ match pkg-plist.
+Issue ID: none
+Changeset: none
+TODO: none
+
+--- bindings/python/Makefile.orig	2025-02-24 16:35:12 UTC
++++ bindings/python/Makefile
+@@ -32,7 +32,7 @@ python_build:
+ 	$(PYTHON) -m pip wheel $(PIP_OPTIONS) --wheel-dir ./$(WHEEL_DIR) .
+ 
+ install:
+-	$(PYTHON) -m pip install $(ROOT_FLAGS) $(PREFIX_FLAGS) $(PIP_OPTIONS) --ignore-installed --find-links ./$(WHEEL_DIR) MythTV
++	$(PYTHON) -m installer --destdir="$(INSTALL_ROOT)" --prefix="$(PREFIX)" --compile-bytecode=0 $(WHEEL_DIR)/MythTV-*.whl
+ 
+ uninstall:
+ 	$(warning python pip uninstall is not supported for python bindings)

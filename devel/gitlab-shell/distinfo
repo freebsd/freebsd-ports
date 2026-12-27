@@ -1,5 +1,5 @@
-TIMESTAMP = 1795165329
-SHA256 (go/devel_gitlab-shell/gitlab-shell-v14.61.0/go.mod) = 94c23116a7ed35c8bc429c39f5fbc129483ad8758dcd6caec0859ae172c8f3d7
-SIZE (go/devel_gitlab-shell/gitlab-shell-v14.61.0/go.mod) = 9391
-SHA256 (go/devel_gitlab-shell/gitlab-shell-v14.61.0/gitlab-shell-v14.61.0.tar.bz2) = a5fa2ca7db61736e648f281abad56a15b51a88a968654d34b5f6e23e88cc9bb0
-SIZE (go/devel_gitlab-shell/gitlab-shell-v14.61.0/gitlab-shell-v14.61.0.tar.bz2) = 265638
+TIMESTAMP = 1797611400
+SHA256 (go/devel_gitlab-shell/gitlab-shell-v14.63.0/go.mod) = c959eaecad54bdf650af04335226cb51091c36620331be0b5b240b56cb93906c
+SIZE (go/devel_gitlab-shell/gitlab-shell-v14.63.0/go.mod) = 11018
+SHA256 (go/devel_gitlab-shell/gitlab-shell-v14.63.0/gitlab-shell-v14.63.0.tar.bz2) = ab2c0c16fcbdc74c19373549537e25eea547651ff9258d1ea58ba8b0a19584b9
+SIZE (go/devel_gitlab-shell/gitlab-shell-v14.63.0/gitlab-shell-v14.63.0.tar.bz2) = 291804

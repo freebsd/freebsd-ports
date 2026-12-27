@@ -8,7 +8,7 @@ MAINTAINER=	decke@FreeBSD.org
 COMMENT=	Python CFFI bindings for pango
 WWW=		https://github.com/leifgehrmann/pangocffi
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cffi>=1.1.0:devel/py-cffi@${PY_FLAVOR}

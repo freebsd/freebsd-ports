@@ -1,6 +1,6 @@
 PORTNAME=	jts
 DISTVERSION=	1.18.1
-PORTREVISION=	3
+PORTREVISION=	4
 DISTVERSIONPREFIX=	jts-
 CATEGORIES=	math databases java
 
@@ -13,7 +13,7 @@ LICENSE_COMB=	dual
 LICENSE_FILE_BSD-3-Clause=	${WRKSRC}/LICENSE_EDLv1.txt
 LICENSE_FILE_EPL-2.0=	${WRKSRC}/LICENSE_EPLv2.txt
 
-BUILD_DEPENDS=	maven38>0:devel/maven38
+BUILD_DEPENDS=	maven>0:devel/maven
 
 USES=		java
 JAVA_VERSION=	11+
@@ -33,12 +33,23 @@ PORTDOCS=	*
 
 OPTIONS_DEFINE=	DOCS
 
+# The deps archive (GH_TUPLE) is a pre-populated maven local repository,
+# built with the port's BUILD_DEPENDS maven.  Maven's default (super-POM)
+# plugin versions differ between maven major versions (3.8 vs 3.9, ...),
+# and the project does not pin the lifecycle plugins, so the archive must
+# be rebuilt with a matching maven whenever the jts version, its
+# dependencies, or the maven major version in the tree changes.  Otherwise
+# the poudriere --offline build fails with
+#     "Cannot access central (...) in offline mode"
+# for a plugin version that is missing from the archive (e.g.
+# maven-clean-plugin 3.2.0 with maven 3.9).
+#
 # to rebuild the deps archive:
 #   1. set DEV_UPDATE_MODE=yes
 #   2. make makesum build
 #   3. upload the *-deps using: make pushToGH
 #   4. set DEV_UPDATE_MODE=no
-#   5. make clean makesum
+#   5. make clean makesum (re-fetches the updated archive, updates distinfo)
 
 DEV_UPDATE_MODE=	no
 
@@ -57,7 +68,7 @@ post-build:
 	@${ECHO} "(!!!) Please upload the maven repo using: make pushToGH"
 .else
 GH_TUPLE=	mfechner:freebsd-math-jts-deps:${VER}:m2
-MASTER_SITES+=  LOCAL/mfechner/:maven
+MASTER_SITES+=  LOCAL/mfechner/:m2
 MVN_ARGS=	--offline
 
 # Move the download deps to correct destination

@@ -1,10 +1,11 @@
+%%DATADIR%%/hook/ament_prefix_path.dsv
+%%DATADIR%%/package.xml
 include/proxsuite/config.hpp
 include/proxsuite/deprecated.hpp
 include/proxsuite/fwd.hpp
 include/proxsuite/helpers/common.hpp
 include/proxsuite/helpers/instruction-set.hpp
 include/proxsuite/helpers/optional.hpp
-include/proxsuite/helpers/tl-optional.hpp
 include/proxsuite/helpers/version.hpp
 include/proxsuite/linalg/dense/core.hpp
 include/proxsuite/linalg/dense/factorize.hpp
@@ -90,6 +91,7 @@ include/proxsuite/proxqp/status.hpp
 include/proxsuite/proxqp/timings.hpp
 include/proxsuite/proxqp/utils/prints.hpp
 include/proxsuite/proxqp/utils/random_qp_problems.hpp
+include/proxsuite/proxqp/utils/uint128_msvc.hpp
 include/proxsuite/serialization/archive.hpp
 include/proxsuite/serialization/eigen.hpp
 include/proxsuite/serialization/model.hpp
@@ -99,11 +101,8 @@ include/proxsuite/serialization/settings.hpp
 include/proxsuite/serialization/workspace.hpp
 include/proxsuite/serialization/wrapper.hpp
 include/proxsuite/warning.hpp
-lib/cmake/proxsuite/find-external/Simde/FindSimde.cmake
+lib/cmake/proxsuite/proxsuite/dependencies.cmake
+lib/cmake/proxsuite/proxsuite/targets.cmake
 lib/cmake/proxsuite/proxsuiteConfig.cmake
 lib/cmake/proxsuite/proxsuiteConfigVersion.cmake
-lib/cmake/proxsuite/proxsuiteTargets.cmake
-libdata/pkgconfig/proxsuite.pc
 share/ament_index/resource_index/packages/proxsuite
-%%DATADIR%%/hook/ament_prefix_path.dsv
-%%DATADIR%%/package.xml

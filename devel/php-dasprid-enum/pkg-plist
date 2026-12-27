@@ -1,0 +1,10 @@
+share/pear/DASPRiD/Enum/AbstractEnum.php
+share/pear/DASPRiD/Enum/EnumMap.php
+share/pear/DASPRiD/Enum/Exception/CloneNotSupportedException.php
+share/pear/DASPRiD/Enum/Exception/ExceptionInterface.php
+share/pear/DASPRiD/Enum/Exception/ExpectationException.php
+share/pear/DASPRiD/Enum/Exception/IllegalArgumentException.php
+share/pear/DASPRiD/Enum/Exception/MismatchException.php
+share/pear/DASPRiD/Enum/Exception/SerializeNotSupportedException.php
+share/pear/DASPRiD/Enum/Exception/UnserializeNotSupportedException.php
+share/pear/DASPRiD/Enum/NullValue.php

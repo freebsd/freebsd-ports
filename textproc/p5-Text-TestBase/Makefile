@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Text-TestBase
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Accessor-Lite>=0.05:devel/p5-Class-Accessor-Lite
-TEST_DEPENDS=	p5-Test-Requires>0:devel/p5-Test-Requires
+BUILD_RUN_DEPENDS=	p5-Class-Accessor-Lite>=0.05:devel/p5-Class-Accessor-Lite
+TEST_DEPENDS=		p5-Test-Requires>0:devel/p5-Test-Requires
 
 NO_ARCH=	yes
 USES=		perl5

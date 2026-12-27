@@ -1,4 +1,4 @@
---- makefile.orig	2020-12-21 10:56:19 UTC
+--- makefile.orig	2026-12-17 16:38:40 UTC
 +++ makefile
 @@ -4,10 +4,10 @@
  # Installation directories:
@@ -11,5 +11,5 @@
 -PREFIX = /usr
 +PREFIX ?= /usr
  
- # Location of the highlight data files:
- data_dir = ${PREFIX}/share/highlight/
+ # Data file directory
+ data_dir = ${PREFIX}/share/

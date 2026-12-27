@@ -1,8 +1,22 @@
 -- Ignore pytest_benchmark.logger.PytestBenchmarkWarning which occurs when using pytest-xdist.
 -- This warning is not indicative of a test failure, just that benchmarks are disabled in parallel mode.
+-- Also lower the setuptools lower-bound for the setuptools optional-dependency
+-- group so it can be satisfied by the version of devel/py-setuptools currently
+-- in the ports tree (63.1.0) on Python >=3.12.
 
---- pyproject.toml.orig2026-04-30 16:02:41 UTC
+--- pyproject.toml.orig	2026-04-30 16:02:41 UTC
 +++ pyproject.toml
+@@ -58,8 +58,8 @@ wheel-free-setuptools = [
+     'setuptools>=70.1',
+ ]
+ setuptools = [
+-    'setuptools >=49; python_version<"3.12"',
+-    'setuptools >=66.1; python_version>="3.12"',
++    'setuptools >=49; python_version<"3.12"',
++    'setuptools >=63.1; python_version>="3.12"',
+ ]
+ hatchling = [
+     "hatchling >=1.24",
 @@ -177,6 +177,7 @@ filterwarnings = [
      "ignore::scikit_build_core._vendor.pyproject_metadata.errors.ConfigurationWarning",
      "ignore:'_UnionGenericAlias' is deprecated and slated for removal in Python 3.17:DeprecationWarning",  # From cattrs 24.1.2 and other?

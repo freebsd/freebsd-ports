@@ -322,6 +322,7 @@
     SUBDIR += binaryen
     SUBDIR += bingrep
     SUBDIR += binutils
+    SUBDIR += biome
     SUBDIR += bison
     SUBDIR += bitkeeper
     SUBDIR += bitsery
@@ -671,6 +672,7 @@
     SUBDIR += easyloggingpp
     SUBDIR += ebnf2yacc
     SUBDIR += ecgi
+    SUBDIR += edencommon
     SUBDIR += edi
     SUBDIR += editline
     SUBDIR += efivar
@@ -896,6 +898,7 @@
     SUBDIR += gitaly
     SUBDIR += gitea-act_runner
     SUBDIR += gitea-cli
+    SUBDIR += gitea-runner
     SUBDIR += gitg
     SUBDIR += github-act-runner
     SUBDIR += github-backup-utils
@@ -915,6 +918,7 @@
     SUBDIR += gitty
     SUBDIR += gitu
     SUBDIR += gitui
+    SUBDIR += gklib
     SUBDIR += glab
     SUBDIR += glab-tui
     SUBDIR += glade
@@ -1089,6 +1093,7 @@
     SUBDIR += imake
     SUBDIR += immanent-checker
     SUBDIR += immer
+    SUBDIR += impeccable
     SUBDIR += imtui
     SUBDIR += include-what-you-use
     SUBDIR += indi
@@ -1647,10 +1652,7 @@
     SUBDIR += llvm-devel
     SUBDIR += llvm-morello
     SUBDIR += llvm12
-    SUBDIR += llvm13
     SUBDIR += llvm14
-    SUBDIR += llvm15
-    SUBDIR += llvm16
     SUBDIR += llvm17
     SUBDIR += llvm18
     SUBDIR += llvm19
@@ -3376,6 +3378,7 @@
     SUBDIR += p5-Parallel-ForkManager
     SUBDIR += p5-Parallel-Iterator
     SUBDIR += p5-Parallel-Prefork
+    SUBDIR += p5-Parallel-Runner
     SUBDIR += p5-Parallel-Scoreboard
     SUBDIR += p5-Params-CallbackRequest
     SUBDIR += p5-Params-Check
@@ -4333,7 +4336,6 @@
     SUBDIR += pecl-uuid
     SUBDIR += pecl-uv
     SUBDIR += pecl-vld
-    SUBDIR += pecl-xdebug
     SUBDIR += pecl-yac
     SUBDIR += pecl-yaconf
     SUBDIR += pecl-zookeeper
@@ -4349,6 +4351,7 @@
     SUBDIR += phorgeit-phorge
     SUBDIR += php-Psr_Log
     SUBDIR += php-composer
+    SUBDIR += php-dasprid-enum
     SUBDIR += php-grpc
     SUBDIR += php-ice37
     SUBDIR += php-laminas-stdlib
@@ -4359,6 +4362,7 @@
     SUBDIR += php-pie
     SUBDIR += php-raphf
     SUBDIR += php-swoole
+    SUBDIR += php-xdebug
     SUBDIR += php82-ffi
     SUBDIR += php82-gettext
     SUBDIR += php82-intl
@@ -4449,6 +4453,7 @@
     SUBDIR += priv_wrapper
     SUBDIR += prjpeppercorn113
     SUBDIR += prjpeppercorn114
+    SUBDIR += prjpeppercorn115
     SUBDIR += projectcenter
     SUBDIR += prometheus-cpp
     SUBDIR += protobuf
@@ -4456,7 +4461,6 @@
     SUBDIR += protobuf-go
     SUBDIR += protobuf-java
     SUBDIR += protobuf25
-    SUBDIR += protobuf3
     SUBDIR += protoc-gen-go-grpc
     SUBDIR += prototool
     SUBDIR += protovalidate
@@ -4520,7 +4524,6 @@
     SUBDIR += py-aiothreads
     SUBDIR += py-airspeed
     SUBDIR += py-airspeed-ext
-    SUBDIR += py-airtable-python-wrapper
     SUBDIR += py-all-repos
     SUBDIR += py-amalgamate
     SUBDIR += py-aniso8601
@@ -4575,7 +4578,6 @@
     SUBDIR += py-asteval
     SUBDIR += py-astor
     SUBDIR += py-astroid
-    SUBDIR += py-astroid2
     SUBDIR += py-asttokens
     SUBDIR += py-astunparse
     SUBDIR += py-async-lru
@@ -4616,13 +4618,10 @@
     SUBDIR += py-azure-cosmos
     SUBDIR += py-azure-data-tables
     SUBDIR += py-azure-datalake-store
-    SUBDIR += py-azure-functions-devops-build
-    SUBDIR += py-azure-graphrbac
     SUBDIR += py-azure-identity
     SUBDIR += py-azure-keyvault
     SUBDIR += py-azure-keyvault-administration
     SUBDIR += py-azure-keyvault-securitydomain
-    SUBDIR += py-azure-loganalytics
     SUBDIR += py-azure-mgmt-advisor
     SUBDIR += py-azure-mgmt-apimanagement
     SUBDIR += py-azure-mgmt-appconfiguration
@@ -4645,10 +4644,8 @@
     SUBDIR += py-azure-mgmt-core
     SUBDIR += py-azure-mgmt-cosmosdb
     SUBDIR += py-azure-mgmt-databoxedge
-    SUBDIR += py-azure-mgmt-datalake-analytics
     SUBDIR += py-azure-mgmt-datalake-store
     SUBDIR += py-azure-mgmt-datamigration
-    SUBDIR += py-azure-mgmt-deploymentmanager
     SUBDIR += py-azure-mgmt-devtestlabs
     SUBDIR += py-azure-mgmt-dns
     SUBDIR += py-azure-mgmt-domainregistration
@@ -4707,7 +4704,6 @@
     SUBDIR += py-azure-monitor-opentelemetry
     SUBDIR += py-azure-monitor-opentelemetry-exporter
     SUBDIR += py-azure-monitor-query
-    SUBDIR += py-azure-multiapi-storage
     SUBDIR += py-azure-search
     SUBDIR += py-azure-search-documents
     SUBDIR += py-azure-storage-blob
@@ -4830,7 +4826,6 @@
     SUBDIR += py-cle
     SUBDIR += py-cleo
     SUBDIR += py-cli-helpers
-    SUBDIR += py-cliapp
     SUBDIR += py-click
     SUBDIR += py-click-aliases
     SUBDIR += py-click-command-tree
@@ -4858,7 +4853,6 @@
     SUBDIR += py-cloup
     SUBDIR += py-cluster
     SUBDIR += py-cmd2
-    SUBDIR += py-cmdtest
     SUBDIR += py-cmeel
     SUBDIR += py-cmeel-eigen
     SUBDIR += py-cobble
@@ -4882,7 +4876,6 @@
     SUBDIR += py-condense-json
     SUBDIR += py-conditional
     SUBDIR += py-confection
-    SUBDIR += py-confection0
     SUBDIR += py-configargparse
     SUBDIR += py-configobj
     SUBDIR += py-configparser
@@ -4896,7 +4889,6 @@
     SUBDIR += py-constantly
     SUBDIR += py-construct
     SUBDIR += py-construct-classes
-    SUBDIR += py-contextlib-chdir
     SUBDIR += py-contextlib2
     SUBDIR += py-convertdate
     SUBDIR += py-cookiecutter
@@ -5215,9 +5207,7 @@
     SUBDIR += py-grizzled
     SUBDIR += py-grpc-google-iam-v1
     SUBDIR += py-grpc-interceptor
-    SUBDIR += py-grpc-stubs
     SUBDIR += py-grpcio
-    SUBDIR += py-grpcio-gcp
     SUBDIR += py-grpcio-reflection
     SUBDIR += py-grpcio-status
     SUBDIR += py-grpcio-tools
@@ -5271,7 +5261,6 @@
     SUBDIR += py-ijson
     SUBDIR += py-immutabledict
     SUBDIR += py-immutables
-    SUBDIR += py-importlab
     SUBDIR += py-importlib-metadata
     SUBDIR += py-importlib-metadata8
     SUBDIR += py-importlib-metadata9
@@ -5363,6 +5352,7 @@
     SUBDIR += py-jsondiff
     SUBDIR += py-jsonform
     SUBDIR += py-jsonlines
+    SUBDIR += py-jsonmerge
     SUBDIR += py-jsonnet
     SUBDIR += py-jsonpatch
     SUBDIR += py-jsonpath-ng
@@ -5406,7 +5396,6 @@
     SUBDIR += py-jupyterlab-widgets
     SUBDIR += py-jupyterlab_launcher
     SUBDIR += py-kaitaistruct
-    SUBDIR += py-kaptan
     SUBDIR += py-kazoo
     SUBDIR += py-keystone-engine
     SUBDIR += py-keystoneauth1
@@ -5671,7 +5660,6 @@
     SUBDIR += py-optype
     SUBDIR += py-orca
     SUBDIR += py-ordered-set
-    SUBDIR += py-ordereddict
     SUBDIR += py-orderedmultidict
     SUBDIR += py-orderly-set
     SUBDIR += py-orjson
@@ -5811,9 +5799,7 @@
     SUBDIR += py-poetry-plugin-bundle
     SUBDIR += py-poetry-plugin-export
     SUBDIR += py-poetry-plugin-shell
-    SUBDIR += py-poetry-semver
     SUBDIR += py-poetry-types
-    SUBDIR += py-poetry2setup
     SUBDIR += py-polib
     SUBDIR += py-polyfactory
     SUBDIR += py-pondpond
@@ -5844,7 +5830,6 @@
     SUBDIR += py-prompt-toolkit
     SUBDIR += py-prompt-toolkit2
     SUBDIR += py-propcache
-    SUBDIR += py-property-cached
     SUBDIR += py-proselint
     SUBDIR += py-prospector
     SUBDIR += py-proto-plus
@@ -5864,6 +5849,7 @@
     SUBDIR += py-pure-sasl
     SUBDIR += py-purl
     SUBDIR += py-py
+    SUBDIR += py-py-build-cmake
     SUBDIR += py-py-deviceid
     SUBDIR += py-py-key-value-aio
     SUBDIR += py-py-partiql-parser
@@ -5890,7 +5876,6 @@
     SUBDIR += py-pycapsicum
     SUBDIR += py-pycerberus
     SUBDIR += py-pycmd
-    SUBDIR += py-pycnite
     SUBDIR += py-pycocotools
     SUBDIR += py-pycodeexport
     SUBDIR += py-pycodestyle
@@ -5975,7 +5960,6 @@
     SUBDIR += py-pyproject-api
     SUBDIR += py-pyproject-flake8
     SUBDIR += py-pyproject-fmt
-    SUBDIR += py-pyproject-fmt-rust
     SUBDIR += py-pyproject-hooks
     SUBDIR += py-pyproject-metadata
     SUBDIR += py-pypugjs
@@ -6116,6 +6100,7 @@
     SUBDIR += py-python-ptrace
     SUBDIR += py-python-rapidjson
     SUBDIR += py-python-sbom
+    SUBDIR += py-python-sbom-backend
     SUBDIR += py-python-semantic-release
     SUBDIR += py-python-socketio
     SUBDIR += py-python-statsd
@@ -6282,7 +6267,6 @@
     SUBDIR += py-setuptools-rust
     SUBDIR += py-setuptools-scm
     SUBDIR += py-setuptools-scm8
-    SUBDIR += py-setuptools44
     SUBDIR += py-setuptools58
     SUBDIR += py-setuptools_git_ls_files
     SUBDIR += py-setuptools_hg
@@ -6693,7 +6677,6 @@
     SUBDIR += pyside6-tools
     SUBDIR += pystring
     SUBDIR += pythontidy
-    SUBDIR += pytype
     SUBDIR += qbe
     SUBDIR += qbs
     SUBDIR += qca
@@ -7002,10 +6985,11 @@
     SUBDIR += rubygem-aws-sdk-cloudtraildata
     SUBDIR += rubygem-aws-sdk-cloudwatch
     SUBDIR += rubygem-aws-sdk-cloudwatchevents
-    SUBDIR += rubygem-aws-sdk-cloudwatchevidently
     SUBDIR += rubygem-aws-sdk-cloudwatchlogs
     SUBDIR += rubygem-aws-sdk-cloudwatchomni
     SUBDIR += rubygem-aws-sdk-cloudwatchrum
+    SUBDIR += rubygem-aws-sdk-coda
+    SUBDIR += rubygem-aws-sdk-codaaccess
     SUBDIR += rubygem-aws-sdk-codeartifact
     SUBDIR += rubygem-aws-sdk-codebuild
     SUBDIR += rubygem-aws-sdk-codecatalyst
@@ -7093,8 +7077,6 @@
     SUBDIR += rubygem-aws-sdk-eventbridge
     SUBDIR += rubygem-aws-sdk-eventbridgev2
     SUBDIR += rubygem-aws-sdk-evs
-    SUBDIR += rubygem-aws-sdk-finspace
-    SUBDIR += rubygem-aws-sdk-finspacedata
     SUBDIR += rubygem-aws-sdk-firehose
     SUBDIR += rubygem-aws-sdk-fis
     SUBDIR += rubygem-aws-sdk-fms
@@ -7130,11 +7112,8 @@
     SUBDIR += rubygem-aws-sdk-internetmonitor
     SUBDIR += rubygem-aws-sdk-invoicing
     SUBDIR += rubygem-aws-sdk-iot
-    SUBDIR += rubygem-aws-sdk-iotanalytics
     SUBDIR += rubygem-aws-sdk-iotdataplane
     SUBDIR += rubygem-aws-sdk-iotdeviceadvisor
-    SUBDIR += rubygem-aws-sdk-iotevents
-    SUBDIR += rubygem-aws-sdk-ioteventsdata
     SUBDIR += rubygem-aws-sdk-iotfleetwise
     SUBDIR += rubygem-aws-sdk-iotjobsdataplane
     SUBDIR += rubygem-aws-sdk-iotmanagedintegrations
@@ -7177,7 +7156,6 @@
     SUBDIR += rubygem-aws-sdk-licensemanagerusersubscriptions
     SUBDIR += rubygem-aws-sdk-lightsail
     SUBDIR += rubygem-aws-sdk-locationservice
-    SUBDIR += rubygem-aws-sdk-lookoutequipment
     SUBDIR += rubygem-aws-sdk-machinelearning
     SUBDIR += rubygem-aws-sdk-macie2
     SUBDIR += rubygem-aws-sdk-mailmanager
@@ -7236,7 +7214,6 @@
     SUBDIR += rubygem-aws-sdk-organizations
     SUBDIR += rubygem-aws-sdk-osis
     SUBDIR += rubygem-aws-sdk-outposts
-    SUBDIR += rubygem-aws-sdk-panorama
     SUBDIR += rubygem-aws-sdk-partnercentralaccount
     SUBDIR += rubygem-aws-sdk-partnercentralanalytics
     SUBDIR += rubygem-aws-sdk-partnercentralbenefits
@@ -7263,7 +7240,6 @@
     SUBDIR += rubygem-aws-sdk-pricing
     SUBDIR += rubygem-aws-sdk-pricingplanmanager
     SUBDIR += rubygem-aws-sdk-prometheusservice
-    SUBDIR += rubygem-aws-sdk-proton
     SUBDIR += rubygem-aws-sdk-qapps
     SUBDIR += rubygem-aws-sdk-qbusiness
     SUBDIR += rubygem-aws-sdk-qconnect
@@ -7333,7 +7309,6 @@
     SUBDIR += rubygem-aws-sdk-signerdata
     SUBDIR += rubygem-aws-sdk-simpledb
     SUBDIR += rubygem-aws-sdk-simpledbv2
-    SUBDIR += rubygem-aws-sdk-simspaceweaver
     SUBDIR += rubygem-aws-sdk-snowball
     SUBDIR += rubygem-aws-sdk-snowdevicemanagement
     SUBDIR += rubygem-aws-sdk-sns
@@ -7346,6 +7321,7 @@
     SUBDIR += rubygem-aws-sdk-ssmquicksetup
     SUBDIR += rubygem-aws-sdk-ssmsap
     SUBDIR += rubygem-aws-sdk-ssoadmin
+    SUBDIR += rubygem-aws-sdk-startups
     SUBDIR += rubygem-aws-sdk-states
     SUBDIR += rubygem-aws-sdk-storagegateway
     SUBDIR += rubygem-aws-sdk-supplychain
@@ -7360,7 +7336,6 @@
     SUBDIR += rubygem-aws-sdk-timestreaminfluxdb
     SUBDIR += rubygem-aws-sdk-timestreamquery
     SUBDIR += rubygem-aws-sdk-timestreamwrite
-    SUBDIR += rubygem-aws-sdk-tnb
     SUBDIR += rubygem-aws-sdk-transcribeservice
     SUBDIR += rubygem-aws-sdk-transcribestreamingservice
     SUBDIR += rubygem-aws-sdk-transfer
@@ -7635,7 +7610,6 @@
     SUBDIR += rubygem-cucumber-ci-environment11
     SUBDIR += rubygem-cucumber-ci-environment13
     SUBDIR += rubygem-cucumber-core
-    SUBDIR += rubygem-cucumber-core15
     SUBDIR += rubygem-cucumber-core16
     SUBDIR += rubygem-cucumber-cucumber-expressions
     SUBDIR += rubygem-cucumber-cucumber-expressions19
@@ -7648,8 +7622,6 @@
     SUBDIR += rubygem-cucumber-tag-expressions8
     SUBDIR += rubygem-cucumber-tag-expressions9
     SUBDIR += rubygem-cucumber-wire
-    SUBDIR += rubygem-cucumber10
-    SUBDIR += rubygem-cucumber11
     SUBDIR += rubygem-curses
     SUBDIR += rubygem-cyoi
     SUBDIR += rubygem-daemon_controller
@@ -8133,7 +8105,6 @@
     SUBDIR += rubygem-oj
     SUBDIR += rubygem-oj-gitlab
     SUBDIR += rubygem-oj-introspect
-    SUBDIR += rubygem-oj313
     SUBDIR += rubygem-omniauth_crowd
     SUBDIR += rubygem-omnibus
     SUBDIR += rubygem-open3
@@ -8336,7 +8307,6 @@
     SUBDIR += rubygem-r18n-rails
     SUBDIR += rubygem-r18n-rails-api
     SUBDIR += rubygem-rabl
-    SUBDIR += rubygem-rabl-rails50
     SUBDIR += rubygem-racc
     SUBDIR += rubygem-rack-mini-profiler
     SUBDIR += rubygem-rack-raw-upload
@@ -8408,7 +8378,6 @@
     SUBDIR += rubygem-retriable
     SUBDIR += rubygem-retriable-gitlab
     SUBDIR += rubygem-retriable3
-    SUBDIR += rubygem-retriable4
     SUBDIR += rubygem-retryable
     SUBDIR += rubygem-rgen
     SUBDIR += rubygem-rgl
@@ -8679,7 +8648,6 @@
     SUBDIR += rubygem-validate_email
     SUBDIR += rubygem-validate_url
     SUBDIR += rubygem-validates_timeliness
-    SUBDIR += rubygem-validates_timeliness7
     SUBDIR += rubygem-version_gem
     SUBDIR += rubygem-version_gem-gitlab
     SUBDIR += rubygem-versionomy
@@ -8717,7 +8685,6 @@
     SUBDIR += rubygem-wmi-lite
     SUBDIR += rubygem-worldmonitor
     SUBDIR += rubygem-xdg
-    SUBDIR += rubygem-xdg9
     SUBDIR += rubygem-xorcist
     SUBDIR += rubygem-xpath
     SUBDIR += rubygem-xxhash
@@ -8829,6 +8796,7 @@
     SUBDIR += sonarqube-community
     SUBDIR += sope
     SUBDIR += sord
+    SUBDIR += spack
     SUBDIR += spago
     SUBDIR += span
     SUBDIR += spark
@@ -8897,6 +8865,7 @@
     SUBDIR += talloc243
     SUBDIR += talloc244
     SUBDIR += talloc250
+    SUBDIR += talloc260
     SUBDIR += task
     SUBDIR += taskctl
     SUBDIR += taskflow
@@ -9034,8 +9003,6 @@
     SUBDIR += wand-libconfig
     SUBDIR += wandio
     SUBDIR += wasi-compiler-rt
-    SUBDIR += wasi-compiler-rt17
-    SUBDIR += wasi-compiler-rt18
     SUBDIR += wasi-compiler-rt19
     SUBDIR += wasi-compiler-rt20
     SUBDIR += wasi-compiler-rt21
@@ -9043,8 +9010,6 @@
     SUBDIR += wasi-compiler-rt23
     SUBDIR += wasi-libc
     SUBDIR += wasi-libcxx
-    SUBDIR += wasi-libcxx17
-    SUBDIR += wasi-libcxx18
     SUBDIR += wasi-libcxx19
     SUBDIR += wasi-libcxx20
     SUBDIR += wasi-libcxx21

@@ -1,6 +1,7 @@
 PORTNAME=	noct
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.1.0
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	hedningakjetil@gmail.com

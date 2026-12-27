@@ -1,11 +1,11 @@
 PORTNAME=	inxi
-DISTVERSION=	3.3.11-1
-PORTREVISION=	1
+DISTVERSION=	3.3.41-1
 CATEGORIES=	sysutils
+MASTER_SITES=	https://codeberg.org/smxi/${PORTNAME}/archive/${DISTVERSIONFULL}${EXTRACT_SUFX}?dummy=/
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	longros@FreeBSD.org
 COMMENT=	Full featured CLI system information tool
-WWW=		https://github.com/smxi/inxi
+WWW=		https://codeberg.org/smxi/inxi
 
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
@@ -13,7 +13,6 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 RUN_DEPENDS=	bind-tools>=0:dns/bind-tools \
 		mesa-demos>=0:graphics/mesa-demos \
 		p5-Cpanel-JSON-XS>=0:converters/p5-Cpanel-JSON-XS \
-		p5-HTTP-Tiny>=0:www/p5-HTTP-Tiny \
 		p5-IO-Socket-SSL>=0:security/p5-IO-Socket-SSL \
 		p5-JSON-XS>=0:converters/p5-JSON-XS \
 		p5-XML-Dumper>=0:textproc/p5-XML-Dumper \
@@ -21,16 +20,17 @@ RUN_DEPENDS=	bind-tools>=0:dns/bind-tools \
 		usbutils>=0:sysutils/usbutils \
 		wmctrl:x11/wmctrl-fork \
 		xdpyinfo:x11/xdpyinfo \
+		xdriinfo:x11/xdriinfo \
 		xprop:x11/xprop \
 		xrandr:x11/xrandr
 
 USES=		perl5 shebangfix
-USE_GITHUB=	yes
-GH_ACCOUNT=	smxi
 USE_PERL5=	run
 SHEBANG_FILES=	${PORTNAME}
 
 NO_BUILD=	yes
+
+WRKSRC=		${WRKDIR}/${PORTNAME}
 
 PLIST_FILES=	bin/${PORTNAME} \
 		share/man/man1/${PORTNAME}.1.gz

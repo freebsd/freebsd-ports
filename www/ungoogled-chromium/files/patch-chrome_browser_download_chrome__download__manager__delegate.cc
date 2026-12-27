@@ -1,6 +1,6 @@
---- chrome/browser/download/chrome_download_manager_delegate.cc.orig	2026-12-09 13:05:11 UTC
+--- chrome/browser/download/chrome_download_manager_delegate.cc.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/download/chrome_download_manager_delegate.cc
-@@ -2394,7 +2394,7 @@ bool ChromeDownloadManagerDelegate::IsOpenInBrowserPre
+@@ -2396,7 +2396,7 @@ bool ChromeDownloadManagerDelegate::IsOpenInBrowserPre
  bool ChromeDownloadManagerDelegate::IsOpenInBrowserPreferredForFile(
      const base::FilePath& path) {
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \
@@ -9,7 +9,7 @@
    if (path.MatchesExtension(FILE_PATH_LITERAL(".pdf"))) {
      return !download_prefs_->ShouldOpenPdfInSystemReader();
    }
-@@ -2501,7 +2501,7 @@ void ChromeDownloadManagerDelegate::CheckDownloadAllow
+@@ -2503,7 +2503,7 @@ void ChromeDownloadManagerDelegate::CheckDownloadAllow
      content::CheckDownloadAllowedCallback check_download_allowed_cb) {
    CHECK_CURRENTLY_ON(BrowserThread::UI, base::NotFatalUntil::M161);
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \

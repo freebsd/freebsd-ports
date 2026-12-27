@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl interface to the Yahoo Search public API
 WWW=		https://metacpan.org/release/Yahoo-Search
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-URI>=1.54:net/p5-URI \
-		p5-libwww>=5.835:www/p5-libwww
-TEST_DEPENDS=	p5-Test-Simple>=0.88:devel/p5-Test-Simple
+BUILD_RUN_DEPENDS=	p5-libwww>=5.835:www/p5-libwww \
+			p5-URI>=1.54:net/p5-URI
+TEST_DEPENDS=		p5-Test-Simple>=0.88:devel/p5-Test-Simple
 
 USES=		perl5
 USE_PERL5=	configure

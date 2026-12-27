@@ -124,6 +124,7 @@
     SUBDIR += beats94
     SUBDIR += beats95
     SUBDIR += beats96
+    SUBDIR += beszel
     SUBDIR += bfs
     SUBDIR += bhyve-firmware
     SUBDIR += bhyve-rc
@@ -1339,7 +1340,6 @@
     SUBDIR += rubygem-sys-cpu
     SUBDIR += rubygem-sys-filesystem
     SUBDIR += rubygem-sys-filesystem-gitlab
-    SUBDIR += rubygem-sys-filesystem14
     SUBDIR += rubygem-sys-host
     SUBDIR += rubygem-sys-proctable
     SUBDIR += rubygem-sys-uname
@@ -1620,6 +1620,7 @@
     SUBDIR += u-boot-starfive-visionfive2
     SUBDIR += u-boot-tools
     SUBDIR += u-boot-wandboard
+    SUBDIR += u8hd
     SUBDIR += ua
     SUBDIR += ucored
     SUBDIR += ucspi-ipc

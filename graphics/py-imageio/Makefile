@@ -1,5 +1,5 @@
 PORTNAME=	imageio
-PORTVERSION=	2.38.2
+PORTVERSION=	2.39.0
 CATEGORIES=	graphics python
 MASTER_SITES=	PYPI \
 		https://github.com/imageio/imageio/releases/download/v${PORTVERSION}/
@@ -17,6 +17,7 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=61.0:devel/py-setuptools@${PY_
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
 LIB_DEPENDS=	libfreeimage.so:graphics/freeimage
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=0,1:math/py-numpy@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}packaging>=0:devel/py-packaging@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pillow>=8.3.2:graphics/py-pillow@${PY_FLAVOR}
 TEST_DEPENDS=	opencv>=0:graphics/opencv \
 		${PYTHON_PKGNAMEPREFIX}astropy>=0:astro/py-astropy@${PY_FLAVOR} \
@@ -33,13 +34,14 @@ USE_PYTHON=	autoplist concurrent pep517 pytest
 
 NO_ARCH=	yes
 
-OPTIONS_DEFINE=	FFMPEG FITS FREEIMAGE GDAL PILLOW_HEIF PYAV PYDICOM RAWPY TIFFFILE
+OPTIONS_DEFINE=	FFMPEG FITS FREEIMAGE GDAL PILLOW_HEIF PILLOW_JXL PYAV PYDICOM RAWPY TIFFFILE
 OPTIONS_DEFAULT=FFMPEG
 FFMPEG_DESC=		Read/Write video using FFmpeg
 FITS_DESC=		Read FITS files
 FREEIMAGE_DESC=		FreeImage support
 GDAL_DESC=		GDAL support
 PILLOW_HEIF_DESC=	Read HEIF files
+PILLOW_JXL_DESC=	Read/Write JPEG-XL files
 PYAV_DESC=		Read/Write video and image files
 PYDICOM_DESC=		Advanced DICOM processing
 RAWPY_DESC=		Read/Write images via rawpy
@@ -51,6 +53,7 @@ FITS_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}astropy>=0,2:astro/py-astropy@${PY_FLAV
 FREEIMAGE_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}fsspec>=0:filesystems/py-fsspec@${PY_FLAVOR}
 GDAL_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}gdal>=0:graphics/py-gdal@${PY_FLAVOR}
 PILLOW_HEIF_RUN_DEPENDS=${PYTHON_PKGNAMEPREFIX}pillow-heif>=0:graphics/py-pillow-heif@${PY_FLAVOR}
+PILLOW_JXL_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pillow-jxl-plugin>=0:graphics/py-pillow-jxl-plugin@${PY_FLAVOR}
 PYAV_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}av>=0:multimedia/py-av@${PY_FLAVOR}
 PYDICOM_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pydicom>=0:science/py-pydicom@${PY_FLAVOR}
 RAWPY_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=2,1:math/py-numpy@${PY_FLAVOR} \

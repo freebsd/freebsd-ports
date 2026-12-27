@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2025-02-04 21:28:15 UTC
+--- pyproject.toml.orig	2025-10-02 18:33:18 UTC
 +++ pyproject.toml
 @@ -33,7 +33,7 @@ dependencies = [
      "defcon",
@@ -8,7 +8,16 @@
 +    "freetype-py",  # see: https://github.com/fonttools/fontbakery/issues/4143
      "Jinja2 >= 3.0.0",  # issue #4717
      "munkres",
-     "opentypespec",
+     "opentypespec >= 1.9.2",  # recognize 'sunu' script tag for Sunuwar (fontbakery/issues/5014)
+@@ -74,7 +74,7 @@ googlefontsalwayslatest = [
+ # always be up-to-date, so we treat any update to these deps the same way we would
+ # deal with API-breaking updates. Only the latest released version is acceptable:
+ googlefontsalwayslatest = [
+-    "axisregistry >= 0.4.16, == 0.4.*",
++    "axisregistry >= 0.4.16",
+     "gflanguages >= 0.7.7, == 0.7.*",
+     "gfsubsets >= 2024.9.25",
+     "glyphsets >= 1.1.0, == 1.*",
 @@ -108,7 +108,7 @@ googlefonts = [
      "fonttools[lxml,unicode]",
      # (see https://github.com/googlefonts/gflanguages/pull/7)

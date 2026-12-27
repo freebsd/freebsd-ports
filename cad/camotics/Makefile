@@ -1,14 +1,15 @@
 PORTNAME=	CAMotics
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.3.0
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	cad
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	3-axis CNC GCode simulator
 WWW=		https://camotics.org/
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	boost-libs>0:devel/boost-libs	\
 		${LOCALBASE}/lib/libdxflib.a:cad/qcad	\

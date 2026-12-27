@@ -12,14 +12,13 @@ WWW=		https://metacpan.org/release/Net-Server-SS-PreFork
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Net-Server>0:net/p5-Net-Server \
-		p5-Server-Starter>=0.02:net/p5-Server-Starter
+BUILD_RUN_DEPENDS=	p5-Net-Server>0:net/p5-Net-Server \
+			p5-Server-Starter>=0.02:net/p5-Server-Starter
 
 TEST_DEPENDS=	p5-HTTP-Server-Simple>0:www/p5-HTTP-Server-Simple \
+		p5-libwww>0:www/p5-libwww \
 		p5-Test-SharedFork>0:devel/p5-Test-SharedFork \
-		p5-Test-TCP>=0.06:devel/p5-Test-TCP \
-		p5-libwww>0:www/p5-libwww
+		p5-Test-TCP>=0.06:devel/p5-Test-TCP
 
 USES=		perl5
 USE_PERL5=	configure

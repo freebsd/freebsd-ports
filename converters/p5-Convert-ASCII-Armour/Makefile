@@ -9,9 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Convert binary octets into ASCII armoured messages
 WWW=		https://metacpan.org/release/Convert-ASCII-Armour
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
-LICENSE_FILE_ART10=	${WRKSRC}/ARTISTIC
+LICENSE_FILE_Artistic-1.0=	${WRKSRC}/ARTISTIC
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,4 +1,4 @@
---- vendor/CMakeLists.txt.orig	2026-10-17 13:29:28 UTC
+--- vendor/CMakeLists.txt.orig	2026-12-13 13:48:49 UTC
 +++ vendor/CMakeLists.txt
 @@ -25,6 +25,8 @@ message(STATUS "Adding vendored libraries")
  
@@ -37,7 +37,13 @@
  
  # stb - https://github.com/nothings/stb
  message(STATUS "==> stb")
-@@ -77,12 +81,13 @@ if (NOT Ymir_LIBRARY_ONLY)
+@@ -78,17 +82,18 @@ if (NOT Ymir_LIBRARY_ONLY)
+     # - Unable to configure libdecor support for Wayland
+     # - Must be added BEFORE dear ImGui
+     message(STATUS "==> SDL3")
+-    add_subdirectory(SDL3 EXCLUDE_FROM_ALL)
++    find_package(SDL3 REQUIRED GLOBAL)
+ 
      # dear ImGui - https://github.com/ocornut/imgui
      # - Using the docking branch
      message(STATUS "==> dear ImGui")

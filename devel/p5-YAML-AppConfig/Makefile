@@ -12,9 +12,7 @@ WWW=		https://metacpan.org/release/YAML-AppConfig
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-YAML>=0.38:textproc/p5-YAML
+BUILD_RUN_DEPENDS=	p5-YAML>=0.38:textproc/p5-YAML
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,15 +1,14 @@
 PORTNAME=	trillian
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.8.0
-PORTREVISION=	4
+DISTVERSION=	1.8.1
 CATEGORIES=	security
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	General transparency
 WWW=		https://github.com/google/trillian
 
-LICENSE=	APACHE20
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE=	Apache-2.0
+LICENSE_FILE_Apache-2.0=	${WRKSRC}/LICENSE
 
 USES=		go:modules
 USE_RC_SUBR=	trillian_log_server trillian_log_signer

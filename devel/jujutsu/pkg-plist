@@ -44,6 +44,7 @@ etc/bash_completion.d/jj
 %%PORTDOCS%%%%DOCSDIR%%/install-and-setup.md
 %%PORTDOCS%%%%DOCSDIR%%/operation-log.md
 %%PORTDOCS%%%%DOCSDIR%%/paid_contributors.md
+%%PORTDOCS%%%%DOCSDIR%%/project-decisions.md
 %%PORTDOCS%%%%DOCSDIR%%/related-work.md
 %%PORTDOCS%%%%DOCSDIR%%/releasing.md
 %%PORTDOCS%%%%DOCSDIR%%/revsets.md

@@ -1,6 +1,6 @@
 PORTNAME=	scim-honoka-plugin-wnn
 PORTVERSION=	0.9.0
-PORTREVISION=	13
+PORTREVISION=	14
 CATEGORIES=	japanese
 MASTER_SITES=	http://nop.net-p.org/files/honoka/
 DISTNAME=	honoka-plugin-wnn-${PORTVERSION}
@@ -8,6 +8,9 @@ DISTNAME=	honoka-plugin-wnn-${PORTVERSION}
 MAINTAINER=	chiba.masashi@gmail.com
 COMMENT=	Honoka plugin for using wnn7
 WWW=		http://scim.freedesktop.org
+
+DEPRECATED=	Depends on expired japanese/Wnn7-lib
+EXPIRATION_DATE=2027-01-25
 
 BUILD_DEPENDS=	scim:textproc/scim \
 		${LOCALBASE}/lib/scim-1.0/1.4.0/IMEngine/honoka.so:japanese/scim-honoka

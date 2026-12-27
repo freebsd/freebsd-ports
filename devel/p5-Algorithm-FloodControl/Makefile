@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/Algorithm-FloodControl
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Params-Validate>=0:devel/p5-Params-Validate \
-		p5-Cache-FastMmap>=0:devel/p5-Cache-FastMmap \
-		p5-Class-Accessor>=0:devel/p5-Class-Accessor
+BUILD_RUN_DEPENDS=	p5-Cache-FastMmap>=0:devel/p5-Cache-FastMmap \
+			p5-Class-Accessor>=0:devel/p5-Class-Accessor \
+			p5-Params-Validate>=0:devel/p5-Params-Validate
 
 USES=		perl5
 USE_PERL5=	configure

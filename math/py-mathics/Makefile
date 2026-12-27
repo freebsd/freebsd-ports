@@ -10,7 +10,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	General-purpose computer algebra system (CAS)
 WWW=		https://mathics.org/
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 
 BUILD_DEPENDS=	${PY_PILLOW} \
 		${PY_SETUPTOOLS} \
@@ -73,6 +73,8 @@ LDFLAGS+=	-s
 
 WRKSRC=		${WRKDIR}/${PORTNAME:tl}-${PORTVERSION}
 
-PLIST_SUB=	VER=${PORTVERSION}
+post-install:
+	@cd ${STAGEDIR}${PREFIX} && ${FIND} ${PYTHON_SITELIBDIR:S|^${PREFIX}/||}/*.dist-info \
+		-type f >> ${TMPPLIST}
 
 .include <bsd.port.mk>

@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Multiple Precision Floating-point Interval library
 WWW=		https://perso.ens-lyon.fr/nathalie.revol/software.html
 
-LICENSE=	LGPL3 GPLv3
+LICENSE=	GPL-3.0-only LGPL-3.0-only
 LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	makeinfo:print/texinfo

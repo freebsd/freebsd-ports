@@ -1,6 +1,6 @@
---- crates/cli/Cargo.toml.orig	2026-10-14 15:50:18 UTC
+--- crates/cli/Cargo.toml.orig	2026-12-02 15:06:54 UTC
 +++ crates/cli/Cargo.toml
-@@ -52,7 +52,7 @@ dialoguer = { workspace = true, optional = true }
+@@ -53,7 +53,7 @@ dialoguer = { workspace = true, optional = true }
  collections.workspace = true
  console = { workspace = true, optional = true }
  dialoguer = { workspace = true, optional = true }

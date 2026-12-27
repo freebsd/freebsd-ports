@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Execute a command repeatedly and scroll the output
 WWW=		https://vii.sourceforge.net/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 LIB_DEPENDS=	libexplain.so:devel/libexplain
 

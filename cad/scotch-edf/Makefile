@@ -7,15 +7,13 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Package for graph and mesh partitioning and sparse matrix ordering
 WWW=		https://www.labri.fr/perso/pelegrin/scotch/
 
-LICENSE=	CeCILL_C
-LICENSE_NAME=	CeCILL-C
+LICENSE=	CECILL-C
 LICENSE_FILE=	${WRKSRC}/LICENSE_en.txt
-LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
+
+CONFLICTS_INSTALL=	gbase gmap # bin/gbase bin/gmap
 
 USES=		bison fortran gmake localbase
 BINARY_ALIAS=	gfortran=gfortran${_GCC_VER}
-
-CONFLICTS_INSTALL=	gbase gmap # bin/gbase bin/gmap
 
 DEPRECATED=	consumers should switch to cad/scotch
 MAKE_JOBS_UNSAFE=yes

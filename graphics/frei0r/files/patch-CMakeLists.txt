@@ -1,6 +1,6 @@
 - Add logic so extra plugins can build without installing base components.
 
---- CMakeLists.txt.orig	2026-11-12 09:33:52 UTC
+--- CMakeLists.txt.orig	2026-12-13 09:57:40 UTC
 +++ CMakeLists.txt
 @@ -21,6 +21,7 @@ include(CTest)
  set(CMAKE_CTEST_ARGUMENTS "--verbose")
@@ -10,15 +10,15 @@
  option (WITHOUT_OPENCV "Disable plugins dependent upon OpenCV" OFF)
  option (WITHOUT_FACERECOGNITION "Disable facedetect plugin to avoid protobuf conflicts" OFF)
  
-@@ -125,6 +126,7 @@ INCLUDE( cmake/modules/TargetDistclean.cmake OPTIONAL)
+@@ -126,6 +127,7 @@ INCLUDE( cmake/modules/TargetDistclean.cmake OPTIONAL)
  # --- custom targets: ---
  INCLUDE( cmake/modules/TargetDistclean.cmake OPTIONAL)
  
 +if (NOT BUILD_EXTRA_PLUGINS)
- install(DIRECTORY ${CMAKE_SOURCE_DIR}/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
- 
- # For code documentation run: doxygen doc/Doxyfile
-@@ -193,6 +195,11 @@ set(FREI0R_BUNDLE_CLASSIFICATIONS "${FREI0R_BUNDLE_CLA
+ install(DIRECTORY ${CMAKE_SOURCE_DIR}/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+   PATTERN "bundle.h" EXCLUDE)
+ if(FREI0R_BUILD_BUNDLE)
+@@ -198,6 +200,11 @@ set(FREI0R_BUNDLE_CLASSIFICATIONS "${FREI0R_BUNDLE_CLA
  get_property(FREI0R_BUNDLE_CLASSIFICATIONS GLOBAL PROPERTY FREI0R_BUNDLE_CLASSIFICATIONS)
  set(FREI0R_BUNDLE_CLASSIFICATIONS "${FREI0R_BUNDLE_CLASSIFICATIONS}" CACHE INTERNAL
      "Auditable target/profile/reason classification for bundle selection" FORCE)
@@ -30,7 +30,7 @@
  if (BUILD_TESTING)
    add_subdirectory (test)
  endif ()
-@@ -201,10 +208,12 @@ endif()
+@@ -206,10 +213,12 @@ endif()
    add_subdirectory(examples/browser-demo/runtime)
  endif()
  

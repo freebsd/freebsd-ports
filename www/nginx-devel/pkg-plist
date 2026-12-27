@@ -14,6 +14,7 @@
 %%DSO%%%%BROTLI%%libexec/nginx/ngx_http_brotli_filter_module.so
 %%DSO%%%%BROTLI%%libexec/nginx/ngx_http_brotli_static_module.so
 %%DSO%%%%CACHE_PURGE%%libexec/nginx/ngx_http_cache_purge_module.so
+%%DSO%%%%CERT_EXPIRY%%%%STREAM_SSL%%libexec/nginx/ngx_stream_cert_expiry_module.so
 %%DSO%%%%CERT_EXPIRY%%libexec/nginx/ngx_http_cert_expiry_module.so
 %%DSO%%%%DEVEL_KIT%%libexec/nginx/ndk_http_module.so
 %%DSO%%%%DRIZZLE%%libexec/nginx/ngx_http_drizzle_module.so

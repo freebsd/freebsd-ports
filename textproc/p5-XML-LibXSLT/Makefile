@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/XML-LibXSLT
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-XML-LibXML>=1.70:textproc/p5-XML-LibXML
+BUILD_RUN_DEPENDS=	p5-XML-LibXML>=1.70:textproc/p5-XML-LibXML
 
 USES=		gnome perl5 pkgconfig
 USE_GNOME=	libxml2 libxslt

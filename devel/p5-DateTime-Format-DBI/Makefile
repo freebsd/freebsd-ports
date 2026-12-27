@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/DateTime-Format-DBI
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DBI>=1.21:databases/p5-DBI \
-		p5-DateTime>=0.1:devel/p5-DateTime
-TEST_DEPENDS=	p5-Test-NoWarnings>=0:devel/p5-Test-NoWarnings
+BUILD_RUN_DEPENDS=	p5-DateTime>=0.1:devel/p5-DateTime \
+			p5-DBI>=1.21:databases/p5-DBI
+TEST_DEPENDS=		p5-Test-NoWarnings>=0:devel/p5-Test-NoWarnings
 
 USES=		perl5
 USE_PERL5=	modbuild

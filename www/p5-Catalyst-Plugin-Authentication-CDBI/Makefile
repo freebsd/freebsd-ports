@@ -10,10 +10,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	CDBI Authentication for Catalyst
 WWW=		https://metacpan.org/release/Catalyst-Plugin-Authentication-CDBI
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Catalyst-Runtime>=0:www/p5-Catalyst-Runtime \
-		p5-Catalyst-Model-CDBI>=0:www/p5-Catalyst-Model-CDBI \
-		p5-Catalyst-Plugin-Session-FastMmap>=0:www/p5-Catalyst-Plugin-Session-FastMmap
+BUILD_RUN_DEPENDS=	p5-Catalyst-Model-CDBI>=0:www/p5-Catalyst-Model-CDBI \
+			p5-Catalyst-Plugin-Session-FastMmap>=0:www/p5-Catalyst-Plugin-Session-FastMmap \
+			p5-Catalyst-Runtime>=0:www/p5-Catalyst-Runtime
 
 USES=		perl5
 USE_PERL5=	configure

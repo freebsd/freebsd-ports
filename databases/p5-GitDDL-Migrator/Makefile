@@ -12,11 +12,9 @@ WWW=		https://metacpan.org/release/GitDDL-Migrator
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	\
-	p5-GitDDL>=0.03:databases/p5-GitDDL \
-	p5-Mouse>0:devel/p5-Mouse \
-	p5-SQL-Translator>0:databases/p5-SQL-Translator
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-GitDDL>=0.03:databases/p5-GitDDL \
+			p5-Mouse>0:devel/p5-Mouse \
+			p5-SQL-Translator>0:databases/p5-SQL-Translator
 
 USES=		perl5
 USE_PERL5=	modbuildtiny

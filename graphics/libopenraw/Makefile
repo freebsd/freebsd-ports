@@ -1,6 +1,6 @@
 PORTNAME=	libopenraw
 PORTVERSION=	0.3.7
-PORTREVISION=	28
+PORTREVISION=	29
 CATEGORIES=	graphics
 MASTER_SITES=	http://libopenraw.freedesktop.org/download/
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX}

@@ -1,7 +1,6 @@
 PORTNAME=	lms
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.82.0
-PORTREVISION=	1
+DISTVERSION=	3.85.0
 CATEGORIES=	multimedia
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -19,6 +18,7 @@ LIB_DEPENDS=	libavformat.so:multimedia/ffmpeg \
 		libpugixml.so:textproc/pugixml \
 		libpulse.so:audio/pulseaudio \
 		libtag.so:audio/taglib \
+		libutf8proc.so:textproc/utf8proc \
 		libwthttp.so:www/wt \
 		libxxhash.so:devel/xxhash \
 		libonnxruntime.so:misc/onnxruntime

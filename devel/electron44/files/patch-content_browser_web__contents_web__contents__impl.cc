@@ -1,6 +1,6 @@
---- content/browser/web_contents/web_contents_impl.cc.orig	2026-11-26 03:38:15 UTC
+--- content/browser/web_contents/web_contents_impl.cc.orig	2026-12-20 06:46:35 UTC
 +++ content/browser/web_contents/web_contents_impl.cc
-@@ -1401,7 +1401,7 @@ WebContentsImpl::WebContentsImpl(BrowserContext* brows
+@@ -1432,7 +1432,7 @@ WebContentsImpl::WebContentsImpl(BrowserContext* brows
        SlowWebPreferenceCache::GetInstance());
    renderer_preferences_.caret_blink_interval =
        native_theme->caret_blink_interval();
@@ -9,7 +9,7 @@
    renderer_preferences_.use_overlay_scrollbar =
        native_theme->use_overlay_scrollbar();
  #endif
-@@ -12570,7 +12570,7 @@ void WebContentsImpl::OnNativeThemeUpdated(ui::NativeT
+@@ -12707,7 +12707,7 @@ void WebContentsImpl::OnNativeThemeUpdated(ui::NativeT
    HandleColorRelatedStateChanges();
  
    const auto caret_blink_interval = observed_theme->caret_blink_interval();
@@ -18,7 +18,7 @@
    const auto use_overlay_scrollbar = observed_theme->use_overlay_scrollbar();
  #endif
    bool renderer_preference_changed = false;
-@@ -12578,7 +12578,7 @@ void WebContentsImpl::OnNativeThemeUpdated(ui::NativeT
+@@ -12715,7 +12715,7 @@ void WebContentsImpl::OnNativeThemeUpdated(ui::NativeT
      renderer_preferences_.caret_blink_interval = caret_blink_interval;
      renderer_preference_changed = true;
    }

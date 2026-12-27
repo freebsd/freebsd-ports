@@ -10,7 +10,7 @@ COMMENT=	Implementation of the WebSocket Protocol (RFC 6455 and 7692)
 WWW=		https://pypi.org/project/websockets/ \
 		https://github.com/python-websockets/websockets
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=39.2.0:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}

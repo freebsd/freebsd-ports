@@ -8,9 +8,10 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Python implementation of BRiAl
 WWW=		https://github.com/BRiAl/BRiAl
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
-DEPRECATED=	Requires SageMath, which is not in ports
+DEPRECATED=	Requires SageMath, which is not in ports tree
 BROKEN=		requires SageMath, which is not in the ports tree
 
 LIB_DEPENDS=	libbrial.so:math/brial

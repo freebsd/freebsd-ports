@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Fast prime counting function implementations
 WWW=		https://github.com/kimwalisch/primecount
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 
 LIB_DEPENDS=	libprimesieve.so:math/primesieve
 

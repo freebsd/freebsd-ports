@@ -1,5 +1,5 @@
 PORTNAME=	modelscope-hub
-DISTVERSION=	0.7.1
+DISTVERSION=	0.7.3
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -37,6 +37,6 @@ TEST_ARGS=	--disable-plugin-autoload -p pytest_mock \
 		--ignore=tests/test_openapi_coverage.py \
 		--deselect=tests/test_compat_constants_completeness.py::test_matches_installed_modelscope_when_available
 
-# tests as of 0.7.1: 978 passed, 1 deselected in 24.93s
+# tests as of 0.7.3: 1029 passed, 39 skipped, 1 deselected
 
 .include <bsd.port.mk>

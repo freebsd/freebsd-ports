@@ -1,6 +1,6 @@
 PORTNAME=	evalidate
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.1.7
+DISTVERSION=	2.1.9
 CATEGORIES=	math python
 #MASTER_SITES=	PYPI # no tests
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -30,6 +30,6 @@ GH_ACCOUNT=	yaroslaff
 
 NO_ARCH=	yes
 
-# tests as of 2.1.7: 31 passed, 1 deselected in 0.02s
+# tests as of 2.1.9: 31 passed, 1 deselected
 
 .include <bsd.port.mk>

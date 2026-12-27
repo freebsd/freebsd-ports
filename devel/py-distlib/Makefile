@@ -1,5 +1,5 @@
 PORTNAME=	distlib
-DISTVERSION=	0.4.4
+DISTVERSION=	0.4.5
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -19,8 +19,8 @@ USE_PYTHON=	pep517 autoplist pytest # few tests fail intermittently, see https:/
 
 NO_ARCH=	yes
 
-TEST_ENV=	PYTHONHASHSEED=0 # needed for tests to succeed
+TEST_ENV=	HOME=${WRKDIR} PYTHONHASHSEED=0 SKIP_EXT_PACKAGE_DATA=1 SKIP_ONLINE=1 # PYTHONHASHSEED=0 is needed for tests to succeed, SKIP_EXT_PACKAGE_DATA skips the test that needs network
 
-# tests as of 0.4.4: 2 failed, 257 passed in 20+s (known intermittent failures, see https://github.com/pypa/distlib/issues/205)
+# tests as of 0.4.5: 291 passed, 36 skipped, 8 warnings in 24.14s
 
 .include <bsd.port.mk>

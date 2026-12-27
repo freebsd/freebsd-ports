@@ -12,8 +12,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-TEST_DEPENDS=	p5-Test-UseAllModules>=0:devel/p5-Test-UseAllModules \
-		p5-Test-Simple>=1.302200:devel/p5-Test-Simple
+TEST_DEPENDS=	p5-Test-Simple>=1.302200:devel/p5-Test-Simple \
+		p5-Test-UseAllModules>=0:devel/p5-Test-UseAllModules
 
 USES=		cpe perl5
 CPE_VENDOR=	net\:\:netmask_project

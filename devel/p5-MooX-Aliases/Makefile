@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/MooX-Aliases
 
 LICENSE=	ARTPERL10
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Moo>0:devel/p5-Moo \
-		p5-Class-Method-Modifiers>0:devel/p5-Class-Method-Modifiers \
-		p5-strictures>0:devel/p5-strictures
+BUILD_RUN_DEPENDS=	p5-Class-Method-Modifiers>0:devel/p5-Class-Method-Modifiers \
+			p5-Moo>0:devel/p5-Moo \
+			p5-strictures>0:devel/p5-strictures
 
 NO_ARCH=	yes
 USES=		perl5

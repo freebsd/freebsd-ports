@@ -11,7 +11,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Elliptic Curve Data for PARI/GP
 WWW=		https://pari.math.u-bordeaux.fr/packages.html
 
-LICENSE=	ART20
+LICENSE=	Artistic-2.0
 
 LIB_DEPENDS=	libpari.so:math/pari
 

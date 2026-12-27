@@ -1,6 +1,7 @@
 %%SITE_ARCH%%/PDL/Demos/GSL_CDF.pm
 %%SITE_ARCH%%/PDL/Demos/GSL_RNG.pm
 %%SITE_ARCH%%/PDL/GSL.pm
+%%SITE_ARCH%%/PDL/GSL/Bspline.pm
 %%SITE_ARCH%%/PDL/GSL/CDF.pm
 %%SITE_ARCH%%/PDL/GSL/DIFF.pm
 %%SITE_ARCH%%/PDL/GSL/INTEG.pm
@@ -9,7 +10,9 @@
 %%SITE_ARCH%%/PDL/GSL/MROOT.pm
 %%SITE_ARCH%%/PDL/GSL/RNG.pm
 %%SITE_ARCH%%/PDL/GSL/SF.pm
+%%SITE_ARCH%%/PDL/Pdldoc/PDL-GSL.db
 %%SITE_ARCH%%/PDL/Stats/Distr.pm
+%%SITE_ARCH%%/auto/PDL/GSL/Bspline/Bspline.so
 %%SITE_ARCH%%/auto/PDL/GSL/CDF/CDF.so
 %%SITE_ARCH%%/auto/PDL/GSL/DIFF/DIFF.so
 %%SITE_ARCH%%/auto/PDL/GSL/INTEG/INTEG.so

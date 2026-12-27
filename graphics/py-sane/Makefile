@@ -21,7 +21,7 @@ USES=		localbase python
 USE_GITHUB=	yes
 GH_ACCOUNT=	python-pillow
 GH_PROJECT=	Sane
-USE_PYTHON=	pep517
+USE_PYTHON=	autoplist pep517
 
 PLIST_SUB=	DISTVERSION=${DISTVERSION}
 

@@ -2,7 +2,7 @@ PORTNAME=	spambnc
 DISTVERSION=	30-final
 PORTEPOCH=	1
 CATEGORIES=	mail
-MASTER_SITES=	http://spamfilter.spambouncer.org/downloads/
+MASTER_SITES=	https://spamfilter.spambouncer.org/downloads/
 DISTNAME=	sb-${DISTVERSION}
 DIST_SUBDIR=	spambnc-${PORTVERSION}
 
@@ -10,7 +10,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Set of procmail recipes which handle known/suspected spam
 WWW=		http://www.spambouncer.org/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
+LICENSE_FILE=	${WRKSRC}/docs/COPYING
 
 RUN_DEPENDS=	procmail:mail/procmail		\
 		gsha1sum:sysutils/coreutils

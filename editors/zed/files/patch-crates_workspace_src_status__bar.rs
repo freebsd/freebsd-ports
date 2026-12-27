@@ -1,6 +1,6 @@
---- crates/workspace/src/status_bar.rs.orig	2026-07-22 23:04:41 UTC
+--- crates/workspace/src/status_bar.rs.orig	2026-12-02 15:06:54 UTC
 +++ crates/workspace/src/status_bar.rs
-@@ -168,13 +168,13 @@ impl Render for StatusBar {
+@@ -167,13 +167,13 @@ impl Render for StatusBar {
                      // This border is to avoid a transparent gap in the rounded corners
                      .mb(px(-1.))
                      .mt({

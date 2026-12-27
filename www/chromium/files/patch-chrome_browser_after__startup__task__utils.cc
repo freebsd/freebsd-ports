@@ -1,6 +1,6 @@
---- chrome/browser/after_startup_task_utils.cc.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/after_startup_task_utils.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/after_startup_task_utils.cc
-@@ -126,7 +126,7 @@ void SetBrowserStartupIsComplete(StartupIsCompleteReas
+@@ -129,7 +129,7 @@ void SetBrowserStartupIsComplete(StartupIsCompleteReas
    GetStartupCompleteFlag().Set();
    base::UmaHistogramEnumeration("Startup.BrowserStartupCompleteReason", reason);
  #if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || \

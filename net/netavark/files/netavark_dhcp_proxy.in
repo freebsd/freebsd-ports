@@ -1,0 +1,49 @@
+#!/bin/sh
+
+# PROVIDE: netavark_dhcp_proxy
+# REQUIRE: NETWORKING
+# BEFORE: podman
+# KEYWORD: shutdown
+
+# Optional persistent netavark dhcp-proxy service.
+# Note: netavark auto-starts `netavark dhcp-proxy` on demand when a container
+# attaches to an `--ipam-driver dhcp` network, so enabling this service is
+# optional and intended for administrators who prefer explicit rc(8) daemon
+# supervision (`--activity-timeout 0`).
+#
+# netavark_dhcp_proxy_enable (bool):	Set to "YES" to enable. Default: "NO".
+# netavark_dhcp_proxy_dir (str):	Run directory for socket and lease cache.
+#					Default: "/var/run/podman".
+# netavark_dhcp_proxy_args (str):	Arguments passed to `netavark dhcp-proxy`.
+#					Default: "--activity-timeout 0".
+# netavark_dhcp_proxy_log (str):	Log file path.
+#					Default: "/var/log/netavark_dhcp_proxy.log".
+
+. /etc/rc.subr
+
+name=netavark_dhcp_proxy
+rcvar=netavark_dhcp_proxy_enable
+
+load_rc_config ${name}
+
+: ${netavark_dhcp_proxy_enable:="NO"}
+: ${netavark_dhcp_proxy_dir:="/var/run/podman"}
+: ${netavark_dhcp_proxy_args="--activity-timeout 0"}
+: ${netavark_dhcp_proxy_log:="/var/log/netavark_dhcp_proxy.log"}
+
+netavark_dhcp_proxy_chdir="${netavark_dhcp_proxy_dir}"
+pidfile="/var/run/${name}/${name}.pid"
+procname="%%PREFIX%%/libexec/podman/netavark"
+command="/usr/sbin/daemon"
+command_args="-f -t ${name} -p ${pidfile} -o ${netavark_dhcp_proxy_log} ${procname} dhcp-proxy --dir ${netavark_dhcp_proxy_dir} ${netavark_dhcp_proxy_args}"
+start_precmd="netavark_dhcp_proxy_prestart"
+
+netavark_dhcp_proxy_prestart()
+{
+	export PATH="%%LOCALBASE%%/sbin:%%LOCALBASE%%/bin:${PATH}"
+	install -d -o root -g wheel -m 0755 "/var/run/${name}"
+	[ -d "${netavark_dhcp_proxy_dir}" ] || \
+		install -d -o root -g wheel -m 0755 "${netavark_dhcp_proxy_dir}"
+}
+
+run_rc_command "$1"

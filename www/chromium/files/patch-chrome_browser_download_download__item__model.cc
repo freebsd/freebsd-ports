@@ -1,6 +1,6 @@
---- chrome/browser/download/download_item_model.cc.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/download/download_item_model.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/download/download_item_model.cc
-@@ -737,7 +737,7 @@ bool DownloadItemModel::IsCommandChecked(
+@@ -741,7 +741,7 @@ bool DownloadItemModel::IsCommandChecked(
        return download_->GetOpenWhenComplete() || IsExtensionDownload();
      case DownloadCommands::ALWAYS_OPEN_TYPE:
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \
@@ -9,7 +9,7 @@
        if (download_commands->CanOpenPdfInSystemViewer()) {
          DownloadPrefs* prefs = DownloadPrefs::FromBrowserContext(profile());
          return prefs->ShouldOpenPdfInSystemReader();
-@@ -786,7 +786,7 @@ void DownloadItemModel::ExecuteCommand(DownloadCommand
+@@ -790,7 +790,7 @@ void DownloadItemModel::ExecuteCommand(DownloadCommand
                                           DownloadCommands::ALWAYS_OPEN_TYPE);
        DownloadPrefs* prefs = DownloadPrefs::FromBrowserContext(profile());
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \
@@ -18,7 +18,7 @@
        if (download_commands->CanOpenPdfInSystemViewer()) {
          prefs->SetShouldOpenPdfInSystemReader(!is_checked);
          SetShouldPreferOpeningInBrowser(is_checked);
-@@ -1220,7 +1220,7 @@ void DownloadItemModel::DetermineAndSetShouldPreferOpe
+@@ -1224,7 +1224,7 @@ void DownloadItemModel::DetermineAndSetShouldPreferOpe
      return;
    }
  

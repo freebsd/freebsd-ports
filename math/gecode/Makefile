@@ -1,7 +1,6 @@
 PORTNAME=	gecode
 DISTVERSIONPREFIX=	release-
-DISTVERSION=	6.5.0
-PORTREVISION=	1
+DISTVERSION=	6.6.3
 CATEGORIES=	math
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -77,8 +76,6 @@ USE_GL=		gl
 post-patch-STATIC-on: # workaround for https://github.com/Gecode/gecode/issues/117
 	@${REINPLACE_CMD} -e 's| -fPIC | |; s|"-fPIC|"|' ${WRKSRC}/configure
 
-# tests as of 6.5.0:
-# Test summary: 537 selected, 537 ran, 537 passed, 0 failed, 0 not run.
-# Elapsed time: 11.423 s.
+# tests as of 6.6.3: Test summary: 540 selected, 540 ran, 540 passed, 0 failed, 0 not run.
 
 .include <bsd.port.mk>

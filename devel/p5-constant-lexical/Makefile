@@ -2,7 +2,8 @@ PORTNAME=	constant-lexical
 PORTVERSION=	2.0003
 PORTREVISION=	1
 CATEGORIES=	devel perl5
-MASTER_SITES=	CPAN/constant CPAN
+MASTER_SITES=	CPAN/constant \
+		CPAN
 MASTER_SITE_SUBDIR=	CPAN:SPROUT
 PKGNAMEPREFIX=	p5-
 
@@ -13,9 +14,8 @@ WWW=		https://metacpan.org/release/constant-lexical
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Lexical-Var>=0:devel/p5-Lexical-Var \
-		p5-Sub-Delete>=0:devel/p5-Sub-Delete
+BUILD_RUN_DEPENDS=	p5-Lexical-Var>=0:devel/p5-Lexical-Var \
+			p5-Sub-Delete>=0:devel/p5-Sub-Delete
 
 USES=		perl5
 USE_PERL5=	configure

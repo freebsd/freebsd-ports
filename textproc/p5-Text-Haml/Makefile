@@ -10,9 +10,8 @@ WWW=		https://metacpan.org/release/Text-Haml
 
 LICENSE=	ART20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-URI>0:net/p5-URI
-TEST_DEPENDS=	p5-Data-Section-Simple>=0:devel/p5-Data-Section-Simple
+BUILD_RUN_DEPENDS=	p5-URI>0:net/p5-URI
+TEST_DEPENDS=		p5-Data-Section-Simple>=0:devel/p5-Data-Section-Simple
 
 USES=		perl5
 USE_PERL5=	modbuildtiny

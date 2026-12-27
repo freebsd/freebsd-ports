@@ -1,0 +1,8 @@
+certbot-dns-manager is a DNS authenticator plugin for Certbot that solves
+the ACME dns-01 challenge through any of the DNS providers supported by lego,
+the ACME client written in Go.  lego runs in a separate helper program, one
+process per account, so the provider credentials stay out of Certbot itself.
+
+The plugin registers as dns-multi.  The credentials file names the lego
+provider in dns_multi_provider and carries the variables lego documents for
+it; further sections add providers for the domains they list.

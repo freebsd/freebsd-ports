@@ -6,7 +6,8 @@ PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Run and analyze benchmarks
-WWW=		https://github.com/psf/pyperf
+WWW=		https://pyperf.readthedocs.io/en/latest/ \
+		https://github.com/psf/pyperf
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/COPYING

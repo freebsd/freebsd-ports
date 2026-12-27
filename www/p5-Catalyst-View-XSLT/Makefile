@@ -10,10 +10,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	XSLT view class for Catalyst
 WWW=		https://metacpan.org/release/Catalyst-View-XSLT
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Catalyst-Runtime>=5.7000:www/p5-Catalyst-Runtime \
-		p5-XML-LibXSLT>=1.52:textproc/p5-XML-LibXSLT \
-		p5-Path-Class>=0.12:devel/p5-Path-Class
+BUILD_RUN_DEPENDS=	p5-Catalyst-Runtime>=5.7000:www/p5-Catalyst-Runtime \
+			p5-Path-Class>=0.12:devel/p5-Path-Class \
+			p5-XML-LibXSLT>=1.52:textproc/p5-XML-LibXSLT
 
 USES=		perl5
 USE_PERL5=	modbuild

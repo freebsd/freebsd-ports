@@ -1,5 +1,5 @@
 PORTNAME=	mlflow-tracing
-DISTVERSION=	3.18.0
+DISTVERSION=	3.18.2
 CATEGORIES=	misc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -28,6 +28,8 @@ USES=		cpe python
 USE_PYTHON=	pep517 autoplist concurrent
 CPE_VENDOR=	lfprojects
 CPE_PRODUCT=	mlflow
+
+CONFLICTS_INSTALL=	${PYTHON_PKGNAMEPREFIX}mlflow-skinny # both install mlflow/__init__.py, see https://github.com/mlflow/mlflow/issues/29263
 
 NO_ARCH=	yes
 

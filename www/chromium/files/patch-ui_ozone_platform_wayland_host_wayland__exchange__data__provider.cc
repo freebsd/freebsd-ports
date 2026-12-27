@@ -1,4 +1,4 @@
---- ui/ozone/platform/wayland/host/wayland_exchange_data_provider.cc.orig	2026-07-01 06:24:19 UTC
+--- ui/ozone/platform/wayland/host/wayland_exchange_data_provider.cc.orig	2026-12-22 13:31:19 UTC
 +++ ui/ozone/platform/wayland/host/wayland_exchange_data_provider.cc
 @@ -76,7 +76,7 @@ int MimeTypeToFormat(const std::string& mime_type) {
    if (mime_type == ui::kMimeTypeDataTransferCustomData) {
@@ -28,8 +28,8 @@
      mime_types.push_back(item.first);
    }
 @@ -273,7 +273,7 @@ void WaylandExchangeDataProvider::AddData(PlatformClip
-   DCHECK(data);
-   DCHECK(IsMimeTypeSupported(mime_type));
+   CHECK(data, base::NotFatalUntil::M163);
+   CHECK(IsMimeTypeSupported(mime_type), base::NotFatalUntil::M163);
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)

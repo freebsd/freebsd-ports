@@ -1,0 +1,21 @@
+-- Lower the setuptools requirement and use the PEP 621 table form of the
+-- license field, since the setuptools in FreeBSD Ports predates PEP 639.
+
+--- pyproject.toml.orig
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=77", "wheel"]
++requires = ["setuptools>=63.1.0", "wheel"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -8,7 +8,7 @@
+ description = "Structured document extraction with Docling v2 and resilient PDF fallbacks"
+ readme = "README.md"
+ requires-python = ">=3.10"
+-license = "MIT"
++license = {text = "MIT"}
+ authors = [{ name = "Nalini Panwar" }]
+ dependencies = ["PyMuPDF>=1.24,<2", "pdfplumber>=0.11,<1"]
+ 

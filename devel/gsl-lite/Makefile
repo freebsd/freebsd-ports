@@ -1,6 +1,6 @@
 PORTNAME=	gsl-lite
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.1.0
+DISTVERSION=	1.1.1
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -23,6 +23,6 @@ PLIST_FILES=	include/gsl-lite/gsl-lite.hpp \
 
 NO_ARCH=	yes
 
-# tests as of 1.1.0: 100% tests passed, 0 tests failed out of 15
+# tests as of 1.1.1: 100% tests passed, 0 tests failed out of 15
 
 .include <bsd.port.mk>

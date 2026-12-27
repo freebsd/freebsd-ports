@@ -1,6 +1,6 @@
 PORTNAME=	flowgger
 DISTVERSION=	0.3.1
-PORTREVISION=	29
+PORTREVISION=	30
 CATEGORIES=	sysutils
 MASTER_SITES=	CRATESIO/${PORTNAME}/${DISTNAME}${CARGO_CRATE_EXT}
 DISTFILES=	${CARGO_DIST_SUBDIR}/${DISTNAME}${CARGO_CRATE_EXT}
@@ -15,8 +15,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_DEPENDS=	capnp:devel/capnproto
 
 USES=		cargo ssl
-#BROKEN_SSL=	openssl openssl31
-#BROKEN_SSL_REASON=	Cannot detect OpenSSL 3.0.0 and later
+
+DEPRECATED=	build fails with rust 1.100.1, no more development upstream
+EXPIRATION_DATE=2027-03-31
+
 CARGO_CRATES=	addr2line-0.19.0 \
 		adler-1.0.2 \
 		async-trait-0.1.60 \

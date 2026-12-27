@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Extended Rasch Modeling
 WWW=		https://cran.r-project.org/package=eRm
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 RUN_DEPENDS=	R-cran-psych>0:math/R-cran-psych	\
 		R-cran-colorspace>0:graphics/R-cran-colorspace

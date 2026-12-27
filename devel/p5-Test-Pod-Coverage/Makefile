@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Test-Pod-Coverage
 
 LICENSE=	ART20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Pod-Coverage>=0:devel/p5-Pod-Coverage
+BUILD_RUN_DEPENDS=	p5-Pod-Coverage>=0:devel/p5-Pod-Coverage
 
 USES=		perl5
 USE_PERL5=	configure

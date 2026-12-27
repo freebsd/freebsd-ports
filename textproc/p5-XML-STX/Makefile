@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/XML-STX
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Clone>=0:devel/p5-Clone \
-		p5-XML-NamespaceSupport>=0:textproc/p5-XML-NamespaceSupport \
-		p5-XML-SAX>=0:textproc/p5-XML-SAX
+BUILD_RUN_DEPENDS=	p5-Clone>=0:devel/p5-Clone \
+			p5-XML-NamespaceSupport>=0:textproc/p5-XML-NamespaceSupport \
+			p5-XML-SAX>=0:textproc/p5-XML-SAX
 
 USES=		perl5 shebangfix
 USE_PERL5=	configure

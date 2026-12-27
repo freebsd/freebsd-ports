@@ -1,0 +1,16 @@
+--- setup.py.orig	2026-04-05 10:32:36 UTC
++++ setup.py
+@@ -22,11 +22,11 @@ if sys.implementation.name == "cpython" and not syscon
+     py_limited_api_kwargs = {
+         "define_macros": [
+             # For now we are at python 3.8 as we still support 3.10.
+-            ("Py_LIMITED_API", 0x03080000),
++            ("Py_LIMITED_API", 0x03090000),
+         ],
+         "py_limited_api": True,
+     }
+-    bdist_wheel_kwargs = {"py_limited_api": "cp38"}
++    bdist_wheel_kwargs = {"py_limited_api": "cp39"}
+ 
+ setup(
+     ext_modules=cythonize(

@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Math-BigInt-FastCalc
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Math-BigInt>=2.005001:math/p5-Math-BigInt
+BUILD_RUN_DEPENDS=	p5-Math-BigInt>=2.005001:math/p5-Math-BigInt
 
 USES=		perl5
 USE_PERL5=	configure

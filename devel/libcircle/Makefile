@@ -1,7 +1,7 @@
 PORTNAME=	libcircle
-DISTVERSION=	0.3.0
+DISTVERSION=	0.3.1
 CATEGORIES=	devel parallel
-MASTER_SITES=	https://github.com/hpc/${PORTNAME}/releases/download/v${DISTVERSION:R}/
+MASTER_SITES=	https://github.com/hpc/${PORTNAME}/releases/download/v${DISTVERSION}/
 
 MAINTAINER=	rikka.goering@outlook.de
 COMMENT=	Efficient distributed work queue library for MPI clusters
@@ -15,7 +15,8 @@ USE_LDCONFIG=	yes
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ENV=	CC=${MPICC} \
-		MPICC=${MPICC}
+		MPICC=${MPICC} \
+		MPIRUN=${MPIRUN}
 INSTALL_TARGET=	install-strip
 TEST_TARGET=	check
 

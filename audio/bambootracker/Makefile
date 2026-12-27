@@ -1,16 +1,19 @@
 PORTNAME=	bambootracker
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.6.5
-PORTREVISION=	1
+PORTREVISION=	3
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/BambooTracker/BambooTracker/releases/download/${DISTVERSIONPREFIX}${DISTVERSION}/
 DISTNAME=	BambooTracker-src-${DISTVERSIONPREFIX}${DISTVERSION}
+
+PATCH_SITES=	https://github.com/BambooTracker/BambooTracker/commit/
+PATCHFILES=	2f767ae71cb2d3729da00fc9a9dd0f9b2ada40f6.patch:-p1 # Fix compatibility with RtMidi 6.1.0: https://github.com/BambooTracker/BambooTracker/pull/566
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Music tracker for the Yamaha YM2608 (OPNA) sound chip
 WWW=		https://github.com/rerrahkr/BambooTracker
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	librtaudio.so:audio/rtaudio \

@@ -8,9 +8,8 @@ PKGNAMEPREFIX=	p5-
 MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Interface to Apache::Session for HTML::Mason
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-Mason>=0:www/p5-HTML-Mason \
-		p5-Apache-Session-Wrapper>=0:www/p5-Apache-Session-Wrapper
+BUILD_RUN_DEPENDS=	p5-Apache-Session-Wrapper>=0:www/p5-Apache-Session-Wrapper \
+			p5-HTML-Mason>=0:www/p5-HTML-Mason
 
 USES=		perl5
 USE_PERL5=	modbuild

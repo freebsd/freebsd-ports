@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Abstract away persistence of arrays and hashes
 WWW=		https://metacpan.org/release/Attribute-Persistent
 
-BUILD_DEPENDS=	p5-Attribute-Handlers-Prospective>=0:devel/p5-Attribute-Handlers-Prospective \
-		p5-MLDBM>=0:databases/p5-MLDBM
-RUN_DEPENDS=	p5-Attribute-Handlers-Prospective>=0:devel/p5-Attribute-Handlers-Prospective
+BUILD_RUN_DEPENDS=	p5-Attribute-Handlers-Prospective>=0:devel/p5-Attribute-Handlers-Prospective
+BUILD_DEPENDS=		p5-MLDBM>=0:databases/p5-MLDBM
 
 USES=		perl5
 USE_PERL5=	configure

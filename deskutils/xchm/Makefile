@@ -1,6 +1,6 @@
 PORTNAME=	xchm
-PORTVERSION=	1.40
-PORTREVISION=	1
+PORTVERSION=	1.50
+PORTREVISION=	0
 CATEGORIES=	deskutils
 
 MAINTAINER=	dinoex@FreeBSD.org
@@ -10,7 +10,8 @@ WWW=		https://github.com/rzvncj/xCHM
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-LIB_DEPENDS=	libchm.so:misc/chmlib
+LIB_DEPENDS=	libchm.so:misc/chmlib \
+		libmspack.so:archivers/libmspack
 
 USES=		compiler:c++17-lang desktop-file-utils localbase autoreconf \
 		gettext-tools

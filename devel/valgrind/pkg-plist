@@ -314,6 +314,7 @@ libexec/valgrind/s390x-vx-linux-valgrind.xml
 libexec/valgrind/s390x-vx-linux.xml
 libexec/valgrind/valgrind-monitor-def.py
 libexec/valgrind/valgrind-monitor.py
+libexec/valgrind/valgrind-vgdb.py
 %%AMD64%%libexec/valgrind/vgpreload_core-amd64-freebsd.so
 %%X86%%libexec/valgrind/vgpreload_core-x86-freebsd.so
 %%AARCH64%%libexec/valgrind/vgpreload_core-arm64-freebsd.so

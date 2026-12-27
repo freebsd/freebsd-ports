@@ -1,0 +1,7 @@
+certstrap sets up certificate authorities and a small public key
+infrastructure from the command line, without OpenSSL configuration files.
+It initializes one or more CAs, creates keys and certificate signing
+requests for hosts, signs them and revokes certificates through a CRL.
+Signed hosts can in turn sign further requests, which gives certificate
+chains of any length. Keys, requests and certificates are kept in a depot
+directory.

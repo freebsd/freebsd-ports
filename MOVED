@@ -4848,7 +4848,6 @@ comms/gtkmmorse||2025-11-26|Has expired: Depends on expired devel/gconfmm26
 devel/gconfmm26||2025-11-26|Has expired: Gconf has been replaced with gsettings
 print/xreader|graphics/xreader|2025-11-27|Use proper category based on repocopy from graphics/atril
 audio/decibels||2025-12-01|Has expired: Depends on deprecated lang/typescript (which needs a maintainer), see https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=289856
-lang/typescript||2025-12-01|Has expired: New port was added without port maintainer, submitter not interested in taking it.  See https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=289856 and contact mandree@ if you are willing to maintain typescript and have a track record that lets you appear suitable for maintaining a high-profile port
 games/dose-response||2025-12-01|Has expired: fails to build with rust-1.91.0 and no maintainer for this port
 textproc/moar|textproc/moor|2025-12-01|Has expired: Upstream renamed to moor, use textproc/moor instead
 accessibility/gammy||2025-12-01|Has expired: Abandoned and unfetchable
@@ -4865,7 +4864,6 @@ devel/libbfd||2025-12-07|Obsolete port, use devel/binutils instead
 graphics/kdegraphics-mobipocket@qt5|graphics/kdegraphics-mobipocket|2025-12-12|Unflavorize port. Qt5 support has been dropped upstream
 graphics/kdegraphics-mobipocket@qt6|graphics/kdegraphics-mobipocket|2025-12-12|Unflavorize port. Qt5 support has been dropped upstream
 cad/meshlab||2025-12-12|Remove broken port
-math/octave-forge-onsas||2025-12-15|Incompatible with octave packaging structure
 devel/equinix-metal-cli||2025-12-15|Has expired: Equinix Platform EOL upstream
 lang/typstfmt||2025-12-15|Discontinued, upstream repository archived on June 8, 2024
 www/py-requests-kerberos|security/py-requests-kerberos|2025-12-17|Remove duplicate port. Use security/py-requests-kerberos instead
@@ -5930,3 +5928,91 @@ graphics/urho3d||2026-12-10|Has expired: Project was archived upstream on 2023-0
 devel/rubygem-cms_scanner||2026-12-11|Removed, indirectly depends on vulnerable and expired www/rubygem-addressable28
 devel/rubygem-opt_parse_validator||2026-12-11|Removed, depends on vulnerable and expired www/rubygem-addressable28
 www/rubygem-addressable28|www/rubygem-addressable|2026-12-11|Has expired: This version has a vulnerability (CVE-2026-35611)
+print/pdfmixtool@qt5||2026-12-12|Unflavorize, Qt5 support was removed with the 1.2.0 release
+print/pdfmixtool@qt6|print/pdfmixtool|2026-12-12|Unflavorize
+www/ljdeps||2026-12-13|Has expired: No consumers with nothing to install and no upstream
+math/octave-forge-onsas||2026-12-13|Incompatible with octave packaging structure
+net/kcalutils||2026-12-14|Removed, no longer shipped with KDE PIM
+www/py-woob-qt||2026-12-14|Has expired: Depends on EOL Qt5 and has not been updated in 3 years
+devel/pecl-xdebug|devel/php-xdebug|2026-12-15|Converted to standard extension from pecl extension
+astro/py-pysofa|astro/py-pysofa2|2026-12-15|Remove astro/py-pysofa and create astro/py-pysofa2 which does the same and isn't as outdated
+japanese/skk||2026-12-16|Has expired: The role is over, many new SKK implementations do not require a dictionary server
+java/java-cup||2026-12-16|Has expired: Upstream no longer exists including LICENSE site
+x11/xautomation|x11/xdotool|2026-12-17|Has expired: xte cannot move the pointer on current Xorg servers, upstream inactive since 2015, use x11/xdotool instead
+www/py-pyweblib||2026-12-17|Has expired: Python 2 only (implicit relative imports); fails to import on Python 3
+devel/py-cmdtest||2026-12-18|Dead upstream
+devel/py-clipapp||2026-12-18|Dead upstream, incompatibble with python >= 3.12
+www/moinmoin||2026-12-19|Uses expired lang/python27
+devel/py-setuptools44||2026-12-19|Uses expired lang/python27
+lang/python27||2026-12-19|EOLed upstream
+lang/python2||2026-12-19|EOLed upstream
+www/mod_wsgi4||2026-12-19|Uses expired lang/python27
+www/py-django-mezzanine-grappelli||2026-12-19|Has expired: Mezzanine-specific fork and Mezzanine was removed from the tree in 2021
+www/py-jonpy||2026-12-19|Has expired: jon.cgi fails under Python 3 (missing io import) and unmaintained CGI framework
+databases/py-redis6|databases/py-redis|2026-12-21|Remove obsoleted port. Use databases/py-redis instead
+databases/py-sqlglot-mypy|devel/py-mypy|2026-12-21|Remove obsoleted port. Use devel/py-mypy instead
+devel/py-airtable-python-wrapper|devel/py-pyairtable|2026-12-21|Remove obsoleted port. Use devel/py-pyairtable instead
+devel/py-astroid2|devel/py-astroid|2026-12-21|Remove obsoleted port. Use devel/py-astroid instead
+devel/py-azure-functions-devops-build||2026-12-21|Remove obsoleted port. Upstream repository was archived on Jul 19, 2024
+devel/py-azure-graphrbac||2026-12-21|Remove obsoleted port. This package has been deprecated and will no longer be maintained after 2024-10-31
+devel/py-azure-loganalytics|devel/py-azure-monitor-query|2026-12-21|Remove obsoleted port. Use devel/py-azure-monitor-query instead
+devel/py-azure-mgmt-datalake-analytics||2026-12-21|Remove obsoleted port
+devel/py-azure-mgmt-deploymentmanager||2026-12-21|Remove obsoleted port. This package has been deprecated and will no longer be maintained after 07-31-2023
+devel/py-azure-multiapi-storage||2026-12-21|Remove obsoleted port. Upstream repository was archived on Feb 10, 2026
+devel/py-confection0|devel/py-confection|2026-12-21|Remove obsoleted port. Use devel/py-confection instead
+devel/py-contextlib-chdir|devel/py-contextlib2|2026-12-21|Remove obsoleted port. Use devel/py-contextlib2 instead
+devel/py-grpc-stubs||2026-12-21|Remove obsoleted port. Upstream repository was archived on Apr 28, 2025
+devel/py-grpcio-gcp||2026-12-21|Remove obsoleted port. Upstream repository was archived on Apr 18, 2026
+devel/py-importlab||2026-12-21|Remove obsoleted port. Upstream repository was archived on May 6, 2025
+devel/py-kaptan||2026-12-21|Remove obsoleted port. Upstream disappeared
+devel/py-poetry-semver||2026-12-21|Remove obsoleted port. Upstream repository was archived on Jun 2, 2022
+devel/py-poetry2setup||2026-12-21|Remove obsoleted port. Upstream repository was archived on Jul 15, 2023
+devel/py-property-cached|devel/py-cached-property|2026-12-21|Remove obsoleted port. Use devel/py-cached-property instead
+devel/py-pycnite||2026-12-21|Remove obsoleted port. Upstream repository was archived on Apr 18, 2026
+devel/py-pyproject-fmt-rust|devel/py-pyproject-fmt|2026-12-21|Remove obsoleted port. Use devel/py-pyproject-fmt instead
+devel/pytype||2026-12-21|Remove obsoleted port. Upstream repository was archived on Sep 3, 2026
+graphics/py-hiplot||2026-12-21|Remove obsoleted port. Upstream repository was archived on Mar 12, 2024
+net/py-pyu2f|security/py-fido2|2026-12-21|Remove obsoleted port. Use security/py-fido2 instead
+net-mgmt/py-msrestazure||2026-12-21|Remove obsoleted port. Upstream repository was archived on Apr 10, 2024
+databases/rubygem-state_machines-activerecord08|databases/rubygem-state_machines-activerecord|2026-12-21|Remove obsoleted port. Use databases/rubygem-state_machines-activerecord instead
+devel/rubygem-cucumber10|devel/rubygem-cucumber|2026-12-21|Remove obsoleted port. Use devel/rubygem-cucumber instead
+devel/rubygem-cucumber11|devel/rubygem-cucumber|2026-12-21|Remove obsoleted port. Use devel/rubygem-cucumber instead
+devel/rubygem-cucumber-core15|devel/rubygem-cucumber-core|2026-12-21|Remove obsoleted port. Use devel/rubygem-cucumber-core instead
+devel/rubygem-oj313|devel/rubygem-oj|2026-12-21|Remove obsoleted port. Use devel/rubygem-oj instead
+devel/rubygem-retriable4|devel/rubygem-retriable|2026-12-21|Remove obsoleted port. Use devel/rubygem-retriable instead
+devel/rubygem-validates_timeliness7|devel/rubygem-validates_timeliness|2026-12-21|Remove obsoleted port. Use devel/rubygem-validates_timeliness instead
+devel/rubygem-xdg9|devel/rubygem-xdg|2026-12-21|Remove obsoleted port. Use devel/rubygem-xdg instead
+security/rubygem-devise-two-factor-rails70|security/rubygem-devise-two-factor|2026-12-21|Remove obsoleted port. Use security/rubygem-devise-two-factor instead
+sysutils/rubygem-sys-filesystem14|sysutils/rubygem-sys-filesystem|2026-12-21|Remove obsoleted port. Use sysutils/rubygem-sys-filesystem instead
+textproc/rubygem-cucumber-html-formatter22|textproc/rubygem-cucumber-html-formatter|2026-12-21|Remove obsoleted port. Use textproc/rubygem-cucumber-html-formatter instead
+www/rubygem-carrierwave1|www/rubygem-carrierwave|2026-12-21|Remove obsoleted port. Use www/rubygem-carrierwave instead
+devel/rubygem-aws-sdk-cloudwatchevidently||2026-12-21|Remove obsoleted port
+devel/rubygem-aws-sdk-finspace||2026-12-21|Remove obsoleted port
+devel/rubygem-aws-sdk-finspacedata||2026-12-21|Remove obsoleted port
+devel/rubygem-aws-sdk-iotanalytics||2026-12-21|Remove obsoleted port
+devel/rubygem-aws-sdk-iotevents||2026-12-21|Remove obsoleted port
+devel/rubygem-aws-sdk-ioteventsdata||2026-12-21|Remove obsoleted port
+devel/rubygem-aws-sdk-lookoutequipment||2026-12-21|Remove obsoleted port
+devel/rubygem-aws-sdk-panorama||2026-12-21|Remove obsoleted port
+devel/rubygem-aws-sdk-proton||2026-12-21|Remove obsoleted port
+devel/rubygem-aws-sdk-simspaceweaver||2026-12-21|Remove obsoleted port
+devel/rubygem-aws-sdk-tnb||2026-12-21|Remove obsoleted port
+math/py-iohexperimenter|math/py-ioh|2026-12-21|Remove obsoleted port. Use math/py-ioh instead
+devel/rubygem-rabl-rails50|devel/rubygem-rabl|2026-12-21|Remove obsoleted port. Use devel/rubygem-rabl instead
+x11-themes/qtcurve-kf5||2026-12-22|Has expired: Depends on deprecated KDE Frameworks 5
+lang/typescript-go|lang/typescript|2026-12-23|TypeScript has entirely moved to Go. -go suffix makes no sense anymore
+devel/protobuf3|devel/protobuf|2026-12-23|Remove expired port. Use devel/protobuf instead
+devel/py-ordereddict||2026-12-24|Removed: Python 2 backport of collections.OrderedDict, fails to import on Python 3
+www/py-django-mezzanine-filebrowser||2026-12-24|Has expired: Mezzanine-specific fork; Mezzanine was removed from the tree in 2021
+www/p5-WebService-IMDB||2026-12-24|Has expired: Relies on IMDb's retired app.imdb.com API
+audio/p5-Net-FreeDB|audio/p5-MusicBrainz-DiscID|2026-12-24|Has expired: Client for the defunct freedb.org service, use audio/p5-MusicBrainz-DiscID (MusicBrainz) instead
+net/vether-kmod||2026-12-25|Has expired: Doesn't build on 15+, upstream has vanished
+editors/hexer||2026-12-25|Has expired: Unmaintained since import and doesn't compile with modern clang
+devel/wasi-libcxx18||2026-12-25|Has expired: Depends on deprecated LLVM version
+devel/wasi-compiler-rt18||2026-12-25|Has expired: Depends on deprecated LLVM version
+devel/wasi-libcxx17||2026-12-25|Has expired: Depends on deprecated LLVM version
+devel/wasi-compiler-rt17||2026-12-25|Has expired: Depends on deprecated LLVM version
+lang/halide||2026-12-25|Has expired: Depends on deprecated devel/llvm17
+devel/llvm13||2026-12-25|Has expired: Sole dependency is deprecated
+devel/llvm16||2026-12-25|Has expired: Dependencies removed or deprecated
+devel/llvm15||2026-12-25|Has expired: Dependencies removed or deprecated

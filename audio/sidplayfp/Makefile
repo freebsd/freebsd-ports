@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Console SID/MUS player using sidplayfp
 WWW=		https://github.com/libsidplayfp/sidplayfp
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libstilview.so:audio/libsidplayfp

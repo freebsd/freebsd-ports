@@ -27,8 +27,8 @@ do-build:
 do-install:
 	(cd ${WRKSRC}/uim && \
 	${MAKE_CMD} DESTDIR=${STAGEDIR} uimplugin_LTLIBRARIES=libuim-m17nlib.la lib_LTLIBRARIES= INSTALL_STRIP_FLAG=-s install-uimpluginLTLIBRARIES && \
-	${MKDIR} ${STAGEDIR}${PREFIX}/share/uim/pixmaps && \
-	DESTDIR="${STAGEDIR}" ${SH} ../pixmaps/uim-m17nlib-relink-icons)
+	${MKDIR} ${STAGEDIR}${PREFIX}/share/uim/pixmaps && cd ${WRKSRC}/pixmaps && \
+	${MAKE_CMD} DESTDIR=${STAGEDIR} install-data-hook)
 
 post-install:
 	@${FIND} ${LOCALBASE}/share/m17n/icons/ -name '*.png' -execdir ${ECHO} share/uim/pixmaps/m17n-{} \; >>${TMPPLIST}

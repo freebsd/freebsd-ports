@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Test-Timer
 LICENSE=	ART20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	p5-Error>=0:lang/p5-Error
-TEST_DEPENDS=	p5-Test-Exception>=0:devel/p5-Test-Exception
-RUN_DEPENDS=	p5-Error>=0:lang/p5-Error
+BUILD_RUN_DEPENDS=	p5-Error>=0:lang/p5-Error
+TEST_DEPENDS=		p5-Test-Exception>=0:devel/p5-Test-Exception
 
 NO_ARCH=	yes
 USES=		perl5

@@ -1,6 +1,5 @@
 PORTNAME=	botan
-DISTVERSION=	3.13.0
-PORTREVISION=	1
+DISTVERSION=	3.14.1
 CATEGORIES=	security
 MASTER_SITES=	https://botan.randombit.net/releases/
 PKGNAMESUFFIX=	${_BOTANMAJOR}
@@ -58,6 +57,7 @@ LLVM_FROM_PORTS_DESC=		Use LLVM from ports to build
 MANPAGES_BUILD_DEPENDS=		${PYTHON_PKGNAMEPREFIX}sphinx>=0:textproc/py-sphinx@${PY_FLAVOR} \
 				${PYTHON_PKGNAMEPREFIX}furo>=2022.6.21:textproc/py-furo@${PY_FLAVOR}
 MANPAGES_CONFIGURE_WITH=	sphinx
+MANPAGES_BINARY_ALIAS=		sphinx-build=sphinx-build-${PYTHON_VER}
 
 PYTHON_USES=		python
 PYTHON_USES_OFF=	python:build
@@ -83,7 +83,7 @@ CHOSEN_COMPILER_TYPE=	clang
 .elif ${ARCH:Mpowerpc64*}
 CONFIGURE_ARGS+=	--cpu="ppc64"
 .if !defined(MACHINE_CPU) || (defined(MACHINE_CPU) && !${MACHINE_CPU:Mvsx2})
-CONFIGURE_ARGS+=	--disable-modules=aes_power8,ghash_cpu
+CONFIGURE_ARGS+=	--disable-modules=ghash_cpu,simd_2x64,simd_hwaes
 .endif
 .endif
 

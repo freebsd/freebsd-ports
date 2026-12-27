@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/DateTime-Event-ICal
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DateTime>=0:devel/p5-DateTime \
-		p5-DateTime-Event-Recurrence>=0.11:devel/p5-DateTime-Event-Recurrence
+BUILD_RUN_DEPENDS=	p5-DateTime-Event-Recurrence>=0.11:devel/p5-DateTime-Event-Recurrence \
+			p5-DateTime>=0:devel/p5-DateTime
 
 NO_ARCH=	yes
 USES=		perl5

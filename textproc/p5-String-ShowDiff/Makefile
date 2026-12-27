@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/String-ShowDiff
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Algorithm-Diff>=0:devel/p5-Algorithm-Diff
+BUILD_RUN_DEPENDS=	p5-Algorithm-Diff>=0:devel/p5-Algorithm-Diff
 
 NO_ARCH=	yes
 USES=		perl5

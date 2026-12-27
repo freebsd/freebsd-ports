@@ -1,6 +1,6 @@
---- chrome/browser/ui/ui_features.h.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/ui/ui_features.h.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/ui_features.h
-@@ -28,7 +28,7 @@ BASE_DECLARE_FEATURE(kCtrlTabMru);
+@@ -35,7 +35,7 @@ BASE_DECLARE_FEATURE(kFastFaviconDisplay);
  
  BASE_DECLARE_FEATURE(kFastFaviconDisplay);
  
@@ -9,7 +9,7 @@
  BASE_DECLARE_FEATURE(kDseIntegrity);
  BASE_DECLARE_FEATURE(kFeedbackDisabledDialog);
  BASE_DECLARE_FEATURE(kLegacySearchIntegrityCheck);
-@@ -44,7 +44,7 @@ BASE_DECLARE_FEATURE(kInfoBarQueuedCountPill);
+@@ -57,7 +57,7 @@ BASE_DECLARE_FEATURE(kKeyboardLockHeldEscExitsTabFulls
  
  BASE_DECLARE_FEATURE(kKeyboardLockHeldEscExitsTabFullscreen);
  
@@ -18,7 +18,7 @@
  BASE_DECLARE_FEATURE(kLinuxPerProfileAppId);
  #endif
  
-@@ -108,7 +108,7 @@ BASE_DECLARE_FEATURE_PARAM(int,
+@@ -126,7 +126,7 @@ BASE_DECLARE_FEATURE_PARAM(int, kSeparateDefaultAndPin
  BASE_DECLARE_FEATURE_PARAM(int, kSeparateDefaultAndPinPromptMessageVersion);
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)
  

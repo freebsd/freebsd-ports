@@ -1,6 +1,6 @@
---- components/viz/service/display_embedder/skia_output_surface_impl.cc.orig	2026-11-19 12:25:27 UTC
+--- components/viz/service/display_embedder/skia_output_surface_impl.cc.orig	2026-12-22 13:31:19 UTC
 +++ components/viz/service/display_embedder/skia_output_surface_impl.cc
-@@ -1456,7 +1456,7 @@ GrBackendFormat SkiaOutputSurfaceImpl::GetGrBackendFor
+@@ -1466,7 +1466,7 @@ GrBackendFormat SkiaOutputSurfaceImpl::GetGrBackendFor
                                          VK_IMAGE_TILING_OPTIMAL, vk_format,
                                          si_format, image_context->color_space(),
                                          image_context->ycbcr_info());

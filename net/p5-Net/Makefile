@@ -21,13 +21,11 @@ USE_PERL5=	configure
 CONFIGURE_ENV=	PERL5_CPAN_IS_RUNNING=1
 NO_ARCH=	yes
 
-OPTIONS_DEFINE=	SASL SSL
-OPTIONS_DEFAULT=SASL SSL
-SASL_DESC=	SASL auth for POP3 and SMTP support
+OPTIONS_DEFINE=		SASL SSL
+OPTIONS_DEFAULT=	SASL SSL
+SASL_DESC=		SASL auth for POP3 and SMTP support
 
-SASL_BUILD_DEPENDS=	p5-Authen-SASL>=0:security/p5-Authen-SASL
-SASL_RUN_DEPENDS=	p5-Authen-SASL>=0:security/p5-Authen-SASL
-SSL_BUILD_DEPENDS=	p5-IO-Socket-SSL>=2.007:security/p5-IO-Socket-SSL
-SSL_RUN_DEPENDS=	p5-IO-Socket-SSL>=2.007:security/p5-IO-Socket-SSL
+SASL_BUILD_RUN_DEPENDS=	p5-Authen-SASL>=0:security/p5-Authen-SASL
+SSL_BUILD_RUN_DEPENDS=	p5-IO-Socket-SSL>=2.007:security/p5-IO-Socket-SSL
 
 .include <bsd.port.mk>

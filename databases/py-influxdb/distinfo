@@ -1,3 +1,3 @@
-TIMESTAMP = 1521112563
-SHA256 (influxdb-5.0.0.tar.gz) = 6adba2ddfd5781a06b5204339e679d66645bf6cc2b7f493eb9d7c8986d714e80
-SIZE (influxdb-5.0.0.tar.gz) = 56396
+TIMESTAMP = 1795860761
+SHA256 (influxdb-5.3.2.tar.gz) = 58c647f6043712dd86e9aee12eb4ccfbbb5415467bc9910a48aa8c74c1108970
+SIZE (influxdb-5.3.2.tar.gz) = 70792

@@ -1,7 +1,10 @@
 -- Disable upstream bench, example and integration-test workspace members.
 -- They are not needed to build the Tauri CLI and can cause build failures
 -- on platforms those crates do not support.
---- Cargo.toml.orig	2026-10-09 01:47:29 UTC
+
+-- allow unused dependencies to prevent build failures, see https://github.com/tauri-apps/tauri/issues/16869#issuecomment-7905267780
+
+--- Cargo.toml.orig	2026-12-12 20:58:40 UTC
 +++ Cargo.toml
 @@ -19,20 +19,20 @@ members = [
    "packages/cli",
@@ -34,3 +37,9 @@
  ]
  resolver = "3"
  
+@@ -93,4 +93,4 @@ or_fun_call = "warn"
+ or_fun_call = "warn"
+ 
+ [workspace.lints.cargo]
+-unused_dependencies = "deny"
++unused_dependencies = "allow"

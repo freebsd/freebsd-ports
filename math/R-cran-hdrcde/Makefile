@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Highest Density Regions and Conditional Density Estimation
 WWW=		https://cran.r-project.org/package=hdrcde
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 RUN_DEPENDS=	R-cran-ash>0:math/R-cran-ash	\
 		R-cran-ks>0:science/R-cran-ks	\

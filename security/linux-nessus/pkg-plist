@@ -1,0 +1,43 @@
+%%LINUXBASE%%/opt/nessus/bin/nasl
+%%LINUXBASE%%/opt/nessus/bin/ndbg
+%%LINUXBASE%%/opt/nessus/bin/openssl
+%%LINUXBASE%%/opt/nessus/lib/nessus/fips.so
+%%LINUXBASE%%/opt/nessus/lib/nessus/legacy.so
+%%LINUXBASE%%/opt/nessus/lib/nessus/libcrypto.so.3
+%%LINUXBASE%%/opt/nessus/lib/nessus/libjemalloc.so
+%%LINUXBASE%%/opt/nessus/lib/nessus/libjemalloc.so.2
+%%LINUXBASE%%/opt/nessus/lib/nessus/libpcap.so
+%%LINUXBASE%%/opt/nessus/lib/nessus/libssl.so.3
+%%LINUXBASE%%/opt/nessus/lib/nessus/plugins/known_CA.inc
+%%LINUXBASE%%/opt/nessus/sbin/nessus-service
+%%LINUXBASE%%/opt/nessus/sbin/nessuscli
+%%LINUXBASE%%/opt/nessus/sbin/nessusd
+%%LINUXBASE%%/opt/nessus/var/nessus/icudt77l.dat
+%%LINUXBASE%%/opt/nessus/var/nessus/nessus_org.pem
+%%LINUXBASE%%/opt/nessus/var/nessus/nessus-services
+%%LINUXBASE%%/opt/nessus/var/nessus/plugins-core.tar.gz
+%%LINUXBASE%%/opt/nessus/var/nessus/tenable-plugins-a-20210201.pem
+%%LINUXBASE%%/opt/nessus/var/nessus/tenable-plugins-b-20210201.pem
+%%LINUXBASE%%/opt/nessus/var/nessus/tools/bootstrap-from-media.nbin
+%%LINUXBASE%%/opt/nessus/var/nessus/tools/nessusd_www_server6.nbin
+%%LINUXBASE%%/opt/nessus/var/nessus/tools/tool_dispatch.ntool
+@dir %%LINUXBASE%%/opt/nessus/var/nessus/users
+@dir %%LINUXBASE%%/opt/nessus/var/nessus/tools
+@dir(,,700) %%LINUXBASE%%/opt/nessus/var/nessus/tmp
+@dir(,,700) %%LINUXBASE%%/opt/nessus/var/nessus/logs
+@dir %%LINUXBASE%%/opt/nessus/var/nessus
+@dir %%LINUXBASE%%/opt/nessus/var
+@dir %%LINUXBASE%%/opt/nessus/sbin
+@dir %%LINUXBASE%%/opt/nessus/lib/nessus/plugins
+@dir %%LINUXBASE%%/opt/nessus/lib/nessus
+@dir %%LINUXBASE%%/opt/nessus/lib
+@dir %%LINUXBASE%%/opt/nessus/etc/nessus
+@dir %%LINUXBASE%%/opt/nessus/etc
+@dir %%LINUXBASE%%/opt/nessus/com/nessus/CA
+@dir %%LINUXBASE%%/opt/nessus/com/nessus
+@dir %%LINUXBASE%%/opt/nessus/com
+@dir %%LINUXBASE%%/opt/nessus/bin
+@dir %%LINUXBASE%%/opt/nessus
+@dir %%LINUXBASE%%/opt
+@dir %%LINUXBASE%%
+@dir /compat

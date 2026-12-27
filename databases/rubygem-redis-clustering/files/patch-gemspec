@@ -1,0 +1,10 @@
+--- redis-clustering.gemspec.orig	2026-12-18 13:45:57 UTC
++++ redis-clustering.gemspec
+@@ -22,6 +22,6 @@ Gem::Specification.new do |s|
+   s.specification_version = 4
+ 
+   s.add_runtime_dependency(%q<redis>.freeze, ["= 6.1.1".freeze])
+-  s.add_runtime_dependency(%q<redis-cluster-client>.freeze, ["= 0.18.0".freeze])
++  s.add_runtime_dependency(%q<redis-cluster-client>.freeze, ["~> 0.18.0".freeze])
+ end
+ 

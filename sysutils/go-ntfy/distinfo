@@ -1,7 +1,7 @@
-TIMESTAMP = 1791434369
-SHA256 (go/sysutils_go-ntfy/binwiederhier-ntfy-v2.29.0_GH0/ntfy-v2.29.0.frontend.tar.gz) = 2463a649be2730fcc2cf76bc49b31b5cbadcbc2a631c1e1309090a9f837731b5
-SIZE (go/sysutils_go-ntfy/binwiederhier-ntfy-v2.29.0_GH0/ntfy-v2.29.0.frontend.tar.gz) = 2452853
-SHA256 (go/sysutils_go-ntfy/binwiederhier-ntfy-v2.29.0_GH0/go.mod) = 5e6dcb753d54c59699c487a35ccf969d4a57d082011d88bb4cf7138669fd5126
-SIZE (go/sysutils_go-ntfy/binwiederhier-ntfy-v2.29.0_GH0/go.mod) = 4771
-SHA256 (go/sysutils_go-ntfy/binwiederhier-ntfy-v2.29.0_GH0/binwiederhier-ntfy-v2.29.0_GH0.tar.gz) = 95e672f954b0453f27237e98faecf4fdb92caa1ddf2b54b03ac27d4c0850c9c7
-SIZE (go/sysutils_go-ntfy/binwiederhier-ntfy-v2.29.0_GH0/binwiederhier-ntfy-v2.29.0_GH0.tar.gz) = 16059031
+TIMESTAMP = 1797183023
+SHA256 (go/sysutils_go-ntfy/binwiederhier-ntfy-v2.38.4_GH0/ntfy-v2.38.4.frontend.tar.gz) = 526997d66841e4542ad9732a707278d875447cb9470d11c60c262c3ff64498e3
+SIZE (go/sysutils_go-ntfy/binwiederhier-ntfy-v2.38.4_GH0/ntfy-v2.38.4.frontend.tar.gz) = 2606292
+SHA256 (go/sysutils_go-ntfy/binwiederhier-ntfy-v2.38.4_GH0/go.mod) = 2e81b8831430a8b97946b8fb33d1ab494ee4659965376463308e923df3f2b5e1
+SIZE (go/sysutils_go-ntfy/binwiederhier-ntfy-v2.38.4_GH0/go.mod) = 4786
+SHA256 (go/sysutils_go-ntfy/binwiederhier-ntfy-v2.38.4_GH0/binwiederhier-ntfy-v2.38.4_GH0.tar.gz) = c88ac398d05fcd89b25f20a139935b57d4256ff3d284eb3e9661145b942dba96
+SIZE (go/sysutils_go-ntfy/binwiederhier-ntfy-v2.38.4_GH0/binwiederhier-ntfy-v2.38.4_GH0.tar.gz) = 16424497

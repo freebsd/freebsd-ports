@@ -1,0 +1,35 @@
+Applied by the pre-test target when devel/icu is older than the ICU 78 that
+V8 bundles: these tests expect its data (Unicode 17, CLDR 48), such as the
+characters and digits new in Unicode 17, the digits of HUF and how zero
+offsets are written in GMT formats.
+
+--- test/intl/intl.status
++++ test/intl/intl.status
+@@ -30,6 +30,10 @@
+ [ALWAYS, {
+   # TODO(v8:13649): The following test is flaky and slow.
+   'overrides/caching': [SKIP],
++
++  # Expect the CLDR 48 data of the bundled ICU 78
++  'regress-1074578': [PASS, FAIL],
++  'regress-992694': [PASS, FAIL],
+ }],  # ALWAYS
+ 
+ ################################################################################
+--- test/test262/test262.status
++++ test/test262/test262.status
+@@ -28,6 +28,14 @@
+ [
+ 
+ [ALWAYS, {
++  # Expect the Unicode 17 data of the bundled ICU 78
++  'built-ins/RegExp/property-escapes/generated/*': [PASS, FAIL],
++  'built-ins/RegExp/unicodeSets/generated/rgi-emoji-17.0': [PASS, FAIL],
++  'intl402/Intl/supportedValuesOf/numberingSystems-with-simple-digit-mappings': [PASS, FAIL],
++  'intl402/NumberFormat/prototype/format/numbering-systems': [PASS, FAIL],
++  'language/identifiers/part-unicode-17*': [PASS, FAIL],
++  'language/identifiers/start-unicode-17*': [PASS, FAIL],
++
+   # Chromium trims its ICU data to the names of the circulating currencies;
+   # with all of them, DisplayNames also names withdrawn ones (ADP...), which
+   # supportedValuesOf leaves out

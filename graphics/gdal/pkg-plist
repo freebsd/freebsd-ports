@@ -439,7 +439,9 @@ share/man/man1/gdal-vector-clean-coverage.1.gz
 share/man/man1/gdal-vector-clip.1.gz
 share/man/man1/gdal-vector-combine.1.gz
 share/man/man1/gdal-vector-concat.1.gz
+share/man/man1/gdal-vector-concave-hull.1.gz
 share/man/man1/gdal-vector-convert.1.gz
+share/man/man1/gdal-vector-convex-hull.1.gz
 share/man/man1/gdal-vector-create.1.gz
 share/man/man1/gdal-vector-dissolve.1.gz
 share/man/man1/gdal-vector-edit.1.gz

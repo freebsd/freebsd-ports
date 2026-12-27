@@ -1,5 +1,5 @@
-TIMESTAMP = 1796941564
-SHA256 (go/multimedia_go2rtc/AlexxIT-go2rtc-v1.10.0_GH0/go.mod) = 46b461bd9a8929f461dab9779bbbdb95b24e07c5bcde9d7e53b76d4d63f9e8de
-SIZE (go/multimedia_go2rtc/AlexxIT-go2rtc-v1.10.0_GH0/go.mod) = 1404
-SHA256 (go/multimedia_go2rtc/AlexxIT-go2rtc-v1.10.0_GH0/AlexxIT-go2rtc-v1.10.0_GH0.tar.gz) = b4b3dad1c46df3e470e12a73d02a0bfab1b7e90a6000081c17960faa4fdf8fb0
-SIZE (go/multimedia_go2rtc/AlexxIT-go2rtc-v1.10.0_GH0/AlexxIT-go2rtc-v1.10.0_GH0.tar.gz) = 1279160
+TIMESTAMP = 1797541027
+SHA256 (go/multimedia_go2rtc/go2rtc-v1.11.0/v1.11.0.mod) = fa11bc84a5481b98edf67852abcbb0c6fc9bb32fb561f5ccd67d191642440216
+SIZE (go/multimedia_go2rtc/go2rtc-v1.11.0/v1.11.0.mod) = 1356
+SHA256 (go/multimedia_go2rtc/go2rtc-v1.11.0/v1.11.0.zip) = e0d1865cf4e34b9d064580122a51737981d3ad1b1eda2c84aadc15071a7cd2db
+SIZE (go/multimedia_go2rtc/go2rtc-v1.11.0/v1.11.0.zip) = 2092168

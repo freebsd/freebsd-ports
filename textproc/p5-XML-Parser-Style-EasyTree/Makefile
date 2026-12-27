@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/XML-Parser-Style-EasyTree
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-XML-Parser>0:textproc/p5-XML-Parser \
-		p5-ex-lib>=0.03:devel/p5-ex-lib
+BUILD_RUN_DEPENDS=	p5-ex-lib>=0.03:devel/p5-ex-lib \
+			p5-XML-Parser>0:textproc/p5-XML-Parser
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,6 +1,6 @@
 PORTNAME=	mulberry
 DISTVERSION=	4_0_8
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	mail linux
 MASTER_SITES=	http://www.mulberrymail.com/downloads/Mulberry/v${DISTVERSION:S/./_/g}/
 DISTNAME=	Mulberry
@@ -9,6 +9,9 @@ DIST_SUBDIR=	${PORTNAME}-${PORTVERSION}
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Scalable high-performance GUI Internet Mail User Agent
 WWW=		http://www.mulberrymail.com/
+
+DEPRECATED=	Requires libstdc++.so.5, which is only available with CentOS 7 (EOL since June 2024)
+EXPIRATION_DATE=	2027-01-31
 
 USES=		linux:c7 tar:tgz
 NO_WRKSUBDIR=	yes

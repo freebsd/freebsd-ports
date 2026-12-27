@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Run a subprocess in batch mode
 WWW=		https://metacpan.org/release/IPC-Run3
 
-LICENSE=	ART10 GPLv1 BSD2CLAUSE
+LICENSE=	ART10 BSD2CLAUSE GPLv1
 LICENSE_COMB=	dual
 
 USES=		perl5

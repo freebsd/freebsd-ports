@@ -1,5 +1,5 @@
 PORTNAME=	uim
-PORTVERSION=	1.9.9
+PORTVERSION=	2.0.1
 PORTREVISION?=	0
 CATEGORIES?=	textproc
 .if !defined(UIM_SLAVE) && defined(WITHOUT_X11)
@@ -14,16 +14,18 @@ LICENSE=	BSD3CLAUSE GPLv2+ GPLv3+ LGPL21+ PD
 LICENSE_COMB=	multi
 LICENSE_FILE=	${WRKSRC}/COPYING
 
+BUILD_DEPENDS+=	autoconf-archive>0:devel/autoconf-archive
+
 BROKEN_riscv64=		fails to configure: ./include/private/gcconfig.h:492:5: The collector has not been ported to this machine/OS combination
 
-USES+=		autoreconf:build,2.69 gettext gmake gnome iconv libedit \
+USES+=		autoreconf:build,2.69 desktop-file-utils gettext gmake gnome iconv libedit \
 		libtool pathfix pkgconfig sqlite
 USE_LDCONFIG=	yes
 USE_GNOME+=	glib20 intltool
 
 USE_GITHUB=	yes
-GH_TUPLE=	uim:sigscheme:ccf1f92:sigscheme \
-		uim:libgcroots:f019129:libgcroots
+GH_TUPLE=	uim:sigscheme:694e9b0:sigscheme \
+		uim:libgcroots:d1f1183:libgcroots
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
@@ -78,7 +80,7 @@ PLIST_SUB+=	X11=""
 CONFIGURE_ARGS+=	--enable-storage=fatty
 .endif
 
-.for _x in x xft gtk3 gtk4 qt5 qt6 anthy anthy-utf8 canna m17nlib scim dict ibus wayland
+.for _x in x xft gtk3 gtk4 qt5 qt6 anthy anthy-utf8 canna m17nlib rime scim dict ibus wayland wineime
 .if ${CONFIGURE_ARGS:M--with-${_x}} == ""
 CONFIGURE_ARGS+=--without-${_x}
 .endif
@@ -90,9 +92,9 @@ CONFIGURE_ARGS+=--disable-${_x}
 .endfor
 
 post-extract:
-	${CP} -R ${WRKSRC_sigscheme}/* ${WRKSRC}/sigscheme
-	${MKDIR} ${WRKSRC}/sigscheme/libgcroots
-	${CP} -R ${WRKSRC_libgcroots}/* ${WRKSRC}/sigscheme/libgcroots
+	${CP} -R ${WRKSRC_sigscheme}/* ${WRKSRC}/subprojects/sigscheme
+	${MKDIR} ${WRKSRC}/subprojects/sigscheme/subprojects/libgcroots
+	${CP} -R ${WRKSRC_libgcroots}/* ${WRKSRC}/subprojects/sigscheme/subprojects/libgcroots
 
 post-patch:
 .for f in predict-custom.scm predict-look-skk.scm
@@ -104,7 +106,7 @@ pre-configure:
 
 do-build:
 .if !defined(UIM_SLAVE)
-.for d in replace sigscheme uim scm xim po fep emacs pixmaps byeoru-data data
+.for d in replace subprojects/sigscheme uim scm xim po fep emacs pixmaps byeoru-data data
 	cd ${WRKSRC}/${d} && ${MAKE_CMD}
 .endfor
 .if ${PORT_OPTIONS:MX11}
@@ -115,7 +117,7 @@ do-build:
 do-install:
 .if !defined(UIM_SLAVE)
 	cd ${WRKSRC} && ${MAKE_CMD} DESTDIR=${STAGEDIR} install-data-am
-.for d in sigscheme uim scm xim fep emacs pixmaps byeoru-data data
+.for d in subprojects/sigscheme uim scm xim fep emacs pixmaps byeoru-data data
 	cd ${WRKSRC}/${d} && ${MAKE_CMD} DESTDIR=${STAGEDIR} install-strip
 .endfor
 .if ${PORT_OPTIONS:MDOCS}
@@ -124,14 +126,12 @@ do-install:
 	cd ${WRKSRC}/doc && for f in `${MAKE} -V EXTRA_DIST` ; do \
 		${INSTALL_DATA} $${f} ${STAGEDIR}${DOCSDIR}/$${f} ; \
 	done
-	${INSTALL_DATA} ${WRKSRC}/fep/README ${STAGEDIR}${DOCSDIR}/README.fep
-	${INSTALL_DATA} ${WRKSRC}/fep/README.key ${STAGEDIR}${DOCSDIR}/README.key
-	${INSTALL_DATA} ${WRKSRC}/xim/README ${STAGEDIR}${DOCSDIR}/README.xim
 	${MKDIR} ${STAGEDIR}${DOCSDIR_JA}
 	cd ${WRKSRC}/doc && for f in `${MAKE} -V EXTRA_DIST_JA` ; do \
 		${INSTALL_DATA} $${f} ${STAGEDIR}${DOCSDIR_JA}/$${f} ; \
 	done
-	${INSTALL_DATA} ${WRKSRC}/fep/README.ja ${STAGEDIR}${DOCSDIR_JA}/README.fep
+	${MKDIR} ${STAGEDIR}${DOCSDIR_JA}/fep
+	${INSTALL_DATA} ${WRKSRC}/fep/README.ja ${STAGEDIR}${DOCSDIR_JA}/fep/README.ja
 .endif
 	cd ${WRKSRC}/po && ${MAKE_CMD} DESTDIR=${STAGEDIR} install
 .if ${PORT_OPTIONS:MX11}

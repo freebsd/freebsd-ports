@@ -1,6 +1,5 @@
 PORTNAME=	calligra
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
-PORTREVISION=	1
 CATEGORIES=	editors kde kde-applications
 
 MAINTAINER=	kde@FreeBSD.org
@@ -26,6 +25,7 @@ LIB_DEPENDS=	libImath.so:math/Imath \
 		libpoppler-qt6.so:graphics/poppler-qt6 \
 		libpoppler.so:graphics/poppler \
 		libqca-qt6.so:devel/qca@qt6 \
+		libQRtfReader.so:textproc/qrtfreader \
 		libqt6keychain.so:security/qtkeychain \
 		librevenge-0.0.so:textproc/librevenge \
 		libvisio-0.1.so:textproc/libvisio01 \
@@ -35,7 +35,7 @@ LIB_DEPENDS=	libImath.so:math/Imath \
 RUN_DEPENDS=	pstoedit:graphics/pstoedit
 
 USES=		cmake compiler:c++17-lang cpe desktop-file-utils eigen:3 \
-		gettext gl iconv:translit jpeg kde:6 localbase:ldflags perl5 \
+		gettext-tools gl iconv:translit jpeg kde:6 localbase:ldflags perl5 \
 		pkgconfig qt:6 shared-mime-info ssl tar:xz xorg
 USE_GL=		gl opengl
 USE_LDCONFIG=	yes
@@ -44,8 +44,8 @@ USE_KDE=	archive bookmarks colorscheme completion config configwidgets \
 		itemviews jobwidgets kcmutils kio notifications notifyconfig \
 		phonon service solid sonnet textwidgets widgetsaddons \
 		windowsystem xmlgui \
-		doctools:build ecm:build
-USE_QT=		base declarative positioning svg webchannel \
+		ecm:build
+USE_QT=		base declarative positioning svg webengine \
 		tools:build
 USE_XORG=	ice sm x11 xext
 
@@ -60,7 +60,7 @@ CMAKE_ARGS+=	-DCMAKE_CXX_FLAGS="-DKDE_NO_DEBUG_OUTPUT"
 # SHLIB_VER=${KDE_APPLICATIONS_VERSION:R:R} + 15
 PLIST_SUB=	SHLIB_VER=41
 
-OPTIONS_DEFINE=		WEBENGINE
+OPTIONS_DEFINE=		DOCS WEBENGINE
 OPTIONS_DEFAULT_aarch64=	WEBENGINE
 OPTIONS_DEFAULT_amd64=		WEBENGINE
 OPTIONS_DEFAULT_armv7=		WEBENGINE

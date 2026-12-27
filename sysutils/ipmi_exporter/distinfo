@@ -1,5 +1,5 @@
-TIMESTAMP = 1752437102
-SHA256 (go/sysutils_ipmi_exporter/ipmi_exporter-v1.10.1/v1.10.1.mod) = 11c49f299e94541e74387f3b65de5843d8fc00ffdfe3b0886b5002d6255c2993
-SIZE (go/sysutils_ipmi_exporter/ipmi_exporter-v1.10.1/v1.10.1.mod) = 1610
-SHA256 (go/sysutils_ipmi_exporter/ipmi_exporter-v1.10.1/v1.10.1.zip) = d09942baa41fb647d0ef396dff554bfa8bbe68b722ed61fa10517441e34054a4
-SIZE (go/sysutils_ipmi_exporter/ipmi_exporter-v1.10.1/v1.10.1.zip) = 73324
+TIMESTAMP = 1797530369
+SHA256 (go/sysutils_ipmi_exporter/ipmi_exporter-v1.11.1/v1.11.1.mod) = 6c90387e32c1df09ff4477f2a7c3ba60872252e1e3283d203edce07953b8d5ae
+SIZE (go/sysutils_ipmi_exporter/ipmi_exporter-v1.11.1/v1.11.1.mod) = 1428
+SHA256 (go/sysutils_ipmi_exporter/ipmi_exporter-v1.11.1/v1.11.1.zip) = 619930acaffd96d6a77a8cca7a53ce5f36a9a4968730da110e40dab3d2e8fc4b
+SIZE (go/sysutils_ipmi_exporter/ipmi_exporter-v1.11.1/v1.11.1.zip) = 80497

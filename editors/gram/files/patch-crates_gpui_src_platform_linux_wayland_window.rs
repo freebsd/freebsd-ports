@@ -1,6 +1,9 @@
---- crates/gpui/src/platform/linux/wayland/window.rs.orig	2026-08-25 07:40:58 UTC
+-- Convert the exclusive edge value to zwlr_layer_surface_v1::Anchor explicitly for API compatibility.
+-- upstreamed: https://github.com/zed-industries/gpui/pull/408
+
+--- crates/gpui/src/platform/linux/wayland/window.rs.orig	2026-12-01 21:44:36 UTC
 +++ crates/gpui/src/platform/linux/wayland/window.rs
-@@ -168,7 +168,7 @@ impl WaylandSurfaceState {
+@@ -169,7 +169,7 @@ impl WaylandSurfaceState {
              }
  
              if let Some(exclusive_edge) = options.exclusive_edge {

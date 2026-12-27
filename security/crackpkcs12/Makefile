@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Multithreaded program to crack PKCS\#12 files
 WWW=		https://crackpkcs12.sourceforge.net/
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		autoreconf ssl

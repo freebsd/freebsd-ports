@@ -13,9 +13,8 @@ WWW=		https://metacpan.org/release/Ima-DBI
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DBIx-ContextualFetch>=0:databases/p5-DBIx-ContextualFetch \
-		p5-Class-Data-Inheritable>=0:devel/p5-Class-Data-Inheritable
+BUILD_RUN_DEPENDS=	p5-Class-Data-Inheritable>=0:devel/p5-Class-Data-Inheritable \
+			p5-DBIx-ContextualFetch>=0:databases/p5-DBIx-ContextualFetch
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,0 +1,9 @@
+base-dbg.txz	066d1329bf0d00aa6d438206275788d94436ab197593ff57fc9e801559cc443d	1768	base_dbg	"Base system debug info"	off
+base.txz	3728bedd87e5eb2d5c8c9c050603d4b1c1ba2407412f65c2a3334415f0a022c5	31063	base	"Base system (MANDATORY)"	on
+kernel-dbg.txz	e23aeb017806e4ef188fd0f8fa1fa544564d3bafce9f11a85e9f10ba37a79241	726	kernel_dbg	"Kernel debug info"	on
+kernel.txz	8824322635732d72d82a1d2bb49b43e75e53d9da44ed6529ac4331eafdc85344	802	kernel	"Kernel (MANDATORY)"	on
+lib32-dbg.txz	c8a89b02b1314747348b5f36bed1aec2017743a23c4aa4f5c9d9ba0b0f53077b	239	lib32_dbg	"32-bit compatibility libraries debug info"	off
+lib32.txz	f2f1354b012b270df39e4f0ca529f9f7763eefd763a9a09959958fd11ca62784	716	lib32	"32-bit compatibility libraries"	on
+ports.txz	b792eba871e74d03a7a97fff263589ce713bf92213e3586a00142ab9013ceff8	223242	ports	"Ports tree"	off
+src.txz	721bdb69c0a33db4269120b7870b30a229bbc7d2831faf7fc222eca60984ad1d	120808	src	"System source tree"	off
+tests.txz	699edb959b6f31642bfc847ab2abee91a599530f320ba4d1ec98a63ef8c2ee5c	8354	tests	"Test suite"	off

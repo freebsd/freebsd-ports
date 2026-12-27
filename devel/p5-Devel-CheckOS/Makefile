@@ -13,9 +13,8 @@ LICENSE_COMB=	dual
 LICENSE_FILE_ART10=	${WRKSRC}/ARTISTIC.txt
 LICENSE_FILE_GPLv2=	${WRKSRC}/GPL2.txt
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-File-Find-Rule>=0.28:devel/p5-File-Find-Rule
-TEST_DEPENDS=	p5-Test-Warnings>=0:devel/p5-Test-Warnings
+BUILD_RUN_DEPENDS=	p5-File-Find-Rule>=0.28:devel/p5-File-Find-Rule
+TEST_DEPENDS=		p5-Test-Warnings>=0:devel/p5-Test-Warnings
 
 USES=		perl5
 USE_PERL5=	configure

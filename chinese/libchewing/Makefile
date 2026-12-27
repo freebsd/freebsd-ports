@@ -1,6 +1,6 @@
 PORTNAME=	libchewing
 PORTVERSION=	0.13.1
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	chinese textproc
 MASTER_SITES=	https://codeberg.org/chewing/libchewing/releases/download/v${PORTVERSION}/
 DISTFILES=	libchewing-${PORTVERSION}${EXTRACT_SUFX}

@@ -1,6 +1,7 @@
 PORTNAME=	cosmic-app-library
 PORTVERSION=	1.8.0
 DISTVERSIONPREFIX=	epoch-
+PORTREVISION=	1
 CATEGORIES=	x11 wayland
 
 # I submitted this patch to fix building for FreeBSD.

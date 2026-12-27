@@ -336,7 +336,6 @@
     SUBDIR += py-ipy
     SUBDIR += py-junos-eznc
     SUBDIR += py-msrest
-    SUBDIR += py-msrestazure
     SUBDIR += py-napalm
     SUBDIR += py-napalm-logs
     SUBDIR += py-ncclient
@@ -357,6 +356,7 @@
     SUBDIR += py-pyzabbix
     SUBDIR += py-snmp_passpersist
     SUBDIR += py-snmpclitools
+    SUBDIR += py-zabbix-utils
     SUBDIR += rackmonkey
     SUBDIR += rancid3
     SUBDIR += rate

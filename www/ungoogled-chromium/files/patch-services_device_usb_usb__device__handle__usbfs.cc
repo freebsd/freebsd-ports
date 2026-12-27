@@ -1,4 +1,4 @@
---- services/device/usb/usb_device_handle_usbfs.cc.orig	2026-11-30 23:13:45 UTC
+--- services/device/usb/usb_device_handle_usbfs.cc.orig	2026-12-02 00:03:02 UTC
 +++ services/device/usb/usb_device_handle_usbfs.cc
 @@ -35,7 +35,7 @@
  #include "chromeos/dbus/permission_broker/permission_broker_client.h"
@@ -18,7 +18,7 @@
  // Outcome of detaching a kernel driver before ClaimInterface().
  // These values are persisted to logs. Entries should not be renumbered and
  // numeric values should never be reused.
-@@ -318,7 +318,7 @@ bool UsbDeviceHandleUsbfs::BlockingTaskRunnerHelper::R
+@@ -320,7 +320,7 @@ bool UsbDeviceHandleUsbfs::BlockingTaskRunnerHelper::R
    return true;
  }
  
@@ -26,8 +26,8 @@
 +#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  bool UsbDeviceHandleUsbfs::BlockingTaskRunnerHelper::DetachInterface(
      int interface_number,
-     const CombinedInterfaceInfo& interface_info) {
-@@ -672,7 +672,7 @@ void UsbDeviceHandleUsbfs::ClaimInterface(int interfac
+     const CombinedInterfaceInfo& interface_info,
+@@ -678,7 +678,7 @@ void UsbDeviceHandleUsbfs::ClaimInterface(int interfac
      return;
    }
  #endif
@@ -36,7 +36,7 @@
    if (base::FeatureList::IsEnabled(features::kAutomaticUsbDetach)) {
      const mojom::UsbConfigurationInfo* config =
          device_->GetActiveConfiguration();
-@@ -1063,7 +1063,7 @@ void UsbDeviceHandleUsbfs::ReleaseInterfaceComplete(in
+@@ -1070,7 +1070,7 @@ void UsbDeviceHandleUsbfs::ReleaseInterfaceComplete(in
      return;
    }
  #endif

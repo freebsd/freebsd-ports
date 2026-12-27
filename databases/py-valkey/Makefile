@@ -29,10 +29,4 @@ OCSP_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyopenssl>=0:security/py-pyopenssl@${PY
 			${PYTHON_PKGNAMEPREFIX}requests>=0:www/py-requests@${PY_FLAVOR}
 OCSP_USE=		PYTHON=cryptography
 
-.include <bsd.port.pre.mk>
-
-.if ${PYTHON_REL} < 31103
-RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}async_timeout>=0:devel/py-async_timeout@${PY_FLAVOR}
-.endif
-
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>

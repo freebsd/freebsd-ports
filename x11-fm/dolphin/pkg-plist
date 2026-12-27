@@ -3,7 +3,6 @@ bin/servicemenuinstaller
 include/Dolphin/KVersionControlPlugin
 include/Dolphin/dolphinvcs_version.h
 include/Dolphin/kversioncontrolplugin.h
-include/dolphin_export.h
 include/dolphinvcs_export.h
 lib/cmake/DolphinVcs/DolphinVcsConfig.cmake
 lib/cmake/DolphinVcs/DolphinVcsConfigVersion.cmake
@@ -24,6 +23,7 @@ lib/libdolphinvcs.so.%%SHLIB_SHVER%%
 %%QT_PLUGINDIR%%/kf6/parts/dolphinpart.so
 lib/systemd/user/plasma-dolphin.service
 share/applications/org.kde.dolphin.desktop
+share/config.kcfg/dolphin_columnsmodesettings.kcfg
 share/config.kcfg/dolphin_compactmodesettings.kcfg
 share/config.kcfg/dolphin_contextmenusettings.kcfg
 share/config.kcfg/dolphin_detailsmodesettings.kcfg

@@ -10,8 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Higher Order Perl Lexer
 WWW=		https://metacpan.org/release/HOP-Lexer
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HOP-Stream>=0.01:devel/p5-HOP-Stream
+BUILD_RUN_DEPENDS=	p5-HOP-Stream>=0.01:devel/p5-HOP-Stream
 
 USES=		perl5
 USE_PERL5=	modbuild

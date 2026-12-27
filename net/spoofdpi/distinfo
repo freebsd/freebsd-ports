@@ -1,6 +1,6 @@
-TIMESTAMP = 1796660566
-SHA256 (xvzc-spoofdpi-v1.8.1_GH0.tar.gz) = 911c33f1657f233b2cb37655e16ad131a0a6e615643a90645535feebcc504a27
-SIZE (xvzc-spoofdpi-v1.8.1_GH0.tar.gz) = 2764245
+TIMESTAMP = 1797242769
+SHA256 (xvzc-spoofdpi-v1.8.2_GH0.tar.gz) = 8599de6ecd60f4cbd66e67fdff709352686522ae1d5549be11a1e6c5e4236368
+SIZE (xvzc-spoofdpi-v1.8.2_GH0.tar.gz) = 2767023
 SHA256 (BurntSushi-toml-v1.5.0_GH0.tar.gz) = 723ede1a61ca8311046f840020e485dec3ceb2e614d1a539cd154375bdd7b8cb
 SIZE (BurntSushi-toml-v1.5.0_GH0.tar.gz) = 118644
 SHA256 (aymanbagabas-go-osc52-v2.0.1_GH0.tar.gz) = dad92f43db3cd17e7395db59533283b5888c2780fa1b2cb67344a9feaa3291e0

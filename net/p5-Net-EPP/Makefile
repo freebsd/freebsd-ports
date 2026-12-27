@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Net-EPP
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-IO-Socket-SSL>=0:security/p5-IO-Socket-SSL \
-		p5-XML-LibXML>=0:textproc/p5-XML-LibXML
+BUILD_RUN_DEPENDS=	p5-IO-Socket-SSL>=0:security/p5-IO-Socket-SSL \
+			p5-XML-LibXML>=0:textproc/p5-XML-LibXML
 
 USES=		perl5
 USE_PERL5=	configure

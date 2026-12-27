@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Test-Net-LDAP
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	p5-perl-ldap>=0.5800:net/p5-perl-ldap
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-perl-ldap>=0.5800:net/p5-perl-ldap
 
 USES=		perl5
 USE_PERL5=	configure

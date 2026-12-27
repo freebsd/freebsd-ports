@@ -1,14 +1,14 @@
 PORTNAME=	linbox
 PORTVERSION=	1.7.1
-PORTREVISION=	2
 DISTVERSIONPREFIX=	v
+PORTREVISION=	2
 CATEGORIES=	math
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	C++ library for exact, high-performance linear algebra
 WWW=		https://linalg.org/
 
-LICENSE=	GPLv2 LGPL21
+LICENSE=	GPL-2.0-only LGPL-2.1-only
 LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	fflas-ffpack-config:math/fflas-ffpack

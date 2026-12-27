@@ -81,7 +81,7 @@ RUN_DEPENDS=		${PYTHON_PKGNAMEPREFIX}apsw>=3.50.4.0:databases/py-apsw@${PY_FLAVO
 			xdg-open:devel/xdg-utils
 
 USES=		cpe desktop-file-utils gettext-runtime:build gl \
-		localbase:ldflags pkgconfig pyqt:6 python:3.11+ qt:6 \
+		localbase:ldflags pkgconfig pyqt:6 python qt:6 \
 		shared-mime-info shebangfix sqlite ssl tar:xz xorg
 CPE_VENDOR=	calibre-ebook
 USE_GITHUB=	nodefault

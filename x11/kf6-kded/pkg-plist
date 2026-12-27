@@ -5,6 +5,7 @@ lib/cmake/KF6KDED/KF6KDEDConfigVersion.cmake
 share/applications/org.kde.kded6.desktop
 share/dbus-1/interfaces/org.kde.kded6.xml
 share/dbus-1/services/org.kde.kded6.service
+share/man/ar/man8/kded6.8.gz
 share/man/ca/man8/kded6.8.gz
 share/man/ca@valencia/man8/kded6.8.gz
 share/man/de/man8/kded6.8.gz

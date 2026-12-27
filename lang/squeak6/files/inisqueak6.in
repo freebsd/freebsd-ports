@@ -1,0 +1,25 @@
+#!/bin/sh
+#
+# Create a personal Squeak image in the current directory and run it.
+# See squeak6(1).
+
+IMGDIR="%%PREFIX%%/lib/squeak6"
+
+if [ ! -w . ]; then
+	echo "You don't have write permission in this directory." >&2
+	exit 1
+fi
+
+if [ -e squeak.image ] || [ -e squeak.changes ]; then
+	echo "squeak.image or squeak.changes is already present, leaving them alone." >&2
+else
+	echo "Installing %%IMAGE_NAME%% in $(pwd)"
+	install -m 644 "${IMGDIR}/%%IMAGE_NAME%%.image" squeak.image || exit 1
+	install -m 644 "${IMGDIR}/%%IMAGE_NAME%%.changes" squeak.changes || exit 1
+fi
+
+if [ ! -e "%%SQUEAK_SRC%%" ]; then
+	ln -s "${IMGDIR}/%%SQUEAK_SRC%%" . || exit 1
+fi
+
+exec "%%PREFIX%%/bin/squeak6" squeak.image

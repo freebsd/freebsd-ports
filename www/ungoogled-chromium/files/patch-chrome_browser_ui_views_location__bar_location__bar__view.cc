@@ -1,6 +1,6 @@
---- chrome/browser/ui/views/location_bar/location_bar_view.cc.orig	2026-11-30 23:13:45 UTC
+--- chrome/browser/ui/views/location_bar/location_bar_view.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/views/location_bar/location_bar_view.cc
-@@ -1941,7 +1941,7 @@ void LocationBarView::OnPopupStateChanged(OmniboxPopup
+@@ -2089,7 +2089,7 @@ void LocationBarView::OnPopupStateChanged(OmniboxPopup
      }
    }
  

@@ -1,6 +1,6 @@
 PORTNAME=	fortytwo
 PORTVERSION=	0.2.0
-PORTREVISION=	14
+PORTREVISION=	15
 CATEGORIES=	graphics gnustep
 MASTER_SITES=	SF/${PORTNAME}/FT%20%2842%29/${PORTVERSION}
 DISTFILES=	FT-${PORTVERSION}-src.tgz \
@@ -12,7 +12,7 @@ WWW=		https://FortyTwo.sourceforge.net/index.html
 
 LICENSE=	LGPL21
 
-USES=		bdb gnustep
+USES=		bdb:18 gnustep
 USE_GNUSTEP=	back build
 
 LIB_DEPENDS=	libEncore.so:devel/fortytwo-encore \

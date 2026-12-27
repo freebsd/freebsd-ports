@@ -1,5 +1,5 @@
 PORTNAME=	conllu
-DISTVERSION=	6.1.1
+DISTVERSION=	6.2.0
 CATEGORIES=	textproc python # machine-learning
 #MASTER_SITES=	PYPI # incomplete tests
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -26,6 +26,6 @@ TEST_ARGS=	--disable-plugin-autoload \
 
 NO_ARCH=	yes
 
-# tests as of 6.1.1: 147 passed in 0.06s
+# tests as of 6.2.0: 162 passed in 0.38s
 
 .include <bsd.port.mk>

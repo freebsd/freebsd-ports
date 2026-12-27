@@ -1,0 +1,11 @@
+--- libavformat/avio.c.orig	2026-11-21 12:31:59 UTC
++++ libavformat/avio.c
+@@ -391,7 +391,7 @@ static int prefer_libcurl(const char *filename, AVDict
+         return 1;
+ 
+     if (!options || !(e = av_dict_get(*options, "prefer_libcurl", NULL, 0)))
+-        return 0;
++        return 1;
+     if (av_opt_set(&dummy, "prefer_libcurl", e->value, 0) < 0)
+         return 0;
+ 

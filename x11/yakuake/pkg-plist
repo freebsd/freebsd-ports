@@ -1,5 +1,6 @@
 bin/yakuake
 share/applications/org.kde.yakuake.desktop
+share/config.kcfg/yakuake.kcfg
 share/dbus-1/services/org.kde.yakuake.service
 share/icons/hicolor/128x128/apps/yakuake.png
 share/icons/hicolor/16x16/apps/yakuake.png

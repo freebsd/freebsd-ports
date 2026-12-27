@@ -1,8 +1,10 @@
-TIMESTAMP = 1783871698
+TIMESTAMP = 1796070395
 SHA256 (rocky/q/qt5-qt3d-5.15.9-3.el9.aarch64.rpm) = e3b9157d5733c26d5353f69c9940ef2414123549c048af97a1a12ac0bae9f3a7
 SIZE (rocky/q/qt5-qt3d-5.15.9-3.el9.aarch64.rpm) = 3104685
 SHA256 (rocky/q/qt5-qt3d-5.15.9-3.el9.i686.rpm) = ef9514fea2dc553f93d8c6e5955b063f7c41ad62397f686a785c37e6bee52e42
 SIZE (rocky/q/qt5-qt3d-5.15.9-3.el9.i686.rpm) = 3486111
+SHA256 (rocky/q/qt5-qt3d-5.15.9-3.el9.ppc64le.rpm) = 1bb9e268387e55ad404762f9a79717d8c18077990ecf0d2f0aab9ae61284592b
+SIZE (rocky/q/qt5-qt3d-5.15.9-3.el9.ppc64le.rpm) = 3380695
 SHA256 (rocky/q/qt5-qt3d-5.15.9-3.el9.x86_64.rpm) = c97466084c004a6da27eb7214152b78b9dc717fb7647339b7ed7c8fbefa6738d
 SIZE (rocky/q/qt5-qt3d-5.15.9-3.el9.x86_64.rpm) = 3170534
 SHA256 (rocky/q/qt5-qt3d-5.15.9-3.el9.src.rpm) = c00e575d12159b55cde95f47413d38f9f8adcd6b0ba7903d7a47f50b9756fe4b

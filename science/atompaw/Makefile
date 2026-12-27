@@ -1,6 +1,5 @@
 PORTNAME=	atompaw
-DISTVERSION=	4.2.0.5
-PORTREVISION=	2
+DISTVERSION=	4.2.0.6
 CATEGORIES=	science
 MASTER_SITES=	http://users.wfu.edu/natalie/papers/pwpaw/
 
@@ -11,7 +10,7 @@ WWW=		https://users.wfu.edu/natalie/papers/pwpaw/
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		blaslapack:openblas fortran gmake libtool
+USES=		autoreconf blaslapack:openblas fortran gmake libtool
 MAKE_JOBS_UNSAFE=yes
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--with-linalg-prefix=${LOCALBASE}	\

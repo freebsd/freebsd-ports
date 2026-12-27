@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/POE-Component-SMTP
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-POE>=0:devel/p5-POE \
-		p5-POE-Session-MultiDispatch>=0:devel/p5-POE-Session-MultiDispatch \
-		p5-Mail-Tools>=0:mail/p5-Mail-Tools
+BUILD_RUN_DEPENDS=	p5-Mail-Tools>=0:mail/p5-Mail-Tools \
+			p5-POE-Session-MultiDispatch>=0:devel/p5-POE-Session-MultiDispatch \
+			p5-POE>=0:devel/p5-POE
 
 USES=		perl5
 USE_PERL5=	configure

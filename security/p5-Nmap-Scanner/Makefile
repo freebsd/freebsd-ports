@@ -12,11 +12,10 @@ WWW=		https://metacpan.org/release/Nmap-Scanner
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	nmap:security/nmap \
-		p5-Class-Generate>=0:devel/p5-Class-Generate \
-		p5-XML-SAX>=0:textproc/p5-XML-SAX \
-		p5-libwww>=0:www/p5-libwww
+BUILD_RUN_DEPENDS=	nmap:security/nmap \
+			p5-Class-Generate>=0:devel/p5-Class-Generate \
+			p5-libwww>=0:www/p5-libwww \
+			p5-XML-SAX>=0:textproc/p5-XML-SAX
 
 NO_ARCH=	yes
 USES=		perl5

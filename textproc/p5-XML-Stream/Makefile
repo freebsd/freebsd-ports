@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/XML-Stream
 
 LICENSE=	LGPL21
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Authen-SASL>=0:security/p5-Authen-SASL
+BUILD_RUN_DEPENDS=	p5-Authen-SASL>=0:security/p5-Authen-SASL
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,0 +1,28 @@
+-- Relax strict ~= pins so the port builds with the current versions of
+-- devel/py-distlib and devel/py-pyproject-metadata in the FreeBSD ports tree.
+
+--- pyproject.toml.orig	2026-12-16 02:44:43 UTC
++++ pyproject.toml
+@@ -1,8 +1,8 @@
+ [build-system]
+ requires = [
+-    "distlib~=0.4.0",
++    "distlib>=0.4.0",
+     "packaging>=23.2",
+-    "pyproject-metadata~=0.9.1",
++    "pyproject-metadata>=0.9.1",
+     "tomli>=1.2.3,<3; python_version < '3.11'",
+     "lark>=1.1.9,<2",
+ ]
+@@ -36,9 +36,9 @@ dependencies = [
+     "Operating System :: MacOS",
+ ]
+ dependencies = [
+-    "distlib~=0.4.0",
++    "distlib>=0.4.0",
+     "packaging>=23.2",
+-    "pyproject-metadata~=0.9.1",
++    "pyproject-metadata>=0.9.1",
+     "tomli>=1.2.3,<3; python_version < '3.11'",
+     "lark>=1.1.9,<2",
+     "click>=8.1.3,<9",

@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Paranoid-Log-Email
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Paranoid>=2:devel/p5-Paranoid
+BUILD_RUN_DEPENDS=	p5-Paranoid>=2:devel/p5-Paranoid
 
 NO_ARCH=	YES
 USES=		perl5

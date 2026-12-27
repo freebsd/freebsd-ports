@@ -105,7 +105,7 @@
     SUBDIR += py-pykep
     SUBDIR += py-pymeeus
     SUBDIR += py-pymetar
-    SUBDIR += py-pysofa
+    SUBDIR += py-pysofa2
     SUBDIR += py-pysolar
     SUBDIR += py-pytest-astropy
     SUBDIR += py-pytest-astropy-header

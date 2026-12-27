@@ -6856,6 +6856,7 @@ libdata/pkgconfig/petsc.pc
 %%DATADIR%%/examples/src/ts/tests/ex31f.F90
 %%DATADIR%%/examples/src/ts/tests/ex35.c
 %%DATADIR%%/examples/src/ts/tests/ex36.c
+%%DATADIR%%/examples/src/ts/tests/ex37.c
 %%DATADIR%%/examples/src/ts/tests/ex4.c
 %%DATADIR%%/examples/src/ts/tests/ex5.c
 %%DATADIR%%/examples/src/ts/tests/ex5_control.txt
@@ -6864,6 +6865,7 @@ libdata/pkgconfig/petsc.pc
 %%DATADIR%%/examples/src/ts/tests/ex8.c
 %%DATADIR%%/examples/src/ts/tests/ex80.c
 %%DATADIR%%/examples/src/ts/tests/ex81.c
+%%DATADIR%%/examples/src/ts/tests/ex82.c
 %%DATADIR%%/examples/src/ts/tests/ex9.c
 %%DATADIR%%/examples/src/ts/tests/makefile
 %%DATADIR%%/examples/src/ts/tests/output/empty.out
@@ -6903,6 +6905,12 @@ libdata/pkgconfig/petsc.pc
 %%DATADIR%%/examples/src/ts/tests/output/ex36_explicit.out
 %%DATADIR%%/examples/src/ts/tests/output/ex36_implicit.out
 %%DATADIR%%/examples/src/ts/tests/output/ex36_null_ijacobianp.out
+%%DATADIR%%/examples/src/ts/tests/output/ex37.out
+%%DATADIR%%/examples/src/ts/tests/output/ex37_adjoint.out
+%%DATADIR%%/examples/src/ts/tests/output/ex37_grow_adjoint.out
+%%DATADIR%%/examples/src/ts/tests/output/ex37_grow_adjoint_last.out
+%%DATADIR%%/examples/src/ts/tests/output/ex37_schedule_adjoint.out
+%%DATADIR%%/examples/src/ts/tests/output/ex37_schedule_adjoint_last.out
 %%DATADIR%%/examples/src/ts/tests/output/ex4.out
 %%DATADIR%%/examples/src/ts/tests/output/ex4_3.out
 %%DATADIR%%/examples/src/ts/tests/output/ex4_7.out
@@ -6919,6 +6927,7 @@ libdata/pkgconfig/petsc.pc
 %%DATADIR%%/examples/src/ts/tests/output/ex81_a.out
 %%DATADIR%%/examples/src/ts/tests/output/ex81_b.out
 %%DATADIR%%/examples/src/ts/tests/output/ex81_c.out
+%%DATADIR%%/examples/src/ts/tests/output/ex82.out
 %%DATADIR%%/examples/src/ts/tests/output/ex8_1.out
 %%DATADIR%%/examples/src/ts/tests/output/ex8_2.out
 %%DATADIR%%/examples/src/ts/tutorials/advection-diffusion-reaction/ex1.c

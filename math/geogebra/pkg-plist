@@ -46,3 +46,5 @@ share/icons/hicolor/scalable/apps/geogebra.svg
 %%DATADIR%%/geogebra/xml-dtd.jar
 share/mime/packages/geogebra-mime.xml
 @dir share/mime/packages
+%%DATADIR%%/geogebra/flatlaf.jar
+%%DATADIR%%/geogebra/rhino-engine.jar

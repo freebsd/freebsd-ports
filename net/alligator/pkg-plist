@@ -1,8 +1,10 @@
 bin/alligator
 share/applications/org.kde.alligator.desktop
+share/config.kcfg/alligatorsettings.kcfg
 share/icons/hicolor/scalable/apps/alligator.svg
 share/locale/ar/LC_MESSAGES/alligator.mo
 share/locale/ast/LC_MESSAGES/alligator.mo
+share/locale/bg/LC_MESSAGES/alligator.mo
 share/locale/ca/LC_MESSAGES/alligator.mo
 share/locale/ca@valencia/LC_MESSAGES/alligator.mo
 share/locale/cs/LC_MESSAGES/alligator.mo
@@ -36,6 +38,10 @@ share/locale/ru/LC_MESSAGES/alligator.mo
 share/locale/sa/LC_MESSAGES/alligator.mo
 share/locale/sk/LC_MESSAGES/alligator.mo
 share/locale/sl/LC_MESSAGES/alligator.mo
+share/locale/sr/LC_MESSAGES/alligator.mo
+share/locale/sr@ijekavian/LC_MESSAGES/alligator.mo
+share/locale/sr@ijekavianlatin/LC_MESSAGES/alligator.mo
+share/locale/sr@latin/LC_MESSAGES/alligator.mo
 share/locale/sv/LC_MESSAGES/alligator.mo
 share/locale/tr/LC_MESSAGES/alligator.mo
 share/locale/ug/LC_MESSAGES/alligator.mo

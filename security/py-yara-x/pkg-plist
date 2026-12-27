@@ -1,0 +1,7 @@
+%%PYTHON_SITELIBDIR%%/yara_x-%%VER%%.dist-info/METADATA
+%%PYTHON_SITELIBDIR%%/yara_x-%%VER%%.dist-info/RECORD
+%%PYTHON_SITELIBDIR%%/yara_x-%%VER%%.dist-info/WHEEL
+%%PYTHON_SITELIBDIR%%/yara_x/__init__.py
+%%PYTHON_SITELIBDIR%%/yara_x/__pycache__/__init__%%PYTHON_TAG%%.opt-1.pyc
+%%PYTHON_SITELIBDIR%%/yara_x/__pycache__/__init__%%PYTHON_TAG%%.pyc
+%%PYTHON_SITELIBDIR%%/yara_x/yara_x.abi3.so

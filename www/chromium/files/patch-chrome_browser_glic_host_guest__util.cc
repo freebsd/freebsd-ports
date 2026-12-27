@@ -1,6 +1,6 @@
---- chrome/browser/glic/host/guest_util.cc.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/glic/host/guest_util.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/glic/host/guest_util.cc
-@@ -751,7 +751,7 @@ mojom::Platform GetGlicPlatform() {
+@@ -831,7 +831,7 @@ mojom::Platform GetGlicPlatform() {
    return mojom::Platform::kMacOS;
  #elif BUILDFLAG(IS_WIN)
    return mojom::Platform::kWindows;

@@ -46,6 +46,7 @@ share/drirc.d/00-mesa%%SUFFIX%%-defaults.conf
 %%r600%%share/drirc.d/00-r600%%SUFFIX%%-defaults.conf
 %%radeonsi%%share/drirc.d/00-radeonsi%%SUFFIX%%-defaults.conf
 %%radv%%share/drirc.d/00-radv%%SUFFIX%%-defaults.conf
+%%radv%%share/drirc.d/01-radv%%SUFFIX%%-performance.conf
 %%NO_COINST%%share/glvnd/egl_vendor.d/50_mesa.json
 %%VKLAYERS%%share/vulkan/explicit_layer.d/VkLayer_MESA_overlay.json
 %%VKLAYERS%%share/vulkan/explicit_layer.d/VkLayer_MESA_screenshot.json

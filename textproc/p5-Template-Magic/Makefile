@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl Module with magic merger of runtime values with templates
 WWW=		https://metacpan.org/release/Template-Magic
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-IO-Util>=0:devel/p5-IO-Util \
-		p5-OOTools>=0:devel/p5-OOTools \
-		p5-HTML-TableTiler>=0:www/p5-HTML-TableTiler
+BUILD_RUN_DEPENDS=	p5-HTML-TableTiler>=0:www/p5-HTML-TableTiler \
+			p5-IO-Util>=0:devel/p5-IO-Util \
+			p5-OOTools>=0:devel/p5-OOTools
 
 USES=		perl5
 USE_PERL5=	configure

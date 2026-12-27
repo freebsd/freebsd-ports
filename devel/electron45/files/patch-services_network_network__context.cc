@@ -1,4 +1,4 @@
---- services/network/network_context.cc.orig	2026-10-30 11:54:04 UTC
+--- services/network/network_context.cc.orig	2026-12-21 06:27:09 UTC
 +++ services/network/network_context.cc
 @@ -807,7 +807,7 @@ NetworkContext::NetworkContextHttpAuthPreferences::
  NetworkContext::NetworkContextHttpAuthPreferences::
@@ -9,7 +9,7 @@
  bool NetworkContext::NetworkContextHttpAuthPreferences::AllowGssapiLibraryLoad()
      const {
    if (network_service_) {
-@@ -2980,7 +2980,7 @@ void NetworkContext::OnHttpAuthDynamicParamsChanged(
+@@ -2979,7 +2979,7 @@ void NetworkContext::OnHttpAuthDynamicParamsChanged(
        http_auth_dynamic_network_service_params->android_negotiate_account_type);
  #endif  // BUILDFLAG(IS_ANDROID)
  

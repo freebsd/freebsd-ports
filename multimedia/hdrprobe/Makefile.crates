@@ -33,7 +33,6 @@ CARGO_CRATES=	anstream-1.0.0 \
 		memmap2-0.9.11 \
 		no_std_io2-0.9.4 \
 		once_cell_polyfill-1.70.2 \
-		owo-colors-4.3.0 \
 		proc-macro2-1.0.106 \
 		quote-1.0.46 \
 		radium-0.7.0 \
@@ -48,8 +47,6 @@ CARGO_CRATES=	anstream-1.0.0 \
 		supports-color-3.0.2 \
 		syn-2.0.118 \
 		tap-1.0.1 \
-		thiserror-2.0.18 \
-		thiserror-impl-2.0.18 \
 		tinyvec-1.11.0 \
 		unicode-ident-1.0.24 \
 		utf8parse-0.2.2 \

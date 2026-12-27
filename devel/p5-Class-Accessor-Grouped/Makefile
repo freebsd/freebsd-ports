@@ -12,11 +12,10 @@ WWW=		https://metacpan.org/release/Class-Accessor-Grouped
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Module-Runtime>=0.012:devel/p5-Module-Runtime \
-		p5-Class-XSAccessor>=1.19:devel/p5-Class-XSAccessor \
-		p5-Sub-Name>=0.05:devel/p5-Sub-Name
-TEST_DEPENDS=	p5-Test-Exception>=0.31:devel/p5-Test-Exception
+BUILD_RUN_DEPENDS=	p5-Class-XSAccessor>=1.19:devel/p5-Class-XSAccessor \
+			p5-Module-Runtime>=0.012:devel/p5-Module-Runtime \
+			p5-Sub-Name>=0.05:devel/p5-Sub-Name
+TEST_DEPENDS=		p5-Test-Exception>=0.31:devel/p5-Test-Exception
 
 USES=		perl5
 USE_PERL5=	configure

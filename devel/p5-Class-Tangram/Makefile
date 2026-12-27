@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Create constructors, accessor, update methods for objects from Tangram
 WWW=		https://metacpan.org/release/Class-Tangram
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Set-Object>=0:devel/p5-Set-Object \
-		p5-Date-Manip>=0:devel/p5-Date-Manip \
-		p5-Tangram>=0:databases/p5-Tangram
+BUILD_RUN_DEPENDS=	p5-Date-Manip>=0:devel/p5-Date-Manip \
+			p5-Set-Object>=0:devel/p5-Set-Object \
+			p5-Tangram>=0:databases/p5-Tangram
 
 USES=		perl5
 USE_PERL5=	configure

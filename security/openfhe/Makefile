@@ -1,6 +1,6 @@
 PORTNAME=	openfhe
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.6.1
+DISTVERSION=	1.6.2
 CATEGORIES=	security math
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -53,6 +53,6 @@ OPTIONS_DEFAULT+=	OPENMP
 OPENMP_BROKEN=		OpenMP isn't enabled on this architecture
 .endif
 
-# tests as of 1.6.1: End 78 cases 78 passed 0 failed
+# tests as of 1.6.2: End 2372 cases 2370 passed 2 skipped 0 failed
 
 .include <bsd.port.mk>

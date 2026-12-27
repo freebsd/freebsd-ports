@@ -20,7 +20,7 @@ LICENSE_PERMS_LLVM2=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 BUILD_DEPENDS=	bash:shells/bash \
 		wasi-compiler-rt${LLVM_VERSION}>0:devel/wasi-compiler-rt${LLVM_VERSION}
 
-FLAVORS=	19 20 21 22 23 18 17
+FLAVORS=	19 20 21 22 23
 FLAVOR?=	${FLAVORS:[1]}
 
 USES=		cmake llvm:${FLAVOR}
@@ -60,11 +60,4 @@ CMAKE_ARGS=	-DCMAKE_SYSTEM_NAME=WASI \
 		-DCMAKE_SYSROOT=${WASI_SYSROOT} \
 		-DBUILD_SHARED=OFF
 
-.include <bsd.port.pre.mk>
-
-.if ${FLAVOR} == 17 || ${FLAVOR} == 18
-DEPRECATED=	Depends on deprecated LLVM version
-EXPIRATION_DATE=	2026-12-25
-.endif
-
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>

@@ -1,5 +1,5 @@
 PORTNAME=	yt-dlp-ejs
-DISTVERSION=	0.8.0
+DISTVERSION=	0.9.0
 CATEGORIES=	www
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -43,13 +43,10 @@ DD=		${DISTDIR}/${DIST_SUBDIR}
 DIST_SUBDIR=	${PORTNAME}/${ARCH}
 DISTINFO_FILE=	${.CURDIR}/distinfo.${ARCH}
 
-# rollup has no native binding for FreeBSD/powerpc64* (https://github.com/rollup/rollup/pull/6398),
-# fetch its WASM build (a drop-in replacement) there instead via the npm alias rollup -> @rollup/wasm-node.
-# On big-endian powerpc64 the WASM build needs rollup/rollup#6559 (4.64.4), newer than upstream's pin.
-.if ${ARCH} == powerpc64le
-NPM_INSTALL_CMD=	npm install --save-exact --save-dev rollup@npm:@rollup/wasm-node@$$(npm pkg get devDependencies.rollup | ${TR} -d '"')
-.elif ${ARCH} == powerpc64
-NPM_INSTALL_CMD=	npm install --save-exact --save-dev rollup@npm:@rollup/wasm-node@4.64.4
+# esbuild has no native binding for FreeBSD/powerpc64*,
+# fetch its WASM build (a drop-in replacement) there instead via the npm alias esbuild -> esbuild-wasm.
+.if ${ARCH} == powerpc64le || ${ARCH} == powerpc64
+NPM_INSTALL_CMD=	npm install --save-exact --save-dev esbuild@npm:esbuild-wasm@$$(npm pkg get devDependencies.esbuild | ${TR} -d '"')
 .else
 NPM_INSTALL_CMD=	npm ci
 .endif
@@ -94,7 +91,7 @@ do-build:
 	# Build JavaScript bundles
 	@${ECHO_MSG} "====> Building JavaScript bundles with rollup..."
 	@cd ${WRKSRC} && \
-		${SETENV} HOME=${WRKDIR} npm run bundle
+		${SETENV} HOME=${WRKDIR} EJS_BUILD_SKIP_INSTALL=1 EJS_BUILD_BUNDLER=node ${PYTHON_CMD} hatch_build.py
 	# Verify bundles were created
 	@if ! [ -f ${WRKSRC}/dist/yt.solver.core.min.js ] || \
 	    ! [ -f ${WRKSRC}/dist/yt.solver.lib.min.js ]; then \
@@ -111,7 +108,7 @@ pre-test:
 	@${CP} ${WRKSRC}/dist/yt.solver.core.min.js ${WRKSRC}/yt_dlp_ejs/yt/solver/core.min.js
 	@${CP} ${WRKSRC}/dist/yt.solver.lib.min.js ${WRKSRC}/yt_dlp_ejs/yt/solver/lib.min.js
 
-# tests as of 0.8.0:
-# 1 passed in 0.01s
+# tests as of 0.9.0:
+# 1 passed in 0.07s
 
 .include <bsd.port.post.mk>

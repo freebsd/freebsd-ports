@@ -22,6 +22,8 @@ USE_PYTHON=	pep517
 
 NO_ARCH=	yes
 
-PLIST_SUB=	PORTVERSION=${PORTVERSION}
+post-install: # dist-info contents differ between setuptools versions (licenses/ subdirectory)
+	@cd ${STAGEDIR}${PREFIX} && ${FIND} ${PYTHON_SITELIBDIR:S|^${PREFIX}/||}/*.dist-info \
+		-type f >> ${TMPPLIST}
 
 .include <bsd.port.mk>

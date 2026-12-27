@@ -1,5 +1,5 @@
 PORTNAME=	pygfx
-DISTVERSION=	0.17.0
+DISTVERSION=	0.18.0
 CATEGORIES=	graphics python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -18,7 +18,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}Jinja2>0:devel/py-Jinja2@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}hsluv>=5:graphics/py-hsluv@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}numpy>=2.1,1:math/py-numpy@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pylinalg>=0.6.8:math/py-pylinalg@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}rendercanvas>=2.6.1:graphics/py-rendercanvas@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}rendercanvas>=2.7.0:graphics/py-rendercanvas@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}uharfbuzz>0:print/py-uharfbuzz@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wgpu>=0.30.1:graphics/py-wgpu@${PY_FLAVOR}
 

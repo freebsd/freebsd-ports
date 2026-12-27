@@ -12,11 +12,10 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Catalyst-Runtime>=5.80008:www/p5-Catalyst-Runtime \
-		p5-MIME-Types>=2.03:mail/p5-MIME-Types \
-		p5-Moose>=0:devel/p5-Moose \
-		p5-namespace-autoclean>=0:devel/p5-namespace-autoclean
+BUILD_RUN_DEPENDS=	p5-Catalyst-Runtime>=5.80008:www/p5-Catalyst-Runtime \
+			p5-MIME-Types>=2.03:mail/p5-MIME-Types \
+			p5-Moose>=0:devel/p5-Moose \
+			p5-namespace-autoclean>=0:devel/p5-namespace-autoclean
 
 USES=		cpe perl5
 CPE_VENDOR=	catalyst-plugin-static-simple_project

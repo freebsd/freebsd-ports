@@ -13,9 +13,8 @@ WWW=		https://metacpan.org/release/Flash-FLAP
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI \
-		p5-Exception-Class>=0:devel/p5-Exception-Class
+BUILD_RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI \
+			p5-Exception-Class>=0:devel/p5-Exception-Class
 
 NO_ARCH=	yes
 USES=		perl5

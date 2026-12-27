@@ -68,6 +68,7 @@ include/ViennaRNA/constraints/basic.h
 include/ViennaRNA/constraints/hard.h
 include/ViennaRNA/constraints/ligand.h
 include/ViennaRNA/constraints/soft.h
+include/ViennaRNA/constraints/soft_iip.h
 include/ViennaRNA/constraints/soft_special.h
 include/ViennaRNA/constraints_SHAPE.h
 include/ViennaRNA/constraints_hard.h
@@ -119,6 +120,7 @@ include/ViennaRNA/heat_capacity.h
 include/ViennaRNA/interior_loops.h
 include/ViennaRNA/inverse.h
 include/ViennaRNA/inverse/basic.h
+include/ViennaRNA/inverse/linearbpseeds.h
 include/ViennaRNA/io/commands.h
 include/ViennaRNA/io/file_formats.h
 include/ViennaRNA/io/file_formats_msa.h
@@ -187,10 +189,14 @@ include/ViennaRNA/plotting/naview/naview.h
 include/ViennaRNA/plotting/probabilities.h
 include/ViennaRNA/plotting/structures.h
 include/ViennaRNA/plotting/utils.h
+include/ViennaRNA/probabilities/accessibility.h
 include/ViennaRNA/probabilities/basepairs.h
+include/ViennaRNA/probabilities/basic.h
+include/ViennaRNA/probabilities/helices.h
 include/ViennaRNA/probabilities/structures.h
 include/ViennaRNA/probing/SHAPE.h
 include/ViennaRNA/probing/basic.h
+include/ViennaRNA/probing/crosslink.h
 include/ViennaRNA/probing/strategy_deigan.h
 include/ViennaRNA/probing/strategy_eddy.h
 include/ViennaRNA/probing/strategy_nlogp.h
@@ -284,7 +290,10 @@ share/ViennaRNA/rna_mod_dihydrouridine_parameters.json
 share/ViennaRNA/rna_mod_inosine_parameters.json
 share/ViennaRNA/rna_mod_m5C_parameters.json
 share/ViennaRNA/rna_mod_m6A_parameters.json
+share/ViennaRNA/rna_mod_n1methylpseudouridine_dutta_parameters.json
+share/ViennaRNA/rna_mod_n1methylpseudouridine_kierzek_parameters.json
 share/ViennaRNA/rna_mod_pseudouridine_parameters.json
+share/ViennaRNA/rna_mod_pseudouridine_shabangu_parameters.json
 share/ViennaRNA/rna_mod_purine_parameters.json
 share/ViennaRNA/rna_mod_template_parameters.json
 share/ViennaRNA/rna_turner1999.par

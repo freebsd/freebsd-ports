@@ -1,5 +1,5 @@
 PORTNAME=	pyphen
-DISTVERSION=	0.18.1
+DISTVERSION=	0.19.0
 CATEGORIES=	textproc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -23,6 +23,6 @@ TEST_ARGS=	--disable-plugin-autoload
 
 NO_ARCH=	yes
 
-# tests as of 0.18.1: 15 passed in 1.73s
+# tests as of 0.19.0: 17 passed
 
 .include <bsd.port.mk>

@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/Filesys-Virtual-Plain
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Filesys-Virtual>=0.05:devel/p5-Filesys-Virtual
+BUILD_RUN_DEPENDS=	p5-Filesys-Virtual>=0.05:devel/p5-Filesys-Virtual
 
 USES=		perl5
 USE_PERL5=	configure

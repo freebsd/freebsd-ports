@@ -7,6 +7,6 @@
 -license = "BSD-3-Clause"
 -license-files = ["LICENSE"]
 +license = { text = "BSD-3-Clause" }
- requires-python = ">=3.10"
+ requires-python = ">=3.11"
  dependencies = [
      "electrum_ecc",

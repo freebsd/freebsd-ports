@@ -1,8 +1,10 @@
-TIMESTAMP = 1795004396
+TIMESTAMP = 1796070395
 SHA256 (rocky/l/libnghttp2-1.43.0-8.el9.aarch64.rpm) = 2c2d1f1f090c939a73450647effecb8ec8d9ec6caf82c6fb1561980fbd664db7
 SIZE (rocky/l/libnghttp2-1.43.0-8.el9.aarch64.rpm) = 73289
 SHA256 (rocky/l/libnghttp2-1.43.0-8.el9.i686.rpm) = 55f88f8e8df764011204edd377a89084b0bd86919b97dbfccaf0a75ded7fd24c
 SIZE (rocky/l/libnghttp2-1.43.0-8.el9.i686.rpm) = 80103
+SHA256 (rocky/l/libnghttp2-1.43.0-8.el9.ppc64le.rpm) = c538ef809719787b3e2d04f17115f91af6309c57740cd776fe90dee9e2ad8dbe
+SIZE (rocky/l/libnghttp2-1.43.0-8.el9.ppc64le.rpm) = 83221
 SHA256 (rocky/l/libnghttp2-1.43.0-8.el9.x86_64.rpm) = fbbedd6a82696b8c17c63d2071b68528af2671329d8049c42bea6b084e7f83fc
 SIZE (rocky/l/libnghttp2-1.43.0-8.el9.x86_64.rpm) = 74015
 SHA256 (rocky/n/nghttp2-1.43.0-8.el9.src.rpm) = 273a1d2737aba7ad287575c9eaa29c6882aca3ad6c167d34f2f3afa0400fb7ec

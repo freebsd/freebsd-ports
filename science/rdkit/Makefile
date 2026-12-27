@@ -1,6 +1,6 @@
 PORTNAME=	rdkit
 DISTVERSIONPREFIX=	Release_
-DISTVERSION=	2026_09_1
+DISTVERSION=	2026_09_3
 CATEGORIES=	science
 MASTER_SITES=	https://github.com/schrodinger/maeparser/archive/:maeparser \
 		https://github.com/schrodinger/coordgenlibs/archive/:coordgen \
@@ -119,6 +119,7 @@ post-install-PGSQL-on:
 # tests as of 2025_09_2: 63% tests passed, 26 tests failed out of 70
 # tests as of 2026_03_6: 89% tests passed, 8 tests failed out of 73
 # tests as of 2026_09_1: 88% tests passed, 9 tests failed out of 74
+# tests as of 2026_09_3: 92% tests passed, 6 tests failed out of 75
 
 # RDKit has a lot of issues with tests - many typeinfo objects are
 # duplicated in different shared libraries which causes mis-matches

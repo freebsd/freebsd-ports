@@ -14,7 +14,7 @@ LICENSE_COMB=	dual
 
 USES=		localbase perl5 xorg
 USE_PERL5=	configure
-USE_XORG=	x11 xt xext xtst
+USE_XORG=	x11 xext xt xtst
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|/usr/X11R6/\([a-z]*\)\(64\)*|${LOCALBASE}/\1|' ${WRKSRC}/Makefile.PL

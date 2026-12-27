@@ -1,3 +1,3 @@
-TIMESTAMP = 1796505764
-SHA256 (opentelemetry_instrumentation_pyramid-0.67b1.tar.gz) = 1df72e96a8e5733661403c4d062d41c750556f46250c00b5d1868c4cf6c50219
-SIZE (opentelemetry_instrumentation_pyramid-0.67b1.tar.gz) = 17610
+TIMESTAMP = 1797660546
+SHA256 (opentelemetry_instrumentation_pyramid-0.67b2.tar.gz) = c2256ae87c3526f378a689ce6824c58c245c1527db7f2d5508cf098e19f4ea92
+SIZE (opentelemetry_instrumentation_pyramid-0.67b2.tar.gz) = 17611

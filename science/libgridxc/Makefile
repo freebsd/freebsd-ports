@@ -1,5 +1,5 @@
 PORTNAME=	libgridxc
-DISTVERSION=	2.0.3
+DISTVERSION=	2.2.3
 CATEGORIES=	science
 MASTER_SITES=	https://gitlab.com/siesta-project/libraries/${PORTNAME}/-/archive/${DISTVERSION}/
 
@@ -37,6 +37,6 @@ LIBXC_CMAKE_BOOL=	WITH_LIBXC
 LIBXC_VARS=		FCFLAGS+="-I${LOCALBASE}/include"
 LIBXC_LIB_DEPENDS=	libxc.so:science/libxc
 
-# tests as of 2.0.3: 100% tests passed, 0 tests failed out of 9
+# tests as of 2.2.3: 100% tests passed, 0 tests failed out of 18
 
 .include <bsd.port.mk>

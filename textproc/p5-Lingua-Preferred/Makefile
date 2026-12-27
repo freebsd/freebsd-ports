@@ -10,8 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension to choose a language
 WWW=		https://metacpan.org/release/Lingua-Preferred
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Log-TraceMessages>=0:devel/p5-Log-TraceMessages
+BUILD_RUN_DEPENDS=	p5-Log-TraceMessages>=0:devel/p5-Log-TraceMessages
 
 USES=		perl5
 USE_PERL5=	configure

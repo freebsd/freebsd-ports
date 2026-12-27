@@ -1,17 +1,17 @@
---- cmake/Functions.cmake.orig	2026-09-27 10:44:57 UTC
+--- cmake/Functions.cmake.orig	2026-12-08 14:47:39 UTC
 +++ cmake/Functions.cmake
-@@ -103,7 +103,7 @@ function(add_linker_options target buildDir completeSt
-     set(ldir_rsp "${buildDir}/${ninjaTarget}_ldir.rsp")
-     set(lflags_rsp "${buildDir}/${ninjaTarget}_lflags.rsp")
-     set_target_properties(${cmakeTarget} PROPERTIES STATIC_LIBRARY_OPTIONS "@${objects_rsp}")
+@@ -106,7 +106,7 @@ function(add_linker_options target buildDir completeSt
+     set_property(TARGET ${cmakeTarget} APPEND PROPERTY STATIC_LIBRARY_OPTIONS
+         "$<$<CONFIG:${config}>:@${objects_rsp}>"
+     )
 -    if(LINUX OR ANDROID OR OHOS)
 +    if(LINUX OR ANDROID OR OHOS OR FREEBSD)
           get_gn_arch(cpu ${TEST_architecture_arch})
  
           #QTBUG-145054#
-@@ -507,6 +507,20 @@ function(add_gn_build_artifacts_to_target)
-             set_target_properties(${arg_CMAKE_TARGET} PROPERTIES
-                 LINK_DEPENDS ${arg_BUILDDIR}/${config}/${arch}/${arg_NINJA_STAMP}
+@@ -510,6 +510,20 @@ function(add_gn_build_artifacts_to_target)
+             set_property(TARGET ${arg_CMAKE_TARGET} APPEND PROPERTY LINK_DEPENDS
+                 "$<$<CONFIG:${config}>:${arg_BUILDDIR}/${config}/${arch}/${arg_NINJA_STAMP}>"
              )
 +            # For some reason when the build of QtWebEngine's "convert_dict" is
 +            # completed the "convert_dict.stamp" isn't created.

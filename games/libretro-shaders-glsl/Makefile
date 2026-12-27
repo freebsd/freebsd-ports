@@ -1,5 +1,5 @@
 PORTNAME=	libretro-shaders-glsl
-DISTVERSION=	g20261112
+DISTVERSION=	g20261213
 CATEGORIES=	games
 
 MAINTAINER=	bsdcode@disroot.org
@@ -7,12 +7,12 @@ COMMENT=	Collection of GLSL shaders from libretro
 WWW=		https://github.com/libretro/glsl-shaders
 
 # https://github.com/libretro/glsl-shaders/issues/128
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	libretro
 GH_PROJECT=	glsl-shaders
-GH_TAGNAME=	a35069864b4bf30f8c8e740d57206543fb7e745e
+GH_TAGNAME=	69d34290a8bb300764b7fcf4171c820874c6e09a
 
 DATADIR=	${PREFIX}/share/libretro/shaders/shaders_glsl
 

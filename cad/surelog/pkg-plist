@@ -1,4 +1,3 @@
-bin/roundtrip
 bin/surelog
 include/Surelog/API/PythonAPI.h
 include/Surelog/API/SLAPI.h

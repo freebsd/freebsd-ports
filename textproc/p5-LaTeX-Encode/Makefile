@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/LaTeX-Encode
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Readonly>=0:devel/p5-Readonly
-TEST_DEPENDS=	p5-Carp-Always>=0:devel/p5-Carp-Always
+BUILD_RUN_DEPENDS=	p5-Readonly>=0:devel/p5-Readonly
+TEST_DEPENDS=		p5-Carp-Always>=0:devel/p5-Carp-Always
 
 NO_ARCH=	yes
 USES=		perl5

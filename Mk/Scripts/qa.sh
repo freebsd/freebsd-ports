@@ -49,7 +49,7 @@ shebangonefile() {
 	/bin/rc)
 		# whitelist some interpreters
 		;;
-	${LOCALBASE}/bin/python|${PREFIX}/bin/python|${LOCALBASE}/bin/python2|${PREFIX}/bin/python2|${LOCALBASE}/bin/python3|${PREFIX}/bin/python3)
+	${LOCALBASE}/bin/python|${PREFIX}/bin/python|${LOCALBASE}/bin/python3|${PREFIX}/bin/python3)
 		badinterp="${interp}"
 		;;
 	${LINUXBASE}/*) ;;
@@ -70,7 +70,7 @@ shebangonefile() {
 	/usr/bin/env)
 		interparg=$(sed -n -e '1s/^#![[:space:]]*[^[:space:]]*[[:space:]]*\([^[:space:]]*\).*/\1/p;2q' "${f}")
 		case "${interparg}" in
-		python|python2|python3)
+		python|python3)
 			badinterp="${interp} ${interparg}"
 			;;
 		esac
@@ -1005,11 +1005,11 @@ depends_blacklist()
 		instead=""
 
 		case "$origin" in
-			lang/python|lang/python2|lang/python3)
-				# lang/python depends on lang/pythonX, but it's
+			lang/python|lang/python3)
+				# lang/python depends on lang/python3, but it's
 				# ok, it is also in the blacklist.
 				if [ ${PKGORIGIN} != lang/python ]; then
-					instead="USES=python:xy with a specific version"
+					instead="USES=python:3x with a specific version"
 				fi
 				;;
 			lang/gcc)

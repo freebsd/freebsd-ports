@@ -9,7 +9,7 @@ COMMENT=	Set of filters to convert English text to various stereotyped dialects
 WWW=		https://hyperrealm.github.io/talkfilters/ \
 		https://github.com/hyperrealm/talkfilters
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 USES=		libtool pathfix
 USE_LDCONFIG=	yes

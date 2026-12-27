@@ -1,5 +1,5 @@
 PORTNAME=	libpsml
-DISTVERSION=	2.1.0
+DISTVERSION=	2.1.1
 CATEGORIES=	science # quantum-chemistry
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -16,7 +16,6 @@ USE_LDCONFIG=	yes
 
 USE_GITLAB=	yes
 GL_ACCOUNT=	siesta-project/libraries
-GL_TAGNAME=	508cffb93bcb2137a64472f4d9623ba42748aaa9
 
 CMAKE_ON=	BUILD_SHARED_LIBS
 

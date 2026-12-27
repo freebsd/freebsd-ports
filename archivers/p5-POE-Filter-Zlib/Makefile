@@ -8,12 +8,11 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	POE filter wrapped around Compress::Zlib
 WWW=		https://metacpan.org/release/POE-Filter-Zlib
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-POE>=0.38:devel/p5-POE
+BUILD_RUN_DEPENDS=	p5-POE>=0.38:devel/p5-POE
 
 USES=		perl5
 USE_PERL5=	configure

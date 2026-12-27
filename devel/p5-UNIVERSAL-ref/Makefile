@@ -10,8 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Turns ref() into a multimethod
 WWW=		https://metacpan.org/release/UNIVERSAL-ref
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-B-Utils>=0:devel/p5-B-Utils
+BUILD_RUN_DEPENDS=	p5-B-Utils>=0:devel/p5-B-Utils
 
 USES=		perl5
 USE_PERL5=	configure

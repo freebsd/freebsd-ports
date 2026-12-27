@@ -1,15 +1,15 @@
---- chrome/browser/chrome_browser_field_trials.cc.orig	2026-09-25 15:26:43 UTC
+--- chrome/browser/chrome_browser_field_trials.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/chrome_browser_field_trials.cc
-@@ -60,7 +60,7 @@
+@@ -61,7 +61,7 @@
  #include "chromeos/ash/services/multidevice_setup/public/cpp/first_run_field_trial.h"
  #endif
  
 -#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- #include "base/check_deref.h"
  #include "chrome/browser/first_run/first_run.h"
  #include "chrome/browser/signin/first_run_desktop_refresh_field_trial.h"
-@@ -96,7 +96,7 @@ void ChromeBrowserFieldTrials::SetUpClientSideFieldTri
+ #endif  // BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+@@ -101,7 +101,7 @@ void ChromeBrowserFieldTrials::SetUpClientSideFieldTri
    }
  #endif
  

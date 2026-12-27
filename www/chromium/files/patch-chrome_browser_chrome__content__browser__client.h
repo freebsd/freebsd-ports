@@ -1,6 +1,6 @@
---- chrome/browser/chrome_content_browser_client.h.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/chrome_content_browser_client.h.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/chrome_content_browser_client.h
-@@ -583,7 +583,7 @@ class ChromeContentBrowserClient : public content::Con
+@@ -593,7 +593,7 @@ class ChromeContentBrowserClient : public content::Con
        const GURL& site_url) override;
    std::unique_ptr<content::TracingDelegate> CreateTracingDelegate() override;
    bool IsSystemWideTracingEnabled() override;

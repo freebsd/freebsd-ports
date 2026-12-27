@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/Inline-ASM
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Inline-C>=0.42:devel/p5-Inline-C
+BUILD_RUN_DEPENDS=	p5-Inline-C>=0.42:devel/p5-Inline-C
 
 USES=		perl5
 USE_PERL5=	configure

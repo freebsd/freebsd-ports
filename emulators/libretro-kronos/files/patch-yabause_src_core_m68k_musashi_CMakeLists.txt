@@ -1,0 +1,10 @@
+--- yabause/src/core/m68k/musashi/CMakeLists.txt.orig	2021-06-01 21:12:00 UTC
++++ yabause/src/core/m68k/musashi/CMakeLists.txt
+@@ -1,6 +1,6 @@ project(m68kmake)
+ project(m68kmake)
+ 
+-cmake_minimum_required(VERSION 2.6)
++cmake_minimum_required(VERSION 3.5)
+ 
+ add_executable(m68kmake m68kmake.c)
+ 

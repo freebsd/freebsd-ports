@@ -1,4 +1,4 @@
---- chrome/browser/ui/accelerator_table.cc.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/ui/accelerator_table.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/accelerator_table.cc
 @@ -232,7 +232,7 @@ constexpr AcceleratorMapping kChromeOSAcceleratorMap[]
  };
@@ -36,7 +36,7 @@
  constexpr AcceleratorMapping kLinuxAcceleratorMap[] = {
      {ui::VKEY_BROWSER_FAVORITES, ui::EF_NONE, IDC_SHOW_BOOKMARK_BAR},
  };
-@@ -393,16 +393,16 @@ std::vector<AcceleratorMapping> GetAcceleratorList() {
+@@ -385,16 +385,16 @@ std::vector<AcceleratorMapping> GetAcceleratorList() {
  #if BUILDFLAG(IS_CHROMEOS)
          kChromeOSAcceleratorMap,
  #endif

@@ -1,4 +1,4 @@
-TIMESTAMP = 1795908089
+TIMESTAMP = 1797677900
 SHA256 (swift/swift6-bootstrap-6.4.2-x86_64-unknown-freebsd.tar.xz) = d6f6dcdc1c50bea53d86c4ee3e3560be144a7ad5df75a06f0bd4233dc239e399
 SIZE (swift/swift6-bootstrap-6.4.2-x86_64-unknown-freebsd.tar.xz) = 796434972
 SHA256 (swift/swift6-bootstrap-6.4.3-x86_64-unknown-freebsd.tar.xz) = 59bb9ddad818571073107250cae91937226fdb1aaea547bc68abe1a2c38596f6
@@ -99,6 +99,10 @@ SHA256 (swift/WebAssembly-wasi-libc-wasi-sdk-34_GH0.tar.gz) = 21bc47f96cf0eb535e
 SIZE (swift/WebAssembly-wasi-libc-wasi-sdk-34_GH0.tar.gz) = 2675372
 SHA256 (swift/swiftwasm-WasmKit-0.4.1_GH0.tar.gz) = d2475136021b661c8a973e6f962dd1ecc33361e25fbfefd8459c0448936f0d47
 SIZE (swift/swiftwasm-WasmKit-0.4.1_GH0.tar.gz) = 1054983
+SHA256 (swift/a37eeb617695310da8cfd330c3af3eb413914d3b.patch) = 7aa01820d6156457e145d04d40a8bd23940a0925b233d3eec2ce64216ee9faf2
+SIZE (swift/a37eeb617695310da8cfd330c3af3eb413914d3b.patch) = 2334
+SHA256 (swift/493f3fe6f5f6fe80b2a27be08536c55610512ec2.patch) = 07fe770449ca58b90f95e6ced32743833cb781c978ad55b0cbde7f35f397e1e2
+SIZE (swift/493f3fe6f5f6fe80b2a27be08536c55610512ec2.patch) = 2978
 SHA256 (swift/swift6-bootstrap-6.4.2-powerpc64le-unknown-freebsd14.tar.xz) = d7b1dba8d52e79021d8435a0a535e0de7899de2095e022d059ae31f93302f940
 SIZE (swift/swift6-bootstrap-6.4.2-powerpc64le-unknown-freebsd14.tar.xz) = 744999408
 SHA256 (swift/swift6-bootstrap-6.4.2-powerpc64le-unknown-freebsd16.tar.xz) = 4b8033adc5d59cef0deba3380247e3a25da30dd579174fb0f65cdecf0a43a198

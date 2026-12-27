@@ -13,11 +13,10 @@ WWW=		https://metacpan.org/release/Moose-Autobox
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-autobox>=2.23:devel/p5-autobox \
-		p5-Moose>=0.42:devel/p5-Moose \
-		p5-Syntax-Keyword-Junction>=0:devel/p5-Syntax-Keyword-Junction
-TEST_DEPENDS=	p5-Test-Exception>=0.21:devel/p5-Test-Exception
+BUILD_RUN_DEPENDS=	p5-autobox>=2.23:devel/p5-autobox \
+			p5-Moose>=0.42:devel/p5-Moose \
+			p5-Syntax-Keyword-Junction>=0:devel/p5-Syntax-Keyword-Junction
+TEST_DEPENDS=		p5-Test-Exception>=0.21:devel/p5-Test-Exception
 
 USES=		perl5
 USE_PERL5=	configure

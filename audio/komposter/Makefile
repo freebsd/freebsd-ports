@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Lightweight music composing system
 WWW=		https://github.com/electronoora/komposter
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 LIB_DEPENDS=	libfreetype.so:print/freetype2
 

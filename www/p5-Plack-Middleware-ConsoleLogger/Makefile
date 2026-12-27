@@ -11,10 +11,8 @@ WWW=		https://metacpan.org/release/Plack-Middleware-ConsoleLogger
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-Plack>=0.99:www/p5-Plack \
-	p5-JavaScript-Value-Escape>0:lang/p5-JavaScript-Value-Escape
+BUILD_RUN_DEPENDS=	p5-JavaScript-Value-Escape>0:lang/p5-JavaScript-Value-Escape \
+			p5-Plack>=0.99:www/p5-Plack
 
 USES=		perl5
 USE_PERL5=	modbuildtiny

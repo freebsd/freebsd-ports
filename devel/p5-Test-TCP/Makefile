@@ -12,8 +12,7 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Test-SharedFork>=0.19:devel/p5-Test-SharedFork
+BUILD_RUN_DEPENDS=	p5-Test-SharedFork>=0.19:devel/p5-Test-SharedFork
 
 USES=		perl5
 USE_PERL5=	configure

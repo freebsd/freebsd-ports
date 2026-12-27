@@ -1,12 +1,12 @@
 PORTNAME=	hyprlauncher
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.1.7
-PORTREVISION=	6
+DISTVERSION=	0.1.8
 CATEGORIES=	x11 wayland
 
 MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Multipurpose and versatile launcher / picker for Hyprland
-WWW=		https://wiki.hypr.land/Hypr-Ecosystem/hyprlauncher/
+WWW=		https://wiki.hypr.land/hypr-ecosystem/user/hyprlauncher/ \
+		https://github.com/hyprwm/hyprlauncher
 
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
@@ -19,24 +19,27 @@ LIB_DEPENDS=	libhyprlang.so:devel/hyprlang \
 		libhyprgraphics.so:graphics/hyprgraphics \
 		libdrm.so:graphics/libdrm \
 		libqalculate.so:math/libqalculate \
+		libharfbuzz.so:print/harfbuzz \
 		libxkbcommon.so:x11/libxkbcommon \
 		libfontconfig.so:x11-fonts/fontconfig \
 		libaquamarine.so:x11-toolkits/aquamarine \
 		libhyprtoolkit.so:x11-toolkits/hyprtoolkit
 RUN_DEPENDS=	wl-copy:x11/wl-clipboard
 
-USES=		cmake pkgconfig xorg
+USES=		cmake gettext-runtime gl gnome pkgconfig xorg
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	hyprwm
 
 USE_XORG=	pixman
+USE_GL=		glesv2
+USE_GNOME=	cairo glib20 pango
 
 LDFLAGS+=	-pthread
 
 PLIST_FILES=	bin/${PORTNAME}
 
-# XXX Drop after FreeBSD 14.* EOL around 2028-11-30
+# XXX Drop after FreeBSD 14.4 EOL around 2026-12-31
 # https://cgit.freebsd.org/src/commit/?id=3965de642c29
 .if !exists(/usr/include/sys/inotify.h)
 LIB_DEPENDS+=	libinotify.so:devel/libinotify

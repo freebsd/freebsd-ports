@@ -211,6 +211,7 @@
     SUBDIR += gwhich
     SUBDIR += hashcards
     SUBDIR += hashdb
+    SUBDIR += hax
     SUBDIR += hello
     SUBDIR += help2man
     SUBDIR += hermes-agent
@@ -665,6 +666,7 @@
     SUBDIR += py-pyEDFlib
     SUBDIR += py-pyct
     SUBDIR += py-pyfiglet
+    SUBDIR += py-pyfive
     SUBDIR += py-pygtrie
     SUBDIR += py-pykml
     SUBDIR += py-pymatreader

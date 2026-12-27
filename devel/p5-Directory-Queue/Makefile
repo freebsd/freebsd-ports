@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/Directory-Queue
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-No-Worries>=1.4:devel/p5-No-Worries
+BUILD_RUN_DEPENDS=	p5-No-Worries>=1.4:devel/p5-No-Worries
 
 USES=		perl5
 USE_PERL5=	configure

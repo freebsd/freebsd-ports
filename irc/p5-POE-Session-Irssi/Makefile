@@ -13,20 +13,17 @@ WWW=		https://metacpan.org/release/POE-Session-Irssi
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	p5-POE>=1.003:devel/p5-POE \
-		p5-Sub-Uplevel>0:devel/p5-Sub-Uplevel \
-		p5-POE-Loop-Glib>=0.036:devel/p5-POE-Loop-Glib
-RUN_DEPENDS=	p5-POE>=1.003:devel/p5-POE \
-		p5-Sub-Uplevel>0:devel/p5-Sub-Uplevel \
-		p5-POE-Loop-Glib>=0.036:devel/p5-POE-Loop-Glib \
-		irssi:irc/irssi
+BUILD_RUN_DEPENDS=	p5-POE-Loop-Glib>=0.036:devel/p5-POE-Loop-Glib \
+			p5-POE>=1.003:devel/p5-POE \
+			p5-Sub-Uplevel>0:devel/p5-Sub-Uplevel
+RUN_DEPENDS=		irssi:irc/irssi
 
-PLIST_SUB=	EXAMPLESDIR="share/examples/${PORTNAME}"
+PLIST_SUB=		EXAMPLESDIR="share/examples/${PORTNAME}"
 CONFIGURE_ARGS+=	INSTALLDIRS=site
-USES=		perl5 shebangfix
-SHEBANG_FILES=	samples/clean-backlog.pl
-USE_PERL5=	configure
-NO_ARCH=	yes
+USES=			perl5 shebangfix
+SHEBANG_FILES=		samples/clean-backlog.pl
+USE_PERL5=		configure
+NO_ARCH=		yes
 
 OPTIONS_DEFINE=	EXAMPLES
 

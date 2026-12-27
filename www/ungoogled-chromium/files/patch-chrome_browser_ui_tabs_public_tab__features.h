@@ -1,4 +1,4 @@
---- chrome/browser/ui/tabs/public/tab_features.h.orig	2026-12-09 13:05:11 UTC
+--- chrome/browser/ui/tabs/public/tab_features.h.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/ui/tabs/public/tab_features.h
 @@ -329,13 +329,13 @@ class MetricsServicesWebContentsObserver;
  
@@ -16,7 +16,7 @@
  namespace wallet {
  class ChromeWalletablePassClient;
  }  // namespace wallet
-@@ -830,7 +830,7 @@ class TabFeatures {
+@@ -743,7 +743,7 @@ class TabFeatures {
        page_context_eligibility_helper_;
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -25,7 +25,7 @@
    std::unique_ptr<wallet::ChromeWalletablePassClient> walletable_pass_client_;
  #endif
  
-@@ -841,13 +841,13 @@ class TabFeatures {
+@@ -754,13 +754,13 @@ class TabFeatures {
    std::unique_ptr<contextual_tasks::SearchJourneyTabFeature>
        search_journey_tab_feature_;
  

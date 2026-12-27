@@ -11,10 +11,9 @@ WWW=		https://metacpan.org/release/PDF-Create
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	p5-File-ShareDir-Install>=0:devel/p5-File-ShareDir-Install \
-		${RUN_DEPENDS}
-RUN_DEPENDS=	p5-File-Share>=0.25:devel/p5-File-Share \
-		p5-JSON>=0:converters/p5-JSON
+BUILD_RUN_DEPENDS=	p5-File-Share>=0.25:devel/p5-File-Share \
+			p5-JSON>=0:converters/p5-JSON
+BUILD_DEPENDS=		p5-File-ShareDir-Install>=0:devel/p5-File-ShareDir-Install
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,4 +1,4 @@
---- gpu/config/gpu_finch_features.cc.orig	2026-11-30 23:13:45 UTC
+--- gpu/config/gpu_finch_features.cc.orig	2026-12-02 00:03:02 UTC
 +++ gpu/config/gpu_finch_features.cc
 @@ -199,7 +199,7 @@ BASE_FEATURE(kRemoveGPULegacyIPC, base::FEATURE_DISABL
  // of associating with an unused IPC::Channel.
@@ -9,7 +9,7 @@
  // Feature flag to control whether SharedImageStub sequence uses high priority
  // on ChromeOS and Linux. Enabled by default.
  BASE_FEATURE(kSharedImageStubHighPriority, base::FEATURE_DISABLED_BY_DEFAULT);
-@@ -522,7 +522,7 @@ const base::FeatureParam<int> kGPUDriverBugListTestGro
+@@ -519,7 +519,7 @@ const base::FeatureParam<int> kGPUDriverBugListTestGro
  const base::FeatureParam<int> kGPUDriverBugListTestGroupId{
      &kGPUDriverBugListTestGroup, "test_group", 0};
  

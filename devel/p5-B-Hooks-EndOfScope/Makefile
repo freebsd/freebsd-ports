@@ -12,10 +12,9 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENCE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Module-Implementation>=0.05:devel/p5-Module-Implementation \
-		p5-Sub-Exporter-Progressive>=0.001006:devel/p5-Sub-Exporter-Progressive \
-		p5-Variable-Magic>=0.48:devel/p5-Variable-Magic
+BUILD_RUN_DEPENDS=	p5-Module-Implementation>=0.05:devel/p5-Module-Implementation \
+			p5-Sub-Exporter-Progressive>=0.001006:devel/p5-Sub-Exporter-Progressive \
+			p5-Variable-Magic>=0.48:devel/p5-Variable-Magic
 
 USES=		perl5
 USE_PERL5=	configure

@@ -10,11 +10,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for serialize Path::Class objects as file:// URI
 WWW=		https://metacpan.org/release/Path-Class-URI
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-Path-Class>0:devel/p5-Path-Class \
-	p5-URI>0:net/p5-URI \
-	p5-Exporter-Lite>0:devel/p5-Exporter-Lite
+BUILD_RUN_DEPENDS=	p5-Exporter-Lite>0:devel/p5-Exporter-Lite \
+			p5-Path-Class>0:devel/p5-Path-Class \
+			p5-URI>0:net/p5-URI
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,6 +1,5 @@
 PORTNAME=	ffmpeg
-DISTVERSION=	9.0.2
-PORTREVISION=	5
+DISTVERSION=	9.1
 PORTEPOCH=	1
 CATEGORIES=	multimedia audio net
 MASTER_SITES=	https://ffmpeg.org/releases/
@@ -66,6 +65,7 @@ CONFIGURE_ARGS=	--prefix="${PREFIX}" \
 		--docdir="${DOCSDIR}" \
 		--pkgconfigdir="${PREFIX}/libdata/pkgconfig" \
 		--disable-static \
+		--disable-libastcenc \
 		--disable-mbedtls \
 		--enable-shared \
 		--enable-pic \
@@ -74,11 +74,11 @@ CONFIGURE_ARGS=	--prefix="${PREFIX}" \
 		--cxx="${CXX}"
 
 OPTIONS_DEFINE=	ALSA AMR_NB AMR_WB AOM ARIBB24 ASM ASS BS2B CACA CDIO CODEC2 \
-		DAV1D DC1394 DEBUG DOCS DRM DVD FDK_AAC FLITE FONTCONFIG \
+		CURL DAV1D DC1394 DEBUG DOCS DRM DVD FDK_AAC FLITE FONTCONFIG \
 		FREETYPE FREI0R FRIBIDI GME GSM HARFBUZZ ICONV ILBC \
 		JACK JXL KVAZAAR LADSPA LAME LCMS2 LIBBLURAY \
 		LIBPLACEBO LIBRSVG2 LIBXML2 LTO LV2 MODPLUG MYSOFA NETWORK \
-		NVENC OPENAL OPENCL OPENGL OPENH264 OPENJPEG OPENMPT \
+		NVENC OPENAL OPENCL OPENH264 OPENJPEG OPENMPT \
 		OPTIMIZED_CFLAGS OPUS POCKETSPHINX PULSEAUDIO RAV1E RABBITMQ \
 		RIST RTCPU RUBBERBAND SDL SMB SNAPPY SNDIO SOXR SPEEX \
 		SRT SSH SVTAV1 TENSORFLOW TESSERACT THEORA \
@@ -90,7 +90,7 @@ OPTIONS_DEFINE=	ALSA AMR_NB AMR_WB AOM ARIBB24 ASM ASS BS2B CACA CDIO CODEC2 \
 COMMENT+=	(without x11)
 
 OPTIONS_EXCLUDE=	CACA DRM JACK JXL LADSPA LIBPLACEBO LIBRSVG2 \
-			LV2 MFX NVENC OPENAL OPENGL PULSEAUDIO SDL TESSERACT \
+			LV2 MFX NVENC OPENAL PULSEAUDIO SDL TESSERACT \
 			V4L VAAPI VAPOURSYNTH VDPAU VIDSTAB VPL XCB XVIDEO \
 			ZMQ ZVBI
 .endif
@@ -105,8 +105,8 @@ OPTIONS_RADIO_SSL=	GNUTLS OPENSSL
 OPTIONS_GROUP=	LICENSE
 OPTIONS_GROUP_LICENSE=	GPL3 NONFREE
 
-OPTIONS_DEFAULT=	AOM ASM ASS DAV1D DVD GMP GNUTLS HARFBUZZ ICONV LAME \
-			LCMS2 LIBBLURAY LIBXML2 NETWORK OPTIMIZED_CFLAGS \
+OPTIONS_DEFAULT=	AOM ASM ASS CURL DAV1D DVD GMP GNUTLS HARFBUZZ ICONV \
+			LAME LCMS2 LIBBLURAY LIBXML2 NETWORK OPTIMIZED_CFLAGS \
 			OPUS RTCPU SRT SVTAV1 VORBIS VPX WEBP X264 X265
 OPTIONS_DEFAULT_aarch64=LTO
 OPTIONS_DEFAULT_amd64=	LTO
@@ -128,7 +128,7 @@ DAV1D_DESC=	AV1 video decoding via libdav1d
 DC1394_DESC=	IIDC-1394 grabbing using libdc1394
 DRM_DESC=	KMS grabbing using libdrm
 DVD_DESC=	Support for DVD
-FDK_AAC_DESC=	AAC audio encoding via Fraunhofer FDK
+FDK_AAC_DESC=	AAC LC/HE/HE-AACv2/xHE-AAC audio encoding via Fraunhofer FDK
 FLITE_DESC=	Voice synthesis support via libflite
 GME_DESC=	Game Music Emu demuxer
 GPL3_DESC=	Allow (L)GPL version 3 code(cs)
@@ -173,6 +173,7 @@ ZVBI_DESC=	Teletext support via libzvbi
 ###
 ### Not ported libraries / options
 ###
+###  --enable-libastcenc	enable ASTC image encoding/decoding astc-encoder
 ###  --enable-libiec61883	enable iec61883 via libiec61883
 ###  --enable-liblc3		enable LC3 de/encoding via liblc3
 ###  --enable-liblcevc-dec	enable LCEVC decoding via liblcevc-dec
@@ -246,6 +247,12 @@ CDIO_CONFIGURE_ENABLE=	libcdio
 CODEC2_LIB_DEPENDS=	libcodec2.so:audio/codec2
 CODEC2_CONFIGURE_ENABLE=	libcodec2
 
+# HTTP(S) protocol support via libcurl
+CURL_LIB_DEPENDS=	libcurl.so:ftp/curl
+CURL_CONFIGURE_ENABLE=	libcurl
+CURL_EXTRA_PATCHES=	${PATCHDIR}/extra-patch-curl-default
+CURL_IMPLIES=		NETWORK
+
 # AV1 decoder
 DAV1D_LIB_DEPENDS=	libdav1d.so:multimedia/dav1d
 DAV1D_CONFIGURE_ENABLE=	libdav1d
@@ -275,7 +282,7 @@ DVD_CONFIGURE_ENABLE=	libdvdnav \
 
 # Fraunhofer FDK AAC codec
 FDK_AAC_LIB_DEPENDS=	libfdk-aac.so:audio/fdk-aac
-FDK_AAC_CONFIGURE_ENABLE=	libfdk-aac
+FDK_AAC_CONFIGURE_ENABLE=	libfdk-aac libfdk-xhe-aac
 FDK_AAC_IMPLIES=	NONFREE
 
 # Speech synthesis via (lib)flite
@@ -418,11 +425,6 @@ OPENAL_CONFIGURE_ENABLE=	openal
 OPENCL_BUILD_DEPENDS=	${LOCALBASE}/include/CL/opencl.h:devel/opencl
 OPENCL_LIB_DEPENDS=	libOpenCL.so:devel/ocl-icd
 OPENCL_CONFIGURE_ENABLE=	opencl
-
-# OpenGL rendering
-OPENGL_USES=		gl
-OPENGL_USE=		GL=gl
-OPENGL_CONFIGURE_ENABLE=	opengl
 
 # H.264 encoding via OpenH264
 OPENH264_LIB_DEPENDS=	libopenh264.so:multimedia/openh264
@@ -586,7 +588,8 @@ VPX_LIB_DEPENDS=	libvpx.so:multimedia/libvpx
 VPX_CONFIGURE_ENABLE=	libvpx
 
 # Vulkan
-VULKAN_BUILD_DEPENDS=	vulkan-headers>0:graphics/vulkan-headers
+VULKAN_BUILD_DEPENDS=	vulkan-headers>0:graphics/vulkan-headers \
+			spirv-headers>0:graphics/spirv-headers
 VULKAN_LIB_DEPENDS=	libvulkan.so:graphics/vulkan-loader
 VULKAN_CONFIGURE_ENABLE=	vulkan
 
@@ -609,7 +612,7 @@ X265_CONFIGURE_ENABLE=	libx265
 # X11 grabbing using XCB
 XCB_USES=		xorg
 XCB_USE=		XORG=xcb,x11,xext,xv
-XCB_CONFIGURE_ENABLE=	libxcb libxcb-shape libxcb-shm libxcb-xfixes xlib
+XCB_CONFIGURE_ENABLE=	libxcb libxcb-shape libxcb-shm libxcb-xfixes
 
 # XviD support
 XVID_LIB_DEPENDS=	libxvidcore.so:multimedia/xvid
@@ -651,7 +654,7 @@ LICENSE_TEXT_NONFREE=	enabling OpenSSL or fdk-aac restricts redistribution
 LICENSE_PERMS_NONFREE=	auto-accept
 .endif
 
-.if !${PORT_OPTIONS:MVDPAU} || !${PORT_OPTIONS:MXCB} || !${PORT_OPTIONS:MXVIDEO}
+.if !${PORT_OPTIONS:MVDPAU} && !${PORT_OPTIONS:MXCB} && !${PORT_OPTIONS:MXVIDEO}
 CONFIGURE_ARGS+=	--disable-xlib
 .endif
 

@@ -1,6 +1,6 @@
 PORTNAME=	ghdl
 DISTVERSIONPREFIX=	v
-DISTVERSION=	6.0.0
+DISTVERSION=	6.1.0
 CATEGORIES=	cad
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -48,6 +48,8 @@ post-install-LLVM-on:
 
 do-test:
 	@cd ${WRKSRC}/testsuite && \
-		${SETENV} ${MAKE_ENV} GHDL=${STAGEDIR}${PREFIX}/bin/ghdl ${SH} testsuite.sh
+		${SETENV} ${MAKE_ENV} GHDL=${STAGEDIR}${PREFIX}/bin/ghdl ${LOCALBASE}/bin/bash testsuite.sh ghdlversion ghdlhelp sanity gna vests synth vpi vhpi
+
+# tests as of 6.1.0: 1883 tests, 0 failed, 0 errored, 0 skipped (pyunit suite excluded)
 
 .include <bsd.port.mk>

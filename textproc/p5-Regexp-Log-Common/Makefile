@@ -10,8 +10,7 @@ WWW=		https://metacpan.org/release/Regexp-Log-Common
 
 LICENSE=	ART20
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Regexp-Log>=0:textproc/p5-Regexp-Log
+BUILD_RUN_DEPENDS=	p5-Regexp-Log>=0:textproc/p5-Regexp-Log
 
 USES=		perl5
 USE_PERL5=	configure

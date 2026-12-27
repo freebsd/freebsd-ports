@@ -1,6 +1,6 @@
 PORTNAME=	elevenlabs-cli
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.16.1
+DISTVERSION=	1.21.0
 CATEGORIES=	audio
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -9,6 +9,9 @@ WWW=		https://github.com/elevenlabs/cli
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+NOT_FOR_ARCHS=	i386
+NOT_FOR_ARCHS_REASON=	rustc runs out of memory
 
 # The keyring crate's "vendored" feature makes libdbus-sys build a bundled
 # copy of D-Bus; files/patch-Cargo.toml drops it so the system library is

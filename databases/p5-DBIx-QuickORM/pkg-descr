@@ -1,0 +1,4 @@
+Quickly get a usable ORM that scans the database for everything it needs. Start
+operating on rows, using transactions, and making complicated queries right
+away. Minimal at first, but easy to extend and configure for more complex
+codebases.

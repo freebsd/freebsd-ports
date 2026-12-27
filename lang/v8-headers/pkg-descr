@@ -1,0 +1,6 @@
+The public C++ headers of V8, Google's open source JavaScript and WebAssembly
+engine, shared by the flavors of lang/v8.
+
+Each flavor of lang/v8 installs its own v8-gn.h, recording its build
+configuration, which consumers find through the v8.pc or v8_uncapped.pc
+pkg-config files.

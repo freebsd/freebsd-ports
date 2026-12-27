@@ -1,5 +1,8 @@
 sbin/mtr
 sbin/mtr-packet
+%%X11%%share/applications/mtr.desktop
 share/bash-completion/completions/mtr
+%%X11%%share/icons/hicolor/48x48/apps/mtr.png
 share/man/man8/mtr-packet.8.gz
 share/man/man8/mtr.8.gz
+%%X11%%share/metainfo/mtr.metainfo.xml

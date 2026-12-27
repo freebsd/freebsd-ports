@@ -1,7 +1,6 @@
 PORTNAME=	dssp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.5.8
-PORTREVISION=	1
+DISTVERSION=	4.6.1
 CATEGORIES=	science
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -27,6 +26,6 @@ CMAKE_ON=	BUILD_SHARED_LIBS
 CMAKE_OFF=	BUILD_TESTING
 CMAKE_TESTING_ON=	BUILD_TESTING
 
-# tests as of 4.4.11: 100% tests passed, 0 tests failed out of 1
+# tests as of 4.6.1: 100% tests passed, 0 tests failed out of 1
 
 .include <bsd.port.mk>

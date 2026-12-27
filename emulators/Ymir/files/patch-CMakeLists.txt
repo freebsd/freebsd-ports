@@ -1,0 +1,11 @@
+--- CMakeLists.txt.orig	2026-12-14 18:11:20 UTC
++++ CMakeLists.txt
+@@ -10,7 +10,7 @@ endif ()
+ # is available to determine whether to make SPIR-V compilation required or optional.
+ # Vulkan support is excluded from macOS as the system doesn't support it natively.
+ # Metal is the preferred backend on that platform.
+-if (NOT APPLE)
++if (NOT APPLE AND NOT CMAKE_SYSTEM_NAME MATCHES FreeBSD)
+     find_package(Vulkan COMPONENTS SPIRV-Tools)
+ endif ()
+ 

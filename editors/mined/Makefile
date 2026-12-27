@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Text mode editor with Unicode support
 WWW=		https://mined.github.io/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 BUILD_DEPENDS=	${NONEXISTENT}:textproc/UCD:fetch
 

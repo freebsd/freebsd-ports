@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Deliver mail into ezmlm archives
 WWW=		https://metacpan.org/release/Email-LocalDelivery-Ezmlm
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Email-LocalDelivery>=0:mail/p5-Email-LocalDelivery \
-		p5-Email-FolderType>=0:mail/p5-Email-FolderType
+BUILD_RUN_DEPENDS=	p5-Email-FolderType>=0:mail/p5-Email-FolderType \
+			p5-Email-LocalDelivery>=0:mail/p5-Email-LocalDelivery
 
 USES=		perl5
 USE_PERL5=	configure

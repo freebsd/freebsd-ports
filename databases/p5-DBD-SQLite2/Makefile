@@ -11,8 +11,7 @@ WWW=		https://www.sqlite.org/
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DBI>=1.625:databases/p5-DBI
+BUILD_RUN_DEPENDS=	p5-DBI>=1.625:databases/p5-DBI
 
 USES=		cpe perl5
 USE_PERL5=	configure

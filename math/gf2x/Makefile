@@ -6,10 +6,10 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Library for multiplying polynomials over the binary field
 WWW=		https://gitlab.inria.fr/gf2x/gf2x
 
-LICENSE=		GPLv3 LGPL21
+LICENSE=		GPL-3.0-only LGPL-2.1-only
 LICENSE_COMB=		dual
-LICENSE_FILE_LGPL21=	${WRKSRC}/COPYING.LIB
-LICENSE_FILE_GPLv3=	${WRKSRC}/COPYING
+LICENSE_FILE_LGPL-2.1-only=	${WRKSRC}/COPYING.LIB
+LICENSE_FILE_GPL-3.0-only=	${WRKSRC}/COPYING
 
 USES=		autoreconf libtool
 USE_GITLAB=	yes

@@ -1,0 +1,4 @@
+pymadness provides Python bindings for MADNESS, the Multiresolution
+Adaptive Numerical Environment for Scientific Simulation. It exposes
+Function<T,NDIM> (1D-6D), integral operators, and derivatives to Python,
+allowing PDE and eigenvalue problems to be solved interactively.

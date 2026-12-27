@@ -9,13 +9,11 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Interface to the Starlink AST library
 WWW=		https://metacpan.org/release/Starlink-AST
 
-LICENSE=	GPLv2 GPLv3
-LICENSE_COMB=	dual
+LICENSE=	GPL-2.0-or-later
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Astro-FITS-CFITSIO>=0:astro/p5-Astro-FITS-CFITSIO \
-		p5-Astro-FITS-Header>=0:astro/p5-Astro-FITS-Header
-TEST_DEPENDS=	p5-Test-Number-Delta>=0:devel/p5-Test-Number-Delta
+BUILD_RUN_DEPENDS=	p5-Astro-FITS-CFITSIO>=0:astro/p5-Astro-FITS-CFITSIO \
+			p5-Astro-FITS-Header>=0:astro/p5-Astro-FITS-Header
+TEST_DEPENDS=		p5-Test-Number-Delta>=0:devel/p5-Test-Number-Delta
 
 USES=		perl5
 USE_PERL5=	modbuild

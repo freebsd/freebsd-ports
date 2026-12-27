@@ -1,10 +1,6 @@
-Move SignalMap() unchanged into bin/process_signal_map.h (series 0016)
-so the Linux code can use it on FreeBSD (series 0017). The header is
-files/process_signal_map.h. No change on macOS.
-FreeBSD-specific, not submitted upstream yet.
---- runtime/bin/process_macos.cc.orig	2026-09-29 08:00:52 UTC
+--- runtime/bin/process_macos.cc.orig	2026-12-08 08:01:08 UTC
 +++ runtime/bin/process_macos.cc
-@@ -24,6 +24,7 @@
+@@ -23,6 +23,7 @@
  #include "bin/fdutils.h"
  #include "bin/lockers.h"
  #include "bin/namespace.h"
@@ -12,7 +8,7 @@ FreeBSD-specific, not submitted upstream yet.
  #include "bin/thread.h"
  #include "platform/syslog.h"
  
-@@ -918,70 +919,6 @@ int Process::Exec(Namespace* namespc,
+@@ -632,70 +633,6 @@ int Process::Exec(Namespace* namespc,
    Utils::StrError(errno, errmsg, errmsg_len);
    return -1;
  #endif

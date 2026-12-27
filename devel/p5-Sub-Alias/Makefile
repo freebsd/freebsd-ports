@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Sub-Alias
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Keyword-Declare>=0:devel/p5-Keyword-Declare
+BUILD_RUN_DEPENDS=	p5-Keyword-Declare>=0:devel/p5-Keyword-Declare
 
 USES=		perl5
 USE_PERL5=	modbuildtiny

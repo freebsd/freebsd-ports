@@ -1,9 +1,9 @@
-bin/bibtexconv
-bin/bibtexconv-odt
-bin/ietf2bibtex
-share/bash-completion/completions/bibtexconv
-share/bash-completion/completions/bibtexconv-odt
-share/bash-completion/completions/ietf2bibtex
+%%BIBTEXCONV%%bin/bibtexconv
+%%BIBTEXCONV_ODT%%bin/bibtexconv-odt
+%%IETF2BIBTEX%%bin/ietf2bibtex
+%%BIBTEXCONV%%share/bash-completion/completions/bibtexconv
+%%BIBTEXCONV_ODT%%share/bash-completion/completions/bibtexconv-odt
+%%IETF2BIBTEX%%share/bash-completion/completions/ietf2bibtex
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/ExampleReferences.bib
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/Images/ListItem-Collapsed.dia
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/Images/ListItem-Collapsed.svg
@@ -23,6 +23,6 @@ share/bash-completion/completions/ietf2bibtex
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/web-example2.export
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/web-rserpool.export
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/yaml-example.export
-share/man/man1/bibtexconv-odt.1.gz
-share/man/man1/bibtexconv.1.gz
-share/man/man1/ietf2bibtex.1.gz
+%%BIBTEXCONV_ODT%%share/man/man1/bibtexconv-odt.1.gz
+%%BIBTEXCONV%%share/man/man1/bibtexconv.1.gz
+%%IETF2BIBTEX%%share/man/man1/ietf2bibtex.1.gz

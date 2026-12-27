@@ -13,8 +13,7 @@ WWW=		https://metacpan.org/release/Module-Starter-PBP
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Module-Starter>=0:devel/p5-Module-Starter
+BUILD_RUN_DEPENDS=	p5-Module-Starter>=0:devel/p5-Module-Starter
 
 USES=		perl5
 USE_PERL5=	configure

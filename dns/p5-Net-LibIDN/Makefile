@@ -17,8 +17,8 @@ LIB_DEPENDS=	libidn.so:dns/libidn
 
 USES=		perl5
 USE_PERL5=	configure
-CONFIGURE_ARGS=	--with-libidn=${LOCALBASE}/lib \
-		--with-libidn-inc=${LOCALBASE}/include
+CONFIGURE_ARGS=	--with-libidn-inc=${LOCALBASE}/include \
+		--with-libidn=${LOCALBASE}/lib
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/${SITE_ARCH_REL}/auto/Net/LibIDN/LibIDN.so

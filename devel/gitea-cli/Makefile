@@ -1,9 +1,8 @@
 PORTNAME=	gitea-cli
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.1.0
-PORTREVISION=	1
+DISTVERSION=	2.3.0
 CATEGORIES=	devel
-MASTER_SITES=	https://gitea.com/gitea/cli/archive/:src
+MASTER_SITES=	https://gitea.com/api/v1/repos/gitea/cli/archive/:src
 DISTFILES=	${DISTVERSIONFULL}.tar.gz:src
 
 MAINTAINER=	douglas@douglasthrift.net

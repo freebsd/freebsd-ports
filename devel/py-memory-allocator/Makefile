@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Allocate memory easily with cython
 WWW=		https://github.com/sagemath/memory_allocator
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 USES=		meson pkgconfig python
 USE_PYTHON=	cython

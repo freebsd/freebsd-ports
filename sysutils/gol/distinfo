@@ -1,5 +1,5 @@
-TIMESTAMP = 1763156565
-SHA256 (gol-v1.0.35.vendor.tar.gz) = a72e691485c92e1775297ecbb47c29337b275c4a3d7a5b204608c9a28dd4982b
-SIZE (gol-v1.0.35.vendor.tar.gz) = 4082558
-SHA256 (kevincobain2000-gol-v1.0.35_GH0.tar.gz) = 7290bb10db4526274dd8d6fe43a9ae88eda26dff6feaf7148c5dc82935bdedca
-SIZE (kevincobain2000-gol-v1.0.35_GH0.tar.gz) = 157006
+TIMESTAMP = 1797180512
+SHA256 (gol-v1.0.36.vendor.tar.gz) = 6a69ddc8e2039ada0bd9f74b9496be829a7951ee733749653bbcb002f249e1a4
+SIZE (gol-v1.0.36.vendor.tar.gz) = 4083266
+SHA256 (kevincobain2000-gol-v1.0.36_GH0.tar.gz) = 235d28167818a012d03f5cb62c9db4ea7b9a10c74ace29f347015a2e04cd445a
+SIZE (kevincobain2000-gol-v1.0.36_GH0.tar.gz) = 157049

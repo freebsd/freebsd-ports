@@ -12,8 +12,10 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Several programs for working with Rubik's cubes
 WWW=		https://www.sagemath.org/
 
-LICENSE=	BSD2CLAUSE GPLv2
+LICENSE=	BSD-2-Clause GPL-2.0-or-later
 LICENSE_COMB=	multi
+LICENSE_FILE_BSD-2-Clause=	${WRKSRC}/dik/license.txt
+LICENSE_FILE_GPL-2.0-or-later=	${WRKSRC}/reid/license.txt
 
 USES=		dos2unix tar:bz2
 DOS2UNIX_GLOB=	*.c *.cpp *.h *.txt Makefile

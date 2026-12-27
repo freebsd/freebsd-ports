@@ -10200,6 +10200,7 @@
 %%DATADIR%%/footprints/LED_SMD.pretty/LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm.kicad_mod
 %%DATADIR%%/footprints/LED_SMD.pretty/LED_WS2812_PLCC6_5.0x5.0mm_P1.6mm.kicad_mod
 %%DATADIR%%/footprints/LED_SMD.pretty/LED_Wurth_150044M155260.kicad_mod
+%%DATADIR%%/footprints/LED_SMD.pretty/LED_Xinglight_XL-4020RGBC-2812B_4x2mm_P0.85mm.kicad_mod
 %%DATADIR%%/footprints/LED_SMD.pretty/LED_Yuji_5730.kicad_mod
 %%DATADIR%%/footprints/LED_SMD.pretty/LED_miniPLCC_2315.kicad_mod
 %%DATADIR%%/footprints/LED_SMD.pretty/LED_miniPLCC_2315_Handsoldering.kicad_mod
@@ -11035,6 +11036,7 @@
 %%DATADIR%%/footprints/Package_BGA.pretty/Texas_DSBGA-6_0.95x1.488mm_Layout2x3_P0.4mm.kicad_mod
 %%DATADIR%%/footprints/Package_BGA.pretty/Texas_DSBGA-6_0.9x1.4mm_Layout2x3_P0.5mm.kicad_mod
 %%DATADIR%%/footprints/Package_BGA.pretty/Texas_DSBGA-8_0.705x1.468mm_Layout2x4_P0.4mm.kicad_mod
+%%DATADIR%%/footprints/Package_BGA.pretty/Texas_DSBGA-8_0.861x1.6mm_Layout2x4_P0.35mm.kicad_mod
 %%DATADIR%%/footprints/Package_BGA.pretty/Texas_DSBGA-8_0.9x1.9mm_Layout2x4_P0.5mm.kicad_mod
 %%DATADIR%%/footprints/Package_BGA.pretty/Texas_DSBGA-8_1.43x1.41mm_Layout3x3_P0.5mm.kicad_mod
 %%DATADIR%%/footprints/Package_BGA.pretty/Texas_DSBGA-8_1.5195x1.5195mm_Layout3x3_P0.5mm.kicad_mod
@@ -12742,6 +12744,8 @@
 %%DATADIR%%/footprints/Package_SO.pretty/SOIC-5-6_4.4x3.6mm_P1.27mm.kicad_mod
 %%DATADIR%%/footprints/Package_SO.pretty/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm.kicad_mod
 %%DATADIR%%/footprints/Package_SO.pretty/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm_ThermalVias.kicad_mod
+%%DATADIR%%/footprints/Package_SO.pretty/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.05mm.kicad_mod
+%%DATADIR%%/footprints/Package_SO.pretty/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.05mm_ThermalVias.kicad_mod
 %%DATADIR%%/footprints/Package_SO.pretty/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm.kicad_mod
 %%DATADIR%%/footprints/Package_SO.pretty/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias.kicad_mod
 %%DATADIR%%/footprints/Package_SO.pretty/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm.kicad_mod

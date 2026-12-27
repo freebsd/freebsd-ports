@@ -1,0 +1,19 @@
+--- pyproject.toml.orig	2026-12-15 11:32:59 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=77", "setuptools-scm[toml]>=8"]
++requires = ["setuptools>=61", "setuptools-scm[toml]>=8"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -7,8 +7,7 @@ readme = { file = "README.rst", content-type = "text/x
+ dynamic = ["version"]
+ description = "Easy to use fixtures to write regression tests."
+ readme = { file = "README.rst", content-type = "text/x-rst" }
+-license = "MIT"
+-license-files = ["LICENSE"]
++license = { text = "MIT" }
+ authors = [{ name = "ESSS", email = "foss@esss.co" }]
+ maintainers = [{ name = "Bruno Oliveira", email = "bruno@esss.co" }]
+ requires-python = ">=3.11"

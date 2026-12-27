@@ -10,10 +10,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Match molecule by formula
 WWW=		https://metacpan.org/release/Chemistry-FormulaPattern
 
-BUILD_DEPENDS=	p5-Chemistry-Mol>=0:science/p5-Chemistry-Mol \
-		p5-Chemistry-Pattern>=0:science/p5-Chemistry-Pattern
-RUN_DEPENDS=	p5-Chemistry-Mol>=0:science/p5-Chemistry-Mol \
-		p5-Chemistry-Pattern>=0:science/p5-Chemistry-Pattern
+BUILD_RUN_DEPENDS=	p5-Chemistry-Mol>=0:science/p5-Chemistry-Mol \
+			p5-Chemistry-Pattern>=0:science/p5-Chemistry-Pattern
 
 USES=		perl5
 USE_PERL5=	configure

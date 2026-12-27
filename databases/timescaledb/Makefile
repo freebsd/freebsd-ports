@@ -1,5 +1,5 @@
 PORTNAME=	timescaledb
-PORTVERSION=	2.32.2
+PORTVERSION=	2.32.3
 CATEGORIES=	databases
 
 MAINTAINER=	kbowling@FreeBSD.org

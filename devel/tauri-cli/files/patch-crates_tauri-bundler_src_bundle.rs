@@ -1,8 +1,8 @@
 -- Use a generic "unknown" bundle type token for platforms without an official
 -- Tauri bundle type, allowing the bundler to compile on FreeBSD.
---- crates/tauri-bundler/src/bundle.rs.orig	2026-10-09 01:47:29 UTC
+--- crates/tauri-bundler/src/bundle.rs.orig	2026-12-12 20:58:40 UTC
 +++ crates/tauri-bundler/src/bundle.rs
-@@ -91,7 +91,7 @@ fn patch_binary(binary: &PathBuf, package_type: &Packa
+@@ -94,7 +94,7 @@ fn patch_binary(binary: &PathBuf, package_type: &Packa
    let bundle_var_index =
      kmp::index_of(BUNDLE_VAR_TOKEN, &file_data).ok_or(crate::Error::MissingBundleTypeVar)?;
    file_data[bundle_var_index..bundle_var_index + BUNDLE_VAR_TOKEN.len()]

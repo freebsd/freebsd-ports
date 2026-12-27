@@ -1,6 +1,6 @@
 PORTNAME=	ddtrace
 PORTVERSION=	4.13.2
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -28,6 +28,8 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}bytecode>=0.17.0<1:devel/py-bytecode@${PY_FL
 
 USES=		cargo cmake:indirect compiler:c++17-lang python shebangfix
 USE_PYTHON=	autoplist concurrent cython pep517
+
+BROKEN=		build fails with rust 1.100.1
 
 CARGO_BUILD=	no
 CARGO_CARGOLOCK=${WRKSRC}/src/native/Cargo.lock

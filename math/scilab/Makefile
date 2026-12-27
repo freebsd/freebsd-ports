@@ -1,15 +1,16 @@
 PORTNAME=	scilab
 DISTVERSION=	2027.0.0
+PORTREVISION=	1
 CATEGORIES=	math cad java
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Scientific software package for numerical computations
 WWW=		https://www.scilab.org
 
-LICENSE=	GPLv2 BSD3CLAUSE
+LICENSE=	BSD-3-Clause GPL-2.0-only
 LICENSE_COMB=	dual
-LICENSE_FILE_GPLv2=	${WRKSRC}/COPYING
-LICENSE_FILE_BSD3CLAUSE=	${WRKSRC}/COPYING-BSD
+LICENSE_FILE_GPL-2.0-only=	${WRKSRC}/COPYING
+LICENSE_FILE_BSD-3-Clause=	${WRKSRC}/COPYING-BSD
 
 BUILD_DEPENDS=	CppServer>0:net/cppserver \
 		asio>0:net/asio \
@@ -47,7 +48,6 @@ USE_GITLAB=	yes
 NO_SHLIB_REQUIRES_GLOB=	libjava.so libjvm.so libverify.so
 
 CONFLICTS=	javamail-1*	# Difficulties getting along with jakarta-activation
-CONFLICTS_INSTALL=	sundials-7*
 
 WRKSRC_SUBDIR=	${PORTNAME}
 GNU_CONFIGURE=	yes
@@ -244,6 +244,7 @@ post-configure:
 post-stage:
 	${CP} ${WRKSRC}/etc/jvm_options.xml.inst	\
 		${STAGEDIR}${DATADIR}/etc/jvm_options.xml
+	${RM} -rf ${STAGEDIR}${PREFIX}/include/sundials
 
 pre-install:
 	${MKDIR} ${STAGEDIR}${DATADIR}/.atoms

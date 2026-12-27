@@ -1,0 +1,11 @@
+-- Relax the setuptools requirement to match devel/py-setuptools in the ports tree.
+
+--- pyproject.toml.orig
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=77.0.0", "setuptools-scm>=8"]
++requires = ["setuptools>=63.1.0", "setuptools-scm>=8"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]

@@ -1,6 +1,6 @@
 PORTNAME=	dhex
 DISTVERSION=	0.69
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	editors
 MASTER_SITES=	http://www.dettus.net/dhex/ \
 		LOCAL/ehaupt
@@ -10,7 +10,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Ncurses-based hex-editor with diff mode
 WWW=		https://www.dettus.net/dhex/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 USES=		ncurses
 

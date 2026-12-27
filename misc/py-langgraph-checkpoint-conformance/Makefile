@@ -1,5 +1,5 @@
 PORTNAME=	langgraph-checkpoint-conformance
-DISTVERSION=	0.0.2
+DISTVERSION=	0.0.3
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -12,7 +12,7 @@ WWW=		https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint-confor
 LICENSE=	MIT
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatchling>0:devel/py-hatchling@${PY_FLAVOR}
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}langgraph-checkpoint>=2.0.0:misc/py-langgraph-checkpoint@${PY_FLAVOR}
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}langgraph-checkpoint>=4.4.0:misc/py-langgraph-checkpoint@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pytest-asyncio>0:devel/py-pytest-asyncio@${PY_FLAVOR}
 
 USES=		python
@@ -23,6 +23,6 @@ NO_ARCH=	yes
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 TEST_ARGS=	--disable-plugin-autoload -p pytest_asyncio.plugin
 
-# tests as of 0.0.2: 1 passed in 0.48s
+# tests as of 0.0.3: 1 passed in 0.77s
 
 .include <bsd.port.mk>

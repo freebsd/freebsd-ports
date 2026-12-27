@@ -7,7 +7,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	IDE/GUI for the R-project
 WWW=		https://rkward.kde.org/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 BUILD_DEPENDS=	vulkan-headers>0:graphics/vulkan-headers
 LIB_DEPENDS=	libR.so:math/R	\

@@ -20,7 +20,7 @@ USE_PERL5=	configure
 NO_ARCH=	yes
 
 post-patch:
-	# Really old M::I code
+# Really old M::I code
 	${RM} -r ${WRKSRC}/inc
 
 .include <bsd.port.mk>

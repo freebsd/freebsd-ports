@@ -1,5 +1,5 @@
-TIMESTAMP = 1796455795
-SHA256 (go/security_rekor/rekor-v1.6.5/v1.6.5.mod) = 6b28404107fab59431a43b8b3336239936472deec40f6339a2b37241910544a5
-SIZE (go/security_rekor/rekor-v1.6.5/v1.6.5.mod) = 11285
-SHA256 (go/security_rekor/rekor-v1.6.5/v1.6.5.zip) = 6d301bc3e8e83331f3283a04efc90710b53432fca0a876f00985a2463a389f45
-SIZE (go/security_rekor/rekor-v1.6.5/v1.6.5.zip) = 1328377
+TIMESTAMP = 1797593417
+SHA256 (go/security_rekor/rekor-v1.6.6/v1.6.6.mod) = b69a5b53a0476c43524c233a1831cf7f82cb70cf6ea0bdb286c841feb1575f7f
+SIZE (go/security_rekor/rekor-v1.6.6/v1.6.6.mod) = 11288
+SHA256 (go/security_rekor/rekor-v1.6.6/v1.6.6.zip) = ee16b15c651c865678429297ac39d43704459327e4da963813c12456414ae226
+SIZE (go/security_rekor/rekor-v1.6.6/v1.6.6.zip) = 1334348

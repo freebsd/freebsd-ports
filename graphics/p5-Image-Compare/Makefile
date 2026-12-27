@@ -11,13 +11,12 @@ WWW=		https://metacpan.org/release/Image-Compare
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Imager>=0:graphics/p5-Imager \
-		p5-Regexp-Common>=0:textproc/p5-Regexp-Common \
-		p5-libwww>=0:www/p5-libwww
-TEST_DEPENDS=	p5-Test-CheckManifest>=0:devel/p5-Test-CheckManifest \
-		p5-Test-Pod>=1.26:devel/p5-Test-Pod \
-		p5-Test-Pod-Coverage>=1.08:devel/p5-Test-Pod-Coverage
+BUILD_RUN_DEPENDS=	p5-Imager>=0:graphics/p5-Imager \
+			p5-libwww>=0:www/p5-libwww \
+			p5-Regexp-Common>=0:textproc/p5-Regexp-Common
+TEST_DEPENDS=		p5-Test-CheckManifest>=0:devel/p5-Test-CheckManifest \
+			p5-Test-Pod-Coverage>=1.08:devel/p5-Test-Pod-Coverage \
+			p5-Test-Pod>=1.26:devel/p5-Test-Pod
 
 NO_ARCH=	yes
 USES=		perl5

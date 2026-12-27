@@ -1,5 +1,5 @@
 PORTNAME=	libbde
-DISTVERSION=	alpha-20240502
+DISTVERSION=	alpha-20260916
 CATEGORIES=	filesystems devel
 MASTER_SITES=	https://github.com/libyal/libbde/releases/download/${PORTVERSION:E}/ \
 		LOCAL/antoine

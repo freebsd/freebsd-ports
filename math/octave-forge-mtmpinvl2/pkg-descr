@@ -1,0 +1,11 @@
+The octave-forge package is the result of The GNU Octave Repository project,
+which is intended to be a central location for custom scripts, functions and
+extensions for GNU Octave. contains the source for all the functions plus
+build and install scripts.
+
+This is mtmpinvl2.
+
+ Tabular Matrix Problems via Pseudoinverse Estimation (TMPinv) at alpha = 1:
+estimates matrices from row and column totals and known cells (e.g. trade,
+input-output and flow tables) by CLSP, built on mclspl2. Octave implementation
+of rtmpinv 3.1.0 and pytmpinv 5.1.0 at alpha = 1.

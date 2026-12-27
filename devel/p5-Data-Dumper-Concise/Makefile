@@ -12,12 +12,11 @@ WWW=		https://metacpan.org/release/Data-Dumper-Concise
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-OPTIONS_DEFINE=	ARGNAMES
-OPTIONS_DEFAULT=ARGNAMES
-ARGNAMES_DESC=	Enable DwarnN subroutine
+OPTIONS_DEFINE=		ARGNAMES
+OPTIONS_DEFAULT=	ARGNAMES
+ARGNAMES_DESC=		Enable DwarnN subroutine
 
-ARGNAMES_BUILD_DEPENDS=	p5-Devel-ArgNames>=0.03:devel/p5-Devel-ArgNames
-ARGNAMES_RUN_DEPENDS=	p5-Devel-ArgNames>=0.03:devel/p5-Devel-ArgNames
+ARGNAMES_BUILD_RUN_DEPENDS=	p5-Devel-ArgNames>=0.03:devel/p5-Devel-ArgNames
 
 NO_ARCH=	yes
 USES=		perl5

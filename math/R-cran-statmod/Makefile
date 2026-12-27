@@ -1,11 +1,10 @@
 PORTNAME=	statmod
-DISTVERSION=	1.5.2
+DISTVERSION=	1.5.3
 CATEGORIES=	math
 DISTNAME=	${PORTNAME}_${DISTVERSION}
 
 MAINTAINER=	jpbeconne@free.fr
 COMMENT=	Statistical Modeling
-WWW=		https://cran.r-project.org/package=statmod
 
 LICENSE=	GPLv3
 

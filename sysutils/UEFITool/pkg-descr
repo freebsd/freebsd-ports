@@ -1,4 +1,13 @@
-UEFITool is a cross-platform C++/Qt program for parsing,
-extracting and modifying UEFI firmware images.
-It supports parsing of full BIOS images
-starting with the flash descriptor or any binary files containing UEFI volumes.
+UEFITool is a viewer of UEFI firmware images. It parses a whole flash image,
+or any file with UEFI volumes in it, into a tree of regions, volumes, files
+and sections, and verifies the hashes and signatures it finds.
+
+Apart from UEFI volumes and NVRAM stores it reads Intel flash descriptors,
+ME regions and Boot Guard data, AMD PSP directories, coreboot images and
+the firmware of embedded controllers.
+
+Two command-line tools use the same parser and need no GUI:
+- uefiextract dumps the items of an image to files and writes a report
+- uefifind lists the files of an image that contain a hex pattern
+
+Images can't be modified with this version.

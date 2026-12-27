@@ -13,9 +13,8 @@ WWW=		https://metacpan.org/release/SMPETERS/ExtUtils-MakeMaker-Coverage-0.05
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Devel-Cover>=0:devel/p5-Devel-Cover \
-		p5-Object-Accessor>=0:devel/p5-Object-Accessor
+BUILD_RUN_DEPENDS=	p5-Devel-Cover>=0:devel/p5-Devel-Cover \
+			p5-Object-Accessor>=0:devel/p5-Object-Accessor
 
 USES=		perl5
 USE_PERL5=	configure

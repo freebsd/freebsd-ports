@@ -1,6 +1,6 @@
---- hermes_cli/gateway.py.orig	2026-12-02 04:20:31 UTC
+--- hermes_cli/gateway.py.orig	2026-12-13 20:25:58 UTC
 +++ hermes_cli/gateway.py
-@@ -3817,6 +3817,29 @@ def systemd_status(deep: bool = False, system: bool = 
+@@ -3729,6 +3729,29 @@ def systemd_status(deep: bool = False, system: bool = 
  
  
  # =============================================================================
@@ -30,7 +30,7 @@
  # Launchd (macOS)
  # =============================================================================
  
-@@ -4702,6 +4725,8 @@ def _service_backend(*, windows: bool = True) -> str |
+@@ -4620,6 +4643,8 @@ def _service_backend(*, windows: bool = True) -> str |
      predicate order every subcommand routes on. ``windows=False`` never probes ``is_windows()``."""
      if supports_systemd_services():
          return "systemd"
@@ -39,7 +39,7 @@
      if is_macos():
          return "launchd"
      if windows and is_windows():
-@@ -4715,6 +4740,8 @@ def _service_call(backend: str, verb: str, system: boo
+@@ -4633,6 +4658,8 @@ def _service_call(backend: str, verb: str, system: boo
      Each systemd/launchd verb refuses a definition pinning another HERMES_HOME itself."""
      if backend == "windows":
          return getattr(_gw_windows(), verb)()
@@ -48,7 +48,7 @@
      if backend == "launchd":
          return globals()[f"launchd_{verb}"]()
      fn = globals()[f"systemd_{verb}"]
-@@ -4892,6 +4919,8 @@ def _installed_service_kind_for(windows) -> str | None
+@@ -4789,6 +4816,8 @@ def _installed_service_kind_for(windows) -> str | None
      (a thunk so it runs last, like every caller's original ladder), else None."""
      if _systemd_unit_installed():
          return "systemd"

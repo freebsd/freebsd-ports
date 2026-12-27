@@ -9,7 +9,7 @@ COMMENT=	Website access log visualization tool
 WWW=		https://logstalgia.io/ \
 		https://github.com/acaudwell/logstalgia
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	${LOCALBASE}/include/glm/glm.hpp:math/glm

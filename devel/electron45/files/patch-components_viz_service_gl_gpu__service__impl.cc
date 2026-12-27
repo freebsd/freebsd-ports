@@ -1,6 +1,6 @@
---- components/viz/service/gl/gpu_service_impl.cc.orig	2026-10-19 21:50:55 UTC
+--- components/viz/service/gl/gpu_service_impl.cc.orig	2026-12-16 20:37:32 UTC
 +++ components/viz/service/gl/gpu_service_impl.cc
-@@ -506,7 +506,7 @@ void GpuServiceImpl::InitializeWithHostInternal(
+@@ -510,7 +510,7 @@ void GpuServiceImpl::InitializeWithHostInternal(
  
    mojo::Remote<mojom::GpuHost> gpu_host(std::move(pending_gpu_host));
  
@@ -9,7 +9,7 @@
    gpu_extra_info_.is_gmb_nv12_supported = IsGMBNV12Supported();
  #endif
  
-@@ -1300,7 +1300,7 @@ bool GpuServiceImpl::OnBeginFrameDerivedImpl(const Beg
+@@ -1304,7 +1304,7 @@ bool GpuServiceImpl::OnBeginFrameDerivedImpl(const Beg
    return true;
  }
  

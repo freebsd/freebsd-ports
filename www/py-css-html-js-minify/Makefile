@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	StandAlone Async cross-platform Minifier for the Web
 WWW=		https://github.com/juancarlospaco/css-html-js-minify
 
-LICENSE=	GPLv3 LGPL3 MIT
+LICENSE=	GPL-3.0-or-later LGPL-3.0-or-later MIT
 LICENSE_COMB=	dual
 
 #USE_GITHUB=	yes

@@ -12,11 +12,10 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	p5-Module-Build-XSUtil>=0:devel/p5-Module-Build-XSUtil \
-		${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Hash-Util-FieldHash-Compat>=0:devel/p5-Hash-Util-FieldHash-Compat
-TEST_DEPENDS=	p5-Scope-Guard>=0:devel/p5-Scope-Guard \
-		p5-Test-Exception>=0:devel/p5-Test-Exception
+BUILD_RUN_DEPENDS=	p5-Hash-Util-FieldHash-Compat>=0:devel/p5-Hash-Util-FieldHash-Compat
+BUILD_DEPENDS=		p5-Module-Build-XSUtil>=0:devel/p5-Module-Build-XSUtil
+TEST_DEPENDS=		p5-Scope-Guard>=0:devel/p5-Scope-Guard \
+			p5-Test-Exception>=0:devel/p5-Test-Exception
 
 USES=		perl5
 USE_PERL5=	modbuild

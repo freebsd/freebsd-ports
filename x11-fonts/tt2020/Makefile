@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Advanced, hyperrealistic, multilingual typewriter font
 WWW=		https://copypaste.wtf/TT2020/
 
-LICENSE=	OFL11
+LICENSE=	OFL-1.1
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		fonts

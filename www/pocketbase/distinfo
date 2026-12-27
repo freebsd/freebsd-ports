@@ -1,5 +1,5 @@
-TIMESTAMP = 1796983412
-SHA256 (go/www_pocketbase/pocketbase-v0.43.1/v0.43.1.mod) = 54e9b2f8c40c824c10894972f4fe9f3ee6a2f4621605ff3d19c447b2bf1dafac
-SIZE (go/www_pocketbase/pocketbase-v0.43.1/v0.43.1.mod) = 1932
-SHA256 (go/www_pocketbase/pocketbase-v0.43.1/v0.43.1.zip) = a6311383176877baa4f2645b224e80de4effbb858963c7f1ea00ac5f00510bbc
-SIZE (go/www_pocketbase/pocketbase-v0.43.1/v0.43.1.zip) = 4191154
+TIMESTAMP = 1797684473
+SHA256 (go/www_pocketbase/pocketbase-v0.43.3/v0.43.3.mod) = 9e5474305ccc7cb0ea65efe3b0c4669899151830cc71105798d69d6705c7e501
+SIZE (go/www_pocketbase/pocketbase-v0.43.3/v0.43.3.mod) = 1932
+SHA256 (go/www_pocketbase/pocketbase-v0.43.3/v0.43.3.zip) = 23b2089bf321c93180adf9dcb50f3595c1d50605c1308a0a775d2e08b3684e71
+SIZE (go/www_pocketbase/pocketbase-v0.43.3/v0.43.3.zip) = 4192265

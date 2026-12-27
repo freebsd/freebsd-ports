@@ -1,5 +1,5 @@
 PORTNAME=	findiff
-DISTVERSION=	0.16.1
+DISTVERSION=	0.16.3
 CATEGORIES=	math python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -22,5 +22,9 @@ USES=		python
 USE_PYTHON=	pep517 autoplist concurrent
 
 NO_ARCH=	yes
+
+# setuptools in the tree does not support SPDX license strings and is older than required
+post-patch:
+	@${REINPLACE_CMD} -e '/^license = /d' -e '/^license-files = /d' -e 's/"setuptools>=[0-9.]*"/"setuptools"/' ${WRKSRC}/pyproject.toml
 
 .include <bsd.port.mk>

@@ -31,6 +31,11 @@ CXXFLAGS+=	-Wno-error=pass-failed
 CMAKE_ARGS+=	-DVVDEC_ENABLE_LINK_TIME_OPT:BOOL=OFF
 .endif
 
+# attempt to fix build on i386
+.if ${ARCH} == i386
+CMAKE_ARGS+=	-DVVDEC_ENABLE_X86_SIMD:BOOL=OFF
+.endif
+
 # tests as of 3.1.0: 100% tests passed, 0 tests failed out of 239
 
 .include <bsd.port.mk>

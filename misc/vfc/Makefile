@@ -1,6 +1,6 @@
 PORTNAME=	vfc
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.1.6
+DISTVERSION=	2.1.7
 CATEGORIES=	misc
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -36,6 +36,6 @@ OPTIONS_DEFINE=	DOCS
 
 PORTDOCS=	*
 
-# 100% tests passed, 0 tests failed out of 4
+# tests as of 2.1.7: 100% tests passed, 0 tests failed out of 4
 
 .include <bsd.port.mk>

@@ -37,6 +37,7 @@ lib/inko/std/hash.inko
 lib/inko/std/hash/ahash.inko
 lib/inko/std/html.inko
 lib/inko/std/init.inko
+lib/inko/std/inline_array.inko
 lib/inko/std/int.inko
 lib/inko/std/int/debug.inko
 lib/inko/std/int/release.inko
@@ -87,6 +88,7 @@ lib/inko/std/rand.inko
 lib/inko/std/range.inko
 lib/inko/std/reflect.inko
 lib/inko/std/result.inko
+lib/inko/std/sandbox.inko
 lib/inko/std/set.inko
 lib/inko/std/signal.inko
 lib/inko/std/stdio.inko
@@ -102,12 +104,15 @@ lib/inko/std/sys/linux/fs.inko
 lib/inko/std/sys/linux/net.inko
 lib/inko/std/sys/linux/poll.inko
 lib/inko/std/sys/linux/rand.inko
+lib/inko/std/sys/linux/sandbox.inko
 lib/inko/std/sys/mac/fs.inko
 lib/inko/std/sys/mac/net.inko
 lib/inko/std/sys/mac/poll.inko
 lib/inko/std/sys/mac/rand.inko
+lib/inko/std/sys/mac/sandbox.inko
 lib/inko/std/sys/net.inko
 lib/inko/std/sys/poll.inko
+lib/inko/std/sys/sandbox.inko
 lib/inko/std/sys/unix/dns.inko
 lib/inko/std/sys/unix/env.inko
 lib/inko/std/sys/unix/fs.inko

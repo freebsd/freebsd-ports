@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/Flickr-Upload
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Flickr-API>=0:www/p5-Flickr-API \
-		p5-XML-Parser-Lite-Tree>=0:textproc/p5-XML-Parser-Lite-Tree \
-		p5-libwww>=0:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-Flickr-API>=0:www/p5-Flickr-API \
+			p5-libwww>=0:www/p5-libwww \
+			p5-XML-Parser-Lite-Tree>=0:textproc/p5-XML-Parser-Lite-Tree
 
 NO_ARCH=	yes
 USES=		perl5

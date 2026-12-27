@@ -1,6 +1,6 @@
 PORTNAME=	cuttlefish
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.10.2
+DISTVERSION=	2.10.4
 CATEGORIES=	misc
 PKGNAMESUFFIX=	-texture-compressor
 
@@ -38,6 +38,6 @@ CMAKE_TESTING_ON=	CUTTLEFISH_BUILD_TESTS # many tests fail, see https://github.c
 CXXFLAGS_armv7=	-mfpu=neon-fp16
 CXXFLAGS_powerpc=	-maltivec
 
-# tests as of 2.10.2: 100% tests passed, 0 tests failed out of 96
+# tests as of 2.10.4: 99% tests passed, 1 tests failed out of 96 (CuttlefishLibTest crashes with SIGTRAP in TextureSaveSpecialDdsTest.Save/8 on aarch64)
 
 .include <bsd.port.mk>

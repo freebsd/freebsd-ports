@@ -1,6 +1,6 @@
 PORTNAME=	tofu
 PORTVERSION=	0.5
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	net python
 MASTER_SITES=	LOCAL/bofh/${PORTNAME}
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -12,6 +12,9 @@ COMMENT=	Practical high-level network game engine
 WWW=		http://home.gna.org/oomadness/en/tofu/index.html
 
 LICENSE=	GPLv2+
+
+DEPRECATED=		Upstream repo disappeared
+EXPIRATION_DATE=	2027-01-31
 
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}twisted>=0:devel/py-twisted@${PY_FLAVOR}
 

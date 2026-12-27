@@ -1,4 +1,4 @@
---- cmake/cpu_extension.cmake.orig	2026-11-02 08:07:03 UTC
+--- cmake/cpu_extension.cmake.orig	2026-12-08 10:55:07 UTC
 +++ cmake/cpu_extension.cmake
 @@ -23,6 +23,11 @@ set (ENABLE_NUMA TRUE)
  
@@ -60,7 +60,7 @@
  endif()
  
  
-@@ -127,13 +155,22 @@ else()
+@@ -127,13 +155,25 @@ else()
          set(RVV_BF16_FOUND ON)
          message(STATUS "RVV BF16 support enabled via VLLM_CPU_RVV_BF16 environment variable")
      endif()
@@ -70,6 +70,9 @@
 +        if(CMAKE_SYSTEM_PROCESSOR MATCHES "powerpc64le|powerpc64|powerpc")
 +            set(POWER9_FOUND ON)
 +            message(STATUS "Detected ${CMAKE_SYSTEM_PROCESSOR}; enabling POWER9 ISA")
++        elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64")
++            set(ASIMD_FOUND ON)
++            message(STATUS "Detected ${CMAKE_SYSTEM_PROCESSOR}; enabling ARMv8 ASIMD")
 +        endif()
 +    endif()
  endif()
@@ -86,7 +89,7 @@
      endif()
      # Work around a GCC 15 optimizer crash in oneDNN (tree-ssa-pre pass).
      # Keep this scoped to GCC 15+ so older toolchains are unaffected.
-@@ -190,16 +227,17 @@ elseif (POWER9_FOUND OR POWER10_FOUND OR POWER11_FOUND
+@@ -190,16 +230,17 @@ elseif (POWER9_FOUND OR POWER10_FOUND OR POWER11_FOUND
  elseif (POWER9_FOUND OR POWER10_FOUND OR POWER11_FOUND)
      message(STATUS "PowerPC detected")
      if (POWER9_FOUND)
@@ -106,7 +109,17 @@
  
  elseif (ASIMD_FOUND)
      message(STATUS "ARMv8 or later architecture detected")
-@@ -401,6 +439,14 @@ if (ENABLE_X86_ISA OR (ASIMD_FOUND AND NOT APPLE_SILIC
+@@ -298,7 +339,8 @@ if (ENABLE_X86_ISA OR (ASIMD_FOUND AND NOT APPLE_SILIC
+     # Fetch and build Arm Compute Library (ACL) as oneDNN's backend for AArch64
+     # TODO [fadara01]: remove this once ACL can be fetched and built automatically as a dependency of oneDNN
+     set(ONEDNN_AARCH64_USE_ACL OFF CACHE BOOL "")
+-    if(ASIMD_FOUND)
++    # ACL is fetched from GitHub, which is not possible on FreeBSD builders
++    if(ASIMD_FOUND AND NOT CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
+         # Set number of parallel build processes
+         include(ProcessorCount)
+         ProcessorCount(NPROC)
+@@ -401,6 +443,14 @@ if (ENABLE_X86_ISA OR (ASIMD_FOUND AND NOT APPLE_SILIC
      set(ONEDNN_ENABLE_MAX_CPU_ISA "ON")
      set(ONEDNN_ENABLE_CPU_ISA_HINTS "ON")
      set(ONEDNN_VERBOSE "ON")
@@ -121,7 +134,7 @@
      set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
  
      set(VLLM_BUILD_TYPE ${CMAKE_BUILD_TYPE})
-@@ -626,9 +672,9 @@ if (ENABLE_X86_ISA)
+@@ -629,9 +679,9 @@ if (ENABLE_X86_ISA)
      message(STATUS "CPU extension (AVX512F) source files: ${VLLM_EXT_SRC_AVX512}")
      message(STATUS "CPU extension (AVX2) source files: ${VLLM_EXT_SRC_AVX2}")
  

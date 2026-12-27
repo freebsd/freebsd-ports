@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/IMACAT/reslog-3.16
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Compress-Bzip2>=0:archivers/p5-Compress-Bzip2 \
-		p5-File-MMagic>=0:devel/p5-File-MMagic \
-		p5-Term-ReadKey>=0:devel/p5-Term-ReadKey
+BUILD_RUN_DEPENDS=	p5-Compress-Bzip2>=0:archivers/p5-Compress-Bzip2 \
+			p5-File-MMagic>=0:devel/p5-File-MMagic \
+			p5-Term-ReadKey>=0:devel/p5-Term-ReadKey
 
 USES=		perl5
 USE_PERL5=	configure

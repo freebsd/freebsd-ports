@@ -1,5 +1,5 @@
 PORTNAME=	vertico.el
-DISTVERSION=	2.10
+DISTVERSION=	2.15
 CATEGORIES=	editors elisp
 
 MAINTAINER=	patmaddox@FreeBSD.org
@@ -11,7 +11,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	compat.el>=31.0.0.0:misc/compat.el
 
-USES=		emacs
+USES=		emacs:build
 USE_GITHUB=	yes
 GH_ACCOUNT=	minad
 GH_PROJECT=	vertico
@@ -19,11 +19,17 @@ GH_PROJECT=	vertico
 CONFLICTS_INSTALL=	vertico.el-emacs_*
 
 NO_ARCH=	yes
-NO_BUILD=	yes
 
-ELISP_FILES=	${WRKSRC}/*.el ${WRKSRC}/extensions/*.el
+ELISP_FILES=	${WRKSRC}/*.el
 
 OPTIONS_DEFINE=	DOCS
+
+post-extract:
+	${MV} ${WRKSRC}/extensions/*.el ${WRKSRC}
+
+do-build:
+	${EMACS_CMD} -q --batch -f loaddefs-generate-batch \
+		${WRKSRC}/vertico-autoloads.el ${WRKSRC}
 
 do-install:
 	@${MKDIR} ${STAGEDIR}${PREFIX}/${EMACS_SITE_LISPDIR}/vertico

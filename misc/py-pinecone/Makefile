@@ -1,5 +1,5 @@
 PORTNAME=	pinecone
-DISTVERSION=	10.3.0
+DISTVERSION=	11.1.0
 CATEGORIES=	misc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -122,7 +122,7 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		serde-1.0.228 \
 		serde_core-1.0.228 \
 		serde_derive-1.0.228 \
-		serde_json-1.0.149 \
+		serde_json-1.0.157 \
 		shlex-1.3.0 \
 		slab-0.4.12 \
 		smallvec-1.15.1 \

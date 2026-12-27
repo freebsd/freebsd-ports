@@ -1,5 +1,5 @@
 PORTNAME=	dwave-preprocessing
-DISTVERSION=	0.6.11
+DISTVERSION=	0.6.12
 CATEGORIES=	science # quantum-computing
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -41,6 +41,6 @@ do-install:
 do-test:
 	@cd ${WRKSRC}/testscpp && ${SETENV} ${MAKE_ENV} ${MAKE} CATCH2="${LOCALBASE}/include" CXXFLAGS="${CXXFLAGS} ${LDFLAGS}" DIMOD="${LOCALBASE}/include" SPDLOG="${LOCALBASE}/include"
 
-# tests as of 0.6.11: All tests passed (439 assertions in 20 test cases)
+# tests as of 0.6.1: All tests passed (1442 assertions in 20 test cases)
 
 .include <bsd.port.mk>

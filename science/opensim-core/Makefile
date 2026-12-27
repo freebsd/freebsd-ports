@@ -1,5 +1,6 @@
 PORTNAME=	OpenSim
 DISTVERSION=	4.6
+PORTREVISION=	1
 CATEGORIES=	science
 PKGNAMESUFFIX=	-core
 
@@ -34,8 +35,8 @@ CXXFLAGS+=	-I${LOCALBASE}/include/docopt
 CONFIGURE_ENV+=	SIMBODY_HOME=${LOCALBASE}
 CMAKE_OFF=	DO_TESTING
 
-OPTIONS_DEFINE=		PYTHON JAVA DOCS
-OPTIONS_DEFAULT=	PYTHON JAVA
+OPTIONS_DEFINE=		PYTHON JAVA #DOCS # DOCS disabled because it causes failures when no PYTHON and JAVA options, see also DOCS_xx lines
+OPTIONS_DEFAULT=	#PYTHON #JAVA
 OPTIONS_SUB=		yes
 
 PYTHON_CMAKE_BOOL=	BUILD_PYTHON_WRAPPING
@@ -44,6 +45,7 @@ PYTHON_USES=		python
 PYTHON_BUILD_DEPENDS=	swig:devel/swig \
 			${PYTHON_PKGNAMEPREFIX}numpy>0:math/py-numpy@${PY_FLAVOR}
 PYTHON_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>0:math/py-numpy@${PY_FLAVOR}
+PYTHON_BROKEN=		https://github.com/opensim-org/opensim-core/issues/4511
 
 JAVA_CMAKE_BOOL=	BUILD_JAVA_WRAPPING
 JAVA_CMAKE_OFF=		OPENSIM_COPY_DEPENDENCIES
@@ -52,11 +54,12 @@ JAVA_CMAKE_ON=		-DJAVA_AWT_LIBRARY=${JAVA_HOME}/lib/libawt.so \
 			-DJAVA_INCLUDE_PATH=${JAVA_HOME}/include
 JAVA_USES=		java
 JAVA_BUILD_DEPENDS=	swig:devel/swig
+JAVA_BROKEN=		https://github.com/opensim-org/opensim-core/issues/4511
 
-DOCS_BUILD_DEPENDS=	pdflatex:print/tex-formats
-DOCS_CMAKE_BOOL=	INSTALL_DOCS
-DOCS_CMAKE_OFF=		OPENSIM_DOXYGEN_USE_MATHJAX
-PORTDOCS=		*
+#DOCS_BUILD_DEPENDS=	pdflatex:print/tex-formats
+#DOCS_CMAKE_BOOL=	INSTALL_DOCS
+#DOCS_CMAKE_OFF=		OPENSIM_DOXYGEN_USE_MATHJAX
+#PORTDOCS=		*
 
 do-test: # 4 testcases are known to fail: https://github.com/opensim-org/opensim-core/issues/2379
 	@cd ${BUILD_WRKSRC} && \

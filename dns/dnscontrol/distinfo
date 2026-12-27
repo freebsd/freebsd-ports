@@ -1,5 +1,5 @@
-TIMESTAMP = 1796394206
-SHA256 (go/dns_dnscontrol/dnscontrol-v5.11.0/v5.11.0.mod) = 9194cdec1210a3e3cd14995d556c395981b87ae773a472e3f75d65d4acaf098a
-SIZE (go/dns_dnscontrol/dnscontrol-v5.11.0/v5.11.0.mod) = 9665
-SHA256 (go/dns_dnscontrol/dnscontrol-v5.11.0/v5.11.0.zip) = ec70875b4ba61d9582667324e44e5fddd53a5c0a962ec0f2c70f29d1f0035bb2
-SIZE (go/dns_dnscontrol/dnscontrol-v5.11.0/v5.11.0.zip) = 7181198
+TIMESTAMP = 1798012466
+SHA256 (go/dns_dnscontrol/dnscontrol-v5.13.0/v5.13.0.mod) = 6ee5b2bb67a09ad553e5a9770b5ca605e6609b66bda90a15f01cb662034d9737
+SIZE (go/dns_dnscontrol/dnscontrol-v5.13.0/v5.13.0.mod) = 10351
+SHA256 (go/dns_dnscontrol/dnscontrol-v5.13.0/v5.13.0.zip) = 9a8329a55855a8e636aedbe0f9343838ff42e0988c70998973291b420e6788ff
+SIZE (go/dns_dnscontrol/dnscontrol-v5.13.0/v5.13.0.zip) = 7407527

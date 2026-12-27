@@ -5,7 +5,6 @@ include/KPim6/KTNEF/KTNEF/KTNEFMessage
 include/KPim6/KTNEF/KTNEF/KTNEFParser
 include/KPim6/KTNEF/KTNEF/KTNEFProperty
 include/KPim6/KTNEF/KTNEF/KTNEFPropertySet
-include/KPim6/KTNEF/KTNEF/KTNEFWriter
 include/KPim6/KTNEF/ktnef/formatter.h
 include/KPim6/KTNEF/ktnef/ktnef_export.h
 include/KPim6/KTNEF/ktnef/ktnefattach.h
@@ -14,15 +13,14 @@ include/KPim6/KTNEF/ktnef/ktnefmessage.h
 include/KPim6/KTNEF/ktnef/ktnefparser.h
 include/KPim6/KTNEF/ktnef/ktnefproperty.h
 include/KPim6/KTNEF/ktnef/ktnefpropertyset.h
-include/KPim6/KTNEF/ktnef/ktnefwriter.h
 include/KPim6/KTNEF/ktnef_version.h
 lib/cmake/KPim6Tnef/KPim6TnefConfig.cmake
 lib/cmake/KPim6Tnef/KPim6TnefConfigVersion.cmake
 lib/cmake/KPim6Tnef/KPim6TnefTargets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/KPim6Tnef/KPim6TnefTargets.cmake
 lib/libKPim6Tnef.so
-lib/libKPim6Tnef.so.6
 lib/libKPim6Tnef.so.%%KDE_PIM_SHLIB_VER%%
+lib/libKPim6Tnef.so.%%KDE_PIM_SHLIB_VERSION%%
 share/locale/ar/LC_MESSAGES/libktnef6.mo
 share/locale/ast/LC_MESSAGES/libktnef6.mo
 share/locale/be/LC_MESSAGES/libktnef6.mo

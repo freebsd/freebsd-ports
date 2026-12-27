@@ -1,6 +1,7 @@
 PORTNAME=	datui
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.4.15
+DISTVERSION=	0.5.0
+PORTREVISION=	1
 CATEGORIES=	databases
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -9,6 +10,9 @@ WWW=		https://derekwisong.github.io/datui
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+NOT_FOR_ARCHS=	i386
+NOT_FOR_ARCHS_REASON=	rustc runs out of memory
 
 LIB_DEPENDS=	libzstd.so:archivers/zstd
 

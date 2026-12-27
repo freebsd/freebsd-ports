@@ -14,9 +14,8 @@ WWW=		https://metacpan.org/release/POE-API-Peek
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-POE>=1.311:devel/p5-POE \
-		p5-Devel-Size>0:devel/p5-Devel-Size
+BUILD_RUN_DEPENDS=	p5-Devel-Size>0:devel/p5-Devel-Size \
+			p5-POE>=1.311:devel/p5-POE
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,3 +1,6 @@
+-- Add a FreeBSD-specific CrashContext implementation based on libc::ucontext_t and getcontext(3).
+-- upstreamed: https://github.com/EmbarkStudios/crash-handling/pull/129
+
 --- cargo-crates/crash-context-0.6.3/src/freebsd.rs.orig	2026-03-26 00:35:45 UTC
 +++ cargo-crates/crash-context-0.6.3/src/freebsd.rs
 @@ -0,0 +1,56 @@

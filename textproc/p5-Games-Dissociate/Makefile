@@ -12,8 +12,8 @@ WWW=		https://metacpan.org/release/Games-Dissociate
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-TEST_DEPENDS=	p5-Test-Pod>=1.00:devel/p5-Test-Pod \
-		p5-Test-Pod-Coverage>0:devel/p5-Test-Pod-Coverage
+TEST_DEPENDS=	p5-Test-Pod-Coverage>0:devel/p5-Test-Pod-Coverage \
+		p5-Test-Pod>=1.00:devel/p5-Test-Pod
 
 NO_ARCH=	yes
 USES=		perl5

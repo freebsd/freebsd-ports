@@ -1,0 +1,5 @@
+# logfilename			[owner:group]	mode count size when  flags [/pid_file] [sig_num]
+# Rotated daily, and also once a file passes 100 MB: a host whose clock jumps
+# over midnight (a paused VM) would otherwise skip the daily rotation, and one
+# file grew to 8 GB and filled the disk.
+/var/log/yarilo/*.log		yarilo:wheel	640  7     102400 @T00  BGJR  %%PREFIX%%/libexec/yarilo/yarilo-logreopen

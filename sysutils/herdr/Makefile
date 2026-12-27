@@ -1,6 +1,7 @@
 PORTNAME=	herdr
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.9.1
+PORTREVISION=	1
 CATEGORIES=	sysutils
 DIST_SUBDIR=	${PORTNAME}
 
@@ -14,6 +15,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 USES=		cargo zig
 USE_GITHUB=	yes
 GH_ACCOUNT=	herdrdev
+
+BROKEN=		build fails with rust 1.100.1
 
 # build.rs drives "zig build" for the vendored libghostty-vt (Zig 0.16).
 CARGO_ENV+=	LIBGHOSTTY_VT_ZIG_SYSTEM_DIR=${ZIG_DEPSDIR} \

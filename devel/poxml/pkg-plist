@@ -2,6 +2,10 @@ bin/po2xml
 bin/split2po
 bin/swappo
 bin/xml2pot
+share/man/ar/man1/po2xml.1.gz
+share/man/ar/man1/split2po.1.gz
+share/man/ar/man1/swappo.1.gz
+share/man/ar/man1/xml2pot.1.gz
 share/man/ca/man1/po2xml.1.gz
 share/man/ca/man1/split2po.1.gz
 share/man/ca/man1/swappo.1.gz

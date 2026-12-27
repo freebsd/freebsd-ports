@@ -1,0 +1,11 @@
+--- pixmaps/Makefile.am.orig	2026-12-13 13:25:36 UTC
++++ pixmaps/Makefile.am
+@@ -119,7 +119,7 @@ GENERATED_PNGS = $(SVG_PNGS) $(SCIM_ORIGINATED_PNGS) u
+ 
+ GENERATED_PNGS = $(SVG_PNGS) $(SCIM_ORIGINATED_PNGS) uim-icon.png
+ 
+-PNGS = $(NATIVE_PNGS) $(KARUKAN_PNGS) $(MOZC_PNGS) $(RIME_PNGS) \
++PNGS = $(NATIVE_PNGS) $(KARUKAN_PNGS) $(RIME_PNGS) \
+        $(GENERATED_PNGS)
+ 
+ # The license files are installed into docdir with their paths in the

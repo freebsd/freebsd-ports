@@ -1,5 +1,6 @@
 PORTNAME=	cxx-rust-cssparser
 PORTVERSION=	1.1.0
+PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	KDE/stable/cxx-rust-cssparser
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX} # workaround for USES=cargo

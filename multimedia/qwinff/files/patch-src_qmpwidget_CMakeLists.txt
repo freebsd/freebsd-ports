@@ -1,0 +1,6 @@
+--- src/qmpwidget/CMakeLists.txt.orig	2026-12-21 10:38:39 UTC
++++ src/qmpwidget/CMakeLists.txt
+@@ -1,2 +1,2 @@
+ add_library(qmpwidget qmpwidget.cpp)
+-target_link_libraries(qmpwidget Qt5::Widgets)
++target_link_libraries(qmpwidget Qt6::Widgets Qt6::Core5Compat)

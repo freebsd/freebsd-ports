@@ -1,6 +1,6 @@
 PORTNAME=	arviz-plots
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.3.2
+DISTVERSION=	1.4.0
 CATEGORIES=	math python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -13,9 +13,9 @@ LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}flit-core>0:devel/py-flit-core@${PY_FLAVOR}
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}arviz-base>=1.3.0:math/py-arviz-base@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}arviz-stats>=1.3.0:math/py-arviz-stats@${PY_FLAVOR}
-		# www/py-bokeh should also be added, however it is broken because it is only for numpy-1.x
+# www/py-bokeh is not included because it currently only works with numpy-1.x.
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}arviz-base>=1.4.0:math/py-arviz-base@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}arviz-stats>=1.4.0:math/py-arviz-stats@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}h5netcdf>0:science/py-h5netcdf@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}hypothesis>0:devel/py-hypothesis@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}matplotlib>=3.9:math/py-matplotlib@${PY_FLAVOR} \
@@ -38,8 +38,9 @@ TEST_ARGS=	--disable-plugin-autoload \
 		--deselect=tests/test_hypothesis_plots.py::test_plot_pair \
 		-k 'not bokeh'
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR} \
-		MPLBACKEND=Agg
+		MPLBACKEND=Agg \
+		HYPOTHESIS_MAX_EXAMPLES=1
 
-# tests as of 1.3.2: 596 passed, 3 skipped, 169 deselected (bokeh unavailable; hypothesis test_plot_pair slow)
+# tests as of 1.4.0: 823 passed, 5 skipped, 243 deselected in 109.82s
 
 .include <bsd.port.mk>

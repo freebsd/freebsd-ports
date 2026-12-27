@@ -1,0 +1,66 @@
+#!/bin/sh
+
+# Rotate the logs of Nginx Proxy Manager.  newsyslog(8) runs as the owner of
+# the log directory, which is the user of the service, so it never works as
+# root on files that user can change.  The rc script holds the same lock
+# while it hands the files to another user.  Arguments go to newsyslog, e.g.
+# -F to force the rotation.
+
+logdir=%%NPM_LOGDIR%%
+rundir=%%NPM_RUNDIR%%
+
+exec 9>>/var/run/nginx_proxy_manager.lock
+lockf -s -t 300 9 || exit 1
+
+[ -d ${logdir} ] || exit 0
+user=$(stat -f %Su ${logdir})
+case ${user} in
+root|%%NPM_USER%%)
+	;;
+*)
+	echo "${logdir} belongs to ${user}, not to root or %%NPM_USER%%" >&2
+	exit 1
+	;;
+esac
+
+as()
+{
+	if [ "${user}" = root ]; then
+		/bin/sh -c "$1" 9>&-
+	else
+		env -i PATH=/sbin:/bin:/usr/sbin:/usr/bin su -m ${user} -c "$1" 9>&-
+	fi
+}
+
+logs()
+{
+	ls -i ${logdir} | grep -v ' backend\.log'
+}
+
+backend=$(stat -qf %i ${logdir}/backend.log)
+nginx=$(logs)
+as "/usr/sbin/newsyslog -r -f %%ETCDIR%%/newsyslog.conf $*"
+
+# The nginx master reopens its logs.  Its PID file belongs to the user of
+# the service and is read as that user.
+if [ "$(logs)" != "${nginx}" ]; then
+	pid=$(as "timeout 5 head -c 16 ${rundir}/nginx.pid" 2>/dev/null)
+	case ${pid} in
+	""|*[!0-9]*)
+		;;
+	*)
+		if pgrep -j none -f "^nginx: master process %%LOCALBASE%%/sbin/nginx -c %%ETCDIR%%/nginx.conf " |
+		    grep -qx ${pid}; then
+			as "timeout 10 %%LOCALBASE%%/sbin/nginx -c %%ETCDIR%%/nginx.conf \
+			    -e ${logdir}/fallback_error.log -s reopen"
+		fi
+		;;
+	esac
+fi
+
+# The backend writes its log through an open stream, daemon(8) restarts it.
+if [ "$(stat -qf %i ${logdir}/backend.log)" != "${backend}" ]; then
+	pkill -TERM -j none -F /var/run/nginx_proxy_manager_backend.pid \
+	    -f "^%%LOCALBASE%%/bin/node .*index.js$" 2>/dev/null
+fi
+exit 0

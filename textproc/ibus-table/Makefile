@@ -1,5 +1,5 @@
 PORTNAME=	ibus-table
-DISTVERSION=	1.19.0
+DISTVERSION=	1.19.1
 CATEGORIES=	textproc
 
 MAINTAINER=	yuri@FreeBSD.org

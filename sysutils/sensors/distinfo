@@ -1,5 +1,5 @@
-TIMESTAMP = 1753639972
-SHA256 (sensors/sensors-0.6.tar.gz) = 6304f7f6da342c1a856deebb16784437d6a7001e027c1fab6be38d238a5f5b55
-SIZE (sensors/sensors-0.6.tar.gz) = 3257
+TIMESTAMP = 1797182926
+SHA256 (sensors/sensors-0.7.tar.gz) = c4f1a656ae7ceec8d615d8a05b33e2bb97ead1f4b56b3e636fef9f51e8228de5
+SIZE (sensors/sensors-0.7.tar.gz) = 3280
 SHA256 (sensors/LICENSE) = b4bb8570bcaaf370e936763a1cf5dade6994c8fceb93bff22c9b768b8184f14f
 SIZE (sensors/LICENSE) = 1356

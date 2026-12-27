@@ -1,6 +1,6 @@
 PORTNAME=	vita3k
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.2.1.g20261211
+DISTVERSION=	0.2.1.g20261222
 CATEGORIES=	emulators
 
 MAINTAINER=	kenrap@FreeBSD.org
@@ -25,9 +25,10 @@ USES=		cmake compiler:c++23-lang pkgconfig qt:6 ssl xorg
 USE_GITHUB=	yes
 GH_ACCOUNT=	Vita3K
 GH_PROJECT=	Vita3K
-GH_TAGNAME=	cf554ed96255ef57355b216d92aa2f7c75794f3d
+GH_TAGNAME=	7546104ee237f8e217caf60e743c16a900de5efc
 
-GH_TUPLE=	Vita3K:LibAtrac9:82767fe3:libatrac9/external/LibAtrac9 \
+GH_TUPLE=	ip7z:7zip:d3296e39e:7zip/external/7zip \
+		Vita3K:LibAtrac9:45cd71243:libatrac9/external/LibAtrac9 \
 		KhronosGroup:SPIRV-Cross:d8e3e2b1:spirvcross/external/SPIRV-Cross \
 		YaaZ:VulkanMemoryAllocator-Hpp:3843082e:vulkanmemoryallocatorhpp/external/VulkanMemoryAllocator-Hpp \
 		KhronosGroup:Vulkan-Headers:19725e4:vulkanheaders/external/VulkanMemoryAllocator-Hpp/Vulkan-Headers \
@@ -52,10 +53,10 @@ GH_TUPLE=	Vita3K:LibAtrac9:82767fe3:libatrac9/external/LibAtrac9 \
 		Vita3K:libfat16:d9a890b7:libfat16/external/libfat16 \
 		btzy:nativefiledialog-extended:fc168e86:nativefiledialogextended/external/nativefiledialog-extended \
 		Vita3K:printf:f08e577d:printf/external/printf \
-		Vita3K:psvpfstools:e9c5c7c4:psvpfstools/external/psvpfstools \
+		Vita3K:psvpfstools:88b307d71:psvpfstools/external/psvpfstools \
 		korewawatchful:libb64:3896b7a:libb64/external/psvpfstools/libb64 \
 		KorewaWatchful:libzRIF:7d1e69b:libzrif/external/psvpfstools/libzrif \
-		Vita3K:psvpfsparser:05d43a0:psvpfsparser/external/psvpfstools/psvpfsparser \
+		Vita3K:psvpfsparser:f737c47:psvpfsparser/external/psvpfstools/psvpfsparser \
 		korewawatchful:zlib:cb21008:zlib/external/psvpfstools/zlib \
 		zeux:pugixml:c8033ce9:pugixml/external/pugixml \
 		libsdl-org:SDL:fa2c02bb:sdl/external/sdl \

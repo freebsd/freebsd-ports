@@ -1,6 +1,6 @@
---- makefile.sdl2.orig	2024-11-21 01:07:09 UTC
+--- makefile.sdl2.orig	2026-12-14 23:29:25 UTC
 +++ makefile.sdl2
-@@ -170,9 +170,9 @@ ifdef DARWIN
+@@ -167,9 +167,9 @@ ifdef DARWIN
  #
  
  ifdef DARWIN

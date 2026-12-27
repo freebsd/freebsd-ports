@@ -12,12 +12,11 @@ WWW=		https://metacpan.org/release/CPS
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Future>0:devel/p5-Future
-TEST_DEPENDS=	p5-Test-Identity>0:devel/p5-Test-Identity \
-		p5-Test-Pod>=1:devel/p5-Test-Pod \
-		p5-Test-Refcount>0:devel/p5-Test-Refcount \
-		p5-Test-Fatal>0:devel/p5-Test-Fatal
+BUILD_RUN_DEPENDS=	p5-Future>0:devel/p5-Future
+TEST_DEPENDS=		p5-Test-Fatal>0:devel/p5-Test-Fatal \
+			p5-Test-Identity>0:devel/p5-Test-Identity \
+			p5-Test-Pod>=1:devel/p5-Test-Pod \
+			p5-Test-Refcount>0:devel/p5-Test-Refcount
 
 USES=		perl5
 USE_PERL5=	modbuild

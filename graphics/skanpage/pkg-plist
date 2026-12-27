@@ -1,5 +1,6 @@
 bin/skanpage
 share/applications/org.kde.skanpage.desktop
+share/config.kcfg/skanpage_config.kcfg
 share/icons/hicolor/48x48/apps/skanpage.png
 share/icons/hicolor/scalable/apps/skanpage.svg
 share/locale/ar/LC_MESSAGES/skanpage.mo

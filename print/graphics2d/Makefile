@@ -9,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Graphics2D Bridge for Apache PDFBox
 WWW=		https://github.com/rototor/pdfbox-graphics2d
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 USES=		java
 

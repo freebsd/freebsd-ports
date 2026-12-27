@@ -12,13 +12,13 @@ WWW=		https://metacpan.org/release/Tk-TableMatrix
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Tk>=0:x11-toolkits/p5-Tk
+BUILD_RUN_DEPENDS=	p5-Tk>=0:x11-toolkits/p5-Tk
 
 USES=		dos2unix perl5
 USE_PERL5=	configure
 
-CONFIGURE_ARGS=	X11LIB=${LOCALBASE}/lib X11INC=${LOCALBASE}/include
+CONFIGURE_ARGS=	X11INC=${LOCALBASE}/include \
+		X11LIB=${LOCALBASE}/lib
 MAKE_JOBS_UNSAFE=	yes
 
 post-install:

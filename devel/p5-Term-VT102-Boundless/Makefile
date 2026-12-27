@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Term-VT102-Boundless
 LICENSE=	ART10 GPLv1+ MIT
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Term-VT102>=0.91:devel/p5-Term-VT102
+BUILD_RUN_DEPENDS=	p5-Term-VT102>=0.91:devel/p5-Term-VT102
 
 USES=		perl5
 USE_PERL5=	configure

@@ -139,6 +139,7 @@
     SUBDIR += cy-hunspell
     SUBDIR += da-aspell
     SUBDIR += dadadodo
+    SUBDIR += dart-sass
     SUBDIR += dasel
     SUBDIR += datamash
     SUBDIR += db2latex
@@ -975,6 +976,7 @@
     SUBDIR += p5-Text-Locus
     SUBDIR += p5-Text-Lorem
     SUBDIR += p5-Text-Markdown
+    SUBDIR += p5-Text-Markdown-Discount
     SUBDIR += p5-Text-MarkdownTable
     SUBDIR += p5-Text-Match-FastAlternatives
     SUBDIR += p5-Text-Metaphone
@@ -1556,6 +1558,7 @@
     SUBDIR += py-mdx_wikilink_plus
     SUBDIR += py-meilisearch
     SUBDIR += py-merge3
+    SUBDIR += py-meteorjson
     SUBDIR += py-mf2py
     SUBDIR += py-mike
     SUBDIR += py-misaka
@@ -1820,6 +1823,7 @@
     SUBDIR += py-tree-sitter-language-pack
     SUBDIR += py-ttp
     SUBDIR += py-ttp-templates
+    SUBDIR += py-turbohtml
     SUBDIR += py-typogrify
     SUBDIR += py-typst
     SUBDIR += py-uc-micro-py
@@ -1960,7 +1964,6 @@
     SUBDIR += rubygem-cucumber-gherkin39
     SUBDIR += rubygem-cucumber-gherkin42
     SUBDIR += rubygem-cucumber-html-formatter
-    SUBDIR += rubygem-cucumber-html-formatter22
     SUBDIR += rubygem-cucumber-html-formatter23
     SUBDIR += rubygem-cucumber-html-formatter24
     SUBDIR += rubygem-dartsass
@@ -2304,6 +2307,7 @@
     SUBDIR += vbindiff
     SUBDIR += ve-hunspell
     SUBDIR += vgrep
+    SUBDIR += vimcat
     SUBDIR += vss-text
     SUBDIR += wa-aspell
     SUBDIR += wa-hunspell

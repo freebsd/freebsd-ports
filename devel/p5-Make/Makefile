@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Make
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Graph>=0.9712,1:math/p5-Graph
+BUILD_RUN_DEPENDS=	p5-Graph>=0.9712,1:math/p5-Graph
 
 USES=		perl5
 USE_PERL5=	configure

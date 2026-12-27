@@ -1,0 +1,12 @@
+[
+{ type: install
+  message: <<EOM
+Squeak needs a private, writable copy of its image and changes files.
+To create one, run inisqueak6(1) in an empty directory. Run squeak6(1) in
+that directory to resume the session later.
+
+This virtual machine cannot open images created by Squeak 4.6 or earlier.
+Use lang/squeak for those.
+EOM
+}
+]

@@ -1,10 +1,5 @@
 bin/xfce4-panel-profiles
 share/applications/org.xfce.PanelProfiles.desktop
-%%PORTDOCS%%%%DOCSDIR%%/AUTHORS
-%%PORTDOCS%%%%DOCSDIR%%/COPYING
-%%PORTDOCS%%%%DOCSDIR%%/INSTALL
-%%PORTDOCS%%%%DOCSDIR%%/NEWS
-%%PORTDOCS%%%%DOCSDIR%%/README.md
 share/icons/hicolor/128x128/apps/org.xfce.PanelProfiles.png
 share/icons/hicolor/16x16/apps/org.xfce.PanelProfiles.png
 share/icons/hicolor/48x48/apps/org.xfce.PanelProfiles.png
@@ -37,9 +32,13 @@ share/icons/hicolor/scalable/apps/org.xfce.PanelProfiles.svg
 %%NLS%%share/locale/is/LC_MESSAGES/xfce4-panel-profiles.mo
 %%NLS%%share/locale/it/LC_MESSAGES/xfce4-panel-profiles.mo
 %%NLS%%share/locale/ja/LC_MESSAGES/xfce4-panel-profiles.mo
+%%NLS%%share/locale/ka/LC_MESSAGES/xfce4-panel-profiles.mo
 %%NLS%%share/locale/kk/LC_MESSAGES/xfce4-panel-profiles.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/xfce4-panel-profiles.mo
+%%NLS%%share/locale/la/LC_MESSAGES/xfce4-panel-profiles.mo
+%%NLS%%share/locale/lo/LC_MESSAGES/xfce4-panel-profiles.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/xfce4-panel-profiles.mo
+%%NLS%%share/locale/lv/LC_MESSAGES/xfce4-panel-profiles.mo
 %%NLS%%share/locale/ms/LC_MESSAGES/xfce4-panel-profiles.mo
 %%NLS%%share/locale/nb/LC_MESSAGES/xfce4-panel-profiles.mo
 %%NLS%%share/locale/nl/LC_MESSAGES/xfce4-panel-profiles.mo
@@ -56,8 +55,10 @@ share/icons/hicolor/scalable/apps/org.xfce.PanelProfiles.svg
 %%NLS%%share/locale/sv/LC_MESSAGES/xfce4-panel-profiles.mo
 %%NLS%%share/locale/th/LC_MESSAGES/xfce4-panel-profiles.mo
 %%NLS%%share/locale/tr/LC_MESSAGES/xfce4-panel-profiles.mo
+%%NLS%%share/locale/ug/LC_MESSAGES/xfce4-panel-profiles.mo
 %%NLS%%share/locale/uk/LC_MESSAGES/xfce4-panel-profiles.mo
 %%NLS%%share/locale/vec/LC_MESSAGES/xfce4-panel-profiles.mo
+%%NLS%%share/locale/vi/LC_MESSAGES/xfce4-panel-profiles.mo
 %%NLS%%share/locale/zh_CN/LC_MESSAGES/xfce4-panel-profiles.mo
 %%NLS%%share/locale/zh_HK/LC_MESSAGES/xfce4-panel-profiles.mo
 %%NLS%%share/locale/zh_TW/LC_MESSAGES/xfce4-panel-profiles.mo

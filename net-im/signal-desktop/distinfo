@@ -1,5 +1,5 @@
-TIMESTAMP = 1794753807
-SHA256 (signal-desktop-8.35.0-npm-cache.tar.gz) = 8d4f7450a4bf7280b3f0239b2c4de870c0ea05ff7e5d1f20e7cfc59b39fdfcd9
-SIZE (signal-desktop-8.35.0-npm-cache.tar.gz) = 768154621
-SHA256 (signalapp-Signal-Desktop-v8.35.0_GH0.tar.gz) = 9d03a0d87142f1a561da85a935592affad1352999ec8a9464b29f34015eb86dd
-SIZE (signalapp-Signal-Desktop-v8.35.0_GH0.tar.gz) = 85051287
+TIMESTAMP = 1797347876
+SHA256 (signal-desktop-8.38.0-npm-cache.tar.gz) = 90bccc70a53c4e63676b0dc17777efd0278432366fd44c7b3f24a226ad21143a
+SIZE (signal-desktop-8.38.0-npm-cache.tar.gz) = 718589357
+SHA256 (signalapp-Signal-Desktop-v8.38.0_GH0.tar.gz) = 29390109faae1f8b4c7a20220e0f1879b79d7559f12d70701285965d751deffc
+SIZE (signalapp-Signal-Desktop-v8.38.0_GH0.tar.gz) = 101290835

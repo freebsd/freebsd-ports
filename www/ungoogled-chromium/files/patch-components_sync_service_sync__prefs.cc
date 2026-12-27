@@ -1,4 +1,4 @@
---- components/sync/service/sync_prefs.cc.orig	2026-12-09 13:05:11 UTC
+--- components/sync/service/sync_prefs.cc.orig	2026-12-12 11:01:29 UTC
 +++ components/sync/service/sync_prefs.cc
 @@ -157,7 +157,7 @@ void SyncPrefs::RegisterProfilePrefs(PrefRegistrySimpl
        prefs::internal::kMigrateExtensionsFromLocalToAccount, false);
@@ -9,16 +9,16 @@
    registry->RegisterBooleanPref(
        prefs::internal::kReadingListPrefMigratedToAccount, false);
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-@@ -831,7 +831,7 @@ bool SyncPrefs::MaybeMigratePrefsForSyncToSigninPart1(
+@@ -807,7 +807,7 @@ bool SyncPrefs::MaybeMigratePrefsForSyncToSigninPart1(
            update_selected_types_dict->EnsureDict(
                signin::GaiaIdHash::FromGaiaId(gaia_id).ToBase64());
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
        // Preserve the user's existing enabled state for Bookmarks, Reading List,
-       // and Preferences. Otherwise, use the default value, which will be true
-       // after `kReplaceSyncPromosWithSignInPromos`.
-@@ -999,7 +999,7 @@ void SyncPrefs::MigrateGlobalDataTypePrefsToAccount(Pr
+       // and Preferences. Otherwise, use the default value, which is true.
+       for (UserSelectableType type :
+@@ -964,7 +964,7 @@ void SyncPrefs::MigrateGlobalDataTypePrefsToAccount(Pr
                          saved_tab_groups_enabled);
    account_settings->Set(GetPrefNameForType(UserSelectableType::kExtensions),
                          extensions_enabled);

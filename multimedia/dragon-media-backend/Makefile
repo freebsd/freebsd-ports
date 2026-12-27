@@ -1,5 +1,5 @@
 PORTNAME=	dragon-media-backend
-PORTVERSION=	0.90.1
+PORTVERSION=	0.91.0
 CATEGORIES=	multimedia
 MASTER_SITES=	KDE/unstable/${PORTNAME}
 

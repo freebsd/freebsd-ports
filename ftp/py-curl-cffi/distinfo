@@ -1,3 +1,3 @@
-TIMESTAMP = 1794554886
-SHA256 (curl_cffi-0.17.0.tar.gz) = 31ee8500d06d6502ce1ec0b7ded1c5aa8e8f3401bbe37ccd78d6153d859d8f3c
-SIZE (curl_cffi-0.17.0.tar.gz) = 282294
+TIMESTAMP = 1797362977
+SHA256 (curl_cffi-0.17.1.tar.gz) = ff04c638ce020e3b2925184f83aa7ef8039557b94c0e3dacf39cc6040a59f254
+SIZE (curl_cffi-0.17.1.tar.gz) = 286682

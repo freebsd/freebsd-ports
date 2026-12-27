@@ -1,7 +1,7 @@
-TIMESTAMP = 1794160807
-SHA256 (archspec-archspec-v0.2.7_GH0.tar.gz) = b71f9687927271948646e5779fa49cb113c23bfc00ceaf14303fc1d32a4fcc81
-SIZE (archspec-archspec-v0.2.7_GH0.tar.gz) = 36500
-SHA256 (archspec-archspec-json-e3dc760_GH0.tar.gz) = f58f2185982d0d7bf845fe074057aea6c12fb47dd3aecded7eaefb2596ac3c5d
-SIZE (archspec-archspec-json-e3dc760_GH0.tar.gz) = 26526
+TIMESTAMP = 1796916087
+SHA256 (archspec-archspec-v0.2.9_GH0.tar.gz) = d9f31a6a1bb9320ee9552be5e27fe43a7a5cc7d4b6bfd1c44ee1ec287d36ad8c
+SIZE (archspec-archspec-v0.2.9_GH0.tar.gz) = 37042
+SHA256 (archspec-archspec-json-a059434_GH0.tar.gz) = 1a3d1187953319fa5dbcd319d7e9eb9d1d2a959ffdbe0d54755e74ee23bc47a7
+SIZE (archspec-archspec-json-a059434_GH0.tar.gz) = 27254
 SHA256 (archspec-cpuid-5b381ed_GH0.tar.gz) = 37fddf9fb3cf9587ff96522b6d4a49b77ee6efdd1e716f5adeb25919f09de6b3
 SIZE (archspec-cpuid-5b381ed_GH0.tar.gz) = 4270

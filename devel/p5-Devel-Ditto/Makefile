@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Identify where print output comes from
 WWW=		https://metacpan.org/release/Devel-Ditto
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-IPC-Run>=0:devel/p5-IPC-Run
+BUILD_RUN_DEPENDS=	p5-IPC-Run>=0:devel/p5-IPC-Run
 
 USES=		perl5
 USE_PERL5=	modbuild

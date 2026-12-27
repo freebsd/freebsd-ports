@@ -1,7 +1,6 @@
 PORTNAME=	vault
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.2.2
-PORTREVISION=	2
+DISTVERSION=	2.2.3
 CATEGORIES=	security
 MASTER_SITES=	https://raw.githubusercontent.com/hashicorp/vault/${DISTVERSIONFULL}/ \
 		LOCAL/bofh/security/${PORTNAME}/:web_ui
@@ -28,7 +27,7 @@ NOT_FOR_ARCHS=	armv7 i386
 NOT_FOR_ARCHS_REASON=	fatal error: out of memory
 
 .if defined(MAINTAINER_MODE)
-EXTRACT_DEPENDS=npm-node24>0:www/npm-node24
+EXTRACT_DEPENDS=npm-node26>0:www/npm-node26
 .endif
 
 USES=		cpe go:modules
@@ -52,7 +51,7 @@ GROUPS=		vault
 
 PLIST_FILES=	bin/${PORTNAME}
 
-GITID=	c56e7e670bd8c79104c27b6c10138226538a6db2
+GITID=	3631218127df4bcfc3abc48622ac262e43d48470
 
 .include <bsd.port.pre.mk>
 

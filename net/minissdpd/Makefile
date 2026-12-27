@@ -1,6 +1,5 @@
 PORTNAME=	minissdpd
-DISTVERSION=	1.6.0
-PORTREVISION=	2
+DISTVERSION=	1.6.1
 CATEGORIES=	net
 MASTER_SITES=	http://miniupnp.free.fr/files/ \
 		LOCAL/ehaupt
@@ -9,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	UPnP IGD discovery speed enhancer
 WWW=		http://miniupnp.free.fr/minissdpd.html
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 USES=		cpe gmake
 CPE_VENDOR=	miniupnp_project

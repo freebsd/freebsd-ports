@@ -15,8 +15,10 @@ bin/xaos
 %%NLS%%share/XaoS/i18n/XaoS_de.qm
 %%NLS%%share/XaoS/i18n/XaoS_es.qm
 %%NLS%%share/XaoS/i18n/XaoS_fr.qm
+%%NLS%%share/XaoS/i18n/XaoS_he.qm
 %%NLS%%share/XaoS/i18n/XaoS_hi.qm
 %%NLS%%share/XaoS/i18n/XaoS_hu.qm
+%%NLS%%share/XaoS/i18n/XaoS_hy.qm
 %%NLS%%share/XaoS/i18n/XaoS_is.qm
 %%NLS%%share/XaoS/i18n/XaoS_it.qm
 %%NLS%%share/XaoS/i18n/XaoS_pt.qm
@@ -25,7 +27,9 @@ bin/xaos
 %%NLS%%share/XaoS/i18n/XaoS_ru.qm
 %%NLS%%share/XaoS/i18n/XaoS_sk.qm
 %%NLS%%share/XaoS/i18n/XaoS_sv.qm
+%%NLS%%share/XaoS/i18n/XaoS_tr.qm
 %%NLS%%share/XaoS/i18n/XaoS_vi.qm
+%%NLS%%share/XaoS/i18n/XaoS_zh.qm
 %%TUTORIAL%%share/XaoS/tutorial/3dtutor.xaf
 %%TUTORIAL%%share/XaoS/tutorial/Bclosing.xaf
 %%TUTORIAL%%share/XaoS/tutorial/Bintro.xaf
@@ -210,6 +214,10 @@ bin/xaos
 %%EXAMPLES%%%%EXAMPLESDIR%%/Malczak/skullfrm.xpf
 %%EXAMPLES%%%%EXAMPLESDIR%%/Malczak/warriormask.xpf
 %%EXAMPLES%%%%EXAMPLESDIR%%/README
+%%EXAMPLES%%%%EXAMPLESDIR%%/Rezocrypt/cigarettes.xpf
+%%EXAMPLES%%%%EXAMPLESDIR%%/Rezocrypt/diamond_eye.xpf
+%%EXAMPLES%%%%EXAMPLESDIR%%/Rezocrypt/elevators.xpf
+%%EXAMPLES%%%%EXAMPLESDIR%%/Rezocrypt/royal_fabric.xpf
 %%EXAMPLES%%%%EXAMPLESDIR%%/ZKovacs/fract0.xpf
 %%EXAMPLES%%%%EXAMPLESDIR%%/ZKovacs/fract1.xpf
 %%EXAMPLES%%%%EXAMPLESDIR%%/ZKovacs/hornflake1.xpf
@@ -253,5 +261,8 @@ bin/xaos
 %%EXAMPLES%%%%EXAMPLESDIR%%/ZsKovacs/pavaszem2.xpf
 %%EXAMPLES%%%%EXAMPLESDIR%%/ZsKovacs/pepita.xpf
 %%EXAMPLES%%%%EXAMPLESDIR%%/ZsKovacs/zsigapro.xpf
+%%EXAMPLES%%%%EXAMPLESDIR%%/adammaj1/parjulia1.xpf
+%%EXAMPLES%%%%EXAMPLESDIR%%/adammaj1/parjulia2.xpf
+share/applications/io.github.xaos_project.XaoS.desktop
 share/man/man6/xaos.6.gz
 share/pixmaps/xaos.png

@@ -1,0 +1,7 @@
+base-dbg.txz	ad4c386476863e8c9c78b1b644bbf138f5520e3f40598d4d196095fb256f95ca	1744	base_dbg	"Base system debug info"	off
+base.txz	0645acb41848e94575eaa0bdd898c39d1fc83e77c43b54537f5cab7f0473a102	30873	base	"Base system (MANDATORY)"	on
+kernel-dbg.txz	70c7afe2f9a01e73136fc66968ae1076e2a7abfb3b9856e596865fc1c152b6c2	650	kernel_dbg	"Kernel debug info"	on
+kernel.txz	521970d1bdc310253690a7e0ad97c50f2a6de54ed4b6bd7f61d0bfac8fea08c9	672	kernel	"Kernel (MANDATORY)"	on
+ports.txz	b792eba871e74d03a7a97fff263589ce713bf92213e3586a00142ab9013ceff8	223242	ports	"Ports tree"	off
+src.txz	721bdb69c0a33db4269120b7870b30a229bbc7d2831faf7fc222eca60984ad1d	120808	src	"System source tree"	off
+tests.txz	6695223de9f51c95d951533d7f754e129e95177c97c5799bf84b279bca3d12f0	8355	tests	"Test suite"	off

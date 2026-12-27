@@ -14,14 +14,22 @@ migrated store:
   (LicenseRef-SEL), installed in %%PREFIX%%/share/licenses/; use of the
   enterprise features is subject to its terms.
 
-The source must run Stalwart v0.16.27; upgrade earlier 0.16 releases
-first. The target must run Stalwart v1.2.3 or later. The tool only
-supports the backends selected when it was built. FoundationDB is not
-supported by this port.
+The source must run Stalwart v0.16.27 or v0.15; upgrade earlier 0.16
+releases first. The target must run Stalwart v1.3.1 or later. The tool
+only supports the backends selected when it was built. FoundationDB is
+not supported by this port.
 
 The manual is the upstream README.md (installed in
 %%DOCSDIR%% with the DOCS option) and
 https://github.com/stalwartlabs/stalwart-migrate
+EOM
+}
+{ type: upgrade
+  maximum_version: "1.2.0"
+  message: <<EOM
+stalwart-migrate 1.2.0 writes stores for Stalwart v1.3.1 or later. A
+migration started with an earlier version must be finished with that
+version, or started again with a new target.
 EOM
 }
 ]

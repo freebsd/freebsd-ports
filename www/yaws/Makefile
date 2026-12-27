@@ -1,6 +1,5 @@
 PORTNAME=	yaws
-PORTVERSION=	2.3.1
-PORTREVISION=	1
+PORTVERSION=	2.4.0
 CATEGORIES=	www devel
 MASTER_SITES=	https://codeload.github.com/erlyaws/yaws/tar.gz/refs/tags/${DISTNAME}?dummy=/
 

@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/HTML-Template-Expr
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	p5-HTML-Template>=2.4:www/p5-HTML-Template \
-		p5-Parse-RecDescent>=0:devel/p5-Parse-RecDescent
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-HTML-Template>=2.4:www/p5-HTML-Template \
+			p5-Parse-RecDescent>=0:devel/p5-Parse-RecDescent
 
 USES=		perl5
 USE_PERL5=	configure

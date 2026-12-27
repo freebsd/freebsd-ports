@@ -1,0 +1,106 @@
+--- doc/nc.pod.orig	2026-12-23 03:03:09 UTC
++++ doc/nc.pod
+@@ -3,11 +3,11 @@
+ 
+ =head1 NAME
+ 
+-nc - Client program for NEdit text editor
++nclient - Client program for NEdit text editor
+ 
+ =head1 SYNOPSYS
+ 
+-nc [B<-read>] [B<-create>] [B<-line> I<n> | B<+>I<n>] [B<-do> I<command>] 
++nclient [B<-read>] [B<-create>] [B<-line> I<n> | B<+>I<n>] [B<-do> I<command>] 
+    [B<-ask>] [B<-noask>] [B<-svrname> I<name>] [B<-svrcmd> I<command>] 
+    [B<-lm> I<languagemode>] 
+    [B<-geometry> I<geometry> | B<-g> I<geometry>] [B<-icon> | B<-iconic>] 
+@@ -18,12 +18,12 @@ nc [B<-read>] [B<-create>] [B<-line> I<n> | B<+>I<n>] 
+ 
+ =head1 DESCRIPTION
+ 
+-B<nc> is the client interface to the NEdit text editor. A server can be started
++B<nclient> is the client interface to the NEdit text editor. A server can be started
+ explicitly by running NEdit in server mode:
+ 
+  nedit -server
+ 
+-If no server is running, B<nc> will start one unless configured otherwise.
++If no server is running, B<nclient> will start one unless configured otherwise.
+ Client/server mode is useful for integrating NEdit with software development
+ environments, mailers, and other programs; or just as a quick way to open files
+ from the shell command line without starting a new NEdit session.
+@@ -49,25 +49,25 @@ command line.
+ Execute an NEdit macro or action on the file following the -do argument on the
+ command line.
+ 
+-If you use this command without a filename, B<nc> would randomly choose one
++If you use this command without a filename, B<nclient> would randomly choose one
+ window to focus and execute the macro in.
+ 
+ =item  B<-ask>, B<-noask>
+ 
+-Instructs B<nc> whether to automatically start a server if one is not
++Instructs B<nclient> whether to automatically start a server if one is not
+ available. This overrides the X resource `nc.autoStart'.
+ 
+ 
+ =item  B<-svrname> I<name>
+ 
+-Explicitly instructs B<nc> which server to connect to, an instance of
++Explicitly instructs B<nclient> which server to connect to, an instance of
+ L<nedit(1)> with a corresponding B<-svrname> argument.  By naming servers, you
+ can run several simultaneously, and direct files and commands specifically to
+ any one.
+ 
+ =item  B<-svrcmd> I<command>
+ 
+-The command which B<nc> uses to start an NEdit server. It is also settable via
++The command which B<nclient> uses to start an NEdit server. It is also settable via
+ the X resource `nc.serverCommand', by default, I<"nedit -server">.
+ 
+ =item  B<-lm> I<languagemode>
+@@ -107,11 +107,11 @@ increase the time-out period. In most cases, the defau
+ 
+ =item B<-wait>
+ 
+-Instructs B<nc> not to return to the shell until all files given
++Instructs B<nclient> not to return to the shell until all files given
+ are closed.
+ 
+-Normally, B<nc> returns once the files given in its command line
+-are opened by the server. When this option is given, nc returns
++Normally, B<nclient> returns once the files given in its command line
++are opened by the server. When this option is given, nclient returns
+ only after the last file given in this call is closed.
+ Note that this option affects all files, not only the ones
+ following this option in the command line.
+@@ -167,11 +167,11 @@ for your display:
+ 
+ =head1 NOTES
+ 
+-Communication between L<nc(1)> and L<nedit(1)> is through the X display. So as
+-long as X windows is set up and working properly, B<nc> will work properly
+-as well. B<nc> uses the `DISPLAY' environment variable, the machine name and
++Communication between L<nclient(1)> and L<nedit(1)> is through the X display. So as
++long as X windows is set up and working properly, B<nclient> will work properly
++as well. B<nclient> uses the `DISPLAY' environment variable, the machine name and
+ your user name to find the appropriate server, meaning, if you have several
+-machines sharing a common file system, B<nc> will not be able to find a server
++machines sharing a common file system, B<nclient> will not be able to find a server
+ that is running on a machine with a different host name, even though it may be
+ perfectly appropriate for editing a given file.
+ 
+@@ -182,11 +182,11 @@ command line, for example:
+ 
+ =item  incorrect:
+ 
+-  nc file.c -line 25
++  nclient file.c -line 25
+ 
+ =item  correct:
+ 
+-  nc -line 25 file.c
++  nclient -line 25 file.c
+ 
+ =back
+ 

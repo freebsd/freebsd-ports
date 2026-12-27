@@ -1,5 +1,5 @@
 PORTNAME=	langchain-google-community
-DISTVERSION=	5.1.1
+DISTVERSION=	5.2.0
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -45,6 +45,6 @@ NO_ARCH=	yes
 
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 
-# tests as of 5.1.1: 248 passed, 79 skipped, 9 warnings
+# tests as of 5.2.0: 248 passed, 79 skipped, 9 warnings in 62.59s
 
 .include <bsd.port.mk>

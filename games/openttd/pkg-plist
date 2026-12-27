@@ -43,6 +43,7 @@ share/man/man6/openttd.6.gz
 %%DATADIR%%/ai/compat_12.nut
 %%DATADIR%%/ai/compat_13.nut
 %%DATADIR%%/ai/compat_14.nut
+%%DATADIR%%/ai/compat_15.nut
 %%DATADIR%%/baseset/OpenTTD-Mono.ttf
 %%DATADIR%%/baseset/OpenTTD-Sans.ttf
 %%DATADIR%%/baseset/OpenTTD-Serif.ttf
@@ -74,6 +75,16 @@ share/man/man6/openttd.6.gz
 %%DATADIR%%/game/compat_12.nut
 %%DATADIR%%/game/compat_13.nut
 %%DATADIR%%/game/compat_14.nut
+%%DATADIR%%/game/compat_15.nut
+%%DATADIR%%/game/gs/info.nut
+%%DATADIR%%/game/gs/main.nut
+%%DATADIR%%/game/gs/require.nut
+%%DATADIR%%/game/gs/result.txt
+%%DATADIR%%/game/gs/test.sav
+%%DATADIR%%/game/gs_compat/info.nut
+%%DATADIR%%/game/gs_compat/main.nut
+%%DATADIR%%/game/gs_compat/result.txt
+%%DATADIR%%/game/gs_compat/test.sav
 %%DATADIR%%/lang/afrikaans.lng
 %%DATADIR%%/lang/arabic_egypt.lng
 %%DATADIR%%/lang/basque.lng

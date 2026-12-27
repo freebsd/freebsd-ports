@@ -6,6 +6,8 @@ lib/libgwenviewlib.so.5
 %%QT_PLUGINDIR%%/kf6/parts/gvpart.so
 share/applications/org.kde.gwenview.desktop
 share/applications/org.kde.gwenview_importer.desktop
+share/config.kcfg/gwenview-importer.kcfg
+share/config.kcfg/gwenviewconfig.kcfg
 %%DATADIR%%/color-schemes/fullscreen.colors
 %%DATADIR%%/cursors/zoom.png
 %%DATADIR%%/images/background.png

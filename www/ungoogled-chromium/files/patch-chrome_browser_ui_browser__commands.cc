@@ -1,6 +1,6 @@
---- chrome/browser/ui/browser_commands.cc.orig	2026-12-09 13:05:12 UTC
+--- chrome/browser/ui/browser_commands.cc.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/ui/browser_commands.cc
-@@ -280,7 +280,7 @@
+@@ -283,7 +283,7 @@
  #include "chrome/browser/ui/views/contextual_tasks/contextual_tasks_close_button_controller.h"
  #endif
  
@@ -9,7 +9,7 @@
  #include "chrome/browser/ui/views/scheduled_restart/scheduled_restart_bubble_controller.h"
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
  
-@@ -2843,7 +2843,7 @@ void MaybeUpdateChrome(BrowserWindowInterface* browser
+@@ -2845,7 +2845,7 @@ void MaybeUpdateChrome(BrowserWindowInterface* browser
      ShowOutdatedUpgradeBubble(browser, browser,
                                /*auto_update_enabled=*/false);
    } else {
@@ -18,7 +18,7 @@
      chrome::AttemptRelaunch();
  #else
      base::RecordAction(UserMetricsAction("UpdateChrome"));
-@@ -2852,7 +2852,7 @@ void MaybeUpdateChrome(BrowserWindowInterface* browser
+@@ -2854,7 +2854,7 @@ void MaybeUpdateChrome(BrowserWindowInterface* browser
    }
  }
  

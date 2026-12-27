@@ -1,6 +1,6 @@
 PORTNAME=	pyTooling
 DISTVERSIONPREFIX=	v
-DISTVERSION=	10.3.0
+DISTVERSION=	10.7.0
 CATEGORIES=	devel
 #MASTER_SITES=	PYPI # requirements.txt is missing
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -40,6 +40,6 @@ TEST_WRKSRC=	${WRKSRC}
 do-test:
 	@cd ${TEST_WRKSRC} && ${PYTHON_CMD} -m pytest ${TEST_ARGS} tests/unit -k 'not ExplicitPathsOnWindows and not ExplicitPathsOnLinux and not ExplicitBinaryDirectoryOnWindows and not ExplicitBinaryDirectoryOnLinux and not Packaging and not test_TypeConvertToInt and not test_LineTerminal' --ignore=tests/unit/Testing/Markers.py -v
 
-# tests as of 10.3.0: 5653 passed, 19 skipped, 64 deselected, 3 xfailed, 2 warnings, 1360 subtests passed in 37.65s
+# tests as of 10.7.0: 8010 passed, 20 skipped, 64 deselected, 3 xfailed, 2 warnings, 3445 subtests passed in 125.19s (0:02:05)
 
 .include <bsd.port.mk>

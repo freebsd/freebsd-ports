@@ -1,5 +1,5 @@
-TIMESTAMP = 1793762378
-SHA256 (go/security_zlint/zlint-v3.7.3/v3.7.3.mod) = 19dd0334497ebe130dc25291dc50460f64e6a805102985723e7dfea6563c9cfa
-SIZE (go/security_zlint/zlint-v3.7.3/v3.7.3.mod) = 407
-SHA256 (go/security_zlint/zlint-v3.7.3/v3.7.3.zip) = 272cef485d084232567e095c9b9a1d7e1b79630400e020bcb5644e89f2a235f5
-SIZE (go/security_zlint/zlint-v3.7.3/v3.7.3.zip) = 5060001
+TIMESTAMP = 1797346607
+SHA256 (go/security_zlint/zlint-v3.7.4/v3.7.4.mod) = d19a1278b2f8faa4a15ae6cd221852905c9b9139bff7db83b84c8afa2797f1d2
+SIZE (go/security_zlint/zlint-v3.7.4/v3.7.4.mod) = 407
+SHA256 (go/security_zlint/zlint-v3.7.4/v3.7.4.zip) = f81cc7783d3cb66ce21e3a54bd103c5c2073a67c346e4bb114944c3d2460e9f0
+SIZE (go/security_zlint/zlint-v3.7.4/v3.7.4.zip) = 5335809

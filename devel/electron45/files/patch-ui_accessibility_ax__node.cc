@@ -1,6 +1,6 @@
---- ui/accessibility/ax_node.cc.orig	2026-10-19 21:50:55 UTC
+--- ui/accessibility/ax_node.cc.orig	2026-12-16 20:37:32 UTC
 +++ ui/accessibility/ax_node.cc
-@@ -1621,7 +1621,7 @@ AXNode::GetExtraMacNodes() const {
+@@ -1627,7 +1627,7 @@ AXNode::GetExtraMacNodes() const {
    return &table_info->extra_mac_nodes;
  }
  
@@ -9,7 +9,7 @@
  AXNode* AXNode::GetExtraAnnouncementNode(
      ax::mojom::AriaNotificationPriority priority_property) const {
    if (!tree_->extra_announcement_nodes()) {
-@@ -1649,7 +1649,7 @@ bool AXNode::IsGenerated() const {
+@@ -1655,7 +1655,7 @@ bool AXNode::IsGenerated() const {
        GetRole() == ax::mojom::Role::kColumn ||
        GetRole() == ax::mojom::Role::kTableHeaderContainer;
    DCHECK_EQ(is_generated_node, is_extra_mac_node_role);

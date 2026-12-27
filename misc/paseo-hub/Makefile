@@ -20,7 +20,8 @@ USE_RC_SUBR=	paseo_hub
 USERS=		paseo-hub
 GROUPS=		paseo-hub
 
-NPM_FETCH_FLAGS+=	--os=freebsd
+# Fetch for x64 on every architecture, so that the archive has one checksum.
+NPM_FETCH_FLAGS+=	--os=freebsd --cpu=x64
 # Prune node_modules in pre-fetch, before it is archived.
 TARGET_ORDER_OVERRIDE=	290:npm-fetch-node-modules
 

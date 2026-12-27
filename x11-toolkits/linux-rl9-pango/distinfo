@@ -1,8 +1,10 @@
-TIMESTAMP = 1795010305
+TIMESTAMP = 1796070395
 SHA256 (rocky/p/pango-1.48.7-4.el9.aarch64.rpm) = 04a78d01ede5f07f42f0c832b325cf23641c7cf26ea4560be05eea3f63586fb4
 SIZE (rocky/p/pango-1.48.7-4.el9.aarch64.rpm) = 300670
 SHA256 (rocky/p/pango-1.48.7-4.el9.i686.rpm) = 190756c0b3c922d65a7e62b7ac8693bca68c1e7e31617179b95eff305f5c0958
 SIZE (rocky/p/pango-1.48.7-4.el9.i686.rpm) = 320039
+SHA256 (rocky/p/pango-1.48.7-4.el9.ppc64le.rpm) = 48cb66ec06eb6390e53a2d115191948a2f5204a9e00cb8173749708c32b59b79
+SIZE (rocky/p/pango-1.48.7-4.el9.ppc64le.rpm) = 331518
 SHA256 (rocky/p/pango-1.48.7-4.el9.x86_64.rpm) = cf9971d1dcba50653bd2851a71aec860ebfa245e70c830c8a026df3a5e65e562
 SIZE (rocky/p/pango-1.48.7-4.el9.x86_64.rpm) = 305976
 SHA256 (rocky/p/pango-1.48.7-4.el9.src.rpm) = f3e5b90c9fcf791f3e1377c6f1d8dae47cf9b060a3967d403a4126b5a71f2907

@@ -1,8 +1,4 @@
-Skip the Linux-only prctl(PR_SET_VMA) mapping names, and treat the
-removed MAP_NORESERVE as 0 on FreeBSD, whose mappings never reserve
-swap up front (series 0009).
-FreeBSD-specific, not submitted upstream yet.
---- runtime/vm/virtual_memory_posix.cc.orig	2026-09-29 08:00:52 UTC
+--- runtime/vm/virtual_memory_posix.cc.orig	2026-12-08 08:01:08 UTC
 +++ runtime/vm/virtual_memory_posix.cc
 @@ -15,10 +15,16 @@
  #include <sys/syscall.h>
@@ -20,9 +16,9 @@ FreeBSD-specific, not submitted upstream yet.
 +#endif
 +
  #if defined(DART_HOST_OS_MACOS)
+ #include <mach/mach_error.h>
  #include <mach/mach_init.h>
- #include <mach/vm_map.h>
-@@ -679,7 +685,8 @@ VirtualMemory* VirtualMemory::AllocateAligned(intptr_t
+@@ -691,7 +697,8 @@ VirtualMemory* VirtualMemory::AllocateAligned(intptr_t
    }
  #endif  // defined(DART_ENABLE_RX_WORKAROUNDS)
  

@@ -21,6 +21,7 @@ include/snort/daq/daq_user.h
 include/snort/decompress/file_decomp.h
 include/snort/detection/detection_buf.h
 include/snort/detection/detection_engine.h
+include/snort/detection/detection_timeline.h
 include/snort/detection/extract.h
 include/snort/detection/ips_context.h
 include/snort/detection/ips_context_chain.h
@@ -80,7 +81,6 @@ include/snort/hash/lru_cache_local.h
 include/snort/hash/lru_cache_shared.h
 include/snort/hash/lru_segmented_cache_shared.h
 include/snort/hash/xhash.h
-include/snort/helpers/backtrace.h
 include/snort/helpers/base64_encoder.h
 include/snort/helpers/ber.h
 include/snort/helpers/bitop.h
@@ -227,6 +227,7 @@ include/snort/pub_sub/http_body_event.h
 include/snort/pub_sub/http_event_ids.h
 include/snort/pub_sub/http_events.h
 include/snort/pub_sub/http_form_data_event.h
+include/snort/pub_sub/http_inspection_event.h
 include/snort/pub_sub/http_publish_length_event.h
 include/snort/pub_sub/http_request_body_event.h
 include/snort/pub_sub/http_transaction_end_event.h

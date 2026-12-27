@@ -20,5 +20,5 @@ lib/cmake/libpsml/libpsml-targets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/libpsml/libpsml-targets.cmake
 lib/libpsml.so
 lib/libpsml.so.2
-lib/libpsml.so.2.1.0
+lib/libpsml.so.2.1.1
 libdata/pkgconfig/libpsml.pc

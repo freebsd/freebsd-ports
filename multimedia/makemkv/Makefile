@@ -1,5 +1,6 @@
 PORTNAME=	makemkv
 DISTVERSION=	1.17.7
+PORTREVISION=	1
 CATEGORIES=	multimedia
 MASTER_SITES=	http://www.makemkv.com/download/:makemkv \
 		http://www.makemkv.com/download/old/:makemkv \
@@ -25,6 +26,9 @@ LICENSE_PERMS_FDK_AAC=	auto-accept
 LICENSE_DISTFILES_FDK_AAC=	${DISTFL_FDKAAC}
 LICENSE_DISTFILES_LGPL21+ =	${DISTFL_FFMPEG}
 LICENSE_DISTFILES_MAKEMKV=	${DISTFL_MAKEMKV}
+
+DEPRECATED=	Requires Linux -devel packages that are only available for CentOS 7 (EOL since June 2024)
+EXPIRATION_DATE=	2027-01-31
 
 ONLY_FOR_ARCHS=	aarch64 amd64 i386
 USES=		cpe gmake linux:c7 pkgconfig

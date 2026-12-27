@@ -1,6 +1,7 @@
 PORTNAME=	pocl
 DISTVERSIONPREFIX=	v
 DISTVERSION?=	7.2
+PORTREVISION=	1
 CATEGORIES=	lang
 
 MAINTAINER=	ohartmann@walstatt.org
@@ -16,10 +17,9 @@ ONLY_FOR_ARCHS_REASON=	only tested on ${ONLY_FOR_ARCHS:tW:S/ /, /g}
 PORT_DEPENDS=	opencl>=3:devel/opencl \
 				spirv-llvm-translator-llvm${LLVM_VERSION}>=${LLVM_VERSION}:devel/spirv-llvm-translator@llvm${LLVM_VERSION} \
 				spirv-tools>0:graphics/spirv-tools
-BUILD_DEPENDS=	${PORT_DEPENDS}
+BUILD_RUN_DEPENDS=	${PORT_DEPENDS}
 LIB_DEPENDS=	libhwloc.so:devel/hwloc2 \
 				libOpenCL.so:devel/ocl-icd
-RUN_DEPENDS=	${PORT_DEPENDS}
 
 USES=		cmake:noninja gmake \
 			localbase:ldflags ncurses pkgconfig python
@@ -93,7 +93,7 @@ LLVM19_USES=	llvm:19,build,lib,run
 LLVM20_USES=	llvm:20,build,lib,run
 LLVM21_USES=	llvm:21,build,lib,run
 LLVM22_USES=	llvm:22,build,lib,run
-LLVM22_USES=	llvm:23,build,lib,run
+LLVM23_USES=	llvm:23,build,lib,run
 LLVMPORTSDEFAULT_USES=	llvm:min=18,max=23,build,lib,run
 
 OMP_CMAKE_ON=	-DENABLE_HOST_CPU_DEVICES_OPENMP=YES

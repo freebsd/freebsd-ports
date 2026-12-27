@@ -21,7 +21,7 @@ USE_LDCONFIG=	yes
 .include <bsd.port.pre.mk>
 
 .if ${OPSYS} == FreeBSD
-CFLAGS+=       -Wno-error=int-conversion
+CFLAGS+=	-Wno-error=int-conversion
 .endif
 
 post-patch:

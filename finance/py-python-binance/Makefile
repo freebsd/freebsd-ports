@@ -1,5 +1,5 @@
 PORTNAME=	python-binance
-DISTVERSION=	1.0.37
+DISTVERSION=	1.0.38
 CATEGORIES=	finance python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -30,9 +30,16 @@ USE_PYTHON=	pep517 autoplist pytest
 
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 TEST_WRKSRC=	${WRKSRC}/tests
+# the sdist lacks conftest.py defining fixtures, and most tests need the Binance API access, only the self-contained tests are run
+TEST_ARGS=	test_cryptography.py test_depth_cache.py test_error_propagation.py \
+		test_futures.py test_historical_klines.py test_init.py \
+		test_keepalive_reconnect.py test_reconnecting_websocket.py \
+		test_region_exception.py test_streams_options.py \
+		test_verbose_mode.py test_websocket_verbose.py \
+		test_ws_urls_integration.py
 
 NO_ARCH=	yes
 
-# tests as of 1.0.36: 132 passed, 46 skipped, 24 warnings, 545 errors in 15.97s, errirs are due to missing conftest.py that is supposed to define fixtures for the tests
+# tests as of 1.0.38: 104 passed, 10 skipped, 6 warnings in 34.56s
 
 .include <bsd.port.mk>

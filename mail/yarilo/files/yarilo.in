@@ -1,0 +1,140 @@
+#!/bin/sh
+
+# PROVIDE: yarilo
+# REQUIRE: LOGIN NETWORKING sysctl
+# BEFORE: mail
+# KEYWORD: shutdown
+#
+# Add these lines to /etc/rc.conf to enable yarilo:
+#
+# yarilo_enable (bool):		Set to "YES" to enable yarilo.
+#				Default: "NO"
+# yarilo_config (path):		Configuration file every process reads.
+#				Default: "%%ETCDIR%%/yarilo.yaml"
+#
+# yarilo-master starts the components listed in master_components of the
+# configuration, under their users, and starts again one that dies.
+# "service yarilo status|start|stop|restart <component>..." and
+# "service yarilo reopen" are passed to it; with no component, start, stop
+# and restart act on the supervisor itself.
+
+. /etc/rc.subr
+
+name=yarilo
+rcvar=yarilo_enable
+
+load_rc_config $name
+
+: ${yarilo_enable:="NO"}
+: ${yarilo_config:="%%ETCDIR%%/yarilo.yaml"}
+
+start_cmd="yarilo_start"
+stop_cmd="yarilo_stop"
+status_cmd="yarilo_status"
+restart_cmd="yarilo_restart"
+extra_commands="reopen configtest"
+reopen_cmd="yarilo_reopen"
+configtest_cmd="yarilo_configtest"
+
+yarilo_master="%%PREFIX%%/sbin/yarilo-master"
+yarilo_rundir="/var/run/yarilo"
+yarilo_logdir="/var/log/yarilo"
+yarilo_daemon_pid="${yarilo_rundir}/master.daemon.pid"
+# How long stop waits for the supervisor, which gives each component
+# master_stop_timeout in turn; past it, everything is killed.
+yarilo_stop_wait=1200
+yarilo_master_pid="${yarilo_rundir}/master.pid"
+
+yarilo_ctl()
+{
+	env CONFIG="${yarilo_config}" ${yarilo_master} ctl "$@"
+}
+
+yarilo_running()
+{
+	_pid=$(check_pidfile ${yarilo_daemon_pid} /usr/sbin/daemon)
+	[ -n "${_pid}" ]
+}
+
+yarilo_configtest()
+{
+	if [ ! -r "${yarilo_config}" ]; then
+		err 1 "${yarilo_config} is missing; start from ${yarilo_config}.sample"
+	fi
+	env CONFIG="${yarilo_config}" ${yarilo_master} check
+}
+
+yarilo_start()
+{
+	if [ -n "$*" ]; then
+		yarilo_ctl start "$@"
+		return
+	fi
+	yarilo_configtest || return 1
+	if yarilo_running; then
+		echo "yarilo is already running."
+		return 0
+	fi
+	echo "Starting yarilo."
+	install -d -o root -g wheel -m 0755 ${yarilo_rundir}
+	# The supervisor's own lines go through the log process; what it cannot
+	# hand over goes to stderr, which daemon sends to syslog, off the log disk.
+	env CONFIG="${yarilo_config}" /usr/sbin/daemon -f -r -R 5 \
+	    -t yarilo-master -S -T yarilo-master \
+	    -p ${yarilo_master_pid} -P ${yarilo_daemon_pid} \
+	    ${yarilo_master} run
+}
+
+yarilo_stop()
+{
+	if [ -n "$*" ]; then
+		yarilo_ctl stop "$@"
+		return
+	fi
+	_pid=$(check_pidfile ${yarilo_daemon_pid} /usr/sbin/daemon)
+	if [ -z "${_pid}" ]; then
+		echo "yarilo is not running."
+		return 0
+	fi
+	echo "Stopping yarilo."
+	# daemon passes SIGTERM to the supervisor, which stops the components
+	# in reverse order, each within master_stop_timeout.
+	kill -TERM ${_pid}
+	if ! pwait -t ${yarilo_stop_wait} ${_pid} 2>/dev/null; then
+		warn "yarilo did not stop in ${yarilo_stop_wait}s, killing it"
+		kill -KILL ${_pid} $(cat ${yarilo_master_pid} 2>/dev/null) 2>/dev/null
+	fi
+}
+
+yarilo_restart()
+{
+	if [ -n "$*" ]; then
+		yarilo_ctl restart "$@"
+		return
+	fi
+	yarilo_configtest || return 1
+	yarilo_stop
+	yarilo_start
+}
+
+yarilo_status()
+{
+	if ! yarilo_running; then
+		echo "yarilo is not running."
+		return 1
+	fi
+	# Exits non-zero when a component asked about, or any with none named,
+	# is not running.
+	yarilo_ctl status "$@"
+}
+
+yarilo_reopen()
+{
+	# The supervisor has the log process reopen every file; its own lines
+	# that go by syslog need nothing.
+	_pid=$(check_pidfile ${yarilo_daemon_pid} /usr/sbin/daemon)
+	[ -n "${_pid}" ] || return 0
+	yarilo_ctl reopen
+}
+
+run_rc_command "$@"

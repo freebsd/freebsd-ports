@@ -1,6 +1,5 @@
 PORTNAME=	luit
-PORTVERSION=	20240102
-PORTREVISION=	1
+DISTVERSION=	20260907
 CATEGORIES=	x11
 MASTER_SITES=	https://invisible-island.net/archives/luit/ \
 		https://invisible-mirror.net/archives/luit/
@@ -20,13 +19,10 @@ USE_XORG=	ice x11 xt
 
 GNU_CONFIGURE=	yes
 
-CONFIGURE_ARGS=	--x-libraries=${LOCALBASE}/lib \
-		--x-includes=${LOCALBASE}/include \
-		--with-encodings-dir=${LOCALBASE}/share/fonts/encodings/encodings.dir \
+CONFIGURE_ARGS=	--with-encodings-dir=${LOCALBASE}/share/fonts/encodings/encodings.dir \
 		--with-locale-alias=${LOCALBASE}/lib/X11/locale/locale.alias \
-		--with-pkg-config=${LOCALBASE}/bin/pkg-config \
+		--with-pkg-config=${LOCALBASE}/bin/pkg-config
 
 PLIST_FILES=	bin/luit share/man/man1/luit.1.gz
-GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
 
 .include <bsd.port.mk>

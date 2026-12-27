@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Generate massive sorted CDB files simply
 WWW=		https://metacpan.org/release/CDB_File-Generator
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	cdbmake:databases/cdb \
-		p5-CDB_File>=0:databases/p5-CDB_File
+BUILD_RUN_DEPENDS=	cdbmake:databases/cdb \
+			p5-CDB_File>=0:databases/p5-CDB_File
 
 USES=		perl5
 USE_PERL5=	configure

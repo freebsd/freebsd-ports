@@ -1,5 +1,6 @@
 PORTNAME=	dos2unix
 DISTVERSION=	7.5.8
+PORTREVISION=	1
 CATEGORIES=	converters
 MASTER_SITES=	SF \
 		https://waterlander.net/dos2unix/files/

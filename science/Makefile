@@ -371,6 +371,7 @@
     SUBDIR += py-hdmf
     SUBDIR += py-hiPhive
     SUBDIR += py-hoomd-blue
+    SUBDIR += py-hsds
     SUBDIR += py-icet
     SUBDIR += py-igor2
     SUBDIR += py-inequality
@@ -434,6 +435,7 @@
     SUBDIR += py-pygeometa
     SUBDIR += py-pygmo2
     SUBDIR += py-pyked
+    SUBDIR += py-pymadness
     SUBDIR += py-pymatgen
     SUBDIR += py-pymatgen-analysis-alloys
     SUBDIR += py-pymatgen-core

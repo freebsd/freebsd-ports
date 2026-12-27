@@ -1,16 +1,17 @@
 PORTNAME=	bizin-gothic
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.0.4
+PORTREVISION=	1
 CATEGORIES=	japanese x11-fonts
 MASTER_SITES=	https://github.com/yuru7/bizin-gothic/releases/download/${DISTVERSIONPREFIX}${DISTVERSION}/
 PKGNAMEPREFIX=	ja-font-
 DISTNAME=	BizinGothic_${DISTVERSIONPREFIX}${DISTVERSION}
 
-MAINTAINER=	hiroo.ono+freebsd@gmail.com
+MAINTAINER=	hiroo@FreeBSD.org
 COMMENT=	Font for programming composed of BizUD gothic and Inconsolata
 WWW=		https://github.com/yuru7/bizin-gothic
 
-LICENSE=	OFL11
+LICENSE=	OFL-1.1
 
 USES=		fonts:fc zip
 

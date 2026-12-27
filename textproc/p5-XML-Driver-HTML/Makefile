@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl SAX Driver for non wellformed HTML
 WWW=		https://metacpan.org/release/XML-Driver-HTML
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-XML-TreeBuilder>=0:textproc/p5-XML-TreeBuilder \
-		p5-XML-Handler-YAWriter>=0:textproc/p5-XML-Handler-YAWriter
+BUILD_RUN_DEPENDS=	p5-XML-Handler-YAWriter>=0:textproc/p5-XML-Handler-YAWriter \
+			p5-XML-TreeBuilder>=0:textproc/p5-XML-TreeBuilder
 
 USES=		perl5
 USE_PERL5=	configure

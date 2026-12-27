@@ -1,6 +1,6 @@
 PORTNAME=	comfy-kitchen
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.2.41
+DISTVERSION=	0.2.43
 CATEGORIES=	misc python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -38,6 +38,6 @@ do-test:
 	@cd ${WRKSRC} && ${SETENV} ${TEST_ENV} ${PYTHON_CMD} -m pytest -v -rs \
 		${TEST_ARGS}
 
-# tests as of 0.2.41: 724 passed, 3667 skipped, 1 warning
+# tests as of 0.2.43: 791 passed, 4768 skipped, 2 warnings
 
 .include <bsd.port.mk>

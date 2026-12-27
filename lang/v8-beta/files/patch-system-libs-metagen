@@ -1,0 +1,38 @@
+V8's metagen parses V8's sources with libclang, so it needs the forwarding
+headers, through which the sources include the system libraries.  It also
+runs "gn desc", which would load the build files of the tests too, and of
+their dependencies -- bundled libraries the port does not fetch.  Limit it
+to the target described, as the port does with gn gen (see _GN_ROOTS).
+
+--- BUILD.gn	2026-11-10 17:33:40 UTC
++++ BUILD.gn
+@@ -2547,6 +2547,16 @@ if (v8_use_metagen) {
+       deps += [ ":gen_v8_gn" ]
+     }
+ 
++    # The forwarding headers of the system libraries, which the parse includes
++    deps += [
++      "//third_party/dragonbox:dragonbox_shim",
++      "//third_party/fast_float:fast_float_shim",
++      "//third_party/fp16:fp16_shim",
++      "//third_party/icu:icui18n_shim",
++      "//third_party/icu:icuuc_shim",
++      "//third_party/simdutf:header",
++    ]
++
+     # We don't depend on other generators (torque, bytecode-builtins-list,
+     # perfetto), since their outputs are explicitly excluded during the
+     # metagen parse. See V8_METAGEN_GENERATION_PASS and undefining
+--- tools/metagen/compile_flags.py	2026-11-10 17:33:40 UTC
++++ tools/metagen/compile_flags.py
+@@ -201,7 +201,9 @@ def get_compile_args_from_gn_desc(build_dir: str, targ
+       # and the parse below fails. A gn that actually fails still reports.
+       proc = subprocess.run(
+           [
+-              gn, "desc", "-q", "--root=" + source_root, tmp_dir, target_label,
++              gn, "desc", "-q", "--root=" + source_root,
++              "--root-pattern=" + target_label.split("(")[0], tmp_dir,
++              target_label,
+               "--format=json"
+           ],
+           cwd=source_root,

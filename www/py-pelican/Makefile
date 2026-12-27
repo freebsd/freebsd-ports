@@ -38,7 +38,7 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}beautifulsoup4>=4.9:www/py-beautifulsoup4@$
 		git>0:devel/git \
 		hs-pandoc>:textproc/hs-pandoc
 
-USES=		python:3.11+ shebangfix
+USES=		python shebangfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	getpelican
 USE_PYTHON=	autoplist pep517 pytest

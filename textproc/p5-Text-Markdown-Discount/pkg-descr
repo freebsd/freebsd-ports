@@ -1,0 +1,14 @@
+Text::Markdown::Discount is a perl interface to the Discount library,
+a C implementation of John Gruber's markdown.
+
+It is the fastest of the Perl modules available for converting
+markdown: see the list in "SEE ALSO". It passes Gruber's Markdown
+testsuite.
+
+Given that the performance of Discount, Text::Markdown::Discount
+processes markdown formatted text quickly and passes the Markdown
+test suite at
+http://daringfireball.net/projects/downloads/MarkdownTest_1.0.zip
+
+The interface of the markdown() function in this module is not
+compatible with the markdown() function in Text::Markdown.

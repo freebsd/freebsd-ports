@@ -1,13 +1,15 @@
 PORTNAME=	libzakalwe
 DISTVERSION=	1.0.0
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Shared tools library required by UADE
 WWW=		https://gitlab.com/hors/libzakalwe
 
-LICENSE=	BSD2CLAUSE
-LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE=	BSD-2-Clause ISC
+LICENSE_COMB=	multi
+LICENSE_FILE_BSD-2-Clause=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	bash:shells/bash
 

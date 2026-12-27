@@ -35,6 +35,7 @@
     SUBDIR += clutter-gst3
     SUBDIR += cmrt
     SUBDIR += cmrtlib
+    SUBDIR += cosmic-player
     SUBDIR += cx88
     SUBDIR += dav1d
     SUBDIR += deforaos-camera
@@ -76,6 +77,9 @@
     SUBDIR += go2tv
     SUBDIR += gpac
     SUBDIR += gpodder
+    SUBDIR += gpu-screen-recorder
+    SUBDIR += gpu-screen-recorder-notification
+    SUBDIR += gpu-screen-recorder-ui
     SUBDIR += graft
     SUBDIR += gst123
     SUBDIR += gstreamer1

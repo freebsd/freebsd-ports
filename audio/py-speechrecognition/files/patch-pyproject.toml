@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2026-06-17 11:16:15 UTC
+--- pyproject.toml.orig	2026-11-29 04:58:26 UTC
 +++ pyproject.toml
 @@ -1,15 +1,14 @@
  [build-system]
@@ -12,14 +12,14 @@
  dynamic = ["version"]
  description = "Library for performing speech recognition, with support for several engines and APIs, online and offline."
  readme = { file = "README.rst", content-type = "text/x-rst" }
- requires-python = ">=3.9"
+ requires-python = ">=3.10"
 -license = "BSD-3-Clause"
 -license-files = ["LICENSE.txt", "LICENSE-FLAC.txt"]
 +license = { text = "BSD-3-Clause" }
  authors = [
    { name = "Anthony Zhang (Uberi)", email = "azhang9@gmail.com" },
  ]
-@@ -94,10 +93,6 @@ speech_recognition = [
+@@ -91,10 +90,6 @@ speech_recognition = [
  [tool.setuptools.package-data]
  speech_recognition = [
    "version.txt",

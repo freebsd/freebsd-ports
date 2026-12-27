@@ -9,9 +9,9 @@ COMMENT=	Library for async concurrency and I/O
 WWW=		https://pypi.org/project/trio/ \
 		https://github.com/python-trio/trio
 
-LICENSE=	APACHE20 MIT
+LICENSE=	Apache-2.0 MIT
 LICENSE_COMB=	dual
-LICENSE_FILE_APACHE20=	${WRKSRC}/LICENSE.APACHE2
+LICENSE_FILE_Apache-2.0=	${WRKSRC}/LICENSE.APACHE2
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE.MIT
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS} \

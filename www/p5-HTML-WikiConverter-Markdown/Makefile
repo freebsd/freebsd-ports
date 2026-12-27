@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/HTML-WikiConverter-Markdown
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-HTML-WikiConverter>=0.67:www/p5-HTML-WikiConverter \
-		p5-URI>=1.35:net/p5-URI
+BUILD_RUN_DEPENDS=	p5-HTML-WikiConverter>=0.67:www/p5-HTML-WikiConverter \
+			p5-URI>=1.35:net/p5-URI
 
 USES=		perl5
 USE_PERL5=	configure

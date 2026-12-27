@@ -58,6 +58,7 @@
     SUBDIR += beets
     SUBDIR += bespokesynth
     SUBDIR += bharvestr-lv2
+    SUBDIR += birdnet-go
     SUBDIR += bjumblr-lv2
     SUBDIR += bliss
     SUBDIR += blop
@@ -566,7 +567,6 @@
     SUBDIR += p5-MusicBrainz-DiscID
     SUBDIR += p5-Net-DAAP-Client
     SUBDIR += p5-Net-DAAP-DMAP
-    SUBDIR += p5-Net-FreeDB
     SUBDIR += p5-Net-LibLO
     SUBDIR += p5-Ogg-Vorbis-Header
     SUBDIR += p5-Ogg-Vorbis-Header-PurePerl

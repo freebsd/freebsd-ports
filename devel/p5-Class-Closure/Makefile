@@ -12,10 +12,9 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-PadWalker>=0:devel/p5-PadWalker \
-		p5-Devel-Caller>=0:devel/p5-Devel-Caller \
-		p5-Sentinel>=0:devel/p5-Sentinel
+BUILD_RUN_DEPENDS=	p5-Devel-Caller>=0:devel/p5-Devel-Caller \
+			p5-PadWalker>=0:devel/p5-PadWalker \
+			p5-Sentinel>=0:devel/p5-Sentinel
 
 USES=		perl5
 USE_PERL5=	configure

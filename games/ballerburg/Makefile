@@ -11,7 +11,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Two players, two castles, and a hill in between
 WWW=		https://baller.frama.io/
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 
 USES=		cmake:noninja localbase:ldflags sdl
 USE_SDL=	sdl

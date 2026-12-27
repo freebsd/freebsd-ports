@@ -1,0 +1,5 @@
+#!/bin/sh
+
+export SPACK_ROOT="%%DATADIR%%"
+export SPACK_SYSTEM_CONFIG_PATH="%%ETCDIR%%"
+exec "${SPACK_ROOT}/bin/spack" "$@"

@@ -1,0 +1,11 @@
+mailyzer reads an e-mail message, a saved .eml file or one piped in, and
+tells where it entered the receiving system and whether its sender holds up.
+
+It walks the Received chain to the entry hop, then checks SPF, DKIM, ARC,
+DMARC and iprev itself against live DNS rather than trusting the
+Authentication-Results fields in the message. Those are shown next to its
+own verdict, and a field a sender may have forged is told apart from one the
+receiver wrote.
+
+Output is a readable report or JSON, and the exit status can fail a script
+on findings of a chosen severity.

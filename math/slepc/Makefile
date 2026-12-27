@@ -1,5 +1,5 @@
 PORTNAME=	slepc
-DISTVERSION=	3.26.1
+DISTVERSION=	${SLEPC_VER}
 CATEGORIES=	math devel
 MASTER_SITES=	http://slepc.upv.es/download/distrib/
 
@@ -49,4 +49,5 @@ post-install:
 # todo 0/2677 tests (0.0%)
 # skip 14/2677 tests (0.5%)
 
+.include <./Makefile.version>
 .include <bsd.port.mk>

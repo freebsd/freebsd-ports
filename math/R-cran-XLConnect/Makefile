@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	R package for manipulating Microsoft Excel files
 WWW=		https://cran.r-project.org/package=XLConnect
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 BUILD_DEPENDS=	R-cran-rJava>0:devel/R-cran-rJava
 RUN_DEPENDS=	R-cran-rJava>0:devel/R-cran-rJava	\

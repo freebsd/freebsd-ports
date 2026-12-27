@@ -1,4 +1,7 @@
---- crates/languages/src/erlang.rs.orig	2026-03-26 00:34:06 UTC
+-- Use Linux binary release names for the Erlang LP language server on FreeBSD.
+-- upstreamed: https://github.com/zed-industries/zed/pull/68160
+
+--- crates/languages/src/erlang.rs.orig	2026-12-01 21:44:36 UTC
 +++ crates/languages/src/erlang.rs
 @@ -90,6 +90,12 @@ impl ElpAdapter {
      const OS_TARGET: &str = "unknown-linux-gnu";
@@ -12,4 +15,4 @@
 +
  impl ElpAdapter {
      const SERVER_NAME: LanguageServerName = LanguageServerName::new_static("elp");
-     const OTP_VERSION: &str = "28";
+     #[cfg(not(target_os = "windows"))]

@@ -9,10 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension to parse lisp S-expressions into perl data structures
 WWW=		https://metacpan.org/release/Data-SExpression
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	\
-	p5-Class-Accessor>0:devel/p5-Class-Accessor
-TEST_DEPENDS=	p5-Test-Deep>=0:devel/p5-Test-Deep
+BUILD_RUN_DEPENDS=	p5-Class-Accessor>0:devel/p5-Class-Accessor
+TEST_DEPENDS=		p5-Test-Deep>=0:devel/p5-Test-Deep
 
 USES=		perl5
 USE_PERL5=	configure

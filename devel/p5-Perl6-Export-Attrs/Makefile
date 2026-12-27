@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Perl6-Export-Attrs
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-PadWalker>=0:devel/p5-PadWalker
+BUILD_RUN_DEPENDS=	p5-PadWalker>=0:devel/p5-PadWalker
 
 NO_ARCH=	yes
 USES=		perl5

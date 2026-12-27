@@ -13,10 +13,9 @@ WWW=		https://metacpan.org/release/DBICx-TestDatabase
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DBD-SQLite>=1.29:databases/p5-DBD-SQLite \
-		p5-SQL-Translator>=0:databases/p5-SQL-Translator
-TEST_DEPENDS=	p5-DBIx-Class>=0.07005:databases/p5-DBIx-Class
+BUILD_RUN_DEPENDS=	p5-DBD-SQLite>=1.29:databases/p5-DBD-SQLite \
+			p5-SQL-Translator>=0:databases/p5-SQL-Translator
+TEST_DEPENDS=		p5-DBIx-Class>=0.07005:databases/p5-DBIx-Class
 
 NO_ARCH=	yes
 USES=		perl5

@@ -1,6 +1,6 @@
-TIMESTAMP = 1796825916
-SHA256 (erlang/otp_doc_html_28.5.0.10.tar.gz) = 22b977ab7c684ce38cab2ec508e81962e7c2cf65637ae5e073c0b6be65647e23
-SIZE (erlang/otp_doc_html_28.5.0.10.tar.gz) = 31939359
+TIMESTAMP = 1797852352
+SHA256 (erlang/otp_doc_html_28.5.0.11.tar.gz) = 5e317cc1ed231a9f34f7ed352265d076a743c3e0d29d72958b820d9f67fedcd8
+SIZE (erlang/otp_doc_html_28.5.0.11.tar.gz) = 31970899
 SHA256 (erlang/armstrong_thesis_2003.pdf) = da585b914eb07350e2d6f727db5eb0fb1551f49fc1270f7d4dc079f2c8c1ab7a
 SIZE (erlang/armstrong_thesis_2003.pdf) = 859249
 SHA256 (erlang/bjarnelic.pdf) = 9544d4af5cea324e5c9cf77e670d9561ad61ddc240cdb5c2afecebc0a3d7429b

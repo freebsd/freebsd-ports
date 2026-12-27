@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Daemon that filters out private IP addresses in DNS responses
 WWW=		https://github.com/abarth/google-dnswall
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 GNU_CONFIGURE=	yes
 USES=		autoreconf libtool dos2unix

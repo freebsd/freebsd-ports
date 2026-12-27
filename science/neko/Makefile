@@ -1,5 +1,6 @@
 PORTNAME=	neko
 DISTVERSION=	1.1.2
+PORTREVISION=	1
 CATEGORIES=	science
 MASTER_SITES=	https://github.com/ExtremeFLOW/neko/releases/download/v${DISTVERSION}/
 

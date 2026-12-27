@@ -1,0 +1,95 @@
+[
+{ type: install
+  message: <<EOM
+Nginx Proxy Manager runs its own nginx with the configuration
+%%ETCDIR%%/nginx.conf.  It listens on ports 80
+and 443 and on port 81 for the admin interface, so no other web server may
+use these ports on this host.
+
+Enable and start it:
+
+  sysrc nginx_proxy_manager_enable=YES
+  service nginx_proxy_manager start
+
+Then open http://<host>:81/ and create the first administrator.  Until
+that account exists, anyone who reaches port 81 can create it, so limit
+access to port 81 to trusted hosts before you start the service, and do not
+expose the admin interface to the internet.  The admin port is set with
+nginx_proxy_manager_admin_port in /etc/rc.conf.  On a host without IPv6 set
+nginx_proxy_manager_ipv6=NO.
+
+By default the backend and the nginx master process run as root, the nginx
+workers as www.  The master binds the ports below 1024, and the backend
+reloads it with a signal, which needs the same user.  The backend listens
+on 127.0.0.1:3000 only.  Administrators of the interface may add raw nginx
+configuration to a host, which the master loads, so an administrator
+account amounts to the user the service runs as.  Data, certificates and
+the SQLite database are kept in %%NPM_DATADIR%%, the logs
+in %%NPM_LOGDIR%%.  The console output of the backend goes to
+syslog with the tag nginx_proxy_manager.  The logs are checked hourly by
+%%PREFIX%%/etc/cron.d/nginx-proxy-manager and rotated as the user of
+the service, as set in %%ETCDIR%%/newsyslog.conf.
+
+To run the backend and nginx as the unprivileged user %%NPM_USER%% (uid 803)
+instead, let mac_portacl(4) allow it the ports 80, 443 and the admin port,
+then set the user.  The ports below 1024 stay reserved for root and the
+users in the rules:
+
+  sysrc kld_list+=mac_portacl
+  kldload mac_portacl
+  sysctl security.mac.portacl.rules=uid:803:tcp:80,uid:803:tcp:443,uid:803:tcp:81
+  sysctl net.inet.ip.portrange.reservedhigh=0
+  sysrc nginx_proxy_manager_user=%%NPM_USER%%
+  service nginx_proxy_manager restart
+
+Add the two sysctl settings to /etc/sysctl.conf as well.  The rules replace
+the rules set before, so add those to the list, and change port 81 if the
+admin port differs.  The host loads the module and sets the rules, also for
+a jail; a jail with its own network stack (vnet) sets reservedhigh itself.
+The service hands its files to %%NPM_USER%% on the next start, and back to
+root when the setting is removed again.  A change of the user ends all
+processes of %%NPM_USER%%.
+
+DNS challenges need the certbot plugin of the provider, it is not installed
+at runtime as in the Docker image.  These providers are offered, install the
+package before you request a certificate with them:
+
+  %%PYTHON_PKGNAMEPREFIX%%certbot-dns-cloudflare     %%PYTHON_PKGNAMEPREFIX%%certbot-dns-luadns
+  %%PYTHON_PKGNAMEPREFIX%%certbot-dns-cpanel         %%PYTHON_PKGNAMEPREFIX%%certbot-dns-manager
+  %%PYTHON_PKGNAMEPREFIX%%certbot-dns-digitalocean   %%PYTHON_PKGNAMEPREFIX%%certbot-dns-nsone
+  %%PYTHON_PKGNAMEPREFIX%%certbot-dns-dnsimple       %%PYTHON_PKGNAMEPREFIX%%certbot-dns-ovh
+  %%PYTHON_PKGNAMEPREFIX%%certbot-dns-dnsmadeeasy    %%PYTHON_PKGNAMEPREFIX%%certbot-dns-powerdns
+  %%PYTHON_PKGNAMEPREFIX%%certbot-dns-gandi          %%PYTHON_PKGNAMEPREFIX%%certbot-dns-rfc2136
+  %%PYTHON_PKGNAMEPREFIX%%certbot-dns-google         %%PYTHON_PKGNAMEPREFIX%%certbot-dns-route53
+  %%PYTHON_PKGNAMEPREFIX%%certbot-dns-linode
+
+%%PYTHON_PKGNAMEPREFIX%%certbot-dns-manager is the provider DnsMulti in the interface
+and comes with the option DNSMULTI, which is on by default.  It covers the
+DNS providers of lego, see https://go-acme.github.io/lego/dns/ for their
+names and the variables for the credentials.  The other DNS
+providers of upstream have no FreeBSD port and are left out.
+
+The credentials of DnsMulti select any lego provider and set its
+variables: the exec provider runs a program and the *_FILE variables read
+files, both as the user the service runs as.  Every user of the interface
+who may manage certificates can therefore run commands as that user on this
+host, root by default, so give that permission to administrators only.
+EOM
+},
+{ type: upgrade
+  message: <<EOM
+Restart the service after an upgrade:
+
+  service nginx_proxy_manager restart
+EOM
+},
+{ type: remove
+  message: <<EOM
+Nginx Proxy Manager was removed.  The database, the certificates and the
+generated nginx configuration are left in %%NPM_DATADIR%%,
+the files the service created in
+%%ETCDIR%%/conf.d and the logs in
+%%NPM_LOGDIR%%.  Delete them if you do not need them any more.
+EOM
+}
+]

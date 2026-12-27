@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Programs used to isolate some parts or texts before spell-checking
 WWW=		https://web.archive.org/web/20081225045803/http://home.worldonline.dk/byrial/spellutils/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 USES=		gettext tar:bzip2
 GNU_CONFIGURE=	yes

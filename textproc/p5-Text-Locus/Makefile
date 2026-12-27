@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Text-Locus
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Clone>=0:devel/p5-Clone
+BUILD_RUN_DEPENDS=	p5-Clone>=0:devel/p5-Clone
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,5 +1,5 @@
 PORTNAME=	schismtracker
-DISTVERSION=	20261102
+DISTVERSION=	20261217
 CATEGORIES=	audio
 
 MAINTAINER=	ehaupt@FreeBSD.org
@@ -7,7 +7,7 @@ COMMENT=	Module tracker editor/player resembling impulse tracker
 WWW=		https://schismtracker.org/ \
 		https://github.com/schismtracker/schismtracker
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 ONLY_FOR_ARCHS=	amd64 armv7 i386 powerpc powerpc64 powerpc64le
 

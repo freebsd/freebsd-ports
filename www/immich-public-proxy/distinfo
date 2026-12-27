@@ -1,5 +1,5 @@
-TIMESTAMP = 1794899373
-SHA256 (immich-public-proxy-freebsd-buildkit-4.2.0.tar.gz) = 63eaf53d8812e9ca8fef4921b231535d5816cf523937ac2c0863e9ccfc51acdb
-SIZE (immich-public-proxy-freebsd-buildkit-4.2.0.tar.gz) = 45840471
-SHA256 (alangrainger-immich-public-proxy-v4.2.0_GH0.tar.gz) = 766aa9fbb2ecf1712aedf44e13fdc63cf40f1bc94e985c3c46fa8e9b5a2a7a3f
-SIZE (alangrainger-immich-public-proxy-v4.2.0_GH0.tar.gz) = 669455
+TIMESTAMP = 1797851214
+SHA256 (immich-public-proxy-freebsd-buildkit-4.3.1.tar.gz) = c79b8dbc427587a2dfbf28b83937c4965979ab892815159ab9f2cd7b3602ff1d
+SIZE (immich-public-proxy-freebsd-buildkit-4.3.1.tar.gz) = 52070469
+SHA256 (alangrainger-immich-public-proxy-v4.3.1_GH0.tar.gz) = a4b24ae2e5242ee8263806968c3aaed565913954301ce6058256a0f9a33b826b
+SIZE (alangrainger-immich-public-proxy-v4.3.1_GH0.tar.gz) = 860780

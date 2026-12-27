@@ -1,0 +1,49 @@
+From 1699dae6149e74ec79bf8b61ab75810241534d4a Mon Sep 17 00:00:00 2001
+From: Tony Paulic <tony.paulic@northmail.ca>
+Date: Sat, 26 Dec 2026 04:46:52 -0500
+Subject: [PATCH] build: Add libm to dependencies for isfinite()
+
+This allows plugin to build on FreeBSD while maintaining Linux compatibility.
+
+Fixes: #36
+---
+ meson.build              | 2 ++
+ panel-plugin/meson.build | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/meson.build b/meson.build
+index ccf1dbc..61c16d4 100644
+--- meson.build
++++ meson.build
+@@ -27,6 +27,8 @@ gtk = dependency('gtk+-3.0', version: dependency_versions['gtk'])
+ libxfce4panel = dependency('libxfce4panel-2.0', version: dependency_versions['xfce4'])
+ libxfce4ui = dependency('libxfce4ui-2', version: dependency_versions['xfce4'])
+ libxfce4util = dependency('libxfce4util-1.0', version: dependency_versions['xfce4'])
++# only required on FreeBSD at the time of adding it, but no big deal to require this unconditionally
++libm = cc.find_library('m', required: true)
+ 
+ # These provide kstat_open, inet_ntop in Solaris and Illumos distros.
+ network_deps = []
+diff --git a/panel-plugin/meson.build b/panel-plugin/meson.build
+index 91e8689..d973981 100644
+--- panel-plugin/meson.build
++++ panel-plugin/meson.build
+@@ -30,6 +30,7 @@ plugin_lib = shared_module(
+     libxfce4ui,
+     libxfce4util,
+     network_deps,
++    libm,
+   ],
+   install: true,
+   install_dir: get_option('prefix') / get_option('libdir') / plugin_install_subdir,
+@@ -62,6 +63,7 @@ if get_option('tests')
+     dependencies: [
+       glib,
+       libxfce4util,
++      libm,
+     ],
+     install: false,
+   )
+-- 
+GitLab
+

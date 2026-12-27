@@ -1,6 +1,7 @@
 PORTNAME=		geant4
 DISTVERSIONPREFIX=	v
 DISTVERSION=		11.3.2
+PORTREVISION=		1
 CATEGORIES=		science parallel devel cad
 MASTER_SITES=		https://cern.ch/geant4-data/releases/ \
 			https://cern.ch/geant4-data/datasets/:data
@@ -15,6 +16,9 @@ LICENSE=	GEANT4
 LICENSE_NAME=	Geant4 Software License
 LICENSE_FILE=	${WRKSRC}/LICENSE
 LICENSE_PERMS=	dist-mirror pkg-mirror auto-accept
+
+DEPRECATED=	Depends on expired x11-fonts/libXfont
+EXPIRATION_DATE=2027-01-31
 
 LIB_DEPENDS=	libCLHEP.so:science/clhep \
 		libexpat.so:textproc/expat2 \

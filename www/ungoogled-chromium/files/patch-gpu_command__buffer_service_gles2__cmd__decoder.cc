@@ -1,6 +1,6 @@
---- gpu/command_buffer/service/gles2_cmd_decoder.cc.orig	2026-11-30 23:13:45 UTC
+--- gpu/command_buffer/service/gles2_cmd_decoder.cc.orig	2026-12-02 00:03:02 UTC
 +++ gpu/command_buffer/service/gles2_cmd_decoder.cc
-@@ -3086,7 +3086,7 @@ std::unique_ptr<GLES2Decoder> GLES2Decoder::Create(
+@@ -3071,7 +3071,7 @@ std::unique_ptr<GLES2Decoder> GLES2Decoder::Create(
    }
  
  // Allow linux to run fuzzers.

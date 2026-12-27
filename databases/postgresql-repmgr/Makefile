@@ -1,6 +1,6 @@
 PORTNAME=	repmgr
 DISTVERSIONPREFIX=	v
-DISTVERSION=	5.5.1
+DISTVERSION=	5.5.2
 CATEGORIES=	databases
 PKGNAMEPREFIX=	postgresql${PGSQL_VER:S/.//}-
 
@@ -8,7 +8,8 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	PostgreSQL replication manager
 WWW=		https://repmgr.org/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-or-later
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libcurl.so:ftp/curl \
 	libjson-c.so:devel/json-c

@@ -10,8 +10,7 @@ COMMENT=	Date/time widget for Perl/Tk
 
 LICENSE=	ARTPERL10
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Tk-GBARR>=0:x11-toolkits/p5-Tk-GBARR
+BUILD_RUN_DEPENDS=	p5-Tk-GBARR>=0:x11-toolkits/p5-Tk-GBARR
 
 USES=		perl5
 USE_PERL5=	configure

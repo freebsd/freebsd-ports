@@ -1,3 +1,3 @@
-TIMESTAMP = 1793587762
-SHA256 (python_openstackclient-10.5.0.tar.gz) = a9c77b8d2b53a9413794daa5d60cbb4fa669af64799b704cfb96d75f2e002e8e
-SIZE (python_openstackclient-10.5.0.tar.gz) = 1061432
+TIMESTAMP = 1796886394
+SHA256 (python_openstackclient-10.7.0.tar.gz) = 91e13a6851459921feab9762ddf5dc697cad344f88b36d61a22140a3713e6291
+SIZE (python_openstackclient-10.7.0.tar.gz) = 1082154

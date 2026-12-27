@@ -10,7 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	C implementation of the ISAAC PRNG Algorithm
 WWW=		https://metacpan.org/release/Math-Random-ISAAC-XS
 
-LICENSE=	PD MIT ART10 ART20 GPLv1+
+LICENSE=	ART10 ART20 GPLv1+ MIT PD
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 

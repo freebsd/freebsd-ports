@@ -1,18 +1,14 @@
---- src/sql_pg.c	2026-03-09 06:35:01.000000000 -0700
-+++ src/sql_pg.c	2026-03-16 18:52:29.149579000 -0700
-@@ -15,13 +15,13 @@
+--- src/sql_pg.c.orig	2026-12-17 07:17:18.000000000 -0800
++++ src/sql_pg.c	2026-12-20 20:20:47.381994000 -0800
+@@ -15,7 +15,11 @@
  
  #include <arpa/inet.h>
  #include <assert.h>
--#include <endian.h>
++#if defined(__FreeBSD__)
 +#include <sys/endian.h>
++#else
+ #include <endian.h>
++#endif
  #include <errno.h>
  #include <glib.h>
  #include <gvm/base/array.h>
- #include <inttypes.h>
- #include <netinet/in.h>
--#include <postgresql/libpq-fe.h>
-+#include <libpq-fe.h>
- #include <stdlib.h>
- #include <string.h>
- 

@@ -11,10 +11,8 @@ WWW=		https://metacpan.org/release/RT-Extension-RepeatTicket
 
 LICENSE=	GPLv2
 
-BUILD_DEPENDS=	${LOCALBASE}/bin/rt:www/rt${RT_VER} \
-		p5-DateTime-Event-ICal>0:devel/p5-DateTime-Event-ICal
-RUN_DEPENDS=	${LOCALBASE}/bin/rt:www/rt${RT_VER} \
-		p5-DateTime-Event-ICal>0:devel/p5-DateTime-Event-ICal
+BUILD_RUN_DEPENDS=	${LOCALBASE}/bin/rt:www/rt${RT_VER} \
+			p5-DateTime-Event-ICal>0:devel/p5-DateTime-Event-ICal
 
 USES=		perl5
 USE_PERL5=	configure

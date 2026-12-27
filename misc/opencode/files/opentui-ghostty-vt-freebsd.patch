@@ -8,7 +8,7 @@ implementation (the vendored Ghostty already supports FreeBSD).
 
 --- packages/native/build.zig.orig
 +++ packages/native/build.zig
-@@ -395,6 +395,7 @@
+@@ -485,6 +485,7 @@
          .linux => target.result.abi.isMusl() or target.result.abi == .gnu,
          .macos => true,
          .windows => target.result.abi == .gnu,

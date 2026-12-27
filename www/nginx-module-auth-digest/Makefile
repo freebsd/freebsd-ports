@@ -1,6 +1,6 @@
 PORTNAME=	nginx-module-auth-digest
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.2
+DISTVERSION=	1.1.0
 CATEGORIES=	www
 
 MAINTAINER=	joneum@FreeBSD.org
@@ -22,7 +22,10 @@ SUB_FILES=	pkg-message
 _MODDIR=	share/nginx/modules/${PORTNAME}
 MODULESDIR=	${PREFIX}/${_MODDIR}
 
-_MODFILES=	src/ngx_http_auth_digest_module.c src/ngx_http_auth_digest_module.h
+_MODFILES=	src/ngx_http_auth_digest_module.c \
+		src/ngx_http_auth_digest_module.h \
+		src/ngx_http_auth_digest_sha256.c \
+		src/ngx_http_auth_digest_sha256.h
 
 PLIST_FILES=	${_MODDIR}/config \
 		${_MODFILES:S,^,${_MODDIR}/,}

@@ -1,6 +1,5 @@
 PORTNAME=	kdepim-runtime
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
-PORTREVISION=	1
 CATEGORIES=	deskutils kde kde-applications
 
 MAINTAINER=	kde@FreeBSD.org
@@ -20,7 +19,7 @@ USE_KDE=	calendarcore codecs contacts i18n itemmodels kcmutils \
 		kdav mime notifications notifyconfig \
 		ecm:build
 # KDE PIM
-USE_KDE+=	akonadicalendar akonadimime calendarutils gapi \
+USE_KDE+=	akonadicalendar akonadimime gapi \
 		identitymanagement ldap mailtransport mbox pimcommon
 # KDE Plasma
 USE_KDE+=	activities

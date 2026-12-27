@@ -14,10 +14,9 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Net-IP-Minimal>=0.02:net/p5-Net-IP-Minimal  \
-		p5-POE>=1.311:devel/p5-POE \
-		p5-POE-Component-Resolver>=0.917:dns/p5-POE-Component-Resolver
+BUILD_RUN_DEPENDS=	p5-Net-IP-Minimal>=0.02:net/p5-Net-IP-Minimal \
+			p5-POE-Component-Resolver>=0.917:dns/p5-POE-Component-Resolver \
+			p5-POE>=1.311:devel/p5-POE
 
 NO_ARCH=	yes
 USES=		perl5

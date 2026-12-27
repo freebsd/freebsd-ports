@@ -10,14 +10,13 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Checks the validity of links in an HTML or XHTML document
 WWW=		https://metacpan.org/release/W3C-LinkChecker
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-CSS-DOM>=0.09:www/p5-CSS-DOM \
-		p5-Config-General>=0:devel/p5-Config-General \
-		p5-HTML-Parser>=0:www/p5-HTML-Parser \
-		p5-Net-IP>=0:net-mgmt/p5-Net-IP \
-		p5-Term-ReadKey>=0:devel/p5-Term-ReadKey \
-		p5-URI>=0:net/p5-URI \
-		p5-libwww>=0:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-Config-General>=0:devel/p5-Config-General \
+			p5-CSS-DOM>=0.09:www/p5-CSS-DOM \
+			p5-HTML-Parser>=0:www/p5-HTML-Parser \
+			p5-libwww>=0:www/p5-libwww \
+			p5-Net-IP>=0:net-mgmt/p5-Net-IP \
+			p5-Term-ReadKey>=0:devel/p5-Term-ReadKey \
+			p5-URI>=0:net/p5-URI
 
 USES=		perl5
 USE_PERL5=	configure

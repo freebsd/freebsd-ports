@@ -1,10 +1,10 @@
 PORTNAME=	stalwart-migrate
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.1.0
+DISTVERSION=	1.2.0
 CATEGORIES=	mail
 
 MAINTAINER=	jsi@jules.de
-COMMENT=	Migrate Stalwart Mail Server data stores from v0.16 to v1
+COMMENT=	Migrate Stalwart Mail Server data stores from v0.15/v0.16 to v1
 WWW=		https://github.com/stalwartlabs/stalwart-migrate \
 		https://stalw.art/docs/install/upgrade/from-0-16/
 
@@ -18,7 +18,7 @@ LICENSE_FILE_LicenseRef-SEL=	${WRKSRC}/LICENSES/LicenseRef-SEL.txt
 # enterprise feature (e-mail to the maintainer, November 2026).
 LICENSE_PERMS_LicenseRef-SEL=	dist-mirror pkg-mirror auto-accept
 
-DEPRECATED=	Stalwart 0.16 is end-of-life; only needed while migrating to Stalwart 1.x
+DEPRECATED=	Stalwart 0.15 and 0.16 are end-of-life; only needed while migrating to Stalwart 1.x
 EXPIRATION_DATE=	2027-11-02
 BROKEN_i386=	rustc-LLVM ERROR: out of memory
 
@@ -72,7 +72,7 @@ S3_DESC=		S3 storage backend
 SQLITE_DESC=		SQLite backend
 
 AZURE_VARS=		CARGO_FEATURES+=azure
-CLI_PLAN_USES=		python:3.11+,run shebangfix
+CLI_PLAN_USES=		python:run shebangfix
 CLI_PLAN_VARS=		SHEBANG_FILES=cli-plan/convert_plan.py
 CLI_PLAN_PLIST_FILES=	bin/stalwart-migrate-convert-plan \
 			${DATADIR_REL}/cli-plan/convert_plan.py \

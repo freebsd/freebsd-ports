@@ -1,6 +1,5 @@
 PORTNAME=	gomuks
-DISTVERSION=	26.11.1
-PORTREVISION=	3
+DISTVERSION=	26.12.0
 CATEGORIES=	net-im
 
 MAINTAINER=	dereks@lifeofadishwasher.com
@@ -30,7 +29,6 @@ PLIST_FILES=	bin/gomuks \
 
 NPM_EXTRACT_WRKSRC=	${WRKSRC}/web
 NPM_PREFETCH_ARCHS=	amd64
-NPM_PREFETCH_REVISION=	1
 
 do-build:
 	cd ${WRKSRC}/web \

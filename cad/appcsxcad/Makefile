@@ -1,7 +1,6 @@
 PORTNAME=	appcsxcad
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.2.3
-PORTREVISION=	3
+DISTVERSION=	0.7.0
 CATEGORIES=	cad
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -12,12 +11,13 @@ LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libCSXCAD.so:cad/csxcad \
+		libfreetype.so:print/freetype2 \
 		libhdf5.so:science/hdf5 \
 		libQCSXCAD.so:cad/qcsxcad \
 		libvtkCommonCore-${VTK_VER}.so:math/vtk${VTK_VER:R}
 
-USES=		cmake gl pkgconfig qt:5 xorg
-USE_QT=		core gui opengl widgets xml buildtools:build qmake:build
+USES=		cmake gl pkgconfig qt:6 xorg
+USE_QT=		base tools:build
 USE_GL=		opengl
 USE_XORG=	ice sm x11 xext xt
 USE_LDCONFIG=	yes

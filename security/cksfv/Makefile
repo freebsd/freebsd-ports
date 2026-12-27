@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Create or manipulate Simple File Verification (SFV) checksum files
 WWW=		http://freecode.com/projects/cksfv
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 USES=		tar:bz2
 

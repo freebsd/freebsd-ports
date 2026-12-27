@@ -1,0 +1,21 @@
+--- pyproject.toml.orig	2026-11-24 00:04:40 UTC
++++ pyproject.toml
+@@ -4,8 +4,7 @@ dynamic = ["readme"]
+ description = "Mako template bindings for the Pyramid web framework"
+ dynamic = ["readme"]
+ 
+-license = "LicenseRef-Repoze-BSD-derived"
+-license-files = ["LICENSE.txt"]
++license = { text = "LicenseRef-Repoze-BSD-derived" }
+ authors = [
+   { name = "Delta Regeer", email = "pylons-discuss@googlegroups.com" },
+ ]
+@@ -66,7 +65,7 @@ testing = [
+ ]
+ 
+ [build-system]
+-requires = ["setuptools >= 77"]  # SPDX license expressions
++requires = ["setuptools >= 61"]  # SPDX license expressions
+ build-backend = "setuptools.build_meta"
+ 
+ [tool.black]

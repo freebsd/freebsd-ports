@@ -1,0 +1,11 @@
+--- pyproject.toml.orig	2026-12-21 02:50:00 UTC
++++ pyproject.toml
+@@ -43,7 +43,7 @@ dev = [
+ ]
+ 
+ [build-system]
+-requires = ["uv_build>=0.13.7,<0.14"]
++requires = ["uv_build>=0.13.7"]
+ build-backend = "uv_build"
+ 
+ [tool.uv.build-backend]

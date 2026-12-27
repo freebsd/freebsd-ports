@@ -1,0 +1,5 @@
+Heimdall is a dashboard for all your web applications. It collects links
+to the services you run in one place and, for many popular applications,
+shows live information such as queue sizes or download speeds right on
+the tile. Users, tags, a background image and the search provider can all
+be configured from the web interface.

@@ -1,3 +1,5 @@
-TIMESTAMP = 1780613295
-SHA256 (proxsuite-0.7.3.tar.gz) = 1178721869898401e0a9d7c46803486c87d6ede3356770507dfb1022500a442b
-SIZE (proxsuite-0.7.3.tar.gz) = 64017582
+TIMESTAMP = 1797803406
+SHA256 (Simple-Robotics-proxsuite-v0.8.4_GH0.tar.gz) = 54e1a9722786e7c064834677ba05d4708d523fbc8533adea9effa9c4451579a3
+SIZE (Simple-Robotics-proxsuite-v0.8.4_GH0.tar.gz) = 56197272
+SHA256 (jrl-umi3218-jrl-cmakemodules-v2.5.0_GH0.tar.gz) = 31771e031166a0a8f737ed9b5d52e1bb251c1ca0198c3dd04510f95e28779ced
+SIZE (jrl-umi3218-jrl-cmakemodules-v2.5.0_GH0.tar.gz) = 6606066

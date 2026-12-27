@@ -1,5 +1,7 @@
-TIMESTAMP = 1796295086
-SHA256 (go/sysutils_opentofu/opentofu-v1.13.11/v1.13.11.mod) = 13621d5678c783f891ac12c74de8d118e934ce845a7bb2ef5ce81f8ebcbd86ac
-SIZE (go/sysutils_opentofu/opentofu-v1.13.11/v1.13.11.mod) = 15023
-SHA256 (go/sysutils_opentofu/opentofu-v1.13.11/v1.13.11.zip) = 9de6d7ed83ddf08d9b478690ae27ff171c7609ec201218c1c0a1d599ffe152b6
-SIZE (go/sysutils_opentofu/opentofu-v1.13.11/v1.13.11.zip) = 8134500
+TIMESTAMP = 1797890642
+SHA256 (go/sysutils_opentofu/opentofu-opentofu-v1.13.12_GH0/go.mod) = b1d68c53e1767ead2e998f32c01873b714decf1c6d7c0936af529559d8dbe51e
+SIZE (go/sysutils_opentofu/opentofu-opentofu-v1.13.12_GH0/go.mod) = 15095
+SHA256 (go/sysutils_opentofu/opentofu-opentofu-v1.13.12_GH0/go-vendor/go-getter/go.mod) = 39f1eb15a159245273d663a4cfdc56f5c55b6b9c99aa103d9f1f060e6931ffec
+SIZE (go/sysutils_opentofu/opentofu-opentofu-v1.13.12_GH0/go-vendor/go-getter/go.mod) = 6007
+SHA256 (go/sysutils_opentofu/opentofu-opentofu-v1.13.12_GH0/opentofu-opentofu-v1.13.12_GH0.tar.gz) = f50b8eeb3b017477484ca6de1b628a0a031dac70a0b7ce585cde81c480ce2b3c
+SIZE (go/sysutils_opentofu/opentofu-opentofu-v1.13.12_GH0/opentofu-opentofu-v1.13.12_GH0.tar.gz) = 5363289

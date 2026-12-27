@@ -9,12 +9,11 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Extension to Class::DBI for sqlite
 WWW=		https://metacpan.org/release/Class-DBI-SQLite
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Ima-DBI>=0:databases/p5-Ima-DBI \
-		p5-Class-DBI>=0:databases/p5-Class-DBI \
-		p5-DBD-SQLite>=0:databases/p5-DBD-SQLite \
-		p5-SQL-Statement>=0:databases/p5-SQL-Statement \
-		p5-Clone>=0:devel/p5-Clone
+BUILD_RUN_DEPENDS=	p5-Class-DBI>=0:databases/p5-Class-DBI \
+			p5-Clone>=0:devel/p5-Clone \
+			p5-DBD-SQLite>=0:databases/p5-DBD-SQLite \
+			p5-Ima-DBI>=0:databases/p5-Ima-DBI \
+			p5-SQL-Statement>=0:databases/p5-SQL-Statement
 
 USES=		perl5
 USE_PERL5=	configure

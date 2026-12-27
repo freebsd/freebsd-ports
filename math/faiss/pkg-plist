@@ -75,6 +75,7 @@ include/faiss/c_api/VectorTransform_c.h
 include/faiss/c_api/clone_index_c.h
 include/faiss/c_api/error_c.h
 include/faiss/c_api/error_impl.h
+include/faiss/c_api/factory_tools_c.h
 include/faiss/c_api/faiss_c.h
 include/faiss/c_api/impl/AuxIndexStructures_c.h
 include/faiss/c_api/impl/io_c.h
@@ -93,6 +94,7 @@ include/faiss/impl/ClusteringHelpers.h
 include/faiss/impl/ClusteringInitialization.h
 include/faiss/impl/CodePacker.h
 include/faiss/impl/CodePackerRaBitQ.h
+include/faiss/impl/DeterministicNNDescent.h
 include/faiss/impl/DistanceComputer.h
 include/faiss/impl/EDENQuantizer.h
 include/faiss/impl/FaissAssert.h
@@ -149,6 +151,10 @@ include/faiss/impl/kmeans1d.h
 include/faiss/impl/lattice_Zn.h
 include/faiss/impl/mapped_io.h
 include/faiss/impl/maybe_owned_vector.h
+include/faiss/impl/nndescent/gram.h
+include/faiss/impl/optimal_kmeans/BlockCombiner-inl.h
+include/faiss/impl/optimal_kmeans/OptimalKMeans.h
+include/faiss/impl/optimal_kmeans/OptimalKMeansCompressed.h
 include/faiss/impl/pipnn/HashPrune.h
 include/faiss/impl/pipnn/Partition.h
 include/faiss/impl/pipnn/kernels.h

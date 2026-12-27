@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2026-02-15 04:04:43 UTC
+--- pyproject.toml.orig	2026-12-08 23:48:28 UTC
 +++ pyproject.toml
 @@ -1,5 +1,5 @@
  [build-system]
@@ -7,10 +7,10 @@
  build-backend = "setuptools.build_meta"
  
  [project]
-@@ -8,8 +8,7 @@ requires-python = ">=3.9"
+@@ -8,8 +8,7 @@ requires-python = ">=3.11"
  description = "Makes working with XML feel like you are working with JSON"
  readme = "README.md"
- requires-python = ">=3.9"
+ requires-python = ">=3.11"
 -license = "MIT"
 -license-files = ["LICENSE"]
 +license = { file = "LICENSE" }

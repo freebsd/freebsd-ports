@@ -12,9 +12,8 @@ WWW=		https://metacpan.org/release/Math-Polygon
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Log-Report>=0:devel/p5-Log-Report
-TEST_DEPENDS=	p5-Test-Pod>=0:devel/p5-Test-Pod
+BUILD_RUN_DEPENDS=	p5-Log-Report>=0:devel/p5-Log-Report
+TEST_DEPENDS=		p5-Test-Pod>=0:devel/p5-Test-Pod
 
 USES=		perl5
 USE_PERL5=	configure

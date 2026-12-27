@@ -1,5 +1,6 @@
 PORTNAME=	${GH_PROJECT:tl}
 PORTVERSION=	2.22
+PORTREVISION=	1
 DISTVERSIONPREFIX=	v
 CATEGORIES=	deskutils
 
@@ -9,16 +10,16 @@ WWW=		https://nerdur.com/todour-pl/
 
 LICENSE=	GPLv2
 
-USES=		qmake qt:5
-USE_QT=		buildtools:build core gui network widgets
+USES=		qmake qt:6
 USE_GITHUB=	yes
 GH_ACCOUNT=	SverrirValgeirsson
 GH_PROJECT=	Todour
 GH_TUPLE=	gamecreature:QtAwesome:bc69390:gamecreature/QtAwesome \
 		falceeffect:UGlobalHotkey:2edc485:falceeffect/UGlobalHotkey
+USE_QT=		base tools:build
 
 DESKTOP_ENTRIES="${GH_PROJECT}" "${COMMENT}" "${PORTNAME}" "${PORTNAME}" \
-		"Utility;TextTools;" false
+		"Utility;TextTools;" ${FALSE}
 
 PLIST_FILES=	bin/${PORTNAME} \
 		share/icons/hicolor/512x512/apps/${PORTNAME}.png

@@ -1,5 +1,5 @@
 PORTNAME=	libretro-shaders-slang
-DISTVERSION=	g20261120
+DISTVERSION=	g20261213
 CATEGORIES=	games
 
 MAINTAINER=	bsdcode@disroot.org
@@ -7,13 +7,13 @@ COMMENT=	Collection of Vulkan GLSL (slang) shaders from libretro
 WWW=		https://github.com/libretro/slang-shaders
 
 # https://github.com/libretro/slang-shaders/issues/150
-LICENSE=	GPLv1+ GPLv2+ GPLv3+ MIT PD
+LICENSE=	GPL-1.0-or-later GPL-2.0-or-later GPL-3.0-or-later MIT PD
 LICENSE_COMB=	multi
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	libretro
 GH_PROJECT=	slang-shaders
-GH_TAGNAME=	02bf134555c4595bd6b69be89feaff923da83754
+GH_TAGNAME=	3f4b8a3570d77de3f954effe053f62e855350885
 
 DATADIR=	${PREFIX}/share/libretro/shaders/shaders_slang
 

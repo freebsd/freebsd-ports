@@ -1,6 +1,6 @@
 PORTNAME=	stymulator
 PORTVERSION=	0.21a
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	audio
 MASTER_SITES=	http://atariarea.krap.pl/stymulator/files/ \
 		LOCAL/ehaupt
@@ -10,7 +10,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Command-line Yamaha YM2149 (.ym) chiptune player
 WWW=		http://atariarea.krap.pl/stymulator/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 USES=		dos2unix ncurses
 MAKE_JOBS_UNSAFE=	yes

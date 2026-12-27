@@ -1,8 +1,10 @@
-TIMESTAMP = 1795008202
+TIMESTAMP = 1796070395
 SHA256 (rocky/g/gnutls-3.8.10-9.el9_8.aarch64.rpm) = f639ae245343daa1210866cdb0901d1d81f06a8779c5928e768c8c417ab1a41e
 SIZE (rocky/g/gnutls-3.8.10-9.el9_8.aarch64.rpm) = 1329608
 SHA256 (rocky/g/gnutls-3.8.10-9.el9_8.i686.rpm) = e8ca04ccf6bad89f0897111190261999ae8e7f4a2360357876e96b19d95c3653
 SIZE (rocky/g/gnutls-3.8.10-9.el9_8.i686.rpm) = 1375397
+SHA256 (rocky/g/gnutls-3.8.10-9.el9_8.ppc64le.rpm) = a40080eec7bf9d58826fa957cfb0bf71868ca720995cd3403d30f76e4294b2a5
+SIZE (rocky/g/gnutls-3.8.10-9.el9_8.ppc64le.rpm) = 1376445
 SHA256 (rocky/g/gnutls-3.8.10-9.el9_8.x86_64.rpm) = bc8438893114e74271ce3a6a6d3b9107662bed475de472137ab92fc667d1753b
 SIZE (rocky/g/gnutls-3.8.10-9.el9_8.x86_64.rpm) = 1442343
 SHA256 (rocky/g/gnutls-3.8.10-9.el9_8.src.rpm) = 8baa72aedf4d5edef7c3f3f350c3c52c9f65d8b69232a2237667e2b25c76f39d

@@ -12,11 +12,10 @@ WWW=		https://metacpan.org/release/MooX-Traits
 
 LICENSE=	ARTPERL10
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Exporter-Tiny>0:devel/p5-Exporter-Tiny \
-		p5-Module-Runtime>0:devel/p5-Module-Runtime \
-		p5-Moo>0:devel/p5-Moo \
-		p5-Role-Tiny>0:devel/p5-Role-Tiny
+BUILD_RUN_DEPENDS=	p5-Exporter-Tiny>0:devel/p5-Exporter-Tiny \
+			p5-Module-Runtime>0:devel/p5-Module-Runtime \
+			p5-Moo>0:devel/p5-Moo \
+			p5-Role-Tiny>0:devel/p5-Role-Tiny
 
 NO_ARCH=	yes
 USES=		perl5

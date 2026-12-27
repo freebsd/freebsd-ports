@@ -1,5 +1,5 @@
-TIMESTAMP = 1795253312
-SHA256 (go/net-mgmt_ping_exporter/czerwonk-ping_exporter-v1.3.1_GH0/go.mod) = 82c507c5e8edc92039493b75e2a77869fb8de28acb86a1a8f6e6ecd8ed74a815
-SIZE (go/net-mgmt_ping_exporter/czerwonk-ping_exporter-v1.3.1_GH0/go.mod) = 3122
-SHA256 (go/net-mgmt_ping_exporter/czerwonk-ping_exporter-v1.3.1_GH0/czerwonk-ping_exporter-v1.3.1_GH0.tar.gz) = ecc35112837dfdcbf7ffa3793dab8229427a52f9d2e15c23dc098d285482f33d
-SIZE (go/net-mgmt_ping_exporter/czerwonk-ping_exporter-v1.3.1_GH0/czerwonk-ping_exporter-v1.3.1_GH0.tar.gz) = 33965
+TIMESTAMP = 1798199029
+SHA256 (go/net-mgmt_ping_exporter/czerwonk-ping_exporter-v1.3.3_GH0/go.mod) = d940ccee200e4e5444515c9750dffad0f0edf4e1cb31420d7bc541446635315f
+SIZE (go/net-mgmt_ping_exporter/czerwonk-ping_exporter-v1.3.3_GH0/go.mod) = 2324
+SHA256 (go/net-mgmt_ping_exporter/czerwonk-ping_exporter-v1.3.3_GH0/czerwonk-ping_exporter-v1.3.3_GH0.tar.gz) = c343e7a17e2e9119d42679ff32326ee08f964fb993255165d1824ec4ecf88787
+SIZE (go/net-mgmt_ping_exporter/czerwonk-ping_exporter-v1.3.3_GH0/czerwonk-ping_exporter-v1.3.3_GH0.tar.gz) = 35060

@@ -8,9 +8,7 @@ COMMENT=	Adds tablet support to libinput
 WWW=		https://github.com/linuxwacom/libwacom/wiki
 
 LICENSE=	HPND
-LICENSE_NAME=	Historical Permission Notice and Disclaimer
 LICENSE_FILE=	${WRKSRC}/COPYING
-LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 BUILD_DEPENDS=	${LOCALBASE}/include/linux/input.h:devel/evdev-proto \
 		${PYTHON_PKGNAMEPREFIX}libevdev>0:devel/py-libevdev \

@@ -1,5 +1,12 @@
-BibTeXConv is a BibTeX file converter which allows one to export
-BibTeX entries to other formats, including customly defined
-text output. Furthermore, it provides the possibility to
-check URLs (including MD5, size and MIME type computations)
-and to verify ISBN and ISSN numbers.
+BibTeXConv is a BibTeX file converter that exports BibTeX entries to
+other formats, including IETF XML references and custom template-based
+text output (such as XHTML, Markdown, YAML, OpenDocument Text XML, or
+plain text). Furthermore, it can check URLs (computing size, MIME type,
+MD5 checksum, and PDF metadata) and verify ISBN and ISSN checksums.
+
+This package also provides two companion utilities:
+- bibtexconv-odt: exports BibTeX entries directly to an OpenDocument
+  Text (.odt) file using an ODT template document.
+- ietf2bibtex: creates BibTeX entries for IETF documents (RFCs and
+  Internet-Drafts), automatically obtaining the necessary metadata from
+  online XML references and the actual documents.

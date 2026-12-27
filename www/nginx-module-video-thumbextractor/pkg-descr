@@ -1,0 +1,6 @@
+The video_thumbextractor module extracts a still image from a video frame
+at a given second, resizing or cropping it to the requested size, and can
+arrange several frames as a tile.
+
+This port only installs the module sources.  The module itself is built
+by the nginx ports when their HTTP_VIDEO_THUMBEXTRACTOR option is enabled.

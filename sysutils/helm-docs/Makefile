@@ -1,7 +1,6 @@
 PORTNAME=	helm-docs
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.15.1
-PORTREVISION=	1
+DISTVERSION=	1.16.1
 CATEGORIES=	sysutils
 
 MAINTAINER=	owlandrews@protonmail.com
@@ -10,7 +9,7 @@ WWW=		https://github.com/norwoodj/helm-docs
 
 LICENSE=	GPLv3
 
-USES=		go:modules
+USES=		go:1.27+,modules
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	norwoodj

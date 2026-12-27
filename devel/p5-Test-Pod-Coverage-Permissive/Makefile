@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Checks for pod coverage regression
 WWW=		https://metacpan.org/release/Test-Pod-Coverage-Permissive
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-PathTools>=0:devel/p5-PathTools \
-		p5-Pod-Coverage>=0:devel/p5-Pod-Coverage \
-		p5-YAML-Syck>=0:textproc/p5-YAML-Syck
+BUILD_RUN_DEPENDS=	p5-PathTools>=0:devel/p5-PathTools \
+			p5-Pod-Coverage>=0:devel/p5-Pod-Coverage \
+			p5-YAML-Syck>=0:textproc/p5-YAML-Syck
 
 USES=		perl5
 USE_PERL5=	configure

@@ -13,11 +13,10 @@ WWW=		https://metacpan.org/release/Data-FormValidator-Constraints-DateTime
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Data-FormValidator>=0:textproc/p5-Data-FormValidator \
-		p5-DateTime>=0:devel/p5-DateTime \
-		p5-DateTime-Format-Strptime>=0:devel/p5-DateTime-Format-Strptime \
-		p5-DateTime-Format-Builder>=0:devel/p5-DateTime-Format-Builder
+BUILD_RUN_DEPENDS=	p5-Data-FormValidator>=0:textproc/p5-Data-FormValidator \
+			p5-DateTime-Format-Builder>=0:devel/p5-DateTime-Format-Builder \
+			p5-DateTime-Format-Strptime>=0:devel/p5-DateTime-Format-Strptime \
+			p5-DateTime>=0:devel/p5-DateTime
 
 NO_ARCH=	yes
 USES=		perl5

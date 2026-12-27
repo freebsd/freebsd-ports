@@ -1,5 +1,5 @@
 PORTNAME=	freediameter
-PORTVERSION=	2.0.0
+PORTVERSION=	2.0.1
 CATEGORIES=	net
 
 MAINTAINER=	ports@FreeBSD.org
@@ -15,12 +15,12 @@ LIB_DEPENDS=	libgcrypt.so:security/libgcrypt \
 
 USES=		bison cmake:testing cpe pkgconfig tar:bzip2
 
-USE_LDCONFIG=	yes
-USE_RC_SUBR=	freediameterd
-
 USE_GITHUB=	yes
 GH_ACCOUNT=	freeDiameter
 GH_PROJECT=	freeDiameter
+
+USE_LDCONFIG=	yes
+USE_RC_SUBR=	freediameterd
 
 CMAKE_ON=	SCTP_USE_MAPPED_ADDRESSES \
 		DISABLE_SCTP

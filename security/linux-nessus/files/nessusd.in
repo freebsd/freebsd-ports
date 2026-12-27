@@ -1,0 +1,55 @@
+#!/bin/sh
+
+# PROVIDE: nessusd
+# REQUIRE: LOGIN NETWORKING linux
+# KEYWORD: shutdown
+#
+# Add the following line to /etc/rc.conf to enable nessusd:
+#
+# nessusd_enable="YES"
+
+. /etc/rc.subr
+
+name=nessusd
+rcvar=nessusd_enable
+
+load_rc_config $name
+
+: ${nessusd_enable:=NO}
+
+nessus_home="%%NESSUSDIR%%"
+pidfile=/var/run/${name}.pid
+procname="${nessus_home}/sbin/nessus-service"
+command=/usr/sbin/daemon
+command_args="-f -p ${pidfile} ${procname} -q"
+required_modules="linprocfs linsysfs linux64:linux64elf"
+start_precmd=nessusd_prestart
+
+nessusd_prestart()
+{
+	local core stamp sum
+
+	if ! OPENSSL_CONF=/opt/nessus/etc/ ${nessus_home}/bin/openssl \
+	    fipsinstall -out /opt/nessus/etc/nessus/fipsmodule.cnf \
+	    -module /opt/nessus/lib/nessus/fips.so \
+	    -self_test_oninstall >/dev/null 2>&1; then
+		rm -f ${nessus_home}/etc/nessus/fipsmodule.cnf
+		warn "fipsinstall failed"
+		return 1
+	fi
+
+	core=${nessus_home}/var/nessus/plugins-core.tar.gz
+	stamp=${nessus_home}/var/nessus/plugins-core.sha256
+	sum=$(sha256 -q ${core})
+	if [ "$(cat ${stamp} 2>/dev/null)" != "${sum}" ]; then
+		echo "Installing Nessus core plugins."
+		if ! ${nessus_home}/sbin/nessuscli install \
+		    /opt/nessus/var/nessus/plugins-core.tar.gz >/dev/null 2>&1; then
+			warn "installing the core plugins failed"
+			return 1
+		fi
+		echo ${sum} > ${stamp}
+	fi
+}
+
+run_rc_command "$1"

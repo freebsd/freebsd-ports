@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/pod/Crypt::XTEA
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Scalar-Util-Numeric>=0.40:devel/p5-Scalar-Util-Numeric
-TEST_DEPENDS=	p5-Crypt-CBC>=0:security/p5-Crypt-CBC
+BUILD_RUN_DEPENDS=	p5-Scalar-Util-Numeric>=0.40:devel/p5-Scalar-Util-Numeric
+TEST_DEPENDS=		p5-Crypt-CBC>=0:security/p5-Crypt-CBC
 
 USES=		perl5
 USE_PERL5=	configure

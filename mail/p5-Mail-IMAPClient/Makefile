@@ -12,8 +12,8 @@ WWW=		https://metacpan.org/release/Mail-IMAPClient
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	p5-Parse-RecDescent>=1.940000:devel/p5-Parse-RecDescent \
-		p5-IO-Socket-SSL>=0:security/p5-IO-Socket-SSL
+RUN_DEPENDS=	p5-IO-Socket-SSL>=0:security/p5-IO-Socket-SSL \
+		p5-Parse-RecDescent>=1.940000:devel/p5-Parse-RecDescent
 
 USES=		perl5
 USE_PERL5=	configure

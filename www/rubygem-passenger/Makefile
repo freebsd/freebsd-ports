@@ -1,6 +1,5 @@
 PORTNAME=	passenger
-PORTVERSION=	6.2.2
-PORTREVISION=	1
+PORTVERSION=	6.3.0
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG \
 		https://github.com/phusion/passenger/releases/download/release-${PORTVERSION}/

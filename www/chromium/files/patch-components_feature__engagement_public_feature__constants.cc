@@ -1,4 +1,4 @@
---- components/feature_engagement/public/feature_constants.cc.orig	2026-11-19 12:25:27 UTC
+--- components/feature_engagement/public/feature_constants.cc.orig	2026-12-02 00:03:02 UTC
 +++ components/feature_engagement/public/feature_constants.cc
 @@ -35,7 +35,7 @@ bool IsOnDeviceStorageEnabled() {
  }
@@ -33,6 +33,6 @@
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- BASE_FEATURE(kIPHSignInBenefitsFeature,
-              "IPH_SignInBenefits",
-              base::FEATURE_DISABLED_BY_DEFAULT);
+ BASE_FEATURE(kIPHSupervisedUserProfileSigninFeature,
+              "IPH_SupervisedUserProfileSignin",
+              base::FEATURE_ENABLED_BY_DEFAULT);

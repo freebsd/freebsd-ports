@@ -12,7 +12,7 @@ bin/oyranos-profiles
 bin/oyranos-xforms
 %%FLTK%%bin/oyranos-xforms-fltk
 bin/oyranos-xforms-modules
-bin/qcmsevents
+@comment bin/qcmsevents
 etc/xdg/autostart/oyranos-monitor-setup.desktop
 include/oyranos/alpha/oyranos_alpha.h
 include/oyranos/icc34.h
@@ -121,7 +121,7 @@ share/man/man3/oyranos-config.3.gz
 share/man/man3/oyranos.3.gz
 %%FLTK%%share/applications/oyranos-image-display.desktop
 share/applications/oyranos-profile-install.desktop
-share/applications/qcmsevents-applet.desktop
+@comment share/applications/qcmsevents-applet.desktop
 share/color/rank-map/config.icc_profile.monitor.oyX1.qarz.json
 share/color/rank-map/config.icc_profile.printer.CUPS.json
 share/color/rank-map/config.icc_profile.raw-image.oyRE.json
@@ -140,4 +140,4 @@ share/locale/ru/LC_MESSAGES/oyranos.mo
 share/man/man1/oyranos-xforms-modules.1.gz
 share/pixmaps/lcms_logo2.png
 share/pixmaps/oyranos_logo.png
-share/pixmaps/qcmsevents.svg
+@comment share/pixmaps/qcmsevents.svg

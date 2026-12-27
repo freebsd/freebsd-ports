@@ -1,5 +1,5 @@
 PORTNAME=	re2
-PORTVERSION=	20251105
+PORTVERSION=	20261208
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/google/re2/releases/download/${PORTVERSION:C|(....)(..)(..)|\1-\2-\3|}/
 DISTNAME=	re2-${PORTVERSION:C|(....)(..)(..)|\1-\2-\3|}
@@ -23,6 +23,6 @@ USE_CXXSTD=	c++17
 USE_LDCONFIG=	yes
 
 post-install:
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libre2.so
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libre2.so.11.0.0
 
 .include <bsd.port.mk>

@@ -13,12 +13,11 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-URI>=1.56:net/p5-URI \
-		p5-YAML-LibYAML>=0.64:textproc/p5-YAML-LibYAML
-TEST_DEPENDS=	p5-HTTP-Daemon>=0:www/p5-HTTP-Daemon \
-		p5-HTTP-Message>=0:www/p5-HTTP-Message \
-		p5-Test-RequiresInternet>=0:devel/p5-Test-RequiresInternet
+BUILD_RUN_DEPENDS=	p5-URI>=1.56:net/p5-URI \
+			p5-YAML-LibYAML>=0.64:textproc/p5-YAML-LibYAML
+TEST_DEPENDS=		p5-HTTP-Daemon>=0:www/p5-HTTP-Daemon \
+			p5-HTTP-Message>=0:www/p5-HTTP-Message \
+			p5-Test-RequiresInternet>=0:devel/p5-Test-RequiresInternet
 
 USES=		perl5
 USE_PERL5=	configure

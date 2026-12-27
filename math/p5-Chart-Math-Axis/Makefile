@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Implements an algorithm to find good values for chart axis
 WWW=		https://metacpan.org/release/Chart-Math-Axis
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Params-Util>=0.15:devel/p5-Params-Util
+BUILD_RUN_DEPENDS=	p5-Params-Util>=0.15:devel/p5-Params-Util
 
 USES=		perl5
 USE_PERL5=	configure

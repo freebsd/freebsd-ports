@@ -10,8 +10,8 @@ WWW=		https://man.gnu.org.ua/manpage/?1+whoseip
 
 LICENSE=	GPLv3+
 
-RUN_DEPENDS=	p5-Net-CIDR>0:net-mgmt/p5-Net-CIDR \
-		p5-Data-UUID>0:devel/p5-Data-UUID
+RUN_DEPENDS=	p5-Data-UUID>0:devel/p5-Data-UUID \
+		p5-Net-CIDR>0:net-mgmt/p5-Net-CIDR
 
 USES=		perl5
 USE_PERL5=	configure

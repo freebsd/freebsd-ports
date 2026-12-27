@@ -1,5 +1,5 @@
 PORTNAME=	knxd
-PORTVERSION=	0.14.78
+PORTVERSION=	0.20.1
 CATEGORIES=	net
 
 # make is compatible with fmt >= 10, https://github.com/knxd/knxd/pull/549

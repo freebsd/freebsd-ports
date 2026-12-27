@@ -1,6 +1,6 @@
---- headless/lib/headless_content_main_delegate.cc.orig	2026-04-28 21:06:17 UTC
+--- headless/lib/headless_content_main_delegate.cc.orig	2026-12-19 06:02:56 UTC
 +++ headless/lib/headless_content_main_delegate.cc
-@@ -404,7 +404,7 @@ void HeadlessContentMainDelegate::InitCrashReporter(
+@@ -402,7 +402,7 @@ void HeadlessContentMainDelegate::InitCrashReporter(
    if (process_type != ::switches::kZygoteProcess) {
      g_headless_crash_client.Pointer()->set_crash_dumps_dir(
          command_line.GetSwitchValuePath(switches::kCrashDumpsDir));

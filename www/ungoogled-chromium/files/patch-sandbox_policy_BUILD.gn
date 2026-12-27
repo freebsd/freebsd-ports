@@ -1,4 +1,4 @@
---- sandbox/policy/BUILD.gn.orig	2026-11-30 23:13:45 UTC
+--- sandbox/policy/BUILD.gn.orig	2026-12-02 00:03:02 UTC
 +++ sandbox/policy/BUILD.gn
 @@ -50,7 +50,7 @@ component("policy") {
        "//third_party/jni_zero",
@@ -9,7 +9,7 @@
      sources += [
        "linux/bpf_audio_policy_linux.cc",
        "linux/bpf_audio_policy_linux.h",
-@@ -126,6 +126,26 @@ component("policy") {
+@@ -130,6 +130,26 @@ component("policy") {
        "//sandbox/linux:sandbox_services",
        "//sandbox/linux:seccomp_bpf",
        "//sandbox/linux:suid_sandbox_client",

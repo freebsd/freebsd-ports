@@ -372,11 +372,13 @@ include/simde/x86/avx512/dpbusds.h
 include/simde/x86/avx512/dpwssd.h
 include/simde/x86/avx512/dpwssds.h
 include/simde/x86/avx512/expand.h
+include/simde/x86/avx512/expandloadu.h
 include/simde/x86/avx512/extract.h
 include/simde/x86/avx512/fixupimm.h
 include/simde/x86/avx512/fixupimm_round.h
 include/simde/x86/avx512/flushsubnormal.h
 include/simde/x86/avx512/fmadd.h
+include/simde/x86/avx512/fmaddsub.h
 include/simde/x86/avx512/fmsub.h
 include/simde/x86/avx512/fnmadd.h
 include/simde/x86/avx512/fnmsub.h
@@ -444,6 +446,7 @@ include/simde/x86/avx512/srli.h
 include/simde/x86/avx512/srlv.h
 include/simde/x86/avx512/store.h
 include/simde/x86/avx512/storeu.h
+include/simde/x86/avx512/stream.h
 include/simde/x86/avx512/sub.h
 include/simde/x86/avx512/subs.h
 include/simde/x86/avx512/ternarylogic.h
@@ -454,6 +457,7 @@ include/simde/x86/avx512/unpackhi.h
 include/simde/x86/avx512/unpacklo.h
 include/simde/x86/avx512/xor.h
 include/simde/x86/avx512/xorsign.h
+include/simde/x86/bmi.h
 include/simde/x86/clmul.h
 include/simde/x86/f16c.h
 include/simde/x86/fma.h

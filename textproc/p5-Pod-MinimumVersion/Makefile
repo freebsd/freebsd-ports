@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Pod-MinimumVersion
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-IO-String>=1.02:devel/p5-IO-String
+BUILD_RUN_DEPENDS=	p5-IO-String>=1.02:devel/p5-IO-String
 
 NO_ARCH=	yes
 USES=		perl5

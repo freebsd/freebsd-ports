@@ -33,3 +33,6 @@ lib/cmake/basix/BasixConfigVersion.cmake
 lib/cmake/basix/BasixTargets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/basix/BasixTargets.cmake
 lib/libbasix.so
+lib/libbasix.so.0.12
+lib/libbasix.so.0.12.0
+libdata/pkgconfig/basix.pc

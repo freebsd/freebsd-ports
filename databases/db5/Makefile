@@ -9,10 +9,10 @@ PKGNAMEPREFIX?=
 DISTNAME=	db-${PORTVERSION}
 DIST_SUBDIR=	bdb
 
-DEPRECATED=	EOLd, potential security issues, maybe use db18 instead
-EXPIRATION_DATE=2022-06-30
+DEPRECATED=	EOL upstream, potential security issues, migrate away from Berkeley DB
+EXPIRATION_DATE=2027-12-31
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	joneum@FreeBSD.org
 COMMENT=	Oracle Berkeley DB, revision ${BDBVER}
 WWW=		https://www.oracle.com/database/berkeley-db/db.html
 

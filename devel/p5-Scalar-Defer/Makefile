@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Calculate values on demand
 WWW=		https://metacpan.org/release/Scalar-Defer
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-InsideOut>=0:devel/p5-Class-InsideOut \
-		p5-Exporter-Lite>=0:devel/p5-Exporter-Lite
+BUILD_RUN_DEPENDS=	p5-Class-InsideOut>=0:devel/p5-Class-InsideOut \
+			p5-Exporter-Lite>=0:devel/p5-Exporter-Lite
 
 USES=		perl5
 USE_PERL5=	configure

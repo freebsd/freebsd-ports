@@ -13,10 +13,9 @@ WWW=		https://metacpan.org/release/Path-Dispatcher-Declarative
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Path-Dispatcher>=1.02:devel/p5-Path-Dispatcher \
-		p5-Any-Moose>=0:devel/p5-Any-Moose \
-		p5-Sub-Exporter>=0:devel/p5-Sub-Exporter
+BUILD_RUN_DEPENDS=	p5-Any-Moose>=0:devel/p5-Any-Moose \
+			p5-Path-Dispatcher>=1.02:devel/p5-Path-Dispatcher \
+			p5-Sub-Exporter>=0:devel/p5-Sub-Exporter
 
 USES=		perl5
 USE_PERL5=	configure

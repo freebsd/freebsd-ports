@@ -1,0 +1,11 @@
+bin/cosmic-player
+share/applications/com.system76.CosmicPlayer.desktop
+share/icons/hicolor/16x16/apps/com.system76.CosmicPlayer.svg
+share/icons/hicolor/24x24/apps/com.system76.CosmicPlayer.svg
+share/icons/hicolor/32x32/apps/com.system76.CosmicPlayer.svg
+share/icons/hicolor/48x48/apps/com.system76.CosmicPlayer.svg
+share/icons/hicolor/64x64/apps/com.system76.CosmicPlayer.svg
+share/icons/hicolor/128x128/apps/com.system76.CosmicPlayer.svg
+share/icons/hicolor/256x256/apps/com.system76.CosmicPlayer.svg
+share/metainfo/com.system76.CosmicPlayer.metainfo.xml
+share/thumbnailers/com.system76.CosmicPlayer.thumbnailer

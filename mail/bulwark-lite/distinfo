@@ -1,0 +1,9 @@
+TIMESTAMP = 1796279878
+SHA256 (bulwark-lite-1.22.2.zip) = 5c2a21845f44949d591b4e4b21aa3531872ef050f10c3d02e05d6dff7b1b501c
+SIZE (bulwark-lite-1.22.2.zip) = 35062841
+SHA256 (bulwark-lite-stalwart-1.22.2.zip) = d68149229275ee63bd0e9bd30bdb9cf9c349e454c7d34133c229ea6a6bbfe9bb
+SIZE (bulwark-lite-stalwart-1.22.2.zip) = 32813723
+SHA256 (bulwark-lite-LICENSE-1.22.2) = 38b9c65329d7156e15598899f3f80ebe373e9645d49afa5633b8f69ba1a56b2f
+SIZE (bulwark-lite-LICENSE-1.22.2) = 38928
+SHA256 (bulwark-lite-NOTICE-1.22.2) = 6380351b18bac5a970abe68814f733fc4fe126db99cc59510789cafd3d69c18a
+SIZE (bulwark-lite-NOTICE-1.22.2) = 2770

@@ -1,13 +1,13 @@
 PORTNAME=	gsad
 DISTVERSIONPREFIX=	v
-DISTVERSION=	27.1.0
+DISTVERSION=	27.9.0
 CATEGORIES=	security
 
 MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Greenbone Security Assistant HTTP server
 WWW=		https://github.com/greenbone/gsad
 
-LICENSE=	AGPLv3+
+LICENSE=	AGPL-3.0-or-later
 
 LIB_DEPENDS=	libgvm_base.so:security/gvm-libs \
 		libgnutls.so:security/gnutls \

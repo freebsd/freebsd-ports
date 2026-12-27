@@ -1,6 +1,6 @@
 PORTNAME=	surelog
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.87
+DISTVERSION=	2.3
 CATEGORIES=	cad java
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -68,6 +68,6 @@ post-install:
 post-test:
 	@cd ${BUILD_WRKSRC} && ctest
 
-# tests as of 1.87: 100% tests passed, 0 tests failed out of 90
+# tests as of 2.3: 99% tests passed, 1 tests failed out of 358 (SvRdParserTest.LongConditionalChainIsLinear, a timing-sensitive test)
 
 .include <bsd.port.mk>

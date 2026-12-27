@@ -1,5 +1,6 @@
 PORTNAME=	unmass
 PORTVERSION=	0.92
+PORTREVISION=	1
 CATEGORIES=	archivers
 MASTER_SITES=	http://mirex.mypage.sk/FILES/ \
 		LOCAL/ehaupt
@@ -8,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Extract game archives such as wad, dar, mea exe's, and many more
 WWW=		http://mirex.mypage.sk/index.php?selected=1\#Unmass
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 USES=		dos2unix
 GNU_CONFIGURE=	yes

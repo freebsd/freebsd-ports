@@ -1,4 +1,4 @@
---- base/trace_event/malloc_dump_provider.cc.orig	2026-11-30 23:13:46 UTC
+--- base/trace_event/malloc_dump_provider.cc.orig	2026-12-02 00:03:03 UTC
 +++ base/trace_event/malloc_dump_provider.cc
 @@ -30,6 +30,8 @@
  
@@ -9,22 +9,22 @@
  #else
  #include <malloc.h>
  #endif
-@@ -267,7 +269,7 @@ void ReportAppleAllocStats(size_t* total_virtual_size,
+@@ -315,7 +317,7 @@ void ReportAppleAllocStats(size_t* total_virtual_size,
  
  #if (PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC) && BUILDFLAG(IS_ANDROID)) || \
      (!PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC) && !BUILDFLAG(IS_WIN) &&    \
 -     !BUILDFLAG(IS_APPLE) && !BUILDFLAG(IS_FUCHSIA))
 +     !BUILDFLAG(IS_APPLE) && !BUILDFLAG(IS_FUCHSIA) && !BUILDFLAG(IS_BSD))
  void ReportMallinfoStats(ProcessMemoryDump* pmd,
+                          MemoryDumpLevelOfDetail level_of_detail,
                           size_t* total_virtual_size,
-                          size_t* resident_size,
-@@ -535,6 +537,9 @@ bool MallocDumpProvider::OnMemoryDump(const MemoryDump
-                      nullptr);
+@@ -627,6 +629,9 @@ bool MallocDumpProvider::OnMemoryDump(const MemoryDump
+                 &excluded_waste);
  #elif BUILDFLAG(IS_FUCHSIA)
  // TODO(fuchsia): Port, see https://crbug.com/706592.
 +#elif BUILDFLAG(IS_BSD)
 +  total_virtual_size = 0;
 +  allocated_objects_size = 0;
  #else
-   ReportMallinfoStats(/*pmd=*/nullptr, &total_virtual_size, &resident_size,
-                       &allocated_objects_size, &allocated_objects_count);
+   ReportMallinfoStats(pmd, args.level_of_detail, &total_virtual_size,
+                       &resident_size, &allocated_objects_size,

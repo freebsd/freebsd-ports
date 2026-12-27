@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Regex pattern for Email Addresses
 WWW=		https://metacpan.org/release/Regexp-Common-Email-Address
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Email-Address>=0:mail/p5-Email-Address \
-		p5-Regexp-Common>=0:textproc/p5-Regexp-Common
+BUILD_RUN_DEPENDS=	p5-Email-Address>=0:mail/p5-Email-Address \
+			p5-Regexp-Common>=0:textproc/p5-Regexp-Common
 
 USES=		perl5
 USE_PERL5=	configure

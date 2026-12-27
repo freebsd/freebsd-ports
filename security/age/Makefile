@@ -1,7 +1,7 @@
 PORTNAME=	age
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.4.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	security
 
 MAINTAINER=	bofh@FreeBSD.org
@@ -15,10 +15,13 @@ USES=		go:1.27+,modules
 
 GO_MODULE=	filippo.io/age
 GO_TARGET=	./cmd/age \
+		./cmd/age-inspect \
 		./cmd/age-keygen \
 		./cmd/age-plugin-batchpass
+GO_BUILDFLAGS=	-ldflags="-X main.Version=v${DISTVERSION}"
 
 PLIST_FILES=	bin/age \
+		bin/age-inspect \
 		bin/age-keygen \
 		bin/age-plugin-batchpass \
 		share/man/man1/age-inspect.1.gz \

@@ -1,6 +1,6 @@
 PORTNAME=	simple-web-server
-DISTVERSION=	3.0.2
-PORTREVISION=	1
+DISTVERSIONPREFIX=	v
+DISTVERSION=	3.1.1-20250913
 CATEGORIES=	www devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -10,13 +10,16 @@ WWW=		https://gitlab.com/eidheim/Simple-Web-Server
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	boost-libs>0:devel/boost-libs
+BUILD_DEPENDS=	asio>0:net/asio \
+		boost-libs>0:devel/boost-libs
 
 USES=		cmake compiler:c++11-lang
 USE_GITLAB=	yes
 GL_ACCOUNT=	eidheim
 GL_PROJECT=	Simple-Web-Server
-GL_TAGNAME=	0f8b26ff19d757db039d6f70e252219326cc3d8f
+GL_TAGNAME=	546895a93a29062bb178367b46c7afb72da9881e
+
+CMAKE_ON=	USE_STANDALONE_ASIO
 
 NO_ARCH=	yes
 NO_BUILD=	yes

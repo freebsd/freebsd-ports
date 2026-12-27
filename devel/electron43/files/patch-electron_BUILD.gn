@@ -1,4 +1,4 @@
---- electron/BUILD.gn.orig	2026-12-07 16:05:06 UTC
+--- electron/BUILD.gn.orig	2026-12-18 01:47:53 UTC
 +++ electron/BUILD.gn
 @@ -686,7 +686,7 @@ source_set("electron_lib") {
      defines += [ "GDK_DISABLE_DEPRECATION_WARNINGS" ]
@@ -58,7 +58,7 @@
          deps += [ "//sandbox/linux:chrome_sandbox" ]
        }
      }
-@@ -1855,7 +1861,9 @@ dist_zip("electron_dist_zip") {
+@@ -1881,7 +1887,9 @@ dist_zip("electron_dist_zip") {
        ]
      }
  

@@ -8,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Crossassembler for 6502, 65c02 and 65816 processors
 WWW=		https://sourceforge.net/projects/acme-crossass/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 USES=		dos2unix tar:xz
 DOS2UNIX_GLOB=	*.txt
@@ -21,7 +21,7 @@ BUILD_WRKSRC=	${WRKSRC}/src
 OPTIONS_DEFINE=	DOCS EXAMPLES
 
 SVN_REPO=	https://svn.code.sf.net/p/acme-crossass/code-0/trunk
-SVN_REV=	r447
+SVN_REV=	r517
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/src/acme ${STAGEDIR}${PREFIX}/bin

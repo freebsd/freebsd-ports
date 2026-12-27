@@ -1,38 +1,38 @@
 CARGO_CRATES=	actix-codec-0.5.2 \
 		actix-cors-0.7.1 \
-		actix-http-3.12.1 \
+		actix-http-3.22.5 \
 		actix-macros-0.2.4 \
 		actix-router-0.5.4 \
 		actix-rt-2.11.0 \
-		actix-server-2.6.0 \
+		actix-server-2.7.0 \
 		actix-service-2.0.3 \
 		actix-tls-3.5.0 \
 		actix-utils-3.0.1 \
-		actix-web-4.13.0 \
-		actix-web-codegen-4.3.0 \
+		actix-web-4.22.0 \
+		actix-web-codegen-4.6.0 \
 		actix-web-lab-0.26.0 \
 		adler2-2.0.1 \
 		adler32-1.2.0 \
 		ahash-0.7.8 \
 		ahash-0.8.12 \
-		aho-corasick-1.1.4 \
+		aho-corasick-1.1.5 \
 		alloc-no-stdlib-2.0.4 \
+		alloc-no-stdlib-3.0.0 \
 		alloc-stdlib-0.2.2 \
-		alloca-0.4.0 \
+		alloc-stdlib-0.3.0 \
 		allocator-api2-0.2.21 \
-		anes-0.1.6 \
 		anstream-1.0.0 \
 		anstyle-1.0.14 \
 		anstyle-parse-1.0.0 \
 		anstyle-query-1.1.5 \
 		anstyle-wincon-3.0.11 \
-		anyhow-1.0.102 \
+		anyhow-1.0.104 \
 		anymap2-0.13.0 \
 		approx-0.5.1 \
 		arbitrary-1.4.2 \
 		arc-swap-1.9.1 \
 		arrayvec-0.7.6 \
-		arroy-0.6.4 \
+		arroy-0.9.0 \
 		assert-json-diff-2.0.2 \
 		async-stream-0.3.6 \
 		async-stream-impl-0.3.6 \
@@ -42,108 +42,112 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		atomic-waker-1.1.2 \
 		autocfg-1.5.1 \
 		backoff-0.4.0 \
-		base16ct-0.2.0 \
+		base16ct-1.0.0 \
 		base64-0.13.1 \
 		base64-0.22.1 \
+		base64-0.23.1 \
 		base64ct-1.8.3 \
 		big_s-1.0.2 \
 		bimap-0.6.3 \
 		binascii-0.1.4 \
 		bincode-1.3.3 \
-		bincode-2.0.1 \
-		bincode_derive-2.0.1 \
 		bindgen-0.72.1 \
-		bindgen_cuda-0.1.6 \
 		bit-set-0.8.0 \
 		bit-vec-0.8.0 \
-		bitflags-1.3.2 \
 		bitflags-2.12.1 \
 		bitpacking-0.9.3 \
 		bitvec-1.0.1 \
 		block-buffer-0.10.4 \
+		block-buffer-0.12.2 \
 		borsh-1.6.1 \
 		borsh-derive-1.6.1 \
-		brotli-8.0.3 \
+		brotli-8.0.4 \
+		brotli-9.1.5 \
 		brotli-decompressor-5.0.1 \
-		bstr-1.12.1 \
+		brotli-decompressor-6.4.2 \
+		bstr-1.13.1 \
 		bumpalo-3.20.3 \
-		bumparaw-collections-0.1.7 \
-		byte-unit-5.2.0 \
+		bumparaw-collections-0.2.0 \
+		byte-unit-5.2.5 \
 		bytecheck-0.6.12 \
+		bytecheck-0.8.3 \
 		bytecheck_derive-0.6.12 \
+		bytecheck_derive-0.8.3 \
 		bytecount-0.6.9 \
-		bytemuck-1.25.0 \
+		bytemuck-1.25.2 \
 		bytemuck_derive-1.10.2 \
 		byteorder-1.5.0 \
-		bytes-1.11.1 \
+		bytes-1.12.1 \
 		bytestring-1.5.1 \
 		camino-1.2.2 \
-		candle-core-0.9.2 \
-		candle-kernels-0.9.2 \
-		candle-nn-0.9.2 \
-		candle-transformers-0.9.2 \
-		candle-ug-0.9.2 \
+		candle-core-0.11.1 \
+		candle-kernels-0.11.1 \
+		candle-nn-0.11.1 \
+		candle-transformers-0.11.1 \
 		cargo-platform-0.3.3 \
 		cargo_metadata-0.23.1 \
 		cargo_toml-0.22.3 \
-		cast-0.3.0 \
 		castaway-0.2.4 \
 		cc-1.2.63 \
-		cedarwood-0.4.6 \
-		cellulite-0.3.2 \
+		cedarwood-0.5.0 \
+		cellulite-0.4.0 \
 		cexpr-0.6.0 \
 		cfg-if-1.0.4 \
-		cfg_aliases-0.2.1 \
+		cfg_aliases-0.2.2 \
 		chacha20-0.10.1 \
 		change-detection-1.2.0 \
-		charabia-0.9.9 \
-		ciborium-0.2.2 \
-		ciborium-io-0.2.2 \
-		ciborium-ll-0.2.2 \
+		charabia-0.10.0 \
 		cidr-0.3.2 \
 		clang-sys-1.8.1 \
-		clap-4.6.1 \
-		clap_builder-4.6.0 \
-		clap_derive-4.6.1 \
+		clap-4.6.6 \
+		clap_builder-4.6.6 \
+		clap_derive-4.6.4 \
 		clap_lex-1.1.0 \
+		cmov-0.5.4 \
 		color-spantrace-0.3.0 \
 		colorchoice-1.0.5 \
 		compact_str-0.9.1 \
 		concat-arrays-0.1.2 \
 		console-0.15.11 \
 		console-0.16.3 \
-		const-oid-0.9.6 \
+		const-oid-0.10.3 \
 		const-random-0.1.18 \
 		const-random-macro-0.1.16 \
+		constant_time_eq-0.6.2 \
 		convert_case-0.6.0 \
 		convert_case-0.8.0 \
 		convert_case-0.9.0 \
 		convert_case-0.10.0 \
 		cookie-0.16.2 \
-		cookie-0.18.1 \
+		cookie-0.18.3 \
 		cookie_store-0.22.1 \
 		core-foundation-0.10.1 \
 		core-foundation-sys-0.8.7 \
+		cpubits-0.1.1 \
 		cpufeatures-0.2.17 \
 		cpufeatures-0.3.0 \
+		crawdad-0.3.0 \
 		crc32fast-1.5.0 \
-		criterion-0.8.2 \
-		criterion-plot-0.8.2 \
 		crossbeam-0.8.4 \
-		crossbeam-channel-0.5.15 \
+		crossbeam-channel-0.5.16 \
 		crossbeam-deque-0.8.6 \
 		crossbeam-epoch-0.9.18 \
 		crossbeam-queue-0.3.12 \
 		crossbeam-utils-0.8.21 \
 		crunchy-0.2.4 \
-		crypto-bigint-0.5.5 \
+		crypto-bigint-0.7.12 \
 		crypto-common-0.1.6 \
+		crypto-common-0.2.2 \
+		crypto-primes-0.7.2 \
 		csv-1.4.0 \
 		csv-core-0.1.13 \
-		cudarc-0.17.8 \
-		cudarc-0.19.7 \
-		curve25519-dalek-4.1.3 \
+		ctutils-0.4.9 \
+		cudaforge-0.1.6 \
+		cudarc-0.19.10 \
+		curve25519-dalek-5.1.0 \
 		curve25519-dalek-derive-0.1.1 \
+		daachorse-3.0.3 \
+		daachorse-4.0.0 \
 		darling-0.20.11 \
 		darling_core-0.20.11 \
 		darling_macro-0.20.11 \
@@ -151,7 +155,7 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		deadpool-0.12.3 \
 		deadpool-runtime-0.1.4 \
 		debugid-0.8.0 \
-		der-0.7.10 \
+		der-0.8.3 \
 		deranged-0.5.8 \
 		derive_arbitrary-1.4.2 \
 		derive_builder-0.20.2 \
@@ -165,6 +169,7 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		devise_codegen-0.4.2 \
 		devise_core-0.4.2 \
 		digest-0.10.7 \
+		digest-0.11.3 \
 		dirs-6.0.0 \
 		dirs-next-1.0.2 \
 		dirs-sys-0.5.0 \
@@ -176,37 +181,31 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		dyn-stack-0.13.2 \
 		dyn-stack-macros-0.1.3 \
 		earcutr-0.4.3 \
-		ecdsa-0.16.9 \
-		ed25519-2.2.3 \
-		ed25519-dalek-2.2.0 \
-		either-1.16.0 \
-		elliptic-curve-0.13.8 \
+		ecdsa-0.17.1 \
+		ed25519-3.0.0 \
+		ed25519-dalek-3.0.0 \
+		either-1.17.0 \
+		elliptic-curve-0.14.3 \
 		encode_unicode-1.0.0 \
-		encoding-0.2.33 \
-		encoding-index-japanese-1.20141219.5 \
-		encoding-index-korean-1.20141219.5 \
-		encoding-index-simpchinese-1.20141219.5 \
-		encoding-index-singlebyte-1.20141219.5 \
-		encoding-index-tradchinese-1.20141219.5 \
-		encoding_index_tests-0.1.4 \
 		encoding_rs-0.8.35 \
 		encoding_rs_io-0.1.7 \
 		enum-as-inner-0.6.1 \
 		enum-iterator-2.3.0 \
 		enum-iterator-derive-1.5.0 \
+		env_home-0.1.0 \
 		equivalent-1.0.2 \
 		errno-0.3.14 \
 		esaxx-rs-0.1.10 \
 		eventsource-stream-0.2.3 \
 		fancy-regex-0.17.0 \
-		fastrand-2.4.1 \
-		ff-0.13.1 \
-		fiat-crypto-0.2.9 \
+		fancy-regex-0.19.2 \
+		fastrand-2.5.0 \
+		ff-0.14.0 \
+		fiat-crypto-0.3.0 \
 		figment-0.10.19 \
 		filetime-0.2.29 \
 		find-msvc-tools-0.1.9 \
 		flate2-1.1.9 \
-		float8-0.6.1 \
 		float8-0.7.0 \
 		float_eq-1.0.1 \
 		float_next_after-1.0.0 \
@@ -215,33 +214,27 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		foldhash-0.1.5 \
 		foldhash-0.2.0 \
 		form_urlencoded-1.2.2 \
+		fs2-0.4.3 \
 		fst-0.4.7 \
 		funty-2.0.0 \
-		futures-0.3.32 \
-		futures-channel-0.3.32 \
-		futures-core-0.3.32 \
-		futures-executor-0.3.32 \
-		futures-io-0.3.32 \
-		futures-macro-0.3.32 \
-		futures-sink-0.3.32 \
-		futures-task-0.3.32 \
+		futures-0.3.34 \
+		futures-channel-0.3.34 \
+		futures-core-0.3.34 \
+		futures-executor-0.3.34 \
+		futures-io-0.3.34 \
+		futures-macro-0.3.34 \
+		futures-sink-0.3.34 \
+		futures-task-0.3.34 \
 		futures-timer-3.0.4 \
-		futures-util-0.3.32 \
+		futures-util-0.3.34 \
 		fxhash-0.2.1 \
 		fxprof-processed-profile-0.7.0 \
-		gemm-0.18.2 \
 		gemm-0.19.0 \
-		gemm-c32-0.18.2 \
 		gemm-c32-0.19.0 \
-		gemm-c64-0.18.2 \
 		gemm-c64-0.19.0 \
-		gemm-common-0.18.2 \
 		gemm-common-0.19.0 \
-		gemm-f16-0.18.2 \
 		gemm-f16-0.19.0 \
-		gemm-f32-0.18.2 \
 		gemm-f32-0.19.0 \
-		gemm-f64-0.18.2 \
 		gemm-f64-0.19.0 \
 		generator-0.7.5 \
 		generic-array-0.14.9 \
@@ -253,39 +246,40 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		getrandom-0.2.17 \
 		getrandom-0.3.4 \
 		getrandom-0.4.2 \
-		glob-0.3.3 \
+		glob-0.3.4 \
 		grenad-0.5.0 \
-		group-0.13.0 \
+		group-0.14.0 \
 		h2-0.3.27 \
 		h2-0.4.14 \
 		h3o-0.9.0 \
 		h3o-bit-0.1.2 \
 		half-2.7.1 \
-		hannoy-0.1.3 \
+		hannoy-0.3.0 \
 		hash32-0.3.1 \
 		hashbrown-0.12.3 \
-		hashbrown-0.14.5 \
 		hashbrown-0.15.5 \
 		hashbrown-0.16.1 \
 		hashbrown-0.17.1 \
+		hashify-0.3.2 \
 		heapless-0.8.0 \
 		heck-0.5.0 \
-		heed-0.22.1 \
+		heed-0.23.0 \
 		heed-traits-0.20.0 \
 		heed-types-0.21.0 \
 		hermit-abi-0.5.2 \
 		hex-0.4.3 \
 		hf-hub-0.5.0 \
-		hkdf-0.12.4 \
 		hmac-0.12.1 \
+		hmac-0.13.0 \
 		http-0.2.12 \
-		http-1.4.1 \
+		http-1.5.0 \
 		http-body-0.4.6 \
 		http-body-1.0.1 \
 		http-body-util-0.1.3 \
 		httparse-1.10.1 \
 		httpdate-1.0.3 \
-		humantime-2.3.0 \
+		humantime-2.4.0 \
+		hybrid-array-0.4.16 \
 		hyper-0.14.32 \
 		hyper-1.10.1 \
 		hyper-rustls-0.27.9 \
@@ -307,7 +301,7 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		idna-1.1.0 \
 		idna_adapter-1.2.2 \
 		impl-more-0.1.9 \
-		impl-more-0.3.1 \
+		impl-more-0.3.11 \
 		include-flate-0.3.3 \
 		include-flate-codegen-0.3.3 \
 		include-flate-compress-0.3.3 \
@@ -326,14 +320,13 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		itertools-0.13.0 \
 		itertools-0.14.0 \
 		itoa-1.0.18 \
-		jieba-macros-0.8.1 \
-		jieba-rs-0.8.1 \
+		jieba-macros-0.10.3 \
+		jieba-rs-0.10.3 \
 		jiff-0.2.28 \
 		jiff-static-0.2.28 \
 		jobserver-0.1.34 \
 		js-sys-0.3.99 \
-		jsonwebtoken-10.4.0 \
-		kanaria-0.2.0 \
+		jsonwebtoken-12.0.0 \
 		kstring-2.0.2 \
 		language-tags-0.3.2 \
 		lazy_static-1.5.0 \
@@ -345,16 +338,12 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		libloading-0.8.9 \
 		libloading-0.9.0 \
 		libm-0.2.16 \
-		libmimalloc-sys-0.1.44 \
 		libproc-0.14.11 \
 		libredox-0.1.17 \
-		lindera-0.43.3 \
-		lindera-cc-cedict-0.43.3 \
-		lindera-dictionary-0.43.3 \
-		lindera-ipadic-0.43.3 \
-		lindera-ipadic-neologd-0.43.3 \
-		lindera-ko-dic-0.43.3 \
-		lindera-unidic-0.43.3 \
+		lindera-5.3.0 \
+		lindera-dictionary-5.3.0 \
+		lindera-ko-dic-5.3.0 \
+		lindera-unidic-5.3.0 \
 		linked-hash-map-0.5.6 \
 		linux-raw-sys-0.4.15 \
 		linux-raw-sys-0.12.1 \
@@ -368,22 +357,20 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		local-channel-0.1.5 \
 		local-waker-0.1.4 \
 		lock_api-0.4.14 \
-		log-0.4.31 \
+		log-0.4.34 \
 		loom-0.5.6 \
-		lru-0.16.4 \
+		lru-0.18.4 \
 		lru-slab-0.1.2 \
 		macro_rules_attribute-0.2.2 \
 		macro_rules_attribute-proc_macro-0.2.2 \
 		madvise-0.1.0 \
-		manifest-dir-macros-0.1.18 \
+		manifest-dir-macros-0.1.20 \
 		maplit-1.0.2 \
 		matchers-0.2.0 \
 		md-5-0.10.6 \
-		md5-0.7.0 \
-		md5-0.8.0 \
-		memchr-2.8.1 \
-		memmap2-0.9.10 \
-		mimalloc-0.1.48 \
+		md5-0.8.1 \
+		memchr-2.8.3 \
+		memmap2-0.9.11 \
 		mime-0.3.17 \
 		mime_guess-2.0.5 \
 		min-max-heap-1.3.0 \
@@ -394,7 +381,10 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		monostate-impl-0.1.18 \
 		mopa-maintained-0.2.3 \
 		multer-3.1.0 \
+		munge-0.4.7 \
+		munge_macro-0.4.7 \
 		mutually_exclusive_features-0.1.0 \
+		nix-0.32.0 \
 		no-std-compat-0.4.1 \
 		no_std_io2-0.9.4 \
 		nohash-0.2.0 \
@@ -402,14 +392,8 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		nom_locate-4.2.0 \
 		ntapi-0.4.3 \
 		nu-ansi-term-0.50.3 \
-		num-0.4.3 \
-		num-bigint-0.4.6 \
-		num-bigint-dig-0.8.6 \
 		num-complex-0.4.6 \
 		num-conv-0.2.2 \
-		num-integer-0.1.46 \
-		num-iter-0.1.45 \
-		num-rational-0.4.2 \
 		num-traits-0.2.19 \
 		num_cpus-1.17.0 \
 		num_threads-0.1.7 \
@@ -420,14 +404,12 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		once_cell_polyfill-1.70.2 \
 		onig-6.5.3 \
 		onig_sys-69.9.3 \
-		oorandom-11.1.5 \
 		openssl-probe-0.2.1 \
 		option-ext-0.2.0 \
-		ordered-float-4.6.0 \
 		ordered-float-5.3.0 \
 		owo-colors-4.3.0 \
-		p256-0.13.2 \
-		p384-0.13.1 \
+		p256-0.14.0 \
+		p384-0.14.0 \
 		page_size-0.6.0 \
 		papaya-0.2.4 \
 		parking_lot-0.12.5 \
@@ -438,7 +420,7 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		path-slash-0.2.1 \
 		pear-0.2.9 \
 		pear_codegen-0.2.9 \
-		pem-rfc7468-0.7.0 \
+		pem-rfc7468-1.0.0 \
 		percent-encoding-2.3.2 \
 		pest-2.8.6 \
 		pest_derive-2.8.6 \
@@ -455,9 +437,9 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		pin-project-1.1.13 \
 		pin-project-internal-1.1.13 \
 		pin-project-lite-0.2.17 \
-		pinyin-0.10.0 \
-		pkcs1-0.7.5 \
-		pkcs8-0.10.2 \
+		pinyin-0.11.0 \
+		pkcs1-0.8.0 \
+		pkcs8-0.11.0 \
 		pkg-config-0.3.33 \
 		platform-dirs-0.3.0 \
 		portable-atomic-1.13.1 \
@@ -466,7 +448,8 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		powerfmt-0.2.0 \
 		ppv-lite86-0.2.21 \
 		prettyplease-0.2.37 \
-		primeorder-0.13.6 \
+		primefield-0.14.0 \
+		primeorder-0.14.0 \
 		proc-macro-crate-3.5.0 \
 		proc-macro-error-attr2-2.0.0 \
 		proc-macro-error2-2.0.1 \
@@ -476,8 +459,9 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		procfs-core-0.17.0 \
 		prometheus-0.14.0 \
 		ptr_meta-0.1.4 \
+		ptr_meta-0.3.2 \
 		ptr_meta_derive-0.1.4 \
-		pulp-0.21.5 \
+		ptr_meta_derive-0.3.2 \
 		pulp-0.22.2 \
 		pulp-wasm-simd-flag-0.1.0 \
 		quick-xml-0.38.4 \
@@ -488,7 +472,8 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		r-efi-5.3.0 \
 		r-efi-6.0.0 \
 		radium-0.7.0 \
-		rand-0.8.6 \
+		rancor-0.1.3 \
+		rand-0.8.7 \
 		rand-0.9.4 \
 		rand-0.10.2 \
 		rand_chacha-0.3.1 \
@@ -508,50 +493,51 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		redox_users-0.5.2 \
 		ref-cast-1.0.25 \
 		ref-cast-impl-1.0.25 \
-		regex-1.12.3 \
-		regex-automata-0.4.14 \
+		regex-1.13.1 \
+		regex-automata-0.4.18 \
 		regex-lite-0.1.9 \
-		regex-syntax-0.8.10 \
+		regex-syntax-0.8.11 \
 		rend-0.4.2 \
+		rend-0.5.4 \
 		reqwest-0.12.28 \
-		rfc6979-0.4.0 \
+		rfc6979-0.6.0 \
 		rhai-1.25.1 \
 		rhai_codegen-3.2.0 \
 		ring-0.17.14 \
 		rkyv-0.7.46 \
+		rkyv-0.8.18 \
 		rkyv_derive-0.7.46 \
+		rkyv_derive-0.8.18 \
 		rle-decode-fast-1.0.3 \
-		roaring-0.10.12 \
-		roaring-0.11.4 \
+		roaring-0.11.5 \
 		robust-1.2.0 \
 		rocket-0.5.1 \
 		rocket_codegen-0.5.1 \
 		rocket_http-0.5.1 \
-		rsa-0.9.10 \
+		rsa-0.10.0 \
 		rstar-0.12.2 \
 		rust_decimal-1.42.0 \
-		rustc-hash-2.1.2 \
+		rustc-hash-2.1.3 \
 		rustc_version-0.4.1 \
 		rustix-0.38.44 \
 		rustix-1.1.4 \
-		rustls-0.23.40 \
+		rustls-0.23.46 \
 		rustls-native-certs-0.8.4 \
 		rustls-pemfile-2.2.0 \
 		rustls-pki-types-1.14.1 \
-		rustls-webpki-0.103.13 \
+		rustls-webpki-0.103.15 \
 		rustversion-1.0.22 \
 		rusty-s3-0.8.1 \
 		ryu-1.0.23 \
-		safetensors-0.4.5 \
 		safetensors-0.6.2 \
-		safetensors-0.7.0 \
+		safetensors-0.8.0 \
 		same-file-1.0.6 \
 		schannel-0.1.29 \
 		schemars-1.2.1 \
 		scoped-tls-1.0.1 \
 		scopeguard-1.2.0 \
 		seahash-4.1.0 \
-		sec1-0.7.3 \
+		sec1-0.8.1 \
 		secrecy-0.10.3 \
 		security-framework-3.7.0 \
 		security-framework-sys-2.17.0 \
@@ -559,25 +545,26 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		seize-0.5.1 \
 		semver-1.0.28 \
 		seq-macro-0.3.6 \
-		serde-1.0.228 \
+		serde-1.0.229 \
 		serde-cs-0.2.4 \
-		serde_core-1.0.228 \
-		serde_derive-1.0.228 \
+		serde_core-1.0.229 \
+		serde_derive-1.0.229 \
 		serde_html_form-0.4.0 \
-		serde_json-1.0.150 \
+		serde_json-1.0.151 \
 		serde_path_to_error-0.1.20 \
 		serde_plain-1.0.2 \
 		serde_spanned-0.6.9 \
 		serde_spanned-1.1.1 \
 		serde_urlencoded-0.7.1 \
-		serde_yaml-0.9.34+deprecated \
+		serdect-0.4.3 \
 		sha-1-0.10.1 \
 		sha2-0.10.9 \
+		sha2-0.11.3 \
 		sharded-slab-0.1.7 \
 		shlex-1.3.0 \
 		shlex-2.0.1 \
 		signal-hook-registry-1.4.8 \
-		signature-2.2.0 \
+		signature-3.0.0 \
 		simd-adler32-0.3.9 \
 		simdutf8-0.1.5 \
 		similar-2.7.0 \
@@ -586,14 +573,14 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		slab-0.4.12 \
 		slice-group-by-0.3.1 \
 		smallstr-0.3.1 \
-		smallvec-1.15.1 \
+		smallvec-1.15.2 \
 		smartstring-1.0.1 \
 		socket2-0.5.10 \
 		socket2-0.6.4 \
 		socks-0.3.4 \
 		spin-0.5.2 \
 		spin-0.9.8 \
-		spki-0.7.3 \
+		spki-0.8.1 \
 		spm_precompiled-0.1.4 \
 		stable-pattern-0.1.0 \
 		stable_deref_trait-1.2.1 \
@@ -602,11 +589,12 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		static_assertions-1.1.0 \
 		steppe-0.4.1 \
 		strsim-0.11.1 \
-		strum-0.27.2 \
-		strum_macros-0.27.2 \
+		strum-0.28.0 \
+		strum_macros-0.28.0 \
 		subtle-2.6.1 \
 		syn-1.0.109 \
 		syn-2.0.117 \
+		syn-3.0.3 \
 		sync_wrapper-1.0.2 \
 		synchronoise-1.0.1 \
 		synstructure-0.13.2 \
@@ -619,44 +607,46 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		termcolor-1.4.1 \
 		thin-vec-0.2.18 \
 		thiserror-1.0.69 \
-		thiserror-2.0.18 \
+		thiserror-2.0.20 \
 		thiserror-impl-1.0.69 \
-		thiserror-impl-2.0.18 \
-		thread_local-1.1.9 \
+		thiserror-impl-2.0.20 \
+		thread_local-1.1.10 \
 		tiktoken-rs-0.12.0 \
-		time-0.3.47 \
-		time-core-0.1.8 \
-		time-macros-0.2.27 \
+		tikv-jemalloc-sys-0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8 \
+		tikv-jemallocator-0.7.0 \
+		time-0.3.55 \
+		time-core-0.1.9 \
+		time-macros-0.2.32 \
 		tiny-keccak-2.0.2 \
 		tinystr-0.8.3 \
-		tinytemplate-1.2.1 \
-		tinyvec-1.11.0 \
+		tinyvec-1.13.2 \
 		tinyvec_macros-0.1.1 \
 		tokenizers-0.22.2 \
-		tokio-1.52.3 \
+		tokenizers-0.23.2 \
+		tokio-1.53.1 \
 		tokio-macros-2.7.0 \
 		tokio-rustls-0.26.4 \
-		tokio-stream-0.1.18 \
+		tokio-stream-0.1.19 \
 		tokio-test-0.4.5 \
 		tokio-tungstenite-0.26.2 \
-		tokio-util-0.7.18 \
+		tokio-util-0.7.19 \
 		toml-0.8.23 \
 		toml-0.9.12+spec-1.1.0 \
-		toml-1.1.2+spec-1.1.0 \
+		toml-1.1.4+spec-1.1.0 \
 		toml_datetime-0.6.11 \
 		toml_datetime-0.7.5+spec-1.1.0 \
 		toml_datetime-1.1.1+spec-1.1.0 \
 		toml_edit-0.22.27 \
 		toml_edit-0.25.12+spec-1.1.0 \
-		toml_parser-1.1.2+spec-1.1.0 \
+		toml_parser-1.1.3+spec-1.1.0 \
 		toml_write-0.1.2 \
-		toml_writer-1.1.1+spec-1.1.0 \
+		toml_writer-1.1.2+spec-1.1.0 \
 		tower-0.5.3 \
 		tower-http-0.6.11 \
 		tower-layer-0.3.3 \
 		tower-service-0.3.3 \
 		tracing-0.1.44 \
-		tracing-actix-web-0.7.21 \
+		tracing-actix-web-0.7.22 \
 		tracing-attributes-0.1.31 \
 		tracing-core-0.1.36 \
 		tracing-error-0.2.1 \
@@ -665,17 +655,14 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		tracing-subscriber-0.3.23 \
 		try-lock-0.2.5 \
 		tungstenite-0.26.2 \
-		twox-hash-2.1.2 \
-		typed-path-0.12.3 \
+		twox-hash-2.1.3 \
+		typed-path-0.13.0 \
 		typenum-1.20.1 \
 		ubyte-0.10.4 \
 		ucd-trie-0.1.7 \
-		ug-0.5.0 \
-		ug-cuda-0.5.0 \
 		uncased-0.9.10 \
-		unescaper-0.1.8 \
+		unescaper-0.1.10 \
 		unicase-2.9.0 \
-		unicode-blocks-0.1.9 \
 		unicode-ident-1.0.24 \
 		unicode-normalization-0.1.25 \
 		unicode-normalization-alignments-0.1.12 \
@@ -684,11 +671,9 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		unicode-xid-0.2.6 \
 		unicode_categories-0.1.1 \
 		unit-prefix-0.5.2 \
-		unsafe-libyaml-0.2.11 \
 		untrusted-0.9.0 \
-		unty-0.0.4 \
-		ureq-3.3.0 \
-		ureq-proto-0.6.0 \
+		ureq-3.4.0 \
+		ureq-proto-0.6.1 \
 		url-2.5.8 \
 		urlencoding-2.1.3 \
 		utf-8-0.7.6 \
@@ -699,16 +684,15 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		utoipa-5.5.0 \
 		utoipa-gen-5.5.0 \
 		utoipa-scalar-0.3.0 \
-		uuid-1.23.2 \
+		uuid-1.24.0 \
 		valuable-0.1.1 \
 		vergen-9.1.0 \
 		vergen-gitcl-1.0.8 \
 		vergen-lib-0.1.6 \
 		vergen-lib-9.1.0 \
 		version_check-0.9.5 \
-		virtue-0.0.18 \
 		walkdir-2.5.0 \
-		wana_kana-4.0.0 \
+		wana_kana-5.0.0 \
 		want-0.3.1 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
 		wasip2-1.0.3+wasi-0.2.9 \
@@ -725,7 +709,8 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		web-sys-0.3.99 \
 		web-time-1.1.0 \
 		webpki-roots-1.0.7 \
-		whatlang-0.16.4 \
+		whatlang-0.18.0 \
+		which-7.0.3 \
 		winapi-0.3.9 \
 		winapi-i686-pc-windows-gnu-0.4.0 \
 		winapi-util-0.1.11 \
@@ -774,6 +759,7 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		windows_x86_64_msvc-0.53.1 \
 		winnow-0.7.15 \
 		winnow-1.0.3 \
+		winsafe-0.0.19 \
 		wiremock-0.6.5 \
 		wit-bindgen-0.51.0 \
 		wit-bindgen-0.57.1 \
@@ -782,28 +768,25 @@ CARGO_CRATES=	actix-codec-0.5.2 \
 		wit-bindgen-rust-macro-0.51.0 \
 		wit-component-0.244.0 \
 		wit-parser-0.244.0 \
+		wnaf-0.14.1 \
 		writeable-0.6.3 \
 		wyz-0.5.1 \
 		xattr-1.6.1 \
-		yada-0.5.1 \
 		yansi-1.0.1 \
 		yaup-0.3.1 \
-		yoke-0.7.5 \
 		yoke-0.8.2 \
-		yoke-derive-0.7.5 \
 		yoke-derive-0.8.2 \
 		zerocopy-0.8.50 \
 		zerocopy-derive-0.8.50 \
 		zerofrom-0.1.8 \
 		zerofrom-derive-0.1.7 \
-		zeroize-1.8.2 \
-		zeroize_derive-1.4.3 \
+		zeroize-1.9.2 \
+		zeroize_derive-1.5.0 \
 		zerometry-0.3.0 \
 		zerotrie-0.2.4 \
 		zerovec-0.11.6 \
 		zerovec-derive-0.11.3 \
-		zip-6.0.0 \
-		zip-7.2.0 \
+		zip-9.9.0 \
 		zmij-1.0.21 \
 		zstd-0.13.3 \
 		zstd-safe-7.2.4 \

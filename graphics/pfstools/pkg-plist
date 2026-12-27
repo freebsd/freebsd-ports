@@ -1,7 +1,8 @@
 bin/dcraw2hdrgen
 bin/jpeg2hdrgen
+bin/pfs_automerge
+bin/pfs_split_exposures.py
 bin/pfsabsolute
-%%ALIGN%%bin/pfsalign
 bin/pfscat
 bin/pfsclamp
 bin/pfscolortransform
@@ -69,8 +70,8 @@ lib/libpfs.so.2.0.0
 libdata/pkgconfig/pfs.pc
 share/man/man1/dcraw2hdrgen.1.gz
 share/man/man1/jpeg2hdrgen.1.gz
+share/man/man1/pfs_automerge.1.gz
 share/man/man1/pfsabsolute.1.gz
-%%ALIGN%%share/man/man1/pfsalign.1.gz
 share/man/man1/pfscat.1.gz
 share/man/man1/pfsclamp.1.gz
 share/man/man1/pfscolortransform.1.gz

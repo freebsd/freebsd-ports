@@ -11,9 +11,8 @@ WWW=		https://metacpan.org/release/Math-BigInt-Pari
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Math-BigInt>=2.005001:math/p5-Math-BigInt \
-		p5-Math-Pari>=2.010709:math/p5-Math-Pari
+BUILD_RUN_DEPENDS=	p5-Math-BigInt>=2.005001:math/p5-Math-BigInt \
+			p5-Math-Pari>=2.010709:math/p5-Math-Pari
 
 USES=		perl5
 USE_PERL5=	configure

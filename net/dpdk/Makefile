@@ -1,9 +1,9 @@
 PORTNAME=	dpdk
-DISTVERSION=	25.11.4
+DISTVERSION=	26.11.0
 CATEGORIES=	net
 MASTER_SITES=	http://fast.dpdk.org/rel/
-#DISTNAME=	${PORTNAME}-${PORTVERSION:R}
-PKGNAMESUFFIX=	${PORTVERSION:R}
+#PKGNAMESUFFIX=	${PORTVERSION:R}
+DISTNAME=	${PORTNAME}-${DISTVERSION:R}
 
 MAINTAINER=	fluffy@FreeBSD.org
 COMMENT=	DPDK: Software libraries for packet processing
@@ -50,7 +50,7 @@ MESON_ARGS=	-Ddefault_library=shared \
 		-Dc_link_args=-Wl,--undefined-version \
 		-Dmachine=${DPDK_CPUTYPE}
 
-WRKSRC=		${WRKDIR}/${PORTNAME}-stable-${DISTVERSION}
+#WRKSRC=		${WRKDIR}/${PORTNAME}-stable-${DISTVERSION}
 
 OPTIONS_DEFINE=		DOCS EXAMPLES TEST TOOLS
 OPTIONS_DEFAULT=	TOOLS
@@ -73,7 +73,7 @@ TEST_MESON_TRUE=	tests
 
 TOOLS_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyelftools>=0:devel/py-pyelftools@${PY_FLAVOR}
 
-PLIST_SUB+=	LIBMAJOR=26 LIBVER=26.0
+PLIST_SUB+=	LIBMAJOR=27 LIBVER=27.0
 
 .include <bsd.port.options.mk>
 

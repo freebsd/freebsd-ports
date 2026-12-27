@@ -1,6 +1,6 @@
---- third_party/webrtc/modules/desktop_capture/BUILD.gn.orig	2026-11-11 14:44:17 UTC
+--- third_party/webrtc/modules/desktop_capture/BUILD.gn.orig	2026-12-22 13:31:19 UTC
 +++ third_party/webrtc/modules/desktop_capture/BUILD.gn
-@@ -746,6 +746,8 @@ rtc_library("desktop_capture") {
+@@ -749,6 +749,8 @@ rtc_library("desktop_capture") {
  
        "Xrender",
        "Xtst",

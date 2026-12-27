@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	POE Component for running asynchronous DBI calls
 WWW=		https://metacpan.org/release/POE-Component-DBIAgent
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-POE>=0:devel/p5-POE \
-		p5-Class-MethodMaker>=0:devel/p5-Class-MethodMaker \
-		p5-DBI>=0:databases/p5-DBI
+BUILD_RUN_DEPENDS=	p5-Class-MethodMaker>=0:devel/p5-Class-MethodMaker \
+			p5-DBI>=0:databases/p5-DBI \
+			p5-POE>=0:devel/p5-POE
 
 USES=		perl5
 USE_PERL5=	configure

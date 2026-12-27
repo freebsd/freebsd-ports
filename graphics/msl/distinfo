@@ -1,6 +1,6 @@
-TIMESTAMP = 1778480256
-SHA256 (akb825-ModularShaderLanguage-v1.8.4_GH0.tar.gz) = 680137d80b3288240f701119905527b3e7f30a7914d88e5cacb34222ef4f11df
-SIZE (akb825-ModularShaderLanguage-v1.8.4_GH0.tar.gz) = 257142
+TIMESTAMP = 1797768145
+SHA256 (akb825-ModularShaderLanguage-v1.8.5_GH0.tar.gz) = a2fca070a8f39415440df6180b73548d438dc479a37351dae095e3210963235b
+SIZE (akb825-ModularShaderLanguage-v1.8.5_GH0.tar.gz) = 257090
 SHA256 (akb825-glslang-22683c8_GH0.tar.gz) = 2d28e151efe92a7b71a46c4e14fa0c0aeaffda158bb34ae9085f5b3cbe1b2a61
 SIZE (akb825-glslang-22683c8_GH0.tar.gz) = 4326132
 SHA256 (KhronosGroup-SPIRV-Cross-68413a9_GH0.tar.gz) = 6db0b4beb4ef9bdf7535a02dbac3c91915a3238b5be97dd384d9337049a1d64e

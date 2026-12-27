@@ -1,5 +1,5 @@
 PORTNAME=	xfce4-generic-slider
-PORTVERSION=	1.1.0
+PORTVERSION=	1.1.1
 PORTEPOCH=	1
 CATEGORIES=	deskutils xfce
 MASTER_SITES=	XFCE/panel-plugins

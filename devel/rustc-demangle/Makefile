@@ -1,6 +1,7 @@
 PORTNAME=	rustc-demangle
 DISTVERSIONPREFIX=	rustfilt-v
 DISTVERSION=	0.2.2
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org

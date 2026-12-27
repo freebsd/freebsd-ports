@@ -12,12 +12,11 @@ WWW=		https://metacpan.org/release/Excel-Template
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-IO-Stringy>=0:devel/p5-IO-Stringy \
-		p5-Test-Exception>=0.21:devel/p5-Test-Exception \
-		p5-XML-Parser>=0:textproc/p5-XML-Parser \
-		p5-Spreadsheet-WriteExcel>=0:textproc/p5-Spreadsheet-WriteExcel \
-		p5-Test-Deep>=0:devel/p5-Test-Deep
+BUILD_RUN_DEPENDS=	p5-IO-Stringy>=0:devel/p5-IO-Stringy \
+			p5-Spreadsheet-WriteExcel>=0:textproc/p5-Spreadsheet-WriteExcel \
+			p5-Test-Deep>=0:devel/p5-Test-Deep \
+			p5-Test-Exception>=0.21:devel/p5-Test-Exception \
+			p5-XML-Parser>=0:textproc/p5-XML-Parser
 
 USES=		perl5
 USE_PERL5=	configure

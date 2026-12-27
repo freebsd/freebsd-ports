@@ -1,4 +1,4 @@
---- codex-rs/core/tests/common/test_environment.rs.orig	2026-09-13 20:59:59 UTC
+--- codex-rs/core/tests/common/test_environment.rs.orig	2026-12-11 02:33:27 UTC
 +++ codex-rs/core/tests/common/test_environment.rs
 @@ -14,6 +14,7 @@ pub enum TestTargetOs {
      Linux,

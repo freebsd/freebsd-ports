@@ -1,0 +1,22 @@
+Lets the port build the mkgrokdump and inspector test suites with gn
+--root-pattern, which only takes the targets of the root BUILD.gn, and
+gn_all pulls in all tests.
+
+--- BUILD.gn
++++ BUILD.gn
+@@ -9645,3 +9645,15 @@
+   write_file("$root_build_dir/gn_logs.txt", _lines)
+ }
+ # LINT.ThenChange(BUILD.bazel)
++
++# FreeBSD: the port generates the targets of this file only (--root-pattern),
++# which reach these test suites only through gn_all
++group("mkgrokdump_for_tests") {
++  testonly = true
++  deps = [ "test/mkgrokdump:mkgrokdump" ]
++}
++
++group("inspector_for_tests") {
++  testonly = true
++  deps = [ "test/inspector:inspector-test" ]
++}

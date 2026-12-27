@@ -1,0 +1,8 @@
+Dart Sass is the primary implementation of Sass, a stylesheet language
+that compiles to CSS. It supports the full current language, including
+the module system (@use and @forward), which LibSass does not.
+
+This port builds the sass command as a native executable. Besides
+compiling stylesheets from the command line, it implements the Embedded
+Sass protocol (sass --embedded) used by host-language wrappers such as
+the sass-embedded npm package and Ruby gem.

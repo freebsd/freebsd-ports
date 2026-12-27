@@ -70,7 +70,6 @@
     SUBDIR += hexapoda
     SUBDIR += hexcurse
     SUBDIR += hexedit
-    SUBDIR += hexer
     SUBDIR += hexpert
     SUBDIR += hnb
     SUBDIR += hte

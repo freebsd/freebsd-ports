@@ -1,6 +1,6 @@
---- chrome/browser/flag_descriptions.h.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/flag_descriptions.h.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/flag_descriptions.h
-@@ -8753,6 +8753,18 @@ inline constexpr char kAntivirusTelemetryForDownloadsD
+@@ -8772,6 +8772,18 @@ inline constexpr char kAntivirusTelemetryForDownloadsD
      "Enables antivirus product info to be included in Safe Browsing download "
      "pings.";
  

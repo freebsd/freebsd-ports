@@ -1,0 +1,50 @@
+#!/bin/sh
+
+# PROVIDE: beszel
+# REQUIRE: LOGIN NETWORKING
+# BEFORE: beszel_agent
+# KEYWORD: shutdown
+
+# Beszel monitoring hub.
+#
+# Add to /etc/rc.conf (or use sysrc):
+#
+# beszel_enable="YES"
+#
+# beszel_listen    Address and port of the web interface.
+#                  Default: 127.0.0.1:8090
+# beszel_data_dir  Database, SSH identity and monitoring history.
+#                  Default: /var/db/beszel
+# beszel_run_user  Account the hub runs as. Default: beszel
+# beszel_env_file  Environment settings.
+#                  Default: %%PREFIX%%/etc/beszel/hub.env
+# beszel_logfile   Default: /var/log/beszel.log
+
+. /etc/rc.subr
+
+name=beszel
+rcvar=beszel_enable
+
+load_rc_config $name
+
+: ${beszel_enable:=NO}
+: ${beszel_listen:=127.0.0.1:8090}
+: ${beszel_data_dir:=/var/db/beszel}
+: ${beszel_run_user:=beszel}
+: ${beszel_env_file:=%%PREFIX%%/etc/beszel/hub.env}
+: ${beszel_logfile:=/var/log/beszel.log}
+
+pidfile=/var/run/${name}.pid
+childpidfile=/var/run/${name}.child.pid
+procname=/usr/sbin/daemon
+command=/usr/sbin/daemon
+command_args="-f -H -P ${pidfile} -p ${childpidfile} -t ${name} -o ${beszel_logfile} -u ${beszel_run_user} %%PREFIX%%/bin/beszel serve --dir ${beszel_data_dir} --http ${beszel_listen}"
+
+start_precmd=beszel_prestart
+
+beszel_prestart()
+{
+	install -d -m 0700 -o ${beszel_run_user} ${beszel_data_dir}
+}
+
+run_rc_command "$1"

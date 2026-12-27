@@ -1,6 +1,6 @@
---- torch/_utils_internal.py.orig	2026-10-28 18:16:03 UTC
+--- torch/_utils_internal.py.orig	2026-12-17 17:13:15 UTC
 +++ torch/_utils_internal.py
-@@ -298,7 +298,10 @@ USE_GLOBAL_DEPS = True
+@@ -330,7 +330,10 @@ USE_GLOBAL_DEPS = True
  USE_GLOBAL_DEPS = True
  # USE_RTLD_GLOBAL_WITH_LIBTORCH controls whether __init__.py tries to load
  # _C.so with RTLD_GLOBAL during the call to dlopen.

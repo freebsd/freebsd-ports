@@ -1,6 +1,6 @@
 PORTNAME=	rox-filer
 PORTVERSION=	2.11
-PORTREVISION=	14
+PORTREVISION=	15
 CATEGORIES=	x11-fm gnome
 MASTER_SITES=	SF/rox/rox/${PORTVERSION}
 
@@ -14,20 +14,21 @@ LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \
 		libfreetype.so:print/freetype2 \
 		libinotify.so:devel/libinotify
 
-PLIST_SUB+=	LOCALBASE=${LOCALBASE}
-
 USES=		gettext-runtime:build gmake gnome pkgconfig shared-mime-info \
 		tar:bzip2 xorg
-USE_XORG=	ice sm x11 xaw xorgproto
 USE_GNOME=	atk cairo gdkpixbuf glib20 gtk20 libxml2 pango
+USE_XORG=	ice sm x11 xaw xorgproto
 
 GNU_CONFIGURE=		yes
-CONFIGURE_ENV=		APP_DIR=${WRKSRC}/ROX-Filer
 CONFIGURE_ARGS=		--enable-rox --with-platform=FreeBSD
-CONFIGURE_WRKSRC=	${WRKSRC}/ROX-Filer/src
-BUILD_WRKSRC=		${CONFIGURE_WRKSRC}
+CONFIGURE_ENV=		APP_DIR=${WRKSRC}/ROX-Filer
 ALL_TARGET=
 LIBS+=			-lm
+
+BUILD_WRKSRC=		${CONFIGURE_WRKSRC}
+CONFIGURE_WRKSRC=	${WRKSRC}/ROX-Filer/src
+
+PLIST_SUB+=	LOCALBASE=${LOCALBASE}
 
 OPTIONS_DEFINE=		NLS
 

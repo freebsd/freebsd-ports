@@ -49,8 +49,10 @@ share/icons/hicolor/scalable/apps/org.xfce.parole.svg
 %%NLS%%share/locale/is/LC_MESSAGES/parole.mo
 %%NLS%%share/locale/it/LC_MESSAGES/parole.mo
 %%NLS%%share/locale/ja/LC_MESSAGES/parole.mo
+%%NLS%%share/locale/ka/LC_MESSAGES/parole.mo
 %%NLS%%share/locale/kk/LC_MESSAGES/parole.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/parole.mo
+%%NLS%%share/locale/lo/LC_MESSAGES/parole.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/parole.mo
 %%NLS%%share/locale/lv/LC_MESSAGES/parole.mo
 %%NLS%%share/locale/ms/LC_MESSAGES/parole.mo
@@ -73,9 +75,10 @@ share/icons/hicolor/scalable/apps/org.xfce.parole.svg
 %%NLS%%share/locale/tr/LC_MESSAGES/parole.mo
 %%NLS%%share/locale/ug/LC_MESSAGES/parole.mo
 %%NLS%%share/locale/uk/LC_MESSAGES/parole.mo
+%%NLS%%share/locale/vi/LC_MESSAGES/parole.mo
 %%NLS%%share/locale/zh_CN/LC_MESSAGES/parole.mo
 %%NLS%%share/locale/zh_TW/LC_MESSAGES/parole.mo
-share/metainfo/parole.appdata.xml
+share/metainfo/org.xfce.Parole.appdata.xml
 %%DATADIR%%/parole-plugins-0/mpris2.desktop
 %%DATADIR%%/parole-plugins-0/notify.desktop
 %%DATADIR%%/parole-plugins-0/system-tray.desktop

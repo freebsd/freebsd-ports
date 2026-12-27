@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/Number-WithError
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Params-Util>=0:devel/p5-Params-Util \
-		p5-prefork>=0:devel/p5-prefork
-TEST_DEPENDS=	p5-Test-LectroTest>=0:devel/p5-Test-LectroTest
+BUILD_RUN_DEPENDS=	p5-Params-Util>=0:devel/p5-Params-Util \
+			p5-prefork>=0:devel/p5-prefork
+TEST_DEPENDS=		p5-Test-LectroTest>=0:devel/p5-Test-LectroTest
 
 USES=		perl5
 USE_PERL5=	configure

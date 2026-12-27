@@ -7,10 +7,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Visualization of atomic structures
 WWW=		https://gitlab.com/l_sim/v_sim
 
-LICENSE=	CeCILL
-LICENSE_NAME=	CeCILL
+LICENSE=	CECILL-2.0
 LICENSE_FILE=	${WRKSRC}/COPYING
-LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 BUILD_DEPENDS=	p5-XML-LibXML>0:textproc/p5-XML-LibXML	\
 		libarchive>0:archivers/libarchive	\

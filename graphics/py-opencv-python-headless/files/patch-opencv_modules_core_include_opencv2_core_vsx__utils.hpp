@@ -1,6 +1,6 @@
---- opencv/modules/core/include/opencv2/core/vsx_utils.hpp.orig	2026-09-15 18:33:59 UTC
+--- opencv/modules/core/include/opencv2/core/vsx_utils.hpp.orig	2026-12-24 00:00:00 UTC
 +++ opencv/modules/core/include/opencv2/core/vsx_utils.hpp
-@@ -418,6 +418,10 @@ VSX_REDIRECT_1RG(vec_udword2, vec_udword2, vec_popcntu
+@@ -418,6 +418,10 @@
  VSX_REDIRECT_1RG(vec_uint4,   vec_uint4,   vec_popcntu, vec_popcnt)
  VSX_REDIRECT_1RG(vec_udword2, vec_udword2, vec_popcntu, vec_popcnt)
  

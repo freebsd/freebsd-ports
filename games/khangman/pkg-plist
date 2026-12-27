@@ -16,6 +16,7 @@ share/icons/hicolor/scalable/apps/khangman.svgz
 %%DATADIR%%/eo.txt
 %%DATADIR%%/es.txt
 %%DATADIR%%/et.txt
+%%DATADIR%%/eu.txt
 %%DATADIR%%/fi.txt
 %%DATADIR%%/fonts/Domestic_Manners.ttf
 %%DATADIR%%/fonts/Dustismo_Roman.ttf
@@ -116,6 +117,7 @@ share/locale/uk/LC_MESSAGES/khangman.mo
 share/locale/xh/LC_MESSAGES/khangman.mo
 share/locale/zh_CN/LC_MESSAGES/khangman.mo
 share/locale/zh_TW/LC_MESSAGES/khangman.mo
+share/man/ar/man6/khangman.6.gz
 share/man/ca/man6/khangman.6.gz
 share/man/de/man6/khangman.6.gz
 share/man/es/man6/khangman.6.gz

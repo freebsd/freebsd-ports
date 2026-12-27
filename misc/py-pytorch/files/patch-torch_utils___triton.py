@@ -1,6 +1,6 @@
---- torch/utils/_triton.py.orig	2026-10-28 18:16:03 UTC
+--- torch/utils/_triton.py.orig	2026-12-17 17:13:15 UTC
 +++ torch/utils/_triton.py
-@@ -41,9 +41,10 @@ def has_triton_package() -> bool:
+@@ -47,9 +47,10 @@ def has_triton_package() -> bool:
  def has_triton_package() -> bool:
      try:
          import triton  # noqa: F401

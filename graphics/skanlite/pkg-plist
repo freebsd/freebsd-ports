@@ -1,5 +1,7 @@
 bin/skanlite
 share/applications/org.kde.skanlite.desktop
+share/doc/HTML/ar/skanlite/index.cache.bz2
+share/doc/HTML/ar/skanlite/index.docbook
 share/doc/HTML/ca/skanlite/buttons-main.png
 share/doc/HTML/ca/skanlite/choose-scanner.png
 share/doc/HTML/ca/skanlite/final-button.png

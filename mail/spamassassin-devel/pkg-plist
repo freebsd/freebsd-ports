@@ -58,9 +58,9 @@ lib/libspamc.so.0
 %%SITE_PERL%%/Mail/SpamAssassin/Handler/HTML.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Handler/ICS.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Handler/Image.pm
-%%SITE_PERL%%/Mail/SpamAssassin/Handler/JavaScript.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Handler/PDF.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Handler/SVG.pm
+%%SITE_PERL%%/Mail/SpamAssassin/Handler/Script.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Header.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Header/ArcAuthenticationResults.pm
 %%SITE_PERL%%/Mail/SpamAssassin/Header/AuthenticationResults.pm
@@ -206,9 +206,9 @@ lib/libspamc.so.0
 %%PERL5_MAN3%%/Mail::SpamAssassin::Handler::HTML.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Handler::ICS.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Handler::Image.3.gz
-%%PERL5_MAN3%%/Mail::SpamAssassin::Handler::JavaScript.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Handler::PDF.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Handler::SVG.3.gz
+%%PERL5_MAN3%%/Mail::SpamAssassin::Handler::Script.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Header.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Header::ArcAuthenticationResults.3.gz
 %%PERL5_MAN3%%/Mail::SpamAssassin::Header::AuthenticationResults.3.gz

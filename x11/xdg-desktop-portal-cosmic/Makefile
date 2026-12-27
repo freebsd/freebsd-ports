@@ -1,6 +1,7 @@
 PORTNAME=	xdg-desktop-portal-cosmic
 PORTVERSION=	1.8.0
 DISTVERSIONPREFIX=	epoch-
+PORTREVISION=	1
 CATEGORIES=	x11
 
 # I submitted this patch to fix building for FreeBSD.

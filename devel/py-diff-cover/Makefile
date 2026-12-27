@@ -1,5 +1,5 @@
 PORTNAME=	diff-cover
-DISTVERSION=	11.0.1
+DISTVERSION=	12.0.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -42,6 +42,6 @@ TEST_ARGS=	--disable-plugin-autoload \
 
 NO_ARCH=	yes
 
-# tests as of 11.0.1: 497 passed in 21.99s
+# tests as of 12.0.0: 526 passed
 
 .include <bsd.port.mk>

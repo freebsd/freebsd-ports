@@ -9,13 +9,12 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl module for parsing XLSX files
 WWW=		https://metacpan.org/release/Spreadsheet-ParseXLSX
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-CryptX>=0:security/p5-CryptX \
-		p5-XML-Twig>=0:textproc/p5-XML-Twig \
-		p5-OLE-Storage_Lite>=0:devel/p5-OLE-Storage_Lite \
-		p5-Archive-Zip>=0:archivers/p5-Archive-Zip \
-		p5-Spreadsheet-ParseExcel>=0:textproc/p5-Spreadsheet-ParseExcel \
-		p5-Graphics-ColorUtils>=0:graphics/p5-Graphics-ColorUtils
+BUILD_RUN_DEPENDS=	p5-Archive-Zip>=0:archivers/p5-Archive-Zip \
+			p5-CryptX>=0:security/p5-CryptX \
+			p5-Graphics-ColorUtils>=0:graphics/p5-Graphics-ColorUtils \
+			p5-OLE-Storage_Lite>=0:devel/p5-OLE-Storage_Lite \
+			p5-Spreadsheet-ParseExcel>=0:textproc/p5-Spreadsheet-ParseExcel \
+			p5-XML-Twig>=0:textproc/p5-XML-Twig
 
 USES=		cpe perl5
 CPE_VENDOR=	tozt

@@ -130,8 +130,10 @@ share/postgresql/extension/pgroonga--4.0.7--4.0.8.sql
 share/postgresql/extension/pgroonga--4.0.8--4.0.7.sql
 share/postgresql/extension/pgroonga--4.0.8--4.0.9.sql
 share/postgresql/extension/pgroonga--4.0.9--4.0.8.sql
-share/postgresql/extension/pgroonga--4.0.9--%%MVER%%.sql
-share/postgresql/extension/pgroonga--%%MVER%%--4.0.9.sql
+share/postgresql/extension/pgroonga--4.0.9--4.1.0.sql
+share/postgresql/extension/pgroonga--4.1.0--4.0.9.sql
+share/postgresql/extension/pgroonga--4.1.0--%%MVER%%.sql
+share/postgresql/extension/pgroonga--%%MVER%%--4.1.0.sql
 share/postgresql/extension/pgroonga--%%MVER%%.sql
 share/postgresql/extension/pgroonga.control
 share/postgresql/extension/pgroonga_database--2.1.8--2.1.9.sql
@@ -213,8 +215,10 @@ share/postgresql/extension/pgroonga_database--4.0.7--4.0.8.sql
 share/postgresql/extension/pgroonga_database--4.0.8--4.0.7.sql
 share/postgresql/extension/pgroonga_database--4.0.8--4.0.9.sql
 share/postgresql/extension/pgroonga_database--4.0.9--4.0.8.sql
-share/postgresql/extension/pgroonga_database--4.0.9--%%MVER%%.sql
-share/postgresql/extension/pgroonga_database--%%MVER%%--4.0.9.sql
+share/postgresql/extension/pgroonga_database--4.0.9--4.1.0.sql
+share/postgresql/extension/pgroonga_database--4.1.0--4.0.9.sql
+share/postgresql/extension/pgroonga_database--4.1.0--%%MVER%%.sql
+share/postgresql/extension/pgroonga_database--%%MVER%%--4.1.0.sql
 share/postgresql/extension/pgroonga_database--%%MVER%%.sql
 share/postgresql/extension/pgroonga_database.control
 share/postgresql/pgroonga/COPYING

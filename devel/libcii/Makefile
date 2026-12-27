@@ -8,20 +8,28 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	Library from "C Interfaces and Implementations" by David Hanson
 WWW=		http://www.cs.princeton.edu/software/cii/
 
-NO_WRKSUBDIR=	yes
+LICENSE=	MIT
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 MAKEFILE=	makefile
-MAKE_ARGS=	CC="${CC}" CFLAGS="${CFLAGS} -DMAXALIGN=8 -Iinclude" \
-		AS="${CC} -c -x assembler-with-cpp -traditional" \
-		LD="${CC}" LDFLAGS="" EXTRAS="" BUILDDIR=${PKGNAME}
+MAKE_ARGS=	AS="${CC} -c -x assembler-with-cpp -traditional" \
+		BUILDDIR=${PKGNAME} \
+		CC="${CC}" \
+		CFLAGS="${CFLAGS} -DMAXALIGN=8 -Iinclude" \
+		EXTRAS="" \
+		LD="${CC}" \
+		LDFLAGS=""
+
+NO_WRKSUBDIR=	yes
+
 PLIST_SUB=	CIIMAJOR="${CIIMAJOR}"
 
 CIIBUILD=	${WRKSRC}/${PKGNAME}
 CIIMAJOR=	1
 CIIDEST=	${PREFIX}/lib/cii
 
-SAMPLES=	double calc ids	mpcalc wf xref cref iref kref \
-		idents words basename dirname
+SAMPLES=	double calc ids mpcalc wf xref cref iref kref idents words \
+		basename dirname
 I386_SAMPLES=	sort spin sieve
 
 OPTIONS_DEFINE=	DOCS

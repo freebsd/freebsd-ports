@@ -1,7 +1,7 @@
 PORTNAME=	supermodel
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.4-20261107
-DISTVERSIONSUFFIX=	-git-ff92a99
+DISTVERSION=	0.4-20261218
+DISTVERSIONSUFFIX=	-git-1e71a77
 CATEGORIES=	emulators
 
 MAINTAINER=	owlandrews@protonmail.com
@@ -56,6 +56,7 @@ post-patch:
 
 do-install:
 	${MKDIR} ${STAGEDIR}${ETCDIR}
+	${MKDIR} ${STAGEDIR}${ETCDIR}/Overlays
 	${MKDIR} ${STAGEDIR}${DATADIR}
 	${INSTALL_DATA} ${WRKSRC}/Config/Games.xml ${STAGEDIR}${ETCDIR}/Games.xml.sample
 	${INSTALL_DATA} ${WRKSRC}/Config/Music.xml ${STAGEDIR}${ETCDIR}/Music.xml.sample

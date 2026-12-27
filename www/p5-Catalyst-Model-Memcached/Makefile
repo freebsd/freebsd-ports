@@ -13,9 +13,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Cache-Memcached-Fast>=0.17:databases/p5-Cache-Memcached-Fast \
-		p5-Catalyst-Runtime>=5.8:www/p5-Catalyst-Runtime
+BUILD_RUN_DEPENDS=	p5-Cache-Memcached-Fast>=0.17:databases/p5-Cache-Memcached-Fast \
+			p5-Catalyst-Runtime>=5.8:www/p5-Catalyst-Runtime
 
 USES=		perl5 tar:tgz
 USE_PERL5=	configure

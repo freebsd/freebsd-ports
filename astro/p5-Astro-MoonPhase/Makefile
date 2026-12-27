@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl interface to calculate information about the phase of the moon
 WWW=		https://metacpan.org/release/Astro-MoonPhase
 
-LICENSE=	CC0-1.0
+LICENSE=	PD
 
 NO_ARCH=	yes
 USES=		perl5

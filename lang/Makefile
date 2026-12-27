@@ -141,7 +141,6 @@
     SUBDIR += guile1
     SUBDIR += guile2
     SUBDIR += guile3
-    SUBDIR += halide
     SUBDIR += harec
     SUBDIR += haskell-mode.el
     SUBDIR += hermes
@@ -306,8 +305,6 @@
     SUBDIR += python-doc-text
     SUBDIR += python-mode.el
     SUBDIR += python-tools
-    SUBDIR += python2
-    SUBDIR += python27
     SUBDIR += python3
     SUBDIR += python311
     SUBDIR += python312
@@ -373,6 +370,7 @@
     SUBDIR += spidermonkey140
     SUBDIR += spidermonkey153
     SUBDIR += squeak
+    SUBDIR += squeak6
     SUBDIR += squirrel
     SUBDIR += starlark-rust
     SUBDIR += swift510
@@ -390,14 +388,16 @@
     SUBDIR += tolua++
     SUBDIR += trealla-prolog
     SUBDIR += tuareg-mode.el
+    SUBDIR += typescript
     SUBDIR += typescript-devel
-    SUBDIR += typescript-go
     SUBDIR += typstyle
     SUBDIR += ucc
     SUBDIR += urweb
     SUBDIR += v
     SUBDIR += v8
     SUBDIR += v8-beta
+    SUBDIR += v8-beta-headers
+    SUBDIR += v8-headers
     SUBDIR += vala
     SUBDIR += voc
     SUBDIR += yabasic

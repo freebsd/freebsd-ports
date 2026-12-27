@@ -1,0 +1,14 @@
+--- Makefile.orig	2026-12-12 10:25:36 UTC
++++ Makefile
+@@ -7,9 +7,9 @@ CFLAGS = -DNDEBUG -O2 -Wall -Wextra -fno-strict-aliasi
+ GIT_COMMIT = $(shell git rev-parse --short HEAD)
+ 
+ CFLAGS = -DNDEBUG -O2 -Wall -Wextra -fno-strict-aliasing
+-override CFLAGS += $(shell curl-config --cflags) $(shell xml2-config --cflags)
++override CFLAGS += $(shell pkgconf --cflags libcurl) $(shell pkgconf --cflags libxml-2.0)
+ 
+-LDLIBS = $(shell curl-config --libs) $(shell xml2-config --libs) -lm
++LDLIBS = $(shell pkgconf --libs libcurl) $(shell pkgconf --libs libxml-2.0) -lm
+ ifeq ($(SYSTEM), Linux)
+ 	LDLIBS += -lseccomp
+ else ifeq ($(SYSTEM), FreeBSD)

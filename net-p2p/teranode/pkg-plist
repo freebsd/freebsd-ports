@@ -1,0 +1,7 @@
+bin/teranode
+bin/teranode-cli
+@sample etc/newsyslog.conf.d/teranode.conf.sample
+@sample(root,teranode,0640) %%ETCDIR%%/settings.conf.sample
+%%DATADIR%%/THIRD_PARTY_NOTICES.txt
+@dir(teranode,teranode,0750) /var/db/teranode
+@dir(root,wheel,0755) /var/log/teranode

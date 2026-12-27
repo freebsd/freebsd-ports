@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Parse-CPAN-Packages-Fast
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-CPAN-DistnameInfo>=0:devel/p5-CPAN-DistnameInfo
+BUILD_RUN_DEPENDS=	p5-CPAN-DistnameInfo>=0:devel/p5-CPAN-DistnameInfo
 
 NO_ARCH=	yes
 USES=		perl5

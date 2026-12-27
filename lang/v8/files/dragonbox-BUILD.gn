@@ -1,0 +1,14 @@
+# Replaces third_party/dragonbox/BUILD.gn: V8 includes
+# "third_party/dragonbox/src/include/dragonbox/dragonbox.h", forwarded to
+# <dragonbox/dragonbox.h> from math/dragonbox.
+
+import("//build/shim_headers.gni")
+
+shim_headers("dragonbox_shim") {
+  root_path = "src/include"
+  headers = [ "dragonbox/dragonbox.h" ]
+}
+
+source_set("dragonbox") {
+  public_deps = [ ":dragonbox_shim" ]
+}

@@ -1,5 +1,24 @@
-FAAC (Freeware Advanced Audio Coder) is an MPEG-2 and MPEG-4 AAC Audio encoder.
+FAAC (Freeware Advanced Audio Coder) is an LGPL-licensed, dependency-
+free AAC encoder and decoder suite with a resampler and MP4 muxer. It
+targets high-throughput media pipelines and constrained devices where
+footprint, speed, and quality all matter.
 
-FAAC currently supports MPEG-4 LTP, MAIN and LOW COMPLEXITY object types and
-MAIN and LOW MPEG-2 object types. It also supports multichannel and
-gapless encoding.
+Key Features
+- Codecs: MPEG-4 AAC-LC, HE-AAC v1 (SBR), and HE-AAC v2 (PS) encoding
+  and decoding.
+- Formats: 8 kHz to 96 kHz sample rates, mono up to 7.1 multichannel.
+- Rate control: VBR, ABR, and CBR.
+- Embedded-ready: No external dependencies; compile-time feature gating
+  keeps binaries small.
+- Libraries: libfaac (encoder), libfaad (decoder), libfaar (resampler),
+  libfaam (MP4 muxer/demuxer).
+
+Command-line Tools
+- faac: Encodes WAV/PCM to AAC (ADTS or MP4/M4A) with automatic gapless
+  metadata injection.
+- faad: Decodes ADTS or MP4/M4A AAC to WAV/PCM, supporting downmixing
+  and stdin/stdout piping.
+- faar: Resamples WAV/PCM streams with adjustable quality tiers and
+  optional PCM dithering.
+- faam: Muxes, demuxes, and tags MP4/M4A/M4B containers in-place
+  (including H.264/H.265 video tracks).

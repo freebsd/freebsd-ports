@@ -1,5 +1,5 @@
 PORTNAME=	RSQLite
-DISTVERSION=	3.53.3
+DISTVERSION=	3.54.1
 CATEGORIES=	databases
 DISTNAME=	${PORTNAME}_${PORTVERSION}
 
@@ -15,7 +15,6 @@ CRAN_DEPENDS=	R-cran-bit64>0:devel/R-cran-bit64 \
 		R-cran-cpp11>=0.4.0:devel/R-cran-cpp11 \
 		R-cran-DBI>=1.2.0:databases/R-cran-DBI \
 		R-cran-memoise>0:devel/R-cran-memoise \
-		R-cran-pkgconfig>0:devel/R-cran-pkgconfig \
 		R-cran-rlang>0:devel/R-cran-rlang
 RUN_DEPENDS=	${CRAN_DEPENDS}
 TEST_DEPENDS=	R-cran-testthat>0:devel/R-cran-testthat

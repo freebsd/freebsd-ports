@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Scanner for audio file metadata and tag information
 WWW=		https://metacpan.org/release/Audio-Scan
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 TEST_DEPENDS=	p5-Test-Warn>=0:devel/p5-Test-Warn
 

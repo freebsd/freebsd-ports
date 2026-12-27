@@ -1,6 +1,6 @@
 PORTNAME=	copperspice
 DISTVERSION=	1.7.4
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	x11-toolkits
 MASTER_SITES=	https://download.copperspice.com/${PORTNAME}/source/
 
@@ -44,5 +44,9 @@ NO_WRKSUBDIR=	yes
 # the executables go in a separate directory anyway.
 #
 # CONFLICTS=	qt5-core
+
+post-extract:
+	${REINPLACE_CMD} -e 's/HAVE(SBRK)/0/' \
+		${WRKSRC}/src/3rdparty/webkit/Source/JavaScriptCore/wtf/TCSystemAlloc.cpp
 
 .include <bsd.port.mk>

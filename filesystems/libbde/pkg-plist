@@ -12,7 +12,7 @@ lib/libbde.so
 lib/libbde.so.1
 lib/libbde.so.1.0.0
 %%PYTHON_SITELIBDIR%%/pybde.a
-%%PYTHON_SITELIBDIR%%/pybde.so
+%%PYTHON_SITELIBDIR%%/pybde%%PYTHON_TAG%%.so
 libdata/pkgconfig/libbde.pc
 share/man/man1/bdeinfo.1.gz
 share/man/man1/bdemount.1.gz

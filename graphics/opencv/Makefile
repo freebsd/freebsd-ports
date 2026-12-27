@@ -1,5 +1,6 @@
 PORTNAME=	opencv
 DISTVERSION=	4.14.0
+PORTREVISION=	1
 CATEGORIES=	graphics
 
 PATCH_SITES=	https://github.com/opencv/opencv/commit/
@@ -123,11 +124,8 @@ VTK_DESC=		Include VTK library support (build opencv_viz module)
 VTK_CMAKE_BOOL=		WITH_VTK
 VTK_LIB_DEPENDS=	libvtkCommonCore-${VTK_VER}.so:math/vtk${VTK_VER:R}
 # Should use the same Qt version as math/vtk.
-# VTK_USES=		qt:6
-# VTK_USE=		QT=base:build
-# USES=qt:5 collides with USES=qt:6 from QT6 option
-VTK_BUILD_DEPENDS=	qt5-qmake>=0:devel/qt5-qmake \
-			qt5-buildtools>=0:devel/qt5-buildtools
+VTK_USES=		qt:6
+VTK_USE=		QT=base:build
 ###
 
 # IMAGE group options (AVIF GPHOTO2 JPEG OPENEXR PNG TIFF)
@@ -224,10 +222,6 @@ _IPPICV_amd64=	ippicv/ippicv_2021.12.0_lnx_intel64_20240425_general.tgz
 _IPPICV_i386=	ippicv/ippicv_2021.12.0_lnx_ia32_20240425_general.tgz
 
 .include <bsd.port.options.mk>
-
-.if ${PORT_OPTIONS:MQT6} && ${PORT_OPTIONS:MVTK}
-IGNORE=		cannot be build with both QT6 and VTK options. math/vtk9 should be upgraded to Qt6
-.endif
 
 .if ${ARCH} == powerpc64le && defined(MACHINE_CPU) && ${MACHINE_CPU:Mvsx3}
 CMAKE_ARGS+=	-DCPU_BASELINE:STRING="VSX;VSX3;"

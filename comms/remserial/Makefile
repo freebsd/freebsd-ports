@@ -1,5 +1,6 @@
 PORTNAME=	remserial
 PORTVERSION=	1.4
+PORTREVISION=	1
 CATEGORIES=	comms
 MASTER_SITES=	http://lpccomp.bc.ca/remserial/ \
 		LOCAL/ehaupt
@@ -7,6 +8,8 @@ MASTER_SITES=	http://lpccomp.bc.ca/remserial/ \
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Bridge between a TCP/IP network port and a character-oriented device
 WWW=		http://lpccomp.bc.ca/remserial/
+
+LICENSE=	GPL-2.0-or-later
 
 USES=		dos2unix
 

@@ -1,0 +1,50 @@
+-- Relax build-system and runtime requirements so the port builds and runs
+-- with the package versions available in the FreeBSD ports tree.
+--  - setuptools >=77 is not available
+--  - license string form is not accepted by the installed setuptools
+--  - aiohttp 3.14.4 is pinned to an exact version; ports ships 3.14.5
+--  - numcodecs <=0.15.1 conflicts with other consumers; 0.17.1 works
+--- pyproject.toml.orig
++++ pyproject.toml
+@@ -1,6 +1,6 @@
+ [build-system]
+ requires = [
+-    "setuptools >=77",
++    "setuptools >=42",
+ ]
+ build-backend = "setuptools.build_meta"
+
+@@ -11,7 +11,7 @@
+ classifiers = [
+     "Topic :: Software Development :: Libraries :: Python Modules",
+ ]
+-license = "Apache-2.0"
++license = {text = "Apache-2.0"}
+ classifiers = [
+     "Development Status :: 5 - Production/Stable",
+     "Intended Audience :: Developers",
+@@ -26,7 +26,7 @@
+ version = "1.0.3"
+
+ dependencies = [
+-    "aiohttp == 3.14.4",
++    "aiohttp >= 3.14.4",
+     "aiobotocore >= 2.13.0",
+     "aiohttp_cors",
+     "aiofiles",
+@@ -36,7 +36,7 @@
+     "h5py >= 3.6.0",
+     "h5json >= 2.0.1",
+     "importlib_resources",
+-    "numcodecs <= 0.15.1",
++    "numcodecs >= 0.15.1",
+     "numpy >=2.0.0",
+     "prometheus-client",
+     "psutil",
+@@ -49,5 +49,5 @@
+     "requests-unixsocket",
+     "simplejson",
+     "s3fs",
+-    "urllib3 >= 2.4.0, < 3.0"
++    "urllib3 >= 2.4.0"
+ ]

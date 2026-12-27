@@ -13,9 +13,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Plack>=0.9942:www/p5-Plack
-TEST_DEPENDS=	p5-HTTP-Message>=0:www/p5-HTTP-Message
+BUILD_RUN_DEPENDS=	p5-Plack>=0.9942:www/p5-Plack
+TEST_DEPENDS=		p5-HTTP-Message>=0:www/p5-HTTP-Message
 
 USES=		perl5
 USE_PERL5=	configure

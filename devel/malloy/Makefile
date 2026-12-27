@@ -1,6 +1,5 @@
 PORTNAME=	malloy
-DISTVERSION=	0.12.0
-PORTREVISION=	4
+DISTVERSION=	0.13.0
 CATEGORIES=	devel
 
 MAINTAINER=	jbo@FreeBSD.org
@@ -10,11 +9,12 @@ WWW=		https://github.com/tectu/malloy
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/license.txt
 
-BUILD_DEPENDS=	boost-libs>1.86.0:devel/boost-libs
-LIB_DEPENDS=	libfmt.so:devel/libfmt \
+BUILD_DEPENDS=	boost-libs>1.88.0:devel/boost-libs
+LIB_DEPENDS=	libboost_url.so:devel/boost-libs \
+		libfmt.so:devel/libfmt \
 		libspdlog.so:devel/spdlog
 
-USES=		cmake
+USES=		cmake compiler:c++23-lang
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	tectu

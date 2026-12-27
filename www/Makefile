@@ -276,6 +276,7 @@
     SUBDIR += h2o
     SUBDIR += habari
     SUBDIR += hedgedoc
+    SUBDIR += heimdall-dashboard
     SUBDIR += hiawatha
     SUBDIR += hiawatha-monitor
     SUBDIR += homepage
@@ -387,9 +388,9 @@
     SUBDIR += linux-rl9-webkit2gtk3-jsc
     SUBDIR += linux-vieb
     SUBDIR += linux-widevine-cdm
+    SUBDIR += litehtml
     SUBDIR += litmus
     SUBDIR += littlefedi
-    SUBDIR += ljdeps
     SUBDIR += llhttp
     SUBDIR += loco
     SUBDIR += logswan
@@ -493,11 +494,9 @@
     SUBDIR += mod_webauth
     SUBDIR += mod_webkit
     SUBDIR += mod_wsgi
-    SUBDIR += mod_wsgi4
     SUBDIR += mod_xsendfile
     SUBDIR += mohawk
     SUBDIR += moin2
-    SUBDIR += moinmoin
     SUBDIR += moinmoincli
     SUBDIR += mongoose
     SUBDIR += monolith
@@ -506,6 +505,7 @@
     SUBDIR += moodle52
     SUBDIR += moodle53
     SUBDIR += morty
+    SUBDIR += mullvad-browser
     SUBDIR += multisort
     SUBDIR += multiwatch
     SUBDIR += mybb
@@ -569,6 +569,7 @@
     SUBDIR += nginx-module-iconv
     SUBDIR += nginx-module-ip-anon
     SUBDIR += nginx-module-ip2location
+    SUBDIR += nginx-module-ip2proxy
     SUBDIR += nginx-module-json-status
     SUBDIR += nginx-module-let
     SUBDIR += nginx-module-link
@@ -577,6 +578,7 @@
     SUBDIR += nginx-module-memc
     SUBDIR += nginx-module-modsecurity3
     SUBDIR += nginx-module-mogilefs
+    SUBDIR += nginx-module-nats
     SUBDIR += nginx-module-naxsi
     SUBDIR += nginx-module-nchan
     SUBDIR += nginx-module-ndk
@@ -602,7 +604,9 @@
     SUBDIR += nginx-module-syslog5424
     SUBDIR += nginx-module-tarantool
     SUBDIR += nginx-module-upload
+    SUBDIR += nginx-module-upload-progress
     SUBDIR += nginx-module-upstream-check
+    SUBDIR += nginx-module-video-thumbextractor
     SUBDIR += nginx-module-vod
     SUBDIR += nginx-module-vts
     SUBDIR += nginx-module-websockify
@@ -611,6 +615,7 @@
     SUBDIR += nginx-module-zstd
     SUBDIR += nginx-naxsi
     SUBDIR += nginx-prometheus-exporter
+    SUBDIR += nginx-proxy-manager
     SUBDIR += nginx-ultimate-bad-bot-blocker
     SUBDIR += nift
     SUBDIR += node
@@ -1454,7 +1459,6 @@
     SUBDIR += p5-WebService-GData
     SUBDIR += p5-WebService-Google-Reader
     SUBDIR += p5-WebService-Google-Sets
-    SUBDIR += p5-WebService-IMDB
     SUBDIR += p5-WebService-ISBNDB
     SUBDIR += p5-WebService-MoviePosterDB
     SUBDIR += p5-WebService-MusicBrainz
@@ -1752,8 +1756,6 @@
     SUBDIR += py-django-libsass
     SUBDIR += py-django-markdownx
     SUBDIR += py-django-markwhat
-    SUBDIR += py-django-mezzanine-filebrowser
-    SUBDIR += py-django-mezzanine-grappelli
     SUBDIR += py-django-model-utils
     SUBDIR += py-django-modelcluster
     SUBDIR += py-django-mptt
@@ -1965,7 +1967,6 @@
     SUBDIR += py-inlinestyler
     SUBDIR += py-internetarchive
     SUBDIR += py-jh2
-    SUBDIR += py-jonpy
     SUBDIR += py-kiss-headers
     SUBDIR += py-klein
     SUBDIR += py-laces
@@ -2032,7 +2033,6 @@
     SUBDIR += py-python-dotenv
     SUBDIR += py-python-fasthtml
     SUBDIR += py-python-multipart
-    SUBDIR += py-pyweblib
     SUBDIR += py-pywebview-gtk
     SUBDIR += py-pywebview-qt
     SUBDIR += py-pywikibot
@@ -2136,7 +2136,6 @@
     SUBDIR += py-whitenoise
     SUBDIR += py-wikipedia
     SUBDIR += py-woob
-    SUBDIR += py-woob-qt
     SUBDIR += py-wsgidav
     SUBDIR += py-wsgiproxy2
     SUBDIR += py-xandikos
@@ -2177,6 +2176,7 @@
     SUBDIR += restbed
     SUBDIR += restinio
     SUBDIR += retawq
+    SUBDIR += rspack-binding
     SUBDIR += rss-bridge
     SUBDIR += rsskit
     SUBDIR += rssroll
@@ -2243,7 +2243,6 @@
     SUBDIR += rubygem-cal-heatmap-rails
     SUBDIR += rubygem-carrierwave
     SUBDIR += rubygem-carrierwave-gitlab
-    SUBDIR += rubygem-carrierwave1
     SUBDIR += rubygem-cgi
     SUBDIR += rubygem-cgi_multipart_eof_fix
     SUBDIR += rubygem-chosen-rails
@@ -2828,6 +2827,7 @@
     SUBDIR += w3m-img
     SUBDIR += w3mir
     SUBDIR += wabt
+    SUBDIR += wabt1041
     SUBDIR += wasm-bindgen-cli
     SUBDIR += wasm-pack
     SUBDIR += wasmtime

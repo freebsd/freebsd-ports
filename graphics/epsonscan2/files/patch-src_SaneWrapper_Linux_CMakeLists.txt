@@ -1,4 +1,4 @@
---- src/SaneWrapper/Linux/CMakeLists.txt.orig	2024-09-12 07:10:30 UTC
+--- src/SaneWrapper/Linux/CMakeLists.txt.orig	2026-11-13 08:55:16 UTC
 +++ src/SaneWrapper/Linux/CMakeLists.txt
 @@ -19,8 +19,6 @@ PROJECT(sane-epsonscan2)
  # プロジェクト名

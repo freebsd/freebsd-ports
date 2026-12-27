@@ -1,5 +1,5 @@
 PORTNAME=	consult.el
-DISTVERSION=	3.6
+DISTVERSION=	3.10
 CATEGORIES=	editors elisp
 
 MAINTAINER=	patmaddox@FreeBSD.org
@@ -11,7 +11,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	compat.el>=31.0.0.0:misc/compat.el
 
-USES=		emacs
+USES=		emacs:build
 USE_GITHUB=	yes
 GH_ACCOUNT=	minad
 GH_PROJECT=	consult
@@ -19,11 +19,14 @@ GH_PROJECT=	consult
 CONFLICTS_INSTALL=	consult.el-emacs_*
 
 NO_ARCH=	yes
-NO_BUILD=	yes
 
 ELISP_FILES=	${WRKSRC}/*.el
 
 OPTIONS_DEFINE=	DOCS
+
+do-build:
+	${EMACS_CMD} -q --batch -f loaddefs-generate-batch \
+		${WRKSRC}/consult-autoloads.el ${WRKSRC}
 
 do-install:
 	@${MKDIR} ${STAGEDIR}${PREFIX}/${EMACS_SITE_LISPDIR}/consult

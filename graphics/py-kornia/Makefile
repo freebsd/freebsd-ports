@@ -1,11 +1,11 @@
 PORTNAME=	kornia
-DISTVERSION=	0.9.0
+DISTVERSION=	0.9.2
 CATEGORIES=	graphics python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	yuri@FreeBSD.org
-COMMENT=	Differentiable computer vision library for PyTorch
+COMMENT=	Geometric Computer Vision Library for Spatial AI and PyTorch
 WWW=		https://kornia.readthedocs.io/en/stable/ \
 		https://github.com/kornia/kornia
 

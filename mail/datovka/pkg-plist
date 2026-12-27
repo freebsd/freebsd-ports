@@ -1,5 +1,5 @@
 bin/datovka
-share/applications/datovka.desktop
+share/applications/cz.nic.datovka.desktop
 %%DATADIR%%/localisations/datovka_cs.qm
 %%DATADIR%%/localisations/datovka_en.qm
 %%DOCSDIR%%/AUTHORS
@@ -11,4 +11,4 @@ share/icons/hicolor/256x256/apps/datovka.png
 share/icons/hicolor/32x32/apps/datovka.png
 share/icons/hicolor/48x48/apps/datovka.png
 share/icons/hicolor/64x64/apps/datovka.png
-share/metainfo/datovka.metainfo.xml
+share/metainfo/cz.nic.datovka.metainfo.xml

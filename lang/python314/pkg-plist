@@ -1848,7 +1848,7 @@ lib/libpython%%PYTHON_BASEVER%%%%THREAD%%%%ABI%%.so.1.0-gdb.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/ensurepip/__pycache__/_uninstall%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_BASELIBDIR%%%%THREAD%%/ensurepip/__pycache__/_uninstall%%PYTHON_TAG%%.opt-2.pyc
 %%PYTHON_BASELIBDIR%%%%THREAD%%/ensurepip/__pycache__/_uninstall%%PYTHON_TAG%%.pyc
-%%PYTHON_BASELIBDIR%%%%THREAD%%/ensurepip/_bundled/pip-26.2.2-py3-none-any.whl
+%%PYTHON_BASELIBDIR%%%%THREAD%%/ensurepip/_bundled/pip-26.3-py3-none-any.whl
 %%PYTHON_BASELIBDIR%%%%THREAD%%/ensurepip/_uninstall.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/enum.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/filecmp.py
@@ -4617,6 +4617,9 @@ lib/libpython%%PYTHON_BASEVER%%%%THREAD%%%%ABI%%.so.1.0-gdb.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/__pycache__/single%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/__pycache__/single%%PYTHON_TAG%%.opt-2.pyc
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/__pycache__/single%%PYTHON_TAG%%.pyc
+%%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/__pycache__/skipped%%PYTHON_TAG%%.opt-1.pyc
+%%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/__pycache__/skipped%%PYTHON_TAG%%.opt-2.pyc
+%%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/__pycache__/skipped%%PYTHON_TAG%%.pyc
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/__pycache__/testresult%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/__pycache__/testresult%%PYTHON_TAG%%.opt-2.pyc
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/__pycache__/testresult%%PYTHON_TAG%%.pyc
@@ -4648,6 +4651,7 @@ lib/libpython%%PYTHON_BASEVER%%%%THREAD%%%%ABI%%.so.1.0-gdb.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/save_env.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/setup.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/single.py
+%%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/skipped.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/testresult.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/tsan.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/libregrtest/utils.py
@@ -5937,6 +5941,9 @@ lib/libpython%%PYTHON_BASEVER%%%%THREAD%%%%ABI%%.so.1.0-gdb.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/__pycache__/test_pickle%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/__pycache__/test_pickle%%PYTHON_TAG%%.opt-2.pyc
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/__pycache__/test_pickle%%PYTHON_TAG%%.pyc
+%%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/__pycache__/test_qsbr%%PYTHON_TAG%%.opt-1.pyc
+%%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/__pycache__/test_qsbr%%PYTHON_TAG%%.opt-2.pyc
+%%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/__pycache__/test_qsbr%%PYTHON_TAG%%.pyc
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/__pycache__/test_races%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/__pycache__/test_races%%PYTHON_TAG%%.opt-2.pyc
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/__pycache__/test_races%%PYTHON_TAG%%.pyc
@@ -6017,6 +6024,7 @@ lib/libpython%%PYTHON_BASEVER%%%%THREAD%%%%ABI%%.so.1.0-gdb.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/test_monitoring.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/test_os.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/test_pickle.py
+%%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/test_qsbr.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/test_races.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/test_re.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/test_free_threading/test_resource.py
@@ -7921,7 +7929,7 @@ lib/libpython%%PYTHON_BASEVER%%%%THREAD%%%%ABI%%.so.1.0-gdb.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/typinganndata/partialexecution/__pycache__/b%%PYTHON_TAG%%.pyc
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/typinganndata/partialexecution/a.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/typinganndata/partialexecution/b.py
-%%PYTHON_BASELIBDIR%%%%THREAD%%/test/wheeldata/setuptools-79.0.1-py3-none-any.whl
+%%PYTHON_BASELIBDIR%%%%THREAD%%/test/wheeldata/setuptools-84.2.1-py3-none-any.whl
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/win_console_handler.py
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/xmltestdata/c14n-20/README
 %%PYTHON_BASELIBDIR%%%%THREAD%%/test/xmltestdata/c14n-20/c14nComment.xml

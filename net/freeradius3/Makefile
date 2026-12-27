@@ -1,6 +1,5 @@
 PORTNAME=	freeradius
-DISTVERSION=	3.2.10
-PORTREVISION=	1
+DISTVERSION=	3.2.11
 CATEGORIES=	net
 MASTER_SITES=	https://github.com/FreeRADIUS/freeradius-server/releases/download/release_${DISTVERSION:S/./_/g}/ \
 		https://freeradius.org/ftp/pub/radius/%SUBDIR%/ \
@@ -58,7 +57,7 @@ OPTIONS_SUB=	yes
 OPTIONS_DEFINE=	USER LDAP MYSQL PGSQL UNIXODBC FIREBIRD REDIS \
 		EXPERIMENTAL UDPFROMTO DEVELOPER EDIR PERL REST \
 		FREETDS IDN DOCS SQLITE3 PYTHON RUBY UNBOUND PCRE \
-		WINBIND EXAMPLES JSON FIPS_WORKAROUND
+		WINBIND EXAMPLES JSON FIPS_WORKAROUND KAFKA
 OPTIONS_DEFAULT=USER PERL HEIMDAL UDPFROMTO
 OPTIONS_SINGLE=	KRB
 OPTIONS_SINGLE_KRB=	NOKRB HEIMDAL HEIMDAL_PORT MITKRB_PORT
@@ -93,6 +92,7 @@ REST_DESC=		Enable RESTful API support
 WINBIND_DESC=		Enable native winbind support in rlm_mschap
 JSON_DESC=		With JSON support
 FIPS_WORKAROUND_DESC=	Enable builtin weak hashing algos (MD4, MD5, etc.)
+KAFKA_DESC=		With Kafka support
 
 EDIR_CONFIGURE_WITH=		edir
 EDIR_IMPLIES=			LDAP
@@ -159,6 +159,8 @@ JSON_CONFIGURE_WITH=		rlm_json
 JSON_CONFIGURE_ON=		--with-jsonc-lib-dir=${LOCALBASE}/lib \
 				--with-jsonc-include-dir=${LOCALBASE}/include
 JSON_LIB_DEPENDS=		libjson-c.so:devel/json-c
+KAFKA_CONFIGURE_WITH=		rlm_kafka
+KAFKA_LIB_DEPENDS=		librdkafka.so:net/librdkafka
 
 .include <bsd.port.options.mk>
 

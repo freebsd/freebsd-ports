@@ -1,5 +1,5 @@
 PORTNAME=	mailparse
-DISTVERSION=	3.2.0
+DISTVERSION=	3.2.2
 CATEGORIES=	mail www
 
 MAINTAINER=	dbaio@FreeBSD.org

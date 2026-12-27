@@ -1,7 +1,4 @@
-Backport of Perfetto's FreeBSD support (upstream 81c39c7f82, Perfetto
-v53) to the Perfetto that Dart 3.13 pins (series 1001). Drop it once
-Dart pins Perfetto v53 or later.
---- third_party/perfetto/src/src/base/subprocess_posix.cc.orig	2026-09-29 08:00:52 UTC
+--- third_party/perfetto/src/src/base/subprocess_posix.cc.orig	2026-12-08 08:01:08 UTC
 +++ third_party/perfetto/src/src/base/subprocess_posix.cc
 @@ -35,7 +35,9 @@
  #include <thread>

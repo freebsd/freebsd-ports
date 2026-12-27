@@ -1,6 +1,6 @@
 PORTNAME=	angie-module-auth-totp
 MODULE_VERSION=	1.2.0
-MODULE_PORTREVISION=	7
+MODULE_PORTREVISION=	8
 GH_TUPLE=	61131:nginx-http-auth-totp:${MODULE_VERSION}:module
 
 COMMENT=	Angie auth-totp dynamic module

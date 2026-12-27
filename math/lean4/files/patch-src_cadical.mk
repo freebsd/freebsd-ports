@@ -3,9 +3,9 @@
 -- CADICAL_OUT=${CMAKE_BINARY_DIR}/cadical so the pre-fetched GH_TUPLE
 -- source can be built in place while outputs land where the rest of the
 -- Lean build expects them.
---- src/cadical.mk.orig	2026-11-16 02:28:42 UTC
+--- src/cadical.mk.orig	2026-12-14 17:50:07 UTC
 +++ src/cadical.mk
-@@ -1,19 +1,26 @@ AR ?= ar
+@@ -1,12 +1,19 @@ AR ?= ar
  CXX ?= c++
  AR ?= ar
  
@@ -16,7 +16,7 @@
 +# ${CMAKE_BINARY_DIR}/cadical.
 +CADICAL_OUT ?= ../..
 +
- OBJS = $(patsubst src/%.cpp,%.o,$(shell ls src/*.cpp | grep -v mobical))
+ OBJS = $(patsubst src/%.cpp,%.o,$(shell ls src/*.cpp | grep -v mobical)) $(patsubst src/%.c,%.o,$(shell ls src/*.c))
  # `cadical.cpp` provides the command line application's `main`
  LIB_OBJS = $(filter-out cadical.o,$(OBJS))
  
@@ -26,6 +26,9 @@
  
  %.o: src/%.cpp
  	$(CXX) -std=c++11 -O3 -DNDEBUG -DNBUILD $(CXXFLAGS) -c $< -o $@
+@@ -14,9 +21,9 @@ all: ../../cadical$(CMAKE_EXECUTABLE_SUFFIX) ../../lib
+ %.o: src/%.c
+ 	$(CXX) -x c -O3 -DNDEBUG -DNBUILD $(CXXFLAGS) -c $< -o $@
  
 -../../cadical$(CMAKE_EXECUTABLE_SUFFIX): $(OBJS)
 +$(CADICAL_OUT)/cadical$(CMAKE_EXECUTABLE_SUFFIX): $(OBJS)

@@ -1,6 +1,6 @@
---- components/optimization_guide/core/optimization_guide_util.cc.orig	2026-11-19 12:25:27 UTC
+--- components/optimization_guide/core/optimization_guide_util.cc.orig	2026-12-22 13:31:19 UTC
 +++ components/optimization_guide/core/optimization_guide_util.cc
-@@ -37,7 +37,7 @@ optimization_guide::proto::Platform GetPlatform() {
+@@ -36,7 +36,7 @@ optimization_guide::proto::Platform GetPlatform() {
    return optimization_guide::proto::PLATFORM_CHROMEOS;
  #elif BUILDFLAG(IS_ANDROID)
    return optimization_guide::proto::PLATFORM_ANDROID;
@@ -9,7 +9,7 @@
    return optimization_guide::proto::PLATFORM_LINUX;
  #else
    return optimization_guide::proto::PLATFORM_UNDEFINED;
-@@ -199,7 +199,7 @@ optimization_guide::proto::ChromePlatform GetChromePla
+@@ -198,7 +198,7 @@ optimization_guide::proto::ChromePlatform GetChromePla
    return optimization_guide::proto::CHROME_PLATFORM_CHROMEOS;
  #elif BUILDFLAG(IS_ANDROID)
    return optimization_guide::proto::CHROME_PLATFORM_ANDROID;

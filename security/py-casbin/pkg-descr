@@ -1,0 +1,10 @@
+Casbin is an efficient, open-source access control library that
+enforces authorization and supports multiple access control models.
+
+Implementing rule-based access control is straightforward: define
+subjects, objects, and permitted actions in a policy file in any
+format that fits your needs. This pattern is consistent across all
+Casbin implementations. The model file gives developers and
+administrators full control over authorization logic - layout,
+execution flow, and conditions. The Enforcer component evaluates
+incoming requests against your model and policy.

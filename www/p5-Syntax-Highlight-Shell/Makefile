@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl module for shell script highlighting
 WWW=		https://metacpan.org/release/Syntax-Highlight-Shell
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Shell-Parser>=0:devel/p5-Shell-Parser
+BUILD_RUN_DEPENDS=	p5-Shell-Parser>=0:devel/p5-Shell-Parser
 
 USES=		perl5
 USE_PERL5=	configure

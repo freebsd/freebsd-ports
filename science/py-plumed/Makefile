@@ -1,5 +1,5 @@
 PORTNAME=	plumed
-DISTVERSION=	2.10.0
+DISTVERSION=	2.10.3
 CATEGORIES=	science python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -28,6 +28,9 @@ TEST_ARGS=	--disable-plugin-autoload \
 		--ignore=test/test_pandas.py \
 		--deselect=test/test_run.py::Test::test
 
-# tests as of 2.10.0: 27 passed, 1 deselected
+post-patch: # the pre-generated plumed.c is used, Cython is not needed (and the pinned version is not available)
+	@${REINPLACE_CMD} -e 's|, "Cython==[0-9.]*"||' ${WRKSRC}/pyproject.toml
+
+# tests as of 2.10.3: 45 passed, 2 skipped, 1 deselected, 58 subtests passed in 3.70s
 
 .include <bsd.port.mk>

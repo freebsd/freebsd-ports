@@ -1,5 +1,5 @@
 PORTNAME=	chromium
-PORTVERSION=	158.0.8127.107
+PORTVERSION=	159.0.8154.112
 PULSEMV=	16
 PULSEV=		${PULSEMV}.1
 TSV=		7.0.2
@@ -36,16 +36,14 @@ BUILD_DEPENDS=	bash:shells/bash \
 		flock:sysutils/flock \
 		node:www/node \
 		rustc:lang/rust \
-		tsc:lang/typescript-go \
+		tsc:lang/typescript \
 		vulkan-headers>0:graphics/vulkan-headers \
 		xcb-proto>0:x11/xcb-proto \
 		${LOCALBASE}/include/linux/videodev2.h:multimedia/v4l_compat \
 		${LOCALBASE}/share/usbids/usb.ids:misc/usbids \
 		${PYTHON_PKGNAMEPREFIX}html5lib>0:www/py-html5lib@${PY_FLAVOR} \
 		${LOCALBASE}/include/va/va.h:multimedia/libva \
-		${LOCALBASE}/libdata/pkgconfig/dri.pc:graphics/mesa-libs \
-		${LOCALBASE}/libdata/pkgconfig/Qt5Core.pc:devel/qt5-core \
-		${LOCALBASE}/libdata/pkgconfig/Qt5Widgets.pc:x11-toolkits/qt5-widgets
+		${LOCALBASE}/libdata/pkgconfig/dri.pc:graphics/mesa-libs
 
 LIB_DEPENDS=	libatk-bridge-2.0.so:accessibility/at-spi2-core \
 		libatspi.so:accessibility/at-spi2-core \
@@ -87,7 +85,7 @@ RUN_DEPENDS=	xdg-open:devel/xdg-utils \
 
 USES=		bison cargo compiler:c++17-lang cpe desktop-file-utils gl gmake \
 		go:no_targets gnome iconv:wchar_t jpeg localbase:ldflags ninja perl5 \
-		pkgconfig python:build qt:5 shebangfix tar:xz xorg
+		pkgconfig python:build shebangfix tar:xz xorg
 
 WITHOUT_FBSD10_FIX=	Yes
 
@@ -112,7 +110,6 @@ USE_LDCONFIG=	${DATADIR}
 USE_PERL5=	build
 USE_XORG=	x11 xcb xcomposite xcursor xext xdamage xfixes xi \
 		xorgproto xrandr xrender xscrnsaver xtst
-USE_QT=		buildtools:build
 SHEBANG_FILES=	chrome/tools/build/linux/chrome-wrapper #buildtools/linux64/clang-format
 
 MAKE_ARGS=	-C out/${BUILDTYPE}
@@ -134,10 +131,10 @@ GN_ARGS+=	clang_use_chrome_plugins=false \
 		fatal_linker_warnings=false \
 		icu_use_data_file=false \
 		is_clang=true \
-		moc_qt5_path="${QT_TOOLDIR}/moc" \
 		optimize_webui=true \
 		toolkit_views=true \
 		treat_warnings_as_errors=false \
+		use_alloc_token=false \
 		use_allocator_shim=false \
 		use_aura=true \
 		use_custom_libcxx=true \
@@ -145,7 +142,6 @@ GN_ARGS+=	clang_use_chrome_plugins=false \
 		use_lld=true \
 		use_partition_alloc=true \
 		use_partition_alloc_as_malloc=false \
-		use_qt5=true \
 		use_sysroot=false \
 		use_system_freetype=false \
 		use_system_harfbuzz=true \
@@ -281,6 +277,10 @@ FFMPEG_TARGET=	x64
 BUILD_DEPENDS+=	nasm:devel/nasm
 PLIST_SUB+=	NOT_AARCH64=""
 FFMPEG_TARGET=	ia32
+.endif
+
+.if ${ARCH} == amd64 && !empty(CXXFLAGS:M-march=*) && empty(MACHINE_CPU:Mavx512)
+GN_ARGS+=	allow_avx512=false
 .endif
 
 FFMPEG_BDIR=	${WRKSRC}/third_party/ffmpeg/build.${FFMPEG_TARGET}.freebsd/${FFMPEG_BRAND}

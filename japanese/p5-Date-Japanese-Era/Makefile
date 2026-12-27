@@ -11,9 +11,8 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Date-Calc>=4.3:devel/p5-Date-Calc \
-		ja-p5-Lingua-JA-Numbers>=0.04:japanese/p5-Lingua-JA-Numbers
+BUILD_RUN_DEPENDS=	ja-p5-Lingua-JA-Numbers>=0.04:japanese/p5-Lingua-JA-Numbers \
+			p5-Date-Calc>=4.3:devel/p5-Date-Calc
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,6 +1,5 @@
 PORTNAME=	UZDoom
-DISTVERSION=	5.0.3
-PORTREVISION=	1
+DISTVERSION=	5.0.4
 CATEGORIES=	games
 
 MAINTAINER=	pkubaj@FreeBSD.org
@@ -14,27 +13,42 @@ NOT_FOR_ARCHS=		armv6 armv7 i386 powerpc powerpcspe
 NOT_FOR_ARCHS_REASON=	upstream only supports 64-bit platforms
 
 LIB_DEPENDS=	libdbus-1.so:devel/dbus \
+		libmpg123.so:audio/mpg123 \
 		libopenal.so:audio/openal-soft \
-		libvpx.so:multimedia/libvpx
+		libsndfile.so:audio/libsndfile \
+		libvpx.so:multimedia/libvpx \
+		libwebpdecoder.so:graphics/webp
+RUN_DEPENDS=	${LOCALBASE}/lib/libvulkan.so:graphics/vulkan-loader
 
-USES=		cmake desktop-file-utils gnome localbase pkgconfig python:build \
+USES=		cmake desktop-file-utils localbase pkgconfig python:build \
 		sdl shared-mime-info
 USE_GITHUB=	yes
-USE_GNOME=	glib20
 USE_SDL=	sdl2
 
 DATADIR=	${PREFIX}/share/games/uzdoom
 DOCSDIR=	${PREFIX}/share/doc/uzdoom
 
-CMAKE_OFF=	BUILD_SHARED_LIBS DYN_OPENAL SEND_ANON_STATS
+CMAKE_OFF=	DYN_MPG123 DYN_OPENAL DYN_SNDFILE ENABLE_IWYU \
+		FORCE_INTERNAL_WEBP SEND_ANON_STATS
+MAKE_ENV+=	GIT_DESCRIBE=${DISTVERSION} \
+		SOURCE_DATE_EPOCH=$$(${SED} -n 's/^TIMESTAMP = //p' ${DISTINFO_FILE})
 CXXFLAGS+=	-DSHARE_DIR=\\\"${PREFIX}/share\\\"
 
-OPTIONS_DEFINE=		DOCS
+PORTSCOUT=	limit:^[0-9]+\.[0-9]+\.[0-9]+$$
+
+OPTIONS_DEFINE=		ALSA DOCS LTO NONFREE
 OPTIONS_SINGLE=		WSI
 OPTIONS_SINGLE_WSI=	WAYLAND X11
-OPTIONS_DEFAULT=	WAYLAND
+OPTIONS_DEFAULT=	LTO NONFREE WAYLAND
+OPTIONS_SUB=		yes
+ALSA_DESC=		MIDI output to ALSA sequencer devices
+NONFREE_DESC=		Assets based on commercial games (may not be sold)
 WSI_DESC=		Vulkan window system integration
 
+ALSA_LIB_DEPENDS=	libasound.so:audio/alsa-lib
+ALSA_CMAKE_BOOL_OFF=	CMAKE_DISABLE_FIND_PACKAGE_ALSA
+LTO_CMAKE_BOOL_OFF=	FORCE_NO_LTO
+NONFREE_CMAKE_BOOL=	BUILD_NONFREE
 WAYLAND_CMAKE_BOOL=	VULKAN_USE_WAYLAND
 X11_CMAKE_BOOL=		VULKAN_USE_XLIB
 X11_USES=		xorg
@@ -48,9 +62,6 @@ X11_USE=		XORG=x11
 .if ${ARCH} == aarch64
 CMAKE_OFF+=	USE_PCH
 .endif
-
-post-install:
-	@${RM} -r ${STAGEDIR}${PREFIX}/include ${STAGEDIR}${PREFIX}/lib
 
 post-install-DOCS-off:
 	@${RM} -r ${STAGEDIR}${DOCSDIR}

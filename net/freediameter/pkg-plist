@@ -1,11 +1,15 @@
 bin/freeDiameterd
-bin/freeDiameterd-2.0.0
+bin/freeDiameterd-2.0.1
 @sample etc/freeDiameter/freeDiameter.conf.sample
 include/freeDiameter/discovery.h
 include/freeDiameter/extension.h
 include/freeDiameter/freeDiameter-host.h
 include/freeDiameter/libfdcore.h
 include/freeDiameter/libfdproto.h
+lib/cmake/freeDiameter/freeDiameter-targets-release.cmake
+lib/cmake/freeDiameter/freeDiameter-targets.cmake
+lib/cmake/freeDiameter/freeDiameterConfig.cmake
+lib/cmake/freeDiameter/freeDiameterConfigVersion.cmake
 lib/freeDiameter/acl_wl.fdx
 lib/freeDiameter/dbg_dict_dump.fdx
 lib/freeDiameter/dbg_loglevel.fdx
@@ -35,8 +39,8 @@ lib/freeDiameter/rt_rewrite.fdx
 lib/freeDiameter/test_cc.fdx
 lib/freeDiameter/test_ccload.fdx
 lib/libfdcore.so
-lib/libfdcore.so.2.0.0
-lib/libfdcore.so.13
+lib/libfdcore.so.2.0.1
+lib/libfdcore.so.15
 lib/libfdproto.so
-lib/libfdproto.so.2.0.0
-lib/libfdproto.so.13
+lib/libfdproto.so.2.0.1
+lib/libfdproto.so.15

@@ -8,9 +8,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Load Apache configuration files
 WWW=		https://metacpan.org/release/Apache-ConfigParser
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-File-FnMatch>=0:devel/p5-File-FnMatch \
-		p5-Tree-DAG_Node>=0:devel/p5-Tree-DAG_Node
+BUILD_RUN_DEPENDS=	p5-File-FnMatch>=0:devel/p5-File-FnMatch \
+			p5-Tree-DAG_Node>=0:devel/p5-Tree-DAG_Node
 
 USES=		perl5
 USE_PERL5=	configure

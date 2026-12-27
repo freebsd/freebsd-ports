@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/Term-ProgressBar-Simple
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Term-ProgressBar-Quiet>=0:devel/p5-Term-ProgressBar-Quiet
+BUILD_RUN_DEPENDS=	p5-Term-ProgressBar-Quiet>=0:devel/p5-Term-ProgressBar-Quiet
 
 USES=		perl5
 USE_PERL5=	configure

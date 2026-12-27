@@ -1,6 +1,8 @@
-TIMESTAMP = 1794957389
+TIMESTAMP = 1796070395
 SHA256 (rocky/w/wget-1.21.1-11.el9_8.aarch64.rpm) = 7551b8c91ff653a9a101dcb766556fdba189f071fc70d3da580027fdee9ef03e
 SIZE (rocky/w/wget-1.21.1-11.el9_8.aarch64.rpm) = 779678
+SHA256 (rocky/w/wget-1.21.1-11.el9_8.ppc64le.rpm) = f2c737e67603f809f3f1aec7d69d074d3c088a2b43731caf7126e8b7b5bd7e00
+SIZE (rocky/w/wget-1.21.1-11.el9_8.ppc64le.rpm) = 811467
 SHA256 (rocky/w/wget-1.21.1-11.el9_8.x86_64.rpm) = 0999dc10591e1d3861d08687c57f2ef06fee8123c9d1215ed9d6a0b97c6c1594
 SIZE (rocky/w/wget-1.21.1-11.el9_8.x86_64.rpm) = 785183
 SHA256 (rocky/w/wget-1.21.1-11.el9_8.src.rpm) = 0cffc9cf72ed1ac5e7eff971d948c36164166b68d7589219da9b78e395bd0dd0

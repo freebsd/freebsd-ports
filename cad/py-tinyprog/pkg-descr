@@ -1,0 +1,5 @@
+tinyprog is a programmer for TinyFPGA boards that use the TinyFPGA USB
+Bootloader. It provides a command-line tool and Python API for programming
+TinyFPGA BX and other TinyFPGA boards over USB, managing firmware updates,
+reading device info, and uploading FPGA bitstream files. It supports both
+serial and USB-based communication with TinyFPGA hardware.

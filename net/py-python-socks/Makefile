@@ -10,7 +10,7 @@ COMMENT=	Core proxy (SOCKS4, SOCKS5, HTTP tunneling) functionality for Python
 WWW=		https://pypi.org/project/python-socks/ \
 		https://github.com/romis2012/python-socks
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \

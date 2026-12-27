@@ -1,6 +1,5 @@
 PORTNAME=	kaidan
-DISTVERSION=	0.16.0
-PORTREVISION=	4
+DISTVERSION=	0.17.0
 CATEGORIES=	net-im kde
 MASTER_SITES=	KDE/unstable/${PORTNAME}/${DISTVERSION}
 
@@ -19,14 +18,14 @@ LIB_DEPENDS=	libQXmppQt6.so:net-im/qxmpp \
 		libxkbcommon.so:x11/libxkbcommon
 RUN_DEPENDS=	kquickimageeditor-qt6>0:graphics/kquickimageeditor
 
-USES=		cmake compiler:c++23-lang desktop-file-utils gl \
+USES=		cmake desktop-file-utils gl gettext gnome \
 		gstreamer kde:6 pkgconfig qt:6 tar:xz xorg
-USE_GL=		gl opengl # GLX
+USE_GL=		opengl
+USE_GNOME=	glib20
 USE_GSTREAMER=	qt6
 USE_KDE=	completion config coreaddons crash itemmodels jobwidgets kio \
 		kirigami-addons kirigami2 notifications prison \
-		qqc2-desktop-style service solid widgetsaddons \
-		windowsystem \
+		qqc2-desktop-style service widgetsaddons windowsystem \
 		ecm:build
 USE_QT=		base declarative location multimedia positioning svg \
 		tools:build

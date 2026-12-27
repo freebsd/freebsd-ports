@@ -1,3 +1,4 @@
+%%EMACS_SITE_LISPDIR%%/consult/consult-autoloads.el
 %%EMACS_SITE_LISPDIR%%/consult/consult-compile.el
 %%EMACS_SITE_LISPDIR%%/consult/consult-flymake.el
 %%EMACS_SITE_LISPDIR%%/consult/consult-imenu.el

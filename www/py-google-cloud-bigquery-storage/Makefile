@@ -1,5 +1,5 @@
 PORTNAME=	google-cloud-bigquery-storage
-PORTVERSION=	2.43.0
+PORTVERSION=	2.44.0
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -34,7 +34,7 @@ PANDAS_IMPLIES=	PYARROW
 PYARROW_DESC=	Apache Arrow support via pyarrow
 
 FASTAVRO_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}fastavro>=1.1.0<2.0.0:textproc/py-fastavro@${PY_FLAVOR}
-PANDAS_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pandas>=1.1.3,1<3.0.0,1:math/py-pandas@${PY_FLAVOR} \
+PANDAS_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pandas>=1.1.3,1<4.0.0,1:math/py-pandas@${PY_FLAVOR} \
 			${PYTHON_PKGNAMEPREFIX}pandas-gbq>=0.35.1<2.0.0:math/py-pandas-gbq@${PY_FLAVOR}
 PYARROW_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyarrow>=3.0.0:databases/py-pyarrow@${PY_FLAVOR}
 

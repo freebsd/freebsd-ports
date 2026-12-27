@@ -1,7 +1,6 @@
 PORTNAME=	libcint
 DISTVERSIONPREFIX=	v
-DISTVERSION=	6.1.3
-PORTREVISION=	2
+DISTVERSION=	6.2.1
 CATEGORIES=	science
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -24,8 +23,12 @@ PLIST_FILES=	include/cint.h \
 		include/cint_funcs.h \
 		lib/libcint.so \
 		lib/libcint.so.${PORTVERSION:R:R} \
-		lib/libcint.so.${PORTVERSION}
-		#lib/libcint.so.${PORTVERSION}
+		lib/libcint.so.${PORTVERSION} \
+		lib/cmake/cint/cintConfig.cmake \
+		lib/cmake/cint/cintConfigVersion.cmake \
+		lib/cmake/cint/cintTargets-${CMAKE_BUILD_TYPE:tl}.cmake \
+		lib/cmake/cint/cintTargets.cmake \
+		libdata/pkgconfig/cint.pc
 
 post-patch:
 	@${REINPLACE_CMD} -e "s|\\.\\./\\.\\./build/libcint\\.so|${BUILD_WRKSRC}/libcint.so|" \
@@ -39,6 +42,6 @@ do-test: # needs science/py-pyscf, pending https://github.com/pyscf/pyscf/issues
 		${SETENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} ${ALL_TARGET} && \
 		${SETENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} test
 
-# tests as of 6.1.3: 100% tests passed, 0 tests failed out of 2
+# tests as of 6.2.1: 100% tests passed, 0 tests failed out of 2
 
 .include <bsd.port.mk>

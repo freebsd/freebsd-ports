@@ -1,4 +1,4 @@
---- content/utility/utility_main.cc.orig	2026-11-11 14:44:17 UTC
+--- content/utility/utility_main.cc.orig	2026-12-22 13:31:19 UTC
 +++ content/utility/utility_main.cc
 @@ -45,22 +45,31 @@
  #include "services/tracing/public/cpp/trace_startup.h"
@@ -60,16 +60,23 @@
  std::vector<std::string> GetNetworkContextsParentDirectories() {
    base::MemoryMappedFile::Region region;
    base::ScopedFD read_pipe_fd = base::FileDescriptorStore::GetInstance().TakeFD(
-@@ -301,7 +310,7 @@ int UtilityMain(MainFunctionParams parameters) {
+@@ -301,13 +310,13 @@ int UtilityMain(MainFunctionParams parameters) {
+   // so the broker process can be safely forked before driver warming spawns
+   // threads. Any threads spawned by `PreSandboxInit()` are then covered by
+   // Seccomp-BPF via TSYNC.
+-#if !BUILDFLAG(IS_LINUX) && !BUILDFLAG(IS_CHROMEOS)
++#if !BUILDFLAG(IS_LINUX) && !BUILDFLAG(IS_CHROMEOS) && !BUILDFLAG(IS_BSD)
+   if (utility_sub_type == on_device_model::mojom::OnDeviceModelService::Name_) {
      CHECK(on_device_model::PreSandboxInit());
    }
+ #endif
  
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
  
  #if BUILDFLAG(ENABLE_OOP_VIDEO_DECODER) && BUILDFLAG(USE_VAAPI)
    // Regardless of the sandbox status, the VaapiWrapper needs to be initialized
-@@ -316,7 +325,10 @@ int UtilityMain(MainFunctionParams parameters) {
+@@ -322,7 +331,10 @@ int UtilityMain(MainFunctionParams parameters) {
    // thread type change in ChildProcess constructor. It also needs to be
    // registered before the process has multiple threads, which may race with
    // application of the sandbox.
@@ -80,7 +87,7 @@
  
    // Initializes the sandbox before any threads are created.
    // TODO(jorgelo): move this after GTK initialization when we enable a strict
-@@ -350,13 +362,13 @@ int UtilityMain(MainFunctionParams parameters) {
+@@ -363,13 +375,13 @@ int UtilityMain(MainFunctionParams parameters) {
                           parameters.command_line->GetSwitchValuePath(
                               speech::GetSodaBinaryPathSwitch()));
        break;
@@ -96,7 +103,7 @@
      case sandbox::mojom::Sandbox::kOnDeviceTranslation:
        pre_sandbox_hook = base::BindOnce(
            &on_device_translation::OnDeviceTranslationSandboxHook);
-@@ -373,7 +385,7 @@ int UtilityMain(MainFunctionParams parameters) {
+@@ -386,7 +398,7 @@ int UtilityMain(MainFunctionParams parameters) {
  #else
        NOTREACHED();
  #endif
@@ -105,15 +112,13 @@
      case sandbox::mojom::Sandbox::kShapeDetection:
        pre_sandbox_hook =
            base::BindOnce(&shape_detection::ShapeDetectionPreSandboxHook);
-@@ -402,6 +414,7 @@ int UtilityMain(MainFunctionParams parameters) {
+@@ -415,11 +427,17 @@ int UtilityMain(MainFunctionParams parameters) {
      default:
        break;
    }
 +#if !BUILDFLAG(IS_BSD)
    if (!sandbox::policy::IsUnsandboxedSandboxType(sandbox_type) &&
        (parameters.zygote_child || !pre_sandbox_hook.is_null())) {
-     sandbox_options.use_amd_specific_policies =
-@@ -409,6 +422,11 @@ int UtilityMain(MainFunctionParams parameters) {
      sandbox::policy::Sandbox::Initialize(
          sandbox_type, std::move(pre_sandbox_hook), sandbox_options);
    }

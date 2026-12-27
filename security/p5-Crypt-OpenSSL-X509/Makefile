@@ -12,10 +12,9 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE_GPLv1+ =	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	p5-Crypt-OpenSSL-Guess>=0:security/p5-Crypt-OpenSSL-Guess \
-		${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Convert-ASN1>=0.33:converters/p5-Convert-ASN1
-TEST_DEPENDS=	p5-Test-Pod>=1.00:devel/p5-Test-Pod
+BUILD_RUN_DEPENDS=	p5-Convert-ASN1>=0.33:converters/p5-Convert-ASN1
+BUILD_DEPENDS=		p5-Crypt-OpenSSL-Guess>=0:security/p5-Crypt-OpenSSL-Guess
+TEST_DEPENDS=		p5-Test-Pod>=1.00:devel/p5-Test-Pod
 
 USES=		cpe perl5 ssl
 CPE_VENDOR=	jonasbn

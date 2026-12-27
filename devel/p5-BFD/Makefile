@@ -10,7 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Impromptu dumping of data structures for debugging purposes
 WWW=		https://metacpan.org/release/BFD
 
-LICENSE=	ART10 GPLv1+ MIT BSD2CLAUSE
+LICENSE=	ART10 BSD2CLAUSE GPLv1+ MIT
 LICENSE_COMB=	dual
 
 USES=		perl5

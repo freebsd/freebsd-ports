@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/Math-Symbolic-Custom-CCompiler
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Math-Symbolic>=0.509:math/p5-Math-Symbolic \
-		p5-Inline>=0.44:devel/p5-Inline \
-		p5-Inline-C>=0.44:devel/p5-Inline-C
+BUILD_RUN_DEPENDS=	p5-Inline-C>=0.44:devel/p5-Inline-C \
+			p5-Inline>=0.44:devel/p5-Inline \
+			p5-Math-Symbolic>=0.509:math/p5-Math-Symbolic
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,6 +1,7 @@
 PORTNAME=	greptimedb
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.3.2
+DISTVERSION=	1.3.3
+PORTREVISION=	0
 CATEGORIES=	databases
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -10,6 +11,8 @@ WWW=		https://greptime.com/ \
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+BROKEN_i386=	link fails: mold: fatal: unknown -m argument: elf_i386_fbsd
 
 BUILD_DEPENDS=	gmake:devel/gmake \
 		protoc:devel/protobuf \

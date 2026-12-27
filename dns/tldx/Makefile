@@ -1,7 +1,6 @@
 PORTNAME=	tldx
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.6.1
-PORTREVISION=	1
+DISTVERSION=	1.7.0
 CATEGORIES=	dns
 
 MAINTAINER=	nxjoseph@FreeBSD.org
@@ -14,7 +13,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 USES=		go:modules
 
 GO_MODULE=	github.com/brandonyoungdev/tldx
-GO_BUILDFLAGS+=	-ldflags="-s -w -X github.com/brandonyoungdev/tldx/cmd.Version=${DISTVERSIONFULL}"
+GO_LDFLAGS=	-X github.com/brandonyoungdev/tldx/cmd.Version=${DISTVERSIONFULL}
 
 PLIST_FILES=	bin/tldx
 

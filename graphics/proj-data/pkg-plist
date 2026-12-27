@@ -79,6 +79,8 @@
 %%DATADIR%%/co_igac_QGeoidCOL2023.tif
 %%DATADIR%%/co_igac_README.txt
 %%DATADIR%%/copyright_and_licenses.csv
+%%DATADIR%%/cy_dls_CY_Geoid.tif
+%%DATADIR%%/cy_dls_README.txt
 %%DATADIR%%/cz_cuzk_CR-2005.tif
 %%DATADIR%%/cz_cuzk_README.txt
 %%DATADIR%%/cz_cuzk_table_-y-x_3_v1710.tif
@@ -211,6 +213,7 @@
 %%DATADIR%%/jp_gsi_README.txt
 %%DATADIR%%/jp_gsi_gsigeo2011.tif
 %%DATADIR%%/jp_gsi_jpgeo2024.tif
+%%DATADIR%%/lv_lgia_LV14_2020.tif
 %%DATADIR%%/lv_lgia_README.txt
 %%DATADIR%%/lv_lgia_lks92to2020.tif
 %%DATADIR%%/lv_lgia_lv14.tif
@@ -231,6 +234,7 @@
 %%DATADIR%%/nl_nsgi_rdtrans2018.tif
 %%DATADIR%%/no_kv_CD_above_Ell_ETRS89_v2021a.tif
 %%DATADIR%%/no_kv_CD_above_Ell_ETRS89_v2023b.tif
+%%DATADIR%%/no_kv_CD_above_Ell_ETRS89_v2026b.tif
 %%DATADIR%%/no_kv_ETRS89NO_NGO48_TIN.json
 %%DATADIR%%/no_kv_HREF2018B_NN2000_EUREF89.tif
 %%DATADIR%%/no_kv_HREF2018B_NN54_NN2000.tif

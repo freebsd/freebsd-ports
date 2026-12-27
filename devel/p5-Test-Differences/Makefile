@@ -13,9 +13,8 @@ WWW=		https://metacpan.org/release/Test-Differences
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Text-Diff>=1.43:textproc/p5-Text-Diff
-TEST_DEPENDS=	p5-Capture-Tiny>=0.24:devel/p5-Capture-Tiny
+BUILD_RUN_DEPENDS=	p5-Text-Diff>=1.43:textproc/p5-Text-Diff
+TEST_DEPENDS=		p5-Capture-Tiny>=0.24:devel/p5-Capture-Tiny
 
 USES=		perl5
 USE_PERL5=	configure

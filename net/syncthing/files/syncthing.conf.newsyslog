@@ -1,0 +1,2 @@
+# logfilename               [owner:group]        mode  count  size  when  flags [/pid_file]
+/var/log/syncthing*.log     syncthing:syncthing  640   7      *     $D0    GB

@@ -1,0 +1,13 @@
+[
+{ type: install
+  message: <<EOM
+Fastfetch loads optional libraries at runtime, so the package does not
+depend on them. Install the ones you need:
+
+databases/sqlite3	number of installed packages
+graphics/ImageMagick7	image logos
+graphics/chafa		image logos as text art (needs ImageMagick7 too)
+lang/lua54		Lua in format strings
+EOM
+}
+]

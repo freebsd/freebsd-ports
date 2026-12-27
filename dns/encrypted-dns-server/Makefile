@@ -1,5 +1,6 @@
 PORTNAME=	encrypted-dns-server
 DISTVERSION=	0.9.22
+PORTREVISION=	1
 CATEGORIES=	dns
 
 MAINTAINER=	ea@uoga.net

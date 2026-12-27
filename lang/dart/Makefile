@@ -1,9 +1,10 @@
 PORTNAME=	dart
-DISTVERSION=	3.13.5
+DISTVERSION=	3.14.3
 CATEGORIES=	lang
-MASTER_SITES=	https://github.com/pattems/dart-sdk-freebsd/releases/download/${DISTVERSION}/
-DISTFILES=	dart-sdk-${DISTVERSION}-src${EXTRACT_SUFX} \
-		dart-sdk-${BOOTSTRAP_VERSION}-bootstrap-freebsd15-${ARCH}${EXTRACT_SUFX}
+MASTER_SITES=	https://github.com/bsd-dartboard/dart-sdk-freebsd/releases/download/${DISTVERSION}/:src \
+		https://github.com/bsd-dartboard/dart-sdk-freebsd/releases/download/${BOOTSTRAP_VERSION}/:bootstrap
+DISTFILES=	dart-sdk-${DISTVERSION}-src${EXTRACT_SUFX}:src \
+		dart-sdk-${BOOTSTRAP_VERSION}-bootstrap-freebsd15-${ARCH}${EXTRACT_SUFX}:bootstrap
 DIST_SUBDIR=	dart
 
 MAINTAINER=	patrick@crandol.com
@@ -36,9 +37,11 @@ BINARY_ALIAS=	git=false python3=${PYTHON_CMD}
 # The source distfile is a gclient checkout of the release tag without the
 # prebuilt Linux toolchains. The bootstrap is a FreeBSD build of the Dart
 # SDK, used to run the Dart parts of the build. Both are made with the tools
-# in https://github.com/pattems/dart-sdk-freebsd: tools/make-dist.sh for
+# in https://github.com/bsd-dartboard/dart-sdk-freebsd: tools/make-dist.sh for
 # the source, and docs/bootstrap.md describes the bootstraps.
-BOOTSTRAP_VERSION=	3.13.5
+# BOOTSTRAP_VERSION is an earlier release whose SDK can build this one (it is
+# at least the version DEPS pins), so patch releases reuse its bootstraps.
+BOOTSTRAP_VERSION=	3.14.1
 
 DART_ARCH=	${ARCH:S/aarch64/arm64/:S/amd64/x64/}
 
@@ -61,12 +64,6 @@ GN_ARGS=	target_os="freebsd" \
 		dart_debug=false \
 		dart_runtime_mode="develop" \
 		is_clang=true \
-		dart_stripped_binary="exe.stripped/dart" \
-		dartvm_stripped_binary="exe.stripped/dartvm" \
-		dart_aotruntime_stripped_binary="exe.stripped/dartaotruntime_product" \
-		gen_snapshot_stripped_binary="exe.stripped/gen_snapshot_product" \
-		analyze_snapshot_binary="exe.stripped/analyze_snapshot" \
-		wasm_opt_stripped_binary="exe.stripped/wasm-opt" \
 		use_rbe=false \
 		verify_sdk_hash=false \
 		dart_version_git_info=false \
@@ -80,20 +77,20 @@ IGNORE=		requires FreeBSD 14.5 or later
 
 # Record the bootstrap for every architecture in distinfo.
 .if make(makesum)
-DISTFILES=	dart-sdk-${DISTVERSION}-src${EXTRACT_SUFX} \
-		${ONLY_FOR_ARCHS:@a@dart-sdk-${BOOTSTRAP_VERSION}-bootstrap-freebsd15-${a}${EXTRACT_SUFX}@}
+DISTFILES=	dart-sdk-${DISTVERSION}-src${EXTRACT_SUFX}:src \
+		${ONLY_FOR_ARCHS:@a@dart-sdk-${BOOTSTRAP_VERSION}-bootstrap-freebsd15-${a}${EXTRACT_SUFX}:bootstrap@}
 .endif
 
 SDKDIR=		lib/dart
-SDK_PROGRAMS=	bin/dart bin/dartaotruntime bin/dartvm bin/utils/gen_snapshot \
-		bin/utils/wasm-opt
+SDK_PROGRAMS=	bin/dart bin/dartaotruntime bin/dartcliruntime bin/dartvm \
+		bin/utils/gen_snapshot bin/utils/wasm-opt
 
 post-extract:
 	${MV} ${WRKDIR}/dart-sdk ${WRKSRC}/tools/sdks/dart-sdk
 
 # The patches are generated from a git series written to go upstream
-# (patches/${DISTVERSION} in https://github.com/pattems/dart-sdk-freebsd);
-# "series NNNN" in their headers refers to it. Files the series adds are in
+# (patches/ in https://github.com/bsd-dartboard/dart-sdk-freebsd),
+# whose commit messages explain them. Files the series adds are in
 # ${FILESDIR}.
 post-patch:
 	${CP} ${FILESDIR}/largefile.h ${WRKSRC}/runtime/platform/
@@ -116,9 +113,9 @@ do-install:
 	cd ${WRKSRC}/out/release/dart-sdk && \
 		${COPYTREE_SHARE} . ${STAGEDIR}${PREFIX}/${SDKDIR}
 	${FIND} ${STAGEDIR}${PREFIX}/${SDKDIR} -name '*.sym' -delete
-# The SDK already contains the stripped binaries (see *_stripped_binary),
-# but not stripped AOT snapshots, which are ELF shared objects with
-# DWARF. The VM doesn't need it for Dart stack traces.
+# The SDK already contains the stripped binaries (the build copies them
+# from exe.stripped/), but not stripped AOT snapshots, which are ELF
+# shared objects with DWARF. The VM doesn't need it for Dart stack traces.
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/${SDKDIR}/bin/snapshots/*_aot.dart.snapshot \
 		${STAGEDIR}${PREFIX}/${SDKDIR}/bin/snapshots/dart2bytecode.dart.snapshot \
 		${STAGEDIR}${PREFIX}/${SDKDIR}/bin/snapshots/dart2wasm_product.snapshot

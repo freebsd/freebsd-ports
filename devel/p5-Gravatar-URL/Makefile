@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Make URLs for Gravatars from an email address
 WWW=		https://metacpan.org/release/Gravatar-URL
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Net-DNS>=0:dns/p5-Net-DNS \
-		p5-URI>=0:net/p5-URI
+BUILD_RUN_DEPENDS=	p5-Net-DNS>=0:dns/p5-Net-DNS \
+			p5-URI>=0:net/p5-URI
 
 TEST_DEPENDS=	p5-Test-Warn>=0:devel/p5-Test-Warn
 

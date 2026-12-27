@@ -1,0 +1,11 @@
+The octave-forge package is the result of The GNU Octave Repository project,
+which is intended to be a central location for custom scripts, functions and
+extensions for GNU Octave. contains the source for all the functions plus
+build and install scripts.
+
+This is mlppinvl2.
+
+ Linear Programming via Regularized Least Squares (LPPinv) at alpha = 1:
+estimates linear programs with equality and inequality constraints and bounds
+by CLSP, built on mclspl2. Octave implementation of rlppinv 3.1.0 and pylppinv
+5.1.0 at alpha = 1.

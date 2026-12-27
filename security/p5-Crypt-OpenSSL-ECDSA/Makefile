@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/Crypt-OpenSSL-ECDSA
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Crypt-OpenSSL-EC>=0.05:security/p5-Crypt-OpenSSL-EC
+BUILD_RUN_DEPENDS=	p5-Crypt-OpenSSL-EC>=0.05:security/p5-Crypt-OpenSSL-EC
 
 USES=		perl5 ssl
 USE_PERL5=	configure

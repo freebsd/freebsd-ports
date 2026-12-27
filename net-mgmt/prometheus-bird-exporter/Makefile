@@ -1,7 +1,6 @@
 PORTNAME=	prometheus-bird-exporter
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.7.1
-PORTREVISION=	2
+DISTVERSION=	1.7.3
 CATEGORIES=	net-mgmt
 
 MAINTAINER=	ivy@FreeBSD.org
@@ -11,7 +10,7 @@ WWW=		https://github.com/czerwonk/bird_exporter
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		go:1.27+,modules
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	czerwonk

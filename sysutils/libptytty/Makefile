@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	OS independent and secure pseudo-tty management
 WWW=		http://software.schmorp.de/pkg/libptytty.html
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 USES=		cmake
 

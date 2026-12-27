@@ -1,14 +1,13 @@
 PORTNAME=	zli
 DISTVERSIONPREFIX=v
-DISTVERSION=	2.1.23
-PORTREVISION=	3
+DISTVERSION=	2.1.24
 CATEGORIES=	sysutils
 
 MAINTAINER=	decke@FreeBSD.org
 COMMENT=	Command line tool for zot servers
 WWW=		https://zotregistry.dev/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		cpe go:1.27+,modules

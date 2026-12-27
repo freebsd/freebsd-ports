@@ -9,9 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	More complex retrieve_all() for Class::DBI
 WWW=		https://metacpan.org/release/Class-DBI-Plugin-RetrieveAll
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-DBI>=0:databases/p5-Class-DBI
-TEST_DEPENDS=	p5-DBD-SQLite>=0:databases/p5-DBD-SQLite
+BUILD_RUN_DEPENDS=	p5-Class-DBI>=0:databases/p5-Class-DBI
+TEST_DEPENDS=		p5-DBD-SQLite>=0:databases/p5-DBD-SQLite
 
 USES=		perl5
 USE_PERL5=	configure

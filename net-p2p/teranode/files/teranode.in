@@ -1,0 +1,105 @@
+#!/bin/sh
+
+# PROVIDE: teranode
+# REQUIRE: LOGIN postgresql
+# KEYWORD: shutdown
+#
+# Add the following lines to /etc/rc.conf to enable teranode:
+#
+# teranode_enable (bool):	Set to "NO" by default.
+#				Set it to "YES" to enable teranode.
+# teranode_user (str):		User to run teranode as (uses the user's
+#				primary group).
+#				Default: "teranode"
+# teranode_datadir (path):	Working directory for teranode.
+#				Default: "/var/db/teranode"
+# teranode_logdir (path):	Directory for teranode logs (root-owned).
+#				If changed, also update the log path in
+#				%%PREFIX%%/etc/newsyslog.conf.d/teranode.conf.
+#				Default: "/var/log/teranode"
+# teranode_config (path):	Absolute path to settings.conf.
+#				Default: "%%ETCDIR%%/settings.conf"
+# teranode_context (str):	SETTINGS_CONTEXT value.
+#				Default: "freebsd"
+# teranode_args (str):		Extra arguments passed to teranode.
+#				Default: ""
+
+. /etc/rc.subr
+
+name="teranode"
+rcvar="teranode_enable"
+
+load_rc_config "${name}"
+
+: "${teranode_enable:=NO}"
+: "${teranode_user=teranode}"
+: "${teranode_datadir=/var/db/teranode}"
+: "${teranode_logdir=/var/log/teranode}"
+: "${teranode_config=%%ETCDIR%%/settings.conf}"
+: "${teranode_context=freebsd}"
+
+# Keep the daemon(8) supervisor, PID file, and log directory root-owned so
+# root-run newsyslog never trusts service-writable paths; daemon -u drops
+# privileges for the Teranode child process.
+_teranode_user="${teranode_user}"
+unset teranode_user
+
+pidfile="/var/run/${name}.pid"
+logfile="${teranode_logdir}/teranode.log"
+
+command="/usr/sbin/daemon"
+command_args="-f -H -P \"${pidfile}\" -o \"${logfile}\" -u \"${_teranode_user}\" /usr/bin/env -C \"${teranode_datadir}\" HOME=\"${teranode_datadir}\" SETTINGS_CONTEXT=\"${teranode_context}\" DATADIR=\"${teranode_datadir}/data\" %%PREFIX%%/bin/teranode ${teranode_args}"
+
+start_precmd="teranode_precmd"
+
+teranode_precmd()
+{
+	local _group
+
+	case "${teranode_config}" in
+	/*) ;;
+	*) err 1 "teranode_config (${teranode_config}) must be an absolute path" ;;
+	esac
+
+	# Check readability here with quoting instead of required_files, which
+	# rc.subr splits on whitespace.
+	if [ ! -r "${teranode_config}" ]; then
+		warn "${teranode_config} is not readable."
+		[ -n "${rc_force}" ] || return 1
+	fi
+
+	_group="$(id -gn "${_teranode_user}")" || \
+		err 1 "cannot resolve primary group for user ${_teranode_user}"
+
+	# Only create top-level directories under root-owned parents as root.
+	install -d -o "${_teranode_user}" -g "${_group}" -m 0750 "${teranode_datadir}"
+	install -d -o root -g wheel -m 0755 "${teranode_logdir}"
+
+	# Perform all filesystem operations beneath the daemon-writable
+	# ${teranode_datadir} as the unprivileged service user.
+	# Teranode's gocore loader reads settings.conf from the working
+	# directory, so maintain a symlink to ${teranode_config}.
+	env RC_FORCE="${rc_force}" \
+	    TERANODE_DATADIR="${teranode_datadir}" \
+	    TERANODE_CONFIG="${teranode_config}" \
+	    su -m "${_teranode_user}" -c /bin/sh <<'EOS' || \
+		err 1 "failed to initialize ${teranode_datadir} as ${_teranode_user}"
+set -e
+if [ ! -r "${TERANODE_CONFIG}" ]; then
+	echo "${TERANODE_CONFIG} is not readable by $(id -un)" >&2
+	[ -n "${RC_FORCE}" ] || exit 1
+fi
+mkdir -m 0750 -p "${TERANODE_DATADIR}/data"
+if [ -e "${TERANODE_DATADIR}/settings.conf" ] && \
+   [ ! -L "${TERANODE_DATADIR}/settings.conf" ]; then
+	echo "${TERANODE_DATADIR}/settings.conf exists and is not a symlink" >&2
+	exit 1
+fi
+if [ ! -L "${TERANODE_DATADIR}/settings.conf" ] || \
+   [ "$(readlink "${TERANODE_DATADIR}/settings.conf")" != "${TERANODE_CONFIG}" ]; then
+	ln -sfn "${TERANODE_CONFIG}" "${TERANODE_DATADIR}/settings.conf"
+fi
+EOS
+}
+
+run_rc_command "$1"

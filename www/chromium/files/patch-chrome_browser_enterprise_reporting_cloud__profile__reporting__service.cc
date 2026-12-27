@@ -1,6 +1,6 @@
---- chrome/browser/enterprise/reporting/cloud_profile_reporting_service.cc.orig	2026-11-19 12:25:27 UTC
+--- chrome/browser/enterprise/reporting/cloud_profile_reporting_service.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/enterprise/reporting/cloud_profile_reporting_service.cc
-@@ -42,7 +42,7 @@
+@@ -43,7 +43,7 @@
  #include "chrome/browser/enterprise/reporting/reporting_delegate_factory_desktop.h"
  #endif
  
@@ -9,7 +9,7 @@
  #include "chrome/browser/enterprise/reporting/browser_launch/browser_launch_event_controller_factory_desktop.h"
  #endif  // BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX)
  
-@@ -136,7 +136,7 @@ void CloudProfileReportingService::CreateReportSchedul
+@@ -141,7 +141,7 @@ void CloudProfileReportingService::CreateReportSchedul
          "profile", saas_usage_reporting_delegate_factory.get());
    }
  

@@ -11,8 +11,7 @@ WWW=		https://metacpan.org/release/UUID-URandom
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Crypt-URandom>=0.36:security/p5-Crypt-URandom
+BUILD_RUN_DEPENDS=	p5-Crypt-URandom>=0.36:security/p5-Crypt-URandom
 
 USES=		perl5
 USE_PERL5=	configure

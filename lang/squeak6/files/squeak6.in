@@ -1,0 +1,9 @@
+#!/bin/sh
+#
+# Run the Squeak virtual machine. See squeak6(1).
+
+VMDIR="%%PREFIX%%/lib/squeak6/%%SQUEAK_LIB_DIR%%"
+: "${SQUEAK_PLUGINS=${VMDIR}}"
+export SQUEAK_PLUGINS
+
+exec "${VMDIR}/squeak" -encoding UTF-8 "$@"

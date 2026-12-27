@@ -1,5 +1,5 @@
-TIMESTAMP = 1795165431
-SHA256 (go/textproc_gitlab-zoekt-indexer/gitlab-zoekt-indexer-v1.20.3/go.mod) = a24ad56e348a18482283e2d1b709b1701adaf482cb811b43ab0a3598cf47f3f0
-SIZE (go/textproc_gitlab-zoekt-indexer/gitlab-zoekt-indexer-v1.20.3/go.mod) = 6251
-SHA256 (go/textproc_gitlab-zoekt-indexer/gitlab-zoekt-indexer-v1.20.3/gitlab-zoekt-indexer-v1.20.3.tar.bz2) = 64b26e8636b6a4ddd7a99e584cab7f7d5c21f41a9c463507e24001b6739dd30f
-SIZE (go/textproc_gitlab-zoekt-indexer/gitlab-zoekt-indexer-v1.20.3/gitlab-zoekt-indexer-v1.20.3.tar.bz2) = 914530
+TIMESTAMP = 1797611502
+SHA256 (go/textproc_gitlab-zoekt-indexer/gitlab-zoekt-indexer-v1.21.1/go.mod) = 08b40ba9185bc0fb9c41e11aa8cbbfabce97fed5d4df4d2f1e0964940ad6ba5c
+SIZE (go/textproc_gitlab-zoekt-indexer/gitlab-zoekt-indexer-v1.21.1/go.mod) = 5948
+SHA256 (go/textproc_gitlab-zoekt-indexer/gitlab-zoekt-indexer-v1.21.1/gitlab-zoekt-indexer-v1.21.1.tar.bz2) = a7083602a2a0ca5fadb5c06dd457ffd173f6ac980b115f20e1b5e0ed5155ced2
+SIZE (go/textproc_gitlab-zoekt-indexer/gitlab-zoekt-indexer-v1.21.1/gitlab-zoekt-indexer-v1.21.1.tar.bz2) = 921665

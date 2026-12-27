@@ -1,5 +1,5 @@
-TIMESTAMP = 1794663672
-SHA256 (go/www_imaginary/imaginary-2.5.1/go.mod) = 1a7fc49250c8205d6e2744fe3c511c1f5413c04b4209a6bd1479ca03e3a7f28f
-SIZE (go/www_imaginary/imaginary-2.5.1/go.mod) = 658
-SHA256 (go/www_imaginary/imaginary-2.5.1/imaginary-2.5.1.tar.bz2) = 6bcccb18bada8ac449070f36f188a24d175694a41f543fa7fc98d76c29cbf9d6
-SIZE (go/www_imaginary/imaginary-2.5.1/imaginary-2.5.1.tar.bz2) = 60265585
+TIMESTAMP = 1797553287
+SHA256 (go/www_imaginary/imaginary-2.6.1/go.mod) = 93cbf194fe75ee4ccc43c5b7c7553623cfca1050459bba12f463fa079a224266
+SIZE (go/www_imaginary/imaginary-2.6.1/go.mod) = 706
+SHA256 (go/www_imaginary/imaginary-2.6.1/imaginary-2.6.1.tar.bz2) = dcbe61b423547999c1aaaf65c19b246b9021f1bd5b0ec829d4a1dc125add51df
+SIZE (go/www_imaginary/imaginary-2.6.1/imaginary-2.6.1.tar.bz2) = 60267167

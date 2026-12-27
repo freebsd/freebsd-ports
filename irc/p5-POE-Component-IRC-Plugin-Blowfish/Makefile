@@ -13,10 +13,9 @@ WWW=		https://metacpan.org/release/POE-Component-IRC-Plugin-Blowfish
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-POE>=0.37:devel/p5-POE \
-		p5-POE-Component-IRC>=5.07:irc/p5-POE-Component-IRC \
-		p5-Crypt-Blowfish_PP>=1.12:security/p5-Crypt-Blowfish_PP
+BUILD_RUN_DEPENDS=	p5-Crypt-Blowfish_PP>=1.12:security/p5-Crypt-Blowfish_PP \
+			p5-POE-Component-IRC>=5.07:irc/p5-POE-Component-IRC \
+			p5-POE>=0.37:devel/p5-POE
 
 PLIST_SUB=	EXAMPLESDIR="share/examples/${PORTNAME}"
 

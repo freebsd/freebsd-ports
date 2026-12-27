@@ -122,6 +122,7 @@ share/man/man1/gt-issue-unlock.1.gz
 share/man/man1/gt-issue-unpin.1.gz
 share/man/man1/gt-issue-view.1.gz
 share/man/man1/gt-issue.1.gz
+share/man/man1/gt-label-clone.1.gz
 share/man/man1/gt-label-create.1.gz
 share/man/man1/gt-label-delete.1.gz
 share/man/man1/gt-label-edit.1.gz
@@ -201,6 +202,12 @@ share/man/man1/gt-pr-list.1.gz
 share/man/man1/gt-pr-lock.1.gz
 share/man/man1/gt-pr-merge.1.gz
 share/man/man1/gt-pr-pin.1.gz
+share/man/man1/gt-pr-queue-add.1.gz
+share/man/man1/gt-pr-queue-clear.1.gz
+share/man/man1/gt-pr-queue-list.1.gz
+share/man/man1/gt-pr-queue-remove.1.gz
+share/man/man1/gt-pr-queue-view.1.gz
+share/man/man1/gt-pr-queue.1.gz
 share/man/man1/gt-pr-ready.1.gz
 share/man/man1/gt-pr-reopen.1.gz
 share/man/man1/gt-pr-review-cancel-request.1.gz
@@ -208,6 +215,7 @@ share/man/man1/gt-pr-review-comments.1.gz
 share/man/man1/gt-pr-review-create.1.gz
 share/man/man1/gt-pr-review-delete.1.gz
 share/man/man1/gt-pr-review-dismiss.1.gz
+share/man/man1/gt-pr-review-edit.1.gz
 share/man/man1/gt-pr-review-list.1.gz
 share/man/man1/gt-pr-review-reply.1.gz
 share/man/man1/gt-pr-review-request.1.gz
@@ -247,6 +255,7 @@ share/man/man1/gt-release-asset-list.1.gz
 share/man/man1/gt-release-asset-upload.1.gz
 share/man/man1/gt-release-asset.1.gz
 share/man/man1/gt-release-create.1.gz
+share/man/man1/gt-release-delete-asset.1.gz
 share/man/man1/gt-release-delete.1.gz
 share/man/man1/gt-release-download.1.gz
 share/man/man1/gt-release-edit.1.gz
@@ -296,11 +305,16 @@ share/man/man1/gt-run.1.gz
 share/man/man1/gt-runner-delete.1.gz
 share/man/man1/gt-runner-disable.1.gz
 share/man/man1/gt-runner-enable.1.gz
+share/man/man1/gt-runner-group-list.1.gz
+share/man/man1/gt-runner-group-token.1.gz
+share/man/man1/gt-runner-group-view.1.gz
+share/man/man1/gt-runner-group.1.gz
 share/man/man1/gt-runner-list.1.gz
 share/man/man1/gt-runner-token.1.gz
 share/man/man1/gt-runner-view.1.gz
 share/man/man1/gt-runner.1.gz
 share/man/man1/gt-schema.1.gz
+share/man/man1/gt-search-code.1.gz
 share/man/man1/gt-search-issue.1.gz
 share/man/man1/gt-search-pr.1.gz
 share/man/man1/gt-search-repo.1.gz
@@ -362,6 +376,9 @@ share/man/man1/gt-variable.1.gz
 share/man/man1/gt-version.1.gz
 share/man/man1/gt-webhook-create.1.gz
 share/man/man1/gt-webhook-delete.1.gz
+share/man/man1/gt-webhook-delivery-list.1.gz
+share/man/man1/gt-webhook-delivery-view.1.gz
+share/man/man1/gt-webhook-delivery.1.gz
 share/man/man1/gt-webhook-edit.1.gz
 share/man/man1/gt-webhook-list.1.gz
 share/man/man1/gt-webhook-test.1.gz
@@ -378,6 +395,10 @@ share/man/man1/gt-workflow-disable.1.gz
 share/man/man1/gt-workflow-enable.1.gz
 share/man/man1/gt-workflow-list.1.gz
 share/man/man1/gt-workflow-run.1.gz
+share/man/man1/gt-workflow-source-add.1.gz
+share/man/man1/gt-workflow-source-list.1.gz
+share/man/man1/gt-workflow-source-remove.1.gz
+share/man/man1/gt-workflow-source.1.gz
 share/man/man1/gt-workflow-view.1.gz
 share/man/man1/gt-workflow.1.gz
 share/man/man1/gt.1.gz

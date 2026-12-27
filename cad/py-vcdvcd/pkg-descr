@@ -1,0 +1,5 @@
+vcdvcd is a Python library and command-line tool for parsing and viewing
+Verilog Value Change Dump (VCD) files. It provides both a Python API for
+programmatically reading simulation waveform data and a vcdcat command-line
+utility for displaying VCD signal values in a human-readable tabular format.
+It supports large VCD files from various digital simulation tools.

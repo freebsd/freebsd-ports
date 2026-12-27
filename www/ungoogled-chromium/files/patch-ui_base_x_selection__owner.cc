@@ -1,4 +1,4 @@
---- ui/base/x/selection_owner.cc.orig	2026-08-13 07:41:05 UTC
+--- ui/base/x/selection_owner.cc.orig	2026-12-02 00:03:02 UTC
 +++ ui/base/x/selection_owner.cc
 @@ -19,7 +19,7 @@
  #include "ui/gfx/x/window_event_manager.h"
@@ -16,7 +16,7 @@
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
    // Lazily advertise portal atoms if we have a URI list.
-   if (format_map_.contains(x11::GetAtom(kMimeTypeUriList))) {
+   if (format_map_.contains(connection_->GetAtom(kMimeTypeUriList))) {
      for (const char* mime :
 @@ -162,7 +162,7 @@ void SelectionOwner::OnSelectionRequest(
    x11::Atom requested_target = request.target;

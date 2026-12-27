@@ -1,5 +1,5 @@
 PORTNAME=	dwave-hybrid
-DISTVERSION=	0.6.16
+DISTVERSION=	0.6.17
 CATEGORIES=	science python # quantum-computing
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 

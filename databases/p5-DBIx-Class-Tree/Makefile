@@ -12,10 +12,9 @@ WWW=		https://metacpan.org/release/DBIx-Class-Tree
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DBIx-Class>=0.08100:databases/p5-DBIx-Class
-TEST_DEPENDS=	p5-Test-Exception>=0:devel/p5-Test-Exception \
-		p5-DBD-SQLite>=0:databases/p5-DBD-SQLite
+BUILD_RUN_DEPENDS=	p5-DBIx-Class>=0.08100:databases/p5-DBIx-Class
+TEST_DEPENDS=		p5-DBD-SQLite>=0:databases/p5-DBD-SQLite \
+			p5-Test-Exception>=0:devel/p5-Test-Exception
 
 USES=		perl5
 USE_PERL5=	configure

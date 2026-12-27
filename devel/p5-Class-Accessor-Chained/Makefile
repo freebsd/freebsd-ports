@@ -12,8 +12,7 @@ WWW=		https://metacpan.org/release/Class-Accessor-Chained
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-RUN_DEPENDS=	p5-Class-Accessor>=0:devel/p5-Class-Accessor
-BUILD_DEPENDS=	${RUN_DEPENDS}
+BUILD_RUN_DEPENDS=	p5-Class-Accessor>=0:devel/p5-Class-Accessor
 
 USES=		perl5
 USE_PERL5=	configure

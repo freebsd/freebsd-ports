@@ -1,5 +1,14 @@
 --- meson.build.orig	2026-04-17 08:37:38 UTC
 +++ meson.build
+@@ -66,7 +66,7 @@ gimp_api_name = 'gimp-' + gimp_api_version
+ 
+ 
+ # Libtool versioning
+-gimp_interface_age = 2
++gimp_interface_age = 0
+ 
+ gimp_binary_age = 100 * gimp_app_version_minor + gimp_app_version_micro
+ lt_current      = gimp_binary_age - gimp_interface_age
 @@ -177,7 +177,8 @@ platform_linux = (
  message('Host os: ' + host_os)
  
@@ -19,15 +28,6 @@
      lua = find_program(lua_bin, required: false)
  
      if lua.found() and meson.can_run_host_binaries()
-@@ -1303,7 +1304,7 @@ if have_lua
-       if is_supported_lua
-         have_lua_lgi = run_command(lua, '-e',
-                                    '''
--                                   local lgi = require 'lgi'
-+                                   local lgi = require("lgi")
-                                    ''',
-                                    check: false).returncode() == 0
-       endif
 @@ -1612,6 +1613,7 @@ conf.set('NO_FD_SET',
    not platform_windows
    and not cc.compiles('''

@@ -1,5 +1,5 @@
 PORTNAME=	html5-parser
-PORTVERSION=	0.5.0
+PORTVERSION=	0.5.1
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -9,7 +9,8 @@ MAINTAINER=	madpilot@FreeBSD.org
 COMMENT=	Fast implementation of the HTML 5 parsing spec for Python
 WWW=		https://html5-parser.readthedocs.io/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}lxml>=4.9.2:devel/py-lxml@${PY_FLAVOR}
 

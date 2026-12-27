@@ -1,5 +1,5 @@
-TIMESTAMP = 1795429447
-SHA256 (go/audio_waves/waves-v0.1.51/v0.1.51.mod) = d155f4b4982249888162842815fb108bc519460d66a0449bb7c3ba7fd6341e81
-SIZE (go/audio_waves/waves-v0.1.51/v0.1.51.mod) = 3495
-SHA256 (go/audio_waves/waves-v0.1.51/v0.1.51.zip) = 7eccd3cd16b55e3363cd24599035f3e3fffd285611b7b2d7f644a30b7b029f1b
-SIZE (go/audio_waves/waves-v0.1.51/v0.1.51.zip) = 2518626
+TIMESTAMP = 1797415567
+SHA256 (go/audio_waves/waves-v0.1.52/v0.1.52.mod) = d66c669f8efd4e87d07c56febf856e6f75c1e64f8ede8655a2469f376d1ea467
+SIZE (go/audio_waves/waves-v0.1.52/v0.1.52.mod) = 3273
+SHA256 (go/audio_waves/waves-v0.1.52/v0.1.52.zip) = e76d59ddb964a2dd8ab1e75cb10cfe3d91380c753b00a53737d0c715c6a9e811
+SIZE (go/audio_waves/waves-v0.1.52/v0.1.52.zip) = 2514588

@@ -1,18 +1,22 @@
---- pyproject.toml.orig	2025-07-04 16:37:46 UTC
+-- Relax pinned numpy and setuptools build-system requirements so the port
+-- builds with the versions available in the FreeBSD ports tree.
+
+--- pyproject.toml.orig	2026-12-18 07:40:34 UTC
 +++ pyproject.toml
-@@ -1,14 +1,10 @@
+@@ -1,15 +1,10 @@ requires = [
  [build-system]
  requires = [
 -  "numpy<2.0; python_version<'3.9'",
--  "numpy==2.0.2; python_version>='3.9' and python_version<'3.13'",
+-  "numpy==2.0.2; python_version>='3.9' and python_version<'3.13' and platform_machine!='ARM64'",
+-  "numpy>=2.3.0; python_version>='3.9' and python_version<'3.13' and platform_machine=='ARM64'",
 -  "numpy==2.1.3; python_version=='3.13'",
 -  "numpy==2.3.2; python_version=='3.14'",
-+  "numpy>=1.13.3",
++  "numpy",
    "packaging",
    "pip",
    "scikit-build>=0.14.0",
 -  "setuptools==59.2.0; python_version<'3.12'",
--  "setuptools<70.0.0; python_version>='3.12'",
+-  "setuptools; python_version>='3.12'",
 +  "setuptools",
  ]
  # use a custom backend to manage CMake check / installation

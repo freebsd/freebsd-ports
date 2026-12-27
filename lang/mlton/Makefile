@@ -15,10 +15,7 @@ COMMENT=	Optimizing Standard ML compiler
 WWW=		http://mlton.org/
 
 LICENSE=	HPND
-LICENSE_GROUPS=	COPYFREE OSI
-LICENSE_NAME=	Historical Permission Notice and Disclaimer
 LICENSE_FILE=	${WRKSRC}/LICENSE
-LICENSE_PERMS=	${_LICENSE_PERMS_DEFAULT}
 
 ONLY_FOR_ARCHS=	amd64 i386
 

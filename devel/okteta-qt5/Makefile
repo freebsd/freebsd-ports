@@ -1,5 +1,5 @@
 PORTNAME=	okteta
-DISTVERSION=	0.26.28
+DISTVERSION=	0.26.29
 PORTEPOCH=	1
 CATEGORIES=	devel kde
 MASTER_SITES=	KDE/stable/${PORTNAME}/${DISTVERSION}/src
@@ -30,5 +30,9 @@ USE_QT=		concurrent core dbus declarative designer gui network \
 		buildtools:build qmake:build
 USE_XORG=	x11
 USE_LDCONFIG=	yes
+
+post-extract:
+# Arabic l10n depends on a fix not part of the last released KF5 KDocTools.
+	${RM} ${WRKSRC}/po/ar/docs/okteta/index.docbook
 
 .include <bsd.port.mk>

@@ -19,5 +19,6 @@ do-install-DOCS-on:
 
 post-stage:
 	@${FIND} ${STAGEDIR}${DATADIR} -name '*.map' -type f -delete
+	@${RM} -r ${STAGEDIR}${DATADIR}/lib/vscode/node_modules/@microsoft/copilot-sdk-linux-x64/prebuilds
 	@${FIND} ${STAGEDIR}${DATADIR} -type d -empty -delete
 	@${FIND} ${STAGEDIR}${DATADIR} -name '*.node' -type f | while read f; do /usr/bin/file -b "$${f}" | ${GREP} -q 'ELF.*FreeBSD' && ${STRIP_CMD} "$${f}" || ${TRUE}; done

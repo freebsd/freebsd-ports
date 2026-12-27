@@ -9,10 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	POE::Component::IRC plugin for IRC based DNS queries
 WWW=		https://metacpan.org/release/POE-Component-IRC-Plugin-QueryDNS
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Net-IP>=1.25:net-mgmt/p5-Net-IP \
-		p5-POE-Component-Client-DNS>=1.00:dns/p5-POE-Component-Client-DNS \
-		p5-POE-Component-IRC>=0:irc/p5-POE-Component-IRC
+BUILD_RUN_DEPENDS=	p5-Net-IP>=1.25:net-mgmt/p5-Net-IP \
+			p5-POE-Component-Client-DNS>=1.00:dns/p5-POE-Component-Client-DNS \
+			p5-POE-Component-IRC>=0:irc/p5-POE-Component-IRC
 
 PLIST_SUB=	EXAMPLESDIR="share/examples/${PORTNAME}"
 USES=		perl5

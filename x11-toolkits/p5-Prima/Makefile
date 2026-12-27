@@ -12,26 +12,26 @@ WWW=		https://metacpan.org/release/Prima
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-LIB_DEPENDS=	libgif.so:graphics/giflib \
-		libpng.so:graphics/png \
+LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \
 		libfreetype.so:print/freetype2 \
-		libfontconfig.so:x11-fonts/fontconfig \
+		libgif.so:graphics/giflib \
+		libpng.so:graphics/png \
 		libtiff.so:graphics/tiff \
 		libwebp.so:graphics/webp
 
 USES=		dos2unix jpeg perl5 pkgconfig xorg
 USE_PERL5=	configure
-USE_XORG=	x11 xcursor xext xpm xrender xrandr
+USE_XORG=	x11 xcursor xext xpm xrandr xrender
 
 MAKE_JOBS_UNSAFE=	yes
 
 PORTSCOUT=	skipv:1.67001
 
-OPTIONS_DEFINE=	FRIBIDI GTK2 GTK3 HARFBUZZ ICONV THAI XFT
-OPTIONS_DEFAULT=ICONV XFT
-FRIBIDI_DESC=	Bidirectional text support
-HARFBUZZ_DESC=	Harfbuzz support
-THAI_DESC=	Thai support
+OPTIONS_DEFINE=		FRIBIDI GTK2 GTK3 HARFBUZZ ICONV THAI XFT
+OPTIONS_DEFAULT=	ICONV XFT
+FRIBIDI_DESC=		Bidirectional text support
+HARFBUZZ_DESC=		Harfbuzz support
+THAI_DESC=		Thai support
 
 FRIBIDI_CONFIGURE_OFF=	WITH_FRIBIDI=0
 FRIBIDI_CONFIGURE_ON=	WITH_FRIBIDI=1

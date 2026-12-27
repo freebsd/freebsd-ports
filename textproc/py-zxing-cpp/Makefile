@@ -1,5 +1,5 @@
 PORTNAME=	zxing-cpp
-DISTVERSION=	3.1.1
+DISTVERSION=	3.2.2
 PORTREVISON=	1
 CATEGORIES=	textproc python
 MASTER_SITES=	PYPI
@@ -27,6 +27,6 @@ TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 post-install:
 	@${FIND} ${STAGEDIR}${PYTHON_SITELIBDIR} -name '*.so' -exec ${STRIP_CMD} {} +
 
-# tests as of 3.1.1: 18 passed, 5 warnings in 1.16s
+# tests as of 3.2.2: 17 passed, 2 skipped, 4 warnings
 
 .include <bsd.port.mk>

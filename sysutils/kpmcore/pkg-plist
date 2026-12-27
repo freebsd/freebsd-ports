@@ -13,6 +13,8 @@ include/kpmcore/core/partitionnode.h
 include/kpmcore/core/partitionrole.h
 include/kpmcore/core/partitiontable.h
 include/kpmcore/core/smartattribute.h
+include/kpmcore/core/smartdetails.h
+include/kpmcore/core/smartnvmehealth.h
 include/kpmcore/core/smartstatus.h
 include/kpmcore/core/softwareraid.h
 include/kpmcore/core/volumemanagerdevice.h
@@ -30,6 +32,7 @@ include/kpmcore/fs/fat16.h
 include/kpmcore/fs/fat32.h
 include/kpmcore/fs/filesystem.h
 include/kpmcore/fs/filesystemfactory.h
+include/kpmcore/fs/filesystemproperty.h
 include/kpmcore/fs/freebsdswap.h
 include/kpmcore/fs/hfs.h
 include/kpmcore/fs/hfsplus.h
@@ -75,7 +78,9 @@ include/kpmcore/ops/setfilesystemlabeloperation.h
 include/kpmcore/ops/setpartflagsoperation.h
 include/kpmcore/ops/setpartlabeloperation.h
 include/kpmcore/ops/takeownershipoperation.h
+include/kpmcore/ops/trimoperation.h
 include/kpmcore/util/capacity.h
+include/kpmcore/util/devicereadbenchmark.h
 include/kpmcore/util/externalcommand.h
 include/kpmcore/util/globallog.h
 include/kpmcore/util/helpers.h
@@ -88,7 +93,7 @@ lib/cmake/KPMcore/KPMcoreTargets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/KPMcore/KPMcoreTargets.cmake
 lib/libexec/kpmcore_externalcommand
 lib/libkpmcore.so
-lib/libkpmcore.so.13
+lib/libkpmcore.so.14
 lib/libkpmcore.so.%%KDE_APPLICATIONS_VERSION%%
 %%QT_PLUGINDIR%%/kpmcore/pmdummybackendplugin.so
 %%QT_PLUGINDIR%%/kpmcore/pmgeombackendplugin.so

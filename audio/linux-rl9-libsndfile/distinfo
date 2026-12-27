@@ -1,8 +1,10 @@
-TIMESTAMP = 1794957065
+TIMESTAMP = 1796070395
 SHA256 (rocky/l/libsndfile-1.0.31-10.el9.aarch64.rpm) = 1f2d85de93cb6c31a06721b29d4731d36d49daee3e995c8d458b709904f85f74
 SIZE (rocky/l/libsndfile-1.0.31-10.el9.aarch64.rpm) = 211280
 SHA256 (rocky/l/libsndfile-1.0.31-10.el9.i686.rpm) = 837507b20b9a6c95c764bd23ed59b22ff25b74b89c802ca22457b92a907ffe59
 SIZE (rocky/l/libsndfile-1.0.31-10.el9.i686.rpm) = 238132
+SHA256 (rocky/l/libsndfile-1.0.31-10.el9.ppc64le.rpm) = e9348134749ecc5d39183f94e439af5e0739273219f32cb99b1780fd03899bed
+SIZE (rocky/l/libsndfile-1.0.31-10.el9.ppc64le.rpm) = 240305
 SHA256 (rocky/l/libsndfile-1.0.31-10.el9.x86_64.rpm) = 5aabcc4322152c28c4a6652800de4b95191afbccca479bb04e4e5c214a99fbc9
 SIZE (rocky/l/libsndfile-1.0.31-10.el9.x86_64.rpm) = 210192
 SHA256 (rocky/l/libsndfile-1.0.31-10.el9.src.rpm) = 239eb9aec56630002ca8694ffa581c95b91087106ace890c14f3a443affb930f
