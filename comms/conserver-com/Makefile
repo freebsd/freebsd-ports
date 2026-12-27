@@ -1,5 +1,5 @@
 PORTNAME=	conserver
-DISTVERSION=	8.4.2
+DISTVERSION=	8.4.3
 CATEGORIES=	comms
 MASTER_SITES=	https://github.com/bstansell/conserver/releases/download/v${DISTVERSION}/
 PKGNAMESUFFIX=	-com
@@ -44,9 +44,6 @@ post-extract:
 .for file in config.guess config.sub
 	${CP} -f ${TEMPLATES}/${file} ${WRKSRC}
 .endfor
-
-post-install:
-	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/sbin/conserver-convert
 
 DEFAULTPORT?=	782
 DEFAULTHOST?=	localhost
