@@ -1,9 +1,8 @@
 PORTNAME=	otelcol-contrib
-PORTVERSION=	0.165.0
-PORTREVISION=	1
+PORTVERSION=	0.167.0
 CATEGORIES=	net
 MASTER_SITES=	https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v${PORTVERSION}/
-DISTNAME=	${PORTNAME}_${DISTVERSION}_linux_${ARCH:S/powerpc64le/ppc64le/}
+DISTNAME=	${PORTNAME}_${DISTVERSION}_linux_${ARCH:S/aarch64/arm64/:S/powerpc64le/ppc64le/}
 
 MAINTAINER=	osa@FreeBSD.org
 COMMENT=	OpenTelemetry Collector Contrib
