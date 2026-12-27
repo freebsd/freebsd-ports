@@ -1,5 +1,13 @@
-TIMESTAMP = 1774349814
-SHA256 (gemrb-gemrb-v0.9.5_GH0.tar.gz) = cf9528f5e2fcaf70a9addc02222ba58f9d814e7e1522a41000e0d4de19dbd3ae
-SIZE (gemrb-gemrb-v0.9.5_GH0.tar.gz) = 13499341
+TIMESTAMP = 1798410602
+SHA256 (gemrb-gemrb-v0.9.6_GH0.tar.gz) = 85f9f032f9a21dc02de2229feb20e0e9442077c91910d82db8ebe6cf50ce2423
+SIZE (gemrb-gemrb-v0.9.6_GH0.tar.gz) = 14202556
 SHA256 (gemrb-gemrb-assets-5b5dcde_GH0.tar.gz) = 3e180e3ae063651bfabaab5795a946183212fd451986e3f4cac9203278283d23
 SIZE (gemrb-gemrb-assets-5b5dcde_GH0.tar.gz) = 11161448
+SHA256 (d53850aab6100f8a414b207557630f717eb457f2.patch?full_index=1) = 09672cb3013444f13f89b430020e6344054ab5eb28de3cb0df71dbf52824d30b
+SIZE (d53850aab6100f8a414b207557630f717eb457f2.patch?full_index=1) = 1478
+SHA256 (4558979f52d2e6d40991ce54c6de321e4053a4a9.patch?full_index=1) = a103256fc91acf9ee02d0a37229caecffed298251ef3e62147d3e370ed870cc1
+SIZE (4558979f52d2e6d40991ce54c6de321e4053a4a9.patch?full_index=1) = 2161
+SHA256 (48eadff0a2633d7c1ee6290fad4f35da91b3f7ee.patch?full_index=1) = b99a96a74ce8b4848204591909430b4205357d5232b3d0c3f31ad67f3ce5f94e
+SIZE (48eadff0a2633d7c1ee6290fad4f35da91b3f7ee.patch?full_index=1) = 2225
+SHA256 (669fde708b9fe0ca7fc00b2409db5c7b56272931.patch?full_index=1) = f8e9ac2bfd0ec5d11353f5d9992e973ed002a132c54794ec3824ed7dbb2147f9
+SIZE (669fde708b9fe0ca7fc00b2409db5c7b56272931.patch?full_index=1) = 1550

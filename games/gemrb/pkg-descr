@@ -1,3 +1,6 @@
-This Game Engine is a port of the original Infinity Engine (the one of
-Baldur's Gate, Icewind Dale, Planescape: Torment, etc...) to
-Linux/Unix, Mac OS X and Windows with some enhancements.
+GemRB (Game Engine Made with preRendered Background) is an open-source
+reimplementation of the Infinity Engine, which powered Baldur's Gate,
+Icewind Dale and Planescape: Torment.
+
+To play, you need the data files of an original game. A small demo is
+included to try the engine out.
