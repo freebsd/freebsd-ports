@@ -2,6 +2,8 @@ prefix=%%PREFIX%%
 exec_prefix=${prefix}
 libdir=${prefix}/%%LIBDIR%%
 includedir=${prefix}/include
+# typed arrays up to this size are kept in the JavaScript heap, where they move
+typed_array_max_size_in_heap=%%TYPED_ARRAY_MAX_SIZE_IN_HEAP%%
 
 Name: v8%%SUFFIX%%
 Description: V8 JavaScript Engine

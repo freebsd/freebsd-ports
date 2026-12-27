@@ -1,0 +1,15 @@
+--- test/inspector/inspector.status.orig	2026-12-25 16:34:24 UTC
++++ test/inspector/inspector.status
+@@ -15,6 +15,12 @@
+   'debugger/es6/debug-promises/reject-with-undefined-reject': [FAIL],
+   'debugger/es6/debug-promises/reject-with-invalid-reject': [FAIL],
+ 
++  # The uncapped flavor of lang/v8 (no pointer compression) is built with
++  # v8_typed_array_max_size_in_heap=0, unlike V8's default of 64: there
++  # new Uint8Array(typed_array) allocates through the runtime, which
++  # debug-evaluate takes for a possible side effect
++  'debugger/debug-evaluate-no-side-effect-builtins': [['not pointer_compression', FAIL]],
++
+   # forcing weak callback in asan build change break order
+   'debugger/debug-stepin-builtin-callback': [['asan == True or msan == True', SKIP]],
+ 

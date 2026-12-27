@@ -5,6 +5,7 @@
 
 PORTNAME=	v8
 PORTVERSION=	15.9.128.73
+PORTREVISION=	1
 CATEGORIES=	lang
 
 MAINTAINER=	delphij@FreeBSD.org
@@ -128,7 +129,8 @@ SUB_LIST+=	GNDIR=${_GNDIR} \
 		LIBDIR=${_LIBDIR} \
 		PORTVERSION=${PORTVERSION} \
 		RPATH=${_RPATH} \
-		SUFFIX=${_SUFFIX}
+		SUFFIX=${_SUFFIX} \
+		TYPED_ARRAY_MAX_SIZE_IN_HEAP=${_TA_HEAP_MAX}
 PLIST_SUB+=	GNDIR=${_GNDIR} \
 		LIBDIR=${_LIBDIR} \
 		SUFFIX=${_SUFFIX}
@@ -203,6 +205,8 @@ _GNDIR=		v8-capped
 _LIBDIR=	lib
 _RPATH=
 _SUFFIX=
+# V8's default
+_TA_HEAP_MAX=	64
 .  else
 ALL_TARGET=	d8
 _GN_ROOTS=	//:d8
@@ -218,6 +222,21 @@ GN_ARGS+=	v8_disallow_js_in_api_interrupts_is_checked=false \
 		v8_enable_wasm_simd256_revec=true \
 		v8_promise_internal_field_count=1 \
 		v8_use_siphash=true
+# Except that typed arrays are never kept in the JavaScript heap, as in Deno
+# (www/deno), whose FFI hands their memory to native code, which a moving GC
+# would pull from under it.  For Node.js, it only means that small ones are
+# allocated outside the heap.  The value is given to consumers as the variable
+# typed_array_max_size_in_heap of v8_uncapped.pc.
+#
+# To revisit if another consumer than www/deno appears: V8 and Node.js use 64,
+# which keeps typed arrays of up to 64 bytes in the heap, so cheaper to make.
+# Deno is compiled for this value (its FFI asserts it is 0, and it hands V8
+# buffers of that size to copy typed arrays into, which a V8 built with 64
+# aborts on): it needs its own flavor, then.  This value also makes
+# test/inspector/debugger/debug-evaluate-no-side-effect-builtins fail, as
+# expected (files/patch-test_inspector_inspector.status).
+_TA_HEAP_MAX=	0
+GN_ARGS+=	v8_typed_array_max_size_in_heap=${_TA_HEAP_MAX}
 PLIST_SUB+=	BINARIES="@comment "
 _GNDIR=		v8-uncapped
 # Same library names as capped, so a directory of their own, found by the
