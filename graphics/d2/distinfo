@@ -1,5 +1,5 @@
-TIMESTAMP = 1797724934
-SHA256 (go/graphics_d2/d2-v0.12.0/v0.12.0.mod) = 1e9fb41a85cd127e9b8ab3aef63b7437014973cf06d8528f08630feee12a394c
-SIZE (go/graphics_d2/d2-v0.12.0/v0.12.0.mod) = 1709
-SHA256 (go/graphics_d2/d2-v0.12.0/v0.12.0.zip) = e20ca3a14f43ec210677e1aa1e6783c3db68c3e17f7e319d7067158df08b28da
-SIZE (go/graphics_d2/d2-v0.12.0/v0.12.0.zip) = 33022823
+TIMESTAMP = 1798342454
+SHA256 (go/graphics_d2/d2-v0.12.1/v0.12.1.mod) = 8cfbec43038ddbc72c969d588ace4db97ce84d5aa28628c46ae991c7d4db9ac5
+SIZE (go/graphics_d2/d2-v0.12.1/v0.12.1.mod) = 1708
+SHA256 (go/graphics_d2/d2-v0.12.1/v0.12.1.zip) = 3d8c2050ebb33c754c8a10ac83f7a838c6159a03f83b741875f3b5633ff18ce9
+SIZE (go/graphics_d2/d2-v0.12.1/v0.12.1.zip) = 33347818
