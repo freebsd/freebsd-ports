@@ -1,6 +1,6 @@
 PORTNAME=	redisearch
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.6.31
+DISTVERSION=	2.6.32
 CATEGORIES=	textproc
 PKGNAMESUFFIX=	${DISTVERSION:R:S/.//}
 
@@ -25,8 +25,7 @@ USES=		cmake compiler localbase:ldflags
 USE_GITHUB=	yes
 GH_ACCOUNT=	RediSearch
 GH_PROJECT=	RediSearch
-GH_TUPLE=	RedisAI:VectorSimilarity:68b0f28:vectorsimilarity/deps/VectorSimilarity \
-		RedisLabsModules:readies:c609278:readies/deps/readies
+GH_TUPLE=	RedisAI:VectorSimilarity:68b0f28:vectorsimilarity/deps/VectorSimilarity
 
 CMAKE_ARGS=	-DGIT_DESCRIBE_VERSION:STRING=${PKGVERSION} \
 		-DOS=freebsd
