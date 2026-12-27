@@ -1,5 +1,5 @@
-TIMESTAMP = 1794114650
-SHA256 (go/www_glance/glance-v0.8.8/v0.8.8.mod) = 986a6d1cb5e966c8527dc632e13a54d91bdcac99e348cdae835bf4b06d8cde52
-SIZE (go/www_glance/glance-v0.8.8/v0.8.8.mod) = 1048
-SHA256 (go/www_glance/glance-v0.8.8/v0.8.8.zip) = 95120bb4f440c7519b5dcea74eb28bf8217fafc21629be5290b970e6617beb6b
-SIZE (go/www_glance/glance-v0.8.8/v0.8.8.zip) = 17253212
+TIMESTAMP = 1798342841
+SHA256 (go/www_glance/glance-v0.8.9/v0.8.9.mod) = 3c2cea9e063e0b6c4207b42103bd9153a24d584e0453241ba22646b1833fcf73
+SIZE (go/www_glance/glance-v0.8.9/v0.8.9.mod) = 1088
+SHA256 (go/www_glance/glance-v0.8.9/v0.8.9.zip) = 0f5f694191057d833698e8c8e420ecea8217ad78ba1a7ac3ab818845cf51e3b0
+SIZE (go/www_glance/glance-v0.8.9/v0.8.9.zip) = 17264533
