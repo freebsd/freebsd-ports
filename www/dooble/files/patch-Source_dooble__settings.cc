@@ -1,6 +1,6 @@
---- Source/dooble_settings.cc.orig	2026-08-21 03:55:17 UTC
+--- Source/dooble_settings.cc.orig	2026-12-25 16:26:42 UTC
 +++ Source/dooble_settings.cc
-@@ -2862,34 +2862,6 @@ void dooble_settings::show_qtwebengine_dictionaries_wa
+@@ -2888,34 +2888,6 @@ void dooble_settings::show_qtwebengine_dictionaries_wa
  
    auto const bytes(qEnvironmentVariable("QTWEBENGINE_DICTIONARIES_PATH"));
  
