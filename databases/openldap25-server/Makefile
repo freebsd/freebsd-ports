@@ -33,6 +33,9 @@ LICENSE_NAME=		OpenLDAP Public License
 LICENSE_FILE=		${WRKSRC}/LICENSE
 LICENSE_PERMS=		dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
+DEPRECATED=		Upstream EoL on 2027-01-15, migrate to OpenLDAP 2.6 (LTS) or newer
+EXPIRATION_DATE=	2027-01-15
+
 # :keepla because port uses lt_dlopen
 USES=			cpe gmake libtool:keepla localbase:ldflags ssl tar:tgz
 BUILD_DEPENDS+=		autoconf>0:devel/autoconf
