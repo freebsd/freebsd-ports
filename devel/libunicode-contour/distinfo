@@ -1,5 +1,9 @@
-TIMESTAMP = 1793856646
-SHA256 (libunicode-contour/0.9.5/UCD.zip) = 2066d1909b2ea93916ce092da1c0ee4808ea3ef8407c94b4f14f5b7eb263d28e
-SIZE (libunicode-contour/0.9.5/UCD.zip) = 9101877
-SHA256 (libunicode-contour/0.9.5/contour-terminal-libunicode-v0.9.5_GH0.tar.gz) = 7c619227c9866ee90c6443a7382df11306619a00c561a76b0a973882bc7b82e2
-SIZE (libunicode-contour/0.9.5/contour-terminal-libunicode-v0.9.5_GH0.tar.gz) = 168003
+TIMESTAMP = 1798360714
+SHA256 (libunicode-contour/0.10.0/UCD.zip) = 2066d1909b2ea93916ce092da1c0ee4808ea3ef8407c94b4f14f5b7eb263d28e
+SIZE (libunicode-contour/0.10.0/UCD.zip) = 9101877
+SHA256 (libunicode-contour/0.10.0/IdnaMappingTable.txt) = 87f05505dc026fdb2bff16132bdc68a8014675836882a9a2b1844540ad3be382
+SIZE (libunicode-contour/0.10.0/IdnaMappingTable.txt) = 787378
+SHA256 (libunicode-contour/0.10.0/IdnaTestV2.txt) = beb5d0be20e896189b03209a82fdc34f06351502bbd4b8e2523583fc2954d9cf
+SIZE (libunicode-contour/0.10.0/IdnaTestV2.txt) = 775973
+SHA256 (libunicode-contour/0.10.0/contour-terminal-libunicode-v0.10.0_GH0.tar.gz) = 4e464495bd399fda956c5649c92157ef3d4591fbd194b4499a000f1c02386c2f
+SIZE (libunicode-contour/0.10.0/contour-terminal-libunicode-v0.10.0_GH0.tar.gz) = 188394

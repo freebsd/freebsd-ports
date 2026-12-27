@@ -6,6 +6,7 @@ include/libunicode/convert.h
 include/libunicode/convert_simd_impl.h
 include/libunicode/emoji_segmenter.h
 include/libunicode/grapheme_segmenter.h
+include/libunicode/idna.h
 include/libunicode/intrinsics.h
 include/libunicode/multistage_table_generator.h
 include/libunicode/multistage_table_view.h

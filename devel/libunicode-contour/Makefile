@@ -1,10 +1,13 @@
 PORTNAME=	libunicode
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.9.5
+DISTVERSION=	0.10.0
 CATEGORIES=	devel
-MASTER_SITES=	https://www.unicode.org/Public/${UCD_VERSION}/ucd/
+MASTER_SITES=	https://www.unicode.org/Public/${UCD_VERSION}/ucd/:ucd \
+		https://www.unicode.org/Public/${UCD_VERSION}/idna/:idna
 PKGNAMESUFFIX=	-contour
-DISTFILES=	UCD.zip
+DISTFILES=	UCD.zip:ucd \
+		IdnaMappingTable.txt:idna \
+		IdnaTestV2.txt:idna
 DIST_SUBDIR=	${PORTNAME}${PKGNAMESUFFIX}/${DISTVERSION}
 EXTRACT_ONLY=	${DISTFILE_DEFAULT}
 
@@ -24,7 +27,8 @@ GH_ACCOUNT=	contour-terminal
 
 USE_LDCONFIG=	${PREFIX}/lib/contour
 
-CMAKE_ARGS=	-DLIBUNICODE_UCD_DIR:STRING=${UCD_DIR}
+CMAKE_ARGS=	-DLIBUNICODE_UCD_DIR:PATH=${UCD_DIR} \
+		-DLIBUNICODE_IDNA_DIR:PATH=${DISTDIR}/${DIST_SUBDIR}
 
 REINPLACE_ARGS=	-i ''
 
