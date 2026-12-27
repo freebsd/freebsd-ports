@@ -61,6 +61,7 @@
     SUBDIR += R-cran-dlmodeler
     SUBDIR += R-cran-doBy
     SUBDIR += R-cran-dplyr
+    SUBDIR += R-cran-duckplyr
     SUBDIR += R-cran-eRm
     SUBDIR += R-cran-energy
     SUBDIR += R-cran-epitools

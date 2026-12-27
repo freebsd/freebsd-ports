@@ -1,0 +1,3 @@
+A drop-in replacement for dplyr, powered by DuckDB for performance.
+Offers convenient utilities for working with in-memory and
+larger-than-memory data while retaining full dplyr compatibility.
