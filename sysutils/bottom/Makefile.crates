@@ -174,7 +174,7 @@ CARGO_CRATES=	aho-corasick-1.1.4 \
 		syn-2.0.118 \
 		syn-3.0.3 \
 		sysctl-0.7.1 \
-		sysinfo-0.40.4 \
+		sysinfo-0.40.5 \
 		tempfile-3.27.0 \
 		terminal-colorsaurus-1.0.3 \
 		terminal-trx-0.2.6 \
