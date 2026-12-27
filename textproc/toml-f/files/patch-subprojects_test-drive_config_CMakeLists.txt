@@ -1,0 +1,15 @@
+-- Remove compiler-specific GNU-A.B.C subdirectory from Fortran module installation path.
+-- This prevents pkg-plist breakage when the default GCC Fortran compiler is updated.
+-- See: https://github.com/fortran-lang/test-drive
+
+--- subprojects/test-drive/config/CMakeLists.txt.orig	2026-12-27 19:21:33 UTC
++++ subprojects/test-drive/config/CMakeLists.txt
+@@ -16,7 +16,7 @@ set(
+
+ set(
+   module-dir
+-  "${PROJECT_NAME}/${CMAKE_Fortran_COMPILER_ID}-${CMAKE_Fortran_COMPILER_VERSION}"
++  "${PROJECT_NAME}"
+ )
+ set(module-dir "${module-dir}" PARENT_SCOPE)
+

@@ -1,5 +1,5 @@
-include/test-drive/GNU-14.2.0/testdrive.mod
-include/test-drive/GNU-14.2.0/testdrive_version.mod
+include/test-drive/testdrive.mod
+include/test-drive/testdrive_version.mod
 include/toml-f/modules/tomlf.mod
 include/toml-f/modules/tomlf_all.mod
 include/toml-f/modules/tomlf_build.mod
