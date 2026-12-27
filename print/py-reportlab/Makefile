@@ -1,18 +1,22 @@
 PORTNAME=	reportlab
 DISTVERSION=	5.1.0
 CATEGORIES=	print python
-MASTER_SITES=	PYPI:python \
-	LOCAL/bofh/print/py-${PORTNAME}:pfbfer
+MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTFILES=	${DISTNAME}${EXTRACT_SUFX}:python \
-	${PFBFER}:pfbfer
-EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX}
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Library to create PDF documents using the Python language
 WWW=		https://www.reportlab.com/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause Bitstream-Vera GPL-2.0-or-later OFL-1.1 \
+		LicenseRef-Calligra
+LICENSE_COMB=	multi
+LICENSE_NAME_LicenseRef-Calligra=	Calligra Font License
+LICENSE_TEXT_LicenseRef-Calligra=	Copyright 1992 Peter Vanroose, 1999 S. Dachian. You may freely use, modify and/or distribute this file, as long as this copyright notice is retained
+LICENSE_FILE_BSD-3-Clause=	${WRKSRC}/LICENSE
+LICENSE_FILE_Bitstream-Vera=	${WRKSRC}/src/reportlab/fonts/bitstream-vera-license.txt
+LICENSE_FILE_GPL-2.0-or-later=	${WRKSRC}/src/reportlab/fonts/DarkGarden-copying-gpl.txt
+LICENSE_PERMS_LicenseRef-Calligra=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
@@ -20,9 +24,7 @@ RUN_DEPENDS=	${PY_PILLOW}
 
 USES=		cpe python
 USE_PYTHON=	autoplist pep517
-
-PFBFER_VERSION=	20180109
-PFBFER=		pfbfer-${PFBFER_VERSION}.zip
+PEP517_BUILD_CONFIG_SETTING=	--config-setting=--global-option=--no-download-t1-files
 
 MAKE_ENV=	PACKAGE_PATH="${REPORTLABDIR}"
 
@@ -39,11 +41,6 @@ CJK_DESC=	Adobe CMaps
 
 CJK_RUN_DEPENDS=	${LOCALBASE}/share/fonts/adobe-cmaps/ac15/cid2code.txt:print/adobe-cmaps
 FREETYPE_LIB_DEPENDS=	libfreetype.so:print/freetype2
-
-post-patch:
-	@${REINPLACE_CMD} -e 's|%%DISTDIR%%|${DISTDIR}|' \
-			  -e 's|%%PFBFER%%|${PFBFER}|' \
-				${WRKSRC}/setup.py
 
 post-patch-DOCS-on:
 .for f in genAll.py userguide/genuserguide.py
