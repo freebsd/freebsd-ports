@@ -1,5 +1,5 @@
 PORTNAME=	CLDR
-PORTVERSION=	48.2
+PORTVERSION=	49.1
 CATEGORIES=	textproc
 MASTER_SITES=	https://unicode.org/Public/cldr/${PORTVERSION}/:src	\
 		http://www.unicode.org/:lic
