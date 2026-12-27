@@ -1,3 +1,61 @@
+  <vuln vid="7d3d5d22-0241-11f2-a4d6-40b034429ecf">
+    <topic>p5-SQL-Abstract -- multiple vulnerabilities</topic>
+    <affects>
+<package>
+<name>p5-SQL-Abstract</name>
+<range><lt>2.000004</lt></range>
+</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>p5-SQL-Abstract project reports:</p>
+	<blockquote cite="https://metacpan.org/dist/SQL-Abstract/changes">
+	<ul>
+	  <li>SECURITY, CVE-2026-159183: a hashref as a
+	      column value in insert() or update() (and values(), the
+	      -insert / -update statements, and the elements of an ExtraClauses
+	      rowvalues row or of a row in insert's
+	      from => { -values => ... }) is one bind value. Before, its keys were
+	      operators: a decoded JSON object like
+	      { name => { "-literal" => [ "(SELECT ...)" ] } } gave
+	      UPDATE t SET name = (SELECT ...), and update() also expanded
+	      hashrefs with other keys ({ a => 1, b => 2 } gave
+	      name = ( a = ? AND b = ? )). { -value => $x } still binds $x, which
+	      is never expanded. Incompatible for code that used an expression
+	      there, like { col => { -ident => 'other' } } or
+	      { col => { -lower => $name } } in insert() or update(): write
+	      { col => \'other' } or { col => \[ 'LOWER(?)', $name ] }, or set the
+	      new hashref_expressions => 1. where() is unchanged: do not use
+	      decoded JSON there as a hashref. A row in from => { -values => ... }
+	      that is itself a hashref is still SQL: check rows from outside, or
+	      use rowvalues. Reported by Jorge Cordova Pelayo.</li>
+	  <li>SECURITY, CVE-2026-159183: the hash of
+	      update($table, \%set) is always a column map. Before,
+	      { -op => [ ",", ... ] } was used as the SET list, so
+	      { -op => [ ",", { -literal => [ "is_admin = 1" ] } ] } gave
+	      UPDATE t SET is_admin = 1. The statement form still takes such a
+	      list. An ExtraClauses rowvalues row that is a hashref dies:
+	      { -literal => [ "(SELECT ...)" ] } as a row went into the SQL text.
+	      hashref_expressions => 1 restores both old behaviours.</li>
+	  <li>SECURITY, CVE-2026-159183: an arrayref in an
+	      ExtraClauses rowvalues row, or in a row of insert's
+	      from => { -values => ... }, is one bind value. Before, it was read
+	      as a list of conditions: [ "is_admin = 1", 1 ] gave
+	      VALUES (is_admin = 1 = ?). array_datatypes => 0 restores that.</li>
+	</ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-159183</cvename>
+      <url>https://nvd.nist.gov/vuln/detail/cve-2026-159183</url>
+    </references>
+    <dates>
+      <discovery>2026-12-24</discovery>
+      <entry>2026-12-27</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="e2507816-0130-11f2-a655-0d9f5c33953f">
     <topic>libde265 -- multiple vulnerabilities</topic>
     <affects>
