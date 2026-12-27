@@ -1495,7 +1495,7 @@
     SUBDIR += yafic
     SUBDIR += yapet
     SUBDIR += yara
-    SUBDIR += yara+x
+    SUBDIR += yara-x
     SUBDIR += yersinia
     SUBDIR += ykclient
     SUBDIR += ykpers
