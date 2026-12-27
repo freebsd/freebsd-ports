@@ -12,6 +12,8 @@ LICENSE_COMB=	dual
 LICENSE_FILE_APACHE20=	${WRKSRC}/LICENSE-Apache
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE-MIT
 
+BROKEN_FreeBSD_14_aarch64=	fails to compile: Fatal Error: Cannot find an intrinsic module named 'ieee_arithmetic'
+
 USES=		cmake:testing fortran
 USE_LDCONFIG=	yes
 
