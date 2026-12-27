@@ -219,7 +219,6 @@ GN_ARGS+=	v8_disallow_js_in_api_interrupts_is_checked=false \
 		v8_enable_javascript_promise_hooks=true \
 		v8_enable_object_print=true \
 		v8_enable_pointer_compression=false \
-		v8_enable_wasm_simd256_revec=true \
 		v8_promise_internal_field_count=1 \
 		v8_use_siphash=true
 PLIST_SUB+=	BINARIES="@comment "
