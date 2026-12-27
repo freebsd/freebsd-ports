@@ -1,0 +1,4 @@
+#!/bin/sh
+
+exec "%%JAVA%%" -Dos.name=Linux ${JAVA_OPTS} \
+	-jar "%%JAVAJARDIR%%/burpsuite.jar" --disable-auto-update "$@"

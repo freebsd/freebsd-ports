@@ -63,6 +63,7 @@
     SUBDIR += bsmtrace
     SUBDIR += bsmtrace3
     SUBDIR += bumblebee
+    SUBDIR += burpsuite
     SUBDIR += bzrtp
     SUBDIR += c-siphash
     SUBDIR += ca_root_nss

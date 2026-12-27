@@ -1,0 +1,22 @@
+[
+{ type: install
+  message: <<EOM
+The browser bundled with Burp Suite is a Linux binary and works on amd64 only.
+It needs the libraries added by the BROWSER option of the port and the Linux
+binary compatibility layer:
+
+	# sysrc linux_enable=YES
+	# service linux start
+
+The layer has to be active before the libraries are installed.
+
+The browser sandbox does not work on FreeBSD. Allow Burp's browser to run
+without a sandbox in Settings > Tools > Burp's browser, and keep in mind that
+hostile websites are less contained that way.
+
+To use any other browser, start Burp, set the HTTP and HTTPS proxy of the
+browser to 127.0.0.1:8080, then open http://burpsuite/ and import the CA
+certificate.
+EOM
+}
+]

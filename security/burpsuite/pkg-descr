@@ -1,0 +1,7 @@
+Burp Suite is a toolkit for testing the security of web applications. At its
+core is an intercepting proxy that records HTTP, HTTPS and WebSocket traffic
+and lets you change it on the way. Repeater, Intruder, Decoder, Comparer and
+Sequencer work on the recorded requests.
+
+The Community Edition is free of charge. The same program becomes the
+Professional edition once a license key is entered.
