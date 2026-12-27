@@ -1,6 +1,6 @@
 PORTNAME=	vandelay
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.0.3
+DISTVERSION=	2.0.4
 CATEGORIES=	mail
 
 MAINTAINER=	jsi@jules.de
@@ -13,6 +13,8 @@ LICENSE_NAME_LicenseRef-SEL=	Stalwart Enterprise License 3.0
 LICENSE_FILE_AGPL-3.0-only=	${WRKSRC}/LICENSES/AGPL-3.0-only.txt
 LICENSE_FILE_LicenseRef-SEL=	${WRKSRC}/LICENSES/LicenseRef-SEL.txt
 LICENSE_PERMS_LicenseRef-SEL=	none
+
+LIB_DEPENDS=	libzstd.so:archivers/zstd
 
 USES=		cargo pkgconfig sqlite
 USE_GITHUB=	yes
