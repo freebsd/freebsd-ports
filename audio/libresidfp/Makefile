@@ -1,5 +1,5 @@
 PORTNAME=	libresidfp
-DISTVERSION=	1.3.0
+DISTVERSION=	1.3.1
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/libsidplayfp/${PORTNAME}/releases/download/v${DISTVERSION}/
 
