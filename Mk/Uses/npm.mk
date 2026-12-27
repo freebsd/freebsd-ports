@@ -358,7 +358,8 @@ npm-archive-node-modules:
 		output_db=$${tmpdir}/index.db; \
 		output_db_dump=$${storedir}/index_dump.sql; \
 		${MKDIR} $${tmpdir}; \
-		cd $${tmpdir} && ${SETENV} ${MAKE_ENV} ${NPM_CMDNAME} add --ignore-scripts --silent msgpackr; \
+		cd $${tmpdir} && ${SETENV} ${MAKE_ENV} pnpm_config_store_dir=$${tmpdir}/store \
+			${NPM_CMDNAME} add --ignore-scripts --silent --store-dir $${tmpdir}/store msgpackr; \
 		sqlite3 $${input_db} \
 			"SELECT writefile('$${tmpdir}/' || row_number() OVER (ORDER BY key ASC) || '.msgpack', data) FROM package_index;" > /dev/null; \
 		sqlite3 $${input_db} \
