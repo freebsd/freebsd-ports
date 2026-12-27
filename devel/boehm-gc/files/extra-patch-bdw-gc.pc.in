@@ -1,0 +1,9 @@
+--- bdw-gc.pc.in.orig	2026-02-05 17:12:20 UTC
++++ bdw-gc.pc.in
+@@ -6,5 +6,5 @@ Version: @PACKAGE_VERSION@
+ Name: Boehm-Demers-Weiser Conservative Garbage Collector
+ Description: A garbage collector for C and C++
+ Version: @PACKAGE_VERSION@
+-Libs: -L${libdir} @ATOMIC_OPS_LIBS@ -lgc @THREADDLLIBS@
++Libs: -L${libdir} @ATOMIC_OPS_LIBS@ -lgc-threaded @THREADDLLIBS@
+ Cflags: -I${includedir}

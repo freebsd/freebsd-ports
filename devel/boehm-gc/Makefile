@@ -1,15 +1,12 @@
 PORTNAME=	gc
 DISTVERSION=	8.2.10
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	devel
 MASTER_SITES=	https://www.hboehm.info/gc/gc_source/ \
 		https://github.com/bdwgc/bdwgc/releases/download/v${PORTVERSION}/
 PKGNAMEPREFIX=	boehm-
-.ifdef GC_VARIANT
-PKGNAMESUFFIX=	-${GC_VARIANT}
-.endif
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	mce@FreeBSD.org
 COMMENT=	Garbage collection and memory leak detection for C and C++
 WWW=		https://www.hboehm.info/gc/
 
@@ -26,100 +23,62 @@ CPE_PRODUCT=	bdwgc
 USE_LDCONFIG=	yes
 
 GNU_CONFIGURE=	yes
-GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 # NOTE: do not --disable-static, static is useful for e.g. lang/crystal
-CONFIGURE_ARGS=	--enable-cplusplus \
+CONFIGURE_ARGS=	--disable-redirect-malloc \
+		--enable-cplusplus \
 		--enable-mmap \
 		--enable-static
 
 MAKE_JOBS_UNSAFE=	yes
-INSTALL_TARGET=	install-strip
 TEST_TARGET=	check
 
-WRKSRC=		${WRKDIR}/${DISTNAME:C/[a-z]$//}
-
 OPTIONS_DEFINE=	DEBUG
-
-.ifdef GC_VARIANT
-INSTALL_TARGET=		install-exec install-pkgconfigDATA
-CORDLIBS=		cord
-GCCPPLIBS=		gccpp
-GCLIBS=			gc
-GCTBALIBS=		gctba
-PLIST=			${NONEXISTENT}
-PLIST_FILES=		${CORDLIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.a,} \
-			${CORDLIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.so,} \
-			${CORDLIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.so.1,} \
-			${CORDLIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.so.1.5.1,} \
-			${GCCPPLIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.a,} \
-			${GCCPPLIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.so,} \
-			${GCCPPLIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.so.1,} \
-			${GCCPPLIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.so.1.5.0,} \
-			${GCLIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.a,} \
-			${GCLIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.so,} \
-			${GCLIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.so.1,} \
-			${GCLIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.so.1.5.5,} \
-			${GCTBALIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.a,} \
-			${GCTBALIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.so,} \
-			${GCTBALIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.so.1,} \
-			${GCTBALIBS:S,^,lib/lib,:S,$,-${GC_VARIANT}.so.1.5.0,} \
-			libdata/pkgconfig/bdw-gc-${GC_VARIANT}.pc
-RUN_DEPENDS+=		${LOCALBASE}/include/gc/gc.h:devel/boehm-gc
-. if ${GC_VARIANT} == "threaded"
-CONFIGURE_ARGS+=	--disable-redirect-malloc \
-			--enable-threads=posix
-OPTIONS_DEFINE+=	PARALLEL_MARK
-PARALLEL_MARK_DESC=	Parallel-thread marking (faster for SMP)
-USES+=			compiler:c11
-PLIST_FILES+=		include/gc/gc_pthread_redirects.h
-. endif
-.else
-CONFIGURE_ARGS+=	--disable-redirect-malloc \
-			--disable-threads
-OPTIONS_DEFINE+=	DOCS
-PORTDOCS=		*
-.endif
-
 DEBUG_CONFIGURE_WITH=	--enable-gc-debug
 
-.if defined(GC_VARIANT) && ${GC_VARIANT} == "threaded"
+.ifndef GC_VARIANT
+CONFIGURE_ARGS+=	--disable-threads
+INSTALL_TARGET=		install-strip
+OPTIONS_DEFINE+=	DOCS
+DOCS_EXTRA_PATCHES=	${PATCHDIR}/extra-patch-doc_gc.man
+PORTDOCS=		*
+
+post-patch-DOCS-on:
+	@${REINPLACE_CMD} -e "s,%%PREFIX%%,${PREFIX},g" ${WRKSRC}/doc/gc.man
+
+post-install-DOCS-on:
+	@${MKDIR} ${STAGEDIR}${DOCSDIR}
+	(cd ${WRKSRC}/doc && ${COPYTREE_SHARE} . ${STAGEDIR}${DOCSDIR} \
+		"! -name gc.man.bak -and ! -name gc.man.orig")
+.else
+PKGNAMESUFFIX=	-${GC_VARIANT}
+RUN_DEPENDS+=		${LOCALBASE}/include/gc/gc.h:devel/boehm-gc
+USES+=			compiler:c11
+CONFIGURE_ARGS+=	--enable-threads=posix
+INSTALL_TARGET=		install-exec install-pkgconfigDATA
+EXTRA_PATCHES=		${PATCHDIR}/extra-patch-bdw-gc.pc.in
+PLIST=			${MASTERDIR}/pkg-plist.threaded
+OPTIONS_DEFINE+=	PARALLEL_MARK
+PARALLEL_MARK_DESC=	Parallel-thread marking (faster for SMP)
 PARALLEL_MARK_CONFIGURE_WITH=	--enable-parallel-mark
-.endif
 
-.ifdef GC_VARIANT
 post-patch:
 	@${REINPLACE_CMD} -e \
-		's,libcord\.la,libcord-${GC_VARIANT}.la,g ; \
-		s,libgc\.la,libgc-${GC_VARIANT}.la,g ; \
-		s,libgccpp\.la,libgccpp-${GC_VARIANT}.la,g ; \
-		s,libgctba\.la,libgctba-${GC_VARIANT}.la,g' ${WRKSRC}/Makefile.in
-	@${REINPLACE_CMD} -e \
-		's,-lgc,-lgc-${GC_VARIANT},' ${WRKSRC}/bdw-gc.pc.in
-
-post-install:
-	${MV} ${STAGEDIR}${PREFIX}/libdata/pkgconfig/bdw-gc.pc \
-		${STAGEDIR}${PREFIX}/libdata/pkgconfig/bdw-gc-${GC_VARIANT}.pc
-. if ${GC_VARIANT} == "threaded"
-	${MKDIR} ${STAGEDIR}${PREFIX}/include/gc
-	${INSTALL_DATA} ${WRKSRC}/include/gc_pthread_redirects.h \
-		${STAGEDIR}${PREFIX}/include/gc
-. endif
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libcord-${GC_VARIANT}.so.1.5.1
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libgc-${GC_VARIANT}.so.1.5.5
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libgccpp-${GC_VARIANT}.so.1.5.0
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libgctba-${GC_VARIANT}.so.1.5.0
-
-.else # ! GC_VARIANT
-post-patch:
-	@${REINPLACE_CMD} -e "s|%%PREFIX%%|${PREFIX}|g" ${WRKSRC}/doc/gc.man
-	@${REINPLACE_CMD} \
-		-e "s|(datadir)/@PACKAGE@|(datadir)/doc/@PACKAGE@|" \
+		's,libcord\.la,libcord-threaded.la,g ; \
+		s,libgc\.la,libgc-threaded.la,g ; \
+		s,libgccpp\.la,libgccpp-threaded.la,g ; \
+		s,libgctba\.la,libgctba-threaded.la,g' \
 		${WRKSRC}/Makefile.in
 
 post-install:
-	@${MKDIR} ${STAGEDIR}${DOCSDIR}
-	(cd ${WRKSRC}/doc && ${COPYTREE_SHARE} . ${STAGEDIR}${DOCSDIR})
-
+	@${MKDIR} ${STAGEDIR}${PREFIX}/include/gc
+	${INSTALL_DATA} ${WRKSRC}/include/gc_pthread_redirects.h \
+		${STAGEDIR}${PREFIX}/include/gc
+	${MV} ${STAGEDIR}${PREFIX}/libdata/pkgconfig/bdw-gc.pc \
+		${STAGEDIR}${PREFIX}/libdata/pkgconfig/bdw-gc-threaded.pc
+	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libcord-threaded.so.1.5.1 \
+		${STAGEDIR}${PREFIX}/lib/libgc-threaded.so.1.5.5 \
+		${STAGEDIR}${PREFIX}/lib/libgccpp-threaded.so.1.5.0 \
+		${STAGEDIR}${PREFIX}/lib/libgctba-threaded.so.1.5.0
 .endif
 
 .include <bsd.port.mk>
