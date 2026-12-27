@@ -1,5 +1,5 @@
 PORTNAME=	pytube
-DISTVERSION=	16.2.1
+DISTVERSION=	17.1.0
 PORTREVISION=	0
 CATEGORIES=	multimedia python
 MASTER_SITES=	PYPI
@@ -19,6 +19,12 @@ USES=		python
 USE_PYTHON=	autoplist pep517
 
 NO_ARCH=	yes
+
+OPTIONS_DEFINE=		JS
+OPTIONS_DEFAULT=	JS
+
+JS_DESC=	Deciphers signatures and n values with a JavaScript runtime
+JS_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}yt-dlp-ejs>=0.8.0:www/py-yt-dlp-ejs@${PY_FLAVOR}
 
 post-patch:
 	@${REINPLACE_CMD} -E \
