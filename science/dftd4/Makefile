@@ -11,6 +11,8 @@ WWW=		https://dftd4.readthedocs.io/en/latest/ \
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/COPYING
 
+BROKEN_FreeBSD_14_aarch64=	fails to compile: Fatal Error: Cannot find an intrinsic module named 'ieee_arithmetic'
+
 BUILD_DEPENDS=	mstore>0:science/mstore
 LIB_DEPENDS=	libmctc-lib.so:science/mctc-lib \
 		libmulticharge.so:science/multicharge \
