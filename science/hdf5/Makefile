@@ -1,10 +1,10 @@
 PORTNAME=	hdf5
-PORTVERSION=	1.12.2
-PORTREVISION=	2
+PORTVERSION=	1.12.3
+PORTREVISION=	0
 PORTEPOCH=	1
 CATEGORIES=	science archivers graphics
-MASTER_SITES=	https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-${PORTVERSION:R}/hdf5-${PORTVERSION}/src/
-DISTNAME=	CMake-hdf5-${PORTVERSION}
+MASTER_SITES=	https://github.com/HDFGroup/hdf5/releases/download/hdf5-${PORTVERSION:S/./_/g}/
+DISTNAME=	hdf5-${PORTVERSION:S/./_/g}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Hierarchical Data Format library (from NCSA) (latest)
