@@ -1,6 +1,6 @@
-TIMESTAMP = 1797843681
-SHA256 (schachmat-wego-3.0.1_GH0.tar.gz) = 5ee182f9a821f148a9e810c442bfe6f082276dc65e48782eb1d8e74c0f6ab234
-SIZE (schachmat-wego-3.0.1_GH0.tar.gz) = 212914
+TIMESTAMP = 1798399648
+SHA256 (schachmat-wego-3.1_GH0.tar.gz) = 7924bcb03e330e02dbbd0275ff263e43582842e8d0bfd6a863235810e9fa19b6
+SIZE (schachmat-wego-3.1_GH0.tar.gz) = 215966
 SHA256 (mattn-go-colorable-v0.1.16_GH0.tar.gz) = 925c0fa76e7907992b8cdc83cbf8af0f0a91d7d61b9bb93a0b4cdbc4659b2312
 SIZE (mattn-go-colorable-v0.1.16_GH0.tar.gz) = 15249
 SHA256 (mattn-go-runewidth-v0.0.33_GH0.tar.gz) = 26c05ffbdd5aa1b1b4900090413bdad469da3e0eddbcb8eecb9553d1a0cd16e3

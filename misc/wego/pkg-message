@@ -1,0 +1,18 @@
+[
+{ type: upgrade
+  maximum_version: "3.1"
+  message: <<EOM
+Since 3.1 the yrno and smhi backends show the days and the times of
+day of a forecast in the local time of the place, not in UTC.
+
+For a location given as latitude,longitude they ask
+api.open-meteo.com for the time zone of the place. The coordinates
+are rounded to about 10 km and the answer is cached for 30 days. Set
+timezone-lookup=false in wegorc to skip that request and use the
+system time zone.
+
+The default backend is now openmeteo, which needs no API key. An
+existing wegorc keeps the backend that is set in it.
+EOM
+}
+]

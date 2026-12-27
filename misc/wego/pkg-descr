@@ -2,9 +2,9 @@ wego is a weather client for the terminal.
 
 Features:
 * show forecast for 1 to 7 days
-* multiple backends: `owm` (OpenWeatherMap), `weatherapi`, `openmeteo`,
-  `yrno`, `smhi`, `caiyun`, `wwo` (WorldWeatherOnline), `pirateweather`,
-  `weatherxu`, and `json`
+* multiple backends: `openmeteo` (the default, needs no API key), `owm`
+  (OpenWeatherMap), `weatherapi`, `yrno`, `smhi`, `caiyun`, `wwo`
+  (WorldWeatherOnline), `pirateweather`, `weatherxu`, and `json`
 * multiple frontends: `aat` (ASCII art table), `emoji`, `md` (Markdown), `json`
 * displayed info:
   * temperature range ([felt](https://en.wikipedia.org/wiki/Wind_chill)
