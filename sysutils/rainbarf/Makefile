@@ -1,11 +1,11 @@
 PORTNAME=	rainbarf
-DISTVERSION=	1.5
+DISTVERSION=	1.6
 CATEGORIES=	sysutils perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:SYP
 DISTNAME=	App-${PORTNAME}-${PORTVERSION}
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	laxul@pm.me
 COMMENT=	CPU/RAM/battery stats chart bar for tmux (and GNU screen)
 WWW=		https://github.com/creaktive/rainbarf
 
