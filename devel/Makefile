@@ -855,6 +855,7 @@
     SUBDIR += gflags
     SUBDIR += gfold
     SUBDIR += gh
+    SUBDIR += gh-dash
     SUBDIR += ghgrab
     SUBDIR += ghidra
     SUBDIR += ghostie

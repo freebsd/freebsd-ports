@@ -1,0 +1,6 @@
+gh-dash is a terminal dashboard for GitHub.  It shows pull requests and
+issues in sections that are defined by search filters, and lets you view
+diffs, comment, check out, merge and update without leaving the terminal.
+
+Sections, keyboard shortcuts and custom actions are set in a YAML file,
+globally or per repository.  It uses the login of the gh command line tool.
