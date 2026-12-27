@@ -1,0 +1,7 @@
+Maltego is a graphical tool for link analysis and data mining. It collects
+information about domains, networks, people and organisations from many
+sources and draws the connections between them as an interactive graph.
+
+Queries are run by so-called transforms, which can be installed from the
+Transform Hub inside the application or written locally. A Maltego account
+is needed to activate the program.

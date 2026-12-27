@@ -1,0 +1,11 @@
+#!/bin/sh
+
+JAVA_HOME="${JAVA_HOME:-%%JAVA_HOME%%}"
+PATH="${JAVA_HOME}/bin:${PATH}"
+export JAVA_HOME PATH
+
+# Maltego only knows the look and feel of Linux, macOS and Windows.  JNA would
+# then pick its Linux library as well, so point it back to the FreeBSD one.
+# The splash screen hides the master password dialog on the first start.
+exec "%%DATADIR%%/bin/maltego" --nosplash -J-Dos.name=Linux \
+	-J-Djna.prefix=freebsd-x86-64 "$@"
