@@ -1,13 +1,15 @@
 PORTNAME=	power9-functional-sim
 PORTVERSION=	1.1
-PORTREVISION=	1
-DISTVERSIONSUFFIX=	-0.el7
+DISTVERSIONSUFFIX=	-0.f22
+PORTREVISION=	2
 CATEGORIES=	emulators linux
-MASTER_SITES=	http://public.dhe.ibm.com/software/server/powerfuncsim/p9/packages/v1.1-0/
+MASTER_SITES=	https://public.dhe.ibm.com/software/server/powerfuncsim/p9/packages/v1.1-0/
+DISTFILES_amd64=	systemsim-p9-${DISTVERSIONFULL}${EXTRACT_SUFX_amd64}
+SRC_DISTFILES=
 
 MAINTAINER=	kbowling@FreeBSD.org
-COMMENT=	IBM POWER9 Functional Simulator (mambo) (CentOS ${LINUX_DIST_VER})
-WWW=		https://www14.software.ibm.com/support/customercare/sas/f/pwrfs/pwr9/home.html
+COMMENT=	IBM POWER9 Functional Simulator (mambo) (Rocky Linux ${LINUX_DIST_VER})
+WWW=		https://www.ibm.com/support/pages/ibm-power9-functional-simulator-overview
 
 LICENSE=	IBMFUNCTIONALSIM
 LICENSE_NAME=	IBM Functional Simulator License
@@ -16,15 +18,14 @@ LICENSE_PERMS=	dist-mirror pkg-mirror auto-accept
 
 ONLY_FOR_ARCHS=	amd64
 
-USES=		linux:c7 perl5 shebangfix
+RUN_DEPENDS=	bash:shells/bash
+
+USES=		linux:rl9 perl5 shebangfix
 SHEBANG_FILES=	opt/ibm/systemsim-p9/bin/systemsim
 SHEBANG_GLOB=	*.sh *.pl
 USE_LDCONFIG=	yes
-USE_LINUX=	tcl85
+USE_LINUX=	tcl86
 USE_LINUX_RPM=	nolib
 USE_PERL5=	run
-
-BIN_DISTNAMES=	systemsim-p9-${DISTVERSION}${DISTVERSIONSUFFIX}
-SRC_DISTFILES=
 
 .include <bsd.port.mk>

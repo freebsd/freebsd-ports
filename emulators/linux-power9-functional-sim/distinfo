@@ -1,3 +1,3 @@
-TIMESTAMP = 1539381111
-SHA256 (centos/systemsim-p9-1.1-0.el7.x86_64.rpm) = f2347fd11cb9b966bd1f0f005a34bc2a90d645320319c7e15cae3b22ce763c52
-SIZE (centos/systemsim-p9-1.1-0.el7.x86_64.rpm) = 3787648
+TIMESTAMP = 1798369528
+SHA256 (rocky/systemsim-p9-1.1-0.f22.x86_64.rpm) = dc4b15fb06e0801dba239921e54051c367cc6bc611fcc70343c56b265af1259f
+SIZE (rocky/systemsim-p9-1.1-0.f22.x86_64.rpm) = 3784028
