@@ -1,5 +1,5 @@
-TIMESTAMP = 1786503127
-SHA256 (tzdata2026cgtz/tzdata2026cgtz.tar.gz) = cca2ceab07bb05f4a9750c5836bd73c9810bdf345ae732677a34d30b8b4b2819
-SIZE (tzdata2026cgtz/tzdata2026cgtz.tar.gz) = 475229
-SHA256 (tzdata2026cgtz/zone1970.tab) = 77b5e45415fa684fcc42de3421a6b0f15cc9b2c137f258083850346e8f76eea8
-SIZE (tzdata2026cgtz/zone1970.tab) = 17596
+TIMESTAMP = 1798335372
+SHA256 (tzdata2026fgtz/tzdata2026fgtz.tar.gz) = 0052caea1bed21388829504a190ad579e7b0e04435d56a9201bdd71bc5085ae7
+SIZE (tzdata2026fgtz/tzdata2026fgtz.tar.gz) = 482874
+SHA256 (tzdata2026fgtz/zone1970.tab) = 5f23781702bf51408ff1581daa109ab3b9257fb433b1554e579d92172892c0cf
+SIZE (tzdata2026fgtz/zone1970.tab) = 17592
