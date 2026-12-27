@@ -1,6 +1,6 @@
 PORTNAME=	opencircuitx
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.1.0
+DISTVERSION=	1.1.1
 CATEGORIES=	devel
 
 MAINTAINER=	freebsd@sysctl.cz
@@ -16,7 +16,6 @@ LIB_DEPENDS=	libwx_baseu-3.2.so:x11-toolkits/wxgtk32 \
 		libwx_gtk3u_core-3.2.so:x11-toolkits/wxgtk32 \
 		libwx_gtk3u_stc-3.2.so:x11-toolkits/wxgtk32 \
 		libcurl.so:ftp/curl
-
 RUN_DEPENDS=	ghdl>0:cad/ghdl \
 		iverilog>0:cad/iverilog \
 		nextpnr>0:devel/nextpnr \
