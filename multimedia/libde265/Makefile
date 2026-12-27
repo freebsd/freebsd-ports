@@ -1,6 +1,5 @@
 PORTNAME=	libde265
-DISTVERSION=	1.1.1
-PORTREVISION=	1
+DISTVERSION=	1.1.3
 CATEGORIES=	multimedia
 MASTER_SITES=	https://github.com/strukturag/${PORTNAME}/releases/download/v${DISTVERSION}/
 
