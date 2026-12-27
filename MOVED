@@ -6016,3 +6016,4 @@ lang/halide||2026-12-25|Has expired: Depends on deprecated devel/llvm17
 devel/llvm13||2026-12-25|Has expired: Sole dependency is deprecated
 devel/llvm16||2026-12-25|Has expired: Dependencies removed or deprecated
 devel/llvm15||2026-12-25|Has expired: Dependencies removed or deprecated
+science/hdf5-21|science/hdf5-23|2026-12-24|Upgrade from 2.1.1 to 2.3.1
