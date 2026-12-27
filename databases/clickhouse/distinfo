@@ -1,6 +1,6 @@
-TIMESTAMP = 1798125898
-SHA256 (clickhouse/ClickHouse-ClickHouse-v26.8.22.13-lts_GH0.tar.gz) = fee669a81cd9dffba43aedc1ea71896dd43d7921c2d1c276145199489d0c32ce
-SIZE (clickhouse/ClickHouse-ClickHouse-v26.8.22.13-lts_GH0.tar.gz) = 349806719
+TIMESTAMP = 1798368558
+SHA256 (clickhouse/ClickHouse-ClickHouse-v26.8.23.6-lts_GH0.tar.gz) = f0eadfd9f6c5bad894f7dda2b8f4aaec276ba3338101eae7a0d969226112fbc7
+SIZE (clickhouse/ClickHouse-ClickHouse-v26.8.23.6-lts_GH0.tar.gz) = 349820825
 SHA256 (clickhouse/ClickHouse-AMQP-CPP-4fccd7f8_GH0.tar.gz) = fbde4b1d0740cc108c8f9399b7380f4e119209d7d92fdfbbc065feba90c18b9a
 SIZE (clickhouse/ClickHouse-AMQP-CPP-4fccd7f8_GH0.tar.gz) = 162040
 SHA256 (clickhouse/Maratyszcza-FP16-0a92994d_GH0.tar.gz) = 72c55523880227b72fc97cee52d0082f44ec8d57d09a385cd6db22cfcb4a1d15
