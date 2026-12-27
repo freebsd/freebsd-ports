@@ -14,6 +14,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 .if !exists(/usr/include/omp.h)
 BROKEN=		requires OpenMP support that is missing on this architecture
 .endif
+BROKEN_FreeBSD_14_aarch64=	fails to compile: Fatal Error: Cannot find an intrinsic module named 'ieee_arithmetic'
 
 BUILD_DEPENDS=	${LOCALBASE}/include/boost/tokenizer.hpp:devel/boost-libs \
 		octave:math/octave
