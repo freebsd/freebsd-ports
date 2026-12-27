@@ -1,9 +1,9 @@
 PORTNAME=	kcov
 DISTVERSIONPREFIX=	v
-DISTVERSION=	43
+DISTVERSION=	44
 CATEGORIES=	devel
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	laxul@pm.me
 COMMENT=	Coverage checker for ELF, Bash, and Python programs
 WWW=		https://simonkagstrom.github.io/kcov/index.html
 
@@ -19,7 +19,7 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libdw.so:devel/elfutils \
 		libelf.so:devel/elfutils
 
-USES=		cmake shebangfix python:build gettext-runtime
+USES=		cmake shebangfix python:build
 
 # Remove -DPORTVERSION (and associated patch) when basing the port on an
 # official release
@@ -33,8 +33,13 @@ GH_ACCOUNT=	SimonKagstrom
 PLIST_FILES=	bin/kcov \
 		share/man/man1/kcov.1.gz
 
-OPTIONS_DEFINE=	DOCS
-PORTDOCS=	COPYING.externals \
+OPTIONS_DEFINE=	DOCS NLS
+OPTIONS_SUB=	yes
+
+NLS_USES=		gettext-runtime
+NLS_CONFIGURE_ENABLE=	nls
+
+PORTDOCS=	COPYING.spdx \
 		ChangeLog
 
 post-stage:
