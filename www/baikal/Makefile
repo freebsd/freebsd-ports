@@ -1,5 +1,5 @@
 PORTNAME=	baikal
-PORTVERSION=	0.13.0
+PORTVERSION=	0.13.1
 PORTREVISION=	0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/fruux/Baikal/releases/download/${PORTVERSION}/
