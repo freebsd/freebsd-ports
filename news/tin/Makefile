@@ -1,5 +1,5 @@
 PORTNAME=	tin
-DISTVERSION=	2.6.6
+DISTVERSION=	2.6.7
 CATEGORIES=	news
 MASTER_SITES=	https://ftp.icm.edu.pl/pub/unix/news/tin/v${DISTVERSION:R}/ \
 		ftp://ftp.tin.org/pub/news/clients/tin/v${DISTVERSION:R}/
