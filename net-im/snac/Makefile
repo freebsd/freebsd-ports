@@ -1,5 +1,5 @@
 PORTNAME=	snac
-DISTVERSION=	2.97
+DISTVERSION=	2.98
 CATEGORIES=	net-im www
 
 MAINTAINER=	matthew@matthewphillips.info
