@@ -1,6 +1,6 @@
 PORTNAME=	libomemo
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.8.1
+DISTVERSION=	0.8.2
 CATEGORIES=	security
 
 MAINTAINER=	michael.a.oshin@panafricanssi.org
