@@ -1,4 +1,4 @@
-TIMESTAMP = 1795017967
+TIMESTAMP = 1797031259
 SHA256 (zig/630d99ed60fe61ccabe721f1af60881f8b2adde3.tar.gz) = 0405d59ed5894cb549bc26ea484fa27c48df34d703b25a3cb878a50c299b2609
 SIZE (zig/630d99ed60fe61ccabe721f1af60881f8b2adde3.tar.gz) = 952588
 SHA256 (zig/aro-d0c8c4d9c55daa7ef6e40cf0f630a5b5e900989b.tar.gz) = cbe70387fdec7ba9bdaea4c28f1ea4a09a771eec03fd8165bff1f9ae9f604daa
@@ -87,5 +87,5 @@ SHA256 (zig/zigimg-734fa919fb15b7917d4eb124f53600348f4ffa30.tar.gz) = 3edf278f2a
 SIZE (zig/zigimg-734fa919fb15b7917d4eb124f53600348f4ffa30.tar.gz) = 227677
 SHA256 (zig/zlib-1220fed0c74e1019b3ee29edae2051788b080cd96e90d56836eea857b0b966742efb.tar.gz) = 17e88863f3600672ab49182f217281b6fc4d3c762bde361935e436a95214d05c
 SIZE (zig/zlib-1220fed0c74e1019b3ee29edae2051788b080cd96e90d56836eea857b0b966742efb.tar.gz) = 1572744
-SHA256 (zig/neurosnap-zmx-v1.0.1_GH0.tar.gz) = ece4f581e013fe2985a0868682f6d9806c843e49886563d4436bbd4715876f1e
-SIZE (zig/neurosnap-zmx-v1.0.1_GH0.tar.gz) = 1237494
+SHA256 (zig/neurosnap-zmx-v1.0.2_GH0.tar.gz) = a03f507e992dcc6cc32da2a62a1b37b3fb76695e1924a5009e8b20c9e74fc889
+SIZE (zig/neurosnap-zmx-v1.0.2_GH0.tar.gz) = 1240567
