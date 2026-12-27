@@ -3,7 +3,7 @@ DISTVERSION=	0.22.1
 PORTREVISION=	1
 CATEGORIES=	mail
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	uzsolt@FreeBSD.org
 COMMENT=	Email client for your terminal
 WWW=		https://aerc-mail.org/
 
@@ -12,7 +12,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	scdoc:textproc/scdoc
 
-USES=		desktop-file-utils gmake go:modules python shebangfix
+USES=		desktop-file-utils gmake go:modules,no_targets python shebangfix
 
 USE_GITHUB=	nodefault
 
@@ -64,9 +64,9 @@ MAKEFILE=	GNUmakefile
 MAKE_ARGS=	GO_BUILDFLAGS="${GO_BUILDFLAGS}" \
 		VERSION="${DISTVERSION}"
 MAKE_ENV=	${GO_ENV} \
+		BUILD_OPTS="${GO_BUILDFLAGS}" \
 		CC="${CC}" \
 		CFLAGS="${CFLAGS}" \
-		BUILD_OPTS="${GO_BUILDFLAGS}" \
 		GO_EXTRA_LDFLAGS="-s"
 
 OPTIONS_DEFINE=		HTML_FILTER NOTMUCH
@@ -94,14 +94,6 @@ post-extract:
 	@${MKDIR} ${WRKSRC}/${subdir:H}
 	@${MV} ${WRKDIR}/${project}-${tag} ${WRKSRC}/${subdir}
 .endfor
-
-do-build:
-	(cd ${WRKSRC} && ${DO_MAKE_BUILD} ${ALL_TARGET})
-
-do-install:
-	${REINPLACE_CMD} 's,PREFIX ?=.*,PREFIX= ${STAGEDIR}${PREFIX},' \
-	    ${WRKSRC}/${MAKEFILE}
-	(cd ${WRKSRC} && ${DO_MAKE_BUILD} ${INSTALL_TARGET})
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}/${PREFIX}/bin/${PORTNAME}
