@@ -1,5 +1,5 @@
 PORTNAME=	resque-scheduler
-PORTVERSION=	5.1.1
+PORTVERSION=	5.2.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
