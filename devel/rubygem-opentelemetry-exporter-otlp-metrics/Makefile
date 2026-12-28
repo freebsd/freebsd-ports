@@ -1,5 +1,5 @@
 PORTNAME=	opentelemetry-exporter-otlp-metrics
-PORTVERSION=	0.15.1
+PORTVERSION=	0.15.2
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
