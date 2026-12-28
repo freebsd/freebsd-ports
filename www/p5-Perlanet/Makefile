@@ -1,5 +1,5 @@
 PORTNAME=	Perlanet
-PORTVERSION=	3.3.5
+PORTVERSION=	3.4.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	www perl5
 MASTER_SITES=	CPAN
@@ -25,6 +25,7 @@ BUILD_RUN_DEPENDS=	p5-CHI>=0:devel/p5-CHI \
 			p5-Template-Toolkit>=0:www/p5-Template-Toolkit \
 			p5-URI>=0:net/p5-URI \
 			p5-XML-Feed>=0.22:textproc/p5-XML-Feed \
+			p5-XML-LibXML>=0:textproc/p5-XML-LibXML \
 			p5-YAML>=0:textproc/p5-YAML
 TEST_DEPENDS=		p5-LWP-Protocol-https>=0:www/p5-LWP-Protocol-https \
 			p5-Test-Pod-Coverage>=0:devel/p5-Test-Pod-Coverage \
