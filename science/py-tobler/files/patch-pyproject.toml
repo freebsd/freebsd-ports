@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2026-11-19 04:18:55 UTC
+--- pyproject.toml.orig	2026-12-22 20:12:18 UTC
 +++ pyproject.toml
 @@ -1,5 +1,5 @@
  [build-system]
@@ -17,7 +17,16 @@
  description = "Tobler is a Python library for areal interpolation."
  keywords = [
      "dasymetric mapping, spatial analysis, interpolation, change of support"
-@@ -126,4 +125,4 @@ filterwarnings = [
+@@ -33,7 +32,7 @@ classifiers = [
+     "Programming Language :: Python :: 3",
+     "Topic :: Scientific/Engineering :: GIS"
+ ]
+-requires-python = ">=3.13"
++requires-python = ">=3.12"
+ dependencies = [
+     "geopandas >=1.0",
+     "joblib >=1.4",
+@@ -125,4 +124,4 @@ filterwarnings = [
      "ignore:The 'shapely.geos' module is deprecated*:DeprecationWarning",
      # thrown in testing and can be ignored -- user's responsibility to ensure CRS
      "ignore:Geometry is in a geographic CRS*:UserWarning",
