@@ -1,6 +1,5 @@
 PORTNAME=	tfel
-PORTVERSION=	5.1.0
-PORTREVISION=	2
+PORTVERSION=	5.2.0
 CATEGORIES=	science
 MASTER_SITES=	https://github.com/thelfer/tfel/archive/refs/tags/
 PKGNAMESUFFIX=	-mfront
@@ -21,7 +20,7 @@ USES=		cmake compiler:c++0x fortran
 
 WRKSRC=		${WRKDIR}/${PORTNAME}-${DISTNAME}
 
-CONFLICTS_INSTALL=	tfel-mfront-edf-3.*
+CONFLICTS_INSTALL=	tfel-mfront-edf-5.*
 
 OPTIONS_DEFINE=		DOCS PYTHON
 OPTIONS_DEFAULT=	DOCS PYTHON
