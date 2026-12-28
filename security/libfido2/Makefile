@@ -1,5 +1,6 @@
 PORTNAME=	libfido2
 PORTVERSION=	1.17.0
+PORTREVISION=	1
 CATEGORIES=	security
 MASTER_SITES=	https://developers.yubico.com/libfido2/Releases/
 
