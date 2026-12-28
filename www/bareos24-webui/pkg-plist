@@ -79,6 +79,9 @@
 %%WWWDIR%%/module/Application/src/Application/Controller/Plugin/CommandACLPlugin.php
 %%WWWDIR%%/module/Application/src/Application/Controller/Plugin/RequestURIPlugin.php
 %%WWWDIR%%/module/Application/src/Application/Controller/Plugin/SessionTimeoutPlugin.php
+%%WWWDIR%%/module/Application/src/Application/Http/RequestOrigin.php
+%%WWWDIR%%/module/Application/src/Application/Listener/SameOriginListener.php
+%%WWWDIR%%/module/Application/src/Application/Listener/SameOriginListenerFactory.php
 %%WWWDIR%%/module/Application/src/Application/View/Helper/ACLAlert.php
 %%WWWDIR%%/module/Application/src/Application/View/Helper/Example.php
 %%WWWDIR%%/module/Application/src/Application/View/Helper/UpdateAlert.php
