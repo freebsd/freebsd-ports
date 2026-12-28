@@ -6021,3 +6021,4 @@ www/p5-Geo-Caching||2026-12-28|Has expired: Scrapes a geocaching.com login form 
 math/spar||2026-12-28|Has expired: Calculator evaluates 1+1 as 1 and ignores all options, upstream dead since 2001, use bc(1) or math/calc instead
 databases/redis84|databases/redis|2026-12-28|Has expired: Upstream END of life reached on 2026-08-10
 security/keepassxc276|security/keepassxc|2026-12-29|Remove obsoleted port. Use security/keepassxc instead
+security/openssh-portable@hpn||2026-12-29|Removed in base in 2016, and does not match official HPN-SSH implementation

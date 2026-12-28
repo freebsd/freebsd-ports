@@ -15,7 +15,7 @@ LICENSE_NAME=	OpenSSH Licenses
 LICENSE_FILE=	${WRKSRC}/LICENCE
 LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
-FLAVORS=			default hpn gssapi
+FLAVORS=			default gssapi
 USES=			autoreconf compiler:c11 cpe localbase ncurses \
 			pkgconfig
 
@@ -35,20 +35,14 @@ CPE_UPDATE=		${DISTVERSION:C/^[0-9.]+//}
 
 default_CONFLICTS_INSTALL=	openssh-portable-hpn openssh-portable-gssapi \
 				openssh-portable-x509
-hpn_CONFLICTS_INSTALL=		openssh-portable openssh-portable-gssapi \
-				openssh-portable-x509
-hpn_PKGNAMESUFFIX=		-portable-hpn
 gssapi_CONFLICTS_INSTALL=	openssh-portable openssh-portable-hpn \
 				openssh-portable-x509
 gssapi_PKGNAMESUFFIX=		-portable-gssapi
 
 OPTIONS_DEFINE=		DOCS PAM TCP_WRAPPERS LIBEDIT BSM \
-			HPN KERB_GSSAPI \
-			LDNS_EXPERIMENTAL NONECIPHER FIDO_U2F BLOCKLISTD OPENSSL
+			KERB_GSSAPI \
+			LDNS_EXPERIMENTAL FIDO_U2F BLOCKLISTD OPENSSL
 OPTIONS_DEFAULT=	BLOCKLISTD LIBEDIT PAM TCP_WRAPPERS FIDO_U2F OPENSSL
-.if ${FLAVOR:U} == hpn
-OPTIONS_DEFAULT+=	HPN NONECIPHER
-.endif
 .if ${FLAVOR:U} == gssapi
 OPTIONS_DEFAULT+=	KERB_GSSAPI MIT
 .endif
@@ -57,12 +51,10 @@ OPTIONS_RADIO_KERBEROS=	MIT HEIMDAL HEIMDAL_BASE
 TCP_WRAPPERS_DESC=	tcp_wrappers support
 BSM_DESC=		OpenBSM Auditing
 KERB_GSSAPI_DESC=	Kerberos/GSSAPI patch (req: GSSAPI)
-HPN_DESC=		HPN-SSH patch
 LDNS_EXPERIMENTAL_DESC=	DNSSEC validation via LDNS (experimental)
 HEIMDAL_DESC=		Heimdal Kerberos (security/heimdal)
 HEIMDAL_BASE_DESC=	Heimdal Kerberos (base)
 MIT_DESC=		MIT Kerberos (security/krb5)
-NONECIPHER_DESC=	NONE Cipher support
 FIDO_U2F_DESC=		FIDO/U2F support (security/libfido2)
 BLOCKLISTD_DESC=	FreeBSD blocklistd(8) support
 OPENSSL_DESC=		Use OpenSSL crypto (disabling is experimental)
@@ -75,9 +67,6 @@ TCP_WRAPPERS_EXTRA_PATCHES=${FILESDIR}/extra-patch-tcpwrappers
 
 LDNS_EXPERIMENTAL_CONFIGURE_WITH=	experimental-ldns=${LOCALBASE}
 LDNS_EXPERIMENTAL_LIB_DEPENDS=	libldns.so:dns/ldns
-
-HPN_CONFIGURE_WITH=		hpn
-NONECIPHER_CONFIGURE_WITH=	nonecipher
 
 MIT_LIB_DEPENDS=		libkrb5.so.3:security/krb5
 HEIMDAL_LIB_DEPENDS=		libkrb5.so.26:security/heimdal
@@ -103,37 +92,14 @@ ETCDIR?=		${PREFIX}/etc/ssh
 
 .include <bsd.port.pre.mk>
 
-PATCH_SITES+=	http://mirror.shatow.net/freebsd/${PORTNAME}/:DEFAULT,hpn,gsskex
+PATCH_SITES+=	http://mirror.shatow.net/freebsd/${PORTNAME}/:DEFAULT,gsskex
 
 .if ${OPSYS} == FreeBSD && ${OSVERSION} < 1500000
 BLOCKLISTD_EXTRA_PATCHES=	${FILESDIR}/extra-patch-blacklistd
 .endif
 
-.if ${FLAVOR:U} == hpn || ${PORT_OPTIONS:MHPN} || ${PORT_OPTIONS:MNONECIPHER}
-DEPRECATED=	HPN patch is deprecated. Removed in base in 2016, and does not match official HPN-SSH implementation
-EXPIRATION_DATE=2026-10-01
-PKGMESSAGE=	${PKGDIR}/pkg-message.hpn
-.endif
-
-# Must add this patch before HPN due to conflicts
-.if !${PORT_OPTIONS:MBLOCKLISTD}
-.  if ${PORT_OPTIONS:MHPN} || ${PORT_OPTIONS:MNONECIPHER}
-# Needed glue for applying HPN patch without conflict
-.    if ${OPSYS} == FreeBSD && ${OSVERSION} < 1500000
-EXTRA_PATCHES+=	${FILESDIR}/extra-patch-no-blacklistd-hpn-glue
-.    else
-EXTRA_PATCHES+=	${FILESDIR}/extra-patch-no-blocklistd-hpn-glue
-.    endif
-.  endif
-.endif
-
-# Must add this patch before HPN due to conflicts
 .if ${PORT_OPTIONS:MKERB_GSSAPI} || ${FLAVOR:U} == gssapi
 BROKEN=	KERB_GSSAPI No patch for ${DISTVERSION} yet
-.  if ${PORT_OPTIONS:MHPN} || ${PORT_OPTIONS:MNONECIPHER}
-# Needed glue for applying HPN patch without conflict
-EXTRA_PATCHES+=	${FILESDIR}/extra-patch-hpn-gss-glue
-.  endif
 # - See https://sources.debian.org/data/main/o/openssh-gssapi/ for which subdir to
 # pull from.
 GSSAPI_DEBIAN_VERSION=	10.6p2
@@ -154,24 +120,6 @@ CONFIGURE_LIBS+=	-lblacklist
 .  else
 CONFIGURE_LIBS+=	-lblocklist
 .  endif
-.endif
-
-# https://www.psc.edu/hpn-ssh https://github.com/rapier1/openssh-portable/tree/hpn-openssl1.1-7_7_P1
-.if ${PORT_OPTIONS:MHPN} || ${PORT_OPTIONS:MNONECIPHER}
-#BROKEN=			HPN: Not yet updated for ${DISTVERSION} yet.
-PORTDOCS+=		HPN-README
-HPN_VERSION=		14v15
-HPN_DISTVERSION=	7.7p1
-#PATCH_SITES+=		SOURCEFORGE/hpnssh/HPN-SSH%20${HPN_VERSION}%20${HPN_DISTVERSION}/:hpn
-#PATCHFILES+=		${PORTNAME}-${HPN_DISTVERSION}-hpnssh${HPN_VERSION}.diff.gz:-p1:hpn
-.  if ${OPSYS} == FreeBSD && ${OSVERSION} < 1500000
-EXTRA_PATCHES+=		${FILESDIR}/extra-patch-blacklist-hpn:-p2
-.  else
-EXTRA_PATCHES+=		${FILESDIR}/extra-patch-hpn:-p2
-.  endif
-.elif !${PORT_OPTIONS:MHPN} && !${PORT_OPTIONS:MNONECIPHER}
-# Apply compatibility patch
-EXTRA_PATCHES+=		${FILESDIR}/extra-patch-hpn-compat
 .endif
 
 CONFIGURE_ARGS+=	--disable-utmp --disable-wtmp --disable-wtmpx --without-lastlog
@@ -261,10 +209,6 @@ post-install:
 	    ${STAGEDIR}${ETCDIR}/sshd_config.sample
 	${MKDIR} ${STAGEDIR}${ETCDIR}/ssh_config.d \
 		 ${STAGEDIR}${ETCDIR}/sshd_config.d
-.if ${PORT_OPTIONS:MHPN} || ${PORT_OPTIONS:MNONECIPHER}
-	${MKDIR} ${STAGEDIR}${DOCSDIR}
-	${INSTALL_DATA} ${WRKSRC}/HPN-README ${STAGEDIR}${DOCSDIR}
-.endif
 
 # percent test does not work unless user's $HOME is set properly.
 SKIP_LTESTS=	percent
