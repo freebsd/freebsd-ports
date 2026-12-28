@@ -1,4 +1,5 @@
 bin/assemble
+bin/buildcc
 bin/cc_harness
 bin/disassemble
 bin/perlcc
@@ -22,6 +23,7 @@ lib/perl5/%%PERL_VER%%/%%PERL_ARCH%%/CORE/cc_runtime.h
 %%SITE_ARCH%%/auto/B/Stash/Stash.so
 %%SITE_ARCH%%/auto/ByteLoader/ByteLoader.so
 %%PERL5_MAN1%%/assemble.1.gz
+%%PERL5_MAN1%%/buildcc.1.gz
 %%PERL5_MAN1%%/disassemble.1.gz
 %%PERL5_MAN1%%/perlcc.1.gz
 %%PERL5_MAN3%%/B::Asmdata.3.gz

@@ -1,5 +1,5 @@
 PORTNAME=	B-C
-PORTVERSION=	1.57
+PORTVERSION=	1.58
 CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:RURBAN
@@ -14,9 +14,7 @@ LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-B-Flags>=0.15:devel/p5-B-Flags \
 			p5-IPC-Run>=0:devel/p5-IPC-Run \
-			p5-Opcodes>=0:devel/p5-Opcodes
-
-PORTSCOUT=	limit:^[0-9\.]*$$
+			p5-Opcodes>=0.18:devel/p5-Opcodes
 
 USES=		perl5
 USE_PERL5=	configure
@@ -27,9 +25,11 @@ PERL_INC_STAGE=	${STAGEDIR}${PREFIX}/lib/perl5/${PERL_VER}/${PERL_ARCH}/CORE
 
 PLIST_SUB=	PERL_ARCH=${PERL_ARCH}
 
+PORTSCOUT=	limit:^[0-9\.]*$$
+
 post-patch:
-	${REINPLACE_CMD} -e "s|PERL_INC|PERL_INC_STAGE|g" ${WRKSRC}/Makefile.PL
-	${MKDIR} ${PERL_INC_STAGE}
+	@${REINPLACE_CMD} -e "s|PERL_INC|PERL_INC_STAGE|g" ${WRKSRC}/Makefile.PL
+	@${MKDIR} ${PERL_INC_STAGE}
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/${SITE_ARCH_REL}/auto/B/C/C.so
