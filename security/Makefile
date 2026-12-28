@@ -160,6 +160,7 @@
     SUBDIR += eschalot
     SUBDIR += expiretable
     SUBDIR += exploit-pattern
+    SUBDIR += exploitdb
     SUBDIR += fakeident
     SUBDIR += fakeroot
     SUBDIR += farmhash
