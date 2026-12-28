@@ -1,0 +1,3 @@
+%%SITE_ARCH%%/Params/SomeUtil.pm
+%%SITE_ARCH%%/auto/Params/SomeUtil/SomeUtil.so
+%%PERL5_MAN3%%/Params::SomeUtil.3.gz
