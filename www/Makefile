@@ -81,6 +81,7 @@
     SUBDIR += badwolf
     SUBDIR += baikal
     SUBDIR += bareos-webui
+    SUBDIR += bareos-webui-vue
     SUBDIR += bareos23-webui
     SUBDIR += bareos24-webui
     SUBDIR += beehive

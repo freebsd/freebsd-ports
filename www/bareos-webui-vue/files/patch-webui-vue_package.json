@@ -1,0 +1,11 @@
+--- webui-vue/package.json.orig	2026-12-22 08:03:34 UTC
++++ webui-vue/package.json
+@@ -28,7 +28,7 @@
+     "@quasar/vite-plugin": "^1.7.0",
+     "@vitejs/plugin-vue": "^6.0.7",
+     "jsdom": "^26.1.0",
+-    "sass-embedded": "^1.98.0",
++    "sass": "^1.98.0",
+     "vite": "^8.1.6",
+     "vitest": "^4.1.12"
+   }

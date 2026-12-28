@@ -1,0 +1,10 @@
+The Vue-based Bareos WebUI is a new single-page application. The Vue WebUI uses
+the same Bareos Director console concepts as the classic WebUI, so user access
+still depends on properly configured Console (Dir) resources and matching ACLs.
+
+The Vue WebUI consists of:
+
+- The static SPA bundle
+- An Apache configuration that exposes the bundle below /bareos/
+- The bareos-webui-proxy service, which accepts both HTTP session requests and
+  WebSocket connections and forwards them to the Bareos Director
