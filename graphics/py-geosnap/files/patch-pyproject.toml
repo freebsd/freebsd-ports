@@ -1,0 +1,11 @@
+--- pyproject.toml.orig	2026-12-22 19:54:17 UTC
++++ pyproject.toml
+@@ -48,7 +48,7 @@ dependencies = [
+     "pooch",
+     "ibis-framework[duckdb]>=0.12",
+     # ibis cannot read geoparquet CRS types from duckdb 1.5 on (GH #436)
+-    "duckdb<1.5",
++    "duckdb",
+ ]
+ 
+ [project.urls]
