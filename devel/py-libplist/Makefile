@@ -28,7 +28,7 @@ _LIBPLIST_BINDING=	py
 
 pre-configure:
 	@${REINPLACE_CMD} -e 's|$$(top_builddir)/src/libplist-2.0.la|-lplist-2.0|' \
-		${BUILD_WRKSRC}/Makefile.am
+		${BUILD_WRKSRC}/Makefile.in
 
 post-install:
 	@${MKDIR} ${STAGEDIR}${PREFIX}/include/plist/cython

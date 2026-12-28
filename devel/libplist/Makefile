@@ -1,5 +1,5 @@
 PORTNAME=	libplist
-PORTVERSION=	2.9.0
+PORTVERSION=	2.9.1
 PORTREVISION?=	0
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/libimobiledevice/${PORTNAME}/releases/download/${PORTVERSION}/
@@ -8,10 +8,10 @@ MAINTAINER?=	jhale@FreeBSD.org
 COMMENT?=	Library to handle Apple Property List format
 WWW=		https://www.libimobiledevice.org
 
-LICENSE=	LGPL21+
+LICENSE=	LGPL-2.1-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING.LESSER
 
-USES+=		autoreconf compiler cpe libtool pkgconfig tar:bzip2
+USES+=		cpe gmake libtool pkgconfig tar:bzip2
 CPE_VENDOR=	libimobiledevice
 
 GNU_CONFIGURE=	yes
