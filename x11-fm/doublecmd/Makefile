@@ -1,5 +1,5 @@
 PORTNAME=	doublecmd
-PORTVERSION=	1.2.12
+PORTVERSION=	1.2.13
 DISTVERSIONPREFIX=	v
 CATEGORIES=	x11-fm
 PKGNAMESUFFIX=	${LAZARUS_PKGNAMESUFFIX}
@@ -8,7 +8,7 @@ MAINTAINER=	fluffy@FreeBSD.org
 COMMENT=	Total Commander like file manager for the X Window System
 WWW=		https://doublecmd.sourceforge.io
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 ONLY_FOR_ARCHS=	aarch64 i386 amd64 powerpc64 powerpc64le
 
