@@ -1,6 +1,6 @@
 PORTNAME=	chrono
 DISTVERSION=	9.0.1
-PORTREVISION=	7
+PORTREVISION=	8
 CATEGORIES=	science devel
 PKGNAMESUFFIX=	-physics-simulation-engine
 

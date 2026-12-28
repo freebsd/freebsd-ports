@@ -1,5 +1,6 @@
 PORTNAME=	marblemarcher
 DISTVERSION=	1.4.6
+PORTREVISION=	1
 CATEGORIES=	games
 
 MAINTAINER=	yuri@FreeBSD.org

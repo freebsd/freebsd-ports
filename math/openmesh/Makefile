@@ -1,5 +1,6 @@
 PORTNAME=	openmesh
 DISTVERSION=	11.0.0
+PORTREVISION=	1
 CATEGORIES=	math
 MASTER_SITES=	http://www.openmesh.org/media/Releases/${DISTVERSION:R}/
 DISTNAME=	OpenMesh-${DISTVERSION}

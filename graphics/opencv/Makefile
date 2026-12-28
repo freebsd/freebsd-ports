@@ -1,6 +1,6 @@
 PORTNAME=	opencv
 DISTVERSION=	4.14.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	graphics
 
 PATCH_SITES=	https://github.com/opencv/opencv/commit/

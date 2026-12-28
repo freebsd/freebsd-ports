@@ -1,6 +1,7 @@
 PORTNAME=	chemicalfun
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.1.13
+PORTREVISION=	1
 CATEGORIES=	science # chemistry
 
 MAINTAINER=	yuri@FreeBSD.org

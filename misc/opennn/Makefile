@@ -1,6 +1,7 @@
 PORTNAME=	opennn
 DISTVERSIONPREFIX=	v
 DISTVERSION=	26.0.1
+PORTREVISION=	1
 CATEGORIES=	misc # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org

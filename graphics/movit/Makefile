@@ -1,5 +1,6 @@
 PORTNAME=	movit
 PORTVERSION=	1.7.2
+PORTREVISION=	1
 CATEGORIES=	graphics
 MASTER_SITES=	LOCAL/jhale/movit \
 		https://${PORTNAME}.sesse.net/

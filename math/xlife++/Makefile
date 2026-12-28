@@ -1,5 +1,6 @@
 PORTNAME=	xlife++
 DISTVERSION=	3.0
+PORTREVISION=	1
 CATEGORIES=	math
 MASTER_SITES=	https://gitlab.inria.fr/xlifepp/downloads/-/raw/main/v${DISTVERSION}/
 DISTNAME=	xlifepp-sources-v${DISTVERSION}-2025-01-30
