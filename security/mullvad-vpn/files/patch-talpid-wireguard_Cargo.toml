@@ -1,0 +1,11 @@
+--- talpid-wireguard/Cargo.toml.orig	2026-11-13 13:58:07 UTC
++++ talpid-wireguard/Cargo.toml
+@@ -34,7 +34,7 @@ tokio = { workspace = true, features = ["test-util"] }
+ proptest = { workspace = true }
+ tokio = { workspace = true, features = ["test-util"] }
+ 
+-[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
++[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "freebsd"))'.dependencies]
+ talpid-net = { path = "../talpid-net" }
+ 
+ [target.'cfg(target_os = "linux")'.dependencies]

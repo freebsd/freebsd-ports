@@ -1,0 +1,11 @@
+--- mullvad-api/Cargo.toml.orig	2026-11-13 13:58:07 UTC
++++ mullvad-api/Cargo.toml
+@@ -57,7 +57,7 @@ tokio = { workspace = true, features = ["test-util", "
+ talpid-time = { path = "../talpid-time", features = ["test"] }
+ tokio = { workspace = true, features = ["test-util", "time"] }
+ 
+-[target.'cfg(any(target_os = "windows", target_os = "macos", target_os = "linux"))'.dependencies]
++[target.'cfg(any(target_os = "windows", target_os = "macos", target_os = "linux", target_os = "freebsd"))'.dependencies]
+ mullvad-update = { path = "../mullvad-update", features = ["client"] }
+ 
+ [features]

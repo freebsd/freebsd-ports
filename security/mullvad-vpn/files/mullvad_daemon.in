@@ -1,0 +1,67 @@
+#!/bin/sh
+
+# PROVIDE: mullvad_daemon
+# REQUIRE: FILESYSTEMS netif routing resolv pf
+# BEFORE: NETWORKING
+# KEYWORD: shutdown
+
+# Add the following lines to /etc/rc.conf to enable the Mullvad VPN daemon:
+#
+# mullvad_daemon_enable (bool):	Set to NO by default.
+#				Set it to YES to enable the daemon.
+# mullvad_daemon_args (str):	Set to "-v" by default.
+#				Arguments passed to mullvad-daemon.
+
+. /etc/rc.subr
+
+name="mullvad_daemon"
+desc="Mullvad VPN daemon"
+rcvar="mullvad_daemon_enable"
+
+load_rc_config $name
+
+: ${mullvad_daemon_enable:="NO"}
+: ${mullvad_daemon_args="-v"}
+
+procname="%%PREFIX%%/sbin/mullvad-daemon"
+pidfile="/var/run/mullvad-daemon.pid"
+supervisor_pidfile="/var/run/mullvad-daemon-supervisor.pid"
+command="/usr/sbin/daemon"
+command_args="-f -R 1 -P ${supervisor_pidfile} -p ${pidfile} ${procname} ${mullvad_daemon_args}"
+stop_cmd="mullvad_daemon_stop"
+
+mullvad_daemon_stop()
+{
+	local _signal _supervisor
+
+	_supervisor=$(check_pidfile ${supervisor_pidfile} ${command})
+	if [ -z "${rc_pid}" ] && [ -z "${_supervisor}" ]; then
+		_run_rc_notrunning
+		return 1
+	fi
+
+	# Keep blocking traffic if the system is shutting down or if the
+	# daemon is about to be started again.
+	_signal="TERM"
+	if [ -n "${rc_fast}" ] || ${_rc_restart_done:-false}; then
+		_signal="USR1"
+	fi
+
+	echo "Stopping ${name}."
+	if [ -n "${_supervisor}" ]; then
+		# Do not pass on the signal, and do not restart the daemon.
+		kill -KILL ${_supervisor}
+		wait_for_pids ${_supervisor}
+		# The daemon may have been restarted in the meantime.
+		rc_pid=$(check_pidfile ${pidfile} ${procname})
+	fi
+	if [ -n "${rc_pid}" ]; then
+		kill -${_signal} ${rc_pid}
+		wait_for_pids ${rc_pid}
+	else
+		warn "the daemon had crashed, network traffic may still be blocked"
+	fi
+	rm -f ${pidfile} ${supervisor_pidfile}
+}
+
+run_rc_command "$1"

@@ -407,6 +407,7 @@
     SUBDIR += modsecurity3-nginx
     SUBDIR += monkeysphere
     SUBDIR += monocypher
+    SUBDIR += mullvad-vpn
     SUBDIR += munge
     SUBDIR += n2n
     SUBDIR += naabu

@@ -1,0 +1,11 @@
+Mullvad VPN is a VPN service that aims to keep online activity, identity and
+location private. An account needs neither an email address nor any other
+personal data.
+
+This package contains the system service and the command line client. All
+traffic goes through a WireGuard tunnel. A kill switch based on pf(4) blocks
+everything else, even while the tunnel is being established or if the service
+fails. Other features include DAITA, quantum-resistant tunnels, multihop and
+various methods to circumvent censorship.
+
+Split tunneling is not available on FreeBSD.

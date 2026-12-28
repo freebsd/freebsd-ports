@@ -1,0 +1,10 @@
+--- Cargo.lock.orig	2026-11-13 13:58:07 UTC
++++ Cargo.lock
+@@ -5992,6 +5992,7 @@ dependencies = [
+  "ipnetwork",
+  "jnix",
+  "log",
++ "nix 0.31.3",
+  "talpid-routing",
+  "talpid-types",
+  "talpid-windows",

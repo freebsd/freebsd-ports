@@ -1,0 +1,12 @@
+--- talpid-routing/Cargo.toml.orig	2026-11-13 13:58:07 UTC
++++ talpid-routing/Cargo.toml
+@@ -33,6 +33,9 @@ rtnetlink = { workspace = true }
+ netlink-sys = { workspace = true }
+ rtnetlink = { workspace = true }
+ 
++[target.'cfg(target_os = "freebsd")'.dependencies]
++libc = "0.2"
++
+ [target.'cfg(target_os = "macos")'.dependencies]
+ bitflags = "2"
+ libc = "0.2"

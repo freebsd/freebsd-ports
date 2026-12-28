@@ -1,0 +1,37 @@
+[
+{ type: install
+  message: <<EOM
+Enable and start the service, then log in and connect:
+
+  sysrc mullvad_daemon_enable=YES
+  service mullvad_daemon start
+  mullvad account login
+  mullvad connect
+
+While connected, all other traffic is blocked, including the local network
+and SSH sessions from there. To allow the local network, run:
+
+  mullvad lan set allow
+
+If you use pf(4), add this line to pf.conf(5) in front of all other filter
+rules:
+
+  anchor "mullvad"
+
+Without it, the kill switch is open for up to one second whenever your rules
+are reloaded, and during boot until the daemon is running.
+
+The kill switch does not cover interfaces with "set skip", and traffic that
+matches a "nat pass" or "rdr pass" rule.
+EOM
+}
+{ type: remove
+  message: <<EOM
+If traffic is still blocked, restart the system or run:
+
+  pfctl -a mullvad -F rules
+
+The settings and the login remain in %%PREFIX%%/etc/mullvad-vpn.
+EOM
+}
+]

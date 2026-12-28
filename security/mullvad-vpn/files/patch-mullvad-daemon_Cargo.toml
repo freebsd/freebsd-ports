@@ -1,0 +1,12 @@
+--- mullvad-daemon/Cargo.toml.orig	2026-11-13 13:58:07 UTC
++++ mullvad-daemon/Cargo.toml
+@@ -125,6 +125,9 @@ paranoid-android = "0.2.2"
+ hickory-resolver = { workspace = true }
+ paranoid-android = "0.2.2"
+ 
++[target.'cfg(target_os="freebsd")'.dependencies]
++ctrlc = { workspace = true, features = ["termination"] }
++
+ [target.'cfg(target_os="linux")'.dependencies]
+ ctrlc = { workspace = true, features = ["termination"] }
+ talpid-dbus = { path = "../talpid-dbus" }

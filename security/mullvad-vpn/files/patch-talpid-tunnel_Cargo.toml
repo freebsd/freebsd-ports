@@ -1,0 +1,12 @@
+--- talpid-tunnel/Cargo.toml.orig	2026-11-13 13:58:07 UTC
++++ talpid-tunnel/Cargo.toml
+@@ -19,6 +19,9 @@ tun = { workspace = true }
+ [target.'cfg(not(target_os = "android"))'.dependencies]
+ tun = { workspace = true }
+ 
++[target.'cfg(target_os = "freebsd")'.dependencies]
++nix = { workspace = true, features = ["ioctl"] }
++
+ [target.'cfg(target_os = "android")'.dependencies]
+ jnix = { version = "0.5.1", features = ["derive"] }
+ 

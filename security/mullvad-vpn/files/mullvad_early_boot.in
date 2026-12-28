@@ -1,0 +1,28 @@
+#!/bin/sh
+
+# PROVIDE: mullvad_early_boot
+# REQUIRE: FILESYSTEMS
+# BEFORE: netif
+
+# Blocks all traffic until the Mullvad VPN daemon is running. This is enabled
+# together with the daemon, see mullvad_daemon.
+
+. /etc/rc.subr
+
+name="mullvad_early_boot"
+desc="Block network traffic until the Mullvad VPN daemon is running"
+rcvar="mullvad_daemon_enable"
+start_cmd="mullvad_early_boot_start"
+stop_cmd=":"
+
+mullvad_early_boot_start()
+{
+	%%PREFIX%%/sbin/mullvad-daemon -v --initialize-early-boot-firewall \
+	    > /dev/null || warn "failed to block network traffic"
+}
+
+load_rc_config mullvad_daemon
+
+: ${mullvad_daemon_enable:="NO"}
+
+run_rc_command "$1"

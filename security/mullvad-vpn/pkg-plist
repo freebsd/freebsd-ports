@@ -1,0 +1,8 @@
+bin/mullvad
+bin/mullvad-problem-report
+sbin/mullvad-daemon
+sbin/mullvad-setup
+share/bash-completion/completions/mullvad
+share/fish/vendor_completions.d/mullvad.fish
+share/zsh/site-functions/_mullvad
+%%DATADIR%%/relays.json
