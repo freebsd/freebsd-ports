@@ -1,7 +1,7 @@
 PORTNAME=	bareos
 DISTVERSIONPREFIX=	Release/
 DISTVERSION=	23.1.7
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES?=	www sysutils
 PKGNAMESUFFIX=	23-webui
 
@@ -11,6 +11,9 @@ WWW=		https://www.bareos.org/
 
 LICENSE=	AGPLv3+
 LICENSE_FILE=	${WRKSRC}/webui/LICENSE
+
+DEPRECATED=	not maintained upstream. See https://github.com/bareos/bareos/security/policy
+EXPIRATION_DATE=	2027-01-31
 
 USE_GITHUB=	yes
 

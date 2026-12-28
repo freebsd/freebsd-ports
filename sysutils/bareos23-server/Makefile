@@ -1,7 +1,7 @@
 PORTNAME=	bareos
 DISTVERSIONPREFIX=	Release/
 DISTVERSION=	23.1.7
-PORTREVISION?=	1
+PORTREVISION?=	2
 CATEGORIES?=	sysutils
 PKGNAMEPREFIX?=	#
 PKGNAMESUFFIX?=	23-server
@@ -12,6 +12,9 @@ WWW=		https://www.bareos.org/
 
 LICENSE=	AGPLv3 LGPL3
 LICENSE_COMB=	multi
+
+DEPRECATED=	not maintained upstream. See https://github.com/bareos/bareos/security/policy
+EXPIRATION_DATE=	2027-01-31
 
 CONFLICTS?=	bareos22-server bareos24-server bareos-server
 
