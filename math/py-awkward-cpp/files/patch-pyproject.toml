@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2026-09-17 19:00:59 UTC
+--- pyproject.toml.orig	2026-12-23 23:00:27 UTC
 +++ pyproject.toml
 @@ -44,7 +44,7 @@ license = "BSD-3-Clause AND MIT"
      "Topic :: Utilities",
@@ -6,6 +6,6 @@
  license = "BSD-3-Clause AND MIT"
 -license-files = ["LICENSE", "rapidjson/license.txt"]
 +license-files = ["LICENSE"]
- requires-python = ">=3.10"
+ requires-python = ">=3.11"
  
  [project.urls]
