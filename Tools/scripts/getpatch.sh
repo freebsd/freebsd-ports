@@ -27,7 +27,8 @@
 # MAINTAINER=   rodrigo@FreeBSD.org
 #
 
-XML_URL='https://bugs.freebsd.org/bugzilla/show_bug.cgi?ctype=xml&id='
+XML_URL='https://bugs.freebsd.org/bugzilla/show_bug.cgi?id='
+XML_FORMAT='&ctype=xml'
 GET_URL='https://bz-attachments.freebsd.org/attachment.cgi?id='
 
 TEMP_DIR=
@@ -118,9 +119,9 @@ get_list_of_patches() {
 	PR_ID=$1
 	echo "Bug ID: $1"
 	build_env
-	fetch --no-verify-peer -o "${TEMP_DIR}/my${1}.xml" "${XML_URL}${1}" > /dev/null 2>&1
+	fetch --no-verify-peer -o "${TEMP_DIR}/my${1}.xml" "${XML_URL}${1}${XML_FORMAT}" > /dev/null 2>&1
 	if [ $? -ne 0 ]; then
-		die "Can't upload ${XML_URL}${1}"
+		die "Can't upload ${XML_URL}${1}${XML_FORMAT}"
 	fi
 	## Search for error
 	error_msg=`grep "bug error=" "${TEMP_DIR}/my${1}.xml"`
