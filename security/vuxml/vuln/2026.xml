@@ -1,3 +1,134 @@
+  <vuln vid="88ceb36f-f726-11f1-aff8-901b0edee044">
+    <topic>py-strawberry-graphql -- Multiple vulnerabilities</topic>
+    <affects>
+    <package>
+      <name>py311-strawberry-graphql</name>
+      <name>py312-strawberry-graphql</name>
+      <name>py313-strawberry-graphql</name>
+      <name>py313t-strawberry-graphql</name>
+      <name>py314-strawberry-graphql</name>
+      <name>py314t-strawberry-graphql</name>
+      <name>py315-strawberry-graphql</name>
+      <range><lt>0.346.0</lt></range>
+    </package>
+    <package>
+      <name>py312-dj60-strawberry-graphql</name>
+      <name>py313-dj60-strawberry-graphql</name>
+      <name>py313t-dj60-strawberry-graphql</name>
+      <name>py314-dj60-strawberry-graphql</name>
+      <name>py314t-dj60-strawberry-graphql</name>
+      <name>py315-dj60-strawberry-graphql</name>
+      <range><lt>0.346.0</lt></range>
+    </package>
+    <package>
+      <name>py312-dj61-strawberry-graphql</name>
+      <name>py313-dj61-strawberry-graphql</name>
+      <name>py313t-dj61-strawberry-graphql</name>
+      <name>py314-dj61-strawberry-graphql</name>
+      <name>py314t-dj61-strawberry-graphql</name>
+      <name>py315-dj61-strawberry-graphql</name>
+      <range><lt>0.346.0</lt></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Patrick Aminio reports:</p>
+	<blockquote cite="https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-2jqm-fj24-8r24">
+	<p>A field that a Strawberry type inherits or overrides could be
+	published without the permission classes and extensions it was declared
+	with. Queries on that type then resolved the field without running its
+	"permission_classes" (or extensions such as "PermissionExtension"),
+	while the same field stayed guarded on other types. The printed schema
+	was the same as before, so nothing showed that the guard was gone.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-6qmf-pw9w-hgj4">
+	<p>A client could get a relay "ListConnection" field to return more
+	items than "relay_max_results" (or the field's "max_results") allows,
+	up to the whole collection behind the field, in a single response.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-9gvj-vrvj-vjwh">
+	<p>The "QueryDepthLimiter" and "MaxAliasesLimiter" extensions walked
+	the body of a fragment again every time it was spread, and kept no
+	result between spreads. A document in which each fragment spreads the
+	next one twice makes them do work that doubles with every level, while
+	the document grows by about forty bytes per level: a document under 1
+	kB can keep a worker busy for seconds or longer, and each extra level
+	doubles the time.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-354v-2m7p-9q7m">
+	<p>"info.selected_fields" converted a fragment's selections again every
+	time the fragment was spread. A document in which each fragment spreads
+	the next one twice made it build a number of objects that doubles with
+	every level, so a query under 1 kB could keep the server busy for
+	seconds or longer (about 8 seconds at 18 levels in our measurements,
+	doubling per level).</p>
+	</blockquote>
+	<blockquote cite="https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-64r4-842v-74wr">
+	<p>"is_websocket_origin_allowed" is the hook, added in 0.339.0, for
+	WebSocket origin rules that "allowed_origins" can't express. Strawberry
+	called it synchronously and tested its result for truthiness. An
+	override written as "async def" returns a coroutine, which is truthy
+	whatever it would resolve to, so every cross-origin WebSocket handshake
+	was accepted and the application's rule never ran.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-x488-pr4w-4385">
+	<p>"graphql-transport-ws" closes a WebSocket connection that doesn't
+	send "connection_init" within "connection_init_wait_timeout" (one
+	minute by default).  The legacy "graphql-ws" protocol handler didn't
+	apply that setting, so a client could open "graphql-ws" connections,
+	send nothing, and keep each one open indefinitely without
+	"on_ws_connect" ever running. Each held connection keeps a socket, a
+	task and the handler's context in memory, so many of them can exhaust
+	the server's connection or memory limits.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-wpfc-p7v6-r859">
+	<p>The legacy "graphql-ws" WebSocket protocol handler handled every
+	"connection_init" message a client sent on a connection, not only the
+	first. Each repeated connection_init:</p>
+	<ul>
+	<li>replaced "connection_params" in the connection's context before
+	"on_ws_connect" had checked the new payload. Operations already running
+	on the connection share that context, so they read the new, unchecked
+	params. An application that reads the user or tenant from
+	"connection_params" in its resolvers served data under the new identity
+	for as long as "on_ws_connect" took to reject it, or for the rest of
+	the connection if "on_ws_connect" accepted it;</li>
+	<li>called "on_ws_connect" again;</li>
+	<li>started another keep-alive task without stopping the previous one.
+	Only the last task was stopped when the connection closed, so one
+	client could start any number of tasks that each send a message at the
+	keep-alive interval for the life of the process, multiplying server CPU
+	and outbound traffic.</li>
+	</ul>
+	</blockquote>
+	<blockquote cite="https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-vhmg-wwg5-c8mv">
+	<p>Applications that override "is_websocket_origin_allowed" can
+	unintentionally allow a cross-origin WebSocket handshake if the
+	override returns a truthy value other than "True". This can expose
+	applications that rely on the hook to prevent untrusted websites from
+	opening WebSockets with a signed-in user's credentials. The default
+	origin policy and overrides that return actual booleans are
+	unaffected.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-150207</cvename>
+      <url>https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-2jqm-fj24-8r24</url>
+      <url>https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-6qmf-pw9w-hgj4</url>
+      <url>https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-9gvj-vrvj-vjwh</url>
+      <url>https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-354v-2m7p-9q7m</url>
+      <url>https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-64r4-842v-74wr</url>
+      <url>https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-x488-pr4w-4385</url>
+      <url>https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-wpfc-p7v6-r859</url>
+      <url>https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-vhmg-wwg5-c8mv</url>
+    </references>
+    <dates>
+      <discovery>2026-12-01</discovery>
+      <entry>2026-12-28</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="6e7e66fa-0293-11f2-a4d6-40b034429ecf">
     <topic>p5-Email-Sender -- multiple vulnerabilities</topic>
     <affects>
