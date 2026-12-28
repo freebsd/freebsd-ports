@@ -1,13 +1,16 @@
 PORTNAME=	UZDoom
-DISTVERSION=	5.0.4
+DISTVERSION=	5.0.5
 CATEGORIES=	games
 
 MAINTAINER=	pkubaj@FreeBSD.org
 COMMENT=	Feature centric source port for Doom-engine games
 WWW=		https://github.com/UZDoom/UZDoom
 
-LICENSE=	GPLv3+
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE=		GPLv3+
+LICENSE_NAME_NONFREE=	Assets based on commercial games (may not be sold)
+LICENSE_FILE=		${WRKSRC}/LICENSE
+LICENSE_FILE_NONFREE=	${WRKSRC}/wadsrc_extra/nonfree/license.md
+LICENSE_PERMS_NONFREE=	dist-mirror pkg-mirror auto-accept
 
 NOT_FOR_ARCHS=		armv6 armv7 i386 powerpc powerpcspe
 NOT_FOR_ARCHS_REASON=	upstream only supports 64-bit platforms
@@ -49,6 +52,7 @@ ALSA_LIB_DEPENDS=	libasound.so:audio/alsa-lib
 ALSA_CMAKE_BOOL_OFF=	CMAKE_DISABLE_FIND_PACKAGE_ALSA
 LTO_CMAKE_BOOL_OFF=	FORCE_NO_LTO
 NONFREE_CMAKE_BOOL=	BUILD_NONFREE
+NONFREE_VARS=		LICENSE+=NONFREE LICENSE_COMB=multi
 WAYLAND_CMAKE_BOOL=	VULKAN_USE_WAYLAND
 X11_CMAKE_BOOL=		VULKAN_USE_XLIB
 X11_USES=		xorg
