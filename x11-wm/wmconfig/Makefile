@@ -1,9 +1,9 @@
 PORTNAME=	wmconfig
-DISTVERSION=	1.5.3
+DISTVERSION=	1.5.4
 CATEGORIES=	x11-wm
 MASTER_SITES=	https://www.arrishq.net/files/
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	laxul@pm.me
 COMMENT=	Menu generation tool for X window managers
 WWW=		https://www.arrishq.net/
 
