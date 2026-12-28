@@ -442,7 +442,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		tinyvec-1.12.0 \
 		tinyvec_macros-0.1.1 \
 		tokio-1.53.1 \
-		tokio-enet-0.2.1 \
+		tokio-enet-0.3.0 \
 		tokio-macros-2.7.1 \
 		tokio-rustls-0.26.4 \
 		tokio-tungstenite-0.30.0 \
