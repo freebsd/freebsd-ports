@@ -1,5 +1,5 @@
 PORTNAME=	protocol-http2
-PORTVERSION=	0.29.2
+PORTVERSION=	0.30.0
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 
@@ -11,7 +11,7 @@ WWW=		https://socketry.github.io/protocol-http2/ \
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/license.md
 
-RUN_DEPENDS=	rubygem-protocol-hpack>=1.4<2:www/rubygem-protocol-hpack \
+RUN_DEPENDS=	rubygem-protocol-hpack>=1.7<2:www/rubygem-protocol-hpack \
 		rubygem-protocol-http>=0.62<1:www/rubygem-protocol-http
 
 USES=		gem
