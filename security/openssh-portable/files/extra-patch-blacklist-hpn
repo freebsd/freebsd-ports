@@ -825,9 +825,9 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
  
  #ifdef USE_PAM
  #define SSHD_CONFIG_ENTRIES_PAM \
---- work/openssh-7.7p1/serverloop.c.orig	2018-04-01 22:38:28.000000000 -0700
-+++ work/openssh-7.7p1/serverloop.c	2018-06-27 16:53:02.246871000 -0700
-@@ -550,6 +550,12 @@ server_request_tun(struct ssh *ssh)
+--- work/openssh/serverloop.c.orig	2026-12-28 04:31:36.000000000 -0800
++++ work/openssh/serverloop.c	2026-12-28 09:37:56.250138000 -0800
+@@ -562,6 +562,12 @@ server_request_tun(struct ssh *ssh)
  		goto done;
  	debug("Tunnel forwarding using interface %s", ifname);
  
@@ -837,10 +837,10 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
 +		    options.hpn_buffer_size, CHAN_TCP_PACKET_DEFAULT, 0, "tun", 1);
 +	else
 +#endif
- 	c = channel_new(ssh, "tun", SSH_CHANNEL_OPEN, sock, sock, -1,
+ 	c = channel_new(ssh, "tun-connection", SSH_CHANNEL_OPEN, sock, sock, -1,
  	    CHAN_TCP_WINDOW_DEFAULT, CHAN_TCP_PACKET_DEFAULT, 0, "tun", 1);
  	c->datagram = 1;
-@@ -600,6 +606,10 @@ server_request_session(struct ssh *ssh)
+@@ -614,6 +620,10 @@ server_request_session(struct ssh *ssh)
  	c = channel_new(ssh, "session", SSH_CHANNEL_LARVAL,
  	    -1, -1, -1, /*window size*/0, CHAN_SES_PACKET_DEFAULT,
  	    0, "server-session", 1);
@@ -848,7 +848,7 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
 +	if (options.tcp_rcv_buf_poll && !options.hpn_disabled)
 +		c->dynamic_window = 1;
 +#endif
- 	if (session_open(the_authctxt, c->self) != 1) {
+ 	if (session_open(ssh, the_authctxt, c->self) != 1) {
  		debug("session open failed, free channel %d", c->self);
  		channel_free(ssh, c);
 --- work/openssh-7.7p1/session.c.orig	2018-04-01 22:38:28.000000000 -0700
@@ -868,18 +868,18 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
  	channel_set_fds(ssh, s->chanid,
  	    fdout, fdin, fderr,
  	    ignore_fderr ? CHAN_EXTENDED_IGNORE : CHAN_EXTENDED_READ,
---- work.clean/openssh-6.8p1/sftp.1	2015-03-17 00:49:20.000000000 -0500
-+++ work/openssh-6.8p1/sftp.1	2015-04-01 22:16:49.921688000 -0500
-@@ -263,7 +263,8 @@
+--- work/openssh/sftp.1.orig	2026-12-28 04:31:36.000000000 -0800
++++ work/openssh/sftp.1	2026-12-28 09:39:00.183961000 -0800
+@@ -339,7 +339,8 @@ but will increase memory usage.
  Specify how many requests may be outstanding at any one time.
  Increasing this may slightly improve file transfer speed
  but will increase memory usage.
 -The default is 64 outstanding requests.
 +The default is 256 outstanding requests providing for 8MB
 +of outstanding data with a 32KB buffer.
+ The maximum supported value is 256K.
  .It Fl r
  Recursively copy entire directories when uploading and downloading.
- Note that
 --- work/openssh/ssh.c.orig	2025-10-05 19:25:16.000000000 -0700
 +++ work/openssh/ssh.c	2025-10-06 08:20:57.445863000 -0700
 @@ -1092,6 +1092,14 @@ main(int ac, char **av)
