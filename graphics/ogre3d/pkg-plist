@@ -234,6 +234,7 @@ include/OGRE/OgreStringInterface.h
 include/OGRE/OgreStringVector.h
 include/OGRE/OgreSubEntity.h
 include/OGRE/OgreSubMesh.h
+include/OGRE/OgreSwigTypemaps.i
 include/OGRE/OgreTagPoint.h
 include/OGRE/OgreTangentSpaceCalc.h
 include/OGRE/OgreTechnique.h
@@ -682,6 +683,7 @@ share/OGRE-%%LIBVERSION%%/Media/Main/DefaultShaders.metal
 share/OGRE-%%LIBVERSION%%/Media/Main/GLSL_GL3Support.glsl
 share/OGRE-%%LIBVERSION%%/Media/Main/HLSL_SM4Support.hlsl
 share/OGRE-%%LIBVERSION%%/Media/Main/OgreGizmos.material
+share/OGRE-%%LIBVERSION%%/Media/Main/OgreUnifiedCompute.h
 share/OGRE-%%LIBVERSION%%/Media/Main/OgreUnifiedShader.h
 share/OGRE-%%LIBVERSION%%/Media/Main/Shadow.material
 share/OGRE-%%LIBVERSION%%/Media/Main/ShadowBlend.frag
@@ -893,7 +895,6 @@ share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL/Blur0_ps20.hlsl
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL/Blur0_vs11.hlsl
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL/Blur1_ps20.hlsl
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL/Blur1_vs11.hlsl
-share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL/ComputeCS.hlsl
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL/Hair.hlsl
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL/HairFluidSim.hlsl
 share/OGRE-%%LIBVERSION%%/Media/materials/programs/HLSL/HairSimulateCS.hlsl
