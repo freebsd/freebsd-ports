@@ -6017,3 +6017,4 @@ devel/llvm16||2026-12-25|Has expired: Dependencies removed or deprecated
 devel/llvm15||2026-12-25|Has expired: Dependencies removed or deprecated
 sysutils/istio||2026-12-27|Remove obsoleted port
 misc/bun-decompile||2026-12-27|Remove because it disappeared from the npmjs registry
+www/p5-Geo-Caching||2026-12-28|Has expired: Scrapes a geocaching.com login form that no longer exists
