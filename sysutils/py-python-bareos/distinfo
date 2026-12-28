@@ -1,3 +1,3 @@
-TIMESTAMP = 1787775451
-SHA256 (python_bareos-25.0.4.tar.gz) = 255636670396f9b324da8962fc1f198ced2200aa12d35dee676f6cae670a7d3d
-SIZE (python_bareos-25.0.4.tar.gz) = 37641
+TIMESTAMP = 1798450659
+SHA256 (python_bareos-26.0.0.tar.gz) = bfdad890dab306a6b3f3ae29e1477729aea1a1bf7a8cb441dbcc006177b979d5
+SIZE (python_bareos-26.0.0.tar.gz) = 38068
