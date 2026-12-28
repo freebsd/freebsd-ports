@@ -1,6 +1,6 @@
 PORTNAME=	cmeel-eigen
 DISTVERSION=	3.4.1
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	devel
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -24,5 +24,8 @@ USE_PYTHON=	pep517 autoplist
 MAKE_ENV+=	CMEEL_RUN_TESTS=0
 
 NO_ARCH=	yes
+
+pre-build:
+	@${RM} ${WRKSRC}/eigen/Eigen/src/Core/arch/AltiVec/*.orig
 
 .include <bsd.port.mk>
