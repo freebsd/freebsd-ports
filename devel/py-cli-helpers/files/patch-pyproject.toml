@@ -1,0 +1,19 @@
+--- pyproject.toml.orig	2026-12-23 17:38:01 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=77", "setuptools-scm>=8", "wheel"]
++requires = ["setuptools>=61", "setuptools-scm>=8", "wheel"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -8,8 +8,7 @@ readme = "README.rst"
+ authors = [{ name = "dbcli", email = "thomas@roten.us" }]
+ description = "Helpers for building command-line apps"
+ readme = "README.rst"
+-license = "BSD-3-Clause"
+-license-files = ["LICENSE", "AUTHORS"]
++license = { text = "BSD-3-Clause" }
+ requires-python = ">=3.11"
+ classifiers = [
+     "Intended Audience :: Developers",
