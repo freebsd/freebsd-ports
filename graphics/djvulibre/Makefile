@@ -1,10 +1,10 @@
 PORTNAME=	djvulibre
 DISTVERSION=	3.5.30
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	graphics www
 MASTER_SITES=	SF/djvu/DjVuLibre/${PORTVERSION}
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	mce@FreeBSD.org
 COMMENT=	DjVu base libraries and utilities
 WWW=		https://djvu.sourceforge.net/
 
