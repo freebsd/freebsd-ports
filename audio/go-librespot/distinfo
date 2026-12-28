@@ -1,5 +1,5 @@
-TIMESTAMP = 1788529917
-SHA256 (go/audio_go-librespot/go-librespot-v0.9.0/v0.9.0.mod) = a826b5c42929f833ae5aca1124da2477ae3ebd84ca1f77a565f92ea56f26e92e
-SIZE (go/audio_go-librespot/go-librespot-v0.9.0/v0.9.0.mod) = 1799
-SHA256 (go/audio_go-librespot/go-librespot-v0.9.0/v0.9.0.zip) = dbe9e75b1df9655255ce623b54fe1f7312787f052f529b8eb0fa2fc30dd6d857
-SIZE (go/audio_go-librespot/go-librespot-v0.9.0/v0.9.0.zip) = 648168
+TIMESTAMP = 1795021374
+SHA256 (go/audio_go-librespot/go-librespot-v0.10.7/v0.10.7.mod) = 7609fe2ec721b7816698c0f0dd919a4e171efd7ba83e4a1b7a83fd1d98ae810b
+SIZE (go/audio_go-librespot/go-librespot-v0.10.7/v0.10.7.mod) = 1950
+SHA256 (go/audio_go-librespot/go-librespot-v0.10.7/v0.10.7.zip) = 0f09b7dc770cee95be8280d1d6e88a38fbc173878e9fb09106c51c35fd3af952
+SIZE (go/audio_go-librespot/go-librespot-v0.10.7/v0.10.7.zip) = 818454
