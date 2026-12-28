@@ -5,17 +5,38 @@ Please note that everything has been installed in %%WWWDIR%%.
 
 Read %%WWWDIR%%/README.md.
 
-You will probably want to add an alias to your httpd.conf file, something
-like this:
+All requests have to go to index.php. For Apache with mod_php, add
+something like this to your httpd.conf file and restart Apache:
 
-    	Alias /hotcrp %%WWWDIR%%
-	<Directory %%WWWDIR%%>
-	    Options Indexes Includes FollowSymLinks
-	    AllowOverride all
-	    Require all granted
-	</Directory>
+    ScriptAlias "/hotcrp" "%%WWWDIR%%/index.php"
+    <Directory "%%WWWDIR%%">
+        Options None
+        AllowOverride None
+        Require all denied
+        <Files "index.php">
+            Require all granted
+        </Files>
+    </Directory>
 
-And restart Apache.
+README.md also describes the setup with php-fpm and with Nginx.
+EOM
+}
+{ type: upgrade
+  maximum_version: "3.5"
+  message: <<EOM
+HotCRP 3.5 fixes many security problems.
+
+Back up the database before anyone opens the site: HotCRP upgrades
+the database schema on the first request.
+
+Set $Opt["paperSite"] in %%WWWDIR%%/conf/options.php to the
+URL of your site. Without a site URL, HotCRP sends no mail for
+password resets and new accounts.
+
+The package no longer contains the file .user.ini. If you set PHP
+limits there, such as upload_max_filesize, set them again.
+
+Read the upgrade notes in %%WWWDIR%%/NEWS.md.
 EOM
 }
 ]

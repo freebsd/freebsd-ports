@@ -1,6 +1,5 @@
 PORTNAME=	hotcrp
-PORTVERSION=	3.0.0
-PORTREVISION=	3
+PORTVERSION=	3.5
 CATEGORIES=	www
 MASTER_SITES=	${WWW}
 
@@ -13,8 +12,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	pdftohtml:graphics/poppler-utils
 
-USES=		php mysql:server
-USE_PHP=	ctype gd mysqli session zlib
+USES=		cpe mysql:server perl5 php
+USE_PERL5=	run
+USE_PHP=	ctype curl fileinfo gd intl mysqli openssl posix session zip \
+		zlib
 
 NO_BUILD=	yes
 SUB_FILES=	pkg-message
