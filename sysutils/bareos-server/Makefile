@@ -1,7 +1,7 @@
 PORTNAME=	bareos
 DISTVERSIONPREFIX=	Release/
-DISTVERSION=	25.0.4
-PORTREVISION?=	1
+DISTVERSION=	26.0.0
+PORTREVISION?=	0
 CATEGORIES?=	sysutils
 PKGNAMEPREFIX?=	#
 PKGNAMESUFFIX?=	-server
@@ -10,10 +10,10 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT?=	Backup archiving recovery open sourced (server)
 WWW=		https://www.bareos.org/
 
-LICENSE=	AGPLv3 LGPL3
+LICENSE=	AGPL-3.0-only LGPL-3.0-only
 LICENSE_COMB=	multi
 
-CONFLICTS?=	bareos22-server bareos23-server bareos24-server
+CONFLICTS?=	bareos23-server bareos24-server bareos25-server
 
 BUILD_DEPENDS+=	utf8cpp>0:devel/utf8cpp \
 		microsoft-gsl>0:devel/microsoft-gsl \
@@ -84,7 +84,7 @@ PYTHON_PLUGIN=		yes
 
 .if !defined(WITH_CLIENT_ONLY)
 LIB_DEPENDS+=	libbareos.so:sysutils/bareos-client
-USE_RC_SUBR?=	bareos-dir bareos-sd
+USE_RC_SUBR?=	bareos-dir bareos-sd bareos-webui-proxy
 .endif
 
 .if defined(WITH_CLIENT_ONLY)
@@ -194,12 +194,11 @@ MAKE_ENV+=	MAN8="${MP8}" MAN1="${MP1}"
 
 post-patch:
 .if ${PKGNAMESUFFIX} == "-server"
-	@${REINPLACE_CMD}  '51d' ${WRKSRC}/core/src/plugins/CMakeLists.txt
+	@${REINPLACE_CMD}  '61d' ${WRKSRC}/core/src/plugins/CMakeLists.txt
 .endif
 .if ${PKGNAMESUFFIX} == "-client"
 	@${REINPLACE_CMD} -e 's|-Werror -Wall|-Wall|g' ${PATCH_WRKSRC}/core/CMakeLists.txt
 	@${REINPLACE_CMD} -e 's|enable_testing()||g' ${WRKSRC}/CMakeLists.txt
-	@${REINPLACE_CMD} -e 's|CMAKE_CXX_STANDARD 20|CMAKE_CXX_STANDARD 17|g' ${WRKSRC}/core/CMakeLists.txt
 .endif
 
 	@${REINPLACE_CMD} -e 's/CMAKE_INSTALL_FULL_DATAROOTDIR/CMAKE_INSTALL_DATAROOTDIR/g' \

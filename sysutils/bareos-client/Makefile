@@ -4,9 +4,9 @@ PKGNAMESUFFIX=	-client
 
 COMMENT=	Backup archiving recovery open sourced (client)
 
-CONFLICTS=	bareos22-client bareos23-client bareos24-client
+CONFLICTS=	bareos23-client bareos24-client bareos25-client
 
-USE_CXXSTD=	c++17
+USE_CXXSTD=	c++20
 
 WITH_CLIENT_ONLY=yes
 USE_RC_SUBR=	bareos-fd

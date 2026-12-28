@@ -1,32 +1,43 @@
---- core/src/CMakeLists.txt	2025-12-04 05:19:30.000000000 -0800
-+++ core/src/CMakeLists.txt	2025-12-20 18:26:16.808405000 -0800
-@@ -22,15 +22,42 @@
+--- core/src/CMakeLists.txt.orig	2026-12-16 08:10:14.000000000 -0800
++++ core/src/CMakeLists.txt	2026-12-22 00:58:44.382440000 -0800
+@@ -22,19 +22,44 @@
  bareos_configure_file(FILES include/config.h.in)
  include_directories(${CMAKE_CURRENT_BINARY_DIR})
  
 -if(${HAVE_LMDB})
--  add_subdirectory(lmdb)
 +if(NOT client-only)
 +  add_library(Bareos::Lib IMPORTED SHARED)
 +  set_target_properties(Bareos::Lib PROPERTIES
 +    IMPORTED_LOCATION "${localbase}/lib/libbareos.so"
 +    INTERFACE_INCLUDE_DIRECTORIES "${localbase}/include"
-+    INTERFACE_LINK_LIBRARIES "" 
++    INTERFACE_LINK_LIBRARIES ""
 +  )
 +
 +  add_library(Bareos::Findlib IMPORTED SHARED)
 +  set_target_properties(Bareos::Findlib PROPERTIES
 +    IMPORTED_LOCATION "${localbase}/lib/libbareosfind.so"
 +    INTERFACE_INCLUDE_DIRECTORIES "${localbase}/include"
-+    INTERFACE_LINK_LIBRARIES "" 
++    INTERFACE_LINK_LIBRARIES ""
 +  )
 +
 +  add_library(Bareos::Fastlz IMPORTED SHARED)
 +  set_target_properties(Bareos::Fastlz PROPERTIES
 +    IMPORTED_LOCATION "${localbase}/lib/libbareosfastlz.so"
 +    INTERFACE_INCLUDE_DIRECTORIES "${localbase}/include"
-+    INTERFACE_LINK_LIBRARIES "" 
++    INTERFACE_LINK_LIBRARIES ""
 +  )
++endif()
++
++if(client-only)
+   if(USE_SYSTEM_LMDB)
+     message(STATUS "Using system LMDB library")
+     add_library(bareoslmdb ALIAS LMDB::LMDB)
+   else()
+     add_subdirectory(lmdb)
+   endif()
++  add_subdirectory(lib)
++  add_subdirectory(findlib)
++  add_subdirectory(fastlz)
  endif()
 -add_subdirectory(lib)
 -add_subdirectory(findlib)
@@ -34,31 +45,13 @@
  
 -add_subdirectory(filed)
 +if(client-only)
-+  if(${HAVE_LMDB})
-+    add_subdirectory(lmdb)
-+  endif()
-+  add_subdirectory(lib)
-+  add_subdirectory(findlib)
-+  add_subdirectory(fastlz)
-+endif()
- 
-+if(client-only)
 +  add_subdirectory(filed)
 +endif()
-+
+ 
  if(NOT client-only)
    add_subdirectory(tools)
-   add_subdirectory(cats)
-@@ -51,17 +78,21 @@
- elseif(NOT GTest_FOUND)
-   message(STATUS "Skipping unit tests as gtest was not found")
- else()
--  add_subdirectory(tests)
-+#  add_subdirectory(tests)
- endif()
- 
- if(BUILD_BENCHMARKS)
-   add_subdirectory(benchmarks)
+@@ -49,18 +74,20 @@
+   add_subdirectory(dird)
  endif()
  
 -if(ENABLE_BCONSOLE)
@@ -70,7 +63,24 @@
  endif()
 +
  add_subdirectory(plugins)
-+
  if(${traymonitor})
    add_subdirectory(qt-tray-monitor)
  endif()
+-# FreeBSD packages do not ship the Vue WebUI or its proxy.
++
+ if(NOT HAVE_WIN32
+    AND NOT HAVE_DARWIN_OS
+    AND NOT client-only
+-   AND NOT CMAKE_SYSTEM_NAME MATCHES "FreeBSD"
+ )
+   add_subdirectory(webui-proxy)
+ endif()
+@@ -72,7 +99,7 @@
+ elseif(NOT GTest_FOUND)
+   message(STATUS "Skipping unit tests as gtest was not found")
+ else()
+-  add_subdirectory(tests)
++#  add_subdirectory(tests)
+ endif()
+ 
+ if(BUILD_BENCHMARKS)

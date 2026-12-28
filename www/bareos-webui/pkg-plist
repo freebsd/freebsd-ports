@@ -77,6 +77,9 @@
 %%WWWDIR%%/module/Application/src/Application/Controller/Plugin/CommandACLPlugin.php
 %%WWWDIR%%/module/Application/src/Application/Controller/Plugin/RequestURIPlugin.php
 %%WWWDIR%%/module/Application/src/Application/Controller/Plugin/SessionTimeoutPlugin.php
+%%WWWDIR%%/module/Application/src/Application/Http/RequestOrigin.php
+%%WWWDIR%%/module/Application/src/Application/Listener/SameOriginListener.php
+%%WWWDIR%%/module/Application/src/Application/Listener/SameOriginListenerFactory.php
 %%WWWDIR%%/module/Application/src/Application/View/Helper/ACLAlert.php
 %%WWWDIR%%/module/Application/src/Application/View/Helper/Example.php
 %%WWWDIR%%/module/Application/src/Application/View/Helper/UpdateAlert.php
@@ -373,6 +376,7 @@
 %%WWWDIR%%/vendor/Bareos/library/Bareos/BSock/BareosBSockInterface.php
 %%WWWDIR%%/vendor/Bareos/library/Bareos/BSock/BareosBSockServiceFactory.php
 %%WWWDIR%%/vendor/Bareos/library/Bareos/BSock/BareosBase64.php
+%%WWWDIR%%/vendor/Bareos/library/Bareos/BSock/ConnectionException.php
 %%WWWDIR%%/vendor/Bareos/library/Bareos/Util.php
 %%WWWDIR%%/vendor/autoload.php
 %%WWWDIR%%/vendor/composer/ClassLoader.php

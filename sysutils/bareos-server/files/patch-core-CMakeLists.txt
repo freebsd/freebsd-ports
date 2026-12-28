@@ -1,27 +1,19 @@
---- core/CMakeLists.txt.orig	2025-12-04 05:19:30.000000000 -0800
-+++ core/CMakeLists.txt	2025-12-27 00:25:56.520747000 -0800
-@@ -255,7 +255,9 @@
-   set(HAVE_FREEBSD_OS 1)
+--- core/CMakeLists.txt.orig	2026-12-16 08:10:14.000000000 -0800
++++ core/CMakeLists.txt	2026-12-21 22:17:55.415992000 -0800
+@@ -223,7 +223,9 @@
+ if(${CMAKE_SYSTEM_NAME} MATCHES "FreeBSD")
    include_directories(SYSTEM /usr/local/include)
    link_directories(/usr/local/lib)
-+if(nls)
-   link_libraries(intl)
-+endif()
-   check_cxx_compiler_flag(
-     -Wunused-but-set-variable compiler_will_warn_of_unused_but_set_variable
-   )
-@@ -333,7 +335,7 @@
- include(BareosFindStaticCodeAnalysisTools)
+-  link_libraries(intl)
++  if(nls)
++    link_libraries(intl)
++  endif()
+ endif()
  
- if(NOT client-only
--   AND NOT ${CMAKE_SYSTEM_NAME} MATCHES "SunOS"
-+   AND NOT ${CMAKE_SYSTEM_NAME} MATCHES "SunOS|FreeBSD"
-    AND CMAKE_SIZEOF_VOID_P EQUAL 8
- )
-   # droplet does not build on solaris because of sys/cdefs.h: No such file or
-@@ -407,7 +409,9 @@
+ if(${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
+@@ -335,7 +337,9 @@
  
- include(BareosCheckSymbols)
+ include(BareosCheckFunctions)
  
 -include(BareosDetermineHaveLowLevelScsiInterface)
 +if(scsi-crypto)
@@ -30,8 +22,8 @@
  
  include(acltypes)
  
-@@ -676,7 +680,6 @@
-   GLOB_RECURSE "${CMAKE_CURRENT_SOURCE_DIR}/src/defaultconfigs/*" COPY
+@@ -618,7 +622,6 @@
+   OFF
  )
  
 -add_subdirectory(platforms)

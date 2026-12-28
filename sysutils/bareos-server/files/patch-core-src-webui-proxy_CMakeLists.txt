@@ -1,0 +1,11 @@
+--- core/src/webui-proxy/CMakeLists.txt.orig	2026-12-22 08:41:18.323996000 -0800
++++ core/src/webui-proxy/CMakeLists.txt	2026-12-22 08:41:54.269766000 -0800
+@@ -42,7 +42,7 @@
+ target_compile_definitions(
+   bareos-webui-proxy
+   PRIVATE
+-    WEBUI_PROXY_DEFAULT_CONFIG_PATH="${sysconfdir}/bareos-webui-proxy/bareos-webui-proxy.ini"
++    WEBUI_PROXY_DEFAULT_CONFIG_PATH="${sysconfdir}/bareos/bareos-webui-proxy.ini"
+ )
+ 
+ target_link_libraries(

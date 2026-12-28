@@ -1,0 +1,45 @@
+#!/bin/sh
+
+# PROVIDE: bareos_webui_proxy
+# REQUIRE: NETWORKING
+# KEYWORD: shutdown
+#
+# Add the following lines to /etc/rc.conf.local or /etc/rc.conf
+# to enable this service:
+#
+# bareos_webui_proxy_enable  (bool):   Set to NO by default.
+#                Set it to YES to enable bareos_webui_proxy.
+# bareos_webui_proxy_config (params):  Path to the config file
+# bareos_webui_proxy_log_level (params):   Set log level to start.
+#
+
+. /etc/rc.subr
+
+name="bareos_webui_proxy"
+rcvar=${name}_enable
+
+load_rc_config $name
+
+export PATH="${PATH}:%%LOCALBASE%%/bin:%%LOCALBASE%%/sbin"
+
+: ${bareos_webui_proxy_enable="NO"}
+: ${bareos_webui_proxy_config="%%PREFIX%%/etc/bareos/bareos-webui-proxy.ini"}
+: ${bareos_webui_proxy_log_level="--log-level info"}
+
+bareos_webui_proxy_user="bareos"
+bareos_webui_proxy_group="bareos"
+bareos_webui_proxy_logfile="/var/log/bareos-webui-proxy.log"
+
+pidfile="/var/run/bareos/bareos-webui-proxy.9104.pid"
+procname="/usr/local/sbin/bareos-webui-proxy"
+command="/usr/sbin/daemon"
+command_args="-t ${name} -p ${pidfile} ${procname} --config ${bareos_webui_proxy_config} --logfile ${bareos_webui_proxy_logfile} ${bareos_webui_proxy_log_level}"
+
+start_precmd="bareos_webui_proxy_start_precmd"
+
+bareos_webui_proxy_start_precmd() {
+	[ -d "${pidfile%/*}" ] || install -d -o bareos -g bareos ${pidfile%/*}
+	[ -f "${bareos_webui_proxy_logfile}" ] || install -o bareos -g bareos /dev/null ${bareos_webui_proxy_logfile}
+}
+
+run_rc_command "$1"

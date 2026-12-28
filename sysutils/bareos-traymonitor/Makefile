@@ -7,7 +7,7 @@ COMMENT=	Backup archiving recovery open sourced (traymonitor)
 LIB_DEPENDS+=	libbareos.so:sysutils/bareos-client
 
 CONFLICTS=	bareos23-traymonitor-qt5 bareos23-traymonitor-qt6 \
-		bareos24-traymonitor
+		bareos24-traymonitor bareos25-traymonitor
 
 USES=		desktop-file-utils gettext-runtime pkgconfig qt:6
 USE_QT=		base:run declarative:build tools:build
