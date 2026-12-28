@@ -1,14 +1,32 @@
---- myutils.cpp.orig	2022-01-13 23:29:59 UTC
+--- myutils.cpp.orig	2024-11-11 00:59:52
 +++ myutils.cpp
-@@ -1050,6 +1050,57 @@ double GetMemUseBytes()
+@@ -5,6 +5,7 @@
+ #define	MYUTILS_CPP
+ #endif
+ 
++
+ #include <time.h>
+ #include <stdarg.h>
+ #include <sys/stat.h>
+@@ -19,6 +20,9 @@
+ #include <float.h>
+ #include <algorithm>
+ #include <stdlib.h>
++#if defined(__FreeBSD__)
++#include <sys/user.h>
++#endif
+ 
+ #ifdef _MSC_VER
+ #define WIN32_LEAN_AND_MEAN
+@@ -1034,6 +1038,56 @@
+ 	if (Bytes > g_PeakMemUseBytes)
  		g_PeakMemUseBytes = Bytes;
  	return Bytes;
- 	}
++	}
 +#elif defined(__FreeBSD__)
 +
 +#include <sys/types.h>
 +#include <sys/sysctl.h>
-+#include <sys/user.h>
 +#include <unistd.h>
 +
 +double GetMemUseBytes()
@@ -54,7 +72,6 @@
 +
 +	return (double)physmem;
 +
-+	}
+ 	}
  
  #elif defined(__MACH__)
- #include <memory.h>
