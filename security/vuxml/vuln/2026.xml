@@ -1,3 +1,47 @@
+  <vuln vid="f4cec6a7-02dd-11f2-98c4-04421a04139e">
+    <topic>librelp -- TLS peer name check can be bypassed</topic>
+    <affects>
+      <package>
+	<name>librelp</name>
+	<range><ge>1.1.2</ge><lt>2.0.2</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The librelp project reports:</p>
+	<blockquote cite="https://github.com/rsyslog/librelp/releases/tag/v2.0.2">
+	  <p>librelp 2.0.2 fixes the name check of TLS peers in
+	  tls.authmode "name".  Listeners and clients are affected,
+	  with GnuTLS and with OpenSSL.</p>
+	  <p>tls: a certificate for another name could pass as a
+	  permitted peer.  The common name (CN) was taken from the
+	  first "CN=" text anywhere in the certificate subject, also
+	  from inside another field such as OU or O.  It is now read
+	  from the CN attribute itself.  The attacker needs a
+	  certificate from a CA that librelp trusts and that signs a
+	  subject field chosen by the applicant.</p>
+	  <p>BEHAVIOUR CHANGE: a certificate with more than one CN no
+	  longer matches by CN; a matching DNS name in the certificate
+	  still works.</p>
+	  <p>Workaround for older releases: use tls.authmode
+	  "fingerprint", or a CA that is used only for RELP peers.</p>
+	  <p>tls: malformed DNS names in certificates are rejected.
+	  With GnuTLS, a DNS name with an embedded NUL byte was
+	  compared only up to that byte.  Such certificates are now
+	  rejected, as with OpenSSL.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/rsyslog/librelp/security/advisories/GHSA-8g48-c54p-7hm7</url>
+      <url>https://github.com/rsyslog/librelp/releases/tag/v2.0.2</url>
+    </references>
+    <dates>
+      <discovery>2026-12-28</discovery>
+      <entry>2026-12-28</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="985d81cf-02a7-11f2-9d40-27699446cf4a">
     <topic>HotCRP -- multiple vulnerabilities</topic>
     <affects>
