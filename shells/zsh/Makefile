@@ -1,5 +1,6 @@
 PORTNAME=	zsh
 DISTVERSION=	5.9.3
+PORTREVISION=	1
 CATEGORIES=	shells
 MASTER_SITES=	https://www.zsh.org/pub/ \
 		SF \
@@ -47,6 +48,9 @@ GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 CPPFLAGS+=	-DBOOL_DEFINED
 LDFLAGS+=	-Wl,--as-needed
 TEST_TARGET=	test
+
+# Upstream 52468, cherry-picked to zsh-5.9-patches (1be86953a)
+EXTRA_PATCHES=	${FILESDIR}/52468-read-s-tty.patch:-p1
 
 OPTIONS_DEFINE=	DEBUG ETCDIR GDBM PCRE STATIC \
 		DOCS EXAMPLES
