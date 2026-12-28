@@ -229,7 +229,6 @@ bin/zsh-%%ZSH_VER%%
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Darwin/_pbcopy
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Darwin/_plutil
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Darwin/_qtplay
-%%DATADIR%%/%%ZSH_VER%%/functions/Completion/Darwin/_retrieve_mac_apps
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Darwin/_say
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Darwin/_sc_usage
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Darwin/_scselect
@@ -494,7 +493,6 @@ bin/zsh-%%ZSH_VER%%
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_curl
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_cut
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_cvs
-%%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_darcs
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_date
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_date_formats
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_dates
@@ -556,6 +554,7 @@ bin/zsh-%%ZSH_VER%%
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_fortune
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_fsh
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_fuser
+%%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_gamesoftrees
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_gcc
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_gcore
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_gdb
@@ -1105,13 +1104,18 @@ bin/zsh-%%ZSH_VER%%
 %%DATADIR%%/%%ZSH_VER%%/functions/Misc/relative
 %%DATADIR%%/%%ZSH_VER%%/functions/Misc/run-help
 %%DATADIR%%/%%ZSH_VER%%/functions/Misc/run-help-btrfs
+%%DATADIR%%/%%ZSH_VER%%/functions/Misc/run-help-docker
 %%DATADIR%%/%%ZSH_VER%%/functions/Misc/run-help-git
 %%DATADIR%%/%%ZSH_VER%%/functions/Misc/run-help-ip
 %%DATADIR%%/%%ZSH_VER%%/functions/Misc/run-help-openssl
 %%DATADIR%%/%%ZSH_VER%%/functions/Misc/run-help-p4
+%%DATADIR%%/%%ZSH_VER%%/functions/Misc/run-help-perf
+%%DATADIR%%/%%ZSH_VER%%/functions/Misc/run-help-podman
+%%DATADIR%%/%%ZSH_VER%%/functions/Misc/run-help-ssh
 %%DATADIR%%/%%ZSH_VER%%/functions/Misc/run-help-sudo
 %%DATADIR%%/%%ZSH_VER%%/functions/Misc/run-help-svk
 %%DATADIR%%/%%ZSH_VER%%/functions/Misc/run-help-svn
+%%DATADIR%%/%%ZSH_VER%%/functions/Misc/run-help-svnadmin
 %%DATADIR%%/%%ZSH_VER%%/functions/Misc/sticky-note
 %%DATADIR%%/%%ZSH_VER%%/functions/Misc/tetris
 %%DATADIR%%/%%ZSH_VER%%/functions/Misc/tetriscurses
@@ -1144,6 +1148,7 @@ bin/zsh-%%ZSH_VER%%
 %%DATADIR%%/%%ZSH_VER%%/functions/Prompts/prompt_redhat_setup
 %%DATADIR%%/%%ZSH_VER%%/functions/Prompts/prompt_restore_setup
 %%DATADIR%%/%%ZSH_VER%%/functions/Prompts/prompt_special_chars
+%%DATADIR%%/%%ZSH_VER%%/functions/Prompts/prompt_sprint2_setup
 %%DATADIR%%/%%ZSH_VER%%/functions/Prompts/prompt_suse_setup
 %%DATADIR%%/%%ZSH_VER%%/functions/Prompts/prompt_walters_setup
 %%DATADIR%%/%%ZSH_VER%%/functions/Prompts/prompt_zefram_setup

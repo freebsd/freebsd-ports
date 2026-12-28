@@ -1,9 +1,9 @@
---- Doc/Zsh/builtins.yo.orig	2022-05-08 06:18:22 UTC
+--- Doc/Zsh/builtins.yo.orig	2026-12-18 00:00:00 UTC
 +++ Doc/Zsh/builtins.yo
-@@ -1221,6 +1221,8 @@ sitem(tt(vmemorysize))(Maximum amount of virtual memor
- sitem(tt(swapsize))(Maximum amount of swap used.)
+@@ -1237,6 +1237,7 @@ sitem(tt(vnodemonitors))(Maximum number of open vnode 
+ sitem(tt(umtxp))(Maximum number of POSIX thread library objects.)
  sitem(tt(vmemorysize))(Maximum amount of virtual memory.)
-+sitem(tt(pipebuf))(Maximum amount of pipe buffer space used.)
+ sitem(tt(vnodemonitors))(Maximum number of open vnode monitors.)
 +sitem(tt(virtualmachines))(Maximum number of virtual machines.)
  endsitem()
  
