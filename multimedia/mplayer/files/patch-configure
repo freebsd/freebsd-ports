@@ -1,4 +1,4 @@
---- configure.orig	2025-04-01 19:53:08 UTC
+--- configure.orig	2026-12-27 22:53:52 UTC
 +++ configure
 @@ -664,7 +664,7 @@ _altivec=auto
  _iwmmxt=auto
@@ -66,7 +66,7 @@
 -fi
 -
 -ffmpeg_filter_struct_name=AVFilter
--if grep -q FFFilter ffmpeg/configure; then
+-if grep -qs FFFilter ffmpeg/configure; then
 -    ffmpeg_filter_struct_name=FFFilter
 -fi
 -
@@ -169,7 +169,7 @@
      cc_check $ld_tmp && extra_ldflags="$extra_ldflags $ld_tmp" &&
        ld_iconv="$ld_tmp" && _iconv=yes && break
    done
-@@ -5870,15 +5844,6 @@ EOF
+@@ -5871,15 +5845,6 @@ EOF
        break
      fi
    done
@@ -185,7 +185,7 @@
    if win32 && cc_check -DGL_WIN32 -lopengl32 ; then
      _gl=yes
      _gl_win32=yes
-@@ -6413,7 +6378,7 @@ elif freebsd ; then
+@@ -6414,7 +6379,7 @@ elif freebsd ; then
  elif dragonfly ; then
    default_cdrom_device="/dev/cd0"
  elif freebsd ; then
@@ -194,7 +194,7 @@
  elif openbsd ; then
    default_cdrom_device="/dev/rcd0c"
  elif sunos ; then
-@@ -6426,7 +6391,7 @@ fi
+@@ -6427,7 +6392,7 @@ fi
    default_cdrom_device="/dev/cdrom"
  fi
  
@@ -203,7 +203,7 @@
    default_dvd_device=$default_cdrom_device
  elif darwin ; then
    default_dvd_device="/dev/rdiskN"
-@@ -6953,7 +6918,7 @@ if test "$_libgsm" = auto ; then
+@@ -6955,7 +6920,7 @@ if test "$_libgsm" = auto ; then
  echocheck "libgsm"
  if test "$_libgsm" = auto ; then
    _libgsm=no
@@ -212,7 +212,7 @@
  fi
  if test "$_libgsm" = yes ; then
    def_libgsm='#define CONFIG_LIBGSM 1'
-@@ -7385,6 +7350,16 @@ if test "$_librtmp" = yes && test "$networking" = yes;
+@@ -7387,6 +7352,16 @@ if test "$_librtmp" = yes && test "$networking" = yes;
    nolibrtmp=no
    def_librtmp='#define CONFIG_LIBRTMP 1'
    inputmodules="librtmp $inputmodules"
@@ -229,7 +229,7 @@
  else
    nolibrtmp=yes
    _librtmp=no
-@@ -7802,7 +7777,7 @@ if test "$_mencoder" = no ; then
+@@ -7805,7 +7780,7 @@ if test "$_mencoder" = no ; then
  echocheck "mencoder"
  if test "$_mencoder" = no ; then
    # mpeg1video for vf_lavc, snow for vf_uspp / vf_mcdeint,
@@ -238,7 +238,7 @@
  fi
  echores "$_mencoder"
  
-@@ -8406,7 +8381,7 @@ libs_mplayer=$ld_tmp
+@@ -8409,7 +8384,7 @@ libs_mplayer=$ld_tmp
  
  #############################################################################
  
