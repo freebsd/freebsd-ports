@@ -1,5 +1,5 @@
 PORTNAME=	octave-forge-migras
-DISTVERSION=	1.0.2
+DISTVERSION=	2.0.2
 CATEGORIES=	math
 MASTER_SITES=	https://github.com/econcz/${OCTAVE_PKGNAME}/releases/download/v${DISTVERSION}/
 DISTNAME=	${OCTAVE_PKGNAME}-${DISTVERSION}
