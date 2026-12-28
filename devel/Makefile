@@ -7613,6 +7613,7 @@
     SUBDIR += rubygem-cucumber-ci-environment13
     SUBDIR += rubygem-cucumber-core
     SUBDIR += rubygem-cucumber-core16
+    SUBDIR += rubygem-cucumber-core20
     SUBDIR += rubygem-cucumber-cucumber-expressions
     SUBDIR += rubygem-cucumber-cucumber-expressions19
     SUBDIR += rubygem-cucumber-messages
