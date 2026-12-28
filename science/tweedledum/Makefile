@@ -1,6 +1,7 @@
 PORTNAME=	tweedledum
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.1.1
+PORTREVISION=	1
 CATEGORIES=	science python # quantum-computing
 
 MAINTAINER=	yuri@FreeBSD.org
