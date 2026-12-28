@@ -1,5 +1,6 @@
 PORTNAME=	aws-sdk-core
 PORTVERSION=	3.269.0
+PORTREVISION=	1
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	-gitlab
@@ -18,7 +19,7 @@ RUN_DEPENDS=	rubygem-aws-eventstream>=1.4.1<2:devel/rubygem-aws-eventstream \
 		rubygem-bigdecimal-gitlab>=0:math/rubygem-bigdecimal-gitlab \
 		rubygem-jmespath>=1.6.1<2:devel/rubygem-jmespath \
 		rubygem-logger-gitlab>=0:devel/rubygem-logger-gitlab \
-		rubygem-rexml>=3.4.2<4:textproc/rubygem-rexml
+		rubygem-rexml-gitlab>=3.4.2<4:textproc/rubygem-rexml-gitlab
 
 USES=		gem
 
