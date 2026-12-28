@@ -1,6 +1,6 @@
 PORTNAME=	kramdown
 PORTVERSION=	2.5.2
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	-gitlab
@@ -12,7 +12,7 @@ WWW=		https://kramdown.gettalong.org/
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-RUN_DEPENDS=	rubygem-rexml>=3.4.4:textproc/rubygem-rexml
+RUN_DEPENDS=	rubygem-rexml-gitlab>=3.4.4:textproc/rubygem-rexml-gitlab
 
 USES=		cpe gem
 
