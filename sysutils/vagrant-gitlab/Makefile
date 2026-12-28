@@ -1,7 +1,7 @@
 PORTNAME=	vagrant
 PORTVERSION=	2.4.9
 DISTVERSIONPREFIX=	v
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	sysutils rubygems devel
 PKGNAMESUFFIX=	-gitlab
 
@@ -40,7 +40,7 @@ RUN_DEPENDS=	ca_root_nss>=0:security/ca_root_nss \
 		rubygem-net-ssh-gitlab>=7.0<8:security/rubygem-net-ssh-gitlab \
 		rubygem-ostruct>=0.6.0<0.7:devel/rubygem-ostruct \
 		rubygem-rb-kqueue>=0.2.0<0.3:devel/rubygem-rb-kqueue \
-		rubygem-rexml>=3.2<4:textproc/rubygem-rexml \
+		rubygem-rexml-gitlab>=3.2<4:textproc/rubygem-rexml-gitlab \
 		rubygem-rubyzip-gitlab>=2.3.2:archivers/rubygem-rubyzip-gitlab \
 		rubygem-vagrant_cloud-gitlab>=3.1.2<3.2:sysutils/rubygem-vagrant_cloud-gitlab \
 		rubygem-wdm>=0.2.0<0.3:devel/rubygem-wdm \
