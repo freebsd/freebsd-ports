@@ -9,12 +9,3 @@
  
  [project]
  name = "pytest-postgresql"
-@@ -37,7 +37,7 @@ dependencies = [
- dependencies = [
-     "mirakuru>=2.6.0",
-     "packaging",
--    "port-for>=0.7.3",
-+    "port-for>=0.6",
-     "psycopg>=3.0.0",
-     "pytest>=8.4",
- ]
