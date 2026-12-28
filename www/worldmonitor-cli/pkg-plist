@@ -1,6 +1,7 @@
 bin/wm
 bin/worldmonitor
 %%DATADIR%%/bin/worldmonitor.mjs
+%%DATADIR%%/src/auth.mjs
 %%DATADIR%%/src/core.mjs
 %%DATADIR%%/src/run.mjs
 %%DATADIR%%/src/tui/app.mjs
@@ -45,4 +46,5 @@ bin/worldmonitor
 %%DATADIR%%/src/tui/views/predictions.mjs
 %%DATADIR%%/src/tui/views/system.mjs
 %%DATADIR%%/src/tui/web.mjs
+%%DATADIR%%/src/ukho.mjs
 %%PORTDOCS%%%%DOCSDIR%%/README.md
