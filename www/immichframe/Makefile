@@ -1,6 +1,6 @@
 PORTNAME=	immichframe
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.40.0
+DISTVERSION=	1.0.41.0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/joneum/FreeBSD-Immich/releases/download/immichframe-v${DISTVERSION}/:buildkit
 DISTFILES=	immichframe-freebsd-buildkit-${DISTVERSION}${EXTRACT_SUFX}:buildkit \

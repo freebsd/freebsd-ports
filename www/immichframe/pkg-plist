@@ -16,6 +16,14 @@ etc/newsyslog.conf.d/immichframe.conf
 %%DATADIR%%/Microsoft.EntityFrameworkCore.Sqlite.dll
 %%DATADIR%%/Microsoft.EntityFrameworkCore.dll
 %%DATADIR%%/Microsoft.Extensions.DependencyModel.dll
+%%DATADIR%%/Microsoft.IO.RecyclableMemoryStream.dll
+%%DATADIR%%/Microsoft.Kiota.Abstractions.dll
+%%DATADIR%%/Microsoft.Kiota.Bundle.dll
+%%DATADIR%%/Microsoft.Kiota.Http.HttpClientLibrary.dll
+%%DATADIR%%/Microsoft.Kiota.Serialization.Form.dll
+%%DATADIR%%/Microsoft.Kiota.Serialization.Json.dll
+%%DATADIR%%/Microsoft.Kiota.Serialization.Multipart.dll
+%%DATADIR%%/Microsoft.Kiota.Serialization.Text.dll
 %%DATADIR%%/Microsoft.OpenApi.dll
 %%DATADIR%%/Newtonsoft.Json.dll
 %%DATADIR%%/NodaTime.dll
@@ -23,6 +31,7 @@ etc/newsyslog.conf.d/immichframe.conf
 %%DATADIR%%/SQLitePCLRaw.batteries_v2.dll
 %%DATADIR%%/SQLitePCLRaw.core.dll
 %%DATADIR%%/SQLitePCLRaw.provider.e_sqlite3.dll
+%%DATADIR%%/Std.UriTemplate.dll
 %%DATADIR%%/Swashbuckle.AspNetCore.Swagger.dll
 %%DATADIR%%/Swashbuckle.AspNetCore.SwaggerGen.dll
 %%DATADIR%%/Swashbuckle.AspNetCore.SwaggerUI.dll
