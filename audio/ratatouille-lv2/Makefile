@@ -1,5 +1,6 @@
 PORTNAME=	ratatouille
 DISTVERSION=	0.9.10
+PORTREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/brummer10/Ratatouille.lv2/releases/download/v${DISTVERSION}/
 PKGNAMESUFFIX=	-lv2
