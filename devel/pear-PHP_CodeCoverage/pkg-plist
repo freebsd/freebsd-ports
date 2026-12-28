@@ -14,10 +14,12 @@
 %%DATADIR%%/Driver/PathPrefixBuilder.php
 %%DATADIR%%/Driver/PcovDriver.php
 %%DATADIR%%/Driver/Selector.php
+%%DATADIR%%/Driver/UnserializedDriver.php
 %%DATADIR%%/Driver/XdebugDriver.php
 %%DATADIR%%/Exception/BasePathMismatchException.php
 %%DATADIR%%/Exception/BranchAndPathCoverageNotSupportedException.php
 %%DATADIR%%/Exception/BranchCoverageNotSupportedException.php
+%%DATADIR%%/Exception/CodeCoverageCannotBeCollectedException.php
 %%DATADIR%%/Exception/DataNotFilteredUsingTargetsNotCollectedException.php
 %%DATADIR%%/Exception/DirectoryCouldNotBeCreatedException.php
 %%DATADIR%%/Exception/DriverMismatchException.php
@@ -202,5 +204,6 @@
 %%DATADIR%%/Util/Percentage.php
 %%DATADIR%%/Util/Phar.php
 %%DATADIR%%/Util/PhpParserVersion.php
+%%DATADIR%%/Util/SourceExcerpt.php
 %%DATADIR%%/Util/Xml.php
 %%DATADIR%%/Version.php
