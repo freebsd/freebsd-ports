@@ -1,0 +1,8 @@
+Spork is a utility library for Janet. It contains a number of small modules
+that should be useful for general programming in Janet but do not "make the
+cut" for inclusion in the standard library. You can think of spork as a sort
+of extended standard library for Janet.
+
+Spork also contains similar functionality to jpm (see lang/jpm) for building
+projects, and is preferred for new users. A program janet-pm is distributed
+with spork that should be more flexible but easier to configure for new users.

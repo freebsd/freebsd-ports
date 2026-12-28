@@ -1,0 +1,108 @@
+@comment | if pkg-plist changed so did this! But also it has the git hash
+@comment | so just redo this anyway...
+@comment | re-create with:
+@comment | cat work/spork-*/jpm_tree/bundle/spork/manifest.jdn | \
+@comment |   sed -e '/\.keep-.*"/d' \
+@comment |       -e 's:"/usr/ports/lang/janet-spork/work/spork-.*/:"%%PREFIX%%/lib/janet/spork:'
+@comment |
+@comment | finally move bin/, include/ and man/ out of those paths and put this comment
+@comment | back. remove first extra spork dir.
+@comment | set the version info from Makefile as well at bottom:
+@comment |   :info {:name "spork" :version "%%DISTVERSION%%"}
+@comment |   :tag "%%GH_TAGNAME%%-modified"}
+@{:dependencies @[]
+  :files @["%%PREFIX%%/bin/janet-format"
+           "%%PREFIX%%/bin/janet-netrepl"
+           "%%PREFIX%%/bin/janet-pm"
+           "%%PREFIX%%/include/janet/tarray.h"
+           "%%PREFIX%%/lib/janet/spork/mdz.janet"
+           "%%PREFIX%%/lib/janet/spork/temple.janet"
+           "%%PREFIX%%/lib/janet/spork/channel.janet"
+           "%%PREFIX%%/lib/janet/spork/stream.janet"
+           "%%PREFIX%%/lib/janet/spork/cc.janet"
+           "%%PREFIX%%/lib/janet/spork/gfx2d-shader.janet"
+           "%%PREFIX%%/lib/janet/spork/pm.janet"
+           "%%PREFIX%%/lib/janet/spork/http.janet"
+           "%%PREFIX%%/lib/janet/spork/argparse.janet"
+           "%%PREFIX%%/lib/janet/spork/path.janet"
+           "%%PREFIX%%/lib/janet/spork/cron.janet"
+           "%%PREFIX%%/lib/janet/spork/pgp.janet"
+           "%%PREFIX%%/lib/janet/spork/regex.janet"
+           "%%PREFIX%%/lib/janet/spork/data.janet"
+           "%%PREFIX%%/lib/janet/spork/build-rules.janet"
+           "%%PREFIX%%/lib/janet/spork/netrepl.janet"
+           "%%PREFIX%%/lib/janet/spork/cjanet.janet"
+           "%%PREFIX%%/lib/janet/spork/sh.janet"
+           "%%PREFIX%%/lib/janet/spork/htmlgen.janet"
+           "%%PREFIX%%/lib/janet/spork/rpc.janet"
+           "%%PREFIX%%/lib/janet/spork/gfx2d-codegen.janet"
+           "%%PREFIX%%/lib/janet/spork/randgen.janet"
+           "%%PREFIX%%/lib/janet/spork/services.janet"
+           "%%PREFIX%%/lib/janet/spork/generators.janet"
+           "%%PREFIX%%/lib/janet/spork/fmt.janet"
+           "%%PREFIX%%/lib/janet/spork/sh-dsl.janet"
+           "%%PREFIX%%/lib/janet/spork/info.janet"
+           "%%PREFIX%%/lib/janet/spork/msg.janet"
+           "%%PREFIX%%/lib/janet/spork/test.janet"
+           "%%PREFIX%%/lib/janet/spork/version.janet"
+           "%%PREFIX%%/lib/janet/spork/math.janet"
+           "%%PREFIX%%/lib/janet/spork/schema.janet"
+           "%%PREFIX%%/lib/janet/spork/tasker.janet"
+           "%%PREFIX%%/lib/janet/spork/declare-cc.janet"
+           "%%PREFIX%%/lib/janet/spork/httpf.janet"
+           "%%PREFIX%%/lib/janet/spork/charts.janet"
+           "%%PREFIX%%/lib/janet/spork/getline.janet"
+           "%%PREFIX%%/lib/janet/spork/date.janet"
+           "%%PREFIX%%/lib/janet/spork/misc.janet"
+           "%%PREFIX%%/lib/janet/spork/pm-config.janet"
+           "%%PREFIX%%/lib/janet/spork/init.janet"
+           "%%PREFIX%%/lib/janet/spork/infix.janet"
+           "%%PREFIX%%/lib/janet/spork/ev-utils.janet"
+           "%%PREFIX%%/lib/janet/spork/json.so"
+           "%%PREFIX%%/lib/janet/spork/json.a"
+           "%%PREFIX%%/lib/janet/spork/json.meta.janet"
+           "%%PREFIX%%/lib/janet/spork/rawterm.so"
+           "%%PREFIX%%/lib/janet/spork/rawterm.a"
+           "%%PREFIX%%/lib/janet/spork/rawterm.meta.janet"
+           "%%PREFIX%%/lib/janet/spork/crc.so"
+           "%%PREFIX%%/lib/janet/spork/crc.a"
+           "%%PREFIX%%/lib/janet/spork/crc.meta.janet"
+           "%%PREFIX%%/lib/janet/spork/utf8.so"
+           "%%PREFIX%%/lib/janet/spork/utf8.a"
+           "%%PREFIX%%/lib/janet/spork/utf8.meta.janet"
+           "%%PREFIX%%/lib/janet/spork/tarray.so"
+           "%%PREFIX%%/lib/janet/spork/tarray.a"
+           "%%PREFIX%%/lib/janet/spork/tarray.meta.janet"
+           "%%PREFIX%%/lib/janet/spork/zip.so"
+           "%%PREFIX%%/lib/janet/spork/zip.a"
+           "%%PREFIX%%/lib/janet/spork/zip.meta.janet"
+           "%%PREFIX%%/lib/janet/spork/cmath.so"
+           "%%PREFIX%%/lib/janet/spork/cmath.a"
+           "%%PREFIX%%/lib/janet/spork/cmath.meta.janet"
+           "%%PREFIX%%/lib/janet/spork/base64.so"
+           "%%PREFIX%%/lib/janet/spork/base64.a"
+           "%%PREFIX%%/lib/janet/spork/base64.meta.janet"
+           "%%PREFIX%%/lib/janet/spork/gfx2d.so"
+           "%%PREFIX%%/lib/janet/spork/gfx2d.a"
+           "%%PREFIX%%/lib/janet/spork/gfx2d.meta.janet"
+           "%%PREFIX%%/share/man/man1/janet-pm.1.gz"]
+  :has-bin-script true
+  :has-exe true
+  :hooks @[:reinstall
+           :list-rules
+           :uninstall
+           :default-ldflags
+           :default-cflags
+           :default-lflags
+           :build
+           :clean
+           :install
+           :default-cppflags
+           :clean-all
+           :rule-tree
+           :check
+           :run]
+  :info {:name "spork" :version "%%DISTVERSION%%"}
+  :local-source "%%PREFIX%%/lib/janet/spork"
+  :name "spork"
+  :tag "%%GH_TAGNAME%%-modified"}

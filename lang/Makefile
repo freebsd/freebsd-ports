@@ -157,6 +157,7 @@
     SUBDIR += itcl
     SUBDIR += itcl4
     SUBDIR += janet
+    SUBDIR += janet-spork
     SUBDIR += jimtcl
     SUBDIR += jpm
     SUBDIR += jruby
