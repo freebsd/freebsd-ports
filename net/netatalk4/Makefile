@@ -1,6 +1,5 @@
 PORTNAME=	netatalk
-PORTVERSION=	4.6.1
-PORTREVISION=	1
+PORTVERSION=	4.6.2
 CATEGORIES=	net
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}/releases/download/netatalk-${PORTVERSION:S/./-/g}/
 PKGNAMESUFFIX=	4
