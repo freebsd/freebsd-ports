@@ -1,6 +1,5 @@
 PORTNAME=	DBIx-Inspector
-PORTVERSION=	0.12
-PORTREVISION=	1
+PORTVERSION=	0.13
 CATEGORIES=	databases perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:TOKUHIROM
@@ -17,7 +16,7 @@ TEST_DEPENDS=		p5-DBD-SQLite>0:databases/p5-DBD-SQLite \
 			p5-Test-Simple>=0.94:devel/p5-Test-Simple
 
 USES=		perl5
-USE_PERL5=	modbuild
+USE_PERL5=	modbuildtiny
 
 NO_ARCH=	yes
 
