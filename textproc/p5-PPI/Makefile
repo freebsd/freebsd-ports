@@ -1,5 +1,5 @@
 PORTNAME=	PPI
-PORTVERSION=	1.292
+PORTVERSION=	1.296
 CATEGORIES=	textproc perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:MITHALDU
@@ -14,7 +14,7 @@ LICENSE_COMB=	dual
 LICENSE_FILE_GPLv1+ =	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-Clone>=0.30:devel/p5-Clone \
-			p5-Params-Util>=1.00:devel/p5-Params-Util \
+			p5-Params-SomeUtil>=1.08:devel/p5-Params-SomeUtil \
 			p5-Safe-Isa>=0:devel/p5-Safe-Isa \
 			p5-Task-Weaken>=0:devel/p5-Task-Weaken \
 			p5-YAML-PP>=0:textproc/p5-YAML-PP
