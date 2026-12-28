@@ -1,5 +1,6 @@
 PORTNAME=	mkdocstrings
 DISTVERSION=	1.0.8
+PORTREVISION=	1
 CATEGORIES=	textproc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -32,17 +33,13 @@ PYTEST_IGNORED_TESTS=	test_sphinx_load_mkdocstrings_inventory_file
 
 NO_ARCH=	yes
 
-OPTIONS_DEFINE=		CRYSTAL
-OPTIONS_DEFAULT=	CRYSTAL
-OPTIONS_RADIO=		PYHANDLER
-OPTIONS_RADIO_PYHANDLER=	PYTHON PYTHONLEGACY
+OPTIONS_DEFINE=		CRYSTAL PYTHON
+OPTIONS_DEFAULT=	CRYSTAL PYTHON
 
 CRYSTAL_DESC=		Crystal language handler
-PYTHONLEGACY_DESC=	Legacy Python language handler
 PYTHON_DESC=		Python language handler
 
 CRYSTAL_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}mkdocstrings-crystal>=0.3.4:textproc/py-mkdocstrings-crystal@${PY_FLAVOR}
-PYTHONLEGACY_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}mkdocstrings-python-legacy>=0.2.1:textproc/py-mkdocstrings-python-legacy@${PY_FLAVOR}
 PYTHON_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}mkdocstrings-python>=0.16.2:textproc/py-mkdocstrings-python@${PY_FLAVOR}
 
 .include <bsd.port.mk>
