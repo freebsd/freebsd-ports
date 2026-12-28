@@ -1,3 +1,3 @@
-TIMESTAMP = 1794588538
-SHA256 (azure_mgmt_containerservice-41.9.0.tar.gz) = d25e432b8c40b138edd3744e182419b0bdfeaccfe9476c4aba7373f1a22f8292
-SIZE (azure_mgmt_containerservice-41.9.0.tar.gz) = 282885
+TIMESTAMP = 1798124848
+SHA256 (azure_mgmt_containerservice-41.10.0.tar.gz) = a4113f10645d7af436b17b4f0d64ec7af1123d3627e242ceb2b08479546bc9b3
+SIZE (azure_mgmt_containerservice-41.10.0.tar.gz) = 285773
