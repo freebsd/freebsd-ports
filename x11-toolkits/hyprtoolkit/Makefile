@@ -1,7 +1,6 @@
 PORTNAME=	hyprtoolkit
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.8.0
-PORTREVISION=	1
+DISTVERSION=	0.9.0
 CATEGORIES=	x11-toolkits
 
 MAINTAINER=	tagattie@FreeBSD.org
@@ -36,7 +35,7 @@ USE_XORG=	pixman
 LDFLAGS+=	-pthread
 
 PLIST_SUB=	SOVERSION_FULL=${DISTVERSION} \
-		SOVERSION_MAJOR=8
+		SOVERSION_MAJOR=9
 
 # XXX Drop after FreeBSD 14.4 EOL around 2026-12-31
 # https://cgit.freebsd.org/src/commit/?id=3965de642c29

@@ -1,7 +1,7 @@
---- src/element/rowLayout/RowLayout.cpp.orig	2026-12-06 17:49:00 UTC
+--- src/element/rowLayout/RowLayout.cpp.orig	2026-12-26 14:55:13 UTC
 +++ src/element/rowLayout/RowLayout.cpp
-@@ -79,7 +79,7 @@ std::optional<Hyprutils::Math::Vector2D> CRowLayoutEle
-     Vector2D   max;
+@@ -86,7 +86,7 @@ std::optional<Hyprutils::Math::Vector2D> CRowLayoutEle
+     Vector2D max;
      for (const auto& child : CHILDREN) {
          // We never want percent children to drive the preferred size of their parent.
 -        Vector2D childPref = child->preferredSize(parentForChild, false).value_or({ 0, 0 });

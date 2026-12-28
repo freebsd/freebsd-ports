@@ -4,6 +4,8 @@ include/hyprtoolkit/core/BackendServices.hpp
 include/hyprtoolkit/core/CoreMacros.hpp
 include/hyprtoolkit/core/DragAndDrop.hpp
 include/hyprtoolkit/core/EmbeddedBackend.hpp
+include/hyprtoolkit/core/ForeignToplevel.hpp
+include/hyprtoolkit/core/Idle.hpp
 include/hyprtoolkit/core/Input.hpp
 include/hyprtoolkit/core/LogTypes.hpp
 include/hyprtoolkit/core/Markup.hpp
