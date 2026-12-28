@@ -1,9 +1,9 @@
 PORTNAME=	libmikmod
-DISTVERSION=	3.3.17
+DISTVERSION=	3.3.18
 CATEGORIES=	audio
 MASTER_SITES=	SF/mikmod/${PORTNAME}/${DISTVERSION}/
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	laxul@pm.me
 COMMENT=	MikMod Sound Library
 WWW=		https://mikmod.sourceforge.net/
 
