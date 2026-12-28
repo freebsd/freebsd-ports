@@ -1,5 +1,5 @@
 PORTNAME=	pyee
-PORTVERSION=	16.1.1
+PORTVERSION=	16.1.2
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI \
 		https://github.com/jfhbrook/pyee/releases/download/v${PORTVERSION}/
