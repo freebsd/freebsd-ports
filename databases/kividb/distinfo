@@ -1,4 +1,4 @@
-TIMESTAMP = 1798252661
+TIMESTAMP = 1798478055
 SHA256 (rust/crates/ahash-0.8.12.crate) = 5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75
 SIZE (rust/crates/ahash-0.8.12.crate) = 43413
 SHA256 (rust/crates/anstream-1.0.0.crate) = 824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d
@@ -303,5 +303,5 @@ SHA256 (rust/crates/zstd-safe-7.4.1.crate) = 498d94ad68720c89b4fbe41b9090850651e
 SIZE (rust/crates/zstd-safe-7.4.1.crate) = 48522
 SHA256 (rust/crates/zstd-sys-2.1.3+zstd.1.5.7.crate) = f729a06d0257428fd9d997ac8db7e1407bd0262ab016b085b36bc52957c0052d
 SIZE (rust/crates/zstd-sys-2.1.3+zstd.1.5.7.crate) = 786297
-SHA256 (kividbio-kividb-v1.3.0_GH0.tar.gz) = 31247a760ad9a1266532bcb35d4982d1ae7c615ea953a8119a883116f432d4eb
-SIZE (kividbio-kividb-v1.3.0_GH0.tar.gz) = 9877964
+SHA256 (kividbio-kividb-v1.3.1_GH0.tar.gz) = 908ca1781620f1e8eba62d69c7ce8a3a38f909804f2db419b240ba30897925b3
+SIZE (kividbio-kividb-v1.3.1_GH0.tar.gz) = 10421413
