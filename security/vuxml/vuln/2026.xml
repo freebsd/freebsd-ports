@@ -1,3 +1,51 @@
+  <vuln vid="504ed43d-02af-11f2-8930-901b0e13f1a0">
+    <topic>DjVuLibre -- multiple vulnerabilities</topic>
+    <affects>
+    <package>
+	<name>djvulibre</name>
+	<range><lt>3.5.30_2</lt></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>djvu reports:</p>
+	<blockquote cite="https://sourceforge.net/p/djvu/bugs/372/">
+	  <p>DjVuLibre contains an uncontrolled recursion vulnerability in
+	  DjVuDocument::process_threqs() that allows attackers to crash
+	  applications by supplying a corrupt TH44 thumbnail chunk. Attackers
+	  can trick users into opening or browsing a folder containing a crafted
+	  .djvu file, exhausting the stack and crashing viewers or thumbnailers
+	  like evince-thumbnailer.</p>
+	</blockquote>
+	<blockquote cite="https://sourceforge.net/p/djvu/bugs/373/">
+	  <p>DjVuLibre contains an infinite loop vulnerability in
+	  DjVuMessageLite::InsertArg() that allows attackers to cause denial of
+	  service via crafted DjVu files. Attackers can embed an INCL chunk
+	  naming a missing component containing "%0!", causing ddjvuapi-based
+	  viewers and thumbnailers to hang at 100% CPU.</p>
+	  <p>DjVuLibre contains an infinite loop vulnerability in
+	  GURL::beautify_path() in libdjvu/GURL.cpp that allows attackers to
+	  cause denial of service via crafted paths. Attackers can supply a
+	  DjVu file whose NDIR chunk contains repeated "../" components,
+	  hanging ddjvuapi-based viewers and thumbnailers at 100% CPU when
+	  opened.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-145798</cvename>
+      <cvename>CVE-2026-145799</cvename>
+      <cvename>CVE-2026-146832</cvename>
+      <url>https://cveawg.mitre.org/api/cve/CVE-2026-145798</url>
+      <url>https://cveawg.mitre.org/api/cve/CVE-2026-145799</url>
+      <url>https://cveawg.mitre.org/api/cve/CVE-2026-146832</url>
+    </references>
+    <dates>
+      <discovery>2026-12-06</discovery>
+      <entry>2026-12-28</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="88ceb36f-f726-11f1-aff8-901b0edee044">
     <topic>py-strawberry-graphql -- Multiple vulnerabilities</topic>
     <affects>
