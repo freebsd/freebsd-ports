@@ -7,7 +7,7 @@ MAINTAINER=	naddy@FreeBSD.org
 COMMENT=	Interactive typing tutor
 WWW=		https://www.gnu.org/software/gtypist/
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		iconv localbase ncurses shebangfix tar:xz

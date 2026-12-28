@@ -7,7 +7,7 @@ MAINTAINER=	naddy@FreeBSD.org
 COMMENT=	High-level API for encoding .opus files
 WWW=		https://opus-codec.org/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libopus.so:audio/opus

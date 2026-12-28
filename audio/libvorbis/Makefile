@@ -10,7 +10,7 @@ MAINTAINER=	naddy@FreeBSD.org
 COMMENT=	Audio compression codec library
 WWW=		https://xiph.org/vorbis/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libogg.so:audio/libogg

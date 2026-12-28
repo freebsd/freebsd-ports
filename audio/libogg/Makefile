@@ -9,7 +9,7 @@ MAINTAINER=	naddy@FreeBSD.org
 COMMENT=	Ogg bitstream library
 WWW=		https://www.xiph.org/ogg/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		libtool tar:xz

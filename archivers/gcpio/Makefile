@@ -9,7 +9,7 @@ MAINTAINER=	naddy@FreeBSD.org
 COMMENT=	GNU cpio copies files to and from archives
 WWW=		https://www.gnu.org/software/cpio/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 TEST_DEPENDS=	autom4te:devel/autoconf
 
