@@ -7901,6 +7901,7 @@
     SUBDIR += rubygem-guess_html_encoding
     SUBDIR += rubygem-gvltools
     SUBDIR += rubygem-gyoku
+    SUBDIR += rubygem-gyoku-gitlab
     SUBDIR += rubygem-hamster
     SUBDIR += rubygem-hana
     SUBDIR += rubygem-hansi
