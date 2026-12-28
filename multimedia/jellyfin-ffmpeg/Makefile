@@ -1,24 +1,23 @@
 PORTNAME=	jellyfin-ffmpeg
-PORTVERSION=	8.1.3.2
-PORTREVISION=	1
+PORTVERSION=	8.1.4.1
 CATEGORIES=	multimedia
 
 MAINTAINER=	ahze@FreeBSD.org
 COMMENT=	FFmpeg with patches for HDR tone mapping (tonemapx/libplacebo)
 WWW=		https://github.com/jellyfin/jellyfin-ffmpeg
 
-LICENSE=	GPLv2+ LGPL21+
+LICENSE=	GPL-2.0-or-later LGPL-2.1-or-later
 LICENSE_COMB=	multi
 
 NOT_FOR_ARCHS=	armv6 armv7 i386 powerpc powerpcspe
 NOT_FOR_ARCHS_REASON=	upstream jellyfin-ffmpeg targets 64-bit; 32-bit builds non-PIC asm that lld rejects
 
+PATCH_DEPENDS=	quilt:devel/quilt
 BUILD_DEPENDS=	nasm:devel/nasm \
 		${LOCALBASE}/include/fftw3.h:math/fftw3 \
 		${LOCALBASE}/lib/libfftw3f.a:math/fftw3-float \
 		${LOCALBASE}/include/vulkan/vulkan.h:graphics/vulkan-headers \
 		${LOCALBASE}/include/CL/cl.h:devel/opencl
-PATCH_DEPENDS=	quilt:devel/quilt
 LIB_DEPENDS=	libOpenCL.so:devel/ocl-icd \
 		libass.so:multimedia/libass \
 		libbluray.so:multimedia/libbluray \
@@ -60,7 +59,7 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	jellyfin
 GH_PROJECT=	jellyfin-ffmpeg
 GH_TAGNAME=	v${PORTVERSION:C/\.([0-9]+)$/-\1/}
-GH_TUPLE=	acoustid:chromaprint:v1.6.0:chromaprint
+GH_TUPLE=	acoustid:chromaprint:v1.6.2:chromaprint
 
 # Everything installs into a private subdir so nothing collides with
 # multimedia/ffmpeg or jellyfin-ffmpeg7; only the suffixed bin/ symlinks land
@@ -70,7 +69,7 @@ JFFMPEG_DIR=	${PREFIX}/lib/jellyfin-ffmpeg8
 
 post-patch:
 	cd ${WRKSRC} && QUILT_PATCHES=debian/patches quilt push -a || \
-	    QUILT_PATCHES=debian/patches quilt applied | ${GREP} -q 0106
+	    QUILT_PATCHES=debian/patches quilt applied | ${GREP} -q 0107
 	cd ${WRKSRC} && ${PATCH} -p0 --forward --quiet \
 	    < ${FILESDIR}/extra-patch-overlay_vulkan-framesync
 
