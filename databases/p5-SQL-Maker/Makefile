@@ -13,8 +13,12 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-Class-Accessor-Lite>=0.05:devel/p5-Class-Accessor-Lite \
-			p5-DBI>0:databases/p5-DBI
-TEST_DEPENDS=		p5-Test-Requires>=0:devel/p5-Test-Requires \
+			p5-DBI>0:databases/p5-DBI \
+			p5-SQL-QueryMaker>=0:databases/p5-SQL-QueryMaker
+TEST_DEPENDS=		p5-Clone>=0:devel/p5-Clone \
+			p5-DateTime>=0:devel/p5-DateTime \
+			p5-DBD-SQLite>=0:databases/p5-DBD-SQLite \
+			p5-Test-Requires>=0:devel/p5-Test-Requires \
 			p5-Test-Simple>=0.96:devel/p5-Test-Simple \
 			p5-Tie-IxHash>=0:devel/p5-Tie-IxHash
 
