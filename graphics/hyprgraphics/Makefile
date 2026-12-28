@@ -1,6 +1,6 @@
 PORTNAME=	hyprgraphics
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.8.0
+DISTVERSION=	0.9.0
 CATEGORIES=	graphics
 
 MAINTAINER=	tagattie@FreeBSD.org
@@ -31,7 +31,7 @@ USE_XORG=	pixman
 
 LDFLAGS+=	-pthread
 
-PLIST_SUB=	SOVERSION_MAJOR=7 \
+PLIST_SUB=	SOVERSION_MAJOR=8 \
 		SOVERSION_FULL=${DISTVERSION:C/-.*//}
 
 .include <bsd.port.mk>
