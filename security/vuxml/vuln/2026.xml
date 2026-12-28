@@ -1,3 +1,44 @@
+  <vuln vid="6e7e66fa-0293-11f2-a4d6-40b034429ecf">
+    <topic>p5-Email-Sender -- multiple vulnerabilities</topic>
+    <affects>
+<package>
+<name>p5-Email-Sender</name>
+<range><lt>2.221</lt></range>
+</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Email-Sender project reports:</p>
+	<blockquote cite="https://metacpan.org/dist/Email-Simple/changes">
+	<p>This release fixes a number of security problems reported by the
+	   CPAN Security Group, with thanks to Robert Rothenberg.</p>
+	<ul>
+	  <li>CVE-2026-120599: header_set and header_raw_set no longer emit a
+	      bare CR or a blank line from a header value, either of which could
+	      add header fields or end the header</li>
+	  <li>CVE-2026-120600: a header may have at most
+	      $Email::Simple::Header::MAX_FIELDS fields, by default 1000</li>
+	  <li>finding the end of the header no longer copies the whole body,
+	      which reduces memory use when Email::MIME parses nested parts
+	      (part of the fix for CVE-2026-120610)</li>
+	</ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-120599</cvename>
+      <cvename>CVE-2026-120600</cvename>
+      <cvename>CVE-2026-120610</cvename>
+      <url>https://nvd.nist.gov/vuln/detail/cve-2026-120599</url>
+      <url>https://nvd.nist.gov/vuln/detail/cve-2026-120600</url>
+      <url>https://nvd.nist.gov/vuln/detail/cve-2026-120610</url>
+    </references>
+    <dates>
+      <discovery>2026-12-26</discovery>
+      <entry>2026-12-28</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="7d3d5d22-0241-11f2-a4d6-40b034429ecf">
     <topic>p5-SQL-Abstract -- multiple vulnerabilities</topic>
     <affects>
