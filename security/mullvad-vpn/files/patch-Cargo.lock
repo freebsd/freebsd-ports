@@ -1,6 +1,14 @@
---- Cargo.lock.orig	2026-11-13 13:58:07 UTC
+--- Cargo.lock.orig	2026-12-27 00:00:00 UTC
 +++ Cargo.lock
-@@ -5992,6 +5992,7 @@ dependencies = [
+@@ -3315,6 +3315,7 @@ dependencies = [
+ name = "mullvad-exclude"
+ version = "0.0.0"
+ dependencies = [
++ "libc",
+  "nix 0.31.3",
+  "talpid-cgroup",
+  "thiserror 2.0.19",
+@@ -5992,6 +5993,7 @@ dependencies = [
   "ipnetwork",
   "jnix",
   "log",

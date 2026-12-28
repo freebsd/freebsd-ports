@@ -1,13 +1,13 @@
 --- talpid-routing/src/unix/freebsd.rs.orig	2026-12-27 00:00:00 UTC
 +++ talpid-routing/src/unix/freebsd.rs
-@@ -0,0 +1,499 @@
+@@ -0,0 +1,526 @@
 +//! Route manager for FreeBSD.
 +//!
 +//! The default route of the system is never touched. Default routes through the tunnel are split
 +//! into two halves, which take precedence over the actual default route and disappear together
 +//! with the tunnel interface.
 +
-+use super::{DefaultRouteEvent, RouteManagerCommand};
++use super::{DefaultRouteEvent, RouteManagerCommand, exclusion::ExclusionTable};
 +use crate::{NetNode, RequiredRoute};
 +use futures::{
 +    StreamExt,
@@ -51,6 +51,14 @@
 +        stderr: String,
 +    },
 +
++    /// Failed to run netstat(1)
++    #[error("Failed to run netstat(1)")]
++    RunNetstat(#[source] io::Error),
++
++    /// Failed to read a routing table
++    #[error("Failed to read the routing table: {0}")]
++    Netstat(String),
++
 +    /// There is no default route for the address family of a required route
 +    #[error("No default route")]
 +    Unreachable,
@@ -90,20 +98,28 @@
 +    /// Routes that were added to the routing table.
 +    applied: HashMap<IpNetwork, NextHop>,
 +    listeners: Vec<UnboundedSender<DefaultRouteEvent>>,
++    /// Routes for programs that are excluded from the tunnel.
++    exclusion_table: Option<ExclusionTable>,
 +}
 +
 +impl RouteManagerImpl {
 +    pub async fn new() -> Result<Self> {
 +        // Listen before reading the state, so that no change is missed.
 +        let socket = open_routing_socket().map_err(Error::RoutingSocket)?;
-+        Ok(Self {
++        let exclusion_table = ExclusionTable::new()
++            .inspect_err(|error| log::error!("Split tunneling is not available: {error}"))
++            .ok();
++        let mut manager = Self {
 +            socket,
 +            default_v4: get_default_route(false).await?,
 +            default_v6: get_default_route(true).await?,
 +            required: HashSet::new(),
 +            applied: HashMap::new(),
 +            listeners: vec![],
-+        })
++            exclusion_table,
++        };
++        manager.sync_exclusion_table().await;
++        Ok(manager)
 +    }
 +
 +    pub async fn run(mut self, mut commands: UnboundedReceiver<RouteManagerCommand>) {
@@ -174,7 +190,9 @@
 +        for route in routes {
 +            let next_hop = self.next_hop(&route)?;
 +            for prefix in split_default(route.prefix) {
-+                replace_route(prefix, &next_hop).await?;
++                if get_route(prefix).await?.as_ref() != Some(&next_hop) {
++                    replace_route(prefix, &next_hop).await?;
++                }
 +                self.applied.insert(prefix, next_hop.clone());
 +            }
 +            self.required.insert(route);
@@ -218,7 +236,16 @@
 +                }
 +            }
 +        }
++        self.sync_exclusion_table().await;
 +        Ok(())
++    }
++
++    async fn sync_exclusion_table(&mut self) {
++        if let Some(table) = &mut self.exclusion_table
++            && let Err(error) = table.sync().await
++        {
++            log::error!("Failed to update the routes of excluded programs: {error}");
++        }
 +    }
 +
 +    /// Read the current default route and notify the listeners if it changed.

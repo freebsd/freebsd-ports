@@ -13,6 +13,13 @@ and SSH sessions from there. To allow the local network, run:
 
   mullvad lan set allow
 
+To start a program outside the tunnel, run:
+
+  mullvad-exclude program
+
+This does not work for programs that are already running, and ping(8) is
+blocked for excluded programs.
+
 If you use pf(4), add this line to pf.conf(5) in front of all other filter
 rules:
 

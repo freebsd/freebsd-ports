@@ -1,4 +1,4 @@
---- talpid-routing/src/unix/mod.rs.orig	2026-11-13 13:58:07 UTC
+--- talpid-routing/src/unix/mod.rs.orig	2026-12-27 00:00:00 UTC
 +++ talpid-routing/src/unix/mod.rs
 @@ -1,7 +1,7 @@ pub use crate::{Gateway, imp::imp::DefaultRoute};
  #[cfg(target_os = "macos")]
@@ -21,7 +21,7 @@
  use std::collections::HashSet;
  
  #[cfg(target_os = "linux")]
-@@ -28,6 +28,13 @@ pub mod imp;
+@@ -28,6 +28,15 @@ pub mod imp;
  pub mod imp;
  
  #[expect(clippy::module_inception)]
@@ -30,12 +30,14 @@
 +mod imp;
 +#[cfg(target_os = "freebsd")]
 +pub use imp::DefaultRoute;
++#[cfg(target_os = "freebsd")]
++pub mod exclusion;
 +
 +#[expect(clippy::module_inception)]
  #[cfg(target_os = "linux")]
  #[path = "linux.rs"]
  mod imp;
-@@ -39,7 +46,7 @@ use crate::Route;
+@@ -39,7 +48,7 @@ use crate::Route;
  
  #[cfg(target_os = "android")]
  use crate::Route;
@@ -44,7 +46,7 @@
  pub use imp::Error as PlatformError;
  
  /// Errors that can be encountered whilst interacting with a [RouteManagerHandle].
-@@ -69,8 +76,15 @@ impl Error {
+@@ -69,8 +78,15 @@ impl Error {
      }
  
      /// Return whether retrying the operation that caused this error is likely to succeed.
@@ -61,7 +63,7 @@
          false
      }
  }
-@@ -128,6 +142,20 @@ pub(crate) enum RouteManagerCommand {
+@@ -128,6 +144,20 @@ pub(crate) enum RouteManagerCommand {
      GetDefaultGateway(oneshot::Sender<(Option<Gateway>, Option<Gateway>)>),
  }
  
@@ -82,7 +84,7 @@
  /// Event that is sent when interface details may have changed for some interface.
  #[cfg(target_os = "macos")]
  pub struct InterfaceEvent {
-@@ -137,7 +165,7 @@ pub struct InterfaceEvent {
+@@ -137,7 +167,7 @@ pub struct InterfaceEvent {
  
  /// Event that is sent when a preferred non-tunnel default route is
  /// added or removed.
@@ -91,7 +93,7 @@
  #[derive(Debug, Clone, Copy)]
  pub enum DefaultRouteEvent {
      /// Added or updated a non-tunnel default IPv4 route
-@@ -263,7 +291,7 @@ impl RouteManagerHandle {
+@@ -263,7 +293,7 @@ impl RouteManagerHandle {
      }
  
      /// Listen for non-tunnel default route changes.
@@ -100,7 +102,7 @@
      pub async fn default_route_listener(
          &self,
      ) -> Result<impl Stream<Item = DefaultRouteEvent> + use<>, Error> {
-@@ -275,7 +303,7 @@ impl RouteManagerHandle {
+@@ -275,7 +305,7 @@ impl RouteManagerHandle {
      }
  
      /// Get current non-tunnel default routes.

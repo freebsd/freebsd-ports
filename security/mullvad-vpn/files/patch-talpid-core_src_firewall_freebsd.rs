@@ -1,6 +1,6 @@
 --- talpid-core/src/firewall/freebsd.rs.orig	2026-12-27 00:00:00 UTC
 +++ talpid-core/src/firewall/freebsd.rs
-@@ -0,0 +1,933 @@
+@@ -0,0 +1,987 @@
 +//! Firewall for FreeBSD, using pf(4).
 +//!
 +//! All rules are kept in an anchor. The anchor is evaluated before any other filter rule of the
@@ -23,6 +23,7 @@
 +    thread,
 +    time::Duration,
 +};
++use talpid_routing::exclusion;
 +use talpid_tunnel::TunnelMetadata;
 +use talpid_types::net::{
 +    ALLOWED_LAN_MULTICAST_NETS, ALLOWED_LAN_NETS, AllowedEndpoint, AllowedTunnelTraffic, Endpoint,
@@ -174,7 +175,7 @@
 +
 +impl State {
 +    fn apply(&mut self, policy: FirewallPolicy) -> Result<()> {
-+        let rules = build_rules(&policy, self.logging);
++        let rules = build_rules(&policy, exclusion::group_id(), self.logging);
 +        // Load the rules before they are referenced and before pf is enabled, so that there is no
 +        // intermediate state in which only a part of the policy is in place.
 +        pfctl(&["-a", ANCHOR_NAME, "-f", "-"], Some(&rules))?;
@@ -435,12 +436,20 @@
 +}
 +
 +/// Return the rules for the given policy, in the syntax of pf.conf(5).
-+fn build_rules(policy: &FirewallPolicy, logging: RuleLogging) -> String {
++/// Programs of `excluded_group` are not affected by the policy.
++fn build_rules(
++    policy: &FirewallPolicy,
++    excluded_group: Option<u32>,
++    logging: RuleLogging,
++) -> String {
 +    let mut rules = Rules::new(logging);
 +
 +    rules.pass("", "on lo0 all no state");
 +    allow_dhcp_client(&mut rules);
 +    allow_ndp(&mut rules);
++    if let Some(group) = excluded_group {
++        allow_excluded_programs(&mut rules, group, policy.tunnel());
++    }
 +
 +    match policy {
 +        FirewallPolicy::Connecting {
@@ -542,6 +551,34 @@
 +        "out",
 +        &format!("{}{user} keep state", to_endpoint(&endpoint.endpoint)),
 +    );
++}
++
++/// Allow programs that are excluded from the tunnel to bypass it. Within the tunnel, they are
++/// subject to the same rules as other programs, since they use its DNS server.
++fn allow_excluded_programs(rules: &mut Rules, group: u32, tunnel: Option<&TunnelMetadata>) {
++    let interface = tunnel.map_or(String::new(), |tunnel| {
++        format!("on ! {} ", tunnel.interface)
++    });
++    rules.pass(
++        "out",
++        &format!("{interface}proto udp all group {group} keep state"),
++    );
++    // TCP is stateless, so that connections survive when another policy is applied. Packets without
++    // ACK are not allowed in, since excluded programs should not be exposed to new connections.
++    rules.pass(
++        "out",
++        &format!("{interface}proto tcp all group {group} no state"),
++    );
++    rules.pass(
++        "in",
++        &format!("{interface}proto tcp all flags A/A group {group} no state"),
++    );
++    // Without states, path MTU discovery has to be allowed explicitly.
++    rules.pass(
++        "in",
++        "inet proto icmp all icmp-type unreach code needfrag no state",
++    );
++    rules.pass("in", "inet6 proto icmp6 all icmp6-type toobig no state");
 +}
 +
 +fn block_dns(rules: &mut Rules) {
@@ -855,7 +892,7 @@
 +                allowed_endpoint: None,
 +            },
 +        ] {
-+            let rules = build_rules(&policy, RuleLogging::All);
++            let rules = build_rules(&policy, Some(504), RuleLogging::All);
 +            assert!(rules.lines().all(|rule| rule.contains(" quick ")));
 +            assert!(rules.ends_with(
 +                "block return out log (all) quick all\nblock drop log (all) quick all\n"
@@ -865,7 +902,7 @@
 +
 +    #[test]
 +    fn dns_is_blocked_before_lan_and_tunnel_are_allowed() {
-+        let rules = build_rules(&connected(true), RuleLogging::None);
++        let rules = build_rules(&connected(true), None, RuleLogging::None);
 +        let block_dns = position(
 +            &rules,
 +            "block return out quick proto { tcp udp } to any port 53",
@@ -883,8 +920,25 @@
 +
 +    #[test]
 +    fn lan_is_blocked_unless_allowed() {
-+        let rules = build_rules(&connected(false), RuleLogging::None);
++        let rules = build_rules(&connected(false), None, RuleLogging::None);
 +        assert!(!rules.contains("192.168.0.0/16"));
++    }
++
++    #[test]
++    fn excluded_programs_bypass_only_the_tunnel() {
++        let rules = build_rules(&connected(false), Some(504), RuleLogging::None);
++        assert!(rules.contains("pass out quick on ! tun7 proto tcp all group 504 no state\n"));
++        assert!(rules.contains("pass out quick on ! tun7 proto udp all group 504 keep state\n"));
++        assert!(
++            rules.contains("pass in quick on ! tun7 proto tcp all flags A/A group 504 no state\n")
++        );
++        let blocked = FirewallPolicy::Blocked {
++            allow_lan: false,
++            allowed_endpoint: None,
++        };
++        let rules = build_rules(&blocked, Some(504), RuleLogging::None);
++        assert!(rules.contains("pass out quick proto tcp all group 504 no state\n"));
++        assert!(!build_rules(&blocked, None, RuleLogging::None).contains("group"));
 +    }
 +
 +    #[test]

@@ -1,4 +1,5 @@
 bin/mullvad
+@(root,wheel,4755) bin/mullvad-exclude
 bin/mullvad-problem-report
 sbin/mullvad-daemon
 sbin/mullvad-setup

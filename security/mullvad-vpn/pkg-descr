@@ -8,4 +8,5 @@ everything else, even while the tunnel is being established or if the service
 fails. Other features include DAITA, quantum-resistant tunnels, multihop and
 various methods to circumvent censorship.
 
-Split tunneling is not available on FreeBSD.
+Programs can be excluded from the tunnel by starting them with
+mullvad-exclude (split tunneling).

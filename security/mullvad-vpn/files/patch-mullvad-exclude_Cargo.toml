@@ -1,0 +1,14 @@
+--- mullvad-exclude/Cargo.toml.orig	2026-12-27 00:00:00 UTC
++++ mullvad-exclude/Cargo.toml
+@@ -11,6 +11,11 @@ thiserror = { workspace = true }
+ talpid-cgroup = { path = "../talpid-cgroup" }
+ thiserror = { workspace = true }
+ 
++[target.'cfg(target_os = "freebsd")'.dependencies]
++libc = "0.2"
++nix = { workspace = true, features = ["process", "user"] }
++thiserror = { workspace = true }
++
+ [features]
+ cgroup2 = []
+ 

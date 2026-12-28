@@ -445,7 +445,7 @@ qw:*:500:
 qwfwd:*:501:
 birdvty:*:502:
 gerrit:*:503:
-# free: 504
+mullvad-exclude:*:504:
 _bbstored:*:505:
 radmind:*:506:
 skkserv:*:507:
