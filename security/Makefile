@@ -408,6 +408,7 @@
     SUBDIR += monkeysphere
     SUBDIR += monocypher
     SUBDIR += mullvad-vpn
+    SUBDIR += mullvad-vpn-gui
     SUBDIR += munge
     SUBDIR += n2n
     SUBDIR += naabu

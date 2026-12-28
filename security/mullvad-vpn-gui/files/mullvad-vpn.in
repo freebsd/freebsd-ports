@@ -1,0 +1,3 @@
+#!/bin/sh
+
+exec %%LOCALBASE%%/bin/electron%%ELECTRON_VER_MAJOR%% %%DATADIR%% "$@"

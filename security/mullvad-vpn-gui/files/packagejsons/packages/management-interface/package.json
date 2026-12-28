@@ -1,0 +1,31 @@
+{
+  "name": "management-interface",
+  "version": "0.0.0",
+  "author": "Mullvad VPN",
+  "license": "GPL-3.0-or-later",
+  "description": "Mullvad VPN IPC. Contains types and functions for IPC with daemon.",
+  "devDependencies": {
+    "grpc_tools_node_protoc_ts": "^5.3.3"
+  },
+  "exports": {
+    "./management-interface": {
+      "default": "./dist/management_interface_grpc_pb.js",
+      "types": "./dist/management_interface_grpc_pb.d.ts"
+    },
+    "./management-interface/grpc-types": {
+      "default": "./dist/management_interface_pb.js",
+      "types": "./dist/management_interface_pb.d.ts"
+    },
+    "./relay-selector": {
+      "default": "./dist/relay_selector_grpc_pb.js",
+      "types": "./dist/relay_selector_grpc_pb.d.ts"
+    },
+    "./relay-selector/grpc-types": {
+      "default": "./dist/relay_selector_pb.js",
+      "types": "./dist/relay_selector_pb.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "bash ./scripts/container-run-generate-bindings.sh"
+  }
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Mullvad VPN
+Comment=Mullvad VPN client
+Exec=%%PREFIX%%/bin/mullvad-vpn
+Icon=mullvad-vpn
+Terminal=false
+StartupWMClass=mullvad-vpn
+Categories=Network;
