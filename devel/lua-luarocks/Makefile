@@ -23,6 +23,7 @@ CONFIGURE_ARGS=	--lua-version=${LUA_VER} \
 		--with-lua-include=${LUA_INCDIR}
 HAS_CONFIGURE=	yes
 NO_ARCH=	yes
+
 UNIQUE_SUFFIX=	${LUA_VER_STR}
 UNIQUE_SUFFIX_FILES=	bin/luarocks bin/luarocks-admin
 
@@ -30,13 +31,13 @@ OPTIONS_DEFINE=	LUAJIT
 OPTIONS_SUB=	yes
 LUAJIT_DESC=	Use LuaJIT instead of Lua
 
-LUAJIT_USES=		luajit
 LUAJIT_PLIST_SUB=	LUA_VER=${LUA_VER} \
 			LUA_MODSHAREDIR=share/lua/${LUA_VER}
+LUAJIT_USES=		luajit
+LUAJIT_USES_OFF=	lua:flavors
 LUAJIT_VARS=		LUA_INCDIR=${LUAJIT_INCDIR} \
 			LUA_PKGNAMEPREFIX=lua51- \
 			LUA_VER=5.1
-LUAJIT_USES_OFF=	lua:flavors
 
 .include <bsd.port.pre.mk>
 
