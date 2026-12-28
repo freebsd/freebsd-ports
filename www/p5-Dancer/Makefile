@@ -1,5 +1,5 @@
 PORTNAME=	Dancer
-PORTVERSION=	1.3522
+PORTVERSION=	1.3523
 CATEGORIES=	www perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:BIGPRESH
@@ -12,7 +12,8 @@ WWW=		https://metacpan.org/release/Dancer
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_RUN_DEPENDS=	p5-Hash-Merge-Simple>=0:devel/p5-Hash-Merge-Simple \
+BUILD_RUN_DEPENDS=	p5-Crypt-URandom>=0.36:security/p5-Crypt-URandom \
+			p5-Hash-Merge-Simple>=0:devel/p5-Hash-Merge-Simple \
 			p5-HTTP-Body>=0:www/p5-HTTP-Body \
 			p5-HTTP-Date>=0:www/p5-HTTP-Date \
 			p5-HTTP-Message>=0:www/p5-HTTP-Message \
