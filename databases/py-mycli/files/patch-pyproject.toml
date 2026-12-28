@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2026-12-02 10:13:17 UTC
+--- pyproject.toml.orig	2026-12-23 21:30:22 UTC
 +++ pyproject.toml
 @@ -4,7 +4,7 @@ requires-python = ">=3.11"
  description = "Rich MySQL terminal client with autocompletion, syntax highlighting, and dataframes"
@@ -9,21 +9,27 @@
  authors = [{ name = "Mycli Core Team" }]
  classifiers = [
      'Environment :: Console',
-@@ -30,10 +30,10 @@ dependencies = [
-     "cryptography ~= 50.0.2",
+@@ -30,15 +30,15 @@ dependencies = [
+     "cryptography ~= 51.0.1",
      "Pygments ~= 2.21.0",
      "prompt_toolkit ~= 3.0.53",
 -    "PyMySQL ~= 1.2.4",
 +    "PyMySQL ~= 1.2.0",
      "sqlparse ~= 0.6.1",
--    "sqlglot ~= 30.25.0",
--    "sqlglotc ~= 30.25.0",
-+    "sqlglot >= 30.25.0",
-+    "sqlglotc >= 30.25.0",
+-    "sqlglot ~= 30.35.0",
+-    "sqlglotc ~= 30.35.0",
++    "sqlglot >= 30.35.0",
++    "sqlglotc >= 30.35.0",
      "configobj ~= 5.0.9",
-     "cli_helpers[styles] ~= 2.15.6",
-     "wcwidth ~= 0.9.4",
-@@ -54,7 +54,7 @@ Changelog = 'https://github.com/dbcli/mycli/blob/main/
+     "cli_helpers[styles] ~= 3.0.1",
+     "wcwidth ~= 0.9.6",
+     "pyperclip ~= 1.11.0",
+-    "rapidfuzz ~= 3.14.7",
++    "rapidfuzz >= 3.14.7",
+     "keyring ~= 25.7.0",
+     "jinja2 ~= 3.1.6",
+     "markupsafe ~= 3.0.4",                  # removeme: transitive dependency forced for binary 3.15 wheel
+@@ -53,7 +53,7 @@ Changelog = 'https://github.com/dbcli/mycli/blob/main/
  Changelog = 'https://github.com/dbcli/mycli/blob/main/changelog.md'
  
  [build-system]
