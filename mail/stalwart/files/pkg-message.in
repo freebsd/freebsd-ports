@@ -193,4 +193,32 @@ The rc variable stalwart_path and the empty directory
 /var/db/stalwart/data are removed; Stalwart 1.x does not use them.
 EOM
 }
+{ type: upgrade
+  maximum_version: "1.4.0"
+  message: <<EOM
+Stalwart 1.4.0 adds permissions for calendar links, which default roles
+created by an earlier version do not include. Restart Stalwart once
+with:
+
+  sysrc stalwart_env+=STALWART_UPDATE_ROLE_PERMISSIONS=true
+  service stalwart restart
+  sysrc stalwart_env-=STALWART_UPDATE_ROLE_PERMISSIONS=true
+
+Further changes that may need attention:
+
+- Outbound SMTP: a TLS strategy with startTls set to disable no longer
+  sends a message unencrypted if DANE, an enforced MTA-STS policy or
+  REQUIRETLS demands TLS.
+- MTA hooks and milters: a hook that returns disconnect: true, and a
+  milter that answers with a shutdown or connection failure, now close
+  the session at every stage.
+- Expressions, inbound throttles and MTA hooks: on a listener bound to
+  all addresses, local_ip is now the address the client connected to.
+  Rules that compare it with :: or 0.0.0.0 no longer match.
+- Monitoring: HTTP requests without credentials are now counted as
+  auth.credentials-required instead of auth.failed.
+
+See https://stalw.art/docs/auth/authorization/permissions#default-roles-on-upgraded-servers
+EOM
+}
 ]
