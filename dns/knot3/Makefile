@@ -18,9 +18,9 @@ LIB_DEPENDS=	libgnutls.so:security/gnutls \
 		liblmdb.so:databases/lmdb
 
 USES=		compiler:c11 cpe libtool localbase pkgconfig tar:xz
-USE_LDCONFIG=	yes
 CPE_VENDOR=	nic
 CPE_PRODUCT=	knot_cms
+USE_LDCONFIG=	yes
 
 HAS_CONFIGURE=	yes
 CONFIGURE_ARGS=	--enable-cap-ng=no \
@@ -57,7 +57,7 @@ OPTIONS_GROUP=			DAEMONGR UTILGR
 OPTIONS_GROUP_DAEMONGR=		DNSTAP FASTPARSER MODACL MODAUTH MODCOOKIES \
 				MODPROXY MODGEO MODNOUDP MODPROBE MODRRL \
 				MODSIGN MODSTATS MODSYNTH MODWHOAMI
-OPTIONS_GROUP_UTILGR=		DOH DOQ IDN
+OPTIONS_GROUP_UTILGR=		DBUS DOH DOQ IDN
 NO_OPTIONS_SORT=		yes
 OPTIONS_SUB=			yes
 
@@ -88,6 +88,10 @@ DAEMON_CONFIGURE_ENABLE=	daemon modules
 DAEMON_CONFIGURE_WITH=		rundir=${RUNDIR} storage=${DATADIR}
 DAEMON_SUB_FILES=		pkg-message
 DAEMON_VARS=			USE_RC_SUBR=${PORTNAME}
+
+DBUS_LIB_DEPENDS=		libdbus-1.so:devel/dbus
+DBUS_CONFIGURE_ON=		--enable-dbus=libdbus
+DBUS_CONFIGURE_OFF=		--enable-dbus=no
 
 DNSTAP_LIB_DEPENDS=		libfstrm.so:devel/fstrm \
 				libprotobuf-c.so:devel/protobuf-c
