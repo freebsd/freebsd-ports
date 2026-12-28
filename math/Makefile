@@ -577,6 +577,7 @@
     SUBDIR += octave-forge-bioinfo
     SUBDIR += octave-forge-biosig
     SUBDIR += octave-forge-bsltl
+    SUBDIR += octave-forge-camp-battery
     SUBDIR += octave-forge-cfitsio
     SUBDIR += octave-forge-cgi
     SUBDIR += octave-forge-chartjs
