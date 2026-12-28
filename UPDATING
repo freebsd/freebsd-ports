@@ -5,6 +5,32 @@ they are unavoidable.
 You should get into the habit of checking this file for changes each time
 you update your ports collection, before attempting any port upgrades.
 
+20261228:
+  AFFECTS: users of security/openssh-portable
+  AUTHOR: bdrewery@FreeBSD.org
+
+  OpenSSH has moved LDNS support to "experimental". The port's LDNS option
+  has been renamed to LDNS_EXPERIMENTAL and is no longer enabled by default.
+  Saved settings for the old option are ignored.
+
+  Disabling LDNS does not by itself make "VerifyHostKeyDNS yes" safe.  The
+  default is "no"; if you have not changed it, no action is needed.
+
+  If you use "VerifyHostKeyDNS yes", with or without LDNS:
+
+  - Run a validating resolver on the same machine.  If you do not already
+    have one, local-unbound(8) also sets up /etc/resolv.conf:
+
+      # sysrc local_unbound_enable=YES
+      # service local_unbound start
+
+  - Make sure /etc/resolv.conf lists only the local resolver:
+
+      nameserver 127.0.0.1
+      options edns0
+
+  Otherwise use "VerifyHostKeyDNS ask" or leave it off.
+
 20261206:
   AFFECTS: users of net/xrdp
   AUTHOR: meta@FreeBSD.org

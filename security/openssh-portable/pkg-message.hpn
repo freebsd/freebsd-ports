@@ -45,4 +45,16 @@ Remove these options:
 !!!!!!!!!!!!!!!!!!!!!!!!!!!
 EOM
 }
+{ message: <<EOM
+VerifyHostKeyDNS proper setup requires:
+
+- A validating resolver on the same machine, such as local-unbound(8).
+- Only that resolver listed in /etc/resolv.conf:
+
+    nameserver 127.0.0.1
+    options edns0
+
+Otherwise use 'VerifyHostKeyDNS ask' or leave it off.
+EOM
+}
 ]

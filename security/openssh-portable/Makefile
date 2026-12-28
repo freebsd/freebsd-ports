@@ -1,13 +1,13 @@
 PORTNAME=	openssh
-DISTVERSION=	10.6p2
-PORTREVISION=	3
+DISTVERSION=	10.7p1
+PORTREVISION=	0
 PORTEPOCH=	1
 CATEGORIES=	security
 MASTER_SITES=	OPENBSD/OpenSSH/portable
 PKGNAMESUFFIX?=	-portable
 
 MAINTAINER=	bdrewery@FreeBSD.org
-COMMENT=	The portable version of OpenBSD's OpenSSH
+COMMENT=	Portable OpenSSH
 WWW=		https://www.openssh.com/portable.html
 
 LICENSE=	OPENSSH
@@ -15,10 +15,12 @@ LICENSE_NAME=	OpenSSH Licenses
 LICENSE_FILE=	${WRKSRC}/LICENCE
 LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
-CONFLICTS?=		openssh-3.* ssh-1.* ssh2-3.* openssh-portable-devel
-
+FLAVORS=			default hpn gssapi
 USES=			autoreconf compiler:c11 cpe localbase ncurses \
 			pkgconfig
+
+CONFLICTS?=		openssh-3.* ssh-1.* ssh2-3.* openssh-portable-devel
+
 GNU_CONFIGURE=		yes
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
 CONFIGURE_ARGS=		--prefix=${PREFIX} \
@@ -31,7 +33,6 @@ CPE_VENDOR=		openbsd
 CPE_VERSION=		${DISTVERSION:C/p[0-9]+$//}
 CPE_UPDATE=		${DISTVERSION:C/^[0-9.]+//}
 
-FLAVORS=			default hpn gssapi
 default_CONFLICTS_INSTALL=	openssh-portable-hpn openssh-portable-gssapi \
 				openssh-portable-x509
 hpn_CONFLICTS_INSTALL=		openssh-portable openssh-portable-gssapi \
@@ -43,8 +44,8 @@ gssapi_PKGNAMESUFFIX=		-portable-gssapi
 
 OPTIONS_DEFINE=		DOCS PAM TCP_WRAPPERS LIBEDIT BSM \
 			HPN KERB_GSSAPI \
-			LDNS NONECIPHER FIDO_U2F BLOCKLISTD OPENSSL
-OPTIONS_DEFAULT=	BLOCKLISTD LIBEDIT PAM TCP_WRAPPERS LDNS FIDO_U2F OPENSSL
+			LDNS_EXPERIMENTAL NONECIPHER FIDO_U2F BLOCKLISTD OPENSSL
+OPTIONS_DEFAULT=	BLOCKLISTD LIBEDIT PAM TCP_WRAPPERS FIDO_U2F OPENSSL
 .if ${FLAVOR:U} == hpn
 OPTIONS_DEFAULT+=	HPN NONECIPHER
 .endif
@@ -57,7 +58,7 @@ TCP_WRAPPERS_DESC=	tcp_wrappers support
 BSM_DESC=		OpenBSM Auditing
 KERB_GSSAPI_DESC=	Kerberos/GSSAPI patch (req: GSSAPI)
 HPN_DESC=		HPN-SSH patch
-LDNS_DESC=		SSHFP/LDNS support
+LDNS_EXPERIMENTAL_DESC=	DNSSEC validation via LDNS (experimental)
 HEIMDAL_DESC=		Heimdal Kerberos (security/heimdal)
 HEIMDAL_BASE_DESC=	Heimdal Kerberos (base)
 MIT_DESC=		MIT Kerberos (security/krb5)
@@ -72,8 +73,8 @@ PAM_EXTRA_PATCHES=	${FILESDIR}/extra-patch-pam-sshd_config
 
 TCP_WRAPPERS_EXTRA_PATCHES=${FILESDIR}/extra-patch-tcpwrappers
 
-LDNS_CONFIGURE_WITH=	ldns=${LOCALBASE}
-LDNS_LIB_DEPENDS=	libldns.so:dns/ldns
+LDNS_EXPERIMENTAL_CONFIGURE_WITH=	experimental-ldns=${LOCALBASE}
+LDNS_EXPERIMENTAL_LIB_DEPENDS=	libldns.so:dns/ldns
 
 HPN_CONFIGURE_WITH=		hpn
 NONECIPHER_CONFIGURE_WITH=	nonecipher
@@ -128,19 +129,20 @@ EXTRA_PATCHES+=	${FILESDIR}/extra-patch-no-blocklistd-hpn-glue
 
 # Must add this patch before HPN due to conflicts
 .if ${PORT_OPTIONS:MKERB_GSSAPI} || ${FLAVOR:U} == gssapi
+BROKEN=	KERB_GSSAPI No patch for ${DISTVERSION} yet
 .  if ${PORT_OPTIONS:MHPN} || ${PORT_OPTIONS:MNONECIPHER}
 # Needed glue for applying HPN patch without conflict
 EXTRA_PATCHES+=	${FILESDIR}/extra-patch-hpn-gss-glue
 .  endif
-# - See https://sources.debian.org/data/main/o/openssh/ for which subdir to
+# - See https://sources.debian.org/data/main/o/openssh-gssapi/ for which subdir to
 # pull from.
-GSSAPI_DEBIAN_VERSION=	10.6p1
-GSSAPI_DEBIAN_SUBDIR=	${GSSAPI_DEBIAN_VERSION:U${DISTVERSION}}-1
+GSSAPI_DEBIAN_VERSION=	10.6p2
+GSSAPI_DEBIAN_SUBDIR=	${GSSAPI_DEBIAN_VERSION:U${DISTVERSION}}-2
 # - Debian does not use a versioned filename so we trick fetch to make one for
 # us with the ?<anything>=/ trick.
 PATCH_SITES+=	https://sources.debian.org/data/main/o/openssh-gssapi/1:${GSSAPI_DEBIAN_SUBDIR}/debian/patches/gssapi.patch?dummy=/:gsskex
 # Bump this when updating the patch location
-GSSAPI_DISTVERSION=	10.6p1
+GSSAPI_DISTVERSION=	10.6p2
 PATCHFILES+=	openssh-${GSSAPI_DISTVERSION:U${DISTVERSION}}-gsskex-all-debian-rh-${GSSAPI_DISTVERSION}.patch:-p1:gsskex
 EXTRA_PATCHES+=	${FILESDIR}/extra-patch-gssapi-kexgssc.c
 EXTRA_PATCHES+=	${FILESDIR}/extra-patch-gssapi-kexgsss.c
@@ -265,7 +267,7 @@ post-install:
 .endif
 
 # percent test does not work unless user's $HOME is set properly.
-SKIP_LTESTS= percent
+SKIP_LTESTS=	percent
 
 # A tempdir is used to avoid unix socket namelen issues.
 # TEST_SSH_UNSAFE_PERMISSIONS is because /tmp is world-writable, but
@@ -274,7 +276,7 @@ SKIP_LTESTS= percent
 # versions for them due to being outside of PATH.
 test: build
 	@rtmp=$$(mktemp -dt ssh-regress); \
-	chmod o-rx "$${rtmp}"; \
+	${CHMOD} o-rx "$${rtmp}"; \
 	trap "'${RM} $${rtmp}'; exit 1" 1 2 3 5 10 13 15; \
 	${TAR} -cf - -C ${WRKSRC} . | ${TAR} -xf - -C $${rtmp}; \
 	cd $${rtmp} && ${SETENV} -i \

@@ -311,8 +311,8 @@
  SSHCONF_ALIAS(KeepAlive, TCPKeepAlive, SSHCFG_GLOBAL)
  
  #define SSHD_CONFIG_ENTRIES_BASE \
---- sshd-session.c.orig	2026-04-02 01:09:03.000000000 -0700
-+++ sshd-session.c	2026-04-25 16:49:54.889134000 -0700
+--- sshd-session.c.orig	2026-12-28 04:31:36.000000000 -0800
++++ sshd-session.c	2026-12-28 09:26:46.634906000 -0800
 @@ -95,6 +95,7 @@
  #include "sk-api.h"
  #include "srclimit.h"
@@ -321,7 +321,7 @@
  
  /* Re-exec fds */
  #define REEXEC_DEVCRYPTO_RESERVED_FD	(STDERR_FILENO + 1)
-@@ -1147,6 +1148,8 @@ main(int ac, char **av)
+@@ -1160,6 +1161,8 @@ main(int ac, char **av)
  	ssh_signal(SIGQUIT, SIG_DFL);
  	ssh_signal(SIGCHLD, SIG_DFL);
  	ssh_signal(SIGINT, SIG_DFL);
@@ -330,19 +330,18 @@
  
  	/*
  	 * Register our connection.  This turns encryption off because we do
-@@ -1361,8 +1364,11 @@ cleanup_exit(int i)
- 		audit_event(the_active_state, SSH_CONNECTION_ABANDON);
- #endif
- 	/* Override default fatal exit value when auth was attempted */
+@@ -1403,7 +1406,10 @@ cleanup_exit(int i)
+ 	 */
+ 	if (i == 255 && monitor_invalid_user())
+ 		_exit(EXIT_INVALID_USER);
 -	if (i == 255 && monitor_auth_attempted())
 +	if (i == 255 && monitor_auth_attempted()) {
 +		BLOCKLIST_NOTIFY(the_active_state, BLOCKLIST_AUTH_FAIL,
 +		    "Fatal exit");
  		_exit(EXIT_AUTH_ATTEMPTED);
 +	}
- 	if (i == 255 && monitor_invalid_user())
- 		_exit(EXIT_INVALID_USER);
  	_exit(i);
+  }
 --- sshd_config.5.orig	2025-10-02 12:00:00.000000000
 +++ sshd_config.5	2025-10-02 12:00:00.000000000
 @@ -2009,6 +2009,20 @@
