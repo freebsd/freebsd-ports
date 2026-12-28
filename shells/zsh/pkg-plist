@@ -554,7 +554,7 @@ bin/zsh-%%ZSH_VER%%
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_fortune
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_fsh
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_fuser
-%%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_gamesoftrees
+%%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_gameoftrees
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_gcc
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_gcore
 %%DATADIR%%/%%ZSH_VER%%/functions/Completion/Unix/_gdb
