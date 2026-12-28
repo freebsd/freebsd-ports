@@ -1087,6 +1087,7 @@
 %%DATADIR%%/netbox/settings.py
 %%DATADIR%%/netbox/settings_utils.py
 %%DATADIR%%/netbox/signals.py
+%%DATADIR%%/netbox/staticfiles.py
 %%DATADIR%%/netbox/tables/__init__.py
 %%DATADIR%%/netbox/tables/columns.py
 %%DATADIR%%/netbox/tables/tables.py
@@ -1650,6 +1651,7 @@
 %%DATADIR%%/templates/login.html
 %%DATADIR%%/templates/media_failure.html
 %%DATADIR%%/templates/rest_framework/api.html
+%%DATADIR%%/templates/rest_framework/pagination/numbers.html
 %%DATADIR%%/templates/search.html
 %%DATADIR%%/templates/tenancy/attrs/email.html
 %%DATADIR%%/templates/tenancy/attrs/link.html
