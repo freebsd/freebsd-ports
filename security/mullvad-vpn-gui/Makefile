@@ -1,5 +1,6 @@
 PORTNAME=	mullvad-vpn-gui
 DISTVERSION=	2026.6
+PORTREVISION=	1
 CATEGORIES=	security net
 
 MAINTAINER=	joneum@FreeBSD.org
@@ -12,7 +13,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.md
 ONLY_FOR_ARCHS=	amd64
 
 BUILD_DEPENDS=	rsvg-convert:graphics/librsvg2-rust
-RUN_DEPENDS=	mullvad-vpn>=${PORTVERSION}:security/mullvad-vpn
+RUN_DEPENDS=	mullvad-vpn>=2026.6_1:security/mullvad-vpn
 
 USES=		electron:45,run nodejs:build npm:npm
 USE_GITHUB=	yes
@@ -38,6 +39,7 @@ ICON_SIZES=	128 256 512
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|%%LOCALBASE%%|${LOCALBASE}|' \
+		${GUI_WRKSRC}/src/main/linux-desktop-entry.ts \
 		${GUI_WRKSRC}/src/main/proc.ts
 
 do-build:

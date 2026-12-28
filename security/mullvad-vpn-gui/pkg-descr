@@ -4,6 +4,4 @@ personal data.
 
 This package contains the graphical client. It connects to the system service
 from security/mullvad-vpn, which has to be enabled and running, and offers the
-choice of locations, the VPN settings and problem reports.
-
-Split tunneling is not available on FreeBSD.
+choice of locations, the VPN settings, split tunneling and problem reports.
