@@ -1,6 +1,6 @@
 PORTNAME=	git-credential-oauth
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.18.1
+DISTVERSION=	0.19.0
 CATEGORIES=	security
 
 MAINTAINER=	ehaupt@FreeBSD.org
