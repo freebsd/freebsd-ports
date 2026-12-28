@@ -1,12 +1,16 @@
 PORTNAME=	Test-Unit
-PORTVERSION=	0.27
+PORTVERSION=	0.30
 CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:RJBS
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	jadawin@FreeBSD.org
 COMMENT=	PerlUnit testing framework
 WWW=		https://metacpan.org/release/Test-Unit
+
+LICENSE=	ART10 GPLv1+
+LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	${RUN_DEPENDS}
 RUN_DEPENDS=	p5-Class-Inner>=0:devel/p5-Class-Inner \
