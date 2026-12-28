@@ -1,5 +1,5 @@
 PORTNAME=	pdf-reader
-PORTVERSION=	2.16.0
+PORTVERSION=	2.17.0
 CATEGORIES=	print rubygems
 MASTER_SITES=	RG
 
@@ -11,7 +11,7 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/MIT-LICENSE
 
 RUN_DEPENDS=	rubygem-afm>=0.2.1<2:print/rubygem-afm \
-		rubygem-ascii85>=1.0<3.0:devel/rubygem-ascii85 \
+		rubygem-ascii85>=1.0<4.0:devel/rubygem-ascii85 \
 		rubygem-hashery>=2.0<3:devel/rubygem-hashery \
 		rubygem-ttfunk>=0:print/rubygem-ttfunk
 
