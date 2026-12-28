@@ -1,5 +1,5 @@
 PORTNAME=	protocol-hpack
-PORTVERSION=	1.5.1
+PORTVERSION=	1.7.0
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 
