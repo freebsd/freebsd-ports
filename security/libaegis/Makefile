@@ -1,5 +1,5 @@
 PORTNAME=	libaegis
-PORTVERSION=	0.10.7
+PORTVERSION=	0.10.8
 CATEGORIES=	security
 
 MAINTAINER=	sunpoet@FreeBSD.org
