@@ -6018,3 +6018,4 @@ devel/llvm15||2026-12-25|Has expired: Dependencies removed or deprecated
 sysutils/istio||2026-12-27|Remove obsoleted port
 misc/bun-decompile||2026-12-27|Remove because it disappeared from the npmjs registry
 www/p5-Geo-Caching||2026-12-28|Has expired: Scrapes a geocaching.com login form that no longer exists
+math/spar||2026-12-28|Has expired: Calculator evaluates 1+1 as 1 and ignores all options, upstream dead since 2001, use bc(1) or math/calc instead
