@@ -41,6 +41,62 @@
     </dates>
   </vuln>
 
+  <vuln vid="ea380578-02ef-11f2-9212-bc241107513d">
+    <topic>OpenSSH -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>openssh-portable</name>
+	<name>openssh-portable-hpn</name>
+	<name>openssh-portable-gssapi</name>
+	<range><lt>10.7.p1,1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenSSH 10.7 release fixes many security issues,
+	  including:</p>
+	<ul>
+	  <li>CVE-2026-161179: a malicious server that the user trusts can
+	    trigger a use-after-free in ssh(1).  Only clients using session
+	    multiplexing in the non-default "-O proxy" mode are
+	    affected.</li>
+	  <li>CVE-2026-161184: sshd(8) made Kerberos 5 authorization decisions,
+	    and set up the forwarded credential cache, with the principal that
+	    was requested instead of the one the KDC returned.  An attacker
+	    positioned between the server and its KDC, who can also log in to
+	    the server, could substitute tickets if the KDC canonicalizes
+	    principals and the server accepts the result.</li>
+	  <li>CVE-2026-161186: when ssh(1) is built with LDNS, an easily made
+	    misconfiguration lets a malicious DNS resolver or on-path attacker
+	    forge the DNS trust that VerifyHostKeyDNS relies on, and so
+	    impersonate a host.  OpenSSH 10.7 does not correct this, but no
+	    longer enables LDNS support unless it is built as an experimental
+	    option.</li>
+	  <li>CVE-2026-161187: with KerberosAuthentication enabled, sshd(8)
+	    built with MIT Kerberos did not insist on verifying the KDC when
+	    the host keytab was missing or had no key for the server,
+	    allowing logins to be spoofed.</li>
+	  <li>CVE-2026-161191: a client announcing itself as an old OpenSSH
+	    version could authenticate to sshd(8) with an RSA/SHA-1 signature
+	    even where PubkeyAcceptedAlgorithms forbids it.  The RSA key must
+	    already be authorized for the user.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-161179</cvename>
+      <cvename>CVE-2026-161184</cvename>
+      <cvename>CVE-2026-161186</cvename>
+      <cvename>CVE-2026-161187</cvename>
+      <cvename>CVE-2026-161191</cvename>
+      <url>https://www.openssh.org/txt/release-10.7</url>
+    </references>
+    <dates>
+      <discovery>2026-12-28</discovery>
+      <entry>2026-12-28</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="f4cec6a7-02dd-11f2-98c4-04421a04139e">
     <topic>librelp -- TLS peer name check can be bypassed</topic>
     <affects>
