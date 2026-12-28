@@ -1,0 +1,19 @@
+--- meson.build.orig	2026-12-28 08:10:32 UTC
++++ meson.build
+@@ -109,7 +109,15 @@ if freetype.version().version_compare('>=24.2.18')  # 
+     endif
+     add_project_arguments('-DFCFT_ENABLE_SVG_NANOSVG=1', language: 'c')
+   elif get_option('svg-backend') == 'resvg'
+-    system_resvg = dependency('resvg', required: true)
++    system_resvg = dependency('resvg', required: false)
++    if not system_resvg.found()
++      # earlier versions of resvg doesn't provide pkg-config, so we need
++      # to find it manually
++      system_resvg = cc.find_library('resvg', required: true)
++      if not cc.has_header('resvg.h')
++        error('resvg.h not found. Please install resvg development files.')
++      endif
++    endif
+     resvg = declare_dependency(
+       sources: ['svg-backend-resvg.c'],
+       dependencies: [math, system_resvg])

@@ -1,5 +1,6 @@
 PORTNAME=	fcft
 DISTVERSION=	3.4.1
+PORTREVISION=	1
 CATEGORIES=	x11-fonts
 MASTER_SITES=	https://codeberg.org/dnkl/${PORTNAME}/archive/${DISTVERSIONFULL}${EXTRACT_SUFX}?dummy=/
 
@@ -34,7 +35,7 @@ RESVG_DESC=		${LIBRSVG2_DESC:S/librsvg2/resvg/}
 RESVG_LIB_DEPENDS=	libresvg.so:graphics/resvg-capi
 RESVG_USES=		localbase:ldflags
 RESVG_MESON_ON=		-Dsvg-backend=resvg
-RESVG_MESON_ON=		-Dsvg-backend=nanosvg
+RESVG_MESON_OFF=	-Dsvg-backend=nanosvg
 
 UTF8PROC_DESC=		Shaping of whole text runs via libutf8proc
 UTF8PROC_LIB_DEPENDS=	libutf8proc.so:textproc/utf8proc
