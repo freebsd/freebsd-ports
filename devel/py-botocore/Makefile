@@ -1,5 +1,5 @@
 PORTNAME=	botocore
-PORTVERSION=	1.45.5
+PORTVERSION=	1.45.8
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -27,6 +27,6 @@ NO_ARCH=	yes
 OPTIONS_DEFINE=	CRT
 CRT_DESC=	Common runtime support
 
-CRT_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}awscrt>=0.38.0:devel/py-awscrt@${PY_FLAVOR}
+CRT_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}awscrt>=0.38.3:devel/py-awscrt@${PY_FLAVOR}
 
 .include <bsd.port.mk>
