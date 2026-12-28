@@ -1,5 +1,5 @@
 PORTNAME=	octave-forge-mconvertu
-DISTVERSION=	1.1.2
+DISTVERSION=	1.1.6
 CATEGORIES=	math
 MASTER_SITES=	https://github.com/econcz/${OCTAVE_PKGNAME}/releases/download/v${DISTVERSION}/
 DISTNAME=	${OCTAVE_PKGNAME}-${DISTVERSION}
