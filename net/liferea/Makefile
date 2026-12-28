@@ -1,7 +1,6 @@
 PORTNAME=	liferea
-DISTVERSION=	2.0.4
+DISTVERSION=	2.0.6
 CATEGORIES=	net gnome
-MASTER_SITES=	https://github.com/lwindolf/liferea/releases/download/v${DISTVERSION}/
 
 MAINTAINER=	cmt@FreeBSD.org
 COMMENT=	Simple RSS/RDF feed reader
@@ -12,7 +11,8 @@ LICENSE_COMB=	multi
 LICENSE_FILE_GPLv2=	${WRKSRC}/COPYING
 LICENSE_FILE_LGPL3=	${WRKSRC}/COPYING.LIB
 
-BUILD_DEPENDS=	gsettings-desktop-schemas>=0:devel/gsettings-desktop-schemas
+BUILD_DEPENDS=	gsettings-desktop-schemas>=0:devel/gsettings-desktop-schemas \
+		bash>=0:shells/bash
 LIB_DEPENDS=	libfribidi.so:converters/fribidi \
 		libdbus-1.so:devel/dbus \
 		libharfbuzz.so:print/harfbuzz \
@@ -28,6 +28,10 @@ USES=		compiler:c++11-lang cpe desktop-file-utils gettext \
 		pathfix pkgconfig python sqlite tar:xz
 USE_GNOME=	cairo dconf:run glib20 gtk40 gdkpixbuf intltool introspection \
 		libadwaita libxslt libxml2 pango
+
+USE_FORGEJO=	yes
+FJ_ACCOUNT=	lwindolf
+FJ_TAGNAME=	v${DISTVERSION}
 
 GLIB_SCHEMAS=	net.sf.liferea.gschema.xml
 
