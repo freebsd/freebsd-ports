@@ -1,4 +1,4 @@
---- pyproject.toml.orig	2026-11-09 03:17:58 UTC
+--- pyproject.toml.orig	2026-12-23 10:59:42 UTC
 +++ pyproject.toml
 @@ -1,7 +1,7 @@ requires = [
  [build-system]
@@ -9,16 +9,7 @@
  ]
  
  [project]
-@@ -32,7 +32,7 @@ dependencies = [
-   "certifi",
-   "filelock>=4.2.1",
-   "packaging>=22",
--  "setuptools>=84.1.0",
-+  "setuptools>=61",
-   "virtualenv>=21.14.9",
- ]
- optional-dependencies.completion = [
-@@ -65,7 +65,7 @@ where = [ "." ]
+@@ -64,7 +64,7 @@ where = [ "." ]
  
  [tool.setuptools.packages.find]
  where = [ "." ]
