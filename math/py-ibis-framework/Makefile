@@ -1,5 +1,6 @@
 PORTNAME=	ibis-framework
 PORTVERSION=	12.0.0
+PORTREVISION=	1
 CATEGORIES=	math python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -26,5 +27,16 @@ USES=		python
 USE_PYTHON=	autoplist concurrent pep517
 
 NO_ARCH=	yes
+
+OPTIONS_DEFINE=	DUCKDB
+OPTIONS_DEFAULT=DUCKDB
+DUCKDB_DESC=	DuckDB support
+
+DUCKDB_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}duckdb>=0.10.3:databases/py-duckdb@${PY_FLAVOR} \
+			${PYTHON_PKGNAMEPREFIX}numpy>=1.23.2,1<3,1:math/py-numpy@${PY_FLAVOR} \
+			${PYTHON_PKGNAMEPREFIX}packaging>=21.3:devel/py-packaging@${PY_FLAVOR} \
+			${PYTHON_PKGNAMEPREFIX}pandas>=1.5.3,1<4,1:math/py-pandas@${PY_FLAVOR} \
+			${PYTHON_PKGNAMEPREFIX}pyarrow>=10.0.1:databases/py-pyarrow@${PY_FLAVOR} \
+			${PYTHON_PKGNAMEPREFIX}rich>=12.4.4:textproc/py-rich@${PY_FLAVOR}
 
 .include <bsd.port.mk>

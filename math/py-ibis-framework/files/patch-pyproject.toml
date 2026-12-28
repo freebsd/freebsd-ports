@@ -1,0 +1,10 @@
+--- pyproject.toml.orig	1980-01-01 00:00:00 UTC
++++ pyproject.toml
+@@ -127,7 +127,6 @@ duckdb = [
+   # avoid restricting 1.3.1 for people not using geospatial
+   "duckdb>=0.10.3,!=1.3.0",
+   "pyarrow>=10.0.1",
+-  "pyarrow-hotfix>=0.4",
+   "numpy>=1.23.2,<3",
+   "pandas>=1.5.3,<4",
+   "rich>=12.4.4",
