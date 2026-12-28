@@ -1496,11 +1496,13 @@ share/applications/librecad.desktop
 %%DATADIR%%/qm/plugins_fi.qm
 %%DATADIR%%/qm/plugins_fr.qm
 %%DATADIR%%/qm/plugins_gl.qm
+%%DATADIR%%/qm/plugins_he.qm
 %%DATADIR%%/qm/plugins_hi.qm
 %%DATADIR%%/qm/plugins_hu.qm
 %%DATADIR%%/qm/plugins_id_id.qm
 %%DATADIR%%/qm/plugins_it.qm
 %%DATADIR%%/qm/plugins_ja.qm
+%%DATADIR%%/qm/plugins_ka.qm
 %%DATADIR%%/qm/plugins_ko.qm
 %%DATADIR%%/qm/plugins_lo.qm
 %%DATADIR%%/qm/plugins_lv.qm
@@ -1516,8 +1518,13 @@ share/applications/librecad.desktop
 %%DATADIR%%/qm/plugins_sk.qm
 %%DATADIR%%/qm/plugins_sl.qm
 %%DATADIR%%/qm/plugins_sq_al.qm
+%%DATADIR%%/qm/plugins_sr.qm
+%%DATADIR%%/qm/plugins_sr_ba.qm
+%%DATADIR%%/qm/plugins_sr_me.qm
+%%DATADIR%%/qm/plugins_sr_rs.qm
 %%DATADIR%%/qm/plugins_sv.qm
 %%DATADIR%%/qm/plugins_ta.qm
+%%DATADIR%%/qm/plugins_th.qm
 %%DATADIR%%/qm/plugins_tr.qm
 %%DATADIR%%/qm/plugins_uk.qm
 %%DATADIR%%/qm/plugins_zh_cn.qm
