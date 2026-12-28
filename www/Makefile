@@ -2551,6 +2551,7 @@
     SUBDIR += rubygem-rdf
     SUBDIR += rubygem-rdf-normalize
     SUBDIR += rubygem-redcloth
+    SUBDIR += rubygem-redcloth-gitlab
     SUBDIR += rubygem-redis-rack
     SUBDIR += rubygem-redis-rack-gitlab
     SUBDIR += rubygem-redis-rack2
