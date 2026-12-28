@@ -727,6 +727,7 @@
     SUBDIR += octave-forge-video
     SUBDIR += octave-forge-vrml
     SUBDIR += octave-forge-websockets
+    SUBDIR += octave-forge-workshop-units
     SUBDIR += octave-forge-zenity
     SUBDIR += octave-forge-zeromq
     SUBDIR += octomap
