@@ -1,5 +1,5 @@
 PORTNAME=	protobuf
-PORTVERSION=	5.37.0
+PORTVERSION=	5.37.1
 CATEGORIES=	devel
 
 MAINTAINER=	sunpoet@FreeBSD.org
