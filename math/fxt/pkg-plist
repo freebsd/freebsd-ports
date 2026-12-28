@@ -11,6 +11,7 @@ include/fxt/aux0/ipow.h
 include/fxt/aux0/ldn2rc.h
 include/fxt/aux0/print-fixed.h
 include/fxt/aux0/rand-idx.h
+include/fxt/aux0/rand64.h
 include/fxt/aux0/randf.h
 include/fxt/aux0/sincos.h
 include/fxt/aux0/sumdiff.h
@@ -58,6 +59,7 @@ include/fxt/bits/bitasm-sse.h
 include/fxt/bits/bitasm.h
 include/fxt/bits/bitblock.h
 include/fxt/bits/bitbutterfly.h
+include/fxt/bits/bitclmul.h
 include/fxt/bits/bitcombcolex.h
 include/fxt/bits/bitcombminchange.h
 include/fxt/bits/bitcombshifts.h
@@ -117,12 +119,15 @@ include/fxt/bits/print-bin.h
 include/fxt/bits/radix-2i.h
 include/fxt/bits/radix-m1pi-naf.h
 include/fxt/bits/radix-m1pi.h
+include/fxt/bits/radix-m2-naf.h
+include/fxt/bits/radix-m2-wnaf.h
 include/fxt/bits/radix-m2.h
 include/fxt/bits/radix-m3.h
 include/fxt/bits/radix-m4.h
 include/fxt/bits/radix-m7.h
 include/fxt/bits/radix-p1pi-naf.h
 include/fxt/bits/radix-p2-naf.h
+include/fxt/bits/radix-p2-wnaf.h
 include/fxt/bits/radix-p3.h
 include/fxt/bits/radix-p7.h
 include/fxt/bits/radix-sqrtm2.h
@@ -182,6 +187,7 @@ include/fxt/comb/ascent-nonflat-rgs.h
 include/fxt/comb/ascent-rgs-subset-lex.h
 include/fxt/comb/ascent-rgs.h
 include/fxt/comb/balanced-ordered-tree-lev-seq.h
+include/fxt/comb/balanced-tree-lev-seq.h
 include/fxt/comb/big-fact2perm.h
 include/fxt/comb/binary-debruijn.h
 include/fxt/comb/binary-huffman.h
@@ -260,6 +266,8 @@ include/fxt/comb/cyclic-words.h
 include/fxt/comb/debruijn.h
 include/fxt/comb/delta2gray.h
 include/fxt/comb/descent-rgs.h
+include/fxt/comb/doubly-adjacent-perm-gray-data.h
+include/fxt/comb/doubly-adjacent-perm-gray.h
 include/fxt/comb/dyck-gray.h
 include/fxt/comb/dyck-gray2.h
 include/fxt/comb/dyck-pref.h
@@ -273,13 +281,17 @@ include/fxt/comb/fractional-base-number.h
 include/fxt/comb/gray-2close-cycle-max-ac-rec.h
 include/fxt/comb/gray-2close-cycle-max-ac.h
 include/fxt/comb/gray-2close-cycle.h
+include/fxt/comb/gray-2close-doubling.h
 include/fxt/comb/gray-2close-nested-cycles-rec.h
 include/fxt/comb/gray-2close-nested-cycles.h
 include/fxt/comb/gray-2close-rank.h
 include/fxt/comb/gray-2close-rec-opt.h
 include/fxt/comb/gray-2close-rec.h
+include/fxt/comb/gray-2close-refl-cycle-rec.h
 include/fxt/comb/gray-2close-refl-cycle.h
+include/fxt/comb/gray-2close-refl-path-rec.h
 include/fxt/comb/gray-2close-refl-path.h
+include/fxt/comb/gray-2close-twist-cycle-rec.h
 include/fxt/comb/gray-compare.h
 include/fxt/comb/gray-cycle-leaders.h
 include/fxt/comb/hilbert-ndim-rec.h
@@ -335,6 +347,7 @@ include/fxt/comb/ksubset-twoclose.h
 include/fxt/comb/lex-compare.h
 include/fxt/comb/lindenmayer-system.h
 include/fxt/comb/lyndon-factorization.h
+include/fxt/comb/lyndon-fixed-content.h
 include/fxt/comb/lyndon-words-prefix-cond.h
 include/fxt/comb/lyndon-words.h
 include/fxt/comb/map23-rgs.h
@@ -367,6 +380,7 @@ include/fxt/comb/motzkin-rgs-lex.h
 include/fxt/comb/motzkin-step-rgs-lex.h
 include/fxt/comb/mpartition.h
 include/fxt/comb/mpartition2.h
+include/fxt/comb/mset-aperiodic-perm-st.h
 include/fxt/comb/mset-kperm-lex.h
 include/fxt/comb/mset-perm-gray.h
 include/fxt/comb/mset-perm-lex-rec.h
@@ -378,6 +392,7 @@ include/fxt/comb/msetpart-lex-rec.h
 include/fxt/comb/msetpart-lex.h
 include/fxt/comb/msetpart.h
 include/fxt/comb/necklace-rgs.h
+include/fxt/comb/necklace-unlabeled.h
 include/fxt/comb/necklace.h
 include/fxt/comb/num-compositions.h
 include/fxt/comb/num-necklaces.h
@@ -441,6 +456,7 @@ include/fxt/comb/perm-gray-wells.h
 include/fxt/comb/perm-heap.h
 include/fxt/comb/perm-heap2-swaps.h
 include/fxt/comb/perm-heap2.h
+include/fxt/comb/perm-hot-potato.h
 include/fxt/comb/perm-involution.h
 include/fxt/comb/perm-ives.h
 include/fxt/comb/perm-lex.h
@@ -500,13 +516,17 @@ include/fxt/comb/smooth-rfact-rgs.h
 include/fxt/comb/string-subst.h
 include/fxt/comb/subset-debruijn.h
 include/fxt/comb/subset-deltalex.h
+include/fxt/comb/subset-gray-2close-refl-cycle.h
+include/fxt/comb/subset-gray-2close-refl-path.h
+include/fxt/comb/subset-gray-2close-twist-cycle.h
 include/fxt/comb/subset-gray-delta.h
 include/fxt/comb/subset-gray.h
 include/fxt/comb/subset-lex-compare.h
 include/fxt/comb/subset-lex.h
 include/fxt/comb/subset-sl-gray.h
+include/fxt/comb/subset-sl-gray2.h
 include/fxt/comb/test-gray.h
-include/fxt/comb/tree-lev-seq-aux.h
+include/fxt/comb/tree-lev-seq-util.h
 include/fxt/comb/tree-lev-seq.h
 include/fxt/comb/weak-ascent-rgs.h
 include/fxt/comb/weakly-unimodal-map-lex.h
@@ -612,6 +632,7 @@ include/fxt/perm/graypermute.h
 include/fxt/perm/grayrevpermute.h
 include/fxt/perm/haarpermute.h
 include/fxt/perm/perm-genus.h
+include/fxt/perm/perm-properties.h
 include/fxt/perm/perm2ccf.h
 include/fxt/perm/permapply.h
 include/fxt/perm/permapplyfunc.h
@@ -900,7 +921,11 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-m2-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-m2-lex-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-m2-lex-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-m2-naf-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-m2-naf-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-m2-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-m2-wnaf-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-m2-wnaf-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-m3-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-m3-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-m4-demo.cc
@@ -913,6 +938,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-p2-naf-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-p2-sbin-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-p2-sbin-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-p2-wnaf-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-p2-wnaf-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-p3-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-p3-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/radix-p7-demo.cc
@@ -965,6 +992,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/attic/mixedradix-modular-gray-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/attic/mixedradix-rfact-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/attic/mixedradix-rfact-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/attic/monotonicgray-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/attic/monotonicgray-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/attic/perm-gray-ffact2-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/attic/perm-gray-ffact2-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/attic/perm-lex-demo.cc
@@ -977,6 +1006,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/balanced-ordered-tree-lev-seq-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/balanced-ordered-tree-lev-seq-stats-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/balanced-ordered-tree-lev-seq-stats-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/balanced-tree-lev-seq-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/balanced-tree-lev-seq-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/ballot-seq-stats-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/ballot-seq-stats-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/bell-number-demo.cc
@@ -1145,6 +1176,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/descent-rgs-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/descent-rgs-stats-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/descent-rgs-stats-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/doubly-adjacent-perm-gray-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/doubly-adjacent-perm-gray-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/dyck-gray-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/dyck-gray-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/dyck-gray2-demo.cc
@@ -1183,6 +1216,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-cycle-max-ac-rec-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-cycle-max-ac-rec-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-cycle-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-doubling-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-doubling-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-nested-cycles-delta-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-nested-cycles-delta-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-nested-cycles-demo.cc
@@ -1197,8 +1232,14 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-rec-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-refl-cycle-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-refl-cycle-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-refl-cycle-rec-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-refl-cycle-rec-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-refl-path-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-refl-path-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-refl-path-rec-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-refl-path-rec-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-twist-cycle-rec-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/gray-2close-twist-cycle-rec-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/hadamard-srs-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/hadamard-srs-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/hanoi-rec-demo.cc
@@ -1245,6 +1286,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/ksubset-twoclose-rec-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/lyndon-factorization-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/lyndon-factorization-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/lyndon-fixed-content-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/lyndon-fixed-content-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/lyndon-words-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/lyndon-words-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/lyndon-words-prefix-cond-demo.cc
@@ -1289,8 +1332,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/mixedradix-subset-lex-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/mixedradix-subset-lexrev-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/mixedradix-subset-lexrev-out.txt
-%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/monotonicgray-demo.cc
-%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/monotonicgray-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/monotonic-gray-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/monotonic-gray-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/motzkin-nonflat-rgs-lex-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/motzkin-nonflat-rgs-lex-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/motzkin-path-lex-demo.cc
@@ -1303,6 +1346,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/mpartition-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/mpartition2-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/mpartition2-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/mset-aperiodic-perm-st-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/mset-aperiodic-perm-st-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/mset-kperm-lex-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/mset-kperm-lex-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/mset-ksubset-demo.cc
@@ -1347,6 +1392,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/necklace-rgs-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/necklace-sigma-tau-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/necklace-sigma-tau-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/necklace-unlabeled-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/necklace-unlabeled-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/necklaces-via-gray-leaders-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/necklaces-via-gray-leaders-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/no111-gray-demo.cc
@@ -1491,6 +1538,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-heap2-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-heap2-swaps-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-heap2-swaps-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-hot-potato-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-hot-potato-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-involution-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-involution-naf-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm-involution-naf-out.txt
@@ -1613,6 +1662,12 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-debruijn-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-deltalex-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-deltalex-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-gray-2close-refl-cycle-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-gray-2close-refl-cycle-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-gray-2close-refl-path-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-gray-2close-refl-path-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-gray-2close-twist-cycle-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-gray-2close-twist-cycle-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-gray-delta-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-gray-delta-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-gray-demo.cc
@@ -1621,6 +1676,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-lex-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-sl-gray-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-sl-gray-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-sl-gray2-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/subset-sl-gray2-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/tree-lev-seq-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/tree-lev-seq-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/tree-lev-seq-stats-demo.cc
@@ -1808,6 +1865,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/perm/perm-decomp-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/perm/perm-invert-notag-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/perm/perm-invert-notag-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/perm/perm-properties-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/perm/perm-properties-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/perm/permfunc-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/perm/permfunc-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/perm/permgray-leaders-demo.cc
