@@ -43,6 +43,7 @@ include/fxt/bits/bit-dragon3.h
 include/fxt/bits/bit-gray-2close-refl-cycle.h
 include/fxt/bits/bit-gray-2close-refl-path.h
 include/fxt/bits/bit-isolate.h
+include/fxt/bits/bit-necklace-gray.h
 include/fxt/bits/bit-necklace.h
 include/fxt/bits/bit-paper-fold.h
 include/fxt/bits/bit-pattern-free-lex.h
@@ -442,6 +443,7 @@ include/fxt/comb/partition-rgs-lex.h
 include/fxt/comb/partition-s-desc.h
 include/fxt/comb/partition-strongly-decr-desc.h
 include/fxt/comb/partition.h
+include/fxt/comb/peano-loop-3d.h
 include/fxt/comb/peano-ndim.h
 include/fxt/comb/perm-colex.h
 include/fxt/comb/perm-derange.h
@@ -806,6 +808,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-gray-2close-refl-path-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-gray-2close-refl-path-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-necklace-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-necklace-gray-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-necklace-gray-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-necklace-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-nextgray-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/bits/bit-nextgray-out.txt
@@ -1376,8 +1380,6 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/msetpart-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/naf-gray-rec-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/naf-gray-rec-out.txt
-%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/naf-pos-rec-demo.cc
-%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/naf-pos-rec-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/necklace-cat-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/necklace-cat-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/necklace-demo.cc
@@ -1502,6 +1504,8 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/partition-strongly-decr-desc-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/pascal-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/pascal-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/peano-loop-3d-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/peano-loop-3d-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/peano-ndim-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/peano-ndim-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/pellgen-gray-demo.cc
@@ -1590,6 +1594,10 @@ lib/libfxt.a
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm1-topsort-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm2fact-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/perm2fact-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/radix-p2-naf-gray-rec-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/radix-p2-naf-gray-rec-out.txt
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/radix-p2-naf-rec-demo.cc
+%%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/radix-p2-naf-rec-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/rgs-fincr-demo.cc
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/rgs-fincr-out.txt
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/comb/rgs-kincr-demo.cc
