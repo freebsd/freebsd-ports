@@ -925,7 +925,6 @@
     SUBDIR += p5-Data-TreeDumper-Renderer-DHTML
     SUBDIR += p5-Data-Validate-URI
     SUBDIR += p5-Emplacken
-    SUBDIR += p5-FAQ-OMatic
     SUBDIR += p5-FCGI
     SUBDIR += p5-FCGI-Async
     SUBDIR += p5-FCGI-Client
