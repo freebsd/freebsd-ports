@@ -1,5 +1,5 @@
 PORTNAME=	portmaster
-PORTVERSION=	3.35
+PORTVERSION=	3.37
 CATEGORIES=	ports-mgmt
 
 MAINTAINER=	se@FreeBSD.org
