@@ -8,7 +8,7 @@ LICENSE=	CECILL-B
 
 RUN_DEPENDS=	netmagis-config:net-mgmt/netmagis-common \
 		pwgen:sysutils/pwgen \
-		tcltls>=1.4.1:devel/tcltls \
+		tcl${TCL_VER:R}-tcltls>=1.4.1:devel/tcltls@tcl${TCL_VER:R} \
 		${LOCALBASE}/share/certs/ca-root-nss.crt:security/ca_root_nss
 
 WANT_PGSQL+=	server pltcl

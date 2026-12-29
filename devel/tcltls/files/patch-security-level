@@ -1,0 +1,28 @@
+--- doc/tls.man	2026-06-30 02:47:39 UTC
++++ doc/tls.man
+@@ -180,7 +180,10 @@
+ and signature algorithms. The default is 1 prior to OpenSSL 3.2 and 2
+ thereafter. Level 3 and higher disable support for session tickets and
+ only accept cipher suites that provide forward secrecy.
+-This option is new for TclTLS 1.8.
++This option is new for TclTLS 1.8. Only [cmd tls::import] accepts it. With
++[cmd tls::socket] and [cmd tls::init], add [const @SECLEVEL=][arg n] to the
++[option -cipher] option instead, for example:
++[const DEFAULT:@SECLEVEL=0].
+ 
+ [opt_def -server [arg bool]]
+ Specifies whether to act as a server and respond with a server handshake when a
+--- doc/tls.n	2026-06-30 02:47:39 UTC
++++ doc/tls.n
+@@ -462,7 +462,10 @@
+ and signature algorithms\&. The default is 1 prior to OpenSSL 3\&.2 and 2
+ thereafter\&. Level 3 and higher disable support for session tickets and
+ only accept cipher suites that provide forward secrecy\&.
+-This option is new for TclTLS 1\&.8\&.
++This option is new for TclTLS 1\&.8\&. Only \fBtls::import\fR accepts it\&. With
++\fBtls::socket\fR and \fBtls::init\fR, add \fB@SECLEVEL=\fR\fIn\fR to the
++\fB-cipher\fR option instead, for example:
++\fBDEFAULT:@SECLEVEL=0\fR\&.
+ .TP
+ \fB-server\fR \fIbool\fR
+ Specifies whether to act as a server and respond with a server handshake when a

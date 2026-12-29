@@ -1,60 +1,67 @@
 PORTNAME=	tcltls
-PORTVERSION=	1.7.22
-PORTREVISION=	1
+DISTVERSION=	2.0.1
 CATEGORIES=	devel security tcl
-MASTER_SITES=	http://core.tcl.tk/tcltls/uv/ \
-		http://tcltls.rkeene.org/uv/
+MASTER_SITES=	https://core.tcl-lang.org/tcltls/uv/
+DISTNAME=	${PORTNAME}${DISTVERSION}
 
 MAINTAINER=	ports@virtual-estates.net
-COMMENT=	Dynamically loadable SSL extensions for TCL
-WWW=		https://core.tcl.tk/tcltls
+COMMENT=	Dynamically loadable SSL extensions for Tcl
+WWW=		https://core.tcl-lang.org/tcltls
 
 LICENSE=	TclTk
 LICENSE_NAME=	Tcl/Tk License
 LICENSE_FILE=	${WRKSRC}/license.terms
 LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
-USES=		tcl:tea ssl
+FLAVORS=	tcl${TCLTK_DEFAULT:R} ${tcl8 tcl9:L:Ntcl${TCLTK_DEFAULT:R}} man
+FLAVOR?=	${FLAVORS:[1]}
+PKGNAMEPREFIX=	${FLAVOR:Nman:C/.+/&-/}
+man_PKGNAMESUFFIX=	-man
 
-CONFIGURE_ARGS+=--with-ssl-dir=${OPENSSLBASE}	\
-		--enable-ssl-fastpath	\
-		--disable-rpath
-CONFIGURE_ENV+=	PATH=${OPENSSLBASE}/bin:${PATH}
+.if ${FLAVOR} == man
+COMMENT+=	(manual)
+NO_ARCH=	yes
+NO_BUILD=	yes
 
-MAKE_ARGS+=	"PACKAGE_INSTALL_DIR=${PREFIX}/lib/${TCL_PKG}"
-MAKE_ENV+=	PATH=${OPENSSLBASE}/bin:${PATH}
-TEST_TARGET=	test
+PLIST_FILES=	share/man/mann/tls.n.gz
+# The message is for those installing the extension itself
+PKGMESSAGE=
+.else
+# The extension uses Tcl's stubs: no LIB_DEPENDS on libtcl* for it
+USES=		ssl tcl:${FLAVOR:S/tcl8/86/:S/tcl9/91/},build,run,tea
+PKG_DIR=	lib/tcl${TCL_VER}/${PORTNAME}${DISTVERSION}
 
-PLIST_FILES=	lib/${TCL_PKG}/tcltls.so \
-		lib/${TCL_PKG}/pkgIndex.tcl
-PORTDOCS=	*
+CONFIGURE_ARGS=	--enable-ssl-fastpath \
+		--libdir=${PREFIX}/lib/tcl${TCL_VER} \
+		--with-openssl-includedir=${OPENSSLINC} \
+		--with-openssl-libdir=${OPENSSLLIB}
+ALL_TARGET=	binaries libraries
+INSTALL_TARGET=	install-binaries
+TEST_ENV=	${MAKE_ENV} ERROR_ON_FAILURES=1 PATH=${OPENSSLBASE}/bin:${PATH} \
+		TCLLIBPATH=${WRKSRC}
+# These need particular servers on the Internet
+TEST_SKIP=	badssl.test browserleaks.test ssllabs.test
 
-OPTIONS_DEFINE=	DOCS
+PLIST_FILES=	${PKG_DIR}/README.txt \
+		${PKG_DIR}/lib${TCL_PKG_LIB_PREFIX}${TCL_PKG}.so \
+		${PKG_DIR}/license.terms \
+		${PKG_DIR}/pkgIndex.tcl \
+		${PKG_DIR}/tls.tcl
+.endif
 
 .include <bsd.port.pre.mk>
 
-.if ${OPSYS} == FreeBSD
-CFLAGS+=       -Wno-error=int-conversion
+.if ${FLAVOR} == man
+do-install:
+	${INSTALL_MAN} ${WRKSRC}/doc/tls.n ${STAGEDIR}${PREFIX}/share/man/mann
+.else
+post-install:
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/${PKG_DIR}/*.so
+
+# tlsIO.test looks for its server script in the current directory
+do-test:
+	cd ${WRKSRC}/tests && ${SETENV} ${TEST_ENV} ${TCLSH} all.tcl \
+	    -notfile "${TEST_SKIP}"
 .endif
-
-post-patch:
-	${MV} ${WRKSRC}/tests/ciphers.test ${WRKSRC}/tests/ciphers.test.broken
-	${REINPLACE_CMD} '/^#define CONST84/s|$$| const|' ${WRKSRC}/tlsInt.h
-
-# Newer openssl-dhparam has no "-C" option, we emulate it here :-/
-post-configure:
-	${CP} ${FILESDIR}/dh_params.h ${WRKSRC}/
-	${OPENSSLBASE}/bin/openssl dhparam -text 2048 | \
-	    ${OPENSSLBASE}/bin/openssl asn1parse | \
-	    ${SED} -E \
-		-e '/hl=4 l= 257 prim/bp' \
-		-e d -e :p \
-		-e 's/    4:d=1.*INTEGER *://' \
-		-e 's/([0-9A-H]{2})/0x\1, /g' \
-		-e 'w${WRKSRC}/generateddh.txt'
-
-post-install-DOCS-on:
-	${MKDIR} ${STAGEDIR}${DOCSDIR}
-	${INSTALL_DATA} ${WRKSRC}/tls.htm ${STAGEDIR}${DOCSDIR}
 
 .include <bsd.port.post.mk>

@@ -32,7 +32,7 @@ TKCON_DESC=	Install devel/tkcon for interactive debugging
 TKCON_RUN_DEPENDS=	tkcon>=2.3:devel/tkcon
 TKTRAY_DESC=	Install x11-toolkits/tktray for system tray support
 TKTRAY_RUN_DEPENDS=	tktray>=1.3:x11-toolkits/tktray
-TLS_RUN_DEPENDS=	tcltls>=1.4.1:devel/tcltls
+TLS_RUN_DEPENDS=	tcl${TCL_VER:R}-tcltls>=1.4.1:devel/tcltls@tcl${TCL_VER:R}
 
 WRKSRC=		${WRKDIR}/${DISTNAME}
 NO_BUILD=	yes
