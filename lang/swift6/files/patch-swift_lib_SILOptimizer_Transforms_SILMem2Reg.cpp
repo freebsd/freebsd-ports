@@ -1,6 +1,6 @@
---- swift/lib/SILOptimizer/Transforms/SILMem2Reg.cpp.orig	2026-09-26 07:21:23 UTC
+--- swift/lib/SILOptimizer/Transforms/SILMem2Reg.cpp.orig	2026-12-02 08:25:24 UTC
 +++ swift/lib/SILOptimizer/Transforms/SILMem2Reg.cpp
-@@ -2334,6 +2334,13 @@ class SILMem2Reg : public SILFunctionTransform {
+@@ -2338,6 +2338,13 @@ class SILMem2Reg : public SILFunctionTransform {
  
      SILFunction *f = getFunction();
  

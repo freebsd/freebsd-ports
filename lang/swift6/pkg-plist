@@ -2493,6 +2493,7 @@ swift6/usr/local/share/pm/SwiftBuild_SWBQNXPlatform.bundle/QNX.xcspec
 swift6/usr/local/share/pm/SwiftBuild_SWBQNXPlatform.bundle/QNXCompile.xcspec
 swift6/usr/local/share/pm/SwiftBuild_SWBQNXPlatform.bundle/QNXLd.xcspec
 swift6/usr/local/share/pm/SwiftBuild_SWBQNXPlatform.bundle/QNXLibtool.xcspec
+swift6/usr/local/share/pm/SwiftBuild_SWBUniversalPlatform.bundle/BareMetalLd.xcspec
 swift6/usr/local/share/pm/SwiftBuild_SWBUniversalPlatform.bundle/BuiltInBuildRules.xcbuildrules
 swift6/usr/local/share/pm/SwiftBuild_SWBUniversalPlatform.bundle/BuiltInCompilers.xcspec
 swift6/usr/local/share/pm/SwiftBuild_SWBUniversalPlatform.bundle/BuiltInFileTypes.xcspec

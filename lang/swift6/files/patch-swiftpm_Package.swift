@@ -1,6 +1,6 @@
---- swiftpm/Package.swift.orig	2026-09-02 15:20:02 UTC
+--- swiftpm/Package.swift.orig	2026-11-17 20:43:02 UTC
 +++ swiftpm/Package.swift
-@@ -1199,3 +1199,17 @@ if !shouldUseSwiftBuildFramework {
+@@ -1200,3 +1200,17 @@ if !shouldUseSwiftBuildFramework {
          ]
      }
  }

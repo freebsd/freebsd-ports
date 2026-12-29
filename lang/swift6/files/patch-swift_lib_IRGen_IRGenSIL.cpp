@@ -1,6 +1,6 @@
---- swift/lib/IRGen/IRGenSIL.cpp.orig	2026-10-10 18:48:34 UTC
+--- swift/lib/IRGen/IRGenSIL.cpp.orig	2026-12-02 08:25:24 UTC
 +++ swift/lib/IRGen/IRGenSIL.cpp
-@@ -4067,10 +4067,37 @@
+@@ -4071,10 +4071,37 @@ void IRGenSILFunction::visitFullApplySite(FullApplySit
      // Zero the error slot to maintain the invariant that it always
      // contains null.  This will frequently become a dead store.
      auto nullError = llvm::Constant::getNullValue(errorValue->getType());
@@ -39,7 +39,7 @@
      }
      auto hasTypedDirectError =
          substConv.isTypedError() && !substConv.hasIndirectSILErrorResults();
-@@ -4080,14 +4107,37 @@
+@@ -4084,14 +4111,37 @@ void IRGenSILFunction::visitFullApplySite(FullApplySit
      }
  
      // If the error value is non-null, branch to the error destination.
@@ -83,7 +83,7 @@
      // Emit profile metadata if available.
      llvm::MDNode *Weights = nullptr;
      auto NormalBBCount = tryApplyInst->getNormalBBCount();
-@@ -4112,7 +4162,7 @@
+@@ -4116,7 +4166,7 @@ void IRGenSILFunction::visitFullApplySite(FullApplySit
               (substConv.hasIndirectSILErrorResults() &&
                errorDest.phis.empty()));
        if (errorDest.phis.size() == 1)
@@ -92,7 +92,7 @@
      } else {
        Builder.emitBlock(typedErrorLoadBB);
  
-@@ -4161,7 +4211,7 @@
+@@ -4165,7 +4215,7 @@ void IRGenSILFunction::visitFullApplySite(FullApplySit
        // that it will become a dead store.
        auto origBB = Builder.GetInsertBlock();
        Builder.SetInsertPoint(errorDest.bb);
