@@ -1,6 +1,7 @@
 PORTNAME=	kividb
-DISTVERSION=	1.3.1
 DISTVERSIONPREFIX=	v
+DISTVERSION=	1.3.1
+PORTREVISION=	1
 CATEGORIES=	databases
 
 MAINTAINER=	osa@FreeBSD.org
@@ -9,6 +10,8 @@ WWW=		https://kividb.io/
 
 LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+LIB_DEPENDS=	libzstd.so:archivers/zstd
 
 USES=		cargo cpe
 CPE_VENDOR=	kividb
