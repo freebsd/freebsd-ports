@@ -3,7 +3,7 @@
 # Feature: inotify
 # Valid ARGS: none
 #
-# inotify was added to base in FreeBSD 15, so <15 needs the
+# inotify was added to base in FreeBSD 14.5, so <14.5 needs the
 # devel/libinotify port.
 #
 # MAINTAINER: adamw@FreeBSD.org
