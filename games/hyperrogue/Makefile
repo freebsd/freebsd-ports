@@ -17,7 +17,7 @@ USES=		compiler:c++14-lang gl gmake localbase:ldflags sdl xorg
 USE_GITHUB=	yes
 GH_ACCOUNT=	zenorogue
 USE_SDL=	sdl mixer gfx ttf
-USE_GL=		gl glew
+USE_GL=		gl glew glu
 ALL_TARGET=	hyperrogue
 
 CXXFLAGS+=	-DFHS -DHYPERPATH="\\\"${DATADIR}/\\\""
