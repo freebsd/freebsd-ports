@@ -1,7 +1,7 @@
 PORTNAME=	rwpspread
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.5.1
-PORTREVISION=	8
+PORTREVISION=	9
 CATEGORIES=	deskutils
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -241,6 +241,8 @@ CARGO_CRATES=	adler2-2.0.1 \
 		zune-jpeg-0.5.5
 
 LDFLAGS+=	-L${LOCALBASE}/lib -linotify
+
+MAKE_ENV+=	ASSETS_DIR=${WRKDIR}/target/release
 
 PLIST_FILES=	bin/${PORTNAME} \
 		share/bash-completion/completions/rwpspread \
