@@ -1,7 +1,6 @@
 PORTNAME=	chezmoi
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.74.2
-PORTREVISION=	1
+DISTVERSION=	2.75.0
 CATEGORIES=	sysutils
 
 MAINTAINER=	samir@noir.im
@@ -10,6 +9,8 @@ WWW=		https://www.chezmoi.io/
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+TEST_DEPENDS=	git:devel/git
 
 USES=		go:modules
 USE_GITHUB=	yes
@@ -21,6 +22,8 @@ GO_BUILDFLAGS=	-tags noupgrade \
 		-ldflags="\
 		-X main.version=${DISTVERSION} \
 		-X main.date=${SOURCE_DATE_EPOCH:U${SOURCE_DATE_EPOCH_CMD:sh}}"
+# Skip tests requiring network
+GO_TESTFLAGS+=	-skip 'TestAnnotateGitHubError|TestScript/issue4647|TestScript/githuberrors'
 
 PLIST_FILES=	bin/chezmoi
 
