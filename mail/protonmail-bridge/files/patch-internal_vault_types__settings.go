@@ -1,6 +1,6 @@
---- internal/vault/types_settings.go.orig	2026-07-26 09:46:27 UTC
+--- internal/vault/types_settings.go.orig	1979-11-29 15:00:00 UTC
 +++ internal/vault/types_settings.go
-@@ -91,7 +91,7 @@ func newDefaultSettings(gluonDir string) Settings {
+@@ -92,7 +92,7 @@ func newDefaultSettings(gluonDir string) Settings {
  		ProxyAllowed:      false,
  		ShowAllMail:       true,
  		Autostart:         true,

@@ -1,12 +1,12 @@
 PORTNAME=	protonmail-bridge
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.27.2
-PORTREVISION=	1
+DISTVERSION=	3.27.3
 CATEGORIES=	mail
 
 MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Proton Mail Bridge for e-mail clients
-WWW=		https://proton.me/mail/bridge
+WWW=		https://proton.me/mail/bridge \
+		https://github.com/ProtonMail/proton-bridge
 
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
@@ -22,7 +22,7 @@ GO_TARGET=	./cmd/Desktop-Bridge
 GO_LDFLAGS=	-X ${CONSTANTS_PREFIX}.Version=${DISTVERSION} \
 		-X ${CONSTANTS_PREFIX}.Revision=${COMMIT_HASH} \
 		-X ${CONSTANTS_PREFIX}.Tag=${DISTVERSIONFULL} \
-		-X ${CONSTANTS_PREFIX}.BuildTime=${:!${BUILD_TIME_CMD}!}
+		-X ${CONSTANTS_PREFIX}.BuildTime=${BUILD_TIME_CMD:sh}
 
 USE_GNOME=	glib20
 
@@ -30,9 +30,9 @@ BINARY_ALIAS=	sed=gsed
 
 PLIST_FILES=	bin/${PORTNAME}
 
-CONSTANTS_PREFIX=	github.com/ProtonMail/proton-bridge/v3/internal/constants
+CONSTANTS_PREFIX=	${GO_MODULE}/internal/constants
 # git ls-remote --tags https://github.com/ProtonMail/proton-bridge 'refs/tags/${DISTVERSIONFULL}'
-COMMIT_HASH=		3e9f85aa3c676a573b64b1d90829970ded26dbfa
+COMMIT_HASH=		4bc8b5de314532a03d5a02fedbed919adb8740eb
 BUILD_TIME_CMD=		/bin/date -r $$(${AWK} '/TIMESTAMP/ { print $$NF }' ${DISTINFO_FILE}) '+%FT%T%z'
 
 pre-build:

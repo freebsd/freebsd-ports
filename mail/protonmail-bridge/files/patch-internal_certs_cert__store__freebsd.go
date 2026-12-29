@@ -1,4 +1,4 @@
---- internal/certs/cert_store_freebsd.go.orig	2026-07-26 08:25:11 UTC
+--- internal/certs/cert_store_freebsd.go.orig	2026-12-29 05:03:54 UTC
 +++ internal/certs/cert_store_freebsd.go
 @@ -0,0 +1,34 @@
 +// Copyright (c) 2026 Proton AG
@@ -32,6 +32,6 @@
 +	return nil // Linux doesn't have a root cert store.
 +}
 +
-+func isCertInstalled([]byte) bool {
-+	return false
++func certificateInstallStatus([]byte) (present, trusted bool, err error) {
++	return false, false, nil
 +}
