@@ -1,7 +1,6 @@
 PORTNAME=	nginx-prometheus-exporter
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.5.4
-PORTREVISION=	1
+DISTVERSION=	1.5.5
 CATEGORIES=	www
 
 MAINTAINER=	arcade@b1t.name
@@ -21,7 +20,7 @@ GO_LD_FLAGS=	Version=${DISTVERSION} \
 		BuildDate=${DATETIMENOW:gmtime} \
 		Branch=main \
 		BuildUser=ports@FreeBSD.org \
-		Revision=7f52e47
+		Revision=ff9c263
 
 PLIST_FILES=	bin/${PORTNAME}
 

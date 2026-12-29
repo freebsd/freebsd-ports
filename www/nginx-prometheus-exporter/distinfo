@@ -1,5 +1,5 @@
-TIMESTAMP = 1796457166
-SHA256 (go/www_nginx-prometheus-exporter/nginx-prometheus-exporter-v1.5.4/v1.5.4.mod) = 21ecdea30ff073255cefef9667cf4572c9227315e91b17a415c65fa3e3653571
-SIZE (go/www_nginx-prometheus-exporter/nginx-prometheus-exporter-v1.5.4/v1.5.4.mod) = 1310
-SHA256 (go/www_nginx-prometheus-exporter/nginx-prometheus-exporter-v1.5.4/v1.5.4.zip) = fe3f4fef6b0069f78a634eb010417fcbf0892628b3cf6a3af45dae14cc0e5895
-SIZE (go/www_nginx-prometheus-exporter/nginx-prometheus-exporter-v1.5.4/v1.5.4.zip) = 840090
+TIMESTAMP = 1798551949
+SHA256 (go/www_nginx-prometheus-exporter/nginx-prometheus-exporter-v1.5.5/v1.5.5.mod) = 2fcf7fc5dc1d39b9db460a44d7339e42ef9e7a1c29906952becbd41d0514f6e1
+SIZE (go/www_nginx-prometheus-exporter/nginx-prometheus-exporter-v1.5.5/v1.5.5.mod) = 1310
+SHA256 (go/www_nginx-prometheus-exporter/nginx-prometheus-exporter-v1.5.5/v1.5.5.zip) = e13cdc62f956f1e74f217f583ee8bbe657cc900a9f823461130e87a7761555bb
+SIZE (go/www_nginx-prometheus-exporter/nginx-prometheus-exporter-v1.5.5/v1.5.5.zip) = 840082
