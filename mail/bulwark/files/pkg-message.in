@@ -34,16 +34,108 @@ of that Stalwart server reach the admin dashboard after signing in; the
 admin password (from the wizard or ADMIN_PASSWORD) is used at
 /admin/login.
 
-Data (admin configuration, settings sync, plugin secrets) is kept in
-%%DBDIR%%, the Next.js cache in %%CACHEDIR%%. On first
-start, Bulwark generates the key that signs the login sessions and keeps
-it in %%DBDIR%%/admin-state/.session-secret, so that users stay
+Data (admin configuration, settings sync, plugin secrets, support
+licence) is kept in %%DBDIR%%, the Next.js cache in
+%%CACHEDIR%%. On first start, Bulwark generates the key that signs
+the login sessions and keeps it in
+%%DBDIR%%/admin-state/.session-secret, so that users stay
 signed in across restarts. Keep this file secret and include it in
 backups, or set SESSION_SECRET in bulwark.env instead.
 
 Bulwark checks for new releases and shows a notice. Updates come with
 the package; to turn the check off, set BULWARK_UPDATE_CHECK=off in
 %%ETCDIR%%/bulwark.env.
+EOM
+}
+{ type: upgrade
+  maximum_version: "1.23.0"
+  message: <<EOM
+Bulwark 1.23.0 needs Stalwart 1.0.3 or newer (mail/stalwart).
+Stalwart 0.16 (mail/stalwart016) is no longer supported: signing in to
+it fails with "Bulwark needs Stalwart 1.0.3 or later". Upgrade the mail
+server first; mail/stalwart-migrate migrates a 0.16 installation.
+
+Further changes that may need attention:
+
+- LOGIN_SHOW_VERSION is gone: the login page never shows the version.
+  A value still set in %%ETCDIR%%/bulwark.env is ignored.
+- Installed plugins are signed once at the first start of this version,
+  with a new post-quantum key kept in %%DBDIR%%/admin. With several
+  instances, see PLUGIN_SIGNING_PQ_KEY_FILE in bulwark.env.sample.
+- A support licence, if installed, is kept in %%DBDIR%%/license.
+EOM
+}
+{ type: upgrade
+  maximum_version: "1.24.0"
+  message: <<EOM
+Bulwark 1.24.0 no longer sends message text to the public MyMemory
+service: translation needs LIBRETRANSLATE_URL in
+%%ETCDIR%%/bulwark.env and is off without it.
+
+The new versions of the official plugins need Bulwark 1.24.0: update
+the plugins after this package.
+EOM
+}
+{ type: upgrade
+  maximum_version: "1.26.0"
+  message: <<EOM
+Bulwark 1.26.0 has changes that may need attention:
+
+- An extension directory of your own on a private address must be named
+  in EXTENSION_DIRECTORY_URL in %%ETCDIR%%/bulwark.env. For one
+  saved in the admin console, or one that redirects to another private
+  address, set EXTENSION_DIRECTORY_ALLOW_PRIVATE=true there.
+- Policy rules and company calendars for a domain or group apply only to
+  logins at a mail server you configured, and go by the address that
+  server reports, not by the name typed at sign-in.
+EOM
+}
+{ type: upgrade
+  maximum_version: "1.26.1"
+  message: <<EOM
+Bulwark 1.26.1 has changes that may need attention:
+
+- On/off settings in %%ETCDIR%%/bulwark.env now accept 1, yes, on
+  and TRUE as well as true. A value that had no effect before may now
+  switch something on: OAUTH_ONLY=1, for example, turns password
+  sign-in off. COOKIE_SECURE still needs exactly "true". Bulwark logs
+  at start how it reads values other than plain true or false.
+- With ALLOW_CUSTOM_JMAP_ENDPOINT, users signed in only at a server you
+  did not configure no longer get your plugins, themes, company
+  calendars and organisation settings. Add the server to JMAP_SERVERS
+  to give them back.
+- The limit on sign-in tries counts an IPv6 /64 network as one client.
+  LOGIN_RATE_LIMIT_ALLOWLIST exempts networks from it.
+- Users should check "Forwards mail to" in the settings of each plugin
+  that may forward mail: addresses saved before the update are kept
+  (GHSA-v3v8-mmpf-h5mx).
+EOM
+}
+{ type: upgrade
+  maximum_version: "1.26.2"
+  message: <<EOM
+Bulwark 1.26.2 keeps the data of a user under the name the mail server
+reports for the sign-in. Users who sign in through a provider (SSO) and
+whose user name at the mail server is not their mail address have to
+connect their plugin accounts again and save the backup of their account
+list again. Nothing changes for sign-ins with a password.
+
+If users share a mail address, such as that of a team, change the
+passwords and tokens of plugin accounts connected under that address
+(GHSA-w4qh-33j3-fm59).
+EOM
+}
+{ type: upgrade
+  maximum_version: "1.26.3"
+  message: <<EOM
+Bulwark 1.26.3 is the first version made for Stalwart 1.4.0: upgrade
+it before the mail server.
+
+Earlier versions could move or delete the wrong message when a search
+was limited to a folder of a shared mailbox, or when a reply was filed
+in a folder. Users of shared mailboxes should look for misplaced
+messages, also in the Trash before emptying it. See
+https://github.com/bulwarkmail/webmail/releases/tag/1.26.3
 EOM
 }
 ]

@@ -1,5 +1,5 @@
 PORTNAME=	bulwark
-DISTVERSION=	1.22.2
+DISTVERSION=	1.26.3
 CATEGORIES=	mail www
 MASTER_SITES=	https://registry.npmjs.org/@esbuild/freebsd-arm64/-/freebsd-arm64-${_ESBUILD_VER}.tgz?dummy=/:esbuild
 DISTFILES=	esbuild-freebsd-arm64-${_ESBUILD_VER}.tgz:esbuild
@@ -27,7 +27,7 @@ USE_RC_SUBR=	bulwark
 # The node modules archive is made by the framework at fetch time from the
 # lockfiles in files/packagejsons: the upstream package.json and
 # package-lock.json, and files/packagejsons/freebsd with the SWC WebAssembly
-# bindings (Next.js has no native SWC for FreeBSD) and the fonts that
+# bindings (Next.js has no native SWC for FreeBSD) and the font that
 # next/font/google would download at build time. Update the upstream files
 # and the @next/swc-wasm-nodejs version (same as next) on every update.
 # The archive is fetched for x64 on every architecture, so that it has one
@@ -37,9 +37,9 @@ NPM_FETCH_FLAGS+=	--cpu x64
 # The native modules Tailwind CSS needs at build time (Tailwind oxide and
 # lightningcss) have FreeBSD binaries for x64 only, which are in the
 # archive. On the other architectures they are taken from www/tailwindcss4,
-# which builds them from source; its versions must match the upstream
-# package-lock.json, and it needs the same Node.js version (node24 and
-# node26 conflict).
+# which builds them from source; its major and minor Tailwind version must
+# match the one in the upstream package-lock.json, and it needs the same
+# Node.js version (node24 and node26 conflict).
 # @parcel/watcher, which next-intl loads, is built with node-gyp, and so is
 # sharp on powerpc64 against graphics/vips: its WebAssembly build is
 # little-endian only. esbuild has binaries for both, the aarch64 one is not
@@ -51,7 +51,7 @@ BUILD_DEPENDS_powerpc64le=	${BUILD_DEPENDS_aarch64}
 _ESBUILD_VER=	0.28.2
 
 # Commit of the release tag, shown in the About screen
-BULWARK_COMMIT=	334051f
+BULWARK_COMMIT=	6dd9060
 
 MAKE_ENV=	BULWARK_BUILD_SEED=${DISTVERSION} \
 		GIT_COMMIT=${BULWARK_COMMIT} \
@@ -77,12 +77,12 @@ _GYP_DIRS=	@parcel/watcher
 _UNTRACED=	@emnapi @img
 _MODULES=	${WRKSRC}/node_modules
 _STANDALONE=	${WRKSRC}/.next/standalone
-_TW_MODULES=	${LOCALBASE}/lib/node_modules/@tailwindcss/cli/node_modules
+_TW_ASSETS=	${LOCALBASE}/lib/tailwindcss4
 # data and cache directories, each with its mode (written out: a :U
 # default does not work on .for variables)
 _DATA_DIRS=	${BULWARK_CACHEDIR}:750 ${BULWARK_DBDIR}:750 \
 		${BULWARK_DBDIR}/admin:750 ${BULWARK_DBDIR}/admin-state:750 \
-		${BULWARK_DBDIR}/plugin-secrets:700 \
+		${BULWARK_DBDIR}/license:750 ${BULWARK_DBDIR}/plugin-secrets:700 \
 		${BULWARK_DBDIR}/settings:750 ${BULWARK_DBDIR}/telemetry:750 \
 		${BULWARK_DBDIR}/version-check:750
 
@@ -142,22 +142,27 @@ post-patch:
 
 pre-build:
 # Tailwind oxide and lightningcss on aarch64 and powerpc64*, from
-# www/tailwindcss4: their loaders try a binary next to their own code
-# first. They do not share a directory: oxide is @tailwindcss/oxide,
-# lightningcss is its own package, and the .node file inside the platform
-# package is named after the package.
-.for m in @tailwindcss/oxide:@tailwindcss/oxide-freebsd-${_NODE_ARCH}:tailwindcss-oxide lightningcss:lightningcss-freebsd-${_NODE_ARCH}:lightningcss
-	@if [ ${ARCH} != amd64 ]; then \
-		v=$$(${LOCALBASE}/bin/node -p 'require("${_MODULES}/${m:C/:.*//}/package.json").version'); \
-		t=$$(${LOCALBASE}/bin/node -p 'require("${_TW_MODULES}/${m:C/^[^:]*://:C/:.*//}/package.json").version'); \
-		if [ "$$v" != "$$t" ]; then \
-			${ECHO_MSG} "===> ${m:C/:.*//} is $$v, but www/tailwindcss4 has $$t"; \
-			${FALSE}; \
-		fi; \
-		${INSTALL_LIB} ${_TW_MODULES}/${m:C/^[^:]*://:C/:.*//}/${m:C/.*://}.freebsd-${_NODE_ARCH}.node \
-			${_MODULES}/${m:C/:.*//}/; \
+# www/tailwindcss4, which installs them as native/<name>.node without
+# version information of their own; Tailwind's version stands for both.
+# Their loaders try a binary next to their own code first. They do not
+# share a directory: oxide is @tailwindcss/oxide, lightningcss is its own
+# package, and the .node file is named after the package.
+# @tailwindcss/node may pin a copy of lightningcss of its own; that copy is
+# removed, so that Tailwind uses the top-level one, which upstream keeps in
+# step with newer Tailwind releases such as the one in www/tailwindcss4.
+.if ${ARCH} != amd64
+	@v=$$(${LOCALBASE}/bin/node -p 'require("${_MODULES}/@tailwindcss/oxide/package.json").version'); \
+	t=$$(${LOCALBASE}/bin/node -p 'require("${_TW_ASSETS}/node_modules/tailwindcss/package.json").version'); \
+	if [ "$${v%.*}" != "$${t%.*}" ]; then \
+		${ECHO_MSG} "===> Tailwind CSS is $$v, but www/tailwindcss4 has $$t"; \
+		${FALSE}; \
 	fi
+.for m in @tailwindcss/oxide:oxide:tailwindcss-oxide lightningcss:lightningcss:lightningcss
+	${INSTALL_LIB} ${_TW_ASSETS}/native/${m:C/^[^:]*://:C/:.*//}.node \
+		${_MODULES}/${m:C/:.*//}/${m:C/.*://}.freebsd-${_NODE_ARCH}.node
 .endfor
+	@${RM} -r ${_MODULES}/@tailwindcss/node/node_modules/lightningcss
+.endif
 # @parcel/watcher falls back to build/Release/watcher.node; gmake chokes on
 # the MAKEFLAGS of make(1)
 .for d in ${_GYP_DIRS}
@@ -167,7 +172,8 @@ pre-build:
 .endfor
 
 do-build:
-.for s in build-pst-worker build-store-worker build-plugin-sandbox
+.for s in copy-pdfjs-data build-pst-worker build-store-worker \
+	build-plugin-sandbox
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${LOCALBASE}/bin/node \
 		scripts/${s}.mjs
 .endfor
