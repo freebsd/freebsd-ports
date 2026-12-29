@@ -15,7 +15,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 LIB_DEPENDS=	libpng.so:graphics/png
 
 USES=		gl gmake sdl
-USE_GL=		gl
+USE_GL=		gl glu
 USE_SDL=	sdl sound
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--disable-warn
