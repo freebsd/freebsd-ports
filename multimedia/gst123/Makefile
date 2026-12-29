@@ -1,5 +1,5 @@
 PORTNAME=	gst123
-DISTVERSION=	0.5.0
+DISTVERSION=	0.5.1
 CATEGORIES=	multimedia
 MASTER_SITES=	https://github.com/swesterfeld/${PORTNAME}/releases/download/${DISTVERSION}/
 
