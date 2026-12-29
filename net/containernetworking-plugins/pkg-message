@@ -1,3 +1,6 @@
+[
+{ type: install
+  message: <<EOM
 Container networking relies on NAT to allow container network packets
 out to the host's network. This requires a PF firewall to perform the
 translation. A simple example is included - to use it:
@@ -21,6 +24,20 @@ enable PF support for these redirections using sysctl:
 # sysctl net.pf.filter_local=1
 # service pf restart
 
+With net.pf.filter_local=1, PF checks every packet delivered to the container
+host a second time, as if it were leaving on lo0. If /etc/pf.conf has a pass
+rule that keeps state (pass rules do by default) and matches packets going out
+on lo0, such as "pass all" or "pass out", that second check creates a state on
+lo0 that never records the container host's acknowledgments. Once an upload to
+the container host gets past what that state expects, PF drops its data until
+the state expires, and the upload stalls. To avoid this, put this line before
+your other pass rules:
+
+pass out quick on lo0 keep state (sloppy)
+
+Do not use "set skip on lo0" (or "set skip on lo") instead: it also stops the
+redirections above.
+
 Redirect rules will work if the destination address is localhost (e.g. 127.0.0.1
 or ::1) - to enable this, the following line must be included in your
 /etc/pf.conf:
@@ -37,3 +54,24 @@ container, you could connect to it using:
 or
 
 # fetch -o- http://localhost:1234
+EOM
+}
+{ type: upgrade
+  maximum_version: "0.6_23"
+  message: <<EOM
+With net.pf.filter_local=1, PF checks every packet delivered to the container
+host a second time, as if it were leaving on lo0. If /etc/pf.conf has a pass
+rule that keeps state (pass rules do by default) and matches packets going out
+on lo0, such as "pass all" or "pass out", that second check creates a state on
+lo0 that never records the container host's acknowledgments. Once an upload to
+the container host gets past what that state expects, PF drops its data until
+the state expires, and the upload stalls. To avoid this, put this line before
+your other pass rules:
+
+pass out quick on lo0 keep state (sloppy)
+
+Do not use "set skip on lo0" (or "set skip on lo") instead: it also stops the
+redirections that filter_local enables.
+EOM
+}
+]
