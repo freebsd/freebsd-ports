@@ -1,5 +1,5 @@
 PORTNAME=	simplecov
-PORTVERSION=	1.3.3
+PORTVERSION=	1.4.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -9,6 +9,8 @@ WWW=		https://github.com/simplecov-ruby/simplecov
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+RUN_DEPENDS=	rubygem-prism>=1.5<3:textproc/rubygem-prism
 
 USES=		gem
 
