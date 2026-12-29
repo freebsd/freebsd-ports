@@ -1,5 +1,7 @@
 PORTNAME=	openssh
-DISTVERSION=	10.7p1
+DISTVERSION=	10.7p2
+# Remove for p3; they mis-versioned p1 as p2 and p2 tarball stills uses p1.
+WRKSRC=		${WRKDIR}/openssh-10.7p1
 PORTREVISION=	0
 PORTEPOCH=	1
 CATEGORIES=	security

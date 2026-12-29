@@ -1,5 +1,5 @@
 TIMESTAMP = 1798482121
-SHA256 (openssh-10.7p1.tar.gz) = 16f91007ae0b9730bafaa2d5f2ecf085e03e815d2c4283c325b4bfbb20d12460
-SIZE (openssh-10.7p1.tar.gz) = 2636344
+SHA256 (openssh-10.7p2.tar.gz) = 16f91007ae0b9730bafaa2d5f2ecf085e03e815d2c4283c325b4bfbb20d12460
+SIZE (openssh-10.7p2.tar.gz) = 2636344
 SHA256 (openssh-10.6p2-gsskex-all-debian-rh-10.6p2.patch) = 3f664fc3a114531df2c7d70046c77505e17d9370241cdb974b2e20fa63b6851f
 SIZE (openssh-10.6p2-gsskex-all-debian-rh-10.6p2.patch) = 124838
