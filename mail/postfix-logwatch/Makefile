@@ -1,5 +1,5 @@
 PORTNAME=	postfix-logwatch
-PORTVERSION=	1.40.07
+PORTVERSION=	1.40.08
 CATEGORIES=	mail
 MASTER_SITES=	https://michael.orlitzky.com/code/releases/
 
