@@ -1,6 +1,6 @@
---- functions.orig	2026-03-26 22:58:30 UTC
+--- functions.orig	2026-08-31 15:28:42 UTC
 +++ functions
-@@ -1045,7 +1045,7 @@ extract_dpkg_deb_data () {
+@@ -1055,7 +1055,7 @@ extract_dpkg_deb_data () {
  extract_dpkg_deb_data () {
  	local pkg="$1"
  
@@ -9,7 +9,7 @@
  }
  
  # Raw .deb extractors
-@@ -1065,7 +1065,7 @@ extract_ar_deb_field () {
+@@ -1075,7 +1075,7 @@ extract_ar_deb_field () {
  
  	if in_path $cat_cmd; then
  		ar -p "$pkg" "$tarball" | $cat_cmd |
@@ -18,7 +18,7 @@
  		    grep -i "^$field:" | sed -e 's/[^:]*: *//' | head -n 1
  	else
  		error 1 UNPACKCMDUNVL "Extracting %s requires the %s command, which is not available" "$pkg" "$cat_cmd"
-@@ -1087,7 +1087,7 @@ extract_ar_deb_data () {
+@@ -1097,7 +1097,7 @@ extract_ar_deb_data () {
  	esac
  
  	if in_path "$cat_cmd"; then
@@ -27,7 +27,7 @@
  	else
  		error 1 UNPACKCMDUNVL "Extracting %s requires the %s command, which is not available" "$pkg" "$cat_cmd"
  	fi
-@@ -1696,7 +1696,7 @@ while (read STDIN, $x, 1) {
+@@ -1706,7 +1706,7 @@ while (read STDIN, $x, 1) {
  }' "$@"
  		elif [ "$1" = "GETDEPS" ]; then
  			local pkgdest="$2"; shift; shift
@@ -36,11 +36,11 @@
  %seen = map { $_ => 1 } @ARGV;
  while (<STDIN>) {
  	if (/^Package: (.*)$/) {
-@@ -1724,13 +1724,13 @@ while (<STDIN>) {
+@@ -1734,13 +1734,13 @@ while (<STDIN>) {
  			local m="$2"
  			local p="$3"
  			shift; shift; shift
--			LC_ALL=C grep "$gropt" '^$|^Architecture:|^Filename:|^MD5sum:|^Package:|^Priority:|^SHA256:|^Size:|^Version:|^Depends:|^Pre-Depends:' "$p" | pkgdetails_field 1 Package: "$m" "$@"
+-			LC_ALL=C grep "$gropt" '^$|^Architecture:|^Filename:|^MD5sum:|^Package:|^Priority:|^SHA256:|^SHA512:|^Size:|^Version:|^Depends:|^Pre-Depends:' "$p" | pkgdetails_field 1 Package: "$m" "$@"
 +			LC_ALL=C pcre2grep '^$|^Architecture:|^Filename:|^MD5sum:|^Package:|^Priority:|^SHA256:|^Size:|^Version:|^Depends:|^Pre-Depends:' "$p" | pkgdetails_field 1 Package: "$m" "$@"
  		elif [ "$1" = "FIELD" ]; then
  			local f="$2"
