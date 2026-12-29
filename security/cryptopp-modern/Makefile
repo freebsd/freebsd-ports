@@ -1,5 +1,5 @@
 PORTNAME=	cryptopp-modern
-DISTVERSION=	2026.12.0
+DISTVERSION=	2026.12.1
 CATEGORIES=	security
 MASTER_SITES=	https://github.com/cryptopp-modern/${PORTNAME}/releases/download/${DISTVERSION}/
 
