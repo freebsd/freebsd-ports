@@ -1,5 +1,6 @@
 bin/unshield
 include/libunshield.h
+include/libunshield_export.h
 lib/cmake/unshield/unshieldConfig-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/unshield/unshieldConfig.cmake
 lib/libunshield.so

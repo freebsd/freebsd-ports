@@ -1,6 +1,5 @@
 PORTNAME=	unshield
-PORTVERSION=	1.6.2
-PORTREVISION=	1
+PORTVERSION=	1.7.0
 CATEGORIES=	archivers
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -12,14 +11,15 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		cmake cpe ssl
 
-CFLAGS+=	-fPIC
+CMAKE_OFF=	BUILD_STATIC \
+		USE_OUR_OWN_MD5
 USE_LDCONFIG=	yes
 
 PLIST_SUB=	PORTVERSION=${PORTVERSION}
 
 CPE_VENDOR=	unshield_project
 
-GH_ACCOUNT=	twogood
 USE_GITHUB=	yes
+GH_ACCOUNT=	twogood
 
 .include <bsd.port.mk>
