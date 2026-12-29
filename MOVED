@@ -6025,3 +6025,4 @@ security/openssh-portable@hpn||2026-12-29|Removed in base in 2016, and does not 
 www/p5-FAQ-OMatic||2026-12-29|Has expired: Unmaintained CGI web application with no CSRF protection and no security releases
 www/p5-CIF-Client||2026-12-29|Has expired: Client for the defunct CIF v1 REST API; withdrawn from CPAN
 databases/redis86||2026-12-29|Has expired: Upstream END of life reached on 2026-11-25
+math/py-numpy1|math/py-numpy|2026-12-29|Unsupported upstream and outdated, no consumers remaining
