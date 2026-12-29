@@ -280,6 +280,7 @@ SUB_LIST=	ASTERCTL=${PREFIX}/bin/asterctl \
 		DEVICE=/dev/cuaU0
 
 PLIST_FILES=	bin/asterctl \
-		bin/aster-sysinfo
+		bin/aster-sysinfo \
+		"@comment bin/demo"
 
 .include <bsd.port.mk>
