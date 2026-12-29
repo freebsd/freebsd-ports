@@ -48,8 +48,8 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		block-padding-0.3.3 \
 		block-padding-0.4.2 \
 		block2-0.6.2 \
-		bragd-boards-0.2.0 \
-		bragd-gamefiles-0.3.0 \
+		bragd-boards-0.3.0 \
+		bragd-gamefiles-0.3.2 \
 		brotli-8.0.4 \
 		brotli-9.1.6 \
 		brotli-decompressor-5.0.3 \
@@ -59,7 +59,7 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		by_address-1.2.1 \
 		bytemuck-1.25.2 \
 		bytemuck_derive-1.12.1 \
-		byteorder-1.5.0 \
+		byteorder-1.5.1 \
 		byteorder-lite-0.1.0 \
 		bytes-1.12.2 \
 		bzip2-0.6.1 \
@@ -80,7 +80,7 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		cc-1.9.0 \
 		cesu8-1.1.0 \
 		cfb-0.14.0 \
-		cfb-0.16.0 \
+		cfb-0.17.0 \
 		cff-parser-0.2.0 \
 		cfg-expr-0.17.2 \
 		cfg-if-1.0.5 \
@@ -210,9 +210,13 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		fdeflate-0.3.7 \
 		fearless_simd-1.3.0 \
 		fearless_simd_macros-0.1.0 \
-		field-offset-0.3.6 \
+		field-offset-0.3.8 \
 		filedescriptor-0.8.3 \
 		filetime-0.2.29 \
+		filtra-0.1.1 \
+		filtra_core-0.1.1 \
+		filtra_kernels-0.1.1 \
+		filtra_types-0.1.1 \
 		find-msvc-tools-0.1.15 \
 		finl_unicode-1.5.0 \
 		fixedbitset-0.4.2 \
@@ -385,16 +389,16 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		libm-0.2.16 \
 		libmimalloc-sys-0.1.49 \
 		libredox-0.1.25 \
-		libsqlite3-sys-0.40.0 \
+		libsqlite3-sys-0.41.0 \
 		line-clipping-0.3.8 \
 		linebender_resource_handle-0.1.1 \
 		linux-raw-sys-0.12.1 \
 		litemap-0.8.3 \
 		litrs-1.0.1 \
 		lock_api-0.4.14 \
-		lofty-0.25.5 \
-		lofty_attr-0.13.0 \
-		log-0.4.34 \
+		lofty-0.26.0 \
+		lofty_attr-0.14.0 \
+		log-0.4.35 \
 		lopdf-0.42.0 \
 		lru-0.18.5 \
 		lz4_flex-0.14.2 \
@@ -417,6 +421,8 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		metal-0.29.0 \
 		mimalloc-0.1.52 \
 		mime-0.3.17 \
+		minijinja-3.1.0 \
+		minijinja-contrib-3.1.0 \
 		minimal-lexical-0.2.1 \
 		miniz_oxide-0.8.9 \
 		miniz_oxide-0.9.1 \
@@ -582,21 +588,21 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		regex-automata-0.4.19 \
 		regex-syntax-0.8.12 \
 		reqwest-0.13.5 \
-		resvg-0.50.0 \
+		resvg-0.51.0 \
 		rgb-0.8.53 \
 		ring-0.17.14 \
 		roxmltree-0.21.1 \
 		rsqlite-vfs-0.2.0 \
-		rules-backgammon-0.2.0 \
-		rules-chess-0.1.1 \
+		rules-backgammon-0.2.1 \
+		rules-chess-0.1.2 \
 		rules-draughts-0.1.2 \
-		rules-go-0.1.0 \
+		rules-go-0.1.1 \
 		rules-senet-0.1.0 \
-		rules-shogi-0.1.0 \
+		rules-shogi-0.1.1 \
 		rules-tafl-0.2.0 \
 		rules-ur-0.1.0 \
-		rules-xiangqi-0.1.0 \
-		rusqlite-0.43.0 \
+		rules-xiangqi-0.1.1 \
+		rusqlite-0.44.0 \
 		rustc-demangle-0.1.28 \
 		rustc-hash-2.1.3 \
 		rustc_version-0.4.1 \
@@ -661,7 +667,7 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		soup3-sys-0.9.0 \
 		spin-0.9.9 \
 		spm_precompiled-0.1.4 \
-		sqlite-wasm-rs-0.6.3 \
+		sqlite-wasm-rs-0.7.1 \
 		stable_deref_trait-1.2.1 \
 		stacker-0.1.25 \
 		static_assertions-1.1.0 \
@@ -765,7 +771,7 @@ CARGO_CRATES=	ab_glyph_rasterizer-0.1.10 \
 		ureq-proto-0.7.2 \
 		url-2.5.9 \
 		urlpattern-0.6.0 \
-		usvg-0.50.0 \
+		usvg-0.51.0 \
 		utf16_iter-1.0.5 \
 		utf8-zero-0.8.1 \
 		utf8_iter-1.0.4 \
