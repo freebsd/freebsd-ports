@@ -1,4 +1,4 @@
---- CMakeLists.txt.orig	2026-10-17 00:53:54 UTC
+--- CMakeLists.txt.orig	2026-12-18 05:22:40 UTC
 +++ CMakeLists.txt
 @@ -80,6 +80,8 @@ include(CheckSecureCRT)
  include(FetchedSharedLibrary)
@@ -9,7 +9,7 @@
  #
  # Options
  #
-@@ -624,6 +626,7 @@ find_package(Threads REQUIRED)
+@@ -638,6 +640,7 @@ find_package(Threads REQUIRED)
  #
  
  find_package(Threads REQUIRED)
@@ -17,7 +17,7 @@
  
  if(${SLANG_USE_SYSTEM_UNORDERED_DENSE})
      find_package(unordered_dense CONFIG QUIET)
-@@ -634,10 +637,7 @@ if(${SLANG_USE_SYSTEM_MINIZ})
+@@ -648,10 +651,7 @@ if(${SLANG_USE_SYSTEM_MINIZ})
  endif()
  
  if(${SLANG_USE_SYSTEM_MINIZ})
@@ -29,16 +29,3 @@
  endif()
  
  if(${SLANG_USE_SYSTEM_LZ4})
-@@ -878,9 +878,10 @@ install(
-     PATTERN ".*" EXCLUDE
- )
- install(
--    DIRECTORY "${slang_SOURCE_DIR}/include"
--    DESTINATION .
-+    DIRECTORY "${slang_SOURCE_DIR}/include/"
-+    DESTINATION include/slang
-     PATTERN ".*" EXCLUDE
-+    PATTERN "*.orig" EXCLUDE
- )
- include(SlangUserSkills)
- slang_install_user_skills()

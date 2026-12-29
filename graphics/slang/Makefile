@@ -1,37 +1,38 @@
 PORTNAME=	slang
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2026.20
-PORTREVISION=	1
+DISTVERSION=	2026.24.2
 CATEGORIES=	graphics
 
-MAINTAINER=	hiroo.ono+freebsd@gmail.com
+MAINTAINER=	hiroo@FreeBSD.org
 COMMENT=	Slang shading language and compiler
 WWW=		https://shader-slang.org/
 
-LICENSE=	APACHE20-variant
+LICENSE=	Apache-2.0-variant
 LICENSE_NAME=	Apache License 2.0 with LLVM exception
 LICENSE_FILE=	${WRKSRC}/LICENSE
 LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
+
+ONLY_FOR_ARCHS=	aarch64 amd64
 
 BUILD_DEPENDS=	fast_float>0:math/fast_float \
 		glslang>0:graphics/glslang \
 		spirv-headers>0:graphics/spirv-headers \
 		unordered-dense>0:devel/unordered-dense \
-		vulkan-headers>0:graphics/vulkan-headers
+		vulkan-headers>0:graphics/vulkan-headers \
+		${LOCALBASE}/lib/libcmark.so:textproc/cmark
 LIB_DEPENDS=	libcmark-gfm.so:textproc/cmark-gfm \
-		libcmark.so:textproc/cmark \
 		libglslang.so:graphics/glslang \
 		liblz4.so:archivers/liblz4 \
 		libminiz.so:archivers/miniz
 
-USES=		cmake lua pkgconfig xorg
+USES=		cmake lua:build pkgconfig xorg
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	shader-slang
 
 USE_XORG=	x11
 
-CMAKE_ARGS=	-DCMAKE_BUILD_TYPE=Release \
+CMAKE_ARGS=	-DCMAKE_INSTALL_INCLUDEDIR=${PREFIX}/include/slang \
 		-DSLANG_SLANG_LLVM_FLAVOR=DISABLE \
 		-DSLANG_SPIRV_HEADERS_INCLUDE_DIR=${LOCALBASE}/include/spirv/1.1
 CMAKE_ON=	SLANG_ENABLE_RECORD_REPLAY SLANG_ENABLE_REPLAYER \
@@ -60,6 +61,7 @@ LDFLAGS+=	-L${LOCALBASE}/lib
 
 CONFLICTS_INSTALL=	linux-slang
 
+PLIST_SUB=	DISTVERSION=${DISTVERSION}
 PORTDOCS=	*
 
 OPTIONS_DEFINE=	DOCS LTO
