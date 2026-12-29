@@ -14,6 +14,7 @@ LICENSE_FILE=	${WRKSRC}/License
 
 ONLY_FOR_ARCHS=	aarch64 amd64 i386 powerpc powerpc64 powerpc64le
 ONLY_FOR_ARCHS_REASON=	requires the intrinsic module 'ieee_arithmetic' which is not available on other architectures
+BROKEN_FreeBSD_14_aarch64=	fails to compile: Fatal Error: Cannot find an intrinsic module named 'ieee_arithmetic'
 #BROKEN_armv6=	fails to build: gfortran8: error: iotk_base_tmp.f90: No such file or directory
 #BROKEN_armv7=	fails to build: gfortran8: error: iotk_base_tmp.f90: No such file or directory
 
