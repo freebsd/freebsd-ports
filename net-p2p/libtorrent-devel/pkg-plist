@@ -71,8 +71,8 @@ include/torrent/torrent.h
 include/torrent/tracker/dht_controller.h
 include/torrent/tracker/manager.h
 include/torrent/tracker/tracker.h
+include/torrent/tracker/tracker_controller.h
 include/torrent/tracker/tracker_state.h
-include/torrent/tracker/wrappers.h
 include/torrent/types/string_utf8.h
 include/torrent/utils/directory_events.h
 include/torrent/utils/file_stat.h
@@ -85,6 +85,6 @@ include/torrent/utils/resume.h
 include/torrent/utils/string_manip.h
 include/torrent/utils/uri_parser.h
 lib/libtorrent.so
-lib/libtorrent.so.62
-lib/libtorrent.so.62.0.0
+lib/libtorrent.so.63
+lib/libtorrent.so.63.0.0
 libdata/pkgconfig/libtorrent.pc
