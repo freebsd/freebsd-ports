@@ -4,10 +4,10 @@
  ]
  
  [build-system]
--requires = ["uv_build>=0.12.5,<0.13.0"]
+-requires = ["uv_build>=0.13.6,<0.14.0"]
 -build-backend = "uv_build"
 +requires = ["flit-core >= 3.12"]
 +build-backend = "flit_core.buildapi"
  
- [tool.uv.build-backend]
- module-name = "draftjs_exporter"
+ [tool.uv]
+ environments = ["python_full_version >= '3.11.5'"]
