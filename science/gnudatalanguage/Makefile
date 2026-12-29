@@ -1,7 +1,6 @@
 PORTNAME=	gnudatalanguage
-PORTVERSION=	1.1.3
+PORTVERSION=	1.1.4
 DISTVERSIONPREFIX=	v
-PORTREVISION=	6
 CATEGORIES=	science lang
 MASTER_SITES=	https://github.com/${PORTNAME}/gdl/releases/download/v${PORTVERSION}/
 .if defined(BUILD_PYTHON_MODULE)
@@ -32,22 +31,23 @@ LIB_DEPENDS+=	libGraphicsMagick.so:graphics/GraphicsMagick	\
 #USE_GITHUB=	yes
 #GH_PROJECT=	gdl
 
-USES=		cmake compiler:c++11-lang fortran ncurses pkgconfig readline \
-		xorg
+USES=		cmake compiler:c++11-lang fortran localbase:ldflags ncurses	\
+		pkgconfig readline xorg
 USE_WX=		3.0+
 USE_XORG=	x11 sm ice xext
 
 # Disable ncurses and readline from ports
 # TODO:	create a port for Astron http://idlastro.gsfc.nasa.gov/ftp/astron.tar.gz
 
+CMAKE_ON=	ENABLE_fortran	\
+		GRAPHICSMAGICK	\
+		OPENMP	\
+		X11
 CMAKE_ARGS=	-DREADLINEDIR:STRING="/usr"	\
-		-DOPENMP:BOOL=ON		\
-		-DNCURSESDIR:STRING="/usr"	\
-		-DGRAPHICSMAGICK:BOOL=YES	\
-		-DX11:BOOL=ON
+		-DNCURSESDIR:STRING="/usr"
 CPPFLAGS+=	${CFLAGS} -fno-inline -DNPY_NO_DEPRECATED_API -DNPY_1_7_API_VERSION
 CXXFLAGS+=	-std=gnu++11
-LDFLAGS+=	-lpthread -L${LOCALBASE}/lib
+LDFLAGS+=	-lexecinfo -lpthread
 TEST_TARGET=	test
 
 SLAVEDIRS=	science/py-gnudatalanguage

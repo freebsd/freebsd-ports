@@ -1,0 +1,12 @@
+--- CMakeLists.txt.orig	2026-12-24 12:57:55 UTC
++++ CMakeLists.txt
+@@ -213,7 +213,9 @@ check_library_exists(m nexttoward "" HAVE_NEXTTOWARD)
+ check_library_exists(m nexttoward "" HAVE_NEXTTOWARD)
+ 
+ # mpi
++if(MPI)
+ check_include_file(mpi.h HAVE_MPI_H)
++endif(MPI)
+ 
+ # SA: whithout it compilation of antlr fails if there's a conflicting
+ #     version of antlr in system-wide directories
