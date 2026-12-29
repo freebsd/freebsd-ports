@@ -55,7 +55,7 @@ SHA256 (kyprizel-testcookie-nginx-module-de7ca883344ff154f6c9cebc7289a54039e238d
 SIZE (kyprizel-testcookie-nginx-module-de7ca883344ff154f6c9cebc7289a54039e238d3_GH0.tar.gz) = 23392
 SHA256 (fdintino-nginx-upload-module-2.3.0_GH0.tar.gz) = c86e318addb9c88d70fdbd58ff1f6ef6f404a93070f6db8017a1f880c97946c4
 SIZE (fdintino-nginx-upload-module-2.3.0_GH0.tar.gz) = 40139
-SHA256 (dio-az-nginx-vod-module-v1.11.4_GH0.tar.gz) = ac6fb7b7e7aedaf5bd7ded703ec9fb3618d17494869330a5f8bc6f6e916835fd
-SIZE (dio-az-nginx-vod-module-v1.11.4_GH0.tar.gz) = 470000
+SHA256 (dio-az-nginx-vod-module-v1.11.5_GH0.tar.gz) = 15744da82142d0b23e390d1fdc4574234a9042e84f1fac2100f9ac46fb0b28d9
+SIZE (dio-az-nginx-vod-module-v1.11.5_GH0.tar.gz) = 470243
 SHA256 (myguard-labs-nginx-zstd-module-0.90.9_GH0.tar.gz) = 1e1948eea1d0114b2081a7e36951e284987f4c94050f98515fabb410cf0af219
 SIZE (myguard-labs-nginx-zstd-module-0.90.9_GH0.tar.gz) = 886387
