@@ -58,6 +58,7 @@ share/man/man1/photocraft-cli-convert.1.gz
 share/man/man1/photocraft-cli-droplet.1.gz
 share/man/man1/photocraft-cli-info.1.gz
 share/man/man1/photocraft-cli-mcp.1.gz
+share/man/man1/photocraft-cli-perf-report.1.gz
 share/man/man1/photocraft-cli-run.1.gz
 share/man/man1/photocraft-cli-serve.1.gz
 share/man/man1/photocraft-cli.1.gz
