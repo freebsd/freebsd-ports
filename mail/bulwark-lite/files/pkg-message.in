@@ -62,4 +62,30 @@ package; after a change of your own, run
 If the DOCS option is enabled, see %%DOCSDIR%%/LITE-README.md for details.
 EOM
 }
+{ type: upgrade
+  maximum_version: "1.23.0"
+  message: <<EOM
+Bulwark Lite 1.23.0 needs Stalwart 1.0.3 or newer (mail/stalwart).
+Stalwart 0.16 (mail/stalwart016) is no longer supported: signing in to
+it fails with "Bulwark needs Stalwart 1.0.3 or later". Upgrade the mail
+server first; mail/stalwart-migrate migrates a 0.16 installation.
+
+As the bundle in %%BUNDLE%% has been rebuilt, run
+"stalwart-cli create Action/UpdateApps" (or "Update applications") if
+Stalwart serves Bulwark Lite as an application.
+EOM
+}
+{ type: upgrade
+  maximum_version: "1.26.3"
+  message: <<EOM
+Bulwark Lite 1.26.3 is the first version made for Stalwart 1.4.0: upgrade
+it before the mail server.
+
+Earlier versions could move or delete the wrong message when a search
+was limited to a folder of a shared mailbox, or when a reply was filed
+in a folder. Users of shared mailboxes should look for misplaced
+messages, also in the Trash before emptying it. See
+https://github.com/bulwarkmail/webmail/releases/tag/1.26.3
+EOM
+}
 ]

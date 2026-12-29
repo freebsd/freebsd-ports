@@ -1,5 +1,5 @@
 PORTNAME=	bulwark-lite
-DISTVERSION=	1.22.2
+DISTVERSION=	1.26.3
 CATEGORIES=	mail www
 MASTER_SITES=	https://github.com/bulwarkmail/webmail/releases/download/${DISTVERSION}/ \
 		https://github.com/bulwarkmail/webmail/releases/download/${DISTVERSION}/bulwark-lite-stalwart.zip?dummy=/:stalwart \
@@ -12,7 +12,7 @@ DISTFILES=	${DISTNAME}${EXTRACT_SUFX} \
 EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX}
 
 MAINTAINER=	jsi@jules.de
-COMMENT=	Static edition of the Bulwark JMAP webmail
+COMMENT=	Static JMAP webmail client, served by any web server
 WWW=		https://bulwarkmail.org/
 
 LICENSE=	AGPL-3.0-only
@@ -33,7 +33,7 @@ PORTEXAMPLES=	Caddyfile.example nginx.conf.example
 
 OPTIONS_DEFINE=	DOCS EXAMPLES
 
-BULWARK_DBDIR?=	/var/db/${PORTNAME}
+BULWARK_LITE_DBDIR?=	/var/db/${PORTNAME}
 
 # Runtime configuration, edited by the administrator
 _CONFIG_FILES=	config.json policy.json
@@ -44,7 +44,7 @@ _EXTRA_FILES=	_headers _redirects ${PORTDOCS} ${PORTEXAMPLES}
 # every release. bulwark-lite-stalwart merges it with the local files in
 # ${ETCDIR}/stalwart into ${_STALWART_BUNDLE}, for Stalwart to load.
 _STALWART_DISTFILE=	${PORTNAME}-stalwart-${DISTVERSION}${EXTRACT_SUFX}
-_STALWART_BUNDLE=	${BULWARK_DBDIR}/${PORTNAME}-stalwart.zip
+_STALWART_BUNDLE=	${BULWARK_LITE_DBDIR}/${PORTNAME}-stalwart.zip
 
 # Neither archive contains the license or the notices for the bundled
 # third-party material (MIT, CC-BY 4.0, OFL 1.1): fetch both from the tag.
