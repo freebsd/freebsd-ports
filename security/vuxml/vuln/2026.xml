@@ -1,3 +1,82 @@
+  <vuln vid="5dc809ba-cfa3-11f1-9f49-00e0edd85c6a">
+    <topic>KeePassXC -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>keepassxc</name>
+	<range><ge>2.1.0</ge><lt>2.8.0</lt></range>
+      </package>
+      <package>
+	<name>keepassxc276</name>
+	<range><lt>2.8.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>KeePassXC reports:</p>
+	<blockquote cite="https://github.com/keepassxreboot/keepassxc/security/advisories/GHSA-4642-49vv-4p43">
+	  <p>KeePass1Reader retains raw, non-owning Entry* pointers in a
+	    QHash&lt;QByteArray, Entry*&gt; m_entryUuids keyed by an
+	    attacker-controlled 16-byte UUID.  During import, metastream
+	    entries are deleted mid-loop without removing them from the map.
+	    A later metastream entry of type KPX_CUSTOM_ICONS_4 can reference
+	    the UUID of an already-freed entry, causing
+	    m_entryUuids[uuid]-&gt;setIcon(...) to dereference a freed Entry.
+	    This is a heap use-after-free (read + attacker-controlled 16-byte
+	    write) reachable by importing a crafted .kdb file.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/keepassxreboot/keepassxc/security/advisories/GHSA-rq29-wgrv-xgh4">
+	  <p>In the KDB 1 importer, parseGroupTreeState() retrieves the
+	    number of record tree states from a 32-bit integer.  It then
+	    calculates the number of bytes to read as num * 5, which is
+	    checked against the actual buffer length.  The multiplication
+	    occurs as quint32, which wraps at 2^32. [...] this is
+	    exploitable only as a denial of service.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/keepassxreboot/keepassxc/security/advisories/GHSA-3448-gh8j-3227">
+	  <p>KeePassXC versions 2.3.0 through 2.7.12 allocate a fixed 1 MiB
+	    std::vector&lt;unsigned char&gt; for encrypted browser-integration
+	    responses. [...] A browser-protocol client with a valid database
+	    association can therefore trigger an out-of-bounds sequential
+	    write when an unlocked database produces a sufficiently large
+	    authorized response.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/keepassxreboot/keepassxc/security/advisories/GHSA-2vm2-vmc3-vccr">
+	  <p>A malicious website can make a form save a username or password
+	    as a reference to another entries user data. [...] This
+	    vulnerability allows a website to unknowingly exfiltrate multiple
+	    entries username, password, and notes from a unknowing
+	    victim.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/keepassxreboot/keepassxc/releases/tag/2.8.0">
+	  <ul>
+	    <li>Secret Service: Exclude protected attributes from attribute
+	      listings</li>
+	    <li>Fix null pointer dereference in Secret Service
+	      integration</li>
+	    <li>Secret Service: Fix crash when a database locks while the
+	      item access dialog is open</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-69150</cvename>
+      <cvename>CVE-2026-118673</cvename>
+      <url>https://github.com/keepassxreboot/keepassxc/security/advisories/GHSA-4642-49vv-4p43</url>
+      <url>https://github.com/keepassxreboot/keepassxc/security/advisories/GHSA-rq29-wgrv-xgh4</url>
+      <url>https://github.com/keepassxreboot/keepassxc/security/advisories/GHSA-3448-gh8j-3227</url>
+      <url>https://github.com/keepassxreboot/keepassxc/security/advisories/GHSA-2vm2-vmc3-vccr</url>
+      <url>https://github.com/keepassxreboot/keepassxc/pull/13602</url>
+      <url>https://github.com/keepassxreboot/keepassxc/pull/13655</url>
+      <url>https://github.com/keepassxreboot/keepassxc/pull/13674</url>
+      <url>https://github.com/keepassxreboot/keepassxc/releases/tag/2.8.0</url>
+    </references>
+    <dates>
+      <discovery>2026-09-23</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="e1230674-02ae-11f2-b148-1d8492787921">
     <topic>Stalwart -- multiple vulnerabilities</topic>
     <affects>
