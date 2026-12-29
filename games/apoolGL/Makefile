@@ -13,7 +13,7 @@ LICENSE=	GPLv2+
 
 USES=		dos2unix gl sdl
 USE_SDL=	sdl
-USE_GL=		gl
+USE_GL=		gl glu
 DOS2UNIX_FILES=	ApoolGL.txt
 # Seems dead upstream. Don't expect a proper fix.
 CFLAGS+=	-fcommon
