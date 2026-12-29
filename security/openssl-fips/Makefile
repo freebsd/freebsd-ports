@@ -41,10 +41,17 @@ PORTSCOUT=	ignore:1
 # The ports CFLAGS/LDFLAGS are kept out of Configure's environment for
 # the same reason.  --prefix and --openssldir only choose install
 # locations.
+#
+# Configure guesses its target from "uname -m", which says "powerpc" on
+# powerpc64 and powerpc64le too, so it picks the 32-bit BSD-ppc there.
+# Name the target on those architectures, as INSTALL.md describes.
+OPENSSL_TARGET_powerpc64=	BSD-ppc64
+OPENSSL_TARGET_powerpc64le=	BSD-ppc64le
+
 do-configure:
 	cd ${WRKSRC} && ${SETENV} -u CC -u CFLAGS -u CPPFLAGS -u CXXFLAGS \
 		-u LDFLAGS -u LDLIBS PERL=${PERL} \
-		${PERL} ./Configure enable-fips \
+		${PERL} ./Configure ${OPENSSL_TARGET_${ARCH}} enable-fips \
 		--prefix=${PREFIX} --openssldir=${FIPS_CONFDIR}
 
 # Fail if Configure built anything other than the compliant module:
