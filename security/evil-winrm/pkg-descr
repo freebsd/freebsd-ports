@@ -1,0 +1,7 @@
+Evil-WinRM is an interactive shell for Windows hosts that offer the WinRM
+service (usually port 5985, or 5986 with TLS). It is meant for the
+post-exploitation phase of a penetration test and needs valid credentials.
+
+It logs in with a password, an NT hash, a client certificate or a Kerberos
+ticket. Files can be uploaded and downloaded, and PowerShell scripts, DLLs
+and C# assemblies can be loaded straight into memory on the remote side.

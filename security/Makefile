@@ -158,6 +158,7 @@
     SUBDIR += enc
     SUBDIR += enchive
     SUBDIR += eschalot
+    SUBDIR += evil-winrm
     SUBDIR += expiretable
     SUBDIR += exploit-pattern
     SUBDIR += exploitdb
