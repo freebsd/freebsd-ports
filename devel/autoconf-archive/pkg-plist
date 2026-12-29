@@ -54,6 +54,7 @@
 %%MACRODIR%%/ax_c99_inline.m4
 %%MACRODIR%%/ax_c___attribute__.m4
 %%MACRODIR%%/ax_c_arithmetic_rshift.m4
+%%MACRODIR%%/ax_c_compile_stdc.m4
 %%MACRODIR%%/ax_c_compile_value.m4
 %%MACRODIR%%/ax_c_declare_block.m4
 %%MACRODIR%%/ax_c_float_words_bigendian.m4
