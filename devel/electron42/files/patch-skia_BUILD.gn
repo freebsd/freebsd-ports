@@ -1,0 +1,23 @@
+--- skia/BUILD.gn.orig	2026-12-27 11:56:06 UTC
++++ skia/BUILD.gn
+@@ -66,7 +66,6 @@ config("skia_config") {
+ 
+     # Staging
+     "SK_ENABLE_LEGACY_SHADERCONTEXT",
+-    "SK_ENABLE_AVX512_OPTS",
+ 
+     # Let Skia and Skia clients know whether to use `libpng`-based or
+     # Rust-based PNG decoder and encoder.  This mimics what is done in
+@@ -80,6 +79,12 @@ config("skia_config") {
+     "SK_CODEC_DECODES_BMP_WITH_RUST",
+     "SK_EXIF_PARSE_WITH_RUST",
+   ]
++
++  if (!allow_avx512) {
++    defines += [ "SK_DISABLE_AVX512_OPTS" ]
++  } else {
++    defines += [ "SK_ENABLE_AVX512_OPTS" ]
++  }
+ 
+   include_dirs = [
+     "//third_party/skia",
