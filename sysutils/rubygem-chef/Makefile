@@ -1,6 +1,6 @@
 PORTNAME=	chef
 PORTVERSION=	19.4.46
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	sysutils
 MASTER_SITES=	RG
 
@@ -22,7 +22,7 @@ RUN_DEPENDS=	rubygem-addressable>=2.9.0:www/rubygem-addressable \
 		rubygem-chef-vault>=0:sysutils/rubygem-chef-vault \
 		rubygem-chef-zero>=15.1.0<15.2:sysutils/rubygem-chef-zero \
 		rubygem-corefoundation>=0.3.19<0.4:devel/rubygem-corefoundation \
-		rubygem-csv>=3.3.5<3.4:devel/rubygem-csv \
+		rubygem-csv>=3.3.5:devel/rubygem-csv \
 		rubygem-diff-lcs>=1.6.0<1.7:textproc/rubygem-diff-lcs \
 		rubygem-ed25519>=1.2<2:security/rubygem-ed25519 \
 		rubygem-erubis>=2.7<3:www/rubygem-erubis \

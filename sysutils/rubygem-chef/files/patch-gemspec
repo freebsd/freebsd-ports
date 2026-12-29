@@ -1,0 +1,11 @@
+--- chef.gemspec.orig	2026-12-28 04:52:57 UTC
++++ chef.gemspec
+@@ -50,7 +50,7 @@ Gem::Specification.new do |s|
+   s.add_runtime_dependency(%q<iniparse>.freeze, ["~> 1.4".freeze])
+   s.add_runtime_dependency(%q<addressable>.freeze, [">= 2.9.0".freeze])
+   s.add_runtime_dependency(%q<syslog>.freeze, [">= 0".freeze])
+-  s.add_runtime_dependency(%q<csv>.freeze, ["~> 3.3.5".freeze])
++  s.add_runtime_dependency(%q<csv>.freeze, [">= 3.3.5".freeze])
+   s.add_runtime_dependency(%q<syslog-logger>.freeze, ["~> 1.6".freeze])
+   s.add_runtime_dependency(%q<unf_ext>.freeze, ["~> 0.0.9.1".freeze])
+   s.add_runtime_dependency(%q<uri>.freeze, [">= 1.0.4".freeze, "< 1.2.0".freeze])
