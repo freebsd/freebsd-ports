@@ -69,5 +69,5 @@ SHA256 (rust/crates/windows_x86_64_gnullvm-0.52.6.crate) = 24d5b23dc417412679681
 SIZE (rust/crates/windows_x86_64_gnullvm-0.52.6.crate) = 435707
 SHA256 (rust/crates/windows_x86_64_msvc-0.52.6.crate) = 589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec
 SIZE (rust/crates/windows_x86_64_msvc-0.52.6.crate) = 832564
-SHA256 (waypipe-v0.11.4.tar.bz2) = 391ca414763b15e9fa5c6623df024592d4af71143fab1c71b5ab41cd57f226c1
-SIZE (waypipe-v0.11.4.tar.bz2) = 440706
+SHA256 (waypipe-v0.11.4.tar.bz2) = 980dbb43defee6b8fa9e4771d88dca695b2152f26b78b4fce025c1a19d7ab558
+SIZE (waypipe-v0.11.4.tar.bz2) = 339069
