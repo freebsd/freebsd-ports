@@ -12,6 +12,8 @@ LICENSE=	AGPL-3.0-or-later
 
 ONLY_FOR_ARCHS=	amd64
 
+BUILD_DEPENDS=	npm-node24>0:www/npm-node24
+
 USE_GITHUB=	yes
 
 USES=		cpe cmake gettext nodejs:24,build
