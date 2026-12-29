@@ -1,9 +1,10 @@
 PORTNAME=	hptcli
-PORTVERSION=	3.6
-PORTREVISION=	2
+DISTVERSION=	3.6
+PORTREVISION=	3
 CATEGORIES=	sysutils
 MASTER_SITES=	https://download.freenas.org/distfiles/
 DISTNAME=	CLI-FreeBSD-3.6-1-120913
+EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	HighPoint storage controllers management CLI
@@ -15,11 +16,13 @@ LICENSE_NAME=	hptcli
 LICENSE_TEXT=	Redistribution is not allowed
 LICENSE_PERMS=	auto-accept
 
-EXTRACT_SUFX=	.tgz
+DEPRECATED=	Closed-source static binaries with embedded OpenSSL 0.9.8k (2009), cannot be patched
+EXPIRATION_DATE=	2027-01-29
 
 ONLY_FOR_ARCHS=	i386 amd64
 
 NO_BUILD=	yes
+
 NO_WRKSUBDIR=	yes
 
 post-extract:
