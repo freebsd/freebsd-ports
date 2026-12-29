@@ -1,4 +1,5 @@
 %%DATADIR%%/CodeCoverage.php
+%%DATADIR%%/Data/ForeachLoopNormalizer.php
 %%DATADIR%%/Data/HitMap.php
 %%DATADIR%%/Data/ProcessedBranchCoverageData.php
 %%DATADIR%%/Data/ProcessedClassType.php
