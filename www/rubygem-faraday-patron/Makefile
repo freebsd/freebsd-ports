@@ -1,5 +1,5 @@
 PORTNAME=	faraday-patron
-PORTVERSION=	2.0.2
+PORTVERSION=	3.0.0
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 
@@ -10,7 +10,8 @@ WWW=		https://github.com/lostisland/faraday-patron
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
-RUN_DEPENDS=	rubygem-patron>=0.4.2:www/rubygem-patron
+RUN_DEPENDS=	rubygem-faraday>=2.0<3:www/rubygem-faraday \
+		rubygem-patron>=1.3<2:www/rubygem-patron
 
 USES=		gem
 
