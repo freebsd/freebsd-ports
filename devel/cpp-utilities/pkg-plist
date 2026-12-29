@@ -64,6 +64,7 @@ share/c++utilities/cmake/templates/appdata.xml.in
 share/c++utilities/cmake/templates/bash-completion.sh.in
 share/c++utilities/cmake/templates/config.h.in
 share/c++utilities/cmake/templates/desktop.in
+share/c++utilities/cmake/templates/env_init.cpp.in
 share/c++utilities/cmake/templates/doxygen.in
 share/c++utilities/cmake/templates/global.h.in
 share/c++utilities/cmake/templates/sphinx-conf.py.in
