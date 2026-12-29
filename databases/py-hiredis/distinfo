@@ -1,3 +1,3 @@
-TIMESTAMP = 1749923255
-SHA256 (hiredis-3.2.1.tar.gz) = 5a5f64479bf04dd829fe7029fad0ea043eac4023abc6e946668cbbec3493a78d
-SIZE (hiredis-3.2.1.tar.gz) = 89096
+TIMESTAMP = 1798365525
+SHA256 (hiredis-3.5.0.tar.gz) = c227592cc56b7df247abe4755c26723965be68972be2149fa441ac33d82131ba
+SIZE (hiredis-3.5.0.tar.gz) = 143423
