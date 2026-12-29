@@ -1,5 +1,5 @@
 PORTNAME=	griffelib
-DISTVERSION=	2.4.1
+DISTVERSION=	2.5.0
 CATEGORIES=	textproc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -8,7 +8,7 @@ MAINTAINER=	kai@FreeBSD.org
 COMMENT=	Signatures for entire Python programs / library components
 WWW=		https://github.com/mkdocstrings/griffe
 
-LICENSE=	ISCL
+LICENSE=	ISC
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatchling>0:devel/py-hatchling@${PY_FLAVOR} \
