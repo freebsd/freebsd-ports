@@ -1,5 +1,5 @@
 PORTNAME=	spreadsheet
-PORTVERSION=	1.3.6
+PORTVERSION=	1.3.9
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 
