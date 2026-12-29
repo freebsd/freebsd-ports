@@ -12,4 +12,12 @@ Please refer to the module documentation for further details:
 https://github.com/kjdev/nginx-auth-jwt
 EOM
 }
+{ type: upgrade
+  maximum_version: "0.17.0,1"
+  message: <<EOM
+This update brings breaking changes to how keys and tokens are handled.
+Please read the upgrade notes before restarting angie:
+https://github.com/kjdev/nginx-auth-jwt/releases/tag/0.17.0
+EOM
+}
 ]
