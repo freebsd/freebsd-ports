@@ -1,6 +1,5 @@
 PORTNAME=	seaweedfs
-DISTVERSION=	4.55
-PORTREVISION=	1
+DISTVERSION=	4.59
 CATEGORIES=	net sysutils
 
 MAINTAINER=	drtr0jan@yandex.ru
@@ -14,7 +13,7 @@ USES=		cpe go:modules
 
 USE_RC_SUBR=	seaweedfs
 
-GO_MODULE=	github.com/seaweedfs/seaweedfs@v0.0.0-20261123030105-a98c9e27185c
+GO_MODULE=	github.com/seaweedfs/seaweedfs@v0.0.0-20261221053805-60e76eee9075
 GO_TARGET=	./weed
 GO_BUILDFLAGS=	-ldflags "-s -w -X github.com/seaweedfs/seaweedfs/weed/util/version.COMMIT=${GO_MODULE:C/.*-//}"
 CGO_CFLAGS=	-I.
