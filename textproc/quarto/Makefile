@@ -20,7 +20,7 @@ RUN_DEPENDS=	bash:shells/bash \
 		typst:textproc/typst \
 		deno-dom>0:www/deno-dom \
 		tex-xetex>0:print/tex-xetex \
-		rubygem-dartsass>0:textproc/rubygem-dartsass \
+		dart-sass>0:textproc/dart-sass \
 		${PYTHON_PKGNAMEPREFIX}jupyter>0:devel/py-jupyter@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pipenv>0:devel/py-pipenv@${PY_FLAVOR} \
 		${JULIA_RUN_DEPENS} \
@@ -101,11 +101,11 @@ do-install:
 		${STAGEDIR}${DATADIR}/bin/quarto
 	# make quarto an executable
 	${CHMOD} +x ${STAGEDIR}${DATADIR}/bin/quarto
-	# replace Linux binary for dart-sass with the binary provided by the rubygem-dartsass package
+	# replace Linux binary for dart-sass with the native textproc/dart-sass binary
 	${RM} -r ${STAGEDIR}${DATADIR}/bin/tools/${XARCH}/dart-sass
 	${MKDIR} ${STAGEDIR}${DATADIR}/bin/tools/${XARCH}/dart-sass
 	${LN} -s \
-		${LOCALBASE}/lib/ruby/gems/*/gems/dartsass-*/exe/linux/sass \
+		${LOCALBASE}/bin/sass \
 		${STAGEDIR}${DATADIR}/bin/tools/${XARCH}/dart-sass/sass
 
 do-test: # tests fail to run with: RuntimeError: Failed to lock Pipfile.lock!
