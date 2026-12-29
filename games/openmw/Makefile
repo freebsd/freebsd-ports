@@ -1,7 +1,6 @@
 PORTNAME=	openmw
 DISTVERSIONPREFIX=	openmw-
-DISTVERSION=	0.51.0
-PORTREVISION=	4
+DISTVERSION=	0.52.0
 CATEGORIES=	games
 
 MAINTAINER=	fluffy@FreeBSD.org
@@ -37,7 +36,8 @@ CMAKE_ARGS=	-DDESIRED_QT_VERSION=${_QT_VER} \
 		-DOPENMW_USE_SYSTEM_RECASTNAVIGATION=ON \
 		-DGLOBAL_DATA_PATH="${PREFIX}/share" \
 		-DMORROWIND_DATA_FILES="${DATADIR}/data" \
-		-DOPENMW_RESOURCE_FILES="${DATADIR}/resources"
+		-DOPENMW_RESOURCE_FILES="${DATADIR}/resources" \
+		-DCMAKE_INSTALL_DOCDIR="${DOCSDIR}"
 
 # passed from openal to prevent linker errors
 LDFLAGS+=	-Wl,--as-needed
@@ -60,6 +60,10 @@ LUAJIT_CMAKE_BOOL=	USE_LUAJIT
 PORTDOCS=	*
 
 .include <bsd.port.pre.mk>
+
+.if ${PORT_OPTIONS:MDOCS}
+ALL_TARGET=	all doc
+.endif
 
 # The following is actually meant for lld 15.0 and later, but the ports
 # framework does not support LINKER_TYPE and LINKER_VERSION yet.

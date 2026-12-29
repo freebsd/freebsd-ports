@@ -1,0 +1,10 @@
+--- CMakeLists.txt.orig	2026-12-21 21:27:12 UTC
++++ CMakeLists.txt
+@@ -1167,6 +1167,7 @@ if ( BUILD_DOCS )
+         ${DOXYGEN_EXECUTABLE} ${OpenMW_BINARY_DIR}/docs/DoxyfilePages
+         WORKING_DIRECTORY ${OpenMW_BINARY_DIR}
+         COMMENT "Generating documentation for the github-pages at ${DOXYGEN_PAGES_OUTPUT_DIR}" VERBATIM)
++    install(DIRECTORY "${OpenMW_BINARY_DIR}/docs/Doxygen/html" TYPE DOC)
+ endif ()
+ 
+ # Qt localization
