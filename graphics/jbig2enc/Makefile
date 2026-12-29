@@ -1,5 +1,5 @@
 PORTNAME=	jbig2enc
-DISTVERSION=	0.32
+DISTVERSION=	0.33
 CATEGORIES=	graphics devel
 
 MAINTAINER=	cmt@FreeBSD.org
