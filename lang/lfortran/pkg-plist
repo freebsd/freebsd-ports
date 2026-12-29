@@ -1,10 +1,12 @@
 bin/lfortran
 include/lfortran/ISO_Fortran_binding.h
+include/lfortran/impure/lfortran_interrupt.h
 include/lfortran/impure/lfortran_intrinsics.h
 include/lfortran/impure/lfortran_stdin.h
 lib/lfortran_display.mod
 lib/lfortran_intrinsic_custom.mod
 lib/lfortran_intrinsic_ieee_arithmetic.mod
+lib/lfortran_intrinsic_ieee_exceptions.mod
 lib/lfortran_intrinsic_iso_c_binding.mod
 lib/lfortran_intrinsic_iso_fortran_env.mod
 lib/liblfortran_runtime.so
