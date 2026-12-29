@@ -1,0 +1,14 @@
+libjpeg-turbo 3.x supports several precisions, and jpeg_set_defaults() leaves
+the one chosen by the caller alone. Setting it to -1 here only makes the check
+reject a perfectly good library.
+
+--- jpeg/jpeg.c
++++ jpeg/jpeg.c
+@@ -401,7 +401,6 @@
+     cinfo->image_height = 16;
+     cinfo->input_components = 3;
+     cinfo->in_color_space = JCS_RGB;
+-    cinfo->data_precision = -1;
+     cinfo->optimize_coding = TRUE;
+     cinfo->dct_method = -1;
+     cinfo->X_density = 0;

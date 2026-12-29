@@ -1,0 +1,7 @@
+[
+{ type: install
+  message: <<EOM
+The manual pages are in a separate package, libimg-man (graphics/libimg@man).
+EOM
+}
+]

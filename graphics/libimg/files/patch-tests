@@ -1,0 +1,195 @@
+Report failures of the test files, which run in processes of their own,
+through the exit code.
+
+JPEG's chroma subsampling blurs the colors near the edges, and how much depends
+on the library: look at a pixel in the middle of the blue bar.
+
+For the same reason, compare the JPEGs written by the tests with the reference
+by format, dimensions and similarity of the pixels, rather than byte for byte.
+
+--- tests/all.tcl
++++ tests/all.tcl
+@@ -17,7 +17,7 @@
+ ::tcltest::configure -testdir [file dirname [file normalize [info script]]]
+ eval ::tcltest::configure $argv
+ 
+-::tcltest::runAllTests
++set exitCode [::tcltest::runAllTests]
+ 
+ exit $exitCode
+ 
+--- tests/visualtests/testFrom.tcl
++++ tests/visualtests/testFrom.tcl
+@@ -73,7 +73,7 @@
+     } else {
+         CheckImageSize $ph 190 60
+         if { $fmt ne "xbm" } {
+-            CheckImagePixel $ph 2 2  0 0 255
++            CheckImagePixel $ph 8 6  0 0 255
+         }
+     }
+     set msg "Image $count.1: $fname1 Format: $fmt $sep (Read from file with -from option)"
+@@ -87,7 +87,7 @@
+     } else {
+         CheckImageSize $ph 190 60
+         if { $fmt ne "xbm" } {
+-            CheckImagePixel $ph 2 2  0 0 255
++            CheckImagePixel $ph 8 6  0 0 255
+         }
+     }
+     set msg "Image $count.2: $fname2 Format: $fmt $sep (Write to file with -from option)"
+@@ -104,7 +104,7 @@
+         } else {
+             CheckImageSize $ph 190 60
+             if { $fmt ne "xbm" } {
+-                CheckImagePixel $ph 2 2  0 0 255
++                CheckImagePixel $ph 8 6  0 0 255
+             }
+         }
+     }
+--- tests/visualtests/testFull.tcl
++++ tests/visualtests/testFull.tcl
+@@ -75,7 +75,7 @@
+     } else {
+         CheckImageSize $ph 250 230
+         if { $fmt ne "xbm" } {
+-            CheckImagePixel $ph 52 52  0 0 255
++            CheckImagePixel $ph 58 56  0 0 255
+         }
+     }
+     set msg "Image $count.1: $fname1 Format: $fmt $sep (Read from file 1)"
+@@ -87,7 +87,7 @@
+     } else {
+         CheckImageSize $ph 250 230
+         if { $fmt ne "xbm" } {
+-            CheckImagePixel $ph 52 52  0 0 255
++            CheckImagePixel $ph 58 56  0 0 255
+         }
+     }
+     set msg "Image $count.2: $fname1 Format: $fmt $sep (Read from file 2)"
+@@ -103,7 +103,7 @@
+     } else {
+         CheckImageSize $ph 250 230
+         if { $fmt ne "xbm" } {
+-            CheckImagePixel $ph 52 52  0 0 255
++            CheckImagePixel $ph 58 56  0 0 255
+         }
+     }
+     set msg "Image $count.3: $fname2 Format: $fmt $sep (Read from string 1)"
+@@ -115,7 +115,7 @@
+     } else {
+         CheckImageSize $ph 250 230
+         if { $fmt ne "xbm" } {
+-            CheckImagePixel $ph 52 52  0 0 255
++            CheckImagePixel $ph 58 56  0 0 255
+         }
+     }
+     set msg "Image $count.4: $fname2 Format: $fmt $sep (Read from string 2)"
+@@ -128,7 +128,7 @@
+     } else {
+         CheckImageSize $ph 250 230
+         if { $fmt ne "xbm" } {
+-            CheckImagePixel $ph 52 52  0 0 255
++            CheckImagePixel $ph 58 56  0 0 255
+         }
+     }
+     set msg "Image $count.5: $fname2 Format: $fmt $sep (Read from string 3)"
+--- tests/visualtests/testTo.tcl
++++ tests/visualtests/testTo.tcl
+@@ -73,7 +73,7 @@
+     } else {
+         CheckImageSize $ph 200 100
+         if { $fmt ne "xbm" } {
+-            CheckImagePixel $ph 32 32  0 0 255
++            CheckImagePixel $ph 38 36  0 0 255
+         }
+     }
+     set msg "Image $count.1: $fname1 Format: $fmt $sep (Read from file with -from and -to option)"
+@@ -87,7 +87,7 @@
+     } else {
+         CheckImageSize $ph 200 100
+         if { $fmt ne "xbm" } {
+-            CheckImagePixel $ph 32 32  0 0 255
++            CheckImagePixel $ph 38 36  0 0 255
+         }
+     }
+     set msg "Image $count.2: $fname2 Format: $fmt $sep (Read from file with -to option)"
+@@ -104,7 +104,7 @@
+         } else {
+             CheckImageSize $ph 200 100
+             if { $fmt ne "xbm" } {
+-                CheckImagePixel $ph 32 32  0 0 255
++                CheckImagePixel $ph 38 36  0 0 255
+             }
+         }
+     }
+--- tests/jpeg.test
++++ tests/jpeg.test
+@@ -22,6 +22,31 @@
+     set imgdata  [readFile $inFile]
+     set imgdata2 [readFile $inFile2]
+ 
++    # Different versions of libjpeg compress the same picture differently: check,
++    # that both strings are JPEGs of the same size, and that their pixels differ
++    # by no more than 10 (of 255) on average.
++    proc matchJpeg { expected actual } {
++        image create photo e -data $expected -format jpeg
++        image create photo a -data $actual -format jpeg
++        set same [expr { [imageSize e] eq [imageSize a] }]
++        if { $same } {
++            set sum 0
++            set num 0
++            foreach rowE [e data] rowA [a data] {
++                foreach pixE $rowE pixA $rowA {
++                    scan $pixE "#%2x%2x%2x" r1 g1 b1
++                    scan $pixA "#%2x%2x%2x" r2 g2 b2
++                    incr sum [expr { abs($r1-$r2) + abs($g1-$g2) + abs($b1-$b2) }]
++                    incr num 3
++                }
++            }
++            set same [expr { $num > 0 && $sum <= 10 * $num }]
++        }
++        image delete e a
++        return $same
++    }
++    customMatch jpeg [namespace code matchJpeg]
++
+     test jpeg-0.1 {package require img::jpeg} -setup {
+     } -body {
+         set pkgLoaded [catch {package require img::jpeg}]
+@@ -36,7 +61,7 @@
+             i data -format $fmt
+         } -cleanup {
+             image delete i
+-        } -result $imgdata2
++        } -match jpeg -result $imgdata2
+ 
+         test jpeg-1.2 {Read photo from string using option \"-data\"} -setup {
+             catch {image delete i}
+@@ -45,7 +70,7 @@
+             i data -format $fmt
+         } -cleanup {
+             image delete i
+-        } -result $imgdata2
++        } -match jpeg -result $imgdata2
+ 
+         test jpeg-1.3 {Read photo from string using command \"put\"} -setup {
+             catch {image delete i}
+@@ -55,7 +80,7 @@
+             i data -format $fmt
+         } -cleanup {
+             image delete i
+-        } -result $imgdata2
++        } -match jpeg -result $imgdata2
+ 
+         test jpeg-1.4 {Read photo from string using command \"put -format\"} -setup {
+             catch {image delete i}
+@@ -65,7 +90,7 @@
+             i data -format $fmt
+         } -cleanup {
+             image delete i
+-        } -result $imgdata2
++        } -match jpeg -result $imgdata2
+ 
+         test jpeg-1.5 {Compare 2 photos read from file and from string} -setup {
+             catch {image delete i}

@@ -1,0 +1,56 @@
+The system libtiff has the JPEG, Deflate and PixarLog codecs already: do not
+build and register our own, which need libtiff's private headers.
+
+--- tiff/configure
++++ tiff/configure
+@@ -6873,7 +6873,7 @@
+ #-----------------------------------------------------------------------
+ 
+ 
+-    vars="tiff.c tiffJpeg.c tiffZip.c tiffPixar.c"
++    vars="tiff.c"
+     for i in $vars; do
+ 	case $i in
+ 	    \$*)
+--- tiff/tiff.c
++++ tiff/tiff.c
+@@ -138,8 +138,6 @@
+ static int
+ SetupTiffLibrary (Tcl_Interp *interp)
+ {
+-    static int initialized = 0;
+-
+     if (!Tifftcl_InitStubs(interp, TIFFTCL_VERSION, 0)) {
+         return TCL_ERROR;
+     }
+@@ -153,30 +151,6 @@
+     }
+     if (TIFFSetWarningHandler != NULL) {
+         TIFFSetWarningHandler(_TIFFwarn);
+-    }
+-
+-    /*
+-     * Initialize jpeg and zlib too, for use by the CODEC's we register
+-     * with the base TIFF library in this package.
+-     */
+-
+-    if (!Jpegtcl_InitStubs(interp, JPEGTCL_VERSION, 0)) {
+-        return TCL_ERROR;
+-    }
+-
+-    if (!initialized) {
+-        initialized = 1;
+-        if (!Zlibtcl_InitStubs(interp, ZLIBTCL_VERSION, 0)) {
+-            return TCL_ERROR;
+-        }
+-        TIFFRegisterCODEC (COMPRESSION_DEFLATE,  "Deflate",  TkimgTIFFInitZip);
+-        TIFFRegisterCODEC (COMPRESSION_ADOBE_DEFLATE, "AdobeDeflate", TkimgTIFFInitZip);
+-
+-        if (!Jpegtcl_InitStubs(interp, JPEGTCL_VERSION, 0)) {
+-            return TCL_ERROR;
+-        }
+-        TIFFRegisterCODEC (COMPRESSION_JPEG,     "JPEG",     TkimgTIFFInitJpeg);
+-        TIFFRegisterCODEC (COMPRESSION_PIXARLOG, "PixarLog", TkimgTIFFInitPixar);
+     }
+     return TCL_OK;
+ }
