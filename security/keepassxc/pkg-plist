@@ -1,7 +1,6 @@
 bin/keepassxc
 bin/keepassxc-cli
 %%BROWSER%%bin/keepassxc-proxy
-%%AUTOTYPE%%lib/keepassxc/libkeepassxc-autotype-xcb.so
 share/man/man1/keepassxc-cli.1.gz
 share/man/man1/keepassxc.1.gz
 share/applications/org.keepassxc.KeePassXC.desktop
@@ -35,12 +34,14 @@ share/icons/hicolor/scalable/mimetypes/application-x-keepassxc.svg
 %%DATADIR%%/translations/keepassxc_fil.qm
 %%DATADIR%%/translations/keepassxc_fr.qm
 %%DATADIR%%/translations/keepassxc_fr_CA.qm
+%%DATADIR%%/translations/keepassxc_gl.qm
 %%DATADIR%%/translations/keepassxc_he.qm
 %%DATADIR%%/translations/keepassxc_hr.qm
 %%DATADIR%%/translations/keepassxc_hu.qm
 %%DATADIR%%/translations/keepassxc_id.qm
 %%DATADIR%%/translations/keepassxc_it.qm
 %%DATADIR%%/translations/keepassxc_ja.qm
+%%DATADIR%%/translations/keepassxc_kab.qm
 %%DATADIR%%/translations/keepassxc_km.qm
 %%DATADIR%%/translations/keepassxc_ko.qm
 %%DATADIR%%/translations/keepassxc_lt.qm
