@@ -1,6 +1,6 @@
 PORTNAME=	headscale
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.29.8
+DISTVERSION=	0.29.9
 CATEGORIES=	security net-vpn
 
 MAINTAINER=	m.muenz@gmail.com
