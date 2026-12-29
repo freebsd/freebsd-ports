@@ -1,3 +1,3 @@
-TIMESTAMP = 1798022893
-SHA256 (nextcloud/mail-v5.13.8.tar.gz) = 870b05a44aadbb88366763791f0c0ad4ba73879ec94cd74db9898c822e18dd63
-SIZE (nextcloud/mail-v5.13.8.tar.gz) = 31051514
+TIMESTAMP = 1798548211
+SHA256 (nextcloud/mail-v6.0.0.tar.gz) = d4ecd74ad21c975cbb4a38dedee2be9b3188198d0660646935c202441235235c
+SIZE (nextcloud/mail-v6.0.0.tar.gz) = 33785739
