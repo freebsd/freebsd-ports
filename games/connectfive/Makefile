@@ -11,7 +11,7 @@ WWW=		https://sourceforge.net/projects/connectfive/
 
 USES=		dos2unix gl gmake sdl xorg
 USE_SDL=	sdl
-USE_GL=		gl
+USE_GL=		gl glu
 USE_XORG=	xmu xext x11
 DOS2UNIX_FILES=	glfont2.h
 
