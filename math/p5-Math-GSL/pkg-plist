@@ -8,6 +8,7 @@
 %%SITE_ARCH%%/Math/GSL/Complex.pm
 %%SITE_ARCH%%/Math/GSL/Const.pm
 %%SITE_ARCH%%/Math/GSL/DHT.pm
+%%SITE_ARCH%%/Math/GSL/DLL.pm
 %%SITE_ARCH%%/Math/GSL/Deriv.pm
 %%SITE_ARCH%%/Math/GSL/Diff.pm
 %%SITE_ARCH%%/Math/GSL/Eigen.pm
@@ -120,6 +121,7 @@
 %%PERL5_MAN3%%/Math::GSL::Complex.3.gz
 %%PERL5_MAN3%%/Math::GSL::Const.3.gz
 %%PERL5_MAN3%%/Math::GSL::DHT.3.gz
+%%PERL5_MAN3%%/Math::GSL::DLL.3.gz
 %%PERL5_MAN3%%/Math::GSL::Deriv.3.gz
 %%PERL5_MAN3%%/Math::GSL::Diff.3.gz
 %%PERL5_MAN3%%/Math::GSL::Eigen.3.gz

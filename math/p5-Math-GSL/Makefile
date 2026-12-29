@@ -1,7 +1,8 @@
 PORTNAME=	Math-GSL
-PORTVERSION=	0.49
+PORTVERSION=	0.51
 CATEGORIES=	math perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:HAKONH
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	bokutin@bokut.in
@@ -12,7 +13,7 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	p5-PkgConfig>=0.07720:devel/p5-PkgConfig \
-	        p5-Math-GSL-Alien>=1.03:math/p5-Math-GSL-Alien
+	        p5-Math-GSL-Alien>=1.05:math/p5-Math-GSL-Alien
 LIB_DEPENDS=	libgsl.so:math/gsl
 TEST_DEPENDS=	p5-Test-Class>=0.12:devel/p5-Test-Class \
 		p5-Test-Exception>=0.21:devel/p5-Test-Exception \
