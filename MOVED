@@ -6023,3 +6023,4 @@ databases/redis84|databases/redis|2026-12-28|Has expired: Upstream END of life r
 security/keepassxc276|security/keepassxc|2026-12-29|Remove obsoleted port. Use security/keepassxc instead
 security/openssh-portable@hpn||2026-12-29|Removed in base in 2016, and does not match official HPN-SSH implementation
 www/p5-FAQ-OMatic||2026-12-29|Has expired: Unmaintained CGI web application with no CSRF protection and no security releases
+www/p5-CIF-Client||2026-12-29|Has expired: Client for the defunct CIF v1 REST API; withdrawn from CPAN
