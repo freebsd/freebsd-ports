@@ -12,6 +12,8 @@ WWW=		https://pypi.org/project/docling-demo/
 
 LICENSE=	MIT
 
+BROKEN=		Bundled utils/service modules are not installed as packages; imports fail (bug 302470)
+
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}azure-identity>=0:devel/py-azure-identity@${PY_FLAVOR} \
