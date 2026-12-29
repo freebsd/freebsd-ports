@@ -1,6 +1,6 @@
 PORTNAME=	dovecot
 DISTVERSION=	2.4.5
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	mail
 MASTER_SITES=	https://dovecot.org/releases/2.4/
 PKGNAMESUFFIX=	24${DOVE_SUFFIX}
@@ -23,7 +23,7 @@ LIB_DEPENDS=	libpcre2-32.so:devel/pcre2 \
 FLAVORS=	default mysql pgsql sqlite3 ldap cdb
 FLAVOR?=	default
 
-USES=		cpe gmake iconv libtool perl5 pkgconfig python shebangfix ssl
+USES=		cpe gmake iconv libtool pkgconfig python:build shebangfix ssl
 USE_LDCONFIG=	${PREFIX}/lib/${PORTNAME}
 USE_RC_SUBR=	${PORTNAME}
 
