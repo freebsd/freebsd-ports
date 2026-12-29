@@ -13,7 +13,7 @@ WWW=		https://quakewiki.org/wiki/Nehahra \
 LICENSE=	GPLv2+
 
 USES=		gl gmake tar:bzip2 xorg
-USE_GL=		gl
+USE_GL=		gl glu
 USE_XORG=	x11 xext xxf86dga xxf86vm
 
 OPTIONS_DEFINE=		OPTIMIZED_CFLAGS SDL
