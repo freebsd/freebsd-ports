@@ -1,0 +1,27 @@
+A handwritten Python 3.12+ implementation of a parser for the KDL Document
+Language, fully compliant with KDL 2.0.0, with automatic fallback support for
+parsing legacy KDL 1.0.0 documents (see ParseConfig.version). Printing always
+produces valid KDL 2.0.0.
+
+KDL is a data/document language, filling approximately the same niche as
+JSON/YAML/XML/etc to be a simple but powerful language for config files. It
+combines the best of several of these languages, while avoiding their pitfalls:
+more general than JSON and more powerful than XML, while avoiding the verbosity
+of XML or the explosive complexity of YAML.
+
+kdl-py, in particular, is focused on ease-of-use, supporting things like
+date/times, ip addresses, urls, uuids, regexes, and binary data directly in your
+KDL document (via powerful but simple tagged values), and parsing them into
+native Python types automatically, or doing the reverse and letting you build
+KDL document trees with these values directly, and automatically and safely
+serializing them into KDL text for later parsing!
+
+That's not to say that kdl-py isn't focused on performance either, though; the
+library has been optimized fairly heavily for perf while keeping a focus on
+maintainability. Performance regressions are tracked as part of the linting
+suite, too.
+
+You can customize parsing and serialization further for your application very
+easily, by providing node or value "converters" to turn plain KDL values or
+nodes into application-specific types, and then turning them back into KDL text
+automatically merely by adding a .to_kdl() method to your classes.
