@@ -1,4 +1,4 @@
---- content/browser/zygote_host/zygote_host_impl_linux.h.orig	2026-10-18 13:29:39 UTC
+--- content/browser/zygote_host/zygote_host_impl_linux.h.orig	2026-12-22 13:31:19 UTC
 +++ content/browser/zygote_host/zygote_host_impl_linux.h
 @@ -51,12 +51,14 @@ class CONTENT_EXPORT ZygoteHostImpl : public ZygoteHos
        base::ScopedFD* control_fd,
@@ -19,7 +19,7 @@
    // other threads are created.
    bool has_zygote_ = false;
  
-+#if !BUILDFLAG(IS_BSD)
++#if !BUILDFLAG(IS_OPENBSD)
    bool use_namespace_sandbox_;
    bool use_suid_sandbox_;
    bool use_suid_sandbox_for_adj_oom_score_;

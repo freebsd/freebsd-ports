@@ -31,7 +31,7 @@
  }
  
  ZygoteHostImpl::ZygoteHostImpl()
-+#if !BUILDFLAG(IS_BSD)
++#if !BUILDFLAG(IS_OPENBSD)
      : use_namespace_sandbox_(false),
        use_suid_sandbox_(false),
        use_suid_sandbox_for_adj_oom_score_(false),
@@ -61,11 +61,48 @@
      base::CommandLine* cmd_line,
      base::ScopedFD* control_fd,
      base::FileHandleMappingVector additional_remapped_fds) {
-+#if !BUILDFLAG(IS_BSD)
++#if !BUILDFLAG(IS_OPENBSD)
    has_zygote_ = true;
  
    int fds[2];
-@@ -224,10 +235,15 @@ ZygoteLaunchCompletionCallback ZygoteHostImpl::LaunchZ
+@@ -194,6 +205,7 @@ ZygoteLaunchCompletionCallback ZygoteHostImpl::LaunchZ
+       !cmd_line->HasSwitch(sandbox::policy::switches::kNoZygoteSandbox);
+ 
+   base::ScopedFD dummy_fd;
++#if !BUILDFLAG(IS_FREEBSD)
+   if (is_sandboxed_zygote && use_suid_sandbox_) {
+     std::unique_ptr<sandbox::SetuidSandboxHost> sandbox_host(
+         sandbox::SetuidSandboxHost::Create());
+@@ -201,17 +213,23 @@ ZygoteLaunchCompletionCallback ZygoteHostImpl::LaunchZ
+     sandbox_host->SetupLaunchOptions(&options, &dummy_fd);
+     sandbox_host->SetupLaunchEnvironment();
+   }
++#endif
+ 
+   base::Process process =
++#if !BUILDFLAG(IS_FREEBSD)
+       (is_sandboxed_zygote && use_namespace_sandbox_)
+           ? sandbox::NamespaceSandbox::LaunchProcess(*cmd_line, options)
+           : base::LaunchProcess(*cmd_line, options);
++#else
++      base::LaunchProcess(*cmd_line, options);
++#endif
+   CHECK(process.IsValid()) << "Failed to launch zygote process";
+ 
+   dummy_fd.reset();
+   close(fds[1]);
+   control_fd->reset(fds[0]);
+ 
++#if !BUILDFLAG(IS_FREEBSD)
+   if (is_sandboxed_zygote && (use_namespace_sandbox_ || use_suid_sandbox_)) {
+     // Finding out the zygote's pid means waiting for it to start up. Put that
+     // off until the zygote is needed so that it starts up in parallel with the
+@@ -220,14 +238,20 @@ ZygoteLaunchCompletionCallback ZygoteHostImpl::LaunchZ
+     return base::BindOnce(&ZygoteHostImpl::FinishSandboxedZygoteLaunch,
+                           base::Unretained(this), std::move(process), fds[0]);
+   }
++#endif
+ 
    const pid_t pid = process.Pid();
    AddZygotePid(pid);
    return base::BindOnce([](pid_t pid) { return pid; }, pid);
@@ -81,7 +118,7 @@
    // The namespace and SUID sandbox will execute the zygote in a new
    // PID namespace, and the main zygote process will then fork from
    // there. Watch now our elaborate dance to find and validate the
-@@ -282,9 +298,12 @@ pid_t ZygoteHostImpl::FinishSandboxedZygoteLaunch(base
+@@ -282,9 +306,12 @@ pid_t ZygoteHostImpl::FinishSandboxedZygoteLaunch(base
  
    AddZygotePid(real_pid);
    return real_pid;

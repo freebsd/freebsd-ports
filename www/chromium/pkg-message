@@ -1,0 +1,16 @@
+[
+{ type: upgrade
+  maximum_version: "159.0.8154.112_1"
+  message: <<EOM
+Chromium now forks renderer and utility processes from a zygote and runs
+renderer, utility, service and print compositor processes in Capsicum
+capability mode.
+
+--no-zygote only works together with --no-sandbox; without it Chromium
+refuses to start.
+
+Should the sandbox cause problems, start Chromium with --no-sandbox to
+turn it off.
+EOM
+}
+]

@@ -1,11 +1,11 @@
---- content/zygote/BUILD.gn.orig	2025-09-06 10:01:20 UTC
+--- content/zygote/BUILD.gn.orig	2026-12-22 13:31:19 UTC
 +++ content/zygote/BUILD.gn
 @@ -4,7 +4,7 @@
  
  import("//content/public/common/zygote/features.gni")
  
 -if (is_linux || is_chromeos) {
-+if ((is_linux || is_chromeos) && !is_bsd) {
++if ((is_linux || is_chromeos) && !is_openbsd) {
    source_set("zygote") {
      sources = [
        "zygote_linux.cc",
