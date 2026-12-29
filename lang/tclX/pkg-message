@@ -1,0 +1,7 @@
+[
+{ type: install
+  message: <<EOM
+The manual pages are in a separate package, tclX-man (lang/tclX@man).
+EOM
+}
+]

@@ -1,65 +1,74 @@
 PORTNAME=	tclX
-PORTVERSION=	8.4.1
-PORTREVISION=	2
+DISTVERSIONPREFIX=	v
+DISTVERSION=	9.0.0
 CATEGORIES=	lang tcl devel
-MASTER_SITES=	SF/${PORTNAME:tl}/TclX/${PORTVERSION}:tclx \
-    		http://core.tcl-lang.org/tclconfig/raw/:tclm4
-DISTFILES=	tclx${PORTVERSION}${EXTRACT_SUFX}:tclx \
-    		${TCLM4}:tclm4
-EXTRACT_ONLY=	tclx${PORTVERSION}${EXTRACT_SUFX}
-DIST_SUBDIR=	${PORTNAME}
 
 MAINTAINER=	ports@virtual-estates.net
-COMMENT=	Extended TCL
-WWW=		https://tclx.sourceforge.net/
+COMMENT=	Extended Tcl
+WWW=		https://github.com/flightaware/tclx
 
 LICENSE=	TclTk
 LICENSE_NAME=	Tcl/Tk License
 LICENSE_FILE=	${WRKSRC}/license.terms
 LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
-WRKSRC=		${WRKDIR}/${PORTNAME:tl}${PORTVERSION:R}
+FLAVORS=	tcl8 tcl9 man
+FLAVOR?=	${FLAVORS:[1]}
+tcl8_PKGNAMEPREFIX=	tcl8-
+tcl9_PKGNAMEPREFIX=	tcl9-
+man_PKGNAMESUFFIX=	-man
 
-USES=		autoreconf tcl:tea tar:bzip2
-USE_LDCONFIG=	${PREFIX}/lib/tclx${PORTVERSION:R}
-GNU_CONFIGURE=	yes
-CONFIGURE_ARGS+=--enable-shared \
-		--with-help=Help
-PLIST_SUB=	TCLX_VER=${PORTVERSION:R}
+.if ${FLAVOR} == man
+COMMENT+=	(manual)
+PLIST=		${.CURDIR}/pkg-plist.man
+NO_ARCH=	yes
+NO_BUILD=	yes
+# The message is for those installing the extension itself
+PKGMESSAGE=
+.else
+# The extension uses Tcl's stubs: no LIB_DEPENDS on libtcl* for it
+USES=		autoreconf tcl:${FLAVOR:S/tcl8/86/:S/tcl9/91/},build,run,tea
+CONFIGURE_ARGS=	--enable-shared \
+		--includedir=${TCL_INCLUDEDIR} \
+		--libdir=${PREFIX}/lib/tcl${TCL_VER}
 ALL_TARGET=	binaries libraries
 INSTALL_TARGET=	install-binaries install-libraries
-LLD_UNSAFE=	yes
-TCLM4=		tcl.m4?name=2e84c8
+TEST_ENV=	${MAKE_ENV} TCLLIBPATH=${WRKSRC} TCLX_LIBRARY=${WRKSRC}/library
+PLIST_SUB=	TCL_VER=${TCL_VER} TCLX_VER=${DISTVERSION:R}
+.endif
+
+USE_GITHUB=	yes
+GH_ACCOUNT=	flightaware
+GH_PROJECT=	${PORTNAME:tl}
+
+# Other names of the functions, which the manual pages describe
+MANLINKS=	CmdWrite:TclCommandWriting \
+		Handles:TclX_HandleAlloc Handles:TclX_HandleFree \
+		Handles:TclX_HandleTblInit Handles:TclX_HandleTblRelease \
+		Handles:TclX_HandleTblUseCount Handles:TclX_HandleWalk \
+		Handles:TclX_HandleXlate \
+		Keylist:TclX_KeyedListDelete Keylist:TclX_KeyedListGet \
+		Keylist:TclX_KeyedListGetKeys Keylist:TclX_KeyedListSet \
+		Keylist:TclX_NewKeyedListObj \
+		TclXInit:Tclx_Init TclXInit:Tclxcmd_Init TclXInit:TclX_Main \
+		TclXInit:Tkx_Init TclXInit:TkX_Main
 
 .include <bsd.port.pre.mk>
 
-EXTRA_PATCHES+=	${FILESDIR}/tcl86-test-patch
-
-post-extract:
-	${CP} ${DISTDIR}/${DIST_SUBDIR}/${TCLM4} ${WRKSRC}/tclconfig/tcl.m4
-
-post-configure:
-	# Disabling the failing help.test
-	${MV} ${WRKSRC}/tests/help.test ${WRKSRC}/tests/help.test.dis
-
+.if ${FLAVOR} == man
+do-install:
+	${INSTALL_MAN} ${WRKSRC}/doc/TclX.n ${STAGEDIR}${PREFIX}/share/man/mann
+	${INSTALL_MAN} ${WRKSRC}/doc/*.3 ${STAGEDIR}${PREFIX}/share/man/man3
+.  for l in ${MANLINKS}
+	${LN} -s ${l:C/:.*//}.3.gz \
+	    ${STAGEDIR}${PREFIX}/share/man/man3/${l:C/.*://}.3.gz
+.  endfor
+.else
 post-install:
-	${INSTALL_DATA} ${WRKSRC}/doc/TclX.n ${STAGEDIR}${PREFIX}/share/man/mann
-.for l in CmdWrite Handles Keylist ObjCmdWrite TclXInit
-	${INSTALL_DATA} ${WRKSRC}/doc/${l}.3 ${STAGEDIR}${PREFIX}/share/man/man3
-.endfor
-	${LN} -s CmdWrite.3.gz ${STAGEDIR}${PREFIX}/share/man/man3/TclCommandWriting.3.gz
-	${LN} -s KeyList.3.gz ${STAGEDIR}${PREFIX}/share/man/man3/TclX_NewKeyedListObj.3.gz
-.for l in Delete Get GetKeys Set TclX_Main TclX_NewKeyedListObj
-	${LN} -s KeyList.3.gz ${STAGEDIR}${PREFIX}/share/man/man3/TclX_KeyedList${l}.3.gz
-.endfor
-.for l in Alloc Free TblInit TblRelease TblUseCount Walk Xlate
-	${LN} -s Handles.3.gz ${STAGEDIR}${PREFIX}/share/man/man3/TclX_Handle${l}.3.gz
-.endfor
-.for l in Tclxcmd_Init TclX_Main Tkx_Init TkX_Main
-	${LN} -s TclXInit.3.gz ${STAGEDIR}${PREFIX}/share/man/man3/${l}.3.gz
-.endfor
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/tcl${TCL_VER}/tclx${DISTVERSION:R}/*.so
 
-regression-test test: build
-	${SETENV} ${MAKE_ENV} ${MAKE} -C ${WRKSRC} test
+do-test:
+	cd ${WRKSRC} && ${SETENV} ${TEST_ENV} ${TCLSH} tests/all.tcl
+.endif
 
 .include <bsd.port.post.mk>

@@ -1,7 +1,7 @@
 PORTNAME=	tcllauncher
 PORTVERSION=	1.10
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	devel
 
 MAINTAINER=	tcltk@FreeBSD.org
@@ -10,7 +10,7 @@ WWW=		https://github.com/flightaware/tcllauncher/
 
 LICENSE=	MIT
 
-LIB_DEPENDS=	libtclx8.4.so:lang/tclX
+RUN_DEPENDS=	tcl${TCL_VER:R}-tclX>0:lang/tclX@tcl${TCL_VER:R}
 
 USES+=		tcl:tea autoreconf
 

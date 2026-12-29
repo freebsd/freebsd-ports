@@ -1,7 +1,7 @@
 PORTNAME=	speedtables
 PORTVERSION=	1.13.18
 DISTVERSIONPREFIX=	v
-PORTREVISION=	8
+PORTREVISION=	9
 CATEGORIES=	databases
 
 MAINTAINER=	gahr@FreeBSD.org
@@ -11,9 +11,9 @@ WWW=		https://flightaware.github.io/speedtables/
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-LIB_DEPENDS=	libtclx8.4.so:lang/tclX \
-		libboost_graph.so:devel/boost-libs
-RUN_DEPENDS=	${LOCALBASE}/lib/tcllib/ncgi/ncgi.tcl:devel/tcllib
+LIB_DEPENDS=	libboost_graph.so:devel/boost-libs
+RUN_DEPENDS=	tcl8-tclX>0:lang/tclX@tcl8 \
+		${LOCALBASE}/lib/tcllib/ncgi/ncgi.tcl:devel/tcllib
 
 USES=		autoreconf tcl:tea,86
 CONFIGURE_ARGS=	--with-boost=${LOCALBASE}
