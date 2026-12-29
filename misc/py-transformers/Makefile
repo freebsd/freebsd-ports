@@ -12,6 +12,8 @@ WWW=		https://huggingface.co/transformers \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+BROKEN= 		${PYTHON_PKGNAMEPREFIX}tokenizers>=1.0:textproc/py-tokenizers@${PY_FLAVOR} is installed (transformers 5.27.0 requires tokenizers<0.24)
+
 BUILD_DEPENDS=	${PY_SETUPTOOLS} \
 		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}filelock>0:sysutils/py-filelock@${PY_FLAVOR} \
