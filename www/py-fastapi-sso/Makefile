@@ -1,5 +1,5 @@
 PORTNAME=	fastapi-sso
-DISTVERSION=	0.23.0
+DISTVERSION=	0.23.1
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -7,7 +7,8 @@ DISTNAME=	${PORTNAME:S/-/_/}-${DISTVERSION}
 
 MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	FastAPI plugin to enable SSO to most common providers
-WWW=		https://tomasvotava.github.io/fastapi-sso/
+WWW=		https://tomasvotava.github.io/fastapi-sso/ \
+		https://github.com/tomasvotava/fastapi-sso
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.md

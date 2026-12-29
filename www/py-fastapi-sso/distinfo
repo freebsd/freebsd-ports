@@ -1,3 +1,3 @@
-TIMESTAMP = 1790138827
-SHA256 (fastapi_sso-0.23.0.tar.gz) = be2858b30603a6337ad59aba82049099f5536ebc1eb41b036ad498a95f06ce29
-SIZE (fastapi_sso-0.23.0.tar.gz) = 21387
+TIMESTAMP = 1798508647
+SHA256 (fastapi_sso-0.23.1.tar.gz) = 25d5bb3164e5983c614cd54edf4022338c6b8eef070533a33fc336b7f7c5f9e6
+SIZE (fastapi_sso-0.23.1.tar.gz) = 21544
