@@ -4,7 +4,7 @@ DISTVERSION=	1.9.3
 PORTREVISION=	25
 CATEGORIES=	net
 
-MAINTAINER=	nc@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Command-line tool that lets you interact with gRPC servers
 WWW=		https://github.com/fullstorydev/grpcurl
 
