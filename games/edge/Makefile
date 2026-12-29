@@ -19,7 +19,7 @@ LIB_DEPENDS=	libvorbis.so:audio/libvorbis \
 		libpng.so:graphics/png
 
 USES=		gl gmake jpeg sdl tar:bzip2
-USE_GL=		glew
+USE_GL=		glew glu
 USE_SDL=	sdl
 MAKEFILE=	Makefile.linux
 
