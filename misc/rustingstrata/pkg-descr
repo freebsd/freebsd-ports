@@ -1,0 +1,5 @@
+RustingStrata is a pure-Rust inference engine for Qwen GGUF models
+(Qwen3 to Qwen3.8, dense and MoE up to 770B+), DeepSeek-V4.1-Flash
+and GLM-5.3-Flash. Uses Vulkan backend with hybrid CPU+GPU expert
+placement, MTP speculative decoding and OpenAI/Anthropic compatible
+server API. No C++ build step required.
