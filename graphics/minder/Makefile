@@ -1,5 +1,5 @@
 PORTNAME=	minder
-DISTVERSION=	3.1.0
+DISTVERSION=	3.1.1
 CATEGORIES=	graphics
 # avoid PKGBASE collision with net-p2p/minder
 PKGNAMESUFFIX=	-app
@@ -17,7 +17,6 @@ LIB_DEPENDS=	libgee-0.8.so:devel/libgee \
 		libgraphene-1.0.so:graphics/graphene \
 		libjson-glib-1.0.so:devel/json-glib \
 		liblasem-0.6.so:textproc/lasem \
-		libwebkitgtk-6.0.so:www/webkit2-gtk@60 \
 		libwebp.so:graphics/webp
 
 USES=		desktop-file-utils gettext-tools:build gnome libarchive \
@@ -30,6 +29,9 @@ USE_GNOME=	cairo gdkpixbuf glib20 gtk40 gtksourceview5 librsvg2 libxml2 \
 		pango
 GLIB_SCHEMAS=	io.github.phase1geo.minder.gschema.xml
 SHEBANG_FILES=	meson/post_install.py
+
+# backtrace(3) lives in libexecinfo on FreeBSD
+LDFLAGS+=	-lexecinfo
 
 PORTDOCS=	README.md
 
