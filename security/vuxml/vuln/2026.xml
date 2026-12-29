@@ -1,3 +1,272 @@
+  <vuln vid="d1710dfa-0348-11f2-8d7d-fd743e28be6a">
+    <topic>Bulwark -- actions on messages in the wrong mailbox</topic>
+    <affects>
+      <package>
+	<name>bulwark</name>
+	<name>bulwark-lite</name>
+	<range><ge>1.9.0</ge><lt>1.26.3</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Bulwark project reports:</p>
+	<blockquote cite="https://github.com/bulwarkmail/webmail/security/advisories/GHSA-rrpp-pwmc-mjqq">
+	  <p>If you had one account's folder open and limited a search to a
+	    folder of another account, such as a shared mailbox, the webmail
+	    acted on the results as if they were in the open account. When a
+	    message there had the same internal number, it was used instead
+	    of the one you found:</p>
+	  <ul>
+	    <li>Move could put your own message into the shared mailbox,
+	      where others can read it, and remove it from yours.</li>
+	    <li>Delete could move your own message to the Trash, or delete
+	      it for good if you had set that.</li>
+	    <li>Reply could go to the sender of that other message and quote
+	      it.</li>
+	    <li>Opening the result could show your own message.</li>
+	  </ul>
+	</blockquote>
+	<p>Filing a reply in a folder and confirming a permanent deletion
+	had similar faults.</p>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/bulwarkmail/webmail/security/advisories/GHSA-rrpp-pwmc-mjqq</url>
+      <url>https://github.com/bulwarkmail/webmail/releases/tag/1.26.3</url>
+    </references>
+    <dates>
+      <discovery>2026-12-29</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="0d190f2a-02f3-11f2-90c1-99a4f71fdbda">
+    <topic>Bulwark -- user data accessible to users who share a mail address</topic>
+    <affects>
+      <package>
+	<name>bulwark</name>
+	<range><ge>1.10.0</ge><lt>1.26.2</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Bulwark project reports:</p>
+	<blockquote cite="https://github.com/bulwarkmail/webmail/security/advisories/GHSA-w4qh-33j3-fm59">
+	  <p>Bulwark's server keeps synced settings and the accounts people
+	    connect for plugins under the name of their sign-in. After a
+	    sign-in through a provider or with a token, that name could be
+	    an address that several people on the mail server have in
+	    common, such as the address of a team. Another person with that
+	    address could then read and change what was kept under it.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/bulwarkmail/webmail/security/advisories/GHSA-w4qh-33j3-fm59</url>
+      <url>https://github.com/bulwarkmail/webmail/releases/tag/1.26.2</url>
+    </references>
+    <dates>
+      <discovery>2026-12-28</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="9a8445f2-01e7-11f2-88bb-c5298d19c7ee">
+    <topic>Bulwark -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>bulwark</name>
+	<name>bulwark-lite</name>
+	<range><lt>1.26.1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Bulwark project reports:</p>
+	<blockquote cite="https://github.com/bulwarkmail/webmail/security/advisories">
+	  <ul>
+	    <li>Settings could stay on a shared account after switching to
+	      another account (GHSA-37cc-846g-hr73)</li>
+	    <li>A hostile second mail server could affect your other
+	      accounts in the same window (GHSA-ggp6-rpgq-87h8)</li>
+	    <li>A small mail can freeze the browser tab in dark mode
+	      (GHSA-pxfp-98hr-25vg)</li>
+	    <li>A plugin could get permission to forward mail without the
+	      user having decided it (GHSA-v3v8-mmpf-h5mx)</li>
+	    <li>Sign-in limit can be passed over IPv6, which can get the
+	      webmail banned by its mail server (GHSA-xj9x-q9fp-j2j2)</li>
+	  </ul>
+	</blockquote>
+	<p>The last two do not concern Bulwark Lite, which has neither
+	plugins nor a server part.</p>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/bulwarkmail/webmail/security/advisories/GHSA-37cc-846g-hr73</url>
+      <url>https://github.com/bulwarkmail/webmail/security/advisories/GHSA-ggp6-rpgq-87h8</url>
+      <url>https://github.com/bulwarkmail/webmail/security/advisories/GHSA-pxfp-98hr-25vg</url>
+      <url>https://github.com/bulwarkmail/webmail/security/advisories/GHSA-v3v8-mmpf-h5mx</url>
+      <url>https://github.com/bulwarkmail/webmail/security/advisories/GHSA-xj9x-q9fp-j2j2</url>
+      <url>https://github.com/bulwarkmail/webmail/releases/tag/1.26.1</url>
+    </references>
+    <dates>
+      <discovery>2026-12-27</discovery>
+      <entry>2026-12-27</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="1a6537f0-0098-11f2-b1d6-c94ebf9b922f">
+    <topic>Bulwark -- sign-in flaw with accounts on several mail servers</topic>
+    <affects>
+      <package>
+	<name>bulwark</name>
+	<name>bulwark-lite</name>
+	<range><lt>1.25.2</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Bulwark 1.25.2 changelog reports:</p>
+	<blockquote cite="https://github.com/bulwarkmail/webmail/releases/tag/1.25.2">
+	  <p>If you have accounts on more than one mail server and sign in
+	    through SSO or with a one-time code, please update soon.</p>
+	  <ul>
+	    <li>Sign-in: Fixes a security problem with accounts on several
+	      mail servers in one browser, for sign-ins through SSO or with
+	      a one-time code. In Bulwark Lite it also concerns sign-ins
+	      with a password alone</li>
+	  </ul>
+	</blockquote>
+	<p>While an account was being added, the mail server of the new
+	account could be sent an access token of another account in the same
+	browser (GHSA-7jcq-9gcf-7j7m).</p>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/bulwarkmail/webmail/security/advisories/GHSA-7jcq-9gcf-7j7m</url>
+      <url>https://github.com/bulwarkmail/webmail/releases/tag/1.25.2</url>
+    </references>
+    <dates>
+      <discovery>2026-12-25</discovery>
+      <entry>2026-12-25</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="9875e578-feee-11f1-8c03-a95d6b506fd2">
+    <topic>Bulwark -- multiple denial of service and SSRF vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>bulwark</name>
+	<range><lt>1.25.1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Bulwark 1.25.1 changelog reports:</p>
+	<blockquote cite="https://github.com/bulwarkmail/webmail/releases/tag/1.25.1">
+	  <p>In every version since 1.19.1, anyone could stop a webmail
+	    server for all its users, without an account. Two more holes
+	    affect servers that let people sign in to a mail server of
+	    their own.</p>
+	  <ul>
+	    <li>Sender logos: The server reads only certificates that look
+	      like a mark certificate and limits the work for each lookup,
+	      so a sender's logo can't stop the server for everyone
+	      (GHSA-8wj9-vc47-pc82)</li>
+	    <li>Sender logos: A sender's name server that doesn't answer no
+	      longer holds up sign-ins (GHSA-8wj9-vc47-pc82)</li>
+	    <li>Sign-in: With ALLOW_CUSTOM_JMAP_ENDPOINT on, the sign-in
+	      requests to a server a user typed go to public addresses
+	      only, and its answers have a size and time limit
+	      (GHSA-63rh-fm5w-78j5)</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/bulwarkmail/webmail/security/advisories/GHSA-8wj9-vc47-pc82</url>
+      <url>https://github.com/bulwarkmail/webmail/security/advisories/GHSA-63rh-fm5w-78j5</url>
+      <url>https://github.com/bulwarkmail/webmail/releases/tag/1.25.1</url>
+    </references>
+    <dates>
+      <discovery>2026-12-23</discovery>
+      <entry>2026-12-23</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="add43507-fc49-11f1-b3ac-8397ba7f951c">
+    <topic>Bulwark -- Sieve code injection in filter rules</topic>
+    <affects>
+      <package>
+	<name>bulwark</name>
+	<name>bulwark-lite</name>
+	<range><ge>1.22.0</ge><lt>1.24.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Bulwark 1.24.0 changelog reports:</p>
+	<blockquote cite="https://github.com/bulwarkmail/webmail/releases/tag/1.24.0">
+	  <p>A crafted mail subject could become live Sieve code after
+	    Create rule, discarding or redirecting all incoming mail. A
+	    filter rule made from a received message could change other
+	    parts of the user's server-side filter script the next time
+	    the filters were saved. [...] Affects 1.22.0 to 1.23.0
+	    (GHSA-r8v3-4qf2-r9vw)</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/bulwarkmail/webmail/security/advisories/GHSA-r8v3-4qf2-r9vw</url>
+      <url>https://github.com/bulwarkmail/webmail/releases/tag/1.24.0</url>
+    </references>
+    <dates>
+      <discovery>2026-12-19</discovery>
+      <entry>2026-12-20</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="84332f9d-f910-11f1-8d68-dbeabffc54f0">
+    <topic>Bulwark -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>bulwark</name>
+	<range><lt>1.23.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Bulwark 1.23.0 changelog reports:</p>
+	<blockquote cite="https://github.com/bulwarkmail/webmail/releases/tag/1.23.0">
+	  <ul>
+	    <li>With several logins in one browser, a plugin's requests
+	      through the plugin proxy and its saved credentials belong to
+	      the login on screen. They went to the first signed-in login,
+	      so a credential connected from the second login was stored
+	      for the first, and a plugin could name the login itself
+	      (GHSA-r95c-92m9-gxcj).</li>
+	    <li>A server kept for extra accounts is refused on every route
+	      that signs the browser in while no other server is signed
+	      in: the password and TOTP login, single sign-on, the sign-in
+	      of the installed web app and the desktop app, and the
+	      session context (GHSA-qxv2-q3jg-79ww).</li>
+	    <li>Bulwark no longer tells visitors who aren't signed in which
+	      version it runs.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/bulwarkmail/webmail/security/advisories/GHSA-r95c-92m9-gxcj</url>
+      <url>https://github.com/bulwarkmail/webmail/security/advisories/GHSA-qxv2-q3jg-79ww</url>
+      <url>https://github.com/bulwarkmail/webmail/releases/tag/1.23.0</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-16</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="5dc809ba-cfa3-11f1-9f49-00e0edd85c6a">
     <topic>KeePassXC -- multiple vulnerabilities</topic>
     <affects>
