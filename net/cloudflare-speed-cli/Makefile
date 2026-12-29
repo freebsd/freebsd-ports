@@ -1,7 +1,7 @@
 PORTNAME=	cloudflare-speed-cli
-DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.12
-PORTREVISION=	1
+# Upstream sometimes doesn't put 'v' prefix
+#DISTVERSIONPREFIX=	v
+DISTVERSION=	1.1.0
 CATEGORIES=	net
 
 MAINTAINER=	meta@FreeBSD.org
@@ -32,8 +32,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		async-compression-0.4.37 \
 		atomic-waker-1.1.2 \
 		autocfg-1.5.0 \
-		aws-lc-rs-1.15.4 \
-		aws-lc-sys-0.37.0 \
 		base64-0.22.1 \
 		bitflags-2.11.1 \
 		brotli-8.0.2 \
@@ -51,7 +49,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		clap_derive-4.5.55 \
 		clap_lex-0.7.7 \
 		clipboard-win-5.4.1 \
-		cmake-0.1.57 \
 		colorchoice-1.0.4 \
 		compact_str-0.9.0 \
 		compression-codecs-0.4.36 \
@@ -74,7 +71,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		dispatch2-0.3.0 \
 		displaydoc-0.2.5 \
 		document-features-0.2.12 \
-		dunce-1.0.5 \
 		either-1.15.0 \
 		equivalent-1.0.2 \
 		errno-0.3.14 \
@@ -87,7 +83,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		fnv-1.0.7 \
 		foldhash-0.2.0 \
 		form_urlencoded-1.2.2 \
-		fs_extra-1.3.0 \
 		futures-0.3.31 \
 		futures-channel-0.3.31 \
 		futures-core-0.3.31 \
@@ -134,7 +129,6 @@ CARGO_CRATES=	adler2-2.0.1 \
 		is_terminal_polyfill-1.70.2 \
 		itertools-0.14.0 \
 		itoa-1.0.17 \
-		jobserver-0.1.34 \
 		js-sys-0.3.85 \
 		kasuari-0.4.12 \
 		libc-0.2.180 \
