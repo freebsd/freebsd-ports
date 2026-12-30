@@ -1,6 +1,5 @@
 PORTNAME=	pulp
-DISTVERSION=	4.3.1
-PORTREVISION=	2
+DISTVERSION=	4.4.0
 CATEGORIES=	math python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -14,7 +13,7 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}maturin>=1.4<2:devel/py-maturin@${PY_FLAVOR}
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}orloge>=1.0.0:devel/py-orloge@${PY_FLAVOR} \
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}orloge>=1.1.3:devel/py-orloge@${PY_FLAVOR} \
 		cbc:math/cbc \
 		glpsol:math/glpk
 OPT_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cbcbox>0:math/py-cbcbox@${PY_FLAVOR} \
@@ -26,8 +25,8 @@ USES=		cargo cpe python
 CPE_VENDOR=	pulpproject
 USE_PYTHON=	pep517 concurrent autoplist pytest
 
-CARGO_CARGOTOML=	${WRKSRC}/pulp/rust/Cargo.toml
-CARGO_CARGOLOCK=	${WRKSRC}/pulp/rust/Cargo.lock
+CARGO_CARGOTOML=	${WRKSRC}/rust/Cargo.toml
+CARGO_CARGOLOCK=	${WRKSRC}/rust/Cargo.lock
 CARGO_BUILD=	no
 CARGO_INSTALL=	no
 CARGO_TEST=	no
@@ -54,19 +53,14 @@ MAKE_ENV+=	CARGO_TARGET_DIR=${WRKDIR}/_cargo_target
 PEP517_INSTALL_CMD=	${PYTHON_CMD} -m installer --destdir ${STAGEDIR} --prefix ${PREFIX} ${BUILD_WRKSRC}/dist/${PORTNAME:tl:C|[-_]+|_|g}-${DISTVERSION}*.whl
 
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
-TEST_WRKSRC=	${WRKSRC}/pulp
+TEST_WRKSRC=	${WRKDIR}
 TEST_ARGS=	--disable-plugin-autoload \
 		-rs
 
 do-test:
-	#@cd ${TEST_WRKSRC} && ${SETENV} ${TEST_ENV} ${PYTHON_CMD} -c "from pulp.tests.run_tests import pulpTestAll; pulpTestAll()" || true
-	#@cd ${WRKSRC} && ${SETENV} ${TEST_ENV} PYTHONPATH=${STAGEDIR}${PYTHON_SITELIBDIR} \
-	#	${PYTHON_CMD} -m pytest --import-mode=importlib
-	#@cd ${WRKDIR} && ${SETENV} ${TEST_ENV} PYTHONPATH=${STAGEDIR}${PYTHON_SITELIBDIR} \
-	#	${PYTHON_CMD} -m pytest --import-mode=importlib ${STAGEDIR}${PYTHON_SITELIBDIR}/pulp
 	@cd ${TEST_WRKSRC} && ${SETENV} ${TEST_ENV} \
 		${PYTHON_CMD} -m pytest ${TEST_ARGS} --import-mode=importlib ${STAGEDIR}${PYTHON_SITELIBDIR}/pulp
 
-# tests as of 4.2.0: 3 failed, 466 passed, 1009 skipped, 3 warnings in 9.77s # skipped tests are due to missing yaposib, sascas, etc solver, for test failures see https://github.com/coin-or/pulp/issues/959
+# tests as of 4.4.0: 502 passed, 1042 skipped, 3 warnings in 10.20s
 
 .include <bsd.port.mk>
