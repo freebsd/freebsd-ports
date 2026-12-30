@@ -1,5 +1,5 @@
-TIMESTAMP = 1788936814
-SHA256 (ergochat-ergo-v2.19.1_GH0.tar.gz) = 7b1f6fac874a75c766ccd41d068f4408ac09aa30e594233afe87e7793d93c587
-SIZE (ergochat-ergo-v2.19.1_GH0.tar.gz) = 47517711
+TIMESTAMP = 1798657000
+SHA256 (ergochat-ergo-v2.19.3_GH0.tar.gz) = bbefa860403645c2f47c56f4155d20778191fb0a25e15a5d576c2361707d5c6d
+SIZE (ergochat-ergo-v2.19.3_GH0.tar.gz) = 47521517
 SHA256 (golang-sys-v0.6.0_GH0.tar.gz) = b4f6d17c7a128f76169964b437cb66b3f2dbf9a33361928ec19dfecf7b03fc54
 SIZE (golang-sys-v0.6.0_GH0.tar.gz) = 1434234
