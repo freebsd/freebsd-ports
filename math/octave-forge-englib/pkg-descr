@@ -1,0 +1,12 @@
+The octave-forge package is the result of The GNU Octave Repository project,
+which is intended to be a central location for custom scripts, functions and
+extensions for GNU Octave. contains the source for all the functions plus
+build and install scripts.
+
+This is englib.
+
+ Checks engineering calculations with proofs that the Lean theorem prover
+verifies: linear systems, vibration, design formulas, linear programs,
+differential equations, neural networks and hundreds of other models. A stored
+proof guards the calls of a function. The proof checker is a separate program,
+which englib.setup downloads when you ask for it.

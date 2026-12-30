@@ -600,6 +600,7 @@
     SUBDIR += octave-forge-dsppack
     SUBDIR += octave-forge-dynamicprops
     SUBDIR += octave-forge-econometrics
+    SUBDIR += octave-forge-englib
     SUBDIR += octave-forge-fda
     SUBDIR += octave-forge-femoctave
     SUBDIR += octave-forge-fenv
