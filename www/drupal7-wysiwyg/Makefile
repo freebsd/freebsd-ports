@@ -1,5 +1,6 @@
 PORTNAME=	wysiwyg
 DISTVERSION=	7.x-2.10
+PORTREVISION=	1
 CATEGORIES=	www
 
 MAINTAINER=	ports@FreeBSD.org
@@ -7,6 +8,9 @@ COMMENT=	Allows implementation of WYSIWYG editors for editing Drupal content
 WWW=		https://www.drupal.org/project/wysiwyg
 
 LICENSE=	GPLv2
+
+DEPRECATED=	Depends on expiring www/drupal7
+EXPIRATION_DATE=2027-01-31
 
 USES=		drupal:7,module
 
