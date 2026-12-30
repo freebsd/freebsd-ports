@@ -1,6 +1,5 @@
 PORTNAME=	stunnel
-DISTVERSION=	5.82
-PORTREVISION=	1
+DISTVERSION=	5.83
 PORTEPOCH=	1
 CATEGORIES=	security
 MASTER_SITES=	https://www.stunnel.org/downloads/archive/5.x/ \
