@@ -1,6 +1,6 @@
 PORTNAME=	vboxtool
 PORTVERSION=	0.5
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	emulators
 MASTER_SITES=	SF
 
@@ -10,6 +10,9 @@ WWW=		https://vboxtool.sourceforge.net
 
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/COPYING.txt
+
+DEPRECATED=	Abandoned upstream since 2012
+EXPIRATION_DATE=2027-01-31
 
 RUN_DEPENDS=	VBoxManage:emulators/virtualbox-ose\
 		bash:shells/bash
