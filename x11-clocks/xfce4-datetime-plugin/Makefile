@@ -12,6 +12,7 @@ WWW=		https://goodies.xfce.org/projects/panel-plugins/xfce4-datetime-plugin
 LICENSE=	GPLv2
 
 DEPRECATED=	EOLed upstream, use clock plugin included with xfce4-panel
+EXPIRATION_DATE=	2027-02-28
 
 LIB_DEPENDS=	libharfbuzz.so:print/harfbuzz
 
