@@ -1,0 +1,22 @@
+--- Makefile.am.orig	2026-11-28 20:59:02 UTC
++++ Makefile.am
+@@ -25,13 +25,13 @@ INSTALL_STRIP_PROGRAM=${INSTALL_PROGRAM} -s
+ INSTALL_PROGRAM= ${INSTALL} -o @vpopuser@ -m 711 -g @vpopgroup@ $(AM_INSTALL_PROGRAM_FLAGS)
+ INSTALL_STRIP_PROGRAM=${INSTALL_PROGRAM} -s
+ 
+-MYSQLCONF=$(DESTDIR)@vpopmaildir@/etc/vpopmail.mysql
+-VLIMITS=$(DESTDIR)@vpopmaildir@/etc/vlimits.default
+-VUSAGECCONF=$(DESTDIR)@vpopmaildir@/etc/vusagec.conf
++MYSQLCONF=$(DESTDIR)@vpopmaildir@/etc/vpopmail.mysql-dist
++VLIMITS=$(DESTDIR)@vpopmaildir@/etc/vlimits.default-dist
++VUSAGECCONF=$(DESTDIR)@vpopmaildir@/etc/vusagec.conf-dist
+ DOVECOT_SQL=$(DESTDIR)@vpopmaildir@/etc/disable-many-domains_procedures.sql
+-PWD_STRENGTH=$(DESTDIR)@vpopmaildir@/etc/password_strength.conf
+-VDEFAULTDELIVERY=$(DESTDIR)@vpopmaildir@/etc/vdefaultdelivery
+-VDELIVERMAIL_INI=$(DESTDIR)@vpopmaildir@/etc/vdelivermail.ini
++PWD_STRENGTH=$(DESTDIR)@vpopmaildir@/etc/password_strength.conf-dist
++VDEFAULTDELIVERY=$(DESTDIR)@vpopmaildir@/etc/vdefaultdelivery-dist
++VDELIVERMAIL_INI=$(DESTDIR)@vpopmaildir@/etc/vdelivermail.ini-dist
+ VDELIVERMAIL_LOGDIR=$(DESTDIR)@vdelivermail_log_dir@
+ VDELIVERMAIL_LOG=$(VDELIVERMAIL_LOGDIR)/vdelivermail.log
+ LOGROTATE_DIR=$(DESTDIR)/etc/logrotate.d

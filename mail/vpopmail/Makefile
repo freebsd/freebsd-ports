@@ -1,55 +1,55 @@
 PORTNAME=	vpopmail
-PORTVERSION=	5.4.33
-PORTREVISION=	4
+DISTVERSIONPREFIX=	v
+DISTVERSION=	5.7.2
 CATEGORIES=	mail
-MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}-stable/${PORTVERSION}
 
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Easy virtual domain and authentication package for use with qmail
-WWW=		https://inter7.com/vpopmail/
+WWW=		https://github.com/sagredo-dev/vpopmail
 
 LICENSE=	GPLv2 GPLv3
 LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	${LOCALBASE}/bin/tcprules:sysutils/ucspi-tcp
+LIB_DEPENDS=	libcjson.so:devel/libcjson \
+		libcurl.so:ftp/curl \
+		libinih.so:devel/inih
 RUN_DEPENDS=	${LOCALBASE}/bin/tcprules:sysutils/ucspi-tcp
 
-USES=		dos2unix fakeroot gmake qmail
-DOS2UNIX_FILES=	doc/README.vpopmaild
+USES=		autoreconf dos2unix fakeroot gmake localbase qmail
+DOS2UNIX_FILES=	doc/README.vpopmaild.md
 
-GNU_CONFIGURE=	YES
-CONFIGURE_ARGS=	--enable-logging=${LOGLEVEL} \
+USE_GITHUB=	yes
+GH_ACCOUNT=	sagredo-dev
+
+GNU_CONFIGURE=	yes
+CONFIGURE_ARGS=	--disable-yescrypt-passwords \
+		--enable-logging=${LOGLEVEL} \
 		--enable-non-root-build \
 		--enable-qmaildir=${QMAIL_PREFIX} \
 		--enable-tcprules-prog=${LOCALBASE}/bin/tcprules \
 		--enable-tcpserver-file=${VPOPMAIL_DIR}/etc/tcp.smtp \
 		--enable-vpopgroup=nobody \
 		--enable-vpopuser=nobody
-CONFIGURE_ENV+=	ACLOCAL=true \
-		AUTOCONF=true \
-		AUTOHEADER=true \
-		AUTOMAKE=true \
-		VCFGDIR="${VCFGDIR}"
+CONFIGURE_ENV+=	VCFGDIR="${VCFGDIR}"
 
 INSTALL_TARGET=	install-strip
 
 CONFLICTS=	vpopmail-devel-5.*
 
-PATCH_STRIP=	-p1
-
 USERS=		vpopmail
 GROUPS=		vchkpw
 
 OPTIONS_DEFINE=		AUTH_LOG CLEAR_PASSWD DOCS DOMAIN_QUOTAS FILE_LOCKING \
-			FILE_SYNC IP_ALIAS LEARN_PASSWORDS MAILDROP \
-			MD5_PASSWORDS MYSQL_LIMITS MYSQL_REPLICATION \
-			ONCHANGE_SCRIPT PASSWD QMAIL_EXT ROAMING SEEKABLE \
-			SINGLE_DOMAIN SMTP_AUTH_PATCH SPAMASSASSIN SPAMFOLDER \
+			FILE_SYNC IP_ALIAS LEARN_PASSWORDS MD5_PASSWORDS \
+			MYSQL_LIMITS MYSQL_REPLICATION ONCHANGE_SCRIPT PASSWD \
+			QMAIL_EXT ROAMING SHA512_PASSWORDS SINGLE_DOMAIN \
+			SMTP_AUTH_PATCH SPAMASSASSIN SPAMFOLDER \
 			SQL_LOG SQL_LOG_TRIM SUID_VCHKPW USERS_BIG_DIR VALIAS
-OPTIONS_DEFAULT=	AUTH_LOG CDB FILE_LOCKING MD5_PASSWORDS ROAMING \
-			SEEKABLE USERS_BIG_DIR
+OPTIONS_DEFAULT=	AUTH_LOG CDB FILE_LOCKING ROAMING \
+			SHA512_PASSWORDS USERS_BIG_DIR
 OPTIONS_SINGLE=		AUTH
-OPTIONS_SINGLE_AUTH=	CDB LDAP MYSQL ORACLE PGSQL SYBASE
+OPTIONS_SINGLE_AUTH=	CDB LDAP MYSQL PGSQL
 OPTIONS_SUB=		yes
 
 AUTH_LOG_DESC=		Log auth attempts when using a DB
@@ -61,18 +61,16 @@ FILE_SYNC_DESC=		fsync support (decreases performance)
 IP_ALIAS_DESC=		IP alias support
 LDAP_DESC=		Auth via LDAP
 LEARN_PASSWORDS_DESC=	Learn passwords during POP auth
-MAILDROP_DESC=		Maildrop MDA support
 MD5_PASSWORDS_DESC=	Store passwords in MD5 format
 MYSQL_DESC=		Auth via MySQL
 MYSQL_LIMITS_DESC=	MySQL mailbox limitations support
 MYSQL_REPLICATION_DESC=	MySQL database replication support
 ONCHANGE_SCRIPT_DESC=	vpopmail/etc/onchange script support
-ORACLE_DESC=		Auth via Oracle
 PASSWD_DESC=		/etc/passwd account support
 PGSQL_DESC=		Auth via PostgreSQL
 QMAIL_EXT_DESC=		qmail-like user-* address support
 ROAMING_DESC=		roaming users support
-SEEKABLE_DESC=		Make input to vdelivermail seekable
+SHA512_PASSWORDS_DESC=	Store passwords in SHA512 format
 SINGLE_DOMAIN_DESC=	Optimize for a single domain setup
 SMTP_AUTH_PATCH_DESC=	Swap Challenge/Response for CRAM-MD5
 SPAMASSASSIN_DESC=	SpamAssassin support
@@ -80,7 +78,6 @@ SPAMFOLDER_DESC=	Move spam to Junk (requires SA)
 SQL_LOG_DESC=		Log to selected SQL database
 SQL_LOG_TRIM_DESC=	Trim logs of deleted users/domains
 SUID_VCHKPW_DESC=	Set vchkpw setugid vpopmail:vchkpw
-SYBASE_DESC=		Auth via Sybase
 USERS_BIG_DIR_DESC=	Hashing user directories (BIGDIR)
 VALIAS_DESC=		Store aliases in DB instead of .qmail files
 
@@ -100,7 +97,7 @@ PORT_OPTIONS+=	SQL_LOG_TRIM
 .endif
 
 AUTH_LOG_CONFIGURE_OFF=		--disable-auth-logging
-CLEAR_PASSWD_CONFIGURE_OFF=	--disable-clear-passwd
+CLEAR_PASSWD_CONFIGURE_ON=	--enable-clear-passwd
 DOMAIN_QUOTAS_CONFIGURE_ON=	--enable-domainquotas=y
 DOMAIN_QUOTAS_CONFIGURE_OFF=	--enable-domainquotas=n
 FILE_LOCKING_CONFIGURE_OFF=	--disable-file-locking
@@ -108,12 +105,7 @@ FILE_SYNC_CONFIGURE_ON=		--enable-file-sync
 IP_ALIAS_CONFIGURE_ON=		--enable-ip-alias-domains
 LDAP_CONFIGURE_ON=		--enable-auth-module=ldap
 LEARN_PASSWORDS_CONFIGURE_ON=	--enable-learn-passwords
-MAILDROP_BUILD_DEPENDS=		maildrop:${MAILDROP_PORT}
-MAILDROP_RUN_DEPENDS=		maildrop:${MAILDROP_PORT}
-MAILDROP_CONFIGURE_ON=		--enable-maildrop-prog=${LOCALBASE}/bin/maildrop \
-				--enable-maildrop=y
-MAILDROP_CONFIGURE_OFF=		--enable-maildrop=n
-MD5_PASSWORDS_CONFIGURE_OFF=	--disable-md5-passwords
+MD5_PASSWORDS_CONFIGURE_ON=	--enable-md5-passwords
 MYSQL_CONFIGURE_ON=		--enable-auth-module=mysql \
 				--enable-incdir=${LOCALBASE}/include/mysql \
 				--enable-libdir=${LOCALBASE}/lib/mysql
@@ -122,13 +114,12 @@ MYSQL_VARS=			IGNORE_WITH_MYSQL="105m 106m 1011m 81"
 MYSQL_LIMITS_CONFIGURE_ON=	--enable-mysql-limits
 MYSQL_REPLICATION_CONFIGURE_ON=	--enable-mysql-replication
 ONCHANGE_SCRIPT_CONFIGURE_ON=	--enable-onchange-script
-ORACLE_CONFIGURE_ON=		--enable-auth-module=oracle
 PASSWD_CONFIGURE_ON=		--enable-passwd
 PGSQL_CONFIGURE_ON=		--enable-auth-module=pgsql
 QMAIL_EXT_CONFIGURE_ON=		--enable-qmail-ext
 ROAMING_CONFIGURE_ON=		--enable-relay-clear-minutes=${RELAYCLEAR} \
 				--enable-roaming-users
-SEEKABLE_CONFIGURE_OFF=		--disable-make-seekable
+SHA512_PASSWORDS_CONFIGURE_OFF=	--disable-sha512-passwords
 SINGLE_DOMAIN_CONFIGURE_ON=	--disable-many-domains
 SPAMASSASSIN_BUILD_DEPENDS=	spamc:mail/spamassassin
 SPAMASSASSIN_RUN_DEPENDS=	spamc:mail/spamassassin
@@ -137,7 +128,7 @@ SPAMASSASSIN_CONFIGURE_ON=	--enable-spam-threshold=${SPAM_THRESHOLD} \
 				--enable-spamc-prog=${LOCALBASE}/bin/spamc
 SPAMFOLDER_CONFIGURE_ON=	--enable-spam-junkfolder
 SQL_LOG_CONFIGURE_ON=		--enable-sql-logging
-SYBASE_CONFIGURE_ON=		--enable-auth-module=sybase
+SQL_LOG_TRIM_CFLAGS=		-DENABLE_SQL_REMOVE_DELETED
 USERS_BIG_DIR_CONFIGURE_OFF=	--disable-users-big-dir
 VALIAS_CONFIGURE_ON=		--enable-valias
 
@@ -151,34 +142,12 @@ VCHKPW_MODE=	"6711"
 .endif
 PLIST_SUB+=	VCHKPW_MODE="${VCHKPW_MODE}"
 
-# PostgreSQL database configuration options
-#
-# WITH_PGSQL_USER - the username for connecting to the PostgreSQL server (postgres)
-# WITH_PGSQL_DB - the name of the PostgreSQL database to use (vpopmail)
-#
-# Oracle database configuration options
-#
-# WARNING: This is NOT TESTED, not in the least.
-# Please report any success or failure to the port maintainer
-#
-# WITH_ORACLE_PROC - the name of the Oracle Pro-C precompiler, default 'proc'
-# WITH_ORACLE_SERVICE - the Oracle service name (jimmy)
-# WITH_ORACLE_USER - the username for connecting to the Oracle server (system)
-# WITH_ORACLE_PASSWD - the password for connecting to the Oracle server (manager)
-# WITH_ORACLE_DB  - the name of the Oracle database to connect to (orcl1)
-# WITH_ORACLE_HOME - the Oracle installation directory (/export/home/oracle)
-#
-# Sybase database configuration options
-#
-# WARNING: This is NOT TESTED, not in the least.
-# Please report any success or failure to the port maintainer
-#
-# WITH_SYBASE_SERVER - the Sybase server name (empty)
-# WITH_SYBASE_USER - the username for connecting to the Sybase server (sa)
-# WITH_SYBASE_PASSWD - the password for connecting to the Sybase server (empty)
-# WITH_SYBASE_APP - the app for connecting to the Sybase server (vpopmail)
-# WITH_SYBASE_DB  - the name of the Sybase database to connect to (vpopmail)
-#
+.if ${PORT_OPTIONS:MMYSQL} && ${PORT_OPTIONS:MSQL_LOG}
+PLIST_SUB+=	PURGE_VLOG=""
+.else
+PLIST_SUB+=	PURGE_VLOG="@comment "
+.endif
+
 # Courier IMAP configuration options for authvchkpw
 #
 # WARNING: This is NOT TESTED, not in the least.
@@ -190,11 +159,6 @@ PLIST_SUB+=	VCHKPW_MODE="${VCHKPW_MODE}"
 # User-configurable variables
 #
 # ONCHANGE_SCRIPT	- see README.onchange
-# MAILDROP		- see README.maildrop
-#
-# Define these to change from the default behaviour
-#
-# MAILDROP_PORT		- the port that provides the bin/maildrop program
 #
 # Set these to the values you'd prefer
 #
@@ -210,11 +174,9 @@ PLIST_SUB+=	VCHKPW_MODE="${VCHKPW_MODE}"
 RELAYCLEAR?=			30
 SPAM_THRESHOLD?=		15
 LOGLEVEL?=			y
-MAILDROP_PORT?=			mail/maildrop
 WITH_COURIER_IMAPLOGIN?=	${LOCALBASE}/sbin/imaplogin
 WITH_VPOPMAIL_AUTHVCHKPW?=	${VPOPMAIL_DIR}/bin/authvchkpw
 WITH_COURIER_IMAPD?=		${LOCALBASE}/bin/imapd
-WITH_ORACLE_PROC?=		proc
 VPOPMAIL_DIR?=			${PREFIX}/vpopmail
 
 # Uncomment this, or set PREFIX to /home if you have an existing
@@ -266,35 +228,31 @@ BROKEN=		The WITH_APOP option is deprecated; set WITH_CLEAR_PASSWD instead, APOP
 
 .if ${PORT_OPTIONS:MPGSQL}
 USES+=		pgsql
-.endif
 
-.if ${PORT_OPTIONS:MSQL_LOG_TRIM}
-EXTRA_PATCHES+=	${FILESDIR}/sql-remove-deleted.patch
+.if defined(WITH_PGSQL_USER) || defined(WITH_PGSQL_DB)
+BROKEN=			The PostgreSQL connection parameters are no longer setup at compile time - please edit the ${VPOPMAIL_DIR}/etc/vpopmail.pgsql file instead
+.endif
 .endif
 
 .if ${PORT_OPTIONS:MSMTP_AUTH_PATCH}
-EXTRA_PATCHES+=	${FILESDIR}/vchkpw-smtp-auth.patch
-.endif
-
-.if ${PORT_OPTIONS:MMAILDROP}
-MAILDROP_FILES=	${WRKSRC}/maildrop/maildroprc.v1 \
-		${WRKSRC}/maildrop/maildroprc.v2
+EXTRA_PATCHES+=	${FILESDIR}/extra-patch-vchkpw.c
 .endif
 
 .if empty(PORT_OPTIONS:MDOCS)
-EXTRA_PATCHES+=	${FILESDIR}/Makefile.in-noportdocs.patch
+EXTRA_PATCHES+=	${FILESDIR}/extra-patch-Makefile.am
 .endif
 
 #
 # Some suggestions from Gabriel Ambuehl <gabriel_ambuehl@buz.ch>
 #
 #
-DOCS=		README README.activedirectory README.filelocking \
-		README.ipaliasdomains README.ldap README.maildrop README.mysql \
-		README.onchange README.oracle README.pgsql README.qmail-default \
+DOCS=		README.activedirectory README.authvchkpw \
+		README.defaultdelivery.md README.dovecot-sql-procedures.md \
+		README.filelocking README.ipaliasdomains README.ldap README.md \
+		README.mysql README.onchange README.pgsql README.qmail-default \
 		README.quotas README.roamingusers README.spamassassin \
-		README.sybase README.vdelivermail README.vlimits \
-		README.vpopmaild README.vpopmaild README.vqmaillocal UPGRADE
+		README.sql-aliasdomains.md README.vdelivermail.md README.vlimits \
+		README.vpopmaild.md README.vrcptcheck.md UPGRADE.md
 
 #
 # This port doesn't honour PREFIX, it honours vpopmail's home directory.
@@ -306,55 +264,16 @@ pre-configure:
 	${AWK} -F: '/^${USERS}:/ { print $$3 }' ${UID_FILES} > ${WRKSRC}/vpopmail.uid
 	${AWK} -F: '/^${USERS}:/ { sub(/\/usr\/local/, "${PREFIX}", $$9); print $$9 }' ${UID_FILES} > ${WRKSRC}/vpopmail.dir
 	${AWK} -F: '/^${GROUPS}:/ { print $$3 }' ${GID_FILES} > ${WRKSRC}/vpopmail.gid
-.if ${PORT_OPTIONS:MPGSQL}
-.if defined(WITH_PGSQL_DB)
-	${REINPLACE_CMD} -E -e "s/(#define DB.*)vpopmail(.*)/\1${WITH_PGSQL_DB}\2/" ${WRKSRC}/vpgsql.h
-.endif
-.if defined(WITH_PGSQL_USER)
-	${REINPLACE_CMD} -E -e "s/(#define PG_CONNECT.*)postgres(.*)/\1${WITH_PGSQL_USER}\2/" ${WRKSRC}/vpgsql.h
-.endif
-.endif
-.if ${PORT_OPTIONS:MORACLE}
-.if defined(WITH_ORACLE_SERVICE)
-	${REINPLACE_CMD} -E -e "s/(#define ORACLE_SERVICE.*)jimmy(.*)/\1${WITH_ORACLE_SERVICE}\2/" ${WRKSRC}/voracle.h
-.endif
-.if defined(WITH_ORACLE_USER)
-	${REINPLACE_CMD} -E -e "s/(#define ORACLE_USER.*)system(.*)/\1${WITH_ORACLE_USER}\2/" ${WRKSRC}/voracle.h
-.endif
-.if defined(WITH_ORACLE_PASSWD)
-	${REINPLACE_CMD} -E -e "s/(#define ORACLE_PASSWD.*)manager(.*)/\1${WITH_ORACLE_PASSWD}\2/" ${WRKSRC}/voracle.h
-.endif
-.if defined(WITH_ORACLE_HOME)
-	${REINPLACE_CMD} -E -e "s@(#define ORACLE_HOME.*)/export/home/oracle(.*)@\1${WITH_ORACLE_HOME}\2@" ${WRKSRC}/voracle.h
-.endif
-.if defined(WITH_ORACLE_DB)
-	${REINPLACE_CMD} -E -e "s/(#define ORACLE_DATABASE.*)orcl1(.*)/\1${WITH_ORACLE_DB}\2/" ${WRKSRC}/voracle.h
-.endif
-	cd ${WRKSRC} && ${WITH_ORACLE_PROC} voracle.pc
-.endif
-.if ${PORT_OPTIONS:MSYBASE}
-.if defined(WITH_SYBASE_SERVER)
-	${REINPLACE_CMD} -E -e "s/(#define SYBASE_SERVER.*)\"\"(.*)/\1\"${WITH_SYBASE_SERVER}\"\2/" ${WRKSRC}/vsybase.h
-.endif
-.if defined(WITH_SYBASE_USER)
-	${REINPLACE_CMD} -E -e "s/(#define SYBASE_USER.*)sa(.*)/\1${WITH_SYBASE_USER}\2/" ${WRKSRC}/vsybase.h
-.endif
-.if defined(WITH_SYBASE_PASSWD)
-	${REINPLACE_CMD} -E -e "s/(#define SYBASE_PASSWD.*)\"\"(.*)/\1\"${WITH_SYBASE_PASSWD}\"\2/" ${WRKSRC}/vsybase.h
-.endif
-.if defined(WITH_SYBASE_APP)
-	${REINPLACE_CMD} -E -e "s@(#define SYBASE_APP.*)vpopmail(.*)@\1${WITH_SYBASE_APP}\2@" ${WRKSRC}/vsybase.h
-.endif
-.if defined(WITH_SYBASE_DB)
-	${REINPLACE_CMD} -E -e "s/(#define SYBASE_DATABASE.*)vpopmail(.*)/\1${WITH_SYBASE_DB}\2/" ${WRKSRC}/vsybase.h
-.endif
-.endif
 	${REINPLACE_CMD} -E -e "s@(#define PATH_IMAPLOGIN.*)VPOPMAILDIR.*@\1\"${WITH_COURIER_IMAPLOGIN}\"@" ${WRKSRC}/authvchkpw.c
 	${REINPLACE_CMD} -E -e "s@(#define PATH_AUTHVCHKPW.*)VPOPMAILDIR.*@\1\"${WITH_VPOPMAIL_AUTHVCHKPW}\"@" ${WRKSRC}/authvchkpw.c
 	${REINPLACE_CMD} -E -e "s@(#define PATH_IMAPD.*)VPOPMAILDIR.*@\1\"${WITH_COURIER_IMAPD}\"@" ${WRKSRC}/authvchkpw.c
 	${MKDIR} ${VCFGDIR}
 
 post-install:
+	${RM} ${STAGEDIR}/var/log/vpopmail/vdelivermail.log
+	${MKDIR} ${STAGEDIR}${PREFIX}/etc/newsyslog.conf.d
+	${INSTALL_DATA} ${FILESDIR}/newsyslog.conf \
+		${STAGEDIR}${PREFIX}/etc/newsyslog.conf.d/vpopmail.conf.sample
 	${MKDIR} ${STAGEDIR}${VPOPMAIL_DIR}/etc
 	if [ -e "${VCFGDIR}/tcp.smtp" ]; then \
 	        ${INSTALL_DATA} ${VCFGDIR}/tcp.smtp ${STAGEDIR}${VPOPMAIL_DIR}/etc/tcp.smtp-dist; \
@@ -371,9 +290,12 @@ post-install:
 	${MKDIR} ${STAGEDIR}${VPOPMAIL_DIR}/ldap
 	${INSTALL_DATA} ${LDAP_FILES} ${STAGEDIR}${VPOPMAIL_DIR}/ldap
 .endif
-.if ${PORT_OPTIONS:MMAILDROP}
-	${MKDIR} ${STAGEDIR}${VPOPMAIL_DIR}/maildrop
-	${INSTALL_DATA} ${MAILDROP_FILES} ${STAGEDIR}${VPOPMAIL_DIR}/maildrop
+.if ${PORT_OPTIONS:MPGSQL}
+	@${ECHO_CMD} "# POSTGRESQL CONNECTION SETTINGS FOR VPOPMAIL" > ${STAGEDIR}${VPOPMAIL_DIR}/etc/vpopmail.pgsql-dist
+	@${ECHO_CMD} "# Line format:" >> ${STAGEDIR}${VPOPMAIL_DIR}/etc/vpopmail.pgsql-dist
+	@${ECHO_CMD} "# host|port|user|password|database" >> ${STAGEDIR}${VPOPMAIL_DIR}/etc/vpopmail.pgsql-dist
+	@${ECHO_CMD} "# A host starting with a slash is the directory of the local socket." >> ${STAGEDIR}${VPOPMAIL_DIR}/etc/vpopmail.pgsql-dist
+	@${ECHO_CMD} "/tmp|5432|postgres||vpopmail" >> ${STAGEDIR}${VPOPMAIL_DIR}/etc/vpopmail.pgsql-dist
 .endif
 .if ${PORT_OPTIONS:MDOCS}
 	${INSTALL_DATA} ${DOCS:S,^,${WRKSRC}/doc/,} ${STAGEDIR}${VPOPMAIL_DIR}/doc/

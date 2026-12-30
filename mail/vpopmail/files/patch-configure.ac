@@ -1,0 +1,176 @@
+--- configure.ac.orig	2026-11-28 20:59:02 UTC
++++ configure.ac
+@@ -461,75 +461,6 @@ AC_MSG_RESULT(yes)
+ 
+ AC_MSG_RESULT(yes)
+ 
+-AC_MSG_CHECKING(whether password file entry for the vpopmail user exists)
+-AC_RUN_IFELSE([AC_LANG_SOURCE([[
+-  #include <unistd.h>
+-  #include <string.h>
+-  #include <unistd.h>
+-  #include <string.h>
+-  #include <stdio.h>
+-  #include <pwd.h>
+-  #include <stdlib.h>
+-
+-  int main() {
+-    struct passwd *pw;
+-    char tmpbuf[100];
+-    FILE *f;
+-
+-        unlink("vpopmail.dir");
+-        unlink("vpopmail.uid");
+-        unlink("vpopmail.gid");
+-
+-        if ( (f=fopen("vpopusername","r+"))==NULL) {
+-                printf("No vpopmail user found.\n");
+-                printf("Please add the vchkpw group and\n");
+-                printf("vpopmail user. Then run configure again\n");
+-                return(-1);
+-        }
+-
+-        fgets(tmpbuf,100,f);
+-        fclose(f);
+-        tmpbuf[strlen(tmpbuf)-1] = 0;
+-
+-        if (( pw=getpwnam(tmpbuf)) != 0 ) {
+-                f=fopen("vpopmail.dir","a+");
+-                fprintf(f,"%s\n", pw->pw_dir);
+-                fclose(f);
+-
+-                f=fopen("vpopmail.uid", "a+");
+-                fprintf(f,"%d\n", pw->pw_uid);
+-                fclose(f);
+-
+-                f=fopen("vpopmail.gid", "a+");
+-                fprintf(f,"%d\n", pw->pw_gid);
+-                fclose(f);
+-        } else {
+-                printf("No vpopmail user found.\n");
+-                printf("Please add the vchkpw group and\n");
+-                printf("vpopmail user. Then run configure again\n");
+-                return(-1);
+-        }
+-        return(0);
+-  }
+-  ]])],[AC_MSG_RESULT(yes)],[AC_MSG_RESULT(no)
+-    AC_MSG_ERROR(Could not compile and run even a trivial ANSI C program - check CC.)],[AC_MSG_ERROR(Could not compile and run even a trivial ANSI C program - check CC.)
+-])
+-
+-if test ! -f vpopmail.uid
+-then
+-        AC_MSG_ERROR(No vpopmail user.)
+-fi
+-
+-if test ! -f vpopmail.gid
+-then
+-        AC_MSG_ERROR(No vpopmail group.)
+-fi
+-
+-if test ! -f vpopmail.dir
+-then
+-        AC_MSG_ERROR(No vpopmail home directory)
+-fi
+-
+ vpopmaildir=`cat vpopmail.dir`
+ AC_SUBST(vpopmaildir)
+ AC_DEFINE_UNQUOTED(VPOPMAILDIR,"$vpopmaildir","")
+@@ -546,25 +477,6 @@ rm -f vpopusername
+ 
+ #----------------------------------------------------------------------
+ 
+-if test ! -d $vpopmaildir/etc
+-then
+-  if test ! -d $vpopmaildir
+-  then
+-    AC_MSG_WARN( creating $vpopmaildir )
+-    mkdir -p $vpopmaildir
+-    chown $vpopmailuid $vpopmaildir
+-    chgrp $vpopmailgid $vpopmaildir
+-    chmod 755 $vpopmaildir
+-  fi
+-  AC_MSG_WARN( making a vpopmail etc directory )
+-  mkdir $vpopmaildir/etc
+-  chown $vpopmailuid "$vpopmaildir"/etc
+-  chgrp $vpopmailgid "$vpopmaildir"/etc
+-  chmod 755 "$vpopmaildir"/etc
+-fi
+-
+-#----------------------------------------------------------------------
+-
+ AC_MSG_CHECKING(whether roaming-users has been enabled)
+ AC_ARG_ENABLE(roaming-users,
+     [  --enable-roaming-users     Enable POP-before-SMTP functionality.],
+@@ -626,23 +538,9 @@ case $POPRELAY in
+     AC_ARG_ENABLE(tcpserver_file,
+         [  --enable-tcpserver-file=PATH   File where tcpserver -x relay information is stored [/home/vpopmail/etc/tcp.smtp].],
+         tcpserver_file="$enableval",
+-        [
+-            if test "$tcpserver_file" = ""
+-            then
+-                AC_MSG_WARN([Unable to find your tcpserver relay file.])
+-                AC_MSG_WARN([Creating tcp.smtp in "$vpopmaildir"/etc/tcp.smtp.])
+-
+-                echo "127.:allow,RELAYCLIENT=\"\"" > "$vpopmaildir"/etc/tcp.smtp
+-                tcpserver_file="$vpopmaildir"/etc/tcp.smtp
+-            fi
+-        ]
+     )
++    echo "127.:allow,RELAYCLIENT=\"\"" > ${VCFGDIR}/tcp.smtp
+ 
+-    if test ! -f "$tcpserver_file"
+-    then
+-        AC_MSG_ERROR([Unable to find your tcp.smtp file, specify --enable-tcpserver-path=/full/path/to/tcp.smtp])
+-    fi
+-
+     AC_MSG_RESULT(yes)
+     AC_DEFINE_UNQUOTED(TCP_FILE,"$tcpserver_file","")
+ 
+@@ -1121,7 +1019,7 @@ case $ENABLE_SPAM_JUNKFOLDER in
+   1*|y*|Y*)
+       AC_MSG_RESULT(yes)
+       ENABLE_SPAM_JUNKFOLDER=1
+-      AC_DEFINE_UNQUOTED(ENABLE_SPAM_JUNKFOLDER,$ENABLE_SPAM_JUNKFOLDER,"")
++      AC_DEFINE_UNQUOTED(SPAM_JUNKFOLDER,$ENABLE_SPAM_JUNKFOLDER,"")
+       ;;
+   *)
+       AC_MSG_RESULT(no)
+@@ -1143,7 +1041,7 @@ if test "${enable_spam_threshold+set}" = set; then
+       AC_MSG_RESULT(yes)
+       enableval="$enable_spam_threshold"
+       ENABLE_SPAM_THRESHOLD=$enableval
+-      AC_DEFINE_UNQUOTED(ENABLE_SPAM_THRESHOLD,$ENABLE_SPAM_THRESHOLD,"")
++      AC_DEFINE_UNQUOTED(SPAM_THRESHOLD,$ENABLE_SPAM_THRESHOLD,"")
+ else
+       ENABLE_SPAM_THRESHOLD=0
+       AC_MSG_RESULT(no)
+@@ -1401,7 +1299,7 @@ case $AUTH_MODULE in
+       *)               mysql_lib="$ac_cv_search_mysql_real_connect" ;;
+     esac
+ 
+-    auth_libs="-Xlinker -R -Xlinker $libdir -L$libdir $extralibflags $mysql_lib -lz -lm $loglib"
++    auth_libs="-L$libdir $extralibflags $mysql_lib -lz -lm $loglib"
+     AC_SUBST(auth_libs)
+     ;;
+     
+@@ -1466,7 +1364,7 @@ case $AUTH_MODULE in
+     rm -rf vauth.c
+     ln -sf vldap.c vauth.c
+     AC_DEFINE_UNQUOTED(USE_LDAP,$USE_LDAP,"")
+-    auth_libs="-L/usr/local/lib -lldap -llber -lresolv $loglib"
++    auth_libs="-L/usr/local/lib -lldap -llber $loglib"
+     AC_SUBST(auth_libs)
+     auth_inc="-I/usr/local/include"
+     AC_SUBST(auth_inc)
+@@ -2331,8 +2229,8 @@ fi
+     echo "    spam threshold = OFF --disable-spam-threshold (default)"
+ fi
+ 
+-echo "${CC} -O2" > cdb/conf-cc
+-echo "${CC} -s" > cdb/conf-ld
++echo "${CC} ${CFLAGS}" > cdb/conf-cc
++echo "${CC} ${STRIP}" > cdb/conf-ld
+ 
+ echo ""
+ echo ""
