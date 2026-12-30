@@ -17,6 +17,7 @@ WWW=		https://www.squeak.org/
 LICENSE=	APACHE20 MIT
 LICENSE_COMB=	multi
 
+BROKEN=			Fails to build with CMake 4
 ONLY_FOR_ARCHS=		aarch64 amd64 i386 powerpc powerpc64 powerpc64le powerpcspe
 
 BUILD_DEPENDS=	cmake:devel/cmake-core \
