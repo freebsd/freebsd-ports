@@ -1,12 +1,15 @@
 PORTNAME=	sqlite
 PORTVERSION=	2.8.17
-PORTREVISION=	6
+PORTREVISION=	7
 CATEGORIES=	databases
 MASTER_SITES=	http://www.sqlite.org/
 
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	SQL database engine in a C library
 WWW=		https://www.sqlite.org/
+
+DEPRECATED=	Dead upstream since 2005, use databases/sqlite3 instead
+EXPIRATION_DATE=	2027-03-31
 
 GNU_CONFIGURE=	yes
 USES=		cpe gmake libtool pkgconfig readline
