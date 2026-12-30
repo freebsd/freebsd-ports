@@ -8066,7 +8066,7 @@ This issue has been patched in version 2.25.2.</p>
     <topic>mod_http2 -- Multiple vulnerabilities</topic>
     <affects>
       <package>
-	<name>mod_http2</name>
+	<name>ap24-mod_http2</name>
 	<range><lt>2.0.33</lt></range>
       </package>
     </affects>
