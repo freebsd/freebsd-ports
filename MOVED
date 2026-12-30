@@ -6029,3 +6029,4 @@ math/py-numpy1|math/py-numpy|2026-12-29|Unsupported upstream and outdated, no co
 www/faup||2026-12-30|Has expired: No users in Ports
 devel/py-versiontools||2026-12-30|Has expired: No releases since 2012, imports distutils (removed in Python 3.12)
 textproc/redisearch24|textproc/redisearch26|2026-12-31|Upstream EOLed version
+www/minio||2026-12-31|Upstream unmaintained

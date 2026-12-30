@@ -434,7 +434,6 @@
     SUBDIR += mimetex
     SUBDIR += mini_httpd
     SUBDIR += miniflux
-    SUBDIR += minio
     SUBDIR += minio-client
     SUBDIR += miniserve
     SUBDIR += mirrorselect
