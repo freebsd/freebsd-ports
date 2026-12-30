@@ -57,6 +57,8 @@ DOCS_USE=		TEX=base:build,dvipsk:build,pdftex:build
 DOCS_ALL_TARGET=	docs
 DOCS_BUILD_DEPENDS=	dot:graphics/graphviz
 DOCS_CMAKE_BOOL=	build_doc
+# Parallel jobs break when the DOCS option is on
+DOCS_VARS=             MAKE_JOBS_UNSAFE=yes
 
 GRAPHVIZ_RUN_DEPENDS=	dot:graphics/graphviz
 
