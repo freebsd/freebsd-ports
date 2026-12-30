@@ -5615,7 +5615,7 @@ evidence of exploitation in the wild.</p>
 	<blockquote cite="https://github.com/freeDiameter/freeDiameter/releases/tag/2.0.0">
 	  <ul>
 	    <li>Grouped AVP parsing now limits nesting depth to prevent
-	      stack exhaustion.</li>
+	      stack exhaustion (CVE-2026-154164).</li>
 	    <li>Fix SQL injection and a heap overflow in DiamEAP user
 	      lookup, and a SIP-AOR authorization bypass in app_sip.</li>
 	    <li>Fix buffer overflows and malformed input handling in the
@@ -5629,11 +5629,13 @@ evidence of exploitation in the wild.</p>
 	</body>
     </description>
     <references>
+      <cvename>CVE-2026-154164</cvename>
       <url>https://github.com/freeDiameter/freeDiameter/releases/tag/2.0.0</url>
     </references>
     <dates>
       <discovery>2026-12-01</discovery>
       <entry>2026-12-07</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
