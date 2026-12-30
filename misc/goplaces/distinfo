@@ -1,5 +1,5 @@
-TIMESTAMP = 1797998730
-SHA256 (go/misc_goplaces/goplaces-v0.5.3/v0.5.3.mod) = 5b60eb038957f42303095fb3c7b74222f5c757c7d5880945f6d2a579c870656d
-SIZE (go/misc_goplaces/goplaces-v0.5.3/v0.5.3.mod) = 111
-SHA256 (go/misc_goplaces/goplaces-v0.5.3/v0.5.3.zip) = 3e819e6d609098a2ec269b1d4bd0bd9343ee55b374b0c44c1c859a04221ce020
-SIZE (go/misc_goplaces/goplaces-v0.5.3/v0.5.3.zip) = 241398
+TIMESTAMP = 1798656672
+SHA256 (go/misc_goplaces/goplaces-v0.5.4/v0.5.4.mod) = 5b60eb038957f42303095fb3c7b74222f5c757c7d5880945f6d2a579c870656d
+SIZE (go/misc_goplaces/goplaces-v0.5.4/v0.5.4.mod) = 111
+SHA256 (go/misc_goplaces/goplaces-v0.5.4/v0.5.4.zip) = 4aa589a6ac8fe7f3f530dd9f5059e3cb73c77d713952b7a499929b48d055076c
+SIZE (go/misc_goplaces/goplaces-v0.5.4/v0.5.4.zip) = 242733
