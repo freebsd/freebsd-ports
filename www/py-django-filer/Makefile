@@ -1,5 +1,5 @@
 PORTNAME=	django-filer
-DISTVERSION=	3.6.0
+DISTVERSION=	3.7.0
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -9,7 +9,7 @@ MAINTAINER=	kai@FreeBSD.org
 COMMENT=	File and Image Management Application for django
 WWW=		https://github.com/django-cms/django-filer
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS} \
@@ -17,7 +17,7 @@ BUILD_DEPENDS=	${PY_SETUPTOOLS} \
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}django52>=3.2:www/py-django52@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}django-easy-thumbnails>0:graphics/py-django-easy-thumbnails@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}django-polymorphic<5:www/py-django-polymorphic@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}py_svg_hush>0:graphics/py-py_svg_hush@${PY_FLAVOR}
+		${PYTHON_PKGNAMEPREFIX}py_svg_hush>=0.2.0:graphics/py-py_svg_hush@${PY_FLAVOR}
 
 USES=		python
 USE_PYTHON=	autoplist pep517
