@@ -1,3 +1,32 @@
+  <vuln vid="03544ebc-fea6-474c-b705-57d208a5a35c">
+    <topic>vim -- arbitrary command execution</topic>
+    <affects>
+      <package>
+	<name>vim</name>
+	<name>vim-tiny</name>
+	<range><lt>9.2.1608</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CVE-2026-160591: Vim is an open source, command line text editor.
+	  Prior to 9.2.1608, a key code (t_xx or a &lt;key&gt; name) can be set
+	  from a modeline or in the sandbox, even with 'modelinestrict', so a
+	  crafted file can turn the responses the terminal sends by itself
+	  into key presses and execute commands when the file is opened.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-160591</cvename>
+      <url>https://nvd.nist.gov/vuln/detail/CVE-2026-160591</url>
+      <url>https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh</url>
+    </references>
+    <dates>
+      <discovery>2026-12-27</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="2dc0d9c1-fbbd-11f1-b82b-372ed34b7ed8">
     <topic>Drupal 10 and 11 -- multiple vulnerabilities</topic>
     <affects>
