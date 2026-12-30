@@ -1,6 +1,5 @@
 PORTNAME=	opencoarrays
-DISTVERSION=	2.10.1
-PORTREVISION=	2
+DISTVERSION=	2.11.0
 CATEGORIES=	lang parallel
 
 MAINTAINER=	miguel@gocobachi.dev
