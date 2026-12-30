@@ -1,5 +1,6 @@
 PORTNAME=	drupal7
 DISTVERSION=	7.103
+PORTREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	http://ftp.drupal.org/files/projects/
 DISTNAME=	drupal-${PORTVERSION}
@@ -11,6 +12,9 @@ WWW=		https://www.drupal.org/
 
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
+
+DEPRECATED=	End-of-Life upstream since 2025-01-05, use www/drupal11 instead
+EXPIRATION_DATE=2027-01-31
 
 USES=		cpe drupal:7 php:web shebangfix
 USE_PHP=	dom filter gd mbstring pdo session simplexml xml
