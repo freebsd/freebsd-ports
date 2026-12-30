@@ -157,7 +157,6 @@
     SUBDIR += dojo
     SUBDIR += dokuwiki
     SUBDIR += dolibarr
-    SUBDIR += dolibarr20
     SUBDIR += dolibarr21
     SUBDIR += dolibarr22
     SUBDIR += dolibarr23

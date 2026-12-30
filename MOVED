@@ -6040,3 +6040,4 @@ devel/zapcc||2026-12-31|Abandoned upstream, based on an outdated LLVM 5 snapshot
 devel/phabricator|devel/phorgeit-phorge|2026-12-31|Discontinued, use devel/phorgeit-phorge instead
 www/webtrees21|www/webtrees22|2026-12-31|Has expired: Uses obsolete PHP version; use www/webtrees22 instead
 www/dolibarr19|www/dolibarr20|2026-12-31|Has expired: php82 is the recommended max version for run it
+www/dolibarr20|www/dolibarr21|2026-12-31|Has expired: php82 is the recommended max version for run it
