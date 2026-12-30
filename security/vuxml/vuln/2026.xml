@@ -10,11 +10,11 @@
 	<range><lt>3.0.25</lt></range>
       </package>
       <package>
-	<name>openss40</name>
+	<name>openssl40</name>
 	<range><lt>4.0.5</lt></range>
       </package>
       <package>
-	<name>openss41</name>
+	<name>openssl41</name>
 	<range><lt>4.1.2</lt></range>
       </package>
     </affects>
@@ -2132,11 +2132,11 @@
 	<range><lt>3.0.25</lt></range>
       </package>
       <package>
-	<name>openss40</name>
+	<name>openssl40</name>
 	<range><lt>4.0.5</lt></range>
       </package>
       <package>
-	<name>openss41</name>
+	<name>openssl41</name>
 	<range><lt>4.1.2</lt></range>
       </package>
     </affects>
@@ -8700,7 +8700,7 @@ evidence of exploitation in the wild.</p>
     <topic>mod_perl -- Multiple vulnerabilities</topic>
     <affects>
       <package>
-	<name>ap24-mod_perl</name>
+	<name>ap24-mod_perl2</name>
 	<range><lt>2.0.14,3</lt></range>
       </package>
     </affects>
