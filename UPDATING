@@ -5,6 +5,26 @@ they are unavoidable.
 You should get into the habit of checking this file for changes each time
 you update your ports collection, before attempting any port upgrades.
 
+20261230:
+  AFFECTS: users of mail/vpopmail and mail/qmailadmin
+  AUTHOR: joneum@FreeBSD.org
+
+  vpopmail 5.7.2 stores passwords as SHA-512 by default.  With MySQL or
+  PostgreSQL, widen the password column before you upgrade, otherwise
+  users may no longer be able to log in:
+
+    MySQL:       ALTER TABLE vpopmail MODIFY pw_passwd VARCHAR(128);
+    PostgreSQL:  ALTER TABLE vpopmail
+                   ALTER COLUMN pw_passwd TYPE varchar(128);
+
+  PostgreSQL connection settings are now read from
+  /usr/local/vpopmail/etc/vpopmail.pgsql.
+
+  qmailadmin 1.3.0 requires HTTPS.
+
+  For further database changes see
+  /usr/local/vpopmail/doc/UPGRADE.md.
+
 20261228:
   AFFECTS: users of security/openssh-portable
   AUTHOR: bdrewery@FreeBSD.org
