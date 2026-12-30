@@ -1,5 +1,5 @@
 PORTNAME=	libnspsl
-DISTVERSION=	0.1.7
+DISTVERSION=	0.1.8
 CATEGORIES=	dns
 MASTER_SITES=	https://download.netsurf-browser.org/libs/releases/
 DISTNAME=	${PORTNAME}-${DISTVERSION}-src
