@@ -3,12 +3,14 @@
 %%SITE_PERL%%/Mojo/Pg/Migrations.pm
 %%SITE_PERL%%/Mojo/Pg/PubSub.pm
 %%SITE_PERL%%/Mojo/Pg/Results.pm
+%%SITE_PERL%%/Mojo/Pg/Subscription.pm
 %%SITE_PERL%%/Mojo/Pg/Transaction.pm
 %%PERL5_MAN3%%/Mojo::Pg.3.gz
 %%PERL5_MAN3%%/Mojo::Pg::Database.3.gz
 %%PERL5_MAN3%%/Mojo::Pg::Migrations.3.gz
 %%PERL5_MAN3%%/Mojo::Pg::PubSub.3.gz
 %%PERL5_MAN3%%/Mojo::Pg::Results.3.gz
+%%PERL5_MAN3%%/Mojo::Pg::Subscription.3.gz
 %%PERL5_MAN3%%/Mojo::Pg::Transaction.3.gz
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/blog/blog.conf
 %%PORTEXAMPLES%%%%EXAMPLESDIR%%/blog/lib/Blog.pm
