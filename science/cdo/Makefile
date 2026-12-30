@@ -1,5 +1,6 @@
 PORTNAME=	cdo
 DISTVERSION=	2.6.6_1
+PORTREVISION=	1
 CATEGORIES=	science
 MASTER_SITES=	https://code.mpimet.mpg.de/attachments/download/30254/ \
 		LOCAL/sunpoet

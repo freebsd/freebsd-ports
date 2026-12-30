@@ -1,7 +1,7 @@
 PORTNAME=	eccodes
 PORTVERSION=	2.50.1
 DISTVERSIONSUFFIX=	-Source
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	science
 MASTER_SITES=	https://confluence.ecmwf.int/download/attachments/45757960/ \
 		LOCAL/sunpoet

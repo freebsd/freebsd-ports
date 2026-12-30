@@ -1,5 +1,6 @@
 PORTNAME=	cgribex
 PORTVERSION=	2.3.1
+PORTREVISION=	1
 CATEGORIES=	science
 MASTER_SITES=	https://code.mpimet.mpg.de/attachments/download/30191/ \
 		LOCAL/sunpoet

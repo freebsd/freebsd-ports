@@ -1,6 +1,5 @@
 PORTNAME=	jasper
-PORTVERSION=	4.2.9
-PORTREVISION=	1
+PORTVERSION=	4.3.0
 CATEGORIES=	graphics
 MASTER_SITES=	https://github.com/jasper-software/jasper/releases/download/version-${PORTVERSION}/
 
