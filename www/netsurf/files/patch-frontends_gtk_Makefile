@@ -1,6 +1,6 @@
---- frontends/gtk/Makefile.orig	2026-10-23 14:23:45 UTC
+--- frontends/gtk/Makefile.orig	2026-12-28 20:48:09 UTC
 +++ frontends/gtk/Makefile
-@@ -185,7 +185,7 @@ GTK_RESOURCES_LIST := \
+@@ -191,7 +191,7 @@ GTK_RESOURCES_LIST := \
  # ----------------------------------------------------------------------------
  
  GTK_RESOURCES_LIST := \

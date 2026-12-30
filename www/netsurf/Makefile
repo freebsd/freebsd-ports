@@ -1,6 +1,5 @@
 PORTNAME=	netsurf
-PORTVERSION=	3.11
-PORTREVISION=	4
+PORTVERSION=	3.13
 CATEGORIES=	www
 MASTER_SITES=	http://download.netsurf-browser.org/netsurf/releases/source/
 DISTNAME=	${PORTNAME}-${PORTVERSION}-src

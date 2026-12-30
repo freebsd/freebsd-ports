@@ -1,6 +1,6 @@
---- frontends/gtk/preferences.c.orig	2021-04-01 17:51:28 UTC
+--- frontends/gtk/preferences.c.orig	2026-12-28 20:48:09 UTC
 +++ frontends/gtk/preferences.c
-@@ -962,11 +962,26 @@ GtkWidget* nsgtk_preferences(struct browser_window *bw
+@@ -975,11 +975,26 @@ GtkWidget* nsgtk_preferences(struct browser_window *bw
  		return GTK_WIDGET(priv->dialog);
  	}
  
