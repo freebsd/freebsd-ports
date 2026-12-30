@@ -6031,3 +6031,4 @@ devel/py-versiontools||2026-12-30|Has expired: No releases since 2012, imports d
 textproc/redisearch24|textproc/redisearch26|2026-12-31|Upstream EOLed version
 www/minio||2026-12-31|Upstream unmaintained
 filesystems/moosefs-cgi|filesystems/moosefs-gui|2026-12-31|Renamed to moosefs-gui
+www/p5-Amon2-Plugin-LogDispatch||2026-12-31|Depends on expiring www/p5-Amon2
