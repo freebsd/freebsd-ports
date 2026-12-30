@@ -1,6 +1,5 @@
 PORTNAME=	torcs
-DISTVERSION=	1.3.10
-PORTREVISION=	1
+DISTVERSION=	1.3.11
 CATEGORIES=	games
 MASTER_SITES=	SF/${PORTNAME}/all-in-one/${DISTVERSION}
 
@@ -16,12 +15,13 @@ LIB_DEPENDS=	libpng.so:graphics/png \
 		libvorbis.so:audio/libvorbis
 RUN_DEPENDS=	bash:shells/bash
 
-USES=		compiler:c++11-lang cpe gl gmake localbase:ldflags \
-		openal:al,alut shebangfix tar:bzip2 xorg
+USES=		compiler:c++17-lang cpe gl gmake localbase:ldflags \
+		openal:al shebangfix sdl tar:bzip2 xorg
 CPE_VENDOR=	bernhard_wymann
-USE_CXXSTD=	c++11
+USE_CXXSTD=	c++17
 USE_GL=		gl glu glut
 USE_LDCONFIG=	yes
+USE_SDL=	sdl3
 USE_XORG=	ice sm x11 xext xi xmu xrandr xrender xt xxf86vm
 
 SHEBANG_FILES=	src/tools/accc/accc.in src/tools/nfsperf/nfsperf.in \
@@ -74,8 +74,12 @@ post-patch:
 		${WRKSRC}/torcs.desktop
 
 do-install-DOCS-on:
-	(cd ${WRKSRC}/doc/userman && \
-		${COPYTREE_SHARE} "how_to_drive.html images" ${STAGEDIR}${DOCSDIR})
+	${INSTALL_MAN} ${WRKSRC}/doc/man/accc.6 ${STAGEDIR}${PREFIX}/share/man/man6
+	${INSTALL_MAN} ${WRKSRC}/doc/man/nfs2ac.6 ${STAGEDIR}${PREFIX}/share/man/man6
+	${INSTALL_MAN} ${WRKSRC}/doc/man/nfsperf.6 ${STAGEDIR}${PREFIX}/share/man/man6
+	${INSTALL_MAN} ${WRKSRC}/doc/man/texmapper.6 ${STAGEDIR}${PREFIX}/share/man/man6
+	${INSTALL_MAN} ${WRKSRC}/doc/man/torcs.6 ${STAGEDIR}${PREFIX}/share/man/man6
+	${INSTALL_MAN} ${WRKSRC}/doc/man/trackgen.6 ${STAGEDIR}${PREFIX}/share/man/man6
 
 post-install:
 	${STRIP_CMD} ${STRIPFILES:S|^|${STAGEDIR}${PREFIX}/lib/torcs/|}

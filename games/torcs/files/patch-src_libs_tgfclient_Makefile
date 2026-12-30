@@ -5,9 +5,9 @@ ld: error: export/lib/libtgfclient.so: undefined reference to hid_get_report_des
 ld: error: export/lib/libtgfclient.so: undefined reference to hid_report_size
 ld: error: export/lib/libtgfclient.so: undefined reference to hid_start_parse
 
---- src/libs/tgfclient/Makefile.orig	2012-01-02 16:39:05 UTC
+--- src/libs/tgfclient/Makefile.orig	2026-12-24 13:36:06 UTC
 +++ src/libs/tgfclient/Makefile
-@@ -51,7 +51,7 @@ CONFIGCREATEDIRS = config
+@@ -52,7 +52,7 @@ CONFIG    = screen.xml
  
  CONFIG    = screen.xml
  
