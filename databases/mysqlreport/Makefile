@@ -1,6 +1,6 @@
 PORTNAME=	mysqlreport
 PORTVERSION=	3.5
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	databases
 
 MAINTAINER=	ports@FreeBSD.org
@@ -9,6 +9,9 @@ WWW=		https://hackmysql.com/mysqlreport
 
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/COPYING
+
+DEPRECATED=	Deprecated and unsupported upstream, use databases/percona-toolkit instead
+EXPIRATION_DATE=2027-01-31
 
 RUN_DEPENDS=	${DBD_MYSQL} \
 		p5-DBI>=0:databases/p5-DBI \
