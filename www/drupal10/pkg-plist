@@ -2684,6 +2684,7 @@
 %%WWWDIR%%/core/includes/common.inc
 %%WWWDIR%%/core/includes/errors.inc
 %%WWWDIR%%/core/includes/form.inc
+%%WWWDIR%%/core/includes/guzzle_file_cookie_jar_shim.php
 %%WWWDIR%%/core/includes/install.core.inc
 %%WWWDIR%%/core/includes/install.inc
 %%WWWDIR%%/core/includes/module.inc
@@ -5445,6 +5446,7 @@
 %%WWWDIR%%/core/modules/block/tests/modules/block_test/src/Plugin/Block/TestMultipleFormsBlock.php
 %%WWWDIR%%/core/modules/block/tests/modules/block_test/src/Plugin/Block/TestSettingsValidationBlock.php
 %%WWWDIR%%/core/modules/block/tests/modules/block_test/src/Plugin/Block/TestXSSTitleBlock.php
+%%WWWDIR%%/core/modules/block/tests/modules/block_test/src/Plugin/Block/TestXssBlock.php
 %%WWWDIR%%/core/modules/block/tests/modules/block_test/src/Plugin/Condition/BaloneySpam.php
 %%WWWDIR%%/core/modules/block/tests/modules/block_test/src/Plugin/Condition/MissingSchema.php
 %%WWWDIR%%/core/modules/block/tests/modules/block_test/src/PluginForm/EmptyBlockForm.php
@@ -10918,6 +10920,7 @@
 %%WWWDIR%%/core/modules/pgsql/tests/src/Kernel/pgsql/SyntaxTest.php
 %%WWWDIR%%/core/modules/pgsql/tests/src/Kernel/pgsql/TemporaryQueryTest.php
 %%WWWDIR%%/core/modules/pgsql/tests/src/Kernel/pgsql/TransactionTest.php
+%%WWWDIR%%/core/modules/pgsql/tests/src/Unit/EntityQuery/ConditionTest.php
 %%WWWDIR%%/core/modules/pgsql/tests/src/Unit/SchemaTest.php
 %%WWWDIR%%/core/modules/phpass/phpass.info.yml
 %%WWWDIR%%/core/modules/phpass/phpass.module
@@ -16826,6 +16829,7 @@
 %%WWWDIR%%/core/tests/Drupal/KernelTests/Core/Archiver/ArchiverTestBase.php
 %%WWWDIR%%/core/tests/Drupal/KernelTests/Core/Archiver/TarTest.php
 %%WWWDIR%%/core/tests/Drupal/KernelTests/Core/Archiver/ZipTest.php
+%%WWWDIR%%/core/tests/Drupal/KernelTests/Core/Asset/AssetControllerTest.php
 %%WWWDIR%%/core/tests/Drupal/KernelTests/Core/Asset/AssetQueryStringTest.php
 %%WWWDIR%%/core/tests/Drupal/KernelTests/Core/Asset/AttachedAssetsTest.php
 %%WWWDIR%%/core/tests/Drupal/KernelTests/Core/Asset/DeprecatedAssetsTest.php
@@ -17362,6 +17366,7 @@
 %%WWWDIR%%/core/tests/Drupal/Tests/Component/Annotation/PluginTest.php
 %%WWWDIR%%/core/tests/Drupal/Tests/Component/Assertion/InspectorTest.php
 %%WWWDIR%%/core/tests/Drupal/Tests/Component/ClassFinder/ClassFinderTest.php
+%%WWWDIR%%/core/tests/Drupal/Tests/Component/Cookie/FileCookieJarShimTest.php
 %%WWWDIR%%/core/tests/Drupal/Tests/Component/Datetime/DateTimePlusTest.php
 %%WWWDIR%%/core/tests/Drupal/Tests/Component/Datetime/TimeTest.php
 %%WWWDIR%%/core/tests/Drupal/Tests/Component/Datetime/TimeWithNoRequestTest.php
@@ -19703,9 +19708,11 @@
 %%WWWDIR%%/vendor/composer/include_paths.php
 %%WWWDIR%%/vendor/composer/installed.json
 %%WWWDIR%%/vendor/composer/installed.php
+%%WWWDIR%%/vendor/composer/installers/.github/dependabot.yml
 %%WWWDIR%%/vendor/composer/installers/.github/workflows/continuous-integration.yml
 %%WWWDIR%%/vendor/composer/installers/.github/workflows/lint.yml
 %%WWWDIR%%/vendor/composer/installers/.github/workflows/phpstan.yml
+%%WWWDIR%%/vendor/composer/installers/.github/workflows/zizmor.yml
 %%WWWDIR%%/vendor/composer/installers/LICENSE
 %%WWWDIR%%/vendor/composer/installers/composer.json
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/AglInstaller.php
@@ -19713,6 +19720,7 @@
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/AnnotateCmsInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/AsgardInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/AttogramInstaller.php
+%%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/BackdropInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/BaseInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/BitrixInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/BonefishInstaller.php
@@ -19783,8 +19791,6 @@
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/PxcmsInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/RadPHPInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/ReIndexInstaller.php
-%%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/Redaxo5Installer.php
-%%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/RedaxoInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/RoundcubeInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/SMFInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/ShopwareInstaller.php
@@ -20036,6 +20042,7 @@
 %%WWWDIR%%/vendor/guzzlehttp/promises/src/PromisorInterface.php
 %%WWWDIR%%/vendor/guzzlehttp/promises/src/RejectedPromise.php
 %%WWWDIR%%/vendor/guzzlehttp/promises/src/RejectionException.php
+%%WWWDIR%%/vendor/guzzlehttp/promises/src/State.php
 %%WWWDIR%%/vendor/guzzlehttp/promises/src/TaskQueue.php
 %%WWWDIR%%/vendor/guzzlehttp/promises/src/TaskQueueInterface.php
 %%WWWDIR%%/vendor/guzzlehttp/promises/src/Utils.php
@@ -20080,6 +20087,7 @@
 %%WWWDIR%%/vendor/masterminds/html5/LICENSE.txt
 %%WWWDIR%%/vendor/masterminds/html5/README.md
 %%WWWDIR%%/vendor/masterminds/html5/RELEASE.md
+%%WWWDIR%%/vendor/masterminds/html5/SECURITY.md
 %%WWWDIR%%/vendor/masterminds/html5/UPGRADING.md
 %%WWWDIR%%/vendor/masterminds/html5/composer.json
 %%WWWDIR%%/vendor/masterminds/html5/src/HTML5.php
@@ -20099,7 +20107,6 @@
 %%WWWDIR%%/vendor/masterminds/html5/src/HTML5/Parser/Tokenizer.php
 %%WWWDIR%%/vendor/masterminds/html5/src/HTML5/Parser/TreeBuildingRules.php
 %%WWWDIR%%/vendor/masterminds/html5/src/HTML5/Parser/UTF8Utils.php
-%%WWWDIR%%/vendor/masterminds/html5/src/HTML5/Serializer/HTML5Entities.php
 %%WWWDIR%%/vendor/masterminds/html5/src/HTML5/Serializer/OutputRules.php
 %%WWWDIR%%/vendor/masterminds/html5/src/HTML5/Serializer/README.md
 %%WWWDIR%%/vendor/masterminds/html5/src/HTML5/Serializer/RulesInterface.php
@@ -20748,6 +20755,7 @@
 %%WWWDIR%%/vendor/symfony/event-dispatcher-contracts/Event.php
 %%WWWDIR%%/vendor/symfony/event-dispatcher-contracts/EventDispatcherInterface.php
 %%WWWDIR%%/vendor/symfony/event-dispatcher-contracts/LICENSE
+%%WWWDIR%%/vendor/symfony/event-dispatcher-contracts/ListenerIntrospectionInterface.php
 %%WWWDIR%%/vendor/symfony/event-dispatcher-contracts/README.md
 %%WWWDIR%%/vendor/symfony/event-dispatcher-contracts/composer.json
 %%WWWDIR%%/vendor/symfony/event-dispatcher/Attribute/AsEventListener.php
@@ -21330,7 +21338,9 @@
 %%WWWDIR%%/vendor/symfony/polyfill-mbstring/Mbstring.php
 %%WWWDIR%%/vendor/symfony/polyfill-mbstring/README.md
 %%WWWDIR%%/vendor/symfony/polyfill-mbstring/Resources/unidata/caseFolding.php
+%%WWWDIR%%/vendor/symfony/polyfill-mbstring/Resources/unidata/eastAsianWidthRegexp.php
 %%WWWDIR%%/vendor/symfony/polyfill-mbstring/Resources/unidata/lowerCase.php
+%%WWWDIR%%/vendor/symfony/polyfill-mbstring/Resources/unidata/titleCase.php
 %%WWWDIR%%/vendor/symfony/polyfill-mbstring/Resources/unidata/titleCaseRegexp.php
 %%WWWDIR%%/vendor/symfony/polyfill-mbstring/Resources/unidata/upperCase.php
 %%WWWDIR%%/vendor/symfony/polyfill-mbstring/bootstrap.php
@@ -21441,6 +21451,7 @@
 %%WWWDIR%%/vendor/symfony/routing/Loader/Configurator/RouteConfigurator.php
 %%WWWDIR%%/vendor/symfony/routing/Loader/Configurator/RoutingConfigurator.php
 %%WWWDIR%%/vendor/symfony/routing/Loader/Configurator/Traits/AddTrait.php
+%%WWWDIR%%/vendor/symfony/routing/Loader/Configurator/Traits/GlobResourceTrait.php
 %%WWWDIR%%/vendor/symfony/routing/Loader/Configurator/Traits/HostTrait.php
 %%WWWDIR%%/vendor/symfony/routing/Loader/Configurator/Traits/LocalizedRouteTrait.php
 %%WWWDIR%%/vendor/symfony/routing/Loader/Configurator/Traits/PrefixTrait.php
@@ -21631,6 +21642,7 @@
 %%WWWDIR%%/vendor/symfony/service-contracts/ServiceProviderInterface.php
 %%WWWDIR%%/vendor/symfony/service-contracts/ServiceSubscriberInterface.php
 %%WWWDIR%%/vendor/symfony/service-contracts/ServiceSubscriberTrait.php
+%%WWWDIR%%/vendor/symfony/service-contracts/ShutdownInterface.php
 %%WWWDIR%%/vendor/symfony/service-contracts/Test/ServiceLocatorTest.php
 %%WWWDIR%%/vendor/symfony/service-contracts/Test/ServiceLocatorTestCase.php
 %%WWWDIR%%/vendor/symfony/service-contracts/composer.json
@@ -21697,6 +21709,7 @@
 %%WWWDIR%%/vendor/symfony/validator/Constraints/CidrValidator.php
 %%WWWDIR%%/vendor/symfony/validator/Constraints/Collection.php
 %%WWWDIR%%/vendor/symfony/validator/Constraints/CollectionValidator.php
+%%WWWDIR%%/vendor/symfony/validator/Constraints/ComparableValuesTrait.php
 %%WWWDIR%%/vendor/symfony/validator/Constraints/Composite.php
 %%WWWDIR%%/vendor/symfony/validator/Constraints/Compound.php
 %%WWWDIR%%/vendor/symfony/validator/Constraints/CompoundValidator.php
@@ -22016,6 +22029,7 @@
 %%WWWDIR%%/vendor/twig/twig/src/Attribute/AsTwigTest.php
 %%WWWDIR%%/vendor/twig/twig/src/Attribute/FirstClassTwigCallableReady.php
 %%WWWDIR%%/vendor/twig/twig/src/Attribute/YieldReady.php
+%%WWWDIR%%/vendor/twig/twig/src/BlockChain.php
 %%WWWDIR%%/vendor/twig/twig/src/Cache/CacheInterface.php
 %%WWWDIR%%/vendor/twig/twig/src/Cache/ChainCache.php
 %%WWWDIR%%/vendor/twig/twig/src/Cache/FilesystemCache.php
@@ -22051,6 +22065,7 @@
 %%WWWDIR%%/vendor/twig/twig/src/ExpressionParser/PrecedenceChange.php
 %%WWWDIR%%/vendor/twig/twig/src/ExpressionParser/Prefix/GroupingExpressionParser.php
 %%WWWDIR%%/vendor/twig/twig/src/ExpressionParser/Prefix/LiteralExpressionParser.php
+%%WWWDIR%%/vendor/twig/twig/src/ExpressionParser/Prefix/SpreadExpressionParser.php
 %%WWWDIR%%/vendor/twig/twig/src/ExpressionParser/Prefix/UnaryOperatorExpressionParser.php
 %%WWWDIR%%/vendor/twig/twig/src/ExpressionParser/PrefixExpressionParserInterface.php
 %%WWWDIR%%/vendor/twig/twig/src/Extension/AbstractExtension.php
@@ -22064,6 +22079,7 @@
 %%WWWDIR%%/vendor/twig/twig/src/Extension/OptimizerExtension.php
 %%WWWDIR%%/vendor/twig/twig/src/Extension/ProfilerExtension.php
 %%WWWDIR%%/vendor/twig/twig/src/Extension/RuntimeExtensionInterface.php
+%%WWWDIR%%/vendor/twig/twig/src/Extension/SandboxBridgeExtension.php
 %%WWWDIR%%/vendor/twig/twig/src/Extension/SandboxExtension.php
 %%WWWDIR%%/vendor/twig/twig/src/Extension/StagingExtension.php
 %%WWWDIR%%/vendor/twig/twig/src/Extension/StringLoaderExtension.php
@@ -22075,6 +22091,7 @@
 %%WWWDIR%%/vendor/twig/twig/src/Loader/ChainLoader.php
 %%WWWDIR%%/vendor/twig/twig/src/Loader/FilesystemLoader.php
 %%WWWDIR%%/vendor/twig/twig/src/Loader/LoaderInterface.php
+%%WWWDIR%%/vendor/twig/twig/src/MacroNamespace.php
 %%WWWDIR%%/vendor/twig/twig/src/Markup.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/AutoEscapeNode.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/BlockNode.php
@@ -22138,11 +22155,13 @@
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/ConstantExpression.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/EmptyExpression.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Filter/DefaultFilter.php
+%%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Filter/EscapeFilter.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Filter/RawFilter.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/FilterExpression.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/FunctionExpression.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/FunctionNode/EnumCasesFunction.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/FunctionNode/EnumFunction.php
+%%WWWDIR%%/vendor/twig/twig/src/Node/Expression/FunctionNode/RenderSandboxedFunction.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/GetAttrExpression.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/InlinePrint.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/ListExpression.php
@@ -22166,6 +22185,7 @@
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Test/DefinedTest.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Test/DivisiblebyTest.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Test/EvenTest.php
+%%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Test/NonStringCoercingInputTest.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Test/NullTest.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Test/OddTest.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Test/SameasTest.php
@@ -22179,9 +22199,11 @@
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Unary/StringCastUnary.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Unary/UnaryInterface.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Variable/AssignContextVariable.php
+%%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Variable/AssignMacroVariable.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Variable/AssignTemplateVariable.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Variable/ContextVariable.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Variable/LocalVariable.php
+%%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Variable/MacroVariable.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/Variable/TemplateVariable.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Expression/VariadicExpression.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/FlushNode.php
@@ -22191,17 +22213,21 @@
 %%WWWDIR%%/vendor/twig/twig/src/Node/IfNode.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/ImportNode.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/IncludeNode.php
+%%WWWDIR%%/vendor/twig/twig/src/Node/MacroDeclarationNode.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/MacroNode.php
+%%WWWDIR%%/vendor/twig/twig/src/Node/MacrosNode.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/ModuleNode.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/NameDeprecation.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Node.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/NodeCaptureInterface.php
+%%WWWDIR%%/vendor/twig/twig/src/Node/NodeDocumentation.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/NodeOutputInterface.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/Nodes.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/PrintNode.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/SandboxNode.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/SetNode.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/TextNode.php
+%%WWWDIR%%/vendor/twig/twig/src/Node/TypeNode.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/TypesNode.php
 %%WWWDIR%%/vendor/twig/twig/src/Node/WithNode.php
 %%WWWDIR%%/vendor/twig/twig/src/NodeTraverser.php
@@ -22228,9 +22254,13 @@
 %%WWWDIR%%/vendor/twig/twig/src/Resources/escaper.php
 %%WWWDIR%%/vendor/twig/twig/src/Resources/string_loader.php
 %%WWWDIR%%/vendor/twig/twig/src/Runtime/EscaperRuntime.php
+%%WWWDIR%%/vendor/twig/twig/src/Runtime/SandboxBridgeRuntime.php
 %%WWWDIR%%/vendor/twig/twig/src/RuntimeLoader/ContainerRuntimeLoader.php
 %%WWWDIR%%/vendor/twig/twig/src/RuntimeLoader/FactoryRuntimeLoader.php
 %%WWWDIR%%/vendor/twig/twig/src/RuntimeLoader/RuntimeLoaderInterface.php
+%%WWWDIR%%/vendor/twig/twig/src/Sandbox/Sandbox.php
+%%WWWDIR%%/vendor/twig/twig/src/Sandbox/SandboxInterface.php
+%%WWWDIR%%/vendor/twig/twig/src/Sandbox/SecurityChecker.php
 %%WWWDIR%%/vendor/twig/twig/src/Sandbox/SecurityError.php
 %%WWWDIR%%/vendor/twig/twig/src/Sandbox/SecurityNotAllowedFilterError.php
 %%WWWDIR%%/vendor/twig/twig/src/Sandbox/SecurityNotAllowedFunctionError.php
@@ -22273,6 +22303,7 @@
 %%WWWDIR%%/vendor/twig/twig/src/TwigCallableInterface.php
 %%WWWDIR%%/vendor/twig/twig/src/TwigFilter.php
 %%WWWDIR%%/vendor/twig/twig/src/TwigFunction.php
+%%WWWDIR%%/vendor/twig/twig/src/TwigMacro.php
 %%WWWDIR%%/vendor/twig/twig/src/TwigTest.php
 %%WWWDIR%%/vendor/twig/twig/src/Util/CallableArgumentsExtractor.php
 %%WWWDIR%%/vendor/twig/twig/src/Util/CallableParameters.php
