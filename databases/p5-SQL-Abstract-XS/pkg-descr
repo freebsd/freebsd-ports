@@ -1,0 +1,4 @@
+SQL::Abstract::XS generates SQL from Perl data structures, like SQL::Abstract
+does, with the PostgreSQL features of SQL::Abstract::Pg built in. It is written
+in C and generates a typical statement in less than half a microsecond, which is
+about 250 times faster.

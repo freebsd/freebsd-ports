@@ -1,0 +1,5 @@
+%%SITE_ARCH%%/SQL/Abstract/XS.pm
+%%SITE_ARCH%%/SQL/Abstract/XS/Tutorial.pod
+%%SITE_ARCH%%/auto/SQL/Abstract/XS/XS.so
+%%PERL5_MAN3%%/SQL::Abstract::XS.3.gz
+%%PERL5_MAN3%%/SQL::Abstract::XS::Tutorial.3.gz

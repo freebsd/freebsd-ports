@@ -497,6 +497,7 @@
     SUBDIR += p5-SQL-Abstract-More
     SUBDIR += p5-SQL-Abstract-Pg
     SUBDIR += p5-SQL-Abstract-Plugin-InsertMulti
+    SUBDIR += p5-SQL-Abstract-XS
     SUBDIR += p5-SQL-Interp
     SUBDIR += p5-SQL-Maker
     SUBDIR += p5-SQL-NamedPlaceholder
