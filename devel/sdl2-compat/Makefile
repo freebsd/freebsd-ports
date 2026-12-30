@@ -1,5 +1,5 @@
 PORTNAME=	sdl2-compat
-DISTVERSION=	2.32.74
+DISTVERSION=	2.32.76
 CATEGORIES=	devel wayland
 MASTER_SITES=	https://github.com/libsdl-org/sdl2-compat/releases/download/release-${DISTVERSION}/
 
