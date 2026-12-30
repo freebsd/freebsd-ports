@@ -1,5 +1,5 @@
 PORTNAME=	aws-sdk-resources
-PORTVERSION=	3.291.0
+PORTVERSION=	3.292.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -252,6 +252,7 @@ RUN_DEPENDS=	rubygem-aws-sdk-abusesignal>=1<2:devel/rubygem-aws-sdk-abusesignal 
 		rubygem-aws-sdk-kinesisvideomedia>=1<2:devel/rubygem-aws-sdk-kinesisvideomedia \
 		rubygem-aws-sdk-kinesisvideosignalingchannels>=1<2:devel/rubygem-aws-sdk-kinesisvideosignalingchannels \
 		rubygem-aws-sdk-kinesisvideowebrtcstorage>=1<2:devel/rubygem-aws-sdk-kinesisvideowebrtcstorage \
+		rubygem-aws-sdk-kiroadmin>=1<2:devel/rubygem-aws-sdk-kiroadmin \
 		rubygem-aws-sdk-kms>=1<2:devel/rubygem-aws-sdk-kms \
 		rubygem-aws-sdk-lakeformation>=1<2:devel/rubygem-aws-sdk-lakeformation \
 		rubygem-aws-sdk-lambda>=1<2:devel/rubygem-aws-sdk-lambda \
