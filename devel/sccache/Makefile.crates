@@ -1,14 +1,15 @@
-CARGO_CRATES=	addr2line-0.21.0 \
-		adler-1.0.2 \
+CARGO_CRATES=	addr2line-0.25.1 \
+		adler2-2.0.1 \
 		aes-0.8.4 \
 		aho-corasick-1.1.2 \
 		android_system_properties-0.1.5 \
 		anstream-0.6.11 \
-		anstyle-1.0.2 \
+		anstyle-1.0.13 \
 		anstyle-parse-0.2.1 \
 		anstyle-query-1.0.0 \
 		anstyle-wincon-3.0.2 \
-		anyhow-1.0.86 \
+		anyhow-1.0.100 \
+		approx-0.5.1 \
 		ar-0.9.0 \
 		arc-swap-1.7.1 \
 		arrayref-0.3.7 \
@@ -19,7 +20,7 @@ CARGO_CRATES=	addr2line-0.21.0 \
 		atomic-waker-1.1.2 \
 		autocfg-1.1.0 \
 		backon-1.5.2 \
-		backtrace-0.3.69 \
+		backtrace-0.3.76 \
 		base64-0.13.1 \
 		base64-0.21.7 \
 		base64-0.22.1 \
@@ -28,19 +29,20 @@ CARGO_CRATES=	addr2line-0.21.0 \
 		bincode-1.3.3 \
 		bitflags-1.3.2 \
 		bitflags-2.9.4 \
-		blake3-1.5.0 \
+		blake3-1.8.2 \
 		block-buffer-0.10.4 \
 		block-padding-0.3.3 \
 		bstr-1.9.0 \
 		buf_redux-0.8.4 \
 		bumpalo-3.14.0 \
 		byteorder-1.5.0 \
-		bytes-1.6.0 \
+		bytes-1.10.1 \
 		cbc-0.1.2 \
 		cc-1.2.16 \
 		cfg-if-0.1.10 \
 		cfg-if-1.0.0 \
 		cfg_aliases-0.1.1 \
+		cfg_aliases-0.2.1 \
 		chrono-0.4.42 \
 		chunked_transfer-1.5.0 \
 		cipher-0.4.4 \
@@ -48,16 +50,22 @@ CARGO_CRATES=	addr2line-0.21.0 \
 		clap_builder-4.5.13 \
 		clap_derive-4.5.13 \
 		clap_lex-0.7.4 \
+		codspeed-4.2.0 \
+		codspeed-divan-compat-4.2.0 \
+		codspeed-divan-compat-macros-4.2.0 \
+		codspeed-divan-compat-walltime-4.2.0 \
 		colorchoice-1.0.0 \
+		colored-2.2.0 \
 		combine-4.6.6 \
+		condtype-1.3.0 \
 		const-oid-0.9.6 \
 		const-random-0.1.17 \
 		const-random-macro-0.1.16 \
-		constant_time_eq-0.3.0 \
+		constant_time_eq-0.3.1 \
 		core-foundation-0.9.4 \
 		core-foundation-0.10.1 \
 		core-foundation-sys-0.8.6 \
-		core_affinity-0.8.1 \
+		core_affinity-0.8.3 \
 		cpufeatures-0.2.12 \
 		crc16-0.4.0 \
 		crc32c-0.6.8 \
@@ -66,32 +74,34 @@ CARGO_CRATES=	addr2line-0.21.0 \
 		crunchy-0.2.2 \
 		crypto-common-0.1.6 \
 		ctor-0.2.9 \
-		daemonize-0.5.0 \
+		daemonix-0.1.0 \
 		der-0.7.8 \
 		deranged-0.3.11 \
 		difflib-0.4.0 \
 		digest-0.10.7 \
-		directories-5.0.1 \
-		dirs-sys-0.4.1 \
+		directories-6.0.0 \
+		dirs-sys-0.5.0 \
 		displaydoc-0.1.7 \
+		divan-macros-0.1.17 \
 		dlv-list-0.5.2 \
 		doc-comment-0.3.3 \
 		either-1.9.0 \
 		encoding_rs-0.8.34 \
-		env_logger-0.10.2 \
+		env_filter-0.1.4 \
+		env_logger-0.11.8 \
 		equivalent-1.0.1 \
 		errno-0.3.8 \
 		error-chain-0.12.4 \
 		fastrand-2.0.1 \
 		filetime-0.2.23 \
-		flate2-1.0.28 \
+		flate2-1.1.5 \
 		float-cmp-0.9.0 \
-		flume-0.10.14 \
+		flume-0.11.1 \
 		fnv-1.0.7 \
 		foreign-types-0.3.2 \
 		foreign-types-shared-0.1.1 \
 		form_urlencoded-1.2.1 \
-		fs-err-2.11.0 \
+		fs-err-3.2.0 \
 		futures-0.3.30 \
 		futures-channel-0.3.31 \
 		futures-core-0.3.31 \
@@ -105,14 +115,16 @@ CARGO_CRATES=	addr2line-0.21.0 \
 		getrandom-0.2.11 \
 		getrandom-0.3.3 \
 		ghac-0.2.0 \
-		gimli-0.28.1 \
+		gimli-0.32.3 \
+		glob-0.3.3 \
 		gloo-timers-0.3.0 \
-		gzp-0.11.3 \
+		gzp-2.0.1 \
 		h2-0.3.26 \
 		h2-0.4.5 \
 		hashbrown-0.14.3 \
+		hashbrown-0.16.1 \
 		heck-0.5.0 \
-		hermit-abi-0.3.9 \
+		hermit-abi-0.5.2 \
 		hex-0.4.3 \
 		hmac-0.12.1 \
 		home-0.5.9 \
@@ -122,24 +134,22 @@ CARGO_CRATES=	addr2line-0.21.0 \
 		http-body-0.4.6 \
 		http-body-1.0.0 \
 		http-body-util-0.1.3 \
-		httparse-1.8.0 \
+		httparse-1.10.1 \
 		httpdate-1.0.3 \
-		humantime-2.1.0 \
 		hyper-0.14.28 \
-		hyper-1.1.0 \
+		hyper-1.8.0 \
 		hyper-rustls-0.27.2 \
 		hyper-tls-0.5.0 \
 		hyper-tls-0.6.0 \
-		hyper-util-0.1.3 \
+		hyper-util-0.1.17 \
 		iana-time-zone-0.1.59 \
 		iana-time-zone-haiku-0.1.2 \
 		idna-0.5.0 \
-		indexmap-2.2.5 \
+		indexmap-2.12.1 \
 		inout-0.1.3 \
 		io-uring-0.7.10 \
 		ipnet-2.9.0 \
-		is-terminal-0.4.12 \
-		itertools-0.12.0 \
+		itertools-0.14.0 \
 		itoa-1.0.10 \
 		jiff-0.2.15 \
 		jiff-static-0.2.15 \
@@ -152,43 +162,43 @@ CARGO_CRATES=	addr2line-0.21.0 \
 		libc-0.2.177 \
 		libm-0.2.8 \
 		libmount-0.1.15 \
-		libredox-0.0.1 \
+		libredox-0.1.10 \
 		linked-hash-map-0.5.6 \
 		linux-raw-sys-0.4.12 \
 		lock_api-0.4.11 \
-		log-0.4.22 \
+		log-0.4.28 \
 		match_cfg-0.1.0 \
 		md-5-0.10.6 \
 		memchr-2.7.5 \
 		memmap2-0.9.4 \
 		mime-0.3.17 \
 		mime_guess-2.0.4 \
-		miniz_oxide-0.7.1 \
-		mio-1.0.2 \
+		miniz_oxide-0.8.9 \
+		mio-1.1.0 \
 		multipart-0.18.0 \
 		nanorand-0.7.0 \
 		native-tls-0.2.11 \
 		nix-0.14.1 \
 		nix-0.28.0 \
+		nix-0.30.1 \
 		normalize-line-endings-0.3.0 \
 		num-bigint-0.4.6 \
-		num-bigint-dig-0.8.4 \
+		num-bigint-dig-0.8.6 \
 		num-conv-0.1.0 \
 		num-integer-0.1.46 \
 		num-iter-0.1.43 \
 		num-traits-0.2.19 \
-		num_cpus-1.16.0 \
+		num_cpus-1.17.0 \
 		num_threads-0.1.6 \
 		number_prefix-0.4.0 \
-		object-0.32.2 \
 		object-0.37.1 \
 		once_cell-1.19.0 \
 		opendal-0.54.0 \
-		openssl-0.10.72 \
+		openssl-0.10.75 \
 		openssl-macros-0.1.1 \
 		openssl-probe-0.1.5 \
-		openssl-src-300.2.1+3.2.0 \
-		openssl-sys-0.9.107 \
+		openssl-src-300.5.4+3.5.4 \
+		openssl-sys-0.9.111 \
 		option-ext-0.2.0 \
 		ordered-multimap-0.7.0 \
 		parking_lot-0.12.1 \
@@ -212,6 +222,7 @@ CARGO_CRATES=	addr2line-0.21.0 \
 		predicates-3.1.0 \
 		predicates-core-1.0.6 \
 		predicates-tree-1.0.9 \
+		proc-macro-crate-3.4.0 \
 		proc-macro2-1.0.101 \
 		prost-0.13.5 \
 		prost-derive-0.13.5 \
@@ -230,10 +241,11 @@ CARGO_CRATES=	addr2line-0.21.0 \
 		rand_core-0.9.3 \
 		redis-0.29.5 \
 		redox_syscall-0.4.1 \
-		redox_users-0.4.4 \
-		regex-1.10.3 \
-		regex-automata-0.4.5 \
-		regex-syntax-0.8.2 \
+		redox_users-0.5.2 \
+		regex-1.12.2 \
+		regex-automata-0.4.13 \
+		regex-lite-0.1.8 \
+		regex-syntax-0.8.8 \
 		reqsign-0.16.5 \
 		reqsign-0.18.0 \
 		reqsign-command-execute-tokio-2.0.0 \
@@ -244,9 +256,9 @@ CARGO_CRATES=	addr2line-0.21.0 \
 		reqwest-0.12.9 \
 		ring-0.17.13 \
 		rouille-3.6.2 \
-		rsa-0.9.6 \
+		rsa-0.9.10 \
 		rust-ini-0.21.0 \
-		rustc-demangle-0.1.23 \
+		rustc-demangle-0.1.26 \
 		rustc-hash-1.1.0 \
 		rustc-hash-2.0.0 \
 		rustc_version-0.4.0 \
@@ -275,7 +287,7 @@ CARGO_CRATES=	addr2line-0.21.0 \
 		serde-1.0.228 \
 		serde_core-1.0.228 \
 		serde_derive-1.0.228 \
-		serde_json-1.0.114 \
+		serde_json-1.0.146 \
 		serde_repr-0.1.18 \
 		serde_spanned-0.6.5 \
 		serde_urlencoded-0.7.1 \
@@ -287,15 +299,17 @@ CARGO_CRATES=	addr2line-0.21.0 \
 		shlex-1.3.0 \
 		signal-hook-registry-1.4.1 \
 		signature-2.2.0 \
+		simd-adler32-0.3.7 \
 		simple_asn1-0.6.2 \
 		simplelog-0.12.2 \
 		slab-0.4.9 \
-		smallvec-1.11.2 \
+		smallvec-1.15.1 \
 		socket2-0.5.5 \
 		socket2-0.6.0 \
 		spin-0.5.2 \
 		spin-0.9.8 \
 		spki-0.7.3 \
+		statrs-0.18.0 \
 		stringmatch-0.3.3 \
 		strip-ansi-escapes-0.2.0 \
 		strsim-0.11.1 \
@@ -320,7 +334,9 @@ CARGO_CRATES=	addr2line-0.21.0 \
 		thirtyfour-0.27.3 \
 		thirtyfour_sync-0.27.1 \
 		thiserror-1.0.56 \
+		thiserror-2.0.17 \
 		thiserror-impl-1.0.56 \
+		thiserror-impl-2.0.17 \
 		threadpool-1.8.1 \
 		time-0.3.36 \
 		time-core-0.1.2 \
@@ -337,9 +353,10 @@ CARGO_CRATES=	addr2line-0.21.0 \
 		tokio-util-0.7.10 \
 		toml-0.8.10 \
 		toml_datetime-0.6.5 \
+		toml_datetime-0.7.5+spec-1.1.0 \
 		toml_edit-0.22.6 \
-		tower-0.4.13 \
-		tower-layer-0.3.2 \
+		toml_edit-0.23.10+spec-1.0.0 \
+		toml_parser-1.0.6+spec-1.1.0 \
 		tower-service-0.3.2 \
 		tracing-0.1.40 \
 		tracing-attributes-0.1.27 \
@@ -411,6 +428,7 @@ CARGO_CRATES=	addr2line-0.21.0 \
 		windows_x86_64_msvc-0.48.5 \
 		windows_x86_64_msvc-0.52.6 \
 		winnow-0.6.1 \
+		winnow-0.7.14 \
 		winreg-0.50.0 \
 		winsafe-0.0.19 \
 		wit-bindgen-0.46.0 \
