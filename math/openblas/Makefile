@@ -1,7 +1,7 @@
 PORTNAME=	openblas
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.3.34
-PORTREVISION=	2
+PORTREVISION=	3
 PORTEPOCH=	2
 CATEGORIES=	math
 MASTER_SITES=	NL/lapack/timing/:lapack_tmg
@@ -58,9 +58,9 @@ OPTIONS_DEFAULT_powerpc64le=	DYNAMIC_ARCH
 DYNAMIC_ARCH_DESC=	Optimize for multiple CPU types, otherwise for this CPU
 INTERFACE64_DESC=	Use 8 byte integers on 64-bit architectures
 OPENMP_DESC=		Use OpenMP for threading
-AVX_DESC=		Support Advanced Vector Extensions (AVX)
-AVX2_DESC=		Support Advanced Vector Extensions 2 (AVX2)
-AVX512_DESC=		Support Advanced Vector Extensions 512 (AVX512)
+AVX_DESC=		Support AVX (DYNAMIC_ARCH always includes it)
+AVX2_DESC=		Support AVX2 (DYNAMIC_ARCH always includes it)
+AVX512_DESC=		Support AVX512 (DYNAMIC_ARCH always includes it)
 POWER6_DESC=		Optimize for POWER6, instead of the default PPC970
 POWER8_DESC=		Optimize for POWER8, instead of the default PPC970
 
@@ -95,14 +95,16 @@ pre-configure:
 	${ECHO_CMD} MAKE_NB_JOBS=-1 >> ${WRKSRC}/Makefile.rule
 	${ECHO_CMD} NUM_THREADS=${MAXTHREADS} >> ${WRKSRC}/Makefile.rule
 	${ECHO_CMD} USE_THREAD=1 >> ${WRKSRC}/Makefile.rule
-.if ! ${PORT_OPTIONS:MAVX}
+.if ! ${PORT_OPTIONS:MDYNAMIC_ARCH}
+.  if ! ${PORT_OPTIONS:MAVX}
 	${ECHO_CMD} NO_AVX=1 >> ${WRKSRC}/Makefile.rule
-.endif
-.if ! ${PORT_OPTIONS:MAVX2}
+.  endif
+.  if ! ${PORT_OPTIONS:MAVX2}
 	${ECHO_CMD} NO_AVX2=1 >> ${WRKSRC}/Makefile.rule
-.endif
-.if ! ${PORT_OPTIONS:MAVX512}
+.  endif
+.  if ! ${PORT_OPTIONS:MAVX512}
 	${ECHO_CMD} NO_AVX512=1 >> ${WRKSRC}/Makefile.rule
+.  endif
 .endif
 .if ${PORT_OPTIONS:MDYNAMIC_ARCH}
 	${ECHO_CMD} DYNAMIC_ARCH=1 >> ${WRKSRC}/Makefile.rule
