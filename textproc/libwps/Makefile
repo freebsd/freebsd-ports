@@ -1,5 +1,5 @@
 PORTNAME=	libwps
-PORTVERSION=	0.4.14
+PORTVERSION=	0.4.15
 CATEGORIES=	textproc
 MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}/${PORTNAME}-${PORTVERSION}
 
@@ -21,7 +21,6 @@ USES=		compiler:c++11-lib libtool pathfix pkgconfig tar:xz
 USE_LDCONFIG=	yes
 INSTALL_TARGET=	install-strip
 
-LIBVERSION=	4.0.14
-PLIST_SUB+=	LIBVERSION=${LIBVERSION}
+PLIST_SUB=	LIBVERSION=4.0.${PORTVERSION:E}
 
 .include <bsd.port.mk>
