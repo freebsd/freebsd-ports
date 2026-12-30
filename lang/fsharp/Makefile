@@ -1,6 +1,6 @@
 PORTNAME=	fsharp
 PORTVERSION=	10.2.1
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	lang
 EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX}
 
@@ -10,6 +10,9 @@ WWW=		https://fsharp.org/
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+DEPRECATED=     Old version, no consumers, Fsharp is now shipped in lang/dotnet
+EXPIRATION_DATE=2027-01-30
 
 BUILD_DEPENDS=	msbuild:devel/msbuild
 TEST_DEPENDS=	libgdiplus>=0:x11-toolkits/libgdiplus
