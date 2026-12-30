@@ -1,7 +1,6 @@
 bin/th_gen_idx.pl
 include/mythes.hxx
-lib/libmythes-1.2.a
-lib/libmythes-1.2.so
-lib/libmythes-1.2.so.0
-lib/libmythes-1.2.so.0.0.0
+lib/libmythes-%%SHLIB_VER%%.so
+lib/libmythes-%%SHLIB_VER%%.so.0
+lib/libmythes-%%SHLIB_VER%%.so.0.0.0
 libdata/pkgconfig/mythes.pc
