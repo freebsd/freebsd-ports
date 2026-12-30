@@ -7144,6 +7144,7 @@
     SUBDIR += rubygem-aws-sdk-kinesisvideomedia
     SUBDIR += rubygem-aws-sdk-kinesisvideosignalingchannels
     SUBDIR += rubygem-aws-sdk-kinesisvideowebrtcstorage
+    SUBDIR += rubygem-aws-sdk-kiroadmin
     SUBDIR += rubygem-aws-sdk-kms
     SUBDIR += rubygem-aws-sdk-kms-gitlab
     SUBDIR += rubygem-aws-sdk-lakeformation
