@@ -1,13 +1,23 @@
 --- CMakeLists.txt.orig	1970-01-01 00:00:00 UTC
 +++ CMakeLists.txt
-@@ -292,6 +292,10 @@ endif()
+@@ -269,7 +269,8 @@ if (ENABLE_SYSTEM_LIBRARIES)
+     find_package(nlohmann_json 3.12 CONFIG)
+     find_package(PNG 1.6 MODULE)
+     find_package(OpenAL CONFIG)
+-    find_package(LibreSSL 4.3.1 MODULE)
++    # Use the system SSL library instead of the bundled copy.
++    find_package(OpenSSL REQUIRED COMPONENTS SSL Crypto)
+     find_package(RenderDoc 1.6.0 MODULE)
+     find_package(SDL3 3.1.2 CONFIG)
+     find_package(stb MODULE)
+@@ -290,6 +291,10 @@ if (ENABLE_SYSTEM_LIBRARIES)
+         find_package(epoll-shim 3.14 CONFIG)
+     endif()
      list(POP_BACK CMAKE_MODULE_PATH)
- endif()
- 
-+if (NOT TARGET absl::strings)
-+    include_directories(externals/abseil-cpp)
 +endif()
 +
- add_subdirectory(externals)
- include_directories(src)
++if (NOT TARGET absl::strings)
++    include_directories(externals/abseil-cpp)
+ endif()
  
+ add_subdirectory(externals)

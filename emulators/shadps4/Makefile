@@ -1,6 +1,7 @@
 PORTNAME=	shadps4
 DISTVERSIONPREFIX=	v.
 DISTVERSION=	0.22.0
+PORTREVISION=	1
 CATEGORIES=	emulators
 
 MAINTAINER=	kenrap@FreeBSD.org
@@ -13,11 +14,11 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 ONLY_FOR_ARCHS=	aarch64 amd64
 ONLY_FOR_ARCHS_REASON=	upstream only supports them
 
-BUILD_DEPENDS=	nlohmann-json>=3.12:devel/nlohmann-json \
+BUILD_DEPENDS=	boost-libs>0:devel/boost-libs \
+		nlohmann-json>=3.12:devel/nlohmann-json \
 		spirv-headers>0:graphics/spirv-headers \
 		vulkan-headers>0:graphics/vulkan-headers
 LIB_DEPENDS=	libavformat.so:multimedia/ffmpeg \
-		libboost_thread.so:devel/boost-libs \
 		libfmt.so:devel/libfmt \
 		libfreetype.so:print/freetype2 \
 		libminiupnpc.so:net/miniupnpc \
@@ -26,7 +27,7 @@ LIB_DEPENDS=	libavformat.so:multimedia/ffmpeg \
 		libuuid.so:misc/libuuid \
 		libxxhash.so:devel/xxhash
 
-USES=		cmake compiler:c++23-lang pkgconfig sdl xorg
+USES=		cmake compiler:c++23-lang pkgconfig sdl ssl xorg
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	shadps4-emu
@@ -55,7 +56,6 @@ GH_TUPLE=	shadexternals:CLI11:12ba4ac4:cli11/externals/CLI11 \
 		shadexternals:imgui:7e1b65d2:imgui/externals/imgui \
 		nlohmann:json:55f93686:json/externals/json \
 		pnggroup:libpng:c1cc0f3f:libpng/externals/libpng \
-		shadexternals:libressl:b0504086:libressl/externals/libressl \
 		shadexternals:libusb:d087ea86:libusb/externals/libusb \
 		Neargye:magic_enum:a413fcc9:magic_enum/externals/magic_enum \
 		shadexternals:mesa-kosmickrisp:89621426:mesakosmickrisp/externals/mesa-kosmickrisp \
