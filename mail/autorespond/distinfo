@@ -1,4 +1,3 @@
-SHA256 (autorespond-2.0.5.tar.gz) = d678dbaaf059a146055ed0bf597b03d4bd2d0edb247bd066dfa488b6af8ef8b5
-SIZE (autorespond-2.0.5.tar.gz) = 9707
-SHA256 (autorespond-2.0.5-conf-strcasestr.patch) = 5e688f868ea098effe78eeaf4a42f95f454fe11445893cd6a0bdfa70536f9c23
-SIZE (autorespond-2.0.5-conf-strcasestr.patch) = 7140
+TIMESTAMP = 1798666888
+SHA256 (sagredo-dev-autorespond-v2.0.9_GH0.tar.gz) = c4826891473118ada032ccf1d840616056ca756bff8e2f02d7d554297a2ace25
+SIZE (sagredo-dev-autorespond-v2.0.9_GH0.tar.gz) = 10656

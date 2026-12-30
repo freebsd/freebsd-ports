@@ -1,14 +1,18 @@
 PORTNAME=	autorespond
-PORTVERSION=	2.0.5
-PORTREVISION=	1
+DISTVERSIONPREFIX=	v
+DISTVERSION=	2.0.9
 CATEGORIES=	mail
-MASTER_SITES=	http://www.inter7.com/devel/
-
-PATCH_SITES=	http://people.FreeBSD.org/~roam/ports/patches/mail/
-PATCHFILES=	${DISTNAME}-conf-strcasestr.patch
 
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Simple autoresponder for qmail
+WWW=		https://github.com/sagredo-dev/autorespond
+
+USES=		gmake
+
+USE_GITHUB=	yes
+GH_ACCOUNT=	sagredo-dev
+
+MAKE_ARGS=	CC="${CC}" CFLAGS="${CFLAGS}" LIBS="${LDFLAGS}" OPTS=
 
 PLIST_FILES=	bin/autorespond share/man/man1/autorespond.1.gz
 
@@ -17,11 +21,6 @@ AR_MANPAGE=	${WRKSRC}/autorespond.1
 .else
 AR_MANPAGE=	${FILESDIR}/autorespond.1
 .endif
-
-post-patch:
-	${ECHO_CMD} "${CC} ${CFLAGS}" > ${WRKSRC}/conf-cc
-	${ECHO_CMD} "${CC} ${STRIP}" > ${WRKSRC}/conf-ld
-	${ECHO_CMD} "${PREFIX}" > ${WRKSRC}/conf-home
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/autorespond ${STAGEDIR}${PREFIX}/bin
