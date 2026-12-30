@@ -1,6 +1,5 @@
 PORTNAME=	stagit
-PORTVERSION=	1.2
-PORTREVISION=	5
+PORTVERSION=	1.3
 CATEGORIES=	www
 MASTER_SITES=	https://codemadness.org/releases/stagit/
 
