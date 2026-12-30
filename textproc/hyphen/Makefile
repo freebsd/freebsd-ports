@@ -1,7 +1,7 @@
 PORTNAME=	hyphen
-PORTVERSION=	2.8.8
+DISTVERSION=	2.8.10
 CATEGORIES=	textproc
-MASTER_SITES=	SF/hunspell/Hyphen/${PORTVERSION:R}/
+MASTER_SITES=	https://github.com/hunspell/hyphen/releases/download/v${DISTVERSION}/
 DIST_SUBDIR=	${PORTNAME}
 
 MAINTAINER=	office@FreeBSD.org
@@ -13,10 +13,10 @@ LICENSE_COMB=	dual
 LICENSE_FILE_LGPL21+ =	${WRKSRC}/COPYING.LGPL
 LICENSE_FILE_MPL11=	${WRKSRC}/COPYING.MPL
 
-GNU_CONFIGURE=	yes
 USES=		libtool pathfix perl5 shebangfix
 USE_LDCONFIG=	yes
 SHEBANG_FILES=	substrings.pl
+GNU_CONFIGURE=	yes
 INSTALL_TARGET=	install-strip
 
 PLIST_FILES=	bin/substrings.pl \
@@ -24,7 +24,8 @@ PLIST_FILES=	bin/substrings.pl \
 		lib/libhyphen.a \
 		lib/libhyphen.so \
 		lib/libhyphen.so.0 \
-		lib/libhyphen.so.0.3.0 \
+		lib/libhyphen.so.0.4.1 \
+		libdata/pkgconfig/hyphen.pc \
 		${DATADIR}/hyph_en_US.dic
 
 USALIASES=	en_AG en_AU en_BS en_BW en_BZ en_CA en_DK en_GB en_GH en_HK \
