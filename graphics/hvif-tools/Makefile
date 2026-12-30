@@ -11,7 +11,7 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${LOCALBASE}/include/nanosvg.h:graphics/nanosvg \
-		${LOCALBASE}/include/stb:devel/stb
+		${LOCALBASE}/include/stb/stb_image.h:devel/stb
 
 USES=		cmake localbase
 
