@@ -8,16 +8,12 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	DBD module interfacing the ODBC databases
 WWW=		https://metacpan.org/release/DBD-ODBC
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-DBI>=1.609:databases/p5-DBI
 LIB_DEPENDS=		libodbc.so:databases/unixODBC
 TEST_DEPENDS=		p5-Test-Output>=1.031:devel/p5-Test-Output
-
-OPTIONS_DEFINE=	DOCS
-
-PORTSCOUT=	limit:^[0-9\.]*$$
 
 USES=		perl5
 USE_PERL5=	configure
@@ -25,7 +21,11 @@ USE_PERL5=	configure
 CONFIGURE_ARGS=	${LOCALBASE} \
 		-o
 
+PORTSCOUT=	limit:^[0-9\.]*$$
+
 PORTDOCS=	Changes README README.adabas README.informix
+
+OPTIONS_DEFINE=	DOCS
 
 post-patch:
 	@${REINPLACE_CMD} -e '/my $$myodbc/ s|q{}|"unixodbc"|' ${WRKSRC}/Makefile.PL

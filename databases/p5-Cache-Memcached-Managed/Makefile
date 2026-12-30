@@ -8,8 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Provide API for managing cached information
 WWW=		https://metacpan.org/release/Cache-Memcached-Managed
 
-LICENSE=	GPLv2 GPLv3
-LICENSE_COMB=	dual
+LICENSE=	GPL-2.0-or-later
 
 BUILD_RUN_DEPENDS=	p5-Cache-Memcached>=0:databases/p5-Cache-Memcached
 TEST_DEPENDS=		memcached:databases/memcached

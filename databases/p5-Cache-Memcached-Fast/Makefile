@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Fast Perl client for memcached, a distributed memory cache daemon
 WWW=		https://metacpan.org/release/Cache-Memcached-Fast
 
-LICENSE=	ART10 GPLv2+
+LICENSE=	Artistic-1.0 GPL-2.0-or-later
 LICENSE_COMB=	dual
 
 TEST_DEPENDS=	p5-Test-Simple>=1.302200:devel/p5-Test-Simple

@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl5 interface to the Berkeley DB package
 WWW=		https://metacpan.org/release/BerkeleyDB
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 TEST_DEPENDS=	p5-MLDBM>=0:databases/p5-MLDBM \
