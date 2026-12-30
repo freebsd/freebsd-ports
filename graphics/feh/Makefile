@@ -1,6 +1,5 @@
 PORTNAME=	feh
-PORTVERSION=	3.13.1
-PORTREVISION=	1
+PORTVERSION=	3.14
 CATEGORIES=	graphics
 MASTER_SITES=	https://feh.finalrewind.org/
 
@@ -25,8 +24,8 @@ MAKE_ENV+=	LDFLAGS="${LDFLAGS}" \
 		verscmp=0
 TEST_TARGET=	test
 
-OPTIONS_DEFINE=		CURL DCRAW DOCS EXAMPLES EXIF XINERAMA
-OPTIONS_DEFAULT=	CURL EXIF XINERAMA
+OPTIONS_DEFINE=		CURL DCRAW DOCS EXAMPLES EXIF WAYLAND XINERAMA
+OPTIONS_DEFAULT=	CURL EXIF WAYLAND XINERAMA
 OPTIONS_SUB=		yes
 
 DCRAW_DESC=	Use dcraw to display raw file previews
@@ -40,8 +39,21 @@ EXAMPLES_MAKE_ARGS=	example_dir=${STAGEDIR}${EXAMPLESDIR}
 EXIF_LIB_DEPENDS=	libexif.so:graphics/libexif
 EXIF_MAKE_ENV=		exif=1
 EXIF_MAKE_ENV_OFF=	exif=0
+WAYLAND_BUILD_DEPENDS=	evdev-proto>0:devel/evdev-proto \
+			wayland-protocols>=1.32:graphics/wayland-protocols
+WAYLAND_LIB_DEPENDS=	libdecor-0.so:x11-toolkits/libdecor \
+			libwayland-client.so:graphics/wayland \
+			libxkbcommon.so:x11/libxkbcommon
+WAYLAND_USES=		pkgconfig
+WAYLAND_MAKE_ENV=	wayland=1
+WAYLAND_MAKE_ENV_OFF=	wayland=0
 XINERAMA_MAKE_ENV=	xinerama=1
 XINERAMA_MAKE_ENV_OFF=	xinerama=0
+
+# See https://github.com/derf/feh/issues/845
+post-patch:
+	@${REINPLACE_CMD} -e 's| -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700||' \
+		${WRKSRC}/config.mk
 
 post-patch-DOCS-off:
 	@${REINPLACE_CMD} -e '/^INSTALL_TARGETS = /s| doc||' \
