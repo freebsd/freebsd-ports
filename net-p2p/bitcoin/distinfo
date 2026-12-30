@@ -1,5 +1,5 @@
-TIMESTAMP = 1793405635
-SHA256 (bitcoin/bitcoin-32.1.tar.gz) = a5f2f61e32cf7f790641c9ec306a3c88ca7b5a556946956b1f35ffd7e27813f9
-SIZE (bitcoin/bitcoin-32.1.tar.gz) = 15149856
+TIMESTAMP = 1798637293
+SHA256 (bitcoin/bitcoin-32.2.tar.gz) = 690b67bddadc5e86f12b375b23524f55d33608d39278d0d0e5391af59d19bc6b
+SIZE (bitcoin/bitcoin-32.2.tar.gz) = 15154264
 SHA256 (bitcoin/bitcoin128.png) = ad880c8459ecfdb96abe6a4689af06bdd27906e0edcd39d0915482f2da91e722
 SIZE (bitcoin/bitcoin128.png) = 10639
