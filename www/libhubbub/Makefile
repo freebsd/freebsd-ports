@@ -1,5 +1,5 @@
 PORTNAME=	libhubbub
-PORTVERSION=	0.3.8
+PORTVERSION=	0.4.0
 CATEGORIES=	www
 MASTER_SITES=	http://download.netsurf-browser.org/libs/releases/
 DISTNAME=	${PORTNAME}-${PORTVERSION}-src
