@@ -19,7 +19,7 @@ GH_ACCOUNT=	linuxserver
 GH_PROJECT=	Heimdall
 USE_PHP=	ctype curl dom fileinfo filter intl mbstring pdo pdo_sqlite \
 		session simplexml tokenizer zip
-IGNORE_WITH_PHP=	82 83
+IGNORE_WITH_PHP=	83
 
 NO_ARCH=	yes
 NO_BUILD=	yes

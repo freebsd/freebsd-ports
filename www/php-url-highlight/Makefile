@@ -14,7 +14,7 @@ USES=		php:flavors
 USE_GITHUB=	yes
 GH_ACCOUNT=	vstelmakh
 USE_PHP=	mbstring
-IGNORE_WITH_PHP=	82 83
+IGNORE_WITH_PHP=	83
 
 NO_ARCH=	yes
 NO_BUILD=	yes

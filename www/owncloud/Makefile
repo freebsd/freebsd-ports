@@ -17,7 +17,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 USES=		cpe php:flavors,web tar:bzip2
 USE_PHP=	bz2 ctype curl dom fileinfo filter gd iconv intl mbstring pdo posix session simplexml xml xmlreader xmlwriter xsl zip zlib
 
-IGNORE_WITH_PHP=82 86
+IGNORE_WITH_PHP=86
 NO_ARCH=	yes
 NO_BUILD=	yes
 WRKSRC=		${WRKDIR}/owncloud

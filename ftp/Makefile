@@ -51,8 +51,6 @@
     SUBDIR += pear-Net_FTP
     SUBDIR += pftpd
     SUBDIR += pget
-    SUBDIR += php82-curl
-    SUBDIR += php82-ftp
     SUBDIR += php83-curl
     SUBDIR += php83-ftp
     SUBDIR += php84-curl

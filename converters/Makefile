@@ -141,8 +141,6 @@
     SUBDIR += pecl-igbinary
     SUBDIR += pecl-igbinary-session
     SUBDIR += php-bsdconv
-    SUBDIR += php82-iconv
-    SUBDIR += php82-mbstring
     SUBDIR += php83-iconv
     SUBDIR += php83-mbstring
     SUBDIR += php84-iconv

@@ -1296,15 +1296,6 @@
     SUBDIR += peg
     SUBDIR += perl2html
     SUBDIR += php-pspell
-    SUBDIR += php82-ctype
-    SUBDIR += php82-dom
-    SUBDIR += php82-enchant
-    SUBDIR += php82-pspell
-    SUBDIR += php82-simplexml
-    SUBDIR += php82-xml
-    SUBDIR += php82-xmlreader
-    SUBDIR += php82-xmlwriter
-    SUBDIR += php82-xsl
     SUBDIR += php83-ctype
     SUBDIR += php83-dom
     SUBDIR += php83-enchant

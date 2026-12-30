@@ -20,7 +20,7 @@ GH_TAGNAME=	0e243c5
 LIBS+=		-lopencv_core
 
 USES=		compiler:c11 localbase php:ext pkgconfig
-IGNORE_WITH_PHP=	82 83
+IGNORE_WITH_PHP=	83
 
 CONFIGURE_ARGS+=	--with-facedetect
 

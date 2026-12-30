@@ -4363,16 +4363,6 @@
     SUBDIR += php-raphf
     SUBDIR += php-swoole
     SUBDIR += php-xdebug
-    SUBDIR += php82-ffi
-    SUBDIR += php82-gettext
-    SUBDIR += php82-intl
-    SUBDIR += php82-pcntl
-    SUBDIR += php82-readline
-    SUBDIR += php82-shmop
-    SUBDIR += php82-sysvmsg
-    SUBDIR += php82-sysvsem
-    SUBDIR += php82-sysvshm
-    SUBDIR += php82-tokenizer
     SUBDIR += php83-ffi
     SUBDIR += php83-gettext
     SUBDIR += php83-intl

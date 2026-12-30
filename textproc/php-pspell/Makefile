@@ -16,7 +16,7 @@ USES=		php:ext
 USE_GITHUB=	yes
 GH_ACCOUNT=	php
 GH_PROJECT=	pecl-text-pspell
-IGNORE_WITH_PHP=	82 83
+IGNORE_WITH_PHP=	83
 
 TEST_TARGET=	test
 

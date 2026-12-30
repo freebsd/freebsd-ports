@@ -1015,8 +1015,6 @@
     SUBDIR += pfstat
     SUBDIR += pftables
     SUBDIR += pftop
-    SUBDIR += php82-fileinfo
-    SUBDIR += php82-posix
     SUBDIR += php83-fileinfo
     SUBDIR += php83-posix
     SUBDIR += php84-fileinfo

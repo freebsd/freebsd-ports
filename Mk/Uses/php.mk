@@ -113,7 +113,7 @@ DIST_SUBDIR=	PECL
 
 PHPBASE?=	${LOCALBASE}
 
-_ALL_PHP_VERSIONS=	82 83 84 85 86
+_ALL_PHP_VERSIONS=	83 84 85 86
 
 # Make the already installed PHP the default one.
 .  if exists(${PHPBASE}/etc/php.conf)
@@ -193,9 +193,6 @@ PHP_EXT_DIR=   20240924
 PHP_EXT_INC=    hash json openssl pcre random spl
 .    elif ${PHP_VER} == 83
 PHP_EXT_DIR=   20230831
-PHP_EXT_INC=    hash json openssl pcre random spl
-.    elif ${PHP_VER} == 82
-PHP_EXT_DIR=   20220829
 PHP_EXT_INC=    hash json openssl pcre random spl
 .    else
 # (rene) default to DEFAULT_VERSIONS
@@ -389,7 +386,6 @@ _USE_PHP_ALL=	bcmath bz2 calendar ctype curl dba dom \
 		tidy tokenizer xml xmlreader xmlrpc xmlwriter xsl zephir_parser \
 		zip zlib
 # version specific components
-_USE_PHP_VER82=	${_USE_PHP_ALL} bitset imagick opcache redis
 _USE_PHP_VER83=	${_USE_PHP_ALL} bitset imagick opcache redis
 _USE_PHP_VER84=	${_USE_PHP_ALL} bitset imagick opcache redis
 _USE_PHP_VER85=	${_USE_PHP_ALL} bitset imagick redis

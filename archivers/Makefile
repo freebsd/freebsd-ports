@@ -166,10 +166,6 @@
     SUBDIR += php-lz4
     SUBDIR += php-snappy
     SUBDIR += php-zstd
-    SUBDIR += php82-bz2
-    SUBDIR += php82-phar
-    SUBDIR += php82-zip
-    SUBDIR += php82-zlib
     SUBDIR += php83-bz2
     SUBDIR += php83-phar
     SUBDIR += php83-zip

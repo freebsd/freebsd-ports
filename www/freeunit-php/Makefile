@@ -8,7 +8,7 @@ RUN_DEPENDS=	unitd:www/freeunit
 
 USES=		php:build,embed,flavors
 
-IGNORE_WITH_PHP=	82 86
+IGNORE_WITH_PHP=	86
 
 USE_RC_SUBR=
 

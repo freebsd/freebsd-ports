@@ -850,8 +850,6 @@
     SUBDIR += pgpin
     SUBDIR += php-lbuchs-webauthn
     SUBDIR += php-mcrypt
-    SUBDIR += php82-filter
-    SUBDIR += php82-sodium
     SUBDIR += php83-filter
     SUBDIR += php83-sodium
     SUBDIR += php84-filter

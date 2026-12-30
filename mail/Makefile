@@ -478,7 +478,6 @@
     SUBDIR += perdition
     SUBDIR += pflogsumm
     SUBDIR += pfqueue
-    SUBDIR += php82-imap
     SUBDIR += php83-imap
     SUBDIR += phplist
     SUBDIR += phpmailer

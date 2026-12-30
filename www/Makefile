@@ -473,7 +473,6 @@
     SUBDIR += mod_mono
     SUBDIR += mod_mpm_itk
     SUBDIR += mod_perl2
-    SUBDIR += mod_php82
     SUBDIR += mod_php83
     SUBDIR += mod_php84
     SUBDIR += mod_php85
@@ -1540,9 +1539,6 @@
     SUBDIR += php-laminas-feed
     SUBDIR += php-solr
     SUBDIR += php-url-highlight
-    SUBDIR += php82-opcache
-    SUBDIR += php82-session
-    SUBDIR += php82-tidy
     SUBDIR += php83-opcache
     SUBDIR += php83-session
     SUBDIR += php83-tidy
