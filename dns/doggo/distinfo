@@ -1,5 +1,5 @@
-TIMESTAMP = 1797351959
-SHA256 (go/dns_doggo/doggo-v1.5.0/v1.5.0.mod) = ba7ed99ba0a15849654d2b635108773a0fc83d93f39592156e250e0019f2ee14
-SIZE (go/dns_doggo/doggo-v1.5.0/v1.5.0.mod) = 1829
-SHA256 (go/dns_doggo/doggo-v1.5.0/v1.5.0.zip) = 9626cbeb57c62d9c433c951ce62b629e341649788545ba502aa87426dd1e19a0
-SIZE (go/dns_doggo/doggo-v1.5.0/v1.5.0.zip) = 2641108
+TIMESTAMP = 1798656891
+SHA256 (go/dns_doggo/doggo-v1.5.1/v1.5.1.mod) = ba7ed99ba0a15849654d2b635108773a0fc83d93f39592156e250e0019f2ee14
+SIZE (go/dns_doggo/doggo-v1.5.1/v1.5.1.mod) = 1829
+SHA256 (go/dns_doggo/doggo-v1.5.1/v1.5.1.zip) = 35f3a61f2afdca46e42319fe3c9ef300f1927b125b9509cc1ebdfb73e970234e
+SIZE (go/dns_doggo/doggo-v1.5.1/v1.5.1.zip) = 2648087
