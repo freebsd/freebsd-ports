@@ -1,3 +1,98 @@
+  <vuln vid="bd8bfc67-045e-11f2-aff8-901b0edee044">
+    <topic>py-svglib -- Multiple security issues</topic>
+    <affects>
+    <package>
+      <name>py311-svglib</name>
+      <name>py312-svglib</name>
+      <name>py313-svglib</name>
+      <name>py313t-svglib</name>
+      <name>py314-svglib</name>
+      <name>py314t-svglib</name>
+      <name>py315-svglib</name>
+      <range><lt>2.6.1</lt></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Dinu Gherman reports:</p>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-j8cg-v542-3vhc">
+	<p>In svglib 2.6.0 (latest stable, tag commit e0d032e), the resource
+	budgets added for CVE-2026-132275 / GHSA-xpfm-fw4h-qxwv /
+	GHSA-cmj4-5g24-pp37 and extended in 2.6.0 ("MAX_USE_EXPANSIONS" =
+	10_000, "MAX_USE_CLONED_ELEMENTS = 20_000", attribute/text charging)
+	charge cloned elements and their attribute/text size, but not the cost
+	of rendering an external raster &lt;image&gt; inside a cloned subtree.
+	Each &lt;use&gt; clone of a group containing &lt;image href="pic.png"&gt;
+	re-opens and re-encodes the image file, a cost that scales with the
+	image's pixel dimensions and is not cached by path.  The budgets
+	therefore permit on the order of 9,000 such renders — hours of CPU from
+	a sub-kilobyte SVG plus a small companion PNG. This is the same class
+	as GHSA-xpfm-fw4h-qxwv ("the limit counts expansions but not their
+	size"), with pixel dimensions as the uncounted size. It is distinct
+	from the published 2.6.0 advisories (clipPath, subpaths, attribute size
+	GHSA-66fq-8vj6-gw99, textPath, svgz, EPS-by-path GHSA-5xm8-gp64-c974).</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-5q9v-vr3r-r4m8">
+	<p>The 2.6.0 fix for GHSA-vf8v-v7rp-6qj3 builds a shared
+	&lt;clipPath&gt; once, but every element that uses it still gets its
+	own deep copy of all the points. So the work is still the size of the
+	clip path times the number of elements that use it, and a 144 KB file
+	takes 1.6 GB of memory and 26 to 49 seconds in "svg2rlg()".</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-v92r-3g94-49qc">
+	<p>A service converting untrusted SVG with "svg2rlg()" can be tied up
+	by one file: a 22 KB .svgz took 13.3 s locally, and the time grows
+	quadratically, so a bigger file ties a worker up much longer. Root
+	cause: "SvgRenderer._resolve_gradient()" walks the whole href chain and
+	merges dicts at every step, with no cache and no chain limit. It is
+	called again for every shape whose fill is "url(#g0)". So chain length
+	N times M shapes costs N*M merges. Clip paths already cache per id for
+	this reason, gradients do not.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-xq4g-vhqj-42x5">
+	<p>"svglib" parses "url(#...)" fragment references in "clip-path",
+	"fill", and "stroke" attributes using the module-level regular
+	expression "_GRADIENT_URL_RE". When the optional quote group matches
+	the empty string, the lazy fragment capture ([^'"]+?) and the trailing
+	whitespace quantifier "\s*\)" both match whitespace characters, causing
+	quadratic "O(n^2)" backtracking on long runs of spaces inside an
+	unquoted "url(#...)" value. A single SVG attribute containing a long
+	run of spaces inside "url(#...a)" causes "svg2rlg()" and "svg2pdf" to
+	burn minutes of single-core CPU with flat memory usage under default
+	settings. Because gzip-compressed ".svgz" inputs compress repeated
+	spaces aggressively while staying well below "MAX_SVGZ_BYTES" (16 MiB),
+	a sub-kilobyte compressed input can trigger multi-minute CPU
+	exhaustion.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/deeplook/svglib/security/advisories/GHSA-xq4g-vhqj-42x5">
+	<p>svglib bounds the memory and CPU cost of &lt;use&gt; cloning via
+	"MAX_USE_CLONED_ELEMENTS" (default 20,000) by charging each cloned
+	element in "_clone_cost()" for its node count, attributes, and
+	"item.text". However, "_clone_cost()" omits "item.tail", where
+	"lxml.etree" stores text appearing after a child element. Because
+	"copy.deepcopy()" copies every "item.tail" string in the cloned subtree
+	while "_clone_cost()" charges zero for it, an SVG &lt;use&gt; target
+	containing a large tail string after a child element bypasses
+	"MAX_USE_CLONED_ELEMENTS" completely. A 260 KB plain SVG reaches over
+	1 GB of resident memory without exhausting the clone budget, and a
+	sub-10 KB ".svgz" file within "MAX_SVGZ_BYTES" can drive multi-gigabyte
+	memory exhaustion.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-j8cg-v542-3vhc</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-5q9v-vr3r-r4m8</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-v92r-3g94-49qc</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-xq4g-vhqj-42x5</url>
+      <url>https://github.com/deeplook/svglib/security/advisories/GHSA-6jfr-fr46-7gxf</url>
+    </references>
+    <dates>
+      <discovery>2026-12-30</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="58c492c3-fc67-11f1-8fa3-f194eaf35e9e">
     <topic>freeDiameter -- Multiple vulnerabilities</topic>
     <affects>
