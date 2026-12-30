@@ -4,7 +4,7 @@ CATEGORIES=	security python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	rm@FreeBSD.org
+MAINTAINER=	yudikur245@gmail.com
 COMMENT=	Automatic SQL injection tool
 WWW=		https://sqlmap.org/
 
