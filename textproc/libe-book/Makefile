@@ -1,5 +1,5 @@
 PORTNAME=	libe-book
-DISTVERSION=	0.1.4
+DISTVERSION=	0.1.5
 CATEGORIES=	textproc
 MASTER_SITES=	SF/libebook/${PORTNAME}-${DISTVERSION}/
 
@@ -32,5 +32,7 @@ OPTIONS_DEFINE=	DOCS
 
 DOCS_BUILD_DEPENDS=	doxygen:devel/doxygen
 DOCS_CONFIGURE_OFF=	--without-docs
+
+PLIST_SUB=	LIBVERSION=1.0.${PORTVERSION:E}
 
 .include <bsd.port.mk>
