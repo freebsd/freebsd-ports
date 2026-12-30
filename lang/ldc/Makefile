@@ -20,7 +20,7 @@ BUILD_DEPENDS=	${LOCALBASE}/llvm19/lib/libLLVM-19.so:devel/llvm19 # required for
 LIB_DEPENDS=	libconfig.so:devel/libconfig \
 		libzstd.so:archivers/zstd
 
-USES=		llvm:lib,run,min=15,max=22 ninja cmake:insource pkgconfig
+USES=		llvm:lib,run,min=14,max=22 ninja cmake:insource pkgconfig
 
 USE_LDCONFIG=	yes
 
