@@ -26,6 +26,7 @@
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Cache/DriverInterface.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Cache/Drivers/File.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Config.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/Atom.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/BodyStructure.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/Commands/ACL.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/Commands/Folders.php
@@ -50,6 +51,7 @@
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/Exceptions/ResponseException.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/Exceptions/ResponseNotFoundException.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/FetchResponse.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/Flag.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/Folder.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/FolderCollection.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/FolderInformation.php
@@ -63,6 +65,7 @@
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/ResponseCollection.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/Responses/ACL.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/SearchCriterias.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/Section.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/SequenceSet.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/Settings.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Imap/Traits/ResponseParser.php
@@ -72,7 +75,6 @@
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Log/Drivers/File.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Log/Drivers/StderrStream.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Log/Drivers/Syslog.php
-%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Log/Enumerations/Type.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Log/Inherit.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Log/Logger.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/MailSo/Mail/Attachment.php
@@ -335,8 +337,13 @@
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/lessphp/lessc.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/polyfill/ctype.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/polyfill/intl.php
-%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/polyfill/php8.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/polyfill/pdo.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/polyfill/php83.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/polyfill/php84.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/polyfill/php85.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/polyfill/request_parse_body.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/attachmentsaction.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/base32.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/cookies.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/crypt.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/dav/client.php
@@ -350,6 +357,7 @@
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/gpg/procpipes.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/gpg/smime.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/hibp.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/host.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/http/csp.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/http/exception.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/http/request.php
@@ -358,6 +366,7 @@
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/http/response.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/http/secfetch.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/http/stream.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/http/url.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/idn.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/image.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/image/exif.php
@@ -383,13 +392,21 @@
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/jwt.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/l10n.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/log.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/nextcloud.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/pgp/armored.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/pgp/backup.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/pgp/gnupg.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/pgp/keyservers.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/pgp/pecl.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/pgp/pgpinterface.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/pgp/sequoia.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/pgp/signature.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/qrcode.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/repository.php
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/repository/releases.asc
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/repository/releases.gpg
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/repository/releases.pub
+%%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/repository/signature.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/rtf/controlsymbol.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/rtf/controlword.php
 %%WWWDIR%%/snappymail/v/%%VER%%/app/libraries/snappymail/rtf/document.php
@@ -441,6 +458,14 @@
 %%WWWDIR%%/snappymail/v/%%VER%%/app/localization/bg/relativetimeformat.js
 %%WWWDIR%%/snappymail/v/%%VER%%/app/localization/bg/static.json
 %%WWWDIR%%/snappymail/v/%%VER%%/app/localization/bg/user.json
+%%WWWDIR%%/snappymail/v/%%VER%%/app/localization/ca/LICENSE-RainLoop
+%%WWWDIR%%/snappymail/v/%%VER%%/app/localization/ca/README.md
+%%WWWDIR%%/snappymail/v/%%VER%%/app/localization/ca/REVIEW.md
+%%WWWDIR%%/snappymail/v/%%VER%%/app/localization/ca/admin.json
+%%WWWDIR%%/snappymail/v/%%VER%%/app/localization/ca/relativetimeformat.js
+%%WWWDIR%%/snappymail/v/%%VER%%/app/localization/ca/selector.png
+%%WWWDIR%%/snappymail/v/%%VER%%/app/localization/ca/static.json
+%%WWWDIR%%/snappymail/v/%%VER%%/app/localization/ca/user.json
 %%WWWDIR%%/snappymail/v/%%VER%%/app/localization/cs/admin.json
 %%WWWDIR%%/snappymail/v/%%VER%%/app/localization/cs/relativetimeformat.js
 %%WWWDIR%%/snappymail/v/%%VER%%/app/localization/cs/static.json
@@ -556,6 +581,7 @@
 %%WWWDIR%%/snappymail/v/%%VER%%/app/localization/tr/relativetimeformat.js
 %%WWWDIR%%/snappymail/v/%%VER%%/app/localization/tr/static.json
 %%WWWDIR%%/snappymail/v/%%VER%%/app/localization/tr/user.json
+%%WWWDIR%%/snappymail/v/%%VER%%/app/localization/uk/admin.json
 %%WWWDIR%%/snappymail/v/%%VER%%/app/localization/uk/relativetimeformat.js
 %%WWWDIR%%/snappymail/v/%%VER%%/app/localization/uk/static.json
 %%WWWDIR%%/snappymail/v/%%VER%%/app/localization/uk/user.json
@@ -716,6 +742,7 @@
 %%WWWDIR%%/snappymail/v/%%VER%%/static/sounds/new-mail.ogg
 %%WWWDIR%%/snappymail/v/%%VER%%/static/sounds/ping.mp3
 %%WWWDIR%%/snappymail/v/%%VER%%/static/sounds/ping.ogg
+%%WWWDIR%%/snappymail/v/%%VER%%/static/sri.json
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/A/images/background.jpg
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/A/images/preview.png
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/A/styles.css
@@ -755,14 +782,19 @@
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/NightShine/images/background.jpg
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/NightShine/images/preview.png
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/NightShine/styles.css
+%%WWWDIR%%/snappymail/v/%%VER%%/themes/Quokka/fonts/OFL.txt
+%%WWWDIR%%/snappymail/v/%%VER%%/themes/Quokka/fonts/inter-latin-ext-wght-normal.woff2
+%%WWWDIR%%/snappymail/v/%%VER%%/themes/Quokka/fonts/inter-latin-wght-normal.woff2
+%%WWWDIR%%/snappymail/v/%%VER%%/themes/Quokka/images/preview.png
+%%WWWDIR%%/snappymail/v/%%VER%%/themes/Quokka/styles.css
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/Snow/images/background.jpg
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/Snow/images/preview.png
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/Snow/styles.css
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/SnowDarkV1/images/background.jpg
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/SnowDarkV1/images/preview.png
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/SnowDarkV1/styles.css
+%%WWWDIR%%/snappymail/v/%%VER%%/themes/Squares/images/background-dark.jpg
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/Squares/images/background.jpg
-%%WWWDIR%%/snappymail/v/%%VER%%/themes/Squares/images/background.png
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/Squares/images/preview.png
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/Squares/styles.css
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/SquaresDark/images/background.jpg
@@ -784,6 +816,7 @@
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/Xv/images/preview.png
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/Xv/styles.css
 %%WWWDIR%%/snappymail/v/%%VER%%/themes/example.css
+@dir %%WWWDIR%%/snappymail/v/%%VER%%/app/templates/Views/User/Sieve
 @owner %%WWWOWN%%
 @group %%WWWGRP%%
 @dir %%WWWDIR%%/data
