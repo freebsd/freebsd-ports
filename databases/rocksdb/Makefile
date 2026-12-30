@@ -1,6 +1,7 @@
 PORTNAME=	rocksdb
 PORTVERSION=	11.14.0
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	databases
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -84,7 +85,7 @@ post-install:
 	${INSTALL_DATA} ${FILESDIR}/RocksDBTargets.cmake ${STAGEDIR}${PREFIX}/lib/cmake/rocksdb/
 	${INSTALL_DATA} ${WRKDIR}/RocksDBTargets-release.cmake ${STAGEDIR}${PREFIX}/lib/cmake/rocksdb/RocksDBTargets-release.cmake
 	${INSTALL_DATA} ${WRKSRC}/cmake/modules/* ${STAGEDIR}${PREFIX}/lib/cmake/rocksdb/modules/
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/librocksdb.so
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/librocksdb.so.${PORTVERSION}
 	${INSTALL_LIB} ${WRKSRC}/librocksdb_test.so ${WRKSRC}/librocksdb_tools.so ${STAGEDIR}${PREFIX}/lib/
 	${INSTALL_DATA} ${WRKSRC}/make_config.mk ${STAGEDIR}${DATADIR}/
 
