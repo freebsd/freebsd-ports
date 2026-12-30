@@ -1,6 +1,5 @@
 PORTNAME=	libodfgen
-PORTVERSION=	0.1.8
-PORTREVISION=	3
+PORTVERSION=	0.1.9
 CATEGORIES=	textproc
 MASTER_SITES=	SF/libwpd/${PORTNAME}/${PORTNAME}-${PORTVERSION}
 PKGNAMESUFFIX=	01
@@ -15,12 +14,13 @@ LICENSE_COMB=	dual
 LIB_DEPENDS=	librevenge-0.0.so:textproc/librevenge
 
 CONFIGURE_ARGS=	--disable-werror --without-docs
-CPPFLAGS+=	-I${LOCALBASE}/include
 
 GNU_CONFIGURE=	yes
-USES=		compiler:c++11-lib gnome libtool pathfix pkgconfig tar:xz
+USES=		compiler:c++11-lib gnome libtool localbase pathfix pkgconfig tar:xz
 USE_GNOME=	libxml2
 USE_LDCONFIG=	yes
 INSTALL_TARGET=	install-strip
+
+PLIST_SUB=	LIBVERSION=1.0.${PORTVERSION:E}
 
 .include <bsd.port.mk>
