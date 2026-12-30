@@ -1,5 +1,5 @@
 PORTNAME=	ll-xist
-DISTVERSION=	5.85
+DISTVERSION=	5.95.2
 CATEGORIES=	www python
 MASTER_SITES=	http://python-downloads.livinglogic.de/download/xist/ \
 		PYPI
@@ -23,7 +23,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cssutils>=2.6.0,1:www/py-cssutils@${PY_FLAVO
 #		${PYTHON_PKGNAMEPREFIX}filelock>0:sysutils/py-filelock@${PY_FLAVOR} \
 #		${PYTHON_PKGNAMEPREFIX}psycopg>0:databases/py-psycopg@${PY_FLAVOR}
 
-USES=		python
+USES=		python:3.14+
 USE_PYTHON=	autoplist cython pep517
 #USE_PYTHON+=	pytest
 
