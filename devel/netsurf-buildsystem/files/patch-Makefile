@@ -1,4 +1,4 @@
---- Makefile.orig	2015-03-08 12:05:58 UTC
+--- Makefile.orig	2026-12-27 15:09:19 UTC
 +++ Makefile
 @@ -19,7 +19,7 @@ usage:
  	@echo ""
@@ -9,7 +9,7 @@
  
  BASE=$(DESTDIR)$(PREFIX)/share/netsurf-buildsystem
  
-@@ -33,16 +33,13 @@ TESTTOOLS := testrunner.pl
+@@ -33,15 +33,12 @@ install:
  CITOOLS := jenkins-build.sh
  
  install:
@@ -20,10 +20,9 @@
  	done
  	for T in $(TESTTOOLS); do \
  		cp testtools/$$T $(BASE)/testtools/; \
- 	done
+-	done
 -	for C in $(CITOOLS); do \
 -		cp citools/$$C $(BASE)/citools/; \
--	done
+ 	done
  
  # Distribution
- # This constructs a distribution tar from the last git tag. It ensures
