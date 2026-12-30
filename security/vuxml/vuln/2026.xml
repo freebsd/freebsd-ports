@@ -1,3 +1,82 @@
+  <vuln vid="2dc0d9c1-fbbd-11f1-b82b-372ed34b7ed8">
+    <topic>Drupal 10 and 11 -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><lt>10.6.24</lt></range>
+      </package>
+      <package>
+	<name>drupal11</name>
+	<range><lt>11.4.15</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Drupal core reports:</p>
+	<blockquote cite="https://www.drupal.org/sa-core-2026-020">
+	  <p>The module doesn't sufficiently check access to restricted
+	    data and values. Sites without the JSON:API module installed
+	    are not vulnerable.</p>
+	  <p>This issue is being exploited in the wild.</p>
+	</blockquote>
+	<blockquote cite="https://www.drupal.org/sa-core-2026-019">
+	  <p>SA-CORE-2026-017 recently fixed several vulnerabilities
+	    within the Drupal core installer. However, certain sites in
+	    unusual or incomplete install states remain vulnerable to site
+	    takeover following that advisory, including production
+	    sites.</p>
+	  <p>This is being exploited in the wild.</p>
+	</blockquote>
+	<blockquote cite="https://www.drupal.org/sa-core-2026-018">
+	  <p>Drupal core contains a chain of methods that could be
+	    exploitable when an insecure deserialization vulnerability
+	    exists on the site.</p>
+	</blockquote>
+	<blockquote cite="https://www.drupal.org/sa-core-2026-017">
+	  <p>Under specific conditions, an attacker can use the installer
+	    to attempt to reinstall Drupal. This can lead to a site
+	    takeover or remote code execution.</p>
+	</blockquote>
+	<blockquote cite="https://www.drupal.org/sa-core-2026-016">
+	  <p>The Navigation module doesn't sufficiently sanitize certain
+	    attributes, which can lead to a cross-site scripting (XSS)
+	    vulnerability.</p>
+	</blockquote>
+	<blockquote cite="https://www.drupal.org/sa-core-2026-015">
+	  <p>The module does not sufficiently sanitize certain markup in
+	    some circumstances, which can lead to cross-site scripting
+	    (XSS) vulnerabilities.</p>
+	</blockquote>
+	<blockquote cite="https://www.drupal.org/sa-core-2026-013">
+	  <p>An attacker that can create or edit content (even without
+	    access to CKEditor themselves) may be able to exploit this
+	    Cross-Site Scripting (XSS) vulnerability to target users with
+	    access to the WYSIWYG CKEditor, including site admins with
+	    privileged access.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-154269</cvename>
+      <cvename>CVE-2026-136716</cvename>
+      <cvename>CVE-2026-132166</cvename>
+      <cvename>CVE-2026-132165</cvename>
+      <cvename>CVE-2026-108514</cvename>
+      <cvename>CVE-2026-108515</cvename>
+      <url>https://www.drupal.org/sa-core-2026-020</url>
+      <url>https://www.drupal.org/sa-core-2026-019</url>
+      <url>https://www.drupal.org/sa-core-2026-018</url>
+      <url>https://www.drupal.org/sa-core-2026-017</url>
+      <url>https://www.drupal.org/sa-core-2026-016</url>
+      <url>https://www.drupal.org/sa-core-2026-015</url>
+      <url>https://www.drupal.org/sa-core-2026-013</url>
+    </references>
+    <dates>
+      <discovery>2026-09-16</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="bd8bfc67-045e-11f2-aff8-901b0edee044">
     <topic>py-svglib -- Multiple security issues</topic>
     <affects>
