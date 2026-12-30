@@ -1,5 +1,5 @@
 PORTNAME=	nsgenbind
-PORTVERSION=	0.9
+PORTVERSION=	0.10
 CATEGORIES=	devel
 MASTER_SITES=	http://download.netsurf-browser.org/libs/releases/
 DISTNAME=	${PORTNAME}-${PORTVERSION}-src
