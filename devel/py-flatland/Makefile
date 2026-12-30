@@ -1,5 +1,5 @@
 PORTNAME=	flatland
-PORTVERSION=	1.0.0
+PORTVERSION=	1.0.1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI \
 		https://github.com/discorporate/flatland/releases/download/${PORTVERSION}
