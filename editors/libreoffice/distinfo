@@ -1,8 +1,8 @@
-TIMESTAMP = 1794523481
-SHA256 (libreoffice/libreoffice-26.8.3.1.tar.xz) = 83006a81376988d04a73eaa4dcf44f6f12774a81fd763726406a831905a9de28
-SIZE (libreoffice/libreoffice-26.8.3.1.tar.xz) = 303031904
-SHA256 (libreoffice/libreoffice-help-26.8.3.1.tar.xz) = efb82de9a87daa6bfdc4b3a9bb1c255476f21c6fe5cb8fb7bd6217e6082c72b8
-SIZE (libreoffice/libreoffice-help-26.8.3.1.tar.xz) = 53513212
+TIMESTAMP = 1798130575
+SHA256 (libreoffice/libreoffice-26.8.4.1.tar.xz) = 3414c0f38fe853f91bf69a4cbf6266bf3f70af7067b6de2ab4eebb0f2f723cac
+SIZE (libreoffice/libreoffice-26.8.4.1.tar.xz) = 303380600
+SHA256 (libreoffice/libreoffice-help-26.8.4.1.tar.xz) = 4c0d2a9c0b50e82dc0bb5ae3ba719d614df5048417fb20f561d193365ff05964
+SIZE (libreoffice/libreoffice-help-26.8.4.1.tar.xz) = 53513856
 SHA256 (libreoffice/f543e6e2d7275557a839a164941c0a86e5f2c3f2a0042bfc434c88c6dde9e140-opens___.ttf) = f543e6e2d7275557a839a164941c0a86e5f2c3f2a0042bfc434c88c6dde9e140
 SIZE (libreoffice/f543e6e2d7275557a839a164941c0a86e5f2c3f2a0042bfc434c88c6dde9e140-opens___.ttf) = 207992
 SHA256 (libreoffice/afdko-4.0.3.tar.gz) = 5feed7c2468e25b25fce0479c04af07f4ed2680bc9251bb4c4aef9ec2fba5720
