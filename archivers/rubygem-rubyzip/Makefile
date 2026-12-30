@@ -1,5 +1,5 @@
 PORTNAME=	rubyzip
-PORTVERSION=	3.9.0
+PORTVERSION=	3.10.1
 CATEGORIES=	archivers rubygems
 MASTER_SITES=	RG
 
