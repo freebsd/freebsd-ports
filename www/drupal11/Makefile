@@ -1,5 +1,5 @@
 PORTNAME=	drupal11
-PORTVERSION=	11.4.14
+PORTVERSION=	11.4.15
 CATEGORIES=	www
 MASTER_SITES=	http://ftp.drupal.org/files/projects/
 DISTNAME=	drupal-${PORTVERSION}
