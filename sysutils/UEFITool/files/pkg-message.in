@@ -1,0 +1,30 @@
+[
+{ type: install
+  message: <<EOM
+uefiextract and uefibuild read the names of known GUIDs from a file
+guids.csv in the current folder, and uefiextract reads the leaked keys it
+warns about from leakedkeys.pem there. Both files are in
+%%DATADIR%%. uefitool has them built in.
+EOM
+}
+{ type: upgrade
+  maximum_version: "0.42.0,1"
+  message: <<EOM
+uefifind is gone, "uefiextract IMAGE find" does what it did:
+
+  uefifind IMAGE body list PATTERN
+    uefiextract IMAGE find body PATTERN
+  uefifind IMAGE all count PATTERN
+    uefiextract IMAGE find all PATTERN --count
+  uefifind IMAGE header sections PATTERN
+    uefiextract IMAGE find header PATTERN --sections
+  uefifind IMAGE file patterns.txt
+    uefiextract IMAGE find file patterns.txt
+
+Reports of uefiextract show dates as 2026-12-31 and spell "Boot Guard" as
+two words. An executable in a raw section is an item of its own.
+
+uefibuild is new: it applies a list of changes to an image.
+EOM
+}
+]

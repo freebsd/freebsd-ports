@@ -1,13 +1,13 @@
-UEFITool is a viewer of UEFI firmware images. It parses a whole flash image,
-or any file with UEFI volumes in it, into a tree of regions, volumes, files
-and sections, and verifies the hashes and signatures it finds.
+UEFITool is a viewer and editor of UEFI firmware images. It parses a whole
+flash image, or any file with UEFI volumes in it, into a tree of regions,
+volumes, files and sections, and verifies the hashes and signatures it finds.
+Files, sections and microcode updates can be inserted, replaced and removed.
 
 Apart from UEFI volumes and NVRAM stores it reads Intel flash descriptors,
 ME regions and Boot Guard data, AMD PSP directories, coreboot images and
 the firmware of embedded controllers.
 
-Two command-line tools use the same parser and need no GUI:
-- uefiextract dumps the items of an image to files and writes a report
-- uefifind lists the files of an image that contain a hex pattern
-
-Images can't be modified with this version.
+Two command-line tools use the same engine and need no GUI:
+- uefiextract dumps the items of an image to files, writes a report and
+  finds the items that contain a pattern
+- uefibuild applies a list of changes to an image

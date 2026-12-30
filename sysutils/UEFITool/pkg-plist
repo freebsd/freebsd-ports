@@ -1,10 +1,11 @@
+bin/uefibuild
 bin/uefiextract
-bin/uefifind
 %%GUI%%bin/uefitool
 %%GUI%%share/applications/uefitool.desktop
 %%GUI%%share/icons/hicolor/128x128/apps/uefitool.png
 %%GUI%%share/icons/hicolor/16x16/apps/uefitool.png
 %%GUI%%share/icons/hicolor/256x256/apps/uefitool.png
 %%GUI%%share/icons/hicolor/32x32/apps/uefitool.png
+%%GUI%%share/icons/hicolor/48x48/apps/uefitool.png
 %%GUI%%share/icons/hicolor/512x512/apps/uefitool.png
 %%GUI%%share/icons/hicolor/64x64/apps/uefitool.png

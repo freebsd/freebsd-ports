@@ -1,14 +1,16 @@
 PORTNAME=	UEFITool
-DISTVERSION=	0.40.0
+DISTVERSIONPREFIX=	v
+DISTVERSION=	0.42.0
 PORTEPOCH=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	pkubaj@FreeBSD.org
-COMMENT=	UEFI images parser
+COMMENT=	UEFI firmware image viewer and editor
 WWW=		https://github.com/LongSoft/UEFITool
 
-LICENSE=	BSD2CLAUSE
-LICENSE_FILE=	${WRKSRC}/LICENSE.md
+LICENSE=	BSD0CLAUSE BSD2CLAUSE BSD3CLAUSE MIT MPL20 PD ZLIB
+LICENSE_COMB=	multi
+LICENSE_FILE_BSD2CLAUSE=	${WRKSRC}/LICENSE.md
 
 USES=		cmake compiler:c++11-lang
 USE_GITHUB=	yes
@@ -16,6 +18,10 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	LongSoft
 
 TEST_WRKSRC=	${WRKDIR}/.test
+
+SUB_FILES=	pkg-message
+
+PORTDATA=	guids.csv leakedkeys.pem
 
 OPTIONS_DEFINE=		GUI
 OPTIONS_DEFAULT=	GUI
@@ -26,6 +32,11 @@ GUI_USE=	GL=opengl QT=base
 
 post-patch-GUI-off:
 	${REINPLACE_CMD} -e '/ADD_SUBDIRECTORY(UEFITool)/d' ${WRKSRC}/CMakeLists.txt
+
+post-install:
+	${MKDIR} ${STAGEDIR}${DATADIR}
+	${INSTALL_DATA} ${WRKSRC}/common/guids.csv ${WRKSRC}/common/leakedkeys.pem \
+		${STAGEDIR}${DATADIR}
 
 do-test:
 	${MKDIR} ${TEST_WRKSRC}
