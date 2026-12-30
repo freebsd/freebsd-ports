@@ -1,6 +1,6 @@
 PORTNAME=	resolver
 PORTVERSION=	0.2.1
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -11,6 +11,9 @@ WWW=		http://lukearno.com/projects/resolver/
 
 LICENSE=	LGPL21
 LICENSE_FILE=	${WRKSRC}/COPYING
+
+DEPRECATED=	Abandoned upstream since 2007, use pkgutil.resolve_name from the Python standard library
+EXPIRATION_DATE=2027-01-31
 
 USES=		python
 USE_PYTHON=	autoplist distutils
