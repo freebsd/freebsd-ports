@@ -1,47 +1,21 @@
---- src/tools/hunspell.cxx.orig	2022-12-25 23:48:44 UTC
+--- src/tools/hunspell.cxx.orig	2026-10-26 16:29:20 UTC
 +++ src/tools/hunspell.cxx
-@@ -115,29 +115,23 @@
- #include "../parsers/xmlparser.hxx"
- #include "../parsers/odfparser.hxx"
- 
--#define LIBDIR                \
+@@ -115,14 +115,12 @@
+   HUNSPELL_DATADIR "/hunspell:"        \
+   HUNSPELL_DATADIR "/myspell:"         \
+   HUNSPELL_DATADIR "/myspell/dicts:"   \
 -  "/usr/share/hunspell:"      \
 -  "/usr/share/myspell:"       \
--  "/usr/share/myspell/dicts:" \
-+#define LIBDIR                      \
+-  "/usr/share/myspell/dicts"
 +  "%%PREFIX%%/share/hunspell:"      \
 +  "%%PREFIX%%/share/myspell:"       \
-+  "%%PREFIX%%/share/myspell/dicts:" \
-   "/Library/Spelling"
--#define USEROOODIR {                  \
--  ".openoffice.org/3/user/wordbook", \
--  ".openoffice.org2/user/wordbook",  \
--  ".openoffice.org2.0/user/wordbook",\
-+#define USEROOODIR {                 \
-+  ".openoffice.org/3/user/wordbook"  \
-+  ".openoffice.org2/user/wordbook"   \
-+  ".openoffice.org2.0/user/wordbook" \
-   "Library/Spelling" }
--#define OOODIR                                       \
--  "/opt/openoffice.org/basis3.0/share/dict/ooo:"     \
--  "/usr/lib/openoffice.org/basis3.0/share/dict/ooo:" \
--  "/opt/openoffice.org2.4/share/dict/ooo:"           \
--  "/usr/lib/openoffice.org2.4/share/dict/ooo:"       \
--  "/opt/openoffice.org2.3/share/dict/ooo:"           \
--  "/usr/lib/openoffice.org2.3/share/dict/ooo:"       \
--  "/opt/openoffice.org2.2/share/dict/ooo:"           \
--  "/usr/lib/openoffice.org2.2/share/dict/ooo:"       \
--  "/opt/openoffice.org2.1/share/dict/ooo:"           \
--  "/usr/lib/openoffice.org2.1/share/dict/ooo:"       \
--  "/opt/openoffice.org2.0/share/dict/ooo:"           \
--  "/usr/lib/openoffice.org2.0/share/dict/ooo"
-+#define OOODIR                                         \
-+  "%%PREFIX%%/openoffice.org/basis3.0/share/dict/ooo:" \
-+  "%%PREFIX%%/openoffice.org2.4/share/dict/ooo:"       \
-+  "%%PREFIX%%/openoffice.org2.3/share/dict/ooo:"       \
-+  "%%PREFIX%%/openoffice.org2.2/share/dict/ooo:"       \
-+  "%%PREFIX%%/openoffice.org2.1/share/dict/ooo:"       \
-+  "%%PREFIX%%/openoffice.org2.0/share/dict/ooo"
++  "%%PREFIX%%/share/myspell/dicts"
  #define HOME getenv("HOME")
+ #define LODIR                                       \
+-  "/opt/libreoffice/share/extensions:"              \
+-  "/usr/lib/libreoffice/share/extensions:"          \
+-  "/usr/lib64/libreoffice/share/extensions"
++  "%%PREFIX%%/lib/libreoffice/share/extensions:"
  #define DICBASENAME ".hunspell_"
  #define LOGFILE "/tmp/hunspell.log"
+ #define DIRSEPCH '/'

@@ -14,14 +14,16 @@ include/hunspell/atypes.hxx
 include/hunspell/hunspell.h
 include/hunspell/hunspell.hxx
 include/hunspell/hunvisapi.h
+include/hunspell/hunversion.h
 include/hunspell/w_char.hxx
 lib/libhunspell-%%SHLIB_VER%%.a
 lib/libhunspell-%%SHLIB_VER%%.la
 lib/libhunspell-%%SHLIB_VER%%.so
 lib/libhunspell-%%SHLIB_VER%%.so.0
-lib/libhunspell-%%SHLIB_VER%%.so.0.0.1
+lib/libhunspell-%%SHLIB_VER%%.so.0.2.2
 libdata/pkgconfig/hunspell.pc
 share/man/hu/man1/hunspell.1.gz
+share/man/hu/man5/hunspell.5.gz
 share/man/man1/hunspell.1.gz
 share/man/man1/hunzip.1.gz
 share/man/man1/hzip.1.gz

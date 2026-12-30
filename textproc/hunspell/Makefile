@@ -1,8 +1,7 @@
 PORTNAME=	hunspell
-PORTVERSION=	1.7.2
-PORTREVISION=	2
-MASTER_SITES=	https://github.com/hunspell/hunspell/releases/download/v${PORTVERSION}/
+PORTVERSION=	1.7.6
 CATEGORIES=	textproc
+MASTER_SITES=	https://github.com/hunspell/hunspell/releases/download/v${PORTVERSION}/
 DIST_SUBDIR=	${PORTNAME}
 
 MAINTAINER=	office@FreeBSD.org
