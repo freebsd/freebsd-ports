@@ -6583,6 +6583,7 @@
     SUBDIR += py-xarray
     SUBDIR += py-xarray-einstats
     SUBDIR += py-xarray-simlab
+    SUBDIR += py-xarray-spatial
     SUBDIR += py-xasm
     SUBDIR += py-xattr
     SUBDIR += py-xdg-user-dirs

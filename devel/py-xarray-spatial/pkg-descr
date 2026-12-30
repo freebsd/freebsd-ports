@@ -1,0 +1,6 @@
+Xarray-Spatial is a Python library for raster analysis built on xarray. It has
+150+ functions for surface analysis, hydrology (D8, D-infinity, MFD), fire
+behavior, flood modeling, multispectral indices, proximity, classification,
+pathfinding, and interpolation. Functions dispatch automatically across four
+backends (NumPy, Dask, CuPy, Dask+CuPy). A built-in GeoTIFF/COG reader and
+writer handles raster I/O without GDAL.
