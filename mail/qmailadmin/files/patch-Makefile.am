@@ -1,6 +1,6 @@
---- Makefile.am.orig	2010-03-26 06:08:58 UTC
+--- Makefile.am.orig	2026-11-18 15:47:20 UTC
 +++ Makefile.am
-@@ -14,7 +14,7 @@ VERSION=@QA_VERSION@
+@@ -10,7 +10,7 @@ imagedir=@imagedir@
  #
  # Install qmailadmin setuid to @vpopuser@
  #

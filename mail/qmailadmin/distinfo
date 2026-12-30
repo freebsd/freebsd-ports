@@ -1,4 +1,3 @@
-SHA256 (qmailadmin-1.2.15.tar.gz) = 3b8bb55a5e567497434c7cf9cbaf8cd73f85b8fa5c56b4bebdf7aef8b2c70db7
-SIZE (qmailadmin-1.2.15.tar.gz) = 385529
-SHA256 (qmailadmin-1.2.12-onchange.3.patch) = f972ef4a76df25bdfbcfa71105ef7af859462bf4a84850b8852bc34383fe1a95
-SIZE (qmailadmin-1.2.12-onchange.3.patch) = 1725
+TIMESTAMP = 1798666891
+SHA256 (sagredo-dev-qmailadmin-v1.3.0_GH0.tar.gz) = 6246f7d7e7d5218c634f1f8547622024cad0dccd4d286287218efd9b65d84a69
+SIZE (sagredo-dev-qmailadmin-v1.3.0_GH0.tar.gz) = 369142

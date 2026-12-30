@@ -1,3 +1,4 @@
+@sample etc/newsyslog.conf.d/qmailadmin.conf.sample
 %%DATADIR%%/html/add_autorespond.html
 %%DATADIR%%/html/add_forward.html
 %%DATADIR%%/html/add_listmod.html
@@ -55,29 +56,10 @@
 %%DATADIR%%/lang/zh-cn
 @cwd %%WEBPREFIX%%
 @(vpopmail,vchkpw,6755) %%CGIBINDIR%%/%%CGIBINSUBDIR%%/qmailadmin
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/delete.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/disabled.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/lowerleft.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/lowermiddle.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/lowerright.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/main.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/main1.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/main2.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/middleleft1.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/middleleft2.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/middlelogin.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/middleright1.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/modify.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/pixel.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/radio-on.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/radio-off.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/trash.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/upperleft.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/uppermiddle1.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/uppermiddle2.png
-%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/upperright.png
-@unexec rmdir %%WEBPREFIX%%/%%WEBDATADIR%%/%%WEBDATASUBDIR%% 2> /dev/null || true
-@unexec rmdir %%WEBPREFIX%%/%%WEBDATADIR%% 2> /dev/null || true
-@unexec rmdir %%WEBPREFIX%%/%%CGIBINDIR%%/%%CGIBINSUBDIR%% 2> /dev/null || true
-@unexec rmdir %%WEBPREFIX%%/%%CGIBINDIR%% 2> /dev/null || true
+%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/favicon-16x16.png
+%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/favicon-32x32.png
+%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/logo.png
+%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/logo_big.png
+%%WEBDATADIR%%/%%WEBDATASUBDIR%%/images/style.css
 @cwd %%REAL_PREFIX%%
+@dir(vpopmail,vchkpw,750) /var/log/vpopmail

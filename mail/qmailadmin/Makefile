@@ -1,34 +1,28 @@
 PORTNAME=	qmailadmin
-PORTVERSION=	1.2.15
-PORTREVISION=	8
+DISTVERSIONPREFIX=	v
+DISTVERSION=	1.3.0
 PORTEPOCH=	2
 CATEGORIES=	mail www
-MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}-stable/${PORTVERSION} \
-		http://mirror.shatow.net/freebsd/${PORTNAME}/
 
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	CGI program for administering Qmail with vchkpw/vpopmail
-WWW=		https://www.inter7.com/qmailadmin/
+WWW=		https://github.com/sagredo-dev/qmailadmin
 
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	autorespond:mail/autorespond \
-		${VPOPMAIL_DIR}/lib/libvpopmail.a:mail/vpopmail
+		vpopmail>=5.6.11:mail/vpopmail
 RUN_DEPENDS=	autorespond:mail/autorespond \
-		${VPOPMAIL_DIR}/lib/libvpopmail.a:mail/vpopmail
+		vpopmail>=5.6.11:mail/vpopmail
 
-USES=		autoreconf gmake qmail:vars
+USES=		autoreconf gmake localbase qmail:vars
 
-PATCH_SITES+=	http://qmail.jms1.net/vpopmail/:onchange \
-		LOCAL/bdrewery/${PORTNAME}/:onchange
-PATCHFILES+=	qmailadmin-1.2.12-onchange.3.patch:onchange
-PATCH_DIST_STRIP+=	-p1
-
-PORTSCOUT=	ignore:1
+USE_GITHUB=	yes
+GH_ACCOUNT=	sagredo-dev
 
 OPTIONS_DEFINE=	IPAUTH USER_INDEX MODIFY_QUOTA DOMAIN_AUTOFILL \
-		IDX IDX_SQL HELP SPAM_DETECTION SPAM_NEEDS_EMAIL \
+		IDX IDX_SQL SPAM_DETECTION SPAM_NEEDS_EMAIL \
 		CATCHALL TRIVIAL_PASSWORD NOCACHE CRACKLIB
 OPTIONS_DEFAULT=IPAUTH IDX_SQL USER_INDEX CATCHALL TRIVIAL_PASSWORD
 IPAUTH_DESC=		Check IP address after login
@@ -37,7 +31,6 @@ MODIFY_QUOTA_DESC=	Allow domain admin to modify quotas
 DOMAIN_AUTOFILL_DESC=	Autofill domain on login using hostname
 IDX_DESC=		Use ezmlm-idx instead of ezmlm
 IDX_SQL_DESC=		Enable MySQL support for ezmlm
-HELP_DESC=		Show help links on login page
 SPAM_DETECTION_DESC=	Allow users to toggle spam checking
 SPAM_NEEDS_EMAIL_DESC=	Append user's email to spam command #'
 CATCHALL_DESC=		Enable catch-all accounts
@@ -57,36 +50,27 @@ CONFIGURE_ARGS+=	\
 	--enable-autoresponder-path=${LOCALBASE}/bin \
 	--enable-maxusersperpage=${MAXUSERSPERPAGE} \
 	--enable-maxaliasesperpage=${MAXALIASESPERPAGE} \
-	--enable-ezmlmdir=${LOCALBASE}/bin
+	--enable-ezmlmdir=${LOCALBASE}/bin \
+	--with-auth-logdir=/var/log/vpopmail
 
 IPAUTH_CONFIGURE_OFF=		--disable-ipauth
 USER_INDEX_CONFIGURE_OFF=	--disable-user-index
 MODIFY_QUOTA_CONFIGURE_ON=	--enable-modify-quota
 DOMAIN_AUTOFILL_CONFIGURE_ON=	--enable-domain-autofill
 IDX_SQL_CONFIGURE_OFF=		--disable-ezmlm-mysql
-HELP_CONFIGURE_ON=		--enable-help
 CATCHALL_CONFIGURE_OFF=		--disable-catchall
 TRIVIAL_PASSWORD_CONFIGURE_OFF=	--disable-trivial-password
+CRACKLIB_LIB_DEPENDS=		libcrack.so:security/cracklib
+CRACKLIB_CONFIGURE_ON=		--enable-cracklib=${LOCALBASE}/libdata/cracklib/cracklib-words
+CRACKLIB_CONFIGURE_ENV_OFF=	ac_cv_lib_crack_FascistCheck=no
 NOCACHE_CONFIGURE_ON=		--enable-no-cache
 SPAM_DETECTION_CONFIGURE_ON=	--enable-modify-spam=y
 SPAM_NEEDS_EMAIL_CONFIGURE_ENABLE=	spamcmd-needs-email
 
 .include <bsd.port.options.mk>
 
-.if ${PORT_OPTIONS:MIDX}
-EXTRA_PATCHES+=		${FILESDIR}/extra-ezmlm-idx7.patch
-.endif
-
 .if ${PORT_OPTIONS:MSPAM_DETECTION} && defined(SPAM_COMMAND)
 CONFIGURE_ARGS+=	--enable-spam-command="${SPAM_COMMAND}"
-.endif
-
-.if ${PORT_OPTIONS:MCRACKLIB}
-EXTRA_PATCHES+=		${FILESDIR}/cracklib.patch
-BUILD_DEPENDS+=		${LOCALBASE}/include/crack.h:security/cracklib
-CONFIGURE_ARGS+=	--enable-cracklib=${LOCALBASE}/libdata/cracklib/cracklib-words
-CFLAGS+=	-I${LOCALBASE}/include
-LIBS+=		-L${LOCALBASE}/lib -lcrack
 .endif
 
 # vpopmail installation directory
@@ -135,5 +119,11 @@ RUN_DEPENDS+=	ezmlm-send:mail/ezmlm
 BUILD_DEPENDS+=	ezmlm-idx:mail/ezmlm-idx
 RUN_DEPENDS+=	ezmlm-idx:mail/ezmlm-idx
 .endif
+
+post-install:
+	${RM} ${STAGEDIR}/var/log/vpopmail/qmailadmin-auth.log
+	${MKDIR} ${STAGEDIR}${PREFIX}/etc/newsyslog.conf.d
+	${INSTALL_DATA} ${FILESDIR}/newsyslog.conf \
+		${STAGEDIR}${PREFIX}/etc/newsyslog.conf.d/qmailadmin.conf.sample
 
 .include <bsd.port.mk>
