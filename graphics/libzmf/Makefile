@@ -1,6 +1,5 @@
 PORTNAME=	libzmf
-PORTVERSION=	0.0.2
-PORTREVISION=	30
+PORTVERSION=	0.0.3
 CATEGORIES=	graphics
 MASTER_SITES=	LODEV
 
@@ -18,10 +17,11 @@ LIB_DEPENDS=	libicui18n.so:devel/icu \
 
 GNU_CONFIGURE=	yes
 INSTALL_TARGET=	install-strip
-USES=		compiler:c++11-lang libtool pathfix pkgconfig tar:xz
+USES=		compiler:c++11-lang libtool localbase pathfix pkgconfig tar:xz
 USE_LDCONFIG=	yes
 
 CONFIGURE_ARGS=	--disable-tests --disable-werror --without-docs
-CPPFLAGS+=	-I${LOCALBASE}/include
+
+PLIST_SUB=	LIBVERSION=0.0.${PORTVERSION:E}
 
 .include <bsd.port.mk>
