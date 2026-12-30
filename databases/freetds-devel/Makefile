@@ -1,5 +1,5 @@
 PORTNAME=	freetds
-DISTVERSION=	1.6.8
+DISTVERSION=	1.6.9
 PORTEPOCH=	1
 CATEGORIES=	databases
 MASTER_SITES=	https://www.freetds.org/files/current/
