@@ -1,10 +1,9 @@
 PORTNAME=	libepubgen
-PORTVERSION=	0.1.1
-PORTREVISION=	1
+PORTVERSION=	0.1.2
 CATEGORIES=	textproc
 MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}-${PORTVERSION}
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	office@FreeBSD.org
 COMMENT=	Library for generating documents in ePub format
 WWW=		http://libepubgen.sourceforge.net/
 
@@ -19,7 +18,7 @@ BUILD_DEPENDS=	${LOCALBASE}/include/boost/algorithm/string/classification.hpp:de
 		${LOCALBASE}/include/boost/functional/hash.hpp:devel/boost-libs
 LIB_DEPENDS=	librevenge-0.0.so:textproc/librevenge
 
-USES=		compiler:c++11-lang libtool pathfix pkgconfig tar:xz
+USES=		compiler:c++11-lang libtool localbase pathfix pkgconfig tar:xz
 USE_LDCONFIG=	yes
 
 GNU_CONFIGURE=	yes
@@ -27,10 +26,7 @@ CONFIGURE_ARGS=	--disable-werror
 
 INSTALL_TARGET=	install-strip
 
-CPPFLAGS+=	-I${LOCALBASE}/include
-
-SO_VER=		1.0.1
-PLIST_SUB+=	SO_VER="${SO_VER}"
+PLIST_SUB=	LIBVERSION=1.0.${PORTVERSION:E}
 
 PORTDOCS=		*
 
