@@ -1,4 +1,4 @@
---- configure.orig	2021-03-10 19:47:48 UTC
+--- configure.orig	2026-03-05 12:01:25 UTC
 +++ configure
 @@ -70,6 +70,7 @@ do
  	"webp" )	NWEBP=YES;;
@@ -8,7 +8,7 @@
  	"noft" )	NFT=NO;;
  	"staticft" )	STATIC_FT=FreeType;;
  	"lcms" )	NCMS=LittleCMS;;
-@@ -506,7 +507,7 @@ else # $OPTS = CFLAGS
+@@ -517,7 +518,7 @@ fi
  	MARCH=
  	# And leave CFLAGS alone
  fi
@@ -17,7 +17,7 @@
  # Set Windows-specific flags
  if [ "$OS" != "${OS#MinGW/}" ]
  then
-@@ -830,7 +831,7 @@ General
+@@ -857,7 +858,7 @@ -------
  -------
  
      Version             $MT_V

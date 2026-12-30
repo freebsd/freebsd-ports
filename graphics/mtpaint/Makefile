@@ -1,6 +1,5 @@
 PORTNAME=	mtpaint
-DISTVERSION=	3.50.09
-PORTREVISION=	8
+DISTVERSION=	3.50.14
 CATEGORIES=	graphics
 
 MAINTAINER=	eduardo@FreeBSD.org
@@ -18,7 +17,7 @@ USES=		desktop-file-utils gmake gnome iconv jpeg pkgconfig xorg
 USE_GITHUB=	yes
 GH_ACCOUNT=	wjaguar
 GH_PROJECT=	mtPaint
-GH_TAGNAME=	4ea607e
+GH_TAGNAME=	8304376
 USE_GNOME=	cairo gdkpixbuf gtk30
 USE_XORG=	x11
 HAS_CONFIGURE=	yes
