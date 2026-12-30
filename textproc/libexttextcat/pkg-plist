@@ -9,7 +9,7 @@ include/libexttextcat/utf8misc.h
 lib/libexttextcat-2.0.a
 lib/libexttextcat-2.0.so
 lib/libexttextcat-2.0.so.1
-lib/libexttextcat-2.0.so.1.0.0
+lib/libexttextcat-2.0.so.1.1.0
 libdata/pkgconfig/libexttextcat.pc
 %%DATADIR%%/ab.lm
 %%DATADIR%%/ace.lm
@@ -38,7 +38,6 @@ libdata/pkgconfig/libexttextcat.pc
 %%DATADIR%%/bs.lm
 %%DATADIR%%/buc.lm
 %%DATADIR%%/ca.lm
-%%DATADIR%%/ckb.lm
 %%DATADIR%%/cs.lm
 %%DATADIR%%/cv.lm
 %%DATADIR%%/cy.lm
@@ -95,6 +94,7 @@ libdata/pkgconfig/libexttextcat.pc
 %%DATADIR%%/kk.lm
 %%DATADIR%%/kl.lm
 %%DATADIR%%/km.lm
+%%DATADIR%%/kmr.lm
 %%DATADIR%%/kn.lm
 %%DATADIR%%/kng.lm
 %%DATADIR%%/ko.lm

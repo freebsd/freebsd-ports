@@ -1,5 +1,5 @@
 PORTNAME=	libexttextcat
-PORTVERSION=	3.4.8
+PORTVERSION=	3.4.9
 CATEGORIES=	textproc
 MASTER_SITES=	https://dev-www.libreoffice.org/src/libexttextcat/
 
