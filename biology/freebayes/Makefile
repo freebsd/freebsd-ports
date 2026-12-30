@@ -1,6 +1,7 @@
 PORTNAME=		freebayes
 DISTVERSIONPREFIX=	v
 DISTVERSION=		1.3.10
+PORTREVISION=		1
 CATEGORIES=		biology
 
 MAINTAINER=	ports@FreeBSD.org
@@ -17,7 +18,8 @@ BUILD_DEPENDS=	fastahack>=1.0.0:biology/fastahack \
 		smithwaterman>=g20160702:biology/smithwaterman \
 		wfa2-lib>=2.3.5:biology/wfa2-lib \
 		tabixpp>=1.1.2:biology/tabixpp
-LIB_DEPENDS=	libhts.so:biology/htslib
+LIB_DEPENDS=	libhts.so:biology/htslib \
+		libvcflib.so:biology/vcflib
 
 USES=		compiler:c++14-lang localbase meson perl5 pkgconfig
 USE_GITHUB=	yes
