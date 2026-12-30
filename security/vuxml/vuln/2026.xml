@@ -1,3 +1,38 @@
+  <vuln vid="58c492c3-fc67-11f1-8fa3-f194eaf35e9e">
+    <topic>freeDiameter -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>freediameter</name>
+	<range><lt>2.0.1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The freeDiameter issue tracker reports:</p>
+	<blockquote cite="https://github.com/freeDiameter/freeDiameter/issues/110">
+	  <p>A single received message whose Session-Id contains an
+	    embedded NUL byte takes the whole daemon down. [...] So one
+	    malformed message from any connected peer stops the Diameter
+	    listener, like a remote denial of service.</p>
+	  <p>GHSA-j67c-8723-772q (High, CVSS 7.5): an unauthenticated remote host could shut down the daemon by tearing down an SCTP association right after it was accepted. The connection is now dropped and the listener keeps running. A CVE ID is being assigned.</p>
+	  <p>GHSA-mq8j-7q4x-c6x4 (High, CVSS 7.5): undersized Microsoft Vendor-Specific sub-attributes made the RADIUS gateway (app_radgw) loop forever or read out of bounds. A CVE ID is being assigned.</p>
+	  <p>GHSA-fcmv-wxqc-vf29 (Moderate, CVSS 5.0): a stack buffer over-read in the app_radgw authentication plugin when converting a long Error-Reporting-Host or Failed-AVP value to a Reply-Message. No CVE is requested.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/freeDiameter/freeDiameter/issues/110</url>
+      <url>https://github.com/freeDiameter/freeDiameter/releases/tag/2.0.1</url>
+      <url>https://github.com/freeDiameter/freeDiameter/security/advisories/GHSA-j67c-8723-772q</url>
+      <url>https://github.com/freeDiameter/freeDiameter/security/advisories/GHSA-mq8j-7q4x-c6x4</url>
+      <url>https://github.com/freeDiameter/freeDiameter/security/advisories/GHSA-fcmv-wxqc-vf29</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="71369f18-0447-11f2-abde-8447094a420f">
     <topic>OpenSSL -- Multiple vulnerabilities</topic>
     <affects>
