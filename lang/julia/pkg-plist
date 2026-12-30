@@ -557,6 +557,7 @@ share/applications/julia.desktop
 %%DATADIR%%/stdlib/v%%MINOR%%/Downloads/src/Downloads.jl
 %%DATADIR%%/stdlib/v%%MINOR%%/Downloads/src/filenames.jl
 %%DATADIR%%/stdlib/v%%MINOR%%/Downloads/test/json.jl
+%%DATADIR%%/stdlib/v%%MINOR%%/Downloads/test/threaded_uploads.jl
 %%DATADIR%%/stdlib/v%%MINOR%%/Downloads/test/runtests.jl
 %%DATADIR%%/stdlib/v%%MINOR%%/Downloads/test/setup.jl
 %%DATADIR%%/stdlib/v%%MINOR%%/FileWatching/Project.toml
@@ -1517,13 +1518,11 @@ share/applications/julia.desktop
 %%DATADIR%%/stdlib/v%%MINOR%%/SuiteSparse_jll/test/runtests.jl
 %%DATADIR%%/stdlib/v%%MINOR%%/TOML/LICENSE
 %%DATADIR%%/stdlib/v%%MINOR%%/TOML/Project.toml
-%%DATADIR%%/stdlib/v%%MINOR%%/TOML/benchmark/Manifest.toml
 %%DATADIR%%/stdlib/v%%MINOR%%/TOML/benchmark/Project.toml
 %%DATADIR%%/stdlib/v%%MINOR%%/TOML/benchmark/benchmarks.jl
 %%DATADIR%%/stdlib/v%%MINOR%%/TOML/benchmark/files/Compat.toml
 %%DATADIR%%/stdlib/v%%MINOR%%/TOML/benchmark/files/Registry.toml
 %%DATADIR%%/stdlib/v%%MINOR%%/TOML/benchmark/tune.json
-%%DATADIR%%/stdlib/v%%MINOR%%/TOML/docs/Manifest.toml
 %%DATADIR%%/stdlib/v%%MINOR%%/TOML/docs/Project.toml
 %%DATADIR%%/stdlib/v%%MINOR%%/TOML/docs/make.jl
 %%DATADIR%%/stdlib/v%%MINOR%%/TOML/docs/src/index.md

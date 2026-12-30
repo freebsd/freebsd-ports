@@ -1,5 +1,5 @@
 PORTNAME=	julia
-DISTVERSION=	1.13.5
+DISTVERSION=	1.13.6
 DISTVERSIONSUFFIX=	-full
 CATEGORIES=	lang math science
 MASTER_SITES=	https://github.com/JuliaLang/${PORTNAME}/releases/download/v${DISTVERSION}/
@@ -225,7 +225,7 @@ DOCPKGDIR_registryinstances=	RegistryInstances
 DOCPKGDIR_structutils=	StructUtils
 DOCPKGDIR_transcodingstreams=	TranscodingStreams
 JPKGUUID=	23338594-aafe-5451-b93e-139f81909106
-JPKGSHA1=	ea9ca499631e2f1c5dcf2310c4ef72419999f6c5
+JPKGSHA1=	c8175e3095336d1cef9dd92a0a59c205fac52e60
 ADIR_afexpat=	a764c804bdcc4e2d454b972688bf8b3b8f527ab0
 ADIR_afgit=	809f55a48211bb703df70cf2f348ea2b10253bb6
 ADIR_afgitlfs=	407b2d6a1112f15186d59fdebe33c77aa9c669ed
