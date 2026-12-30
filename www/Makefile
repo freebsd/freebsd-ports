@@ -2842,7 +2842,6 @@
     SUBDIR += websocat
     SUBDIR += websocketd
     SUBDIR += webstone
-    SUBDIR += webtrees21
     SUBDIR += webtrees22
     SUBDIR += wget2
     SUBDIR += wgetpaste
