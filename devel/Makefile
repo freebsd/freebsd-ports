@@ -6531,7 +6531,6 @@
     SUBDIR += py-versioneer
     SUBDIR += py-versioneer-518
     SUBDIR += py-versioningit
-    SUBDIR += py-versiontools
     SUBDIR += py-verspec
     SUBDIR += py-vine
     SUBDIR += py-virtualenv
