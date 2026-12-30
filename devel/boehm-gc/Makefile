@@ -1,6 +1,5 @@
 PORTNAME=	gc
-DISTVERSION=	8.2.10
-PORTREVISION=	2
+DISTVERSION=	8.2.12
 CATEGORIES=	devel
 MASTER_SITES=	https://www.hboehm.info/gc/gc_source/ \
 		https://github.com/bdwgc/bdwgc/releases/download/v${PORTVERSION}/
@@ -76,7 +75,7 @@ post-install:
 	${MV} ${STAGEDIR}${PREFIX}/libdata/pkgconfig/bdw-gc.pc \
 		${STAGEDIR}${PREFIX}/libdata/pkgconfig/bdw-gc-threaded.pc
 	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libcord-threaded.so.1.5.1 \
-		${STAGEDIR}${PREFIX}/lib/libgc-threaded.so.1.5.5 \
+		${STAGEDIR}${PREFIX}/lib/libgc-threaded.so.1.5.6 \
 		${STAGEDIR}${PREFIX}/lib/libgccpp-threaded.so.1.5.0 \
 		${STAGEDIR}${PREFIX}/lib/libgctba-threaded.so.1.5.0
 .endif

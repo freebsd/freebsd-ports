@@ -13,5 +13,3 @@ to use garbage collection, though leak detection should work without
 such source code modifications.  See the man page and header files.
 
 This package only brings Boehm-GC libraries with threading support.
-
-ps: garbage collection is addictive.

@@ -6,7 +6,7 @@ lib/libcord-threaded.so.1.5.1
 lib/libgc-threaded.a
 lib/libgc-threaded.so
 lib/libgc-threaded.so.1
-lib/libgc-threaded.so.1.5.5
+lib/libgc-threaded.so.1.5.6
 lib/libgccpp-threaded.a
 lib/libgccpp-threaded.so
 lib/libgccpp-threaded.so.1
