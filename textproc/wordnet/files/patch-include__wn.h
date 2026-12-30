@@ -59,7 +59,7 @@
 -extern int default_display_message(char *);
 -extern int (*display_message)(char *);
 +int default_display_message(const char *);
-+int (*display_message)(const char *);
++extern int (*display_message)(const char *);
  
  
 @@ -282,5 +284,5 @@
@@ -243,7 +243,7 @@
  #endif
  
 -extern char **helptext[NUMPARTS + 1];
-+const char * const * helptext[NUMPARTS + 1];
++extern const char * const * helptext[NUMPARTS + 1];
  
 -static char *license = "\
 +#ifdef DEFINE_LICENSE /* should live in wn.c */

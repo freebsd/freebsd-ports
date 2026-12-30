@@ -1,0 +1,17 @@
+[
+{ type: install
+  message: <<EOM
+	The GUI word-browser ``wnb'' needs the Tcl extension from either of
+	the packages tcl8-WordNet and tcl9-WordNet, and the matching Tk.
+	Everything else works without them.
+EOM
+}
+{ type: upgrade
+  maximum_version: "3.0_8"
+  message: <<EOM
+	The Tcl extension, which used to be part of this package, is now in
+	separate packages: tcl8-WordNet and tcl9-WordNet. The GUI
+	word-browser ``wnb'' needs either of them, and the matching Tk.
+EOM
+}
+]

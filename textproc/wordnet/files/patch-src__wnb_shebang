@@ -1,0 +1,29 @@
+Run wnb with whichever Tcl has both the Wordnet extension and Tk, and explain
+what's missing, when there is none.
+
+--- src/wnb
++++ src/wnb
+@@ -1,6 +1,18 @@
+ #!/bin/sh 
+-# the following line is evaluated by sh but ignored by tcl \
+-wishwn "$0" "$@" &
+-# the following line is evaluated by sh but ignored by tcl \
+-exec true
+-# the preceding lines make this script self-executing on unix systems
++# Find a Tcl with both the Wordnet extension and Tk, and let it run this
++# script. To Tcl the shell code below is but a part of this comment: \
++for d in /usr/local/lib/tcl*/Wordnet; do \
++	[ -d "$d" ] || break; \
++	v=${d%/Wordnet}; v=${v##*/tcl}; \
++	[ -e /usr/local/lib/tk$v/pkgIndex.tcl ] && \
++	    exec /usr/local/bin/tclsh$v "$0" "$@"; \
++	versions="${versions:+$versions or }$v"; \
++done; \
++if [ -n "$versions" ]; then \
++	echo "wnb: Tk $versions must be installed" >&2; \
++else \
++	echo "wnb: tcl8-WordNet or tcl9-WordNet must be installed" >&2; \
++fi; \
++exit 1
++package require Tk
++package require Wordnet

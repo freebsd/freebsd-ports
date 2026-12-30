@@ -5,9 +5,6 @@ include/WordNet/wngrind.h
 lib/libWN.a
 lib/libWN.so.2
 lib/libWN.so
-lib/libtclwn2.so.0
-lib/libtclwn2.so
-lib/tcl%%TCL_DVER%%/Wordnet/pkgIndex.tcl
 %%DATADIR%%/adj.exc
 %%DATADIR%%/adv.exc
 %%DATADIR%%/cntlist.rev
