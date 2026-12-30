@@ -21240,9 +21240,11 @@
 %%WWWDIR%%/vendor/composer/include_paths.php
 %%WWWDIR%%/vendor/composer/installed.json
 %%WWWDIR%%/vendor/composer/installed.php
+%%WWWDIR%%/vendor/composer/installers/.github/dependabot.yml
 %%WWWDIR%%/vendor/composer/installers/.github/workflows/continuous-integration.yml
 %%WWWDIR%%/vendor/composer/installers/.github/workflows/lint.yml
 %%WWWDIR%%/vendor/composer/installers/.github/workflows/phpstan.yml
+%%WWWDIR%%/vendor/composer/installers/.github/workflows/zizmor.yml
 %%WWWDIR%%/vendor/composer/installers/LICENSE
 %%WWWDIR%%/vendor/composer/installers/composer.json
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/AglInstaller.php
@@ -21250,6 +21252,7 @@
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/AnnotateCmsInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/AsgardInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/AttogramInstaller.php
+%%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/BackdropInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/BaseInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/BitrixInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/BonefishInstaller.php
@@ -21320,8 +21323,6 @@
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/PxcmsInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/RadPHPInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/ReIndexInstaller.php
-%%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/Redaxo5Installer.php
-%%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/RedaxoInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/RoundcubeInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/SMFInstaller.php
 %%WWWDIR%%/vendor/composer/installers/src/Composer/Installers/ShopwareInstaller.php
@@ -22625,6 +22626,7 @@
 %%WWWDIR%%/vendor/symfony/event-dispatcher-contracts/Event.php
 %%WWWDIR%%/vendor/symfony/event-dispatcher-contracts/EventDispatcherInterface.php
 %%WWWDIR%%/vendor/symfony/event-dispatcher-contracts/LICENSE
+%%WWWDIR%%/vendor/symfony/event-dispatcher-contracts/ListenerIntrospectionInterface.php
 %%WWWDIR%%/vendor/symfony/event-dispatcher-contracts/README.md
 %%WWWDIR%%/vendor/symfony/event-dispatcher-contracts/composer.json
 %%WWWDIR%%/vendor/symfony/event-dispatcher/Attribute/AsEventListener.php
@@ -23596,6 +23598,7 @@
 %%WWWDIR%%/vendor/symfony/service-contracts/ServiceProviderInterface.php
 %%WWWDIR%%/vendor/symfony/service-contracts/ServiceSubscriberInterface.php
 %%WWWDIR%%/vendor/symfony/service-contracts/ServiceSubscriberTrait.php
+%%WWWDIR%%/vendor/symfony/service-contracts/ShutdownInterface.php
 %%WWWDIR%%/vendor/symfony/service-contracts/Test/ServiceLocatorTest.php
 %%WWWDIR%%/vendor/symfony/service-contracts/Test/ServiceLocatorTestCase.php
 %%WWWDIR%%/vendor/symfony/service-contracts/composer.json
@@ -23667,6 +23670,7 @@
 %%WWWDIR%%/vendor/symfony/validator/Constraints/CidrValidator.php
 %%WWWDIR%%/vendor/symfony/validator/Constraints/Collection.php
 %%WWWDIR%%/vendor/symfony/validator/Constraints/CollectionValidator.php
+%%WWWDIR%%/vendor/symfony/validator/Constraints/ComparableValuesTrait.php
 %%WWWDIR%%/vendor/symfony/validator/Constraints/Composite.php
 %%WWWDIR%%/vendor/symfony/validator/Constraints/Compound.php
 %%WWWDIR%%/vendor/symfony/validator/Constraints/CompoundValidator.php
