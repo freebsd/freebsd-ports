@@ -1,4 +1,15 @@
---- pyproject.toml.orig	2025-06-09 12:58:52 UTC
+Description: Build with the setuptools in the ports tree (63.1.0): lower the
+  setuptools>=65 pin, and replace the PEP 639 license string and
+  license-files (setuptools>=77) with the license table.  Also relax
+  simplejson>=3.19.3 to >=3.18 in the metadata, matching RUN_DEPENDS (the
+  tree has simplejson 3.18.4), so pip check passes for dependents such as
+  kaleido.
+Issue ID: none
+Changeset: none
+TODO: Drop the setuptools hunks once devel/py-setuptools is 77 or later,
+  the simplejson hunk once devel/py-simplejson is 3.19.3 or later.
+
+--- pyproject.toml.orig	2026-09-16 17:05:19 UTC
 +++ pyproject.toml
 @@ -1,5 +1,5 @@
  [build-system]
@@ -6,4 +17,23 @@
 +requires = ["setuptools>=63.0.0", "wheel", "setuptools-git-versioning"]
  build-backend = "setuptools.build_meta"
  
- [tool.setuptools.packages]
+ [tool.setuptools]
+@@ -19,8 +19,7 @@ name = "choreographer"
+ description = "Devtools Protocol implementation for chrome."
+ readme = "README.md"
+ requires-python = ">=3.9"
+-license = "MIT"
+-license-files = [ "LICENSE.md" ]
++license = {text = "MIT"}
+ dynamic = ["version"]
+ authors = [
+   {name = "Andrew Pikul", email="ajpikul@gmail.com"},
+@@ -32,7 +31,7 @@ maintainers = [
+ dependencies = [
+   "logistro>=2.0.1",
+   "platformdirs>=4.3.6",
+-  "simplejson>=3.19.3",
++  "simplejson>=3.18",
+ ]
+ 
+ [project.urls]
