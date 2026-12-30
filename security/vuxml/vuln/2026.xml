@@ -1,3 +1,49 @@
+  <vuln vid="71369f18-0447-11f2-abde-8447094a420f">
+    <topic>OpenSSL -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>openssl</name>
+	<range><lt>3.5.11,1</lt></range>
+      </package>
+      <package>
+	<name>openssl30</name>
+	<range><lt>3.0.25</lt></range>
+      </package>
+      <package>
+	<name>openss40</name>
+	<range><lt>4.0.5</lt></range>
+      </package>
+      <package>
+	<name>openss41</name>
+	<range><lt>4.1.2</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenSSL project reports:</p>
+	<blockquote cite="https://openssl-library.org/news/secadv/20261229.txt">
+	  <ul>
+	    <li>Nonce Truncation in Provider CCM Ciphers After Post-Key Parameter Changes (CVE-2026-72896) (Low)</li>
+	    <li>CCM Authentication Bypass When AAD Is Split Across Update Calls (CVE-2026-107495) (Low)</li>
+	    <li>NULL Pointer Dereference in RSA X9.31 Signature Verification (CVE-2026-133887) (Low)</li>
+	    <li>Client Certificate Verification Bypass in TLS Renegotiation with GOST Key Exchange (CVE-2026-136763) (Low)</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-72896)</cvename>
+      <cvename>CVE-2026-107495)</cvename>
+      <cvename>CVE-2026-133887)</cvename>
+      <cvename>CVE-2026-136763)</cvename>
+      <url>https://openssl-library.org/news/secadv/20261229.txt</url>
+    </references>
+    <dates>
+      <discovery>2026-12-29</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="d1710dfa-0348-11f2-8d7d-fd743e28be6a">
     <topic>Bulwark -- actions on messages in the wrong mailbox</topic>
     <affects>
