@@ -1,5 +1,6 @@
 PORTNAME=	mysqlbackup
 PORTVERSION=	2.8
+PORTREVISION=	1
 CATEGORIES=	databases
 MASTER_SITES=	ftp://ftp.renatasystems.org/pub/FreeBSD/ports/distfiles/
 
@@ -9,6 +10,9 @@ WWW=		https://code.google.com/archive/p/mysqlbackup/
 
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+DEPRECATED=	Abandoned upstream, replica mode silently fails with MySQL 8.4, use databases/mydumper instead
+EXPIRATION_DATE=2027-01-31
 
 USES=		mysql
 NO_BUILD=	yes
