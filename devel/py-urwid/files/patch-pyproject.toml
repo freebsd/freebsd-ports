@@ -1,0 +1,21 @@
+--- pyproject.toml.orig
++++ pyproject.toml
+@@ -3,7 +3,7 @@
+ # Minimum requirements for the build system to execute.
+ # PEP 508 specifications for PEP 518.
+ requires = [
+-  "setuptools>=80.8.0",
++  "setuptools>=61.0.0",
+   "setuptools-scm[toml]>=8.1.0",
+ ]
+ 
+@@ -12,8 +12,7 @@
+ description = "A full-featured console (xterm et al.) user interface library"
+ readme = { file = "README.rst", content-type = "text/x-rst" }
+ keywords = [ "console", "curses", "listbox", "ncurses", "scroll", "text layout", "ui", "user interface", "widget" ]
+-license = "LGPL-2.1-only"  # Use SPDX classifier
+-license-files = [ "COPYING" ]
++license = {text = "LGPL-2.1"}
+ requires-python = ">=3.11.0"
+ dynamic = [ "classifiers", "dependencies", "version" ]
+ [[project.authors]]
