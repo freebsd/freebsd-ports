@@ -1,9 +1,9 @@
 PORTNAME=	ittapi
-PORTVERSION=	3.26.1
+PORTVERSION=	3.28.4
 DISTVERSIONPREFIX=	v
 CATEGORIES=	devel
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	laxul@pm.me
 COMMENT=	Instrumentation and Tracing Technology and Just-In-Time API
 WWW=		https://github.com/intel/ittapi
 
