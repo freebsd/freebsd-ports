@@ -88,4 +88,18 @@ messages, also in the Trash before emptying it. See
 https://github.com/bulwarkmail/webmail/releases/tag/1.26.3
 EOM
 }
+{ type: upgrade
+  maximum_version: "1.26.4"
+  message: <<EOM
+The themes Nord, Catppuccin, Solarized and Roundcube Elastic are no
+longer built in. To keep one, get it from the Bulwark extension
+directory and add its files to themes.json.
+
+Earlier versions could move, archive or delete the wrong message, or
+delete another message for good when a draft was edited. This concerns
+users of shared mailboxes or of several accounts, and of a mail server
+that sometimes answers slowly. What to look for is described at
+https://github.com/bulwarkmail/webmail/releases/tag/1.26.4
+EOM
+}
 ]
