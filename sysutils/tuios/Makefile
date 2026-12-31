@@ -1,7 +1,6 @@
 PORTNAME=	tuios
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.13.3
-PORTREVISION=	1
+DISTVERSION=	0.14.0
 CATEGORIES=	sysutils
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -19,7 +18,8 @@ GO_MODULE=	github.com/Gaurav-Gosain/tuios
 GO_ENV=		GOWORK=off
 GO_TARGET=	./cmd/tuios \
 		./cmd/tuios-web
-GO_LDFLAGS=	-X main.version=${DISTVERSION}
+GO_LDFLAGS=	-X main.version=${DISTVERSION} \
+		-X main.builtBy=freebsd
 
 PLIST_FILES=	bin/tuios \
 		bin/tuios-web \
