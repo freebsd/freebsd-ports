@@ -6192,3 +6192,4 @@ net/l2tpd||2026-12-31|Has expired: Upstream project has retired and port is vuln
 russian/wordpress|www/wordpress|2026-12-31|Has expired: Localized tarballs are re-rolled upstream in place; use www/wordpress and let it download language packs
 misc/py-insightface||2026-12-31|Has expired: No longer used by any port in the tree
 net-mgmt/py-pyzabbix|net-mgmt/py-zabbix-utils|2026-12-31|Has expired: Superseded by the official net-mgmt/py-zabbix-utils
+textproc/kibana91||2026-12-31|Has expired: Support for 9.1.x has ended 03 Feb 2026 - use kibana94 or kibana95 instead

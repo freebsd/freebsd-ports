@@ -366,7 +366,6 @@
     SUBDIR += kf6-sonnet
     SUBDIR += kf6-syntax-highlighting
     SUBDIR += kibana8
-    SUBDIR += kibana91
     SUBDIR += kibana94
     SUBDIR += kibana95
     SUBDIR += kibana96
