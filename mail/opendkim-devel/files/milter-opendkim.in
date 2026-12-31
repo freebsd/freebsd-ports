@@ -78,7 +78,8 @@ dkim_cleansockets()
 
 dkim_get_pidfile()
 {
-	if get_pidfile_from_conf PidFile ${milteropendkim_cfgfile#-x }; then
+	if [ -s "${milteropendkim_cfgfile#-x }" ] && \
+	    get_pidfile_from_conf PidFile ${milteropendkim_cfgfile#-x }; then
 		pidfile="$_pidfile_from_conf"
 	else
 		pidfile="/var/run/milteropendkim/${profile:-pid}"
@@ -119,7 +120,7 @@ if [ -n "$2" ]; then
 	pidfile="${_piddir}/${profile}.pid"
 	eval milteropendkim_enable="\${milteropendkim_${profile}_enable:-${milteropendkim_enable}}"
 	eval milteropendkim_socket="\${milteropendkim_${profile}_socket:-}"
-	eval milteropendkim_socket_perms="\${milteropendkim_${profile}_socket_perms:-}"
+	eval milteropendkim_socket_perms="\${milteropendkim_${profile}_socket_perms:-${milteropendkim_socket_perms}}"
 	if [ -z "${milteropendkim_socket}" ];then
 	    echo "You must define a socket (milteropendkim_${profile}_socket)"
 	    exit 1
