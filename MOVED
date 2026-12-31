@@ -6105,3 +6105,4 @@ games/regoth||2026-12-31|Last release 8 years ago, does not build with CMake 4
 x11/py-pyvirtualdisplay||2026-12-31|Has expired: Depends on expired x11/py-pyscreenshot
 x11/py-pyscreenshot||2026-12-31|Has expired: Deprecated in favor of py-pillow
 x11/waveterm||2026-12-31|Has expired: Depends on expired devel/electron41
+devel/electron41||2026-12-31|Has expired: EOLed upstream, switch to newer version
