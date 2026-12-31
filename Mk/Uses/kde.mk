@@ -1,4 +1,4 @@
-# Provides support for KDE and KF5-based ports.
+# Provides support for KDE and KF-based ports.
 #
 # Feature:	kde
 # Valid ARGS:	5 6
@@ -58,7 +58,7 @@ _INCLUDE_USES_KDE_MK=	yes
 # The first value must be the latest stable version of KDE Frameworks.
 _KDE_SUPPORTED=		6 5
 
-# List of shared components among KF6- and KF5-bases modules. The latest stable
+# List of shared components among KF6-based modules. The latest stable
 # version will be used if KDE Frameworks version is not specified.
 _USE_KDE_LATEST=	${_USE_FRAMEWORKS_LATEST} ${_USE_PLASMA_LATEST}
 _USE_FRAMEWORKS_LATEST=	apidox breeze-icons ecm
@@ -251,24 +251,9 @@ DESCR=			${.CURDIR:H:H}/x11/plasma${_PLASMA_VER}-plasma/pkg-descr
 PORTVERSION?=		${KDE_FRAMEWORKS_VERSION}
 PKGNAMEPREFIX?=		kf${_KDE_VERSION}-
 WWW?=			https://api.kde.org/${PORTNAME}-index.html
-# This is a slight duplication of _USE_PORTINGAIDS_ALL
-_PORTINGAIDS=		kjs kjsembed kdelibs4support kdesignerplugin khtml kmediaplayer kross kxmlrpcclient
-.      if ${_KDE_VERSION:M5}
-.        if ${_PORTINGAIDS:M*${PORTNAME}*}
-MASTER_SITES?=		KDE/${KDE_FRAMEWORKS_BRANCH}/frameworks/${KDE_FRAMEWORKS_VERSION:R}/portingAids
-.        else
-MASTER_SITES?=		KDE/${KDE_FRAMEWORKS_BRANCH}/frameworks/${KDE_FRAMEWORKS_VERSION:R}
-.        endif
-DIST_SUBDIR?=		KDE/frameworks/${KDE_FRAMEWORKS_VERSION}
-PORTSCOUT=		limit:^5\.
-# https://bugs.freebsd.org/299313
-DEPRECATED=		Depends on unsupported Qt 5
-EXPIRATION_DATE=	2026-12-31
-.      else # KDE Frameworks 6
 MASTER_SITES?=		KDE/${KDE_FRAMEWORKS_BRANCH}/frameworks/${KDE_FRAMEWORKS_VERSION:R}
 DIST_SUBDIR=		KDE/frameworks/${KDE_FRAMEWORKS_VERSION:R}
 DESCR=			${.CURDIR:H:H}/x11/kf6-frameworks/pkg-descr
-.      endif
 
 # ===
 .    else
@@ -310,29 +295,8 @@ PLIST_SUB+=		KDE_APPLICATIONS_VERSION="${KDE_APPLICATIONS_VERSION}" \
 # TODO for KDE 7: do not mangle upstream naming: use the same name
 # for port directory, PORTNAME, and USE_KDE component.
 
-# Porting Aids frameworks provide code and utilities to ease the transition from
-# kdelibs 4 to KDE Frameworks 5.
-_USE_PORTINGAIDS_ALL=	js jsembed kdelibs4support khtml mediaplayer kross
-
 # List of components of the KDE Frameworks distribution.
 # Not ported to FreeBSD: bluez-qt modemmanagerqt
-_USE_FRAMEWORKS5_ALL=	activities activities-stats apidox archive attica \
-			auth baloo bookmarks breeze-icons calendarcore \
-			codecs completion config configwidgets contacts \
-			coreaddons crash dbusaddons designerplugin dnssd \
-			doctools ecm emoticons filemetadata frameworkintegration \
-			globalaccel guiaddons holidays i18n iconthemes \
-			idletime init itemmodels itemviews jobwidgets \
-			kcmutils kdav kdeclarative kded kdesu kimageformats \
-			kio kirigami2 kquickcharts newstuff notifications \
-			notifyconfig package parts people plasma-framework \
-			plotting prison pty purpose qqc2-desktop-style \
-			runner service solid sonnet syndication \
-			syntaxhighlighting texteditor textwidgets \
-			threadweaver unitconversion wallet wayland \
-			widgetsaddons windowsystem xmlgui xmlrpcclient \
-			${_USE_PORTINGAIDS_ALL}
-
 _USE_FRAMEWORKS6_ALL=	apidox archive attica auth baloo bookmarks \
 			breeze-icons calendarcore codecs colorscheme \
 			completion config configwidgets contacts coreaddons \
@@ -484,10 +448,6 @@ kde-crash_LIB=			libKF${_KDE_VERSION}Crash.so
 kde-dbusaddons_PORT=		devel/kf${_KDE_VERSION}-kdbusaddons
 kde-dbusaddons_LIB=		libKF${_KDE_VERSION}DBusAddons.so
 
-kde-designerplugin_PORT=	x11-toolkits/kf${_KDE_VERSION}-kdesignerplugin
-kde-designerplugin_PATH=	${KDE_PREFIX}/bin/kgendesignerplugin
-kde-designerplugin_TYPE=	run
-
 kde-dnssd_PORT=			dns/kf${_KDE_VERSION}-kdnssd
 kde-dnssd_LIB=			libKF${_KDE_VERSION}DNSSD.so
 
@@ -497,9 +457,6 @@ kde-doctools_PATH=		${KDE_PREFIX}/bin/meinproc${_KDE_VERSION}
 # Use ECM from KDE Frameworks 6 for everything
 kde-ecm_PORT=			devel/kf6-extra-cmake-modules
 kde-ecm_PATH=			${LOCALBASE}/share/ECM/cmake/ECMConfig.cmake
-
-kde-emoticons_PORT=		x11-themes/kf${_KDE_VERSION}-kemoticons
-kde-emoticons_LIB=		libKF${_KDE_VERSION}Emoticons.so
 
 kde-filemetadata_PORT=		devel/kf${_KDE_VERSION}-kfilemetadata
 kde-filemetadata_LIB=		libKF${_KDE_VERSION}FileMetaData.so
@@ -537,12 +494,6 @@ kde-itemviews_LIB=		libKF${_KDE_VERSION}ItemViews.so
 kde-jobwidgets_PORT=		x11-toolkits/kf${_KDE_VERSION}-kjobwidgets
 kde-jobwidgets_LIB=		libKF${_KDE_VERSION}JobWidgets.so
 
-kde-js_PORT=			www/kf${_KDE_VERSION}-kjs
-kde-js_LIB=			libKF${_KDE_VERSION}JS.so
-
-kde-jsembed_PORT=		www/kf${_KDE_VERSION}-kjsembed
-kde-jsembed_LIB=		libKF${_KDE_VERSION}JsEmbed.so
-
 kde-kcmutils_PORT=		devel/kf${_KDE_VERSION}-kcmutils
 kde-kcmutils_LIB=		libKF${_KDE_VERSION}KCMUtils.so
 
@@ -554,14 +505,8 @@ kde-kdeclarative_LIB=		${kde-kdeclarative_LIB${_KDE_VERSION}}
 kde-kded_PORT=			x11/kf${_KDE_VERSION}-kded
 kde-kded_PATH=			${KDE_PREFIX}/bin/kded${_KDE_VERSION}
 
-kde-kdelibs4support_PORT=	x11/kf${_KDE_VERSION}-kdelibs4support
-kde-kdelibs4support_LIB=	libKF${_KDE_VERSION}KDELibs4Support.so
-
 kde-kdesu_PORT=			security/kf${_KDE_VERSION}-kdesu
 kde-kdesu_LIB=			libKF${_KDE_VERSION}Su.so
-
-kde-khtml_PORT=			www/kf${_KDE_VERSION}-khtml
-kde-khtml_LIB=			libKF${_KDE_VERSION}KHtml.so
 
 kde-kimageformats_PORT=		graphics/kf${_KDE_VERSION}-kimageformats
 kde-kimageformats_PATH=		${QT_PLUGINDIR}/imageformats/kimg_xcf.so
@@ -582,15 +527,9 @@ kde-kquickcharts_PATH5=		${QT_QMLDIR}/org/kde/quickcharts/libQuickCharts.so
 kde-kquickcharts_PATH6=		${QT_QMLDIR}/org/kde/quickcharts/libQuickChartsplugin.so
 kde-kquickcharts_PATH=		${kde-kquickcharts_PATH${_KDE_VERSION}}
 
-kde-kross_PORT=			lang/kf${_KDE_VERSION}-kross
-kde-kross_LIB=			libKF${_KDE_VERSION}KrossCore.so
-
 # Use latest Plasma 6 port for Plasma 6 LTS
 kde-layer-shell-qt_PORT=	x11/plasma${KDE_PLASMA_DEFAULT}-layer-shell-qt
 kde-layer-shell-qt_LIB=		libLayerShellQtInterface.so
-
-kde-mediaplayer_PORT=		multimedia/kf${_KDE_VERSION}-kmediaplayer
-kde-mediaplayer_LIB=		libKF${_KDE_VERSION}MediaPlayer.so.5
 
 kde-mime_PORT=			net/kf${_KDE_VERSION}-kmime
 kde-mime_LIB=			libKF${_KDE_VERSION}Mime.so
@@ -620,9 +559,6 @@ kde-parts_LIB=			libKF${_KDE_VERSION}Parts.so
 
 kde-people_PORT=		devel/kf${_KDE_VERSION}-kpeople
 kde-people_LIB=			libKF${_KDE_VERSION}People.so
-
-kde-plasma-framework_PORT=	x11/kf${_KDE_VERSION}-plasma-framework
-kde-plasma-framework_LIB=	libKF${_KDE_VERSION}Plasma.so
 
 kde-plasma-wayland-protocols_PORT=	x11/plasma-wayland-protocols
 kde-plasma-wayland-protocols_PATH=	${KDE_PREFIX}/share/cmake/PlasmaWaylandProtocols/PlasmaWaylandProtocolsConfig.cmake
@@ -695,9 +631,6 @@ kde-windowsystem_LIB=		libKF${_KDE_VERSION}WindowSystem.so
 
 kde-xmlgui_PORT=		x11-toolkits/kf${_KDE_VERSION}-kxmlgui
 kde-xmlgui_LIB=			libKF${_KDE_VERSION}XmlGui.so
-
-kde-xmlrpcclient_PORT=		net/kf${_KDE_VERSION}-kxmlrpcclient
-kde-xmlrpcclient_LIB=		libKF${_KDE_VERSION}XmlRpcClient.so
 
 kde-calendarcore_PORT=		net/kf${_KDE_VERSION}-kcalendarcore
 kde-calendarcore_LIB=		libKF${_KDE_VERSION}CalendarCore.so
