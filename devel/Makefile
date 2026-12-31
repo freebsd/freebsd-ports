@@ -8840,7 +8840,6 @@
     SUBDIR += sv
     SUBDIR += svk
     SUBDIR += svn2git
-    SUBDIR += svn_load_dirs
     SUBDIR += svntrac
     SUBDIR += swank-clojure
     SUBDIR += swig
