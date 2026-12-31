@@ -16,7 +16,6 @@ RUN_DEPENDS=	bash:shells/bash \
 		lockfile-create:sysutils/lockfile-progs \
 		mime-construct:mail/mime-construct
 
-
 # Enable Perl dependency for logtail script
 USES=		cpe perl5 shebangfix tar:xz
 CPE_VENDOR=	debian
@@ -42,6 +41,7 @@ PORTDOCS=	${DOCS:T}
 OPTIONS_DEFINE=		CRON DOCS EXAMPLES
 OPTIONS_DEFAULT=	CRON
 CRON_DESC=		Install cron script automatically
+CRON_IMPLIES=		EXAMPLES
 
 # None. portlint compliance
 BASEDIR?=

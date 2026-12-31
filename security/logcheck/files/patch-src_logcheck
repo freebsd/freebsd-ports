@@ -58,8 +58,8 @@
  logfiles specified in;
 -  /etc/logcheck/logcheck.logfiles
 -  /etc/logcheck/logcheck.logfiles.d/*.logfiles
-+  %%ETCDIR%%/logcheck/logcheck.logfiles
-+  %%ETCDIR%%/logcheck/logcheck.logfiles.d/*.logfiles
++  %%ETCDIR%%/logcheck.logfiles
++  %%ETCDIR%%/logcheck.logfiles.d/*.logfiles
  - check the system has enough space; (df -h output follows):
  $(df -h 2>&1|| :)
  - check the settings (environment follows):
