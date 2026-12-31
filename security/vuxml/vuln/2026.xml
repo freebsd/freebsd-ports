@@ -1,3 +1,47 @@
+  <vuln vid="0e927322-0519-11f2-a219-98b78501ef2a">
+    <topic>xrdp -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>xrdp</name>
+	<range><lt>0.10.8,1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>xrdp project reports:</p>
+	<blockquote cite="https://github.com/neutrinolabs/xrdp/releases/tag/v0.10.8">
+	<p>xrdp 0.10.8 fixes 12 vulnerabilities, including pre-authentication
+	  heap buffer overflows, heap memory disclosure, NULL pointer
+	  dereferences and memory exhaustion in the xrdp process, unbounded
+	  memory allocation and path traversal in xrdp-chansrv clipboard
+	  file transfer, and a local denial of service in xrdp-sesman.
+	  The fixes for CVE-2026-81171 and GHSA-q78h-v6gv-p36p in 0.10.7
+	  were incomplete.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-81171</cvename>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-m4qv-wr9r-xpjr</url>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-qgp8-hg49-694j</url>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-325h-3m9m-h3xw</url>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-v365-qpjj-hrvq</url>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-3rrp-fg6q-5v63</url>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-j2gc-fx52-x3xm</url>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-w369-4q85-793r</url>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-949j-3xv3-cm65</url>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-46hm-8p7r-ghrm</url>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-87xq-x5c7-v2qh</url>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-4mhr-p8p6-mh9h</url>
+      <url>https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-q78h-v6gv-p36p</url>
+      <url>https://github.com/neutrinolabs/xrdp/releases/tag/v0.10.8</url>
+    </references>
+    <dates>
+      <discovery>2026-12-25</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="40116285-050e-11f2-ade5-48210b569b93">
     <topic>py-vobject -- denial of service from recurrence rules in a VTIMEZONE</topic>
     <affects>
