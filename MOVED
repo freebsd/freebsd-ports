@@ -6177,3 +6177,4 @@ security/pam_ssh_agent_auth||2026-12-31|Has expired: Abandonware. Consider secur
 mail/phpmailer||2026-12-31|Has expired: Unsupported upstream even for security fixes, use phpmailer6 or 7
 devel/py-setuptools_scm7|devel/py-setuptools-scm8|2026-12-31|Has expired: Outdated, no more consumers.  Use devel/setuptools_scm8 instead
 emulators/virtualbox-ose-kmod-70|emulators/virtualbox-ose-kmod-72|2026-12-31|Has expired: Upstream EOL reaches on 2025-04-15, use emulators/virtualbox-ose-kmod-72 instead
+devel/arcanist-lib|devel/phorgeit-arcanist-lib|2026-12-31|Has expired: Discontinued, use devel/phorgeit-arcanist-lib instead
