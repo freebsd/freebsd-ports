@@ -6137,3 +6137,4 @@ www/mod_auth_mysql2||2026-12-31|Has expired: Abandoned upstream, use mod_authn_d
 devel/svn_load_dirs||2026-12-31|Has expired: Superseded upstream by tools/client-side/svn-vendor.py, which devel/subversion no longer bundles; fetch it directly from a release tarball if you need it
 www/phpvirtualbox-71|www/phpvirtualbox-72|2026-12-31|Has expired: Upstream EOL reaches on 2026-04-21, use www/phpvirtualbox-72 instead
 games/wxlauncher||2026-12-31|Has expired: No releases in 10 years, does not build with CMake 4
+games/zdoom||2026-12-31|Has expired: Last release years ago, does not build with CMake 4

@@ -1154,7 +1154,6 @@
     SUBDIR += zangband
     SUBDIR += zatacka
     SUBDIR += zaz
-    SUBDIR += zdoom
     SUBDIR += zhlt
     SUBDIR += zoom
     SUBDIR += ztrack
