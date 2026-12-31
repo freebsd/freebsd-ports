@@ -11,7 +11,8 @@ WWW=		https://sourceforge.net/projects/libpdel/
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/COPYRIGHT
 
-LIB_DEPENDS=	libpdel.so:devel/libpdel
+LIB_DEPENDS=	libpdel.so:devel/libpdel \
+		libexpat.so:textproc/expat2
 
 USES=		uidfix
 
