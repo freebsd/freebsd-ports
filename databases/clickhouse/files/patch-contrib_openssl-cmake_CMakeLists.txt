@@ -1,6 +1,6 @@
---- contrib/openssl-cmake/CMakeLists.txt.orig	2026-10-13 00:00:00 UTC
+--- contrib/openssl-cmake/CMakeLists.txt.orig	2026-10-11 04:44:38 UTC
 +++ contrib/openssl-cmake/CMakeLists.txt
-@@ -1220,8 +1220,10 @@
+@@ -1262,8 +1262,10 @@ elseif(ARCH_PPC64LE)
          ${OPENSSL_SOURCE_DIR}/crypto/rc4/rc4_skey.c
          ${OPENSSL_SOURCE_DIR}/crypto/sha/keccak1600.c
          ${OPENSSL_SOURCE_DIR}/crypto/whrlpool/wp_block.c
