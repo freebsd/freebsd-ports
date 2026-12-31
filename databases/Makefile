@@ -116,7 +116,6 @@
     SUBDIR += jrobin
     SUBDIR += kbibtex
     SUBDIR += kdb
-    SUBDIR += kexi
     SUBDIR += keydb
     SUBDIR += kividb
     SUBDIR += kyotocabinet
