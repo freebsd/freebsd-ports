@@ -1,6 +1,6 @@
 --- tests/test_newsunpack.py.orig	2026-09-21 21:39:06 UTC
 +++ tests/test_newsunpack.py
-@@ -843,7 +843,9 @@
+@@ -1089,7 +1089,9 @@ class TestTarUnpack:
                      st = os.stat(file_path)
                      assert st.st_mode & 0o777 == 0o666 & ~sabnzbd.ORG_UMASK
                      assert st.st_uid == os.getuid(), "%s has wrong owner" % file_path
