@@ -1,7 +1,7 @@
 PORTNAME=		yate
 DISTVERSION=		6.4.1
 DISTVERSIONSUFFIX=	-g${GH_TAGNAME}
-PORTREVISION=		1
+PORTREVISION=		2
 CATEGORIES=		net
 
 MAINTAINER=	ports@FreeBSD.org
@@ -9,6 +9,7 @@ COMMENT=	Yet Another Telephony Engine
 WWW=		http://yate.ro
 
 LICENSE=	GPLv2
+LICENSE_FILE=	${WRKSRC}/COPYING
 
 ONLY_FOR_ARCHS=	aarch64 amd64 armv6 armv7 i386 powerpc powerpc64 powerpc64le
 
@@ -17,16 +18,14 @@ LIB_DEPENDS=	libasound.so:audio/alsa-lib \
 		libspeex.so:audio/speex
 
 USES=		autoreconf bison cpe gmake shebangfix
-USE_CSTD=	gnu11
-USE_GITHUB=	yes
-GH_ACCOUNT=	yatevoip
-GH_TAGNAME=	e0a20c4
-USE_GCC=	yes
-USE_LDCONFIG=	yes
-USE_RC_SUBR=	yate
-
 CPE_VENDOR=	${PORTNAME:tl}
 CPE_PRODUCT=	yet_another_telephony_engine
+USE_GCC=	yes
+USE_GITHUB=	yes
+GH_ACCOUNT=	yatevoip
+GH_TAGNAME=	6c9170e
+USE_LDCONFIG=	yes
+USE_RC_SUBR=	yate
 
 SHEBANG_FILES=	share/scripts/banbrutes.php \
 		share/scripts/leavemail.php \
@@ -57,15 +56,15 @@ PLIST_SUB=	VERSION="${PORTVERSION}"
 OPTIONS_DEFINE=		AMR DAHDI DOCS H323 ILBC MYSQL PGSQL SCTP SPANDSP \
 			SQLITE
 OPTIONS_DEFAULT=	SCTP
-OPTIONS_SUB=	yes
+OPTIONS_SUB=		yes
 
 DAHDI_DESC=	Dahdi support
 H323_DESC=	H323 software channel/protocol support
 ILBC_DESC=	iLBC narrowband speech codec support
 SCTP_DESC=	Stream Control Transmission Protocol support
 
-AMR_CONFIGURE_WITH=	amrnb=${LOCALBASE}
 AMR_LIB_DEPENDS=	libopencore-amrnb.so:audio/opencore-amr
+AMR_CONFIGURE_WITH=	amrnb=${LOCALBASE}
 
 DAHDI_BUILD_DEPENDS=	${LOCALBASE}/include/dahdi/user.h:misc/dahdi \
 			libpri>=1.4.10:misc/libpri
@@ -78,6 +77,7 @@ H323_LIB_DEPENDS=	libopenh323.so:net/h323plus \
 H323_CONFIGURE_WITH=	openh323=${LOCALBASE}
 
 ILBC_LIB_DEPENDS=	libilbc.so:net/ilbc
+ILBC_USES=		ssl
 ILBC_CONFIGURE_ENABLE=	ilbc
 
 MYSQL_USES=		mysql ssl
@@ -95,6 +95,12 @@ SQLITE_USES=		pkgconfig sqlite
 SQLITE_CONFIGURE_WITH=	sqlite
 
 _USES_configure+=	471:post-autoreconf
+
+.include <bsd.port.options.mk>
+
+.if ${PORT_OPTIONS:MH323}
+BROKEN=		does not build with the current libpt
+.endif
 
 post-autoreconf:
 	cd ${WRKSRC} && ./yate-config.sh
