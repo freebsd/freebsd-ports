@@ -97,6 +97,9 @@ MODULENAME=		libphp
 SHORTMODNAME=		php
 WARNING=		"!!! If you have a threaded Apache, you must build ${PHP_PORT} with ZTS support to enable thread-safety in extensions !!!"
 WARNING+=	"!!! Consider switching to php-fpm and mod_proxy_fcgi as per Apache httpd recommendations !!!"
+.  else
+USES+=		trigger
+TRIGGERS=	php-ext-config
 .  endif
 
 .include <bsd.port.options.mk>

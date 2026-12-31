@@ -1,0 +1,43 @@
+path_glob: "*/include/php/ext/*/config.h"
+cleanup: {
+	type: lua
+	sandbox: false
+	script: <<EOS
+local dir = "%%PREFIX%%/include/php/ext"
+local config_h = dir .. "/php_config.h"
+local f = io.open(config_h, "w")
+if f then
+	local entries = pkg.readdir(dir)
+	if entries then
+		table.sort(entries)
+		for _, entry in ipairs(entries) do
+			if pkg.stat(dir .. "/" .. entry .. "/config.h") then
+				f:write('#include "ext/' .. entry .. '/config.h"\n')
+			end
+		end
+	end
+	f:close()
+end
+EOS
+}
+trigger: {
+	type: lua
+	sandbox: false
+	script: <<EOS
+local dir = "%%PREFIX%%/include/php/ext"
+local config_h = dir .. "/php_config.h"
+local f = io.open(config_h, "w")
+if f then
+	local entries = pkg.readdir(dir)
+	if entries then
+		table.sort(entries)
+		for _, entry in ipairs(entries) do
+			if pkg.stat(dir .. "/" .. entry .. "/config.h") then
+				f:write('#include "ext/' .. entry .. '/config.h"\n')
+			end
+		end
+	end
+	f:close()
+end
+EOS
+}
