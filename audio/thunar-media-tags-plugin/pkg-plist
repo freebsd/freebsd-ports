@@ -32,9 +32,12 @@ lib/thunarx-3/thunar-media-tags-plugin.so
 %%NLS%%share/locale/is/LC_MESSAGES/thunar-media-tags-plugin.mo
 %%NLS%%share/locale/it/LC_MESSAGES/thunar-media-tags-plugin.mo
 %%NLS%%share/locale/ja/LC_MESSAGES/thunar-media-tags-plugin.mo
+%%NLS%%share/locale/ka/LC_MESSAGES/thunar-media-tags-plugin.mo
 %%NLS%%share/locale/kab/LC_MESSAGES/thunar-media-tags-plugin.mo
 %%NLS%%share/locale/kk/LC_MESSAGES/thunar-media-tags-plugin.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/thunar-media-tags-plugin.mo
+%%NLS%%share/locale/la/LC_MESSAGES/thunar-media-tags-plugin.mo
+%%NLS%%share/locale/lo/LC_MESSAGES/thunar-media-tags-plugin.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/thunar-media-tags-plugin.mo
 %%NLS%%share/locale/lv/LC_MESSAGES/thunar-media-tags-plugin.mo
 %%NLS%%share/locale/ms/LC_MESSAGES/thunar-media-tags-plugin.mo
@@ -55,6 +58,7 @@ lib/thunarx-3/thunar-media-tags-plugin.so
 %%NLS%%share/locale/sv/LC_MESSAGES/thunar-media-tags-plugin.mo
 %%NLS%%share/locale/th/LC_MESSAGES/thunar-media-tags-plugin.mo
 %%NLS%%share/locale/tr/LC_MESSAGES/thunar-media-tags-plugin.mo
+%%NLS%%share/locale/tt/LC_MESSAGES/thunar-media-tags-plugin.mo
 %%NLS%%share/locale/ug/LC_MESSAGES/thunar-media-tags-plugin.mo
 %%NLS%%share/locale/uk/LC_MESSAGES/thunar-media-tags-plugin.mo
 %%NLS%%share/locale/ur/LC_MESSAGES/thunar-media-tags-plugin.mo

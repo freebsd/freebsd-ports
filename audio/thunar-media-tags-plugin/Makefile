@@ -1,5 +1,5 @@
 PORTNAME=	thunar-media-tags-plugin
-PORTVERSION=	0.6.0
+PORTVERSION=	0.7.0
 CATEGORIES=	audio xfce
 MASTER_SITES=	XFCE/thunar-plugins
 DIST_SUBDIR=	xfce4
@@ -15,7 +15,7 @@ LIB_DEPENDS=	libtag.so:audio/taglib
 
 USES=		compiler:c11 gettext-tools gnome meson pkgconfig tar:xz xfce
 USE_GNOME=	glib20 gtk30
-USE_XFCE=	libutil thunar
+USE_XFCE=	thunar
 
 OPTIONS_DEFINE=	NLS
 OPTIONS_SUB=	yes
