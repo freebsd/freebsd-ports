@@ -6143,3 +6143,4 @@ net/nats-streaming-server|net/nats-server|2026-12-31|Has expired: Deprecated by 
 devel/embb||2026-12-31|Has expired: No active upstream development
 audio/goobox||2026-12-31|Has expired: Depends on expired audio/libcoverart
 audio/libcoverart||2026-12-31|Has expired: Abandoned upstream, does not build with CMake 4
+deskutils/maliit-keyboard||2026-12-31|Has expired: Development discontinued, does not support Qt 6
