@@ -8,7 +8,7 @@ MAINTAINER=	madpilot@FreeBSD.org
 COMMENT=	Fast and lightweight GTK IDE
 WWW=		https://www.geany.org/
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libharfbuzz.so:print/harfbuzz
