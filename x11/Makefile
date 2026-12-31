@@ -193,7 +193,6 @@
     SUBDIR += keyboardcast
     SUBDIR += keynav
     SUBDIR += kf5-frameworkintegration
-    SUBDIR += kf5-frameworks
     SUBDIR += kf5-kactivities
     SUBDIR += kf5-kactivities-stats
     SUBDIR += kf5-kded
