@@ -1,11 +1,14 @@
 PORTNAME=	pic2fig
-PORTVERSION=	1.4
-PORTREVISION=	3
+DISTVERSION=	1.4
+PORTREVISION=	4
 CATEGORIES=	print
 MASTER_SITES=	XCONTRIB/utilities
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Pic format to fig format converter
+
+DEPRECATED=	Segfaults on any labelled object, 1990s code, draw with graphics/xfig or use groff pic directly
+EXPIRATION_DATE=2027-01-31
 
 USES=		tar:Z
 
