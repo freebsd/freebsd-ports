@@ -1,6 +1,6 @@
 PORTNAME=	kinput2
 PORTVERSION=	3.1
-PORTREVISION=	14
+PORTREVISION=	15
 CATEGORIES=	japanese x11
 MASTER_SITES=	ftp://ftp.sra.co.jp/pub/x11/kinput2/
 DISTNAME=	${PORTNAME}-v${PORTVERSION}
@@ -18,27 +18,19 @@ MAKE_JOBS_UNSAFE=	yes
 SUB_FILES=	Kinput2.conf
 PLIST_FILES=	bin/kinput2 lib/X11/app-defaults/Kinput2 share/man/man1/kinput2.1.gz
 
-OPTIONS_DEFINE=	CANNA FREEWNN WNN6 WNN7 SJ3 TCP
+OPTIONS_DEFINE=	CANNA FREEWNN WNN7 SJ3 TCP
 OPTIONS_DEFAULT=CANNA FREEWNN           SJ3
 
 CANNA_DESC=		Canna support
 FREEWNN_DESC=		FreeWnn support
 SJ3_DESC=		SJ3 support
 TCP_DESC=		TCP transport support (not needed for most cases)
-WNN6_DESC=		Wnn6 support
 WNN7_DESC=		Wnn7 support
 
 CANNA_LIB_DEPENDS=	libcanna16.so:japanese/canna-lib
 CANNA_CONF=		'\#define UseCanna' \
 			CANNASRC=${LOCALBASE}/include \
 			CANNALIB="-L${LOCALBASE}/lib -lcanna16"
-
-WNN6_LIB_DEPENDS=	libwnn6.so:japanese/Wnn6-lib
-WNN6_CONF=		'\#define UseWnn' \
-			'\#define UseWnn6' \
-			WNNINCDIR=${LOCALBASE}/include/wnn6/wnn \
-			WNNLIB="-L${LOCALBASE}/lib -lwnn6 -lcrypt"
-WNN6_PLIST_FILES=	${WNN_PLIST_FILES}
 
 WNN7_LIB_DEPENDS=	libwnn7.so:japanese/Wnn7-lib
 WNN7_CONF=		'\#define UseWnn' \
