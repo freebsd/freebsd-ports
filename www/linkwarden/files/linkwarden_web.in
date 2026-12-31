@@ -52,7 +52,7 @@ command=/usr/sbin/daemon
 command_args="-f -S -H -P ${pidfile} -p ${childpidfile} \
 	-o /var/log/linkwarden/${name}.log \
 	%%NODE%% %%WWWDIR%%/node_modules/next/dist/bin/next start \
-	%%WWWDIR%%/apps/web"
+	-H ${linkwarden_web_host} -p ${linkwarden_web_port} %%WWWDIR%%/apps/web"
 
 linkwarden_environment()
 {
@@ -65,8 +65,6 @@ linkwarden_environment()
 	# monolith and the browser are called by name, so they have to be in PATH
 	export PATH=%%PREFIX%%/sbin:%%PREFIX%%/bin:/usr/sbin:/usr/bin:/sbin:/bin
 	export NODE_ENV=production
-	export HOSTNAME=${linkwarden_web_host}
-	export PORT=${linkwarden_web_port}
 	export STORAGE_FOLDER=${STORAGE_FOLDER:-${linkwarden_storage}/data}
 	export PRISMA_HIDE_UPDATE_MESSAGE=1
 	export PRISMA_CLI_QUERY_ENGINE_TYPE=binary
