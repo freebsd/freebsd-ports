@@ -1,6 +1,5 @@
 PORTNAME=	nostromo
-PORTVERSION=	1.9.6
-PORTREVISION=	1
+PORTVERSION=	2.1
 CATEGORIES=	www
 MASTER_SITES=	http://www.nazgul.ch/dev/
 
