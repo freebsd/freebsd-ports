@@ -12,6 +12,5 @@
     SUBDIR += mythes
     SUBDIR += py-grammalecte-fr
     SUBDIR += verbiste
-    SUBDIR += wordpress
 
 .include <bsd.port.subdir.mk>
