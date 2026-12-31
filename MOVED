@@ -6101,3 +6101,4 @@ databases/php82-pdo_odbc|databases/php83-pdo_odbc|2026-12-31|Has expired: Securi
 databases/php82-sqlite3|databases/php83-sqlite3|2026-12-31|Has expired: Security support ended on 2026-12-31
 security/php82-filter|security/php83-filter|2026-12-31|Has expired: Security support ended on 2026-12-31
 security/php82-sodium|security/php83-sodium|2026-12-31|Has expired: Security support ended on 2026-12-31
+games/regoth||2026-12-31|Last release 8 years ago, does not build with CMake 4

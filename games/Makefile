@@ -852,7 +852,6 @@
     SUBDIR += redeclipse-data16
     SUBDIR += redeclipse16
     SUBDIR += redorblack
-    SUBDIR += regoth
     SUBDIR += reminiscence
     SUBDIR += rescue
     SUBDIR += retroarch
