@@ -24,7 +24,7 @@ BROKEN_i386=	compilation breaks with fatal warning: implicit conversion from 'st
 BUILD_DEPENDS=	protoc:devel/protobuf
 LIB_DEPENDS=	libzstd.so:archivers/zstd
 
-USES=		cargo cpe gmake llvm:min=13 perl5 pkgconfig
+USES=		cargo cpe gmake llvm:min=14 perl5 pkgconfig
 USE_GITHUB=	yes
 
 # aws-lc-sys's jitterentropy must be built with -O0, but ports CFLAGS adds -O2
