@@ -217,7 +217,6 @@
     SUBDIR += appstream-glib
     SUBDIR += appstream-qt
     SUBDIR += apr1
-    SUBDIR += arcanist
     SUBDIR += arcanist-lib
     SUBDIR += arduino
     SUBDIR += arduino-avrdude
