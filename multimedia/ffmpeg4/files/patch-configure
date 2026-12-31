@@ -1,8 +1,8 @@
 https://git.ffmpeg.org/gitweb/ffmpeg.git/commitdiff/3d29724c008d
 
---- configure.orig	2026-03-15 17:13:37 UTC
+--- configure.orig	2026-12-02 01:26:34 UTC
 +++ configure
-@@ -3668,7 +3668,7 @@ vidstabtransform_filter_deps="libvidstab"
+@@ -3677,7 +3677,7 @@ vidstabtransform_filter_deps="libvidstab"
  vaguedenoiser_filter_deps="gpl"
  vidstabdetect_filter_deps="libvidstab"
  vidstabtransform_filter_deps="libvidstab"
@@ -11,7 +11,7 @@ https://git.ffmpeg.org/gitweb/ffmpeg.git/commitdiff/3d29724c008d
  zmq_filter_deps="libzmq"
  zoompan_filter_deps="swscale"
  zscale_filter_deps="libzimg const_nan"
-@@ -6460,7 +6460,7 @@ enabled libvidstab        && require_pkg_config libvid
+@@ -6496,7 +6496,7 @@ enabled libvidstab        && require_pkg_config libvid
  enabled libuavs3d         && require_pkg_config libuavs3d "uavs3d >= 1.1.41" uavs3d.h uavs3d_decode
  enabled libv4l2           && require_pkg_config libv4l2 libv4l2 libv4l2.h v4l2_ioctl
  enabled libvidstab        && require_pkg_config libvidstab "vidstab >= 0.98" vid.stab/libvidstab.h vsMotionDetectInit

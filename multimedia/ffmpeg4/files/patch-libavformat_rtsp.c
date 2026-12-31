@@ -1,6 +1,6 @@
---- libavformat/rtsp.c.orig	2025-05-17 13:52:31 UTC
+--- libavformat/rtsp.c.orig	2026-12-02 01:26:34 UTC
 +++ libavformat/rtsp.c
-@@ -1672,7 +1672,12 @@ int ff_rtsp_make_setup_request(AVFormatContext *s, con
+@@ -1701,7 +1701,12 @@ int ff_rtsp_make_setup_request(AVFormatContext *s, con
              }
              if (ttl > 0)
                  snprintf(optbuf, sizeof(optbuf), "?ttl=%d", ttl);
@@ -14,7 +14,7 @@
                          namebuf, sizeof(namebuf), NULL, 0, NI_NUMERICHOST);
              ff_url_join(url, sizeof(url), "rtp", NULL, namebuf,
                          port, "%s", optbuf);
-@@ -1906,8 +1911,13 @@ redirect:
+@@ -1975,8 +1980,13 @@ redirect:
          goto fail;
      }
      if (!getpeername(tcp_fd, (struct sockaddr*) &peer, &peer_len)) {
@@ -30,7 +30,7 @@
      }
  
      /* request options supported by the server; this also detects server
-@@ -2425,7 +2435,11 @@ static int sdp_read_header(AVFormatContext *s)
+@@ -2508,7 +2518,11 @@ static int sdp_read_header(AVFormatContext *s)
              AVDictionary *opts = map_to_opts(rt);
  
              err = getnameinfo((struct sockaddr*) &rtsp_st->sdp_ip,

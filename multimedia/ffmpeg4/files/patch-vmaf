@@ -1,6 +1,6 @@
---- doc/filters.texi.orig	2025-05-17 13:52:31 UTC
+--- doc/filters.texi.orig	2026-12-02 01:26:34 UTC
 +++ doc/filters.texi
-@@ -13867,66 +13867,58 @@ ffmpeg -i input.mov -vf lensfun=make=Canon:model="Cano
+@@ -13876,66 +13876,58 @@ ffmpeg -i input.mov -vf lensfun=make=Canon:model="Cano
  
  @section libvmaf
  
@@ -93,7 +93,7 @@
  @end table
  
  This filter also supports the @ref{framesync} options.
-@@ -13934,23 +13926,31 @@ This filter also supports the @ref{framesync} options.
+@@ -13943,23 +13935,31 @@ This filter also supports the @ref{framesync} options.
  @subsection Examples
  @itemize
  @item
@@ -131,7 +131,7 @@
  @end example
  @end itemize
  
---- libavfilter/vf_libvmaf.c.orig	2025-05-17 13:52:31 UTC
+--- libavfilter/vf_libvmaf.c.orig	2026-12-02 01:26:30 UTC
 +++ libavfilter/vf_libvmaf.c
 @@ -24,8 +24,8 @@
   * Calculate the VMAF between two input videos.

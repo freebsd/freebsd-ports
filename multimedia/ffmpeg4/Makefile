@@ -1,6 +1,5 @@
 PORTNAME=	ffmpeg
-PORTVERSION=	4.4.8
-PORTREVISION=	3
+DISTVERSION=	4.4.9
 CATEGORIES=	multimedia audio net
 MASTER_SITES=	https://ffmpeg.org/releases/
 PKGNAMESUFFIX=	4
