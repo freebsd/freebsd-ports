@@ -7,6 +7,8 @@ MASTER_SITES=	ftp://ftp.andrew.cmu.edu/pub/mpack/
 MAINTAINER=	dinoex@FreeBSD.org
 COMMENT=	External MIME packer/unpacker
 
+LICENSE=	HPND-sell-variant
+
 USES=		cpe
 
 CPE_VENDOR=	mpack_project
