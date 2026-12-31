@@ -1,6 +1,6 @@
 PORTNAME=	remotebox
 DISTVERSION=	3.2
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	net
 MASTER_SITES=	http://remotebox.knobgoblin.org.uk/downloads/
 DISTNAME=	RemoteBox-${DISTVERSION}
@@ -25,17 +25,15 @@ DESKTOP_ENTRIES=	"RemoteBox" "${COMMENT}" "${PORTNAME}" "${PORTNAME}" \
 			"System;" false
 
 OPTIONS_DEFINE=		KRDC
-OPTIONS_DEFAULT=	FREERDP TIGERVNC
+OPTIONS_DEFAULT=	TIGERVNC
 OPTIONS_MULTI=		VIEWER
-OPTIONS_MULTI_VIEWER=	FREERDP RDESKTOP TIGERVNC VINAGRE
+OPTIONS_MULTI_VIEWER=	RDESKTOP TIGERVNC VINAGRE
 
-FREERDP_DESC=	RDP client (fork of rdesktop with more features)
 KRDC_DESC=	RDP/VNC client for KDE
 RDESKTOP_DESC=	RDP client (less features than FreeRDP)
 TIGERVNC_DESC=	VNC client (desktop neutral)
 VINAGRE_DESC=	VNC client for GNOME
 
-FREERDP_RUN_DEPENDS=	xfreerdp:net/freerdp
 KRDC_RUN_DEPENDS=	krdc:net/krdc
 RDESKTOP_RUN_DEPENDS=	rdesktop:net/rdesktop
 TIGERVNC_RUN_DEPENDS=	vncviewer:net/tigervnc-viewer
