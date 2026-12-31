@@ -1,5 +1,5 @@
 PORTNAME=	angie-module-cache-purge
-MODULE_VERSION=	4.0.4
+MODULE_VERSION=	4.0.5
 MODULE_PORTREVISION=	0
 GH_TUPLE=	nginx-modules:ngx_cache_purge:${MODULE_VERSION}:module
 
