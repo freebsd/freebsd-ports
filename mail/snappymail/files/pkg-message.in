@@ -1,0 +1,21 @@
+[
+{ type: install
+  message: <<EOM
+SnappyMail keeps its configuration and user data in
+
+  %%WWWDIR%%/data
+
+The bundled .htaccess files protect this directory only on Apache. With any
+other web server, deny access to it yourself. For nginx:
+
+  location ^~ /data/ {
+      deny all;
+  }
+
+Adjust the location if SnappyMail is not served from the root of the site.
+
+To use a directory outside of the web root, copy _include.php to include.php
+and set the data path there.
+EOM
+}
+]

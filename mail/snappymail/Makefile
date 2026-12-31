@@ -23,6 +23,8 @@ NO_BUILD=	yes
 
 NO_WRKSUBDIR=	yes
 
+SUB_FILES=	pkg-message
+
 PLIST_SUB=	VER="${DISTVERSION}" \
 		WWWGRP="${WWWGRP}" \
 		WWWOWN="${WWWOWN}"
