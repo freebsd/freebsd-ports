@@ -6115,3 +6115,4 @@ databases/kexi||2026-12-31|Has expired: Abandoned, unlikely to be ported to Qt6
 textproc/kreport||2026-12-31|Has expired: Development discontinued, does not support Qt 6
 x11-toolkits/kproperty||2026-12-31|Has expired: Development discontinued, does not support Qt 6
 devel/etcd34||2026-12-31|Has expired: EOL 2026-06-01
+multimedia/ffmpeg3||2026-12-31|Has expired: There are no more consumers of this old version in the ports tree

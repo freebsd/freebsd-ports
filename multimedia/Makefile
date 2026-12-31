@@ -59,7 +59,6 @@
     SUBDIR += ffdec
     SUBDIR += ffmpeg
     SUBDIR += ffmpeg-netint
-    SUBDIR += ffmpeg3
     SUBDIR += ffmpeg4
     SUBDIR += ffmpegthumbnailer
     SUBDIR += ffms2
