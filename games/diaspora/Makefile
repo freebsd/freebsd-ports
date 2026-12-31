@@ -1,6 +1,6 @@
 PORTNAME=	diaspora
 PORTVERSION=	1.1.1
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	games
 MASTER_SITES=	http://diaspora.fs2downloads.com/ \
 		http://sectorgame.com/fsfiles/uploads/Projects%20-%20Campaigns%20-%20TCs/Total%20Conversions/Diaspora/:sectorgame \
@@ -52,21 +52,12 @@ DESKTOP_ENTRIES="Diaspora" "${COMMENT}" \
 		"${PORTNAME}" "fs2_open_${PORTNAME}" \
 		"Game;Simulation;" false
 
-OPTIONS_DEFINE=		DOCS INCJOYBTNS SPEECH WXLAUNCHER
-OPTIONS_DEFAULT=	SPEECH WXLAUNCHER
+OPTIONS_DEFINE=		DOCS INCJOYBTNS SPEECH
+OPTIONS_DEFAULT=	SPEECH
 INCJOYBTNS_DESC=	Increase a number of joystick buttons from 32 to 98
 INCJOYBTNS_EXTRA_PATCHES=	${FILESDIR}/extra-patch-increase_joy_buttons_fixed.patch
 SPEECH_DESC=		Text to speech
 SPEECH_CONFIGURE_ENABLE=	speech
-WXLAUNCHER_DESC=	Use wxlauncher to manage application profile
-WXLAUNCHER_DESKTOP_ENTRIES=	"Diaspora Launcher" "${COMMENT}" \
-			"${PORTNAME}" "fs2_open_${PORTNAME}_launcher" \
-			"Game;Simulation;" false
-WXLAUNCHER_PLIST_FILES=	bin/fs2_open_${PORTNAME}_launcher \
-			${DATADIR}/fs2_open_${PORTNAME}
-WXLAUNCHER_RUN_DEPENDS=	wxlauncher:games/wxlauncher
-WXLAUNCHER_SUB_FILES=	fs2_open_${PORTNAME}_launcher
-WXLAUNCHER_VARS=	PORTDATA+="resources *.ini *.png *.bmp"
 
 POST_PLIST+=	build-plist-empty
 
@@ -83,12 +74,6 @@ post-extract: .SILENT
 		&& ${RM} Patch_Files.${v}.tar)
 .endfor
 
-post-extract-WXLAUNCHER-on: .SILENT
-	(cd ${WRKDIR_DIASPORA} && ${CP} -f pro00099.template.ini pro00099.ini)
-# Backup data/cmdline_fso.cfg, because executable might merge it with
-# user settings
-	(cd ${WRKDIR_DIASPORA}/data && ${MV} -f cmdline_fso.cfg cmdline_fso.cfg.bak)
-
 post-patch: .SILENT
 	${REINPLACE_CMD} -e '/^AC_INIT/s/3\.7\.1/${PORTNAME}/ ; \
 		s/freebsd/${OPSYS:tl}/ ; \
@@ -97,11 +82,6 @@ post-patch: .SILENT
 		${CONFIGURE_WRKSRC}/configure.ac
 	${REINPLACE_CMD} -e 's|(640x480)x16|(1024x768)x32|' \
 		${BUILD_WRKSRC}/code/osapi/osapi_unix.cpp
-
-post-patch-WXLAUNCHER-on: .SILENT
-	${REINPLACE_CMD} -e \
-		's|/PATH/TO/YOUR/DIASPORA/FOLDER/HERE|${DATADIR}|' \
-		${WRKDIR_DIASPORA}/pro00099.ini
 
 do-install:
 	${INSTALL_SCRIPT} ${WRKDIR}/fs2_open_${PORTNAME} \
@@ -119,12 +99,6 @@ do-install-DOCS-on:
 		${STAGEDIR}${DOCSDIR})
 	(cd ${WRKSRC} && ${COPYTREE_SHARE} "AUTHORS ChangeLog" \
 		${STAGEDIR}${DOCSDIR})
-
-do-install-WXLAUNCHER-on:
-	${INSTALL_SCRIPT} ${WRKDIR}/fs2_open_${PORTNAME}_launcher \
-		${STAGEDIR}${PREFIX}/bin
-# Create a symbolic link, which used by launcher
-	${LN} -sf ${PREFIX}/libexec/fs2_open_${PORTNAME} ${STAGEDIR}${DATADIR}
 
 build-plist-empty: .SILENT
 # Add required empty directories to TMPPLIST
