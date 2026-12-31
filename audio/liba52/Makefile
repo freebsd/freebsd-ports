@@ -1,6 +1,5 @@
 PORTNAME=	liba52
-DISTVERSION=	0.8.0
-PORTREVISION=	2
+DISTVERSION=	0.8.1
 CATEGORIES=	audio
 MASTER_SITES=	https://distfiles.adelielinux.org/source/a52dec/
 DISTNAME=	a52dec-${DISTVERSION}
