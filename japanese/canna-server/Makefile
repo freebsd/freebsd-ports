@@ -1,5 +1,5 @@
 PORTNAME=	canna
-PORTVERSION=	3.8
+PORTVERSION=	3.8p1
 CATEGORIES=	japanese
 MASTER_SITES=	https://github.com/canna-input/canna/releases/download/release-${PORTVERSION}/
 PKGNAMESUFFIX=	-server
