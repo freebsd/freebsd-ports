@@ -2,7 +2,7 @@
 #
 # Feature:      lazarus
 # Usage:        USES=lazarus
-# Valid ARGS:   (none), gtk2, gtk3, qt5, qt6, flavors
+# Valid ARGS:   (none), gtk2, gtk3, qt6, flavors
 #
 # (none)    - This automatically build lazarus-app with gtk2 interface
 #
@@ -11,8 +11,6 @@
 # gtk3      - This automatically build lazarus-app with gtk3 interface (only
 #             devel version)
 #     
-# qt5       - This automatically build lazarus-app with qt5 interface
-#
 # qt6       - This automatically build lazarus-app with qt6 interface
 #
 # flavors   - This automatically build lazarus-app with flavors feature
@@ -43,7 +41,7 @@
 # Example:
 #        
 #	USES+=	lazarus:flavors
-#	LAZARUS_NO_FLAVORS=qt5
+#	LAZARUS_NO_FLAVORS=qt6
 #
 
 .if !defined(_INCLUDE_USES_LAZARUS_MK)
@@ -60,18 +58,18 @@ lazarus_ARGS=	gtk2
 WARNING+=	"DEFAULT_LAZARUS_VER is defined, consider using DEFAULT_VERSIONS=lazarus=${DEFAULT_LAZARUS_VER} instead"
 .  endif
 
-.  if ${lazarus_ARGS:Ngtk2:Ngtk3:Nqt5:Nqt6:Nflavors}
-IGNORE=		Unknown argument for USES=lazarus: ${lazarus_ARGS:Ngtk2:Ngtk3:Nqt5:Nqt6:Nflavors}
+.  if ${lazarus_ARGS:Ngtk2:Ngtk3:Nqt6:Nflavors}
+IGNORE=		Unknown argument for USES=lazarus: ${lazarus_ARGS:Ngtk2:Ngtk3:Nqt6:Nflavors}
 .  endif
 
 .  if !empty(LAZARUS_NO_FLAVORS)
-.    if ${LAZARUS_NO_FLAVORS:Ngtk2:Ngtk3:Nqt5:Nqt6}
-IGNORE=		Unknown argument for LAZARUS_NO_FLAVORS: ${LAZARUS_NO_FLAVORS:Ngtk2:Ngtk3:Nqt5:Nqt6}
+.    if ${LAZARUS_NO_FLAVORS:Ngtk2:Ngtk3:Nqt6}
+IGNORE=		Unknown argument for LAZARUS_NO_FLAVORS: ${LAZARUS_NO_FLAVORS:Ngtk2:Ngtk3:Nqt6}
 .    endif
 .  endif
 
 .  if (empty(WANT_LAZARUS_DEVEL) && ${lazarus_ARGS:Mgtk3})
-IGNORE=		No valid argument for USES=lazarus: gtk3. Consider using gtk2, qt5, qt6 or flavors instead
+IGNORE=		No valid argument for USES=lazarus: gtk3. Consider using gtk2, qt6 or flavors instead
 .  endif
 
 DEFAULT_LAZARUS_VER=	${LAZARUS_DEFAULT}
@@ -84,9 +82,9 @@ LAZARUS_ARCH=		${ARCH:S/amd64/x86_64/}
 LAZARUS_PROJECT_FILES?=	# empty
 LAZARUS_DIR?=		${LOCALBASE}/share/lazarus-${LAZARUS_VER}
 
-. if ${ARCH} == powerpc64le
+.  if ${ARCH} == powerpc64le
 LAZARUS_ARCH=	powerpc64
-. endif
+.  endif
 
 .  if (defined(WANT_FPC_DEVEL) && !empty(WANT_FPC_DEVEL)) || ${ARCH:Maarch64} || ${ARCH:Mpowerpc*}
 FPC_DEVELSUFFIX=	-devel
@@ -103,10 +101,10 @@ BUILD_DEPENDS+=		${LOCALBASE}/bin/as:devel/binutils \
 
 .  if (defined(WANT_LAZARUS_DEVEL) && !empty(WANT_LAZARUS_DEVEL)) || ${ARCH:Maarch64} || ${ARCH:Mpowerpc*}
 LAZARUS_DEVELSUFFIX=	-devel
-LAZARUS_FLAVORS=	gtk2 gtk3 qt5 qt6
+LAZARUS_FLAVORS=	gtk2 gtk3 qt6
 .  else
 LAZARUS_DEVELSUFFIX=	#
-LAZARUS_FLAVORS=	gtk2 qt5 qt6
+LAZARUS_FLAVORS=	gtk2 qt6
 .  endif
 
 .  if ${lazarus_ARGS:Mflavors}
@@ -142,12 +140,6 @@ LIB_DEPENDS+=	libglib-2.0.so:devel/glib20 \
 		libpango-1.0.so:x11-toolkits/pango
 LCL_PLATFORM=	gtk3
 BUILD_DEPENDS+= ${LCL_UNITS_DIR}/${LCL_PLATFORM}/interfaces.ppu:editors/lazarus-gtk3${LAZARUS_DEVELSUFFIX}
-.  endif
-
-.  if ${lazarus_ARGS:Mqt5} || ${FLAVOR} == qt5
-LIB_DEPENDS+=	libQt5Pas.so:x11-toolkits/qt5pas
-LCL_PLATFORM=	qt5
-BUILD_DEPENDS+=	${LCL_UNITS_DIR}/${LCL_PLATFORM}/interfaces.ppu:editors/lazarus-qt5${LAZARUS_DEVELSUFFIX}
 .  endif
 
 .  if ${lazarus_ARGS:Mqt6} || ${FLAVOR} == qt6
