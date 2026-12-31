@@ -6164,3 +6164,4 @@ devel/py-aiocache||2026-12-31|Has expired: No longer used by any port in the tre
 sysutils/logstash91||2026-12-31|Has expired: Support for 9.1.x has ended 03 Feb 2026 - use logstash94 or logstash95 instead
 emulators/virtualbox-ose-kmod|emulators/virtualbox-ose-kmod-72|2026-12-31|Has expired: Upstream EOL reaches on 2024-01-31, use emulators/virtualbox-ose-kmod-72 instead
 deskutils/maliit-framework||2026-12-31|Has expired: Development discontinued, does not support Qt 6
+devel/injeqt||2026-12-31|Has expired: Development discontinued, does not support Qt 6
