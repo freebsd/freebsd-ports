@@ -6149,3 +6149,4 @@ databases/kdb||2026-12-31|Has expired: Development discontinued, does not suppor
 databases/py-harlequin-mysql||2026-12-31|Has expired: Depends on expiring databases/py-harlequin
 databases/py-harlequin-postgres||2026-12-31|Has expired: Depends on expiring databases/py-harlequin
 databases/py-harlequin||2026-12-31|Has expired: Depends on expiring textproc/py-textual-textarea
+textproc/py-textual-textarea||2026-12-31|Has expired: Depends on expired devel/py-tree-sitter-languages
