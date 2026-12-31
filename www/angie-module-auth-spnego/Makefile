@@ -1,18 +1,14 @@
 PORTNAME=	angie-module-auth-spnego
-MODULE_VERSION=	1.1.3
-MODULE_PORTREVISION=	13
+MODULE_VERSION=	1.1.4
+MODULE_PORTREVISION=	0
 GH_TUPLE=	stnoonan:spnego-http-auth-nginx-module:v${MODULE_VERSION}:module
 
 COMMENT=	Angie auth-spnego dynamic module
 WWW=		https://github.com/stnoonan/spnego-http-auth-nginx-module/
 
-USES=		gssapi:mit
+USES=		gssapi:mit pkgconfig
 
 MASTERDIR=	${.CURDIR}/../../www/angie
-
-pre-configure:
-	@${REINPLACE_CMD} -e 's|lgssapi\"|lgssapi_krb5"|' \
-		${WRKSRC_module}/config
 
 do-install:
 	${MKDIR} ${STAGEDIR}${DOCSDIR} \
