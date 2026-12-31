@@ -413,7 +413,6 @@
     SUBDIR += py-nwg-displays
     SUBDIR += py-pyautogui
     SUBDIR += py-pynput
-    SUBDIR += py-pyscreenshot
     SUBDIR += py-pyscreeze
     SUBDIR += py-python-xapp
     SUBDIR += py-screeninfo
