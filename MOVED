@@ -6159,3 +6159,4 @@ textproc/fcitx-qt5||2026-12-31|Has expired: Archived upstream because fcitx has 
 www/mod_http2||2026-12-31|Has expired: Standalone mod_http2 project has been archived, use the module shipped with www/apache24
 databases/mysql80-client||2026-12-31|Has expired: EOLed upstream, switch to newer version
 databases/mysql80-server||2026-12-31|Has expired: EOLed upstream, switch to newer version
+games/openspades||2026-12-31|Has expired: Last release years ago, does not build with CMake 4
