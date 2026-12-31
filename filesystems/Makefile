@@ -62,7 +62,6 @@
     SUBDIR += mcp-server-filesystem
     SUBDIR += mergerfs
     SUBDIR += mhddfs
-    SUBDIR += moosefs-cgi
     SUBDIR += moosefs-chunkserver
     SUBDIR += moosefs-cli
     SUBDIR += moosefs-client
