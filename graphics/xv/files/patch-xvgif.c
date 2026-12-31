@@ -1,6 +1,6 @@
---- src/xvgif.c.orig	2023-07-17 01:25:42 UTC
+--- src/xvgif.c.orig	2026-02-27 17:44:50 UTC
 +++ src/xvgif.c
-@@ -186,8 +186,12 @@ int LoadGIF(fname, pinfo)
+@@ -184,8 +184,12 @@ int LoadGIF(char *fname, PICINFO *pinfo)
  
    aspect = NEXTBYTE;
    if (aspect) {

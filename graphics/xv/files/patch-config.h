@@ -1,6 +1,6 @@
---- src/config.h.orig	2023-07-17 01:25:42 UTC
+--- src/config.h.orig	2026-02-27 17:44:50 UTC
 +++ src/config.h
-@@ -191,7 +191,7 @@
+@@ -206,7 +206,7 @@
   * in the following line.
   */
  
@@ -9,7 +9,7 @@
  
  
  /***************************************************************************
-@@ -207,8 +207,8 @@
+@@ -222,8 +222,8 @@
   * is read-only), change 'undef' to 'define' the VIRTUAL_TD line.
   */
  
@@ -20,7 +20,7 @@
  
  #if defined(VIRTUAL_TD) && !defined(AUTO_EXPAND)
  #  undef VIRTUAL_TD
-@@ -291,7 +291,7 @@
+@@ -316,7 +316,7 @@
   * magic number or suffix in "~/.xv_mgcsfx" .
   * To enable this feature, change 'undef' to 'define' in the following line.
   */
@@ -29,7 +29,7 @@
  
  #ifdef HAVE_MGCSFX
  /*
-@@ -352,7 +352,7 @@
+@@ -377,7 +377,7 @@
   * 'undef' to 'define' in the following line.
   */
  

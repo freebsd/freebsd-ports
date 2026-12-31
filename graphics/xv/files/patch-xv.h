@@ -1,6 +1,6 @@
---- src/xv.h.orig	2023-07-17 01:25:42 UTC
+--- src/xv.h.orig	2026-02-27 17:44:50 UTC
 +++ src/xv.h
-@@ -183,7 +183,7 @@
+@@ -184,7 +184,7 @@
  
  #ifndef VMS
  #  include <errno.h>

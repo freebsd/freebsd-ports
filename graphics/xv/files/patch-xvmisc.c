@@ -1,14 +1,14 @@
---- src/xvmisc.c.orig	2023-07-17 01:25:42 UTC
+--- src/xvmisc.c.orig	2026-02-27 17:44:50 UTC
 +++ src/xvmisc.c
-@@ -504,6 +504,7 @@ void FatalError (identifier)
+@@ -492,6 +492,7 @@ void FatalError (const char *identifier)
  }
  
  
 +extern int InSignal;
  /***********************************/
- void Quit(i)
-      int i;
-@@ -597,6 +598,7 @@ void Quit(i)
+ void Quit(int i)
+ {
+@@ -588,6 +589,7 @@ void Quit(int i)
      }
    }
  

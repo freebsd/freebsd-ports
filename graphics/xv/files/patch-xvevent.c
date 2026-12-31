@@ -1,6 +1,6 @@
---- src/xvevent.c.orig	2023-07-17 01:25:42 UTC
+--- src/xvevent.c.orig	2026-02-27 17:44:50 UTC
 +++ src/xvevent.c
-@@ -828,7 +828,7 @@ int HandleEvent(event, donep)
+@@ -860,7 +860,7 @@ int HandleEvent(XEvent *event, int *donep)
  	debkludge_offy = eHIGH-xwa.height+p_offy;
        }
  
