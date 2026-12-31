@@ -207,8 +207,6 @@
     SUBDIR += mysql2610-client
     SUBDIR += mysql2610-server
     SUBDIR += mysql2pgsql
-    SUBDIR += mysql80-client
-    SUBDIR += mysql80-server
     SUBDIR += mysql84-client
     SUBDIR += mysql84-server
     SUBDIR += mysql97-client
