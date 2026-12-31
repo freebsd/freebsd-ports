@@ -1,9 +1,3 @@
-TIMESTAMP = 1797005159
+TIMESTAMP = 1798719513
 SHA256 (nginx-1.30.9.tar.gz) = ac9d2bdee6da1f98e12eedf25775048dab2ca2253a4979f54f0402eaaf414039
 SIZE (nginx-1.30.9.tar.gz) = 1335461
-SHA256 (kr-nginx-notice-3c95966_GH0.tar.gz) = e829fc94178cc8c91fef15a1fc44ee7ac162c13eddc0bba4c9427aaa23386885
-SIZE (kr-nginx-notice-3c95966_GH0.tar.gz) = 3343
-SHA256 (jaygooby-nginx-upstream-fair-10ecdcf_GH0.tar.gz) = 93f71b7cf0db9c6dbf97e3ee11cf8efbc149946c0949d7abd19c74c7620eea50
-SIZE (jaygooby-nginx-upstream-fair-10ecdcf_GH0.tar.gz) = 10433
-SHA256 (dvershinin-nginx-sticky-module-ng-2753211_GH0.tar.gz) = e4a533dfa214ea28122301aeebbb1a38e1d1972edb7ee9bc72271c14f2693005
-SIZE (dvershinin-nginx-sticky-module-ng-2753211_GH0.tar.gz) = 120676
