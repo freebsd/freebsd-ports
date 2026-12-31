@@ -21,8 +21,7 @@ USE_PERL5=	configure
 CONFIGURE_ENV=	SYBASE=${LOCALBASE}
 
 .if defined(BATCH)
-CONFIGURE_ARGS=	/dev/null \
-		<
+CONFIGURE_ARGS=	< /dev/null
 .endif
 
 post-install:
