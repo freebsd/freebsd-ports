@@ -1,5 +1,6 @@
 PORTNAME=	qmediamanager
-DISTVERSION=	0.1.2
+DISTVERSION=	0.1.2-4
+DISTVERSIONSUFFIX=	-g309e74e
 CATEGORIES=	deskutils
 
 MAINTAINER=	jwb@FreeBSD.org
@@ -13,7 +14,7 @@ BUILD_DEPENDS=	libxtend>=0.1.8:devel/libxtend
 LIB_DEPENDS=	libxtend.so:devel/libxtend
 RUN_DEPENDS=	npmount>0:sysutils/npmount \
 		devd-mount>0:sysutils/devd-mount \
-		auto-admin>=0.8.0:sysutils/auto-admin \
+		auto-admin>=0.9.0:sysutils/auto-admin \
 		rxvt-unicode>0:x11/rxvt-unicode
 
 USES=		gl qmake qt:6
