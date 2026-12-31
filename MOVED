@@ -6175,3 +6175,4 @@ x11/qimageblitz||2026-12-31|Has expired: Depends on unsupported Qt5, no consumer
 chinese/wordpress-zh_CN|www/wordpress|2026-12-31|Has expired: Localized tarballs are re-rolled upstream in place; use www/wordpress and let it download language packs
 security/pam_ssh_agent_auth||2026-12-31|Has expired: Abandonware. Consider security/pam_rssh or securit/pam_ssh_agent instead
 mail/phpmailer||2026-12-31|Has expired: Unsupported upstream even for security fixes, use phpmailer6 or 7
+devel/py-setuptools_scm7|devel/py-setuptools-scm8|2026-12-31|Has expired: Outdated, no more consumers.  Use devel/setuptools_scm8 instead
