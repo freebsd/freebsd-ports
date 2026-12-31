@@ -18,8 +18,9 @@ LIB_DEPENDS=	liblilv-0.so:audio/lilv \
 		libsratom-0.so:audio/sratom \
 		libxcb-xrm.so:x11/xcb-util-xrm
 
-USES=		meson compiler:c++11-lib pkgconfig localbase
+USES=		meson compiler:c++11-lib gl pkgconfig localbase
 USE_CXXSTD=	c++11
+USE_GL=		glu
 
 GIT_URL=	https://git.open-music-kontrollers.ch/~hp/synthpod
 GIT_TAGNAME=	8217951d21f53546c7ef7d28ed4143ae43f26d02
