@@ -1,0 +1,3 @@
+The Thunar Disk Usage Plugin adds a page to the file properties dialog
+of folders. This new page visualizes the disk space which is occupied by
+this folder and allows analysing the size of subfolders in a simple way.
