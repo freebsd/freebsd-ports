@@ -1,6 +1,6 @@
 PORTNAME=	libapreq2
 PORTVERSION=	2.17
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	www perl5 devel
 MASTER_SITES=	APACHE_HTTPD/libapreq
 DISTFILE=	libapreq2-${PORTVERSION}
@@ -11,6 +11,9 @@ COMMENT=	Perl binding for the Generic Apache2 Request Library
 WWW=		https://metacpan.org/dist/libapreq2
 
 LICENSE=	Apache-2.0
+
+DEPRECATED=	Depends on expired www/libapreq2
+EXPIRATION_DATE=2027-02-01
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--with-apache2-apxs=${APXS} \
