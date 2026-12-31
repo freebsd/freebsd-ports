@@ -1,3 +1,66 @@
+  <vuln vid="05c3d3db-053f-11f2-abde-8447094a420f">
+    <topic>WeeChat -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>weechat</name>
+	<range><lt>4.10.7</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>SO-AND-SO reports:</p>
+	<blockquote cite="https://github.com/weechat/weechat/releases/tag/v4.10.7">
+	  <ul>
+	    <li>core: check allowed commands in commands executed by the input callback of buffers when text is received from a relay client (option relay.network.commands)</li>
+	    <li>core: fix use after free and memory leak when a group of merged buffers is merged into another buffer</li>
+	    <li>core: fix out-of-bounds write when a merged buffer is changed to a buffer with free content</li>
+	    <li>core: fix out-of-bounds read in bar item "buffer_nicklist" when the color of a nick or group is an option that is not a color</li>
+	    <li>core: fix out-of-bounds read in bars when bar item content contains bar item markers</li>
+	    <li>core: fix read of lines longer than 16 KB in configuration files</li>
+	    <li>core: fix double evaluation of the value of a sub-expression between parentheses followed by text in conditions</li>
+	    <li>core: hash string keys in hashtables with SipHash-2-4 using a random key, instead of a variant of djb2</li>
+	    <li>core: fix high CPU usage when many hooks are created and removed in a callback</li>
+	    <li>exec: execute text sent to an exec buffer with command /exec, so that a relay client can not execute it if the command is not allowed by option relay.network.commands</li>
+	    <li>guile: fix crash when the conversion of a string fails in a callback</li>
+	    <li>irc: stop TLS handshake when the certificate does not match server option tls_fingerprint, even if tls_verify is off</li>
+	    <li>irc: limit the number of open batches to 1000 per server</li>
+	    <li>irc: fix high CPU usage when many batches are pending</li>
+	    <li>irc: fix high CPU usage when the server restarts a SCRAM SASL authentication many times</li>
+	    <li>logger: check directory levels of log file after conversion to lower case (option logger.file.name_lower_case), which could turn invalid UTF-8 in buffer local variables into "." or "/"</li>
+	    <li>logger: replace directory separators in buffer local variables by "_" when option logger.file.replacement_char contains a directory separator</li>
+	    <li>logger: fix path traversal in log file name when a directory level of the mask is ".", ".." or empty after expansion of buffer local variables</li>
+	    <li>php: fix crash when a hashtable with a NULL value is converted to a PHP array</li>
+	    <li>relay/weechat: refuse infos executing source code like "python_eval" received from a client, which were not restricted by option relay.network.commands (GHSA-qf4g-vq89-7wp3)</li>
+	    <li>relay/api: always send commands of keys received from a remote to the remote, even when commands are executed locally with /remote togglecmd</li>
+	    <li>relay/api: fix execution of code by a remote with buffer local variable "completion_default_template" (GHSA-6wcr-q9w8-2gf4)</li>
+	    <li>relay/api: ignore lines received from a remote after a gap in a buffer with free content</li>
+	    <li>relay/api: limit the number of requests in a JSON array to 100</li>
+	    <li>relay: fix high CPU usage with headers "Accept-Encoding" or "Sec-WebSocket-Extensions" repeated in an HTTP request</li>
+	    <li>relay: fix memory leak in websocket handshake with header "Sec-WebSocket-Protocol"</li>
+	    <li>relay: fix memory leak when parsing parameters in path of HTTP requests</li>
+	    <li>relay: ignore messages received from a client after its disconnection</li>
+	    <li>relay: refuse a pointer not found in the lists of hdata in command "hdata" of "weechat" protocol, to prevent read of invalid memory</li>
+	    <li>relay: fix high CPU usage when a client or a remote sends a big websocket frame in many small chunks</li>
+	    <li>relay: fix high CPU usage when a client sends a long partial message in many small chunks or an HTTP request with many lines</li>
+	    <li>relay/irc: refuse command options like -server received from a client, which could send messages to another server</li>
+	    <li>relay/irc: fix execution of commands by a client with a crafted channel name in message PRIVMSG (GHSA-2qhq-2h4f-9h8f)</li>
+	    <li>relay/irc: close the connection on a wrong password in command "PASS"</li>
+	    <li>relay/irc: refuse a server mask instead of a server name in command "PASS" received from a client</li>
+	    <li>script: reject script names containing a comma, a space or a control char, or starting with "-" in the scripts repository file</li>
+	    <li>xfer: fix use after free and high CPU usage when DCC ACCEPT is received twice for a resumed file</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/weechat/weechat/releases/tag/v4.10.7</url>
+    </references>
+    <dates>
+      <discovery>2026-12-31</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="0e927322-0519-11f2-a219-98b78501ef2a">
     <topic>xrdp -- multiple vulnerabilities</topic>
     <affects>
