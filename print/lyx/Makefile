@@ -16,32 +16,20 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libmythes-1.2.so:textproc/mythes
 
-FLAVORS=	qt6 qt5
-FLAVOR?=	${FLAVORS:[1]}
-qt5_PKGNAMESUFFIX=	-qt5
-
-.if ${FLAVOR} == qt5
-DEPRECATED=		Depends on unsupported Qt 5
-EXPIRATION_DATE=	2026-12-31
-.endif
-
-CONFLICTS_INSTALL=	lyx lyx-qt5
+CONFLICTS_INSTALL=	lyx
 
 MAJOR_VERSION=	2.5
 
 USES=		autoreconf compiler:c++11-lang desktop-file-utils gmake iconv \
-		pkgconfig perl5 python:build qt:${FLAVOR:S/qt//} shebangfix \
+		pkgconfig perl5 python:build qt:6 shebangfix \
 		tar:xz xorg
-_USE_QT_qt5=	core concurrent gui svg widgets x11extras buildtools:build \
-		qmake:build
-_USE_QT_qt6=	base svg
-USE_QT=		${_USE_QT_${FLAVOR}}
+USE_QT=		base svg
 USE_XORG=	xcb
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
-CONFIGURE_ARGS=	--${FLAVOR:S/qt5/disable/:S/qt6/enable/}-qt6 \
+CONFIGURE_ARGS=	--enable-qt6 \
 		--without-included-mythes \
-		--with-qt-dir=${LOCALBASE}/lib/${FLAVOR} \
+		--with-qt-dir=${LOCALBASE}/lib/qt6 \
 		${ICONV_CONFIGURE_ARG} \
 		--with-extra-prefix=${LOCALBASE}
 EXTRACT_AFTER_ARGS=	--no-same-owner --no-same-permissions	\
