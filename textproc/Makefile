@@ -369,7 +369,6 @@
     SUBDIR += kf6-syntax-highlighting
     SUBDIR += kibana8
     SUBDIR += kibana91
-    SUBDIR += kibana93
     SUBDIR += kibana94
     SUBDIR += kibana95
     SUBDIR += kibana96

@@ -6109,3 +6109,4 @@ devel/electron41||2026-12-31|Has expired: EOLed upstream, switch to newer versio
 www/p5-Amon2||2026-12-31|Has expired: Depends on expired www/p5-HTTP-Session2
 textproc/py-grep-ast||2026-12-31|Has expired: Depends on expired devel/py-tree-sitter-languages
 textproc/kibana92||2026-12-31|Has expired: Support for 9.2.x has ended 05 May 2026 - use kibana94 or kibana95 instead
+textproc/kibana93||2026-12-31|Has expired: Support for 9.3.x has ended 04 Aug 2026 - use kibana94 or kibana95 instead
