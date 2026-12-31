@@ -1,5 +1,5 @@
 PORTNAME=	jd-gui-duo
-DISTVERSION=	2.0.119
+DISTVERSION=	2.0.120
 CATEGORIES=	java devel
 MASTER_SITES=	https://github.com/nbauma109/${PORTNAME}/releases/download/${DISTVERSION}/ \
 		https://raw.githubusercontent.com/nbauma109/${PORTNAME}/refs/tags/${DISTVERSION}/src/launch4j/resources/images/:ico
@@ -15,11 +15,11 @@ WWW=		https://github.com/nbauma109/jd-gui-duo/
 
 LICENSE=	GPLv3
 
-USES=		desktop-file-utils java tar:xz
+USES=		desktop-file-utils java zip
 JAVA_VERSION=	25+
 
-EXTRACT_AFTER_ARGS=	--exclude jre \
-			--no-same-owner --no-same-permissions
+EXTRACT_AFTER_ARGS=	-qo \
+			-x 'jre*'
 
 NO_ARCH=	yes
 NO_BUILD=	yes

@@ -1,6 +1,6 @@
---- jd-gui-duo.sh.orig	2026-11-24 05:14:09 UTC
+--- jd-gui-duo.sh.orig	2026-12-30 03:42:06 UTC
 +++ jd-gui-duo.sh
-@@ -1,9 +1,11 @@
+@@ -1,10 +1,12 @@
 -#!/bin/bash
 -DIR="$(dirname "$0")"
 -exec "$DIR/jre/bin/java" -ea \
@@ -9,6 +9,7 @@
 +  JAVA_HOME="%%JAVA_HOME%%"
 +fi
 +exec "${JAVA_HOME}/bin/java" -ea \
+   -Djava.net.useSystemProxies=true \
    --add-opens java.base/java.net=ALL-UNNAMED \
    --add-opens java.desktop/javax.swing.plaf.basic=ALL-UNNAMED \
    --add-opens java.desktop/javax.swing.text=ALL-UNNAMED \
