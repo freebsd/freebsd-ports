@@ -92,7 +92,6 @@
     SUBDIR += lazarus
     SUBDIR += lazarus-devel
     SUBDIR += lazarus-gtk3-devel
-    SUBDIR += lazarus-qt5
     SUBDIR += lazarus-qt6
     SUBDIR += lazarus-qt6-devel
     SUBDIR += le

@@ -6195,3 +6195,4 @@ textproc/kibana91||2026-12-31|Has expired: Support for 9.1.x has ended 03 Feb 20
 textproc/py-pytkdocs|textproc/py-griffe|2026-12-31|Has expired: Upstream repo archived on 20th October 2026. Please use textproc/py-griffe instead
 www/py-django-pglocks|databases/py-django-pgware|2026-12-31|Has expired: Deprecated by upstream, the package functionality now lives in django-pgware. Please use databases/py-django-pgware instead
 x11/kf5-frameworks||2026-12-31|Removed, metaport for expired kf5 ports
+editors/lazarus-qt5||2026-12-31|Has expired: Depends on unsupported Qt5, no consumers left
