@@ -1,6 +1,6 @@
 PORTNAME=	vinagre
 PORTVERSION=	3.22.0
-PORTREVISION=	12
+PORTREVISION=	13
 CATEGORIES=	net gnome
 MASTER_SITES=	GNOME
 DIST_SUBDIR=	gnome3
@@ -11,6 +11,9 @@ WWW=		https://www.gnome.org/projects/vinagre/
 
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/COPYING
+
+DEPRECATED=	Depends on expired net/freerdp
+EXPIRATION_DATE=2027-02-01
 
 BUILD_DEPENDS=	appstream-glib>=0:devel/appstream-glib \
 		itstool:textproc/itstool \
