@@ -6156,3 +6156,4 @@ mail/textmail||2026-12-31|Has expired: Depends on expired and vulnerable textpro
 textproc/antiword||2026-12-31|Has expired: Abandoned upstream since 2005, unfixed CVE-2026-111677 and CVE-2026-111678
 graphics/ampasACES-container||2026-12-31|Has expired: Ancient software, archived upstream, does not build with CMake 4
 textproc/fcitx-qt5||2026-12-31|Has expired: Archived upstream because fcitx has been superceded by fcitx5-qt{5,6}
+www/mod_http2||2026-12-31|Has expired: Standalone mod_http2 project has been archived, use the module shipped with www/apache24
