@@ -996,7 +996,7 @@ license()
 # improve the end user experience.
 depends_blacklist()
 {
-	local dep rc instead
+	local dep rc instead ok use
 
 	rc=0
 
@@ -1017,6 +1017,13 @@ depends_blacklist()
 				;;
 			lang/go)
 				instead="USES=go"
+				for use in $(make -C "${CURDIR}" -V USES); do
+					case ${use} in
+					go:*cmd*)
+						instead=
+						;;
+					esac
+				done
 				;;
 			lang/mono)
 				instead="USES=mono"

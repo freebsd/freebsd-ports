@@ -15,6 +15,10 @@
 #		do-install, do-test, etc.).
 # run		Adds the Go compiler to RUN_DEPENDS. Rarely needed; Go-based
 #		applications are compiled and only need Go at build time.
+#		Mutually exclusive with cmd.
+# cmd		Adds a dependency on lang/go which provides a `go` command.
+#		Only available when the selected version matches the default.
+#		Mutually exclusive with run.
 #
 # Note about Go version specifiers (i.e. USES=go:1.20+):
 #   Try to use a range (USES=go:1.20+) rather than a single-version pin
@@ -106,8 +110,8 @@ _INCLUDE_USES_GO_MK=	yes
 GO_VALID_VERSIONS=	1.26 1.27
 
 # Check arguments sanity
-.  if !empty(go_ARGS:N[1-9].[0-9][0-9]+:N[1-9].[0-9][0-9]:Nmodules:Nno_targets:Nrun)
-IGNORE=	USES=go has invalid arguments: ${go_ARGS:N[1-9].[0-9][0-9]+:N[1-9].[0-9][0-9]:Nmodules:Nno_targets:Nrun}
+.  if !empty(go_ARGS:N[1-9].[0-9][0-9]+:N[1-9].[0-9][0-9]:Nmodules:Nno_targets:Nrun:Ncmd)
+IGNORE=	USES=go has invalid arguments: ${go_ARGS:N[1-9].[0-9][0-9]+:N[1-9].[0-9][0-9]:Nmodules:Nno_targets:Nrun:Ncmd}
 .  endif
 
 # Parse Go version
@@ -121,7 +125,7 @@ GO_VERSION:=	${version}
 .      endif
 .    endfor
 .  else
-GO_VERSION:=	${go_ARGS:Nmodules:Nno_targets:Nrun:C/^$/${GO_DEFAULT}/}
+GO_VERSION:=	${go_ARGS:Nmodules:Nno_targets:Nrun:Ncmd:C/^$/${GO_DEFAULT}/}
 .    if empty(GO_VALID_VERSIONS:M${GO_VERSION})
 IGNORE?= USES=go has invalid version number: ${GO_VERSION}
 .    endif
@@ -245,9 +249,20 @@ GO_ENV+=	GOPATH="${GO_GOPATH}" \
 
 BUILD_DEPENDS+=	${GO_CMD}:${GO_PORT}
 BINARY_ALIAS+=	go=go${GO_SUFFIX} gofmt=gofmt${GO_SUFFIX}
-.  if ${go_ARGS:Mrun}
+.  if !empty(go_ARGS:Mrun)
+.    if !empty(go_ARGS:Mcmd)
+BROKEN?= USES=go:cmd and USES=go:run are mutually exclusive
+.    else
 RUN_DEPENDS+=	${GO_CMD}:${GO_PORT}
+.    endif
+.  elif !empty(go_ARGS:Mcmd)
+.    if ${GO_VERSION} != ${GO_DEFAULT}
+BROKEN?= USES=go:cmd but pinned to non-default Go version ${GO_VERSION}
+.    else
+RUN_DEPENDS+=	go:lang/go
+.    endif
 .  endif
+
 
 _USES_POST+=	go
 .endif # !defined(_INCLUDE_USES_GO_MK)
