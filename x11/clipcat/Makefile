@@ -15,7 +15,7 @@ BROKEN_i386=	ld: error: undefined symbol: __atomic_load
 
 BUILD_DEPENDS=	protoc:devel/protobuf
 
-USES=		cargo localbase:ldflags llvm:min=13,build python:build xorg
+USES=		cargo localbase:ldflags llvm:min=14,build python:build xorg
 USE_XORG=	xcb
 
 USE_GITHUB=	yes
