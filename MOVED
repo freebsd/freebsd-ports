@@ -6172,3 +6172,4 @@ emulators/virtualbox-ose-kmod-71|emulators/virtualbox-ose-kmod-72|2026-12-31|Has
 french/wordpress|www/wordpress|2026-12-31|Has expired: Localized tarballs are re-rolled upstream in place; use www/wordpress and let it download language packs
 emulators/virtualbox-ose-additions-71|emulators/virtualbox-ose-additions-72|2026-12-31|Has expired: Upstream EOL reaches on 2026-04-21, use emulators/virtualbox-ose-additions-72 instead
 x11/qimageblitz||2026-12-31|Has expired: Depends on unsupported Qt5, no consumers left
+chinese/wordpress-zh_CN|www/wordpress|2026-12-31|Has expired: Localized tarballs are re-rolled upstream in place; use www/wordpress and let it download language packs

@@ -140,6 +140,5 @@
     SUBDIR += ttfm
     SUBDIR += ve
     SUBDIR += wenju
-    SUBDIR += wordpress-zh_CN
 
 .include <bsd.port.subdir.mk>
