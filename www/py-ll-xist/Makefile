@@ -1,5 +1,5 @@
 PORTNAME=	ll-xist
-DISTVERSION=	5.95.2
+DISTVERSION=	5.85
 CATEGORIES=	www python
 MASTER_SITES=	http://python-downloads.livinglogic.de/download/xist/ \
 		PYPI
@@ -23,7 +23,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cssutils>=2.6.0,1:www/py-cssutils@${PY_FLAVO
 #		${PYTHON_PKGNAMEPREFIX}filelock>0:sysutils/py-filelock@${PY_FLAVOR} \
 #		${PYTHON_PKGNAMEPREFIX}psycopg>0:databases/py-psycopg@${PY_FLAVOR}
 
-USES=		python:3.14+
+USES=		python
 USE_PYTHON=	autoplist cython pep517
 #USE_PYTHON+=	pytest
 
@@ -31,6 +31,10 @@ USE_PYTHON=	autoplist cython pep517
 #GH_ACCOUNT=	LivingLogic
 #GH_PROJECT=	LivingLogic.Python.xist
 #GH_TAGNAME=	rel-5-85
+
+# remove when logic providing both 5.85 and latest is added
+# 5.86 and later use t-strings available only in Python 3.14+
+PORTSCOUT=	limit:5\.85
 
 #post-patch:
 #	${REINPLACE_CMD} -e 's/pytest-reporter-html1//' ${WRKSRC}/pytest.ini

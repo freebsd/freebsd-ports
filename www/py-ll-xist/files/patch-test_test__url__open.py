@@ -1,5 +1,5 @@
---- test/test_url_open.py	2026-12-22
-+++ /dev/null	2026-12-22
+--- test/test_url_open.py	2026-05-20 16:02:56 UTC
++++ /dev/null
 @@ -1,590 +0,0 @@
 -#!/usr/bin/env python
 -# -*- coding: utf-8 -*-
@@ -20,7 +20,7 @@
 -import pytest
 -
 -# This must point to an ssh account (in the form ``user@hostname``)
--# that has a directory ``LivingLogic/Python.xist``.
+-# that has a directory ``LivingLogic.Python.xist``.
 -remote_user = os.environ["LL_SSH_TEST_CONNECT"]
 -
 -@pytest.mark.net
@@ -40,8 +40,8 @@
 -
 -	check(__file__.rstrip("c"))
 -	check(url.URL(__file__.rstrip("c")))
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/")
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/")
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/")
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/")
 -
 -
 -@pytest.mark.net
@@ -60,8 +60,8 @@
 -			assert not u2.exists()
 -
 -	check(__file__.rstrip("c"))
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/setup.py")
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/setup.py")
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/setup.py")
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/setup.py")
 -
 -
 -@pytest.mark.net
@@ -79,8 +79,8 @@
 -			assert not u2.exists()
 -
 -	check(__file__.rstrip("c"))
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/setup.py")
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/setup.py")
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/setup.py")
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/setup.py")
 -
 -
 -@pytest.mark.net
@@ -100,8 +100,8 @@
 -				u.remove()
 -
 -	check("~/foo_chmod")
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/foo")
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/foo")
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/foo")
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/foo")
 -
 -
 -@pytest.mark.net
@@ -150,9 +150,9 @@
 -			u = url.URL(u)
 -			assert len(u.open("rb").read()) == u.open("rb").size() == u.size() == 1479
 -
--	check("~/checkouts/LivingLogic/Python.xist/docs/_static/favicon.png")
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/docs/_static/favicon.png")
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/docs/_static/favicon.png")
+-	check("~/checkouts/LivingLogic.Python.xist/docs/_static/favicon.png")
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/docs/_static/favicon.png")
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/docs/_static/favicon.png")
 -	check("https://python.livinglogic.de/_static/favicon.png")
 -
 -
@@ -163,9 +163,9 @@
 -			u = url.URL(u)
 -			assert u.imagesize() == (32, 32)
 -
--	check("~/checkouts/LivingLogic/Python.xist/docs/_static/favicon.png")
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/docs/_static/favicon.png")
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/docs/_static/favicon.png")
+-	check("~/checkouts/LivingLogic.Python.xist/docs/_static/favicon.png")
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/docs/_static/favicon.png")
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/docs/_static/favicon.png")
 -	check("https://python.livinglogic.de/_static/favicon.png")
 -
 -
@@ -177,8 +177,8 @@
 -			assert u.mimetype() == u.open().mimetype() == mt
 -
 -	check(__file__.rstrip("c"), "text/x-python")
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/setup.py", "text/x-python")
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/setup.py", "text/x-python")
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/setup.py", "text/x-python")
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/setup.py", "text/x-python")
 -	check("https://python.livinglogic.de/", "text/html")
 -
 -
@@ -210,8 +210,8 @@
 -			assert r.read().startswith(firstline)
 -
 -	check(__file__.rstrip("c"), b"#!/usr/bin/env python\n")
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/setup.py", b"#! /usr/bin/env python\n")
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/setup.py", b"#! /usr/bin/env python\n")
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/setup.py", b"#! /usr/bin/env python\n")
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/setup.py", b"#! /usr/bin/env python\n")
 -	check("https://python.livinglogic.de/_static/css/theme.css", b'/* sphinx_ll_theme version 0.1 | MIT license */\n')
 -
 -
@@ -225,8 +225,8 @@
 -			list(r)
 -
 -	check(__file__.rstrip("c"), b"#!/usr/bin/env python\n")
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/setup.py", b"#! /usr/bin/env python\n")
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/setup.py", b"#! /usr/bin/env python\n")
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/setup.py", b"#! /usr/bin/env python\n")
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/setup.py", b"#! /usr/bin/env python\n")
 -	check("https://python.livinglogic.de/_static/css/theme.css", b'/* sphinx_ll_theme version 0.1 | MIT license */\n')
 -
 -
@@ -243,8 +243,8 @@
 -				u.withoutfile().rmdir()
 -
 -	check("gurk/hurz.txt")
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/gurk/hurz.txt")
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/gurk/hurz.txt")
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/gurk/hurz.txt")
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/gurk/hurz.txt")
 -
 -
 -@pytest.mark.net
@@ -267,9 +267,9 @@
 -			assert r.tell() == 1479
 -			assert r.read() == b""
 -
--	check("~/checkouts/LivingLogic/Python.xist/docs/_static/favicon.png")
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/docs/_static/favicon.png")
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/docs/_static/favicon.png")
+-	check("~/checkouts/LivingLogic.Python.xist/docs/_static/favicon.png")
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/docs/_static/favicon.png")
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/docs/_static/favicon.png")
 -
 -
 -@pytest.mark.net
@@ -288,8 +288,8 @@
 -				u.remove()
 -
 -	check(__file__)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/")
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/")
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/")
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/")
 -
 -
 -@pytest.mark.net
@@ -304,8 +304,8 @@
 -
 -	check(__file__, "walter")
 -	check("/", "root")
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/README.rst", remote_user_name)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/README.rst", remote_user_name)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/README.rst", remote_user_name)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/README.rst", remote_user_name)
 -
 -
 -@pytest.mark.net
@@ -318,8 +318,8 @@
 -			assert stat.st_mode & 0o600 == 0o600
 -
 -	check(url.File(__file__)/"../README.rst")
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/README.rst")
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/README.rst")
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/README.rst")
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/README.rst")
 -
 -
 -@pytest.mark.net
@@ -334,8 +334,8 @@
 -
 -	check(__file__, "users", "staff", "walter")
 -	check("/", "root", "admin", "wheel")
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/README.rst", remote_user_name)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/README.rst", remote_user_name)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/README.rst", remote_user_name)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/README.rst", remote_user_name)
 -
 -
 -@pytest.mark.net
@@ -345,8 +345,8 @@
 -			assert url.URL(u).cdate() >= datetime.datetime(*args)
 -
 -	check(__file__.rstrip("c"), 2006, 10, 24)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/README.rst", 2006, 6, 29)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/README.rst", 2006, 6, 29)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/README.rst", 2006, 6, 29)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/README.rst", 2006, 6, 29)
 -
 -
 -@pytest.mark.net
@@ -357,8 +357,8 @@
 -			assert u.mdate() == u.open().mdate() >= datetime.datetime(*args)
 -
 -	check(__file__.rstrip("c"), 2006, 10, 24)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/README.rst", 2006, 6, 29)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/README.rst", 2006, 6, 29)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/README.rst", 2006, 6, 29)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/README.rst", 2006, 6, 29)
 -	check("https://python.livinglogic.de/XIST.html", 2006, 10, 3)
 -
 -
@@ -369,8 +369,8 @@
 -			assert url.URL(u).adate() >= datetime.datetime(*args)
 -
 -	check(__file__.rstrip("c"), 2006, 10, 24)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/README.rst", 2006, 6, 29)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/README.rst", 2006, 6, 29)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/README.rst", 2006, 6, 29)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/README.rst", 2006, 6, 29)
 -
 -
 -@pytest.mark.net
@@ -383,10 +383,10 @@
 -	check(__file__, True)
 -	check(__file__ + "no", False)
 -	check("/", True)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/README.rst", True)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/README.rst", True)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/DONTREADME.rst", False)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/DONTREADME.rst", False)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/README.rst", True)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/README.rst", True)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/DONTREADME.rst", False)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/DONTREADME.rst", False)
 -
 -
 -@pytest.mark.net
@@ -399,10 +399,10 @@
 -	check(__file__, True)
 -	check(__file__ + "no", False)
 -	check("/", False)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/README.rst", True)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/README.rst", True)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/", False)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/", False)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/README.rst", True)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/README.rst", True)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/", False)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/", False)
 -
 -
 -@pytest.mark.net
@@ -415,10 +415,10 @@
 -	check(__file__, False)
 -	check(__file__ + "no", False)
 -	check("/", True)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/README.rst", False)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/README.rst", False)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/", True)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/", True)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/README.rst", False)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/README.rst", False)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/", True)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/", True)
 -	check(f"ssh://{remote_user}/~/checkouts/", True)
 -	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/", True)
 -
@@ -432,10 +432,10 @@
 -
 -	check(__file__, False)
 -	check("/", False)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/README.rst", False)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/README.rst", False)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/", False)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/", False)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/README.rst", False)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/README.rst", False)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/", False)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/", False)
 -
 -
 -@pytest.mark.net
@@ -447,10 +447,10 @@
 -
 -	check(__file__, False)
 -	check("/", True)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/README.rst", False)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/README.rst", False)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/", False)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/", False)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/README.rst", False)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/README.rst", False)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/", False)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/", False)
 -	check(f"ssh://{remote_user}/~livpython", False)
 -	check(f"ssh-nocheck://{remote_user}:22/~livpython", False)
 -
@@ -464,10 +464,10 @@
 -
 -	check(__file__, os.F_OK, True)
 -	check(__file__ + "no", os.F_OK, False)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/README.rst", os.F_OK, True)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/README.rst", os.F_OK, True)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/DONTREADME.rst", os.F_OK, False)
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/DONTREADME.rst", os.F_OK, False)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/README.rst", os.F_OK, True)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/README.rst", os.F_OK, True)
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/DONTREADME.rst", os.F_OK, False)
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/DONTREADME.rst", os.F_OK, False)
 -
 -
 -@pytest.mark.net
@@ -480,8 +480,8 @@
 -				assert realheaders[k] == v
 -
 -	check(url.File(__file__)/"../README.rst", {"Content-type": "text/x-rst"})
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/README.rst", {"Content-Type": "text/x-rst"})
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/README.rst", {"Content-Type": "text/x-rst"})
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/README.rst", {"Content-Type": "text/x-rst"})
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/README.rst", {"Content-Type": "text/x-rst"})
 -	check("https://python.livinglogic.de/XIST.html", {"Content-type": "text/html"})
 -
 -
@@ -509,8 +509,8 @@
 -				u.rmdir()
 -
 -	check(__file__)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/")
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/")
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/")
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/")
 -
 -
 -@pytest.mark.net
@@ -527,8 +527,8 @@
 -				(u/"../").rmdir()
 -
 -	check(__file__)
--	check(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/")
--	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/")
+-	check(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/")
+-	check(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/")
 -
 -
 -@pytest.mark.net
@@ -547,10 +547,10 @@
 -
 -	check(os.path.basename(__file__), os.path.dirname(__file__), True)
 -	check("lib/", "/usr/", False)
--	check("README.rst", f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/", True)
--	check("README.rst", f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/", True)
--	check("Python.xist/", f"ssh://{remote_user}/~/checkouts/LivingLogic/", False)
--	check("Python.xist/", f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/", False)
+-	check("README.rst", f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/", True)
+-	check("README.rst", f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/", True)
+-	check("LivingLogic.Python.xist/", f"ssh://{remote_user}/~/checkouts/", False)
+-	check("LivingLogic.Python.xist/", f"ssh-nocheck://{remote_user}:22/~/checkouts/", False)
 -	check("lib/", "/usr/", False, "lib")
 -	check("lib/", "/usr/", False, None, "nolib")
 -
@@ -570,23 +570,23 @@
 -				assert any(u==wu for wu in pu.walkdirs(include=include, exclude=exclude))
 -
 -	check(os.path.basename(__file__), os.path.dirname(__file__), True)
--	check("src/ll/xist/", url.Dir("~/checkouts/LivingLogic/Python.xist/"), False)
--	check("ll/xist/ns/html.py", f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/src/", True)
--	check("ll/xist/ns/html.py", f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/src/", True)
--	check("ll/xist/ns/", f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/src/", False)
--	check("ll/xist/ns/", f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/src/", False)
+-	check("src/ll/xist/", url.Dir("~/checkouts/LivingLogic.Python.xist/"), False)
+-	check("ll/xist/ns/html.py", f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/src/", True)
+-	check("ll/xist/ns/html.py", f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/src/", True)
+-	check("ll/xist/ns/", f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/src/", False)
+-	check("ll/xist/ns/", f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/src/", False)
 -
 -
 -@pytest.mark.net
 -def test_ssh_params():
 -	with url.Context():
--		u1 = url.URL(f"ssh://{remote_user}/~/checkouts/LivingLogic/Python.xist/")
+-		u1 = url.URL(f"ssh://{remote_user}/~/checkouts/LivingLogic.Python.xist/")
 -		assert u1.isdir(python="/home/walter/.local/bin/python3") is True
 -		assert u1.isdir(nice=20) is True
 -		assert u1.isdir(check=False) is True
 -		assert u1.isdir(check=True) is True
 -
--		u2 = url.URL(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic/Python.xist/")
+-		u2 = url.URL(f"ssh-nocheck://{remote_user}:22/~/checkouts/LivingLogic.Python.xist/")
 -		assert u2.isdir(python="/home/walter/.local/bin/python3") is True
 -		assert u2.isdir(nice=20) is True
 -		assert u2.isdir(check=False) is True
