@@ -134,7 +134,6 @@
     SUBDIR += bhyvemgr
     SUBDIR += bhyvemgrd
     SUBDIR += bin
-    SUBDIR += biosfont
     SUBDIR += bkpupsd
     SUBDIR += bksh
     SUBDIR += bkt
