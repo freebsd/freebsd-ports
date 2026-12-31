@@ -10,7 +10,6 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libepoll-shim.so:devel/libepoll-shim \
-		libinotify.so:devel/libinotify \
 		libudev.so:devel/libudev-devd \
 		libwayland-client.so:graphics/wayland \
 		libyaml.so:textproc/libyaml \
@@ -34,6 +33,15 @@ post-patch:
 	@${REINPLACE_CMD} 's,/usr/local,${PREFIX},' \
 		${WRKSRC}/src/cfg/file.c \
 		${WRKSRC}/tst/tst-cfg.c
+.if exists(/usr/include/sys/inotify.h)
+# Silence warning about no longer used dependency
+	@${REINPLACE_CMD} 's/ libinotify//' \
+		${WRKSRC}/config.mk
+.else
+# XXX Drop after FreeBSD 14.4 EOL around 2026-12-31
+# https://cgit.freebsd.org/src/commit/?id=3965de642c29
+LIB_DEPENDS+=	libinotify.so:devel/libinotify
+.endif
 
 post-install:
 # Let @sample handle default files under etc/
