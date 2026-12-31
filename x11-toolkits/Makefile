@@ -212,7 +212,6 @@
     SUBDIR += qt5-uiplugin
     SUBDIR += qt5-virtualkeyboard
     SUBDIR += qt5-widgets
-    SUBDIR += qt5pas
     SUBDIR += qt6-canvaspainter
     SUBDIR += qt6-charts
     SUBDIR += qt6-datavis3d

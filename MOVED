@@ -6196,3 +6196,4 @@ textproc/py-pytkdocs|textproc/py-griffe|2026-12-31|Has expired: Upstream repo ar
 www/py-django-pglocks|databases/py-django-pgware|2026-12-31|Has expired: Deprecated by upstream, the package functionality now lives in django-pgware. Please use databases/py-django-pgware instead
 x11/kf5-frameworks||2026-12-31|Removed, metaport for expired kf5 ports
 editors/lazarus-qt5||2026-12-31|Has expired: Depends on unsupported Qt5, no consumers left
+x11-toolkits/qt5pas||2026-12-31|Has expired: Depends on unsupported Qt5, no consumers left
