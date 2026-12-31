@@ -6123,3 +6123,4 @@ japanese/wordpress|www/wordpress|2026-12-31|Has expired: Localized tarballs are 
 www/phpvirtualbox|www/phpvirtualbox-72|2026-12-31|Has expired: Upstream EOL reaches on 2024-01-31, use www/phpvirtualbox-72 instead
 www/phpvirtualbox-70|www/phpvirtualbox-72|2026-12-31|Has expired: Upstream EOL reaches on 2025-04-15, use www/phpvirtualbox-72 instead
 net/pear-Net_Growl||2026-12-31|Has expired: Upstream project is abandoned and its repository is archived
+comms/dcf77pi||2026-12-31|Has expired: No development for years, consider using misc/radio_datetime_analyzer instead
