@@ -6174,3 +6174,4 @@ emulators/virtualbox-ose-additions-71|emulators/virtualbox-ose-additions-72|2026
 x11/qimageblitz||2026-12-31|Has expired: Depends on unsupported Qt5, no consumers left
 chinese/wordpress-zh_CN|www/wordpress|2026-12-31|Has expired: Localized tarballs are re-rolled upstream in place; use www/wordpress and let it download language packs
 security/pam_ssh_agent_auth||2026-12-31|Has expired: Abandonware. Consider security/pam_rssh or securit/pam_ssh_agent instead
+mail/phpmailer||2026-12-31|Has expired: Unsupported upstream even for security fixes, use phpmailer6 or 7

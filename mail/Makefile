@@ -480,7 +480,6 @@
     SUBDIR += pfqueue
     SUBDIR += php83-imap
     SUBDIR += phplist
-    SUBDIR += phpmailer
     SUBDIR += phpmailer6
     SUBDIR += phpmailer7
     SUBDIR += pine-pgp-filters
