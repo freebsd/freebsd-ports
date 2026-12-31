@@ -1,6 +1,6 @@
 PORTNAME=	webalizer
 PORTVERSION=	2.23.8
-PORTREVISION=	18
+PORTREVISION=	19
 CATEGORIES+=	www
 MASTER_SITES=	ftp://ftp.dinoex.de/pub/webalizer/ \
 		https://ftp.dinoex.de/pub/webalizer/ \
@@ -55,7 +55,7 @@ GEOIP_CONFIGURE_ON=	--enable-geoip \
 GEOIP_LIB_DEPENDS=	libmaxminddb.so:net/libmaxminddb
 GEOIP_USES=		compiler:c++11-lang
 BDB1_CFLAGS=		-DUSE_DB185
-BDB_USES=		bdb
+BDB_USES=		bdb:18
 BDB_LDFLAGS=		-L${BDB_LIB_DIR}
 BDB_CFLAGS=		-I${BDB_INCLUDE_DIR}
 WEBALIZER_CONV_USES=		iconv
