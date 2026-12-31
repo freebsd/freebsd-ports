@@ -1,6 +1,6 @@
 PORTNAME=	vlc
 DISTVERSION=	3.0.24
-PORTREVISION=	5
+PORTREVISION=	6
 PORTEPOCH=	4
 CATEGORIES=	multimedia audio net www
 MASTER_SITES=	https://get.videolan.org/${PORTNAME}/${DISTVERSION:S/a$//}/ \
@@ -87,11 +87,9 @@ OPTIONS_DEFINE_amd64=	MFX
 OPTIONS_DEFINE_i386=	MFX
 OPTIONS_DEFINE_powerpc=		ALTIVEC
 OPTIONS_DEFINE_powerpc64=	ALTIVEC
-OPTIONS_RADIO=		QTVER
-OPTIONS_RADIO_QTVER=	QT5 QT6
 
 OPTIONS_DEFAULT=ASS AVAHI CHROMECAST DAV1D DBUS DVDNAV DVDREAD FRIBIDI GNUTLS HARFBUZZ \
-		JPEG LIVEMEDIA LUA OGG OPTIMIZED_CFLAGS OPUS PNG QT QT6 SAMPLERATE \
+		JPEG LIVEMEDIA LUA OGG OPTIMIZED_CFLAGS OPUS PNG QT SAMPLERATE \
 		SKINS SPEEX STREAM TAGLIB THEORA TWOLAME UPNP V4L VAAPI VCD \
 		VDPAU VORBIS WAYLAND X11
 OPTIONS_DEFAULT_powerpc=	ALTIVEC
@@ -116,9 +114,7 @@ LIBPLACEBO_DESC=	HDR tonemapping support through libplacebo
 LIBSSH2_DESC=		SCP/SFTP support via libssh2
 MFX_DESC=		Intel MediaSDK (aka Quick Sync Video)
 OGGSPOTS_DESC=		Experimental OggSpots codec
-QT_DESC=		Qt toolkit support (requires either QT5 or QT6)
-QT5_DESC=		Qt 5 toolkit support (deprecated)
-QTVER_DESC=		Select Qt GUI engine version
+QT_DESC=		Qt toolkit support
 REALRTSP_DESC=		Real RTSP access module
 RUNROOT_DESC=		Enable running as root
 SKINS_DESC=		Build skins2 interface module (implies QT)
@@ -300,14 +296,8 @@ QT_IMPLIES=		X11
 QT_CONFIGURE_ENABLE=	qt
 QT_CONFIGURE_ENV=	QTDIR="${QT_ARCHDIR}" QMAKE="${QMAKE}" \
 			MOC="${MOC}" RCC="${RCC}" UIC="${UIC}" \
-
-QT5_IMPLIES=		QT
-QT5_USES=		qt:5
-QT5_USE=		QT=gui,core,svg,widgets,x11extras,buildtools:build
-
-QT6_IMPLIES=		QT
-QT6_USES=		qt:6
-QT6_USE=		QT=base,svg
+QT_USES=		qt:6
+QT_USE=			QT=base,svg
 
 REALRTSP_CONFIGURE_ENABLE=	realrtsp
 
@@ -397,18 +387,6 @@ ZVBI_CONFIGURE_ENABLE=	zvbi
 
 WITH_CDROM_DEVICE?=/dev/cd0
 WITH_DVD_DEVICE?=/dev/cd0
-
-.include <bsd.port.options.mk>
-
-.if ${PORT_OPTIONS:MQT}
-.  if empty(PORT_OPTIONS:MQT5) && empty(PORT_OPTIONS:MQT6)
-IGNORE=		cannot be installed: QT option requires either QT5 or QT6
-.  endif
-.  if ${PORT_OPTIONS:MQT5}
-DEPRECATED=		Depends on EOLed Qt 5
-EXPIRATION_DATE=	2026-12-31
-.  endif
-.endif
 
 pre-configure-QT6-on:
 	${REINPLACE_CMD} 's|Qt5|Qt6}|g;s|qt5|qt6|g' \
