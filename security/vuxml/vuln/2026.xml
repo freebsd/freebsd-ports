@@ -1,3 +1,57 @@
+  <vuln vid="8e2c7a41-9b63-4d15-a6f2-31c8e5b709da">
+  <topic>nostromo -- multiple vulnerabilities</topic> <affects>
+    <package>
+      <name>nostromo</name>
+      <range><lt>2.1</lt></range>
+    </package>
+  </affects> <description>
+    <body xmlns="http://www.w3.org/1999/xhtml">
+      <p>Multiple vulnerabilities have been reported in nostromo:</p>
+      <ul>
+	<li>
+	  <p>
+	    CVE-2019-16278: A directory traversal vulnerability in
+	    http_verify() and strcutl() allows remote code execution
+	    through a crafted HTTP request containing carriage
+	    return characters. Exploitation requires a non-chrooted
+	    server.
+	  </p>
+	  </li>
+	  <li>
+	  <p>
+	    CVE-2019-16279: An error in HTTP header handling can
+	    cause a memory error and denial of service through a
+	    crafted request.
+	  </p>
+	  </li>
+	  <li>
+	  <p>
+	    CVE-2022-48253: A directory traversal vulnerability in
+	    the homedirs functionality can allow remote command
+	    execution. This vulnerability requires the non-default
+	    homedirs configuration to be enabled.
+	  </p>
+	</li>
+	</ul>
+	<p>
+	These vulnerabilities are fixed upstream in versions 1.9.7
+	and 2.1, respectively.
+      </p>
+    </body>
+  </description> <references>
+  <cvename>CVE-2019-16278</cvename>
+  <cvename>CVE-2019-16279</cvename>
+    <cvename>CVE-2022-48253</cvename>
+    <url>https://nvd.nist.gov/vuln/detail/CVE-2019-16278</url>
+    <url>https://nvd.nist.gov/vuln/detail/CVE-2019-16279</url>
+    <url>https://nvd.nist.gov/vuln/detail/CVE-2022-48253</url>
+    </references>
+    <dates>
+      <discovery>2023-01-11</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+</vuln>
+
   <vuln vid="a8c95cc4-0546-11f2-9c29-d733f9120f78">
     <topic>nginx/angie auth-spnego module -- multiple vulnerabilities</topic>
     <affects>
