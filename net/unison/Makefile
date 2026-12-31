@@ -7,7 +7,7 @@ MAINTAINER=	madpilot@FreeBSD.org
 COMMENT=	User-level file synchronization tool
 WWW=		https://www.cis.upenn.edu/~bcpierce/unison/
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/src/COPYING
 
 FLAVORS=	x11 nox11
