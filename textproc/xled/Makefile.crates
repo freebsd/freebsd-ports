@@ -1,86 +1,89 @@
 CARGO_CRATES=	aho-corasick-1.1.5 \
-		android_system_properties-0.1.6 \
-		anstream-1.0.0 \
-		anstyle-1.0.14 \
-		anstyle-parse-1.0.0 \
-		anstyle-query-1.1.5 \
-		anstyle-wincon-3.0.11 \
-		autocfg-1.5.1 \
-		bitflags-2.13.2 \
-		block-buffer-0.12.1 \
+		android_system_properties-0.1.7 \
+		anstream-1.0.1 \
+		anstyle-1.0.15 \
+		anstyle-parse-1.0.1 \
+		anstyle-query-1.1.6 \
+		anstyle-wincon-3.0.12 \
+		autocfg-1.5.2 \
+		bitflags-2.13.4 \
+		block-buffer-0.12.3 \
 		bumpalo-3.20.4 \
-		cc-1.11.2 \
+		cc-1.16.0 \
 		cfg-if-1.0.5 \
 		cfg_aliases-0.2.2 \
-		chrono-0.4.45 \
-		clap-4.6.9 \
-		clap_builder-4.6.7 \
+		chrono-0.4.46 \
+		clap-4.6.10 \
+		clap_builder-4.6.10 \
 		clap_derive-4.6.9 \
 		clap_lex-1.1.2 \
-		clipboard-win-5.4.3 \
-		colorchoice-1.0.5 \
+		clipboard-win-5.5.1 \
+		colorchoice-1.0.6 \
 		const-oid-0.10.3 \
 		core-foundation-sys-0.8.7 \
-		cpufeatures-0.3.1 \
+		cpufeatures-0.3.2 \
 		crypto-common-0.2.2 \
 		csv-1.4.0 \
 		csv-core-0.1.13 \
 		digest-0.11.3 \
 		encsniff-0.2.0 \
 		endian-type-0.2.0 \
-		error-code-3.4.0 \
-		find-msvc-tools-0.1.15 \
+		error-code-3.4.1 \
+		find-msvc-tools-0.1.18 \
 		futures-core-0.3.34 \
 		futures-task-0.3.34 \
 		futures-util-0.3.34 \
 		heck-0.5.0 \
 		home-0.5.12 \
-		hybrid-array-0.4.15 \
+		hybrid-array-0.4.16 \
 		iana-time-zone-0.1.65 \
 		iana-time-zone-haiku-0.1.2 \
 		is_terminal_polyfill-1.70.2 \
 		itoa-1.0.19 \
-		js-sys-0.3.107 \
-		libc-0.2.191 \
+		js-sys-0.3.108 \
+		libc-0.2.192 \
 		log-0.4.35 \
-		memchr-2.8.3 \
+		memchr-2.8.4 \
 		nibble_vec-0.1.0 \
 		nix-0.31.4 \
 		num-traits-0.2.19 \
 		once_cell_polyfill-1.70.2 \
-		pin-project-lite-0.2.18 \
-		proc-macro2-1.0.107 \
+		pin-project-lite-0.2.19 \
+		proc-macro2-1.0.113 \
 		quote-1.0.47 \
-		radix_trie-0.3.0 \
+		radix_trie-0.3.1 \
 		regex-1.13.2 \
 		regex-automata-0.4.19 \
 		regex-syntax-0.8.12 \
 		rustversion-1.0.23 \
 		rustyline-19.0.0 \
 		ryu-1.0.23 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
-		sha2-0.11.1 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
+		sha2-0.11.3 \
 		shlex-2.0.1 \
 		slab-0.4.12 \
-		smallvec-1.16.6 \
+		smallvec-1.16.7 \
 		strsim-0.11.1 \
 		syn-2.0.119 \
-		syn-3.0.10 \
+		syn-3.0.14 \
+		tokio-1.55.1 \
 		typenum-1.20.1 \
 		unicode-ident-1.0.27 \
-		unicode-segmentation-1.13.3 \
+		unicode-segmentation-1.14.0 \
 		unicode-width-0.2.3 \
 		utf8parse-0.2.2 \
-		wasm-bindgen-0.2.130 \
-		wasm-bindgen-macro-0.2.130 \
-		wasm-bindgen-macro-support-0.2.130 \
-		wasm-bindgen-shared-0.2.130 \
+		wasm-bindgen-0.2.131 \
+		wasm-bindgen-macro-0.2.131 \
+		wasm-bindgen-macro-support-0.2.131 \
+		wasm-bindgen-shared-0.2.131 \
 		windows-core-0.62.2 \
 		windows-implement-0.60.2 \
 		windows-interface-0.59.3 \
 		windows-link-0.2.1 \
+		windows-link-0.101.0 \
 		windows-result-0.4.1 \
 		windows-strings-0.5.1 \
 		windows-sys-0.61.2 \
+		windows-sys-0.101.0 \
 		xaddr-0.2.1
