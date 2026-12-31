@@ -6129,3 +6129,4 @@ emulators/virtualbox-ose-additions||2026-12-31|Has expired: Upstream EOL reaches
 emulators/virtualbox-ose-additions-70||2026-12-31|Has expired: Upstream EOL reaches on 2025-04-15, use emulators/virtualbox-ose-additions-72 instead
 misc/biosfont-demos||2026-12-31|Has expired: No development in years
 sysutils/biosfont||2026-12-31|Has expired: No development in years, does not work properly on modern systems
+japanese/fcitx-skk||2026-12-31|Has expired: Abandoned, migrate to fcitx5-cskk or fcitx5-skk

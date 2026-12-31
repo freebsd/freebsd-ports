@@ -47,7 +47,6 @@
     SUBDIR += eijiro-fpw
     SUBDIR += epwutil
     SUBDIR += fcitx-anthy
-    SUBDIR += fcitx-skk
     SUBDIR += fcitx5-anthy
     SUBDIR += fcitx5-cskk
     SUBDIR += fcitx5-hazkey
