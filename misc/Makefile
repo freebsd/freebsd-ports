@@ -36,7 +36,6 @@
     SUBDIR += binbloom
     SUBDIR += binclock
     SUBDIR += binocle
-    SUBDIR += biosfont-demos
     SUBDIR += birthday
     SUBDIR += blogwatcher
     SUBDIR += bogosort
