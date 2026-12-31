@@ -208,7 +208,6 @@
     SUBDIR += fa-aspell
     SUBDIR += fblog
     SUBDIR += fcitx-m17n
-    SUBDIR += fcitx-qt5
     SUBDIR += fcitx-table-other
     SUBDIR += fcitx5
     SUBDIR += fcitx5-afrim
