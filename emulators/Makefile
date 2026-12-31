@@ -172,7 +172,6 @@
     SUBDIR += virtualbox-ose-72
     SUBDIR += virtualbox-ose-additions-72
     SUBDIR += virtualbox-ose-additions-legacy
-    SUBDIR += virtualbox-ose-kmod-70
     SUBDIR += virtualbox-ose-kmod-72
     SUBDIR += virtualbox-ose-kmod-legacy
     SUBDIR += virtualbox-ose-legacy
