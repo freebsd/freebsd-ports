@@ -1,6 +1,6 @@
-TIMESTAMP = 1797957357
-SHA256 (angie-1.12.7.tar.gz) = 5c426bda97d206aa98a94a1fae100d4e78f132a9675719226c84651d163f3ea3
-SIZE (angie-1.12.7.tar.gz) = 2116884
+TIMESTAMP = 1798722208
+SHA256 (angie-1.12.8.tar.gz) = bc20cd6dcb0c30a72b25e98161bc4d9680a1ddb4db224c0d3062eb008428c6cc
+SIZE (angie-1.12.8.tar.gz) = 2161990
 SHA256 (61131-nginx-http-auth-totp-1.2.0_GH0.tar.gz) = 630e599c5ca16691689230a8b40a6db0d2878a1112be641fa50d68a7d8551651
 SIZE (61131-nginx-http-auth-totp-1.2.0_GH0.tar.gz) = 11426
 SHA256 (kjdev-nginx-auth-jwt-0.17.0_GH0.tar.gz) = a83c8cdaa6353b72c595c46d3fd974ed265aefcb846b616d4494bc89333bf136
