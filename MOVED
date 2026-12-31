@@ -6131,3 +6131,4 @@ misc/biosfont-demos||2026-12-31|Has expired: No development in years
 sysutils/biosfont||2026-12-31|Has expired: No development in years, does not work properly on modern systems
 japanese/fcitx-skk||2026-12-31|Has expired: Abandoned, migrate to fcitx5-cskk or fcitx5-skk
 sysutils/beats93||2026-12-31|Has expired: Support for 9.3.x has ended 04 Aug 2026 - use beats94 or beats95 instead
+www/qhttpengine||2026-12-31|Has expired: Obsolete: hasn't been updated in 8 years, the only users in general are legacy apps

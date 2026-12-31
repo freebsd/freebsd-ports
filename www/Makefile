@@ -2132,7 +2132,6 @@
     SUBDIR += py-yubal-api
     SUBDIR += pydio-cells
     SUBDIR += qdecoder
-    SUBDIR += qhttpengine
     SUBDIR += qt5-webchannel
     SUBDIR += qt5-webglplugin
     SUBDIR += qt5-websockets
