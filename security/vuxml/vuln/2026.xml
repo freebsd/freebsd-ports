@@ -1,3 +1,38 @@
+  <vuln vid="40116285-050e-11f2-ade5-48210b569b93">
+    <topic>py-vobject -- denial of service from recurrence rules in a VTIMEZONE</topic>
+    <affects>
+      <package>
+	<name>py311-vobject</name>
+	<name>py312-vobject</name>
+	<name>py313-vobject</name>
+	<name>py313t-vobject</name>
+	<name>py314-vobject</name>
+	<name>py314t-vobject</name>
+	<name>py315-vobject</name>
+	<range><lt>0.9.14</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The vobject project reports:</p>
+	<blockquote cite="https://github.com/py-vobject/vobject/security/advisories/GHSA-9vw5-j9fw-qhfq">
+	  <p>A small iCalendar file, of about 400 bytes, can keep vobject
+	    busy indefinitely while its memory use grows. Applications
+	    that parse calendars from untrusted sources, such as uploads,
+	    invitations or subscribed feeds, are affected. No data is
+	    disclosed or changed.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/py-vobject/vobject/security/advisories/GHSA-9vw5-j9fw-qhfq</url>
+    </references>
+    <dates>
+      <discovery>2026-12-31</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="b544769f-04b9-11f2-9b74-3497f65b111b">
     <topic>mastodon -- multiple vulnerabilities</topic>
     <affects>
