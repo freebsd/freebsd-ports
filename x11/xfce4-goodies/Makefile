@@ -1,6 +1,6 @@
 PORTNAME=	xfce4-goodies
 PORTVERSION=	4.20
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	x11
 
 MAINTAINER=	xfce@FreeBSD.org
@@ -10,7 +10,7 @@ WWW=		https://goodies.xfce.org/
 USES=		metaport
 
 OPTIONS_DEFAULT=	ARCHIVE BSDCPUFREQ CALCULATOR CLIPMAN CPUGRAPH DASHBOARD \
-			DICTIONARY DISKPERF FSGUARD GENMON GIGOLO \
+			DICTIONARY DISKPERF DISKUSAGE FSGUARD GENMON GIGOLO \
 			MAILWATCH MEDIATAGS MENULIBRE MOUNT NETLOAD NOTES PAROLE \
 			POWERMANAGER RISTRETTO SCREENSAVER SCREENSHOOTER \
 			SMARTBOOKMARK STOPWATCH SYSTEMLOAD TASKMANAGER TERMINAL \
@@ -126,12 +126,14 @@ WHISKERMENU_RUN_DEPENDS=	xfce4-whiskermenu-plugin>=0:x11/xfce4-whiskermenu-plugi
 WINDOWCK_RUN_DEPENDS=		xfce4-windowck-plugin>=0:x11/xfce4-windowck-plugin
 XKB_RUN_DEPENDS=		xfce4-xkb-plugin>=0:deskutils/xfce4-xkb-plugin
 
-OPTIONS_GROUP_THUNARPLUGINS=	ARCHIVE MEDIATAGS VCS
+OPTIONS_GROUP_THUNARPLUGINS=	ARCHIVE DISKUSAGE MEDIATAGS VCS
 ARCHIVE_DESC=			Create/extract archives from file context menus
+DISKUSAGE_DESC=			Display disk usage statistics
 MEDIATAGS_DESC=			View/edit id3/ogg tags in file properties dialog
 VCS_DESC=			SVN+GIT Version Control System integration
 
 ARCHIVE_RUN_DEPENDS=		thunar-archive-plugin>=0:archivers/thunar-archive-plugin
+DISKUSAGE_RUN_DEPENDS=		thunar-disk-usage-plugin>=0:sysutils/thunar-disk-usage-plugin
 MEDIATAGS_RUN_DEPENDS=		thunar-media-tags-plugin>=0:audio/thunar-media-tags-plugin
 VCS_RUN_DEPENDS=		thunar-vcs-plugin>=0:devel/thunar-vcs-plugin
 
