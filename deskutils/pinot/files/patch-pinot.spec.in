@@ -1,0 +1,11 @@
+--- pinot.spec.in.orig	2026-05-02 17:28:39 UTC
++++ pinot.spec.in
+@@ -18,7 +18,7 @@ Requires: libxml++30 >= 3.2, shared-mime-info, gtkmm30
+ BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
+ Requires: xapian-core-libs >= 1.4.10, libexttextcat, sqlite >= 3.3.1, libcurl >= 7.13, gmime >= 2.6
+ Requires: libxml++30 >= 3.2, shared-mime-info, gtkmm30 >= 3.24
+-Requires: taglib >= 1.4, exiv2-libs >= 0.18, unzip, antiword, unrtf, %{pftotext_pkg}
++Requires: taglib >= 1.4, exiv2-libs >= 0.18, unzip, catdoc, unrtf, %{pftotext_pkg}
+ #Suggests: xapian-omega
+ BuildRequires: xapian-core-devel >= 1.4.10, libuuid-devel, libexttextcat-devel, sqlite-devel >= 3.3.1, libcurl-devel >= 7.13, gmime-devel >= 2.6, boost-devel >= 1.75
+ BuildRequires: libxml++30-devel >= 3.2, gtkmm30-devel >= 3.24, openssl-devel, gettext-devel, desktop-file-utils, help2man

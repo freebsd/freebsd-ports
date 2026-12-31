@@ -1,0 +1,22 @@
+--- README.orig	2026-05-02 17:28:39 UTC
++++ README
+@@ -247,7 +247,7 @@ Translations - https://translations.launchpad.net/pino
+     * RTF (unrtf required)
+     * ReStructured Text (rst2txt required)
+     * OpenDocument/StarOffice files (unzip required)
+-    * MS Word (antiword required)
++    * MS Word (catdoc required)
+     * PowerPoint (catppt required)
+     * Excel (xls2csv required)
+     * DVI (catdvi required)
+@@ -558,8 +558,8 @@ http://poppler.freedesktop.org/
+ http://www.foolabs.com/xpdf/
+ http://poppler.freedesktop.org/
+ 
+-antiword
+-http://www.winfield.demon.nl/
++catdoc
++https://www.wagner.pp.ru/~vitus/software/catdoc/
+ 
+ unrtf
+ http://www.gnu.org/software/unrtf/unrtf.html

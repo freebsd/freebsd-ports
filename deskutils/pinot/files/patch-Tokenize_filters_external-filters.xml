@@ -1,0 +1,30 @@
+--- Tokenize/filters/external-filters.xml.orig	2026-05-02 17:28:39 UTC
++++ Tokenize/filters/external-filters.xml
+@@ -18,7 +18,7 @@ Now, an example entry:
+ <filter>
+   <mimetype>application/msword</mimetype>
+   <charset>utf-8</charset>
+-  <command>antiword</command>
++  <command>catdoc</command>
+   <arguments>-mUTF-8.txt %s</arguments>
+   <output>text/plain</output>
+ </filter>
+@@ -228,14 +228,14 @@ -->
+ <filter>
+   <mimetype>application/msword</mimetype>
+   <charset>utf-8</charset>
+-  <command>antiword</command>
+-  <arguments>-mUTF-8.txt %s</arguments>
++  <command>catdoc</command>
++  <arguments>%s</arguments>
+ </filter>
+ <filter>
+   <mimetype>application/vnd.ms-word</mimetype>
+   <charset>utf-8</charset>
+-  <command>antiword</command>
+-  <arguments>-mUTF-8.txt %s</arguments>
++  <command>catdoc</command>
++  <arguments>%s</arguments>
+ </filter>
+ <filter>
+   <mimetype>application/vnd.ms-excel</mimetype>
