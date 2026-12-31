@@ -1,6 +1,6 @@
 PORTNAME=	pinentry
 PORTVERSION=	1.3.3
-PORTREVISION?=	0
+PORTREVISION?=	1
 CATEGORIES=	security
 MASTER_SITES=	GNUPG/pinentry
 
@@ -20,7 +20,7 @@ NO_BUILD=	yes
 PLIST_FILES=	bin/pinentry
 
 OPTIONS_SINGLE=	FRONTEND
-OPTIONS_SINGLE_FRONTEND=	EFL FLTK GNOME GTK2 NCURSES QT5 QT6 TTY
+OPTIONS_SINGLE_FRONTEND=	EFL FLTK GNOME GTK2 NCURSES QT6 TTY
 OPTIONS_DEFAULT=	NCURSES
 
 FRONTEND_DESC=	Default frontend
@@ -51,10 +51,6 @@ FLTK_RUN_DEPENDS=	${PINENTRY_FLTK}:security/pinentry-fltk
 GTK2_DESC=	Gtk+ 2 frontend
 PINENTRY_GTK2=	pinentry-gtk-2
 GTK2_RUN_DEPENDS=	${PINENTRY_GTK2}:security/pinentry-gtk2
-
-QT5_DESC=	Qt 5 frontend
-PINENTRY_QT5=	pinentry-qt5
-QT5_RUN_DEPENDS=	${PINENTRY_QT5}:security/pinentry-qt5
 
 QT6_DESC=	Qt 6 frontend
 PINENTRY_QT6=	pinentry-qt
@@ -102,21 +98,7 @@ PLIST_FILES=	bin/pinentry-gnome3
 CONFIGURE_ARGS+=--disable-pinentry-gnome3
 .endif
 
-.if ${PINENTRY_GUI} == "qt5"
-DEPRECATED=		Depends on deprecated Qt5 and KDE Frameworks 5
-EXPIRATION_DATE=	2026-11-30
-
-USES+=		compiler:c++11-lang kde:5 qt:5 xorg
-USE_KDE=	wayland
-USE_QT=		core gui widgets x11extras buildtools:build
-USE_XORG=	x11
-PLIST_FILES=	bin/pinentry-qt5 \
-		share/applications/org.gnupg.pinentry-qt5.desktop \
-		share/pixmaps/pinentry-qt5.png
-CONFIGURE_ARGS+=--enable-pinentry-qt5
-.else
 CONFIGURE_ARGS+=--disable-pinentry-qt5
-.endif
 
 .if ${PINENTRY_GUI} == "qt6"
 USES+=		compiler:c++17-lang kde:6 qt:6
