@@ -1,3 +1,73 @@
+  <vuln vid="b544769f-04b9-11f2-9b74-3497f65b111b">
+    <topic>mastodon -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>mastodon</name>
+	<range><lt>4.6.16</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Mastodon reports:</p>
+	<blockquote cite="https://github.com/mastodon/mastodon/security/advisories/GHSA-5j82-r5fw-73xp">
+	  <p>LD-Signature forgery: one signed activity lets a
+	    remote server act as that user on any Mastodon
+	    instance.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/mastodon/mastodon/security/advisories/GHSA-288h-6j8h-6x5j">
+	  <p>Insufficient ActivityPub identifier verification
+	    allows attackers to impersonate remote actors.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/mastodon/mastodon/security/advisories/GHSA-32f6-v6fv-7vfh">
+	  <p>LDAP and PAM authentication bypasses security
+	    measures.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/mastodon/mastodon/security/advisories/GHSA-vx32-x96w-qq65">
+	  <p>Accounts provisioned by LDAP or SSO with two-factor
+	    enabled can be signed in to with any password.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/mastodon/mastodon/security/advisories/GHSA-62j4-hvj7-px3f">
+	  <p>Disabling a staff account does not remove its access
+	    to the admin API.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/mastodon/mastodon/security/advisories/GHSA-vgm8-frgh-rh2v">
+	  <p>Denial of service in JSON-LD processing of pathologic
+	    activities.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/mastodon/mastodon/security/advisories/GHSA-cf49-73r7-rxj6">
+	  <p>Denial of service through JSON-LD compaction.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/mastodon/mastodon/security/advisories/GHSA-qp4r-p842-mw5c">
+	  <p>Client IP address spoofing allows bypassing IP blocks
+	    and rate limits.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/mastodon/mastodon/security/advisories/GHSA-w3cq-4mh9-vh4c">
+	  <p>Canonical email blocks do not normalize domain names.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/mastodon/mastodon/security/advisories/GHSA-38fc-4fgh-83hr">
+	  <p>Open redirect for logged-out visitors.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-152890</cvename>
+      <url>https://github.com/mastodon/mastodon/security/advisories/GHSA-5j82-r5fw-73xp</url>
+      <url>https://github.com/mastodon/mastodon/security/advisories/GHSA-288h-6j8h-6x5j</url>
+      <url>https://github.com/mastodon/mastodon/security/advisories/GHSA-32f6-v6fv-7vfh</url>
+      <url>https://github.com/mastodon/mastodon/security/advisories/GHSA-vx32-x96w-qq65</url>
+      <url>https://github.com/mastodon/mastodon/security/advisories/GHSA-62j4-hvj7-px3f</url>
+      <url>https://github.com/mastodon/mastodon/security/advisories/GHSA-vgm8-frgh-rh2v</url>
+      <url>https://github.com/mastodon/mastodon/security/advisories/GHSA-cf49-73r7-rxj6</url>
+      <url>https://github.com/mastodon/mastodon/security/advisories/GHSA-qp4r-p842-mw5c</url>
+      <url>https://github.com/mastodon/mastodon/security/advisories/GHSA-w3cq-4mh9-vh4c</url>
+      <url>https://github.com/mastodon/mastodon/security/advisories/GHSA-38fc-4fgh-83hr</url>
+    </references>
+    <dates>
+      <discovery>2026-09-02</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="576af1ef-012f-11f2-8a9a-4d76b1057da0">
     <topic>SnappyMail -- multiple vulnerabilities</topic>
     <affects>
