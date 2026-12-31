@@ -18,26 +18,18 @@ MAKE_JOBS_UNSAFE=	yes
 SUB_FILES=	Kinput2.conf
 PLIST_FILES=	bin/kinput2 lib/X11/app-defaults/Kinput2 share/man/man1/kinput2.1.gz
 
-OPTIONS_DEFINE=	CANNA FREEWNN WNN7 SJ3 TCP
-OPTIONS_DEFAULT=CANNA FREEWNN           SJ3
+OPTIONS_DEFINE=	CANNA FREEWNN SJ3 TCP
+OPTIONS_DEFAULT=CANNA FREEWNN SJ3
 
 CANNA_DESC=		Canna support
 FREEWNN_DESC=		FreeWnn support
 SJ3_DESC=		SJ3 support
 TCP_DESC=		TCP transport support (not needed for most cases)
-WNN7_DESC=		Wnn7 support
 
 CANNA_LIB_DEPENDS=	libcanna16.so:japanese/canna-lib
 CANNA_CONF=		'\#define UseCanna' \
 			CANNASRC=${LOCALBASE}/include \
 			CANNALIB="-L${LOCALBASE}/lib -lcanna16"
-
-WNN7_LIB_DEPENDS=	libwnn7.so:japanese/Wnn7-lib
-WNN7_CONF=		'\#define UseWnn' \
-			'\#define UseWnn6' \
-			WNNINCDIR=${LOCALBASE}/include/wnn7/wnn \
-			WNNLIB="-L${LOCALBASE}/lib -lwnn7 -lcrypt"
-WNN7_PLIST_FILES=	${WNN_PLIST_FILES}
 
 FREEWNN_LIB_DEPENDS=	libwnn.so:japanese/FreeWnn-lib
 FREEWNN_CONF=		'\#define UseWnn' \
