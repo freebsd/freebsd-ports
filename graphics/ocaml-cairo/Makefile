@@ -7,7 +7,7 @@ MAINTAINER=	madpilot@FreeBSD.org
 COMMENT=	Objective Caml binding for the Cairo library
 WWW=		https://github.com/Chris00/ocaml-cairo
 
-LICENSE=	LGPL3
+LICENSE=	LGPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
 BUILD_DEPENDS=	dune:devel/ocaml-dune
