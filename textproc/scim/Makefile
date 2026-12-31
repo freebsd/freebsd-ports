@@ -4,14 +4,11 @@ PORTREVISION=	8
 CATEGORIES=	textproc
 MASTER_SITES=	SF
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	danfe@FreeBSD.org
 COMMENT=	Smart Common Input Method platform
 WWW=		https://github.com/scim-im/scim
 
-LICENSE=	LGPL21
-
-DEPRECATED=	Abandoned and Unmentenanced, this version is 17 years old and the latest version 1.4.18 is 9 years old
-EXPIRATION_DATE=2026-12-31
+LICENSE=	LGPL-2.1-or-later
 
 GNU_CONFIGURE=	yes
 INSTALL_TARGET=	install-strip
