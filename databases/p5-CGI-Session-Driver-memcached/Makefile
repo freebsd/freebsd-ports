@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for persistent session data in CGI applications
 WWW=		https://metacpan.org/release/CGI-Session-Driver-memcached
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-CGI-Session>=4:www/p5-CGI-Session
 
 USES=		perl5

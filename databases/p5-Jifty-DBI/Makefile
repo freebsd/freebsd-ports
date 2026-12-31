@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Object-relational persistence Perl framework
 WWW=		https://metacpan.org/release/Jifty-DBI
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-Cache-Memcached>=0:databases/p5-Cache-Memcached \
@@ -37,11 +37,12 @@ BUILD_RUN_DEPENDS=	p5-Cache-Memcached>=0:databases/p5-Cache-Memcached \
 			p5-YAML-Syck>=0:textproc/p5-YAML-Syck
 TEST_DEPENDS=		p5-Test-Warn>=0.1:devel/p5-Test-Warn
 
-NO_ARCH=	yes
 USES=		cpe perl5
 CPE_VENDOR=	jifty\:\:dbi_project
 CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
 CPE_TARGET_SW=	perl
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

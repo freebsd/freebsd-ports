@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Safe concurrent access to MLDBM databases from Perl
 WWW=		https://metacpan.org/release/MLDBM-Sync
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-MLDBM>=0:databases/p5-MLDBM
 
 USES=		perl5

@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	DBIx::Class extension to handle date and time based fields
 WWW=		https://metacpan.org/release/DBIx-Class-TimeStamp
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-DateTime-Format-MySQL>=0:devel/p5-DateTime-Format-MySQL \
 			p5-DateTime-Format-SQLite>=0:devel/p5-DateTime-Format-SQLite \
 			p5-DateTime>=0.55:devel/p5-DateTime \

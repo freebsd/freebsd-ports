@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Log queries for later analysis
 WWW=		https://metacpan.org/release/DBIx-Class-QueryLog
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
@@ -17,8 +17,9 @@ BUILD_RUN_DEPENDS=	p5-DBIx-Class>=0.070000:databases/p5-DBIx-Class \
 			p5-Moo>=2:devel/p5-Moo \
 			p5-Type-Tiny>=0:devel/p5-Type-Tiny
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

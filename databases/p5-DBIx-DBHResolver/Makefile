@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension to resolve DB connection with many database servers
 WWW=		https://metacpan.org/release/DBIx-DBHResolver
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-Class-Accessor>0:devel/p5-Class-Accessor \
 			p5-Config-Any>0:devel/p5-Config-Any \
 			p5-Data-Util>0:devel/p5-Data-Util \

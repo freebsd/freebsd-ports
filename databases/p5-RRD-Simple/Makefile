@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Simple interface to create and store data in RRD files
 WWW=		https://metacpan.org/release/RRD-Simple
 
+LICENSE=	Apache-2.0
+LICENSE_FILE=	${WRKSRC}/LICENSE
+
 BUILD_RUN_DEPENDS=	rrdtool:databases/rrdtool
 
 USES=		perl5

@@ -8,8 +8,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Manipulate structured data definitions (SQL and more)
 WWW=		https://metacpan.org/release/SQL-Translator
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-Carp-Clan>=0:devel/p5-Carp-Clan \
 			p5-DBI>=1.54:databases/p5-DBI \

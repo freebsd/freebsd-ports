@@ -9,9 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension to generate SQL from Perl data structures
 WWW=		https://metacpan.org/release/SQL-Abstract
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
-LICENSE_FILE_GPLv1+ =	${WRKSRC}/LICENSE
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-Hash-Merge>=0.12:textproc/p5-Hash-Merge \
 			p5-Moo>=2.000001:devel/p5-Moo \

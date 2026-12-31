@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Automatically set and update fields
 WWW=		https://metacpan.org/release/DBIx-Class-DynamicDefault
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-DBIx-Class>=0.08127:databases/p5-DBIx-Class

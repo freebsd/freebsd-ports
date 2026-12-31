@@ -9,11 +9,14 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Pure Perl PostgreSQL driver for the DBI
 WWW=		https://metacpan.org/release/DBD-PgPP
 
+LICENSE=	Artistic-1.0 GPL-2.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI
 
 USES=		cpe perl5
-USE_PERL5=	configure
 CPE_VENDOR=	dbd\:\:pgpp_project
 CPE_PRODUCT=	dbd\:\:pgpp
+USE_PERL5=	configure
 
 .include <bsd.port.mk>

@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension to use fixtures with DBIx::Class
 WWW=		https://metacpan.org/release/DBIx-Class-Fixtures
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-Class-Accessor-Grouped>=0.1001:devel/p5-Class-Accessor-Grouped \

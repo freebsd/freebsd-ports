@@ -9,8 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for database migration utility by git managed sql
 WWW=		https://metacpan.org/release/GitDDL
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-DBI>0:databases/p5-DBI \
 			p5-Git-Repository>0:devel/p5-Git-Repository \

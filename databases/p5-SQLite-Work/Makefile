@@ -11,7 +11,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Report on and update an SQLite database
 WWW=		https://metacpan.org/release/SQLite-Work
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
@@ -20,10 +20,10 @@ BUILD_RUN_DEPENDS=	p5-DBD-SQLite>=0:databases/p5-DBD-SQLite \
 			p5-Getopt-ArgvFile>=0:devel/p5-Getopt-ArgvFile \
 			p5-Text-NeatTemplate>=0:textproc/p5-Text-NeatTemplate
 
-PORTSCOUT=	skipv:0.0202,0.0501,0.1001,0.1002,0.1003
-
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	modbuild
+
+NO_ARCH=	yes
+PORTSCOUT=	skipv:0.0202,0.0501,0.1001,0.1002,0.1003
 
 .include <bsd.port.mk>

@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension of simple DBI wrapper
 WWW=		https://metacpan.org/release/Amon2-DBI
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-Carp-Clan>0:devel/p5-Carp-Clan \
 			p5-DBI>=1.616:databases/p5-DBI \
 			p5-DBIx-TransactionManager>=1.09:databases/p5-DBIx-TransactionManager \

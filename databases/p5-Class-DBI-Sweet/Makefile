@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Extra sweet features for Class::DBI
 WWW=		https://metacpan.org/release/Class-DBI-Sweet
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-Class-DBI>=3.0.12:databases/p5-Class-DBI \
 			p5-Data-Page>=0:databases/p5-Data-Page \
 			p5-DBI>=0:databases/p5-DBI \

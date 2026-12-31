@@ -9,13 +9,18 @@ DIST_SUBDIR=	perl
 MAINTAINER=	perl@FreeBSD.org
 COMMENT=	GNU Data Base Manager (gdbm) interface
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 LIB_DEPENDS=	libgdbm.so:databases/gdbm
+
+USES=		perl5 tar:xz
+USE_PERL5=	configure
+
+CFLAGS+=	-I${LOCALBASE}/include
 
 EXTRACT_AFTER_ARGS=	${DISTNAME}/ext/GDBM_File ${DISTNAME}/t/lib
 
-CFLAGS+=	-I${LOCALBASE}/include
-USES=		perl5 tar:xz
-USE_PERL5=	configure
 WRKSRC_SUBDIR=	ext/GDBM_File
 
 post-install:

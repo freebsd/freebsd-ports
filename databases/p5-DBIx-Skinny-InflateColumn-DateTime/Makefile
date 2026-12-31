@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension to inflate/deflate DateTime for DBIx::Skinny
 WWW=		https://metacpan.org/release/DBIx-Skinny-InflateColumn-DateTime
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-DateTime-Format-MySQL>0:devel/p5-DateTime-Format-MySQL \
@@ -20,8 +20,9 @@ BUILD_RUN_DEPENDS=	p5-DateTime-Format-MySQL>0:devel/p5-DateTime-Format-MySQL \
 			p5-DBIx-Skinny>=0.05:databases/p5-DBIx-Skinny
 TEST_DEPENDS=		p5-DBD-Mock>=0:databases/p5-DBD-Mock
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

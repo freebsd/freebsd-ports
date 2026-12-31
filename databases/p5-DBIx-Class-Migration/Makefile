@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension to make migrating your DBIx::Class databases easier
 WWW=		https://metacpan.org/release/DBIx-Class-Migration
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-Class-Load>0.22:devel/p5-Class-Load \

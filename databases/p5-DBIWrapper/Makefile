@@ -24,8 +24,9 @@ TEST_DEPENDS=		p5-DateTime>=0:devel/p5-DateTime \
 
 USES=		perl5 shebangfix
 USE_PERL5=	configure
-NO_ARCH=	yes
 
 SHEBANG_FILES=	parse_test.pl
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

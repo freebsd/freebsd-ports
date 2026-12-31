@@ -21,13 +21,13 @@ USES=		perl5
 USE_PERL5=	configure
 NO_ARCH=	yes
 
+PORTDOCS=	Changes README
+
 OPTIONS_DEFINE=	DOCS MYSQL PGSQL SQLITE
 
 MYSQL_BUILD_RUN_DEPENDS=	p5-Class-DBI-mysql>=0:databases/p5-Class-DBI-mysql
 PGSQL_BUILD_RUN_DEPENDS=	p5-Class-DBI-Pg>=0:databases/p5-Class-DBI-Pg
 SQLITE_BUILD_RUN_DEPENDS=	p5-Class-DBI-SQLite>=0:databases/p5-Class-DBI-SQLite
-
-PORTDOCS=	Changes README
 
 post-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}

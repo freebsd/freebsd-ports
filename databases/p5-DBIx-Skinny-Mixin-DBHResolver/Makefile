@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension of DBIx::DBHResolver mixin for DBIx::Skinny
 WWW=		https://metacpan.org/release/DBIx-Skinny-Mixin-DBHResolver
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-DBIx-DBHResolver>0:databases/p5-DBIx-DBHResolver \
 			p5-DBIx-Skinny>0:databases/p5-DBIx-Skinny
 

@@ -11,6 +11,7 @@ COMMENT=	Distributed database system
 WWW=		https://metacpan.org/release/Prophet
 
 LICENSE=	MIT
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-Any-Moose>=0.04:devel/p5-Any-Moose \
 			p5-Config-GitLike>=1.02:devel/p5-Config-GitLike \

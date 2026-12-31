@@ -16,8 +16,10 @@ LICENSE_COMB=	dual
 BUILD_RUN_DEPENDS=	p5-DBIx-Class>=0.07003:databases/p5-DBIx-Class \
 			p5-SQL-Translator>=0:databases/p5-SQL-Translator
 BUILD_DEPENDS=		p5-DBD-SQLite>=0:databases/p5-DBD-SQLite
-NO_ARCH=		yes
-USES=			perl5
-USE_PERL5=		configure
+
+USES=		perl5
+USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

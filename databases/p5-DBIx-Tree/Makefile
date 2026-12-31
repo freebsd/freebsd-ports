@@ -8,7 +8,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl module for generating a tree from a self-referential table
 WWW=		https://metacpan.org/release/DBIx-Tree
 
-LICENSE=	ART20
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-DBI>=1.622:databases/p5-DBI
 TEST_DEPENDS=		p5-DBD-SQLite>=1.37:databases/p5-DBD-SQLite

@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Class::DBI Swiss Army Knife (SAK)
 WWW=		https://metacpan.org/release/Class-DBI-SAK
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-Class-DBI-AbstractSearch>=0:databases/p5-Class-DBI-AbstractSearch \
 			p5-Class-DBI-Pager>=0:databases/p5-Class-DBI-Pager \
 			p5-Class-DBI>=0:databases/p5-Class-DBI

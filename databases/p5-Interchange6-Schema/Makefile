@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Database Schema for Interchange 6
 WWW=		https://metacpan.org/release/Interchange6-Schema
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-Data-UUID>=0:devel/p5-Data-UUID \
@@ -28,8 +28,9 @@ TEST_DEPENDS=		p5-DBD-SQLite>=0:databases/p5-DBD-SQLite \
 			p5-Test-Roo>=0:devel/p5-Test-Roo \
 			p5-Test-Warnings>=0:devel/p5-Test-Warnings
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

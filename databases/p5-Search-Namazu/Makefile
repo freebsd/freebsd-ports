@@ -9,6 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Namazu library module for perl
 WWW=		https://www.akaneiro.jp/Search-Namazu/
 
+LICENSE=	GPL-2.0-or-later
+
 LIB_DEPENDS=	libnmz.so:databases/namazu2
 
 USES=		perl5

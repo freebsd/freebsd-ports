@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	DBIx::Class based session engine for Dancer2
 WWW=		https://metacpan.org/release/Dancer2-Session-DBIC
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-Dancer2>=0.140000:www/p5-Dancer2 \

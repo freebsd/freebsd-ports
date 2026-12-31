@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Determine type information for columns
 WWW=		https://metacpan.org/release/Class-DBI-Plugin-Type
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-Class-DBI>=0:databases/p5-Class-DBI
 TEST_DEPENDS=		p5-DBD-SQLite>=0:databases/p5-DBD-SQLite
 

@@ -10,7 +10,7 @@ WWW=		https://metacpan.org/release/DBD-SQLite
 
 LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
-LICENSE_FILE_ART10=	${WRKSRC}/LICENSE
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-DBI>=1.57:databases/p5-DBI
 

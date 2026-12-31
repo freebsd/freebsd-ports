@@ -8,8 +8,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	POE Component for simplified DBI usage
 WWW=		https://metacpan.org/release/POE-Component-EasyDBI
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-DBI>=1.38:databases/p5-DBI \
 			p5-Params-Util>=0:devel/p5-Params-Util \

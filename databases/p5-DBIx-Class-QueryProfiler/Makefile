@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	DBIx::Class profiler
 WWW=		https://metacpan.org/release/DBIx-Class-QueryProfiler
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-DBIx-Class>=0:databases/p5-DBIx-Class

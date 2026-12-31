@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Component to auto-create NetAddr::IP objects from columns
 WWW=		https://metacpan.org/release/DBIx-Class-InflateColumn-IP
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-DBIx-Class>=0.06002:databases/p5-DBIx-Class \
 			p5-NetAddr-IP>=4.00.7:net-mgmt/p5-NetAddr-IP
 TEST_DEPENDS=		p5-DBD-SQLite>=0:databases/p5-DBD-SQLite

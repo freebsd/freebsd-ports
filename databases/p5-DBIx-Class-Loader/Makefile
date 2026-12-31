@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Dynamic definition of DBIx::Class sub classes
 WWW=		https://metacpan.org/release/DBIx-Class-Loader
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-DBI>=1.3:databases/p5-DBI \
 			p5-DBIx-Class>=0.04001:databases/p5-DBIx-Class \
 			p5-Lingua-EN-Inflect>=0:textproc/p5-Lingua-EN-Inflect \

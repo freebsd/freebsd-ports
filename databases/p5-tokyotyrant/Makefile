@@ -10,12 +10,15 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl5 interface to the TokyoTyrant
 WWW=		https://dbmx.net/tokyotyrant/
 
+LICENSE=	LGPL-2.1-or-later
+
 BUILD_DEPENDS=	tokyotyrant>=1.1.40:databases/tokyotyrant
 LIB_DEPENDS=	libtokyotyrant.so:databases/tokyotyrant
 
 USES=		perl5 shebangfix
-SHEBANG_FILES=	tcrtest.pl ttutest.pl
 USE_PERL5=	configure
+SHEBANG_FILES=	tcrtest.pl ttutest.pl
+
 NO_ARCH=	yes
 
 .include <bsd.port.mk>

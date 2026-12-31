@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Text-Query-SQL provides query builders for SQL databases
 WWW=		https://metacpan.org/release/Text-Query-SQL
 
+LICENSE=	GPL-2.0-or-later
+LICENSE_FILE=	${WRKSRC}/COPYING
+
 BUILD_RUN_DEPENDS=	p5-Text-Query>=0:textproc/p5-Text-Query
 TEST_DEPENDS=		p5-DBI>=0:databases/p5-DBI
 

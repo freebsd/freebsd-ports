@@ -12,15 +12,16 @@ BUILD_RUN_DEPENDS=	${TEST_DEPENDS} \
 			p5-DBI>=1.21:databases/p5-DBI
 TEST_DEPENDS=		p5-DBD-SQLite>=0:databases/p5-DBD-SQLite
 
-OPTIONS_DEFINE=		DBIX_XHTML_TABLE SQL_ABSTRACT SQL_INTERP TEXT_TABLE
-SQL_INTERP_DESC=	Interpolate Perl variables into SQL
-SQL_ABSTRACT_DESC=	Generate SQL from Perl data structures
-DBIX_XHTML_TABLE_DESC=	Create XHTML tables from SQL queries
-TEXT_TABLE_DESC=	Create plain text table from data
-
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
+
+OPTIONS_DEFINE=		DBIX_XHTML_TABLE SQL_ABSTRACT SQL_INTERP TEXT_TABLE
+DBIX_XHTML_TABLE_DESC=	Create XHTML tables from SQL queries
+SQL_ABSTRACT_DESC=	Generate SQL from Perl data structures
+SQL_INTERP_DESC=	Interpolate Perl variables into SQL
+TEXT_TABLE_DESC=	Create plain text table from data
 
 DBIX_XHTML_TABLE_BUILD_RUN_DEPENDS=	p5-DBIx-XHTML_Table>=0:databases/p5-DBIx-XHTML_Table
 SQL_ABSTRACT_BUILD_RUN_DEPENDS=		p5-SQL-Abstract>=0:databases/p5-SQL-Abstract

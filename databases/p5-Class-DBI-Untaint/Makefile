@@ -9,6 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Class::DBI constraints using CGI::Untaint
 WWW=		https://metacpan.org/release/Class-DBI-Untaint
 
+LICENSE=	GPL-2.0-or-later
+
 BUILD_RUN_DEPENDS=	p5-CGI-Untaint>=0:www/p5-CGI-Untaint \
 			p5-Class-DBI>=0:databases/p5-Class-DBI
 TEST_DEPENDS=		p5-DBD-SQLite>=0:databases/p5-DBD-SQLite

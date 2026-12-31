@@ -10,6 +10,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Non-blocking Redis client written in Perl
 WWW=		https://metacpan.org/release/AnyEvent-Redis
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-AnyEvent>=0:devel/p5-AnyEvent \
 			p5-Try-Tiny>=0:lang/p5-Try-Tiny
 TEST_DEPENDS=		p5-Test-Simple>=0.88:devel/p5-Test-Simple \

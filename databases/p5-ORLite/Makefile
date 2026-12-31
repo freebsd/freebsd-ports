@@ -10,8 +10,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl5 extremely light weight SQLite-specific ORM
 WWW=		https://metacpan.org/release/ORLite
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-DBD-SQLite>=1.27:databases/p5-DBD-SQLite \
 			p5-DBI>=1.60.7:databases/p5-DBI \

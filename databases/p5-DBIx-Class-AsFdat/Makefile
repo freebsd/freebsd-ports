@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension like CDBI::Plugin::AsFdat
 WWW=		https://metacpan.org/release/DBIx-Class-AsFdat
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-DBIx-Class>0:databases/p5-DBIx-Class
 TEST_DEPENDS=		p5-DateTime-Format-SQLite>=0:devel/p5-DateTime-Format-SQLite \
 			p5-DateTime>=0:devel/p5-DateTime \

@@ -18,8 +18,9 @@ BUILD_RUN_DEPENDS=	p5-Moose>=0.39:devel/p5-Moose
 BUILD_DEPENDS=		p5-DBICx-TestDatabase>=0.02:databases/p5-DBICx-TestDatabase \
 			p5-DBIx-Class>=0.07003:databases/p5-DBIx-Class
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

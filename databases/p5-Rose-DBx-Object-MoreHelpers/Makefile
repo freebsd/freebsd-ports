@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl 5 module to deploy a DBIx::Class schema
 WWW=		https://metacpan.org/release/Rose-DBx-Object-MoreHelpers
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 RUN_DEPENDS=	p5-Data-Dump>=1.06:devel/p5-Data-Dump \

@@ -9,6 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension to browse tables
 WWW=		https://metacpan.org/release/DBIx-Browse
 
+LICENSE=	GPL-2.0-or-later
+
 BUILD_RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI
 
 USES=		perl5

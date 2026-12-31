@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	NoSQL-ish overlay for an SQL database
 WWW=		https://metacpan.org/release/DBIx-NoSQL
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
@@ -27,8 +27,9 @@ TEST_DEPENDS=		p5-DateTime>=0:devel/p5-DateTime \
 			p5-Test-Deep>=0:devel/p5-Test-Deep \
 			p5-Test-Most>=0:devel/p5-Test-Most
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

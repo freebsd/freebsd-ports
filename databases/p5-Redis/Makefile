@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl binding for Redis database
 WWW=		https://metacpan.org/release/Redis
 
-LICENSE=	ART20
+LICENSE=	Artistic-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-IO-Socket-Timeout>=0.29:net/p5-IO-Socket-Timeout \

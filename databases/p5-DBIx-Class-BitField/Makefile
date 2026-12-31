@@ -9,6 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Store multiple boolean fields in one integer field
 WWW=		https://metacpan.org/release/DBIx-Class-BitField
 
+LICENSE=	BSD-3-Clause
+
 BUILD_RUN_DEPENDS=	p5-DBIx-Class>=0:databases/p5-DBIx-Class
 TEST_DEPENDS=		p5-DBD-SQLite>=0:databases/p5-DBD-SQLite \
 			p5-File-Find-Rule>=0:devel/p5-File-Find-Rule

@@ -9,7 +9,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Job queue management implemented using Redis server
 WWW=		https://metacpan.org/release/Redis-JobQueue
 
-LICENSE=	ARTPERL10
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-Data-UUID>0:devel/p5-Data-UUID \
 			p5-Digest-SHA1>0:security/p5-Digest-SHA1 \

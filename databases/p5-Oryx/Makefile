@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Meta-Model Driven Object Persistance with Multiple Inheritance
 WWW=		https://metacpan.org/release/Oryx
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-Class-Data-Inheritable>=0:devel/p5-Class-Data-Inheritable \
 			p5-Class-Date>=0:devel/p5-Class-Date \
 			p5-Class-Observable>=0:devel/p5-Class-Observable \

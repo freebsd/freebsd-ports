@@ -10,7 +10,7 @@ WWW=		https://metacpan.org/release/DBIx-Class-Candy
 
 LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
-LICENSE_FILE_GPLv1+ =	${WRKSRC}/LICENSE
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-DBIx-Class>=0.08123:databases/p5-DBIx-Class \
 			p5-Lingua-EN-Inflect>=0:textproc/p5-Lingua-EN-Inflect

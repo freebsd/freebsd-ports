@@ -8,6 +8,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Provides access to XBase (dBase, Fox*) database files through DBI
 WWW=		https://metacpan.org/release/DBD-XBase
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI
 
 USES=		perl5

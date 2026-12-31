@@ -8,9 +8,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for extensible DBIx::Class deployment
 WWW=		https://metacpan.org/release/DBIx-Class-DeploymentHandler
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
-LICENSE_FILE_GPLv1+ =	${WRKSRC}/LICENSE
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-Carp-Clan>=0:devel/p5-Carp-Clan \
 			p5-Context-Preserve>=0.01:devel/p5-Context-Preserve \

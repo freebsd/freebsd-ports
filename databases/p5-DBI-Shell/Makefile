@@ -6,6 +6,7 @@ PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Interactive command shell for the DBI
+WWW=		https://metacpan.org/dist/DBI-Shell
 
 LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
@@ -21,9 +22,9 @@ BUILD_RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI \
 USES=		perl5 shebangfix
 USE_PERL5=	configure
 
-NO_ARCH=	yes
-
 SHEBANG_FILES=	lib/DBI/Shell/SQLMinus.pm
 perl_OLD_CMD=	perl
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

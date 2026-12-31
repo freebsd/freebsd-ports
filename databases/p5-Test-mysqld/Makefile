@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for mysqld test runner
 WWW=		https://metacpan.org/release/Test-mysqld
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
@@ -22,9 +22,9 @@ USE_PERL5=	modbuildtiny
 
 NO_ARCH=	yes
 
+OPTIONS_DEFAULT=	MYSQL
 OPTIONS_SINGLE=		DB
 OPTIONS_SINGLE_DB=	MARIADB MYSQL
-OPTIONS_DEFAULT=	MYSQL
 MARIADB_DESC=		MariaDB database support
 
 MARIADB_BUILD_RUN_DEPENDS=	p5-DBD-MariaDB>=0:databases/p5-DBD-MariaDB

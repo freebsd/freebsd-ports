@@ -11,6 +11,8 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for TokyoCabinet
 WWW=		https://dbmx.net/tokyocabinet/
 
+LICENSE=	LGPL-2.1-or-later
+
 LIB_DEPENDS=	libtokyocabinet.so:databases/tokyocabinet
 
 USES=		perl5

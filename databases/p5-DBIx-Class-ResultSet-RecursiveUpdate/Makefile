@@ -8,9 +8,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Like update_or_create - but recursive
 WWW=		https://metacpan.org/release/DBIx-Class-ResultSet-RecursiveUpdate
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
-LICENSE_FILE_GPLv1+ =	${WRKSRC}/LICENSE
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-Carp-Clan>=6.04:devel/p5-Carp-Clan \
 			p5-Data-Dumper-Concise>=2.020:devel/p5-Data-Dumper-Concise \
