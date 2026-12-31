@@ -1,5 +1,5 @@
-TIMESTAMP = 1797321997
-SHA256 (go/ports-mgmt_git-proxy/git-pkgs-proxy-v0.12.0_GH0/go.mod) = 0c055ee54677d08109f89768fdf12f83b3c4b0420384e0621c6369ba3b70a486
-SIZE (go/ports-mgmt_git-proxy/git-pkgs-proxy-v0.12.0_GH0/go.mod) = 7007
-SHA256 (go/ports-mgmt_git-proxy/git-pkgs-proxy-v0.12.0_GH0/git-pkgs-proxy-v0.12.0_GH0.tar.gz) = fb8e1a20f251e307eb02e1bf6010d5ec525aacb27abfabc557d53eb90a6711ec
-SIZE (go/ports-mgmt_git-proxy/git-pkgs-proxy-v0.12.0_GH0/git-pkgs-proxy-v0.12.0_GH0.tar.gz) = 2191546
+TIMESTAMP = 1798468735
+SHA256 (go/ports-mgmt_git-proxy/git-pkgs-proxy-v0.13.0_GH0/go.mod) = f301d048821091479f830780f681ccd54998eaa80166ffa3517953865af1b3fd
+SIZE (go/ports-mgmt_git-proxy/git-pkgs-proxy-v0.13.0_GH0/go.mod) = 7096
+SHA256 (go/ports-mgmt_git-proxy/git-pkgs-proxy-v0.13.0_GH0/git-pkgs-proxy-v0.13.0_GH0.tar.gz) = 2eb45257964be24b3670897c1beea4005e38d6434590e55f8312c9a0c2cfaea3
+SIZE (go/ports-mgmt_git-proxy/git-pkgs-proxy-v0.13.0_GH0/git-pkgs-proxy-v0.13.0_GH0.tar.gz) = 2356111
