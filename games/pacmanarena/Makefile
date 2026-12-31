@@ -17,7 +17,8 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 WRKSRC=		${WRKDIR}/${PORTNAME:S/arena//}
 
-USES=		gnome sdl
+USES=		gl gnome sdl
+USE_GL=		gl
 USE_SDL=	mixer net sdl
 GNU_CONFIGURE=	yes
 LDFLAGS+=	-lm
