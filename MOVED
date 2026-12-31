@@ -6126,3 +6126,4 @@ net/pear-Net_Growl||2026-12-31|Has expired: Upstream project is abandoned and it
 comms/dcf77pi||2026-12-31|Has expired: No development for years, consider using misc/radio_datetime_analyzer instead
 comms/serialoverip||2026-12-31|Has expired: Hasn't been touched in 24yrs. Too niche in todays world
 emulators/virtualbox-ose-additions||2026-12-31|Has expired: Upstream EOL reaches on 2024-01-31, use emulators/virtualbox-ose-additions-72 instead
+emulators/virtualbox-ose-additions-70||2026-12-31|Has expired: Upstream EOL reaches on 2025-04-15, use emulators/virtualbox-ose-additions-72 instead
