@@ -1552,7 +1552,6 @@
     SUBDIR += phpmyfaq
     SUBDIR += phprecipebook
     SUBDIR += phpsysinfo
-    SUBDIR += phpvirtualbox-71
     SUBDIR += phpvirtualbox-72
     SUBDIR += phpvirtualbox-legacy
     SUBDIR += piwigo

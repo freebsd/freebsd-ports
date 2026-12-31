@@ -6135,3 +6135,4 @@ www/qhttpengine||2026-12-31|Has expired: Obsolete: hasn't been updated in 8 year
 sysutils/beats91||2026-12-31|Has expired: Support for 9.1.x has ended 03 Feb 2026 - use beats94 or beats95 instead
 www/mod_auth_mysql2||2026-12-31|Has expired: Abandoned upstream, use mod_authn_dbd/mod_authz_dbd instead
 devel/svn_load_dirs||2026-12-31|Has expired: Superseded upstream by tools/client-side/svn-vendor.py, which devel/subversion no longer bundles; fetch it directly from a release tarball if you need it
+www/phpvirtualbox-71|www/phpvirtualbox-72|2026-12-31|Has expired: Upstream EOL reaches on 2026-04-21, use www/phpvirtualbox-72 instead
