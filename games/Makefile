@@ -1048,7 +1048,6 @@
     SUBDIR += wordwarvi
     SUBDIR += worldofpadman
     SUBDIR += wtf
-    SUBDIR += wxlauncher
     SUBDIR += xasteroids
     SUBDIR += xbat
     SUBDIR += xbill
