@@ -224,7 +224,6 @@
     SUBDIR += goattracker
     SUBDIR += gogglesmm
     SUBDIR += gonic
-    SUBDIR += goobox
     SUBDIR += gramofile
     SUBDIR += grip
     SUBDIR += gsequencer
