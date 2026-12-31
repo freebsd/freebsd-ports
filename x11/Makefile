@@ -419,7 +419,6 @@
     SUBDIR += py-waypaper
     SUBDIR += py-xcffib
     SUBDIR += py-xdot
-    SUBDIR += qimageblitz
     SUBDIR += qt5-qev
     SUBDIR += qt5-x11extras
     SUBDIR += qterminal
