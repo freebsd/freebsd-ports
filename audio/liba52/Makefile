@@ -8,7 +8,7 @@ MAINTAINER=	multimedia@FreeBSD.org
 COMMENT=	Free library for decoding ATSC A/52 streams, aka AC-3
 WWW=		https://git.adelielinux.org/community/a52dec/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		autoreconf libtool
