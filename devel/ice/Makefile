@@ -1,12 +1,15 @@
 PORTNAME=		Ice
 PORTVERSION=		3.6.5
 DISTVERSIONPREFIX=	v
-PORTREVISION=		2
+PORTREVISION=		3
 CATEGORIES=		devel
 
 MAINTAINER=		grembo@FreeBSD.org
 COMMENT=		Modern alternative to object middleware such as CORBA/COM/DCOM/COM+
 WWW=		http://www.zeroc.com/
+
+DEPRECATED=		License is not compatible with databases/db18, use devel/ice37 instead
+EXPIRATION_DATE=	2027-01-31
 
 LICENSE=		GPLv2
 
