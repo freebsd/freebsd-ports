@@ -56,6 +56,7 @@
     SUBDIR += libgedit-gfls
     SUBDIR += libmodi
     SUBDIR += linux-c7-dosfstools
+    SUBDIR += linux-rl9-fuse3-libs
     SUBDIR += lizardfs
     SUBDIR += lkl
     SUBDIR += ltfs
