@@ -9082,7 +9082,6 @@
     SUBDIR += z80ex
     SUBDIR += z88dk
     SUBDIR += zanata-cli
-    SUBDIR += zapcc
     SUBDIR += zeal
     SUBDIR += zfp
     SUBDIR += zix

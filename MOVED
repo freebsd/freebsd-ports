@@ -6036,3 +6036,4 @@ www/p5-Amon2-Lite||2026-12-31|Depends on expiring www/p5-Amon2
 www/p5-Amon2-Plugin-Web-CSRFDefender||2026-12-31|Depends on expiring www/p5-Amon2
 www/p5-Amon2-Plugin-Web-MobileAgent||2026-12-31|Depends on expiring www/p5-Amon2
 textproc/wv2||2026-12-31|No consumers in Ports, does not build with CMake 4
+devel/zapcc||2026-12-31|Abandoned upstream, based on an outdated LLVM 5 snapshot from 2018
