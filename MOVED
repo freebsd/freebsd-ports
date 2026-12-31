@@ -6178,3 +6178,4 @@ mail/phpmailer||2026-12-31|Has expired: Unsupported upstream even for security f
 devel/py-setuptools_scm7|devel/py-setuptools-scm8|2026-12-31|Has expired: Outdated, no more consumers.  Use devel/setuptools_scm8 instead
 emulators/virtualbox-ose-kmod-70|emulators/virtualbox-ose-kmod-72|2026-12-31|Has expired: Upstream EOL reaches on 2025-04-15, use emulators/virtualbox-ose-kmod-72 instead
 devel/arcanist-lib|devel/phorgeit-arcanist-lib|2026-12-31|Has expired: Discontinued, use devel/phorgeit-arcanist-lib instead
+emulators/virtualbox-ose|emulators/virtualbox-ose-72|2026-12-31|Has expired: Upstream EOL reaches on 2024-01-31, use emulators/virtualbox-ose-72 instead
