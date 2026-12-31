@@ -8,11 +8,11 @@ MAINTAINER=	joneum@FreeBSD.org
 COMMENT=	GNU Emacs modes for Git-related files
 WWW=		https://github.com/magit/git-modes
 
-LICENSE=	GPLv3
+LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	compat.el>=30.1.0.0:misc/compat.el
-RUN_DEPENDS=	compat.el>=30.1.0.0:misc/compat.el \
+BUILD_DEPENDS=	compat.el>=31.1.0.0:misc/compat.el
+RUN_DEPENDS=	compat.el>=31.1.0.0:misc/compat.el \
 		git:devel/git
 
 USES=		emacs:build gmake
