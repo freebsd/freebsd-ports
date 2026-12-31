@@ -141,7 +141,7 @@ CONFIGURE_ARGS+=	--with-language=${WEBALIZER_LANG}
 .endif
 
 .if ${PORT_OPTIONS:MWEBALIZER_CONV}
-.if ${WEBALIZER_LANG} != japanese
+.if ${WEBALIZER_LANG:U} != japanese
 BROKEN=		no conversion from UTF-8 needed
 .endif
 #	The patch file is written by URASHIMA Akira
