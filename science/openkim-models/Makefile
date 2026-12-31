@@ -11,7 +11,7 @@ WWW=		https://openkim.org/
 LICENSE=	CDDL
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	xxd:editors/vim
+BUILD_DEPENDS=	xxd:sysutils/xxd
 LIB_DEPENDS=	libkim-api.so:science/kim-api
 
 USES=		cmake:noninja compiler:c++11-lang fortran tar:txz
