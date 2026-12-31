@@ -1,7 +1,6 @@
 PORTNAME=	lazymake
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.5.0
-PORTREVISION=	1
+DISTVERSION=	0.6.0
 CATEGORIES=	devel
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -15,6 +14,7 @@ USES=		go:modules
 
 GO_MODULE=	github.com/rshelekhov/lazymake
 GO_TARGET=	./cmd/lazymake
+GO_LDFLAGS=	-X ${GO_MODULE}/version.Version=${DISTVERSION}
 
 PLIST_FILES=	bin/${PORTNAME}
 

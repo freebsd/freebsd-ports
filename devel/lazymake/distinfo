@@ -1,5 +1,5 @@
-TIMESTAMP = 1795441451
-SHA256 (go/devel_lazymake/lazymake-v0.5.0/v0.5.0.mod) = d34b3df781dd502983cf9b7914e792c5f6c47a1aaf1a1eb489e20c529d17e505
-SIZE (go/devel_lazymake/lazymake-v0.5.0/v0.5.0.mod) = 2104
-SHA256 (go/devel_lazymake/lazymake-v0.5.0/v0.5.0.zip) = c796c8dc2091ffb0ed5fafedf4258a2bd5bf64813e3af869ef9d5d1422be4c61
-SIZE (go/devel_lazymake/lazymake-v0.5.0/v0.5.0.zip) = 29352037
+TIMESTAMP = 1798712499
+SHA256 (go/devel_lazymake/lazymake-v0.6.0/v0.6.0.mod) = b149992e13db7cb067bc02be8ee273c5be3832ad0f3ce7a653652667608e223c
+SIZE (go/devel_lazymake/lazymake-v0.6.0/v0.6.0.mod) = 2092
+SHA256 (go/devel_lazymake/lazymake-v0.6.0/v0.6.0.zip) = e5885a551345068c3260192827cacfcb2c7bbf0648105ce4189e474f0b4b2977
+SIZE (go/devel_lazymake/lazymake-v0.6.0/v0.6.0.zip) = 29426047
