@@ -1,4 +1,4 @@
-TIMESTAMP = 1796999706
+TIMESTAMP = 1798712528
 SHA256 (rust/crates/anstream-1.0.1.crate) = 85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb
 SIZE (rust/crates/anstream-1.0.1.crate) = 29029
 SHA256 (rust/crates/anstyle-1.0.15.crate) = 6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7
@@ -83,5 +83,5 @@ SHA256 (rust/crates/windows-sys-0.101.0.crate) = eed2df9f5f458664c87437f6758f0d9
 SIZE (rust/crates/windows-sys-0.101.0.crate) = 2520717
 SHA256 (rust/crates/zmij-1.0.23.crate) = 29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b
 SIZE (rust/crates/zmij-1.0.23.crate) = 28612
-SHA256 (excelano-xray-v0.7.0_GH0.tar.gz) = 47e3a20f95c2cf1d47539c53bc36a1705914c32a1f20ae87d766c3ae123451df
-SIZE (excelano-xray-v0.7.0_GH0.tar.gz) = 66869
+SHA256 (excelano-xray-v0.8.0_GH0.tar.gz) = 2c4a86e9e1d71ca369e30158739301dce1dc2933254d62bddc01ee5602f4e38d
+SIZE (excelano-xray-v0.8.0_GH0.tar.gz) = 80256
