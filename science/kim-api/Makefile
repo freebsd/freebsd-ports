@@ -11,7 +11,7 @@ WWW=		https://openkim.org/ \
 LICENSE=	LGPL3
 LICENSE_FILE=	${WRKSRC}/LICENSE.LGPL
 
-BUILD_DEPENDS=	xxd:editors/vim
+BUILD_DEPENDS=	xxd:sysutils/xxd
 
 USES=		cmake:noninja fortran tar:txz
 USE_LDCONFIG=	yes
