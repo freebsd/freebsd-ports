@@ -1,0 +1,8 @@
+--- scripts/peazip.tap.orig	2026-12-30 07:45:30 UTC
++++ scripts/peazip.tap
+@@ -1,4 +1,4 @@
+-#!/usr/bin/sh
++#!/bin/sh
+ #
+ # vi:set et ai sw=2 sts=2 ts=2:
+ # -

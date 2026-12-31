@@ -1,5 +1,5 @@
 PORTNAME=	thunar-archive-plugin
-PORTVERSION=	0.6.0
+PORTVERSION=	0.7.0
 CATEGORIES=	archivers xfce
 MASTER_SITES=	XFCE/thunar-plugins
 DIST_SUBDIR=	xfce4
@@ -13,7 +13,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		compiler:c11 gettext-tools gnome meson pkgconfig tar:xz xfce
 USE_GNOME=	gtk30
-USE_XFCE=	libexo thunar
+USE_XFCE=	thunar
 
 OPTIONS_DEFINE=	NLS
 OPTIONS_SUB=	yes
