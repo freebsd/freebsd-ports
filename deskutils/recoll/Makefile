@@ -11,14 +11,10 @@ WWW=		https://www.recoll.org/
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-DEPRECATED=	Depends on expired and vulnerable textproc/antiword
-EXPIRATION_DATE=2026-12-31
-
 BUILD_DEPENDS=	${PY_SETUPTOOLS}
 LIB_DEPENDS=	libfam.so.0:devel/gamin \
 		libxapian.so:databases/xapian-core
-RUN_DEPENDS=	antiword:textproc/antiword \
-		catdoc:textproc/catdoc \
+RUN_DEPENDS=	catdoc:textproc/catdoc \
 		unrar:archivers/unrar \
 		unrtf:textproc/unrtf \
 		wpd2html:textproc/libwpd010
