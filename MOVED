@@ -6160,3 +6160,4 @@ www/mod_http2||2026-12-31|Has expired: Standalone mod_http2 project has been arc
 databases/mysql80-client||2026-12-31|Has expired: EOLed upstream, switch to newer version
 databases/mysql80-server||2026-12-31|Has expired: EOLed upstream, switch to newer version
 games/openspades||2026-12-31|Has expired: Last release years ago, does not build with CMake 4
+devel/py-aiocache||2026-12-31|Has expired: No longer used by any port in the tree
