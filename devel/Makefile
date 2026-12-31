@@ -691,7 +691,6 @@
     SUBDIR += elfutils
     SUBDIR += elm-format
     SUBDIR += emacs-lsp-booster
-    SUBDIR += embb
     SUBDIR += emscripten
     SUBDIR += enkits
     SUBDIR += entt

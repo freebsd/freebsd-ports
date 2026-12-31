@@ -6140,3 +6140,4 @@ games/wxlauncher||2026-12-31|Has expired: No releases in 10 years, does not buil
 games/zdoom||2026-12-31|Has expired: Last release years ago, does not build with CMake 4
 devel/subversion-book||2026-12-31|Has expired: Horribly out of date, documents Subversion 1.7 only
 net/nats-streaming-server|net/nats-server|2026-12-31|Has expired: Deprecated by upstream, use JetStream in net/nats-server instead
+devel/embb||2026-12-31|Has expired: No active upstream development
