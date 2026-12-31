@@ -5,7 +5,8 @@ CATEGORIES=	www
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Fast and secure runtime for WebAssembly
-WWW=		https://wasmtime.dev/
+WWW=		https://wasmtime.dev/ \
+		https://github.com/bytecodealliance/wasmtime
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
