@@ -6142,3 +6142,4 @@ devel/subversion-book||2026-12-31|Has expired: Horribly out of date, documents S
 net/nats-streaming-server|net/nats-server|2026-12-31|Has expired: Deprecated by upstream, use JetStream in net/nats-server instead
 devel/embb||2026-12-31|Has expired: No active upstream development
 audio/goobox||2026-12-31|Has expired: Depends on expired audio/libcoverart
+audio/libcoverart||2026-12-31|Has expired: Abandoned upstream, does not build with CMake 4

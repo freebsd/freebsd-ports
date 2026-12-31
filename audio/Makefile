@@ -345,7 +345,6 @@
     SUBDIR += libcanberra-pulse
     SUBDIR += libcdaudio
     SUBDIR += libconvolve
-    SUBDIR += libcoverart
     SUBDIR += libdiscid
     SUBDIR += libdjinterop
     SUBDIR += libdssialsacompat
