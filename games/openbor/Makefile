@@ -40,7 +40,7 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	DCurrent
 GH_TAGNAME?=	7569231a
 
-USES+=		cpe gmake pkgconfig sdl
+USES+=		cpe gl gmake pkgconfig sdl
 .if ${PORTVERSION} < 4433
 USE_CSTD=	gnu89
 .endif
@@ -51,6 +51,7 @@ USE_SDL=	gfx2
 .else
 USE_SDL=	sdl2
 .endif
+USE_GL=		gl
 WRKSRC_SUBDIR=	engine
 MAKE_ENV=	BUILD_LINUX=1 SDKPATH="${LOCALBASE}" \
 		GCC_TARGET="${CONFIGURE_TARGET}"
