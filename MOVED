@@ -6147,3 +6147,4 @@ deskutils/maliit-keyboard||2026-12-31|Has expired: Development discontinued, doe
 deskutils/qtfeedback||2026-12-31|Has expired: Development discontinued, does not support Qt 6
 databases/kdb||2026-12-31|Has expired: Development discontinued, does not support Qt 6
 databases/py-harlequin-mysql||2026-12-31|Has expired: Depends on expiring databases/py-harlequin
+databases/py-harlequin-postgres||2026-12-31|Has expired: Depends on expiring databases/py-harlequin
