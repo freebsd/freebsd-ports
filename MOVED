@@ -6138,3 +6138,4 @@ devel/svn_load_dirs||2026-12-31|Has expired: Superseded upstream by tools/client
 www/phpvirtualbox-71|www/phpvirtualbox-72|2026-12-31|Has expired: Upstream EOL reaches on 2026-04-21, use www/phpvirtualbox-72 instead
 games/wxlauncher||2026-12-31|Has expired: No releases in 10 years, does not build with CMake 4
 games/zdoom||2026-12-31|Has expired: Last release years ago, does not build with CMake 4
+devel/subversion-book||2026-12-31|Has expired: Horribly out of date, documents Subversion 1.7 only

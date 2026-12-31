@@ -8832,7 +8832,6 @@
     SUBDIR += subprocess
     SUBDIR += subprocess.h
     SUBDIR += subversion
-    SUBDIR += subversion-book
     SUBDIR += subversion-lts
     SUBDIR += subversive
     SUBDIR += sunpromake
