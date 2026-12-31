@@ -4,7 +4,7 @@ DISTVERSION=	1.5.1
 PORTEPOCH=	1
 CATEGORIES=	devel elisp
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	joneum@FreeBSD.org
 COMMENT=	GNU Emacs modes for Git-related files
 WWW=		https://github.com/magit/git-modes
 
