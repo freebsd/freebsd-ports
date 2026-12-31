@@ -12,7 +12,7 @@
 PORTNAME=	joplin
 DISTVERSIONPREFIX=	v
 DISTVERSION=	3.7.24
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	deskutils
 MASTER_SITES=	https://www.sqlite.org/2024/:sqlite
 PKGNAMESUFFIX=	-desktop
@@ -30,6 +30,9 @@ WWW=		https://joplinapp.org
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+DEPRECATED=	Depends on expired devel/electron42
+EXPIRATION_DATE=2027-02-01
 
 FETCH_DEPENDS=	npm${NODEJS_SUFFIX}>0:www/npm${NODEJS_SUFFIX}
 BUILD_DEPENDS=	7zz:archivers/7-zip \
