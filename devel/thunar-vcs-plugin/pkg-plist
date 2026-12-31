@@ -17,6 +17,7 @@ share/icons/hicolor/48x48/apps/org.xfce.thunar-vcs-plugin.subversion.png
 %%NLS%%share/locale/el/LC_MESSAGES/thunar-vcs-plugin.mo
 %%NLS%%share/locale/en_AU/LC_MESSAGES/thunar-vcs-plugin.mo
 %%NLS%%share/locale/en_GB/LC_MESSAGES/thunar-vcs-plugin.mo
+%%NLS%%share/locale/eo/LC_MESSAGES/thunar-vcs-plugin.mo
 %%NLS%%share/locale/es/LC_MESSAGES/thunar-vcs-plugin.mo
 %%NLS%%share/locale/eu/LC_MESSAGES/thunar-vcs-plugin.mo
 %%NLS%%share/locale/fi/LC_MESSAGES/thunar-vcs-plugin.mo
@@ -32,7 +33,11 @@ share/icons/hicolor/48x48/apps/org.xfce.thunar-vcs-plugin.subversion.png
 %%NLS%%share/locale/ie/LC_MESSAGES/thunar-vcs-plugin.mo
 %%NLS%%share/locale/is/LC_MESSAGES/thunar-vcs-plugin.mo
 %%NLS%%share/locale/it/LC_MESSAGES/thunar-vcs-plugin.mo
+%%NLS%%share/locale/ka/LC_MESSAGES/thunar-vcs-plugin.mo
+%%NLS%%share/locale/kk/LC_MESSAGES/thunar-vcs-plugin.mo
 %%NLS%%share/locale/ko/LC_MESSAGES/thunar-vcs-plugin.mo
+%%NLS%%share/locale/la/LC_MESSAGES/thunar-vcs-plugin.mo
+%%NLS%%share/locale/lo/LC_MESSAGES/thunar-vcs-plugin.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/thunar-vcs-plugin.mo
 %%NLS%%share/locale/lv/LC_MESSAGES/thunar-vcs-plugin.mo
 %%NLS%%share/locale/ms/LC_MESSAGES/thunar-vcs-plugin.mo
@@ -55,5 +60,6 @@ share/icons/hicolor/48x48/apps/org.xfce.thunar-vcs-plugin.subversion.png
 %%NLS%%share/locale/uk/LC_MESSAGES/thunar-vcs-plugin.mo
 %%NLS%%share/locale/ur/LC_MESSAGES/thunar-vcs-plugin.mo
 %%NLS%%share/locale/ur_PK/LC_MESSAGES/thunar-vcs-plugin.mo
+%%NLS%%share/locale/vi/LC_MESSAGES/thunar-vcs-plugin.mo
 %%NLS%%share/locale/zh_CN/LC_MESSAGES/thunar-vcs-plugin.mo
 %%NLS%%share/locale/zh_TW/LC_MESSAGES/thunar-vcs-plugin.mo
