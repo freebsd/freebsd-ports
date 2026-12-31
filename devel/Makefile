@@ -4346,7 +4346,6 @@
     SUBDIR += perfetto
     SUBDIR += performance
     SUBDIR += perlconsole
-    SUBDIR += phabricator
     SUBDIR += phasar
     SUBDIR += phorgeit-arcanist
     SUBDIR += phorgeit-arcanist-lib
