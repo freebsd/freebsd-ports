@@ -296,7 +296,6 @@
     SUBDIR += web1913-fpw
     SUBDIR += webalizer
     SUBDIR += wordnet-fpw
-    SUBDIR += wordpress
     SUBDIR += wwasw-fpw
     SUBDIR += xpdf
     SUBDIR += xshodou

@@ -6119,3 +6119,4 @@ multimedia/ffmpeg3||2026-12-31|Has expired: There are no more consumers of this 
 chinese/wordpress-zh_TW|www/wordpress|2026-12-31|Has expired: Localized tarballs are re-rolled upstream in place; use www/wordpress and let it download language packs
 devel/arcanist||2026-12-31|Has expired: Discontinued, use devel/phorgeit-arcanist instead
 german/wordpress|www/wordpress|2026-12-31|Has expired: Localized tarballs are re-rolled upstream in place; use www/wordpress and let it download language packs
+japanese/wordpress|www/wordpress|2026-12-31|Has expired: Localized tarballs are re-rolled upstream in place; use www/wordpress and let it download language packs
