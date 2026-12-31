@@ -1125,6 +1125,7 @@
     SUBDIR += qimgv
     SUBDIR += qiv
     SUBDIR += qr-code-generator
+    SUBDIR += qrcode-barcode-scanner
     SUBDIR += qt5-3d
     SUBDIR += qt5-graphicaleffects
     SUBDIR += qt5-imageformats
