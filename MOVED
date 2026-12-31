@@ -6191,3 +6191,4 @@ www/forgejo16|www/forgejo17|2026-12-31|Has expired: Unsupported, please switch t
 net/l2tpd||2026-12-31|Has expired: Upstream project has retired and port is vulnerable since 2004
 russian/wordpress|www/wordpress|2026-12-31|Has expired: Localized tarballs are re-rolled upstream in place; use www/wordpress and let it download language packs
 misc/py-insightface||2026-12-31|Has expired: No longer used by any port in the tree
+net-mgmt/py-pyzabbix|net-mgmt/py-zabbix-utils|2026-12-31|Has expired: Superseded by the official net-mgmt/py-zabbix-utils
