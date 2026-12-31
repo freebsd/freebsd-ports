@@ -6183,3 +6183,4 @@ emulators/virtualbox-ose-70|emulators/virtualbox-ose-72|2026-12-31|Has expired: 
 emulators/virtualbox-ose-71|emulators/virtualbox-ose-72|2026-12-31|Has expired: Upstream EOL reaches on 2026-04-21, use emulators/virtualbox-ose-72 instead
 devel/py-tree-sitter-languages|textproc/py-tree-sitter-language-pack|2026-12-31|Has expired: Unmaintained by upstream. Use textproc/py-tree-sitter-language-pack instead
 x11/plasma6lts-kwayland-integration||2026-12-31|Has expired: Depends on unsupported Qt 5 and KF5
+editors/lazarus-qt5-devel||2026-12-31|Has expired: Depends on unsupported Qt5, no consumers left
