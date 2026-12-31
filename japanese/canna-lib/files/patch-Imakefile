@@ -18,11 +18,3 @@
  instmost:: mkbindir mklibdir mkdicdir mkerrdir
  
  MakeDirectories(mkbindir, $(cannaBinDir))
-@@ -184,6 +184,7 @@ instsgs::
- 		(cd $$i ; echo "installing" "in $(CURRENT_DIR)/$$i..."; \
- 		$(MAKE) $(MFLAGS) DESTDIR='$(DESTDIR)' install); \
- 	done
-+	$(INSTALL) $(INSTALLFLAGS) $(INSTDATFLAGS) pubconf.h $(DESTDIR)$(cannaIncDir)
- 
- instmost::
- 	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
