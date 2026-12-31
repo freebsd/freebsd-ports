@@ -52,7 +52,6 @@
     SUBDIR += amberfish
     SUBDIR += angle-grinder
     SUBDIR += ansifilter
-    SUBDIR += antiword
     SUBDIR += apache-commons-csv
     SUBDIR += apache-poi
     SUBDIR += apache-solr
