@@ -1,5 +1,5 @@
 Fastfetch is a neofetch-like tool for fetching system information and
 displaying it in a visually appealing way. It is written mainly in C, with a
 focus on performance and customizability. Currently, it supports Linux, macOS,
-Windows 8.1+, Android, iOS / iPadOS / tvOS (jailbroken), FreeBSD, OpenBSD,
-NetBSD, DragonFly, Haiku and SunOS (illumos, Solaris).
+Windows 8.1+, Android, iOS / iPadOS / tvOS (jailbroken), HarmonyOS (OHOS),
+FreeBSD, OpenBSD, NetBSD, DragonFly, Haiku and SunOS (illumos, Solaris).
