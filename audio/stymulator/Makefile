@@ -8,7 +8,7 @@ DISTNAME=	STYMulator-${DISTVERSION}
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Command-line Yamaha YM2149 (.ym) chiptune player
-WWW=		http://atariarea.krap.pl/stymulator/
+WWW=		https://atariarea.krap.pl/stymulator/
 
 LICENSE=	GPL-2.0-or-later
 

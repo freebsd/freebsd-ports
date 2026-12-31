@@ -4,7 +4,7 @@ CATEGORIES=	comms
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Subsurface version of libdivecomputer
-WWW=		http://www.libdivecomputer.org
+WWW=		https://www.libdivecomputer.org/
 
 LICENSE=	LGPL21+
 LICENSE_FILE=	${WRKSRC}/COPYING

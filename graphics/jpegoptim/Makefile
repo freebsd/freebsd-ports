@@ -6,7 +6,7 @@ MASTER_SITES=   https://github.com/tjko/${PORTNAME}/releases/download/v${DISTVER
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Utility to optimize jpeg files
-WWW=		http://www.kokkonen.net/tjko/projects.html
+WWW=		https://www.kokkonen.net/tjko/projects.html
 
 LICENSE=	GPL-3.0-or-later
 
