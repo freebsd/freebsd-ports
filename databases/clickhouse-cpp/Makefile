@@ -7,7 +7,8 @@ MAINTAINER=	madpilot@FreeBSD.org
 COMMENT=	C++ client for ClickHouse
 WWW=		https://clickhouse.com/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64 powerpc64le
 ONLY_FOR_ARCHS_REASON=	only supported on aarch64, amd64, powerpc64 and powerpc64le
