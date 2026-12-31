@@ -21,7 +21,6 @@
     SUBDIR += py-pytils
     SUBDIR += rubygem-russian
     SUBDIR += rux
-    SUBDIR += wordpress
     SUBDIR += xcode
     SUBDIR += xruskb
 
