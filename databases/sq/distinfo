@@ -1,7 +1,7 @@
-TIMESTAMP = 1798208138
-SHA256 (go/databases_sq/neilotoole-sq-v0.59.0_GH0/v0.59.0.mod) = 35220dcd38ebc431f9db57454b0b50c0f3453b10233816442761a32f947d683f
-SIZE (go/databases_sq/neilotoole-sq-v0.59.0_GH0/v0.59.0.mod) = 10563
-SHA256 (go/databases_sq/neilotoole-sq-v0.59.0_GH0/v0.59.0.zip) = fcf4915da5b4125e26765195e0d2908764d40dee0e731cc5b3391803398e6a1c
-SIZE (go/databases_sq/neilotoole-sq-v0.59.0_GH0/v0.59.0.zip) = 55154528
-SHA256 (go/databases_sq/neilotoole-sq-v0.59.0_GH0/neilotoole-sq-v0.59.0_GH0.tar.gz) = a8b924ac065b7fcc929947321b51e37ddde7f45d2a937417d8ccc4c43341265c
-SIZE (go/databases_sq/neilotoole-sq-v0.59.0_GH0/neilotoole-sq-v0.59.0_GH0.tar.gz) = 84033319
+TIMESTAMP = 1798712524
+SHA256 (go/databases_sq/neilotoole-sq-v0.61.0_GH0/v0.61.0.mod) = 9847ed063af1319acc3e860efc82ae40926d4ac815d09bf96d0c2f1fb99d2d91
+SIZE (go/databases_sq/neilotoole-sq-v0.61.0_GH0/v0.61.0.mod) = 11860
+SHA256 (go/databases_sq/neilotoole-sq-v0.61.0_GH0/v0.61.0.zip) = c78877b4971de0e5778e25487d90c87edd3f90a0d0c383cd86b28e086d41d8f3
+SIZE (go/databases_sq/neilotoole-sq-v0.61.0_GH0/v0.61.0.zip) = 57294360
+SHA256 (go/databases_sq/neilotoole-sq-v0.61.0_GH0/neilotoole-sq-v0.61.0_GH0.tar.gz) = 0dc165f8961bd39bbab3139e38fe660aa87d3fe0c44ee67ba09de8f63d83df04
+SIZE (go/databases_sq/neilotoole-sq-v0.61.0_GH0/neilotoole-sq-v0.61.0_GH0.tar.gz) = 74557081
