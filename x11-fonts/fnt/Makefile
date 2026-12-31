@@ -1,5 +1,5 @@
 PORTNAME=	fnt
-DISTVERSION=	1.9.2
+DISTVERSION=	2.0
 CATEGORIES=	x11-fonts sysutils
 
 MAINTAINER=	nxjoseph@FreeBSD.org
@@ -11,7 +11,6 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	bash:shells/bash \
 		chafa:graphics/chafa \
-		curl:ftp/curl \
 		gsed:textproc/gsed \
 		lynx:www/lynx \
 		otfinfo:print/typetools
