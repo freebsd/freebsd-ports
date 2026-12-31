@@ -1475,7 +1475,6 @@
     SUBDIR += py-gi-docgen
     SUBDIR += py-gladtex
     SUBDIR += py-graphemeu
-    SUBDIR += py-grep-ast
     SUBDIR += py-griffe
     SUBDIR += py-griffecli
     SUBDIR += py-griffelib
