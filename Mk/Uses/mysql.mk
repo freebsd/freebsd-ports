@@ -59,7 +59,6 @@ DEFAULT_MYSQL_VER?=	${MYSQL_DEFAULT:S/.//}
 # MySQL client version currently supported.
 # When adding a version, please keep the comment in
 # Mk/bsd.default-versions.mk in sync.
-MYSQL80_LIBVER=		21
 MYSQL84_LIBVER=		24
 MYSQL97_LIBVER=		24
 MYSQL2610_LIBVER=	24
