@@ -1,6 +1,6 @@
 PORTNAME=	kwallet
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	sysutils kde kde-frameworks
 
 MAINTAINER=	kde@FreeBSD.org
@@ -27,11 +27,5 @@ USE_XORG=	x11
 
 # KF6 coinstallability
 CMAKE_OFF=	BUILD_KWALLET_QUERY
-
-OPTIONS_DEFINE=		PINENTRY
-OPTIONS_DEFAULT=	PINENTRY
-
-PINENTRY_DESC=	Include pinentry-qt, for wallet passwords
-PINENTRY_RUN_DEPENDS=	pinentry-qt5:security/pinentry-qt5
 
 .include <bsd.port.mk>
