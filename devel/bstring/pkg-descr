@@ -1,2 +1,4 @@
 The Better String Library is an abstraction of a string data type which is
 superior to the C library char buffer string type, or C++'s std::string.
+
+This is a fork of Paul Hsieh's Better String Library.
