@@ -188,7 +188,6 @@
     SUBDIR += sdr++
     SUBDIR += sdrangel
     SUBDIR += ser2net
-    SUBDIR += serialoverip
     SUBDIR += sigdigger
     SUBDIR += sigutils
     SUBDIR += smstools3
