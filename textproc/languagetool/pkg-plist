@@ -1128,6 +1128,7 @@ bin/languagetool-gui
 %%DATADIR%%/org/languagetool/rules/de/GermanRepeatedWordsRule.class
 %%DATADIR%%/org/languagetool/rules/de/GermanSpellerRule$ExpandingReader.class
 %%DATADIR%%/org/languagetool/rules/de/GermanSpellerRule.class
+%%DATADIR%%/org/languagetool/rules/de/GermanSpellerSuppressions.class
 %%DATADIR%%/org/languagetool/rules/de/GermanStyleRepeatedWordRule.class
 %%DATADIR%%/org/languagetool/rules/de/GermanSuppressMisspelledSuggestionsFilter.class
 %%DATADIR%%/org/languagetool/rules/de/GermanTools.class
