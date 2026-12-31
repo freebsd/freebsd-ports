@@ -1,0 +1,9 @@
+--- pyproject.toml.orig	2026-10-08 21:51:05 UTC
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools==75.4.0", "setuptools_scm==8.1.0"]
++requires = ["setuptools", "setuptools_scm"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
