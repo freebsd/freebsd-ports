@@ -6113,3 +6113,4 @@ textproc/kibana93||2026-12-31|Has expired: Support for 9.3.x has ended 04 Aug 20
 textproc/py-mkdocstrings-python-legacy|textproc/py-mkdocstrings|2026-12-31|Has expired: Upstream repo archived on 29th September 2026. Please use textproc/py-mkdocstrings instead
 databases/kexi||2026-12-31|Has expired: Abandoned, unlikely to be ported to Qt6
 textproc/kreport||2026-12-31|Has expired: Development discontinued, does not support Qt 6
+x11-toolkits/kproperty||2026-12-31|Has expired: Development discontinued, does not support Qt 6
