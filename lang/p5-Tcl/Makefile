@@ -16,9 +16,8 @@ TEST_DEPENDS=	p5-Devel-Refcount>0:devel/p5-Devel-Refcount
 USES=		perl5 tcl
 USE_PERL5=	configure
 
-CONFIGURE_ARGS=	${TCLSH} \
-		--nousestubs \
-		--tclsh
+CONFIGURE_ARGS=	--nousestubs \
+		--tclsh ${TCLSH} 
 PORTSCOUT=	limit:^[0-9\.]*$$
 
 post-install:

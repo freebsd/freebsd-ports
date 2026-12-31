@@ -18,7 +18,6 @@ TEST_DEPENDS=		p5-File-Slurper>=0:devel/p5-File-Slurper \
 USES=		perl5
 USE_PERL5=	configure
 
-CONFIGURE_ARGS=	/dev/null \
-		<
+CONFIGURE_ARGS=	< /dev/null
 
 .include <bsd.port.mk>
