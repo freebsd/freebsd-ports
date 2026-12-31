@@ -6167,3 +6167,4 @@ deskutils/maliit-framework||2026-12-31|Has expired: Development discontinued, do
 devel/injeqt||2026-12-31|Has expired: Development discontinued, does not support Qt 6
 sysutils/beats92||2026-12-31|Has expired: Support for 9.2.x has ended 05 May 2026 - use beats94 or beats95 instead
 sysutils/logstash92||2026-12-31|Has expired: Support for 9.2.x has ended 05 May 2026 - use logstash94 or logstash95 instead
+sysutils/logstash93||2026-12-31|Has expired: Support for 9.3.x has ended 04 Aug 2026 - use logstash94 or logstash95 instead
