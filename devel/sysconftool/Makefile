@@ -7,7 +7,8 @@ MAINTAINER=	madpilot@FreeBSD.org
 COMMENT=	Helps to install application configuration files
 WWW=		https://www.Courier-MTA.org/sysconftool/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
+LICENSE_FILE=	${WRKSRC}/COPYING.GPL
 
 USES=		autoreconf perl5 tar:bzip2
 GNU_CONFIGURE=	yes
