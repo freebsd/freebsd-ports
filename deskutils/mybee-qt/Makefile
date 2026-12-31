@@ -1,6 +1,6 @@
 PORTNAME=	mybee-qt
 DISTVERSION=	25.02.1
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	deskutils
 
 MAINTAINER=	fbsd-ports@convectix.com
@@ -8,6 +8,9 @@ COMMENT=	GUI to interact with CBSD and MyBee appliances
 WWW=		https://github.com/myb-project
 
 LICENSE=	MIT
+
+DEPRECATED=	Depends on expired net/freerdp
+EXPIRATION_DATE=2027-02-01
 
 BUILD_DEPENDS=	curl:ftp/curl \
 		xfreerdp:net/freerdp
