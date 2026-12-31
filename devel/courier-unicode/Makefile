@@ -7,7 +7,8 @@ MAINTAINER=	madpilot@FreeBSD.org
 COMMENT=	Courier implementation of Unicode Standard related algorithms
 WWW=		https://www.courier-mta.org/unicode/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
+LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		compiler:c++11-lang iconv libtool localbase:ldflags \
 		perl5 tar:bzip2
