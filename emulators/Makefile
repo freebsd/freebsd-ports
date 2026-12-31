@@ -166,7 +166,6 @@
     SUBDIR += vgb-bin
     SUBDIR += vgba-bin
     SUBDIR += vice
-    SUBDIR += virtualbox-ose-70
     SUBDIR += virtualbox-ose-71
     SUBDIR += virtualbox-ose-72
     SUBDIR += virtualbox-ose-additions-72
