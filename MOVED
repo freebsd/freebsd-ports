@@ -6161,3 +6161,4 @@ databases/mysql80-client||2026-12-31|Has expired: EOLed upstream, switch to newe
 databases/mysql80-server||2026-12-31|Has expired: EOLed upstream, switch to newer version
 games/openspades||2026-12-31|Has expired: Last release years ago, does not build with CMake 4
 devel/py-aiocache||2026-12-31|Has expired: No longer used by any port in the tree
+sysutils/logstash91||2026-12-31|Has expired: Support for 9.1.x has ended 03 Feb 2026 - use logstash94 or logstash95 instead
