@@ -1,5 +1,5 @@
---- classes/unix/unixkey.cc.orig	2026-06-21 19:50:02 UTC
-+++ classes/unix/unixkey.cc
+--- tvision/classes/unix/unixkey.cc.orig	2026-12-31 08:15:36 UTC
++++ tvision/classes/unix/unixkey.cc
 @@ -22,6 +22,7 @@ key, Shift+(Inset,End,Home,PgUp,PgDn,Delete,Arrows,etc
  key, Shift+(Inset,End,Home,PgUp,PgDn,Delete,Arrows,etc.) and more.
  

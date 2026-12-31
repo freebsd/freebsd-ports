@@ -151,7 +151,7 @@ include/rhtvision/tv/window.h
 include/rhtvision/tv/yes_mss.h
 lib/librhtv.a
 lib/librhtv.so
-lib/librhtv.so.2
+lib/librhtv.so.%%VERSION_MAJOR%%
 lib/librhtv.so.%%VERSION%%
 lib/libtvfintl.a
 %%NLS%%share/locale/es/LC_MESSAGES/tvision%%VERSION%%.mo

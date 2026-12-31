@@ -1,3 +1,5 @@
-A complete C++ Text User Interface (TUI) featuring windows, dialogs
-(buttons, check and radio boxes, input boxes, etc.), mouse support,
-menus, etc. It's available for various platforms and compilers.
+A multiplatform Text User Interface from the 1990s, tvision is a complete C++
+port of the Borland Turbo Vision framework to various platforms.
+
+The Text User Interface (TUI) features: windows, dialogs (buttons, check and
+radio boxes, input boxes, etc.), mouse support, menus, etc.
