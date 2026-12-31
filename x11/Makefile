@@ -391,7 +391,6 @@
     SUBDIR += plasma6lts-kglobalacceld
     SUBDIR += plasma6lts-kscreen
     SUBDIR += plasma6lts-kwayland
-    SUBDIR += plasma6lts-kwayland-integration
     SUBDIR += plasma6lts-layer-shell-qt
     SUBDIR += plasma6lts-libkscreen
     SUBDIR += plasma6lts-libplasma
