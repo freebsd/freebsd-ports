@@ -6145,3 +6145,4 @@ audio/goobox||2026-12-31|Has expired: Depends on expired audio/libcoverart
 audio/libcoverart||2026-12-31|Has expired: Abandoned upstream, does not build with CMake 4
 deskutils/maliit-keyboard||2026-12-31|Has expired: Development discontinued, does not support Qt 6
 deskutils/qtfeedback||2026-12-31|Has expired: Development discontinued, does not support Qt 6
+databases/kdb||2026-12-31|Has expired: Development discontinued, does not support Qt 6
