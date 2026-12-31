@@ -15,7 +15,7 @@ NOT_FOR_ARCHS=	i386 powerpc
 
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}tabulate>0:devel/py-tabulate@${PY_FLAVOR}
 
-USES=		cmake compiler:c++14-lang llvm:min=15,max=18,build,run,noexport localbase \
+USES=		cmake compiler:c++14-lang llvm:min=17,max=18,build,run,noexport localbase \
 		pkgconfig python:run shebangfix sqlite
 USE_GITHUB=	yes
 SHEBANG_FILES=	tools/klee-stats/klee-stats tools/ktest-tool/ktest-tool tools/klee-zesti/klee-zesti
