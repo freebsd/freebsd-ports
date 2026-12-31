@@ -1,7 +1,7 @@
 PORTNAME=	minecraft-server
-DISTVERSION=	26.1.2
+DISTVERSION=	26.3
 CATEGORIES=	games java
-MASTER_SITES=	https://piston-data.mojang.com/v1/objects/97ccd4c0ed3f81bbb7bfacddd1090b0c56f9bc51/
+MASTER_SITES=	https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/
 DISTNAME=	server
 EXTRACT_SUFX=	.jar
 DIST_SUBDIR=	${PORTNAME}-${DISTVERSION}
