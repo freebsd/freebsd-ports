@@ -13,9 +13,6 @@ WWW=		https://shotcut.org/
 
 LICENSE=	GPLv3
 
-DEPRECATED=	Depends on unsupported Qt5, use multimedia/shotcut-qt6 instead
-EXPIRATION_DATE=	2026-12-31
-
 LIB_DEPENDS=	libfftw3.so:math/fftw3
 RUN_DEPENDS=	ffmpeg:multimedia/ffmpeg \
 		${LOCALBASE}/lib/libjack.so:audio/jack
