@@ -1,5 +1,6 @@
 PORTNAME=	snappymail
 DISTVERSION=	3.3.3
+PORTREVISION=	1
 CATEGORIES=	mail www
 MASTER_SITES=	https://github.com/the-djmaze/snappymail/releases/download/v${DISTVERSION}/
 PKGNAMESUFFIX=	${PHP_PKGNAMESUFFIX}
@@ -15,7 +16,7 @@ RUN_DEPENDS=	${PECL_PKGNAMEPREFIX}APCu>0:devel/pecl-APCu@${PHP_FLAVOR} \
 		${PECL_PKGNAMEPREFIX}xxtea>0:security/pecl-xxtea@${PHP_FLAVOR}
 
 USES=		php:web,flavors
-USE_PHP=	ctype curl dom fileinfo gd iconv intl mbstring phar simplexml \
+USE_PHP=	ctype curl dom fileinfo filter gd iconv intl mbstring phar simplexml \
 		sodium tidy xml zip zlib
 
 NO_ARCH=	yes
