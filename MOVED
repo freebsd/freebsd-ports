@@ -6106,3 +6106,4 @@ x11/py-pyvirtualdisplay||2026-12-31|Has expired: Depends on expired x11/py-pyscr
 x11/py-pyscreenshot||2026-12-31|Has expired: Deprecated in favor of py-pillow
 x11/waveterm||2026-12-31|Has expired: Depends on expired devel/electron41
 devel/electron41||2026-12-31|Has expired: EOLed upstream, switch to newer version
+www/p5-Amon2||2026-12-31|Has expired: Depends on expired www/p5-HTTP-Session2
