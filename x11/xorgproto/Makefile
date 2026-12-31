@@ -1,5 +1,5 @@
 PORTNAME=	xorgproto
-DISTVERSION=	2026.1
+DISTVERSION=	2026.2
 CATEGORIES=	x11
 
 MAINTAINER=	x11@FreeBSD.org
@@ -16,8 +16,5 @@ CONFIGURE_ARGS=	--without-fop \
 		--disable-specs
 
 OPTIONS_DEFINE=	DOCS
-
-pre-patch:
-	@${MKDIR} ${WRKSRC}/man
 
 .include <bsd.port.mk>
