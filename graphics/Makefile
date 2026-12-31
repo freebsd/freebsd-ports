@@ -60,7 +60,6 @@
     SUBDIR += alizams
     SUBDIR += aloadimage
     SUBDIR += alpng
-    SUBDIR += ampasACES-container
     SUBDIR += ampasCTL
     SUBDIR += animorph
     SUBDIR += ansilove
