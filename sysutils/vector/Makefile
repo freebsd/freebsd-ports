@@ -9,6 +9,11 @@ COMMENT=	High-performance observability data pipeline
 WWW=		https://vector.dev \
 		https://github.com/vectordotdev/vector
 
+# rustc runs out of address space compiling the 'vector' crate on 32-bit
+# targets ("memory allocation of 523776 bytes failed", 144i386-default)
+NOT_FOR_ARCHS=	armv6 armv7 i386 powerpc
+NOT_FOR_ARCHS_REASON=	the vector crate does not fit in a 32-bit address space when built by rustc
+
 LICENSE=	MPL20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
