@@ -1,6 +1,6 @@
 {
   "name": "bulwark-webmail",
-  "version": "1.26.3",
+  "version": "1.26.4",
   "description": "Bulwark Webmail: self-hosted webmail for mail, calendar, contacts and files, built on JMAP",
   "author": "Bulwark Mail <dev@bulwarkmail.org>",
   "license": "AGPL-3.0-only",
@@ -84,7 +84,7 @@
     "ioredis": "^5.11.1",
     "jalaali-js": "^2.0.1",
     "jszip": "^3.10.2",
-    "next": "^16.4.6",
+    "next": "^16.5.3",
     "next-intl": "^4.13.3",
     "otpauth": "^9.6.0",
     "pdfjs-dist": "^6.5.438",

@@ -1,5 +1,5 @@
 PORTNAME=	bulwark
-DISTVERSION=	1.26.3
+DISTVERSION=	1.26.4
 CATEGORIES=	mail www
 MASTER_SITES=	https://registry.npmjs.org/@esbuild/freebsd-arm64/-/freebsd-arm64-${_ESBUILD_VER}.tgz?dummy=/:esbuild
 DISTFILES=	esbuild-freebsd-arm64-${_ESBUILD_VER}.tgz:esbuild
@@ -51,7 +51,7 @@ BUILD_DEPENDS_powerpc64le=	${BUILD_DEPENDS_aarch64}
 _ESBUILD_VER=	0.28.2
 
 # Commit of the release tag, shown in the About screen
-BULWARK_COMMIT=	6dd9060
+BULWARK_COMMIT=	4194510
 
 MAKE_ENV=	BULWARK_BUILD_SEED=${DISTVERSION} \
 		GIT_COMMIT=${BULWARK_COMMIT} \

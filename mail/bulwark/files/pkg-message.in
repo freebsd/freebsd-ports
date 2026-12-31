@@ -138,4 +138,24 @@ messages, also in the Trash before emptying it. See
 https://github.com/bulwarkmail/webmail/releases/tag/1.26.3
 EOM
 }
+{ type: upgrade
+  maximum_version: "1.26.4"
+  message: <<EOM
+Bulwark 1.26.4 has changes that may need attention:
+
+- The themes Nord, Catppuccin, Solarized and Roundcube Elastic are no
+  longer built in. Users of one see the default theme until an
+  administrator installs it under Admin > Marketplace. If your policy
+  forces one of them, install it right after the update.
+- If your policy locks "Interface layout" to keep users off Tabs, lock
+  "Tabs" as well.
+- If you use the Legacy Proxy, update it to 1.3.3 or newer.
+
+Earlier versions could move, archive or delete the wrong message, or
+delete another message for good when a draft was edited. This concerns
+users of shared mailboxes or of several accounts, and of a mail server
+that sometimes answers slowly. What to look for is described at
+https://github.com/bulwarkmail/webmail/releases/tag/1.26.4
+EOM
+}
 ]
