@@ -18,8 +18,7 @@ TEST_DEPENDS=		p5-Test-Output>=1.031:devel/p5-Test-Output
 USES=		perl5
 USE_PERL5=	configure
 
-CONFIGURE_ARGS=	${LOCALBASE} \
-		-o
+CONFIGURE_ARGS=	-o ${LOCALBASE}
 
 PORTSCOUT=	limit:^[0-9\.]*$$
 
