@@ -1,8 +1,9 @@
 PORTNAME=	bbdb
-# Upstream stopped tagging releases after 3.2, so use the version from AC_INIT
-# in configure.ac plus the date of the GH_TAGNAME commit.
-DISTVERSION=	3.2.2d.20231122
+DISTVERSION=	3.3.0
 CATEGORIES=	databases elisp
+# Savannah has been unreliable and github.com/emacsmirror/bbdb no longer mirrors
+# tags, so host the cgit snapshot of the v3.3.0 tag.
+MASTER_SITES=	LOCAL/jrm
 
 MAINTAINER=	jrm@FreeBSD.org
 COMMENT=	Big Brother Database
@@ -10,27 +11,23 @@ WWW=		https://savannah.nongnu.org/projects/bbdb/
 
 LICENSE=	GPLv3+
 
-USES=		autoreconf emacs:build
-USE_GITHUB=	yes
-GH_ACCOUNT=	emacsmirror
-GH_TAGNAME=	53e8ba04c47b3542db75b68f9663941daf2e6ca4
+USES=		autoreconf emacs:build gmake makeinfo
 
 BBDB_LISPDIR=	${EMACS_SITE_LISPDIR}/${PORTNAME}
 GNU_CONFIGURE=	yes
 
 CONFLICTS_INSTALL=	bbdb-emacs_*
 
-# Do not install the info file.  Upstream has yet to add any real content to it.
-#INFO=		bbdb
 NO_ARCH=	yes
+
+INFO=		bbdb
 PLIST_SUB+=	BBDB_LISPDIR=${BBDB_LISPDIR}
 PORTDOCS=	bbdb.pdf
 
 OPTIONS_DEFINE=		DOCS
-DOCS_BUILD_DEPENDS=	texi2dvi:print/texinfo
 DOCS_USES=		tex
 DOCS_USE=		TEX=latex:build
-DOCS_CONFIGURE_ENABLE=	docs
+DOCS_CONFIGURE_ENABLE=	pdf
 
 # Upstream's bbdb-loaddefs.el is not picked up by the FreeBSD autoload loader,
 # which only loads *-autoloads.el.  Generate this after the upstream build,
@@ -41,10 +38,11 @@ post-build:
 		(list "${WRKSRC}/lisp/bbdb-loaddefs.el"))'
 
 do-install:
-	@${MKDIR} ${STAGEDIR}${PREFIX}/${BBDB_LISPDIR}
+	@${MKDIR} ${STAGEDIR}${PREFIX}/${BBDB_LISPDIR} ${STAGEDIR}${DATADIR}
 	${INSTALL_DATA} ${WRKSRC}/lisp/*.el ${STAGEDIR}${PREFIX}/${BBDB_LISPDIR}
-# Do not install the info file.  Upstream has yet to add any real content to it.
-#	${INSTALL_DATA} ${WRKSRC}/doc/${PORTNAME}.info ${STAGEDIR}${PREFIX}/${INFO_PATH}
+	${INSTALL_DATA} ${WRKSRC}/doc/${PORTNAME}.info ${STAGEDIR}${PREFIX}/${INFO_PATH}
+	${INSTALL_DATA} ${WRKSRC}/tex/bbdb.sty ${STAGEDIR}${DATADIR}
+	${RM} ${STAGEDIR}${PREFIX}/${BBDB_LISPDIR}/bbdb-genloaddefs.el
 
 do-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}

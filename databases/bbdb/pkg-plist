@@ -22,3 +22,4 @@
 %%BBDB_LISPDIR%%/bbdb-vm.el
 %%BBDB_LISPDIR%%/bbdb-wl.el
 %%BBDB_LISPDIR%%/bbdb.el
+%%DATADIR%%/bbdb.sty
