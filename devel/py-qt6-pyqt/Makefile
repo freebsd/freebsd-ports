@@ -29,9 +29,6 @@ SIP_ARGS=	--confirm-license \
 
 PORTSCOUT=	limit:^${_QT_VERSION:R}
 
-post-extract:
-	${RM} -r ${WRKSRC}/pyuic/uic/port_v2
-
 post-patch:
 	${REINPLACE_CMD} \
 		-e 's|%%PYQT_DESIGNERDIR%%|${PYQT_DESIGNERDIR}|' \

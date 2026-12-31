@@ -1,4 +1,3 @@
-%%PYQT_APIDIR%%/PyQt6-CanvasPainter.api
 %%PYTHON_SITELIBDIR%%/PyQt6/QtCanvasPainter.abi3.so
 %%PYTHON_SITELIBDIR%%/PyQt6/bindings/QtCanvasPainter/QtCanvasPainter.toml
 %%PYTHON_SITELIBDIR%%/PyQt6/bindings/QtCanvasPainter/QtCanvasPaintermod.sip
@@ -19,7 +18,8 @@
 %%PYTHON_SITELIBDIR%%/PyQt6/bindings/QtCanvasPainter/qcanvaspainterwidget.sip
 %%PYTHON_SITELIBDIR%%/PyQt6/bindings/QtCanvasPainter/qcanvaspath.sip
 %%PYTHON_SITELIBDIR%%/PyQt6/bindings/QtCanvasPainter/qcanvasradialgradient.sip
-%%PYTHON_SITELIBDIR%%/pyqt6_canvaspainter-%%PYQT_PYQTVERSION%%.dist-info/INSTALLER
-%%PYTHON_SITELIBDIR%%/pyqt6_canvaspainter-%%PYQT_PYQTVERSION%%.dist-info/METADATA
-%%PYTHON_SITELIBDIR%%/pyqt6_canvaspainter-%%PYQT_PYQTVERSION%%.dist-info/RECORD
-%%PYTHON_SITELIBDIR%%/pyqt6_canvaspainter-%%PYQT_PYQTVERSION%%.dist-info/licenses/LICENSE
+%%PYTHON_SITELIBDIR%%/pyqt6_canvaspainter-%%PYQTCANVASPAINTER_VERSION%%.dist-info/INSTALLER
+%%PYTHON_SITELIBDIR%%/pyqt6_canvaspainter-%%PYQTCANVASPAINTER_VERSION%%.dist-info/METADATA
+%%PYTHON_SITELIBDIR%%/pyqt6_canvaspainter-%%PYQTCANVASPAINTER_VERSION%%.dist-info/RECORD
+%%PYTHON_SITELIBDIR%%/pyqt6_canvaspainter-%%PYQTCANVASPAINTER_VERSION%%.dist-info/licenses/LICENSE
+%%PYQT_APIDIR%%/PyQt6-CanvasPainter.api

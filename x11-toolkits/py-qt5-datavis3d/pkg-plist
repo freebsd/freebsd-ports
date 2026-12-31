@@ -43,4 +43,5 @@
 %%PYTHON_SITELIBDIR%%/pyqtdatavisualization-%%PYQT_DATAVIS3D_VERSION%%.dist-info/INSTALLER
 %%PYTHON_SITELIBDIR%%/pyqtdatavisualization-%%PYQT_DATAVIS3D_VERSION%%.dist-info/METADATA
 %%PYTHON_SITELIBDIR%%/pyqtdatavisualization-%%PYQT_DATAVIS3D_VERSION%%.dist-info/RECORD
+%%PYTHON_SITELIBDIR%%/pyqtdatavisualization-%%PYQT_DATAVIS3D_VERSION%%.dist-info/licenses/LICENSE
 %%PYQT_APIDIR%%/PyQtDataVisualization.api

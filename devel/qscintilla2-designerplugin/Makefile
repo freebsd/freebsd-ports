@@ -12,7 +12,7 @@ MAINTAINER=	kde@FreeBSD.org
 COMMENT=	Qt${FLAVOR:S/qt//} Designer plugin for QScintilla2
 WWW=		https://riverbankcomputing.com/software/qscintilla/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC:H}/LICENSE
 
 LIB_DEPENDS=	libqscintilla2_${FLAVOR}.so:devel/qscintilla2@${FLAVOR}

@@ -11,7 +11,7 @@ MAINTAINER=	kde@FreeBSD.org
 COMMENT=	Qt${FLAVOR:S/qt//} port of the Scintilla C++ editor class
 WWW=		https://riverbankcomputing.com/software/qscintilla/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 FLAVORS=	qt6 qt5

@@ -11,7 +11,7 @@ COMMENT=	Python bindings for QScintilla2 (PyQt6), QSci module
 WWW=		https://riverbankcomputing.com/software/pyqt \
 		https://www.riverbankcomputing.com/software/qscintilla
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 LIB_DEPENDS=	libqscintilla2_qt6.so:devel/qscintilla2@qt6
 

@@ -1,3 +1,9 @@
+%%PYTHON_SITELIBDIR%%/PyQt5/QtChart.abi%%PYTHON_MAJOR_VER%%.so
+%%PYTHON_SITELIBDIR%%/PyQt5/bindings/QtChart/QtChart.toml
+%%PYTHON_SITELIBDIR%%/pyqtchart-%%PYQTCHARTS_VERSION%%.dist-info/INSTALLER
+%%PYTHON_SITELIBDIR%%/pyqtchart-%%PYQTCHARTS_VERSION%%.dist-info/METADATA
+%%PYTHON_SITELIBDIR%%/pyqtchart-%%PYQTCHARTS_VERSION%%.dist-info/RECORD
+%%PYTHON_SITELIBDIR%%/pyqtchart-%%PYQTCHARTS_VERSION%%.dist-info/licenses/LICENSE
 %%PYQT_APIDIR%%/PyQtChart.api
 %%PYQT_SIPDIR%%/QtChart/QtChartmod.sip
 %%PYQT_SIPDIR%%/QtChart/qabstractaxis.sip
@@ -51,8 +57,3 @@
 %%PYQT_SIPDIR%%/QtChart/qvxymodelmapper.sip
 %%PYQT_SIPDIR%%/QtChart/qxylegendmarker.sip
 %%PYQT_SIPDIR%%/QtChart/qxyseries.sip
-%%PYTHON_SITELIBDIR%%/PyQt5/QtChart.abi%%PYTHON_MAJOR_VER%%.so
-%%PYTHON_SITELIBDIR%%/PyQt5/bindings/QtChart/QtChart.toml
-%%PYTHON_SITELIBDIR%%/pyqtchart-%%PYQTCHARTS_VERSION%%.dist-info/INSTALLER
-%%PYTHON_SITELIBDIR%%/pyqtchart-%%PYQTCHARTS_VERSION%%.dist-info/METADATA
-%%PYTHON_SITELIBDIR%%/pyqtchart-%%PYQTCHARTS_VERSION%%.dist-info/RECORD

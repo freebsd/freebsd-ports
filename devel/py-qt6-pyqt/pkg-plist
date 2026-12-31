@@ -1,8 +1,5 @@
 bin/pylupdate6
 bin/pyuic6
-%%PYQT_APIDIR%%/PyQt6.api
-%%PYQT_DESIGNERDIR%%/libpyqt6.so
-%%PYQT_QMLDIR%%/libpyqt6qmlplugin.so
 %%PYTHON_SITELIBDIR%%/PyQt6/QtBluetooth.abi%%PYTHON_MAJOR_VER%%.so
 %%PYTHON_SITELIBDIR%%/PyQt6/QtCore.abi%%PYTHON_MAJOR_VER%%.so
 %%PYTHON_SITELIBDIR%%/PyQt6/QtDBus.abi%%PYTHON_MAJOR_VER%%.so
@@ -20,6 +17,7 @@ bin/pyuic6
 %%PYTHON_SITELIBDIR%%/PyQt6/QtQml.abi%%PYTHON_MAJOR_VER%%.so
 %%PYTHON_SITELIBDIR%%/PyQt6/QtQuick.abi%%PYTHON_MAJOR_VER%%.so
 %%PYTHON_SITELIBDIR%%/PyQt6/QtQuick3D.abi%%PYTHON_MAJOR_VER%%.so
+%%PYTHON_SITELIBDIR%%/PyQt6/QtQuickControls2.abi%%PYTHON_MAJOR_VER%%.so
 %%PYTHON_SITELIBDIR%%/PyQt6/QtQuickWidgets.abi%%PYTHON_MAJOR_VER%%.so
 %%PYTHON_SITELIBDIR%%/PyQt6/QtRemoteObjects.abi%%PYTHON_MAJOR_VER%%.so
 %%PYTHON_SITELIBDIR%%/PyQt6/QtSensors.abi%%PYTHON_MAJOR_VER%%.so
@@ -590,6 +588,10 @@ bin/pyuic6
 %%PYTHON_SITELIBDIR%%/PyQt6/bindings/QtQuick3D/qquick3dgeometry.sip
 %%PYTHON_SITELIBDIR%%/PyQt6/bindings/QtQuick3D/qquick3dobject.sip
 %%PYTHON_SITELIBDIR%%/PyQt6/bindings/QtQuick3D/qquick3dtexturedata.sip
+%%PYTHON_SITELIBDIR%%/PyQt6/bindings/QtQuickControls2/QtQuickControls2.toml
+%%PYTHON_SITELIBDIR%%/PyQt6/bindings/QtQuickControls2/QtQuickControls2mod.sip
+%%PYTHON_SITELIBDIR%%/PyQt6/bindings/QtQuickControls2/qquickattachedpropertypropagator.sip
+%%PYTHON_SITELIBDIR%%/PyQt6/bindings/QtQuickControls2/qquickstyle.sip
 %%PYTHON_SITELIBDIR%%/PyQt6/bindings/QtQuickWidgets/QtQuickWidgets.toml
 %%PYTHON_SITELIBDIR%%/PyQt6/bindings/QtQuickWidgets/QtQuickWidgetsmod.sip
 %%PYTHON_SITELIBDIR%%/PyQt6/bindings/QtQuickWidgets/qquickwidget.sip
@@ -927,3 +929,6 @@ bin/pyuic6
 %%PYTHON_SITELIBDIR%%/pyqt6-%%PYQT_PYQTVERSION%%.dist-info/METADATA
 %%PYTHON_SITELIBDIR%%/pyqt6-%%PYQT_PYQTVERSION%%.dist-info/RECORD
 %%PYTHON_SITELIBDIR%%/pyqt6-%%PYQT_PYQTVERSION%%.dist-info/licenses/LICENSE
+%%PYQT_DESIGNERDIR%%/libpyqt6.so
+%%PYQT_QMLDIR%%/libpyqt6qmlplugin.so
+%%PYQT_APIDIR%%/PyQt6.api
