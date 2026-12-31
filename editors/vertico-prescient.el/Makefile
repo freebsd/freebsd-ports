@@ -1,6 +1,6 @@
 PORTNAME=	vertico-prescient.el
 DISTVERSIONPREFIX=	v
-DISTVERSION=	6.3.3
+DISTVERSION=	7.0.0
 CATEGORIES=	editors elisp
 
 MAINTAINER=	jrm@FreeBSD.org
