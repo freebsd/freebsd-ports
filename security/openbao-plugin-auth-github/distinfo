@@ -1,0 +1,5 @@
+TIMESTAMP = 1798647339
+SHA256 (go/security_openbao-plugin-auth-github/openbao-openbao-plugins-auth-github-v0.0.2_GH0/go.mod) = bbb19990715dde19b495a683f67fcc5c7b23016c69f495eef7d1894873577553
+SIZE (go/security_openbao-plugin-auth-github/openbao-openbao-plugins-auth-github-v0.0.2_GH0/go.mod) = 12866
+SHA256 (go/security_openbao-plugin-auth-github/openbao-openbao-plugins-auth-github-v0.0.2_GH0/openbao-openbao-plugins-auth-github-v0.0.2_GH0.tar.gz) = 7729a4e15782e882201b749ab3fb274f6bb39dbaa8de941dea7e329851d4aee3
+SIZE (go/security_openbao-plugin-auth-github/openbao-openbao-plugins-auth-github-v0.0.2_GH0/openbao-openbao-plugins-auth-github-v0.0.2_GH0.tar.gz) = 719005

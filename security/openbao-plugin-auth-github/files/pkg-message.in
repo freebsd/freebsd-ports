@@ -1,0 +1,26 @@
+[
+{ type: install
+  message: <<EOM
+Declare the plugin in the OpenBao server's configuration, and restart
+the server:
+
+	plugin_directory = "%%PREFIX%%/%%PLUGIN_DIR%%"
+
+	plugin "auth" "github" {
+	  command = "openbao-plugin-auth-github"
+	  version = "v%%VERSION%%"
+	}
+
+Then enable the auth method:
+
+	bao auth enable github
+
+An auth mount of the type github that came with the storage of a Vault
+server has no plugin version, and stays off until it is given one. With
+"latest" the mount follows the declared version at each update. Restart
+the server afterwards:
+
+	bao auth tune -plugin-version=latest github/
+EOM
+}
+]

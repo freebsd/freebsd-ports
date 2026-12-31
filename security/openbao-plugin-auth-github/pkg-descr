@@ -1,0 +1,9 @@
+The GitHub auth method for OpenBao, as an external plugin.  OpenBao does
+not have it built in, as HashiCorp Vault does.
+
+A user logs in with a GitHub personal access token.  The plugin checks
+that the user is a member of the configured organization, and maps the
+user and their teams to OpenBao policies.
+
+An OpenBao server that took over the storage of a Vault server needs
+this plugin for an auth mount of the type github to work again.

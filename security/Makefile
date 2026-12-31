@@ -446,6 +446,7 @@
     SUBDIR += op
     SUBDIR += open-vulnerability-cli
     SUBDIR += openbao
+    SUBDIR += openbao-plugin-auth-github
     SUBDIR += openbsm
     SUBDIR += openca-ocspd
     SUBDIR += openconnect
