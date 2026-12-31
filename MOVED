@@ -6181,3 +6181,4 @@ devel/arcanist-lib|devel/phorgeit-arcanist-lib|2026-12-31|Has expired: Discontin
 emulators/virtualbox-ose|emulators/virtualbox-ose-72|2026-12-31|Has expired: Upstream EOL reaches on 2024-01-31, use emulators/virtualbox-ose-72 instead
 emulators/virtualbox-ose-70|emulators/virtualbox-ose-72|2026-12-31|Has expired: Upstream EOL reaches on 2025-04-15, use emulators/virtualbox-ose-72 instead
 emulators/virtualbox-ose-71|emulators/virtualbox-ose-72|2026-12-31|Has expired: Upstream EOL reaches on 2026-04-21, use emulators/virtualbox-ose-72 instead
+devel/py-tree-sitter-languages|textproc/py-tree-sitter-language-pack|2026-12-31|Has expired: Unmaintained by upstream. Use textproc/py-tree-sitter-language-pack instead
