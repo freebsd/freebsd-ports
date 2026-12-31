@@ -1,3 +1,67 @@
+  <vuln vid="a8c95cc4-0546-11f2-9c29-d733f9120f78">
+    <topic>nginx/angie auth-spnego module -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>nginx-module-auth-krb5</name>
+	<range><lt>1.1.4</lt></range>
+      </package>
+      <package>
+	<name>angie-module-auth-spnego</name>
+	<range><lt>1.1.4,1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The spnego-http-auth-nginx-module developers reports:</p>
+	<blockquote cite="https://github.com/stnoonan/spnego-http-auth-nginx-module/security/advisories">
+	  <p>A NUL byte in a Basic auth username bypasses auth_gss_authorized_principal_regex.</p>
+	  <p>A protected location can let a request through without authentication when $remote_user is evaluated before the access phase or an internal redirect leads to another protected location.</p>
+	  <p>The Basic authentication fallback accepts Kerberos credentials without verifying them against the service keytab.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/stnoonan/spnego-http-auth-nginx-module/security/advisories/GHSA-gxcc-72qw-7f3x</url>
+      <url>https://github.com/stnoonan/spnego-http-auth-nginx-module/security/advisories/GHSA-q872-c9v8-45jr</url>
+      <url>https://github.com/stnoonan/spnego-http-auth-nginx-module/security/advisories/GHSA-prvr-f9wq-7c79</url>
+    </references>
+    <dates>
+      <discovery>2026-12-27</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="a8c95c56-0546-11f2-9c29-d733f9120f78">
+    <topic>nginx/angie cache-purge module -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>nginx-module-cache-purge</name>
+	<range><ge>4.0.0</ge><lt>4.0.5</lt></range>
+      </package>
+      <package>
+	<name>angie-module-cache-purge</name>
+	<range><ge>4.0.0,1</ge><lt>4.0.5,1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The ngx_cache_purge developers reports:</p>
+	<blockquote cite="https://github.com/nginx-modules/ngx_cache_purge/security/advisories">
+	  <p>In generation-key mode, a logical key longer than 8096 bytes collapses to an empty cache key, so unrelated requests share one cache entry that no PURGE invalidates.</p>
+	  <p>In generation-key mode, a PURGE request whose logical key is empty silently invalidates every entry in the namespace.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/nginx-modules/ngx_cache_purge/security/advisories/GHSA-8wr5-wc8q-h3vf</url>
+      <url>https://github.com/nginx-modules/ngx_cache_purge/security/advisories/GHSA-rgwx-3r9w-p54r</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="05c3d3db-053f-11f2-abde-8447094a420f">
     <topic>WeeChat -- Multiple vulnerabilities</topic>
     <affects>
