@@ -73,7 +73,7 @@ SASLAUTHD_RUN_DEPENDS=	saslauthd:security/cyrus-sasl2-saslauthd
 DANE_IMPLIES=	TLS
 LDAP_USES=	ldap
 LDAP_IMPLIES=	DANE
-BDB_USES=	bdb
+BDB_USES=	bdb:18
 GDBM_LIB_DEPENDS=	libgdbm.so:databases/gdbm
 GDBM_CONFIGURE_WITH=	compat
 CYRUSLOOKUP_IMPLIES=	SOCKETMAP
@@ -146,6 +146,8 @@ SITE+=	${FILESDIR}/site.config.m4.smtputf8
 SITE+=	${FILESDIR}/site.config.m4.milter
 .endif
 .if ${PORT_OPTIONS:MGDBM}
+LICENSE=	LicenseRef-Sendmail-8.23-GDBM
+LICENSE_NAME=	Sendmail License 8.23 (linked with GDBM)
 LICENSE_PERMS=	dist-mirror dist-sell no-pkg-mirror no-pkg-sell auto-accept
 SITE+=	${FILESDIR}/site.config.m4.gdbm
 .endif
