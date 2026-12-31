@@ -1,6 +1,6 @@
 PORTNAME=	cadaver
 DISTVERSION=	0.28
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	www
 MASTER_SITES=	https://notroj.github.io/cadaver/
 
@@ -14,7 +14,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 LIB_DEPENDS=	libexpat.so:textproc/expat2 \
 		libneon.so:www/neon
 
-USES=		cpe localbase:ldflags pkgconfig ssl
+USES=		cpe localbase:ldflags pkgconfig readline ssl
 CPE_VENDOR=	webdav
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--enable-netrc \
