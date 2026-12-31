@@ -1,6 +1,6 @@
 PORTNAME=	vboxtool
 PORTVERSION=	0.5
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	emulators
 MASTER_SITES=	SF
 
@@ -14,7 +14,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING.txt
 DEPRECATED=	Abandoned upstream since 2012
 EXPIRATION_DATE=2027-01-31
 
-RUN_DEPENDS=	VBoxManage:emulators/virtualbox-ose\
+RUN_DEPENDS=	VBoxManage:emulators/virtualbox-ose-72 \
 		bash:shells/bash
 
 NO_WRKSUBDIR=	yes
