@@ -652,7 +652,6 @@
     SUBDIR += p5-AMF-Perl
     SUBDIR += p5-Acme-Monta
     SUBDIR += p5-Amon2
-    SUBDIR += p5-Amon2-Plugin-Web-CSRFDefender
     SUBDIR += p5-Amon2-Plugin-Web-MobileAgent
     SUBDIR += p5-Any-Template
     SUBDIR += p5-Any-URI-Escape
