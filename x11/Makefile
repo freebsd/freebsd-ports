@@ -515,7 +515,6 @@
     SUBDIR += walker
     SUBDIR += wallutils
     SUBDIR += watershot
-    SUBDIR += waveterm
     SUBDIR += way-displays
     SUBDIR += waybar
     SUBDIR += waycheck
