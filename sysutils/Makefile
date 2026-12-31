@@ -708,7 +708,6 @@
     SUBDIR += logrotate
     SUBDIR += logstalgia
     SUBDIR += logstash8
-    SUBDIR += logstash92
     SUBDIR += logstash93
     SUBDIR += logstash94
     SUBDIR += logstash95
