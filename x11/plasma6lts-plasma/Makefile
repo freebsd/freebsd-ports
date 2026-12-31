@@ -1,5 +1,6 @@
 PORTNAME=	plasma
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11 kde kde-plasma6lts
 
 MAINTAINER=	kde@FreeBSD.org
@@ -17,8 +18,7 @@ GTK_USE=		KDE=breeze-gtk:run,kde-gtk-config:run
 PULSEAUDIO_DESC=	Plasma applet for audio volume management
 PULSEAUDIO_USE=		KDE=plasma-pa:run
 QT5_DESC=		Plasma 6 integration plugins for Qt5 applications
-QT5_RUN_DEPENDS=	plasma6lts-kwayland-integration-qt5>0:x11/plasma6lts-kwayland-integration \
-			plasma6lts-plasma-integration-qt5>0:x11/plasma6lts-plasma-integration@qt5 \
+QT5_RUN_DEPENDS=	plasma6lts-plasma-integration-qt5>0:x11/plasma6lts-plasma-integration@qt5 \
 			plasma6lts-breeze-qt5>0:x11-themes/plasma6lts-breeze@qt5
 
 .include <bsd.port.mk>
