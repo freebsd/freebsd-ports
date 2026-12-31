@@ -1,6 +1,6 @@
 PORTNAME=	guacamole-server
 DISTVERSION=	1.6.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	net
 MASTER_SITES=	APACHE/guacamole/${DISTVERSION}/source/
 
@@ -10,6 +10,9 @@ WWW=		https://guacamole.incubator.apache.org
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+DEPRECATED=	Depends on expired net/freerdp
+EXPIRATION_DATE=2027-02-01
 
 LIB_DEPENDS=	libossp-uuid.so:misc/ossp-uuid \
 		libpng.so:graphics/png

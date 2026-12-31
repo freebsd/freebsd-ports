@@ -1,5 +1,6 @@
 PORTNAME=	guacamole-client
 DISTVERSION=	1.6.0
+PORTREVISION=	1
 CATEGORIES=	www java
 MASTER_SITES=	${MASTER_SITE_APACHE}
 MASTER_SITE_SUBDIR=	guacamole/${DISTVERSIONFULL}/binary
@@ -24,6 +25,9 @@ COMMENT=	HTML5 Clientless Remote Desktop
 WWW=		https://guacamole.incubator.apache.org
 
 LICENSE=	APACHE20
+
+DEPRECATED=	Depends on expiring net/guacamole-server
+EXPIRATION_DATE=2027-02-01
 
 NO_ARCH=	yes
 NO_BUILD=	yes
