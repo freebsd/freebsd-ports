@@ -421,10 +421,6 @@
     SUBDIR += kdegraphics-thumbnailers
     SUBDIR += kdiagram-qt6
     SUBDIR += kealib
-    SUBDIR += kf5-kimageformats
-    SUBDIR += kf5-kplotting
-    SUBDIR += kf5-kquickcharts
-    SUBDIR += kf5-prison
     SUBDIR += kf6-kimageformats
     SUBDIR += kf6-kplotting
     SUBDIR += kf6-kquickcharts

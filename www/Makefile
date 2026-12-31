@@ -343,9 +343,6 @@
     SUBDIR += kcgi
     SUBDIR += kdsoap
     SUBDIR += kdsoap-ws-discovery-client
-    SUBDIR += kf5-khtml
-    SUBDIR += kf5-kjs
-    SUBDIR += kf5-kjsembed
     SUBDIR += kineto
     SUBDIR += kiwix-tools
     SUBDIR += ladybird

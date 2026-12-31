@@ -79,7 +79,6 @@
     SUBDIR += inadyn
     SUBDIR += ipcheck
     SUBDIR += kadnode
-    SUBDIR += kf5-kdnssd
     SUBDIR += kf6-kdnssd
     SUBDIR += knock
     SUBDIR += knot-resolver

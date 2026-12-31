@@ -96,9 +96,6 @@
     SUBDIR += irssi-themes
     SUBDIR += kde-icons-black-and-white
     SUBDIR += kde-icons-nuovext2
-    SUBDIR += kf5-kemoticons
-    SUBDIR += kf5-kiconthemes
-    SUBDIR += kf5-qqc2-desktop-style
     SUBDIR += kf6-breeze-icons
     SUBDIR += kf6-kcolorscheme
     SUBDIR += kf6-kiconthemes

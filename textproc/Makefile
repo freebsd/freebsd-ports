@@ -359,9 +359,6 @@
     SUBDIR += jtc
     SUBDIR += kdiff3
     SUBDIR += kepubify
-    SUBDIR += kf5-kcodecs
-    SUBDIR += kf5-sonnet
-    SUBDIR += kf5-syntax-highlighting
     SUBDIR += kf6-kcodecs
     SUBDIR += kf6-sonnet
     SUBDIR += kf6-syntax-highlighting

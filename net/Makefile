@@ -324,12 +324,6 @@
     SUBDIR += kea-devel
     SUBDIR += keama
     SUBDIR += keycloak
-    SUBDIR += kf5-kcalendarcore
-    SUBDIR += kf5-kcontacts
-    SUBDIR += kf5-kdav
-    SUBDIR += kf5-kholidays
-    SUBDIR += kf5-kxmlrpcclient
-    SUBDIR += kf5-syndication
     SUBDIR += kf6-kcalendarcore
     SUBDIR += kf6-kcontacts
     SUBDIR += kf6-kdav

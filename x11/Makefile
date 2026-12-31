@@ -192,17 +192,6 @@
     SUBDIR += keybinder-gtk3
     SUBDIR += keyboardcast
     SUBDIR += keynav
-    SUBDIR += kf5-frameworkintegration
-    SUBDIR += kf5-kactivities
-    SUBDIR += kf5-kactivities-stats
-    SUBDIR += kf5-kded
-    SUBDIR += kf5-kdelibs4support
-    SUBDIR += kf5-kglobalaccel
-    SUBDIR += kf5-kinit
-    SUBDIR += kf5-krunner
-    SUBDIR += kf5-kwayland
-    SUBDIR += kf5-kwindowsystem
-    SUBDIR += kf5-plasma-framework
     SUBDIR += kf6-frameworkintegration
     SUBDIR += kf6-frameworks
     SUBDIR += kf6-kded
