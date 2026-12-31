@@ -18,7 +18,6 @@
     SUBDIR += avidemux-cli
     SUBDIR += avidemux-plugins
     SUBDIR += avidemux-qt5
-    SUBDIR += baka-mplayer
     SUBDIR += bcmatroska2
     SUBDIR += bino
     SUBDIR += bitstream
