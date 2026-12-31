@@ -1,10 +1,9 @@
 PORTNAME=	limesurvey
-PORTVERSION=	7.5.1
-PORTREVISION=	1
+PORTVERSION=	7.16.1
 CATEGORIES=	www
 MASTER_SITES=	http://download.limesurvey.org/latest-master/ \
 		LOCAL/flo
-DISTNAME=	${PORTNAME}${PORTVERSION}+261007
+DISTNAME=	${PORTNAME}${PORTVERSION}+261228
 
 MAINTAINER=	flo@FreeBSD.org
 COMMENT=	PHP-based survey building and runing system
