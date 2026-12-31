@@ -207,6 +207,7 @@
     SUBDIR += phpicalendar
     SUBDIR += pim-data-exporter
     SUBDIR += pim-sieve-editor
+    SUBDIR += pinot
     SUBDIR += pipecolor
     SUBDIR += plan
     SUBDIR += plans

@@ -6151,7 +6151,6 @@ databases/py-harlequin-postgres||2026-12-31|Has expired: Depends on expiring dat
 databases/py-harlequin||2026-12-31|Has expired: Depends on expiring textproc/py-textual-textarea
 textproc/py-textual-textarea||2026-12-31|Has expired: Depends on expired devel/py-tree-sitter-languages
 www/p5-HTTP-Session2||2026-12-31|Has expired: Upstream indicated that it is deprecated and no longer suitable for use
-deskutils/pinot||2026-12-31|Has expired: Depends on expired and vulnerable textproc/antiword
 mail/textmail||2026-12-31|Has expired: Depends on expired and vulnerable textproc/antiword
 textproc/antiword||2026-12-31|Has expired: Abandoned upstream since 2005, unfixed CVE-2026-111677 and CVE-2026-111678
 graphics/ampasACES-container||2026-12-31|Has expired: Ancient software, archived upstream, does not build with CMake 4
