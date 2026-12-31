@@ -6188,3 +6188,4 @@ multimedia/baka-mplayer||2026-12-31|Has expired: Upstream remains only Qt5. Cons
 japanese/p5-WWW-2ch||2026-12-31|Has expired: Abandoned, the domain has been moved from 2ch.net to 5ch.io
 x11/plasma6-kwayland-integration||2026-12-31|Has expired: Depends on unsupported Qt 5 and KF5
 www/forgejo16|www/forgejo17|2026-12-31|Has expired: Unsupported, please switch to www/forgejo17
+net/l2tpd||2026-12-31|Has expired: Upstream project has retired and port is vulnerable since 2004
