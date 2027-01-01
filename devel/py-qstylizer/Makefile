@@ -1,5 +1,5 @@
 PORTNAME=	qstylizer
-PORTVERSION=	0.2.5
+PORTVERSION=	0.3.0
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -18,7 +18,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}inflection>=0.5.1,<1:devel/py-inflection@${P
 		${PYTHON_PKGNAMEPREFIX}tinycss2>0:textproc/py-tinycss2@${PY_FLAVOR}
 
 USES=		python
-# make test: 91 passed
+# make test: 110 passed
 USE_PYTHON=	autoplist concurrent pep517 pytest
 
 MAKE_ENV=	PBR_VERSION=${PORTVERSION}
