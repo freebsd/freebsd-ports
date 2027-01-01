@@ -1,6 +1,6 @@
---- meson.build.orig	2026-12-22 20:24:14 UTC
+--- meson.build.orig	2026-12-30 21:22:51 UTC
 +++ meson.build
-@@ -167,7 +167,8 @@ executable(
+@@ -174,7 +174,8 @@ executable(
          'tools/gsr-global-hotkeys/twin_keyboard.c'
      ],
      c_args : '-fstack-protector-all',
@@ -10,7 +10,7 @@
  )
  
  executable(
-@@ -186,6 +187,8 @@ executable(
+@@ -193,6 +194,8 @@ executable(
      install : true
  )
  
@@ -19,7 +19,7 @@
  executable(
      'gsr-game-tracker',
      [
-@@ -195,6 +198,7 @@ executable(
+@@ -202,6 +205,7 @@ executable(
      ],
      install : true
  )
