@@ -1,5 +1,5 @@
-TIMESTAMP = 1756743680
-SHA256 (go/www_jira-cli/jira-cli-v1.7.0/v1.7.0.mod) = 3f26481454741fe185dfa6852a62f7d20e1fa0cb42fafef5f6d74e8e1568eed4
-SIZE (go/www_jira-cli/jira-cli-v1.7.0/v1.7.0.mod) = 3573
-SHA256 (go/www_jira-cli/jira-cli-v1.7.0/v1.7.0.zip) = 71f5caf245e6df1a8a3f71211134a09eb6a2af5825b72fb2c6176716f1848032
-SIZE (go/www_jira-cli/jira-cli-v1.7.0/v1.7.0.zip) = 53417390
+TIMESTAMP = 1798779152
+SHA256 (go/www_jira-cli/jira-cli-v1.8.0/v1.8.0.mod) = 2d72eb6b46f1c53837c184acf3aabe96b8039d3412a6c1e4ba85c999e42a8edc
+SIZE (go/www_jira-cli/jira-cli-v1.8.0/v1.8.0.mod) = 4272
+SHA256 (go/www_jira-cli/jira-cli-v1.8.0/v1.8.0.zip) = 9209c1906669cfe0c67454dcf0a87a6fdf0780724964bfc181c320dcbacd2b8a
+SIZE (go/www_jira-cli/jira-cli-v1.8.0/v1.8.0.zip) = 54761140
