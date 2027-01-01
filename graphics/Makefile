@@ -115,7 +115,6 @@
     SUBDIR += charls
     SUBDIR += cimg
     SUBDIR += clang-uml
-    SUBDIR += cloudcompare
     SUBDIR += clutter
     SUBDIR += clutter-gtk3
     SUBDIR += cluttermm

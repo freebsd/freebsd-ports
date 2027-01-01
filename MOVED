@@ -6278,3 +6278,4 @@ graphics/py-python-poppler-qt5||2027-01-01|Has expired: Depends on unsupported Q
 graphics/tikzit||2027-01-01|Has expired: Depends on unsupported Qt5
 graphics/poppler-qt5||2027-01-01|Has expired: Depends on unsupported Qt 5
 net/x2goclient||2027-01-01|Has expired: Depends on unsupported Qt5
+graphics/cloudcompare||2027-01-01|Has expired: Depends on unsupported Qt5
