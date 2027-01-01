@@ -222,7 +222,6 @@
     SUBDIR += fortytwo
     SUBDIR += fotocx
     SUBDIR += founts
-    SUBDIR += fracplanet
     SUBDIR += fractgen
     SUBDIR += freeglut
     SUBDIR += freehep-graphics2d
