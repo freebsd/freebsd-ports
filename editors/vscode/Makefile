@@ -105,6 +105,7 @@ BUNDLE_LIBS=	yes
 # These patches are only required for vscode editor, not for REH
 EXTRA_PATCHES=	${PATCHDIR}/os-proxy-resolver
 
+NPM_PREFETCH_REVISION=	1
 NPM_FETCH_CMD=		${NPM_CMDNAME} install
 NPM_FETCH_FLAGS+=	--os freebsd \
 			--os linux
