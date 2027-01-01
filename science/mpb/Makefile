@@ -1,6 +1,5 @@
 PORTNAME=	mpb
-DISTVERSION=	1.12.0
-PORTREVISION=	1
+DISTVERSION=	1.12.1
 CATEGORIES=	science
 MASTER_SITES=	https://github.com/NanoComp/mpb/releases/download/v${DISTVERSION}/
 
