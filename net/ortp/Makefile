@@ -1,13 +1,14 @@
 PORTNAME=	ortp
-DISTVERSION=	5.4.121
+DISTVERSION=	5.4.130
 CATEGORIES=	net
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Real-time Transport Protocol (RTP) library
 WWW=		https://gitlab.linphone.org/BC/public/ortp
 
-LICENSE=	GPLv3
-LICENSE_FILE=	${WRKSRC}/LICENSE.txt
+LICENSE=	AGPL-3.0-or-later GPL-2.0-or-later
+LICENSE_COMB=	multi
+LICENSE_FILE_AGPL-3.0-or-later=	${WRKSRC}/LICENSE.txt
 
 LIB_DEPENDS=	libbctoolbox.so:net/bctoolbox
 
