@@ -13,7 +13,7 @@ LICENSE=	BSD-2-Clause BSD-3-Clause GPL-2.0-or-later GPL-3.0-only \
 LICENSE_COMB=	multi
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-FLAVORS=	qt6 gtk3 qt5 gtk2
+FLAVORS=	qt6 gtk3 gtk2
 FLAVOR?=	${FLAVORS:[1]}
 
 gtk2_PKGNAMESUFFIX=	-gtk2
@@ -26,12 +26,6 @@ gtk3_PKGNAMESUFFIX=	-gtk3
 gtk3_BUILD_DEPENDS=	audacious:multimedia/audacious@gtk3
 gtk3_RUN_DEPENDS=	audacious:multimedia/audacious@gtk3
 gtk3_CONFLICTS_INSTALL=	audacious-plugins audacious-plugins-gtk2 \
-			audacious-plugins-qt6
-
-qt5_PKGNAMESUFFIX=	-qt5
-qt5_BUILD_DEPENDS=	audacious:multimedia/audacious@qt5
-qt5_RUN_DEPENDS=	audacious:multimedia/audacious@qt5
-qt5_CONFLICTS_INSTALL=	audacious-plugins-gtk2 audacious-plugins-gtk3 \
 			audacious-plugins-qt6
 
 qt6_BUILD_DEPENDS=	audacious:multimedia/audacious@qt6
@@ -50,20 +44,7 @@ MESON_ARGS=	-Dcdaudio-cddb=false \
 		-Dmms=false
 MAKE_ENV=	LIBRARY_PATH="${LOCALBASE}/lib"
 
-.if ${FLAVOR} == qt5
-DEPRECATED=		Depends on unsupported Qt 5
-EXPIRATION_DATE=	2027-01-01
-
-MESON_ARGS+=	-Dgtk2=false \
-		-Dgtk=false \
-		-Dqt5=true \
-		-Dqt=true
-USES+=		qt:5
-USE_QT=		core gui multimedia widgets x11extras
-PLIST_SUB=	GTK="@comment " \
-		QT5="" \
-		QT=""
-.elif ${FLAVOR} == qt6
+.if ${FLAVOR} == qt6
 MESON_ARGS+=	-Dgtk2=false \
 		-Dgtk=false \
 		-Dqt5=false \
@@ -196,9 +177,6 @@ NOTIFY_MESON_TRUE=	notify
 
 OPENGL_USES=		gl
 OPENGL_USE=		GL=gl
-.if ${FLAVOR} == qt5
-OPENGL_USE+=		QT=opengl
-.endif
 OPENGL_MESON_TRUE=	gl-spectrum
 
 OPENMPT_LIB_DEPENDS=	libopenmpt.so:audio/libopenmpt
