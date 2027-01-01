@@ -287,7 +287,6 @@
     SUBDIR += polytope
     SUBDIR += precice
     SUBDIR += psi4
-    SUBDIR += pulseview
     SUBDIR += py-GPy
     SUBDIR += py-GPyOpt
     SUBDIR += py-HepMC3
