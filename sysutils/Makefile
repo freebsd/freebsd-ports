@@ -979,7 +979,6 @@
     SUBDIR += patchelf
     SUBDIR += pax-utils
     SUBDIR += pbimaker
-    SUBDIR += pc-networkmanager
     SUBDIR += pcapfix
     SUBDIR += pciutils
     SUBDIR += pcpustat

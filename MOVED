@@ -6292,3 +6292,4 @@ multimedia/qmmp-plugin-pack-qt5|multimedia/qmmp-plugin-pack-qt6|2027-01-01|Has e
 multimedia/qmmp-qt5|multimedia/qmmp-qt6|2027-01-01|Has expired: Depends on unsupported Qt5, use multimedia/qmmp-qt6 instead
 science/pulseview||2027-01-01|Has expired: Depends on unsupported Qt5
 x11/pcdm||2027-01-01|Has expired: Depends on unsupported Qt5
+sysutils/pc-networkmanager||2027-01-01|Has expired: Depends on unsupported Qt5
