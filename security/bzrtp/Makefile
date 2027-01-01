@@ -1,13 +1,12 @@
 PORTNAME=	bzrtp
-DISTVERSION=	5.4.121
-PORTREVISION=	1
+DISTVERSION=	5.4.130
 CATEGORIES=	security
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	ZRTP support library (RFC 6189)
 WWW=		https://gitlab.linphone.org/BC/public/bzrtp
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 LIB_DEPENDS=	libbctoolbox.so:net/bctoolbox \
