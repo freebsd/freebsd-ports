@@ -179,7 +179,6 @@
     SUBDIR += m-aneos
     SUBDIR += madness
     SUBDIR += maeparser
-    SUBDIR += massxpert
     SUBDIR += mbdyn
     SUBDIR += mcpl
     SUBDIR += mcstas
