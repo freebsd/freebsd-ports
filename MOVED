@@ -6288,5 +6288,5 @@ audio/virtual_oss_ctl||2027-01-01|Has expired: Depends on unsupported Qt5
 devel/liteide||2027-01-01|Has expired: Depends on unsupported Qt5
 graphics/klatexformula||2027-01-01|Has expired: Depends on unsupported Qt5
 science/massxpert||2027-01-01|Has expired: Depends on unsupported Qt5
-multimedia/qmmp-plugin-pack-qt5||2027-01-01|Has expired: Depends on unsupported Qt5
+multimedia/qmmp-plugin-pack-qt5|multimedia/qmmp-plugin-pack-qt6|2027-01-01|Has expired: Depends on unsupported Qt5
 multimedia/qmmp-qt5|multimedia/qmmp-qt6|2027-01-01|Has expired: Depends on unsupported Qt5, use multimedia/qmmp-qt6 instead
