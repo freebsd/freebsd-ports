@@ -13,8 +13,9 @@ LICENSE=	GPL-2.0-or-later
 
 BUILD_RUN_DEPENDS=	p5-libwww>=0:www/p5-libwww
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

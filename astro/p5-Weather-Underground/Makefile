@@ -15,7 +15,7 @@ LICENSE_COMB=	dual
 BUILD_RUN_DEPENDS=	p5-HTML-Parser>=0:www/p5-HTML-Parser \
 			p5-libwww>=0:www/p5-libwww
 
-USE_PERL5=	configure
 USES=		perl5
+USE_PERL5=	configure
 
 .include <bsd.port.mk>

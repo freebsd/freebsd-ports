@@ -11,8 +11,9 @@ WWW=		https://metacpan.org/release/Astro
 LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

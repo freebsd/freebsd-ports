@@ -15,8 +15,9 @@ BUILD_RUN_DEPENDS=	p5-HTML-Parser>=3.36:www/p5-HTML-Parser \
 			p5-HTML-Tree>=3.17:www/p5-HTML-Tree \
 			p5-libwww>=5.53:www/p5-libwww
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

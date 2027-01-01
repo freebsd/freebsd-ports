@@ -21,9 +21,10 @@ BUILD_RUN_DEPENDS=	p5-Astro-Coords>=0.12:astro/p5-Astro-Coords \
 			p5-Number-Uncertainty>=0.1:math/p5-Number-Uncertainty \
 			p5-SOAP-Lite>=0:net/p5-SOAP-Lite
 
-NO_ARCH=	yes
 USES=		localbase perl5
 USE_PERL5=	modbuild
+
+NO_ARCH=	yes
 
 post-patch:
 	@${REINPLACE_CMD} -e '/\.cfg/ s|\.cfg|&.sample|2' ${WRKSRC}/Build.PL

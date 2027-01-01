@@ -12,8 +12,8 @@ WWW=		https://metacpan.org/release/IO-Compress-Brotli
 
 LICENSE=	MIT
 
-LIB_DEPENDS=		libbrotlicommon.so:archivers/brotli
 BUILD_RUN_DEPENDS=	p5-File-Slurper>0:devel/p5-File-Slurper
+LIB_DEPENDS=		libbrotlicommon.so:archivers/brotli
 
 USES=		gmake localbase:ldflags perl5
 USE_PERL5=	configure

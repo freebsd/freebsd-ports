@@ -18,11 +18,11 @@ LIB_DEPENDS=		libct.so:databases/freetds
 USES=		gettext perl5
 USE_PERL5=	configure
 
-CONFIGURE_ENV=	SYBASE=${LOCALBASE}
-
 .if defined(BATCH)
 CONFIGURE_ARGS=	< /dev/null
 .endif
+
+CONFIGURE_ENV=	SYBASE=${LOCALBASE}
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/${SITE_ARCH_REL}/auto/DBD/Sybase/Sybase.so

@@ -12,8 +12,8 @@ WWW=		https://metacpan.org/release/Audio-Mixer
 LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
-USE_PERL5=	configure
 USES=		perl5 shebangfix
+USE_PERL5=	configure
 SHEBANG_FILES=	volume.pl
 
 post-install:

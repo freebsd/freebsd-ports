@@ -11,8 +11,9 @@ WWW=		https://jeremy.zawodny.com/perl/Geo-METAR/
 
 LICENSE=	GPL-2.0-or-later
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

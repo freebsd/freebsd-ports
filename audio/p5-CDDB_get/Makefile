@@ -18,11 +18,10 @@ LICENSE_FILE_GPL-2.0-or-later=	${WRKSRC}/Copying
 
 USES=		perl5 shebangfix
 USE_PERL5=	configure
+SHEBANG_FILES=	cddb.pl
 
 NO_ARCH=	yes
 
 PORTSCOUT=	skipv:2.28.1
-
-SHEBANG_FILES=	cddb.pl
 
 .include <bsd.port.mk>

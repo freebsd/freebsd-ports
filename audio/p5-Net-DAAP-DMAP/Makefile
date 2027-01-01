@@ -12,8 +12,9 @@ WWW=		https://metacpan.org/release/Net-DAAP-DMAP
 TEST_DEPENDS=	p5-Data-HexDump>0:devel/p5-Data-HexDump \
 		p5-Test-Differences>0:devel/p5-Test-Differences
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

@@ -15,8 +15,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_RUN_DEPENDS=	p5-Compress-Bzip2>=2.08:archivers/p5-Compress-Bzip2 \
 			p5-POE>=0.38:devel/p5-POE
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

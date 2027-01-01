@@ -15,9 +15,9 @@ LIB_DEPENDS=	libshout.so:audio/libshout
 
 USES=		perl5 pkgconfig shebangfix
 USE_PERL5=	configure
+SHEBANG_FILES=	*.pl
 
 DOCSDIR=	${PREFIX}/share/examples/${PKGNAMEPREFIX}${PORTNAME}
-SHEBANG_FILES=	*.pl
 
 OPTIONS_DEFINE=	DOCS
 

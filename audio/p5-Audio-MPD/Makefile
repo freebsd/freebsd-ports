@@ -24,8 +24,9 @@ BUILD_RUN_DEPENDS=	p5-Audio-MPD-Common>=0:audio/p5-Audio-MPD-Common \
 			p5-Proc-Daemon>=0:devel/p5-Proc-Daemon
 TEST_DEPENDS=		p5-Test-Corpus-Audio-MPD>=1.113282:audio/p5-Test-Corpus-Audio-MPD
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	modbuild
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

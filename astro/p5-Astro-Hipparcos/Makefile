@@ -14,9 +14,10 @@ LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	p5-ExtUtils-XSpp>=0.06:devel/p5-ExtUtils-XSpp
 
-MAKE_ARGS=	CC="${CXX}"
 USES=		perl5
 USE_PERL5=	configure
+
+MAKE_ARGS=	CC="${CXX}"
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/${SITE_ARCH_REL}/auto/Astro/Hipparcos/Hipparcos.so

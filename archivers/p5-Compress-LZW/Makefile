@@ -16,8 +16,9 @@ BUILD_RUN_DEPENDS=	p5-Moo>=1.001000:devel/p5-Moo \
 			p5-strictures>0:devel/p5-strictures \
 			p5-Type-Tiny>0:devel/p5-Type-Tiny
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

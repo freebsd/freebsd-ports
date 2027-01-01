@@ -10,8 +10,8 @@ WWW=		https://metacpan.org/release/Astro-SpaceTrack
 
 LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
-LICENSE_FILE_ART10=	${WRKSRC}/LICENSES/Artistic
-LICENSE_FILE_GPLv1+ =	${WRKSRC}/LICENSES/Copying
+LICENSE_FILE_Artistic-1.0=	${WRKSRC}/LICENSES/Artistic
+LICENSE_FILE_GPL-1.0-or-later=	${WRKSRC}/LICENSES/Copying
 
 BUILD_RUN_DEPENDS=	p5-HTTP-Date>=0:www/p5-HTTP-Date \
 			p5-HTTP-Message>=6.03:www/p5-HTTP-Message \
