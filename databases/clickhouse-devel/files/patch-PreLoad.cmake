@@ -1,4 +1,4 @@
---- PreLoad.cmake.orig	2024-09-26 19:15:26 UTC
+--- PreLoad.cmake.orig	2026-10-17 05:53:41 UTC
 +++ PreLoad.cmake
 @@ -15,12 +15,24 @@ endif()
      endif ()
@@ -42,5 +42,5 @@
 -    COMMAND_ERROR_IS_FATAL ANY
 -)
  
- # By default, prefer clang on Linux
+ # We already prefer clang
  # But note, that you still may change the compiler with -DCMAKE_C_COMPILER/-DCMAKE_CXX_COMPILER.
