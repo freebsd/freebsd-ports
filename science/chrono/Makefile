@@ -50,6 +50,7 @@ DEMOS_DESC=			Build and install demo programs
 DEMOS_CMAKE_BOOL=		BUILD_DEMOS
 DEMOS_BROKEN=			/usr/local/lib/libdmumps.so: undefined reference to `mpi_pack_' # '
 
+#(rene) cad/opencascade740 expired 2027-01-01
 CASCADE_BROKEN=			opencascade740 not found
 CASCADE_CMAKE_ON=		-DCASCADE_INCLUDE_DIR:PATH=${LOCALBASE}/include/OpenCASCADE \
 				-DCASCADE_LIBDIR:PATH=${LOCALBASE}/lib \
