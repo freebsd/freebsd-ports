@@ -1,3 +1,144 @@
+  <vuln vid="6099c39a-05f6-11f2-8fdd-3c7c3fba4204">
+    <topic>Gitea -- multiple vulnerabilities</topic>
+    <affects>
+	<package>
+	  <name>gitea</name>
+	  <range><lt>0.28.5</lt></range>
+	</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Gitea Project reports:</p>
+	<blockquote cite="https://blog.gitea.com/release-of-28.5.0/">
+	  <ul>
+	    <li>CVE-2026-21390: A mirror or migration address with a scheme but no host, such as
+		`http:/path`, passed the check that refuses local paths to regular users, and was
+		then used as a local path. A regular user could copy another user’s private repository
+		into their own account through a migration, and a push mirror sync could write LFS
+		objects to directories outside the LFS storage. Addresses without a host are now
+		refused, and an LFS endpoint that is a relative local path is ignored.</li>
+	    <li>CVE-2026-72504: Through the same host-less address, a push mirror’s LFS sync wrote
+		into the server’s file system, following symbolic links that a repository owner could
+		plant. A regular user could overwrite a git hook of their own repository and run
+		commands on the server as the Gitea system user.</li>
+	    <li>CVE-2026-78035: The Terraform state backend allowed reading a state to everyone who
+		could see its owner, so the state of public users and organizations, which usually
+		holds credentials, could be downloaded without signing in. Reading state now needs
+		actual package access to the owner, and `public-only` tokens no longer grant it.</li>
+	    <li>CVE-2026-154985: Blocking a user removed their collaborations in pages but skipped
+		every other page, so a blocked user who collaborated on more than 25 repositories
+		of the same owner kept access to some of them, private ones included. All relations
+		are now removed, as are the blocked user’s stars and watches on private repositories.</li>
+	    <li>CVE-2026-154311: The partial refresh of the Actions run list processed every run ID
+		in the request, repeats included, without a limit. One small anonymous request to a
+		public repository could cost about a minute of CPU. The refresh now takes at most
+		one page of distinct runs.</li>
+	    <li>CVE-2026-152618: The Actions job view read a step’s whole log once for every log
+		cursor in the request, without a limit. One small anonymous request to a public
+		repository could make the server allocate gigabytes of memory. Each step’s log
+		is now served at most once per request.</li>
+	    <li>CVE-2026-154288: An npm publish stored every entry of its `dist-tags`, in time
+		that grew quadratically with their number. A registered user could make the
+		server spend tens of seconds of CPU per small publish and block other writes
+		on SQLite. Publishes with more than 16 `dist-tags` are now rejected.</li>
+	    <li>CVE-2026-151447: The npm package page rendered the stored README and
+		`repository.directory` without a size limit. A user could publish a package
+		whose page made the server allocate gigabytes of memory on every view, anonymous
+		ones included. READMEs are now limited to 1 MiB and overlong directories are ignored.</li>
+	    <li>CVE-2026-150502: The NuGet v2 feed repeated a dependency group’s target framework
+		once per dependency in memory. A user could upload a small package that crashed the
+		server with an out-of-memory error on every anonymous listing of the feed. Such
+		packages are now rejected, and the feed caps the dependency string of stored ones.</li>
+	    <li>CVE-2026-120728: The Markdown footnote parser took quadratic time for some input,
+		so a user could post a comment that cost seconds of CPU on every view. Footnote
+		parsing is now linear.</li>
+	    <li>CVE-2026-142019: Code previews of permalinks in Markdown had no limit on their
+		number or size. A single anonymous markup request on an instance with a public
+		repository could exhaust the server’s memory. A document now expands at most
+		20 previews, each with limited source and output size.</li>
+	    <li>CVE-2026-154208: Commit subjects and bodies were rendered without a length limit,
+		once per row of the file list. A user who can push to a public repository could
+		store a small commit that made every anonymous view of the repository cost gigabytes
+		of memory or many seconds of CPU. Commit titles, bodies and notes now have display
+		size limits.</li>
+	    <li>CVE-2026-149192: The file render endpoint passed files of any size to renderers such
+		as the Jupyter notebook renderer, ignoring `MAX_DISPLAY_FILE_SIZE`. A user with push
+		access could commit a crafted notebook whose anonymous render requests exhausted the
+		server’s memory. The endpoint now refuses files above the limit, LFS files included.</li>
+	    <li>CVE-2026-155485: The package API (`/api/v1/packages/{owner}/{type}/{name}`) looked up the
+		requested package before checking access, and answered 403 for existing packages and 404
+		for missing ones. Any signed-in user could confirm the names and versions of packages of
+		private users and organizations. Callers without access now get the same answer either way.</li>
+	    <li>CVE-2026-154305: With “Dismiss stale approvals” or “Ignore stale approvals” enabled, a push
+		to a pull request that reverted changes of the target branch or dropped files from the
+		approved change did not mark approvals as stale, and an error in the comparison counted
+		as unchanged. A user with write access to the head branch could get unreviewed changes
+		merged into a protected branch with an earlier approval. Approvals now become stale
+		whenever a push changes what the pull request applies to the target branch, or when
+		that can’t be determined.</li>
+	    <li>CVE-2026-154986: Migrations and pull mirror settings resolved a local LFS endpoint,
+		checking whether the path exists, before checking the permission to import local paths.
+		Any user could use the different error messages to confirm that a path exists on the
+		server, such as the guessed name of another user’s private repository. The permission
+		is now checked first.</li>
+	    <li>CVE-2026-152179: The Debian package parser read every `control.tar` member of an upload,
+		each with its own size limit and decompressor. A user who can upload Debian packages
+		could make the server hold gigabytes of memory with one small upload. The parser is
+		replaced by an in-tree reader that stops after the first `control.tar` member.</li>
+	    <li>CVE-2026-155477: The single-use check for TOTP passcodes compared the passcode as
+		entered, while its validation ignored surrounding whitespace. An attacker who knows
+		a user’s password and has seen a passcode they just used could sign in by replaying
+		it with added whitespace. The passcode is now trimmed before both checks.</li>
+	    <li>CVE-2026-154261: The user settings API (`PATCH /api/v1/user/settings`) ignored the
+		`change_full_name` entry of `USER_DISABLED_FEATURES` and `EXTERNAL_USER_DISABLE_FEATURES`,
+		so users could change a full name the administrator meant to control. The API now answers
+		403 like the profile form.</li>
+	    <li>CVE-2026-154282: The package registry did not check whether an account was deactivated
+		or prohibited from signing in. A disabled site admin kept read, publish and delete
+		access to all packages with an existing token or password. Such accounts are now
+		rejected with 401.</li>
+	    <li>CVE-2026-154316: An Actions job token could read and publish packages under the
+		reserved `gitea-actions` owner. A user who can run a workflow could store packages
+		there that could not be deleted and broke the site admin package list, and every job
+		on the instance could read and replace them. System users now own no packages.</li>
+	    <li>CVE-2026-154332: Under the Collaborator and Collaborator+Committer trust models,
+		SSH-signed commits skipped the collaborator check, so commits signed by a user who
+		is not a collaborator were shown as trusted. The check now runs for every key type.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-21390</cvename>
+      <cvename>CVE-2026-72504</cvename>
+      <cvename>CVE-2026-78035</cvename>
+      <cvename>CVE-2026-154985</cvename>
+      <cvename>CVE-2026-154311</cvename>
+      <cvename>CVE-2026-152618</cvename>
+      <cvename>CVE-2026-154288</cvename>
+      <cvename>CVE-2026-151447</cvename>
+      <cvename>CVE-2026-150502</cvename>
+      <cvename>CVE-2026-120728</cvename>
+      <cvename>CVE-2026-142019</cvename>
+      <cvename>CVE-2026-154208</cvename>
+      <cvename>CVE-2026-149192</cvename>
+      <cvename>CVE-2026-155485</cvename>
+      <cvename>CVE-2026-154305</cvename>
+      <cvename>CVE-2026-154986</cvename>
+      <cvename>CVE-2026-152179</cvename>
+      <cvename>CVE-2026-155477</cvename>
+      <cvename>CVE-2026-154261</cvename>
+      <cvename>CVE-2026-154282</cvename>
+      <cvename>CVE-2026-154316</cvename>
+      <cvename>CVE-2026-154332</cvename>
+      <url>https://blog.gitea.com/release-of-28.5.0/</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2027-01-01</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="9390e82f-33d2-4b26-a526-dd2bd8f09108">
     <topic>seaweedfs -- Multiple vulnerabilities</topic>
     <affects>
