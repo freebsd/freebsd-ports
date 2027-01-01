@@ -1,6 +1,6 @@
-TIMESTAMP = 1794934964
-SHA256 (cbor2-6.3.0.tar.gz) = fd4d6b3533e966eec3fb33ce0f17e925fc09b512500ab7770867ebec7d7d5dc1
-SIZE (cbor2-6.3.0.tar.gz) = 105625
+TIMESTAMP = 1798764231
+SHA256 (cbor2-6.4.0.tar.gz) = 40201870aff8f1e75cff17d5ea28c3aad48bc2c593ccbb1efb2870d7951af919
+SIZE (cbor2-6.4.0.tar.gz) = 114701
 SHA256 (rust/crates/autocfg-1.5.1.crate) = f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53
 SIZE (rust/crates/autocfg-1.5.1.crate) = 18911
 SHA256 (rust/crates/bigdecimal-0.4.11.crate) = 8fa3f3d8cbf4dffcfe4991de61d012bef509a409ecbe9dd41049bfe32b4d4653
