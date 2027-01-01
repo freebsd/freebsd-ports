@@ -1,4 +1,3 @@
-zsh:1: command not found: :Gw
 PORTVERSION=	0.06
 PORTREVISION=	2
 CATEGORIES=	databases devel perl5
