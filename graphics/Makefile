@@ -1272,7 +1272,6 @@
     SUBDIR += tif22pnm
     SUBDIR += tiff
     SUBDIR += tifmerge
-    SUBDIR += tikzit
     SUBDIR += tiled
     SUBDIR += timeless
     SUBDIR += timg
