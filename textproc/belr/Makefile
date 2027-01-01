@@ -1,12 +1,12 @@
 PORTNAME=	belr
-DISTVERSION=	5.4.121
+DISTVERSION=	5.4.130
 CATEGORIES=	textproc
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Language recognition library
 WWW=		https://gitlab.linphone.org/BC/public/belr
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 LIB_DEPENDS=	libbctoolbox.so:net/bctoolbox \
