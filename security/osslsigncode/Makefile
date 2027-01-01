@@ -1,19 +1,20 @@
 PORTNAME=	osslsigncode
-DISTVERSION=	2.16
+DISTVERSION=	2.17
 CATEGORIES=	security devel
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	OpenSSL-based signcode utility
 WWW=		https://github.com/mtrojnar/osslsigncode
 
-LICENSE=	GPLv3
-LICENSE_FILE=	${WRKSRC}/COPYING.txt
+LICENSE=	GPL-3.0-or-later cryptsetup-OpenSSL-exception
+LICENSE_COMB=	multi
+LICENSE_FILE_GPL-3.0-or-later=	${WRKSRC}/COPYING.txt
+LICENSE_FILE_cryptsetup-OpenSSL-exception=	${WRKSRC}/LICENSE.txt
 
 USES=		cmake cpe pkgconfig python ssl
+CPE_VENDOR=	osslsigncode_project
 USE_GITHUB=	yes
 GH_ACCOUNT=	mtrojnar
-
-CPE_VENDOR=	osslsigncode_project
 
 PLIST_FILES=	bin/osslsigncode \
 		share/bash-completion/completions/osslsigncode.bash
