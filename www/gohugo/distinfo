@@ -1,5 +1,5 @@
-TIMESTAMP = 1791925588
-SHA256 (go/www_gohugo/hugo-v0.168.0/v0.168.0.mod) = c91fee2002a4859cc90a927ac2ca9ba97f57318ff394fe721d31bd6119980d1d
-SIZE (go/www_gohugo/hugo-v0.168.0/v0.168.0.mod) = 8979
-SHA256 (go/www_gohugo/hugo-v0.168.0/v0.168.0.zip) = 5c59e5e96ef660c439406304c5fcb402fe0ef9d0d21b89bad44c1bce0f18da33
-SIZE (go/www_gohugo/hugo-v0.168.0/v0.168.0.zip) = 10380206
+TIMESTAMP = 1798805943
+SHA256 (go/www_gohugo/hugo-v0.174.0/v0.174.0.mod) = e02498b52d280a8d1eb4def9ad10c5df981eb95bccc98f4276ff2573eff880ca
+SIZE (go/www_gohugo/hugo-v0.174.0/v0.174.0.mod) = 8988
+SHA256 (go/www_gohugo/hugo-v0.174.0/v0.174.0.zip) = be1f9bb9933d427a737f7ad548f21de0a003603d6d8bb7ae5599f3f0365af6a9
+SIZE (go/www_gohugo/hugo-v0.174.0/v0.174.0.zip) = 10778909

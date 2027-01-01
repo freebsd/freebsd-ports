@@ -1,7 +1,6 @@
 PORTNAME=	hugo
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.168.0
-PORTREVISION=	4
+DISTVERSION=	0.174.0
 PORTEPOCH=	1
 CATEGORIES=	www
 PKGNAMEPREFIX=	go
@@ -13,6 +12,8 @@ WWW=		https://gohugo.io
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+BUILD_DEPENDS=	sass:textproc/dart-sass
 
 USES=		cpe go:modules
 CPE_VENDOR=	gohugo
@@ -32,11 +33,10 @@ OPTIONS_SUB=		yes
 
 EXTENDED_DESC=		Enable SCSS/SASS support
 
-EXTENDED_LIB_DEPENDS=	libsass.so:textproc/libsass \
-			libwebp.so:graphics/webp
+EXTENDED_LIB_DEPENDS=	libwebp.so:graphics/webp
 EXTENDED_VARS=		CGO_ENABLED=1 \
 			CGO_CFLAGS="-DLIBWEBP_NO_SRC -DUSE_LIBSASS_SRC" \
-			CGO_LDFLAGS="-lm -lwebp -lsass" \
+			CGO_LDFLAGS="-lm -lwebp" \
 			BUILD_TAGS="-tags extended"
 EXTENDED_VARS_OFF=	CGO_ENABLED=0
 
