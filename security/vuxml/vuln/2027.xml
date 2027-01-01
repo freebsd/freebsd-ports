@@ -1,3 +1,31 @@
+  <vuln vid="250a1add-0616-11f2-a037-493473f5d311">
+    <topic>bozohttpd -- use-after-free and double-free</topic>
+    <affects>
+      <package>
+	<name>bozohttpd</name>
+	<range><lt>20260503</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>bozohttpd changelog reports:</p>
+	<blockquote cite="http://eterna23.net/bozohttpd/CHANGES">
+	  <p>fix use-after-free, double-free, and bounds checking problems.</p>
+	  <p>The use-after-free is reached by a request with an absolute URI
+	     (http://host/path), without authentication. The double-free only
+	     affects servers that run Lua scripts (option -L).</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>http://eterna23.net/bozohttpd/CHANGES</url>
+    </references>
+    <dates>
+      <discovery>2026-05-03</discovery>
+      <entry>2027-01-01</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="c551385a-0614-11f2-8bb5-87cc01bd6754">
     <topic>gotosocial -- multiple vulnerabilities</topic>
     <affects>
