@@ -61,6 +61,7 @@
     SUBDIR += cloc
     SUBDIR += clpbar
     SUBDIR += code2prompt
+    SUBDIR += codewhale
     SUBDIR += codex
     SUBDIR += colibri
     SUBDIR += colortail

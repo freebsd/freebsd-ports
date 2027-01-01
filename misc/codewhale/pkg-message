@@ -1,0 +1,9 @@
+[
+{ type: install
+  message: <<EOM
+Codewhale has no command sandbox on FreeBSD.  Commands started by the agent
+run with all rights of the user who started it.  For untrusted projects, use
+a separate account or a jail.
+EOM
+}
+]

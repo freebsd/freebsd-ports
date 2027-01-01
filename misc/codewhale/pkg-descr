@@ -1,0 +1,7 @@
+Codewhale is a coding agent for the terminal, built around open-source and
+open-weight models.  It reads and edits code, runs commands and tests, and in
+its default mode asks for approval before risky steps.
+
+It works with DeepSeek, other hosted providers and local OpenAI-compatible
+servers, supports MCP servers, skills, hooks and sub-agents, and can run
+non-interactively from scripts.
