@@ -1,6 +1,5 @@
 PORTNAME=	belle-sip
-DISTVERSION=	5.4.121
-PORTREVISION=	1
+DISTVERSION=	5.4.130
 CATEGORIES=	net java
 
 MAINTAINER=	bofh@FreeBSD.org
@@ -15,7 +14,7 @@ LIB_DEPENDS=	libantlr3c.so:devel/libantlr3c \
 		libbcunit.so:devel/bcunit \
 		libbelr.so:textproc/belr
 
-USES=		cmake cpe java:build tar:bz2
+USES=		cmake cpe tar:bz2
 CPE_VENDOR=	linphone
 USE_GITLAB=	yes
 GL_SITE=	https://gitlab.linphone.org/BC
