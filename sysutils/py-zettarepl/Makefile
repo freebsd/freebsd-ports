@@ -1,6 +1,7 @@
 PORTNAME=	zettarepl
 DISTVERSIONPREFIX=	TS-
 DISTVERSION=	27.0.1
+PORTREVISION=	1
 CATEGORIES=	sysutils python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -25,15 +26,26 @@ USES=		python
 USE_GITHUB=	yes
 GH_ACCOUNT=	truenas
 USE_PYTHON=	autoplist concurrent pep517 pytest
+USE_RC_SUBR=	zettarepl
 
 NO_ARCH=	yes
+
+SUB_LIST=	PYTHON_VER=${PYTHON_VER}
+
+PORTEXAMPLES=	*
 
 PYTEST_BROKEN_TESTS=	test__get_snapshot_to_send__multiple_tasks_retention_policy
 # integration-tests need root and a ZFS pool
 TEST_ARGS=	tests
 
+OPTIONS_DEFINE=	EXAMPLES
+
 post-patch:
 	@${REINPLACE_CMD} -e 's|name="zettarepl",|&version="${DISTVERSION}",|' \
 		${WRKSRC}/setup.py
+
+post-install-EXAMPLES-on:
+	@${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
+	(cd ${WRKSRC}/examples && ${COPYTREE_SHARE} . ${STAGEDIR}${EXAMPLESDIR})
 
 .include <bsd.port.mk>

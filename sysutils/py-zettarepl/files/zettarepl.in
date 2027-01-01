@@ -1,0 +1,28 @@
+#!/bin/sh
+
+# PROVIDE: zettarepl
+# REQUIRE: LOGIN zfs
+# KEYWORD: shutdown
+#
+# Add the following lines to /etc/rc.conf to enable zettarepl:
+#
+# zettarepl_enable (bool):  Set to YES to enable zettarepl. (default=NO)
+# zettarepl_config (path):  Definition file. (default=%%PREFIX%%/etc/zettarepl.yaml)
+# zettarepl_args (str):     Extra arguments passed to zettarepl. (default="")
+
+. /etc/rc.subr
+
+name=zettarepl
+rcvar=zettarepl_enable
+
+load_rc_config $name
+
+: ${zettarepl_enable:=NO}
+: ${zettarepl_config=%%PREFIX%%/etc/zettarepl.yaml}
+
+pidfile=/var/run/${name}.pid
+command=/usr/sbin/daemon
+command_args="-P ${pidfile} -f -S -T ${name} %%PREFIX%%/bin/zettarepl-%%PYTHON_VER%% ${zettarepl_args} run ${zettarepl_config}"
+required_files=${zettarepl_config}
+
+run_rc_command "$1"
