@@ -1,5 +1,5 @@
-TIMESTAMP = 1792646209
-SHA256 (gotosocial-0.22.3-source-code.tar.gz) = c58e287aa01c59b220615f696555666340493cbe581d146b921b03256dbc0439
-SIZE (gotosocial-0.22.3-source-code.tar.gz) = 116788376
-SHA256 (gotosocial_0.22.3_web-assets.tar.gz) = 60e95a03e824000c5a2f56d566dc1d1cadc72dda7d1f9883c93a4705b7308b94
-SIZE (gotosocial_0.22.3_web-assets.tar.gz) = 4204083
+TIMESTAMP = 1798829668
+SHA256 (gotosocial-0.22.6-source-code.tar.gz) = 6803ff7e0391136d49dc5668570da4cb71a3c16607866234279f905d83ce583b
+SIZE (gotosocial-0.22.6-source-code.tar.gz) = 116789509
+SHA256 (gotosocial_0.22.6_web-assets.tar.gz) = 8fe093510512284f56f3f9c60b7972192760f728dbc056e39453b7549c8b1bf0
+SIZE (gotosocial_0.22.6_web-assets.tar.gz) = 4203099
