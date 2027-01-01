@@ -82,13 +82,7 @@ CONFIGURE_ARGS+=--enable-python
 .else
 CONFIGURE_ARGS+=--disable-python
 .endif
-.if ${AVAHI_SLAVE} == qt5
-CONFIGURE_ARGS+=--enable-qt5 \
-		--disable-expat \
-		--disable-gdbm
-.else
 CONFIGURE_ARGS+=--disable-qt5
-.endif
 .if ${AVAHI_SLAVE} == sharp
 CONFIGURE_ARGS+=--enable-mono
 .else
