@@ -1,5 +1,5 @@
 PORTNAME=	cego
-PORTVERSION=	2.55.0
+PORTVERSION=	2.55.1
 
 CATEGORIES=	databases
 MASTER_SITES=	https://www.lemke-it.com/
