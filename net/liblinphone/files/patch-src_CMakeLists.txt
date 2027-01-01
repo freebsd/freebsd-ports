@@ -1,0 +1,18 @@
+--- src/CMakeLists.txt.orig	2026-11-05 10:10:34 UTC
++++ src/CMakeLists.txt
+@@ -929,14 +929,7 @@
+	PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+ )
+
+-if(ROOTCA_FILE)
+-	install(FILES ${ROOTCA_FILE}
+-		DESTINATION "${CMAKE_INSTALL_DATADIR}/linphone"
+-		PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
+-	)
+-else()
+-	message(FATAL_ERROR "Rootca is missing and cannot be installed")
+-endif()
++# rootca.pem is not installed: the base system trust store is used instead.
+
+ if(NOT APPLE OR IOS)
+	if(GRAMMAR_FILES)

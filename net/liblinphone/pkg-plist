@@ -246,7 +246,6 @@ share/belr/grammars/cpim_grammar.belr
 share/belr/grammars/ics_grammar.belr
 share/belr/grammars/identity_grammar.belr
 share/belr/grammars/mwi_grammar.belr
-share/linphone/rootca.pem
 share/sounds/linphone/dont_wait_too_long.mkv
 share/sounds/linphone/hello16000.wav
 share/sounds/linphone/hello8000.wav
