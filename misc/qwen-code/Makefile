@@ -1,5 +1,5 @@
 PORTNAME=	qwen-code
-DISTVERSION=	0.33.1
+DISTVERSION=	0.36.0
 CATEGORIES=	misc
 DISTFILES=	${PORTNAME}-${DISTVERSION}${EXTRACT_SUFX}
 
@@ -38,9 +38,6 @@ do-install:
 	@cd ${WRKSRC} && \
 		${COPYTREE_SHARE} node_modules ${STAGEDIR}${PREFIX}/lib
 	@${RM} ${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/sandbox-macos-*.sb
-	# OpenTUI native libs exist for linux/darwin only; freebsd falls back to Ink
-	@${RM} -r ${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/opentui-assets/@opentui/core-darwin-* \
-		${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/opentui-assets/@opentui/core-linux-*
 	# audio-capture ships linux/darwin/win32 prebuilds only; its platform
 	# check throws on freebsd before loading one, so drop the dead binaries.
 	# It is an optional dep that npm may skip entirely, hence -f
@@ -49,8 +46,8 @@ do-install:
 		-e "s|#!/usr/bin/env node|#!${PREFIX}/bin/node|" \
 		${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/cli-entry.js
 	@${FIND} ${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/chunks \
-		-name '*.js' -exec ${REINPLACE_CMD} -i '' \
-		-e 's|enableAutoUpdate!==false|&\&\&false|g' \
+		-name '*.js' -exec ${REINPLACE_CMD} -i '' -E \
+		-e 's/enableAutoUpdate!==(false|!1)/&\&\&false/g' \
 		{} +
 	@${CHMOD} +x ${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/cli-entry.js
 	# create wrapper script
