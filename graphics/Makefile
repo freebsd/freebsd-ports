@@ -1054,7 +1054,6 @@
     SUBDIR += py-pyrsgis
     SUBDIR += py-pytesseract
     SUBDIR += py-python-barcode
-    SUBDIR += py-python-poppler-qt5
     SUBDIR += py-pyvips
     SUBDIR += py-pyvista
     SUBDIR += py-pyvista-validation

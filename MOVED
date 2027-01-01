@@ -6274,3 +6274,4 @@ x11/kf5-kwindowsystem||2026-12-31|Has expired: Depends on unsupported Qt5
 x11/kf5-plasma-framework||2026-12-31|Has expired: Depends on unsupported Qt5
 deskutils/lumina-pdf||2027-01-01|Has expired: Depends on unsupported Qt5
 graphics/dspdfviewer||2027-01-01|Has expired: Abandoned, depends on unsupported Qt5
+graphics/py-python-poppler-qt5||2027-01-01|Has expired: Depends on unsupported Qt5
