@@ -1,3 +1,72 @@
+  <vuln vid="52cfc196-050a-11f2-bbbc-996418aff64a">
+    <topic>Bulwark -- session can stay in the browser after signing out</topic>
+    <affects>
+      <package>
+	<name>bulwark</name>
+	<range><ge>1.3.9</ge><lt>1.26.4</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Bulwark project reports:</p>
+	<blockquote cite="https://github.com/bulwarkmail/webmail/security/advisories/GHSA-9f3f-3mqc-5476">
+	  <p>In two cases signing out showed the sign-in page but didn't
+	    remove the sign-in cookies from the browser. Opening Bulwark
+	    again could then sign an account in without a password, so the
+	    next person at the same computer could read and send mail.</p>
+	  <p>[...] On shared computers, also clear the browser's cookies for
+	    Bulwark's address once after the update. Signing out again isn't
+	    enough, because it can miss sign-ins that an earlier sign-out
+	    left behind.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/bulwarkmail/webmail/security/advisories/GHSA-9f3f-3mqc-5476</url>
+      <url>https://github.com/bulwarkmail/webmail/releases/tag/1.26.4</url>
+    </references>
+    <dates>
+      <discovery>2026-12-31</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="e0a5aff2-04f5-11f2-8162-f5aa24712411">
+    <topic>Bulwark -- permanent deletion of messages in another account</topic>
+    <affects>
+      <package>
+	<name>bulwark</name>
+	<name>bulwark-lite</name>
+	<range><ge>1.3.0</ge><lt>1.26.4</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Bulwark project reports:</p>
+	<blockquote cite="https://github.com/bulwarkmail/webmail/security/advisories/GHSA-7gm4-vcc5-rj8w">
+	  <p>If you use a shared mailbox or several accounts, saving or
+	    sending a draft could permanently delete a message in another
+	    account that has the same internal number. The webmail removes
+	    the previous version of a draft when it saves a new one, and in
+	    some cases it looked for it in the wrong account. The message
+	    doesn't go to the Trash, and nothing on the screen says so.</p>
+	  <p>A message that took long to load had a related fault [...]: if
+	    you opened a folder of another account before it was there, Move,
+	    Delete, Archive, Spam and the star could act on another message
+	    in that folder.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/bulwarkmail/webmail/security/advisories/GHSA-7gm4-vcc5-rj8w</url>
+      <url>https://github.com/bulwarkmail/webmail/releases/tag/1.26.4</url>
+    </references>
+    <dates>
+      <discovery>2026-12-31</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="6099c39a-05f6-11f2-8fdd-3c7c3fba4204">
     <topic>Gitea -- multiple vulnerabilities</topic>
     <affects>
