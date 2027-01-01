@@ -1,7 +1,7 @@
 PORTNAME=	ifcopenshell
 PORTVERSION=	0.7.0.231127
 DISTVERSIONPREFIX=	v
-PORTREVISION=	8
+PORTREVISION=	9
 CATEGORIES=	cad
 
 PATCH_SITES=	https://github.com/IfcOpenShell/IfcOpenShell/commit/
@@ -15,6 +15,9 @@ WWW=		https://ifcopenshell.org/
 
 LICENSE=	LGPL3+
 LICENSE_FILE=	${WRKSRC}/COPYING.LESSER
+
+DEPRECATED=	Depends on expired cad/opencascade740
+EXPIRATION_DATE=2027-02-01
 
 BUILD_DEPENDS=	${LOCALBASE}/include/CGAL/Cartesian.h:math/cgal \
 		${LOCALBASE}/include/nlohmann/json.hpp:devel/nlohmann-json \
