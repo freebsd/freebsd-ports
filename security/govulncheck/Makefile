@@ -1,7 +1,7 @@
 PORTNAME=	govulncheck
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.2.0
-PORTREVISION=	10
+PORTREVISION=	11
 CATEGORIES=	security
 
 MAINTAINER=	einar@isnic.is
@@ -11,7 +11,7 @@ WWW=		https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules,run
+USES=		go:modules,cmd
 
 GO_MODULE=	golang.org/x/vuln
 GO_TARGET=	./cmd/govulncheck
