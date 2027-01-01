@@ -1,5 +1,5 @@
 PORTNAME=	pie
-DISTVERSION=	1.4.8
+DISTVERSION=	1.4.9
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/php/${PORTNAME}/releases/download/${DISTVERSION}/
 PKGNAMEPREFIX=	${PHP_PKGNAMEPREFIX}
@@ -11,7 +11,8 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	PHP Installer for Extensions
 WWW=		https://github.com/php/pie
 
-LICENSE=	MIT
+LICENSE=	BSD-3-Clause MPL-2.0
+LICENSE_COMB=	multi
 
 USES=		php:flavors
 USE_PHP=	filter iconv phar
