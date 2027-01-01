@@ -6296,3 +6296,4 @@ sysutils/pc-networkmanager||2027-01-01|Has expired: Depends on unsupported Qt5
 misc/qbrew||2027-01-01|Has expired: Depends on unsupported Qt5, upstream has disappeared
 security/openconnect-gui||2027-01-01|Has expired: Depends on unsupported Qt5, upstream repo is archived
 sysutils/trueos-libqt5||2027-01-01|Has expired: Depends on unsupported Qt5
+sysutils/qsudo||2027-01-01|Has expired: Depends on unsupported Qt5
