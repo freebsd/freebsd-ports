@@ -1,20 +1,20 @@
 PORTNAME=	gitea
 DISTVERSIONPREFIX=	v
-DISTVERSION=	28.4.0
-PORTREVISION=	2
+DISTVERSION=	29.0.0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/go-gitea/gitea/releases/download/${DISTVERSIONPREFIX}${DISTVERSION}/ \
 		https://dl.gitea.io/gitea/${DISTVERSION}/
 DISTNAME=	gitea-src-${DISTVERSION}
 
-MAINTAINER=	ports@foss-daily.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Compact self-hosted Git service
 WWW=		https://gitea.com/
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-RUN_DEPENDS=	git:devel/git
+RUN_DEPENDS=	bash:shells/bash \
+		git:devel/git
 
 USES=		cpe gmake go:1.27+,no_targets
 USE_RC_SUBR=	gitea
