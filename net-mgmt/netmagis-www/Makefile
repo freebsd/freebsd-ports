@@ -1,5 +1,5 @@
 PORTNAME=	netmagis
-PORTREVISION=	2
+PORTREVISION=	3
 PKGNAMESUFFIX=	-www
 
 COMMENT=	Netmagis web module

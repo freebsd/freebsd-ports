@@ -1,5 +1,5 @@
 PORTNAME=	netmagis
-PORTREVISION=	2
+PORTREVISION=	3
 PKGNAMESUFFIX=	-database
 
 COMMENT=	Utilities for the netmagis database server

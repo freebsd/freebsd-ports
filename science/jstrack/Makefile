@@ -1,6 +1,6 @@
 PORTNAME=	jstrack
 DISTVERSION=	3.4.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	science
 MASTER_SITES=	https://jstrack.org/${PORTNAME}/downloads/ \
 		LOCAL/bofh/${PORTNAME}
