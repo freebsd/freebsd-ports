@@ -1,5 +1,6 @@
 PORTNAME=	Astro-satpass
 PORTVERSION=	0.134
+PORTREVISION=	1
 CATEGORIES=	astro perl5
 MASTER_SITES=	CPAN
 PKGNAMEPREFIX=	p5-
@@ -10,8 +11,8 @@ WWW=		https://metacpan.org/release/Astro-satpass
 
 LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
-LICENSE_FILE_ART10=	${WRKSRC}/LICENSES/Artistic
-LICENSE_FILE_GPLv1+ =	${WRKSRC}/LICENSES/Copying
+LICENSE_FILE_Artistic-1.0=	${WRKSRC}/LICENSES/Artistic
+LICENSE_FILE_GPL-1.0-or-later=	${WRKSRC}/LICENSES/Copying
 
 BUILD_RUN_DEPENDS=	p5-Date-Manip>=1.14:devel/p5-Date-Manip
 TEST_DEPENDS=		p5-JSON>=0:converters/p5-JSON
@@ -24,6 +25,7 @@ NO_ARCH=	yes
 
 PORTSCOUT=	limit:^[0-9\.]*$$
 
+OPTIONS_DEFINE=		SIMBAD SOAPLITE SPACETRACK USGS
 OPTIONS_DEFAULT=	SIMBAD SPACETRACK USGS
 SIMBAD_DESC=		Add support for Astro::SIMBAD::Client
 SPACETRACK_DESC=	Add support for Astro::SpaceTrack
