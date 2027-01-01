@@ -1609,7 +1609,6 @@
     SUBDIR += linux_libusb
     SUBDIR += linuxapi
     SUBDIR += listserialc
-    SUBDIR += liteide
     SUBDIR += llama.el
     SUBDIR += llbuild
     SUBDIR += lldb-mi
