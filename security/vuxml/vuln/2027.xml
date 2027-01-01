@@ -1,3 +1,44 @@
+  <vuln vid="c551385a-0614-11f2-8bb5-87cc01bd6754">
+    <topic>gotosocial -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>gotosocial</name>
+	<range><lt>0.22.6</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>GoToSocial project reports:</p>
+	<blockquote cite="https://codeberg.org/superseriousbusiness/gotosocial/releases/tag/v0.22.2">
+	  <p>Fixed in 0.22.2: Tighten some auth functions to fix a two-factor authentication
+	    (2FA) security bug whereby an attacker who already knows a victim's email address
+	    + password, ie., the first factor authentication, could bypass having to input a
+	    code from an authenticator app, ie., the second factor of authentication, and
+	    obtain an OAuth token for that account.</p>
+	</blockquote>
+	<blockquote cite="https://codeberg.org/superseriousbusiness/gotosocial/releases/tag/v0.22.3">
+	  <p>Fixed in 0.22.3: Fix an issue in the dereferencer where remote accounts could
+	     masquerade as other remote accounts with sneaky URL shenanigans.</p>
+	</blockquote>
+	<blockquote cite="https://codeberg.org/superseriousbusiness/gotosocial/releases/tag/v0.22.6">
+	  <p>Fixed in 0.22.6: Mitigate issue where remote account could update another remote
+	     account's status.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://codeberg.org/superseriousbusiness/gotosocial/pulls/5069</url>
+      <url>https://codeberg.org/superseriousbusiness/gotosocial/releases/tag/v0.22.2</url>
+      <url>https://codeberg.org/superseriousbusiness/gotosocial/releases/tag/v0.22.3</url>
+      <url>https://codeberg.org/superseriousbusiness/gotosocial/pulls/5142</url>
+      <url>https://codeberg.org/superseriousbusiness/gotosocial/releases/tag/v0.22.6</url>
+    </references>
+    <dates>
+      <discovery>2026-10-09</discovery>
+      <entry>2027-01-01</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="315d2857-062b-11f2-8a1d-9cbf0d015728">
     <topic>mailpit -- Unauthenticated CPU exhaustion in the HTML check via expensive CSS selectors</topic>
     <affects>
