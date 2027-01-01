@@ -1,6 +1,6 @@
 PORTNAME=	wsjtz
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.0.23
+DISTVERSION=	2.0.24
 PORTEPOCH=	1
 #PORTREVISION=	1
 CATEGORIES=	comms hamradio
@@ -45,6 +45,7 @@ CMAKE_ARGS+=    -DCMAKE_PREFIX_PATH+=${LOCALBASE}/${PORTNAME:S/z/x/}/lib \
 #                -DCAMKE_INSTALL_DATAROOTDIR="${DOCSDIR_REL}"
 FFLAGS+=        -fallow-argument-mismatch -fopenmp
 FCFLAGS=        -fopenmp
+LDFLAGS+=	-Wl,-z,execstack
 
 # for detailed debugging uncomment the next line
 #CMAKE_ARGS+=   --debug-output --trace

@@ -16,6 +16,7 @@ bin/msk144code
 bin/q65code
 bin/q65sim
 bin/rigctl-wsjtx
+bin/rigctlcom-wsjtx
 bin/rigctld-wsjtx
 bin/udp_daemon
 bin/wsjtx
