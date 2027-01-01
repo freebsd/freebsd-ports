@@ -1,0 +1,13 @@
+[
+{ type: install
+  message: <<EOM
+jcode sends usage statistics to its developers by default.  To turn this
+off, run:
+
+	jcode telemetry disable
+
+Browser automation is not available, as upstream does not provide the
+required helper programs for FreeBSD.
+EOM
+}
+]

@@ -235,6 +235,7 @@
     SUBDIR += iselect
     SUBDIR += iso-codes
     SUBDIR += jargon
+    SUBDIR += jcode
     SUBDIR += jojodiff
     SUBDIR += json-tui
     SUBDIR += kbdscan

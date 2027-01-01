@@ -1,0 +1,7 @@
+jcode is a coding agent for the terminal.  It reads and edits code, runs
+commands and searches projects, and works with many hosted and local model
+providers.
+
+All sessions share one background process, which keeps the memory use per
+session low.  Several agents can work on the same project in parallel, and
+MCP servers add further tools.

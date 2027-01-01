@@ -1,0 +1,26 @@
+--- Cargo.lock.orig	2026-12-31 00:00:00 UTC
++++ Cargo.lock	2027-01-01 16:00:00 UTC
+@@ -3992,6 +3992,7 @@
+ dependencies = [
+  "futures",
+  "rquickjs",
++ "rquickjs-sys",
+  "serde_json",
+  "tokio",
+  "tokio-util",
+@@ -4126,6 +4127,7 @@
+  "jcode-env",
+  "jcode-session-types",
+  "jcode-side-panel-types",
++ "jcode-sys",
+  "jcode-todo-policy",
+  "jcode-usage-types",
+  "serde",
+@@ -7832,6 +7834,7 @@
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "a0204d8d85764c3e52c58764a91cfcd962d4f3eeb7cba6f37f570e86d4c3a940"
+ dependencies = [
++ "bindgen",
+  "cc",
+ ]
+ 

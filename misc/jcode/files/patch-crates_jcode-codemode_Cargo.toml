@@ -1,0 +1,13 @@
+--- crates/jcode-codemode/Cargo.toml.orig	2026-12-31 00:00:00 UTC
++++ crates/jcode-codemode/Cargo.toml	2027-01-01 16:00:00 UTC
+@@ -21,8 +21,9 @@
+ 
+ # rquickjs-sys ships no prebuilt FreeBSD bindings, and generating them needs
+ # libclang in the build VM. Codemode reports itself unavailable there instead.
+-[target.'cfg(not(target_os = "freebsd"))'.dependencies]
++[target.'cfg(unix)'.dependencies]
+ rquickjs = { version = "0.15", features = ["futures"] }
++rquickjs-sys = { version = "0.15", features = ["bindgen"] }
+ tokio-util = { version = "0.7", features = ["rt"] }
+ 
+ [dev-dependencies]
