@@ -1,5 +1,6 @@
 PORTNAME=	cftime
 PORTVERSION=	1.6.7
+PORTREVISION=	1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -20,6 +21,9 @@ USES=		python
 USE_PYTHON=	autoplist cython distutils pytest
 
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
+
+post-extract:
+	cd ${WRKDIR} && find . -type f -name _cftime.c -delete
 
 post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PYTHON_SITELIBDIR}/cftime/_cftime${PYTHON_TAG}.so
