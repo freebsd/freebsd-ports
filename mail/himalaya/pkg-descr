@@ -1,0 +1,13 @@
+Himalaya is a CLI to manage emails.
+
+Features:
+ - JSON output of every command, for scripts, frontends and agents
+ - Unified API for mailboxes, envelopes, flags, messages and attachments,
+   the same on every backend
+ - Protocol-specific APIs exposing the full surface of IMAP, SMTP,
+   ManageSieve, JMAP, Gmail and Microsoft Graph
+ - Local stores: Maildir, mbox and pimdir
+ - One query language to search envelopes, whatever the backend
+ - REPL and MCP server
+ - TOML configuration with several accounts, secrets read from any
+   password manager

@@ -163,6 +163,7 @@
     SUBDIR += hashcash
     SUBDIR += hbiff
     SUBDIR += heirloom-mailx
+    SUBDIR += himalaya
     SUBDIR += hydroxide
     SUBDIR += ifile
     SUBDIR += im
