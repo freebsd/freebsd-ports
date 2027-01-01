@@ -1,12 +1,12 @@
 PORTNAME=	belcard
-DISTVERSION=	5.4.121
+DISTVERSION=	5.4.130
 CATEGORIES=	deskutils
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	vCard support library
 WWW=		https://gitlab.linphone.org/BC/public/belcard
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 LIB_DEPENDS=	libbctoolbox.so:net/bctoolbox \
