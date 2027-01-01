@@ -1249,6 +1249,7 @@
     SUBDIR += revsocks
     SUBDIR += rfbproxy
     SUBDIR += rinetd
+    SUBDIR += ripe-goat
     SUBDIR += ripe-whois
     SUBDIR += rosenpass
     SUBDIR += rospo
