@@ -35,11 +35,14 @@ GH_PROJECT=	openinterpreter
 
 SHEBANG_FILES=	codex-rs/skills/src/assets/samples/*/scripts/*.py
 
+LTO_UNSAFE=	yes
+
 CARGO_CARGOTOML=	${BUILD_WRKSRC}/Cargo.toml
 CARGO_CARGOLOCK=	${BUILD_WRKSRC}/Cargo.lock
 CARGO_BUILD_ARGS=	--bin codex \
 			--bin codex-code-mode-host
-CARGO_ENV=		OPENSSL_NO_VENDOR=1 \
+CARGO_ENV=		CARGO_PROFILE_RELEASE_LTO=false \
+			OPENSSL_NO_VENDOR=1 \
 			V8_FROM_SOURCE=1 \
 			GN=${LOCALBASE}/bin/gn \
 			NINJA=${NINJA_CMD} \
