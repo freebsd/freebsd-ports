@@ -6291,3 +6291,4 @@ science/massxpert||2027-01-01|Has expired: Depends on unsupported Qt5
 multimedia/qmmp-plugin-pack-qt5|multimedia/qmmp-plugin-pack-qt6|2027-01-01|Has expired: Depends on unsupported Qt5
 multimedia/qmmp-qt5|multimedia/qmmp-qt6|2027-01-01|Has expired: Depends on unsupported Qt5, use multimedia/qmmp-qt6 instead
 science/pulseview||2027-01-01|Has expired: Depends on unsupported Qt5
+x11/pcdm||2027-01-01|Has expired: Depends on unsupported Qt5
