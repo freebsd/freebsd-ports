@@ -1,6 +1,7 @@
 PORTNAME=	wire
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.5.0
+PORTREVISION=	1
 CATEGORIES=	devel
 PKGNAMEPREFIX=	go-
 
@@ -11,7 +12,7 @@ WWW=		https://github.com/goforj/wire/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules,run
+USES=		go:modules,cmd
 
 GO_MODULE=	github.com/goforj/wire
 GO_TARGET=	./cmd/wire
