@@ -13,26 +13,14 @@ LICENSE=	GPLv2
 
 CONFLICTS_INSTALL=	xpdf
 .if !defined(MASTERDIR)
-CONFLICTS_INSTALL+=	xpdf3 xpdf
+PKGNAMESUFFIX=	4-qt6
+CONFLICTS_INSTALL=	${PORTNAME}4 xpdf3 xpdf
 .else
-CONFLICTS_INSTALL+=	xpdf3 xpdf4
+PKGNAMESUFFIX=	-qt6
+CONFLICTS_INSTALL=	${PORTNAME} xpdf3 xpdf4
 .endif
 
-FLAVORS=	qt6 qt5
-FLAVOR?=	${FLAVORS:[1]}
-.if !defined(MASTERDIR)
-qt5_PKGNAMESUFFIX=	4
-qt6_PKGNAMESUFFIX=	4-qt6
-qt5_CONFLICTS_INSTALL=  ${PORTNAME}4-qt6
-qt6_CONFLICTS_INSTALL=  ${PORTNAME}4
-.else
-qt5_PKGNAMESUFFIX=
-qt6_PKGNAMESUFFIX=	-qt6
-qt5_CONFLICTS_INSTALL=  ${PORTNAME}-qt6
-qt6_CONFLICTS_INSTALL=  ${PORTNAME}
-.endif
-
-USES=		compiler:c++11-lang cmake cpe localbase:ldflags
+USES=		compiler:c++11-lang cmake cpe localbase:ldflags qt:6
 LIB_DEPENDS=	libfreetype.so:print/freetype2 \
 		libpng.so:graphics/png \
 		libfontconfig.so:x11-fonts/fontconfig
@@ -42,6 +30,8 @@ MANDIRS=	${PREFIX}/share/xpdf/man
 SUB_FILES=	xpdf-man.conf
 CMAKE_ARGS+=	-DOPI_SUPPORT:BOOL=ON -DCMAKE_DISABLE_FIND_PACKAGE_Qt4:BOOL=ON \
 		-DUSE_LCMS:BOOL=OFF -DSYSTEM_XPDFRC=${PREFIX}/etc/xpdfrc \
+		-DCMAKE_DISABLE_FIND_PACKAGE_Qt5Widgets:BOOL=ON \
+		-DCMAKE_DISABLE_FIND_PACKAGE_Qt6Widgets:BOOL=FALSE \
 		-DCMAKE_INSTALL_PREFIX=${PREFIX} \
 		-DCMAKE_INSTALL_BINDIR=${PREFIX}/libexec/xpdf \
 		-DCMAKE_INSTALL_MANDIR=${PREFIX}/share/xpdf/man \
@@ -63,21 +53,7 @@ LIBPAPER_LIB_DEPENDS=	libpaper.so:print/libpaper
 
 GUI_DESC=		GUI interface
 GUI_USES=		desktop-file-utils
-
-.if ${FLAVOR} == qt5
-DEPRECATED=		Depends on unsupported Qt 5
-EXPIRATION_DATE=	2027-01-01
-
-USES+=		qt:5
-GUI_USE=	QT=buildtools:build,qmake:build,concurrent,core,gui,network,printsupport,svg,widgets
-CMAKE_ARGS+=	-DCMAKE_DISABLE_FIND_PACKAGE_Qt5Widgets:BOOL=FALSE \
-		-DCMAKE_DISABLE_FIND_PACKAGE_Qt6Widgets:BOOL=ON
-.else
-USES+=		qt:6
-GUI_USE=	QT=base,tools:build
-CMAKE_ARGS+=	-DCMAKE_DISABLE_FIND_PACKAGE_Qt5Widgets:BOOL=ON \
-		-DCMAKE_DISABLE_FIND_PACKAGE_Qt6Widgets:BOOL=FALSE
-.endif
+GUI_USE=		QT=base,tools:build
 
 PRINT_CMAKE_ON=		-DXPDFWIDGET_PRINTING:BOOL=ON -DCUPS:BOOL=ON
 PRINT_CMAKE_OFF=	-DXPDFWIDGET_PRINTING:BOOL=OFF -DCUPS:BOOL=OFF
