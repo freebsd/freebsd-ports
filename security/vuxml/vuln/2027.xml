@@ -1,3 +1,70 @@
+  <vuln vid="80e5fccf-0611-11f2-869d-4c526214c986">
+    <topic>webmin, usermin -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>usermin</name>
+	<range><lt>2.591</lt></range>
+      </package>
+      <package>
+	<name>webmin</name>
+	<range><lt>2.691</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Multiple vulnerabilities were fixed in Webmin 2.691 and Usermin
+	2.591.</p>
+	<p>Webmin and Usermin:</p>
+	<ul>
+	  <li>A malicious HTML email can perform actions with the permissions
+	  of the logged in user when it is opened or clicked. For a Webmin
+	  administrator this includes running commands as root.</li>
+	  <li>Links from other websites bypass the referrer check, so a
+	  logged in user who follows a malicious link can be made to run
+	  commands chosen by the attacker.</li>
+	</ul>
+	<p>Webmin only:</p>
+	<ul>
+	  <li>Unread POST input can be used in a cross-site scripting attack
+	  when a logged in administrator submits a form on a malicious
+	  website.</li>
+	  <li>Untrusted users who can create a file on the server can have it
+	  opened as a help page and run commands as root.</li>
+	  <li>Custom Commands configured to run as another user could run as
+	  root on remote Webmin servers.</li>
+	  <li>The Custom Commands file editor follows links placed in
+	  directories writable by a user, which allows reading and changing
+	  files as root.</li>
+	  <li>Users with access to all databases in the MySQL or PostgreSQL
+	  modules can run commands as root using a crafted database
+	  name.</li>
+	  <li>Users who can execute SQL in the MySQL module can read files as
+	  root. The fix in Webmin 2.690 was incomplete.</li>
+	  <li>Users with limited access to the Nginx module can add
+	  unauthorized directives and run commands as root.</li>
+	</ul>
+	<p>Usermin only:</p>
+	<ul>
+	  <li>Users with access to the File Manager module can run commands as
+	  root through the GnuPG key list.</li>
+	  <li>Exporting or editing an imported GnuPG key with a malicious name
+	  runs commands as the logged in user.</li>
+	  <li>A malicious calendar invite in an email can run scripts in the
+	  session of the user who opens it.</li>
+	</ul>
+	</body>
+    </description>
+    <references>
+      <url>https://webmin.com/security/</url>
+      <url>https://webmin.com/changelog/webmin-2.691-and-usermin-2.591-released/</url>
+      <url>https://github.com/webmin/usermin/releases/tag/2.591</url>
+    </references>
+    <dates>
+      <discovery>2026-12-30</discovery>
+      <entry>2027-01-01</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="52cfc196-050a-11f2-bbbc-996418aff64a">
     <topic>Bulwark -- session can stay in the browser after signing out</topic>
     <affects>
