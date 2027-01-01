@@ -1,5 +1,5 @@
 PORTNAME=	mdns-repeater
-PORTVERSION=	1.11
+PORTVERSION=	1.12
 CATEGORIES=	net dns
 
 MAINTAINER=	ehaupt@FreeBSD.org
