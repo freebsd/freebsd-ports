@@ -1,13 +1,14 @@
 PORTNAME=	bctoolbox
-DISTVERSION=	5.4.121
+DISTVERSION=	5.4.130
 CATEGORIES=	net
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Belledonne Communications utility library
 WWW=		https://gitlab.linphone.org/BC/public/bctoolbox
 
-LICENSE=	GPLv3
-LICENSE_FILE=	${WRKSRC}/LICENSE.txt
+LICENSE=	GPL-3.0-or-later AGPL-3.0-or-later
+LICENSE_COMB=	multi
+LICENSE_FILE_GPL-3.0-or-later=	${WRKSRC}/LICENSE.txt
 
 LIB_DEPENDS=	libbcunit.so:devel/bcunit
 
