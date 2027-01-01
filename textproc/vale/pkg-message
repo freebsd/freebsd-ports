@@ -8,6 +8,6 @@
 	 from $StylesPath/Vocab to $StylesPath/config/vocabularies.
 	 See the "vale ls-dirs" command for the location of $StylesPath on your
 	 system.
-	 EOM
+EOM
 }
 ]

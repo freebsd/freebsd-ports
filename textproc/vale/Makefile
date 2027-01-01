@@ -1,6 +1,7 @@
 PORTNAME=	vale
 DISTVERSIONPREFIX=	v
 DISTVERSION=	3.33.2
+PORTREVISION=	1
 CATEGORIES=	textproc
 
 MAINTAINER=	bofh@FreeBSD.org
@@ -13,6 +14,9 @@ LICENSE_NAME_LicenseRef-SCOWL-Atkinson=	SCOWL (Spell Checker Oriented Word Lists
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE
 LICENSE_FILE_LicenseRef-SCOWL-Atkinson=	${FILESDIR}/LICENSE.SCOWL
 LICENSE_PERMS_LicenseRef-SCOWL-Atkinson=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
+
+NOT_FOR_ARCHS=		armv6 armv7 i386 powerpc
+NOT_FOR_ARCHS_REASON=	integer constants overflow on 32-bit; upstream only supports 64-bit
 
 USES=		go:modules
 GO_MODULE=	github.com/errata-ai/${PORTNAME}/v3
