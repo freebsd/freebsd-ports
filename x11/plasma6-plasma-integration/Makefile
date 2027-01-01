@@ -3,7 +3,7 @@ DISTVERSION=	${KDE_PLASMA_VERSION}
 CATEGORIES=	x11 kde kde-plasma
 PKGNAMESUFFIX=	-qt6
 
-COMMENT=	Plasma 6 theme integration plugins for Qt${FLAVOR:S/qt//}
+COMMENT=	Plasma 6 theme integration plugins for Qt6
 MAINTAINER=	kde@FreeBSD.org
 
 LIB_DEPENDS=	libwayland-client.so:graphics/wayland \

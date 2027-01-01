@@ -4,7 +4,7 @@ PORTREVISION=	1
 CATEGORIES=	x11 kde kde-plasma6lts
 PKGNAMESUFFIX=	-qt6
 
-COMMENT=	Plasma 6 theme integration plugins for Qt${FLAVOR:S/qt//}
+COMMENT=	Plasma 6 theme integration plugins for Qt6
 MAINTAINER=	kde@FreeBSD.org
 
 LIB_DEPENDS=	libwayland-client.so:graphics/wayland \
