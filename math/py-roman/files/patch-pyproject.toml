@@ -1,0 +1,20 @@
+--- pyproject.toml.orig	2027-01-01 06:43:27 UTC
++++ pyproject.toml
+@@ -2,7 +2,7 @@ requires = [
+ # https://github.com/zopefoundation/meta/tree/master/src/zope/meta/pure-python
+ [build-system]
+ requires = [
+-    "setuptools >= 78.1.1,< 82",
++    "setuptools >= 63",
+     "wheel",
+ ]
+ build-backend = "setuptools.build_meta"
+@@ -11,7 +11,7 @@ description = "Integer to Roman numerals converter"
+ name = "roman"
+ version = "5.3"
+ description = "Integer to Roman numerals converter"
+-license = "ZPL-2.1"
++license = { text="ZPL-2.1"}
+ classifiers = [
+     "Development Status :: 5 - Production/Stable",
+     "Intended Audience :: Developers",
