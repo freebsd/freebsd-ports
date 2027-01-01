@@ -2,12 +2,10 @@
 
 --- pyproject.toml.orig	1970-01-01 00:00:00 UTC
 +++ pyproject.toml
-@@ -60,7 +60,7 @@ dev = [
- ]
+@@ -116,5 +116,5 @@ addopts = "--ignore=build --ignore=scripts --doctest-m
+ addopts = "--ignore=build --ignore=scripts --doctest-modules --doctest-glob='README.md' --doctest-glob='docs/*.md'"
  
  [build-system]
 -requires = ["uv_build>=0.11,<0.12"]
 +requires = ["uv_build>=0.11"]
  build-backend = "uv_build"
- 
- [tool.uv.build-backend]
