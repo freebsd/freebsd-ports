@@ -388,8 +388,8 @@ ZVBI_CONFIGURE_ENABLE=	zvbi
 WITH_CDROM_DEVICE?=/dev/cd0
 WITH_DVD_DEVICE?=/dev/cd0
 
-pre-configure-QT6-on:
-	${REINPLACE_CMD} 's|Qt5|Qt6}|g;s|qt5|qt6|g' \
+pre-configure-QT-on:
+	${REINPLACE_CMD} 's|Qt5|Qt6|g;s|qt5|qt6|g' \
 		${WRKSRC}/configure
 
 pre-configure:
