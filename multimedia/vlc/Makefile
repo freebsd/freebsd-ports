@@ -1,6 +1,6 @@
 PORTNAME=	vlc
 DISTVERSION=	3.0.24
-PORTREVISION=	6
+PORTREVISION=	7
 PORTEPOCH=	4
 CATEGORIES=	multimedia audio net www
 MASTER_SITES=	https://get.videolan.org/${PORTNAME}/${DISTVERSION:S/a$//}/ \
@@ -44,16 +44,17 @@ CONFIGURE_ARGS=	--enable-avcodec --enable-avformat --enable-dvbpsi \
 		--enable-fontconfig --enable-freetype --enable-libgcrypt \
 		--enable-libxml2 --enable-oss --enable-postproc \
 		--enable-swscale --enable-vlc \
-		--disable-alsa --disable-aribb25 \
-		--disable-chromaprint --disable-crystalhd --disable-dc1394 \
-		--disable-decklink --disable-dsm --disable-dv1394 \
-		--disable-fdkaac --disable-gst-decode --disable-gles2 \
+		--disable-alsa --disable-aribb25 --disable-chromaprint \
+		--disable-crystalhd --disable-dc1394 --disable-decklink \
+		--disable-dsm --disable-dv1394 --disable-fdkaac \
+		--disable-fluidlite --disable-gst-decode --disable-gles2 \
 		--disable-kai --disable-kate --disable-kva --disable-libcddb \
-		--disable-mpc --disable-mpg123 --disable-vnc --disable-opencv \
-		--disable-projectm --disable-schroedinger --disable-secret \
-		--disable-sid --disable-soxr --disable-telx --disable-tiger \
+		--disable-microdns --disable-mmal --disable-mpc --disable-mpg123 \
+		--disable-opencv --disable-postproc --disable-projectm \
+		--disable-secret --disable-shine --disable-sid --disable-soxr \
+		--disable-spatialaudio --disable-telx --disable-tiger \
 		--disable-tremor --disable-udev --disable-update-check \
-		--disable-vsxu --disable-wasapi --disable-x26410b \
+		--disable-vnc --disable-vsxu --disable-wasapi --disable-x26410b \
 		--with-kde-solid=${PREFIX}/share/solid/actions \
 		ac_cv_search_pthread_rwlock_init=-pthread \
 		BUILDCC="${CC}"
@@ -79,12 +80,12 @@ OPTIONS_DEFINE=	A52 AALIB AOM ARIBSUB ASS AVAHI CACA CHROMECAST DAV1D DBUS DCA \
 		GME GNUTLS GOOM HARFBUZZ JACK JPEG LIBBLURAY LIBPLACEBO LIBRSVG2 \
 		LIBSSH2 LIRC LIVEMEDIA LUA MAD MODPLUG MPEG2 MTP \
 		NCURSES NFS NLS NOTIFY OGGSPOTS OGG OPTIMIZED_CFLAGS OPUS PNG \
-		PULSEAUDIO QT REALRTSP RUNROOT SAMPLERATE SDL SHOUTCAST \
+		PULSEAUDIO QT REALRTSP RIST RUNROOT SAMPLERATE SDL SHOUTCAST \
 		SKINS SMB SNDIO SPEEX SRT STREAM TAGLIB THEORA TWOLAME UPNP V4L \
 		VAAPI VCD VDPAU VORBIS VPX WAYLAND X11 X264 X265 ZVBI
 # intel-media-sdk only for i386/amd64
-OPTIONS_DEFINE_amd64=	MFX
-OPTIONS_DEFINE_i386=	MFX
+OPTIONS_DEFINE_amd64=	VPL
+OPTIONS_DEFINE_i386=	VPL
 OPTIONS_DEFINE_powerpc=		ALTIVEC
 OPTIONS_DEFINE_powerpc64=	ALTIVEC
 
@@ -112,16 +113,17 @@ GOOM_DESC=		Goom visualisation plugin
 HARFBUZZ_DESC=		OpenType text shaping engine
 LIBPLACEBO_DESC=	HDR tonemapping support through libplacebo
 LIBSSH2_DESC=		SCP/SFTP support via libssh2
-MFX_DESC=		Intel MediaSDK (aka Quick Sync Video)
 OGGSPOTS_DESC=		Experimental OggSpots codec
 QT_DESC=		Qt toolkit support
 REALRTSP_DESC=		Real RTSP access module
+RIST_DESC=		RIST input/output plugin
 RUNROOT_DESC=		Enable running as root
 SKINS_DESC=		Build skins2 interface module (implies QT)
 SRT_DESC=		Secure Reliable Transport support
 STREAM_DESC=		stream output
 TAGLIB_DESC=		ID3 tag and Ogg comment support
 VCD_DESC=		Audio/Video CD support
+VPL_DESC=		Intel Video Processing Library encoder (aka Quick Sync Video)
 ZVBI_DESC=		VBI decoding support
 
 A52_LIB_DEPENDS=	liba52.so:audio/liba52
@@ -248,9 +250,6 @@ MAD_LIB_DEPENDS=	libmad.so:audio/libmad
 MAD_CONFIGURE_ON=	--with-mad=${LOCALBASE}
 MAD_CONFIGURE_ENABLE=	mad
 
-MFX_LIB_DEPENDS=	libmfx.so:multimedia/intel-media-sdk
-MFX_CONFIGURE_ENABLE=	mfx
-
 MODPLUG_LIB_DEPENDS=	libmodplug.so:audio/libmodplug
 MODPLUG_CONFIGURE_ENABLE=	mod
 
@@ -300,6 +299,9 @@ QT_USES=		qt:6
 QT_USE=			QT=base,svg
 
 REALRTSP_CONFIGURE_ENABLE=	realrtsp
+
+RIST_LIB_DEPENDS=		librist.so:multimedia/librist
+RIST_CONFIGURE_ENABLE=		librist
 
 RUNROOT_CONFIGURE_ENABLE=	run-as-root
 
@@ -360,6 +362,9 @@ VDPAU_CONFIGURE_ENABLE=	vdpau
 
 VORBIS_LIB_DEPENDS=	libvorbis.so:audio/libvorbis
 VORBIS_CONFIGURE_ENABLE=	vorbis
+
+VPL_LIB_DEPENDS=	libvpl.so:multimedia/libvpl
+VPL_CONFIGURE_ENABLE=	vpl
 
 VPX_LIB_DEPENDS=	libvpx.so:multimedia/libvpx
 VPX_CONFIGURE_ENABLE=	vpx
