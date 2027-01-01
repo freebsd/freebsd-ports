@@ -6283,3 +6283,4 @@ sysutils/tarsnap-gui||2027-01-01|Has expired: Depends on unsupported Qt5
 graphics/fraqtive||2027-01-01|Has expired: Depends on unsupported Qt5
 graphics/fracplanet||2027-01-01|Has expired: Depends on unsupported Qt5
 net/avahi-qt5||2027-01-01|Has expired: Depends on unsupported Qt5
+archivers/v1541commander||2027-01-01|Has expired: Abandoned, depends on unsupported Qt5

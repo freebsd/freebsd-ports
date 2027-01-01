@@ -294,7 +294,6 @@
     SUBDIR += upx
     SUBDIR += urbackup-client
     SUBDIR += urbackup-server
-    SUBDIR += v1541commander
     SUBDIR += vbz-compression
     SUBDIR += xarchive
     SUBDIR += xarchiver
