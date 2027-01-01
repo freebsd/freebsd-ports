@@ -74,6 +74,9 @@ OPTIONS_DEFINE=		DOCS
 OPTIONS_SUB=		yes
 
 post-patch:
+	# Let cmake find ccache4
+	@${REINPLACE_CMD} -e 's|_compiler=\"ccache|_compiler="${CCACHE_BIN}|g' \
+ 		${WRKSRC}/bootstrap
 	@${REINPLACE_CMD} -e \
 		'/set(_$${_PYTHON_PREFIX}_VERSIONS 3/s/VERSIONS 3/VERSIONS ${PYTHON_VER} 3/' \
 		${WRKSRC}/Modules/FindPython/Support.cmake
