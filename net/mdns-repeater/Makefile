@@ -1,12 +1,13 @@
 PORTNAME=	mdns-repeater
 PORTVERSION=	1.12
+PORTREVISION=	1
 CATEGORIES=	net dns
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Multicast DNS repeater to re-broadcast mDNS packets across interfaces
 WWW=		https://github.com/kennylevinsen/mdns-repeater/
 
-LICENSE=	GPL-2.0-only
+LICENSE=	GPL-2.0-or-later
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	kennylevinsen
