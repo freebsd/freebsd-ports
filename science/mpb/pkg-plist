@@ -10,7 +10,7 @@ include/mpb/verbosity.h
 lib/libmpb.a
 lib/libmpb.so
 lib/libmpb.so.6
-lib/libmpb.so.6.0.0
+lib/libmpb.so.6.0.1
 %%EXAMPLESDIR%%/bragg-sine.ctl
 %%EXAMPLESDIR%%/bragg.ctl
 %%EXAMPLESDIR%%/check.ctl
