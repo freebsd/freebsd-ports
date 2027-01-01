@@ -224,7 +224,6 @@
     SUBDIR += founts
     SUBDIR += fracplanet
     SUBDIR += fractgen
-    SUBDIR += fraqtive
     SUBDIR += freeglut
     SUBDIR += freehep-graphics2d
     SUBDIR += freehep-graphicsbase
