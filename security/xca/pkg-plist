@@ -113,7 +113,7 @@ share/metainfo/de.hohnstaedt.xca.metainfo.xml
 %%DATADIR%%/TLS_server.xca
 %%DATADIR%%/dn.txt
 %%DATADIR%%/eku.txt
-%%QT6%%%%DATADIR%%/i18n/xca.qm
+%%DATADIR%%/i18n/xca.qm
 %%DATADIR%%/i18n/xca_bg.qm
 %%DATADIR%%/i18n/xca_de.qm
 %%DATADIR%%/i18n/xca_en.qm
