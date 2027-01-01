@@ -1,0 +1,12 @@
+# Sample Apache configuration for FreshRSS.  Copy to
+# %%PREFIX%%/etc/apache24/Includes/ and adjust.
+
+Alias /freshrss %%WWWDIR%%/p
+
+<Directory %%WWWDIR%%/p>
+	AllowOverride AuthConfig FileInfo Indexes Limit
+	Require all granted
+</Directory>
+
+# For the API
+AllowEncodedSlashes On

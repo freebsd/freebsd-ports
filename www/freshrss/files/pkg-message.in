@@ -1,0 +1,23 @@
+[
+{ type: install
+  message: <<EOM
+FreshRSS is installed in %%WWWDIR%% and keeps its data in %%FRESHRSSDIR%%.
+
+Expose only the %%WWWDIR%%/p folder to the Web.  A sample Apache
+configuration is in %%DATADIR%%/httpd-freshrss.conf.
+
+Access FreshRSS with your browser and follow the installation process, or
+use the command-line interface:
+
+  su -m %%WWWOWN%% -c '%%WWWDIR%%/cli/do-install.php \
+      --default-user admin --disable-update'
+  su -m %%WWWOWN%% -c '%%WWWDIR%%/cli/create-user.php \
+      --user admin --password PASSWORD'
+
+To run the updater script every hour, at 10 minutes past the hour, edit
+/etc/crontab and append the following line:
+
+  10 * * * * %%WWWOWN%% %%LOCALBASE%%/bin/php -f %%WWWDIR%%/app/actualize_script.php
+EOM
+}
+]
