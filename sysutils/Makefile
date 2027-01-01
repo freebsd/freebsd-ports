@@ -1478,7 +1478,6 @@
     SUBDIR += tailspin
     SUBDIR += tarbsd-builder
     SUBDIR += tarsnap
-    SUBDIR += tarsnap-gui
     SUBDIR += tarsnap-periodic
     SUBDIR += tartarus
     SUBDIR += taws
