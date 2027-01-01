@@ -1,12 +1,13 @@
 PORTNAME=	bcmatroska2
-DISTVERSION=	5.4.118
+DISTVERSION=	5.4.126
 CATEGORIES=	multimedia
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Belledonne Communications Matroska media container support
 WWW=		https://gitlab.linphone.org/BC/public/bcmatroska2
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause GPL-2.0-or-later
+LICENSE_COMB=	multi
 
 LIB_DEPENDS=	libbctoolbox.so:net/bctoolbox \
 		libbcunit.so:devel/bcunit
