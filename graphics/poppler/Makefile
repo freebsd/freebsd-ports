@@ -35,7 +35,7 @@ CMAKE_ON=	ENABLE_BOOST \
 		ENABLE_UNSTABLE_API_ABI_HEADERS \
 		ENABLE_ZLIB_UNCOMPRESS \
 		RUN_GPERF_IF_PRESENT
-CMAKE_OFF=	BUILD_GTK_TESTS
+CMAKE_OFF=	BUILD_GTK_TESTS ENABLE_QT5
 # Ensure that path ordering does not lead to openjpeg15 being found and picked
 # instead of openjpeg2 on systems that have both installed
 # Note: since f3ba77e14cac05d43caf35100848eeaee3bc64b4 graphics/openjpeg15 installs
