@@ -49,6 +49,7 @@ result in more namespace declarations than we wish.
 <!ENTITY vuln-2024 SYSTEM "vuln/2024.xml">
 <!ENTITY vuln-2025 SYSTEM "vuln/2025.xml">
 <!ENTITY vuln-2026 SYSTEM "vuln/2026.xml">
+<!ENTITY vuln-2027 SYSTEM "vuln/2027.xml">
 ]>
 ]]></xsl:text>
   <xsl:apply-templates />

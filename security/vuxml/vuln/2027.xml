@@ -1,0 +1,126 @@
+  <vuln vid="9390e82f-33d2-4b26-a526-dd2bd8f09108">
+    <topic>seaweedfs -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>seaweedfs</name>
+	<range><lt>4.49</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The SeaweedFS project reports:</p>
+	<blockquote cite="https://github.com/seaweedfs/seaweedfs/security/advisories">
+	  <ul>
+	    <li>Unauthenticated SSRF via unguarded remote-storage callers in
+	    filer and S3 gateway</li>
+	    <li>Stored Seaweed-X-Amz-Version-Id header enables cross-tenant
+	    filer path traversal in the S3 gateway</li>
+	    <li>Authorization bypass via the filer ?proxyChunkId= branch
+	    dispatching ahead of the JWT gate, enabling unauthenticated
+	    chunk read and deletion</li>
+	    <li>weed admin HTTP server exposes all write operations
+	    unauthenticated by default (CWE-306)</li>
+	    <li>Unauthenticated S3 IAM-cache gRPC service allows credential
+	    injection and full S3 admin takeover</li>
+	    <li>iam:CreateServiceAccount accepts arbitrary ParentUser - one
+	    IAM grant mints credentials that authenticate as any user,
+	    including admin</li>
+	    <li>aws:SourceIp policy condition is spoofable via
+	    X-Forwarded-For/X-Real-Ip behind any private-looking peer</li>
+	    <li>Unauthenticated LifecycleDelete on SeaweedFS S3 internal
+	    gRPC port allows cross-bucket object/version deletion</li>
+	    <li>STS temporary credentials are recoverable from the session
+	    token</li>
+	    <li>Unauthenticated admin access to the S3 Tables, Iceberg and
+	    Lance APIs</li>
+	    <li>Ambiguous S3 subresource query lets a bucket tagger replace
+	    the bucket policy</li>
+	    <li>S3 Tables MetadataLocation can recursively delete another
+	    tenant table</li>
+	    <li>DeleteBucket ignores Object Lock on directory-marker
+	    keys</li>
+	    <li>Unauthenticated SSRF via non-s3 S3-compatible RemoteConf
+	    types bypasses the FetchAndWriteNeedle endpoint guard</li>
+	    <li>Read-only Admin users can retrieve live S3 credentials</li>
+	    <li>Unsupported S3 bucket-policy conditions make Allow
+	    statements unconditional</li>
+	    <li>Cross-tenant filer write in SeaweedFS S3Tables/Iceberg REST
+	    gateways via stored metadataLocation (path traversal)</li>
+	    <li>Unauthenticated SSRF in SeaweedFS filer lazy-remote
+	    fetch/list/delete via unguarded GetRemoteStorage</li>
+	    <li>Unauthenticated admin worker/plugin gRPC control plane binds
+	    all interfaces ignoring -ip</li>
+	    <li>Unauthenticated SSRF port oracle and remote crash via
+	    unvalidated source address in volume server copy/tail gRPC
+	    handlers</li>
+	    <li>S3 bucket-quota permission can authorize bucket-policy
+	    modification</li>
+	    <li>S3 gateway gRPC port exposes the IAM and lifecycle admin
+	    services without authentication when no filer signing key is
+	    configured, allowing anyone with network access to add an admin
+	    identity</li>
+	    <li>Residual authorization bypass after CVE-2026-55873 fix in
+	    Iceberg stage-create</li>
+	    <li>Trailing-slash S3 marker objects bypass COMPLIANCE
+	    retention</li>
+	    <li>Presigned S3 URLs can be retargeted across virtual-host
+	    buckets through X-Forwarded-Host</li>
+	    <li>S3 query-routing mismatch lets ownership-controls
+	    authorization disclose object inventory</li>
+	    <li>S3 bucket-policy Allow overrides an authenticated identity's
+	    explicit Deny</li>
+	    <li>Low-privileged S3 user can determine existence of other
+	    tenants' S3Tables buckets via a 403 vs 404 oracle</li>
+	    <li>SeaweedFS: Anonymous ListObjectsV2 bypasses an explicit
+	    bucket-policy s3:ListBucket Deny on ACL public-read buckets</li>
+	    <li>S3 gateway applies response header overrides
+	    (response-content-type, response-content-disposition) to
+	    anonymous requests, enabling stored XSS on publicly readable
+	    buckets</li>
+	    <li>S3: object-scoped Write grant can change bucket
+	    configuration via the prefix query parameter</li>
+	    <li>STS AssumeRoleWithWebIdentity ignores trust policies when
+	    policy.defaultEffect is Allow</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-cw34-7fm4-63g6</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-pxfv-j39p-qh4j</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-88vg-f4wx-grq3</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-m3m8-mrgq-hf9h</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-mv76-wx4x-68pm</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-f6rh-hw92-h9rx</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-47fc-cj9r-ghpm</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-jq8h-9mjh-xv8f</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-p983-2j86-34vj</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-25hp-4mw7-9c75</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-mgv5-vf6w-3h85</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-rmcc-687m-xw78</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-whp2-qr7v-7cf3</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-8wr4-8f39-p7x2</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-349h-hpcp-79p3</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-3gh2-ggc9-c8g8</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-f67h-6jph-8899</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-45g7-696c-frm3</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-3qr2-qw48-cj6q</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-qpcw-w62h-6qfr</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-rrpr-xm76-ww37</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-g96f-g546-47xf</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-h7gx-hhq2-v3v7</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-4xpw-jvwx-h5g7</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-f9c3-24w9-cr8p</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-vpg5-4fc4-2h8x</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-xxc3-72qf-3g5r</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-f27v-hgj3-g9xg</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-gj67-56w2-rfr3</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-54j8-2gxc-wr9h</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-8rrx-349w-6396</url>
+      <url>https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-5vhw-52xr-8x4j</url>
+    </references>
+    <dates>
+      <discovery>2026-11-09</discovery>
+      <entry>2027-01-01</entry>
+    </dates>
+  </vuln>
