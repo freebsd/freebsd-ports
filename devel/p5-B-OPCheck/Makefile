@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	PL_check hacks using Perl callbacks
 WWW=		https://metacpan.org/release/B-OPCheck
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENCE
 

@@ -9,8 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for/to use Moose or Mouse modules
 WWW=		https://metacpan.org/release/Any-Moose
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 DEPRECATED=	Use devel/p5-Moo instead
 

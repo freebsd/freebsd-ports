@@ -9,8 +9,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl compiler's C backend #'
 WWW=		https://metacpan.org/release/B-C
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
+LICENSE_FILE_Artistic-1.0=	${WRKSRC}/Artistic
+LICENSE_FILE_GPL-1.0-or-later=	${WRKSRC}/Copying
 
 BUILD_RUN_DEPENDS=	p5-B-Flags>=0.15:devel/p5-B-Flags \
 			p5-IPC-Run>=0:devel/p5-IPC-Run \
@@ -23,9 +25,9 @@ MAKE_ENV=	PERL_INC_STAGE=${PERL_INC_STAGE}
 MAKE_JOBS_UNSAFE=	yes
 PERL_INC_STAGE=	${STAGEDIR}${PREFIX}/lib/perl5/${PERL_VER}/${PERL_ARCH}/CORE
 
-PLIST_SUB=	PERL_ARCH=${PERL_ARCH}
-
 PORTSCOUT=	limit:^[0-9\.]*$$
+
+PLIST_SUB=	PERL_ARCH=${PERL_ARCH}
 
 post-patch:
 	@${REINPLACE_CMD} -e "s|PERL_INC|PERL_INC_STAGE|g" ${WRKSRC}/Makefile.PL

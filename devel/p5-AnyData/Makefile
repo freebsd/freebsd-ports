@@ -9,15 +9,16 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Easy access to data in many formats
 WWW=		https://metacpan.org/release/AnyData
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-CGI>=0:www/p5-CGI
 TEST_DEPENDS=		p5-Test-Output>=0:devel/p5-Test-Output
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

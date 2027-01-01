@@ -9,6 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Abstract away persistence of arrays and hashes
 WWW=		https://metacpan.org/release/Attribute-Persistent
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-Attribute-Handlers-Prospective>=0:devel/p5-Attribute-Handlers-Prospective
 BUILD_DEPENDS=		p5-MLDBM>=0:databases/p5-MLDBM
 

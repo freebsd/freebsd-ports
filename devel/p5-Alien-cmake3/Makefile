@@ -9,13 +9,13 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Find, download, or build CMake v3 or better
 WWW=		https://metacpan.org/dist/Alien-cmake3
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BROKEN=			Fails to build with CMake 4
 DEPRECATED=	Does not work with CMake 4
 EXPIRATION_DATE=	2027-01-30
+BROKEN=		Fails to build with CMake 4
 
 BUILD_RUN_DEPENDS=	cmake:devel/cmake-core \
 			p5-Alien-Build>=1.19:devel/p5-Alien-Build

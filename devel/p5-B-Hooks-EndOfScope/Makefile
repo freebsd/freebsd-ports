@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Execute code after a scope finished compilation
 WWW=		https://metacpan.org/release/B-Hooks-EndOfScope
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENCE
 

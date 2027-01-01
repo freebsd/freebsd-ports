@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Asynchronous DBI access
 WWW=		https://metacpan.org/release/AnyEvent-DBI
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-AnyEvent-Fork>=1.31:devel/p5-AnyEvent-Fork \

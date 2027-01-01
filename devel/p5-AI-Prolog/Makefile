@@ -10,6 +10,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for logic programming
 WWW=		https://metacpan.org/release/AI-Prolog
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-aliased>=0.11:devel/p5-aliased \
 			p5-Clone>=0.15:devel/p5-Clone \
 			p5-Exporter-Tidy>=0.06:devel/p5-Exporter-Tidy \

@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Preprocessor to be called from an assembler
 WWW=		https://metacpan.org/dist/Asm-Preproc
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 RUN_DEPENDS=	p5-Class-Accessor>=0.51:devel/p5-Class-Accessor \

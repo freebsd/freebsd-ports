@@ -26,8 +26,8 @@ OPTIONS_DEFAULT=	GITHUB GOOGLECODE HIVEMINDER RT TRAC
 GITHUB_DESC=		Enable github sync
 GOOGLECODE_DESC=	Add support for google code
 HIVEMINDER_DESC=	Enable huveminder sync
-TRAC_DESC=		Enable trac sync
 RT_DESC=		Enable rt sync
+TRAC_DESC=		Enable trac sync
 
 GITHUB_BUILD_RUN_DEPENDS=	p5-Net-GitHub>=0.18:net/p5-Net-GitHub
 
@@ -37,8 +37,8 @@ HIVEMINDER_BUILD_RUN_DEPENDS=	p5-Email-Address>=0:mail/p5-Email-Address \
 				p5-Email-MIME>=0:mail/p5-Email-MIME \
 				p5-Net-Jifty>=0.09:net/p5-Net-Jifty
 
-TRAC_BUILD_RUN_DEPENDS=	p5-Net-Trac>=0.13:www/p5-Net-Trac
-
 RT_BUILD_RUN_DEPENDS=	p5-RT-Client-REST>=0:www/p5-RT-Client-REST
+
+TRAC_BUILD_RUN_DEPENDS=	p5-Net-Trac>=0.13:www/p5-Net-Trac
 
 .include <bsd.port.mk>

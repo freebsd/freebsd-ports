@@ -10,11 +10,11 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Comprehensive, flexible system for validating and parsing input
 WWW=		https://metacpan.org/pod/Brannigan
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

@@ -9,8 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	GitHub Command Tools
 WWW=		https://metacpan.org/release/App-GitHub
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-JSON-XS>=2.3:converters/p5-JSON-XS \
 			p5-Moose>=0:devel/p5-Moose \

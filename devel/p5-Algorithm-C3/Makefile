@@ -8,8 +8,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Module for merging hierarchies using the C3 algorithm
 WWW=		https://metacpan.org/release/Algorithm-C3
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		perl5
 USE_PERL5=	configure

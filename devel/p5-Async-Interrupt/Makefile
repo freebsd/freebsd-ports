@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Allow C/XS libraries to interrupt perl asynchronously
 WWW=		https://metacpan.org/release/Async-Interrupt
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-common-sense>=0:devel/p5-common-sense

@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Verify requirements in a CPAN::Meta object
 WWW=		https://metacpan.org/release/CPAN-Meta-Check
 
-LICENSE=	ARTPERL10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 

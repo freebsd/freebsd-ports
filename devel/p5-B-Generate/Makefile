@@ -8,10 +8,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Create your own Perl op trees
 WWW=		https://metacpan.org/release/B-Generate
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
-LICENSE_FILE_ART10=	${WRKSRC}/Artistic
-LICENSE_FILE_GPLv1+ =	${WRKSRC}/Copying
+LICENSE_FILE_Artistic-1.0=	${WRKSRC}/Artistic
+LICENSE_FILE_GPL-1.0-or-later=	${WRKSRC}/Copying
 
 USES=		perl5
 USE_PERL5=	configure

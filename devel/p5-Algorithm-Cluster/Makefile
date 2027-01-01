@@ -9,8 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl interface to C clustering library
 WWW=		https://metacpan.org/release/Algorithm-Cluster
 
-LICENSE=	ART10 GPLv1+
-LICENSE_COMB=	dual
+LICENSE=	Artistic-1.0
 
 USES=		perl5
 USE_PERL5=	configure

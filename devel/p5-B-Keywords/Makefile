@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Lists of reserved barewords and symbol names
 WWW=		https://metacpan.org/release/B-Keywords
 
-LICENSE=	ART10 GPLv2
+LICENSE=	Artistic-1.0 GPL-2.0-or-later
 LICENSE_COMB=	dual
 
 USES=		perl5

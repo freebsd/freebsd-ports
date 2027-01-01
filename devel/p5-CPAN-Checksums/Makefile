@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl module to write a CHECKSUMS file for a directory as on CPAN
 WWW=		https://metacpan.org/release/CPAN-Checksums
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-Compress-Bzip2>=0:archivers/p5-Compress-Bzip2 \
@@ -17,8 +17,8 @@ BUILD_RUN_DEPENDS=	p5-Compress-Bzip2>=0:archivers/p5-Compress-Bzip2 \
 			p5-Module-Signature>=0:security/p5-Module-Signature
 
 USES=		cpe perl5
-CPE_PRODUCT=	cpan::checksums
 CPE_VENDOR=	cpan::checksums_project
+CPE_PRODUCT=	cpan::checksums
 USE_PERL5=	configure
 
 NO_ARCH=	yes

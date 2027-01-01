@@ -10,7 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl extension for unified cache interface
 WWW=		https://metacpan.org/release/CHI
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
@@ -36,8 +36,9 @@ TEST_DEPENDS=		p5-Test-Class>=0:devel/p5-Test-Class \
 			p5-Test-Warn>=0:devel/p5-Test-Warn \
 			p5-TimeDate>=0:devel/p5-TimeDate
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

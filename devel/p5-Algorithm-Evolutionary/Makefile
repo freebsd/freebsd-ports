@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Library for doing evolutionary computation in Perl
 WWW=		https://metacpan.org/release/Algorithm-Evolutionary
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-Algorithm-Permute>=0.01:devel/p5-Algorithm-Permute \

@@ -10,7 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Dispatcher Perl module for command-line programs
 WWW=		https://metacpan.org/release/App-CLI
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-Capture-Tiny>=0:devel/p5-Capture-Tiny \

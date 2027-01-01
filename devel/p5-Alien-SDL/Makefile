@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Detect and get configuration setting for SDL
 WWW=		https://metacpan.org/release/Alien-SDL
 
-LICENSE=	ART10 GPLv1
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 

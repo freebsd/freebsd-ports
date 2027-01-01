@@ -9,8 +9,9 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Flexible, OO, asynchronous process spawning and management
 WWW=		https://metacpan.org/release/AnyEvent-Subprocess
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_RUN_DEPENDS=	p5-AnyEvent>=5.2:devel/p5-AnyEvent \
 			p5-EV>=4.0:devel/p5-EV \
@@ -29,8 +30,9 @@ BUILD_RUN_DEPENDS=	p5-AnyEvent>=5.2:devel/p5-AnyEvent \
 			p5-Try-Tiny>=0:lang/p5-Try-Tiny
 TEST_DEPENDS=		p5-Test-Exception>0:devel/p5-Test-Exception
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

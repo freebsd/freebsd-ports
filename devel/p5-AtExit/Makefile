@@ -8,7 +8,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perform exit processing for a program or object
 WWW=		https://metacpan.org/release/AtExit
 
-LICENSE=	ART10
+LICENSE=	Artistic-1.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 TEST_DEPENDS=	p5-Capture-Tiny>=0:devel/p5-Capture-Tiny

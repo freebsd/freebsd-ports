@@ -8,6 +8,9 @@ MASTER_SITE_SUBDIR=	CPAN:NEILB/scripts
 MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Script for uploading distributions to CPAN
 
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
+LICENSE_COMB=	dual
+
 BUILD_RUN_DEPENDS=	p5-AppConfig-Std>=1.05:devel/p5-AppConfig-Std \
 			p5-libwww>=0:www/p5-libwww \
 			p5-Term-ReadKey>=0:devel/p5-Term-ReadKey

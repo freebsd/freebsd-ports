@@ -9,7 +9,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Robot protection
 WWW=		https://metacpan.org/release/Algorithm-FloodControl
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_RUN_DEPENDS=	p5-Cache-FastMmap>=0:devel/p5-Cache-FastMmap \
