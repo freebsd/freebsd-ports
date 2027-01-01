@@ -736,7 +736,6 @@
     SUBDIR += py-xgrammar
     SUBDIR += pyobd
     SUBDIR += pytorch
-    SUBDIR += qbrew
     SUBDIR += qlas
     SUBDIR += qlcplus
     SUBDIR += qman
