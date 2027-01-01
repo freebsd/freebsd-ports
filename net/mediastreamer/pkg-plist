@@ -84,8 +84,8 @@ share/Mediastreamer2/cmake/FindFFMpeg.cmake
 share/Mediastreamer2/cmake/FindGSM.cmake
 share/Mediastreamer2/cmake/FindOpus.cmake
 share/Mediastreamer2/cmake/FindSRTP.cmake
-share/Mediastreamer2/cmake/FindSpeex.cmake
-share/Mediastreamer2/cmake/FindSpeexDSP.cmake
+%%SPEEX%%share/Mediastreamer2/cmake/FindSpeex.cmake
+%%SPEEX%%share/Mediastreamer2/cmake/FindSpeexDSP.cmake
 share/Mediastreamer2/cmake/FindTheora.cmake
 share/Mediastreamer2/cmake/FindV4L.cmake
 share/Mediastreamer2/cmake/FindVPX.cmake
@@ -94,3 +94,4 @@ share/Mediastreamer2/cmake/Mediastreamer2ConfigVersion.cmake
 share/Mediastreamer2/cmake/Mediastreamer2Targets-%%CMAKE_BUILD_TYPE%%.cmake
 share/Mediastreamer2/cmake/Mediastreamer2Targets.cmake
 share/images/nowebcamCIF.jpg
+@dir lib/mediastreamer/plugins
