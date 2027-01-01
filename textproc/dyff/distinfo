@@ -1,7 +1,7 @@
-TIMESTAMP = 1798705624
-SHA256 (go/textproc_dyff/homeport-dyff-v1.13.0_GH0/v1.13.0.mod) = c591117484e66ca60038e710164f7d0ff14b6644a2df8d18923005b1dddd6886
-SIZE (go/textproc_dyff/homeport-dyff-v1.13.0_GH0/v1.13.0.mod) = 1855
-SHA256 (go/textproc_dyff/homeport-dyff-v1.13.0_GH0/v1.13.0.zip) = 7b9b77de0b47a3f04297172b2b56cc287d52c4a19ff7a540b5b8dac89da24b6c
-SIZE (go/textproc_dyff/homeport-dyff-v1.13.0_GH0/v1.13.0.zip) = 1350506
-SHA256 (go/textproc_dyff/homeport-dyff-v1.13.0_GH0/homeport-dyff-v1.13.0_GH0.tar.gz) = c384d74899860968039f8cabcbaf5b57f819a4b998a5e38abe65a9fb6e547027
-SIZE (go/textproc_dyff/homeport-dyff-v1.13.0_GH0/homeport-dyff-v1.13.0_GH0.tar.gz) = 1229799
+TIMESTAMP = 1798798552
+SHA256 (go/textproc_dyff/homeport-dyff-v1.13.1_GH0/v1.13.1.mod) = 0599748d25dece5bceb9a9a41976c6f76ca2b67eb574570c2579b6c6951c28f8
+SIZE (go/textproc_dyff/homeport-dyff-v1.13.1_GH0/v1.13.1.mod) = 1894
+SHA256 (go/textproc_dyff/homeport-dyff-v1.13.1_GH0/v1.13.1.zip) = ac8ce11b3e0cc04f74297be1e191717ad521bc215f58e279000029ff52fbaee3
+SIZE (go/textproc_dyff/homeport-dyff-v1.13.1_GH0/v1.13.1.zip) = 1352733
+SHA256 (go/textproc_dyff/homeport-dyff-v1.13.1_GH0/homeport-dyff-v1.13.1_GH0.tar.gz) = 3ed6ae6dc2ce446d4d639e48d21598bd9ac6caf8570fea264e68433506f5431c
+SIZE (go/textproc_dyff/homeport-dyff-v1.13.1_GH0/homeport-dyff-v1.13.1_GH0.tar.gz) = 1231516
