@@ -427,7 +427,6 @@
     SUBDIR += khronos-texture
     SUBDIR += kimageannotator
     SUBDIR += kimagemapeditor
-    SUBDIR += klatexformula
     SUBDIR += kludge3d
     SUBDIR += kmscube
     SUBDIR += knotter
