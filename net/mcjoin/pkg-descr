@@ -1,9 +1,21 @@
-mcjoin is a simple and easy-to-use tool to test IP multicast,
+mcjoin is a simple and easy-to-use tool to test IPv4 and IPv6 multicast,
 featuring:
 
     *   a multicast generator (server)
     *   a multicast data sink (client)
-    *   supports joining/sending to one or more groups:
+    *   support for join/send to one or more groups
+    *   support for both any source and source specific multicast:
         *   ASM (*,G)
         *   SSM (S,G)
-    *   IPv4 & IPv6
+        *   ASM with excluded sources, -x SOURCE
+    *   packet loss, duplicate, reorder and delay detection per group
+    *   JSON output and exit status for use in test automation
+    *   support for both IPv4 & IPv6
+    *   support for the following operating systems:
+        *   Linux (GLIBC, musl libc)
+        *   FreeBSD
+        *   Apple macOS
+        *   OpenSolaris/Illumos
+    *   no support for the following due to lack of RFC3678 support:
+        *   NetBSD
+        *   OpenBSD
