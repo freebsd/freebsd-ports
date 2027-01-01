@@ -6277,3 +6277,4 @@ graphics/dspdfviewer||2027-01-01|Has expired: Abandoned, depends on unsupported 
 graphics/py-python-poppler-qt5||2027-01-01|Has expired: Depends on unsupported Qt5
 graphics/tikzit||2027-01-01|Has expired: Depends on unsupported Qt5
 graphics/poppler-qt5||2027-01-01|Has expired: Depends on unsupported Qt 5
+net/x2goclient||2027-01-01|Has expired: Depends on unsupported Qt5
