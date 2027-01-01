@@ -168,7 +168,6 @@
     SUBDIR += drm-kmod
     SUBDIR += drm-latest-kmod
     SUBDIR += drm_info
-    SUBDIR += dspdfviewer
     SUBDIR += dssim
     SUBDIR += duhdraw
     SUBDIR += durdraw
