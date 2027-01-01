@@ -6276,3 +6276,4 @@ deskutils/lumina-pdf||2027-01-01|Has expired: Depends on unsupported Qt5
 graphics/dspdfviewer||2027-01-01|Has expired: Abandoned, depends on unsupported Qt5
 graphics/py-python-poppler-qt5||2027-01-01|Has expired: Depends on unsupported Qt5
 graphics/tikzit||2027-01-01|Has expired: Depends on unsupported Qt5
+graphics/poppler-qt5||2027-01-01|Has expired: Depends on unsupported Qt 5
