@@ -1,6 +1,6 @@
-TIMESTAMP = 1798300763
-SHA256 (maturin-1.17.1.tar.gz) = 329324a2607b5d17a45c10642e8df224e0ba1821f55d3aa4f5cc4cd596a64c51
-SIZE (maturin-1.17.1.tar.gz) = 533956
+TIMESTAMP = 1798646297
+SHA256 (maturin-1.17.3.tar.gz) = 0c3eb43b2bdabbb9b2038730b7c0a6ceb1f476c396a9321aa96efa5e41067669
+SIZE (maturin-1.17.3.tar.gz) = 534576
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
 SIZE (rust/crates/adler2-2.0.1.crate) = 13366
 SHA256 (rust/crates/aho-corasick-1.1.5.crate) = c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba
