@@ -47,7 +47,7 @@ CMAKE_ARGS+=	-DCMAKE_IGNORE_PATH:PATH=${PREFIX}/lib/openjpeg-1.5 \
 USE_GITLAB=	nodefault
 
 # Slave ports.
-_POPPLER_SLAVES=	library glib qt5 qt6 utils
+_POPPLER_SLAVES=	library glib qt6 utils
 _SLAVE_PORT?=		library
 
 BINARY_ALIAS=		gperf=${GPERF} \
@@ -83,10 +83,6 @@ CMAKE_ARGS+=		-DENABLE_LIBOPENJPEG:STRING="none" \
 USES+=			gnome python:build
 USE_GNOME+=		cairo glib20 introspection:build libxml2
 BINARY_ALIAS+=		python3=${PYTHON_CMD}
-.  elif ${_SLAVE_PORT} == qt5
-USES+=			qt:5
-USE_QT=			core gui widgets xml \
-			buildtools:build qmake:build testlib:build
 .  elif ${_SLAVE_PORT} == qt6
 USES+=			gl qt:6
 USE_GL+=		gl opengl
@@ -114,9 +110,6 @@ TEST_GL_TUPLE=		https://gitlab.freedesktop.org:poppler:test:b85e4d1ce75636b3e727
 post-install:
 .if ${_SLAVE_PORT} == glib
 	${INSTALL_DATA} ${BUILD_WRKSRC}/../poppler-glib.pc \
-		${STAGEDIR}${PREFIX}/libdata/pkgconfig
-.elif ${_SLAVE_PORT} == qt5
-	${INSTALL_DATA} ${BUILD_WRKSRC}/../poppler-qt5.pc \
 		${STAGEDIR}${PREFIX}/libdata/pkgconfig
 .elif ${_SLAVE_PORT} == qt6
 	${INSTALL_DATA} ${BUILD_WRKSRC}/../poppler-qt6.pc \
