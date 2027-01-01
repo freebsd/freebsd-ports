@@ -1,6 +1,6 @@
 PORTNAME=	gmic-qt
 DISTVERSIONPREFIX=	v.
-DISTVERSION=	4.0.7
+DISTVERSION=	4.1.1
 PORTEPOCH=	1
 CATEGORIES=	graphics kde
 MASTER_SITES=	https://github.com/GreycLab/gmic/releases/download/${DISTVERSIONFULL}/ \
