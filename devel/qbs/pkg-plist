@@ -3,6 +3,7 @@ bin/qbs
 bin/qbs-config
 bin/qbs-config-ui
 bin/qbs-create-project
+bin/qbs-init
 bin/qbs-setup-android
 bin/qbs-setup-qt
 bin/qbs-setup-toolchains
@@ -66,6 +67,7 @@ lib/qbs/plugins/libiarewgenerator.so
 lib/qbs/plugins/libkeiluvgenerator.so
 lib/qbs/plugins/libmakefilegenerator.so
 lib/qbs/plugins/libqbs_cpp_scanner.so
+lib/qbs/plugins/libqbs_qt_moc_scanner.so
 lib/qbs/plugins/libqbs_qt_scanner.so
 lib/qbs/plugins/libvisualstudiogenerator.so
 libexec/qbs/qbs_processlauncher
@@ -80,6 +82,7 @@ libexec/qbs/qbs_processlauncher
 %%PORTDOCS%%%%DOCSDIR%%/html/cli-dump-nodes-tree.html
 %%PORTDOCS%%%%DOCSDIR%%/html/cli-generate.html
 %%PORTDOCS%%%%DOCSDIR%%/html/cli-help.html
+%%PORTDOCS%%%%DOCSDIR%%/html/cli-init.html
 %%PORTDOCS%%%%DOCSDIR%%/html/cli-install.html
 %%PORTDOCS%%%%DOCSDIR%%/html/cli-list-products.html
 %%PORTDOCS%%%%DOCSDIR%%/html/cli-resolve.html
@@ -195,6 +198,8 @@ libexec/qbs/qbs_processlauncher
 %%PORTDOCS%%%%DOCSDIR%%/html/qml-qbsconvenienceitems-objectlibrary.html
 %%PORTDOCS%%%%DOCSDIR%%/html/qml-qbsconvenienceitems-plugin-members.html
 %%PORTDOCS%%%%DOCSDIR%%/html/qml-qbsconvenienceitems-plugin.html
+%%PORTDOCS%%%%DOCSDIR%%/html/qml-qbsconvenienceitems-qmlmodule-members.html
+%%PORTDOCS%%%%DOCSDIR%%/html/qml-qbsconvenienceitems-qmlmodule.html
 %%PORTDOCS%%%%DOCSDIR%%/html/qml-qbsconvenienceitems-qtapplication-members.html
 %%PORTDOCS%%%%DOCSDIR%%/html/qml-qbsconvenienceitems-qtapplication.html
 %%PORTDOCS%%%%DOCSDIR%%/html/qml-qbsconvenienceitems-qtguiapplication-members.html
@@ -667,6 +672,10 @@ share/man/man1/qbs.1.gz
 %%DATADIR%%/examples/main-bundle/main.cpp
 %%DATADIR%%/examples/main-bundle/mylib.cpp
 %%DATADIR%%/examples/main-bundle/mylib.h
+%%DATADIR%%/examples/nsis/hello.nsi
+%%DATADIR%%/examples/nsis/main.cpp
+%%DATADIR%%/examples/nsis/nsis.qbs
+%%DATADIR%%/examples/nsis/readme.txt
 %%DATADIR%%/examples/pkgconfig-provider/main.c
 %%DATADIR%%/examples/pkgconfig-provider/pkgconfig-provider.qbs
 %%DATADIR%%/examples/protobuf/addressbook_conan/addressbook_conan.qbs
@@ -767,6 +776,7 @@ share/man/man1/qbs.1.gz
 %%DATADIR%%/imports/qbs/base/NodeJSApplication.qbs
 %%DATADIR%%/imports/qbs/base/ObjectLibrary.qbs
 %%DATADIR%%/imports/qbs/base/Plugin.qbs
+%%DATADIR%%/imports/qbs/base/QmlModule.qbs
 %%DATADIR%%/imports/qbs/base/QtApplication.qbs
 %%DATADIR%%/imports/qbs/base/QtGuiApplication.qbs
 %%DATADIR%%/imports/qbs/base/QtLupdateRunner.qbs
@@ -833,6 +843,7 @@ share/man/man1/qbs.1.gz
 %%DATADIR%%/modules/codesign/apple.qbs
 %%DATADIR%%/modules/codesign/codesign.js
 %%DATADIR%%/modules/codesign/noop.qbs
+%%DATADIR%%/modules/codesign/osslsigncode.qbs
 %%DATADIR%%/modules/codesign/signtool.qbs
 %%DATADIR%%/modules/config/build/module.qbs
 %%DATADIR%%/modules/config/install/module.qbs
