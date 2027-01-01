@@ -1,6 +1,6 @@
 PORTNAME=	avogadrolibs
 DISTVERSION=	2.1.0
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	science
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -56,7 +56,7 @@ OPENGL_USE=		GL=gl,glew
 QT_CMAKE_BOOL=		USE_QT
 QT_USES=		qt:6
 QT_USE=			QT=base,svg,tools:build
-QT_LIB_DEPENDS=		libJKQTPlotter6.so:graphics/jkqtplotter@qt6
+QT_LIB_DEPENDS=		libJKQTPlotter6.so:graphics/jkqtplotter
 QT_IMPLIES=		OPENGL
 
 SPGLIB_DESC=		Enable optional features using spglib

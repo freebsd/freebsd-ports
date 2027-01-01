@@ -2,7 +2,7 @@ PORTNAME=	jkqtplotter
 DISTVERSION=	5.0.0 # not tagged yet, see https://github.com/jkriege2/JKQtPlotter/issues/155
 PORTREVISION=	1
 CATEGORIES=	graphics
-PKGNAMESUFFIX=	-${FLAVOR}
+PKGNAMESUFFIX=	-qt6
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Extensive Qt plotter framework
@@ -11,17 +11,7 @@ WWW=		https://github.com/jkriege2/JKQtPlotter
 LICENSE=	LGPL21+
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-FLAVORS=	qt6 qt5
-FLAVOR?=	qt6
-
-.if ${FLAVOR} == qt5
-DEPRECATED=		Depends on unsupported Qt 5, no consumers left
-EXPIRATION_DATE=	2027-01-01
-.endif
-
-QT_VER=		${FLAVOR:S/qt//}
-
-USES=		cmake compiler:c++11-lang dos2unix gl qt:${QT_VER}
+USES=		cmake compiler:c++11-lang dos2unix gl qt:6
 USE_GL=		opengl
 USE_LDCONFIG=	yes
 
@@ -40,9 +30,7 @@ DOS2UNIX_FILES=	CMakeLists.txt \
 		lib/jkqtplotter/graphs/jkqtpscatter.h \
 		lib/jkqtplotter/graphs/jkqtpspecialline.h
 
-_USE_QT_qt5=	core gui opengl printsupport svg testlib xml widgets qmake:build buildtools:build
-_USE_QT_qt6=	base svg tools:build
-USE_QT=		${_USE_QT_${FLAVOR}}
+USE_QT=		base svg tools:build
 
 CMAKE_ON=	JKQtPlotter_BUILD_SHARED_LIBS
 CMAKE_OFF=	JKQtPlotter_BUILD_STATIC_LIBS \
@@ -51,18 +39,18 @@ CMAKE_OFF=	JKQtPlotter_BUILD_STATIC_LIBS \
 		JKQtPlotter_BUILD_EXAMPLES \
 		JKQtPlotter_BUILD_DECORATE_LIBNAMES_WITH_BUILDTYPE
 
-CMAKE_ARGS=	-DCMAKE_INSTALL_INCLUDEDIR=include/qt${QT_VER}
+CMAKE_ARGS=	-DCMAKE_INSTALL_INCLUDEDIR=include/qt6
 
 PLIST_SUB=	CMAKE_BUILD_TYPE=release \
-		QT_VER=${QT_VER}
+		QT_VER=6
 
 OPTIONS_DEFINE=	EXAMPLES
 
-EXAMPLESDIR=	${PREFIX}/share/examples/${PORTNAME}${QT_VER}
+EXAMPLESDIR=	${PREFIX}/share/examples/${PORTNAME}6
 PORTEXAMPLES=	*
 
 post-patch:
-	@${REINPLACE_CMD} -e 's|NAMES Qt6 Qt5|NAMES Qt${QT_VER}|g' \
+	@${REINPLACE_CMD} -e 's|NAMES Qt6 Qt5|NAMES Qt6|g' \
 		${WRKSRC}/cmake/jkqtplotter_common_qtsettings.cmake
 
 post-install-EXAMPLES-on:
