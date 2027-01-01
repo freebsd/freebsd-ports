@@ -1,8 +1,8 @@
---- bozohttpd.8.orig	2024-02-04 05:55:04 UTC
+--- bozohttpd.8.orig	2026-05-03 21:54:07 UTC
 +++ bozohttpd.8
-@@ -475,21 +489,21 @@ It may require linking with the crypt library, using
+@@ -501,21 +501,21 @@ with
  on the compiler command line to enable this support.
- It may require linking with the crypt library, using
+ This may require linking with the crypt library, using
  .Dq -lcrypt .
 -.Ss BLOCKLIST SUPPORT
 +.Ss BLACKLIST SUPPORT
@@ -25,9 +25,9 @@
 -.Xr blocklistd 8
 +.Xr blacklistd 8
  as failures:
- .Em 401
+ .Er 401
  (``Unauthorized'')
-@@ -501,7 +515,7 @@ A successful authorization decreases the counter kept 
+@@ -527,7 +527,7 @@ Of these,
  is the one received upon authorization failure with the
  HTTP Basic Authorization mechanism.
  A successful authorization decreases the counter kept by
@@ -36,7 +36,7 @@
  .Pp
  Note that the implementation of the HTTP Basic Authorization mechanism
  uses a redirection; a status code
-@@ -510,7 +524,7 @@ is reported as two failures to
+@@ -536,7 +536,7 @@ is always initially received.
  Therefore, a single authorization failure of
  .Pa .htpasswd
  is reported as two failures to
@@ -45,7 +45,7 @@
  but no failures are recorded upon successful authorization
  due to the decrease of the failure counter.
  .Ss SSL SUPPORT
-@@ -821,7 +835,7 @@ provided support for
+@@ -867,7 +867,7 @@ option
  .An Jukka Ruohonen
  .Aq Mt jruoho@NetBSD.org
  provided support for

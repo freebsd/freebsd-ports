@@ -1,6 +1,15 @@
---- bozohttpd.8.orig	2024-02-04 05:55:04 UTC
+--- bozohttpd.8.orig	2026-05-03 21:54:07 UTC
 +++ bozohttpd.8
-@@ -373,12 +373,26 @@ and 4 in the case of
+@@ -253,7 +253,7 @@ are
+ and
+ .Dq TLSv1.3 .
+ The default version is
+-.Dq TLSv1.1 .
++.Dq TLSv1.2 .
+ .It Fl n
+ Stops
+ .Nm
+@@ -396,6 +396,20 @@ since version 20040828, they take multip
  .Fl C
  and 4 in the case of
  .Fl M . )
@@ -19,17 +28,9 @@
 +                              The last argument, slashdir, is required.
 +.Ed
  .Ss INETD CONFIGURATION
- As
+ By default
  .Nm
--uses
-+normally uses
- .Xr inetd 8
--by default to process incoming TCP connections for HTTP requests
-+to process incoming TCP connections for HTTP requests
- (but see the
- .Fl b
- option),
-@@ -390,8 +404,8 @@ entry would be:
+@@ -416,8 +430,8 @@ A typical
  .Xr inetd.conf 5
  entry would be:
  .Bd -literal
@@ -40,7 +41,7 @@
  .Ed
  .Pp
  This would serve web pages from
-@@ -405,7 +419,7 @@ Using the
+@@ -431,7 +445,7 @@ requests per minute to 600, up from the
  default of 40.
  .Pp
  Using the
@@ -49,7 +50,7 @@
  .Xr inetd 8 ,
  you can provide multiple IP-address based HTTP servers by having multiple
  listening ports with different configurations.
-@@ -457,15 +471,15 @@ On
+@@ -483,15 +497,15 @@ jeremy:A.xewbx2DpQ8I
  .Ed
  .Pp
  On
@@ -68,9 +69,9 @@
 -distributed with
 -.Nx
  has support for HTTP Basic Authorization enabled by default,
- in the portable distribution it is excluded.
+ in the portable distribution this feature is disabled.
  Compile
-@@ -603,7 +617,7 @@ entry like:
+@@ -645,7 +659,7 @@ To configure set of virtual hosts, one w
  .Xr inetd.conf 5
  entry like:
  .Bd -literal
@@ -79,7 +80,7 @@
  .Ed
  .Pp
  and inside
-@@ -621,7 +635,7 @@ Typically this will be like:
+@@ -663,7 +677,7 @@ with PHP, one must use the
  option to specify a CGI handler for a particular file type.
  Typically this will be like:
  .Bd -literal
@@ -88,7 +89,7 @@
  .Ed
  .Pp
  Note that a plain script interpreter can not be used directly as a cgihandler,
-@@ -634,7 +648,7 @@ It would be invoked like:
+@@ -676,7 +690,7 @@ might do.
  .Pp
  It would be invoked like:
  .Bd -literal
