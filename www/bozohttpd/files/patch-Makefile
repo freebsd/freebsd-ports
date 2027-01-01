@@ -1,6 +1,6 @@
---- Makefile.orig	2024-02-04 05:55:04 UTC
+--- Makefile.orig	2026-05-03 21:54:07 UTC
 +++ Makefile
-@@ -24,22 +24,19 @@
+@@ -24,23 +24,20 @@
  # for setting CFLAGS relevant to your make, eg
  #   % make COPTS="-DDO_HTPASSWD"
  
@@ -19,6 +19,7 @@
 -DPADD=	${LIBBLOCKLIST} ${LIBCRYPT} ${LIBLUA} ${LIBM}
 -
  WARNS?=	4
+ LINTFLAGS+=	-X 193	# statement not reached
  
 +BINDIR=$(PREFIX)/bin
 +MANDIR=$(PREFIX)/share/man/man
@@ -26,13 +27,13 @@
  .if defined(.OS.MAKE)
  OPSYS=	${.OS.MAKE}
  .else
-@@ -50,9 +47,6 @@ LDADD+=		-lnbutil
- CPPFLAGS+=	-DHAVE_NBUTIL_H
+@@ -52,9 +49,6 @@ CPPFLAGS+=	-DHAVE_NBUTIL_H
  LDADD+=		-lnbutil
  .endif
--
+ 
 -LDADD+=	-lssl -lcrypto
 -DPADD+=	${LIBSSL} ${LIBCRYPTO}
- 
+-
  #
  # Build release things.
+ #
