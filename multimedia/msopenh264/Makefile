@@ -1,18 +1,19 @@
 PORTNAME=	msopenh264
 DISTVERSION=	5.4.58
+PORTREVISION=	1
 CATEGORIES=	multimedia net
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Mediastreamer plugin with H.264 codec
 WWW=		https://www.linphone.org/technical-corner/mediastreamer2.html
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	v4l_compat>=1.0.20120501:multimedia/v4l_compat
 LIB_DEPENDS=	\
 		libbctoolbox.so:net/bctoolbox \
-		libmediastreamer2.so:net/mediastreamer \
+		libmediastreamer2.so:net/mediastreamer@oss \
 		libopenh264.so:multimedia/openh264 \
 		libortp.so:net/ortp
 

@@ -1,18 +1,18 @@
 PORTNAME=	mswebrtc
 DISTVERSION=	5.4.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	multimedia net
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Mediastreamer plugin with WebRTC codecs
 WWW=		https://www.linphone.org/technical-corner/mediastreamer2.html
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	v4l_compat>=1.0.20120501:multimedia/v4l_compat
 LIB_DEPENDS=	libbctoolbox.so:net/bctoolbox \
-		libmediastreamer2.so:net/mediastreamer
+		libmediastreamer2.so:net/mediastreamer@oss
 
 USES=		cmake compiler:c++11-lib
 USE_GITLAB=	yes

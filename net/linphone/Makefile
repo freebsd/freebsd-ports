@@ -1,6 +1,6 @@
 PORTNAME=	linphone
 DISTVERSION=	6.1.2
-PORTREVISION=	1
+PORTREVISION=	2
 PORTEPOCH=	1
 CATEGORIES=	net
 # XXX: Linphone GitLab instance seems unstable
@@ -24,7 +24,7 @@ LIB_DEPENDS=	libbctoolbox.so:net/bctoolbox \
 		libjsoncpp.so:devel/jsoncpp \
 		liblime.so:security/lime \
 		liblinphone++.so:net/liblinphone \
-		libmediastreamer2.so:net/mediastreamer \
+		libmediastreamer2.so:net/mediastreamer@oss \
 		libortp.so:net/ortp
 
 USES=		cmake compiler:c++17-lang desktop-file-utils gl gnome pkgconfig qt:6 sqlite:3 tar:bzip2 xorg
