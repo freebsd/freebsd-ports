@@ -69,6 +69,8 @@ pidfile="${piddir}/${name}.pid"
 #   -P pid   pidfile owned by daemon(8) for proper PID tracking + signaling
 #   -S       send stray stderr to syslog
 #   -T tag   syslog tag
+#   -L user  login.conf(5) environment (PATH with %%LOCALBASE%%, LANG); service(8)
+#            strips it, and the terminal tool needs bash from ports
 #   HOME=... so Hermes finds ~/.hermes for the right user
 #
 # Note: do NOT pass `-u ${hermes_gateway_user}` to daemon. rc.subr already
@@ -77,7 +79,7 @@ pidfile="${piddir}/${name}.pid"
 # tight restart loop with `-r`.
 command="/usr/sbin/daemon"
 command_args="-f -r -P ${pidfile} -S -T ${name} \
-    /usr/bin/env HOME=${hermes_gateway_home} \
+    /usr/bin/env -L ${hermes_gateway_user} HOME=${hermes_gateway_home} \
     %%PREFIX%%/bin/hermes ${hermes_gateway_profile:+-p ${hermes_gateway_profile}} \
     gateway run --replace ${hermes_gateway_args}"
 

@@ -65,7 +65,7 @@ command="/usr/sbin/daemon"
 # causes daemon to call initgroups() as a non-root user → EPERM and a tight
 # restart loop with `-r`.
 command_args="-f -r -P ${pidfile} -S -T ${name} \
-    /usr/bin/env HOME=${hermes_dashboard_home} \
+    /usr/bin/env -L ${hermes_dashboard_user} HOME=${hermes_dashboard_home} \
     %%PREFIX%%/bin/hermes ${hermes_dashboard_profile:+-p ${hermes_dashboard_profile}} \
     dashboard --no-open --host ${hermes_dashboard_host} --port ${hermes_dashboard_port} \
     ${hermes_dashboard_args}"

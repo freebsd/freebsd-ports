@@ -26,6 +26,11 @@ Hermes runs from a private Python virtualenv under
 After upgrading the base interpreter (lang/python3XX), reinstall
 hermes-agent to recreate the venv.
 
+On-demand installs (security.allow_lazy_installs) default to off on
+FreeBSD: optional Python dependencies of bundled platforms and plugins
+(e.g. python-telegram-bot for Telegram) are not fetched at runtime and
+fail with "adapter_unavailable".  Install the matching py-* package.
+
 `hermes --tui` and the dashboard Chat tab need the terminal UI, packaged
 separately because it requires Node.js:
 
