@@ -1,5 +1,5 @@
 PORTNAME=	groonga
-DISTVERSION=	16.2.0
+DISTVERSION=	16.2.1
 CATEGORIES=	textproc
 MASTER_SITES=	https://packages.groonga.org/source/groonga/
 
