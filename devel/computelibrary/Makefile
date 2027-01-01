@@ -1,6 +1,6 @@
 PORTNAME=	computelibrary
 DISTVERSIONPREFIX=	v
-DISTVERSION=	53.3.0
+DISTVERSION=	53.3.3
 CATEGORIES=	devel
 
 MAINTAINER=	freebsd@sysctl.cz
