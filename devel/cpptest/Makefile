@@ -8,7 +8,7 @@ COMMENT=	Unit testing framework for handling automated tests in C++
 WWW=		http://cpptest.sourceforge.net/
 
 LICENSE=	LGPL-2.1-only
-LICENSE_FILE=	${WRKDIR}/COPYING
+LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		autoreconf compiler:c++11-lang gmake libtool pathfix
 USE_GITHUB=	yes
