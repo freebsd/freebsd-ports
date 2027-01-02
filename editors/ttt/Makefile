@@ -1,7 +1,6 @@
 PORTNAME=	ttt
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.14.0
-PORTREVISION=	1
+DISTVERSION=	2.1.0
 CATEGORIES=	editors
 PKGNAMESUFFIX=	-editor
 
@@ -15,7 +14,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		go:modules
 
-GO_MODULE=	github.com/eugenioenko/ttt
+GO_MODULE=	github.com/eugenioenko/ttt/v2
 GO_TARGET=	./cmd/ttt
 GO_LDFLAGS=	-w -X main.version=${DISTVERSIONFULL}
 

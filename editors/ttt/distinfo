@@ -1,5 +1,5 @@
-TIMESTAMP = 1795838523
-SHA256 (go/editors_ttt/ttt-v1.14.0/v1.14.0.mod) = 5b7975a809b57f04a8191cf2e9e08397485b8e7150b3b17ae722bbb7ff1bef42
-SIZE (go/editors_ttt/ttt-v1.14.0/v1.14.0.mod) = 813
-SHA256 (go/editors_ttt/ttt-v1.14.0/v1.14.0.zip) = 18e05e7f52edee0b275911f5b3f556796770a9ea892f37b1ae01df2353f8c7af
-SIZE (go/editors_ttt/ttt-v1.14.0/v1.14.0.zip) = 12688514
+TIMESTAMP = 1798869243
+SHA256 (go/editors_ttt/ttt-v2.1.0/v2.1.0.mod) = 9a3bb5eb929bd40fdd69769c8537a81d2313fab46ab9aacf016c58466df1f933
+SIZE (go/editors_ttt/ttt-v2.1.0/v2.1.0.mod) = 909
+SHA256 (go/editors_ttt/ttt-v2.1.0/v2.1.0.zip) = e929d3bc86b10a80e64f7778000229d3957bfe70064c10be7a5ce9b05b9f58aa
+SIZE (go/editors_ttt/ttt-v2.1.0/v2.1.0.zip) = 18818880
