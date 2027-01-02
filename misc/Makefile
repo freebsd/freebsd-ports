@@ -329,6 +329,7 @@
     SUBDIR += nsf
     SUBDIR += numchar
     SUBDIR += nut
+    SUBDIR += oh-my-pi
     SUBDIR += ola
     SUBDIR += ollama
     SUBDIR += ompl

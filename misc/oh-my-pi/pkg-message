@@ -1,0 +1,10 @@
+[
+{ type: install
+  message: <<EOM
+Running Python code needs a python3 command.  Install lang/python3 or set
+python.interpreter in the omp configuration.
+
+Desktop control and voice are not available on FreeBSD.
+EOM
+}
+]

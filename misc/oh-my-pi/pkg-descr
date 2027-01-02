@@ -1,0 +1,6 @@
+oh-my-pi is a coding agent for the terminal.  It reads and edits files,
+searches code, runs commands, evaluates Python and JavaScript, uses
+language servers and debuggers, and can hand out work to subagents.  Shell
+commands run in a bash-compatible shell that is part of the program.  It
+works with many hosted model providers as well as local models and keeps
+its sessions on disk.  The command is called omp.
