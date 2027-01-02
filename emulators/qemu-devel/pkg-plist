@@ -102,6 +102,13 @@ share/man/man8/qemu-pr-helper.8.gz
 %%DATADIR%%/hexagon_loadlinux_sa8797p_nsp0
 %%DATADIR%%/hexagon_loadlinux_sc8480xp_nsp0
 %%DATADIR%%/hexagon_loadlinux_sm8975_nsp
+%%DATADIR%%/hexagon-minivm-license.txt
+%%DATADIR%%/hexagon_minivm_qcs6490_cdsp
+%%DATADIR%%/hexagon_minivm_sa8775p_cdsp
+%%DATADIR%%/hexagon_minivm_sa8797p_nsp0
+%%DATADIR%%/hexagon_minivm_sc8480xp_nsp0
+%%DATADIR%%/hexagon_minivm_sim
+%%DATADIR%%/hexagon_minivm_sm8975_nsp
 %%DATADIR%%/hppa-firmware.img
 %%DATADIR%%/hppa-firmware64.img
 %%DATADIR%%/keymaps/ar
