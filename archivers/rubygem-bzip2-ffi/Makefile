@@ -1,5 +1,5 @@
 PORTNAME=	bzip2-ffi
-PORTVERSION=	1.1.1
+DISTVERSION=	1.2.0
 CATEGORIES=	archivers rubygems
 MASTER_SITES=	RG
 
