@@ -1,7 +1,9 @@
-TIMESTAMP = 1782402418
-SHA256 (ess-26.05.0.tar.gz) = 4737b60ea4ae83d7e7b02248bd0b829ba88f690b6ea0616fbe3e27d48ed17c70
-SIZE (ess-26.05.0.tar.gz) = 802751
-SHA256 (julia-emacs/refs/heads/master/julia-mode.el) = 301b0f55d77046b617fd67498169bdf8565c5a8d7666c99346473d102f61fcab
-SIZE (julia-emacs/refs/heads/master/julia-mode.el) = 44716
-SHA256 (julia-emacs/refs/heads/master/julia-mode-latexsubs.el) = 8df3be3fe0e262feba2193372d396c30e0632596521ff6bed2f06eb2c6fc9583
-SIZE (julia-emacs/refs/heads/master/julia-mode-latexsubs.el) = 453405
+TIMESTAMP = 1798874306
+SHA256 (ess/julia-emacs/refs/heads/master/julia-mode.el) = a169b8e81d57e62bd22099653817904dca9757798c58320e1e3239683328d346
+SIZE (ess/julia-emacs/refs/heads/master/julia-mode.el) = 45682
+SHA256 (ess/julia-emacs/refs/heads/master/julia-mode-latexsubs.el) = 8df3be3fe0e262feba2193372d396c30e0632596521ff6bed2f06eb2c6fc9583
+SIZE (ess/julia-emacs/refs/heads/master/julia-mode-latexsubs.el) = 453405
+SHA256 (ess/emacs-ess-ESS-26.12.0-26.12_GH0.tar.gz) = e2f344aed9ce6e67ba91c9addbd95b50cd23c141d20c69ce418ddd41190cd15b
+SIZE (ess/emacs-ess-ESS-26.12.0-26.12_GH0.tar.gz) = 698253
+SHA256 (ess/2bc2b8a52955.patch) = e5e1070c53157f89266b714697fb83ca51eabc0b4d583a0faa8cfb161b534442
+SIZE (ess/2bc2b8a52955.patch) = 943

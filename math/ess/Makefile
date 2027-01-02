@@ -1,14 +1,16 @@
 PORTNAME=	ess
-DISTVERSION=	26.05.0
+DISTVERSION=	26.12.0
 CATEGORIES=	math
-MASTER_SITES=	https://ess.r-project.org/ \
-		https://stat.ethz.ch/ESS/downloads/ess/ \
-		https://raw.githubusercontent.com/JuliaEditorSupport/:JULIA
+MASTER_SITES=	https://raw.githubusercontent.com/JuliaEditorSupport/:JULIA
 PKGNAMESUFFIX=	${EMACS_PKGNAMESUFFIX}
-DISTFILES=	${PORTNAME}-${DISTVERSION}.tar.gz \
-		julia-emacs/refs/heads/master/julia-mode.el:JULIA \
+DISTFILES=	julia-emacs/refs/heads/master/julia-mode.el:JULIA \
 		julia-emacs/refs/heads/master/julia-mode-latexsubs.el:JULIA
-EXTRACT_ONLY=	${DISTNAME}.tar.gz
+DIST_SUBDIR=	${PORTNAME}
+EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX}
+
+# ess-utils required in any case
+PATCH_SITES=	https://github.com/${GH_ACCOUNT}/${GH_PROJECT}/commit/
+PATCHFILES=	2bc2b8a52955.patch:-p1
 
 MAINTAINER=	rhurlin@FreeBSD.org
 COMMENT=	R support for Emacsen
@@ -20,7 +22,11 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 RUN_DEPENDS=	R:math/R
 TEST_DEPENDS=	R:math/R
 
-USES=		emacs:build gmake makeinfo perl5 tar:tgz
+USES=		emacs:build gmake makeinfo perl5
+USE_GITHUB=	yes
+GH_ACCOUNT=	emacs-ess
+GH_PROJECT=	ESS
+GH_TAGNAME=	26.12
 USE_PERL5=	build
 
 TEST_TARGET=	test
@@ -42,7 +48,7 @@ INSTALL_TARGET=	doc
 .endif
 
 post-extract:
-	@${CP} -p ${DISTDIR}/julia-emacs/refs/heads/master/julia-mode*.el \
+	@${CP} -p ${_DISTDIR}/julia-emacs/refs/heads/master/julia-mode*.el \
 		${WRKSRC}/lisp/
 
 post-patch:

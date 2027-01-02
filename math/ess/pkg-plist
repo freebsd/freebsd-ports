@@ -34,6 +34,7 @@
 %%EMACS_SITE_LISPDIR%%/ess/ess-bugs-d.el
 %%EMACS_SITE_LISPDIR%%/ess/ess-bugs-l.el
 %%EMACS_SITE_LISPDIR%%/ess/ess-custom.el
+%%EMACS_SITE_LISPDIR%%/ess/ess-dcf-mode.el
 %%EMACS_SITE_LISPDIR%%/ess/ess-gretl.el
 %%EMACS_SITE_LISPDIR%%/ess/ess-help.el
 %%EMACS_SITE_LISPDIR%%/ess/ess-inf.el
