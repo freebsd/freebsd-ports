@@ -31,7 +31,18 @@ USES=		cpe electronfix:45
 ELECTRONFIX_MAIN_EXECUTABLE=	obsidian
 SUB_FILES=	obsidian
 NO_BUILD=	yes
-
+pre-everything::
+	@VER=$$(pkg query '%v' electron45 2>/dev/null); \
+	if [ -n "$$VER" ]; then \
+		case "$$VER" in \
+			45.3.*) ;; \
+			*) \
+				${ECHO_MSG} "===> WARNING: obsidian currently works with electron45 45.3.x."; \
+				${ECHO_MSG} "===>          Installed electron45 ($$VER) may throw a main.js 'origin' TypeError."; \
+				;; \
+		esac; \
+	fi
+	
 do-install:
 	cd ${WRKSRC} && ${COPYTREE_SHARE} \* ${STAGEDIR}${DATADIR}
 	${INSTALL_SCRIPT} ${WRKDIR}/obsidian ${STAGEDIR}${PREFIX}/bin
