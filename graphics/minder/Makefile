@@ -1,5 +1,5 @@
 PORTNAME=	minder
-DISTVERSION=	3.1.1
+DISTVERSION=	3.1.2
 CATEGORIES=	graphics
 # avoid PKGBASE collision with net-p2p/minder
 PKGNAMESUFFIX=	-app
