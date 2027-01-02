@@ -1,15 +1,15 @@
 PORTNAME=	Number-WithError-LaTeX
-PORTVERSION=	0.06
-PORTREVISION=	2
+DISTVERSION=	0.10
 CATEGORIES=	math perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:SMUELLER
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	LaTeX output for Number::WithError
 WWW=		https://metacpan.org/release/Number-WithError-LaTeX
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0-Perl GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	${RUN_DEPENDS}
