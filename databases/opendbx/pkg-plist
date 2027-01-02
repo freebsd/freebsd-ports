@@ -25,10 +25,6 @@ libdata/pkgconfig/opendbxplus.pc
 %%MYSQL%%lib/opendbx/libmysqlbackend.so
 %%MYSQL%%lib/opendbx/libmysqlbackend.so.1
 %%MYSQL%%lib/opendbx/libmysqlbackend.so.1.2.0
-%%SQLITE%%lib/opendbx/libsqlitebackend.a
-%%SQLITE%%lib/opendbx/libsqlitebackend.so
-%%SQLITE%%lib/opendbx/libsqlitebackend.so.1
-%%SQLITE%%lib/opendbx/libsqlitebackend.so.1.2.0
 %%SQLITE3%%lib/opendbx/libsqlite3backend.a
 %%SQLITE3%%lib/opendbx/libsqlite3backend.so
 %%SQLITE3%%lib/opendbx/libsqlite3backend.so.1
