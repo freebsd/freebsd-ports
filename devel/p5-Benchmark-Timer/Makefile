@@ -1,5 +1,5 @@
 PORTNAME=	Benchmark-Timer
-DISTVERSION=	0.7300
+DISTVERSION=	0.7400
 CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:DCOPPIT
@@ -15,8 +15,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_DEPENDS=	p5-Module-Install>0:devel/p5-Module-Install \
 		p5-URI>=0:net/p5-URI
 
-USES=		perl5
+USES=		perl5 shebangfix
 USE_PERL5=	configure
+
+SHEBANG_FILES=	delta.pl
 
 NO_ARCH=	yes
 
