@@ -1,5 +1,5 @@
 PORTNAME=	dotnet-host
-DISTVERSION=	10.0.15
+DISTVERSION=	10.0.16
 CATEGORIES=	lang devel
 DIST_SUBDIR=	dotnet
 
@@ -19,7 +19,7 @@ USES=		cmake:indirect llvm:noexport
 USE_GITHUB=	yes
 GH_ACCOUNT=	dotnet
 GH_PROJECT=	dotnet
-GH_TAGNAME=	v10.0.115
+GH_TAGNAME=	v10.0.116
 
 DATADIR=	${PREFIX}/share/dotnet
 
@@ -38,6 +38,15 @@ BUILD_TYPE=	Debug
 .else
 BUILD_TYPE=	Release
 .endif
+
+post-patch:
+	# The standalone CoreHost build uses the placeholder version header.
+	${REINPLACE_CMD} \
+		-e 's/^#define RuntimeProductMajorVersion 0$$/#define RuntimeProductMajorVersion ${DISTVERSION:R:R}/' \
+		-e 's/^#define RuntimeProductMinorVersion 0$$/#define RuntimeProductMinorVersion ${DISTVERSION:R:E}/' \
+		-e 's/^#define RuntimeProductPatchVersion 0$$/#define RuntimeProductPatchVersion ${DISTVERSION:E}/' \
+		-e 's/^#define RuntimeProductVersion 0\.0\.0-dev$$/#define RuntimeProductVersion ${DISTVERSION}/' \
+		${WRKSRC}/eng/native/version/runtime_version.h
 
 do-build:
 	cd ${WRKSRC} && ${SETENVI} ${MAKE_ENV} src/native/corehost/build.sh -ci -c ${BUILD_TYPE}
