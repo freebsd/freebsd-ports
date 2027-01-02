@@ -1,0 +1,11 @@
+--- pyproject.toml.orig	2027-01-01 23:55:52 UTC
++++ pyproject.toml
+@@ -14,7 +14,7 @@ requires-python = ">=3.10"
+ description = "Scalable persistent object containers"
+ dynamic = ["readme"]
+ requires-python = ">=3.10"
+-license = "ZPL-2.1"
++license = { text="ZPL-2.1" }
+ authors = [
+   { name = "Zope Foundation and contributors", email = "zope-dev@zope.dev" },
+ ]
