@@ -1,5 +1,6 @@
 PORTNAME=	vkquake
 DISTVERSION=	1.38.0
+PORTREVISION=	1
 CATEGORIES=	games
 
 MAINTAINER=	ziaee@FreeBSD.org
@@ -11,7 +12,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS=	glslangValidator:graphics/glslang \
 		vulkan-headers>0:graphics/vulkan-headers
-LIB_DEPENDS=	libvulkan.so:graphics/vulkan-loader
+LIB_DEPENDS=	libvulkan.so:graphics/vulkan-loader \
+		libcurl.so:ftp/curl
 
 USES=		compiler:c11 meson pkgconfig sdl
 
