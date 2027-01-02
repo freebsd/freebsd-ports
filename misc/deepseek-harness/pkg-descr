@@ -1,0 +1,4 @@
+DeepSeek Harness (dsh) is an open-source agent harness developed by
+DeepSeek AI. It is built on an everything-is-a-plugin architecture
+powered by Cordis, providing a Web UI, CLI, and extensible plugin
+runtime for AI coding agents.

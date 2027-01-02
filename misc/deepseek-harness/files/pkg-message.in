@@ -1,0 +1,33 @@
+[
+{ type: install
+  message: <<EOM
+Run 'dsh web' as a regular user, or see 'dsh --help' for other modes.
+
+FreeBSD has no DSH process sandbox. Commands requiring read-only or
+workspace-write confinement can fail with SANDBOX_UNAVAILABLE. File tools
+have separate policy checks. Do not switch to danger-full-access to work
+around this: it disables confinement and approvals.
+
+The optional dsh_web service runs as user dsh on 127.0.0.1:3080 and keeps
+its data in /var/db/dsh. Do not bind it to a non-loopback address; use an
+SSH tunnel for remote access. See %%PREFIX%%/etc/rc.d/dsh_web for
+settings, including dsh_web_env. Keep the sign-in URL in
+/var/log/dsh_web.log private.
+
+The bundled Codex plugin is off by default. Install misc/codex and sign in
+as the user running dsh to use it. It does not need pnpm.
+
+To install other plugins, put pnpm on PATH. With Corepack, run as your user:
+
+  mkdir -p "$HOME/.local/bin"
+  corepack enable --install-directory "$HOME/.local/bin" pnpm
+  corepack install -g pnpm@%%PNPM_VERSION%%
+
+Add $HOME/.local/bin to PATH in your shell profile.
+The dsh_web service does not see this per-user pnpm.
+
+Office conversion and previews, Computer Use and local SenseVoice
+transcription are not available on FreeBSD.
+EOM
+}
+]

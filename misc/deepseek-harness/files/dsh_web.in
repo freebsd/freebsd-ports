@@ -1,0 +1,90 @@
+#!/bin/sh
+
+# PROVIDE: dsh_web
+# REQUIRE: LOGIN NETWORKING
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name=dsh_web
+rcvar=dsh_web_enable
+
+load_rc_config "${name}"
+
+: ${dsh_web_enable:="NO"}
+: ${dsh_web_user:="dsh"}
+: ${dsh_web_group:="dsh"}
+: ${dsh_web_chdir:="/var/db/dsh"}
+: ${dsh_web_host:="127.0.0.1"}
+: ${dsh_web_port:="3080"}
+: ${dsh_web_log:="/var/log/dsh_web.log"}
+: ${dsh_web_max_old_space_size="4096"}
+: ${dsh_web_env:=""}
+: ${dsh_web_flags:=""}
+
+command=/usr/sbin/daemon
+procname=%%LOCALBASE%%/bin/node
+pidfile=/var/run/${name}.pid
+command_args="-f -H -p ${pidfile} -o ${dsh_web_log} -t ${name} \
+	%%PREFIX%%/bin/dsh web --no-open --host ${dsh_web_host} --port ${dsh_web_port}"
+start_precmd=${name}_prestart
+start_postcmd=${name}_poststart
+
+dsh_web_prestart()
+{
+	local dir uid
+
+	uid=$(id -u "${dsh_web_user}") || return 1
+	if [ ! -e "${dsh_web_chdir}" ] && [ ! -L "${dsh_web_chdir}" ]; then
+		install -d -o "${dsh_web_user}" -g "${dsh_web_group}" \
+		    -m 0700 "${dsh_web_chdir}" || return 1
+	fi
+	if [ ! -e "${dsh_web_chdir}/tmp" ] && [ ! -L "${dsh_web_chdir}/tmp" ]; then
+		su -m "${dsh_web_user}" -c "mkdir -m 0700 '${dsh_web_chdir}/tmp'" || return 1
+	fi
+	for dir in "${dsh_web_chdir}" "${dsh_web_chdir}/tmp"; do
+		if [ -z "$(find "${dir}" -maxdepth 0 -type d -uid "${uid}" \
+		    ! -perm +022 -print)" ]; then
+			warn "${dir} must be a non-symlink directory owned by ${dsh_web_user} and not writable by group or others"
+			return 1
+		fi
+	done
+	if [ ! -e "${dsh_web_log}" ] && [ ! -L "${dsh_web_log}" ]; then
+		install -o "${dsh_web_user}" -g "${dsh_web_group}" -m 0600 \
+		    /dev/null "${dsh_web_log}" || return 1
+	elif [ -z "$(find "${dsh_web_log}" -maxdepth 0 -type f -uid "${uid}" \
+	    ! -perm +077 -print)" ]; then
+		warn "Use a mode 0600 log file owned by ${dsh_web_user}: ${dsh_web_log}"
+		return 1
+	fi
+	dsh_web_log_size=$(stat -f %z "${dsh_web_log}") || return 1
+	install -o "${dsh_web_user}" -g "${dsh_web_group}" -m 0644 \
+	    /dev/null "${pidfile}" || return 1
+
+	export HOME="${dsh_web_chdir}" DSH_HOME="${dsh_web_chdir}"
+	export TMPDIR="${dsh_web_chdir}/tmp"
+	export PATH="%%PREFIX%%/bin:%%LOCALBASE%%/bin:${PATH}"
+	if [ -n "${dsh_web_max_old_space_size}" ]; then
+		export NODE_OPTIONS="${NODE_OPTIONS:+${NODE_OPTIONS} }--max-old-space-size=${dsh_web_max_old_space_size}"
+	fi
+	command_args="${command_args} ${rc_flags}"
+	rc_flags=""
+}
+
+dsh_web_poststart()
+{
+	local n
+
+	[ -z "${rc_quiet}${autoboot}" ] || return 0
+	if [ -t 1 ]; then
+		echo "Keep this dsh web sign-in URL private:"
+		for n in 1 2 3 4 5; do
+			sleep 1
+			tail -c +$((dsh_web_log_size + 1)) "${dsh_web_log}" | \
+			    grep -Eom 1 'https?://[[:graph:]]+/\?token=[[:alnum:]_.%~-]+' && return 0
+		done
+	fi
+	echo "See ${dsh_web_log} for the private dsh web sign-in URL."
+}
+
+run_rc_command "$1"

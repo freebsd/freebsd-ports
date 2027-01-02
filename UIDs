@@ -707,7 +707,7 @@ supysonic:*:751:751::0:0:Subsonic server API:/var/db/supysonic:/usr/sbin/nologin
 sopel:*:757:757::0:0:Sopel IRC Bot:/var/db/sopel:/usr/sbin/nologin
 # free: 758
 # free: 759
-# free: 760
+dsh:*:760:760::0:0:DeepSeek Harness:/nonexistent:/usr/sbin/nologin
 # free: 761
 # free: 762
 # free: 763

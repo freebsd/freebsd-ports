@@ -1,0 +1,7 @@
+TIMESTAMP = 1798560679
+SHA256 (deepseek-harness-0.4.0-rc.2-node-modules.tar.gz) = e91a62e01513c8aa1c8b7392574190aa2460f55e1b89067b7ad41994f0d987d3
+SIZE (deepseek-harness-0.4.0-rc.2-node-modules.tar.gz) = 106296945
+SHA256 (deepseek-ai-dsh-node-addon-require-builtin-a58d3599a2e551d7d706d1ff796c9fd4bbaff63c_GH0.tar.gz) = 286616f15e4f12013988e45ad27a69b4968a9f059c8bd351e412505230577948
+SIZE (deepseek-ai-dsh-node-addon-require-builtin-a58d3599a2e551d7d706d1ff796c9fd4bbaff63c_GH0.tar.gz) = 147144
+SHA256 (nodejs-node-addon-api-v8.9.0_GH0.tar.gz) = d3c35d47f57461a49826349928da4913cb467d81288549973b7f9335f5d4c001
+SIZE (nodejs-node-addon-api-v8.9.0_GH0.tar.gz) = 260930
