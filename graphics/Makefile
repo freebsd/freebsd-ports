@@ -134,6 +134,7 @@
     SUBDIR += curtail
     SUBDIR += cuttlefish
     SUBDIR += cxxplot
+    SUBDIR += cycles
     SUBDIR += d2
     SUBDIR += darktable
     SUBDIR += dataplot
