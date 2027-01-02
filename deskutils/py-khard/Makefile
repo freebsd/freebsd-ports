@@ -1,11 +1,10 @@
 PORTNAME=	khard
-DISTVERSION=	0.21.0
-PORTREVISION=	1
+DISTVERSION=	0.22.0
 CATEGORIES=	deskutils python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	yudikur245@gmail.com
 COMMENT=	Console carddav client
 WWW=		https://github.com/lucc/khard/
 
@@ -24,7 +23,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}configobj>=5.0.6:devel/py-configobj@${PY_FLA
 		${PYTHON_PKGNAMEPREFIX}vobject>=0.9.5:deskutils/py-vobject@${PY_FLAVOR}
 
 USES=		gmake python
-USE_PYTHON=	autoplist pep517
+USE_PYTHON=	autoplist pep517 unittest
 
 NO_ARCH=	yes
 SUB_FILES=	pkg-message
