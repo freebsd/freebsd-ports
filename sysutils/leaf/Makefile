@@ -1,5 +1,5 @@
 PORTNAME=	leaf
-DISTVERSION=	1.29.4
+DISTVERSION=	1.29.5
 CATEGORIES=	sysutils
 
 MAINTAINER=	tagattie@FreeBSD.org
