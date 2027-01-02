@@ -1,5 +1,5 @@
-TIMESTAMP = 1792331170
-SHA256 (go/devel_golangci-lint/golangci-lint-v2.15.0/v2.15.0.mod) = 2f23696c3def11043cb0ab77f9ddaafdad43d25f2ceb59b5c6eb36daeba5e467
-SIZE (go/devel_golangci-lint/golangci-lint-v2.15.0/v2.15.0.mod) = 10256
-SHA256 (go/devel_golangci-lint/golangci-lint-v2.15.0/v2.15.0.zip) = 762af212897f3cd1462baf267cbd104a3e7d0ab136e240e0686a275031d6b316
-SIZE (go/devel_golangci-lint/golangci-lint-v2.15.0/v2.15.0.zip) = 2162400
+TIMESTAMP = 1798864980
+SHA256 (go/devel_golangci-lint/golangci-lint-v2.16.0/v2.16.0.mod) = 65eea3abb75bcb11ae7c5aac3b4e2edf334f37fa6bb1ec0c88657b576d258ed3
+SIZE (go/devel_golangci-lint/golangci-lint-v2.16.0/v2.16.0.mod) = 10227
+SHA256 (go/devel_golangci-lint/golangci-lint-v2.16.0/v2.16.0.zip) = a693ae43204a808519a71e9e92ecf2b9f3e9623c5e14e0f0b750021e175d406c
+SIZE (go/devel_golangci-lint/golangci-lint-v2.16.0/v2.16.0.zip) = 2197283
