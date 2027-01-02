@@ -1,5 +1,5 @@
 PORTNAME=	textile
-DISTVERSION=	4.0.7
+DISTVERSION=	4.0.8
 CATEGORIES=	www textproc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -8,7 +8,8 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Textile markup generator written in Python
 WWW=		https://github.com/textile/python-textile/releases
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-3-Clause
+LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS} \
 		${PYTHON_PKGNAMEPREFIX}setuptools-scm>0:devel/py-setuptools-scm@${PY_FLAVOR} \
