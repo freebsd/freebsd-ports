@@ -8,3 +8,4 @@ Icon=obsidian
 Exec=obsidian %u
 Categories=Office;
 MimeType=x-scheme-handler/obsidian
+StartupWMClass=md.obsidian.Obsidian
