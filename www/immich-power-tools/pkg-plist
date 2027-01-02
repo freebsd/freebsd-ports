@@ -41,8 +41,8 @@ etc/newsyslog.conf.d/immich_power_tools.conf
 %%WWWDIR%%/node_modules/@babel/runtime/helpers/typeof.js
 %%WWWDIR%%/node_modules/@babel/runtime/helpers/unsupportedIterableToArray.js
 %%WWWDIR%%/node_modules/@babel/runtime/package.json
-%%WWWDIR%%/node_modules/@esbuild/freebsd-x64/bin/esbuild
-%%WWWDIR%%/node_modules/@esbuild/freebsd-x64/package.json
+%%ESBUILD%%%%WWWDIR%%/node_modules/@esbuild/freebsd-x64/bin/esbuild
+%%ESBUILD%%%%WWWDIR%%/node_modules/@esbuild/freebsd-x64/package.json
 %%WWWDIR%%/node_modules/@floating-ui/core/dist/floating-ui.core.mjs
 %%WWWDIR%%/node_modules/@floating-ui/core/dist/floating-ui.core.umd.js
 %%WWWDIR%%/node_modules/@floating-ui/core/package.json

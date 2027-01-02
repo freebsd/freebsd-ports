@@ -6,6 +6,8 @@ CATEGORIES=	www
 MASTER_SITES=	https://github.com/joneum/FreeBSD-Immich/releases/download/ipt-v${DISTVERSION}/:buildkit
 DISTFILES=	immich-power-tools-freebsd-buildkit-${DISTVERSION}${EXTRACT_SUFX}:buildkit \
 		immich-power-tools-mk-buildkit.sh:buildkit
+EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX} \
+		immich-power-tools-freebsd-buildkit-${DISTVERSION}${EXTRACT_SUFX}
 
 MAINTAINER=	joneum@FreeBSD.org
 COMMENT=	Tools for organizing and cleaning up an Immich library
@@ -24,13 +26,7 @@ USES=		gmake nodejs:build,run python:build
 USE_GITHUB=	yes
 GH_ACCOUNT=	immich-power-tools
 
-EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX} \
-		immich-power-tools-freebsd-buildkit-${DISTVERSION}${EXTRACT_SUFX}
-
 USE_RC_SUBR=	immich_power_tools
-
-USERS=		immich
-GROUPS=		immich
 
 DBDIR=		/var/db/${PORTNAME}
 
@@ -47,6 +43,17 @@ SUB_FILES=	immich-power-tools immich-power-tools.env immich_power_tools \
 		pkg-message
 SUB_LIST=	DBDIR=${DBDIR} \
 		NODE=${LOCALBASE}/bin/node
+
+USERS=		immich
+GROUPS=		immich
+
+.include <bsd.port.options.mk>
+
+.if ${ARCH} == amd64
+PLIST_SUB+=	ESBUILD=""
+.else
+PLIST_SUB+=	ESBUILD="@comment "
+.endif
 
 pre-build:
 	${CP} ${WRKDIR}/bun.lock ${WRKSRC}/bun.lock
