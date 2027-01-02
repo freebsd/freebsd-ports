@@ -1,6 +1,6 @@
 PORTNAME=	yptransitd
-PORTVERSION=	0.5
-PORTREVISION=	8
+DISTVERSION=	0.5
+PORTREVISION=	9
 CATEGORIES=	net
 MASTER_SITES=	SF
 
@@ -10,6 +10,9 @@ WWW=		https://yptransitd.sourceforge.net/
 
 LICENSE=	BSD4CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+DEPRECATED=	LDAP backend cannot load (uses OpenLDAP 2.0 cache API), upstream dead since 2002, use net/nss-pam-ldapd instead
+EXPIRATION_DATE=2027-02-01
 
 USES=		ldap bison
 USE_LDCONFIG=	yes
