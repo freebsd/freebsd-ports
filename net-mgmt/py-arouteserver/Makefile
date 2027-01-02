@@ -1,5 +1,5 @@
 PORTNAME=	arouteserver
-DISTVERSION=	1.21.0
+DISTVERSION=	1.21.1
 CATEGORIES=	net-mgmt python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -8,7 +8,7 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Tool to automatically build configurations for BGP route servers
 WWW=		https://github.com/pierky/arouteserver
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PY_SETUPTOOLS} \
