@@ -3,7 +3,7 @@ DISTVERSION=	0.7.4
 PORTREVISION=	0
 CATEGORIES=	sysutils
 
-MAINTAINER=	bofh@freebsd.org
+MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	CLI for MiniPRO TL866xx chip programmers
 WWW=		https://gitlab.com/DavidGriffith/minipro
 
