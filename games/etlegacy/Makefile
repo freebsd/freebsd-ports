@@ -1,5 +1,6 @@
 PORTNAME=	etlegacy
 DISTVERSION=	2.86.2
+PORTREVISION=	1
 CATEGORIES=	games
 MASTER_SITES=	https://mirror.etlegacy.com/geoip/:geoip \
 		https://mirror.etlegacy.com/wolfadmin/:wolfadmin
@@ -12,7 +13,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	a second breath of life for Wolfenstein: Enemy Territory
 WWW=		https://www.etlegacy.com/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING.txt
 
 USES=		cmake compiler:c++11-lib desktop-file-utils localbase \
