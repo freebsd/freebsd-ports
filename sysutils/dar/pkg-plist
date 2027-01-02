@@ -87,6 +87,7 @@ lib/libdar64.a
 lib/libdar64.so
 lib/libdar64.so.7000
 lib/libdar64.so.%%SHLIB_VER%%
+%%PYTHON%%%%PYTHON_SITELIBDIR%%/libdar%%PYTHON_SOABI%%.so
 libdata/pkgconfig/libdar64.pc
 %%DATADIR%%/dar/pybind11_libdar.cpp
 %%PORTDOCS%%%%DOCSDIR%%/FAQ.html
