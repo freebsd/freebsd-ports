@@ -898,6 +898,7 @@
     SUBDIR += gitg
     SUBDIR += github-act-runner
     SUBDIR += github-backup-utils
+    SUBDIR += github-mcp-server
     SUBDIR += gitid
     SUBDIR += gitinspector
     SUBDIR += gitlab-runner
