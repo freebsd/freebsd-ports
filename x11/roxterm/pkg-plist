@@ -39,7 +39,7 @@ share/man/man1/roxterm-config.1.gz
 share/man/man1/roxterm.1.gz
 share/man/pt_BR/man1/roxterm-config.1.gz
 share/man/pt_BR/man1/roxterm.1.gz
-share/metainfo/roxterm.metainfo.xml
+share/metainfo/io.github.realh.roxterm.metainfo.xml
 %%DATADIR%%/Config/Colours/GTK
 %%DATADIR%%/Config/Colours/Nocturne
 %%DATADIR%%/Config/Colours/Nord
