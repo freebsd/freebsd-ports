@@ -9,7 +9,18 @@
  #include "pxr/base/arch/inttypes.h"
  #include <sys/types.h>
  #if !defined(ARCH_OS_IPHONE)
-@@ -60,7 +60,7 @@ static char** _archDebuggerAttachArgs = 0;
+@@ -39,6 +39,10 @@
+ #if defined(ARCH_OS_DARWIN)
+ #include <sys/sysctl.h>
+ #endif
++#if defined(ARCH_OS_FREEBSD)
++#include <sys/sysctl.h>
++#include <sys/user.h>
++#endif
+ #if defined(ARCH_OS_WINDOWS)
+ #include <Windows.h>
+ #endif
+@@ -60,7 +64,7 @@ static std::atomic<bool> _archDebuggerWa
  
  static char** _archDebuggerAttachArgs = 0;
  
@@ -18,7 +29,7 @@
  static
  void
  Arch_DebuggerTrapHandler(int)
-@@ -75,7 +75,7 @@ Arch_DebuggerTrapHandler(int)
+@@ -75,7 +79,7 @@ Arch_DebuggerTrapHandler(int)
  }
  #endif
  
@@ -27,7 +38,7 @@
  static
  void
  Arch_DebuggerInitPosix()
-@@ -109,7 +109,7 @@ Arch_DebuggerInit()
+@@ -109,7 +113,7 @@ static
  void
  Arch_DebuggerInit()
  {
@@ -36,7 +47,7 @@
  #if defined(ARCH_CPU_INTEL) && defined(ARCH_BITS_64)
      // Save some registers that normally don't have to be preserved.  We
      // do this so the caller of ArchDebuggerTrap() can see its arguments
-@@ -154,7 +154,7 @@ Arch_DebuggerInit()
+@@ -154,7 +158,7 @@ Arch_DebuggerInit()
  }
  
  
@@ -45,16 +56,31 @@
  // Use a 'non-locking' fork so that we won't get hung up if we've
  // had malloc corruption.  We can't prevent fork() from using the
  // heap, unfortunately, since fork handlers can do whatever they
-@@ -339,7 +339,7 @@ Arch_DebuggerAttachExecPosix(void* data)
+@@ -436,6 +440,23 @@ AmIBeingDebugged()
+     return junk == 0 && ( (info.kp_proc.p_flag & P_TRACED) != 0 );
+ }
  
- #endif // defined(ARCH_OS_LINUX) || defined(ARCH_OS_DARWIN)
++#elif defined(ARCH_OS_FREEBSD)
++
++// Returns true if the current process is being traced, i.e. a debugger
++// started it or has been attached post facto.  Unlike the Linux code this
++// does not need procfs.
++static bool
++Arch_DebuggerIsAttachedFreeBSD()
++{
++    struct kinfo_proc info;
++    size_t size = sizeof(info);
++    int mib[4] = { CTL_KERN, KERN_PROC, KERN_PROC_PID, getpid() };
++
++    info.ki_flag = 0;
++    return sysctl(mib, 4, &info, &size, NULL, 0) == 0 &&
++        (info.ki_flag & P_TRACED) != 0;
++}
++
+ #endif // defined(ARCH_OS_LINUX)
  
--#if defined(ARCH_OS_LINUX)
-+#if defined(ARCH_OS_LINUX) || defined(ARCH_OS_FREEBSD)
- 
- // Reads /proc/self/status, finds the line starting with "field:", and
- // returns the portion following the ":".
-@@ -450,7 +450,7 @@ Arch_DebuggerAttach()
+ static
+@@ -450,7 +471,7 @@ Arch_DebuggerAttach()
          return false;
      }
  
@@ -63,7 +89,7 @@
  
      // To attach to gdb under Unix/Linux and Gnome:
      //   ARCH_DEBUGGER="gnome-terminal -e 'gdb -p %p'"
-@@ -507,7 +507,7 @@ Arch_InitDebuggerAttach()
+@@ -507,7 +528,7 @@ ARCH_HIDDEN
  void
  Arch_InitDebuggerAttach()
  {
@@ -72,12 +98,12 @@
      // Maximum length of a pid written as a decimal.  It's okay for this
      // to be greater than that.
      static const size_t _decimalPidLength = 20;
-@@ -639,7 +639,7 @@ ArchDebuggerIsAttached()
-     return IsDebuggerPresent() == TRUE;
- #elif defined(ARCH_OS_DARWIN)
+@@ -641,6 +662,8 @@ ArchDebuggerIsAttached()
      return AmIBeingDebugged();
--#elif defined(ARCH_OS_LINUX)
-+#elif defined(ARCH_OS_LINUX) || defined(ARCH_OS_FREEBSD)
+ #elif defined(ARCH_OS_LINUX)
      return Arch_DebuggerIsAttachedPosix();
++#elif defined(ARCH_OS_FREEBSD)
++    return Arch_DebuggerIsAttachedFreeBSD();
  #endif
      return false;
+ }
