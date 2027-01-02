@@ -1,5 +1,5 @@
 PORTNAME=	redis
-DISTVERSION=	8.12.0.20261130
+DISTVERSION=	8.12.2.20261231
 CATEGORIES=	databases
 PKGNAMESUFFIX=	-devel
 
@@ -16,7 +16,7 @@ LICENSE_PERMS_LicenseRef-RSALv2-Redis= dist-mirror dist-sell pkg-mirror pkg-sell
 USES=		compiler:c11 cpe gmake tcl:test pkgconfig
 CPE_VENDOR=	redislabs
 USE_GITHUB=	yes
-GH_TAGNAME=	7b4fa0517
+GH_TAGNAME=	2c5cf6da3
 USE_RC_SUBR=	redis sentinel
 
 MAKE_ENV=	OPTIMIZATION= \
