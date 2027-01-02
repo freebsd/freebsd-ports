@@ -11,11 +11,11 @@ lib/cmake/faac/faacConfigVersion.cmake
 lib/libfaac.a
 lib/libfaac.so
 lib/libfaac.so.3
-lib/libfaac.so.3.1.0
+lib/libfaac.so.3.2.0
 lib/libfaad3.a
 lib/libfaad3.so
 lib/libfaad3.so.0
-lib/libfaad3.so.0.0.0
+lib/libfaad3.so.0.1.0
 lib/libfaam.a
 lib/libfaam.so
 lib/libfaam.so.0
