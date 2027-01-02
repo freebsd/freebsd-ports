@@ -1,0 +1,6 @@
+Cortex is a framework for computation, rendering, and file I/O that provides a
+set of high-quality C++ libraries and Python modules tailored for software
+development in the VFX industry. This project focuses on creating a set of
+practical and reusable modules for technical directors, CG supervisors, and
+programmers, freeing them to focus on innovation and new features in their
+software projects.

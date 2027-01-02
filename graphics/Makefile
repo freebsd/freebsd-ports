@@ -126,6 +126,7 @@
     SUBDIR += compupic
     SUBDIR += converseen
     SUBDIR += corrupter
+    SUBDIR += cortex
     SUBDIR += cptutils
     SUBDIR += crucible
     SUBDIR += crw
